@@ -5,3 +5,4 @@ artifacts/
 *.bookproof
 *.reviewed.epub
 .DS_Store
+__pycache__/

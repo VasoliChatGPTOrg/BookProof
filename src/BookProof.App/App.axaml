@@ -3,6 +3,8 @@
     <FluentTheme />
     <Style Selector="Window"><Setter Property="FontSize" Value="13" /><Setter Property="Background" Value="#F3F4F6" /></Style>
     <Style Selector="Button"><Setter Property="CornerRadius" Value="6" /><Setter Property="Padding" Value="12,8" /><Setter Property="Cursor" Value="Hand" /></Style>
+    <Style Selector="Button.compact"><Setter Property="Padding" Value="10,4" /><Setter Property="MinHeight" Value="28" /></Style>
+    <Style Selector="TabControl"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="VerticalContentAlignment" Value="Stretch" /></Style>
     <Style Selector="Button.primary"><Setter Property="Background" Value="#245A52" /><Setter Property="Foreground" Value="White" /></Style>
     <Style Selector="Button.quiet"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="1" /><Setter Property="BorderBrush" Value="#D8DDE2" /></Style>
     <Style Selector="Button.header"><Setter Property="Background" Value="#2A403E" /><Setter Property="Foreground" Value="White" /></Style>
@@ -10,7 +12,8 @@
     <Style Selector="TextBlock.caption"><Setter Property="FontSize" Value="11" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Foreground" Value="#667085" /></Style>
     <Style Selector="Border.card"><Setter Property="Background" Value="White" /><Setter Property="CornerRadius" Value="8" /><Setter Property="BorderBrush" Value="#DFE4E8" /><Setter Property="BorderThickness" Value="1" /></Style>
     <Style Selector="TextBox"><Setter Property="CornerRadius" Value="5" /></Style>
-    <Style Selector="TabItem"><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style Selector="TabItem"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="12" /><Setter Property="Padding" Value="8,5" /><Setter Property="MinHeight" Value="30" /></Style>
+    <Style Selector="TabControl.collapsed /template/ ContentPresenter#PART_SelectedContentHost"><Setter Property="IsVisible" Value="False" /></Style>
     <Style Selector="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch" /></Style>
     <Style Selector="ListBox.reader ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="#F7F6EF" /></Style>
   </Application.Styles>

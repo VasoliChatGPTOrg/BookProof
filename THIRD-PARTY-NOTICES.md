@@ -12,7 +12,7 @@ BookProof uses the following open-source components. Their licenses remain appli
 | PDFium binaries | BSD-style; bundled third-party notices | https://github.com/bblanchon/pdfium-binaries |
 | SkiaSharp | MIT; native Skia: BSD-style and bundled notices | https://github.com/mono/SkiaSharp |
 | HarfBuzzSharp | MIT; native HarfBuzz license | https://github.com/mono/SkiaSharp |
-| DejaVu Serif | Bitstream Vera / DejaVu license | https://dejavu-fonts.github.io/ |
+| DejaVu Serif / DejaVu Sans Mono | Bitstream Vera / DejaVu license | https://dejavu-fonts.github.io/ |
 | Tmds.DBus.Protocol | MIT | https://github.com/tmds/Tmds.DBus |
 
 The DejaVu font license is included in `src/BookProof.App/Assets/Fonts/LICENSE.txt`. The binary distribution includes the license/readme files supplied in the restored NuGet packages under `licenses/`; those are authoritative for the bundled components and their native dependencies.

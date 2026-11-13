@@ -32,7 +32,7 @@ public sealed class ContentDocument
     }
 }
 
-public sealed class Book
+public sealed partial class Book
 {
     public required string Name { get; init; }
     public string? SourcePath { get; init; }

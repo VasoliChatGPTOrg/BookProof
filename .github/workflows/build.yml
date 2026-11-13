@@ -1,17 +1,18 @@
 name: Build desktop apps
-on: [push, pull_request, workflow_dispatch]
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  desktop:
-    strategy:
-      matrix:
-        include:
-          - os: windows-latest
-            rid: win-x64
-          - os: ubuntu-latest
-            rid: linux-x64
-          - os: macos-14
-            rid: osx-arm64
-    runs-on: ${{ matrix.os }}
+  test:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -19,8 +20,69 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet build BookProof.slnx -c Release -m:1
       - run: dotnet run --project tests/BookProof.Tests -c Release --no-build
-      - run: dotnet publish src/BookProof.App -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=false -o artifacts/${{ matrix.rid }}
+      - run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
+      - run: python3 -m unittest discover -s tests/packaging -v
+
+  desktop:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: windows-latest
+            rid: win-arm64
+          - os: windows-latest
+            rid: win-x86
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: ubuntu-latest
+            rid: linux-arm64
+          - os: macos-latest
+            rid: osx-x64
+          - os: macos-latest
+            rid: osx-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Publish self-contained app
+        run: dotnet publish src/BookProof.App -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=false -o artifacts/publish/${{ matrix.rid }}
+      - name: Package download with licenses and launchers
+        run: python scripts/package.py --runtime ${{ matrix.rid }} --publish-dir artifacts/publish/${{ matrix.rid }} --output-dir artifacts/downloads
       - uses: actions/upload-artifact@v4
         with:
           name: BookProof-${{ matrix.rid }}
-          path: artifacts/${{ matrix.rid }}/
+          path: artifacts/downloads/*
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: desktop
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: BookProof-*
+          path: downloads
+          merge-multiple: true
+      - name: Publish downloadable release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          if ! gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --verify-tag --generate-notes
+          fi
+          gh release upload "$RELEASE_TAG" downloads/* --clobber

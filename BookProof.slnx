@@ -2,4 +2,5 @@
   <Project Path="src/BookProof.Core/BookProof.Core.csproj" />
   <Project Path="src/BookProof.App/BookProof.App.csproj" />
   <Project Path="tests/BookProof.Tests/BookProof.Tests.csproj" />
+  <Project Path="tests/BookProof.App.Tests/BookProof.App.Tests.csproj" />
 </Solution>

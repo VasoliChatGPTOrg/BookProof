@@ -184,6 +184,62 @@ await Test("Footnotes outside the spine are inspected, compared and exportable",
     var token=p.Tokens.First(x=>x.Value=="Note");TextEditor.Replace(p,token.Start,token.Length,"Edited");
     var reloaded=await Book.LoadBytesAsync("notes.epub",await b.ExportBytesAsync());Check(TextProjection.Build(reloaded,new CompareOptions(Scope:TextScope.Footnotes)).Text.Contains("Edited text"));
 });
+await Test("HTML source edits refresh projections and preserve all other EPUB resources", async () =>
+{
+    var dir=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var book=await Book.LoadAsync(Path.Combine(dir,"revision.epub"));
+    var original=book.Resources.ToDictionary(x=>x.Key,x=>x.Value.ToArray());
+    var source=book.GetDocumentSource("book.xhtml").Replace("OCR error", "OCR correction");
+    await book.ReplaceDocumentSourceAsync("book.xhtml",source);
+    Check(TextProjection.Build(book,new CompareOptions()).Text.Contains("OCR correction"));
+    var reload=await Book.LoadBytesAsync("edited.epub",await book.ExportBytesAsync());
+    Check(reload.GetDocumentSource("book.xhtml")==source,"Applied source formatting was lost");
+    Check(original.Where(x=>x.Key!="book.xhtml").All(x=>reload.Resources[x.Key].SequenceEqual(x.Value)),"Unrelated resources changed");
+    var projection=TextProjection.Build(book,new CompareOptions());
+    var token=projection.Tokens.First(x=>x.Value=="correction");TextEditor.Replace(projection,token.Start,token.Length,"fixed");
+    Check(book.GetDocumentSource("book.xhtml").Contains("OCR fixed"),"Text corrections did not use the replacement DOM");
+    XDocument.Parse(book.GetDocumentSource("book.xhtml"));
+});
+await Test("Malformed XHTML and non-content source edits are rejected atomically", async () =>
+{
+    var dir=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var book=await Book.LoadAsync(Path.Combine(dir,"revision.epub"));
+    var source=book.GetDocumentSource("book.xhtml");var dom=book.Documents[0].Dom;
+    foreach(var invalid in new[]{"<html xmlns='http://www.w3.org/1999/xhtml'><body><p>Unclosed</body></html>","<html><body><p>Missing namespace</p></body></html>"})
+    {
+        var rejected=false;try{await book.ReplaceDocumentSourceAsync("book.xhtml",invalid);}catch(Exception e)when(e is System.Xml.XmlException or InvalidDataException){rejected=true;}
+        Check(rejected);Check(ReferenceEquals(book.Documents[0].Dom,dom));Check(book.GetDocumentSource("book.xhtml")==source);
+    }
+    var resourceRejected=false;try{await book.ReplaceDocumentSourceAsync("book.opf",source);}catch(InvalidOperationException){resourceRejected=true;}
+    Check(resourceRejected);
+});
+await Test("Source outline offsets target tags, including duplicate headings and CRLF", () =>
+{
+    var source="<!-- <h1>Fake</h1> -->\r\n<html><body><h1>Ćirilica</h1>\r\n<h1>Ćirilica</h1><p id='p2' title='a > b'>Text</p></body></html>";
+    var outline=Book.GetSourceOutline(source);
+    Check(outline.Count==3);
+    Check(outline[0].Offset==source.IndexOf("<h1>Ćirilica",StringComparison.Ordinal));
+    Check(outline[1].Offset==source.LastIndexOf("<h1>Ćirilica",StringComparison.Ordinal));
+    Check(source[outline[2].Offset..].StartsWith("<p id='p2'"));Check(outline[2].Id=="p2");
+    return Task.CompletedTask;
+});
+await Test("Auxiliary XHTML source edits survive project save and export", async () =>
+{
+    var dir=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var book=await Book.LoadAsync(Path.Combine(dir,"revision.epub"));
+    var source=book.GetDocumentSource("nav.xhtml").Replace("A small editorial test", "Navigation title");
+    await book.ReplaceDocumentSourceAsync("nav.xhtml",source);
+    var project=new ReviewProject{After=book};var temp=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try{await project.SaveAsync(temp);var loaded=await ReviewProject.LoadAsync(temp);Check(loaded.After!.GetDocumentSource("nav.xhtml")==source);Check(loaded.After.AuxiliaryDocuments.Count==1);}
+    finally{File.Delete(temp);}
+});
+await Test("HTML source edits normalize legacy encoding declarations for UTF-8 export", async () =>
+{
+    var book=await Html("<p>Old</p>");
+    await book.ReplaceDocumentSourceAsync("test.html","<html><head><meta charset='windows-1250'></head><body><p>č ć ш</p></body></html>");
+    var reloaded=await Book.LoadBytesAsync("test.html",await book.ExportBytesAsync());
+    Check(reloaded.Documents[0].Dom.Body!.TextContent=="č ć ш");
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

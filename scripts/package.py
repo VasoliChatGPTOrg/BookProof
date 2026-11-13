@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Package an RID-specific dotnet publish directory; no third-party dependencies."""
+import argparse
+import hashlib
+from pathlib import Path
+import plistlib
+import shutil
+import stat
+import tarfile
+import tempfile
+import xml.etree.ElementTree as ET
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNTIMES = ("win-x64", "win-arm64", "win-x86", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64")
+
+
+def package(runtime: str, publish_dir: Path, output_dir: Path) -> Path:
+    if runtime not in RUNTIMES:
+        raise ValueError(f"Unsupported runtime: {runtime}")
+    publish_dir, output_dir = publish_dir.resolve(), output_dir.resolve()
+    executable = "BookProof.exe" if runtime.startswith("win-") else "BookProof"
+    pdfium = "pdfium.dll" if runtime.startswith("win-") else "libpdfium.dylib" if runtime.startswith("osx-") else "libpdfium.so"
+    skia = "libSkiaSharp.dll" if runtime.startswith("win-") else "libSkiaSharp.dylib" if runtime.startswith("osx-") else "libSkiaSharp.so"
+    hostfxr = "hostfxr.dll" if runtime.startswith("win-") else "libhostfxr.dylib" if runtime.startswith("osx-") else "libhostfxr.so"
+    for required in (executable, "BookProof.dll", "BookProof.runtimeconfig.json", hostfxr, pdfium, skia, "samples/revision.epub"):
+        if not (publish_dir / required).is_file():
+            raise ValueError(f"Incomplete self-contained publish for {runtime}: missing {required}")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    version = ET.parse(ROOT / "src/BookProof.App/BookProof.App.csproj").findtext(".//Version")
+    name = f"BookProof-{version}-{runtime}"
+    archive_path = output_dir / (name + (".tar.gz" if runtime.startswith("linux-") else ".zip"))
+    with tempfile.TemporaryDirectory(prefix="bookproof-package-") as temp:
+        staging = Path(temp) / name
+        staging.mkdir()
+        if runtime.startswith("osx-"):
+            app = staging / "BookProof.app/Contents"
+            binaries = app / "MacOS"
+            shutil.copytree(publish_dir, binaries)
+            (app / "Resources").mkdir()
+            (app / "Info.plist").write_bytes(plistlib.dumps({
+                "CFBundleName": "BookProof", "CFBundleDisplayName": "BookProof",
+                "CFBundleIdentifier": "org.bookproof.desktop", "CFBundleExecutable": "BookProof",
+                "CFBundlePackageType": "APPL", "CFBundleShortVersionString": version,
+                "CFBundleVersion": version, "LSMinimumSystemVersion": "12.0",
+                "NSHighResolutionCapable": True,
+            }))
+            (app / "PkgInfo").write_text("APPL????", encoding="ascii")
+        else:
+            binaries = staging
+            shutil.copytree(publish_dir, binaries, dirs_exist_ok=True)
+        for doc in ("LICENSE", "THIRD-PARTY-NOTICES.md", "README.md"):
+            shutil.copy2(ROOT / doc, staging / doc)
+        shutil.copy2(ROOT / "src/BookProof.App/Assets/Fonts/LICENSE.txt", staging / "FONT-LICENSE.txt")
+        if runtime.startswith("win-"):
+            (staging / "BookProof.cmd").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\n"%~dp0BookProof.exe" %*\r\n')
+        else:
+            (binaries / executable).chmod(0o755)
+            launcher = staging / "BookProof.sh"
+            target = "BookProof.app/Contents/MacOS/BookProof" if runtime.startswith("osx-") else "BookProof"
+            launcher.write_text('#!/bin/sh\nset -eu\ncd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "./' + target + '" "$@"\n', encoding="utf-8")
+            launcher.chmod(0o755)
+        (staging / "START-HERE.txt").write_text(
+            f"BookProof {version} - {runtime}\n\nExtract the entire archive before starting. .NET installation is not required.\n"
+            + ("Run BookProof.exe or BookProof.cmd.\n" if runtime.startswith("win-") else
+               "Open BookProof.app or run ./BookProof.sh. This build is unsigned and not notarized.\n" if runtime.startswith("osx-") else
+               "Run ./BookProof.sh on an X11/XWayland desktop (glibc, fontconfig and X11 libraries required).\n")
+            + "Use --demo to load the included samples. See README.md for editing and workspace controls.\n",
+            encoding="utf-8")
+        if archive_path.suffix == ".gz":
+            with tarfile.open(archive_path, "w:gz") as archive:
+                archive.add(staging, arcname=name)
+        else:
+            with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                for file in sorted(staging.rglob("*")):
+                    if file.is_file():
+                        info = zipfile.ZipInfo.from_file(file, arcname=str(file.relative_to(staging.parent)))
+                        info.create_system = 3
+                        info.external_attr = (stat.S_IFREG | file.stat().st_mode & 0o777) << 16
+                        archive.writestr(info, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+    with archive_path.open("rb") as stream:
+        checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+    archive_path.with_name(archive_path.name + ".sha256").write_text(f"{checksum}  {archive_path.name}\n", encoding="ascii")
+    return archive_path
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runtime", required=True, choices=RUNTIMES)
+    parser.add_argument("--publish-dir", required=True, type=Path)
+    parser.add_argument("--output-dir", default=Path("artifacts/downloads"), type=Path)
+    args = parser.parse_args()
+    print(package(args.runtime, args.publish_dir, args.output_dir))

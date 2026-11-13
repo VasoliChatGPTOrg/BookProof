@@ -32,10 +32,22 @@ public partial class MainWindow : Window
     private double _pdfZoom = 1;
     private bool _ready, _busy, _settingControls, _dirty;
     private string? _projectPath;
+    private readonly DockWorkspace _workspace;
 
     public MainWindow()
     {
         InitializeComponent();
+        Ribbon.PointerPressed += (_, _) => { if (_ribbonCollapsed) ExpandRibbon(); };
+        _workspace = new DockWorkspace(this, Workspace,
+            ("changes", "Differences", ChangesPanel, DockRegion.Left),
+            ("structure", "EPUB files", StructurePanel, DockRegion.Left),
+            ("original", "Original", OriginalPanel, DockRegion.Center),
+            ("html", "HTML editor", HtmlPanel, DockRegion.Center),
+            ("inspection", "Inspection", InspectionPanel, DockRegion.Center),
+            ("revision", "Revision", RevisionPanel, DockRegion.Right),
+            ("pdf", "PDF source", PdfPanel, DockRegion.Right),
+            ("correction", "Corrections", CorrectionPanel, DockRegion.Bottom));
+        _workspace.FloatingKeyDown += OnKeyDown;
         BeforeReader.ItemTemplate = new FuncDataTemplate<BlockView>((model, _) => model == null ? new TextBlock() : BuildBlock(model), false);
         AfterReader.ItemTemplate = new FuncDataTemplate<BlockView>((model, _) => model == null ? new TextBlock() : BuildBlock(model), false);
         KeyDown += OnKeyDown;
@@ -72,6 +84,7 @@ public partial class MainWindow : Window
         if (path == null) return;
         Status.Text = "Reading original…";
         _project.Before = await Task.Run(() => Book.LoadAsync(path));
+        CloseSourceTabs(true);
         _project.Reviewed.Clear(); _project.PageMapping = new PageMapping(); _selectedPage = null;
         _dirty = true; await RefreshAsync();
     });
@@ -79,10 +92,11 @@ public partial class MainWindow : Window
     {
         var path = await PickAsync("Revision EPUB", new FilePickerFileType("EPUB") { Patterns = ["*.epub"] });
         if (path == null) return;
+        if (!await ConfirmReplacementAsync()) return;
         Status.Text = "Reading revision…";
         var book = await Task.Run(() => Book.LoadAsync(path));
         if (!book.IsEpub) throw new InvalidDataException("The revision must be an EPUB.");
-        _project.After = book; _undo.Clear(); _project.Reviewed.Clear(); _dirty = true; await RefreshAsync();
+        _project.After = book; CloseSourceTabs(false); _undo.Clear(); _project.Reviewed.Clear(); _dirty = true; await RefreshAsync();
     });
     private async void Pdf_Click(object? sender, RoutedEventArgs e) => await RunAsync(async () =>
     {
@@ -92,7 +106,7 @@ public partial class MainWindow : Window
         var bytes = await File.ReadAllBytesAsync(path);
         var count = await Task.Run(() => PDFtoImage.Conversion.GetPageCount(new MemoryStream(bytes)));
         _project.PdfBytes = bytes; _project.PdfName = Path.GetFileName(path); _project.PdfPage = 1; _pdfCount = count; _dirty = true;
-        UpdateInputs(); await RenderPdfAsync();
+        UpdateInputs(); _workspace.Show("pdf"); await RenderPdfAsync();
     });
     private void RemovePdf_Click(object? sender, RoutedEventArgs e)
     {
@@ -119,7 +133,7 @@ public partial class MainWindow : Window
         _beforeBlocks = _comparison?.Before.Blocks.Select(x => new BlockView(x, _comparison.Before, true)).ToList() ?? [];
         _afterBlocks = _comparison?.After.Blocks.Select(x => new BlockView(x, _comparison.After, false)).ToList() ?? [];
         BeforeReader.ItemsSource = _beforeBlocks; AfterReader.ItemsSource = _afterBlocks;
-        FilterChanges(); FilterInspection(); UpdateInputs();
+        FilterChanges(); FilterInspection(); UpdateInputs(); RefreshSourceTabs(); RefreshFileTree();
         if (_comparison?.Changes.Count > 0)
         {
             var change = _comparison.Changes[Math.Clamp(selectedIndex, 0, _comparison.Changes.Count - 1)];
@@ -142,8 +156,6 @@ public partial class MainWindow : Window
         PdfName.Text = _project.PdfName ?? "Scan for visual verification";
         ProjectTitle.Text = (_project.After?.Title ?? _project.Before?.Title ?? "New review") + (_dirty ? "  •" : "");
         ExportButton.IsEnabled = _project.After != null;
-        PdfPanel.IsVisible = _project.PdfBytes != null;
-        CompareGrid.ColumnDefinitions[6].Width = _project.PdfBytes != null ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
         PdfPageNumber.Maximum = Math.Max(1, _pdfCount); PdfPageNumber.Value = _project.PdfPage;
         PdfPageCount.Text = $"/ {_pdfCount}"; PdfOffset.Value = _project.PageMapping.Offset;
         ScopeBox.SelectedIndex = (int)_project.Options.Scope;
@@ -207,7 +219,9 @@ public partial class MainWindow : Window
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
         if (e.KeyModifiers == KeyModifiers.Alt && e.Key is Key.Down or Key.Up) { MoveChange(e.Key == Key.Down ? 1 : -1); e.Handled = true; }
-        if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && e.Key == Key.S) { SaveProject_Click(this, new RoutedEventArgs()); e.Handled = true; }
+        if ((e.KeyModifiers.HasFlag(KeyModifiers.Control) || e.KeyModifiers.HasFlag(KeyModifiers.Meta)) && e.Key == Key.S) { SaveProject_Click(this, new RoutedEventArgs()); e.Handled = true; }
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && e.Key == Key.F1) { ToggleRibbon_Click(this, new RoutedEventArgs()); e.Handled = true; }
+        if ((e.KeyModifiers.HasFlag(KeyModifiers.Control) || e.KeyModifiers.HasFlag(KeyModifiers.Meta)) && e.Key == Key.Enter) { ApplyHtml_Click(this, new RoutedEventArgs()); e.Handled = true; }
     }
     private void Reviewed_Click(object? sender, RoutedEventArgs e)
     {
@@ -223,6 +237,7 @@ public partial class MainWindow : Window
     private async Task EditAsync(string value)
     {
         if (_selected == null || _comparison == null || _project.After == null) return;
+        RequireAppliedHtmlDrafts();
         var snapshot = await _project.After.ExportBytesAsync();
         TextEditor.Replace(_comparison.After, _selected.AfterStart, _selected.AfterLength, value);
         _undo.Push(snapshot); _dirty = true; await RefreshAsync();
@@ -230,6 +245,7 @@ public partial class MainWindow : Window
     private async void Undo_Click(object? sender, RoutedEventArgs e) => await RunAsync(async () =>
     {
         if (_undo.Count == 0 || _project.After == null) return;
+        RequireAppliedHtmlDrafts();
         _project.After = await Book.LoadBytesAsync(_project.After.Name, _undo.Pop()); _dirty = true; await RefreshAsync();
     });
 
@@ -315,7 +331,7 @@ public partial class MainWindow : Window
     private async void Profile_Click(object? sender, RoutedEventArgs e)
     {
         if (_busy) return;
-        var editor = new TextBox { Text = _project.Profile.ToJson(), AcceptsReturn = true, TextWrapping = TextWrapping.NoWrap, FontFamily = new FontFamily("monospace"), FontSize = 12, Margin = new Thickness(16) };
+        var editor = new TextBox { Text = _project.Profile.ToJson(), AcceptsReturn = true, TextWrapping = TextWrapping.NoWrap, FontFamily = new FontFamily("avares://BookProof/Assets/Fonts#DejaVu Sans Mono"), FontSize = 12, Margin = new Thickness(16) };
         var save = new Button { Content = "Apply profile", Classes = { "primary" }, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(16) };
         var window = new Window { Title = "Validation profile · JSON", Width = 760, Height = 760, WindowStartupLocation = WindowStartupLocation.CenterOwner };
         var panel = new DockPanel(); DockPanel.SetDock(save, Dock.Bottom); panel.Children.Add(save); panel.Children.Add(editor); window.Content = panel;
@@ -347,7 +363,7 @@ public partial class MainWindow : Window
             var label = row.Name.Split('·').Last().Trim(); _selectedPage = _baselinePages.FirstOrDefault(p => p.Label == label);
         }
         if (_selectedPage == null) { Status.Text = "Select a page marker from the original's Pages category."; return; }
-        MainTabs.SelectedIndex = 0; await NavigateMappedPdfAsync();
+        _workspace.Show("pdf"); await NavigateMappedPdfAsync();
     }
 
     private async Task NavigateMappedPdfAsync()
@@ -407,6 +423,7 @@ public partial class MainWindow : Window
     private async void SaveProject_Click(object? sender, RoutedEventArgs e) => await RunAsync(SaveProjectAsync);
     private async Task SaveProjectAsync()
     {
+        await ApplyHtmlDraftsAsync();
         var path = _projectPath ?? await SavePathAsync("review.bookproof", new FilePickerFileType("BookProof project") { Patterns = ["*.bookproof"] });
         if (path == null) return;
         Status.Text = "Saving self-contained review project…";
@@ -421,17 +438,18 @@ public partial class MainWindow : Window
             if (choice == "cancel") return;
             if (choice == "save") { await SaveProjectAsync(); if (_dirty) return; }
         }
-        _project = await ReviewProject.LoadAsync(path); _projectPath = path; _undo.Clear(); _dirty = false;
+        _project = await ReviewProject.LoadAsync(path); CloseSourceTabs(null); _projectPath = path; _undo.Clear(); _dirty = false;
         _pdfCount = _project.PdfBytes == null ? 0 : await Task.Run(() => PDFtoImage.Conversion.GetPageCount(new MemoryStream(_project.PdfBytes)));
         await RefreshAsync(); if (_project.PdfBytes != null) await RenderPdfAsync();
     });
     private async void Export_Click(object? sender, RoutedEventArgs e) => await RunAsync(async () =>
     {
         if (_project.After == null) return;
+        await ApplyHtmlDraftsAsync();
         var errors = _afterInspection.Concat(_semanticInspection).Where(x => x.Severity == "Error").ToList();
         if (_project.Profile.BlockExportOnErrors && errors.Count > 0)
         {
-            MainTabs.SelectedIndex = 1;
+            _workspace.Show("inspection");
             throw new InvalidOperationException($"Export blocked by the active profile: {errors.Count} validation errors. Inspect Issues / Semantic changes. The profile's BlockExportOnErrors setting can be changed explicitly.");
         }
         var path = await SavePathAsync(Path.GetFileNameWithoutExtension(_project.After.Name) + ".reviewed.epub", new FilePickerFileType("EPUB") { Patterns = ["*.epub"] });

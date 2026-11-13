@@ -19,14 +19,44 @@ dotnet run --project src/BookProof.App
 dotnet run --project src/BookProof.App -- --demo
 ```
 
-Za paket sa već kompajliranom aplikacijom dovoljan je **.NET 10 Runtime** za odgovarajući sistem i arhitekturu; SDK nije potreban. Pokrenuti `BookProof.cmd` na Windowsu ili `sh BookProof.sh` na Linuxu/macOS-u. Može i direktno:
+## Preuzimanje i buildovi
+
+GitHub Actions workflow **Build desktop apps** pri svakom push-u, pull request-u i ručnom pokretanju prvo proverava aplikaciju i testove, pa gradi sve podržane desktop pakete:
+
+| Sistem | Arhitekture | Format |
+| --- | --- | --- |
+| Windows | x64, ARM64, x86 | ZIP sa `BookProof.exe` i `BookProof.cmd` |
+| Linux (glibc) | x64, ARM64 | tar.gz sa izvršnim `BookProof` i `BookProof.sh` |
+| macOS | Intel x64, Apple Silicon ARM64 | ZIP sa `BookProof.app` i `BookProof.sh` |
+
+Paketi su **self-contained**: .NET Runtime i SDK nisu potrebni na korisničkom računaru. Arhivu prvo u celosti raspakovati. `samples/`, licence i uputstvo `START-HERE.txt` su uključeni. Svaki paket ima SHA-256 kontrolnu sumu.
+
+Za razvojne buildove otvoriti **Actions → Build desktop apps → uspešan run → Artifacts** i preuzeti paket za svoj sistem. Actions artefakti se čuvaju 30 dana i zahtevaju pristup repozitorijumu. Tag oblika `v0.2.0` pokreće iste buildove i objavljuje sve arhive i kontrolne sume na GitHub **Releases**, gde ostaju dostupne i nakon isteka Actions artefakata. Release se objavljuje tek kad testovi i svih sedam buildova prođu.
+
+Na Windowsu pokrenuti `BookProof.exe` ili `BookProof.cmd`; na Linuxu `./BookProof.sh`; na macOS-u otvoriti `BookProof.app` ili pokrenuti `./BookProof.sh`. Argument `--demo` učitava primere. Linux zahteva grafički desktop sa X11/XWayland i fontconfig/X11 sistemskim bibliotekama. macOS paketi nisu potpisani niti notarizovani. Buildovi za druge arhitekture mogu da se kompajliraju sa jednog računara, ali izvršavanje treba proveriti na ciljnom sistemu.
+
+Za lokalno izdavanje:
 
 ```sh
-dotnet BookProof.dll
-dotnet BookProof.dll --demo
+sh scripts/publish.sh linux-x64
+python3 scripts/package.py --runtime linux-x64 --publish-dir artifacts/linux-x64
 ```
 
-Na Linuxu je potreban grafički desktop sa X11 ili XWayland i uobičajenim fontconfig/X11 sistemskim bibliotekama. macOS paket nije potpisan niti notarizovan. Za izdavanje samostalnih paketa bez .NET preduslova postoje `scripts/publish.sh` i `scripts/publish.ps1`, npr. `sh scripts/publish.sh osx-arm64` ili `./scripts/publish.ps1 -Runtime win-x64`. GitHub Actions workflow gradi Windows x64, Linux x64 i macOS ARM64 pakete; workflow nije pokrenut tokom izrade ovog projekta.
+Na Windowsu može i `./scripts/publish.ps1 -Runtime win-arm64`, pa `python scripts/package.py --runtime win-arm64 --publish-dir artifacts/win-arm64`. Python 3.11+ je potreban samo za pakovanje, ne za rad aplikacije.
+
+## Radni prostor, ribon i tabovi
+
+Otvaranje knjiga, PDF-a i projekta nalazi se na ribonu **File**. Poređenje i njegovi filteri su na **Review**, a **View** ponovo otvara svaki skriveni panel i vraća početni raspored. Dugme `⌃` ili `Ctrl+F1` sklapa ribon; klik na njegov tab ga ponovo otvara.
+
+Paneli **Differences**, **EPUB files**, **Original**, **Revision**, **HTML editor**, **Inspection**, **PDF source** i **Corrections** imaju tabove. Prevlačenjem naslova taba panel se premešta u levu, srednju, desnu ili donju grupu; unutar grupe se menja redosled. Prevlačenje izvan radnog prostora otvara zaseban prozor. Meni `⋯` uz svaki tab nudi eksplicitne komande za pristajanje, odvajanje i skrivanje. Zasebni prozori mogu da se pomeraju i povećavaju; njihovo zatvaranje vraća panel u radni prostor. Razdelnici menjaju širinu i visinu grupa. Raspored se pamti lokalno; **View → Reset layout** vraća početni raspored. Original i revizija su početno prikazani jedan pored drugog, dok PDF deli desnu grupu kao poseban tab.
+
+## HTML editovanje i struktura EPUB-a
+
+**View → EPUB files** otvara stablo sa redosledom čitanja (*spine*), svim putanjama arhive i naslovima/identifikatorima unutar HTML/XHTML dokumenata. Mogu da se pretražuju fajlovi i naslovi. Izbor fajla otvara njegov source u posebnom tabu HTML editora; izbor naslova ili obeleženog elementa postavlja kursor na njegovu lokaciju. Mogu da budu otvoreni različiti fajlovi i sačuvani nezavršeni nacrti u više tabova. Original i ostali resursi, npr. OPF, CSS i slike, dostupni su za čitanje; HTML/XHTML sadržaj revizije može da se menja.
+
+**Review → Edit change in HTML** vodi do dokumenta izabrane razlike. Inspektor ima **Edit selected HTML** za odlazak do lokacije elementa. `*` označava neprimenjeni nacrt. **Apply all HTML drafts** ili `Ctrl+Enter` / `Cmd+Enter` proverava sve nacrte i tek onda menja reviziju. Neispravan XHTML ostavlja knjigu neizmenjenu i prikazuje grešku uz naziv fajla. Promene ponovo računaju poređenje i validaciju, resetuju oznake pregleda i mogu da se vrate komandom **Undo**. **Discard current draft** odbacuje izmene samo aktivnog nacrta.
+
+**Save project**, `Ctrl+S` / `Cmd+S` i **Export EPUB** prvo primenjuju sve HTML nacrte. Poređenje može da se pregleda i sa nacrtima, ali za tekstualnu korekciju ili Undo potrebno ih je prvo primeniti ili odbaciti. Pri zameni revizije, otvaranju drugog projekta ili zatvaranju aplikacije postoji izbor čuvanja/odbacivanja/odustajanja. Source editor koristi običan tekst bez browser izvršavanja; nije WYSIWYG editor. EPUB izvoz i dalje podleže aktivnom validacionom profilu.
 
 ## Text comparison
 
@@ -68,13 +98,15 @@ Validacioni profil je JSON koji se uređuje unutar aplikacije. Sadrži dozvoljen
 
 `Save project` čuva prenosivi `.bookproof` ZIP: obe knjige, opcioni PDF, pregledane izmene, aktivni profil i mapu stranica. HTML resursi uključeni su u projekat. `Ctrl+S` čuva trenutni projekat. `Export EPUB` čuva novu kopiju revizije; status pregleda ostaje u projektu.
 
-Neizmenjeni EPUB resursi kopiraju se bez promene njihovih bajtova. Menjaju se samo XHTML fajlovi u kojima je ručno korigovan tekst; oni se serijalizuju kao UTF-8 XHTML, pa se tehnički raspored atributa i XML zapisa u izmenjenom fajlu može promeniti. ZIP kompresija i kontejnerski bajtovi se ponovo generišu. Original se ne menja tokom pregleda.
+Neizmenjeni EPUB resursi kopiraju se bez promene njihovih bajtova. Menjaju se samo XHTML fajlovi u kojima je ručno korigovan tekst ili primenjen HTML nacrt. Primenjeni HTML source čuva svoj raspored, uz UTF-8 deklaracije; naknadne tekstualne korekcije serijalizuju dokument kao UTF-8 XHTML, pa mogu da promene tehnički raspored atributa i XML zapisa. ZIP kompresija i kontejnerski bajtovi se ponovo generišu. Original se ne menja tokom pregleda.
 
 ## Provere i arhitektura
 
 ```sh
 dotnet build BookProof.slnx -m:1
 dotnet run --project tests/BookProof.Tests
+dotnet run --project tests/BookProof.App.Tests
+python3 -m unittest discover -s tests/packaging -v
 dotnet run --project tests/BookProof.Tests -- "/path/to/Kant.epub"
 ```
 
