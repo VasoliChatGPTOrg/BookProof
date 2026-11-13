@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -39,9 +43,10 @@ jobs:
             rid: linux-x64
           - os: ubuntu-latest
             rid: linux-arm64
-          - os: macos-latest
+          # Unsigned macOS bundles cross-publish on Linux; no Xcode is needed.
+          - os: ubuntu-latest
             rid: osx-x64
-          - os: macos-latest
+          - os: ubuntu-latest
             rid: osx-arm64
     runs-on: ${{ matrix.os }}
     steps:
