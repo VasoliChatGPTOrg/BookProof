@@ -1,0 +1,200 @@
+using System.IO.Compression;
+using System.Text;
+using System.Xml.Linq;
+using BookProof.Core;
+
+var passed = 0;
+var failed = 0;
+async Task Test(string name, Func<Task> body)
+{
+    try { await body(); Console.WriteLine("PASS " + name); passed++; }
+    catch (Exception e) { Console.WriteLine("FAIL " + name + ": " + e); failed++; }
+}
+void Check(bool condition, string message = "Assertion failed") { if (!condition) throw new Exception(message); }
+Task<Book> Html(string body, string head = "", string name = "test.html") => Book.LoadBytesAsync(name, Encoding.UTF8.GetBytes($"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>"));
+Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => ComparisonEngine.Compare(a, b, new CompareOptions(Scope: scope));
+var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
+var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
+
+await Test("Markup and chapter splits do not create lexical changes", async () =>
+{
+    var a = await Html("<p>Ovo je <i>isti</i> tekst.</p>");
+    var b = await Html("<section class='chapter'><h1>Ovo je <em>isti</em> tekst.</h1></section>");
+    Check(Compare(a,b).Changes.Count == 0);
+});
+await Test("Inline tag boundaries do not split words", async () => Check(Compare(await Html("<p>filo<i>zofija</i></p>"), await Html("<p>filozofija</p>")).Changes.Count == 0));
+await Test("NFC and decomposed Unicode compare equal", async () => Check(Compare(await Html("<p>c\u0301</p>"), await Html("<p>ć</p>")).Changes.Count == 0));
+await Test("NBSP, wrapping and ordinary spaces compare equal", async () => Check(Compare(await Html("<p>Ovo&nbsp;je\n tekst.</p>"), await Html("<p>Ovo je tekst.</p>")).Changes.Count == 0));
+await Test("Negation, punctuation, case and numbers remain significant", async () =>
+{
+    foreach (var pair in new[] { ("nije tačno", "jeste tačno"), ("A, B", "A B"), ("Kant", "kant"), ("1790", "1791"), ("č", "ć") })
+        Check(Compare(await Html("<p>"+pair.Item1+"</p>"), await Html("<p>"+pair.Item2+"</p>")).Changes.Count > 0, pair.ToString());
+});
+await Test("Soft hyphens are configurable", async () =>
+{
+    var a=await Html("<p>filo\u00adzofija</p>"); var b=await Html("<p>filozofija</p>");
+    Check(Compare(a,b).Changes.Count==0);
+    Check(ComparisonEngine.Compare(a,b,new CompareOptions(IgnoreSoftHyphens:false)).Changes.Count>0);
+});
+await Test("Page marker inside a word neither inserts space nor loses identity", async () =>
+{
+    var a=await Html("<p>filo<a id='page12' role='doc-pagebreak' aria-label='12'></a>zofija</p>");
+    var b=await Html("<p>filozofija</p>"); var c=Compare(a,b);
+    Check(c.Changes.Count==0); Check(c.Before.Pages.Count==1); Check(c.Before.Pages[0].Label=="12");
+    Check(Inspector.CompareSemantics(a,b).Any(x=>x.Name=="Page marker removed" && x.Severity=="Error"));
+});
+await Test("Moving footnote bodies leaves main and note text unchanged", async () =>
+{
+    var a=await Html($"<p>Prvo{reference}.</p>{note}<p>Drugo.</p>");
+    var b=await Html($"<p>Prvo{reference}.</p><p>Drugo.</p>{note}");
+    Check(Compare(a,b).Changes.Count==0); Check(Compare(a,b,TextScope.Footnotes).Changes.Count==0); Check(Compare(a,b,TextScope.All).Changes.Count==0);
+});
+await Test("Footnote body correction is isolated from main text", async () =>
+{
+    var a=await Html($"<p>Prvo{reference}.</p>{note}"); var b=await Html($"<p>Prvo{reference}.</p>{note.Replace("Tekst", "Sadržaj")}");
+    Check(Compare(a,b).Changes.Count==0); Check(Compare(a,b,TextScope.Footnotes).Changes.Count==1);
+});
+await Test("Broken references, missing backlinks and orphan notes are reported", async () =>
+{
+    var a=await Html("<p><a epub:type='noteref' href='#absent'>1</a></p>"+note);
+    var rows=Inspector.Inspect(a,new ValidationProfile());
+    Check(rows.Any(x=>x.Name=="Broken footnote reference"));Check(rows.Any(x=>x.Name=="Unreferenced footnote"));
+    var b=await Html(reference+note.Replace("href='#r1'", "href='#elsewhere'"));
+    Check(Inspector.Inspect(b,new ValidationProfile()).Any(x=>x.Name=="Missing footnote backlink"));
+});
+await Test("CSS-hidden content can be explicitly included", async () =>
+{
+    var a=await Html("<p>Vidljivo</p><p class='gone'>Sakriveno</p>","<style>.gone{display:none}</style>");
+    Check(!TextProjection.Build(a,new CompareOptions()).Text.Contains("Sakriveno"));
+    Check(TextProjection.Build(a,new CompareOptions(IncludeHidden:true)).Text.Contains("Sakriveno"));
+});
+await Test("Script content is excluded and flagged", async () =>
+{
+    var a=await Html("<p>Text</p><script>alert('junk')</script>");
+    Check(!TextProjection.Build(a,new CompareOptions()).Text.Contains("alert"));
+    Check(Inspector.Inspect(a,new ValidationProfile()).Any(x=>x.Severity=="Error" && x.Name=="Unapproved element"));
+});
+await Test("Replacing a diff preserves inline elements", async () =>
+{
+    var a=await Html("<p>Ovo je <i>dobar</i> tekst.</p>");var b=await Html("<p>Ovo je <i>loš</i> tekst.</p>");
+    var c=Compare(a,b); var change=c.Changes.Single(); TextEditor.Replace(c.After,change.AfterStart,change.AfterLength,change.BeforeText);
+    Check(Compare(a,b).Changes.Count==0);Check(b.Documents[0].Dom.QuerySelector("i")?.TextContent=="dobar");
+    XDocument.Parse(b.Documents[0].Serialize());
+});
+await Test("Restoring deleted words retains spaces", async () =>
+{
+    var a=await Html("<p>We have two books.</p>");var b=await Html("<p>We have books.</p>");var c=Compare(a,b);var change=c.Changes.Single();
+    TextEditor.Replace(c.After,change.AfterStart,change.AfterLength,change.BeforeText);Check(Compare(a,b).Changes.Count==0,b.Documents[0].Dom.Body!.TextContent);
+});
+await Test("PDF mapping supports offsets, repeated labels and piecewise anchors", () =>
+{
+    var pages=new List<PageMarker>{new("a#p1","1","a",0,0),new("b#p1","1","b",10,1),new("b#p2","2","b",20,2),new("b#p3","3","b",30,3)};
+    var map=new PageMapping{Offset=4};Check(map.Resolve(pages[2],pages)==6);
+    map.Calibrate(pages[1],10);Check(map.Resolve(pages[2],pages)==11);
+    map.Calibrate(pages[3],15);Check(map.Resolve(pages[3],pages)==15);Check(map.Resolve(pages[0],pages)==5);
+    return Task.CompletedTask;
+});
+await Test("Archive traversal is rejected", async () =>
+{
+    using var stream=new MemoryStream();using(var zip=new ZipArchive(stream,ZipArchiveMode.Create,true)){var entry=zip.CreateEntry("../evil");using var s=entry.Open();s.WriteByte(1);}
+    try{await Book.LoadBytesAsync("bad.epub",stream.ToArray());throw new Exception("Accepted traversal");}catch(InvalidDataException){}
+});
+await Test("Review project round-trip keeps books, review state and mapping", async () =>
+{
+    var a=await Html("<p>Before</p>");var b=await Html("<p>After</p>");
+    var p=new ReviewProject{Before=a,After=b,Reviewed=["test"],PageMapping=new PageMapping{Offset=4}};
+    var temp=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try{await p.SaveAsync(temp);var loaded=await ReviewProject.LoadAsync(temp);Check(loaded.Reviewed.Contains("test"));Check(loaded.PageMapping.Offset==4);Check(Compare(loaded.Before!,loaded.After!).Changes.Count==1);}finally{File.Delete(temp);}
+});
+await Test("Randomized word edits preserve the unchanged-book invariant", async () =>
+{
+    var random=new Random(42);
+    for(var n=0;n<80;n++)
+    {
+        var words=Enumerable.Range(0,random.Next(1,90)).Select(_=>"w"+random.Next(15)).ToList();
+        var edited=words.ToList();edited.Insert(random.Next(edited.Count+1),"newword");
+        var a=await Html("<p>"+string.Join(' ',words)+"</p>");var b=await Html("<p>"+string.Join(' ',edited)+"</p>");
+        var c=Compare(a,b);Check(c.Changes.Count>0);foreach(var h in c.Changes.OrderByDescending(x=>x.AfterStart))TextEditor.Replace(c.After,h.AfterStart,h.AfterLength,h.BeforeText);
+        Check(Compare(a,b).Changes.Count==0);
+    }
+});
+
+await Test("Footnotes retain source page mapping", async () =>
+{
+    var a=await Html("<p><a id='p5' role='doc-pagebreak' aria-label='5'></a>Text"+reference+".</p>"+note);
+    var p=TextProjection.Build(a,new CompareOptions(Scope:TextScope.Footnotes));Check(p.PageAt(1)?.Label=="5");
+});
+await Test("Moving a page marker is reported even with identical text", async () =>
+{
+    var marker="<a id='p1' role='doc-pagebreak' aria-label='1'></a>";
+    var a=await Html("<p>one "+marker+"two three four five six seven eight nine ten eleven twelve</p>");
+    var b=await Html("<p>one two three four five six seven "+marker+"eight nine ten eleven twelve</p>");
+    Check(Compare(a,b).Changes.Count==0);Check(Inspector.CompareSemantics(a,b).Any(x=>x.Name=="Page context changed"));
+});
+await Test("Changed note associations are audited outside lexical comparison", async () =>
+{
+    var a=await Html("<p>Text"+reference+".</p>"+note);
+    var b=await Html("<p>Text"+reference+".</p>"+note.Replace("Tekst", "Drugi tekst"));
+    Check(Inspector.CompareSemantics(a,b).Any(x=>x.Name=="Footnote text / association changed"));
+});
+await Test("Declared legacy encodings are decoded without mojibake", async () =>
+{
+    Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+    var bytes=Encoding.GetEncoding(1250).GetBytes("<html><head><meta charset='windows-1250'></head><body><p>č ć š ž đ</p></body></html>");
+    var b=await Book.LoadBytesAsync("old.html",bytes);Check(TextProjection.Build(b,new CompareOptions()).Text.Contains("č ć š ž đ"));
+});
+await Test("Edited EPUB remains XML and preserves unedited resources", async () =>
+{
+    var dir=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var b=await Book.LoadAsync(Path.Combine(dir,"revision.epub"));var before=b.Resources.ToDictionary(x=>x.Key,x=>x.Value);
+    var p=TextProjection.Build(b,new CompareOptions());var token=p.Tokens.First(x=>x.Value=="error");TextEditor.Replace(p,token.Start,token.Length,"correction");
+    var bytes=await b.ExportBytesAsync();var loaded=await Book.LoadBytesAsync("edited.epub",bytes);
+    XDocument.Parse(Book.Decode(loaded.Resources["book.xhtml"]));Check(Book.Decode(loaded.Resources["book.xhtml"]).Contains("correction"));
+    Check(before.Where(x=>x.Key!="book.xhtml").All(x=>loaded.Resources[x.Key].SequenceEqual(x.Value)));
+    Check(!Book.Decode(loaded.Resources["book.xhtml"]).Contains("data-bookproof-injected"));
+});
+await Test("HTML linked stylesheet survives a portable project", async () =>
+{
+    var dir=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));Directory.CreateDirectory(dir);
+    try
+    {
+        await File.WriteAllTextAsync(Path.Combine(dir,"test.html"),"<html><head><link rel='stylesheet' href='style.css'></head><body><p class='gone'>hidden</p><p>visible</p></body></html>");
+        await File.WriteAllTextAsync(Path.Combine(dir,"style.css"),".gone{display:none}");
+        var b=await Book.LoadAsync(Path.Combine(dir,"test.html"));var project=new ReviewProject{Before=b};var path=Path.Combine(dir,"test.bookproof");await project.SaveAsync(path);
+        var restored=await ReviewProject.LoadAsync(path);Check(restored.Before!.Resources.ContainsKey("style.css"));Check(!TextProjection.Build(restored.Before,new CompareOptions()).Text.Contains("hidden"));
+    }
+    finally{Directory.Delete(dir,true);}
+});
+await Test("Footnotes outside the spine are inspected, compared and exportable", async () =>
+{
+    using var memory=new MemoryStream();
+    using(var zip=new ZipArchive(memory,ZipArchiveMode.Create,true))
+    {
+        var data=new Dictionary<string,string>{
+            ["mimetype"]="application/epub+zip",
+            ["META-INF/container.xml"]="<container><rootfiles><rootfile full-path='book.opf'/></rootfiles></container>",
+            ["book.opf"]="<package><metadata/><manifest><item id='main' href='main.xhtml' media-type='application/xhtml+xml'/><item id='notes' href='notes.xhtml' media-type='application/xhtml+xml'/></manifest><spine><itemref idref='main'/></spine></package>",
+            ["main.xhtml"]="<html xmlns:epub='http://www.idpf.org/2007/ops'><body><p>Main<a id='r' href='notes.xhtml#n' epub:type='noteref'>1</a></p></body></html>",
+            ["notes.xhtml"]="<html xmlns:epub='http://www.idpf.org/2007/ops'><body><aside id='n' epub:type='footnote'><a href='main.xhtml#r'>1</a><p>Note text</p></aside></body></html>"};
+        foreach(var (path,dataText) in data){using var stream=zip.CreateEntry(path).Open();stream.Write(Encoding.UTF8.GetBytes(dataText));}
+    }
+    var b=await Book.LoadBytesAsync("notes.epub",memory.ToArray());Check(b.Documents.Count==1&&b.AuxiliaryDocuments.Count==1);
+    Check(!Inspector.Inspect(b,new ValidationProfile()).Any(x=>x.Name=="Broken footnote reference"));
+    var p=TextProjection.Build(b,new CompareOptions(Scope:TextScope.Footnotes));Check(p.Text.Contains("Note text"));
+    var token=p.Tokens.First(x=>x.Value=="Note");TextEditor.Replace(p,token.Start,token.Length,"Edited");
+    var reloaded=await Book.LoadBytesAsync("notes.epub",await b.ExportBytesAsync());Check(TextProjection.Build(reloaded,new CompareOptions(Scope:TextScope.Footnotes)).Text.Contains("Edited text"));
+});
+if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
+{
+    var watch=System.Diagnostics.Stopwatch.StartNew();
+    var book=await Book.LoadAsync(args[0]);var inspection=Inspector.Inspect(book,new ValidationProfile());
+    Check(inspection.Count(x=>x.Category=="Footnotes")==80);
+    Check(inspection.Count(x=>x.Category=="Pages")==393);
+    Check(!inspection.Any(x=>x.Name=="Broken footnote reference"));
+    Check(ComparisonEngine.Compare(book,book,new CompareOptions(Scope:TextScope.All)).Changes.Count==0);
+    var bytes=await book.ExportBytesAsync();var reload=await Book.LoadBytesAsync("roundtrip.epub",bytes);
+    Check(book.Resources.All(x=>reload.Resources.TryGetValue(x.Key,out var y)&&x.Value.SequenceEqual(y)),"Changed an unedited resource");
+    Console.WriteLine($"  Real book: {book.Documents.Count} spine documents; {watch.ElapsedMilliseconds:N0} ms.");
+});
+Console.WriteLine($"\n{passed} passed; {failed} failed.");
+return failed==0?0:1;
