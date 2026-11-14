@@ -28,6 +28,7 @@ public sealed partial class StudioWindow
 
     internal async Task LoadBookAsync(BookSide side, Book book)
     {
+        if(_savingProject)throw new InvalidOperationException("Wait for the project save before replacing a book.");
         Session.SetBook(side, book);_pdfFocused=false;
         if (side == BookSide.Revision) State.ActiveSide = BookSide.Revision;
         SetWorkMode(State.Mode);

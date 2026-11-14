@@ -41,7 +41,7 @@ public sealed partial class EditingSession
         if(!ReferenceEquals(Project.After,after)||Buffers.Count!=buffered.Length||buffered.Any(b=>b.Buffer.Revision!=b.Revision))
             throw new InvalidOperationException("The document changed while applying the style. Your drafts are retained; select the paragraph and retry.");
         if(modified.Length > 0) _undo.Push(before);
-        _undo.Push(checkpoint); _redo.Clear(); Project.After=committed; Dirty=true;
+        _undo.Push(checkpoint); _redo.Clear(); Project.After=committed; Touch();
         if(modified.Length > 0) Project.Reviewed.Clear();
         foreach(var buffer in modified) buffer.Buffer.Accept(committed.GetDocumentSource(buffer.Buffer.Path));
         RefreshCleanBuffers();

@@ -614,6 +614,42 @@ await Test("Version one projects recover re-encoded unchanged HTML from preserve
         finally { File.Delete(path); }
     }
 });
+await Test("Save acknowledgements only clear the captured version and cannot hide drafts", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var session=new EditingSession();session.SetBook(BookSide.Revision,await Book.LoadAsync(Path.Combine(samples,"revision.epub")));
+    var version=session.ChangeVersion;session.Touch();Check(!session.MarkSaved(version)&&session.Dirty);
+    var buffer=session.Open(BookSide.Revision,"book.xhtml");session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Version draft"));
+    Check(!session.MarkSaved(session.ChangeVersion)&&session.HasDrafts);
+    await session.ApplyDraftsAsync();Check(session.MarkSaved(session.ChangeVersion)&&!session.Dirty&&!session.HasDrafts);
+});
+await Test("Applying captured drafts retains newer edits from buffer notifications", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var session=new EditingSession();session.SetBook(BookSide.Revision,await Book.LoadAsync(Path.Combine(samples,"revision.epub")));
+    var main=session.Open(BookSide.Revision,"book.xhtml");var nav=session.Open(BookSide.Revision,"nav.xhtml");
+    session.UpdateDraft(main,main.Draft.Replace("OCR error","Captured main"));
+    session.UpdateDraft(nav,nav.Draft.Replace("</title>"," captured</title>"));var newer=nav.Draft.Replace(" captured</title>"," newer</title>");
+    var delivered=false;main.Changed+=(_,_)=>{if(!delivered&&main.Baseline.Contains("Captured main")){delivered=true;session.UpdateDraft(nav,newer);}};
+    await session.ApplyDraftsAsync();
+    Check(delivered&&nav.Draft==newer&&nav.Modified&&session.Dirty);
+    Check(session.Project.After!.GetDocumentSource("nav.xhtml").Contains(" captured</title>")&&!session.Project.After.GetDocumentSource("nav.xhtml").Contains(" newer</title>"));
+    Check(!session.MarkSaved(session.ChangeVersion));
+});
+await Test("Failed project serialization leaves the previous file and removes staging files", async () =>
+{
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    var project=new ReviewProject { Before=await Html("<p>Preserved project.</p>") };
+    try
+    {
+        await project.SaveAsync(path);var previous=await File.ReadAllBytesAsync(path);
+        project.After=new Book {Name="broken.html",OriginalBytes=[],IsEpub=false};var failed=false;
+        try{await project.SaveAsync(path);}catch(ArgumentOutOfRangeException){failed=true;}
+        Check(failed&&(await File.ReadAllBytesAsync(path)).SequenceEqual(previous));
+        Check(Directory.GetFiles(Path.GetDirectoryName(path)!,Path.GetFileName(path)+".*.tmp").Length==0);
+    }
+    finally { File.Delete(path); }
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

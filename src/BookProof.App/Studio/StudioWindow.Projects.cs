@@ -7,6 +7,7 @@ public sealed partial class StudioWindow
 {
     internal async Task LoadProjectLiveAsync(string path)
     {
+        if(_savingProject)throw new InvalidOperationException("Wait for the current project save before opening another project.");
         var project=await ReviewProject.LoadAsync(path);
         if(project.PdfBytes is {} bytes)
         {

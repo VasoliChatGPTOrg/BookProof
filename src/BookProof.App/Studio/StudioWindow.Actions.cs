@@ -77,6 +77,7 @@ public sealed partial class StudioWindow
         };
         Closing+=async(_,e)=>
         {
+            if(_savingProject){e.Cancel=true;_closeAfterSave=true;GlobalStatus.Text="Finishing the project save before closing…";return;}
             if(_liveClosingApproved||(!Session.Dirty&&!Session.HasDrafts))return;
             e.Cancel=true;if(_confirmingClose)return;_confirmingClose=true;
             try
@@ -86,12 +87,13 @@ public sealed partial class StudioWindow
             catch(Exception ex){GlobalStatus.Text=ex.Message;}
             finally{_confirmingClose=false;}
         };
-        Closed+=(_,_)=>{CleanupLiveViews();DisposeLivePdf();};
+        Closed+=(_,_)=>{_closed=true;CleanupLiveViews();DisposeLivePdf();};
         _ = RefreshLiveAsync();
     }
 
     internal async Task ExecuteAsync(string id)
     {
+        if(_savingProject){GlobalStatus.Text="A project save is in progress. New edits remain unsaved.";return;}
         if(_executing)return;
         _executing=true;
         try
@@ -201,9 +203,8 @@ public sealed partial class StudioWindow
         =>(await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions{SuggestedFileName=name,ShowOverwritePrompt=true,FileTypeChoices=[new FilePickerFileType(pattern){Patterns=[pattern]}]}))?.TryGetLocalPath();
     private async Task SaveLiveAsync()
     {
-        await Session.ApplyDraftsAsync();
         var path=_liveProjectPath??await SaveLivePathAsync("review.bookproof","*.bookproof");if(path==null)return;
-        await Session.Project.SaveAsync(path);_liveProjectPath=path;Session.MarkSaved();SaveLabel.Text="✓ Saved";GlobalStatus.Text="Project saved";
+        await SaveProjectToAsync(path);
     }
     private async Task ExportLiveAsync()
     {

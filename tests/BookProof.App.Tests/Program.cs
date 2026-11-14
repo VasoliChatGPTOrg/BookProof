@@ -740,6 +740,47 @@ Test("Code status reports actual caret, source type, encoding and pending UTF8 e
     studio.CloseTestSession();
 });
 
+Test("Saving a snapshot cannot mark a later draft as saved and restores editor input", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-code"));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Saved snapshot"));
+    var entered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);var release=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    studio.ProjectSaveOverride=async(project,path)=>{entered.SetResult();await release.Task;await project.SaveAsync(path);};
+    var path=Path.Combine(temp,"save-snapshot.bookproof");var saving=studio.SaveProjectToAsync(path);Pump(entered.Task);
+    Check(!studio.DocumentHost.IsEnabled&&studio.Commands["save"].All(c=>!c.IsEnabled));
+    studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Saved snapshot","Newer unsaved draft"));
+    Pump(studio.ExecuteAsync("mode-compare"));Check(studio.State.Mode==WorkMode.Edit);
+    release.SetResult();Pump(saving);
+    var saved=Task.Run(()=>ReviewProject.LoadAsync(path)).GetAwaiter().GetResult();
+    Check(saved.After!.GetDocumentSource(buffer.Path).Contains("Saved snapshot")&&!saved.After.GetDocumentSource(buffer.Path).Contains("Newer unsaved draft"));
+    Check(studio.Session.Dirty&&buffer.Modified&&buffer.Draft.Contains("Newer unsaved draft")&&studio.SaveLabel.Text!="✓ Saved");
+    Check(studio.DocumentHost.IsEnabled&&studio.Commands["save"].All(c=>c.IsEnabled)&&studio.GlobalStatus.Text!.Contains("newer changes"));
+    studio.CloseTestSession();
+});
+Test("Failed save preserves the existing file and never displays Saved", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var path=Path.Combine(temp,"failed-save.bookproof");Pump(studio.Session.Project.SaveAsync(path));var previous=File.ReadAllBytes(path);studio.Session.MarkSaved();
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Retained after failure"));
+    studio.ProjectSaveOverride=(_,_)=>Task.FromException(new IOException("Simulated write failure"));var failed=false;
+    try{Pump(studio.SaveProjectToAsync(path));}catch(IOException){failed=true;}
+    Check(failed&&studio.SaveLabel.Text=="Save failed"&&studio.Session.Dirty&&buffer.Draft.Contains("Retained after failure"));
+    Check(File.ReadAllBytes(path).SequenceEqual(previous)&&studio.DocumentHost.IsEnabled&&studio.GlobalStatus.Text!.Contains("Simulated write failure"));
+    studio.CloseTestSession();
+});
+Test("Closing during a save waits for the completed atomic project", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var entered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);var release=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    studio.ProjectSaveOverride=async(project,path)=>{entered.SetResult();await release.Task;await project.SaveAsync(path);};
+    var path=Path.Combine(temp,"close-save.bookproof");var saving=studio.SaveProjectToAsync(path);Pump(entered.Task);
+    studio.Close();Dispatcher.UIThread.RunJobs();Check(studio.IsVisible);
+    release.SetResult();Pump(saving);Dispatcher.UIThread.RunJobs();Check(!studio.IsVisible&&File.Exists(path));
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

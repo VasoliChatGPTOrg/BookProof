@@ -43,3 +43,16 @@ content is also stored in the project; reviewed fingerprints remain scope-specif
 Code/Split status includes source type, the actual declared/BOM-detected encoding,
 and the source caret line/column. Modified drafts explicitly say UTF-8 on Apply;
 unmodified read-only originals keep their original encoding label.
+
+Save chooses its destination before applying drafts, then temporarily disables
+document/navigation input and serializes project-changing commands. The archive
+is written to a unique temporary file beside the destination and replaces the
+previous project only after writing finishes. Failed writes retain the previous
+file, clean staging files, restore input, and display Save failed.
+
+The editor tracks a change version. A successful write only clears the matching
+version when no newer draft remains. Late updates stay open and the status says
+that a snapshot was saved while newer changes remain unsaved. Applying a captured
+draft also preserves a newer draft delivered by another buffer notification.
+Closing during Save waits for completion before normal close/unsaved handling.
+This is explicit Save behavior, not crash recovery or automatic background saving.
