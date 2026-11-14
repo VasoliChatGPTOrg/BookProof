@@ -241,6 +241,37 @@ Test("Edit chrome hides review tools and contextual editor actions remain below 
     studio.CloseTestSession();
 });
 
+Test("Source focus keeps independent files and background synchronization cannot steal context", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    studio.ActivateBookSource(BookSide.Revision,"nav.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var buffer=studio.Session.Open(BookSide.Revision,"nav.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("</title>"," pending</title>"));
+    studio.ActivateBookSource(BookSide.Original,"original.html");Pump(studio.ExecuteAsync("view-code"));
+    Check(studio.CodeEditors.ContainsKey("Revision:nav.xhtml")&&studio.CodeEditors.ContainsKey("Original:original.html"),"Changing source replaced another pane's file");
+    var original=studio.CodeEditors["Original:original.html"];original.Focus();Dispatcher.UIThread.RunJobs();
+    studio.Session.UpdateDraft(buffer,buffer.Draft.Replace(" pending</title>"," background</title>"));Dispatcher.UIThread.RunJobs();
+    Check(studio.State.ActiveSide==BookSide.Original&&studio.State.ActivePath=="original.html");
+    Check(studio.DocumentStatus.Text!.Contains("Original · original.html · Read-only")&&ToolTip.GetTip(studio.DocumentStatus)?.ToString()==studio.DocumentStatus.Text);
+    Check(buffer.Modified&&studio.State.ActiveResources[BookSide.Revision]=="nav.xhtml");
+    studio.ActivateBookSource(BookSide.Revision,"nav.xhtml");Check(studio.DocumentStatus.Text!.Contains("Revision · nav.xhtml · Draft"));
+    studio.CodeEditors["Revision:nav.xhtml"].Focus();studio.CodeEditors["Revision:nav.xhtml"].Text="<html><broken>";Dispatcher.UIThread.RunJobs();
+    Check(studio.DocumentStatus.Text!.Contains("nav.xhtml")&&studio.DocumentStatus.Text.Contains("Invalid draft"));
+    studio.CloseTestSession();
+});
+Test("PDF toolbar focus identifies the read-only scan and scopes editor actions", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("three-way"));studio.UpdateLayout();
+    var zoom=studio.Commands["pdf-zoom-in"].OfType<Button>().Single();var point=zoom.TranslatePoint(new Point(10,10),studio)!.Value;
+    studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);Dispatcher.UIThread.RunJobs();
+    Check(studio.State.PdfFocused&&studio.DocumentStatus.Text!.Contains("PDF · source.pdf · Read-only · PDF page"));
+    Check(studio.Commands["view-code"].All(c=>!c.IsVisible));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Check(studio.DocumentStatus.Text!.StartsWith("Revision · book.xhtml")&&studio.Commands["view-code"].All(c=>c.IsVisible));
+    studio.CloseTestSession();
+});
+
 Test("Pages and Continuous are view-only layouts of the same document", () =>
 {
     var studio=new StudioWindow("edit",false);studio.Show();

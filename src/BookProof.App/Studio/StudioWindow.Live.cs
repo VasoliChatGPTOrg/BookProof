@@ -82,6 +82,7 @@ public sealed partial class StudioWindow
                 State.ActivePath = activeBook?.Documents.FirstOrDefault()?.Path;
             if (activeBook == after) State.ActiveSide = BookSide.Revision;
             if (activeBook == before) State.ActiveSide = BookSide.Original;
+            if(activeBook!=null)State.ActivePath=State.ResourceFor(State.ActiveSide,activeBook);
             State.Editor=State.ActivePath==null?EditorView.Design:State.ViewFor(State.ActiveSide,State.ActivePath).Editor??EditorView.Design;
             foreach (var doc in activeBook?.Documents ?? [])
                 DocumentTabs.Items.Add(new TabItem { Header = System.IO.Path.GetFileName(doc.Path), Tag = new DocumentLocation(State.ActiveSide, doc.Path) });
@@ -100,7 +101,7 @@ public sealed partial class StudioWindow
                 else if (before != null && panes.Count == 0) panes.Add(LivePane(BookSide.Original));
             }
             EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : Columns(panes.ToArray());
-            DocumentStatus.Text = $"{State.ActiveSide} · {State.ActivePath ?? "No document"} · {State.Editor} · {State.Scope}";
+            UpdateDocumentStatus();
             UpdateLiveCorrection();UpdateEditorContext();UpdateStyleCatalog();
             GlobalStatus.Text = State.Mode==WorkMode.Edit?"Editing revision · local processing":$"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
             UpdateLivePdfControls();
@@ -112,7 +113,7 @@ public sealed partial class StudioWindow
     private Control LivePane(BookSide side,string? title=null)
     {
         var book = Session.BookFor(side)!;
-        var path = book.Resources.ContainsKey(State.ActivePath ?? "") ? State.ActivePath! : book.Documents.First().Path;
+        var path = State.ResourceFor(side,book)!;
         var buffers = State.Scope==BookViewScope.EntireEpub
             ? book.Documents.Select(d=>Session.Open(side,d.Path)).ToArray()
             : [Session.Open(side,path)];
@@ -124,10 +125,10 @@ public sealed partial class StudioWindow
             _ => LiveDesignDocuments(buffers)
         };
         var pane=SourcePane(title??(side == BookSide.Original ? "ORIGINAL" : "REVISION"), book.Name, view);
-        pane.PointerPressed+=(_,_)=>
+        pane.AddHandler(PointerPressedEvent,(_,_)=>
         {
-            ActivateBookSource(side,State.Scope==BookViewScope.CurrentHtml?path:State.ActivePath??path);
-        };
+            ActivateBookSource(side,State.ActiveResources.GetValueOrDefault(side,path));
+        },Avalonia.Interactivity.RoutingStrategies.Bubble,true);
         return pane;
     }
 
@@ -137,29 +138,35 @@ public sealed partial class StudioWindow
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=HighlightingManager.Instance.GetDefinition(buffer.Path.EndsWith(".css",StringComparison.OrdinalIgnoreCase)?"CSS":"XML"), FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(8), WordWrap=false };
         source.Select(Math.Min(state.SelectionStart,buffer.Draft.Length), Math.Max(0,Math.Min(state.SelectionEnd,buffer.Draft.Length)-Math.Min(state.SelectionStart,buffer.Draft.Length)));
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
-        source.GotFocus += (_, _) =>{ActivateBookSource(buffer.Side,buffer.Path);SelectCodeParagraph(buffer,source.CaretOffset);};
-        source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; if(source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset); };
+        var syncing=false;
+        source.GotFocus += (_, _) =>{if(_rendering)return;ActivateBookSource(buffer.Side,buffer.Path);SelectCodeParagraph(buffer,source.CaretOffset);};
+        source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; if(!syncing&&!_rendering&&source.IsKeyboardFocusWithin&&source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset); };
         source.TextArea.Caret.PositionChanged+=(_,_)=>
         {
             state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength;
             state.Position=new(buffer.Side,buffer.Path){SourceOffset=source.CaretOffset};
-            if(!_rendering&&source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset);
+            if(!syncing&&!_rendering&&source.IsKeyboardFocusWithin&&source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset);
         };
         void SyncSource(object? sender,EventArgs args)
         {
             if(source.Text==buffer.Draft)return;
             var start=source.SelectionStart;var length=source.SelectionLength;var caret=source.CaretOffset;
-            source.Text=buffer.Draft;
-            source.Select(Math.Min(start,source.Text.Length),Math.Min(length,Math.Max(0,source.Text.Length-start)));
-            source.CaretOffset=Math.Min(caret,source.Text.Length);
+            syncing=true;
+            try
+            {
+                source.Text=buffer.Draft;
+                source.Select(Math.Min(start,source.Text.Length),Math.Min(length,Math.Max(0,source.Text.Length-start)));
+                source.CaretOffset=Math.Min(caret,source.Text.Length);
+            }
+            finally { syncing=false; }
         }
         buffer.Changed+=SyncSource;_viewCleanup.Add(()=>buffer.Changed-=SyncSource);
         source.TextChanged += (_, _) =>
         {
             if (_rendering || buffer.ReadOnly || source.Text == buffer.Draft) return;
             Session.UpdateDraft(buffer,source.Text); SaveLabel.Text = "● Draft";
-            SelectCodeParagraph(buffer,source.CaretOffset);
-            DocumentStatus.Text = buffer.Error ?? $"{buffer.Path} · valid draft · line {source.TextArea.Caret.Line}";
+            if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
+            if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
         };
         return source;
     }

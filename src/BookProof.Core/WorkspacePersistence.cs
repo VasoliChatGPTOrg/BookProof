@@ -46,6 +46,12 @@ public sealed partial class WorkspaceState
         }
         var active=state.ActiveSide==BookSide.Original?before:after;
         if(active==null||!IsTextResource(active,state.ActivePath))state.ActivePath=active?.Documents.FirstOrDefault()?.Path;
+        foreach(var (side,book) in new[]{(BookSide.Original,before),(BookSide.Revision,after)})
+        {
+            if(book==null)continue;
+            if(saved?.ActiveResources?.TryGetValue(side,out var path)==true&&IsTextResource(book,path))state.ActiveResources[side]=path;
+            state.ResourceFor(side,book);
+        }
         if(state.ActivePath is {} selected)
         {
             var view=state.ViewFor(state.ActiveSide,selected);
@@ -56,7 +62,16 @@ public sealed partial class WorkspaceState
         return state;
     }
 
-    private static bool IsTextResource(Book book,string? path)=>path!=null&&book.Resources.ContainsKey(path)&&
+    public string? ResourceFor(BookSide side,Book book)
+    {
+        bool Available(string? candidate)=>Scope==BookViewScope.EntireEpub?book.Documents.Any(d=>d.Path==candidate):IsTextResource(book,candidate);
+        var path=side==ActiveSide&&Available(ActivePath)?ActivePath:
+            ActiveResources.TryGetValue(side,out var saved)&&Available(saved)?saved:
+            Available(ActivePath)?ActivePath:book.Documents.FirstOrDefault()?.Path;
+        if(path!=null){ActiveResources[side]=path;if(side==ActiveSide)ActivePath=path;}return path;
+    }
+
+    public static bool IsTextResource(Book book,string? path)=>path!=null&&book.Resources.ContainsKey(path)&&
         (book.AllDocuments.Any(d=>d.Path==path)||new[]{".css",".opf",".xml",".ncx",".svg"}.Contains(Path.GetExtension(path).ToLowerInvariant()));
     private static T Known<T>(T? value,T fallback) where T:struct,Enum=>value is {} present&&Enum.IsDefined(present)?present:fallback;
     private static double Finite(double value,double min,double max,double fallback)=>double.IsFinite(value)?Math.Clamp(value,min,max):fallback;

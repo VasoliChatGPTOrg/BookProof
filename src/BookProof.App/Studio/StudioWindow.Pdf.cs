@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
         _livePdfViewport=scroll;
         Place(grid,scroll,1);scroll.SizeChanged+=(_,_)=>ApplyLivePdfZoom();
         var pane=SourcePane("ORIGINAL PDF",Session.Project.PdfName??"PDF",grid);pane.Tag="pdf-reference";
-        pane.PointerPressed+=(_,_)=>ActivatePdfSource();
+        pane.AddHandler(PointerPressedEvent,(_,_)=>ActivatePdfSource(),Avalonia.Interactivity.RoutingStrategies.Bubble,true);
         return pane;
     }
     private Button PdfIconButton(string id,string label,string icon)
@@ -68,13 +68,17 @@ public sealed partial class StudioWindow
     }
     internal void ActivatePdfSource()
     {
-        _pdfFocused=true;DocumentStatus.Text=$"PDF · {Session.Project.PdfName} · page {Session.Project.PdfPage} of {_livePdfCount}";UpdateEditorContext();UpdateStyleInspector();
+        _pdfFocused=true;UpdateDocumentStatus();UpdateEditorContext();UpdateStyleInspector();
     }
     internal void ActivateBookSource(BookSide side,string path)
     {
-        _pdfFocused=false;State.ActiveSide=side;State.ActivePath=path;
-        State.Editor=State.ViewFor(side,path).Editor??EditorView.Design;
-        DocumentStatus.Text=$"{side} · {path} · {State.Editor}";UpdateEditorContext();UpdateStyleInspector();
+        var book=Session.BookFor(side);if(book==null)return;
+        if(!WorkspaceState.IsTextResource(book,path))path=State.ResourceFor(side,book)??book.Documents.First().Path;
+        if(book.Documents.All(d=>d.Path!=path))State.Scope=BookViewScope.CurrentHtml;
+        if(side==BookSide.Original&&State.Mode==WorkMode.Edit)SetWorkMode(WorkMode.Compare);
+        _pdfFocused=false;State.ActiveSide=side;State.ActivePath=path;State.ActiveResources[side]=path;
+        State.Editor=State.ViewFor(side,path).Editor??(book.AllDocuments.Any(d=>d.Path==path)?EditorView.Design:EditorView.Code);
+        UpdateDocumentStatus();UpdateEditorContext();UpdateStyleInspector();
     }
     private async Task RenderLivePdfAsync()
     {
@@ -96,7 +100,7 @@ public sealed partial class StudioWindow
         if(_livePdfImage!=null)_livePdfImage.Source=image;old?.Dispose();
         if(_livePdfPageInput!=null)_livePdfPageInput.Value=page;
         ApplyLivePdfZoom();UpdateLivePdfControls();
-        if(_pdfFocused)DocumentStatus.Text=$"PDF · {Session.Project.PdfName} · page {page} of {_livePdfCount}";
+        if(_pdfFocused)UpdateDocumentStatus();
     }
     private void ApplyLivePdfZoom()
     {

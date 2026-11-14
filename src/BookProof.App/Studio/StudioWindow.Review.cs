@@ -77,10 +77,12 @@ public sealed partial class StudioWindow
             ToolTip.SetTip(item,"Display dark document paper without changing book colors or the PDF scan.");
         }
         var code=State.Editor==EditorView.Code;
+        var content=Session.BookFor(State.ActiveSide)?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
+        foreach(var id in new[]{"view-split","view-design"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=content&&!_pdfFocused;
         foreach(var id in new[]{"pages","ruler"})
             foreach(var control in Commands.GetValueOrDefault(id)??[])
             {
-                control.IsEnabled=!code&&!_pdfFocused;
+                control.IsEnabled=content&&!code&&!_pdfFocused;
                 ToolTip.SetTip(control,code?"Available in Design or Split view; source code is continuous.":id=="pages"?"Show document pages":"Show the optional ruler");
             }
         foreach(var id in new[]{"current-html","entire-epub","continuous"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=!_pdfFocused;

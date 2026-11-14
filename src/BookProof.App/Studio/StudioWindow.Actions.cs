@@ -31,12 +31,12 @@ public sealed partial class StudioWindow
         DocumentTabs.SelectionChanged += async (_, _) =>
         {
             if(_rendering || DocumentTabs.SelectedItem is not TabItem {Tag:DocumentLocation location})return;
-            State.ActivePath=location.Path;State.ActiveSide=location.Side;await RefreshLiveAsync();
+            ActivateBookSource(location.Side,location.Path);await RefreshLiveAsync();
         };
         this.FindControl<TreeView>("StudioBookTree")!.SelectionChanged += async (_, _) =>
         {
             if(_rendering || this.FindControl<TreeView>("StudioBookTree")!.SelectedItem is not TreeViewItem {Tag:DocumentLocation location})return;
-            State.ActivePath=location.Path;State.ActiveSide=location.Side;Session.Open(location.Side,location.Path);
+            ActivateBookSource(location.Side,location.Path);Session.Open(location.Side,location.Path);
             if(location.SourceOffset is {} offset)
             {
                 var view=State.ViewFor(location.Side,location.Path);view.Position=location;view.SelectionStart=view.SelectionEnd=offset;
@@ -179,6 +179,8 @@ public sealed partial class StudioWindow
     private async Task SetActiveEditorAsync(EditorView editor)
     {
         if(State.ActivePath==null)return;
+        if(editor!=EditorView.Code&&Session.BookFor(State.ActiveSide)?.AllDocuments.Any(d=>d.Path==State.ActivePath)!=true)
+        {GlobalStatus.Text="Design and Split are available for HTML/XHTML documents. This resource uses Code.";return;}
         State.ViewFor(State.ActiveSide,State.ActivePath).Editor=editor;
         State.Editor=editor;
         await RefreshLiveAsync();

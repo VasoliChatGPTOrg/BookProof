@@ -9,7 +9,7 @@ The manifest now includes a separate version 1 workspace object. An explicit
 project save records:
 
 - Edit/Compare mode, two/three-way layout, active book source/resource, and PDF
-  focus.
+  focus. Each book source retains its own current resource.
 - Each document's Code/Split/Design view, source selection, semantic/source
   location, source font size, and zoom preference.
 - Pages/Continuous and Current HTML/Entire EPUB axes independently.

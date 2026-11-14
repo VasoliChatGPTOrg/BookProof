@@ -115,7 +115,7 @@ public sealed partial class StudioWindow : Window
         };
         Place(editor, EditorHost = Named("StudioEditorContent", new ContentControl { Content = content }), 1);
         var local = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(8,0) };
-        DocumentStatus = Named("StudioDocumentStatus", Text("Revision · Predgovor.xhtml", "muted")); local.Children.Add(DocumentStatus);
+        DocumentStatus = Named("StudioDocumentStatus", Text("Revision · Predgovor.xhtml", "muted"));DocumentStatus.TextTrimming=TextTrimming.CharacterEllipsis; local.Children.Add(DocumentStatus);
         Place(local, Row(EditorModeButton("view-code", "Code"), EditorModeButton("view-split", "Split"), EditorModeButton("view-design", "Design"), EditorModeButton("sync", "Sync")), 0, 1);
         Place(editor, local, 2); Place(editor, Splitter(true), 3);
         BottomHost = Named("StudioBottom", new ContentControl { Content = BuildBottom() }); Place(editor, BottomHost, 4);

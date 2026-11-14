@@ -462,6 +462,7 @@ await Test("Versioned projects restore independent workspace axes and source sta
     var original=state.ViewFor(BookSide.Original,"original.html");original.Editor=EditorView.Code;original.SelectionStart=10;original.SelectionEnd=15;original.SourceFontSize=21;original.Zoom=1.4;
     original.Position=new(BookSide.Original,"original.html","page1",2){SourceOffset=12};
     var revision=state.ViewFor(BookSide.Revision,"book.xhtml");revision.Editor=EditorView.Split;revision.SelectionStart=20;revision.SelectionEnd=24;
+    state.ActiveResources[BookSide.Revision]="nav.xhtml";
     var session=new EditingSession(project,state);Check(ReferenceEquals(project.Workspace,state)&&ReferenceEquals(session.Workspace,state));
     var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
     try
@@ -518,6 +519,17 @@ await Test("Workspace restoration rejects stale resources and bounds invalid vie
     Check(clean.Position is {Side:BookSide.Revision,Path:"book.xhtml",ElementId:null}&&restored.Documents.Count==1);
     Check(view.SelectionEnd==int.MaxValue&&double.IsNaN(view.SourceFontSize),"Restoration mutated live state");
     return;
+});
+await Test("Workspace retains a different current resource for each source", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var before=await Book.LoadAsync(Path.Combine(samples,"original.html"));var after=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    var state=new WorkspaceState { ActiveSide=BookSide.Original,ActivePath="original.html",Scope=BookViewScope.CurrentHtml };
+    state.ActiveResources[BookSide.Revision]="nav.xhtml";
+    var restored=WorkspaceState.Restore(state,before,after,false);
+    Check(restored.ResourceFor(BookSide.Revision,after)=="nav.xhtml"&&restored.ActiveSide==BookSide.Original&&restored.ActivePath=="original.html");
+    restored.ActiveSide=BookSide.Revision;restored.ActivePath="missing.xhtml";
+    Check(restored.ResourceFor(BookSide.Revision,after)=="nav.xhtml"&&restored.ActivePath=="nav.xhtml");
 });
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
