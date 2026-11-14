@@ -112,6 +112,10 @@ Light/Dark/System.
 Export EPUB requires a separate `.epub` destination and protects known input and
 project paths, including symbolic-link aliases. Cancelling its file picker leaves
 drafts unapplied; a successful export does not mark the project as saved.
+Save and Export explain missing inputs and invalid drafts through their disabled
+state and accessible help. During a write they show Saving/Exporting and lock
+document input. Failed writes keep a visible Retry action and the last error until
+a successful retry or a new input/project replaces that context.
 
 The header's **Search commands** button opens a keyboard-searchable command list
 (`Ctrl/Cmd+Shift+P`, or `Ctrl+Q` on Windows/Linux). Search by action, panel, or named

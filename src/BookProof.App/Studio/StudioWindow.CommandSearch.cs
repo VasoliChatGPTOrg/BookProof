@@ -39,7 +39,8 @@ public sealed partial class StudioWindow
         var after=Session.Project.After;var both=after!=null&&Session.Project.Before!=null;
         var book=Session.BookFor(State.ActiveSide);var content=book?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
         var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
-        if(_savingProject)return "Wait for the project save to finish.";
+        if(FileWriteInProgress)return "Wait for the current file write to finish.";
+        if(id is "save" or "export")return FileCommandUnavailable(id);
         if(id.StartsWith("select-style:",StringComparison.Ordinal))return CanApplyNamedStyle()?null:"Select a writable revision paragraph first.";
         if(id.StartsWith("pdf-",StringComparison.Ordinal)||id is "set-anchor" or "remove-anchor" or "reset-anchors")
             return Session.Project.PdfBytes==null?"Open an original PDF first.":(id is "set-anchor" or "remove-anchor")&&SelectedLiveSourceMarker()==null?"Select an original page marker first.":null;

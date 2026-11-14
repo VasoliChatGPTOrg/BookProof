@@ -28,7 +28,8 @@ public sealed partial class StudioWindow
 
     internal async Task LoadBookAsync(BookSide side, Book book)
     {
-        if(_savingProject)throw new InvalidOperationException("Wait for the project save before replacing a book.");
+        if(FileWriteInProgress)throw new InvalidOperationException("Wait for the file write before replacing a book.");
+        _saveFailure=_exportFailure=null;
         Session.SetBook(side, book);_pdfFocused=false;
         if (side == BookSide.Revision) State.ActiveSide = BookSide.Revision;
         SetWorkMode(State.Mode);
@@ -51,7 +52,6 @@ public sealed partial class StudioWindow
             if(!triple){_livePdfImage=null;_livePdfPageInput=null;_livePdfViewport=null;_livePdfZoomLabel=null;}
             var after = Session.Project.After; var before = Session.Project.Before;
             ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
-            SaveLabel.Text = Session.Dirty || Session.HasDrafts ? "● Unsaved" : "✓ Saved";
             _liveComparison = before != null && after != null ? ComparisonEngine.Compare(before,after,Session.Project.Options) : null;
             _liveBaselinePages=before==null?[]:TextProjection.Build(before,new CompareOptions()).Pages;
             _liveChange=_liveComparison?.Changes.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)
@@ -59,6 +59,7 @@ public sealed partial class StudioWindow
             FilterLiveChanges();UpdateCompareScopeControls();
             var problems = this.FindControl<ListBox>("StudioProblems")!;
             var inspected=after==null?[]:Inspector.Inspect(after,Session.Project.Profile);
+            _exportValidationBlocked=inspected.Any(i=>i.Severity=="Error")||(before!=null&&after!=null&&Inspector.CompareSemantics(before,after).Any(i=>i.Severity=="Error"));
             problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource=inspected.Where(p=>p.Category=="Issues").ToArray();
             this.FindControl<TextBlock>("StudioInspectorValidation")!.Text=after==null?"Open a revision to validate it.":$"{inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
             this.FindControl<TextBlock>("StudioValidationScope")!.Text=after==null?"No revision validated.":$"Committed revision · {inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
@@ -106,6 +107,7 @@ public sealed partial class StudioWindow
             UpdateLiveCorrection();UpdateEditorContext();UpdateStyleCatalog();
             GlobalStatus.Text = State.Mode==WorkMode.Edit?"Editing revision · local processing":$"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
             UpdateLivePdfControls();
+            UpdateFileCommands();
             return FollowLivePdfAsync();
         }
         finally { _rendering = false; }
@@ -173,7 +175,7 @@ public sealed partial class StudioWindow
         source.TextChanged += (_, _) =>
         {
             if (_rendering || buffer.ReadOnly || source.Text == buffer.Draft) return;
-            Session.UpdateDraft(buffer,source.Text); SaveLabel.Text = "● Draft";
+            Session.UpdateDraft(buffer,source.Text);
             if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
             if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
         };
@@ -229,7 +231,7 @@ public sealed partial class StudioWindow
                 if(renderedRevision!=buffer.Revision){edit.IsReadOnly=true;DocumentStatus.Text="Document changed in another view; reopen this paragraph before editing.";return;}
                 model.ReplaceBlockText(element,edit.Text??"");
                 _designChanging=buffer;
-                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;SelectParagraph(buffer,blockIndex);SaveLabel.Text="● Draft";}
+                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;SelectParagraph(buffer,blockIndex);}
                 finally{_designChanging=null;}
             };
             edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element,positions:buffer.Modified?null:positions,side:buffer.Side);display.IsVisible=true;edit.IsVisible=false; };

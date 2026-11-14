@@ -15,6 +15,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Dark application chrome with original book colors on light paper | [Dark UI, light paper](dark-light-paper.png) |
 | Dark application chrome with a separate dark reading surface | [Dark UI, dark paper](dark-dark-paper.png) |
 | Explicitly enabled, text-aligned CSS-pixel ruler | [Optional ruler](optional-ruler.png) |
+| Persistent, accessible export failure and Retry action | [File command error](file-command-error.png) |
 
 The ribbon has a consistent height across tasks. Its selected tab has a visible
 underline above the command surface. Save and Export remain available outside the
@@ -37,3 +38,9 @@ The ruler is hidden by default. View → Presentation → Ruler enables it for
 Design or the Design half of Split; Code and PDF remain independent. The ruler
 measures CSS pixels in the rendered view, not physical print centimeters, and
 its preference is saved with the project. It never adds markup to the EPUB.
+
+Save and Export retain their outline/primary hierarchy and remain outside the
+selected ribbon task. Missing inputs, invalid drafts, busy writes and committed
+export validation errors have explicit disabled states. A failed operation shows
+a themed Retry action with the actual error in accessible help; view changes do
+not erase it. Successful retries restore the usual action name.

@@ -54,6 +54,7 @@ public sealed partial class EditingSession
     public WorkspaceState Workspace { get; }
     public List<SourceBuffer> Buffers { get; } = [];
     public bool Dirty { get; private set; }
+    public event EventHandler? Changed;
     public long ChangeVersion {get;private set;}
     public bool HasDrafts => Buffers.Any(b => b.Modified);
     private readonly Stack<Snapshot> _undo = new(), _redo = new();
@@ -133,12 +134,12 @@ public sealed partial class EditingSession
         if (reviewed) Project.Reviewed.Add(change.Fingerprint); else Project.Reviewed.Remove(change.Fingerprint);
         Touch();
     }
-    public void Touch() {ChangeVersion++;Dirty=true;}
-    public void MarkSaved() => Dirty = false;
+    public void Touch() {ChangeVersion++;Dirty=true;Changed?.Invoke(this,EventArgs.Empty);}
+    public void MarkSaved() {Dirty=false;Changed?.Invoke(this,EventArgs.Empty);}
     public bool MarkSaved(long expectedVersion)
     {
         if(expectedVersion!=ChangeVersion||HasDrafts)return false;
-        Dirty=false;return true;
+        MarkSaved();return true;
     }
     public async Task UndoAsync(CancellationToken ct = default) => await RestoreAsync(_undo, _redo, ct);
     public async Task RedoAsync(CancellationToken ct = default) => await RestoreAsync(_redo, _undo, ct);

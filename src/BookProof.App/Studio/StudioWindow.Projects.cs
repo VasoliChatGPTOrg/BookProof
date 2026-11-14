@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
 {
     internal async Task LoadProjectLiveAsync(string path)
     {
-        if(_savingProject)throw new InvalidOperationException("Wait for the current project save before opening another project.");
+        if(FileWriteInProgress)throw new InvalidOperationException("Wait for the file write before opening another project.");
         var project=await ReviewProject.LoadAsync(path);
         if(project.PdfBytes is {} bytes)
         {
@@ -17,6 +17,7 @@ public sealed partial class StudioWindow
         }
         CleanupLiveViews();ClearLivePdfData();StyleSelection=null;_livePdfSourcePath=null;
         State=project.Workspace;Session=new EditingSession(project);_liveProjectPath=path;
+        ObserveFileSession();
         _liveChange=null;_liveComparison=null;
         var ribbon=State.RibbonTab;var collapsed=State.RibbonCollapsed;var pdfFocus=State.PdfFocused;var follow=State.FollowPdf;
         State.FollowPdf=false;

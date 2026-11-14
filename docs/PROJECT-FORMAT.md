@@ -57,3 +57,16 @@ that a snapshot was saved while newer changes remain unsaved. Applying a capture
 draft also preserves a newer draft delivered by another buffer notification.
 Closing during Save waits for completion before normal close/unsaved handling.
 This is explicit Save behavior, not crash recovery or automatic background saving.
+
+Save and Export have separate completion/error states. Their persistent ribbon
+buttons reflect missing inputs, invalid drafts, and active writes, and provide
+accessible names/help. A known validation error blocks committed-revision export;
+valid pending drafts enable an attempt that applies and validates those drafts.
+Saving a project is still available for inspecting a well-formed revision with
+profile errors. Exporting a copy never acknowledges a project Save.
+
+Both writes temporarily disable editing/navigation input and serialize commands.
+Closing waits for export as well as Save, then performs the usual unsaved check.
+Failed operations retain the previous output, restore input and show a Retry
+action with the actual error across view changes. A successful retry clears that
+operation's error. Late drafts remain unsaved after an exported snapshot.

@@ -749,6 +749,8 @@ Test("Saving a snapshot cannot mark a later draft as saved and restores editor i
     studio.ProjectSaveOverride=async(project,path)=>{entered.SetResult();await release.Task;await project.SaveAsync(path);};
     var path=Path.Combine(temp,"save-snapshot.bookproof");var saving=studio.SaveProjectToAsync(path);Pump(entered.Task);
     Check(!studio.DocumentHost.IsEnabled&&studio.Commands["save"].All(c=>!c.IsEnabled));
+    Check(studio.SaveLabel.Text=="Saving…"&&studio.Commands["export"].All(c=>!c.IsEnabled));
+    Check(studio.Commands["save"].All(c=>Avalonia.Automation.AutomationProperties.GetName(c)=="Saving… project"));
     studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Saved snapshot","Newer unsaved draft"));
     Pump(studio.ExecuteAsync("mode-compare"));Check(studio.State.Mode==WorkMode.Edit);
     release.SetResult();Pump(saving);
@@ -768,6 +770,10 @@ Test("Failed save preserves the existing file and never displays Saved", () =>
     try{Pump(studio.SaveProjectToAsync(path));}catch(IOException){failed=true;}
     Check(failed&&studio.SaveLabel.Text=="Save failed"&&studio.Session.Dirty&&buffer.Draft.Contains("Retained after failure"));
     Check(File.ReadAllBytes(path).SequenceEqual(previous)&&studio.DocumentHost.IsEnabled&&studio.GlobalStatus.Text!.Contains("Simulated write failure"));
+    Pump(studio.RefreshLiveAsync());Check(studio.SaveLabel.Text=="Save failed"&&studio.Commands["save"].All(c=>c.Classes.Contains("studio-file-error")));
+    Check(studio.Commands["save"].All(c=>Avalonia.Automation.AutomationProperties.GetName(c)=="Retry save project"));
+    studio.ProjectSaveOverride=null;Pump(studio.SaveProjectToAsync(path));
+    Check(studio.SaveLabel.Text=="✓ Saved"&&studio.Commands["save"].All(c=>!c.Classes.Contains("studio-file-error"))&&!File.ReadAllBytes(path).SequenceEqual(previous));
     studio.CloseTestSession();
 });
 Test("Closing during a save waits for the completed atomic project", () =>
@@ -838,6 +844,68 @@ Test("EPUB export writes a revision copy and malformed drafts cannot reach the d
     var bytes=File.ReadAllBytes(path);studio.Session.UpdateDraft(buffer,"<html><broken>");var invalid=buffer.Draft;
     var rejected=false;try{Pump(studio.ExportRevisionToAsync(path));}catch(InvalidDataException){rejected=true;}
     Check(rejected&&buffer.Modified&&buffer.Draft==invalid&&File.ReadAllBytes(path).SequenceEqual(bytes));studio.CloseTestSession();
+});
+
+Test("File commands follow live inputs, invalid drafts and export validation", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Check(studio.Commands["save"].All(c=>!c.IsEnabled)&&studio.Commands["export"].All(c=>!c.IsEnabled));
+    var sample=Path.Combine(root,"samples/revision.epub");
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(sample)).GetAwaiter().GetResult()));
+    Check(studio.Commands["save"].All(c=>c.IsEnabled)&&studio.Commands["export"].All(c=>!c.IsEnabled));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(sample)).GetAwaiter().GetResult()));
+    Check(studio.Commands["export"].All(c=>c.IsEnabled&&c.Classes.Contains("studio-primary")));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var valid=buffer.Draft;
+    studio.Session.UpdateDraft(buffer,"<html><broken>");
+    Check(studio.Commands["save"].All(c=>!c.IsEnabled)&&studio.Commands["export"].All(c=>!c.IsEnabled));
+    Check(studio.Commands["save"].All(c=>Avalonia.Automation.AutomationProperties.GetHelpText(c)?.Contains("book.xhtml")==true));
+    studio.Session.UpdateDraft(buffer,valid.Replace("</body>","<script>void(0)</script></body>"));
+    Check(studio.Commands["save"].All(c=>c.IsEnabled)&&studio.Commands["export"].All(c=>c.IsEnabled));
+    Pump(studio.Session.ApplyDraftsAsync());Pump(studio.RefreshLiveAsync());
+    Check(studio.Commands["save"].All(c=>c.IsEnabled)&&studio.Commands["export"].All(c=>!c.IsEnabled));
+    Check(studio.SearchCommandsFor("export").Single(c=>c.Id=="export").DisabledReason!.Contains("validation"));
+    studio.Session.UpdateDraft(buffer,valid);Check(studio.Commands["export"].All(c=>c.IsEnabled));
+    studio.CloseTestSession();
+});
+Test("Busy export locks input and defers closing without losing a late draft", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-code"));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");
+    studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Export snapshot"));
+    var entered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);var release=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    studio.RevisionExportOverride=async(book,path,inputs)=>{entered.SetResult();await release.Task;await EpubExport.WriteCopyAsync(book,path,inputs);};
+    var path=Path.Combine(temp,"busy-export.epub");var exporting=studio.ExportRevisionToAsync(path);Pump(entered.Task);
+    Check(!studio.DocumentHost.IsEnabled&&studio.Commands["save"].All(c=>!c.IsEnabled)&&studio.Commands["export"].All(c=>!c.IsEnabled));
+    Check(studio.Commands["export"].All(c=>Avalonia.Automation.AutomationProperties.GetName(c)=="Exporting…"));
+    studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Export snapshot","Late export draft"));
+    Pump(studio.ExecuteAsync("mode-compare"));Check(studio.State.Mode==WorkMode.Edit);
+    var rejected=false;try{Pump(studio.SaveProjectToAsync(Path.Combine(temp,"export-busy.bookproof")));}catch(InvalidOperationException){rejected=true;}Check(rejected);
+    var confirms=0;studio.ConfirmChoiceOverride=()=>{confirms++;return Task.FromResult("cancel");};
+    studio.Close();Dispatcher.UIThread.RunJobs();Check(studio.IsVisible&&confirms==0);
+    release.SetResult();Pump(exporting);
+    var exported=Task.Run(()=>Book.LoadAsync(path)).GetAwaiter().GetResult();
+    Check(exported.GetDocumentSource("book.xhtml").Contains("Export snapshot")&&!exported.GetDocumentSource("book.xhtml").Contains("Late export draft"));
+    Check(studio.IsVisible&&confirms==1&&studio.DocumentHost.IsEnabled&&buffer.Modified&&buffer.Draft.Contains("Late export draft")&&studio.Session.Dirty);
+    Check(studio.Commands["export"].All(c=>c.IsEnabled)&&studio.CodeEditors["Revision:book.xhtml"].IsKeyboardFocusWithin);
+    studio.CloseTestSession();
+});
+Test("Export failure retains output and shows an accessible retry state until success", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));studio.Session.MarkSaved();
+    var path=Path.Combine(temp,"retry-export.epub");File.WriteAllText(path,"Previous exported copy");
+    studio.RevisionExportOverride=(_,_,_)=>Task.FromException(new IOException("Export target is unavailable"));
+    var failed=false;try{Pump(studio.ExportRevisionToAsync(path));}catch(IOException){failed=true;}
+    Check(failed&&File.ReadAllText(path)=="Previous exported copy"&&studio.DocumentHost.IsEnabled&&!studio.Session.Dirty);
+    Pump(studio.RefreshLiveAsync());
+    Check(studio.Commands["export"].All(c=>c.IsEnabled&&c.Classes.Contains("studio-file-error")&&Avalonia.Automation.AutomationProperties.GetName(c)=="Retry export"));
+    Check(studio.Commands["export"].All(c=>Avalonia.Automation.AutomationProperties.GetHelpText(c)?.Contains("Export target is unavailable")==true));
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.UpdateLayout();studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"file-command-error.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.RevisionExportOverride=null;Pump(studio.ExportRevisionToAsync(path));
+    Check(studio.Commands["export"].All(c=>!c.Classes.Contains("studio-file-error")&&Avalonia.Automation.AutomationProperties.GetName(c)=="Export EPUB"));
+    Check(!studio.Session.Dirty&&File.ReadAllBytes(path).Take(2).SequenceEqual(new byte[]{0x50,0x4b}));studio.CloseTestSession();
 });
 
 Test("Appearance persists and native System restores OS tracking", () =>

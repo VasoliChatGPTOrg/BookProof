@@ -25,6 +25,7 @@ public sealed partial class StudioWindow
 
     internal async Task LoadLivePdfAsync(byte[] bytes,string name,bool preserveMapping=false,bool markDirty=true,string? sourcePath=null)
     {
+        if(FileWriteInProgress)throw new InvalidOperationException("Wait for the file write before replacing the source PDF.");
         if(bytes.LongLength>768L*1024*1024)throw new InvalidDataException("PDF exceeds the 768 MiB limit.");
         var count=await Task.Run(()=>PDFtoImage.Conversion.GetPageCount(new MemoryStream(bytes)));
         if(count<1)throw new InvalidDataException("PDF has no readable pages.");

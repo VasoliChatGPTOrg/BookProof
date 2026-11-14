@@ -5,19 +5,17 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private bool _savingProject,_closed,_closeAfterSave;
+    private bool _savingProject,_closed,_closeAfterWrite;
     private Task? _projectSaveTask;
     internal Func<ReviewProject,string,Task>? ProjectSaveOverride;
 
     internal async Task SaveProjectToAsync(string path)
     {
         if(_savingProject){if(_projectSaveTask!=null)await _projectSaveTask;return;}
-        _savingProject=true;
+        if(_exportingRevision)throw new InvalidOperationException("Wait for the EPUB export before saving a project.");
+        _savingProject=true;_saveFailure=null;
         var session=Session;
-        var inputs=new[]{DocumentHost,LeftHost,InspectorHost}.Select(c=>(Control:(Control)c,Enabled:c.IsEnabled))
-            .Concat(new[]{"save","export"}.SelectMany(id=>Commands.GetValueOrDefault(id)??[]).Select(c=>(Control:c,Enabled:c.IsEnabled))).ToArray();
-        foreach(var input in inputs)input.Control.IsEnabled=false;
-        SaveLabel.Text="Saving…";
+        var inputs=LockFileInputs();
         try
         {
             _projectSaveTask=WriteAsync();await _projectSaveTask;
@@ -26,17 +24,15 @@ public sealed partial class StudioWindow
         {
             if(!_closed)
             {
-                await RefreshLiveAsync();SaveLabel.Text="Save failed";
+                _saveFailure=ex.Message;await RefreshLiveAsync();
                 GlobalStatus.Text="Project save failed: "+ex.Message;
             }
             throw;
         }
         finally
         {
-            foreach(var input in inputs)input.Control.IsEnabled=input.Enabled;
             _savingProject=false;_projectSaveTask=null;
-            if(!_closed&&State.Editor==EditorView.Code&&!State.PdfFocused&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor))editor.TextArea.Focus();
-            if(_closeAfterSave&&!_closed){_closeAfterSave=false;Avalonia.Threading.Dispatcher.UIThread.Post(Close);}
+            RestoreFileInputs(inputs);
         }
         async Task WriteAsync()
         {

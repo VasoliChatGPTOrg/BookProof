@@ -18,6 +18,7 @@ public sealed partial class StudioWindow
     private void AttachActions()
     {
         Session = new EditingSession(workspace:State);
+        ObserveFileSession();
         StudioAppearance.Load();UpdateAppearanceStatus();
         foreach (var (id, controls) in Commands)
             foreach (var control in controls)
@@ -78,7 +79,7 @@ public sealed partial class StudioWindow
         };
         Closing+=async(_,e)=>
         {
-            if(_savingProject){e.Cancel=true;_closeAfterSave=true;GlobalStatus.Text="Finishing the project save before closing…";return;}
+            if(FileWriteInProgress){e.Cancel=true;_closeAfterWrite=true;GlobalStatus.Text="Finishing the file write before closing…";return;}
             if(_liveClosingApproved||(!Session.Dirty&&!Session.HasDrafts))return;
             e.Cancel=true;if(_confirmingClose)return;_confirmingClose=true;
             try
@@ -88,14 +89,15 @@ public sealed partial class StudioWindow
             catch(Exception ex){GlobalStatus.Text=ex.Message;}
             finally{_confirmingClose=false;}
         };
-        Closed+=(_,_)=>{_closed=true;CleanupLiveViews();DisposeLivePdf();};
+        Closed+=(_,_)=>{_closed=true;if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
         _ = RefreshLiveAsync();
     }
 
     internal async Task ExecuteAsync(string id)
     {
-        if(_savingProject){GlobalStatus.Text="A project save is in progress. New edits remain unsaved.";return;}
+        if(FileWriteInProgress){GlobalStatus.Text="A file write is in progress. New edits remain unsaved.";return;}
         if(id=="command-search"){await ShowCommandSearchAsync();return;}
+        if((id is "save" or "export")&&FileCommandUnavailable(id) is {} unavailable){GlobalStatus.Text=unavailable;return;}
         if(_executing)return;
         _executing=true;
         try
@@ -214,19 +216,6 @@ public sealed partial class StudioWindow
         var book=Session.Project.After;if(book==null)return;
         var path=await SaveLivePathAsync(System.IO.Path.GetFileNameWithoutExtension(book.Name)+".reviewed.epub","*.epub");if(path==null)return;
         await ExportRevisionToAsync(path);
-    }
-    internal async Task ExportRevisionToAsync(string path)
-    {
-        var book=Session.Project.After??throw new InvalidOperationException("Open a revision EPUB first.");
-        var inputs=new[]{Session.Project.Before?.SourcePath,book.SourcePath,_livePdfSourcePath,_liveProjectPath};
-        EpubExport.ValidateDestination(book,path,inputs);
-        await Session.ApplyDraftsAsync();book=Session.Project.After!;
-        var issues=Inspector.Inspect(book,Session.Project.Profile);
-        if(Session.Project.Before!=null)issues.AddRange(Inspector.CompareSemantics(Session.Project.Before,book));
-        if(Session.Project.Profile.BlockExportOnErrors&&issues.Any(i=>i.Severity=="Error"))throw new InvalidOperationException("Export blocked: resolve validation errors or explicitly change the profile.");
-        await EpubExport.WriteCopyAsync(book,path,inputs);
-        await RefreshLiveAsync();
-        GlobalStatus.Text="Reviewed EPUB exported";
     }
     internal async Task LoadDemoLiveAsync()
     {
