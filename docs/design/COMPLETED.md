@@ -32,3 +32,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] REVIEW-04 Correction prikazuje original read-only i uređivu reviziju; oba odgovaraju istoj selektovanoj promeni.
   - Provera: Correction fields always refer to the same selected change: GUI loops through actual diff results and checks original/read-only and revision/editable correspondence; 20 GUI checks pass.
 
+- [x] REVIEW-06 Mark reviewed menja samo review stanje, ne sadržaj; dozvoliti povratak na Pending.
+  - Provera: Reviewed toggles back to pending without editing either book: GUI checks identical original/revision source, shared draft state, and review progress; 21 GUI checks pass.
+

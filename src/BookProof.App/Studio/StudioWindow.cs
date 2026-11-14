@@ -40,7 +40,7 @@ public sealed partial class StudioWindow : Window
     {
         Screen = screen; State = WorkspaceState.ForPreview(screen); Mockup = mockup;
         NameScope.SetNameScope(this, _names);
-        Title = "BookProof · Workspace preview"; Width = 1480; Height = 960; MinWidth = 980; MinHeight = 680;
+        Title = mockup ? "BookProof · Design preview" : "BookProof"; Width = 1480; Height = 960; MinWidth = 980; MinHeight = 680;
         Classes.Add("studio");
         Shell = new Grid { RowDefinitions = new("40,Auto,*,26") };
         Shell.Children.Add(BuildTitle());
@@ -92,7 +92,7 @@ public sealed partial class StudioWindow : Window
         var entries = new[] { ("OCR correction", "sudjenja → suđenja", "error"), ("Punctuation", "iskustva, → iskustva;", "warning"), ("Missing word", "… u granicama → u samim granicama", "plus"), ("Paragraph break", "Join paragraphs → Insert break", "paragraph"), ("Italic style", "čisti um → čisti um", "italic") };
         foreach (var (title, excerpt, icon) in entries)
             list.Items.Add(Row(Glyph(icon), new StackPanel { Spacing = 3, Children = { Text(title, "strong"), Text("Predgovor.xhtml · ¶3 · p. 7", "muted"), new TextBlock { Text = excerpt, TextWrapping = TextWrapping.Wrap, MaxWidth = 165 } } }));
-        Place(changes, list, 3); Place(changes, new StackPanel { Margin = new Thickness(8), Spacing = 5, Children = { Text("8 of 24 reviewed", "muted"), new ProgressBar { Value = 33, Height = 4 } } }, 4);
+        Place(changes, list, 3); Place(changes, new StackPanel { Margin = new Thickness(8), Spacing = 5, Children = { Named("StudioReviewProgressLabel",Text("8 of 24 reviewed", "muted")), Named("StudioReviewProgress",new ProgressBar { Value = 33, Height = 4 }) } }, 4);
         tabs.Items.Add(new TabItem { Header = "Changes", Content = changes });
         var tree = Named("StudioBookTree", new TreeView { Margin = new Thickness(5) });
         tree.Items.Add(new TreeViewItem { Header = "Kritika moći suđenja.epub", IsExpanded = true, Items = { new TreeViewItem { Header = "Text", IsExpanded = true, Items = { new TreeViewItem { Header = "Predgovor.xhtml" }, new TreeViewItem { Header = "Uvod.xhtml" } } }, new TreeViewItem { Header = "Styles", Items = { new TreeViewItem { Header = "book.css" } } }, new TreeViewItem { Header = "Images" }, new TreeViewItem { Header = "Fonts" }, new TreeViewItem { Header = "package.opf" } } });

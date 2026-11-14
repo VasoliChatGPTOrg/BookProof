@@ -270,6 +270,24 @@ Test("Correction fields always refer to the same selected change", () =>
     studio.Close();
 });
 
+Test("Reviewed toggles back to pending without editing either book", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var selected=(TextChange)studio.FindControl<ListBox>("StudioChanges")!.SelectedItem!;
+    var before=studio.Session.Project.Before!.GetDocumentSource("original.html");
+    var after=studio.Session.Project.After!.GetDocumentSource("book.xhtml");
+    Pump(studio.ExecuteAsync("reviewed"));
+    Check(studio.Session.Project.Reviewed.Contains(selected.Fingerprint));
+    Check(studio.FindControl<TextBlock>("StudioReviewProgressLabel")!.Text!.StartsWith("1 of"));
+    Pump(studio.ExecuteAsync("reviewed"));
+    Check(!studio.Session.Project.Reviewed.Contains(selected.Fingerprint));
+    Check(studio.Session.Project.Before.GetDocumentSource("original.html")==before);
+    Check(studio.Session.Project.After.GetDocumentSource("book.xhtml")==after&&!studio.Session.HasDrafts);
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

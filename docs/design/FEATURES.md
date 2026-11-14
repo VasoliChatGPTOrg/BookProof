@@ -178,7 +178,6 @@ i odluku o lokalnoj obradi. PDF pane ne postaje treći merge-able XHTML izvor.
 - [ ] REVIEW-02 Pretraga/filter All/Pending/Reviewed i grupisanje po fajlu rade bez gubitka odabira kada je promena i dalje vidljiva.
 - [ ] REVIEW-03 Brojači i reviewed progress računaju se iz stvarnog skupa i jasno razlikuju filtrirani i ukupan broj.
 - [ ] REVIEW-05 Accept zadržava revidirani tekst i beleži odluku; Reject/Restore original vraća baseline za precizan hunk. Semantiku imenovati dosledno u UI-ju.
-- [ ] REVIEW-06 Mark reviewed menja samo review stanje, ne sadržaj; dozvoliti povratak na Pending.
 - [ ] REVIEW-07 Apply & next atomarno proverava i primenjuje korekciju pa bira sledeću relevantnu pending izmenu; neuspeh ostaje na istoj promeni.
 - [ ] REVIEW-08 Accept all in file/batch radnje imaju scope, preview broja izmena i transakcioni undo; ne smeju preći na nevidljive fajlove nenamerno.
 - [ ] REVIEW-09 Merge dugme/gutter strelica ima jasan smer i dostupno ime; original se nikada ne prepisuje.

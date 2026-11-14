@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Automation;
 using BookProof.Core;
 
 namespace BookProof.App;
@@ -20,7 +21,10 @@ public sealed partial class StudioWindow
             _liveChange=visible.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)??visible.FirstOrDefault();
             list.SelectedItem=_liveChange;
             this.FindControl<TextBlock>("StudioChangeCount")!.Text=$"{visible.Count} of {all.Count} changes";
-            this.FindControl<TextBlock>("StudioReviewedCount")!.Text=$"{all.Count(c=>Session.Project.Reviewed.Contains(c.Fingerprint))} reviewed";
+            var reviewed=all.Count(c=>Session.Project.Reviewed.Contains(c.Fingerprint));
+            this.FindControl<TextBlock>("StudioReviewedCount")!.Text=$"{reviewed} reviewed";
+            this.FindControl<TextBlock>("StudioReviewProgressLabel")!.Text=$"{reviewed} of {all.Count} reviewed";
+            this.FindControl<ProgressBar>("StudioReviewProgress")!.Value=all.Count==0?0:100d*reviewed/all.Count;
         }
         finally{_rendering=wasRendering;}
         if(!wasRendering)UpdateLiveCorrection();
@@ -30,6 +34,11 @@ public sealed partial class StudioWindow
         this.FindControl<TextBox>("StudioBeforeChange")!.Text=_liveChange?.BeforeText??"";
         this.FindControl<TextBox>("StudioAfterChange")!.Text=_liveChange?.AfterText??"";
         this.FindControl<TextBlock>("StudioCorrectionCaption")!.Text=_liveChange==null?"No selected change":$"Change {_liveChange.Number} of {_liveComparison?.Changes.Count??0} · {_liveChange.Kind} · {(Session.Project.Reviewed.Contains(_liveChange.Fingerprint)?"Reviewed":"Pending")}";
+        foreach(var button in (Commands.GetValueOrDefault("reviewed")??[]).OfType<Button>())
+        {
+            var label=_liveChange!=null&&Session.Project.Reviewed.Contains(_liveChange.Fingerprint)?"Mark pending":"Mark reviewed";
+            button.Content=Row(Glyph("reviewed"),Text(label));AutomationProperties.SetName(button,label);ToolTip.SetTip(button,label);
+        }
         foreach(var id in new[]{"accept","reviewed","restore","apply-next"})
             foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=_liveChange!=null;
     }
