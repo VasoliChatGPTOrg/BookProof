@@ -16,6 +16,8 @@ public sealed class DocumentFlowPanel : Panel
     public IBrush? ChangeAccent {get=>GetValue(ChangeAccentProperty);set=>SetValue(ChangeAccentProperty,value);}
     internal Control? SelectedChangeBlock {get;private set;}
     internal void SelectChangeBlock(Control? child){SelectedChangeBlock=child;_backdrop.InvalidateVisual();}
+    internal Control? SelectedElementBlock {get;private set;}
+    internal void SelectElementBlock(Control? child){SelectedElementBlock=child;_backdrop.InvalidateVisual();}
     public IBrush? Paper { get=>GetValue(PaperProperty);set=>SetValue(PaperProperty,value); }
     public IBrush? Edge { get=>GetValue(EdgeProperty);set=>SetValue(EdgeProperty,value); }
     public IBrush? Ink { get=>GetValue(InkProperty);set=>SetValue(InkProperty,value); }
@@ -79,5 +81,8 @@ public sealed class DocumentFlowPanel : Panel
         var selected=SelectedChangeBlock==null?-1:Children.IndexOf(SelectedChangeBlock)-1;
         if(selected>=0&&selected<_positions.Count&&ChangeAccent!=null)
         {var bounds=_positions[selected];context.DrawRectangle(ChangeAccent,null,new Rect(bounds.X-10,bounds.Y,3,Math.Max(12,bounds.Height)),1,1);}
+        var element=SelectedElementBlock==null?-1:Children.IndexOf(SelectedElementBlock)-1;
+        if(element>=0&&element<_positions.Count&&ChangeAccent!=null)
+            context.DrawRectangle(null,new Pen(ChangeAccent,1),_positions[element].Inflate(4),2,2);
     }
 }

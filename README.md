@@ -217,3 +217,7 @@ book linkage, conservative PDF page anchors and unresolved-position behavior.
 [Selected change navigation](docs/CHANGE-NAVIGATION.md) links the queue, Code/Design
 ranges, Correction, Inspector and calibrated PDF page while preserving typing focus
 and respecting Manual/Locked groups and pending drafts.
+
+[Linked Code/Design selection](docs/LINKED-SELECTION.md) keeps directional ranges
+and focus, highlights inline context, and exposes the actual element in Structure
+and CSS without applying a draft or changing an original.

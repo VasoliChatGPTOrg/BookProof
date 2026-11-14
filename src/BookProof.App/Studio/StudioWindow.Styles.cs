@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
     internal void SelectParagraph(SourceBuffer buffer,int index)
     {
         var selection=new ParagraphSelection(buffer.Side,buffer.Path,index,buffer.Revision);
-        if(StyleSelection==selection&&State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path&&!_pdfFocused)return;
+        if(StyleSelection==selection&&State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path&&!_pdfFocused){UpdateStyleInspector();return;}
         StyleSelection=selection;
         ActivateBookSource(buffer.Side,buffer.Path);
         var view=State.ViewFor(buffer.Side,buffer.Path);
@@ -68,11 +68,7 @@ public sealed partial class StudioWindow
     {
         if(Session.BookFor(buffer.Side)?.AllDocuments.Any(d=>d.Path==buffer.Path)!=true){StyleSelection=null;UpdateStyleInspector();return;}
         if(buffer.Error!=null){StyleSelection=null;UpdateStyleInspector();return;}
-        if(!_codeStyleModels.TryGetValue(buffer,out var cached)||cached.Revision!=buffer.Revision)
-        {
-            cached.Model?.Dispose();cached=(buffer.Revision,new DesignDocument(buffer.Draft));_codeStyleModels[buffer]=cached;
-        }
-        if(cached.Model.BlockAtSourceOffset(offset) is {} index)SelectParagraph(buffer,index);
+        if(SourceLocationModel(buffer).BlockAtSourceOffset(offset) is {} index)SelectParagraph(buffer,index);
         else {StyleSelection=null;UpdateStyleInspector();}
     }
 
@@ -95,20 +91,24 @@ public sealed partial class StudioWindow
                 this.FindControl<TextBlock>("StudioParagraphStructure")!.Text="No paragraph selected.";this.FindControl<TextBox>("StudioParagraphCss")!.Text="";
                 return;
             }
-            using var model=new DesignDocument(buffer.ValidPreview,Session.BookFor(buffer.Side),buffer.Path);
+            var model=SourceLocationModel(buffer);
             if(selection.Index>=model.Blocks.Count)return;
             var element=model.Blocks[selection.Index];var formatting=model.Formatting(element);
+            var location=State.ViewFor(selection.Side,selection.Path).Position;
+            var inspectedOffset=location==null?null:location.SourceOffset??model.SourceOffsetAtLocation(location,State.ViewFor(selection.Side,selection.Path).Selection?.Direction==SelectionDirection.Forward);
+            var inspected=inspectedOffset is {} offset?model.ElementAtSourceOffset(offset):null;
+            if(inspected==null||inspected!=element&&!inspected.Ancestors<IElement>().Contains(element))inspected=element;
             var style=catalog.FirstOrDefault(s=>element.ClassList.Contains(s.ClassName));
             _selectedStyleId=style?.Id??(element.LocalName is "h1" or "h2" or "h3" or "h4" or "h5" or "h6"?"heading-"+element.LocalName[1]:element.LocalName=="blockquote"?"quote":"body");
             foreach(var control in Commands.GetValueOrDefault("apply-style-choice")??[])if(control is ComboBox all)all.SelectedItem=all.Items.OfType<NamedStyle>().FirstOrDefault(s=>s.Id==_selectedStyleId);
             choice.SelectedItem=catalog.FirstOrDefault(s=>s.Id==_selectedStyleId);choice.IsEnabled=selection.Side==BookSide.Revision&&buffer.Error==null;
-            this.FindControl<TextBlock>("StudioParagraphSelection")!.Text=$"{selection.Side} · paragraph {selection.Index+1}"+(style==null?" · no named class":"");
+            this.FindControl<TextBlock>("StudioParagraphSelection")!.Text=$"{selection.Side} · paragraph {selection.Index+1}"+(style==null?" · no named class":"")+(inspected!=element?" · element "+inspected.LocalName:"");
             this.FindControl<TextBlock>("StudioParagraphFont")!.Text=formatting.GetValueOrDefault("font-family")??"Inherited";
             this.FindControl<TextBlock>("StudioParagraphSize")!.Text=formatting.GetValueOrDefault("font-size")??"Inherited";
             this.FindControl<TextBlock>("StudioParagraphSpacing")!.Text=formatting.GetValueOrDefault("line-height")??"Inherited";
             this.FindControl<TextBlock>("StudioParagraphTag")!.Text=element.LocalName;
-            this.FindControl<TextBlock>("StudioParagraphStructure")!.Text=string.Join(" › ",element.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select(e=>e.LocalName).Append(element.LocalName))+"\n\nID: "+(element.Id??"—")+"\nClass: "+element.ClassName;
-            this.FindControl<TextBox>("StudioParagraphCss")!.Text=string.Join("\n",formatting.OrderBy(p=>p.Key).Select(p=>p.Key+": "+p.Value+";"));
+            this.FindControl<TextBlock>("StudioParagraphStructure")!.Text=string.Join(" › ",inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select(e=>e.LocalName).Append(inspected.LocalName))+"\n\nID: "+(inspected.Id??"—")+"\nClass: "+inspected.ClassName;
+            this.FindControl<TextBox>("StudioParagraphCss")!.Text=string.Join("\n",model.Formatting(inspected).OrderBy(p=>p.Key).Select(p=>p.Key+": "+p.Value+";"));
             foreach(var (id,view) in Commands.Where(p=>p.Key.StartsWith("select-style:",StringComparison.Ordinal)))foreach(var control in view)control.Classes.Set("selected",id=="select-style:"+_selectedStyleId);
         }
         finally { _updatingStyleControls=false; }

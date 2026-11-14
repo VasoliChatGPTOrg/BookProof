@@ -10,9 +10,13 @@ public sealed partial class StudioWindow
     {
         if(buffer.Error!=null||Session.BookFor(buffer.Side)?.AllDocuments.Any(d=>d.Path==buffer.Path)!=true)
             return new(buffer.Side,buffer.Path){SourceOffset=Math.Clamp(offset,0,buffer.Draft.Length)};
+        return SourceLocationModel(buffer).LocationAtSource(buffer.Side,buffer.Path,offset);
+    }
+    private DesignDocument SourceLocationModel(SourceBuffer buffer)
+    {
         if(!_codeStyleModels.TryGetValue(buffer,out var cached)||cached.Revision!=buffer.Revision)
-        {cached.Model?.Dispose();cached=(buffer.Revision,new DesignDocument(buffer.ValidPreview));_codeStyleModels[buffer]=cached;}
-        return cached.Model.LocationAtSource(buffer.Side,buffer.Path,offset);
+        {cached.Model?.Dispose();cached=(buffer.Revision,new DesignDocument(buffer.ValidPreview,Session.BookFor(buffer.Side),buffer.Path));_codeStyleModels[buffer]=cached;}
+        return cached.Model;
     }
 
     private void CaptureCodeSelection(SourceBuffer buffer,NativeCodeEditor editor,DocumentViewState state)
@@ -21,7 +25,7 @@ public sealed partial class StudioWindow
         var anchor=editor.SelectionLength==0?active:active<=start?end:start;
         state.SelectionStart=start;state.SelectionEnd=end;
         state.Selection=new(SourceLocation(buffer,anchor),SourceLocation(buffer,active));state.Position=state.Selection.Active;
-        if(editor.IsKeyboardFocusWithin)NavigationChanged(buffer.Side,false);
+        if(editor.IsKeyboardFocusWithin){LinkCodeSelection(buffer);NavigationChanged(buffer.Side,false);}
     }
 
     private int ResolveSourceOffset(SourceBuffer buffer,DocumentLocation? location,int fallback)
@@ -44,6 +48,8 @@ public sealed partial class StudioWindow
         state.Selection=new(new(buffer.Side,buffer.Path,string.IsNullOrEmpty(id)?null:id,Math.Clamp(anchor,0,textLength)){BlockIndex=index},
             new(buffer.Side,buffer.Path,string.IsNullOrEmpty(id)?null:id,Math.Clamp(active,0,textLength)){BlockIndex=index});
         state.Position=state.Selection.Active;
+        LinkDesignSelection(buffer);
+        if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path){UpdateStyleInspector();UpdateDocumentStatus();}
         NavigationChanged(buffer.Side,false);
     }
 }

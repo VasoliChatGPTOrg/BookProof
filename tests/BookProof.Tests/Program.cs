@@ -935,6 +935,22 @@ await Test("Navigation ranges stop at source boundaries instead of selecting an 
     var range=map.RangeAt(BookSide.Revision,0,map.Comparison!.After.Text.Length)!;
     Check(range is {Start:{Path:"first.html"},End:{Path:"first.html"},Truncated:true}&&range.End.SourceOffset>range.Start.SourceOffset);
 });
+await Test("Source element inspection resolves inline IDs and exact enclosing tag ranges", () =>
+{
+    var source="<html><head><title>Elements</title></head><body><p id='p'>A <span id='inline' style='color:blue'>word <em>inside</em></span> tail.</p></body></html>";
+    using var model=new DesignDocument(source);
+    Check(model.ElementAtSourceOffset(source.IndexOf("word",StringComparison.Ordinal))?.Id=="inline");
+    Check(model.ElementAtSourceOffset(source.IndexOf("inside",StringComparison.Ordinal))?.LocalName=="em");
+    Check(model.ElementAtSourceOffset(source.IndexOf("tail",StringComparison.Ordinal))?.Id=="p"&&model.ElementAtSourceOffset(-1)==null);
+    return Task.CompletedTask;
+});
+await Test("Duplicate block IDs use an explicit structural location and never guess an ambiguous ID", () =>
+{
+    var source="<html><head><title>Duplicates</title></head><body><p id='same'>First</p><p id='same'>Second</p></body></html>";using var model=new DesignDocument(source);
+    Check(model.SourceOffsetAtLocation(new(BookSide.Revision,"text.xhtml","same",3){BlockIndex=1})==source.IndexOf("Second",StringComparison.Ordinal)+3);
+    Check(model.SourceOffsetAtLocation(new(BookSide.Revision,"text.xhtml","same",3))==null);
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

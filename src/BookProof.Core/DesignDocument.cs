@@ -69,6 +69,10 @@ public sealed class DesignDocument : IDisposable
             if(Blocks[i].SourceReference?.Position.Index is {} start && start<=offset && _sourceEnds.TryGetValue(start,out var end) && offset<end)return i;
         return null;
     }
+    public IElement? ElementAtSourceOffset(int offset)=>_document.All
+        .Where(e=>e.SourceReference?.Position.Index is {} start&&start<=offset&&_sourceEnds.TryGetValue(start,out var end)&&offset<end)
+        .OrderByDescending(e=>e.SourceReference!.Position.Index).FirstOrDefault()
+        ??(BlockAtSourceOffset(offset) is {} block?Blocks[block]:null);
     public int? BlockAtAnchor(string? elementId,int? sourceOffset)
     {
         if(sourceOffset is {} offset&&BlockAtSourceOffset(offset) is {} sourceBlock)return sourceBlock;
@@ -90,8 +94,13 @@ public sealed class DesignDocument : IDisposable
     public int? SourceOffsetAtLocation(DocumentLocation location,bool preferPrevious=false)
     {
         var target=string.IsNullOrEmpty(location.ElementId)?null:_document.GetElementById(location.ElementId);
-        if(!string.IsNullOrEmpty(location.ElementId)&&target==null)return null;
         var index=location.BlockIndex is {} candidate&&candidate>=0&&candidate<Blocks.Count?candidate:BlockAtAnchor(location.ElementId,null);
+        if(!string.IsNullOrEmpty(location.ElementId))
+        {
+            if(location.BlockIndex is {} known&&known>=0&&known<Blocks.Count&&Blocks[known].Id==location.ElementId)target=Blocks[known];
+            else if(_document.All.Count(e=>e.Id==location.ElementId)>1)return null;
+            if(target==null)return null;
+        }
         var element=target??(index is {} block?Blocks[block]:null);
         if(element?.SourceReference?.Position.Index is not {} start)
             return location.SourceOffset is {} raw?Math.Clamp(raw,0,_source.Length):null;

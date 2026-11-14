@@ -103,6 +103,7 @@ public sealed partial class StudioWindow
         }
         finally { _rendering = false;if(!built)_restoringLocations=false; }
         try{RestoreWorkspaceReading();}finally{_restoringLocations=false;_focusRestoredDocument=false;}
+        foreach(var buffer in Session.Buffers)RestoreLinkedSelection(buffer);
         return FollowLivePdfAsync();
     }
 
@@ -143,6 +144,7 @@ public sealed partial class StudioWindow
         if(_paneCleanup.Remove(side,out var actions))foreach(var cleanup in actions)cleanup();
         host.Content=null;
         foreach(var key in _designAnchors.Keys.Where(k=>k.Side==side).ToArray())_designAnchors.Remove(key);
+        foreach(var key in _designRenderRevisions.Keys.Where(k=>k.Side==side).ToArray())_designRenderRevisions.Remove(key);
         foreach(var key in CodeEditors.Keys.Where(k=>k.StartsWith(side+":",StringComparison.Ordinal)).ToArray())CodeEditors.Remove(key);
         foreach(var key in _scrolls.Keys.Where(k=>k.StartsWith(side+":",StringComparison.Ordinal)).ToArray())_scrolls.Remove(key);
         _codeBookScrolls.Remove(side);
@@ -230,6 +232,7 @@ public sealed partial class StudioWindow
         foreach(var key in _designAnchors.Keys.Where(k=>k.Side==buffer.Side&&k.Path==buffer.Path).ToArray())_designAnchors.Remove(key);
         var model = new DesignDocument(buffer.ValidPreview,Session.BookFor(buffer.Side),buffer.Path); _designDocuments.Add(model);ownedModels.Add(model);
         var renderedRevision=buffer.Revision;
+            _designRenderRevisions[(buffer.Side,buffer.Path)]=buffer.Revision;
         if(buffer.Error!=null)flow.Children.Add(new TextBlock{Text="Preview shows last valid XHTML. Fix source errors to resume Design editing.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}});
         var positions=MapProjectionPositions(buffer,model);
         if(State.Scope==BookViewScope.EntireEpub)
@@ -271,7 +274,7 @@ public sealed partial class StudioWindow
                 if(renderedRevision!=buffer.Revision){edit.IsReadOnly=true;DocumentStatus.Text="Document changed in another view; reopen this paragraph before editing.";return;}
                 model.ReplaceBlockText(element,edit.Text??"");
                 _designChanging=buffer;
-                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;SelectParagraph(buffer,blockIndex);RememberDesignSelection();}
+                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;_designRenderRevisions[(buffer.Side,buffer.Path)]=buffer.Revision;SelectParagraph(buffer,blockIndex);RememberDesignSelection();}
                 finally{_designChanging=null;}
             };
             edit.LostFocus += (_, _) =>
@@ -307,7 +310,7 @@ public sealed partial class StudioWindow
             var current=++generation;
             await Task.Delay(250);
             if(retired||current!=generation)return;
-            await Dispatcher.UIThread.InvokeAsync(()=>{if(!retired&&current==generation)preview.Content=LiveDesignDocuments(buffers);});
+            await Dispatcher.UIThread.InvokeAsync(()=>{if(!retired&&current==generation){preview.Content=LiveDesignDocuments(buffers);UpdateLayout();foreach(var buffer in buffers)RestoreLinkedSelection(buffer,true);}});
         }
         foreach(var buffer in buffers)buffer.Changed+=RefreshPreview;
         RegisterViewCleanup(()=>{retired=true;generation++;foreach(var buffer in buffers)buffer.Changed-=RefreshPreview;});
@@ -317,6 +320,7 @@ public sealed partial class StudioWindow
     {
         foreach(var actions in _paneCleanup.Values)foreach(var cleanup in actions)cleanup();_paneCleanup.Clear();_bookPanes.Clear();
         _designAnchors.Clear();
+        _designRenderRevisions.Clear();
         CodeEditors.Clear();_scrolls.Clear();_codeBookScrolls.Clear();_renderedBooks.Clear();
         foreach(var cleanup in _viewCleanup)cleanup();_viewCleanup.Clear();
         foreach(var cached in _codeStyleModels.Values)cached.Model.Dispose();_codeStyleModels.Clear();

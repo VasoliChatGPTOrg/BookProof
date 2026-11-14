@@ -20,6 +20,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Three full sources at the 980-pixel minimum width | [Narrow three-way workspace](narrow-three-way.png) |
 | Complete grouped resources and safe binary metadata inspection | [Book explorer](resource-explorer.png) |
 | Last committed validation with an explicitly unvalidated draft | [Pending draft validation](validation-pending-draft.png) |
+| Bidirectional Code/Design selection, source navigation and element inspection | [Linked element selection](linked-element-selection.png) |
 | Cross-file selected change, exact selections, margin markers and Inspector context | [Selected change navigation](selected-change-navigation.png) |
 | Manual/Locked synchronization and any two/three source group | [Sync options](synchronization-options.png) |
 | Independent PDF/book zoom and restored three-source reading state | [View continuity](three-source-view-continuity.png) |

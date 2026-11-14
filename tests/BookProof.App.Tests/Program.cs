@@ -1536,6 +1536,55 @@ Test("Previous Next change shortcuts cross files and scopes respect filters and 
     studio.CloseTestSession();
 });
 
+Test("Linked element selection maps reverse Code and Design ranges without moving typing focus", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-split"));
+    var code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();var start=code.Text.IndexOf("inline anchor</span>",StringComparison.Ordinal);var end=start+13;
+    code.TextArea.Selection=AvaloniaEdit.Editing.Selection.Create(code.TextArea,end,start);code.CaretOffset=start;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    var cell=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {Side:BookSide.Revision,ElementId:"target-paragraph"});var flow=cell.GetVisualAncestors().OfType<DocumentFlowPanel>().First();
+    var display=cell.Children.OfType<SelectableTextBlock>().Single();Check(flow.SelectedElementBlock==cell&&code.IsKeyboardFocusWithin);
+    Check(display.SelectionStart==20&&display.SelectionEnd==7&&studio.State.ViewFor(BookSide.Revision,"second.xhtml").Selection?.Direction==SelectionDirection.Backward);
+    Check(studio.FindControl<TextBlock>("StudioParagraphStructure")!.Text!.Contains("span")&&studio.FindControl<TextBlock>("StudioParagraphStructure")!.Text!.Contains("inline-anchor"));
+    code.Select(start+3,0);code.CaretOffset=start+3;Dispatcher.UIThread.RunJobs();
+    Check(display.SelectionStart==7&&display.SelectionEnd==20&&studio.State.ViewFor(BookSide.Revision,"second.xhtml").Selection?.Direction==SelectionDirection.None);
+    var edit=cell.Children.OfType<TextBox>().Single();display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.SelectionStart=6;edit.SelectionEnd=0;edit.CaretIndex=0;Dispatcher.UIThread.RunJobs();
+    Check(edit.IsKeyboardFocusWithin&&code.SelectedText=="Target"&&code.CaretOffset==code.Text.IndexOf("Target <span",StringComparison.Ordinal));
+    var outer=code.GetVisualAncestors().OfType<ScrollViewer>().First(s=>s.Content is StackPanel);Check(outer.Offset.Y>0,"Design selection did not navigate the whole-book source viewport");
+    var view=code.TextArea.TextView;var caret=view.TranslatePoint(view.GetVisualPosition(code.TextArea.Caret.Position,AvaloniaEdit.Rendering.VisualYPosition.LineMiddle)-view.ScrollOffset,outer)!.Value;
+    Check(caret.X>=0&&caret.X<=outer.Bounds.Width&&caret.Y>=0&&caret.Y<=outer.Bounds.Height,"The mapped source caret is clipped outside its viewport");
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"linked-element-selection.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+
+    Check(studio.State.ViewFor(BookSide.Revision,"second.xhtml").Selection?.Direction==SelectionDirection.Backward&&studio.FindControl<TextBlock>("StudioParagraphTag")!.Text=="p");
+    Check(!studio.Session.HasDrafts&&studio.State.ViewFor(BookSide.Revision,"second.xhtml").ActiveSubview==EditorView.Design);
+    Pump(studio.ExecuteAsync("view-design"));var designOnly=studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Single(t=>t.IsVisible&&t.Text=="Target inline anchor.");designOnly.SelectionStart=designOnly.SelectionEnd=designOnly.CaretIndex=10;Dispatcher.UIThread.RunJobs();
+    Check(studio.CodeEditors.Count==0&&studio.FindControl<TextBlock>("StudioParagraphStructure")!.Text!.Contains("inline-anchor"));
+    studio.CloseTestSession();
+});
+Test("Linked element selection refreshes valid previews and never maps an invalid draft to source", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-split"));
+    var code=studio.CodeEditors["Revision:second.xhtml"];var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");code.TextArea.Focus();code.Text=code.Text.Replace("Target <span","Draft target <span");code.CaretOffset=code.Text.IndexOf("Draft target",StringComparison.Ordinal)+2;Pump(Task.Delay(350));
+    var target=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {Side:BookSide.Revision,ElementId:"target-paragraph"});
+    Check(target.GetVisualAncestors().OfType<DocumentFlowPanel>().First().SelectedElementBlock==target&&code.IsKeyboardFocusWithin&&buffer.Modified&&buffer.Error==null);
+    Check(!studio.Session.Project.After!.GetDocumentSource("second.xhtml").Contains("Draft target"));
+    code.Text="<html";code.CaretOffset=2;Pump(Task.Delay(350));var caret=code.CaretOffset;
+    var preview=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Single(c=>c.Tag is DocumentLocation {Side:BookSide.Revision,ElementId:"target-paragraph"});preview.SelectionStart=0;preview.SelectionEnd=4;Dispatcher.UIThread.RunJobs();
+    Check(buffer.Draft=="<html"&&buffer.Error!=null&&code.Text=="<html"&&code.CaretOffset==caret);
+    studio.CloseTestSession();
+});
+Test("Linked element selection supports a read-only original without changing either book", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("sync-manual"));
+    var before=studio.Session.Project.Before!.Resources.ToDictionary(p=>p.Key,p=>p.Value.ToArray());studio.ActivateBookSource(BookSide.Original,"second.xhtml");Pump(studio.ExecuteAsync("view-split"));
+    var code=studio.CodeEditors["Original:second.xhtml"];code.TextArea.Focus();code.CaretOffset=code.Text.IndexOf("inline anchor</span>",StringComparison.Ordinal)+3;Dispatcher.UIThread.RunJobs();
+    var display=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Single(c=>c.Tag is DocumentLocation {Side:BookSide.Original,ElementId:"target-paragraph"});
+    Check(code.IsReadOnly&&display.GetVisualAncestors().OfType<DocumentFlowPanel>().First().SelectedElementBlock==display);
+    display.SelectionStart=display.SelectionEnd=0;display.SelectionStart=7;display.SelectionEnd=20;Dispatcher.UIThread.RunJobs();Check(code.SelectedText=="inline anchor"&&code.IsReadOnly);
+    Check(!studio.Session.HasDrafts&&before.All(p=>studio.Session.Project.Before.Resources[p.Key].SequenceEqual(p.Value)));
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
