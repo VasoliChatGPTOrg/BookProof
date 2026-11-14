@@ -45,3 +45,18 @@ The group and Locked/Manual preference round-trip through the project. Older
 `SyncScrolling=false` workspaces migrate to Manual; older `FollowPdf=false`
 workspaces default to Original + Revision. The PDF-alignment checkbox updates the
 same group rather than creating an independent, competing following mode.
+
+## Continuous linkage off (DIFF-07)
+
+Manual is the independent off switch for automatic book/PDF following. It retains
+the chosen group, each pane's presentation and PDF calibration. Switching back to
+Locked does not jump immediately; the next navigation in a selected source leads.
+Sync now is available in either mode. Code and Design scroll through semantic
+anchors across different wrapping and chapter splits; source/Design linkage inside
+one Split pane remains the separate CODE-13 requirement.
+
+Regression evidence includes matched text across different resource splits and
+inline markup, Locked Code scrolling with no editor replacement, Manual movement
+leaving peers fixed, and Design scrolling through both paper flows with an
+independently zoomed original. Target updates suppress their own scroll/selection
+callbacks rather than feeding a second navigation request back into the leader.

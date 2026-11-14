@@ -165,3 +165,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] FLOW-06 Switching to Current HTML selects the file at the current location; switching back to Entire EPUB retains that location.
   - Evidence: Implemented by the MODE-06 reading-resource controller and independently retained as this scope requirement. The full GUI run includes View continuity retains the visible second resource through flow and scope changes: a two-spine heading beyond the viewport survives Entire EPUB → Current HTML → Entire EPUB and Pages/Continuous without drafts or book changes. Per-source reading resources are bounded and persisted by core workspace checks. See docs/VIEW-CONTINUITY.md.
 
+- [x] DIFF-07 Synchronize scrolling through semantic/structural anchors, with an independent off switch and support for different widths/wrapping.
+  - Evidence: Implemented by SYNC-02 and verified by the current core/GUI coverage: matched-token navigation crosses wrapping, markup and chapter splits; Code scrolling retains both editor objects; different-zoom Design anchors align in Pages/Continuous; Manual disables automatic following without changing the group; and target updates suppress feedback. See docs/SYNCHRONIZATION.md. Within-pane Split linkage remains CODE-13.
+
