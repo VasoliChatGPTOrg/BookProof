@@ -809,6 +809,37 @@ Test("Command search runs a real content command and navigates to Inspector with
     studio.CloseTestSession();
 });
 
+Test("EPUB export protects every live input before applying pending drafts", () =>
+{
+    var directory=Path.Combine(temp,"export-inputs");Directory.CreateDirectory(directory);
+    var original=Path.Combine(directory,"original.epub");var revision=Path.Combine(directory,"revision.epub");var pdf=Path.Combine(directory,"scan.epub");
+    File.Copy(Path.Combine(root,"samples/revision.epub"),original);File.Copy(original,revision);File.Copy(Path.Combine(root,"samples/source.pdf"),pdf);
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(original)).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(revision)).GetAwaiter().GetResult()));
+    Pump(studio.LoadLivePdfAsync(File.ReadAllBytes(pdf),"scan.pdf",sourcePath:pdf));
+    var projectPath=Path.Combine(directory,"project.epub");Pump(studio.SaveProjectToAsync(projectPath));
+    var paths=new[]{original,revision,pdf,projectPath};var before=paths.Select(File.ReadAllBytes).ToArray();
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Protected draft"));var draft=buffer.Draft;
+    foreach(var path in paths)
+    {var rejected=false;try{Pump(studio.ExportRevisionToAsync(path));}catch(InvalidOperationException){rejected=true;}Check(rejected&&buffer.Modified&&buffer.Draft==draft);}
+    for(var i=0;i<paths.Length;i++)Check(File.ReadAllBytes(paths[i]).SequenceEqual(before[i]));
+    studio.CloseTestSession();
+});
+Test("EPUB export writes a revision copy and malformed drafts cannot reach the destination", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Exported draft"));
+    var path=Path.Combine(temp,"reviewed-copy.epub");Pump(studio.ExportRevisionToAsync(path));
+    var loaded=Task.Run(()=>Book.LoadAsync(path)).GetAwaiter().GetResult();
+    Check(loaded.GetDocumentSource("book.xhtml").Contains("Exported draft")&&!buffer.Modified&&studio.Session.Dirty);
+    Check(studio.Session.Project.After!.SourcePath==Path.Combine(root,"samples/revision.epub"));
+    var bytes=File.ReadAllBytes(path);studio.Session.UpdateDraft(buffer,"<html><broken>");var invalid=buffer.Draft;
+    var rejected=false;try{Pump(studio.ExportRevisionToAsync(path));}catch(InvalidDataException){rejected=true;}
+    Check(rejected&&buffer.Modified&&buffer.Draft==invalid&&File.ReadAllBytes(path).SequenceEqual(bytes));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
                 case "open-pdf":
                     var pdfPath=await PickLiveAsync("Original PDF",["*.pdf"]);if(pdfPath==null)return;
                     if(new FileInfo(pdfPath).Length>768L*1024*1024)throw new InvalidDataException("PDF exceeds the 768 MiB limit.");
-                    await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdfPath),Path.GetFileName(pdfPath));break;
+                    await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdfPath),Path.GetFileName(pdfPath),sourcePath:pdfPath);break;
                 case "three-way":State.ThreeWay=true;SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();break;
                 case "two-way":State.ThreeWay=false;await RefreshLiveAsync();break;
                 case "pdf-previous":await MoveLivePdfAsync(-1);break;
@@ -211,13 +211,21 @@ public sealed partial class StudioWindow
     }
     private async Task ExportLiveAsync()
     {
-        await Session.ApplyDraftsAsync();var book=Session.Project.After;if(book==null)return;
+        var book=Session.Project.After;if(book==null)return;
+        var path=await SaveLivePathAsync(System.IO.Path.GetFileNameWithoutExtension(book.Name)+".reviewed.epub","*.epub");if(path==null)return;
+        await ExportRevisionToAsync(path);
+    }
+    internal async Task ExportRevisionToAsync(string path)
+    {
+        var book=Session.Project.After??throw new InvalidOperationException("Open a revision EPUB first.");
+        var inputs=new[]{Session.Project.Before?.SourcePath,book.SourcePath,_livePdfSourcePath,_liveProjectPath};
+        EpubExport.ValidateDestination(book,path,inputs);
+        await Session.ApplyDraftsAsync();book=Session.Project.After!;
         var issues=Inspector.Inspect(book,Session.Project.Profile);
         if(Session.Project.Before!=null)issues.AddRange(Inspector.CompareSemantics(Session.Project.Before,book));
         if(Session.Project.Profile.BlockExportOnErrors&&issues.Any(i=>i.Severity=="Error"))throw new InvalidOperationException("Export blocked: resolve validation errors or explicitly change the profile.");
-        var path=await SaveLivePathAsync(System.IO.Path.GetFileNameWithoutExtension(book.Name)+".reviewed.epub","*.epub");if(path==null)return;
-        var temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
-        try{await File.WriteAllBytesAsync(temporary,await book.ExportBytesAsync());File.Move(temporary,path,true);}finally{if(File.Exists(temporary))File.Delete(temporary);}
+        await EpubExport.WriteCopyAsync(book,path,inputs);
+        await RefreshLiveAsync();
         GlobalStatus.Text="Reviewed EPUB exported";
     }
     internal async Task LoadDemoLiveAsync()
@@ -227,7 +235,7 @@ public sealed partial class StudioWindow
         await LoadBookAsync(BookSide.Original,await Book.LoadAsync(Path.Combine(directory,"original.html")));
         await LoadBookAsync(BookSide.Revision,await Book.LoadAsync(Path.Combine(directory,"revision.epub")));
         var pdf=Path.Combine(directory,"source.pdf");
-        if(File.Exists(pdf))await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdf),"source.pdf",markDirty:false);
+        if(File.Exists(pdf))await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdf),"source.pdf",markDirty:false,sourcePath:pdf);
         Session.MarkSaved();await RefreshLiveAsync();SaveLabel.Text="Demo";GlobalStatus.Text="Demo loaded · local processing";
         Ribbon.SelectedIndex=3;
     }

@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
             var count=await Task.Run(()=>PDFtoImage.Conversion.GetPageCount(new MemoryStream(bytes)));
             if(count<1)throw new InvalidDataException("PDF has no readable pages.");
         }
-        CleanupLiveViews();ClearLivePdfData();StyleSelection=null;
+        CleanupLiveViews();ClearLivePdfData();StyleSelection=null;_livePdfSourcePath=null;
         State=project.Workspace;Session=new EditingSession(project);_liveProjectPath=path;
         _liveChange=null;_liveComparison=null;
         var ribbon=State.RibbonTab;var collapsed=State.RibbonCollapsed;var pdfFocus=State.PdfFocused;var follow=State.FollowPdf;

@@ -215,7 +215,6 @@ Acceptance: Validation identifies its source version/scope and blocks unsafe app
 - [ ] SAVE-01 Portable projects support original, revision, optional PDF, and a single-book Edit-only session.
 - [ ] SAVE-02 Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations.
 - [ ] SAVE-03 Apply/Save/Export treat all open drafts consistently, including CSS and inactive document tabs.
-- [ ] SAVE-05 Export a new revision copy, never modify original/PDF, and maintain EPUB mimetype, manifest, spine, and encoding requirements.
 - [ ] SAVE-07 Application theme, zoom, page canvas, rulers, and neutral reading fonts never enter book exports.
 - [ ] SAVE-08 Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft.
 - [ ] SAVE-09 Provide crash recovery with explicit version selection; recovery is not the same as a user Save.

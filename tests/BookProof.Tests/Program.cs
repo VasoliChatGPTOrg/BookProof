@@ -650,6 +650,77 @@ await Test("Failed project serialization leaves the previous file and removes st
     }
     finally { File.Delete(path); }
 });
+await Test("Reviewed EPUB copy retains package resources, spine and required ZIP layout", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    var resources=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    await book.ReplaceDocumentSourceAsync("book.xhtml",book.GetDocumentSource("book.xhtml").Replace("OCR error","Č ć Ж — exported"));
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".epub");
+    try
+    {
+        await EpubExport.WriteCopyAsync(book,path,[]);var bytes=await File.ReadAllBytesAsync(path);
+        Check(BitConverter.ToUInt32(bytes,0)==0x04034b50&&BitConverter.ToUInt16(bytes,8)==0&&BitConverter.ToUInt16(bytes,28)==0,"mimetype must be the first stored entry with no extra fields");
+        using(var zip=ZipFile.OpenRead(path))
+        {
+            Check(zip.Entries[0].FullName=="mimetype");using var reader=new StreamReader(zip.Entries[0].Open());
+            Check(reader.ReadToEnd()=="application/epub+zip");
+        }
+        var loaded=await Book.LoadAsync(path);
+        Check(loaded.PackagePath==book.PackagePath&&loaded.Documents.Select(d=>d.Path).SequenceEqual(book.Documents.Select(d=>d.Path)));
+        Check(loaded.GetDocumentSource("book.xhtml").Contains("Č ć Ж — exported")&&Book.SourceEncodingName(loaded.Resources["book.xhtml"])=="utf-8");
+        foreach(var (resource,original) in resources.Where(r=>r.Key!="book.xhtml"&&r.Key!="mimetype"))
+            Check(loaded.Resources[resource].SequenceEqual(original),"Changed unrelated resource: "+resource);
+        Check((await File.ReadAllBytesAsync(book.SourcePath!)).SequenceEqual(book.OriginalBytes));
+    }
+    finally {File.Delete(path);}
+});
+await Test("EPUB export rejects input aliases and failed writes retain the destination", async () =>
+{
+    var directory=Path.Combine(Path.GetTempPath(),"bookproof-export-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);
+    try
+    {
+        var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+        var input=Path.Combine(directory,"input.epub");File.Copy(Path.Combine(samples,"revision.epub"),input);
+        var book=await Book.LoadAsync(input);var previous=await File.ReadAllBytesAsync(input);
+        foreach(var path in new[]{input,Path.Combine(directory,".","input.epub"),Path.Combine(directory,"output.pdf")})
+        {
+            var rejected=false;try{await EpubExport.WriteCopyAsync(book,path,[]);}catch(Exception ex) when(ex is InvalidOperationException or InvalidDataException){rejected=true;}
+            Check(rejected);
+        }
+        if(!OperatingSystem.IsWindows())
+        {
+            var alias=Path.Combine(directory,"alias.epub");File.CreateSymbolicLink(alias,input);
+            var linkedDirectory=Path.Combine(directory,"linked");Directory.CreateSymbolicLink(linkedDirectory,directory);
+            foreach(var path in new[]{alias,Path.Combine(linkedDirectory,"input.epub")})
+            {var rejected=false;try{await EpubExport.WriteCopyAsync(book,path,[]);}catch(InvalidOperationException){rejected=true;}Check(rejected);}
+            Directory.Delete(linkedDirectory);File.Delete(alias);
+        }
+        var destination=Path.Combine(directory,"reviewed.epub");await File.WriteAllTextAsync(destination,"Existing reviewed output");
+        using(var cancelled=new CancellationTokenSource())
+        {
+            cancelled.Cancel();var rejected=false;try{await EpubExport.WriteCopyAsync(book,destination,[],cancelled.Token);}catch(OperationCanceledException){rejected=true;}
+            Check(rejected&&await File.ReadAllTextAsync(destination)=="Existing reviewed output");
+        }
+        var blocked=Path.Combine(directory,"blocked.epub");Directory.CreateDirectory(blocked);
+        var failed=false;try{await EpubExport.WriteCopyAsync(book,blocked,[]);}catch(IOException){failed=true;}
+        Check(failed&&Directory.Exists(blocked)&&Directory.GetFiles(directory,"*.tmp").Length==0);
+        Check((await File.ReadAllBytesAsync(input)).SequenceEqual(previous));
+    }
+    finally {Directory.Delete(directory,true);}
+});
+await Test("Revision input identity survives draft, style, correction and Undo transactions", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var path=Path.Combine(samples,"revision.epub");
+    var session=new EditingSession(new ReviewProject {Before=await Book.LoadAsync(Path.Combine(samples,"original.html"))});
+    session.SetBook(BookSide.Revision,await Book.LoadAsync(path));
+    var buffer=session.Open(BookSide.Revision,"book.xhtml");session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Identity edit"));
+    await session.ApplyDraftsAsync();Check(session.Project.After!.SourcePath==path);
+    await session.ModifyStyleAsync(BookStyles.Copy(BookStyles.Defaults[0]));Check(session.Project.After.SourcePath==path);
+    await session.UndoAsync();Check(session.Project.After.SourcePath==path);await session.RedoAsync();Check(session.Project.After.SourcePath==path);
+    var comparison=ComparisonEngine.Compare(session.Project.Before!,session.Project.After,new CompareOptions());var change=comparison.Changes.First();
+    await session.ReplaceChangeAsync(comparison,change,change.BeforeText);Check(session.Project.After.SourcePath==path);
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

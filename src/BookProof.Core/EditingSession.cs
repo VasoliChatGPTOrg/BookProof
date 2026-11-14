@@ -98,7 +98,7 @@ public sealed partial class EditingSession
         if (modified.Length == 0) return;
         var after = Project.After ?? throw new InvalidOperationException("Open a revision first.");
         var snapshot = await CaptureAsync(ct);
-        var staged = await Book.LoadBytesAsync(after.Name, snapshot.Bytes, ct: ct);
+        var staged = await Book.LoadBytesAsync(after.Name, snapshot.Bytes, after.SourcePath, ct);
         foreach (var buffer in modified)
         {
             if (after.GetDocumentSource(buffer.Buffer.Path) != buffer.Baseline)
@@ -118,7 +118,7 @@ public sealed partial class EditingSession
         if (HasDrafts) throw new InvalidOperationException("Apply or discard source drafts before correcting differences.");
         var after = Project.After ?? throw new InvalidOperationException("Open a revision first.");
         var snapshot = await CaptureAsync(ct);
-        var staged = await Book.LoadBytesAsync(after.Name, snapshot.Bytes, ct: ct);
+        var staged = await Book.LoadBytesAsync(after.Name, snapshot.Bytes, after.SourcePath, ct);
         var fresh = ComparisonEngine.Compare(Project.Before!, staged, Project.Options, ct);
         var selected = fresh.Changes.FirstOrDefault(c => c.Fingerprint == change.Fingerprint)
             ?? throw new InvalidOperationException("This change is stale; compare again.");
@@ -147,7 +147,7 @@ public sealed partial class EditingSession
         if (HasDrafts) throw new InvalidOperationException("Apply or discard drafts before Undo/Redo.");
         if (from.Count == 0 || Project.After == null) return;
         var previous = from.Peek();
-        var staged = await Book.LoadBytesAsync(Project.After.Name, previous.Bytes, ct: ct);
+        var staged = await Book.LoadBytesAsync(Project.After.Name, previous.Bytes, Project.After.SourcePath, ct);
         var current = await CaptureAsync(ct); ct.ThrowIfCancellationRequested();
         from.Pop(); to.Push(current); Project.After = staged; Project.Reviewed = new(previous.Reviewed); Touch(); RefreshCleanBuffers();
     }

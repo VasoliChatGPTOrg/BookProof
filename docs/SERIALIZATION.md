@@ -5,6 +5,20 @@ The ZIP container itself may be recompressed and its timestamps/layout are not
 promised to be byte-identical. The required EPUB `mimetype` remains the first,
 uncompressed entry.
 
+Export EPUB writes a separate `.epub` copy. The destination cannot be a known
+original, revision input, source PDF, or open project path; path normalization and
+symbolic-link resolution also reject aliases to those inputs. Revision input
+identity survives edits, styles, corrections, and Undo/Redo. Portable projects do
+not retain external source paths, so this protection applies to inputs known in
+the current session.
+
+Choosing or cancelling the export destination occurs before applying drafts.
+The destination is checked before any draft is applied. Valid drafts are applied
+as one transaction, the active validation profile gates export, and the output
+is staged beside its destination before an atomic replacement. Invalid drafts,
+cancelled writes, and failed replacements retain existing output and inputs;
+temporary staging files are cleaned. Export never marks the project as saved.
+
 An unedited standalone HTML/XHTML document also exports its original bytes,
 including its encoding, byte-order mark, line endings, and declaration. Reading,
 view switching, source inspection, themes, and project persistence do not

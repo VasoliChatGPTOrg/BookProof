@@ -25,7 +25,7 @@ public sealed partial class EditingSession
         var after = Project.After ?? throw new InvalidOperationException("Open a revision EPUB first.");
         var buffered=Buffers.Select(b=>(Buffer:b,Revision:b.Revision,Draft:b.Draft,Baseline:b.Baseline,Modified:b.Modified)).ToArray();
         var before = await CaptureAsync(ct);
-        var staged = await Book.LoadBytesAsync(after.Name, before.Bytes, ct: ct);
+        var staged = await Book.LoadBytesAsync(after.Name, before.Bytes, after.SourcePath, ct);
         var modified = buffered.Where(b => b.Modified).ToArray();
         foreach(var buffer in modified)
         {
@@ -36,7 +36,7 @@ public sealed partial class EditingSession
         var checkpoint = modified.Length == 0 ? before : new Snapshot(await staged.ExportBytesAsync(ct), [.. Project.Reviewed]);
         edit(staged);
         foreach(var document in staged.AllDocuments.Where(d => d.Dirty)) SourceBuffer.ValidateXhtml(document.Serialize());
-        var committed = await Book.LoadBytesAsync(after.Name, await staged.ExportBytesAsync(ct), ct: ct);
+        var committed = await Book.LoadBytesAsync(after.Name, await staged.ExportBytesAsync(ct), after.SourcePath, ct);
         ct.ThrowIfCancellationRequested();
         if(!ReferenceEquals(Project.After,after)||Buffers.Count!=buffered.Length||buffered.Any(b=>b.Buffer.Revision!=b.Revision))
             throw new InvalidOperationException("The document changed while applying the style. Your drafts are retained; select the paragraph and retry.");

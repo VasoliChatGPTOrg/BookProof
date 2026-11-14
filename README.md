@@ -109,6 +109,10 @@ keeps the last valid preview. **Save** stores a project; **Export EPUB** writes 
 new revision under the active validation profile. **View → Theme** selects
 Light/Dark/System.
 
+Export EPUB requires a separate `.epub` destination and protects known input and
+project paths, including symbolic-link aliases. Cancelling its file picker leaves
+drafts unapplied; a successful export does not mark the project as saved.
+
 The header's **Search commands** button opens a keyboard-searchable command list
 (`Ctrl/Cmd+Shift+P`, or `Ctrl+Q` on Windows/Linux). Search by action, panel, or named
 style; unavailable commands explain which input or selection is needed. Enter

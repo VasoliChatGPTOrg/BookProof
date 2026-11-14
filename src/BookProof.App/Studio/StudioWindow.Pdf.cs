@@ -19,17 +19,18 @@ public sealed partial class StudioWindow
     private int _livePdfCount,_livePdfGeneration;
     private double _livePdfZoom=1;
     private bool _pdfFitWidth=true,_pdfFitPage,_pdfRetired;
+    private string? _livePdfSourcePath;
     private bool _pdfFocused {get=>State.PdfFocused;set=>State.PdfFocused=value;}
     internal int LivePdfCount=>_livePdfCount;
 
-    internal async Task LoadLivePdfAsync(byte[] bytes,string name,bool preserveMapping=false,bool markDirty=true)
+    internal async Task LoadLivePdfAsync(byte[] bytes,string name,bool preserveMapping=false,bool markDirty=true,string? sourcePath=null)
     {
         if(bytes.LongLength>768L*1024*1024)throw new InvalidDataException("PDF exceeds the 768 MiB limit.");
         var count=await Task.Run(()=>PDFtoImage.Conversion.GetPageCount(new MemoryStream(bytes)));
         if(count<1)throw new InvalidDataException("PDF has no readable pages.");
         if(_pdfRetired)return;
         _livePdfGeneration++;_livePdfCache.Clear();_livePdfCount=count;
-        Session.Project.PdfBytes=bytes;Session.Project.PdfName=name;
+        Session.Project.PdfBytes=bytes;Session.Project.PdfName=name;_livePdfSourcePath=sourcePath;
         Session.Project.PdfPage=preserveMapping?Math.Clamp(Session.Project.PdfPage,1,count):1;
         if(!preserveMapping)Session.Project.PageMapping=new();
         if(markDirty)Session.Touch();
