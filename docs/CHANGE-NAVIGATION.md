@@ -35,3 +35,21 @@ Entire EPUB currently renders the spine. A change in an auxiliary note file
 reports that Current HTML is required and retains both panes rather than recording
 a false visible location. Switching explicitly to Current HTML permits navigation
 to that auxiliary resource. Full auxiliary navigation in every scope remains FLOW-12.
+
+## Previous/Next (DIFF-09)
+
+Previous and Next traverse only the visible change queue, including the active
+text query and All/Pending/Reviewed filter. Alt+Up and Alt+Down invoke those commands
+from the editor without moving source lines or altering a draft. A focused native
+ComboBox retains its own Alt+arrow behavior. F3 remains scoped to Find results.
+
+From an unselected queue, Next selects the first visible result and Previous the
+last. At either end navigation stops with an explicit boundary message. Empty
+results disable both buttons and explain their unavailability in command search.
+The command waits for source navigation before accepting another command. Both
+Current HTML and Entire EPUB retain the focused Code context across resources.
+
+Viewport events caused by reflow or automatic caret visibility do not replace an
+explicit change-navigation request. Actual text/caret or pointer navigation can
+cancel it. Capturing view state for a scope change/save does not itself initiate
+linked scrolling.

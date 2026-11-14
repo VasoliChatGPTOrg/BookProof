@@ -168,3 +168,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] DIFF-07 Synchronize scrolling through semantic/structural anchors, with an independent off switch and support for different widths/wrapping.
   - Evidence: Implemented by SYNC-02 and verified by the current core/GUI coverage: matched-token navigation crosses wrapping, markup and chapter splits; Code scrolling retains both editor objects; different-zoom Design anchors align in Pages/Continuous; Manual disables automatic following without changing the group; and target updates suppress feedback. See docs/SYNCHRONIZATION.md. Within-pane Split linkage remains CODE-13.
 
+- [x] DIFF-09 Previous/Next change and existing shortcuts work across files, both scopes, and active filters.
+  - Evidence: The complete native GUI suite passes all 97 checks; the solution builds with zero warnings/errors and core coverage remains 72 passing checks. A real Alt+Up/Down regression crosses two resources in Current HTML and Entire EPUB, retains Code focus, confirms unchanged source/no drafts, respects Pending/query filters, handles empty results and first/last boundaries. Explicit change navigation wins over reflow callbacks; bulk view capture does not initiate following. See docs/CHANGE-NAVIGATION.md.
+

@@ -124,7 +124,6 @@ Acceptance: Formatting and structural edits are semantic, undoable, validated, a
 - [ ] DIFF-03 Source comparison supports side-by-side and inline views with accurate line numbers for each side.
 - [ ] DIFF-05 Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast.
 - [ ] DIFF-08 Provide a change overview/minimap showing hunks and location with keyboard and mouse navigation.
-- [ ] DIFF-09 Previous/Next change and existing shortcuts work across files, both scopes, and active filters.
 - [ ] DIFF-10 Keep ignore spacing/soft hyphens/include hidden and footnote scope explicit and explained.
 - [ ] DIFF-11 Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact.
 - [ ] DIFF-12 Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison.

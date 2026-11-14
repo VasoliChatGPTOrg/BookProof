@@ -71,6 +71,12 @@ public sealed partial class StudioWindow
         }
         foreach(var id in new[]{"accept","reviewed","restore","apply-next"})
             foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=_liveChange!=null;
+        var list=this.FindControl<ListBox>("StudioChanges")!;
+        foreach(var id in new[]{"previous","next"})foreach(var control in Commands.GetValueOrDefault(id)??[])
+        {
+            control.IsEnabled=list.ItemCount>0;
+            ToolTip.SetTip(control,id=="previous"?"Previous visible change (Alt+Up)":"Next visible change (Alt+Down)");
+        }
     }
     private void UpdateEditorContext()
     {
@@ -94,11 +100,14 @@ public sealed partial class StudioWindow
         foreach(var (id,view) in new[]{("view-code",EditorView.Code),("view-split",EditorView.Split),("view-design",EditorView.Design)})
             foreach(var control in Commands.GetValueOrDefault(id)??[])control.Classes.Set("studio-editor-active",State.Editor==view);
     }
-    private void MoveLiveChange(int delta)
+    private async Task MoveLiveChangeAsync(int delta)
     {
         var list=this.FindControl<ListBox>("StudioChanges")!;
-        if(list.ItemCount==0)return;
-        list.SelectedIndex=Math.Clamp(list.SelectedIndex+delta,0,list.ItemCount-1);
+        if(list.ItemCount==0){GlobalStatus.Text="No changes match the current filters.";return;}
+        var next=list.SelectedIndex<0?(delta<0?list.ItemCount-1:0):Math.Clamp(list.SelectedIndex+delta,0,list.ItemCount-1);
+        if(next==list.SelectedIndex){GlobalStatus.Text=delta<0?"First visible change":"Last visible change";return;}
+        list.SelectedIndex=next;
         if(list.SelectedItem!=null)list.ScrollIntoView(list.SelectedItem);
+        await SelectedChangeTask;
     }
 }

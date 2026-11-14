@@ -130,8 +130,10 @@ public sealed partial class StudioWindow
         var pane=SourcePane(title??(side == BookSide.Original ? "ORIGINAL" : "REVISION"), book.Name, view);
         pane.AddHandler(PointerPressedEvent,(_,_)=>
         {
+            CancelChangeNavigation();
             ActivateBookSource(side,State.ActiveResources.GetValueOrDefault(side,path));
         },Avalonia.Interactivity.RoutingStrategies.Bubble,true);
+        pane.AddHandler(PointerWheelChangedEvent,(_,_)=>CancelChangeNavigation(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         return pane;
     }
 

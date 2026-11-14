@@ -1505,6 +1505,37 @@ Test("Selected change explains auxiliary scope and locates external notes in Cur
     studio.CloseTestSession();
 });
 
+Test("Previous Next change shortcuts cross files and scopes respect filters and never edit Code", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));
+    var revised=Task.Run(async()=>
+    {
+        var book=NavigationBook();await book.ReplaceDocumentSourceAsync("book.xhtml",book.GetDocumentSource("book.xhtml").Replace("OCR error","OCR mistake"));
+        await book.ReplaceDocumentSourceAsync("second.xhtml",book.GetDocumentSource("second.xhtml").Replace("Paragraph 20:","Paragraph twenty:"));return book;
+    }).GetAwaiter().GetResult();
+    Pump(studio.LoadBookAsync(BookSide.Revision,revised));studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==2);
+    foreach(var scope in new[]{"current-html","entire-epub"})
+    {
+        Pump(studio.ExecuteAsync(scope));list.SelectedIndex=-1;Pump(studio.ExecuteAsync("next"));
+        Check(studio.State.ActivePath=="book.xhtml"&&((TextChange)list.SelectedItem!).AfterText=="mistake");
+        studio.CodeEditors["Revision:book.xhtml"].TextArea.Focus();
+        var input=studio.Session.Project.After!.Documents.ToDictionary(d=>d.Path,d=>d.Serialize());
+        studio.KeyPress(Key.Down,RawInputModifiers.Alt,PhysicalKey.ArrowDown,null);studio.KeyRelease(Key.Down,RawInputModifiers.Alt,PhysicalKey.ArrowDown,null);Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+        Check(studio.State.ActivePath=="second.xhtml"&&((TextChange)list.SelectedItem!).AfterText=="twenty",$"{scope}: {studio.GlobalStatus.Text}; path={studio.State.ActivePath}; selected={list.SelectedIndex}; drafts={studio.Session.HasDrafts}");
+        Check(studio.CodeEditors["Revision:second.xhtml"].IsKeyboardFocusWithin&&!studio.Session.HasDrafts&&input.All(p=>studio.Session.Project.After.GetDocumentSource(p.Key)==p.Value),"Alt+Down edited source or lost input focus");
+        Pump(studio.ExecuteAsync("next"));Check(studio.GlobalStatus.Text=="Last visible change");
+        studio.KeyPress(Key.Up,RawInputModifiers.Alt,PhysicalKey.ArrowUp,null);studio.KeyRelease(Key.Up,RawInputModifiers.Alt,PhysicalKey.ArrowUp,null);Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+        Check(studio.State.ActivePath=="book.xhtml"&&((TextChange)list.SelectedItem!).AfterText=="mistake");
+        Pump(studio.ExecuteAsync("previous"));Check(studio.GlobalStatus.Text=="First visible change");
+    }
+    Pump(studio.ExecuteAsync("reviewed"));studio.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex=1;Dispatcher.UIThread.RunJobs();Check(list.ItemCount==1);
+    list.SelectedIndex=-1;Pump(studio.ExecuteAsync("next"));Check(((TextChange)list.SelectedItem!).AfterText=="twenty");
+    studio.FindControl<TextBox>("StudioChangeSearch")!.Text="missing query";Dispatcher.UIThread.RunJobs();Check(list.ItemCount==0&&studio.Commands["next"].All(c=>!c.IsEnabled));
+    Check(studio.SearchCommandsFor("Next change").Single().DisabledReason!=null);Pump(studio.ExecuteAsync("next"));Check(studio.GlobalStatus.Text!.Contains("No changes match"));
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

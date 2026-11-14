@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using BookProof.Core;
 
 namespace BookProof.App;
@@ -35,6 +36,7 @@ public sealed partial class StudioWindow
         DocumentTabs.SelectionChanged += async (_, _) =>
         {
             if(_rendering || DocumentTabs.SelectedItem is not TabItem {Tag:DocumentLocation location})return;
+            if(location.Side==State.ActiveSide&&location.Path==State.ActivePath)return;
             ActivateBookSource(location.Side,location.Path);await RefreshLiveAsync();
         };
         this.FindControl<TreeView>("StudioBookTree")!.SelectionChanged += async (_, _) =>
@@ -76,6 +78,12 @@ public sealed partial class StudioWindow
             if(!State.FollowPdf)SelectSyncGroup(SyncPanes.Books);
             else SelectSyncGroup(State.EffectiveSyncGroup|SyncPanes.Pdf);
         };
+        AddHandler(KeyDownEvent,async(_,e)=>
+        {
+            if(e.KeyModifiers!=KeyModifiers.Alt||e.Key is not (Key.Down or Key.Up))return;
+            if(e.Source is Control origin&&(origin is ComboBox||origin.GetVisualAncestors().OfType<ComboBox>().Any()))return;
+            e.Handled=true;await ExecuteAsync(e.Key==Key.Down?"next":"previous");
+        },Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         KeyDown += async (_, e) =>
         {
             if(e.Key==Key.F5&&this.FindControl<TreeView>("StudioBookTree")!.IsKeyboardFocusWithin){e.Handled=true;await ExecuteAsync("refresh-outline");return;}
@@ -173,8 +181,8 @@ public sealed partial class StudioWindow
                     var css=Session.Project.After?.Resources.Keys.FirstOrDefault(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
                     if(css!=null){State.ActiveSide=BookSide.Revision;State.ActivePath=css;State.Scope=BookViewScope.CurrentHtml;State.ViewFor(BookSide.Revision,css).Editor=EditorView.Code;State.Editor=EditorView.Code;await RefreshLiveAsync();}
                     break;
-                case "previous":MoveLiveChange(-1);break;
-                case "next":MoveLiveChange(1);break;
+                case "previous":await MoveLiveChangeAsync(-1);break;
+                case "next":await MoveLiveChangeAsync(1);break;
                 case "accept":case "reviewed":
                     if(_liveChange!=null){Session.MarkReviewed(_liveChange,id=="accept"||!Session.Project.Reviewed.Contains(_liveChange.Fingerprint));FilterLiveChanges();UpdateLiveCorrection();SaveLabel.Text="● Unsaved";}
                     break;

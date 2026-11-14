@@ -82,7 +82,10 @@ public sealed partial class StudioWindow
     private void DisposeSynchronization(){CancelSynchronization();_navigationMap?.Dispose();_navigationMap=null;_navigationBefore=_navigationAfter=null;_syncReading.Clear();_syncDetail=null;}
     private void NavigationChanged(BookSide side,bool reading)
     {
-        if(_rendering||_restoringLocations||_synchronizing||_applyingChangeNavigation||_closed||FileWriteInProgress||ActiveSyncPane!=(side==BookSide.Original?SyncPanes.Original:SyncPanes.Revision))return;
+        if(_rendering||_restoringLocations||_capturingWorkspaceReading||_synchronizing||_applyingChangeNavigation||_closed||FileWriteInProgress||ActiveSyncPane!=(side==BookSide.Original?SyncPanes.Original:SyncPanes.Revision))return;
+        // Reflow/caret visibility can emit scroll events while an explicit change is loading.
+        // Actual pointer input cancels that navigation at the source pane boundary instead.
+        if(reading&&!SelectedChangeTask.IsCompleted&&_changeNavigationCancellation is {IsCancellationRequested:false})return;
         CancelChangeNavigation();
         _syncReading[side]=reading;
         if(State.EffectiveSyncMode==SynchronizationMode.Locked&&State.SyncScrolling&&SyncUnavailable()==null)StartSynchronization(false);

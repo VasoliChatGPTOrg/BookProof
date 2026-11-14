@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
 {
     private readonly Dictionary<BookSide,ScrollViewer> _codeBookScrolls=[];
     private readonly Dictionary<BookSide,Book> _renderedBooks=[];
-    private bool _restoringLocations,_focusRestoredDocument;
+    private bool _restoringLocations,_focusRestoredDocument,_capturingWorkspaceReading;
     private async Task SetBookScopeAsync(BookViewScope scope)
     {
         CaptureWorkspaceReading();
@@ -24,6 +24,9 @@ public sealed partial class StudioWindow
     private void CaptureWorkspaceReading()
     {
         if(_restoringLocations||Mockup)return;
+        _capturingWorkspaceReading=true;
+        try
+        {
         foreach(var side in Enum.GetValues<BookSide>())
         {
             if(!_renderedBooks.TryGetValue(side,out var book)||!ReferenceEquals(book,Session.BookFor(side)))continue;
@@ -33,6 +36,8 @@ public sealed partial class StudioWindow
             else if(_scrolls.FirstOrDefault(p=>p.Key.StartsWith(side+":",StringComparison.Ordinal)).Value is {} scroll)CaptureDesignReading(side,scroll);
         }
         CapturePdfReading();
+        }
+        finally{_capturingWorkspaceReading=false;}
     }
     private void StoreReading(ReadingPosition reading)
     {

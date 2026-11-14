@@ -65,8 +65,8 @@ public sealed partial class StudioWindow
         _livePdfViewport=scroll;
         Place(grid,scroll,1);scroll.SizeChanged+=(_,_)=>ApplyLivePdfZoom();scroll.ScrollChanged+=(_,_)=>CapturePdfReading();
         var pane=SourcePane("ORIGINAL PDF",Session.Project.PdfName??"PDF",grid);pane.Tag="pdf-reference";
-        pane.AddHandler(PointerPressedEvent,(_,_)=>ActivatePdfSource(),Avalonia.Interactivity.RoutingStrategies.Bubble,true);
-        pane.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivatePdfSource(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        pane.AddHandler(PointerPressedEvent,(_,_)=>{CancelChangeNavigation();ActivatePdfSource();},Avalonia.Interactivity.RoutingStrategies.Bubble,true);
+        pane.AddHandler(PointerWheelChangedEvent,(_,_)=>{CancelChangeNavigation();ActivatePdfSource();},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         pane.GotFocus+=(_,_)=>{if(!_rendering&&!_restoringLocations&&!_synchronizing)ActivatePdfSource();};
         return pane;
     }

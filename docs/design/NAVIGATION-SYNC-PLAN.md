@@ -49,3 +49,14 @@ anchors must remain explicit rather than jumping to an invented location.
 
 The active backlog remains authoritative. This plan orders the work and does not
 mark any listed feature as implemented.
+
+## Verified progress
+
+- Completed: MODE-05, MODE-06, FLOW-06, SYNC-01, SYNC-02, DIFF-06, DIFF-07 and DIFF-09.
+- Remaining priority work includes stable diff selection/staleness (DIFF-13),
+  complete navigation in every scope (FLOW-12), within-pane Code/Design selection
+  and optional scrolling (CODE-12/CODE-13), and richer PDF anchor/provenance and
+  numbering/retention behavior (PDF-06/PDF-07/PDF-12).
+
+Use COMPLETED.md for exact verification evidence. This progress record does not
+claim completion of the remaining priority group or of the broader backlog.
