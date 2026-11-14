@@ -432,6 +432,27 @@ await Test("Paragraph style selection rejects originals and stale drafts and map
     try{await session.ApplyStyleAsync(selection,"heading-1");}catch(InvalidOperationException){rejected=true;}
     Check(rejected&&buffer.Draft.Contains("Pending text")&&!session.CanUndo);
 });
+await Test("Imported paragraph styles keep common CSS specificity and legacy catalogs migrate safely", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    await book.ReplaceDocumentSourceAsync("book.xhtml","<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Style specificity</title><style>p.prose { font-size: 12px; color: #123456; }</style></head><body><p class='prose'>Imported paragraph</p></body></html>");
+    var session=new EditingSession(new ReviewProject { After=book });
+    var imported=BookStyles.Catalog(book).Single(s=>s.Id=="class:prose");
+    Check(imported.Tag=="p"&&imported.Properties["font-size"]=="12px");
+    imported.Properties["font-size"]="18pt";await session.ModifyStyleAsync(imported);
+    using(var design=new DesignDocument(session.Project.After!.GetDocumentSource("book.xhtml"),session.Project.After,"book.xhtml"))
+        Check(design.Formatting(design.Blocks[0])["font-size"]=="24px","The original p.class rule overrode the edited style");
+    Check(session.Project.After!.GetDocumentSource("book.xhtml").Contains("font-size: 12px"),"Imported CSS was rewritten");
+    await session.ModifyStyleAsync(BookStyles.Copy(BookStyles.Defaults[0]));
+    book=session.Project.After!;var path=book.Resources.Keys.Single(k=>k.Contains("bookproof"));
+    var legacy=Encoding.UTF8.GetString(book.Resources[path]).Replace("named styles v2","named styles v1").Replace("p.bp-body {",".bp-body {").Replace("p.prose {",".prose {");
+    book.Resources[path]=Encoding.UTF8.GetBytes(legacy);
+    Check(BookStyles.Catalog(book).Single(s=>s.Id=="class:prose").Properties["font-size"]=="18pt");
+    await session.ModifyStyleAsync(BookStyles.Copy(BookStyles.Defaults[0]));
+    var updated=Encoding.UTF8.GetString(session.Project.After!.Resources[path]);
+    Check(updated.StartsWith("/* BookProof named styles v2")&&updated.Contains("p.prose {")&&updated.Contains("p.bp-body {"));
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

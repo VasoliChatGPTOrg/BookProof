@@ -13,6 +13,14 @@ a styled paragraph. Existing IDs, classes, inline emphasis, and links are kept.
 Original/PDF sources are read only, and stale selections cannot edit a different
 paragraph. Existing styles keep their tag; a new style may choose another tag.
 
+Imported paragraph classes are listed with supported declarations from simple
+class/tag rules. A consistent paragraph tag is inferred when the class has one.
+Generated rules include that tag, for example `p.bp-body` or `h1.bp-heading-1`, so
+ordinary imported `p.class` rules do not unintentionally defeat style edits.
+Original stylesheets remain unchanged; more specific/important rules and inline
+styles still require explicit cascade review. Character-only classes remain in
+the book and are not offered as paragraph styles.
+
 Each saved style owns a stable class and exactly one deterministic CSS rule in
 a shared, manifest-registered stylesheet. Repeated modifications update that
 rule. The editor does not add inline declarations or a fresh class on each edit.
@@ -44,3 +52,7 @@ Dark document paper is a reading preference, separate from named styles. It
 overrides text/highlight colors in the native reading view without modifying
 style definitions. The style dialog's light preview and generated CSS retain the
 actual book colors, including CSS RGBA hex alpha ordering.
+
+Generated stylesheet metadata is now version 2. Version 1 catalogs remain
+readable and migrate in place when saved, preserving style names, IDs, classes,
+properties, resource links, and the original imported CSS.

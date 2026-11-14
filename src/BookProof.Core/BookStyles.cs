@@ -5,14 +5,17 @@ using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using AngleSharp.Dom;
+using AngleSharp.Css.Dom;
+using AngleSharp.Css.Parser;
 
 namespace BookProof.Core;
 
 public sealed record NamedStyle(string Id, string Name, string? Tag, string ClassName, Dictionary<string, string> Properties)
 {
     public override string ToString() => Name;
-    [JsonIgnore] public string Selector => "." + CssIdentifier(ClassName);
-    [JsonIgnore] public string Css => Selector + " {\n" + string.Join("\n", Properties.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"  {p.Key}: {p.Value};")) + "\n}";
+    [JsonIgnore] public string Selector => (Tag??"") + "." + CssIdentifier(ClassName);
+    [JsonIgnore] public string Css => Rule(Selector);
+    internal string Rule(string selector)=>selector + " {\n" + string.Join("\n", Properties.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"  {p.Key}: {p.Value};")) + "\n}";
 
     public static string CssIdentifier(string value)
     {
@@ -30,7 +33,8 @@ public sealed record NamedStyle(string Id, string Name, string? Tag, string Clas
 /// <summary>Named styles have one reusable class and one rule in a registered EPUB stylesheet.</summary>
 public static class BookStyles
 {
-    private const string Header = "/* BookProof named styles v1\n";
+    private const string Header = "/* BookProof named styles v2\n";
+    private const string LegacyHeader = "/* BookProof named styles v1\n";
     private static readonly HashSet<string> Tags = ["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote"];
     public static IReadOnlyList<NamedStyle> Defaults { get; } = CreateDefaults();
 
@@ -39,8 +43,40 @@ public static class BookStyles
         var managed = ReadManaged(book).Styles;
         var result = Defaults.Select(s => managed.FirstOrDefault(m => m.Id == s.Id) ?? Copy(s)).ToList();
         result.AddRange(managed.Where(s => result.All(r => r.Id != s.Id)));
-        foreach(var token in book.AllDocuments.SelectMany(d => d.Dom.Body?.QuerySelectorAll("[class]").AsEnumerable() ?? Enumerable.Empty<IElement>()).SelectMany(e => e.ClassList).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
-            if(result.All(s => s.ClassName != token)) result.Add(new("class:" + token, token, null, token, []));
+        var classes=book.AllDocuments.SelectMany(d=>DesignDocument.GetBlocks(d.Dom)).SelectMany(e=>e.ClassList.Select(token=>(Token:token,Tag:e.LocalName))).GroupBy(x=>x.Token,StringComparer.Ordinal).OrderBy(g=>g.Key,StringComparer.Ordinal);
+        var rules=ReadSimpleRules(book);
+        foreach(var group in classes)
+        {
+            var token=group.Key;if(result.Any(s=>s.ClassName==token))continue;
+            var tags=group.Select(x=>x.Tag).Distinct(StringComparer.Ordinal).ToArray();
+            var tag=tags.Length==1&&Tags.Contains(tags[0])?tags[0]:null;
+            var style=new NamedStyle("class:"+token,token,tag,token,[]);
+            foreach(var selector in new[]{"."+NamedStyle.CssIdentifier(token),style.Selector}.Distinct())
+                if(rules.TryGetValue(selector,out var properties))foreach(var pair in properties)style.Properties[pair.Key]=pair.Value;
+            result.Add(style);
+        }
+        return result;
+    }
+
+    private static Dictionary<string,Dictionary<string,string>> ReadSimpleRules(Book book)
+    {
+        var result=new Dictionary<string,Dictionary<string,string>>(StringComparer.Ordinal);
+        var parser=new CssParser();
+        foreach(var css in book.AllDocuments.SelectMany(d=>d.Dom.QuerySelectorAll("style")).Select(s=>s.TextContent).Distinct(StringComparer.Ordinal))
+            foreach(var rule in parser.ParseStyleSheet(css).Rules.OfType<ICssStyleRule>())
+                foreach(var selector in rule.SelectorText.Split(',').Select(s=>s.Trim()))
+                {
+                    if(!result.TryGetValue(selector,out var values))result[selector]=values=[];
+                    foreach(var property in rule.Style)
+                    {
+                        try
+                        {
+                            var safe=Validate(new("import","Imported style",null,"import",new() { [property.Name]=property.Value }));
+                            values[property.Name]=safe.Properties[property.Name];
+                        }
+                        catch(InvalidDataException) { /* Unsupported imported declarations remain in their original stylesheet. */ }
+                    }
+                }
         return result;
     }
 
@@ -133,7 +169,7 @@ public static class BookStyles
         var owned=ReadManaged(book).Styles.Select(s=>s.ClassName).Concat(Defaults.Select(s=>s.ClassName)).Where(c=>c.StartsWith("bp-",StringComparison.Ordinal)).ToArray();
         foreach(var token in owned)element.ClassList.Remove(token);
         element.ClassList.Add(style.ClassName);document.Dirty=true;
-        if(style.Properties.Count>0||style.Tag!=null)Save(book,style);
+        if(style.Properties.Count>0||!style.Id.StartsWith("class:",StringComparison.Ordinal))Save(book,style);
     }
 
     private static (string? Path, List<NamedStyle> Styles) ReadManaged(Book book)
@@ -141,25 +177,27 @@ public static class BookStyles
         foreach(var (path, bytes) in book.Resources.Where(r => r.Key.EndsWith(".css", StringComparison.OrdinalIgnoreCase)))
         {
             var css = Encoding.UTF8.GetString(bytes);
-            if(!css.StartsWith(Header, StringComparison.Ordinal)) continue;
-            var end = css.IndexOf("\n*/", Header.Length, StringComparison.Ordinal);
+            var legacy=css.StartsWith(LegacyHeader,StringComparison.Ordinal);
+            var header=legacy?LegacyHeader:Header;
+            if(!css.StartsWith(header, StringComparison.Ordinal)) continue;
+            var end = css.IndexOf("\n*/", header.Length, StringComparison.Ordinal);
             if(end < 0) throw new InvalidDataException("The named styles catalog is damaged: " + path);
             List<NamedStyle> styles;
-            try { styles = JsonSerializer.Deserialize<List<NamedStyle>>(css[Header.Length..end]) ?? throw new JsonException(); }
+            try { styles = JsonSerializer.Deserialize<List<NamedStyle>>(css[header.Length..end]) ?? throw new JsonException(); }
             catch(JsonException ex) { throw new InvalidDataException("The named styles catalog is damaged: " + path, ex); }
             styles = styles.Select(Validate).OrderBy(s => s.Id, StringComparer.Ordinal).ToList();
-            if(styles.Select(s => s.Id).Distinct().Count() != styles.Count || styles.Select(s => s.ClassName).Distinct().Count() != styles.Count || css != Serialize(styles))
+            if(styles.Select(s => s.Id).Distinct().Count() != styles.Count || styles.Select(s => s.ClassName).Distinct().Count() != styles.Count || css != Serialize(styles,legacy))
                 throw new InvalidDataException("The generated named stylesheet was changed outside the style editor; preserve and review it in source before editing styles: " + path);
             return (path, styles);
         }
         return (null, []);
     }
 
-    private static string Serialize(List<NamedStyle> styles)
+    private static string Serialize(List<NamedStyle> styles,bool legacy=false)
     {
         // Escape slashes so user-defined names can never terminate the metadata comment.
         var metadata = JsonSerializer.Serialize(styles.Select(s => s with { Properties=s.Properties.OrderBy(p => p.Key, StringComparer.Ordinal).ToDictionary() })).Replace("/", "\\u002F");
-        return Header + metadata + "\n*/\n\n" + string.Join("\n\n", styles.Select(s => s.Css)) + "\n";
+        return (legacy?LegacyHeader:Header) + metadata + "\n*/\n\n" + string.Join("\n\n", styles.Select(s => legacy?s.Rule("."+NamedStyle.CssIdentifier(s.ClassName)):s.Css)) + "\n";
     }
 
     private static string NewPath(Book book)
