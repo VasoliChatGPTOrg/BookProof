@@ -72,7 +72,6 @@ Acceptance: Edits survive Code/Design switching and export/reopen while retainin
 
 ## 5. Pages, continuous flow, and EPUB scope — P0/P1 — M02/M03/M05
 
-- [ ] FLOW-06 Switching to Current HTML selects the file at the current location; switching back to Entire EPUB retains that location.
 - [ ] FLOW-07 Distinguish rendered editor page numbers, printed EPUB page labels, and physical PDF page indices in status and navigation.
 - [ ] FLOW-08 Define page size, margins, zoom, and wrapping as view preferences with a clear reset action.
 - [ ] FLOW-10 Use lazy loading/virtualization for large books while retaining selections and accurate locations as visible blocks are recycled.

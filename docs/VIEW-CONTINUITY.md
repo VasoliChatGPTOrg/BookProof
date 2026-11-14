@@ -31,3 +31,13 @@ These optional workspace fields are copied and bounded during project save/load.
 Unsupported semantic targets remain unresolved rather than gaining invented
 coordinates. Configurable synchronization groups and Locked/Manual linkage build
 on this state and remain tracked in the navigation/synchronization priority plan.
+
+## Scope navigation (FLOW-06)
+
+The reading resource is remembered separately for Original and Revision. Current
+HTML selects the file containing each source viewport, even when the input caret
+is still in an earlier chapter. Entire EPUB restores that resource/block and
+fraction rather than jumping to the first spine file. Source scopes and paper
+flows are presentation preferences; neither applies a draft nor modifies EPUB
+bytes. The native two-spine regression exercises both scope transitions with a
+heading beyond the initial viewport and Pages/Continuous reflow.
