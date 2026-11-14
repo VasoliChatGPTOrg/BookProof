@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:studio="clr-namespace:BookProof.App">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
@@ -29,4 +29,5 @@
   <Style Selector="Window.studio TextBox"><Setter Property="MinWidth" Value="0"/><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="6,4"/></Style>
   <Style Selector="Window.studio ComboBox"><Setter Property="Padding" Value="6,3"/></Style>
   <Style Selector="Window.studio TabItem"><Setter Property="Padding" Value="9,4"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style Selector="studio|DocumentFlowPanel"><Setter Property="Paper" Value="{DynamicResource Studio.Surface}"/><Setter Property="Edge" Value="{DynamicResource Studio.Border}"/><Setter Property="Ink" Value="{DynamicResource Studio.Muted}"/></Style>
 </Styles>

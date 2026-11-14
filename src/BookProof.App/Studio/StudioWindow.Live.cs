@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
         source.PropertyChanged += (_, e) => { if (e.Property == TextBox.SelectionStartProperty || e.Property == TextBox.SelectionEndProperty) { state.SelectionStart=source.SelectionStart; state.SelectionEnd=source.SelectionEnd; } };
         source.TextChanged += (_, _) =>
         {
-            if (_rendering || buffer.ReadOnly) return;
+            if (_rendering || buffer.ReadOnly || source.Text == buffer.Draft) return;
             Session.UpdateDraft(buffer,source.Text ?? ""); SaveLabel.Text = "● Draft";
             DocumentStatus.Text = buffer.Error ?? $"{buffer.Path} · valid draft · {source.CaretIndex}";
         };
@@ -108,23 +108,22 @@ public sealed partial class StudioWindow
     private Control LiveDesign(SourceBuffer buffer)
     {
         var model = new DesignDocument(buffer.ValidPreview); _designDocuments.Add(model);
-        var stack = new StackPanel { Margin = new Thickness(28,18), Spacing = 12 };
+        var flow = new DocumentFlowPanel { Flow=State.Flow };
         foreach (var element in model.Blocks)
         {
             var heading = element.LocalName.StartsWith('h') && element.LocalName.Length == 2;
             var display = new SelectableTextBlock { FontFamily=Serif, FontSize=heading?24:16, LineHeight=heading?32:26, TextWrapping=TextWrapping.Wrap, FontWeight=heading?FontWeight.Bold:FontWeight.Normal };
             AddInlines(display.Inlines!, element);
-            if (buffer.ReadOnly) { stack.Children.Add(display); continue; }
+            if (buffer.ReadOnly) { flow.Children.Add(display); continue; }
             var edit = new TextBox { Text=element.TextContent, FontFamily=Serif, FontSize=heading?24:16, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Children={display,edit} };
             display.PointerPressed += (_, e) => { if(e.ClickCount==2) { display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0; } };
             edit.GotFocus += (_, _) => { _activeText=edit; State.ActiveSide=buffer.Side;State.ActivePath=buffer.Path; State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
-            edit.TextChanged += (_, _) => { if(_rendering)return;model.ReplaceBlockText(element,edit.Text??"");Session.UpdateDraft(buffer,model.Source);SaveLabel.Text="● Draft"; };
+            edit.TextChanged += (_, _) => { if(_rendering || (edit.Text??"")==element.TextContent)return;model.ReplaceBlockText(element,edit.Text??"");Session.UpdateDraft(buffer,model.Source);SaveLabel.Text="● Draft"; };
             edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element);display.IsVisible=true;edit.IsVisible=false; };
-            ToolTip.SetTip(cell,"Double-click to edit this paragraph");stack.Children.Add(cell);
+            ToolTip.SetTip(cell,"Double-click to edit this paragraph");flow.Children.Add(cell);
         }
-        var paper = new Border { Classes={"studio-paper"},Child=stack,Margin=new Thickness(8),MinHeight=500 };
-        var scroll = new ScrollViewer { Content=paper }; _scrolls[buffer.Side+":"+buffer.Path]=scroll;
+        var scroll = new ScrollViewer { Content=flow }; _scrolls[buffer.Side+":"+buffer.Path]=scroll;
         return scroll;
     }
     private static void AddInlines(InlineCollection target, INode node, bool bold=false, bool italic=false)

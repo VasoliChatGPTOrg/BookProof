@@ -186,6 +186,20 @@ Test("Contextual editor switch changes one source and original stays read only",
     studio.Close();
 });
 
+Test("Pages and Continuous are view-only layouts of the same document", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    var book=Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult();
+    Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    var before=book.GetDocumentSource("book.xhtml");
+    Pump(studio.ExecuteAsync("pages"));Dispatcher.UIThread.RunJobs();
+    Check(studio.State.Flow==DocumentFlow.Pages);
+    Pump(studio.ExecuteAsync("continuous"));Dispatcher.UIThread.RunJobs();
+    Check(studio.State.Flow==DocumentFlow.Continuous);
+    Check(book.GetDocumentSource("book.xhtml")==before && !studio.Session.HasDrafts);
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

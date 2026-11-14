@@ -17,3 +17,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] MODE-04 Kontrole menjaju aktivni EPUB pane; original ostaje read-only; PDF nema Code/Design niti HTML scope.
   - Provera: Contextual editor switch changes one source and original stays read only: GUI check. PDF is excluded from BookSide/editor state and has no HTML editor controls.
 
+- [x] FLOW-01 Prikazati jedan HTML/XHTML fajl kao stranice sa prelomima ili kao neprekidni dokument.
+  - Provera: Pages and Continuous are view-only layouts of the same document: GUI regression passes; custom paper panel preserves source and handles oversized nonbreaking blocks without clipping.
+

@@ -1,0 +1,73 @@
+using System.Globalization;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using BookProof.Core;
+
+namespace BookProof.App;
+
+/// <summary>View-only paper geometry: source documents never acquire pagination markup.</summary>
+public sealed class DocumentFlowPanel : Panel
+{
+    public static readonly StyledProperty<IBrush?> PaperProperty = AvaloniaProperty.Register<DocumentFlowPanel,IBrush?>(nameof(Paper));
+    public static readonly StyledProperty<IBrush?> EdgeProperty = AvaloniaProperty.Register<DocumentFlowPanel,IBrush?>(nameof(Edge));
+    public static readonly StyledProperty<IBrush?> InkProperty = AvaloniaProperty.Register<DocumentFlowPanel,IBrush?>(nameof(Ink));
+    public IBrush? Paper { get=>GetValue(PaperProperty);set=>SetValue(PaperProperty,value); }
+    public IBrush? Edge { get=>GetValue(EdgeProperty);set=>SetValue(EdgeProperty,value); }
+    public IBrush? Ink { get=>GetValue(InkProperty);set=>SetValue(InkProperty,value); }
+    public DocumentFlow Flow { get; init; }
+    private readonly PageBackdrop _backdrop;
+    public DocumentFlowPanel() { _backdrop=new PageBackdrop(this){IsHitTestVisible=false};Children.Add(_backdrop); }
+    private readonly List<Rect> _papers=[];
+    private readonly List<Rect> _positions=[];
+    public int PageCount=>_papers.Count;
+    private const double Gap=18,Inset=25;
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        _papers.Clear();_positions.Clear();
+        var width=Math.Min(740,Math.Max(180,double.IsFinite(availableSize.Width)?availableSize.Width-16:600));
+        var pageHeight=width*1.4142;
+        var top=8d;var cursor=top+Inset;var start=top;var currentHeight=pageHeight;
+        foreach(var child in Children.Skip(1))
+        {
+            child.Measure(new Size(width-2*Inset,double.PositiveInfinity));
+            var h=child.DesiredSize.Height;
+            if(Flow==DocumentFlow.Pages&&cursor>start+Inset&&cursor+h>start+currentHeight-Inset-22)
+            {
+                _papers.Add(new Rect(8,start,width,currentHeight));start+=currentHeight+Gap;cursor=start+Inset;currentHeight=pageHeight;
+            }
+            // A nonbreaking table/paragraph can be taller than a normal sheet; retain its content.
+            if(Flow==DocumentFlow.Pages)currentHeight=Math.Max(currentHeight,h+2*Inset+22);
+            _positions.Add(new Rect(8+Inset,cursor,width-2*Inset,h));cursor+=h+12;
+        }
+        var lastHeight=Flow==DocumentFlow.Pages?currentHeight:Math.Max(100,cursor-start+Inset);
+        _papers.Add(new Rect(8,start,width,lastHeight));
+        return new Size(width+16,start+lastHeight+8);
+    }
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        _backdrop.Arrange(new Rect(finalSize));
+        for(var i=1;i<Children.Count&&i-1<_positions.Count;i++)Children[i].Arrange(_positions[i-1]);
+        _backdrop.InvalidateVisual();
+        return finalSize;
+    }
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if(change.Property==PaperProperty||change.Property==EdgeProperty||change.Property==InkProperty)_backdrop?.InvalidateVisual();
+    }
+    private sealed class PageBackdrop(DocumentFlowPanel owner):Control
+    {
+        public override void Render(DrawingContext context)=>owner.DrawPaper(context);
+    }
+    private void DrawPaper(DrawingContext context)
+    {
+        for(var i=0;i<_papers.Count;i++)
+        {
+            var p=_papers[i];context.DrawRectangle(Paper,Edge==null?null:new Pen(Edge,1),p,3,3);
+            if(Flow!=DocumentFlow.Pages)continue;
+            var number=new FormattedText((i+1).ToString(),CultureInfo.InvariantCulture,FlowDirection.LeftToRight,Typeface.Default,11,Ink);
+            context.DrawText(number,new Point(p.X+(p.Width-number.Width)/2,p.Bottom-22));
+        }
+    }
+}
