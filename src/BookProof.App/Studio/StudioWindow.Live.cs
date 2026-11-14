@@ -59,7 +59,14 @@ public sealed partial class StudioWindow
             {
                 if (book == null) continue;
                 var parent = new TreeViewItem { Header = side + " · " + book.Name, IsExpanded = true };
-                foreach (var doc in book.AllDocuments) parent.Items.Add(new TreeViewItem { Header = doc.Path, Tag = new DocumentLocation(side,doc.Path) });
+                foreach (var doc in book.AllDocuments)
+                {
+                    var file=new TreeViewItem{Header=doc.Path,Tag=new DocumentLocation(side,doc.Path)};
+                    var source=Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==doc.Path)?.ValidPreview??doc.Serialize();
+                    foreach(var mark in Book.GetSourceOutline(source))
+                        file.Items.Add(new TreeViewItem{Header=mark.Label,Tag=new DocumentLocation(side,doc.Path,mark.Id){SourceOffset=mark.Offset}});
+                    parent.Items.Add(file);
+                }
                 tree.Items.Add(parent);
             }
             DocumentTabs.Items.Clear();

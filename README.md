@@ -50,7 +50,11 @@ GitHub Actions workflow **Build desktop apps** pri svakom push-u, pull request-u
 
 Paketi su **self-contained**: .NET Runtime i SDK nisu potrebni na korisničkom računaru. Arhivu prvo u celosti raspakovati. `samples/`, licence i uputstvo `START-HERE.txt` su uključeni. Svaki paket ima SHA-256 kontrolnu sumu.
 
-Za razvojne buildove otvoriti **Actions → Build desktop apps → uspešan run → Artifacts** i preuzeti paket za svoj sistem. Actions artefakti se čuvaju 30 dana i zahtevaju pristup repozitorijumu. Tag oblika `v0.2.0` pokreće iste buildove i objavljuje sve arhive i kontrolne sume na GitHub **Releases**, gde ostaju dostupne i nakon isteka Actions artefakata. Release se objavljuje tek kad testovi i svih sedam buildova prođu.
+**Novi GUI je u verziji 0.3.0.** Arhive verzije 0.2 sadrže prethodni UI.
+Za novi UI preuzeti artefakt uspešnog **main** builda verzije **0.3.0**;
+stara preuzeta arhiva se ne ažurira git push-om.
+
+Za razvojne buildove otvoriti **Actions → Build desktop apps → uspešan run → Artifacts** i preuzeti paket za svoj sistem. Actions artefakti se čuvaju 30 dana i zahtevaju pristup repozitorijumu. Tag oblika `v0.3.0` pokreće iste buildove i objavljuje sve arhive i kontrolne sume na GitHub **Releases**, gde ostaju dostupne i nakon isteka Actions artefakata. Release se objavljuje tek kad testovi i svih sedam buildova prođu.
 
 Na Windowsu pokrenuti `BookProof.exe` ili `BookProof.cmd`; na Linuxu `./BookProof.sh`; na macOS-u otvoriti `BookProof.app` ili pokrenuti `./BookProof.sh`. Argument `--demo` učitava primere. Linux zahteva grafički desktop sa X11/XWayland i fontconfig/X11 sistemskim bibliotekama. macOS paketi nisu potpisani niti notarizovani. Buildovi za druge arhitekture mogu da se kompajliraju sa jednog računara, ali izvršavanje treba proveriti na ciljnom sistemu.
 

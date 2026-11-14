@@ -65,6 +65,7 @@ def package(runtime: str, publish_dir: Path, output_dir: Path) -> Path:
             + ("Run BookProof.exe or BookProof.cmd.\n" if runtime.startswith("win-") else
                "Open BookProof.app or run ./BookProof.sh. This build is unsigned and not notarized.\n" if runtime.startswith("osx-") else
                "Run ./BookProof.sh on an X11/XWayland desktop (glibc, fontconfig and X11 libraries required).\n")
+            + "This build opens the new workspace UI by default; no preview flag is required.\n"
             + "Use --demo to load the included samples. See README.md for editing and workspace controls.\n",
             encoding="utf-8")
         if archive_path.suffix == ".gz":

@@ -30,11 +30,15 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(digest, hashlib.sha256(archive.read_bytes()).hexdigest())
                     if runtime.startswith("linux-"):
                         with tarfile.open(archive) as tar:
+                            start = next(x for x in tar.getmembers() if x.name.endswith("/START-HERE.txt"))
+                            self.assertIn(b"new workspace UI by default", tar.extractfile(start).read())
                             launcher = next(x for x in tar.getmembers() if x.name.endswith("/BookProof.sh"))
                             self.assertTrue(launcher.mode & stat.S_IXUSR)
                             self.assertIn(b'exec "./BookProof" "$@"', tar.extractfile(launcher).read())
                     else:
                         with zipfile.ZipFile(archive) as z:
+                            start = next(p for p in z.namelist() if p.endswith("/START-HERE.txt"))
+                            self.assertIn(b"new workspace UI by default", z.read(start))
                             if runtime.startswith("osx-"):
                                 binary = next(x for x in z.infolist() if x.filename.endswith("/Contents/MacOS/BookProof"))
                                 self.assertTrue((binary.external_attr >> 16) & stat.S_IXUSR)

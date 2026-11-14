@@ -27,99 +27,81 @@ var project = new ReviewProject
     Before = Task.Run(() => Book.LoadAsync(Path.Combine(root, "samples/original.html"))).GetAwaiter().GetResult(),
     After = Task.Run(() => Book.LoadAsync(Path.Combine(root, "samples/revision.epub"))).GetAwaiter().GetResult(),
 };
-var window = new MainWindow();
-Set("_project", project);
+var window = (StudioWindow)BookProof.App.App.CreateMainWindow([]);
 window.Show();
-Pump((Task)Call("RefreshAsync")!);
+Pump(window.LoadBookAsync(BookSide.Original,project.Before!));
+Pump(window.LoadBookAsync(BookSide.Revision,project.After!));
 
+Test("Application assembly no longer contains the legacy GUI", () =>
+{
+    Check(typeof(StudioWindow).Assembly.GetType("BookProof.App.MainWindow")==null);
+    Check(!Avalonia.Platform.AssetLoader.Exists(new Uri("avares://BookProof/MainWindow.axaml")));
+    Check(BookProof.App.App.CreateMainWindow([]) is StudioWindow {Mockup:false});
+});
 Test("Compact ribbon collapses and expands", () =>
 {
-    var ribbon = Find<TabControl>("Ribbon");
-    Call("ToggleRibbon_Click", null, new RoutedEventArgs());
-    Check(ribbon.Classes.Contains("collapsed"));
-    Call("ToggleRibbon_Click", null, new RoutedEventArgs());
-    Check(!ribbon.Classes.Contains("collapsed"));
+    Pump(window.ExecuteAsync("collapse-ribbon"));Check(window.Ribbon.Classes.Contains("collapsed"));
+    Pump(window.ExecuteAsync("collapse-ribbon"));Check(!window.Ribbon.Classes.Contains("collapsed"));
 });
 Test("EPUB tree opens a heading at its source offset", () =>
 {
-    var tree = Find<TreeView>("FileTree");
-    var reading = (TreeViewItem)tree.Items[0]!;
-    var file = (TreeViewItem)reading.Items[0]!;
-    var heading = (TreeViewItem)file.Items[0]!;
-    tree.SelectedItem = heading;
-    Dispatcher.UIThread.RunJobs();
-    var tabs = Find<TabControl>("HtmlTabs");
-    var editor = (TextBox)((TabItem)tabs.SelectedItem!).Content!;
-    Check(!editor.IsReadOnly && editor.Text![editor.CaretIndex..].StartsWith("<h1"), "Heading navigation missed source tag");
+    Pump(window.ExecuteAsync("view-code"));
+    var tree=Find<TreeView>("StudioBookTree");
+    var book=(TreeViewItem)tree.Items[0]!;var file=(TreeViewItem)book.Items[0]!;
+    var heading=(TreeViewItem)file.Items[0]!;tree.SelectedItem=heading;Dispatcher.UIThread.RunJobs();
+    var editor=window.CodeEditors["Revision:book.xhtml"];
+    Check(!editor.IsReadOnly&&editor.Text[editor.SelectionStart..].StartsWith("<h1"),"Heading navigation missed source tag");
 });
-Test("Source tabs keep drafts while navigating and apply with Undo", () =>
+Test("Source buffers keep drafts while navigating and apply with Undo", () =>
 {
-    var tabs = Find<TabControl>("HtmlTabs");
-    var mainTab = (TabItem)tabs.SelectedItem!;
-    var editor = (TextBox)mainTab.Content!;
-    editor.Text = editor.Text!.Replace("OCR error", "OCR correction");
-    Call("OpenSource", false, "nav.xhtml", null);
-    Check(tabs.ItemCount == 2);
-    tabs.SelectedItem = mainTab;
-    Check(editor.Text!.Contains("OCR correction"));
-    var previous = Get<ReviewProject>("_project").After;
-    Pump((Task)Call("ApplyHtmlDraftsAsync")!);
-    Check(previous != Get<ReviewProject>("_project").After);
-    Check(Get<ReviewProject>("_project").After!.GetDocumentSource("book.xhtml").Contains("OCR correction"));
-    Check(Get<Stack<byte[]>>("_undo").Count == 1);
-    var before = Task.Run(() => Book.LoadBytesAsync("undo.epub", Get<Stack<byte[]>>("_undo").Peek())).GetAwaiter().GetResult();
-    Check(before.GetDocumentSource("book.xhtml").Contains("OCR error"));
+    var buffer=window.Session.Open(BookSide.Revision,"book.xhtml");
+    window.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","OCR correction"));
+    var nav=window.Session.Open(BookSide.Revision,"nav.xhtml");
+    window.ActivateBookSource(BookSide.Revision,nav.Path);Pump(window.ExecuteAsync("view-code"));
+    window.ActivateBookSource(BookSide.Revision,buffer.Path);Pump(window.RefreshLiveAsync());
+    Check(window.CodeEditors["Revision:book.xhtml"].Text.Contains("OCR correction"));
+    var previous=window.Session.Project.After;
+    Pump(window.ExecuteAsync("apply-drafts"));
+    Check(!ReferenceEquals(previous,window.Session.Project.After)&&window.Session.CanUndo);
+    Check(window.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR correction"));
+    Pump(window.ExecuteAsync("undo"));
+    Check(window.Session.Project.After.GetDocumentSource("book.xhtml").Contains("OCR error"));
 });
 Test("An invalid draft leaves every document unchanged and keeps drafts open", () =>
 {
-    var before = Get<ReviewProject>("_project").After!;
-    var originalMain = before.GetDocumentSource("book.xhtml");
-    Call("OpenSource", false, "book.xhtml", null);
-    var tabs = Find<TabControl>("HtmlTabs");
-    var mainTab = (TabItem)tabs.SelectedItem!;
-    ((TextBox)mainTab.Content!).Text = originalMain.Replace("OCR correction", "Pending correction");
-    Call("OpenSource", false, "nav.xhtml", null);
-    var navTab = (TabItem)tabs.SelectedItem!;
-    ((TextBox)navTab.Content!).Text = "<html><broken>";
-    var rejected = false;
-    try { Pump((Task)Call("ApplyHtmlDraftsAsync")!); } catch (InvalidDataException) { rejected = true; }
-    Check(rejected && ReferenceEquals(before, Get<ReviewProject>("_project").After));
-    Check(before.GetDocumentSource("book.xhtml") == originalMain);
-    Check(((TextBox)mainTab.Content!).Text!.Contains("Pending correction"));
-    Call("DiscardHtml_Click", null, new RoutedEventArgs());
-    tabs.SelectedItem = mainTab;
-    Call("DiscardHtml_Click", null, new RoutedEventArgs());
+    var before=window.Session.Project.After!;var source=before.GetDocumentSource("book.xhtml");
+    var main=window.Session.Open(BookSide.Revision,"book.xhtml");var nav=window.Session.Open(BookSide.Revision,"nav.xhtml");
+    window.Session.UpdateDraft(main,source.Replace("OCR error","Pending correction"));
+    window.Session.UpdateDraft(nav,"<html><broken>");
+    var rejected=false;try{Pump(window.Session.ApplyDraftsAsync());}catch(InvalidDataException){rejected=true;}
+    Check(rejected&&ReferenceEquals(before,window.Session.Project.After));
+    Check(before.GetDocumentSource("book.xhtml")==source&&main.Draft.Contains("Pending correction"));
+    nav.Discard();main.Discard();
 });
 Test("Original and non-content resources open read only", () =>
 {
-    Call("OpenSource", true, "original.html", null);
-    var tabs = Find<TabControl>("HtmlTabs");
-    Check(((TextBox)((TabItem)tabs.SelectedItem!).Content!).IsReadOnly);
-    Call("OpenSource", false, "book.opf", null);
-    Check(((TextBox)((TabItem)tabs.SelectedItem!).Content!).IsReadOnly);
+    Check(window.Session.Open(BookSide.Original,"original.html").ReadOnly);
+    Check(window.Session.Open(BookSide.Revision,"book.opf").ReadOnly);
 });
-Test("Docking and floating preserve editor content and state", () =>
+Test("Docking component preserves editor content and forwards shortcuts", () =>
 {
-    var workspace = Get<DockWorkspace>("_workspace");
-    var panes = (System.Collections.IDictionary)workspace.GetType().GetField("_panes", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(workspace)!;
-    var pane = panes["html"]!;
-    var panel = Find<Border>("HtmlPanel");
-    var tabs = Find<TabControl>("HtmlTabs");
-    var count = tabs.ItemCount;
-    workspace.GetType().GetMethod("Dock", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(workspace, [pane, DockRegion.Right, null]);
-    Check(panel.Parent is TabItem && tabs.ItemCount == count);
-    workspace.GetType().GetMethod("Float", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(workspace, [pane]);
+    var host=new Window{Width=800,Height=600};var container=new Grid();host.Content=container;
+    var source=new TextBox{Text="Pending source",AcceptsReturn=true};var panel=new Border{Child=source};
+    var workspace=new DockWorkspace(host,container,("html","HTML editor",panel,DockRegion.Center));
+    var shortcut=false;workspace.FloatingKeyDown+=(_,e)=>shortcut=e.Key==Key.F1;
+    host.Show();Dispatcher.UIThread.RunJobs();
+    var panes=(System.Collections.IDictionary)typeof(DockWorkspace).GetField("_panes",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(workspace)!;
+    var pane=panes["html"]!;
+    typeof(DockWorkspace).GetMethod("Dock",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(workspace,[pane,DockRegion.Right,null]);
+    Check(panel.Parent is TabItem&&source.Text=="Pending source");
+    typeof(DockWorkspace).GetMethod("Float",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(workspace,[pane]);
     Dispatcher.UIThread.RunJobs();
-    var floating = (Window)pane.GetType().GetProperty("Floating")!.GetValue(pane)!;
-    Check(floating.IsVisible && tabs.ItemCount == count);
-    floating.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.F1, KeyModifiers = KeyModifiers.Control });
-    Check(Find<TabControl>("Ribbon").Classes.Contains("collapsed"), "Floating window did not forward workspace shortcuts");
-    floating.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.F1, KeyModifiers = KeyModifiers.Control });
-    floating.Close();
-    Dispatcher.UIThread.RunJobs();
-    Check(pane.GetType().GetProperty("Floating")!.GetValue(pane) == null, "Closing float did not redock");
-    Check(panel.Parent is TabItem && tabs.ItemCount == count);
-    workspace.Reset();
+    var floating=(Window)pane.GetType().GetProperty("Floating")!.GetValue(pane)!;
+    Check(floating.IsVisible&&source.Text=="Pending source");
+    floating.RaiseEvent(new KeyEventArgs{RoutedEvent=InputElement.KeyDownEvent,Key=Key.F1,KeyModifiers=KeyModifiers.Control});Check(shortcut);
+    floating.Close();Dispatcher.UIThread.RunJobs();
+    Check(pane.GetType().GetProperty("Floating")!.GetValue(pane)==null&&panel.Parent is TabItem);
+    host.Close();
 });
 
 foreach (var screen in new[] { "compare", "edit", "split", "code", "pdf" })
@@ -422,16 +404,12 @@ Test("Appearance persists and native System restores OS tracking", () =>
     StudioAppearance.Apply(AppearancePreference.Light, false);
 });
 
-Set("_closingApproved", true);
-window.Close();
+window.CloseTestSession();
 Directory.Delete(temp, true);
 Console.WriteLine($"\n{passed} GUI checks passed; {failed} failed.");
 return failed == 0 ? 0 : 1;
 
 T Find<T>(string name) where T : Control => window.FindControl<T>(name) ?? throw new Exception("Missing control " + name);
-void Set(string name, object value) => typeof(MainWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(window, value);
-T Get<T>(string name) => (T)typeof(MainWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)!;
-object? Call(string name, params object?[] args) => typeof(MainWindow).GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(window, args);
 void Check(bool condition, string message = "Assertion failed") { if (!condition) throw new Exception(message); }
 void Test(string name, Action body)
 {

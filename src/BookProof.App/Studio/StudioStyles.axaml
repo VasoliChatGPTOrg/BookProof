@@ -31,4 +31,9 @@
   <Style Selector="Window.studio TabItem"><Setter Property="Padding" Value="9,4"/><Setter Property="FontSize" Value="12"/></Style>
   <Style Selector="studio|DocumentFlowPanel"><Setter Property="Paper" Value="{DynamicResource Studio.Surface}"/><Setter Property="Edge" Value="{DynamicResource Studio.Border}"/><Setter Property="Ink" Value="{DynamicResource Studio.Muted}"/></Style>
   <Style Selector="Window.studio Button.studio-editor-active"><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Window.studio Button"><Setter Property="CornerRadius" Value="4"/><Setter Property="Cursor" Value="Hand"/></Style>
+  <Style Selector="Window.studio TextBox"><Setter Property="CornerRadius" Value="4"/></Style>
+  <Style Selector="Window.studio TabControl"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="VerticalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="Window.studio TabControl.collapsed /template/ ContentPresenter#PART_SelectedContentHost"><Setter Property="IsVisible" Value="False"/></Style>
+  <Style Selector="Window.studio ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
 </Styles>

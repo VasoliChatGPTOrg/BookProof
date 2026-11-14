@@ -1,6 +1,7 @@
 # Raniji interfejs i postojeća jezgrena logika
 
-Ovaj dokument čuva opis ranijeg `MainWindow` interfejsa i semantiku njegovih
+Izvorni `MainWindow` i njegovi stilovi uklonjeni su iz aplikacijskog projekta.
+Ovaj dokument čuva istorijski opis ranijeg interfejsa i semantiku njegovih
 postojećih tokova. Novi `StudioWindow` je podrazumevani UI. Dostupnost pojedinačnih
 migriranih komandi prati se u [COMPLETED.md](design/COMPLETED.md), a preostali rad
 u [FEATURES.md](design/FEATURES.md). Ovaj istorijski opis nije obećanje da je svaka

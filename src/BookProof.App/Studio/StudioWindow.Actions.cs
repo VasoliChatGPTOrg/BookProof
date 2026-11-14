@@ -26,6 +26,8 @@ public sealed partial class StudioWindow
                 else if (control is MenuItem menu) menu.Click += async (_, _) => await ExecuteAsync(id);
             }
         _actionsAttached=true;
+        Ribbon.SelectionChanged+=(_,_)=>Ribbon.Classes.Remove("collapsed");
+        Ribbon.PointerPressed+=(_,_)=>Ribbon.Classes.Remove("collapsed");
         DocumentTabs.SelectionChanged += async (_, _) =>
         {
             if(_rendering || DocumentTabs.SelectedItem is not TabItem {Tag:DocumentLocation location})return;
@@ -34,7 +36,12 @@ public sealed partial class StudioWindow
         this.FindControl<TreeView>("StudioBookTree")!.SelectionChanged += async (_, _) =>
         {
             if(_rendering || this.FindControl<TreeView>("StudioBookTree")!.SelectedItem is not TreeViewItem {Tag:DocumentLocation location})return;
-            State.ActivePath=location.Path;State.ActiveSide=location.Side;Session.Open(location.Side,location.Path);await RefreshLiveAsync();
+            State.ActivePath=location.Path;State.ActiveSide=location.Side;Session.Open(location.Side,location.Path);
+            if(location.SourceOffset is {} offset)
+            {
+                var view=State.ViewFor(location.Side,location.Path);view.Position=location;view.SelectionStart=view.SelectionEnd=offset;
+            }
+            await RefreshLiveAsync();
         };
         this.FindControl<ListBox>("StudioChanges")!.SelectionChanged+=(_,_)=>
         {
@@ -47,7 +54,7 @@ public sealed partial class StudioWindow
         KeyDown += async (_, e) =>
         {
             var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
-            string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
+            string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",Key.F1=>"collapse-ribbon",_=>null}:null;
             if(id!=null){e.Handled=true;await ExecuteAsync(id);}
         };
         Closing+=async(_,e)=>
@@ -134,7 +141,7 @@ public sealed partial class StudioWindow
                 case "find":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=2;break;
                 case "validation":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=1;break;
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
-                case "collapse-ribbon":Ribbon.IsVisible=!Ribbon.IsVisible;break;
+                case "collapse-ribbon":Ribbon.Classes.Set("collapsed",!Ribbon.Classes.Contains("collapsed"));break;
             }
         }
         catch(Exception ex){GlobalStatus.Text=ex.Message;}

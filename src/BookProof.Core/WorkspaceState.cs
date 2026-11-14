@@ -7,7 +7,10 @@ public enum BookViewScope { CurrentHtml, EntireEpub }
 public enum BookSide { Original, Revision }
 
 /// <summary>A source location, independent of renderer coordinates or wrapped lines.</summary>
-public sealed record DocumentLocation(BookSide Side, string Path, string? ElementId = null, int TextOffset = 0);
+public sealed record DocumentLocation(BookSide Side, string Path, string? ElementId = null, int TextOffset = 0)
+{
+    public int? SourceOffset { get; init; }
+}
 
 public sealed class DocumentViewState
 {
