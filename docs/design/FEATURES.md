@@ -48,7 +48,6 @@ podržanoj veličini kontrole ne prekrivaju tekst, a komande ostaju dostupne.
 
 ## 2. Model režima i lokacije — P0 — svi ekrani
 
-- [ ] MODE-03 Omogućiti Compare originala i revizije; prelazak iz Edit čuva sadržaj, dirty stanje, undo i lokaciju.
 - [ ] MODE-04 Kontrole menjaju aktivni EPUB pane; original ostaje read-only; PDF nema Code/Design niti HTML scope.
 - [ ] MODE-05 Strukturna lokacija sadrži izvor, putanju resursa, element/tekstualni offset i smer selekcije; ne zavisi samo od broja reda ili piksela.
 - [ ] MODE-06 Prebacivanje prikaza čuva aktivni tab, selekciju, kursor, zum gde je smislen i približnu lokaciju čitanja.

@@ -11,3 +11,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] MODE-02 Omogućiti Edit sa jednom knjigom, bez obaveznog originala i bez praznog compare panela.
   - Provera: Edit-only workspace opens a single revision without a baseline: GUI check; atomic draft/Undo/Redo and markup preservation core checks (33 core, 13 GUI passing).
 
+- [x] MODE-03 Omogućiti Compare originala i revizije; prelazak iz Edit čuva sadržaj, dirty stanje, undo i lokaciju.
+  - Provera: Edit and Compare switches retain the same pending revision draft: real two-book GUI test passes; original applied source remains unchanged.
+

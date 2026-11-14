@@ -152,6 +152,24 @@ Test("Edit-only workspace opens a single revision without a baseline", () =>
     studio.Close();
 });
 
+Test("Edit and Compare switches retain the same pending revision draft", () =>
+{
+    var studio = new StudioWindow("compare", false);
+    studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original, Task.Run(() => Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision, Task.Run(() => Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");
+    studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Pending draft"));
+    Pump(studio.ExecuteAsync("mode-edit"));
+    Pump(studio.ExecuteAsync("mode-compare"));
+    Check(studio.State.Mode==WorkMode.Compare);
+    Check(ReferenceEquals(buffer,studio.Session.Open(BookSide.Revision,"book.xhtml")));
+    Check(buffer.Modified && buffer.Draft.Contains("Pending draft"));
+    Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
+    Check(studio.FindControl<ListBox>("StudioChanges")!.ItemCount>0);
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
