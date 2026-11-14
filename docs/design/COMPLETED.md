@@ -35,3 +35,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] REVIEW-06 Mark reviewed menja samo review stanje, ne sadržaj; dozvoliti povratak na Pending.
   - Provera: Reviewed toggles back to pending without editing either book: GUI checks identical original/revision source, shared draft state, and review progress; 21 GUI checks pass.
 
+- [x] REVIEW-07 Apply & next atomarno proverava i primenjuje korekciju pa bira sledeću relevantnu pending izmenu; neuspeh ostaje na istoj promeni.
+  - Provera: Apply and next is atomic and a blocked draft keeps the current change: GUI check; invalid XML correction leaves revision and history unchanged: core check. 34 core and 22 GUI checks pass.
+

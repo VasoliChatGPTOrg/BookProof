@@ -289,6 +289,19 @@ await Test("Shared drafts are atomic, retain invalid source and support Undo/Red
     await session.RedoAsync();Check(buffer.Draft.Contains("Edited text"));
     Check(book.Resources.Where(x=>x.Key!="book.xhtml").All(x=>x.Value.SequenceEqual(session.Project.After!.Resources[x.Key])));
 });
+await Test("Rejected correction leaves revision and Undo history unchanged", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var before=await Book.LoadAsync(Path.Combine(samples,"original.html"));
+    var after=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    var session=new EditingSession(new ReviewProject{Before=before,After=after});
+    var comparison=ComparisonEngine.Compare(before,after,session.Project.Options);
+    var rejected=false;
+    try{await session.ReplaceChangeAsync(comparison,comparison.Changes[0],"\0");}
+    catch(Exception e)when(e is System.Xml.XmlException or ArgumentException or InvalidDataException){rejected=true;}
+    Check(rejected&&ReferenceEquals(after,session.Project.After)&&!session.CanUndo);
+    Check(!after.AllDocuments.Any(d=>d.Dirty));
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

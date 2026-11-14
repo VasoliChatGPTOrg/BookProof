@@ -113,6 +113,8 @@ public sealed class EditingSession
         var selected = fresh.Changes.FirstOrDefault(c => c.Fingerprint == change.Fingerprint)
             ?? throw new InvalidOperationException("This change is stale; compare again.");
         TextEditor.Replace(fresh.After, selected.AfterStart, selected.AfterLength, replacement);
+        if(staged.IsEpub)
+            foreach(var document in staged.AllDocuments.Where(d=>d.Dirty))SourceBuffer.ValidateXhtml(document.Serialize());
         ct.ThrowIfCancellationRequested(); _undo.Push(snapshot); _redo.Clear(); Project.After = staged;
         Project.Reviewed.Clear(); Dirty = true; RefreshCleanBuffers();
     }

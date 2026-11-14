@@ -288,6 +288,26 @@ Test("Reviewed toggles back to pending without editing either book", () =>
     studio.Close();
 });
 
+Test("Apply and next is atomic and a blocked draft keeps the current change", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var list=studio.FindControl<ListBox>("StudioChanges")!;var count=list.ItemCount;
+    var selected=(TextChange)list.SelectedItem!;
+    studio.FindControl<TextBox>("StudioAfterChange")!.Text=selected.BeforeText;
+    Pump(studio.ExecuteAsync("apply-next"));
+    Check(list.ItemCount==count-1&&list.SelectedIndex==0&&studio.Session.CanUndo);
+    var next=(TextChange)list.SelectedItem!;
+    var book=studio.Session.Project.After!;
+    var draft=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(draft,draft.Draft+"<!--pending-->");
+    studio.FindControl<TextBox>("StudioAfterChange")!.Text="should not be applied";
+    Pump(studio.ExecuteAsync("apply-next"));
+    Check(ReferenceEquals(book,studio.Session.Project.After)&&ReferenceEquals(list.SelectedItem,next));
+    Check(studio.FindControl<TextBlock>("StudioStatus")!.Text!.Contains("draft",StringComparison.OrdinalIgnoreCase));
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
