@@ -113,7 +113,6 @@ Acceptance: Source and Design share one draft; malformed source remains intact a
 
 - [ ] EDIT-01 Apply Body, Heading 1–6, Quote, subtitle, and existing book classes semantically.
 - [ ] EDIT-02 Provide consistent bold, italic, underline, and strikethrough behavior for mixed selections.
-- [ ] EDIT-03 Define CSS class/rule policies for font, size, color, and highlight; avoid uncontrolled inline-style accumulation.
 - [ ] EDIT-04 Alignment, indentation, before/after spacing, and line spacing show actual values for the current selection.
 - [ ] EDIT-05 Edit ordered/unordered lists while preserving valid XHTML structure and nesting.
 - [ ] EDIT-06 Insert/edit/remove links using existing IDs and validate internal targets; block executable URLs under the active profile.

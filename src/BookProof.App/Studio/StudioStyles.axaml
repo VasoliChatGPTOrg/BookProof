@@ -34,6 +34,8 @@
   <Style Selector="Window.studio Button"><Setter Property="CornerRadius" Value="4"/><Setter Property="Cursor" Value="Hand"/></Style>
   <Style Selector="Window.studio Button.studio-command:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
   <Style Selector="Window.studio Button.studio-outline"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/><Setter Property="BorderThickness" Value="1"/></Style>
+  <Style Selector="Window.studio Button.studio-style-card"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="8,3"/></Style>
+  <Style Selector="Window.studio Button.studio-style-card.selected"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="2"/></Style>
   <Style Selector="Window.studio Button.studio-primary"><Setter Property="FontWeight" Value="SemiBold"/></Style>
   <Style Selector="Window.studio TextBox"><Setter Property="CornerRadius" Value="4"/></Style>
   <Style Selector="Window.studio TabControl"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="VerticalContentAlignment" Value="Stretch"/></Style>

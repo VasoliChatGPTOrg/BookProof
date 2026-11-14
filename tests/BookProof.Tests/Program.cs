@@ -311,6 +311,73 @@ await Test("PDF mapping never clamps invalid or overflowing indices into a plaus
     map.Calibrate(first,int.MaxValue);Check(map.Resolve(second,pages)==null);
     return Task.CompletedTask;
 });
+await Test("Named styles export one clean reusable CSS rule and preserve imported resources", async () =>
+{
+    using var memory=new MemoryStream();
+    using(var zip=new ZipArchive(memory,ZipArchiveMode.Create,true))
+    {
+        var entries=new Dictionary<string,string> {
+            ["mimetype"]="application/epub+zip",
+            ["META-INF/container.xml"]="<container><rootfiles><rootfile full-path='OPS/package.opf'/></rootfiles></container>",
+            ["OPS/package.opf"]="<package xmlns='http://www.idpf.org/2007/opf'><metadata/><manifest><item id='main' href='Text/main.xhtml' media-type='application/xhtml+xml'/><item id='css' href='Styles/bookproof.css' media-type='text/css'/></manifest><spine><itemref idref='main'/></spine></package>",
+            ["OPS/Text/main.xhtml"]="<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Book</title><link rel='stylesheet' href='../Styles/bookproof.css'/></head><body><p id='p1' class='prose'>Sample <em>text</em>.</p></body></html>",
+            ["OPS/Styles/bookproof.css"]=".prose { color: #223344; } /* imported */"
+        };
+        foreach(var (entryPath,value) in entries) { using var stream=zip.CreateEntry(entryPath).Open();stream.Write(Encoding.UTF8.GetBytes(value)); }
+    }
+    var book=await Book.LoadBytesAsync("styles.epub",memory.ToArray());
+    var imported=book.Resources["OPS/Styles/bookproof.css"].ToArray();
+    var session=new EditingSession(new ReviewProject { After=book });
+    var style=BookStyles.Copy(BookStyles.Defaults[0]);style.Properties["color"]="#334455";style.Properties["background-color"]="#fff3cc";
+    await session.ModifyStyleAsync(style);
+    style.Properties["font-size"]="1.1em";await session.ModifyStyleAsync(style);
+    var reloaded=await Book.LoadBytesAsync("export.epub",await session.Project.After!.ExportBytesAsync());
+    Check(imported.SequenceEqual(reloaded.Resources["OPS/Styles/bookproof.css"]));
+    var path="OPS/Styles/bookproof-1.css";Check(reloaded.Resources.ContainsKey(path));
+    var css=Encoding.UTF8.GetString(reloaded.Resources[path]);
+    var parsed=new AngleSharp.Css.Parser.CssParser().ParseStyleSheet(css);
+    Check(parsed.Rules.Count()==1&&css.Contains("font-size: 1.1em;")&&css.Contains("background-color: #fff3cc;"));
+    Check(BookStyles.Catalog(reloaded).Single(s=>s.Id=="body").Properties["color"]=="#334455");
+    var xml=XDocument.Parse(reloaded.GetDocumentSource("OPS/Text/main.xhtml"));
+    Check(xml.Descendants().Count(e=>e.Name.LocalName=="link"&&(string?)e.Attribute("href")=="../Styles/bookproof-1.css")==1);
+    Check(!xml.Descendants().Any(e=>e.Attribute("style")!=null));
+    var manifest=Book.ReadXml(reloaded.Resources[reloaded.PackagePath!]);
+    Check(manifest.Descendants().Count(e=>(string?)e.Attribute("href")=="Styles/bookproof-1.css")==1);
+    Check(BookStyles.Catalog(reloaded).Any(s=>s.Id=="class:prose"));
+    await session.UndoAsync();Check(BookStyles.Catalog(session.Project.After!).Single(s=>s.Id=="body").Properties["font-size"]=="1em");
+    await session.RedoAsync();Check(BookStyles.Catalog(session.Project.After!).Single(s=>s.Id=="body").Properties["font-size"]=="1.1em");
+});
+await Test("Style transactions preserve drafts, reject invalid values atomically and retain text on Undo", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var session=new EditingSession(new ReviewProject { After=await Book.LoadAsync(Path.Combine(samples,"revision.epub")) });
+    var buffer=session.Open(BookSide.Revision,"book.xhtml");
+    session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Edited before styling"));
+    var style=BookStyles.Copy(BookStyles.Defaults[0]);
+    var invalid=style with { Properties=new() { ["font-family"]="Georgia; color:red" } };
+    var rejected=false;try{await session.ModifyStyleAsync(invalid);}catch(InvalidDataException){rejected=true;}
+    Check(rejected&&buffer.Modified&&!session.CanUndo&&!session.Project.After!.Resources.Keys.Any(k=>k.Contains("bookproof")));
+    await session.ModifyStyleAsync(style);Check(!buffer.Modified&&buffer.Draft.Contains("Edited before styling"));
+    await session.UndoAsync();Check(buffer.Draft.Contains("Edited before styling"));
+    Check(!session.Project.After!.Resources.Keys.Any(k=>k.Contains("bookproof")));
+    await session.UndoAsync();Check(buffer.Draft.Contains("OCR error"));
+    var nav=session.Open(BookSide.Revision,"nav.xhtml");session.UpdateDraft(nav,"<html><broken>");
+    var previous=session.Project.After;rejected=false;
+    try{await session.ModifyStyleAsync(style);}catch(Exception ex) when(ex is InvalidDataException or System.Xml.XmlException){rejected=true;}
+    Check(rejected&&ReferenceEquals(previous,session.Project.After)&&nav.Draft=="<html><broken>");
+});
+await Test("Externally modified named stylesheets are preserved instead of regenerated", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var session=new EditingSession(new ReviewProject { After=await Book.LoadAsync(Path.Combine(samples,"revision.epub")) });
+    var style=BookStyles.Copy(BookStyles.Defaults[0]) with { Name="Body */ alternate" };
+    await session.ModifyStyleAsync(style);
+    Check(BookStyles.Catalog(session.Project.After!).Single(s=>s.Id=="body").Name==style.Name);
+    var book=session.Project.After!;var path=book.Resources.Keys.Single(k=>k.Contains("bookproof"));
+    var modified=Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(book.Resources[path])+".external { color: black; }");book.Resources[path]=modified;
+    var rejected=false;try{await session.ModifyStyleAsync(style);}catch(InvalidDataException){rejected=true;}
+    Check(rejected&&ReferenceEquals(book,session.Project.After)&&book.Resources[path].SequenceEqual(modified));
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

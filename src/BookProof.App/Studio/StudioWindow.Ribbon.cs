@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
+using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -44,7 +45,12 @@ public sealed partial class StudioWindow
         return host;
     }
 
-    private Control BuildStyleGallery() => Row(Choice("Paragraph style", "Body text", "Heading 1", "Heading 2", "Quote"), Cmd("modify-style", "Modify style", "stylesheet"));
+    private Control BuildStyleGallery()
+    {
+        var gallery = Named("StudioStyleGallery", new ContentControl());
+        gallery.Content = StyleGalleryContent(BookStyles.Defaults);
+        return gallery;
+    }
 
     private Menu PanelMenu() => Menu("Panels", ("Changes", "panel-changes"), ("Book", "panel-book"), ("Inspector", "panel-inspector"), ("Correction", "panel-correction"), ("Reset layout", "reset-layout"));
 

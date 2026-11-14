@@ -450,6 +450,36 @@ Test("PDF follow is optional and invalid mappings do not move to an invented pag
     studio.CloseTestSession();
 });
 
+Test("Word-style dialog validates CSS, previews it and commits through the actual ribbon", () =>
+{
+    var style=BookStyles.Copy(BookStyles.Defaults[0]);
+    var dialog=new StyleEditorDialog(style);dialog.Show();Dispatcher.UIThread.RunJobs();
+    dialog.FindControl<TextBox>("Style-font-size")!.Text="18pt";Dispatcher.UIThread.RunJobs();
+    Check(dialog.Candidate?.Properties["font-size"]=="18pt");
+    Check(dialog.FindControl<TextBox>("StyleCssPreview")!.Text!.Contains("font-size: 18pt;"));
+    dialog.FindControl<TextBox>("Style-color")!.Text="red; background:url(x)";Dispatcher.UIThread.RunJobs();
+    Check(dialog.Candidate==null&&!dialog.FindControl<Button>("StyleApply")!.IsEnabled);
+    dialog.FindControl<TextBox>("Style-color")!.Text="#445566";Dispatcher.UIThread.RunJobs();
+    Check(dialog.Candidate!=null);
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {
+        Directory.CreateDirectory(captures);dialog.UpdateLayout();
+        dialog.CaptureRenderedFrame()?.Save(Path.Combine(captures,"modify-style.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+    }
+    var chosen=dialog.Candidate;dialog.Close();
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    studio.StyleDialogOverride=_=>Task.FromResult(chosen);
+    studio.Ribbon.SelectedIndex=1;
+    studio.Commands["modify-style"].OfType<Button>().Last().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();
+    Pump(Task.Run(async()=>{while(!studio.Session.CanUndo)await Task.Delay(5);}));
+    Check(BookStyles.Catalog(studio.Session.Project.After!).Single(s=>s.Id=="body").Properties["font-size"]=="18pt");
+    studio.UpdateLayout();
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} homeCaptures)
+        studio.CaptureRenderedFrame()?.Save(Path.Combine(homeCaptures,"home-styles.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

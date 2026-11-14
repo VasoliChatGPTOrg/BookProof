@@ -77,3 +77,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] UI-03 Keep the ribbon compact: closely grouped icons and labels, clear Sources/Changes/Review groups, and no full-width spacing between commands.
   - Evidence: Rebuilt the ribbon around a bordered compact command surface, task tabs, close icon/label grouping, and persistent Save/Export commands. Improved document tabs, source headers, Inspector field layout, and real change cards. All 32 native UI checks pass, including ribbon initial tab, collapse height, persistent commands, all five view fixtures and live three-way PDF rendering. Inspected Skia captures against M08.
 
+- [x] EDIT-03 Edit named styles through a Word-like dialog with visual/CSS previews. Generate one reusable CSS rule per style for font, size, color, highlight, and paragraph properties; avoid uncontrolled inline-style accumulation.
+  - Evidence: Added the Home style gallery and Word-style New/Modify dialog with live visual/CSS previews. Named styles generate one deterministic rule each in a shared registered stylesheet, preserve imported resources, reject unsupported values and externally modified generated sheets, and use atomic draft-safe Undo checkpoints. All 38 core and 33 native GUI checks pass; inspected the dialog and Home Skia captures; icon assets remain consistent.
+

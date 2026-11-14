@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
             }
             EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : Columns(panes.ToArray());
             DocumentStatus.Text = $"{State.ActiveSide} · {State.ActivePath ?? "No document"} · {State.Editor} · {State.Scope}";
-            UpdateLiveCorrection();UpdateEditorContext();
+            UpdateLiveCorrection();UpdateEditorContext();UpdateStyleCatalog();
             GlobalStatus.Text = $"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
             UpdateLivePdfControls();
             return FollowLivePdfAsync();

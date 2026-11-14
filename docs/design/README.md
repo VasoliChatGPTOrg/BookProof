@@ -61,6 +61,7 @@ requires an explicit user decision, never an automatic assumption.
 - [Exact light contact sheet](icons/contact-sheet-light.svg)
 - [Exact dark contact sheet](icons/contact-sheet-dark.svg)
 - [Generated icon style reference](icons/icon-style-reference.png)
+- [Named style editing and CSS policy](STYLES.md)
 - [Active feature backlog](FEATURES.md)
 - [Completed features and evidence](COMPLETED.md)
 

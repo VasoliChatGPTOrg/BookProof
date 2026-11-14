@@ -100,6 +100,7 @@ public sealed partial class StudioWindow
             {GlobalStatus.Text="Select an EPUB source to change its editor or document presentation. PDF has its own page controls.";return;}
             switch(id)
             {
+                case "modify-style":case "new-style":await EditNamedStyleAsync(id=="new-style");break;
                 case "theme-light":case "theme-dark":case "theme-system":
                     var theme=id=="theme-light"?AppearancePreference.Light:id=="theme-dark"?AppearancePreference.Dark:AppearancePreference.System;
                     StudioAppearance.Apply(theme);GlobalStatus.Text=$"Appearance: {theme} · local processing";return;
@@ -168,6 +169,9 @@ public sealed partial class StudioWindow
                 case "validation":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=1;break;
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
                 case "collapse-ribbon":Ribbon.Classes.Set("collapsed",!Ribbon.Classes.Contains("collapsed"));break;
+                default:
+                    if(id.StartsWith("select-style:",StringComparison.Ordinal)){_selectedStyleId=id[13..];UpdateStyleCatalog();}
+                    break;
             }
         }
         catch(Exception ex){GlobalStatus.Text=ex.Message;}

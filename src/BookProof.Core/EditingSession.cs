@@ -43,7 +43,7 @@ public sealed class SourceBuffer(BookSide side, string path, string source, bool
 }
 
 /// <summary>Shared document, draft and transaction model; rendering never owns book data.</summary>
-public sealed class EditingSession
+public sealed partial class EditingSession
 {
     public ReviewProject Project { get; private set; }
     public WorkspaceState Workspace { get; }
