@@ -30,8 +30,8 @@ public sealed class ReviewProject
                 await Write("project.json", JsonSerializer.SerializeToUtf8Bytes(manifest, ValidationProfile.JsonOptions));
                 if (Before != null) await Write("before.bin", await Before.ExportBytesAsync());
                 if (After != null) await Write("after.bin", await After.ExportBytesAsync());
-                if (Before is { IsEpub: false }) foreach (var (name, data) in Before.Resources) await Write("before-assets/" + name, data);
-                if (After is { IsEpub: false }) foreach (var (name, data) in After.Resources) await Write("after-assets/" + name, data);
+                if (Before is { IsEpub: false }) foreach (var (name, data) in Before.Resources.Where(r=>r.Key!=Before.Documents[0].Path)) await Write("before-assets/" + name, data);
+                if (After is { IsEpub: false }) foreach (var (name, data) in After.Resources.Where(r=>r.Key!=After.Documents[0].Path)) await Write("after-assets/" + name, data);
                 if (PdfBytes != null) await Write("source.pdf", PdfBytes);
                 async Task Write(string name, byte[] data)
                 {
@@ -52,13 +52,16 @@ public sealed class ReviewProject
         var manifest = JsonSerializer.Deserialize<ProjectManifest>(json, ValidationProfile.JsonOptions) ?? throw new InvalidDataException("Invalid project manifest.");
         if (manifest.Version is not (1 or 2)) throw new InvalidDataException("Unsupported project version.");
         var project = new ReviewProject { Options = manifest.Options, Profile = manifest.Profile, PageMapping = manifest.Mapping, Reviewed = manifest.Reviewed, PdfName = manifest.PdfName, PdfPage = manifest.PdfPage };
-        if (manifest.BeforeName != null) project.Before = await Book.LoadBytesAsync(manifest.BeforeName, await Read("before.bin") ?? throw new InvalidDataException("Missing original book."));
-        if (manifest.AfterName != null) project.After = await Book.LoadBytesAsync(manifest.AfterName, await Read("after.bin") ?? throw new InvalidDataException("Missing revision book."));
+        if (manifest.BeforeName != null) project.Before = await LoadBook(manifest.BeforeName,"before.bin","before-assets/");
+        if (manifest.AfterName != null) project.After = await LoadBook(manifest.AfterName,"after.bin","after-assets/");
         foreach (var (prefix, book) in new[] { ("before-assets/", project.Before), ("after-assets/", project.After) })
             if (book is { IsEpub: false })
             {
                 foreach (var entry in zip.Entries.Where(x => x.FullName.StartsWith(prefix) && !x.FullName.EndsWith('/')))
-                    book.Resources[Book.NormalizePath(entry.FullName[prefix.Length..])] = (await Read(entry.FullName))!;
+                {
+                    var resource=Book.NormalizePath(entry.FullName[prefix.Length..]);
+                    if(resource!=book.Documents[0].Path)book.Resources[resource] = (await Read(entry.FullName))!;
+                }
                 await book.AttachStylesAsync();
             }
         project.PdfBytes = await Read("source.pdf");
@@ -75,6 +78,21 @@ public sealed class ReviewProject
         else if(manifest.Workspace is {ValueKind:not JsonValueKind.Null})project.LoadWarnings.Add("Invalid workspace settings; default views were restored.");
         project.Workspace=WorkspaceState.Restore(saved,project.Before,project.After,project.PdfBytes!=null);
         return project;
+        async Task<Book> LoadBook(string name,string binary,string assets)
+        {
+            var bytes=await Read(binary)??throw new InvalidDataException("Missing book: "+name);
+            if(manifest.Version==1&&!name.EndsWith(".epub",StringComparison.OrdinalIgnoreCase)&&
+                await Read(assets+Book.NormalizePath(name)) is {} original)
+            {
+                try
+                {
+                    // Older writers re-encoded untouched HTML without updating its declaration.
+                    if(new System.Text.UTF8Encoding(false,true).GetString(bytes)==Book.Decode(original))bytes=original;
+                }
+                catch(Exception ex) when(ex is System.Text.DecoderFallbackException or ArgumentException) { }
+            }
+            return await Book.LoadBytesAsync(name,bytes);
+        }
         async Task<byte[]?> Read(string name)
         {
             var entry = zip.GetEntry(name); if (entry == null) return null;

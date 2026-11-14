@@ -542,6 +542,78 @@ await Test("Source encoding metadata agrees with decoding declarations and byte-
     Check(Book.SourceEncodingName(utf8)=="utf-8"&&Book.Decode(utf8).Contains("UTF8 fixture"));
     return Task.CompletedTask;
 });
+await Test("Untouched standalone encodings survive export and portable projects byte-for-byte", async () =>
+{
+    Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+    foreach(var encoding in new[]{Encoding.GetEncoding(1250),Encoding.Unicode})
+    {
+        var text="<html><head><meta charset='"+encoding.WebName+"'/></head><body><p>č ć š ж</p></body></html>";
+        if(encoding.CodePage==1250)text=text.Replace("ж","ž");
+        var bytes=encoding.GetPreamble().Concat(encoding.GetBytes(text)).ToArray();var book=await Book.LoadBytesAsync("legacy.html",bytes);
+        Check((await book.ExportBytesAsync()).SequenceEqual(bytes));
+        var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+        try
+        {
+            await new ReviewProject { Before=book }.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);
+            Check(loaded.Before!.GetDocumentSource("legacy.html")==book.GetDocumentSource("legacy.html"));
+            Check((await loaded.Before.ExportBytesAsync()).SequenceEqual(bytes)&&loaded.Before.Resources["legacy.html"].SequenceEqual(bytes));
+        }
+        finally { File.Delete(path); }
+    }
+});
+await Test("Edited standalone HTML exports UTF8 and old main assets cannot overwrite edits", async () =>
+{
+    Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+    var original="<html><head><meta charset='windows-1250'/></head><body><p>Old text.</p></body></html>";
+    var bytes=Encoding.GetEncoding(1250).GetBytes(original);var book=await Book.LoadBytesAsync("legacy.html",bytes);
+    var projection=TextProjection.Build(book,new CompareOptions());TextEditor.Replace(projection,0,3,"Edited");
+    var edited=await book.ExportBytesAsync();var reloaded=await Book.LoadBytesAsync("legacy.html",edited);
+    Check(reloaded.Documents[0].Dom.Body!.TextContent.Contains("Edited text.")&&Book.SourceEncodingName(edited)=="utf-8");
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        await new ReviewProject { After=book }.SaveAsync(path);
+        using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
+        {
+            var manifest=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode json;
+            using(var input=manifest.Open())json=System.Text.Json.Nodes.JsonNode.Parse(input)!;
+            json["Version"]=1;json.AsObject().Remove("Workspace");manifest.Delete();
+            using(var output=zip.CreateEntry("project.json").Open())output.Write(Encoding.UTF8.GetBytes(json.ToJsonString()));
+            using var asset=zip.CreateEntry("after-assets/legacy.html").Open();asset.Write(bytes);
+        }
+        var restored=await ReviewProject.LoadAsync(path);Check(restored.After!.Documents[0].Dom.Body!.TextContent.Contains("Edited text."));
+        Check((await restored.After.ExportBytesAsync()).SequenceEqual(edited));
+    }
+    finally { File.Delete(path); }
+});
+await Test("Version one projects recover re-encoded unchanged HTML from preserved assets", async () =>
+{
+    Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+    foreach(var encoding in new[]{Encoding.GetEncoding(1250),Encoding.Unicode})
+    {
+        var source="<html><head><meta charset='"+encoding.WebName+"'/></head><body><p>č ć ž</p></body></html>";
+        var raw=encoding.GetPreamble().Concat(encoding.GetBytes(source)).ToArray();
+        var project=new ReviewProject { Before=await Book.LoadBytesAsync("legacy.html",raw) };
+        var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+        try
+        {
+            await project.SaveAsync(path);
+            using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
+            {
+                var manifest=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode json;
+                using(var input=manifest.Open())json=System.Text.Json.Nodes.JsonNode.Parse(input)!;
+                json["Version"]=1;json.AsObject().Remove("Workspace");manifest.Delete();
+                using(var output=zip.CreateEntry("project.json").Open())output.Write(Encoding.UTF8.GetBytes(json.ToJsonString()));
+                zip.GetEntry("before.bin")!.Delete();
+                using(var payload=zip.CreateEntry("before.bin").Open())payload.Write(Encoding.UTF8.GetBytes(source));
+                using var asset=zip.CreateEntry("before-assets/legacy.html").Open();asset.Write(raw);
+            }
+            var loaded=await ReviewProject.LoadAsync(path);Check((await loaded.Before!.ExportBytesAsync()).SequenceEqual(raw));
+            Check(loaded.Before.GetDocumentSource("legacy.html")==source);
+        }
+        finally { File.Delete(path); }
+    }
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

@@ -33,6 +33,8 @@ writable, a local application-data or temporary fallback is used. See
 
 An explicit project save also stores editor modes, active source, selections,
 ribbon preferences, and PDF focus. See [project/workspace persistence](docs/PROJECT-FORMAT.md).
+Unedited resources retain their bytes; [serialization and encoding rules](docs/SERIALIZATION.md)
+describe the permitted changes after an explicit edit.
 
 ## Inputs
 

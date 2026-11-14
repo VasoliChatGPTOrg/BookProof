@@ -114,3 +114,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] CODE-10 Show caret line/column, encoding, source type, and read-only/draft state in the local status line.
   - Evidence: A discreet Code/Split status cell shows source type, BOM/declaration-aware encoding and actual source caret line/column; original read-only and revision draft/error state stays in the adjacent source status. Pending edits explicitly report UTF-8 on Apply. Caret/selection navigation updates metadata without background source focus changes, and project reopen focuses the actual TextArea. All 46 core and 50 GUI checks pass, including legacy encoding, BOM detection and status changes.
 
+- [x] SAVE-06 Preserve unchanged resource bytes exactly and document permitted serialization differences for edited resources.
+  - Evidence: Unedited standalone HTML/XHTML now exports its original bytes, encoding, BOM and line endings, matching unchanged EPUB-resource preservation. Edited resources retain documented UTF-8/DOM serialization rules. Projects no longer duplicate main HTML as an asset, and v1 loading repairs provably re-encoded untouched originals without overwriting edited payloads. All 49 core checks pass, including Windows-1250/UTF-16 byte-for-byte project round trips, edited HTML and legacy recovery; three focused native project checks pass.
+

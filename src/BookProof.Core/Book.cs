@@ -164,7 +164,11 @@ public sealed partial class Book
 
     public async Task<byte[]> ExportBytesAsync(CancellationToken ct = default)
     {
-        if (!IsEpub) return Encoding.UTF8.GetBytes(Documents[0].Serialize());
+        if (!IsEpub)
+        {
+            var document=Documents[0];
+            return !document.Dirty&&Resources.TryGetValue(document.Path,out var source)?source.ToArray():Encoding.UTF8.GetBytes(document.Serialize());
+        }
         using var memory = new MemoryStream();
         using (var archive = new ZipArchive(memory, ZipArchiveMode.Create, true))
         {
