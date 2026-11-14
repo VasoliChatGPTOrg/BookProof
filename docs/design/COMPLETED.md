@@ -68,3 +68,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] PDF-05 Reuse pagebreak markers, offset, and segmented calibration anchors, including Roman-numeral and nonnumeric labels.
   - Evidence: PDF alignment GUI checks follow original markers through offsets and segmented anchors, preserve offset on reset, and require explicit calibration for Roman page labels. All 30 GUI checks pass.
 
+- [x] PDF-03 Keep PDF as a read-only rendered source with its own page entry, previous/next, zoom, fit width/page, and scrolling.
+  - Evidence: Focused native GUI test navigates next/previous pages, fits the complete rendered page within its viewport, and verifies the PDF bytes remain unchanged; dedicated page entry, fit width and independent zoom are wired.
+

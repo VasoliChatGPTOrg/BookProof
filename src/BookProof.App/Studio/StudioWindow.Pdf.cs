@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
     private readonly Dictionary<int,byte[]> _livePdfCache=[];
     private int _livePdfCount,_livePdfGeneration;
     private double _livePdfZoom=1;
-    private bool _pdfFitWidth=true,_pdfFocused,_pdfRetired;
+    private bool _pdfFitWidth=true,_pdfFitPage,_pdfFocused,_pdfRetired;
     internal int LivePdfCount=>_livePdfCount;
 
     internal async Task LoadLivePdfAsync(byte[] bytes,string name,bool preserveMapping=false,bool markDirty=true)
@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
             try{await RenderLivePdfAsync();}catch(Exception ex){GlobalStatus.Text=ex.Message;}
         };
         _livePdfZoomLabel=Text("Fit width","muted");
-        foreach(var control in new Control[]{PdfIconButton("pdf-previous","Previous PDF page","previous"),_livePdfPageInput,Text($"/ {_livePdfCount}","muted"),PdfIconButton("pdf-next","Next PDF page","next"),PdfIconButton("pdf-fit","Fit width","fit-width"),PdfIconButton("pdf-zoom-out","Zoom out PDF","zoom-out"),PdfIconButton("pdf-zoom-in","Zoom in PDF","zoom-in"),_livePdfZoomLabel})
+        foreach(var control in new Control[]{PdfIconButton("pdf-previous","Previous PDF page","previous"),_livePdfPageInput,Text($"/ {_livePdfCount}","muted"),PdfIconButton("pdf-next","Next PDF page","next"),PdfIconButton("pdf-fit","Fit width","fit-width"),PdfIconButton("pdf-fit-page","Fit PDF page","pages"),PdfIconButton("pdf-zoom-out","Zoom out PDF","zoom-out"),PdfIconButton("pdf-zoom-in","Zoom in PDF","zoom-in"),_livePdfZoomLabel})
         {control.Margin=new Thickness(2);toolbar.Children.Add(control);}
         grid.Children.Add(toolbar);
         _livePdfImage=new Image{Source=_livePdfBitmap,Stretch=Stretch.Uniform,VerticalAlignment=VerticalAlignment.Top,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(8)};
@@ -101,9 +101,10 @@ public sealed partial class StudioWindow
     {
         if(_livePdfImage==null||_livePdfBitmap==null)return;
         var available=_livePdfViewport?.Bounds.Width??300;
-        if(_pdfFitWidth)_livePdfZoom=Math.Max(100,available-20)/_livePdfBitmap.Size.Width;
+        if(_pdfFitWidth||_pdfFitPage)_livePdfZoom=Math.Max(100,available-20)/_livePdfBitmap.Size.Width;
+        if(_pdfFitPage)_livePdfZoom=Math.Min(_livePdfZoom,Math.Max(100,(_livePdfViewport?.Bounds.Height??600)-20)/_livePdfBitmap.Size.Height);
         _livePdfImage.Width=_livePdfBitmap.Size.Width*_livePdfZoom;
-        if(_livePdfZoomLabel!=null)_livePdfZoomLabel.Text=_pdfFitWidth?"Fit width":$"{_livePdfZoom:P0}";
+        if(_livePdfZoomLabel!=null)_livePdfZoomLabel.Text=_pdfFitPage?"Fit page":_pdfFitWidth?"Fit width":$"{_livePdfZoom:P0}";
     }
     private async Task MoveLivePdfAsync(int delta)
     {

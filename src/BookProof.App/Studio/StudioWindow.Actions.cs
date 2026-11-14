@@ -116,9 +116,10 @@ public sealed partial class StudioWindow
                 case "two-way":State.ThreeWay=false;await RefreshLiveAsync();break;
                 case "pdf-previous":await MoveLivePdfAsync(-1);break;
                 case "pdf-next":await MoveLivePdfAsync(1);break;
-                case "pdf-fit":_pdfFitWidth=true;ApplyLivePdfZoom();break;
+                case "pdf-fit":_pdfFitPage=false;_pdfFitWidth=true;ApplyLivePdfZoom();break;
+                case "pdf-fit-page":_pdfFitPage=true;_pdfFitWidth=false;ApplyLivePdfZoom();break;
                 case "pdf-zoom-in":case "pdf-zoom-out":
-                    _pdfFitWidth=false;_livePdfZoom=Math.Clamp(_livePdfZoom+(id=="pdf-zoom-in" ? .25 : -.25),.1,4);ApplyLivePdfZoom();break;
+                    _pdfFitPage=false;_pdfFitWidth=false;_livePdfZoom=Math.Clamp(_livePdfZoom+(id=="pdf-zoom-in" ? .25 : -.25),.1,4);ApplyLivePdfZoom();break;
                 case "set-anchor":case "remove-anchor":
                     var marker=SelectedLiveSourceMarker();
                     if(marker==null||Session.Project.PdfBytes==null){GlobalStatus.Text="Select an original page marker or a change with a known source page first.";return;}

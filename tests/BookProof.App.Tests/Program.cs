@@ -416,6 +416,20 @@ Test("Nonnumeric source pages remain unresolved until explicit calibration", () 
     studio.CloseTestSession();
 });
 
+Test("PDF page controls navigate and fit the source without changing its bytes", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("three-way"));studio.UpdateLayout();
+    var bytes=studio.Session.Project.PdfBytes!.ToArray();var page=studio.Session.Project.PdfPage;
+    Pump(studio.ExecuteAsync("pdf-next"));Check(studio.Session.Project.PdfPage==Math.Min(page+1,studio.LivePdfCount));
+    Pump(studio.ExecuteAsync("pdf-previous"));Check(studio.Session.Project.PdfPage==page);
+    Pump(studio.ExecuteAsync("pdf-fit-page"));studio.UpdateLayout();
+    var image=studio.EditorHost.GetVisualDescendants().OfType<Image>().Single(i=>i.Source!=null);
+    var viewport=image.GetVisualAncestors().OfType<ScrollViewer>().First();
+    Check(image.Bounds.Width<=viewport.Bounds.Width&&image.Bounds.Height<=viewport.Bounds.Height);
+    Check(bytes.SequenceEqual(studio.Session.Project.PdfBytes));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
