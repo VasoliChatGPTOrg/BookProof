@@ -2,6 +2,17 @@
 
 C#/.NET desktop aplikacija za proveru AI obradenih OCR knjiga. Avalonia interfejs za Windows, Linux i macOS. Obrada knjiga i PDF-a je lokalna. Aplikacija ne poziva LLM i ne šalje knjige na server.
 
+## Predlog novog interfejsa i plan funkcija
+
+[Katalog mokapova](docs/design/README.md) sadrži sve dizajnerske ekrane i poslednji
+usvojeni smer: kompaktan ribbon i Code/Split/Design u kontekstualnom statusu ispod
+dokumenta. [TODO feature set](docs/design/FEATURES.md) razrađuje Edit/Compare,
+WYSIWYG/Code/Split, Pages/Continuous, jedan HTML/ceo EPUB, trostruko poređenje sa
+originalnim PDF-om, napredno uređivanje i Light/Dark/System temu.
+[BookProof Outline](src/BookProof.App/Assets/Icons/README.md) daje 92 SVG ikonice,
+Avalonia geometrije i svetli/tamni pregled istog seta. Ovo su dizajnerski resursi i
+backlog; nove mogućnosti još nisu implementirane u aplikaciji opisanoj ispod.
+
 ## Ulazi
 
 1. **Original:** EPUB ili HTML/XHTML iz FineReader-a.

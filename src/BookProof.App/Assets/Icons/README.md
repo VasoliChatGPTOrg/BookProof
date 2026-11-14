@@ -1,0 +1,78 @@
+# BookProof Outline
+
+92 original vector icons for the proposed BookProof workspace. Licensed under the
+repository's [MIT license](../../../../LICENSE). These are design assets, ready
+for integration; this commit does not replace application controls or implement themes.
+
+## Source and generated assets
+
+- `icons.json`: canonical icon IDs, labels, action semantics and stroke geometry.
+- `themes.json`: proposed light/dark color tokens, including semantic states.
+- `svg/`: separate 24 × 24 SVG files, no fonts or external resources.
+- `sprite.svg`: symbols with the same stable IDs, for inline/vector consumers.
+- `BookProof.Icons.axaml`: native Avalonia `StreamGeometry` resources.
+- [Light contact sheet](../../../../docs/design/icons/contact-sheet-light.svg)
+  and [dark contact sheet](../../../../docs/design/icons/contact-sheet-dark.svg):
+  exact production paths, recolored; not illustrations of approximate icons.
+
+All icon strokes are 1.75 units on a 24-unit grid, with round joins/caps and no fill.
+Use 16–20 logical pixels in compact ribbon commands, 14–16 in status/panel chrome,
+and 24 only where space warrants it. Keep icon-button hit areas accessible even
+when the artwork is small. Labels and tooltips explain actions; do not rely on
+color to distinguish Accept, Reject or Reviewed. The blue BookProof app logo is
+separate branding and is not supplied as an action icon.
+
+## One geometry set, both themes
+
+Every SVG uses `stroke="currentColor"`; no foreground color is baked in. There is
+no separate dark-mode artwork to maintain. Inline SVG or a vector renderer can
+inherit the surrounding color; alternatively use the SVG's alpha as a mask and
+paint the mask with the theme brush. A standalone SVG loaded into an ordinary
+image element does **not** inherit the parent's foreground automatically. Do not
+promise automatic recoloring of an external bitmap/image control.
+
+For Avalonia, use the native geometry resources and bind `Path.Stroke` to the
+theme's dynamic foreground brush. Do not add an SVG rendering package just to
+display these paths. Load the dictionary through the application's merged
+resource dictionaries:
+
+```xml
+<ResourceInclude Source="avares://BookProof/Assets/Icons/BookProof.Icons.axaml" />
+```
+
+Example artwork, inside an accessible labeled button:
+
+```xml
+<Viewbox Width="18" Height="18">
+  <Path Width="24" Height="24"
+        Data="{StaticResource BookProof.Icon.Accept}"
+        Fill="{x:Null}"
+        Stroke="{DynamicResource BookProof.Icon.Foreground}"
+        StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" />
+</Viewbox>
+```
+
+The consuming application must define `BookProof.Icon.Foreground` in both theme
+dictionaries. The sample name is an integration contract, not an existing app
+resource. `themes.json` supplies initial values for normal, muted, selected,
+success, danger, warning and disabled brushes. Use theme brushes for hover,
+pressed, focus, high-contrast and disabled states; never invert an entire image.
+Geometry resource names are `BookProof.Icon.` + PascalCase ID, for example
+`ThreeWay`, `PdfSource`, `SystemTheme` and `ApplyNext`.
+
+The two contact sheets use exactly the same paths and demonstrate normal and
+semantic colors on light/dark surfaces. The generated PNG reference sheet in
+`docs/design/icons/` is a visual direction only; the SVG/Avalonia paths are the
+authoritative implementation assets.
+
+## Regenerate and validate
+
+```sh
+python3 scripts/generate_icons.py
+python3 scripts/generate_icons.py --check
+```
+
+No dependencies or network access. Edit the manifest, not the generated SVG,
+sprite, sheets or XAML. `--check` detects missing/stale outputs, duplicate IDs,
+duplicate resource keys, unexpected SVG files and malformed XML. It does not
+replace Avalonia compilation or manual checks at 16/20/24 px.
