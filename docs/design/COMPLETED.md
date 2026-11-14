@@ -74,3 +74,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] PDF-08 Following PDF to text is optional; unresolved or unreliable locations must remain visibly unresolved instead of implying false precision.
   - Evidence: Core tests pass (35 total), including invalid and overflowing indices. The focused native UI test verifies disabling follow and refusing an invalid offset without moving the PDF to a plausible but invented page.
 
+- [x] UI-03 Keep the ribbon compact: closely grouped icons and labels, clear Sources/Changes/Review groups, and no full-width spacing between commands.
+  - Evidence: Rebuilt the ribbon around a bordered compact command surface, task tabs, close icon/label grouping, and persistent Save/Export commands. Improved document tabs, source headers, Inspector field layout, and real change cards. All 32 native UI checks pass, including ribbon initial tab, collapse height, persistent commands, all five view fixtures and live three-way PDF rendering. Inspected Skia captures against M08.
+

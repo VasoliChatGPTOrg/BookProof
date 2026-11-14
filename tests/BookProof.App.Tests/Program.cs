@@ -40,8 +40,14 @@ Test("Application assembly no longer contains the legacy GUI", () =>
 });
 Test("Compact ribbon collapses and expands", () =>
 {
+    Check(window.Ribbon.SelectedIndex==3,"Compare must be the initial ribbon tab");
+    window.UpdateLayout();
+    var expanded=window.Ribbon.Bounds.Height;
     Pump(window.ExecuteAsync("collapse-ribbon"));Check(window.Ribbon.Classes.Contains("collapsed"));
+    window.UpdateLayout();Check(window.Ribbon.Bounds.Height<expanded-40);
     Pump(window.ExecuteAsync("collapse-ribbon"));Check(!window.Ribbon.Classes.Contains("collapsed"));
+    foreach(var id in new[]{"save","export"})
+        Check(window.Commands[id].OfType<Button>().Any(b=>b.IsEffectivelyVisible&&b.TranslatePoint(default,window)?.Y<80),id+" is missing from the permanent command row");
 });
 Test("EPUB tree opens a heading at its source offset", () =>
 {

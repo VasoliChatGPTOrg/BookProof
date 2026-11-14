@@ -1,5 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Automation;
+using Avalonia;
+using Avalonia.Controls.Templates;
+using Avalonia.Media;
 using BookProof.Core;
 
 namespace BookProof.App;
@@ -9,6 +12,17 @@ public sealed partial class StudioWindow
     private void FilterLiveChanges()
     {
         var list=this.FindControl<ListBox>("StudioChanges")!;
+        list.ItemTemplate ??= new FuncDataTemplate<TextChange>((change, _) =>
+        {
+            if(change==null)return new TextBlock();
+            var block=_liveComparison?.After.BlockAt(change.AfterStart)??_liveComparison?.Before.BlockAt(change.BeforeStart);
+            var title=$"{change.Number:00}  {change.Kind}";
+            var text=change.Kind=="Added"?change.AfterText:change.Kind=="Removed"?change.BeforeText:change.BeforeText+" → "+change.AfterText;
+            return new Border { Padding=new Thickness(4,8), BorderThickness=new Thickness(0,0,0,1), BorderBrush=this.FindResource("Studio.Border") as IBrush,
+                Child=Row(Glyph(change.Kind=="Added"?"plus":change.Kind=="Removed"?"reject":"edit"),new StackPanel { Spacing=4, Children={
+                    Text(title,"strong"),Text(System.IO.Path.GetFileName(block?.Document??"")+" · "+(block?.Kind??"Text"),"muted"),
+                    new TextBlock { Text=text, TextWrapping=TextWrapping.Wrap, MaxWidth=192, MaxLines=3, TextTrimming=TextTrimming.CharacterEllipsis } } }) };
+        });
         var filter=this.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex;
         var query=this.FindControl<TextBox>("StudioChangeSearch")!.Text??"";
         var all=_liveComparison?.Changes??[];

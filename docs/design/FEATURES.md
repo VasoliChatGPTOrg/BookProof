@@ -27,7 +27,6 @@ stable for issues, commits, and dependency tracking.
 ## 1. Application shell, ribbon, and hierarchy — P1 — M08
 
 - [ ] UI-02 Organize File, Home, Insert, Compare, Review, EPUB, and View around the current task instead of displaying every command at once.
-- [ ] UI-03 Keep the ribbon compact: closely grouped icons and labels, clear Sources/Changes/Review groups, and no full-width spacing between commands.
 - [ ] UI-04 Preserve ribbon collapse and its keyboard shortcut; expanding a ribbon tab must retain the working context.
 - [ ] UI-05 Do not add a permanent Mode/Editor/Layout/Scope switchboard; expose these choices through context, menus, and shortcuts.
 - [ ] UI-06 Place understated Code/Split/Design text actions in the active document status line below the content, without large pill buttons.

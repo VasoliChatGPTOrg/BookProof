@@ -46,8 +46,8 @@ public sealed partial class StudioWindow : Window
         Classes.Add("studio");
         Shell = new Grid { RowDefinitions = new("40,Auto,*,26") };
         Shell.Children.Add(BuildTitle());
-        Ribbon = BuildRibbon(); Place(Shell, Ribbon, 1);
-        Body = new Grid { ColumnDefinitions = new("220,5,*,5,230"), Margin = new Thickness(6,4) };
+        Place(Shell, BuildRibbon(), 1);
+        Body = new Grid { ColumnDefinitions = new("260,5,*,5,250"), Margin = new Thickness(6,4) };
         LeftHost = Named("StudioLeft", new ContentControl { Content = BuildNavigation() });
         DocumentHost = Named("StudioDocument", new ContentControl { Content = BuildDocument(screen) });
         InspectorHost = Named("StudioInspector", new ContentControl { Content = BuildInspector() });
@@ -67,26 +67,13 @@ public sealed partial class StudioWindow : Window
         var logo = new Border { Classes = { "studio-logo" }, CornerRadius = new CornerRadius(4), Padding = new Thickness(6,0), Child = new TextBlock { Text = "B", FontSize = 21, FontWeight = FontWeight.Bold, Foreground = Brushes.White } };
         ProjectLabel = Named("StudioProjectTitle", Text(Preview.Title)); SaveLabel = Named("StudioSaveState", Text("Preview", "muted"));
         header.Children.Add(Row(logo, Text("BookProof", "brand"), Text("│", "muted"), ProjectLabel, SaveLabel));
-        Place(header, Row(Field("Search commands…", 190), Cmd("settings", "Settings", "settings")), 0, 2);
+        Place(header, Row(Field("Search commands…", 250), IconCommand("settings", "Settings", "settings")), 0, 2);
         return header;
-    }
-
-    private TabControl BuildRibbon()
-    {
-        var tabs = Named("StudioRibbon", new TabControl { Margin = new Thickness(0), SelectedIndex = 3 });
-        tabs.Items.Add(RibbonTab("File", Group("Sources", Cmd("open-original", "Original", "open"), Cmd("open-revision", "Revision", "document"), Cmd("open-pdf", "PDF source", "pdf-source")), Group("Project", Cmd("open-project", "Open project", "folder"), Cmd("save", "Save", "save"), Cmd("export", "Export EPUB", "export-epub", true))));
-        tabs.Items.Add(RibbonTab("Home", Group("Clipboard", Cmd("cut", "Cut", "cut"), Cmd("copy", "Copy", "copy"), Cmd("paste", "Paste", "paste")), Group("Font", Choice("Style", "Body text", "Heading 1", "Heading 2", "Quote"), Choice("Font", "Georgia", "Serif", "Sans"), Choice("Font size", "12", "14", "16"), Cmd("bold", "Bold", "bold"), Cmd("italic", "Italic", "italic"), Cmd("underline", "Underline", "underline")), Group("Paragraph", Cmd("align-left", "Left", "align-left"), Cmd("justify", "Justify", "justify"), Cmd("list", "List", "list"), Cmd("find", "Find", "search"))));
-        tabs.Items.Add(RibbonTab("Insert", Group("Content", Cmd("insert-link", "Link", "link"), Cmd("insert-image", "Image", "image"), Cmd("insert-table", "Table", "table"), Cmd("insert-footnote", "Footnote", "footnote"), Cmd("insert-page", "Page marker", "page-anchor"))));
-        tabs.Items.Add(RibbonTab("Compare", Group("Sources", Cmd("open-original", "Original", "document"), Cmd("open-revision", "Revision", "document"), Cmd("open-pdf", "PDF source", "pdf-source")), Group("Changes", Cmd("previous", "Previous", "previous"), Cmd("next", "Next", "next"), Cmd("accept", "Accept", "accept"), Cmd("restore", "Reject", "reject")), Group("Review", Cmd("reviewed", "Mark reviewed", "reviewed"), Menu("Compare options", ("Semantic text", "semantic"), ("Source diff", "source-diff"), ("Ignore whitespace", "ignore-whitespace"), ("Include hidden", "include-hidden"))), Group("Workspace", Cmd("two-way", "2-way", "compare"), Cmd("three-way", "3-way", "three-way"))));
-        tabs.Items.Add(RibbonTab("Review", Group("Review", Cmd("previous", "Previous", "previous"), Cmd("next", "Next", "next"), Cmd("reviewed", "Reviewed", "reviewed"), Cmd("restore", "Restore original", "restore"), Cmd("undo", "Undo", "undo"), Cmd("redo", "Redo", "redo"), Cmd("validation", "Validation", "validation"), Cmd("report", "Export report", "report"))));
-        tabs.Items.Add(RibbonTab("EPUB", Group("Source", Cmd("format-source", "Format source", "format-source"), Cmd("clean-html", "Clean HTML", "clean-html"), Cmd("apply-drafts", "Apply drafts", "accept"), Cmd("discard-draft", "Discard draft", "restore")), Group("Book", Cmd("toc", "Contents", "outline"), Cmd("metadata", "Metadata", "metadata"), Cmd("stylesheet", "Stylesheet", "stylesheet"))));
-        tabs.Items.Add(RibbonTab("View", Group("Document", Menu("Presentation", ("Pages", "pages"), ("Continuous", "continuous"), ("Current HTML", "current-html"), ("Entire EPUB", "entire-epub"), ("Ruler", "ruler")), Menu("Mode", ("Edit", "mode-edit"), ("Compare", "mode-compare")), Cmd("sync", "Sync scrolling", "sync")), Group("Panels", Menu("Panels", ("Changes", "panel-changes"), ("Book", "panel-book"), ("Inspector", "panel-inspector"), ("Correction", "panel-correction"), ("Reset layout", "reset-layout")), Cmd("collapse-ribbon", "Collapse ribbon", "chevron-down")), Group("Appearance", Menu("Theme", ("Light", "theme-light"), ("Dark", "theme-dark"), ("System", "theme-system"), ("Toggle document paper", "paper-theme")))));
-        return tabs;
     }
 
     private Control BuildNavigation()
     {
-        var tabs = new TabControl();
+        var tabs = new TabControl { Classes = { "studio-tool-tabs" } };
         var changes = new Grid { RowDefinitions = new("Auto,Auto,Auto,*,Auto") };
         changes.Children.Add(Named("StudioChangeCount",Heading("24 changes"))); Place(changes, Named("StudioChangeSearch",Field("Search changes…")), 1);
         Place(changes, Row(Named("StudioReviewFilter",Choice("Review filter", "All", "Pending", "Reviewed")), Named("StudioReviewedCount",Text("8 reviewed", "muted"))), 2);
@@ -104,9 +91,9 @@ public sealed partial class StudioWindow : Window
 
     internal Control BuildDocument(string screen)
     {
-        var editor = new Grid { RowDefinitions = new("30,*,24,5,155") };
-        var documents = DocumentTabs = Named("StudioDocumentTabs", new TabControl { SelectedIndex = 0 });
-        documents.Items.Add(new TabItem { Header = Row(Glyph("document"), Text("Predgovor.xhtml"), Cmd("close-tab", "Close document", "close")) });
+        var editor = new Grid { RowDefinitions = new("34,*,30,5,150") };
+        var documents = DocumentTabs = Named("StudioDocumentTabs", new TabControl { SelectedIndex = 0, Classes = { "studio-documents" } });
+        documents.Items.Add(new TabItem { Header = Row(Glyph("document"), Text("Predgovor.xhtml"), IconCommand("close-tab", "Close document", "close")) });
         documents.Items.Add(new TabItem { Header = "Uvod.xhtml" });
         editor.Children.Add(documents);
         Control content = screen switch
@@ -130,15 +117,15 @@ public sealed partial class StudioWindow : Window
     {
         var stack = new StackPanel { Margin = new Thickness(10), Spacing = 12 };
         stack.Children.Add(Heading("Inspector"));
-        var tabs = new TabControl();
+        var tabs = new TabControl { Classes = { "studio-tool-tabs" } };
         var fields = new StackPanel { Spacing = 10, Margin = new Thickness(0,8) };
-        fields.Children.Add(Labeled("Style", Choice("Paragraph style", "Body text", "Heading 1", "Heading 2", "Quote")));
-        fields.Children.Add(Labeled("Font", Choice("Document font", "Georgia", "Serif", "Sans")));
-        fields.Children.Add(Labeled("Size", Choice("Document size", "12 pt", "14 pt", "16 pt")));
-        fields.Children.Add(Row(Cmd("bold", "Bold", "bold"), Cmd("italic", "Italic", "italic"), Cmd("underline", "Underline", "underline")));
-        fields.Children.Add(Row(Cmd("align-left", "Left", "align-left"), Cmd("align-center", "Center", "align-center"), Cmd("justify", "Justify", "justify")));
-        fields.Children.Add(Labeled("Spacing", Choice("Line spacing", "1.4", "1.5", "2.0")));
-        fields.Children.Add(Labeled("Language", Choice("Language", "Serbian (Latin)", "Serbian (Cyrillic)", "English")));
+        fields.Children.Add(InspectorField("Style", Choice("Paragraph style", "Body text", "Heading 1", "Heading 2", "Quote")));
+        fields.Children.Add(InspectorField("Font", Choice("Document font", "Georgia", "Serif", "Sans")));
+        fields.Children.Add(InspectorField("Size", Choice("Document size", "12 pt", "14 pt", "16 pt")));
+        fields.Children.Add(Row(IconCommand("bold", "Bold", "bold"), IconCommand("italic", "Italic", "italic"), IconCommand("underline", "Underline", "underline")));
+        fields.Children.Add(Row(IconCommand("align-left", "Left", "align-left"), IconCommand("align-center", "Center", "align-center"), IconCommand("justify", "Justify", "justify")));
+        fields.Children.Add(InspectorField("Spacing", Choice("Line spacing", "1.4", "1.5", "2.0")));
+        fields.Children.Add(InspectorField("Language", Choice("Language", "Serbian (Latin)", "Serbian (Cyrillic)", "English")));
         tabs.Items.Add(new TabItem { Header = "Text", Content = fields });
         tabs.Items.Add(new TabItem { Header = "Structure", Content = new StackPanel { Spacing = 8, Children = { Text("body › section › p", "muted"), Labeled("Tag", Field("p")), Labeled("Class", Field("body-text")), Labeled("ID", Field("paragraph-3")), Cmd("inspect-source", "Go to source", "code") } } });
         tabs.Items.Add(new TabItem { Header = "CSS", Content = new StackPanel { Spacing = 10, Children = { Heading("p.body-text"), Labeled("font-family", Field("Georgia")), Labeled("font-size", Field("1em")), Labeled("line-height", Field("1.5")), Labeled("text-indent", Field("1.25em")), Cmd("stylesheet", "Open stylesheet", "stylesheet") } } });
@@ -152,7 +139,7 @@ public sealed partial class StudioWindow : Window
 
     private TabControl BuildBottom()
     {
-        var tabs = Named("StudioToolTabs", new TabControl());
+        var tabs = Named("StudioToolTabs", new TabControl { Classes = { "studio-tool-tabs" } });
         var correction = new Grid { RowDefinitions = new("28,*"), ColumnDefinitions = new("*,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8,0,8,8) };
         var caption = Named("StudioCorrectionCaption",Text("Change 1 of 24 · OCR correction", "muted")); Grid.SetColumnSpan(caption, 3); correction.Children.Add(caption);
         Place(correction, Labeled("Original", Named("StudioBeforeChange", new TextBox { Text = Preview.OriginalSnippet, IsReadOnly = true })), 1);
@@ -196,7 +183,7 @@ public sealed partial class StudioWindow : Window
         header.Children.Add(Row(Glyph(title.Contains("ORIGINAL")?"lock":title=="HTML SOURCE"?"code":"edit"),Text(title,"strong")));
         var file=Text(filename,"muted");file.TextTrimming=TextTrimming.CharacterEllipsis;file.Margin=new Thickness(8,0,0,0);ToolTip.SetTip(file,filename);Place(header,file,0,1);
         grid.Children.Add(new Border { Classes = { "studio-source" }, Padding = new Thickness(10,5), Child = header });
-        Place(grid, content, 1); return Surface(grid);
+        Place(grid, content, 1); var surface=Surface(grid);if(title.Contains("REVISION")||title.Contains("REVISED"))surface.Classes.Add("studio-revision");return surface;
     }
     internal static FontFamily Serif => new("avares://BookProof/Assets/Fonts#DejaVu Serif");
     internal static FontFamily Mono => new("avares://BookProof/Assets/Fonts#DejaVu Sans Mono");
@@ -207,7 +194,7 @@ public sealed partial class StudioWindow : Window
     }
     internal Button Cmd(string id, string label, string? icon = null, bool primary = false)
     {
-        var button = new Button { Tag = id, Padding = new Thickness(8,5), MinHeight = 27, VerticalAlignment = VerticalAlignment.Center, Classes = { primary ? "studio-primary" : "studio-command" } };
+        var button = new Button { Tag = id, Padding = new Thickness(8,5), MinHeight = 30, VerticalAlignment = VerticalAlignment.Center, Classes = { primary ? "studio-primary" : "studio-command" } };
         button.Content = icon == null ? Text(label) : Row(Glyph(icon), Text(label));
         AutomationProperties.SetName(button, label); ToolTip.SetTip(button, label);
         Track(id, button);
@@ -231,14 +218,19 @@ public sealed partial class StudioWindow : Window
     private static TextBlock Heading(string text) => new() { Text = text, FontWeight = FontWeight.SemiBold, Margin = new Thickness(8) };
     internal static TextBox Field(string placeholder, double width = double.NaN) { var t = new TextBox { PlaceholderText = placeholder, Width = width, MinHeight = 29 }; AutomationProperties.SetName(t, placeholder); return t; }
     private static ComboBox Choice(string label, params string[] values) { var box = new ComboBox { ItemsSource = values, SelectedIndex = 0, MinWidth = 65, MinHeight = 27 }; AutomationProperties.SetName(box, label); return box; }
+    private static Control InspectorField(string label, Control control)
+    {
+        var row = new Grid { ColumnDefinitions = new("62,*"), ColumnSpacing = 8 };
+        row.Children.Add(Text(label)); control.HorizontalAlignment = HorizontalAlignment.Stretch; Place(row, control, 0, 1); return row;
+    }
     private static Control Labeled(string label, Control control) => new StackPanel { Spacing = 4, Children = { Text(label, "muted"), control } };
     private static WrapPanel Wrap(params Control[] controls)
     {
         var panel=new WrapPanel{Orientation=Orientation.Horizontal};foreach(var control in controls){control.Margin=new Thickness(3);panel.Children.Add(control);}return panel;
     }
     internal static StackPanel Row(params Control[] controls) { var s = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, VerticalAlignment = VerticalAlignment.Center }; foreach (var c in controls) s.Children.Add(c); return s; }
-    private static Control Group(string label, params Control[] controls) => new Border { Classes = { "studio-group" }, BorderThickness = new Thickness(0,0,1,0), Padding = new Thickness(10,3), Child = new StackPanel { Spacing = 2, Children = { Row(controls), new TextBlock { Text = label, FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center, Classes = { "studio-muted" } } } } };
-    private static TabItem RibbonTab(string name, params Control[] groups) => new() { Header = name, Content = new ScrollViewer { HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled, Content = Row(groups) } };
+
+
     internal static Border Surface(Control control) => new() { Classes = { "studio-surface" }, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(4), Child = control };
     internal static Control Columns(params Control[] panes) { var grid = new Grid { ColumnDefinitions = new(string.Join(",5,", panes.Select(_ => "*"))) }; for (var i=0;i<panes.Length;i++) { Place(grid,panes[i],0,i*2); if(i>0)Place(grid,Splitter(),0,i*2-1); } return grid; }
     private static GridSplitter Splitter(bool horizontal = false) => new() { Background = Brushes.Transparent, ResizeDirection = horizontal ? GridResizeDirection.Rows : GridResizeDirection.Columns };
