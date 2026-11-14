@@ -167,7 +167,6 @@ Acceptance: Review-only actions leave book bytes unchanged. Corrections apply at
 
 ## 11. Explorer, DOM/CSS, and metadata — P1/P2 — M03/M04/M08
 
-- [ ] EPUB-01 Show spine order, all resources, Text/Styles/Images/Fonts groups, headings, IDs, and read-only original status in the tree.
 - [ ] EPUB-02 Selecting a heading/ID navigates to the active Code/Design view and its actual location.
 - [ ] EPUB-03 Add/rename/remove/reorder files through explicit operations that atomically update manifest, spine, and internal references.
 - [ ] EPUB-04 The Text inspector displays and edits style, font, paragraph settings, language, and semantic tag for the current selection.

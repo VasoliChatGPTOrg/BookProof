@@ -30,6 +30,7 @@ public sealed partial class StudioWindow
             var document=book.AllDocuments.FirstOrDefault(d=>d.Path==active);
             var encoding=buffer?.Modified==true?"UTF-8 on Apply":document?.Dirty==true?"UTF-8":Book.SourceEncodingName(book.Resources[active]).ToUpperInvariant();
             var kind=document!=null?(book.IsEpub?"XHTML":"HTML"):System.IO.Path.GetExtension(active).TrimStart('.').ToUpperInvariant();
+            if(kind.Length==0)kind=book.GetResourceCatalog().First(r=>r.Path==active).Group==ResourceGroup.Styles?"CSS":"Text";
             var position=$"{kind} · {encoding} · Source {editor.TextArea.Caret.Line}:{editor.TextArea.Caret.Column}";
             SourcePositionStatus.Text=position;SourcePositionStatus.IsVisible=true;
             ToolTip.SetTip(SourcePositionStatus,position);AutomationProperties.SetName(SourcePositionStatus,position);

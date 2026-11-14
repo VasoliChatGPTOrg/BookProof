@@ -37,13 +37,19 @@ public sealed partial class StudioWindow
         };
         this.FindControl<TreeView>("StudioBookTree")!.SelectionChanged += async (_, _) =>
         {
+            if(!_rendering&&this.FindControl<TreeView>("StudioBookTree")!.SelectedItem is TreeViewItem {Tag:ExplorerResource resource})
+            {ShowResourceInspection(resource);return;}
             if(_rendering || this.FindControl<TreeView>("StudioBookTree")!.SelectedItem is not TreeViewItem {Tag:DocumentLocation location})return;
-            ActivateBookSource(location.Side,location.Path);Session.Open(location.Side,location.Path);
-            if(location.SourceOffset is {} offset)
+            try
             {
-                var view=State.ViewFor(location.Side,location.Path);view.Position=location;view.SelectionStart=view.SelectionEnd=offset;
+                Session.Open(location.Side,location.Path);ActivateBookSource(location.Side,location.Path);
+                if(location.SourceOffset is {} offset)
+                {
+                    var view=State.ViewFor(location.Side,location.Path);view.Position=location;view.SelectionStart=view.SelectionEnd=offset;
+                }
+                await RefreshLiveAsync();
             }
-            await RefreshLiveAsync();
+            catch(Exception ex){GlobalStatus.Text="Could not open resource: "+ex.Message;}
         };
         this.FindControl<ListBox>("StudioChanges")!.SelectionChanged+=(_,_)=>
         {

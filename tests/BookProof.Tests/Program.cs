@@ -721,6 +721,44 @@ await Test("Revision input identity survives draft, style, correction and Undo t
     var comparison=ComparisonEngine.Compare(session.Project.Before!,session.Project.After,new CompareOptions());var change=comparison.Changes.First();
     await session.ReplaceChangeAsync(comparison,change,change.BeforeText);Check(session.Project.After.SourcePath==path);
 });
+await Test("Resource catalog uses manifest types and spine order without decoding binary assets", async () =>
+{
+    using var memory=new MemoryStream();
+    using(var zip=new ZipArchive(memory,ZipArchiveMode.Create,true))
+    {
+        var entries=new Dictionary<string,byte[]> {
+            ["mimetype"]=Encoding.ASCII.GetBytes("application/epub+zip"),
+            ["META-INF/container.xml"]=Encoding.UTF8.GetBytes("<container><rootfiles><rootfile full-path='OPS/package.opf'/></rootfiles></container>"),
+            ["OPS/package.opf"]=Encoding.UTF8.GetBytes("<package><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml'/><item id='style' href='strange-style' media-type='text/css'/><item id='image' href='strange-image' media-type='image/png'/><item id='font' href='strange-font' media-type='font/woff2'/></manifest><spine><itemref idref='b'/><itemref idref='a'/></spine></package>"),
+            ["OPS/a.xhtml"]=Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>A</p></body></html>"),
+            ["OPS/b.xhtml"]=Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><p>B</p></body></html>"),
+            ["OPS/nav.xhtml"]=Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body><p>Contents</p></body></html>"),
+            ["OPS/strange-style"]=Encoding.UTF8.GetBytes("p { color: #123456; }"),["OPS/strange-image"]=[0xff,0x89,0],
+            ["OPS/strange-font"]=[0xff,0,1],["OPS/unknown.bin"]=[0xff,0xfe,0xff]
+        };
+        foreach(var (path,bytes) in entries){using var output=zip.CreateEntry(path).Open();output.Write(bytes);}
+    }
+    var book=await Book.LoadBytesAsync("catalog.epub",memory.ToArray());var catalog=book.GetResourceCatalog();
+    Check(catalog.Count==book.Resources.Count&&catalog.Select(r=>r.Path).Distinct().Count()==catalog.Count);
+    Check(catalog.Where(r=>r.SpineIndex!=null).Select(r=>r.Path).SequenceEqual(new[]{"OPS/b.xhtml","OPS/a.xhtml"}));
+    Check(catalog.Single(r=>r.Path=="OPS/nav.xhtml") is {Group:ResourceGroup.Text,IsContent:true,SpineIndex:null});
+    Check(catalog.Single(r=>r.Path=="OPS/strange-style") is {Group:ResourceGroup.Styles,IsText:true});
+    Check(catalog.Single(r=>r.Path=="OPS/strange-image") is {Group:ResourceGroup.Images,IsText:false,ByteLength:3});
+    Check(catalog.Single(r=>r.Path=="OPS/strange-font") is {Group:ResourceGroup.Fonts,IsText:false});
+    Check(catalog.Single(r=>r.Path=="OPS/unknown.bin").Group==ResourceGroup.Other);
+    Check(WorkspaceState.IsTextResource(book,"OPS/strange-style")&&!WorkspaceState.IsTextResource(book,"OPS/strange-image"));
+    var session=new EditingSession(new ReviewProject {After=book});Check(session.Open(BookSide.Revision,"OPS/strange-style").ReadOnly);
+    var before=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());book.GetResourceCatalog();
+    Check(before.All(r=>r.Value.SequenceEqual(book.Resources[r.Key])));
+});
+await Test("Resource catalog reports committed edited sizes and preserves standalone assets", async () =>
+{
+    var book=await Html("<p>Short</p>");book.Resources["image.png"]=[0xff,0x80];book.Resources["font.woff2"]=[0x80,0xff];book.Resources["main.css"]=Encoding.UTF8.GetBytes("p { color: blue; }");
+    var projection=TextProjection.Build(book,new CompareOptions());TextEditor.Replace(projection,0,5,"Longer committed text");
+    var catalog=book.GetResourceCatalog();
+    Check(catalog.Single(r=>r.IsContent).ByteLength==Encoding.UTF8.GetByteCount(book.Documents[0].Serialize()));
+    Check(catalog.Single(r=>r.Path=="image.png").Group==ResourceGroup.Images&&catalog.Single(r=>r.Path=="font.woff2").Group==ResourceGroup.Fonts&&catalog.Single(r=>r.Path=="main.css").Group==ResourceGroup.Styles);
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

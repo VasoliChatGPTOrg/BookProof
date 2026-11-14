@@ -63,6 +63,7 @@ public sealed partial class StudioWindow
 
     private void SelectCodeParagraph(SourceBuffer buffer,int offset)
     {
+        if(Session.BookFor(buffer.Side)?.AllDocuments.Any(d=>d.Path==buffer.Path)!=true){StyleSelection=null;UpdateStyleInspector();return;}
         if(buffer.Error!=null){StyleSelection=null;UpdateStyleInspector();return;}
         if(!_codeStyleModels.TryGetValue(buffer,out var cached)||cached.Revision!=buffer.Revision)
         {

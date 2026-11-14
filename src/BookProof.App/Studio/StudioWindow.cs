@@ -145,7 +145,9 @@ public sealed partial class StudioWindow : Window
         fields.Children.Add(Row(IconCommand("bold", "Bold", "bold"), IconCommand("italic", "Italic", "italic"), IconCommand("underline", "Underline", "underline")));
         fields.Children.Add(Row(IconCommand("align-left", "Left", "align-left"), IconCommand("align-center", "Center", "align-center"), IconCommand("justify", "Justify", "justify")));
         tabs.Items.Add(new TabItem { Header = "Text", Content = fields });
-        tabs.Items.Add(new TabItem { Header = "Structure", Content = Named("StudioParagraphStructure",new TextBlock { Text="Select a paragraph to inspect its structure.", TextWrapping=TextWrapping.Wrap, Margin=new Thickness(0,10) }) });
+        tabs.Items.Add(new TabItem { Header = "Structure", Content = new Grid {Margin=new Thickness(0,10),Children={
+            Named("StudioParagraphStructure",new TextBlock { Text="Select a paragraph to inspect its structure.", TextWrapping=TextWrapping.Wrap }),
+            Named("StudioResourceDetails",new SelectableTextBlock {TextWrapping=TextWrapping.Wrap,IsVisible=false})} } });
         tabs.Items.Add(new TabItem { Header = "CSS", Content = new StackPanel { Spacing=8, Margin=new Thickness(0,10), Children={Text("Computed preview","muted"),Named("StudioParagraphCss",new TextBox { IsReadOnly=true, AcceptsReturn=true, FontFamily=Mono, FontSize=11, TextWrapping=TextWrapping.Wrap, MinHeight=180 }),Cmd("stylesheet","Open stylesheet","stylesheet")} } });
         stack.Children.Add(tabs);
         stack.Children.Add(new Expander { Header="Validation", IsExpanded=true, Content=Named("StudioInspectorValidation",new TextBlock { Text="Open a revision to validate it.", TextWrapping=TextWrapping.Wrap, Classes={"studio-muted"} }) });

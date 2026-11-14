@@ -72,7 +72,7 @@ public sealed partial class WorkspaceState
     }
 
     public static bool IsTextResource(Book book,string? path)=>path!=null&&book.Resources.ContainsKey(path)&&
-        (book.AllDocuments.Any(d=>d.Path==path)||new[]{".css",".opf",".xml",".ncx",".svg"}.Contains(Path.GetExtension(path).ToLowerInvariant()));
+        (book.AllDocuments.Any(d=>d.Path==path)||new[]{".css",".opf",".xml",".ncx",".svg"}.Contains(Path.GetExtension(path).ToLowerInvariant())||book.GetResourceCatalog().Any(r=>r.Path==path&&r.IsText));
     private static T Known<T>(T? value,T fallback) where T:struct,Enum=>value is {} present&&Enum.IsDefined(present)?present:fallback;
     private static double Finite(double value,double min,double max,double fallback)=>double.IsFinite(value)?Math.Clamp(value,min,max):fallback;
 }

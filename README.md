@@ -103,6 +103,14 @@ without a baseline. **View → Mode** switches Edit/Compare. The local
 source. **View → Presentation** selects Pages/Continuous and Current HTML/Entire
 EPUB. Rulers are optional rather than a permanent toolbar.
 
+**Book** lists every stored resource under Text, Styles, Images, Fonts, Package and
+navigation, and Other. Text files show reading order, auxiliary content, headings
+and IDs. Resource types use manifest declarations as well as file extensions.
+Originals have explicit read-only labels. Text resources open in the appropriate
+source view; non-content resources remain read-only. Binary selections show
+type/path/size metadata in Inspector without changing the active document or draft.
+Binary preview/replacement and controlled CSS/resource editing remain in the backlog.
+
 Split shows source and editable Design beside each other with one shared draft
 and transaction history. Drag its divider, or focus it and use Left/Right arrow
 keys. Home or a double-click restores equal widths. The divider ratio survives

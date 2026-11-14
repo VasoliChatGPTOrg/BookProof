@@ -18,6 +18,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Persistent, accessible export failure and Retry action | [File command error](file-command-error.png) |
 | Linked source/Design with a persisted, keyboard-resizable divider | [Linked Split](linked-split.png) |
 | Three full sources at the 980-pixel minimum width | [Narrow three-way workspace](narrow-three-way.png) |
+| Complete grouped resources and safe binary metadata inspection | [Book explorer](resource-explorer.png) |
 
 The ribbon has a consistent height across tasks. Its selected tab has a visible
 underline above the command surface. Save and Export remain available outside the
@@ -58,3 +59,9 @@ columns. Existing Panels menus and command search reveal them; Automatic panel
 layout returns to automatic visibility. Resizing retains the live editor objects,
 source selections/drafts and prior sidebar widths. The minimum-width capture
 shows three full sources with both secondary sidebars automatically collapsed.
+
+Book includes all resources, manifest-aware media types, spine order, auxiliary
+content, headings and IDs. Original roles are explicit. Selecting a binary asset
+shows read-only metadata in Inspector while retaining the active editor/draft;
+preview and replacement remain separate backlog work. Text resources open in the
+appropriate read-only source view, and decoding failures preserve the prior view.

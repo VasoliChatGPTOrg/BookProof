@@ -75,11 +75,14 @@ public sealed partial class StudioWindow
     internal void ActivateBookSource(BookSide side,string path)
     {
         var book=Session.BookFor(side);if(book==null)return;
+        ClearResourceInspection();
         if(!WorkspaceState.IsTextResource(book,path))path=State.ResourceFor(side,book)??book.Documents.First().Path;
         if(book.Documents.All(d=>d.Path!=path))State.Scope=BookViewScope.CurrentHtml;
         if(side==BookSide.Original&&State.Mode==WorkMode.Edit)SetWorkMode(WorkMode.Compare);
         _pdfFocused=false;State.ActiveSide=side;State.ActivePath=path;State.ActiveResources[side]=path;
-        State.Editor=State.ViewFor(side,path).Editor??(book.AllDocuments.Any(d=>d.Path==path)?EditorView.Design:EditorView.Code);
+        var view=State.ViewFor(side,path);
+        view.Editor=book.AllDocuments.Any(d=>d.Path==path)?view.Editor??EditorView.Design:EditorView.Code;
+        State.Editor=view.Editor.Value;
         UpdateDocumentStatus();UpdateEditorContext();UpdateStyleInspector();
     }
     private async Task RenderLivePdfAsync()

@@ -59,21 +59,7 @@ public sealed partial class StudioWindow
             problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource=inspected.Where(p=>p.Category=="Issues").ToArray();
             this.FindControl<TextBlock>("StudioInspectorValidation")!.Text=after==null?"Open a revision to validate it.":$"{inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
             this.FindControl<TextBlock>("StudioValidationScope")!.Text=after==null?"No revision validated.":$"Committed revision · {inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
-            var tree = this.FindControl<TreeView>("StudioBookTree")!; tree.Items.Clear();
-            foreach (var (side, book) in new[] { (BookSide.Revision,after), (BookSide.Original,before) })
-            {
-                if (book == null) continue;
-                var parent = new TreeViewItem { Header = side + " · " + book.Name, IsExpanded = true };
-                foreach (var doc in book.AllDocuments)
-                {
-                    var file=new TreeViewItem{Header=doc.Path,Tag=new DocumentLocation(side,doc.Path)};
-                    var source=Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==doc.Path)?.ValidPreview??doc.Serialize();
-                    foreach(var mark in Book.GetSourceOutline(source))
-                        file.Items.Add(new TreeViewItem{Header=mark.Label,Tag=new DocumentLocation(side,doc.Path,mark.Id){SourceOffset=mark.Offset}});
-                    parent.Items.Add(file);
-                }
-                tree.Items.Add(parent);
-            }
+            RefreshBookExplorer();
             DocumentTabs.Items.Clear();
             var activeBook = Session.BookFor(State.ActiveSide) ?? after ?? before;
             if (State.ActivePath == null || activeBook?.Resources.ContainsKey(State.ActivePath) != true)
@@ -134,7 +120,9 @@ public sealed partial class StudioWindow
     private NativeCodeEditor LiveCode(SourceBuffer buffer)
     {
         var state = State.ViewFor(buffer.Side,buffer.Path);
-        var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=HighlightingManager.Instance.GetDefinition(buffer.Path.EndsWith(".css",StringComparison.OrdinalIgnoreCase)?"CSS":"XML"), FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(8), WordWrap=false };
+        var resource=Session.BookFor(buffer.Side)!.GetResourceCatalog().First(r=>r.Path==buffer.Path);
+        var syntax=resource.Group==ResourceGroup.Styles?"CSS":resource.IsContent||resource.MediaType.EndsWith("xml",StringComparison.OrdinalIgnoreCase)?"XML":null;
+        var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=syntax==null?null:HighlightingManager.Instance.GetDefinition(syntax), FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(8), WordWrap=false };
         source.Select(Math.Min(state.SelectionStart,buffer.Draft.Length), Math.Max(0,Math.Min(state.SelectionEnd,buffer.Draft.Length)-Math.Min(state.SelectionStart,buffer.Draft.Length)));
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         var syncing=false;

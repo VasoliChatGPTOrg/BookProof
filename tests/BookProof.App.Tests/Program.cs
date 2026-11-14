@@ -95,7 +95,7 @@ Test("EPUB tree opens a heading at its source offset", () =>
 {
     Pump(window.ExecuteAsync("view-code"));
     var tree=Find<TreeView>("StudioBookTree");
-    var book=(TreeViewItem)tree.Items[0]!;var file=(TreeViewItem)book.Items[0]!;
+    var file=TreeNodes(tree).Single(n=>n.Tag is DocumentLocation {Side:BookSide.Revision,Path:"book.xhtml",SourceOffset:null});
     var heading=(TreeViewItem)file.Items[0]!;tree.SelectedItem=heading;Dispatcher.UIThread.RunJobs();
     var editor=window.CodeEditors["Revision:book.xhtml"];
     Check(!editor.IsReadOnly&&editor.Text[editor.SelectionStart..].StartsWith("<h1"),"Heading navigation missed source tag");
@@ -1009,6 +1009,42 @@ Test("Export failure retains output and shows an accessible retry state until su
     Check(!studio.Session.Dirty&&File.ReadAllBytes(path).Take(2).SequenceEqual(new byte[]{0x50,0x4b}));studio.CloseTestSession();
 });
 
+Test("Book explorer lists every resource and exposes original roles and real source navigation", () =>
+{
+    var book=Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult();
+    book.Resources["cover.png"]=[0xff,0x89,0];book.Resources["body.woff2"]=[0xff,0x80];book.Resources["reader.css"]=System.Text.Encoding.UTF8.GetBytes("p { color: blue; }");
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadBytesAsync("baseline.epub",book.ExportBytesAsync().GetAwaiter().GetResult())).GetAwaiter().GetResult()));
+    var tree=studio.FindControl<TreeView>("StudioBookTree")!;var nodes=TreeNodes(tree).ToArray();
+    var files=nodes.Where(n=>n.Tag is ExplorerResource||n.Tag is DocumentLocation {SourceOffset:null}).ToArray();
+    Check(files.Length==book.Resources.Count*2&&files.Select(n=>n.Tag).Distinct().Count()==files.Length);
+    foreach(var group in Enum.GetValues<ResourceGroup>())Check(nodes.Any(n=>Equals(n.Tag,"Revision:group:"+group)));
+    Check(nodes.Where(n=>n.Tag is ExplorerResource {Side:BookSide.Original}||n.Tag is DocumentLocation {Side:BookSide.Original,SourceOffset:null}).All(n=>Avalonia.Automation.AutomationProperties.GetName(n)?.Contains("Read-only")==true));
+    tree.SelectedItem=nodes.Single(n=>n.Tag is DocumentLocation {Side:BookSide.Revision,Path:"reader.css",SourceOffset:null});Dispatcher.UIThread.RunJobs();
+    Check(studio.State.ActivePath=="reader.css"&&studio.State.Editor==EditorView.Code&&studio.CodeEditors["Revision:reader.css"].IsReadOnly&&studio.CodeEditors["Revision:reader.css"].SyntaxHighlighting.Name=="CSS");
+    var folder=TreeNodes(tree).Single(n=>Equals(n.Tag,"Revision:group:Styles"));Check(folder.IsExpanded);
+    Pump(studio.RefreshLiveAsync());Check(TreeNodes(tree).Single(n=>Equals(n.Tag,"Revision:group:Styles")).IsExpanded);
+    studio.CloseTestSession();
+});
+Test("Book explorer binary inspection and failed text opening preserve the current editor and drafts", () =>
+{
+    var book=Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult();
+    book.Resources["cover.png"]=[0xff,0x89,0];book.Resources["invalid.css"]=[0xff,0xff];
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Explorer draft"));
+    var draft=buffer.Draft;var editor=studio.CodeEditors["Revision:book.xhtml"];var tree=studio.FindControl<TreeView>("StudioBookTree")!;
+    tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerResource {Side:BookSide.Revision,Path:"cover.png"});Dispatcher.UIThread.RunJobs();
+    var details=studio.FindControl<SelectableTextBlock>("StudioResourceDetails")!;
+    Check(details.IsVisible&&details.Text!.Contains("image/png")&&details.Text.Contains("3 committed bytes")&&studio.InspectorHost.IsVisible);
+    Check(studio.State.ActivePath=="book.xhtml"&&ReferenceEquals(editor,studio.CodeEditors["Revision:book.xhtml"])&&!studio.Session.Buffers.Any(b=>b.Path=="cover.png")&&buffer.Draft==draft);
+    Pump(studio.RefreshLiveAsync());Check(tree.SelectedItem is TreeViewItem {Tag:ExplorerResource {Path:"cover.png"}}&&details.IsVisible);
+    tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is DocumentLocation {Path:"invalid.css",SourceOffset:null});Dispatcher.UIThread.RunJobs();
+    Check(studio.GlobalStatus.Text!.StartsWith("Could not open resource:")&&studio.State.ActivePath=="book.xhtml"&&buffer.Draft==draft&&!studio.Session.Buffers.Any(b=>b.Path=="invalid.css"));
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.UpdateLayout();studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"resource-explorer.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -1032,6 +1068,11 @@ return failed == 0 ? 0 : 1;
 
 T Find<T>(string name) where T : Control => window.FindControl<T>(name) ?? throw new Exception("Missing control " + name);
 void Check(bool condition, string message = "Assertion failed") { if (!condition) throw new Exception(message); }
+IEnumerable<TreeViewItem> TreeNodes(ItemsControl parent)
+{
+    foreach(var node in parent.Items.OfType<TreeViewItem>())
+    {yield return node;foreach(var child in TreeNodes(node))yield return child;}
+}
 void Test(string name, Action body)
 {
     var filter=Environment.GetEnvironmentVariable("BOOKPROOF_TEST_FILTER");
