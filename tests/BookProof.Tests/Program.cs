@@ -461,7 +461,7 @@ await Test("Versioned projects restore independent workspace axes and source sta
         ActiveSide=BookSide.Original,ActivePath="original.html",ThreeWay=true,PdfFocused=true,FollowPdf=false,SyncScrolling=false,ShowRuler=true,DarkPaper=true,RibbonCollapsed=true,RibbonTab=5,InspectorPinned=true };
     var original=state.ViewFor(BookSide.Original,"original.html");original.Editor=EditorView.Code;original.SelectionStart=10;original.SelectionEnd=15;original.SourceFontSize=21;original.Zoom=1.4;
     original.Position=new(BookSide.Original,"original.html","page1",2){SourceOffset=12};
-    var revision=state.ViewFor(BookSide.Revision,"book.xhtml");revision.Editor=EditorView.Split;revision.SelectionStart=20;revision.SelectionEnd=24;
+    var revision=state.ViewFor(BookSide.Revision,"book.xhtml");revision.Editor=EditorView.Split;revision.SelectionStart=20;revision.SelectionEnd=24;revision.SplitRatio=.62;
     state.ActiveResources[BookSide.Revision]="nav.xhtml";
     var session=new EditingSession(project,state);Check(ReferenceEquals(project.Workspace,state)&&ReferenceEquals(session.Workspace,state));
     var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
@@ -472,7 +472,7 @@ await Test("Versioned projects restore independent workspace axes and source sta
         Check(restored.ActiveSide==BookSide.Original&&restored.ActivePath=="original.html"&&restored.ThreeWay&&restored.PdfFocused);
         Check(!restored.FollowPdf&&!restored.SyncScrolling&&restored.ShowRuler&&restored.DarkPaper&&restored.RibbonCollapsed&&restored.RibbonTab==5&&restored.InspectorPinned);
         var view=restored.ViewFor(BookSide.Original,"original.html");Check(view.SelectionStart==10&&view.SelectionEnd==15&&view.SourceFontSize==21&&view.Zoom==1.4&&view.Position?.SourceOffset==12);
-        Check(restored.ViewFor(BookSide.Revision,"book.xhtml").Editor==EditorView.Split&&restored.ViewFor(BookSide.Revision,"book.xhtml").SelectionStart==20);
+        Check(restored.ViewFor(BookSide.Revision,"book.xhtml").Editor==EditorView.Split&&restored.ViewFor(BookSide.Revision,"book.xhtml").SelectionStart==20&&restored.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio==.62);
         Check(project.After.Resources.All(p=>loaded.After!.Resources[p.Key].SequenceEqual(p.Value)),"View persistence changed EPUB resources");
         using var zip=ZipFile.OpenRead(path);using var manifest=System.Text.Json.JsonDocument.Parse(zip.GetEntry("project.json")!.Open());
         Check(manifest.RootElement.GetProperty("Version").GetInt32()==2&&manifest.RootElement.GetProperty("Workspace").GetProperty("Version").GetInt32()==1);
@@ -510,12 +510,12 @@ await Test("Workspace restoration rejects stale resources and bounds invalid vie
 {
     var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var after=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
     var raw=new WorkspaceState { Mode=(WorkMode)99,Editor=(EditorView)99,Flow=(DocumentFlow)99,Scope=(BookViewScope)99,ActiveSide=BookSide.Original,ActivePath="missing.xhtml",PdfFocused=true,ThreeWay=true,RibbonTab=99 };
-    var view=raw.ViewFor(BookSide.Revision,"book.xhtml");view.Editor=(EditorView)99;view.SelectionStart=-5;view.SelectionEnd=int.MaxValue;view.SourceFontSize=double.NaN;view.Zoom=double.PositiveInfinity;
+    var view=raw.ViewFor(BookSide.Revision,"book.xhtml");view.Editor=(EditorView)99;view.SelectionStart=-5;view.SelectionEnd=int.MaxValue;view.SourceFontSize=double.NaN;view.Zoom=double.PositiveInfinity;view.SplitRatio=double.NaN;
     view.Position=new(BookSide.Original,"missing.xhtml","absent",int.MaxValue){SourceOffset=int.MaxValue};
     raw.ViewFor(BookSide.Revision,"missing.xhtml");
     var restored=WorkspaceState.Restore(raw,null,after,false);var clean=restored.ViewFor(BookSide.Revision,"book.xhtml");
     Check(restored.Mode==WorkMode.Edit&&restored.ActiveSide==BookSide.Revision&&restored.ActivePath=="book.xhtml"&&!restored.PdfFocused);
-    Check(clean.SelectionStart==0&&clean.SelectionEnd==after.GetDocumentSource("book.xhtml").Length&&clean.SourceFontSize==13&&clean.Zoom==1);
+    Check(clean.SelectionStart==0&&clean.SelectionEnd==after.GetDocumentSource("book.xhtml").Length&&clean.SourceFontSize==13&&clean.Zoom==1&&clean.SplitRatio==.5);
     Check(clean.Position is {Side:BookSide.Revision,Path:"book.xhtml",ElementId:null}&&restored.Documents.Count==1);
     Check(view.SelectionEnd==int.MaxValue&&double.IsNaN(view.SourceFontSize),"Restoration mutated live state");
     return;

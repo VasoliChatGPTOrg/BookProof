@@ -16,6 +16,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Dark application chrome with a separate dark reading surface | [Dark UI, dark paper](dark-dark-paper.png) |
 | Explicitly enabled, text-aligned CSS-pixel ruler | [Optional ruler](optional-ruler.png) |
 | Persistent, accessible export failure and Retry action | [File command error](file-command-error.png) |
+| Linked source/Design with a persisted, keyboard-resizable divider | [Linked Split](linked-split.png) |
 
 The ribbon has a consistent height across tasks. Its selected tab has a visible
 underline above the command surface. Save and Export remain available outside the
@@ -44,3 +45,9 @@ selected ribbon task. Missing inputs, invalid drafts, busy writes and committed
 export validation errors have explicit disabled states. A failed operation shows
 a themed Retry action with the actual error in accessible help; view changes do
 not erase it. Successful retries restore the usual action name.
+
+Split uses the same source buffer for Code and editable Design. Its divider can
+be dragged or focused and resized with Left/Right arrows. Home or double-click
+balances both halves; the per-document ratio is stored in the project. Resizing
+does not recreate the editor or discard its selection/draft, and original sources
+remain read-only in both halves.

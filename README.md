@@ -103,6 +103,11 @@ without a baseline. **View → Mode** switches Edit/Compare. The local
 source. **View → Presentation** selects Pages/Continuous and Current HTML/Entire
 EPUB. Rulers are optional rather than a permanent toolbar.
 
+Split shows source and editable Design beside each other with one shared draft
+and transaction history. Drag its divider, or focus it and use Left/Right arrow
+keys. Home or a double-click restores equal widths. The divider ratio survives
+view changes and project save/reopen; originals remain read-only in both halves.
+
 Double-click a paragraph in Design to edit it. Source and Design share drafts;
 `Ctrl+Enter`/`Cmd+Enter` applies valid drafts. Invalid source remains intact and
 keeps the last valid preview. **Save** stores a project; **Export EPUB** writes a

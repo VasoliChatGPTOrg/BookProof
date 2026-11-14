@@ -429,6 +429,57 @@ Test("Split refreshes valid source and keeps caret and invalid drafts intact", (
     studio.CloseTestSession();
 });
 
+Test("Linked Split resizes by keyboard and mouse without replacing its shared editor or draft", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-split"));studio.UpdateLayout();
+    var split=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(g=>g.Classes.Contains("studio-linked-split"));
+    var divider=split.Children.OfType<GridSplitter>().Single();var source=studio.CodeEditors["Revision:book.xhtml"];
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");source.Text=source.Text.Replace("OCR error","Resize draft");source.Select(12,7);source.CaretOffset=19;
+    var draft=buffer.Draft;var start=split.ColumnDefinitions[0].ActualWidth;divider.Focus();
+    studio.KeyPress(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);studio.KeyRelease(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(split.ColumnDefinitions[0].ActualWidth>start+10&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio>.5);
+    var point=divider.TranslatePoint(new Point(2,divider.Bounds.Height/2),studio)!.Value;
+    studio.MouseDown(point,MouseButton.Left);studio.MouseMove(point+new Vector(-36,0));studio.MouseUp(point+new Vector(-36,0),MouseButton.Left);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(split.ColumnDefinitions[0].ActualWidth<start&&buffer.Draft==draft&&source.SelectionLength==7&&source.CaretOffset==19);
+    Check(ReferenceEquals(source,studio.CodeEditors["Revision:book.xhtml"])&&ReferenceEquals(buffer,studio.Session.Open(BookSide.Revision,"book.xhtml")));
+    divider.Focus();studio.KeyPress(Key.Home,RawInputModifiers.None,PhysicalKey.Home,null);studio.KeyRelease(Key.Home,RawInputModifiers.None,PhysicalKey.Home,null);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(Math.Abs(split.ColumnDefinitions[0].ActualWidth-split.ColumnDefinitions[2].ActualWidth)<2&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio==.5);
+    Check(Avalonia.Automation.AutomationProperties.GetHelpText(divider)?.Contains("Left/Right")==true);
+    studio.CloseTestSession();
+});
+Test("Linked Split edits both views in one buffer and restores its divider from the project", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    studio.State.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio=.64;Pump(studio.ExecuteAsync("view-split"));studio.UpdateLayout();
+    var split=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(g=>g.Classes.Contains("studio-linked-split"));var source=studio.CodeEditors["Revision:book.xhtml"];
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var original=buffer.Draft;
+    var designEdit=split.GetVisualDescendants().OfType<TextBox>().First(t=>t.Text?.Contains("OCR error")==true);
+    var paragraph=((Grid)designEdit.Parent!).Children.OfType<SelectableTextBlock>().Single();
+    var point=paragraph.TranslatePoint(new Point(8,8),studio)!.Value;
+    for(var click=0;click<2;click++){studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);}Dispatcher.UIThread.RunJobs();
+    Check(designEdit.IsVisible&&designEdit.IsKeyboardFocusWithin,"Double-click did not activate the Split Design editor");
+    designEdit.Text=designEdit.Text!.Replace("OCR error","Design in Split");Dispatcher.UIThread.RunJobs();
+    Check(buffer.Modified&&source.Text==buffer.Draft&&source.Text.Contains("Design in Split")&&studio.Session.Buffers.Count(b=>b.Side==BookSide.Revision&&b.Path=="book.xhtml")==1);
+    source.Text=source.Text.Replace("Design in Split","Source in Split");Pump(Task.Delay(400));studio.UpdateLayout();
+    Check(split.GetVisualDescendants().OfType<TextBox>().Any(t=>t.Text?.Contains("Source in Split")==true)&&buffer.Draft==source.Text);
+    var path=Path.Combine(temp,"linked-split.bookproof");Pump(studio.SaveProjectToAsync(path));
+    Pump(studio.ExecuteAsync("undo"));Check(buffer.Draft==original&&!buffer.Modified);Pump(studio.ExecuteAsync("redo"));Check(buffer.Draft.Contains("Source in Split"));
+    Pump(studio.LoadProjectLiveAsync(path));studio.UpdateLayout();
+    split=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(g=>g.Classes.Contains("studio-linked-split"));
+    Check(studio.State.Editor==EditorView.Split&&Math.Abs(split.ColumnDefinitions[0].ActualWidth/(split.ColumnDefinitions[0].ActualWidth+split.ColumnDefinitions[2].ActualWidth)-.64)<.01);
+    Check(studio.CodeEditors["Revision:book.xhtml"].Text.Contains("Source in Split"));
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"linked-split.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-split"));studio.UpdateLayout();
+    var originalSplit=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(g=>g.Classes.Contains("studio-linked-split")&&g.Tag is DocumentLocation {Side:BookSide.Original});
+    Check(studio.CodeEditors["Original:book.xhtml"].IsReadOnly&&!originalSplit.GetVisualDescendants().OfType<TextBox>().Any(t=>t.AcceptsReturn));
+    studio.CloseTestSession();
+});
+
 Test("Normal startup selects the new workspace and demo populates that same UI", () =>
 {
     var normal=BookProof.App.App.CreateMainWindow([]);

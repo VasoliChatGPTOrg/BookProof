@@ -40,7 +40,7 @@ public sealed partial class WorkspaceState
                 state.Documents[pair.Key]=new() {
                     Editor=view.Editor is {} editor&&Enum.IsDefined(editor)?editor:null,
                     SelectionStart=Math.Clamp(view.SelectionStart,0,source.Length),SelectionEnd=Math.Clamp(view.SelectionEnd,0,source.Length),
-                    SourceFontSize=Finite(view.SourceFontSize,8,72,13),Zoom=Finite(view.Zoom,.1,5,1),Position=position
+                    SourceFontSize=Finite(view.SourceFontSize,8,72,13),Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
                 };
             }
         }

@@ -259,7 +259,7 @@ public sealed partial class StudioWindow
         }
         foreach(var buffer in buffers)buffer.Changed+=RefreshPreview;
         _viewCleanup.Add(()=>{retired=true;generation++;foreach(var buffer in buffers)buffer.Changed-=RefreshPreview;});
-        return Columns(SourcePane("HTML SOURCE",buffers[0].Path,code),SourcePane("DESIGN","Linked preview",preview));
+        return LinkedSplitLayout(buffers,code,preview);
     }
     private void CleanupLiveViews()
     {

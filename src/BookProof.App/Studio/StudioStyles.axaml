@@ -50,6 +50,9 @@
   <Style Selector="Window.studio Button.studio-file-error TextBlock"><Setter Property="Foreground" Value="{DynamicResource Studio.Danger}"/></Style>
   <Style Selector="Window.studio Button.studio-file-error Path"><Setter Property="Stroke" Value="{DynamicResource Studio.Danger}"/></Style>
   <Style Selector="Window.studio TextBlock.studio-file-error"><Setter Property="Foreground" Value="{DynamicResource Studio.Danger}"/></Style>
+  <Style Selector="Window.studio GridSplitter.studio-linked-divider"><Setter Property="Background" Value="{DynamicResource Studio.Border}"/></Style>
+  <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover"><Setter Property="Background" Value="{DynamicResource Studio.Accent}"/></Style>
+  <Style Selector="Window.studio GridSplitter.studio-linked-divider:focus"><Setter Property="Background" Value="{DynamicResource Studio.Accent}"/></Style>
   <Style Selector="Window.studio TextBox"><Setter Property="CornerRadius" Value="4"/></Style>
   <Style Selector="Window.studio TabControl"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="VerticalContentAlignment" Value="Stretch"/></Style>
   <Style Selector="Window.studio TabControl.studio-ribbon">

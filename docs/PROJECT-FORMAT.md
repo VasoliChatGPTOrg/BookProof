@@ -11,7 +11,7 @@ project save records:
 - Edit/Compare mode, two/three-way layout, active book source/resource, and PDF
   focus. Each book source retains its own current resource.
 - Each document's Code/Split/Design view, source selection, semantic/source
-  location, source font size, and zoom preference.
+  location, source font size, zoom preference, and Code/Design split ratio.
 - Pages/Continuous and Current HTML/Entire EPUB axes independently.
 - PDF-follow and linked-scrolling preferences, optional ruler, document paper,
   selected ribbon task, collapsed ribbon state, and an explicitly pinned Inspector
@@ -28,6 +28,11 @@ books and review data remain available. Missing resources/IDs are discarded from
 view locations, offsets are bounded, invalid enums use supported defaults, and
 non-finite font sizes/zoom values cannot enter controls. Restoring/saving copies
 preferences rather than mutating the live selection while saving.
+
+The optional split ratio defaults to equal widths for existing projects. Invalid
+or non-finite ratios use a safe default/range; both halves retain a minimum width.
+Resizing changes only the layout, not the shared draft, caret, selection or Undo
+history. Home/double-click on the focused divider restores a balanced split.
 
 Workspace restoration does not modify book resources, CSS, or the PDF. Global
 Light/Dark/System appearance remains a local machine preference. Floating panel
