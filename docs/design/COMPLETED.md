@@ -44,3 +44,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] FLOW-04 U Entire EPUB prikazu diskretno označiti putanju i granicu fajla; te oznake su UI, nisu sadržaj knjige.
   - Provera: Two-chapter GUI test asserts ordered book.xhtml/second.xhtml boundary labels and checks separate source stays unchanged and parseable.
 
+- [x] FLOW-05 Code Entire EPUB prikazuje odvojene source dokumente sa zaglavljima i lokalnim redovima; ne spaja više XML korenova u jedan sačuvani fajl.
+  - Provera: Two-chapter GUI test checks two distinct native TextDocuments, parses each XHTML root, and verifies no neighboring document or UI boundary label enters source.
+
