@@ -31,7 +31,8 @@ internal sealed class StyleEditorDialog : Window
             new TextBlock { Text="Update every paragraph using this style. Export uses a reusable CSS class.", TextWrapping=TextWrapping.Wrap, Classes={"studio-muted"} } } });
         var form=new StackPanel { Spacing=14 };
         _name=Register("StyleName",new TextBox { Text=style.Name });
-        _tag=Register("StyleTag",new ComboBox { ItemsSource=new[]{"Keep existing tag","p","h1","h2","h3","h4","h5","h6","blockquote"}, SelectedItem=style.Tag??"Keep existing tag", HorizontalAlignment=HorizontalAlignment.Stretch });
+        _tag=Register("StyleTag",new ComboBox { ItemsSource=new[]{"Keep existing tag","p","h1","h2","h3","h4","h5","h6","blockquote"}, SelectedItem=style.Tag??"Keep existing tag", HorizontalAlignment=HorizontalAlignment.Stretch, IsEnabled=create });
+        ToolTip.SetTip(_tag,"Existing styles keep their semantic tag. Create a new style to choose a different tag.");
         form.Children.Add(Pair("Name",_name,"Paragraph tag",_tag));
         form.Children.Add(Pair("Font family",Value("font-family","Georgia, serif"),"Size (em, pt, px, %)",Value("font-size","1em")));
         form.Children.Add(Pair("Weight",Options("font-weight","normal","bold","400","500","600","700"),"Font style",Options("font-style","normal","italic","oblique")));

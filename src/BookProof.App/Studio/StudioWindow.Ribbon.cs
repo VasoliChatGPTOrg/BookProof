@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
         host.Children.Add(Ribbon);
         host.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0,1,8,0), Children = { OutlineCommand("save", "Save", "save"), Cmd("export", "Export EPUB", "export-epub", true) } });
-        Ribbon.SelectedIndex = 3;
+        Ribbon.SelectedIndex = Screen is "edit" or "split"?1:3;
         return host;
     }
 

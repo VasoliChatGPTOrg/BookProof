@@ -143,7 +143,8 @@ public sealed partial class EditingSession
     private void RefreshCleanBuffers()
     {
         foreach (var buffer in Buffers.Where(b => !b.Modified && b.Side == BookSide.Revision))
-            if (Project.After?.AllDocuments.Any(d => d.Path == buffer.Path) == true) buffer.Accept(Project.After.GetDocumentSource(buffer.Path));
+            if (Project.After?.Resources.TryGetValue(buffer.Path,out var bytes)==true)
+                buffer.Accept(Project.After.AllDocuments.Any(d=>d.Path==buffer.Path)?Project.After.GetDocumentSource(buffer.Path):Book.Decode(bytes));
     }
     private sealed record Snapshot(byte[] Bytes, string[] Reviewed);
 }

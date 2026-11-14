@@ -30,6 +30,7 @@ public sealed partial class StudioWindow
     {
         Session.SetBook(side, book);_pdfFocused=false;
         if (side == BookSide.Revision) State.ActiveSide = BookSide.Revision;
+        Ribbon.SelectedIndex=State.Mode==WorkMode.Edit?1:3;
         await RefreshLiveAsync();
     }
 
@@ -55,7 +56,9 @@ public sealed partial class StudioWindow
                 ?? _liveComparison?.Changes.ElementAtOrDefault(Math.Clamp((_liveChange?.Number??1)-1,0,Math.Max(0,(_liveComparison?.Changes.Count??0)-1)));
             FilterLiveChanges();
             var problems = this.FindControl<ListBox>("StudioProblems")!;
-            problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource = after == null ? [] : Inspector.Inspect(after,Session.Project.Profile);
+            var inspected=after==null?[]:Inspector.Inspect(after,Session.Project.Profile);
+            problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource=inspected;
+            this.FindControl<TextBlock>("StudioInspectorValidation")!.Text=after==null?"Open a revision to validate it.":$"{inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
             var tree = this.FindControl<TreeView>("StudioBookTree")!; tree.Items.Clear();
             foreach (var (side, book) in new[] { (BookSide.Revision,after), (BookSide.Original,before) })
             {
@@ -132,8 +135,9 @@ public sealed partial class StudioWindow
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=HighlightingManager.Instance.GetDefinition(buffer.Path.EndsWith(".css",StringComparison.OrdinalIgnoreCase)?"CSS":"XML"), FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(8), WordWrap=false };
         source.Select(Math.Min(state.SelectionStart,buffer.Draft.Length), Math.Max(0,Math.Min(state.SelectionEnd,buffer.Draft.Length)-Math.Min(state.SelectionStart,buffer.Draft.Length)));
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
-        source.GotFocus += (_, _) =>ActivateBookSource(buffer.Side,buffer.Path);
-        source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; };
+        source.GotFocus += (_, _) =>{ActivateBookSource(buffer.Side,buffer.Path);SelectCodeParagraph(buffer,source.CaretOffset);};
+        source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; if(source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset); };
+        source.TextArea.Caret.PositionChanged+=(_,_)=>{if(!_rendering&&source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset);};
         void SyncSource(object? sender,EventArgs args)
         {
             if(source.Text==buffer.Draft)return;
@@ -147,6 +151,7 @@ public sealed partial class StudioWindow
         {
             if (_rendering || buffer.ReadOnly || source.Text == buffer.Draft) return;
             Session.UpdateDraft(buffer,source.Text); SaveLabel.Text = "● Draft";
+            SelectCodeParagraph(buffer,source.CaretOffset);
             DocumentStatus.Text = buffer.Error ?? $"{buffer.Path} · valid draft · line {source.TextArea.Caret.Line}";
         };
         return source;
@@ -165,34 +170,41 @@ public sealed partial class StudioWindow
     }
     private Control LiveDesignDocuments(SourceBuffer[] buffers)
     {
-        var flow = new DocumentFlowPanel { Flow=State.Flow };
+        var flow = new DocumentFlowPanel { Flow=State.Flow, Paper=Brushes.White };
         var ownedModels=new List<DesignDocument>();
         flow.DetachedFromVisualTree+=(_,_)=>{foreach(var model in ownedModels)if(_designDocuments.Remove(model))model.Dispose();};
         foreach(var buffer in buffers)
         {
-        var model = new DesignDocument(buffer.ValidPreview); _designDocuments.Add(model);ownedModels.Add(model);
+        var model = new DesignDocument(buffer.ValidPreview,Session.BookFor(buffer.Side),buffer.Path); _designDocuments.Add(model);ownedModels.Add(model);
         var renderedRevision=buffer.Revision;
         if(buffer.Error!=null)flow.Children.Add(new TextBlock{Text="Preview shows last valid XHTML. Fix source errors to resume Design editing.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}});
         var positions=MapProjectionPositions(buffer,model);
         if(State.Scope==BookViewScope.EntireEpub)
             flow.Children.Add(new TextBlock{Text=buffer.Path+" · Chapter boundary",Classes={"studio-muted"},Margin=new Thickness(0,12,0,4),Tag=new DocumentLocation(buffer.Side,buffer.Path)});
-        foreach (var element in model.Blocks)
+        for(var index=0;index<model.Blocks.Count;index++)
         {
-            var heading = element.LocalName.StartsWith('h') && element.LocalName.Length == 2;
-            var display = new SelectableTextBlock { FontFamily=Serif, FontSize=heading?24:16, LineHeight=heading?32:26, TextWrapping=TextWrapping.Wrap, FontWeight=heading?FontWeight.Bold:FontWeight.Normal };
+            var blockIndex=index;var element=model.Blocks[index];
+            var formatting=model.Formatting(element);
+            if(formatting.GetValueOrDefault("display")=="none"||formatting.GetValueOrDefault("visibility") is "hidden" or "collapse")continue;
+            var fontSize=StylePresentation.Length(formatting.GetValueOrDefault("font-size"),16);
+            var display = new SelectableTextBlock { FontFamily=StylePresentation.Font(formatting.GetValueOrDefault("font-family")), FontSize=Math.Max(1,fontSize), LineHeight=StylePresentation.LineHeight(formatting.GetValueOrDefault("line-height"),fontSize), TextWrapping=TextWrapping.Wrap,
+                Foreground=StylePresentation.Brush(formatting.GetValueOrDefault("color"))??Brushes.Black, Background=StylePresentation.Brush(formatting.GetValueOrDefault("background-color")), TextAlignment=StylePresentation.Alignment(formatting.GetValueOrDefault("text-align")), TextDecorations=StylePresentation.Decorations(formatting.GetValueOrDefault("text-decoration")),
+                FontWeight=formatting.GetValueOrDefault("font-weight") is "bold" or "600" or "700" or "800" or "900"?FontWeight.Bold:FontWeight.Normal,
+                FontStyle=formatting.GetValueOrDefault("font-style") is "italic" or "oblique"?FontStyle.Italic:FontStyle.Normal };
             AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
+            display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,_)=>SelectParagraph(buffer,blockIndex),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
             if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display); continue; }
-            var edit = new TextBox { Text=element.TextContent, FontFamily=Serif, FontSize=heading?24:16, FontWeight=heading?FontWeight.Bold:FontWeight.Normal, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
+            var edit = new TextBox { Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Children={display,edit} };
-            display.PointerPressed += (_, e) => { if(e.ClickCount==2) { display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0; } };
-            edit.GotFocus += (_, _) => { _activeText=edit;ActivateBookSource(buffer.Side,buffer.Path);State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
+            display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,e)=>{if(e.ClickCount==2){display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0;e.Handled=true;}},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+            edit.GotFocus += (_, _) => { _activeText=edit;SelectParagraph(buffer,blockIndex);State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
             edit.TextChanged += (_, _) =>
             {
                 if(_rendering || (edit.Text??"")==element.TextContent)return;
                 if(renderedRevision!=buffer.Revision){edit.IsReadOnly=true;DocumentStatus.Text="Document changed in another view; reopen this paragraph before editing.";return;}
                 model.ReplaceBlockText(element,edit.Text??"");
                 _designChanging=buffer;
-                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;SaveLabel.Text="● Draft";}
+                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;SelectParagraph(buffer,blockIndex);SaveLabel.Text="● Draft";}
                 finally{_designChanging=null;}
             };
             edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element,positions:buffer.Modified?null:positions,side:buffer.Side);display.IsVisible=true;edit.IsVisible=false; };
@@ -223,6 +235,7 @@ public sealed partial class StudioWindow
     private void CleanupLiveViews()
     {
         foreach(var cleanup in _viewCleanup)cleanup();_viewCleanup.Clear();
+        foreach(var cached in _codeStyleModels.Values)cached.Model.Dispose();_codeStyleModels.Clear();
         foreach(var model in _designDocuments.ToArray())if(_designDocuments.Remove(model))model.Dispose();
     }
 
@@ -261,7 +274,8 @@ public sealed partial class StudioWindow
             {
                 var a=points[i];var b=points[i+1];
                 var changed=changes.Any(c=>start+a<(side==BookSide.Original?c.BeforeStart+c.BeforeLength:c.AfterStart+c.AfterLength)&&start+b>(side==BookSide.Original?c.BeforeStart:c.AfterStart));
-                var run=new Run(text.Data[a..b]){FontWeight=bold?FontWeight.Bold:FontWeight.Normal,FontStyle=italic?FontStyle.Italic:FontStyle.Normal};
+                var run=new Run(text.Data[a..b]);
+                if(bold)run.FontWeight=FontWeight.Bold;if(italic)run.FontStyle=FontStyle.Italic;
                 if(changed)
                 {
                     var token=side==BookSide.Original?"Delete":"Insert";
@@ -276,7 +290,7 @@ public sealed partial class StudioWindow
         if(node is IElement el)
         {
             if(el.LocalName is "script" or "style" or "template")return;
-            bold |= el.LocalName is "b" or "strong" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6";italic |= el.LocalName is "i" or "em" or "cite";
+            bold |= el.LocalName is "b" or "strong";italic |= el.LocalName is "i" or "em" or "cite";
             if(el.LocalName=="br")target.Add(new LineBreak());
         }
         foreach(var child in node.ChildNodes)AddInlines(target,child,bold,italic,positions,side);

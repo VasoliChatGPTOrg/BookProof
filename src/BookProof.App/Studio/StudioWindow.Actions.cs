@@ -26,6 +26,7 @@ public sealed partial class StudioWindow
                 else if (control is MenuItem menu) menu.Click += async (_, _) => await ExecuteAsync(id);
             }
         _actionsAttached=true;
+        AttachStyleActions();
         Ribbon.SelectionChanged+=(_,_)=>Ribbon.Classes.Remove("collapsed");
         Ribbon.PointerPressed+=(_,_)=>Ribbon.Classes.Remove("collapsed");
         DocumentTabs.SelectionChanged += async (_, _) =>
@@ -128,8 +129,8 @@ public sealed partial class StudioWindow
                     else Session.Project.PageMapping.Anchors.RemoveAll(a=>a.MarkerKey==marker.Key);
                     Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
                 case "reset-anchors":Session.Project.PageMapping.Anchors.Clear();Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
-                case "mode-edit": State.Mode=WorkMode.Edit;await RefreshLiveAsync();break;
-                case "mode-compare": State.Mode=WorkMode.Compare;await RefreshLiveAsync();break;
+                case "mode-edit": State.Mode=WorkMode.Edit;Ribbon.SelectedIndex=1;await RefreshLiveAsync();break;
+                case "mode-compare": State.Mode=WorkMode.Compare;Ribbon.SelectedIndex=3;await RefreshLiveAsync();break;
                 case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
                 case "view-split": await SetActiveEditorAsync(EditorView.Split);break;
                 case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
@@ -170,7 +171,7 @@ public sealed partial class StudioWindow
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
                 case "collapse-ribbon":Ribbon.Classes.Set("collapsed",!Ribbon.Classes.Contains("collapsed"));break;
                 default:
-                    if(id.StartsWith("select-style:",StringComparison.Ordinal)){_selectedStyleId=id[13..];UpdateStyleCatalog();}
+                    if(id.StartsWith("select-style:",StringComparison.Ordinal))await ApplySelectedStyleAsync(id[13..]);
                     break;
             }
         }

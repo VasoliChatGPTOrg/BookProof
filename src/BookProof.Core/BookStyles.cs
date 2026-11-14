@@ -108,6 +108,34 @@ public static class BookStyles
         return path;
     }
 
+    internal static void Apply(Book book,string path,int index,NamedStyle style)
+    {
+        var document=book.AllDocuments.FirstOrDefault(d=>d.Path==path)??throw new InvalidDataException("Select an XHTML paragraph.");
+        var blocks=DesignDocument.GetBlocks(document.Dom);
+        if(index<0||index>=blocks.Count)throw new InvalidDataException("The selected paragraph no longer exists.");
+        var element=blocks[index];
+        if(style.Tag!=null&&element.LocalName!=style.Tag)
+        {
+            var replacement=document.Dom.CreateElement(style.Tag);
+            if(element.LocalName is "li" or "td" or "th" or "figcaption")
+            {
+                // Retain list/table/caption containers and their identities; style their paragraph content.
+                while(element.FirstChild!=null)replacement.AppendChild(element.FirstChild);
+                element.AppendChild(replacement);element=replacement;
+            }
+            else
+            {
+                foreach(var attribute in element.Attributes)replacement.SetAttribute(attribute.Name,attribute.Value);
+                while(element.FirstChild!=null)replacement.AppendChild(element.FirstChild);
+                element.Replace(replacement);element=replacement;
+            }
+        }
+        var owned=ReadManaged(book).Styles.Select(s=>s.ClassName).Concat(Defaults.Select(s=>s.ClassName)).Where(c=>c.StartsWith("bp-",StringComparison.Ordinal)).ToArray();
+        foreach(var token in owned)element.ClassList.Remove(token);
+        element.ClassList.Add(style.ClassName);document.Dirty=true;
+        if(style.Properties.Count>0||style.Tag!=null)Save(book,style);
+    }
+
     private static (string? Path, List<NamedStyle> Styles) ReadManaged(Book book)
     {
         foreach(var (path, bytes) in book.Resources.Where(r => r.Key.EndsWith(".css", StringComparison.OrdinalIgnoreCase)))
@@ -142,7 +170,12 @@ public static class BookStyles
         return path;
     }
 
-    private static string Relative(string from, string to) => Uri.UnescapeDataString(new Uri("https://bookproof.invalid/"+from).MakeRelativeUri(new Uri("https://bookproof.invalid/"+to)).ToString());
+    private static string Relative(string from, string to)
+    {
+        var origin=from.Split('/')[..^1];var target=to.Split('/');var shared=0;
+        while(shared<origin.Length&&shared<target.Length&&origin[shared]==target[shared])shared++;
+        return string.Concat(Enumerable.Repeat("../",origin.Length-shared))+string.Join('/',target.Skip(shared).Select(Uri.EscapeDataString));
+    }
 
     private static IReadOnlyList<NamedStyle> CreateDefaults()
     {

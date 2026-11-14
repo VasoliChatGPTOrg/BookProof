@@ -119,22 +119,22 @@ public sealed partial class StudioWindow : Window
         stack.Children.Add(Heading("Inspector"));
         var tabs = new TabControl { Classes = { "studio-tool-tabs" } };
         var fields = new StackPanel { Spacing = 10, Margin = new Thickness(0,8) };
-        fields.Children.Add(InspectorField("Style", Choice("Paragraph style", "Body text", "Heading 1", "Heading 2", "Quote")));
-        fields.Children.Add(InspectorField("Font", Choice("Document font", "Georgia", "Serif", "Sans")));
-        fields.Children.Add(InspectorField("Size", Choice("Document size", "12 pt", "14 pt", "16 pt")));
+        fields.Children.Add(Named("StudioParagraphSelection",new TextBlock { Text="Select a paragraph to inspect or style it.", TextWrapping=TextWrapping.Wrap, Classes={"studio-muted"} }));
+        fields.Children.Add(InspectorField("Style",Named("StudioInspectorStyle",new ComboBox { ItemsSource=BookStyles.Defaults, PlaceholderText="Select a paragraph", IsEnabled=false })));
+        fields.Children.Add(InspectorField("Font",Named("StudioParagraphFont",Text("—"))));
+        fields.Children.Add(InspectorField("Size",Named("StudioParagraphSize",Text("—"))));
+        fields.Children.Add(InspectorField("Spacing",Named("StudioParagraphSpacing",Text("—"))));
+        fields.Children.Add(InspectorField("Tag",Named("StudioParagraphTag",Text("—"))));
+        fields.Children.Add(Cmd("modify-style","Modify style…","stylesheet"));
         fields.Children.Add(Row(IconCommand("bold", "Bold", "bold"), IconCommand("italic", "Italic", "italic"), IconCommand("underline", "Underline", "underline")));
         fields.Children.Add(Row(IconCommand("align-left", "Left", "align-left"), IconCommand("align-center", "Center", "align-center"), IconCommand("justify", "Justify", "justify")));
-        fields.Children.Add(InspectorField("Spacing", Choice("Line spacing", "1.4", "1.5", "2.0")));
-        fields.Children.Add(InspectorField("Language", Choice("Language", "Serbian (Latin)", "Serbian (Cyrillic)", "English")));
         tabs.Items.Add(new TabItem { Header = "Text", Content = fields });
-        tabs.Items.Add(new TabItem { Header = "Structure", Content = new StackPanel { Spacing = 8, Children = { Text("body › section › p", "muted"), Labeled("Tag", Field("p")), Labeled("Class", Field("body-text")), Labeled("ID", Field("paragraph-3")), Cmd("inspect-source", "Go to source", "code") } } });
-        tabs.Items.Add(new TabItem { Header = "CSS", Content = new StackPanel { Spacing = 10, Children = { Heading("p.body-text"), Labeled("font-family", Field("Georgia")), Labeled("font-size", Field("1em")), Labeled("line-height", Field("1.5")), Labeled("text-indent", Field("1.25em")), Cmd("stylesheet", "Open stylesheet", "stylesheet") } } });
+        tabs.Items.Add(new TabItem { Header = "Structure", Content = Named("StudioParagraphStructure",new TextBlock { Text="Select a paragraph to inspect its structure.", TextWrapping=TextWrapping.Wrap, Margin=new Thickness(0,10) }) });
+        tabs.Items.Add(new TabItem { Header = "CSS", Content = new StackPanel { Spacing=8, Margin=new Thickness(0,10), Children={Text("Computed preview","muted"),Named("StudioParagraphCss",new TextBox { IsReadOnly=true, AcceptsReturn=true, FontFamily=Mono, FontSize=11, TextWrapping=TextWrapping.Wrap, MinHeight=180 }),Cmd("stylesheet","Open stylesheet","stylesheet")} } });
         stack.Children.Add(tabs);
-        stack.Children.Add(new Expander { Header = "EPUB structure", IsExpanded = true, Content = new TreeView { Items = { new TreeViewItem { Header = "body", IsExpanded = true, Items = { new TreeViewItem { Header = "section#predgovor", IsExpanded = true, Items = { new TreeViewItem { Header = "h1" }, new TreeViewItem { Header = "p.subtitle" }, new TreeViewItem { Header = "p.body-text" } } } } } } } });
-        stack.Children.Add(new Expander { Header = "Validation", IsExpanded = true, Content = Row(Glyph("validation"), Text("No issues · preview", "muted")) });
-        stack.Children.Add(new Expander { Header = "Typography", Content = new StackPanel { Children = { new CheckBox { Content = "Smart quotes", IsChecked = true }, new CheckBox { Content = "Nonbreaking spaces" }, new CheckBox { Content = "Show formatting marks" } } } });
-        stack.Children.Add(new Expander { Header = "PDF source", Content = Row(Cmd("open-pdf", "Open PDF", "pdf-source"), Cmd("three-way", "3-way", "three-way")) });
-        return Surface(new ScrollViewer { Content = stack });
+        stack.Children.Add(new Expander { Header="Validation", IsExpanded=true, Content=Named("StudioInspectorValidation",new TextBlock { Text="Open a revision to validate it.", TextWrapping=TextWrapping.Wrap, Classes={"studio-muted"} }) });
+        stack.Children.Add(new Expander { Header="PDF source", Content=Row(Cmd("open-pdf","Open PDF","pdf-source"),Cmd("three-way","3-way","three-way")) });
+        return Surface(new ScrollViewer { Content=stack });
     }
 
     private TabControl BuildBottom()

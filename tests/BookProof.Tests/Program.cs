@@ -330,7 +330,9 @@ await Test("Named styles export one clean reusable CSS rule and preserve importe
     var session=new EditingSession(new ReviewProject { After=book });
     var style=BookStyles.Copy(BookStyles.Defaults[0]);style.Properties["color"]="#334455";style.Properties["background-color"]="#fff3cc";
     await session.ModifyStyleAsync(style);
+    var cssBuffer=session.Open(BookSide.Revision,"OPS/Styles/bookproof-1.css");
     style.Properties["font-size"]="1.1em";await session.ModifyStyleAsync(style);
+    Check(cssBuffer.Draft.Contains("font-size: 1.1em;"),"Open stylesheet source stayed stale after Modify style");
     var reloaded=await Book.LoadBytesAsync("export.epub",await session.Project.After!.ExportBytesAsync());
     Check(imported.SequenceEqual(reloaded.Resources["OPS/Styles/bookproof.css"]));
     var path="OPS/Styles/bookproof-1.css";Check(reloaded.Resources.ContainsKey(path));
@@ -344,7 +346,7 @@ await Test("Named styles export one clean reusable CSS rule and preserve importe
     var manifest=Book.ReadXml(reloaded.Resources[reloaded.PackagePath!]);
     Check(manifest.Descendants().Count(e=>(string?)e.Attribute("href")=="Styles/bookproof-1.css")==1);
     Check(BookStyles.Catalog(reloaded).Any(s=>s.Id=="class:prose"));
-    await session.UndoAsync();Check(BookStyles.Catalog(session.Project.After!).Single(s=>s.Id=="body").Properties["font-size"]=="1em");
+    await session.UndoAsync();Check(BookStyles.Catalog(session.Project.After!).Single(s=>s.Id=="body").Properties["font-size"]=="1em");Check(cssBuffer.Draft.Contains("font-size: 1em;"));
     await session.RedoAsync();Check(BookStyles.Catalog(session.Project.After!).Single(s=>s.Id=="body").Properties["font-size"]=="1.1em");
 });
 await Test("Style transactions preserve drafts, reject invalid values atomically and retain text on Undo", async () =>
@@ -377,6 +379,58 @@ await Test("Externally modified named stylesheets are preserved instead of regen
     var modified=Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(book.Resources[path])+".external { color: black; }");book.Resources[path]=modified;
     var rejected=false;try{await session.ModifyStyleAsync(style);}catch(InvalidDataException){rejected=true;}
     Check(rejected&&ReferenceEquals(book,session.Project.After)&&book.Resources[path].SequenceEqual(modified));
+});
+await Test("Paragraph styles preserve inline semantics and generate each named rule once", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    await book.ReplaceDocumentSourceAsync("book.xhtml","<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styles</title><style>.prose { color:#234567; }</style></head><body><p id='target' class='prose keep' xml:lang='en'>Lead <em>text</em> <a href='#target'>reference</a><span role='doc-pagebreak' id='page7' aria-label='7'></span>.</p><ul><li id='item'>List content</li></ul><table><tbody><tr><td id='cell'>Cell content</td></tr></tbody></table></body></html>");
+    var session=new EditingSession(new ReviewProject { After=book });var buffer=session.Open(BookSide.Revision,"book.xhtml");
+    var text=TextProjection.Build(book,new CompareOptions()).Text;
+    foreach(var style in BookStyles.Defaults)
+    {
+        await session.ApplyStyleAsync(new(BookSide.Revision,buffer.Path,0,buffer.Revision),style.Id);
+        var xml=XDocument.Parse(buffer.Draft);var target=xml.Descendants().Single(e=>(string?)e.Attribute("id")=="target");
+        Check(target.Name.LocalName==style.Tag&&target.Descendants().Any(e=>e.Name.LocalName=="em"));
+        Check(target.Descendants().Any(e=>(string?)e.Attribute("href")=="#target")&&target.Descendants().Any(e=>(string?)e.Attribute("id")=="page7"));
+        var classes=((string?)target.Attribute("class"))!.Split(' ');Check(classes.Contains("prose")&&classes.Contains("keep")&&classes.Count(c=>c.StartsWith("bp-"))==1);
+        Check(!xml.Descendants().Any(e=>e.Attribute("style")!=null));
+        Check(TextProjection.Build(session.Project.After!,new CompareOptions()).Text==text,style.Id+" changed projection: "+System.Text.Json.JsonSerializer.Serialize(TextProjection.Build(session.Project.After!,new CompareOptions()).Text)+" vs "+System.Text.Json.JsonSerializer.Serialize(text));
+    }
+    var cssPath=session.Project.After!.Resources.Keys.Single(k=>k.Contains("bookproof"));
+    var sheet=new AngleSharp.Css.Parser.CssParser().ParseStyleSheet(Encoding.UTF8.GetString(session.Project.After.Resources[cssPath]));
+    Check(sheet.Rules.Count()==9);
+    await session.ApplyStyleAsync(new(BookSide.Revision,buffer.Path,0,buffer.Revision),"class:keep");
+    Check(XDocument.Parse(buffer.Draft).Descendants().Single(e=>(string?)e.Attribute("id")=="target").Name.LocalName=="p");
+    await session.ApplyStyleAsync(new(BookSide.Revision,buffer.Path,1,buffer.Revision),"heading-2");
+    await session.ApplyStyleAsync(new(BookSide.Revision,buffer.Path,2,buffer.Revision),"quote");
+    var result=XDocument.Parse(buffer.Draft);
+    Check(result.Descendants().Single(e=>(string?)e.Attribute("id")=="item").Elements().Single().Name.LocalName=="h2");
+    Check(result.Descendants().Single(e=>(string?)e.Attribute("id")=="cell").Elements().Single().Name.LocalName=="blockquote");
+    using var design=new DesignDocument(buffer.Draft,session.Project.After,buffer.Path);
+    Check(design.Blocks.Count==3,"List/table containers were rendered twice");
+    Check(design.Formatting(design.Blocks[1]).GetValueOrDefault("font-weight") is "bold" or "700");
+    Check(!design.Source.Contains("data-bookproof-injected"));
+});
+await Test("Paragraph style selection rejects originals and stale drafts and maps exact source ranges", async () =>
+{
+    var source="<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head><title>Title</title></head><body>\r\n<p>First <em>sample</em></p>\r\n<p>Second</p></body></html>";
+    using(var design=new DesignDocument(source))
+    {
+        Check(design.BlockAtSourceOffset(source.IndexOf("sample",StringComparison.Ordinal))==0);
+        Check(design.BlockAtSourceOffset(source.IndexOf("Second",StringComparison.Ordinal))==1);
+        Check(design.BlockAtSourceOffset(source.IndexOf("Title",StringComparison.Ordinal))==null);
+        Check(design.BlockAtSourceOffset(source.Length-1)==null);
+    }
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var session=new EditingSession(new ReviewProject { Before=await Book.LoadAsync(Path.Combine(samples,"original.html")),After=await Book.LoadAsync(Path.Combine(samples,"revision.epub")) });
+    var previous=session.Project.After;var rejected=false;
+    try{await session.ApplyStyleAsync(new(BookSide.Original,"original.html",0,0),"heading-1");}catch(InvalidOperationException){rejected=true;}
+    Check(rejected&&ReferenceEquals(previous,session.Project.After)&&!session.CanUndo);
+    var buffer=session.Open(BookSide.Revision,"book.xhtml");var selection=new ParagraphSelection(BookSide.Revision,buffer.Path,0,buffer.Revision);
+    session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Pending text"));rejected=false;
+    try{await session.ApplyStyleAsync(selection,"heading-1");}catch(InvalidOperationException){rejected=true;}
+    Check(rejected&&buffer.Draft.Contains("Pending text")&&!session.CanUndo);
 });
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {

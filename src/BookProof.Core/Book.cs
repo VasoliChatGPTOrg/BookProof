@@ -14,6 +14,8 @@ namespace BookProof.Core;
 
 public sealed class ContentDocument
 {
+    // Explicit closing tags keep empty page-marker spans from swallowing following text on HTML reload.
+    internal static readonly XhtmlMarkupFormatter Formatter=new(false);
     public required string Path { get; init; }
     public required string OriginalHtml { get; init; }
     public required IDocument Dom { get; init; }
@@ -22,13 +24,13 @@ public sealed class ContentDocument
     public string Serialize()
     {
         if (!Dirty) return OriginalHtml;
-        var clone = (IDocument)Dom.Clone(true);
+        using var clone = (IDocument)Dom.Clone(true);
         foreach (var item in clone.QuerySelectorAll("[data-bookproof-injected]")) item.Remove();
         foreach (var meta in clone.QuerySelectorAll("meta[charset]")) meta.SetAttribute("charset", "utf-8");
         foreach (var meta in clone.QuerySelectorAll("meta[http-equiv]"))
             if (string.Equals(meta.GetAttribute("http-equiv"), "content-type", StringComparison.OrdinalIgnoreCase))
                 meta.SetAttribute("content", "application/xhtml+xml; charset=utf-8");
-        return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + clone.DocumentElement!.ToHtml(XhtmlMarkupFormatter.Instance);
+        return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + clone.DocumentElement!.ToHtml(Formatter);
     }
 }
 

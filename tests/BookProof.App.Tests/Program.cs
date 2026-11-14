@@ -373,6 +373,11 @@ Test("Three-way workspace renders a full PDF pane with independent controls", ()
 {
     var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
     Check(studio.LivePdfCount>0);
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} compareCaptures)
+    {
+        Directory.CreateDirectory(compareCaptures);studio.UpdateLayout();
+        studio.CaptureRenderedFrame()?.Save(Path.Combine(compareCaptures,"live-compare.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+    }
     var pdf=studio.Session.Project.PdfBytes!.ToArray();
     Pump(studio.ExecuteAsync("three-way"));studio.UpdateLayout();
     Check(studio.State.ThreeWay&&((Grid)studio.EditorHost.Content!).ColumnDefinitions.Count==5&&!studio.InspectorHost.IsVisible);
@@ -477,6 +482,39 @@ Test("Word-style dialog validates CSS, previews it and commits through the actua
     studio.UpdateLayout();
     if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} homeCaptures)
         studio.CaptureRenderedFrame()?.Save(Path.Combine(homeCaptures,"home-styles.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+    studio.CloseTestSession();
+});
+
+Test("Design and Code paragraph selection apply semantic styles through the Home gallery", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    studio.UpdateLayout();
+    var paragraph=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt(1);
+    var point=paragraph.TranslatePoint(new Point(8,8),studio)!.Value;
+    studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);Dispatcher.UIThread.RunJobs();
+    Check(studio.StyleSelection is { Side:BookSide.Revision,Index:1 },"Design click did not select its paragraph: "+studio.StyleSelection+" at "+point+" bounds "+paragraph.Bounds);
+    var gallery=(ComboBox)studio.Commands["apply-style-choice"].Last();Check(gallery.IsEnabled);
+    gallery.SelectedItem=gallery.Items.OfType<NamedStyle>().Single(s=>s.Id=="heading-2");
+    Pump(Task.Run(async()=>{while(!studio.Session.CanUndo)await Task.Delay(5);}));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");
+    Check(buffer.Draft.Contains("bp-heading-2"));
+    Check(studio.FindControl<TextBlock>("StudioParagraphTag")!.Text=="h2");
+    var styled=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt(1);
+    Check(styled.FontSize>18&&styled.FontWeight==Avalonia.Media.FontWeight.Bold,"Design did not render the saved CSS style");
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {
+        Directory.CreateDirectory(captures);studio.UpdateLayout();
+        studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"live-home.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+    }
+    Pump(studio.ExecuteAsync("view-code"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Focus();editor.CaretOffset=editor.Text.IndexOf("judgement",StringComparison.Ordinal)+3;Dispatcher.UIThread.RunJobs();
+    Check(studio.StyleSelection is {Index:1},"Code caret did not select its containing paragraph");
+    Pump(studio.ExecuteAsync("select-style:quote"));
+    Check(buffer.Draft.Contains("<blockquote")&&buffer.Draft.Contains("bp-quote"));
+    Check(!buffer.Draft.Contains("bp-heading-2"));
+    var after=studio.Session.Project.After;
+    studio.ActivatePdfSource();Pump(studio.ExecuteAsync("select-style:body"));Check(ReferenceEquals(after,studio.Session.Project.After));
     studio.CloseTestSession();
 });
 

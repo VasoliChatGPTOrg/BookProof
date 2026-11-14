@@ -111,7 +111,6 @@ Acceptance: Source and Design share one draft; malformed source remains intact a
 
 ## 7. Advanced content editing — P1/P2 — M03/M04
 
-- [ ] EDIT-01 Apply Body, Heading 1–6, Quote, subtitle, and existing book classes semantically.
 - [ ] EDIT-02 Provide consistent bold, italic, underline, and strikethrough behavior for mixed selections.
 - [ ] EDIT-04 Alignment, indentation, before/after spacing, and line spacing show actual values for the current selection.
 - [ ] EDIT-05 Edit ordered/unordered lists while preserving valid XHTML structure and nesting.

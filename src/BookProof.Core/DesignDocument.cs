@@ -1,7 +1,10 @@
 using AngleSharp;
 using AngleSharp.Dom;
+using AngleSharp.Css;
+using AngleSharp.Css.Dom;
 using AngleSharp.Html.Parser;
 using AngleSharp.Xhtml;
+using System.Xml;
 
 namespace BookProof.Core;
 
@@ -9,16 +12,77 @@ namespace BookProof.Core;
 public sealed class DesignDocument : IDisposable
 {
     private readonly IDocument _document;
+    private readonly Dictionary<int,int> _sourceEnds;
     public IReadOnlyList<IElement> Blocks { get; }
-    public DesignDocument(string source)
+    public DesignDocument(string source, Book? book = null, string? path = null)
     {
-        _document = new HtmlParser().ParseDocument(source);
-        Blocks = _document.Body?.QuerySelectorAll("h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption")
-            .Where(e => !e.QuerySelectorAll("p,li,blockquote,pre,td,th").Any())
+        _document = new HtmlParser(new HtmlParserOptions { IsKeepingSourceReferences=true }, BrowsingContext.New(Configuration.Default.WithCss())).ParseDocument(source);
+        _sourceEnds=ReadSourceEnds(source);
+        Blocks = GetBlocks(_document);
+        if(book != null && path != null)
+            foreach(var link in _document.QuerySelectorAll("link[rel~='stylesheet'][href]"))
+            {
+                var href=link.GetAttribute("href")!;
+                if(Book.IsRemote(href))continue;
+                var resource=Book.ResolvePath(path,href);
+                if(!book.Resources.TryGetValue(resource,out var bytes))continue;
+                var style=_document.CreateElement("style");style.SetAttribute("data-bookproof-injected",resource);style.TextContent=Book.Decode(bytes);_document.Head?.AppendChild(style);
+            }
+    }
+    internal static IReadOnlyList<IElement> GetBlocks(IDocument document) => document.Body?.QuerySelectorAll("h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption")
+            .Where(e => !e.QuerySelectorAll("h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption").Any())
             .Where(e => !e.Ancestors<IElement>().Any(a => a.LocalName is "script" or "style" or "template" || a.HasAttribute("hidden")))
             .ToList() ?? [];
+
+    public IReadOnlyDictionary<string,string> Formatting(IElement element)
+    {
+        var css=_document.DefaultView?.GetComputedStyle(element);
+        return css?.ToDictionary(p => p.Name,p => p.Value,StringComparer.Ordinal) ?? [];
     }
-    public string Source => "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + _document.DocumentElement!.ToHtml(XhtmlMarkupFormatter.Instance);
+    public string Source
+    {
+        get
+        {
+            using var clone=(IDocument)_document.Clone(true);
+            foreach(var style in clone.QuerySelectorAll("[data-bookproof-injected]"))style.Remove();
+            return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + clone.DocumentElement!.ToHtml(ContentDocument.Formatter);
+        }
+    }
+    public int? BlockAtSourceOffset(int offset)
+    {
+        for(var i=0;i<Blocks.Count;i++)
+            if(Blocks[i].SourceReference?.Position.Index is {} start && start<=offset && _sourceEnds.TryGetValue(start,out var end) && offset<end)return i;
+        return null;
+    }
+    private static Dictionary<int,int> ReadSourceEnds(string source)
+    {
+        var result=new Dictionary<int,int>();var lines=new List<int>{0};
+        for(var i=0;i<source.Length;i++)if(source[i]=='\n')lines.Add(i+1);
+        var stack=new Stack<int>();
+        try
+        {
+            using var reader=XmlReader.Create(new StringReader(source),new XmlReaderSettings { DtdProcessing=DtdProcessing.Ignore, XmlResolver=null });
+            while(reader.Read())
+            {
+                if(reader.NodeType is not (XmlNodeType.Element or XmlNodeType.EndElement))continue;
+                var info=(IXmlLineInfo)reader;var name=lines[info.LineNumber-1]+info.LinePosition-1;
+                var start=source.LastIndexOf('<',Math.Min(name,source.Length-1));
+                if(reader.NodeType==XmlNodeType.Element&&!reader.IsEmptyElement){stack.Push(start);continue;}
+                var opening=reader.NodeType==XmlNodeType.Element?start:stack.Pop();
+                var quote='\0';var end=start;
+                for(;end<source.Length;end++)
+                {
+                    var c=source[end];
+                    if(quote!='\0'){if(c==quote)quote='\0';}
+                    else if(c is '\'' or '"')quote=c;
+                    else if(c=='>')break;
+                }
+                result[opening]=end+1;
+            }
+        }
+        catch(XmlException){result.Clear();}
+        return result;
+    }
     public static IEnumerable<IText> TextNodes(INode node)
     {
         foreach (var child in node.ChildNodes)

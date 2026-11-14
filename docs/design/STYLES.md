@@ -5,6 +5,14 @@ selector, Modify, and New. The style dialog edits typography, color, highlight,
 alignment, indentation, and paragraph spacing with simultaneous visual and CSS
 previews. Closing the dialog without saving does not alter the book.
 
+Click a paragraph in Design or place the Code caret inside it, then choose a
+style in the gallery or Inspector. Body, Heading 1–6, Quote, Subtitle, and imported
+book classes are available. Built-in styles use semantic paragraph/heading tags.
+List items, table cells, and captions retain their containers; their content gets
+a styled paragraph. Existing IDs, classes, inline emphasis, and links are kept.
+Original/PDF sources are read only, and stale selections cannot edit a different
+paragraph. Existing styles keep their tag; a new style may choose another tag.
+
 Each saved style owns a stable class and exactly one deterministic CSS rule in
 a shared, manifest-registered stylesheet. Repeated modifications update that
 rule. The editor does not add inline declarations or a fresh class on each edit.
@@ -25,3 +33,9 @@ Existing class styles may retain their paragraph tag. Existing inline styles,
 more specific selectors, and important declarations still participate in the CSS
 cascade. A named style does not silently strip them. Full computed CSS inspection
 and advanced cascade editing remain tracked in the feature backlog.
+
+The native Design renderer uses the linked/local CSS cascade for its supported
+font, weight, color, highlight, alignment, and line-height preview. It is not yet
+a complete browser layout engine: exact margin collapsing, first-line indentation,
+all installed font matching, and full rule-source/inheritance inspection remain
+tracked separately. Generated CSS retains these properties for EPUB readers.

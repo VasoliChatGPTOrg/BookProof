@@ -67,13 +67,13 @@ public sealed partial class StudioWindow
     }
     internal void ActivatePdfSource()
     {
-        _pdfFocused=true;DocumentStatus.Text=$"PDF · {Session.Project.PdfName} · page {Session.Project.PdfPage} of {_livePdfCount}";UpdateEditorContext();
+        _pdfFocused=true;DocumentStatus.Text=$"PDF · {Session.Project.PdfName} · page {Session.Project.PdfPage} of {_livePdfCount}";UpdateEditorContext();UpdateStyleInspector();
     }
     internal void ActivateBookSource(BookSide side,string path)
     {
         _pdfFocused=false;State.ActiveSide=side;State.ActivePath=path;
         State.Editor=State.ViewFor(side,path).Editor??EditorView.Design;
-        DocumentStatus.Text=$"{side} · {path} · {State.Editor}";UpdateEditorContext();
+        DocumentStatus.Text=$"{side} · {path} · {State.Editor}";UpdateEditorContext();UpdateStyleInspector();
     }
     private async Task RenderLivePdfAsync()
     {
