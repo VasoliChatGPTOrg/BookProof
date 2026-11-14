@@ -60,6 +60,7 @@ public sealed partial class StudioWindow
     }
     private void UpdateLiveCorrection()
     {
+        UpdateSelectedChangeDetails();
         this.FindControl<TextBox>("StudioBeforeChange")!.Text=_liveChange?.BeforeText??"";
         this.FindControl<TextBox>("StudioAfterChange")!.Text=_liveChange?.AfterText??"";
         this.FindControl<TextBlock>("StudioCorrectionCaption")!.Text=_liveChange==null?"No selected change":$"Change {_liveChange.Number} of {_liveComparison?.Changes.Count??0} · {_liveChange.Kind} · {(Session.Project.Reviewed.Contains(_liveChange.Fingerprint)?"Reviewed":"Pending")} · {ContentScopeLabel(Session.Project.Options.Scope)}";

@@ -87,7 +87,7 @@ public sealed class DesignDocument : IDisposable
         var textOffset=Math.Clamp(prefix.Body?.TextContent.Length??0,0,block.TextContent.Length);
         return new(side,path,string.IsNullOrEmpty(block.Id)?null:block.Id,textOffset){SourceOffset=offset,BlockIndex=index};
     }
-    public int? SourceOffsetAtLocation(DocumentLocation location)
+    public int? SourceOffsetAtLocation(DocumentLocation location,bool preferPrevious=false)
     {
         var target=string.IsNullOrEmpty(location.ElementId)?null:_document.GetElementById(location.ElementId);
         if(!string.IsNullOrEmpty(location.ElementId)&&target==null)return null;
@@ -109,6 +109,7 @@ public sealed class DesignDocument : IDisposable
         var wanted=Math.Clamp(location.TextOffset,0,element.TextContent.Length);var count=0;var last=start;
         for(var i=start;i<end;)
         {
+            if(preferPrevious&&count>0&&count>=wanted)return i;
             if(_source[i]=='<')
             {
                 if(_source.AsSpan(i).StartsWith("<!--")){var close=_source.IndexOf("-->",i+4,StringComparison.Ordinal);i=close<0?end:close+3;continue;}
@@ -129,7 +130,7 @@ public sealed class DesignDocument : IDisposable
                 }
             }
             else if(_source[i]=='\r'&&i+1<end&&_source[i+1]=='\n')length=2;
-            count+=characters;i+=length;last=i;if(count>=wanted)return i;
+            count+=characters;i+=length;last=i;
         }
         return last;
     }

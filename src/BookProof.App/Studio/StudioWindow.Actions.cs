@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
         {
             if(_rendering)return;
             _liveChange=this.FindControl<ListBox>("StudioChanges")!.SelectedItem as TextChange;
-            UpdateLiveCorrection();_ = FollowLivePdfAsync();
+            UpdateLiveCorrection();QueueSelectedChange();
         };
         this.FindControl<TextBox>("StudioChangeSearch")!.TextChanged+=(_,_)=>{if(!_rendering)FilterLiveChanges();};
         this.FindControl<ComboBox>("StudioReviewFilter")!.SelectionChanged+=(_,_)=>{if(!_rendering)FilterLiveChanges();};

@@ -916,6 +916,25 @@ await Test("Synchronization mode copies safely and migrates an unlocked legacy w
     Check(WorkspaceState.Restore(new(){SyncMode=(SynchronizationMode)99},null,null,false).EffectiveSyncMode==SynchronizationMode.Locked);
     return Task.CompletedTask;
 });
+await Test("Navigation ranges retain exact inline source endpoints and independent footnote scope", async () =>
+{
+    var original=await Html("<p id='p'>Alpha <em>changed</em> text.</p><p>With"+reference+"</p>"+note,name:"a.html");
+    var revision=await Html("<p id='p'>Alpha <em>corrected</em> text.</p><p>With"+reference+"</p>"+note.Replace("Tekst","Changed"),name:"b.html");
+    using var map=new NavigationMap(NavigationInput.Capture(original,[]),NavigationInput.Capture(revision,[]));
+    var comparison=Compare(original,revision);var change=comparison.Changes.Single();var range=map.RangeAt(comparison.After,BookSide.Revision,change.AfterStart,change.AfterLength)!;
+    Check(range.Start.ElementId=="p"&&range.Start.TextOffset==6&&range.End.TextOffset==15&&!range.Truncated);
+    var source=revision.Documents[0].OriginalHtml;var selected=source[range.Start.SourceOffset!.Value..range.End.SourceOffset!.Value];Check(selected=="corrected",$"Selected source: {selected}; range: {range}");
+    var notes=Compare(original,revision,TextScope.Footnotes);change=notes.Changes.Single();range=map.RangeAt(notes.After,BookSide.Revision,change.AfterStart,change.AfterLength)!;
+    Check(range.Start.BlockIndex==2&&range.Start.TextOffset==0&&source[range.Start.SourceOffset!.Value..range.End.SourceOffset!.Value]=="Changed");
+});
+await Test("Navigation ranges stop at source boundaries instead of selecting an unrelated file", async () =>
+{
+    var original=await Html("<p>First old text</p><p>Second old text</p>",name:"original.html");
+    var revision=await Html("<p>First new text</p>",name:"first.html");var second=await Html("<p>Second new text</p>",name:"second.html");revision.Documents.Add(second.Documents[0]);revision.Resources["second.html"]=second.OriginalBytes;
+    using var map=new NavigationMap(NavigationInput.Capture(original,[]),NavigationInput.Capture(revision,[]));
+    var range=map.RangeAt(BookSide.Revision,0,map.Comparison!.After.Text.Length)!;
+    Check(range is {Start:{Path:"first.html"},End:{Path:"first.html"},Truncated:true}&&range.End.SourceOffset>range.Start.SourceOffset);
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

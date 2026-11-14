@@ -78,17 +78,19 @@ public sealed partial class StudioWindow
     private NavigationMap? _navigationMap;
     private NavigationInput? _navigationBefore,_navigationAfter;
     internal Task SynchronizationTask=Task.CompletedTask;
-    private void CancelSynchronization(){_syncGeneration++;_syncCancellation?.Cancel();_syncCancellation?.Dispose();_syncCancellation=null;}
+    private void CancelSynchronization(){_syncGeneration++;_syncCancellation?.Cancel();_syncCancellation?.Dispose();_syncCancellation=null;CancelChangeNavigation();}
     private void DisposeSynchronization(){CancelSynchronization();_navigationMap?.Dispose();_navigationMap=null;_navigationBefore=_navigationAfter=null;_syncReading.Clear();_syncDetail=null;}
     private void NavigationChanged(BookSide side,bool reading)
     {
-        if(_rendering||_restoringLocations||_synchronizing||_closed||FileWriteInProgress||ActiveSyncPane!=(side==BookSide.Original?SyncPanes.Original:SyncPanes.Revision))return;
+        if(_rendering||_restoringLocations||_synchronizing||_applyingChangeNavigation||_closed||FileWriteInProgress||ActiveSyncPane!=(side==BookSide.Original?SyncPanes.Original:SyncPanes.Revision))return;
+        CancelChangeNavigation();
         _syncReading[side]=reading;
         if(State.EffectiveSyncMode==SynchronizationMode.Locked&&State.SyncScrolling&&SyncUnavailable()==null)StartSynchronization(false);
     }
     private void PdfNavigationChanged()
     {
         if(_rendering||_restoringLocations||_synchronizing||_closed||FileWriteInProgress)return;
+        CancelChangeNavigation();
         ActivatePdfSource();
         if(State.EffectiveSyncMode==SynchronizationMode.Locked&&State.SyncScrolling&&SyncUnavailable()==null)StartSynchronization(false);
     }
@@ -143,6 +145,7 @@ public sealed partial class StudioWindow
             {
                 foreach(var target in targets)
                 {
+                    if(SynchronizedLocationUnavailable(target.Location) is {} unavailableLocation){messages.Add(unavailableLocation);continue;}
                     var buffer=Session.Open(target.Location.Side,target.Location.Path);
                     var targetView=State.ViewFor(target.Location.Side,target.Location.Path);
                     if(buffer.Error!=null&&(targetView.Editor is EditorView.Code or EditorView.Split))
@@ -162,12 +165,16 @@ public sealed partial class StudioWindow
         catch(Exception ex){if(!ct.IsCancellationRequested)SetSyncResult("Synchronization failed: "+ex.Message);}
     }
     private void SetSyncResult(string text){_syncDetail=text;GlobalStatus.Text=text;UpdateSyncControls();}
+    private string? SynchronizedLocationUnavailable(DocumentLocation location)=>
+        State.Scope==BookViewScope.EntireEpub&&Session.BookFor(location.Side)?.Documents.All(d=>d.Path!=location.Path)==true?
+            location.Side+": auxiliary HTML requires Current HTML scope ("+location.Path+")":null;
     private void PositionSynchronizedBook(DocumentLocation location,double fraction,bool selection)
     {
         var side=location.Side;var path=location.Path;var view=State.ViewFor(side,path);var buffer=Session.Open(side,path);
-        var resourceChanged=State.ActiveResources.GetValueOrDefault(side)!=path;
+        var previousPath=State.ActiveResources.GetValueOrDefault(side);var resourceChanged=previousPath!=path;
+        if(resourceChanged&&previousPath!=null)view.Editor??=State.ViewFor(side,previousPath).Editor;
         State.ActiveResources[side]=path;
-        if(State.ActiveSide==side)State.ActivePath=path;
+        if(State.ActiveSide==side){State.ActivePath=path;if(!_pdfFocused)State.Editor=view.Editor??EditorView.Design;UpdateActiveDocumentTabs();}
         if(resourceChanged&&State.Scope==BookViewScope.CurrentHtml)RebuildBookPane(side);
         if(selection)
         {

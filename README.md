@@ -213,3 +213,7 @@ is embedded for book text. See [third-party notices](THIRD-PARTY-NOTICES.md).
 The local **Sync** menu supports Locked following or Manual **Sync now** for any
 two or all three sources. See [synchronization](docs/SYNCHRONIZATION.md) for semantic
 book linkage, conservative PDF page anchors and unresolved-position behavior.
+
+[Selected change navigation](docs/CHANGE-NAVIGATION.md) links the queue, Code/Design
+ranges, Correction, Inspector and calibrated PDF page while preserving typing focus
+and respecting Manual/Locked groups and pending drafts.

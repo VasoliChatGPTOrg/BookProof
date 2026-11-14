@@ -12,6 +12,10 @@ public sealed class DocumentFlowPanel : Panel
     public static readonly StyledProperty<IBrush?> PaperProperty = AvaloniaProperty.Register<DocumentFlowPanel,IBrush?>(nameof(Paper));
     public static readonly StyledProperty<IBrush?> EdgeProperty = AvaloniaProperty.Register<DocumentFlowPanel,IBrush?>(nameof(Edge));
     public static readonly StyledProperty<IBrush?> InkProperty = AvaloniaProperty.Register<DocumentFlowPanel,IBrush?>(nameof(Ink));
+    public static readonly StyledProperty<IBrush?> ChangeAccentProperty = AvaloniaProperty.Register<DocumentFlowPanel,IBrush?>(nameof(ChangeAccent));
+    public IBrush? ChangeAccent {get=>GetValue(ChangeAccentProperty);set=>SetValue(ChangeAccentProperty,value);}
+    internal Control? SelectedChangeBlock {get;private set;}
+    internal void SelectChangeBlock(Control? child){SelectedChangeBlock=child;_backdrop.InvalidateVisual();}
     public IBrush? Paper { get=>GetValue(PaperProperty);set=>SetValue(PaperProperty,value); }
     public IBrush? Edge { get=>GetValue(EdgeProperty);set=>SetValue(EdgeProperty,value); }
     public IBrush? Ink { get=>GetValue(InkProperty);set=>SetValue(InkProperty,value); }
@@ -57,7 +61,7 @@ public sealed class DocumentFlowPanel : Panel
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if(change.Property==PaperProperty||change.Property==EdgeProperty||change.Property==InkProperty)_backdrop?.InvalidateVisual();
+        if(change.Property==PaperProperty||change.Property==EdgeProperty||change.Property==InkProperty||change.Property==ChangeAccentProperty)_backdrop?.InvalidateVisual();
     }
     private sealed class PageBackdrop(DocumentFlowPanel owner):Control
     {
@@ -72,5 +76,8 @@ public sealed class DocumentFlowPanel : Panel
             var number=new FormattedText((i+1).ToString(),CultureInfo.InvariantCulture,FlowDirection.LeftToRight,Typeface.Default,11,Ink);
             context.DrawText(number,new Point(p.X+(p.Width-number.Width)/2,p.Bottom-22));
         }
+        var selected=SelectedChangeBlock==null?-1:Children.IndexOf(SelectedChangeBlock)-1;
+        if(selected>=0&&selected<_positions.Count&&ChangeAccent!=null)
+        {var bounds=_positions[selected];context.DrawRectangle(ChangeAccent,null,new Rect(bounds.X-10,bounds.Y,3,Math.Max(12,bounds.Height)),1,1);}
     }
 }

@@ -140,6 +140,7 @@ public sealed partial class StudioWindow : Window
     {
         var stack = new StackPanel { Margin = new Thickness(10), Spacing = 12 };
         stack.Children.Add(Heading("Inspector"));
+        stack.Children.Add(Named("StudioSelectedChangeDetails",new TextBlock {Text="No selected change.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}}));
         var tabs = Named("StudioInspectorTabs",new TabControl { Classes = { "studio-tool-tabs" } });
         var fields = new StackPanel { Spacing = 10, Margin = new Thickness(0,8) };
         fields.Children.Add(Named("StudioParagraphSelection",new TextBlock { Text="Select a paragraph to inspect or style it.", TextWrapping=TextWrapping.Wrap, Classes={"studio-muted"} }));

@@ -220,6 +220,7 @@ public sealed partial class StudioWindow
         var paperVariant=State.DarkPaper?"Dark":"Light";
         var paperInk=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Ink")!;
         var flow = new DocumentFlowPanel { Flow=State.Flow, Paper=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Paper")!, Edge=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Edge")!, Ink=paperInk };
+        flow.Bind(DocumentFlowPanel.ChangeAccentProperty,this.GetResourceObservable("Studio.Accent"));
         var ownedModels=new List<DesignDocument>();var retired=false;
         flow.DetachedFromVisualTree+=(_,_)=>{retired=true;foreach(var model in ownedModels)if(_designDocuments.Remove(model))model.Dispose();};
         foreach(var buffer in buffers)

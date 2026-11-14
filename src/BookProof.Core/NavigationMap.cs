@@ -13,6 +13,7 @@ public sealed record NavigationInput(string Name,IReadOnlyList<NavigationDocumen
     }
 }
 public sealed record NavigationTarget(DocumentLocation Location,bool Approximate,string Detail);
+public sealed record NavigationRange(DocumentLocation Start,DocumentLocation End,bool Truncated);
 
 /// <summary>A disposable navigation-only snapshot; it never applies drafts or changes either book.</summary>
 public sealed class NavigationMap : IDisposable
@@ -90,23 +91,45 @@ public sealed class NavigationMap : IDisposable
         }
         return nearest;
     }
-    public NavigationTarget? LocationAt(BookSide side,int offset,bool approximate=false)
+    public NavigationTarget? LocationAt(BookSide side,int offset,bool approximate=false,bool preferPrevious=false)
     {
         var source=For(side);if(source==null)return null;
-        var segments=source.Projection.Segments;
-        var segment=segments.FirstOrDefault(s=>s.Start<=offset&&offset<s.Start+s.Length)
+        return LocationAtProjection(source.Projection,side,offset,approximate,preferPrevious);
+    }
+    private NavigationTarget? LocationAtProjection(TextProjection projection,BookSide side,int offset,bool approximate=false,bool preferPrevious=false)
+    {
+        var source=For(side);if(source==null)return null;
+        var segments=projection.Segments;
+        var segment=(preferPrevious?segments.LastOrDefault(s=>s.Start<offset&&offset<=s.Start+s.Length):null)
+            ??segments.FirstOrDefault(s=>s.Start<=offset&&offset<s.Start+s.Length)
             ??segments.FirstOrDefault(s=>s.Start>=offset)??segments.LastOrDefault();
         if(segment==null||!source.Models.TryGetValue(segment.Document.Path,out var model))return null;
-        var block=model.Blocks.FirstOrDefault(b=>segment.Node.Ancestors<IElement>().Contains(b));if(block==null)return null;
+        var blocks=DesignDocument.GetBlocks(segment.Document.Dom);
+        var block=blocks.FirstOrDefault(b=>segment.Node.Ancestors<IElement>().Contains(b));if(block==null)return null;
         var textOffset=0;
         foreach(var node in TextNodes(block)){if(node==segment.Node)break;textOffset+=node.Data.Length;}
         textOffset+=Math.Clamp(offset-segment.Start,0,segment.Length);
-        var index=Enumerable.Range(0,model.Blocks.Count).First(i=>model.Blocks[i]==block);
+        var index=Enumerable.Range(0,blocks.Count).First(i=>blocks[i]==block);
         var id=string.IsNullOrEmpty(block.Id)?null:block.Id;
-        if(id!=null&&model.Document.All.Count(e=>e.Id==id)>1)id=null;
+        if(id!=null&&segment.Document.Dom.All.Count(e=>e.Id==id)>1)id=null;
         var location=new DocumentLocation(side,segment.Document.Path,id,textOffset){BlockIndex=index};
-        location=location with {SourceOffset=model.SourceOffsetAtLocation(location)};
+        location=location with {SourceOffset=model.SourceOffsetAtLocation(location,preferPrevious)};
         return new(location,approximate,approximate?"Nearest matched text boundary":"Matched text");
+    }
+    public NavigationRange? RangeAt(BookSide side,int offset,int length)
+    {
+        var source=For(side);if(source==null)return null;
+        return RangeAt(source.Projection,side,offset,length);
+    }
+    public NavigationRange? RangeAt(TextProjection projection,BookSide side,int offset,int length)
+    {
+        var start=LocationAtProjection(projection,side,offset)?.Location;if(start==null)return null;
+        var endOffset=Math.Clamp((long)offset+Math.Max(0,length),0,projection.Text.Length);
+        var last=projection.Segments.LastOrDefault(s=>s.Document.Path==start.Path&&s.Start<endOffset&&s.Start+s.Length>=offset);
+        var clipped=last==null?(int)endOffset:(int)Math.Min(endOffset,last.Start+last.Length);
+        var end=length==0?start:LocationAtProjection(projection,side,clipped,preferPrevious:true)?.Location;
+        if(end==null||end.Path!=start.Path||end.SourceOffset<start.SourceOffset)end=start;
+        return new(start,end,clipped<endOffset||end==start&&length>0);
     }
     public NavigationTarget? Map(DocumentLocation location,BookSide target)
     {

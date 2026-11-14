@@ -1426,6 +1426,85 @@ Test("Locked PDF page navigation leads only selected sources and manual shortcut
     studio.CloseTestSession();
 });
 
+Test("Selected change locates exact Code ranges in both sources Correction and Inspector without stealing focus", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));
+    studio.ActivateBookSource(BookSide.Original,"original.html");Pump(studio.ExecuteAsync("view-code"));studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var leader=studio.CodeEditors["Revision:book.xhtml"];leader.TextArea.Focus();
+    var list=studio.FindControl<ListBox>("StudioChanges")!;list.SelectedIndex=list.ItemCount-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+    var change=(TextChange)list.SelectedItem!;var original=studio.CodeEditors["Original:original.html"];
+    Check(original.SelectedText==change.BeforeText&&leader.SelectedText==change.AfterText,studio.GlobalStatus.Text!);
+    Check(leader.IsKeyboardFocusWithin&&ReferenceEquals(leader,studio.CodeEditors["Revision:book.xhtml"])&&studio.State.ActiveSide==BookSide.Revision);
+    Check(studio.FindControl<TextBox>("StudioAfterChange")!.Text==change.AfterText&&studio.FindControl<TextBlock>("StudioSelectedChangeDetails")!.Text!.Contains("Change "+change.Number));
+    Check(studio.FindControl<TextBlock>("StudioSelectedChangeDetails")!.Text!.Contains("original.html")&&studio.Session.Project.PdfPage==2&&!studio.Session.HasDrafts);
+    var before=studio.State.ViewFor(BookSide.Original,"original.html").Position;var page=studio.Session.Project.PdfPage;
+    Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("next"));Pump(studio.SelectedChangeTask);
+    Check(studio.State.ViewFor(BookSide.Original,"original.html").Position==before&&studio.Session.Project.PdfPage==page&&leader.IsKeyboardFocusWithin);
+    studio.CloseTestSession();
+});
+Test("Selected change navigates cross-file Design anchors in both flows and both book scopes", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));
+    var revised=Task.Run(async()=>{var book=NavigationBook();await book.ReplaceDocumentSourceAsync("second.xhtml",book.GetDocumentSource("second.xhtml").Replace("Paragraph 20:","Paragraph twenty:"));return book;}).GetAwaiter().GetResult();
+    Pump(studio.LoadBookAsync(BookSide.Revision,revised));Pump(studio.ExecuteAsync("sync-books"));
+    foreach(var flow in new[]{"pages","continuous"})foreach(var scope in new[]{"current-html","entire-epub"})
+    {
+        Pump(studio.ExecuteAsync(flow));Pump(studio.ExecuteAsync(scope));var list=studio.FindControl<ListBox>("StudioChanges")!;
+        list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);studio.UpdateLayout();
+        Check(studio.State.ActiveResources[BookSide.Original]=="second.xhtml"&&studio.State.ActiveResources[BookSide.Revision]=="second.xhtml",studio.GlobalStatus.Text!);
+        var flows=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().ToArray();Check(flows.Length==2&&flows.All(f=>f.SelectedChangeBlock?.Tag is DocumentLocation {Path:"second.xhtml"}),studio.GlobalStatus.Text!);
+        Check(flows.All(f=>f.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y>0));
+    }
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"selected-change-navigation.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.CloseTestSession();
+});
+Test("Selected change retains pending revision drafts and locates committed footnotes independently", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Pending editor text"));var draft=buffer.Draft;
+    var editor=studio.CodeEditors["Revision:book.xhtml"];editor.TextArea.Focus();editor.Select(10,4);var caret=editor.CaretOffset;
+    Pump(studio.ExecuteAsync("next"));Pump(studio.SelectedChangeTask);
+    Check(buffer.Draft==draft&&buffer.Modified&&editor.CaretOffset==caret&&editor.SelectionLength==4&&editor.IsKeyboardFocusWithin);
+    Check(studio.GlobalStatus.Text!.Contains("drafts retained")&&studio.FindControl<TextBlock>("StudioSelectedChangeDetails")!.Text!.Contains("revision drafts not located"));
+    buffer.Discard();Pump(studio.ExecuteAsync("compare-notes"));studio.CodeEditors["Revision:book.xhtml"].TextArea.Focus();var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==1);list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+    Check(studio.CodeEditors["Revision:book.xhtml"].SelectedText=="may"&&studio.CodeEditors["Revision:book.xhtml"].IsKeyboardFocusWithin,studio.GlobalStatus.Text!);
+    Check(studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position?.BlockIndex==5);
+    studio.CloseTestSession();
+});
+
+Test("Selected change retains Code presentation typing focus and active tab across a file boundary", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));
+    var revised=Task.Run(async()=>{var book=NavigationBook();await book.ReplaceDocumentSourceAsync("second.xhtml",book.GetDocumentSource("second.xhtml").Replace("Paragraph 20:","Paragraph twenty:"));return book;}).GetAwaiter().GetResult();
+    Pump(studio.LoadBookAsync(BookSide.Revision,revised));studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    studio.CodeEditors["Revision:book.xhtml"].TextArea.Focus();var list=studio.FindControl<ListBox>("StudioChanges")!;list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+    Check(studio.CodeEditors.TryGetValue("Original:second.xhtml",out var original)&&original.IsReadOnly,studio.GlobalStatus.Text!);
+    Check(studio.CodeEditors.TryGetValue("Revision:second.xhtml",out var revision)&&revision.IsKeyboardFocusWithin&&revision.SelectedText=="twenty",studio.GlobalStatus.Text!);
+    Check(studio.DocumentTabs.SelectedItem is TabItem {Tag:DocumentLocation {Side:BookSide.Revision,Path:"second.xhtml"}});
+    Check(studio.StyleSelection is {Side:BookSide.Revision,Path:"second.xhtml"}&&studio.FindControl<TextBlock>("StudioParagraphTag")!.Text=="p");
+    studio.CloseTestSession();
+});
+
+Test("Selected change explains auxiliary scope and locates external notes in Current HTML without losing positions", () =>
+{
+    Book ExternalNote(string text)=>Task.Run(async()=>
+    {
+        var book=NavigationBook();await book.ReplaceDocumentSourceAsync("nav.xhtml","<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body><aside id='outside' epub:type='footnote'><p>"+text+" note.</p></aside></body></html>");
+        return book;
+    }).GetAwaiter().GetResult();
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,ExternalNote("Original")));Pump(studio.LoadBookAsync(BookSide.Revision,ExternalNote("Revised")));
+    Pump(studio.ExecuteAsync("compare-notes"));Pump(studio.ExecuteAsync("entire-epub"));var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==1);
+    var original=studio.State.ActiveResources[BookSide.Original];var revision=studio.State.ActiveResources[BookSide.Revision];
+    list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+    Check(studio.State.ActiveResources[BookSide.Original]==original&&studio.State.ActiveResources[BookSide.Revision]==revision&&studio.GlobalStatus.Text!.Contains("auxiliary HTML requires Current HTML"));
+    Pump(studio.ExecuteAsync("current-html"));list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+    Check(studio.State.ActiveResources[BookSide.Original]=="nav.xhtml"&&studio.State.ActiveResources[BookSide.Revision]=="nav.xhtml",studio.GlobalStatus.Text!);
+    Check(studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Selection?.Active.BlockIndex==0);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
