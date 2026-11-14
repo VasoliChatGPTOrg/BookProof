@@ -1,3 +1,5 @@
+using AngleSharp.Dom;
+
 namespace BookProof.Core;
 
 public sealed partial class WorkspaceState
@@ -29,17 +31,35 @@ public sealed partial class WorkspaceState
                 var path=pair.Key[prefix.Length..];if(!IsTextResource(book,path))continue;
                 var document=book.AllDocuments.FirstOrDefault(d=>d.Path==path);
                 var source=document?.Serialize()??Book.Decode(book.Resources[path]);var view=pair.Value;
-                DocumentLocation? position=null;
-                if(view.Position!=null)
+                var blocks=document==null?[]:DesignDocument.GetBlocks(document.Dom);
+                DocumentLocation? NormalizeLocation(DocumentLocation? value)
                 {
-                    var id=view.Position.ElementId;
+                    if(value==null)return null;
+                    var id=value.ElementId;
                     var target=string.IsNullOrEmpty(id)?null:document?.Dom.GetElementById(id);
-                    position=new(side,path,target?.Id,Math.Clamp(view.Position.TextOffset,0,target?.TextContent.Length??document?.Dom.Body?.TextContent.Length??source.Length)) {
-                        SourceOffset=view.Position.SourceOffset is {} offset?Math.Clamp(offset,0,source.Length):null };
+                    int? index=value.BlockIndex is {} candidate&&candidate>=0&&candidate<blocks.Count&&(id==null||target!=null)?candidate:null;
+                    if(index==null&&target!=null)
+                        for(var i=0;i<blocks.Count;i++)if(blocks[i]==target||target.Ancestors<IElement>().Contains(blocks[i])||blocks[i].Ancestors<IElement>().Contains(target)){index=i;break;}
+                    var length=target?.TextContent.Length??(index is {} block?blocks[block].TextContent.Length:document?.Dom.Body?.TextContent.Length??source.Length);
+                    return new(side,path,target?.Id,Math.Clamp(value.TextOffset,0,length)) {
+                        SourceOffset=value.SourceOffset is {} offset?Math.Clamp(offset,0,source.Length):null,BlockIndex=index };
                 }
+                var position=NormalizeLocation(view.Position);
+                DocumentSelection? selection=null;
+                if(view.Selection is {Anchor:{} savedAnchor,Active:{} savedActive}&&savedAnchor.Side==side&&savedActive.Side==side&&savedAnchor.Path==path&&savedActive.Path==path)
+                    selection=new(NormalizeLocation(savedAnchor)!,NormalizeLocation(savedActive)!);
+                var selectionStart=Math.Clamp(view.SelectionStart,0,source.Length);var selectionEnd=Math.Clamp(view.SelectionEnd,0,source.Length);
+                if(selection==null)
+                {
+                    var start=Math.Min(selectionStart,selectionEnd);var end=Math.Max(selectionStart,selectionEnd);
+                    var backward=position?.SourceOffset==start&&start<end;
+                    selection=new(new(side,path){SourceOffset=backward?end:start},new(side,path){SourceOffset=backward?start:end});
+                }
+                if(selection.Anchor.SourceOffset is {} anchor&&selection.Active.SourceOffset is {} activeOffset)
+                {selectionStart=Math.Min(anchor,activeOffset);selectionEnd=Math.Max(anchor,activeOffset);}
                 state.Documents[pair.Key]=new() {
                     Editor=view.Editor is {} editor&&Enum.IsDefined(editor)?editor:null,
-                    SelectionStart=Math.Clamp(view.SelectionStart,0,source.Length),SelectionEnd=Math.Clamp(view.SelectionEnd,0,source.Length),
+                    SelectionStart=selectionStart,SelectionEnd=selectionEnd,Selection=selection,
                     SourceFontSize=Finite(view.SourceFontSize,8,72,13),Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
                 };
             }

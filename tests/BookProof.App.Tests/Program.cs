@@ -1210,6 +1210,37 @@ Test("Find identifies PDF context and reports unreadable revision resources with
     studio.CloseTestSession();
 });
 
+Test("Directional Code selections retain semantic and source locations through project reopen", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-code"));var editor=studio.CodeEditors["Revision:book.xhtml"];editor.TextArea.Focus();
+    var start=editor.Text.IndexOf("judgement",StringComparison.Ordinal);var end=start+"judgement".Length;
+    editor.TextArea.Selection=AvaloniaEdit.Editing.Selection.Create(editor.TextArea,end,start);editor.CaretOffset=start;Dispatcher.UIThread.RunJobs();
+    var view=studio.State.ViewFor(BookSide.Revision,"book.xhtml");
+    Check(view.Selection?.Direction==SelectionDirection.Backward&&view.Selection.Anchor.SourceOffset==end&&view.Selection.Active.SourceOffset==start&&view.Position?.BlockIndex!=null);
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- source update -->");
+    Check(editor.Document.GetOffset(editor.TextArea.Selection.StartPosition.Location)==end&&editor.CaretOffset==start,"A shared buffer update reversed the selection anchor");
+    var path=Path.Combine(temp,"reverse-selection.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));
+    editor=studio.CodeEditors["Revision:book.xhtml"];view=studio.State.ViewFor(BookSide.Revision,"book.xhtml");
+    Check(editor.CaretOffset==start&&editor.SelectionStart==start&&editor.SelectionLength==end-start&&view.Selection?.Direction==SelectionDirection.Backward);
+    studio.CloseTestSession();
+});
+Test("Design and read-only original selections record semantic anchors without editing book data", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));studio.Session.MarkSaved();studio.UpdateLayout();
+    var edit=studio.EditorHost.GetVisualDescendants().OfType<TextBox>().First(t=>t.Text?.Contains("OCR error")==true);
+    edit.CaretIndex=7;edit.SelectionStart=18;edit.SelectionEnd=7;edit.CaretIndex=7;Dispatcher.UIThread.RunJobs();
+    var selection=studio.State.ViewFor(BookSide.Revision,"book.xhtml").Selection;
+    Check(selection?.Direction==SelectionDirection.Backward&&selection.Anchor.BlockIndex!=null&&selection.Anchor.TextOffset==18&&selection.Active.TextOffset==7&&selection.Active.SourceOffset==null);
+    var display=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First(t=>t.Tag is DocumentLocation {Side:BookSide.Original}&&t.Inlines!.OfType<Run>().Sum(r=>r.Text?.Length??0)>20);
+    display.SelectionStart=18;display.SelectionEnd=7;Dispatcher.UIThread.RunJobs();
+    var original=studio.State.ViewFor(BookSide.Original,"original.html").Selection;
+    Check(original?.Direction==SelectionDirection.Backward&&original.Anchor.Side==BookSide.Original&&original.Active.Path=="original.html"&&!studio.Session.Dirty&&!studio.Session.HasDrafts);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

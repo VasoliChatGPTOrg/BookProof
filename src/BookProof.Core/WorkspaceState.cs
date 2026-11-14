@@ -5,11 +5,28 @@ public enum EditorView { Code, Split, Design }
 public enum DocumentFlow { Pages, Continuous }
 public enum BookViewScope { CurrentHtml, EntireEpub }
 public enum BookSide { Original, Revision }
+public enum SelectionDirection { None,Forward,Backward }
 
 /// <summary>A source location, independent of renderer coordinates or wrapped lines.</summary>
 public sealed record DocumentLocation(BookSide Side, string Path, string? ElementId = null, int TextOffset = 0)
 {
     public int? SourceOffset { get; init; }
+    public int? BlockIndex {get;init;}
+}
+
+public sealed record DocumentSelection(DocumentLocation Anchor,DocumentLocation Active)
+{
+    [System.Text.Json.Serialization.JsonIgnore]
+    public SelectionDirection Direction
+    {
+        get
+        {
+            if(Anchor==null||Active==null||Anchor.Side!=Active.Side||Anchor.Path!=Active.Path)return SelectionDirection.None;
+            var comparison=Anchor.SourceOffset is {} a&&Active.SourceOffset is {} b?b.CompareTo(a):
+                Anchor.BlockIndex is {} first&&Active.BlockIndex is {} last&&first!=last?last.CompareTo(first):Active.TextOffset.CompareTo(Anchor.TextOffset);
+            return comparison<0?SelectionDirection.Backward:comparison>0?SelectionDirection.Forward:SelectionDirection.None;
+        }
+    }
 }
 
 public sealed class DocumentViewState
@@ -21,6 +38,7 @@ public sealed class DocumentViewState
     public double Zoom { get; set; } = 1;
     public double SplitRatio {get;set;}=.5;
     public DocumentLocation? Position { get; set; }
+    public DocumentSelection? Selection {get;set;}
 }
 
 /// <summary>Independent axes: changing a renderer must not change mode, scope or content.</summary>

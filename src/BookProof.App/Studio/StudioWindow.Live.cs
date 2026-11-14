@@ -118,22 +118,21 @@ public sealed partial class StudioWindow
         var resource=Session.BookFor(buffer.Side)!.GetResourceCatalog().First(r=>r.Path==buffer.Path);
         var syntax=resource.Group==ResourceGroup.Styles?"CSS":resource.IsContent||resource.MediaType.EndsWith("xml",StringComparison.OrdinalIgnoreCase)?"XML":null;
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=syntax==null?null:HighlightingManager.Instance.GetDefinition(syntax), FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(8), WordWrap=false };
-        source.Select(Math.Min(state.SelectionStart,buffer.Draft.Length), Math.Max(0,Math.Min(state.SelectionEnd,buffer.Draft.Length)-Math.Min(state.SelectionStart,buffer.Draft.Length)));
+        RestoreCodeSelection(source,state);
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         var syncing=false;
         source.GotFocus += (_, _) =>{if(_rendering)return;ActivateBookSource(buffer.Side,buffer.Path);SelectCodeParagraph(buffer,source.CaretOffset);};
         source.TextArea.SelectionChanged += (_, _) =>
         {
-            state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength;
             if(syncing||_rendering||source.Text!=buffer.Draft)return;
+            CaptureCodeSelection(buffer,source,state);
             if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
             if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
         };
         source.TextArea.Caret.PositionChanged+=(_,_)=>
         {
-            state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength;
-            state.Position=new(buffer.Side,buffer.Path){SourceOffset=source.CaretOffset};
             if(syncing||_rendering||source.Text!=buffer.Draft)return;
+            CaptureCodeSelection(buffer,source,state);
             if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
             if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
         };
@@ -141,11 +140,12 @@ public sealed partial class StudioWindow
         {
             if(source.Text==buffer.Draft)return;
             var start=source.SelectionStart;var length=source.SelectionLength;var caret=source.CaretOffset;
+            var anchor=length==0?caret:caret<=start?start+length:start;
             syncing=true;
             try
             {
                 source.Text=buffer.Draft;
-                source.Select(Math.Min(start,source.Text.Length),Math.Min(length,Math.Max(0,source.Text.Length-start)));
+                source.TextArea.Selection=AvaloniaEdit.Editing.Selection.Create(source.TextArea,Math.Min(anchor,source.Text.Length),Math.Min(caret,source.Text.Length));
                 source.CaretOffset=Math.Min(caret,source.Text.Length);
             }
             finally { syncing=false; }
@@ -155,6 +155,7 @@ public sealed partial class StudioWindow
         {
             if (_rendering || buffer.ReadOnly || source.Text == buffer.Draft) return;
             Session.UpdateDraft(buffer,source.Text);
+            CaptureCodeSelection(buffer,source,state);
             if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
             if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
         };
@@ -177,8 +178,8 @@ public sealed partial class StudioWindow
         var paperVariant=State.DarkPaper?"Dark":"Light";
         var paperInk=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Ink")!;
         var flow = new DocumentFlowPanel { Flow=State.Flow, Paper=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Paper")!, Edge=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Edge")!, Ink=paperInk };
-        var ownedModels=new List<DesignDocument>();
-        flow.DetachedFromVisualTree+=(_,_)=>{foreach(var model in ownedModels)if(_designDocuments.Remove(model))model.Dispose();};
+        var ownedModels=new List<DesignDocument>();var retired=false;
+        flow.DetachedFromVisualTree+=(_,_)=>{retired=true;foreach(var model in ownedModels)if(_designDocuments.Remove(model))model.Dispose();};
         foreach(var buffer in buffers)
         {
         foreach(var key in _designAnchors.Keys.Where(k=>k.Side==buffer.Side&&k.Path==buffer.Path).ToArray())_designAnchors.Remove(key);
@@ -200,20 +201,30 @@ public sealed partial class StudioWindow
                 FontStyle=formatting.GetValueOrDefault("font-style") is "italic" or "oblique"?FontStyle.Italic:FontStyle.Normal };
             AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
             display.Tag=new DocumentLocation(buffer.Side,buffer.Path,string.IsNullOrEmpty(element.Id)?null:element.Id){SourceOffset=element.SourceReference?.Position.Index};
+            display.PropertyChanged+=(_,e)=>
+            {if(!retired&&!_rendering&&renderedRevision==buffer.Revision&&(e.Property==SelectableTextBlock.SelectionStartProperty||e.Property==SelectableTextBlock.SelectionEndProperty))CaptureDesignSelection(buffer,blockIndex,element.Id,display.SelectionStart,display.SelectionEnd,element.TextContent.Length);};
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,_)=>SelectParagraph(buffer,blockIndex),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
             if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display);_designAnchors[(buffer.Side,buffer.Path,index)]=display;continue; }
             var edit = new TextBox { Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, CaretBrush=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Tag=display.Tag,Children={display,edit} };
             _designAnchors[(buffer.Side,buffer.Path,index)]=cell;
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,e)=>{if(e.ClickCount==2){display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0;e.Handled=true;}},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
-            edit.GotFocus += (_, _) => { _activeText=edit;SelectParagraph(buffer,blockIndex);State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
+            void RememberDesignSelection()
+            {
+                if(retired||_rendering||renderedRevision!=buffer.Revision)return;
+                var start=Math.Min(edit.SelectionStart,edit.SelectionEnd);var end=Math.Max(edit.SelectionStart,edit.SelectionEnd);
+                var anchor=start==end?edit.CaretIndex:edit.CaretIndex<=start?end:start;
+                CaptureDesignSelection(buffer,blockIndex,element.Id,anchor,edit.CaretIndex,element.TextContent.Length);
+            }
+            edit.PropertyChanged+=(_,e)=>{if(e.Property==TextBox.CaretIndexProperty||e.Property==TextBox.SelectionStartProperty||e.Property==TextBox.SelectionEndProperty)RememberDesignSelection();};
+            edit.GotFocus += (_, _) => { _activeText=edit;SelectParagraph(buffer,blockIndex);RememberDesignSelection(); };
             edit.TextChanged += (_, _) =>
             {
-                if(_rendering || (edit.Text??"")==element.TextContent)return;
+                if(retired||_rendering || (edit.Text??"")==element.TextContent)return;
                 if(renderedRevision!=buffer.Revision){edit.IsReadOnly=true;DocumentStatus.Text="Document changed in another view; reopen this paragraph before editing.";return;}
                 model.ReplaceBlockText(element,edit.Text??"");
                 _designChanging=buffer;
-                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;SelectParagraph(buffer,blockIndex);}
+                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;SelectParagraph(buffer,blockIndex);RememberDesignSelection();}
                 finally{_designChanging=null;}
             };
             edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element,positions:buffer.Modified?null:positions,side:buffer.Side);display.IsVisible=true;edit.IsVisible=false; };

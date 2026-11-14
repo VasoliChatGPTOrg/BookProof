@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
             }
         }
         ActivateBookSource(location.Side,location.Path);
-        if(location.SourceOffset is {} offset){view.Position=location;view.SelectionStart=view.SelectionEnd=offset;}
+        if(location.SourceOffset is {} offset){view.Position=location;view.Selection=new(location,location);view.SelectionStart=view.SelectionEnd=offset;}
         await RefreshLiveAsync();
         if(location.SourceOffset!=null||location.ElementId!=null)NavigateToBookLocation(location,buffer);
     }

@@ -13,9 +13,11 @@ public sealed class DesignDocument : IDisposable
 {
     private readonly IDocument _document;
     private readonly Dictionary<int,int> _sourceEnds;
+    private readonly string _source;
     public IReadOnlyList<IElement> Blocks { get; }
     public DesignDocument(string source, Book? book = null, string? path = null)
     {
+        _source=source;
         _document = new HtmlParser(new HtmlParserOptions { IsKeepingSourceReferences=true }, BrowsingContext.New(Configuration.Default.WithCss())).ParseDocument(source);
         _sourceEnds=ReadSourceEnds(source);
         Blocks = GetBlocks(_document);
@@ -62,6 +64,15 @@ public sealed class DesignDocument : IDisposable
         for(var i=0;i<Blocks.Count;i++)
             if(Blocks[i]==target||target.Ancestors<IElement>().Contains(Blocks[i])||Blocks[i].Ancestors<IElement>().Contains(target))return i;
         return null;
+    }
+    public DocumentLocation LocationAtSource(BookSide side,string path,int sourceOffset)
+    {
+        var offset=Math.Clamp(sourceOffset,0,_source.Length);
+        if(BlockAtSourceOffset(offset) is not {} index)return new(side,path){SourceOffset=offset};
+        var block=Blocks[index];var start=block.SourceReference!.Position.Index;
+        using var prefix=new HtmlParser().ParseDocument(_source[start..offset]);
+        var textOffset=Math.Clamp(prefix.Body?.TextContent.Length??0,0,block.TextContent.Length);
+        return new(side,path,string.IsNullOrEmpty(block.Id)?null:block.Id,textOffset){SourceOffset=offset,BlockIndex=index};
     }
     private static Dictionary<int,int> ReadSourceEnds(string source)
     {

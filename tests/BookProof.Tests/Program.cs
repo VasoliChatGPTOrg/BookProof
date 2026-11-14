@@ -793,6 +793,36 @@ await Test("Source search never crosses resources and identifies truncated or ca
     try{SourceSearch.Find(inputs,"needle",ct:cancelled.Token);}catch(OperationCanceledException){stopped=true;}Check(stopped);
     return Task.CompletedTask;
 });
+await Test("Document locations retain semantic offsets, source positions and directional selection", () =>
+{
+    var source="<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Positions</title></head><body><p id='p'>A &amp; <em>😀 Ж</em> tail.</p><p>Second.</p></body></html>";
+    using var model=new DesignDocument(source);var offset=source.IndexOf("Ж",StringComparison.Ordinal)+1;
+    var active=model.LocationAtSource(BookSide.Original,"text.xhtml",offset);
+    Check(active is {Side:BookSide.Original,Path:"text.xhtml",ElementId:"p",BlockIndex:0}&&active.SourceOffset==offset&&active.TextOffset=="A & 😀 Ж".Length);
+    var anchor=model.LocationAtSource(BookSide.Original,"text.xhtml",source.IndexOf("tail",StringComparison.Ordinal)+4);
+    Check(new DocumentSelection(anchor,active).Direction==SelectionDirection.Backward&&new DocumentSelection(active,anchor).Direction==SelectionDirection.Forward);
+    Check(new DocumentSelection(active,active).Direction==SelectionDirection.None);
+    var second=model.LocationAtSource(BookSide.Revision,"text.xhtml",source.IndexOf("Second",StringComparison.Ordinal)+3);Check(second.BlockIndex==1&&second.ElementId==null&&second.TextOffset==3);
+    Check(model.LocationAtSource(BookSide.Original,"text.xhtml",0) is {SourceOffset:0,BlockIndex:null});
+    return Task.CompletedTask;
+});
+await Test("Portable workspace preserves reverse selections and sanitizes malformed selection locations", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    var project=new ReviewProject {After=book};var view=project.Workspace.ViewFor(BookSide.Revision,"book.xhtml");
+    view.Selection=new(new(BookSide.Revision,"book.xhtml"){SourceOffset=120},new(BookSide.Revision,"book.xhtml"){SourceOffset=100});view.Position=view.Selection.Active;
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);var restored=loaded.Workspace.ViewFor(BookSide.Revision,"book.xhtml");
+        Check(restored.Selection?.Direction==SelectionDirection.Backward&&restored.Selection.Anchor.SourceOffset==120&&restored.Selection.Active.SourceOffset==100&&restored.SelectionStart==100&&restored.SelectionEnd==120);
+        Check(book.Resources.All(r=>loaded.After!.Resources[r.Key].SequenceEqual(r.Value)));
+        view.Selection=new(null!,new(BookSide.Original,"missing.xhtml"));view.SelectionStart=10;view.SelectionEnd=15;view.Position=new(BookSide.Revision,"book.xhtml"){SourceOffset=10,BlockIndex=int.MaxValue};
+        var clean=WorkspaceState.Restore(project.Workspace,null,book,false).ViewFor(BookSide.Revision,"book.xhtml");
+        Check(clean.Selection?.Direction==SelectionDirection.Backward&&clean.Selection.Anchor.SourceOffset==15&&clean.Selection.Active.SourceOffset==10&&clean.Position?.BlockIndex==null);
+    }
+    finally{File.Delete(path);}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

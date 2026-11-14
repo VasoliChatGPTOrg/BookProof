@@ -37,7 +37,6 @@ Acceptance: The default application uses M08 hierarchy, with no discarded switch
 
 ## 2. Workspace state and document locations — P0 — All screens
 
-- [ ] MODE-05 Represent a location with source, resource path, element/text offset, and selection direction rather than only line numbers or pixels.
 - [ ] MODE-06 Changing views preserves the active tab, selection, caret, appropriate zoom, and approximate reading location.
 - [ ] MODE-08 Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies.
 

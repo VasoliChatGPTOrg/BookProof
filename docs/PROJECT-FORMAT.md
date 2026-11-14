@@ -10,8 +10,8 @@ project save records:
 
 - Edit/Compare mode, two/three-way layout, active book source/resource, and PDF
   focus. Each book source retains its own current resource.
-- Each document's Code/Split/Design view, source selection, semantic/source
-  location, source font size, zoom preference, and Code/Design split ratio.
+- Each document's Code/Split/Design view, directional anchor/active selection,
+  semantic/source location, source font size, zoom preference, and split ratio.
 - Pages/Continuous and Current HTML/Entire EPUB axes independently.
 - PDF-follow and linked-scrolling preferences, optional ruler, document paper,
   selected ribbon task, collapsed ribbon state, and explicit navigator/Inspector
@@ -28,6 +28,10 @@ books and review data remain available. Missing resources/IDs are discarded from
 view locations, offsets are bounded, invalid enums use supported defaults, and
 non-finite font sizes/zoom values cannot enter controls. Restoring/saving copies
 preferences rather than mutating the live selection while saving.
+
+Structured selection/location fields are optional for existing schema 1 projects.
+See [document locations](DOCUMENT-LOCATIONS.md) for UTF-16 offsets, block/ID
+anchors, legacy direction recovery and malformed-location handling.
 
 The optional split ratio defaults to equal widths for existing projects. Invalid
 or non-finite ratios use a safe default/range; both halves retain a minimum width.
