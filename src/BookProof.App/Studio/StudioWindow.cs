@@ -7,6 +7,7 @@ using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using System.Text.Json;
+using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -21,6 +22,7 @@ public sealed partial class StudioWindow : Window
     internal TabControl Ribbon = null!;
     internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!;
     internal string Screen;
+    internal WorkspaceState State;
     internal bool Mockup;
     internal static readonly string[] Paragraphs = [
         "Moć saznanja iz principa a priori može se nazvati čistim umom, a ispitivanje njegove mogućnosti i granica uopšte kritikom čistoga uma.",
@@ -35,7 +37,7 @@ public sealed partial class StudioWindow : Window
 
     public StudioWindow(string screen = "compare")
     {
-        Screen = screen; Mockup = true;
+        Screen = screen; State = WorkspaceState.ForPreview(screen); Mockup = true;
         NameScope.SetNameScope(this, _names);
         Title = "BookProof · Workspace preview"; Width = 1480; Height = 960; MinWidth = 980; MinHeight = 680;
         Classes.Add("studio");

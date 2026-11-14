@@ -3,6 +3,7 @@
 Datum: 2026-11-14. Izvor zahteva: razgovor i [katalog M01–M08](README.md).
 **M08 je reper za hijerarhiju interfejsa.** M02–M06 definišu dodatne radne tokove,
 ne obavezu da se zadrži njihov pretrpan raspored komandi.
+Završene stavke sa dokazima nalaze se u [COMPLETED.md](COMPLETED.md).
 
 Ovo je backlog, ne tvrdnja da mokapovi predstavljaju gotovu aplikaciju. Sve
 stavke ostaju `[ ]` dok implementacija i kriterijumi prihvatanja nisu provereni.
@@ -47,7 +48,6 @@ podržanoj veličini kontrole ne prekrivaju tekst, a komande ostaju dostupne.
 
 ## 2. Model režima i lokacije — P0 — svi ekrani
 
-- [ ] MODE-01 Odvojiti modele stanja: rad Edit/Compare, EPUB editor Code/Split/Design, layout Pages/Continuous, scope Current HTML/Entire EPUB.
 - [ ] MODE-02 Omogućiti Edit sa jednom knjigom, bez obaveznog originala i bez praznog compare panela.
 - [ ] MODE-03 Omogućiti Compare originala i revizije; prelazak iz Edit čuva sadržaj, dirty stanje, undo i lokaciju.
 - [ ] MODE-04 Kontrole menjaju aktivni EPUB pane; original ostaje read-only; PDF nema Code/Design niti HTML scope.

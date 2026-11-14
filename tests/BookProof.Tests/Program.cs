@@ -16,6 +16,23 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Workspace axes and source locations stay independent", () =>
+{
+    var state = WorkspaceState.ForPreview("pdf");
+    var original = state.ViewFor(BookSide.Original, "a.xhtml");
+    original.Position = new(BookSide.Original, "a.xhtml", "p12", 8);
+    original.SelectionStart = 9;
+    state.Editor = EditorView.Code;
+    Check(state.Mode == WorkMode.Compare && state.ThreeWay);
+    Check(state.Scope == BookViewScope.EntireEpub && state.Flow == DocumentFlow.Continuous);
+    state.Mode = WorkMode.Edit;
+    state.Scope = BookViewScope.CurrentHtml;
+    Check(ReferenceEquals(original, state.ViewFor(BookSide.Original, "a.xhtml")));
+    Check(state.ViewFor(BookSide.Revision, "a.xhtml").SelectionStart == 0);
+    Check(original.Position.ElementId == "p12" && original.SelectionStart == 9);
+    Check(WorkspaceState.ForPreview("split").Editor == EditorView.Split);
+    return Task.CompletedTask;
+});
 await Test("Markup and chapter splits do not create lexical changes", async () =>
 {
     var a = await Html("<p>Ovo je <i>isti</i> tekst.</p>");
