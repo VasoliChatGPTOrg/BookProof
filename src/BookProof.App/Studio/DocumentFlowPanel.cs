@@ -21,6 +21,7 @@ public sealed class DocumentFlowPanel : Panel
     private readonly List<Rect> _papers=[];
     private readonly List<Rect> _positions=[];
     public int PageCount=>_papers.Count;
+    internal Rect FirstTextBounds=>_positions.FirstOrDefault();
     private const double Gap=18,Inset=25;
     protected override Size MeasureOverride(Size availableSize)
     {

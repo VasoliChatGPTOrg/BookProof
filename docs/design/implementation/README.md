@@ -14,6 +14,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Original PDF, original text, and revised EPUB | [Three-way comparison](three-way.png) |
 | Dark application chrome with original book colors on light paper | [Dark UI, light paper](dark-light-paper.png) |
 | Dark application chrome with a separate dark reading surface | [Dark UI, dark paper](dark-dark-paper.png) |
+| Explicitly enabled, text-aligned CSS-pixel ruler | [Optional ruler](optional-ruler.png) |
 
 The ribbon has a consistent height across tasks. Its selected tab has a visible
 underline above the command surface. Save and Export remain available outside the
@@ -31,3 +32,8 @@ Light/Dark/System application appearance. Light paper retains book colors; dark
 paper uses readable view-only ink and suppresses ordinary book highlights. Diff
 decorations remain visible. The EPUB's CSS/colors and the original PDF bytes do
 not change. The global appearance label reports the actual current app theme.
+
+The ruler is hidden by default. View → Presentation → Ruler enables it for
+Design or the Design half of Split; Code and PDF remain independent. The ruler
+measures CSS pixels in the rendered view, not physical print centimeters, and
+its preference is saved with the project. It never adds markup to the EPUB.

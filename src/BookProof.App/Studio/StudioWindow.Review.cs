@@ -77,6 +77,7 @@ public sealed partial class StudioWindow
             ToolTip.SetTip(item,"Display dark document paper without changing book colors or the PDF scan.");
         }
         var code=State.Editor==EditorView.Code;
+        foreach(var item in (Commands.GetValueOrDefault("ruler")??[]).OfType<MenuItem>()){item.ToggleType=MenuItemToggleType.CheckBox;item.IsChecked=State.ShowRuler;}
         var content=Session.BookFor(State.ActiveSide)?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
         foreach(var id in new[]{"view-split","view-design"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=content&&!_pdfFocused;
         foreach(var id in new[]{"pages","ruler"})

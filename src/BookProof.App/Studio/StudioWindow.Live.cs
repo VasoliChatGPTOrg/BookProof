@@ -229,7 +229,9 @@ public sealed partial class StudioWindow
         }
         var scroll = new ScrollViewer { Content=flow };
         foreach(var buffer in buffers)_scrolls[buffer.Side+":"+buffer.Path]=scroll;
-        return scroll;
+        if(!State.ShowRuler)return scroll;
+        var ruled=new Grid { RowDefinitions=new("20,*") };
+        ruled.Children.Add(new DocumentRuler(flow){Height=20,IsHitTestVisible=false,ClipToBounds=true});Place(ruled,scroll,1);return ruled;
     }
     private Control LiveSplit(SourceBuffer[] buffers)
     {

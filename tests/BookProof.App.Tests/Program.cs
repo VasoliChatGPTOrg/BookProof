@@ -678,6 +678,27 @@ Test("Project restores PDF focus and physical page without an initial follow jum
     studio.CloseTestSession();restored.CloseTestSession();
 });
 
+Test("Optional ruler stays hidden by default, preserves drafts and returns with the saved project", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Check(!studio.State.ShowRuler&&!studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any());
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var committed=studio.Session.Project.After!.GetDocumentSource(buffer.Path);
+    studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Ruler draft"));var pending=buffer.Draft;
+    Pump(studio.ExecuteAsync("ruler"));studio.UpdateLayout();
+    var ruler=studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Single();Check(ruler.Bounds.Width>100&&ruler.Bounds.Height==20);
+    Check(studio.State.ShowRuler&&buffer.Modified&&buffer.Draft==pending&&studio.Session.Project.After.GetDocumentSource(buffer.Path)==committed);
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"optional-ruler.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    Pump(studio.ExecuteAsync("view-code"));Check(studio.State.ShowRuler&&!studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any()&&studio.Commands["ruler"].All(c=>!c.IsEnabled));
+    Pump(studio.ExecuteAsync("view-split"));Check(studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Count()==1);
+    Pump(studio.Session.ApplyDraftsAsync());var path=Path.Combine(temp,"ruler.bookproof");Pump(studio.Session.Project.SaveAsync(path));
+    var restored=new StudioWindow("compare",false);restored.Show();Pump(restored.LoadProjectLiveAsync(path));
+    Check(restored.State.ShowRuler&&restored.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Count()==1);
+    Check(!restored.Session.Project.After!.GetDocumentSource(buffer.Path).Contains("Document view ruler"));
+    studio.CloseTestSession();restored.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

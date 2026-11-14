@@ -138,6 +138,9 @@ public sealed partial class StudioWindow
                     if(State.Editor==EditorView.Code){GlobalStatus.Text="Pages are available in Design or Split view. Code uses continuous source lines.";return;}
                     State.Flow=DocumentFlow.Pages;await RefreshLiveAsync();break;
                 case "continuous":State.Flow=DocumentFlow.Continuous;await RefreshLiveAsync();break;
+                case "ruler":
+                    if(State.Editor==EditorView.Code){GlobalStatus.Text="The ruler is available in Design or Split.";return;}
+                    State.ShowRuler=!State.ShowRuler;await RefreshLiveAsync();break;
                 case "current-html":State.Scope=BookViewScope.CurrentHtml;await RefreshLiveAsync();break;
                 case "entire-epub":State.Scope=BookViewScope.EntireEpub;await RefreshLiveAsync();break;
                 case "apply-drafts":await Session.ApplyDraftsAsync();await RefreshLiveAsync();break;

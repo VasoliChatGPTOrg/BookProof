@@ -105,3 +105,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] UI-07 The local status line identifies the active source and file; changing focus updates context without changing another document unintentionally.
   - Evidence: Original/revision retain independent current resource paths, including after project restore. Status shows actual source, complete resource, read-only/editable/draft/error state and human-readable book scope with full-path accessibility/tooltip text. Source focus uses handled pointer events, PDF toolbar focus hides EPUB switches, and programmatic background source synchronization cannot steal focus. Unsupported Design/Split on non-HTML resources is blocked. All 45 core and 47 GUI checks pass; build has zero warnings/errors.
 
+- [x] UI-12 Keep the optional ruler hidden by default; expose it through View and remember the preference.
+  - Evidence: The ruler is absent by default and enabled through a checked View > Presentation menu item. A themed CSS-pixel ruler aligns to the actual text area in Design/Split; Code and PDF keep their own controls. Native tests verify draft/content preservation, unavailable Code context, and project save/reopen restoring the preference. Both focused ruler checks pass; inspected and committed the runtime capture.
+
