@@ -15,6 +15,7 @@ public sealed partial class WorkspaceState
             ActiveSide=Known(saved?.ActiveSide,after!=null?BookSide.Revision:BookSide.Original),ActivePath=saved?.ActivePath,
             ThreeWay=saved?.ThreeWay??false,SyncScrolling=saved?.SyncScrolling??true,FollowPdf=saved?.FollowPdf??true,
             SyncGroup=saved?.SyncGroup is SyncPanes.Books or (SyncPanes.Pdf|SyncPanes.Original) or (SyncPanes.Pdf|SyncPanes.Revision) or SyncPanes.All?saved.SyncGroup:null,
+            SyncMode=saved?.SyncMode is {} syncMode&&Enum.IsDefined(syncMode)?syncMode:null,
             ShowRuler=saved?.ShowRuler??false,DarkPaper=saved?.DarkPaper??false,RibbonCollapsed=saved?.RibbonCollapsed??false,InspectorPinned=saved?.InspectorPinned??false,NavigatorPinned=saved?.NavigatorPinned??false,
             RibbonTab=saved?.RibbonTab is >=0 and <=6?saved.RibbonTab:fallbackMode==WorkMode.Edit?1:3
         };

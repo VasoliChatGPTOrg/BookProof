@@ -15,6 +15,7 @@ public sealed class DesignDocument : IDisposable
     private readonly Dictionary<int,int> _sourceEnds;
     private readonly string _source;
     public IReadOnlyList<IElement> Blocks { get; }
+    internal IDocument Document=>_document;
     public DesignDocument(string source, Book? book = null, string? path = null)
     {
         _source=source;
@@ -89,7 +90,6 @@ public sealed class DesignDocument : IDisposable
     public int? SourceOffsetAtLocation(DocumentLocation location)
     {
         var target=string.IsNullOrEmpty(location.ElementId)?null:_document.GetElementById(location.ElementId);
-        if(!string.IsNullOrEmpty(location.ElementId)&&target==null)return null;
         if(!string.IsNullOrEmpty(location.ElementId)&&target==null)return null;
         var index=location.BlockIndex is {} candidate&&candidate>=0&&candidate<Blocks.Count?candidate:BlockAtAnchor(location.ElementId,null);
         var element=target??(index is {} block?Blocks[block]:null);

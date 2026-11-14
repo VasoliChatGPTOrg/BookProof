@@ -48,5 +48,6 @@ public sealed partial class StudioWindow
         State.ViewFor(location.Side,location.Path).Position=location;
         GlobalStatus.Text=found?$"{location.Side} · {location.Path}"+(location.ElementId!=null?" #"+location.ElementId:"")+" · location selected":
             "This element has no visible Design block. Use Code to inspect its source.";
+        NavigationChanged(location.Side,false);
     }
 }

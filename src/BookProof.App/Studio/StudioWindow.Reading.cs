@@ -48,6 +48,7 @@ public sealed partial class StudioWindow
         if(target.Control==null)return;
         var location=(DocumentLocation)target.Control.Tag!;
         StoreReading(new(location with {BlockIndex=target.Key.Index,SourceOffset=null},Math.Clamp((scroll.Offset.Y-target.Top)/Math.Max(1,target.Control.Bounds.Height),0,1)));
+        NavigationChanged(side,true);
     }
     private void CaptureCodeReading(BookSide side)
     {
@@ -64,6 +65,7 @@ public sealed partial class StudioWindow
         var height=Math.Max(1,editor.TextArea.TextView.DefaultLineHeight);var line=Math.Clamp((int)(offset/height)+1,1,editor.Document.LineCount);
         var view=State.ViewFor(side,buffer.Path);view.SourceHorizontalOffset=editor.HorizontalOffset;
         StoreReading(new(SourceLocation(buffer,editor.Document.GetLineByNumber(line).Offset),(offset%height)/height));
+        NavigationChanged(side,true);
     }
     private void CapturePdfReading()
     {

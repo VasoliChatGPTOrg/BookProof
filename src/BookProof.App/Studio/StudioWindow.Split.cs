@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
         }
         void Balance(){source.Width=new(.5,GridUnitType.Star);design.Width=new(.5,GridUnitType.Star);view.SplitRatio=.5;}
         source.PropertyChanged+=Remember;design.PropertyChanged+=Remember;
-        _viewCleanup.Add(()=>{source.PropertyChanged-=Remember;design.PropertyChanged-=Remember;});
+        RegisterViewCleanup(()=>{source.PropertyChanged-=Remember;design.PropertyChanged-=Remember;});
         divider.DoubleTapped+=(_,e)=>{Balance();e.Handled=true;};
         divider.KeyDown+=(_,e)=>{if(e.Key==Key.Home){Balance();e.Handled=true;}};
         Place(grid,SourcePane("HTML SOURCE",path,code),0,0);Place(grid,divider,0,1);

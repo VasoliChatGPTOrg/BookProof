@@ -1319,6 +1319,113 @@ Test("Synchronization group choices retain live editors drafts focus and exclude
     studio.CloseTestSession();
 });
 
+Test("Manual synchronization aligns across resources only on demand and preserves leader focus", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+    Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("sync-books"));
+    studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var leader=studio.CodeEditors["Revision:second.xhtml"];leader.TextArea.Focus();var offset=leader.Text.IndexOf("Target <span",StringComparison.Ordinal)+2;leader.CaretOffset=offset;
+    Dispatcher.UIThread.RunJobs();Check(studio.State.ActiveResources[BookSide.Original]=="book.xhtml");
+    Pump(studio.ExecuteAsync("sync-now"));
+    Check(studio.State.ActiveResources[BookSide.Original]=="second.xhtml",studio.GlobalStatus.Text!);
+    Check(ReferenceEquals(leader,studio.CodeEditors["Revision:second.xhtml"])&&leader.IsKeyboardFocusWithin&&leader.CaretOffset==offset,"Leader was replaced or lost focus");
+    Check(studio.State.ViewFor(BookSide.Original,"second.xhtml").Position is {ElementId:"target-paragraph",TextOffset:2});
+    var original=studio.State.ViewFor(BookSide.Original,"second.xhtml").Position;
+    leader.CaretOffset=leader.Text.IndexOf("Paragraph 10",StringComparison.Ordinal);Pump(studio.SynchronizationTask);
+    Check(studio.State.ViewFor(BookSide.Original,"second.xhtml").Position==original,"Manual caret movement repositioned the peer");
+    var path=Path.Combine(temp,"manual-sync.bookproof");Pump(studio.SaveProjectToAsync(path));
+    var restored=new StudioWindow("compare",false);restored.Show();Pump(restored.LoadProjectLiveAsync(path));Check(restored.State.EffectiveSyncMode==SynchronizationMode.Manual&&restored.State.EffectiveSyncGroup==SyncPanes.Books);
+    restored.CloseTestSession();studio.CloseTestSession();
+});
+Test("Locked synchronization follows semantic caret and scrolling without replacing either current editor", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+    studio.ActivateBookSource(BookSide.Original,"second.xhtml");Pump(studio.ExecuteAsync("view-code"));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    Pump(studio.ExecuteAsync("sync-books"));Pump(studio.ExecuteAsync("sync-locked"));
+    var leader=studio.CodeEditors["Revision:second.xhtml"];var peer=studio.CodeEditors["Original:second.xhtml"];leader.TextArea.Focus();
+    var offset=leader.Text.IndexOf("Paragraph 20",StringComparison.Ordinal)+5;leader.CaretOffset=offset;Pump(studio.SynchronizationTask);
+    Check(studio.State.ViewFor(BookSide.Original,"second.xhtml").Position?.TextOffset==5,studio.GlobalStatus.Text!);
+    Check(leader.IsKeyboardFocusWithin&&peer.CaretOffset==offset&&ReferenceEquals(peer,studio.CodeEditors["Original:second.xhtml"]));
+    leader.ScrollToVerticalOffset(leader.TextArea.TextView.DefaultLineHeight*25);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();Pump(studio.SynchronizationTask);
+    Check(Math.Abs(peer.VerticalOffset-leader.VerticalOffset)<2,"Locked source scrolling failed");
+    Pump(studio.ExecuteAsync("sync-manual"));var y=peer.VerticalOffset;leader.ScrollToVerticalOffset(0);Dispatcher.UIThread.RunJobs();Pump(studio.SynchronizationTask);Check(Math.Abs(peer.VerticalOffset-y)<2);
+    studio.CloseTestSession();
+});
+Test("Manual synchronization supports every PDF pair and leaves the excluded book editor untouched", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    foreach(var (group,leaderSide,excludedSide) in new[]{("sync-pdf-revision",BookSide.Revision,BookSide.Original),("sync-pdf-original",BookSide.Original,BookSide.Revision)})
+    {
+        studio.ActivateBookSource(excludedSide,excludedSide==BookSide.Original?"original.html":"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+        studio.ActivateBookSource(leaderSide,leaderSide==BookSide.Original?"original.html":"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+        Pump(studio.ExecuteAsync(group));
+        var excluded=studio.CodeEditors[excludedSide+":"+(excludedSide==BookSide.Original?"original.html":"book.xhtml")];var before=studio.State.ViewFor(excludedSide,((DocumentLocation)excluded.Tag!).Path).Position;
+        var leader=studio.CodeEditors[leaderSide+":"+(leaderSide==BookSide.Original?"original.html":"book.xhtml")];leader.TextArea.Focus();leader.CaretOffset=leader.Text.IndexOf("The original contains",StringComparison.Ordinal)+4;
+        studio.Session.Project.PdfPage=1;Pump(studio.ExecuteAsync("sync-now"));Check(studio.Session.Project.PdfPage==2,studio.GlobalStatus.Text!);
+        Check(ReferenceEquals(excluded,studio.CodeEditors[excludedSide+":"+((DocumentLocation)excluded.Tag!).Path])&&studio.State.ViewFor(excludedSide,((DocumentLocation)excluded.Tag!).Path).Position==before&&leader.IsKeyboardFocusWithin);
+        studio.ActivatePdfSource();studio.Session.Project.PdfPage=1;Pump(studio.ExecuteAsync("sync-now"));
+        Check(studio.State.ViewFor(leaderSide,((DocumentLocation)leader.Tag!).Path).Position?.BlockIndex!=null,studio.GlobalStatus.Text!);
+        Check(studio.State.ViewFor(excludedSide,((DocumentLocation)excluded.Tag!).Path).Position==before&&studio.State.PdfFocused);
+    }
+    Pump(studio.ExecuteAsync("sync-all"));studio.ActivatePdfSource();studio.Session.Project.PdfPage=2;Pump(studio.ExecuteAsync("sync-now"));
+    Check(studio.State.ViewFor(BookSide.Original,"original.html").Position?.BlockIndex!=null&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position?.BlockIndex!=null);
+    studio.CloseTestSession();
+});
+Test("Synchronization retains invalid drafts and reports unavailable or ambiguous page anchors", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,"<html");
+    var editor=studio.CodeEditors["Revision:book.xhtml"];editor.TextArea.Focus();editor.CaretOffset=3;var page=studio.Session.Project.PdfPage;
+    Pump(studio.ExecuteAsync("sync-now"));Check(buffer.Draft=="<html"&&buffer.Error!=null&&studio.Session.Project.PdfPage==page&&studio.GlobalStatus.Text!.Contains("invalid"));
+    studio.ActivatePdfSource();Pump(studio.ExecuteAsync("sync-now"));Check(buffer.Draft=="<html"&&studio.GlobalStatus.Text!.Contains("invalid Code draft retained"));
+    Pump(studio.ExecuteAsync("sync-books"));Pump(studio.ExecuteAsync("sync-now"));Check(studio.GlobalStatus.Text!.Contains("outside"));
+    studio.CloseTestSession();
+});
+
+Test("Locked synchronization preserves semantic Design anchors through different zoom wrapping and both flows", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+    Pump(studio.ExecuteAsync("sync-books"));Pump(studio.ExecuteAsync("entire-epub"));
+    foreach(var document in studio.Session.Project.Before!.Documents)studio.State.ViewFor(BookSide.Original,document.Path).Zoom=1.5;
+    Pump(studio.RefreshLiveAsync());
+    foreach(var flow in new[]{"pages","continuous"})
+    {
+        Pump(studio.ExecuteAsync(flow));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");studio.UpdateLayout();
+        var leader=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {Side:BookSide.Revision,Path:"second.xhtml"}&&c.Children.OfType<SelectableTextBlock>().Any(t=>t.Text?.StartsWith("Paragraph 20:")==true||t.Inlines?.OfType<Run>().Any(r=>r.Text?.StartsWith("Paragraph 20:")==true)==true));
+        var scroll=leader.GetVisualAncestors().OfType<ScrollViewer>().First();
+        scroll.Offset=new(0,leader.TranslatePoint(default,(Control)scroll.Content!)!.Value.Y+leader.Bounds.Height*.3);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();Pump(studio.SynchronizationTask);
+        var reading=studio.State.ViewFor(BookSide.Revision,"second.xhtml").Reading!;var peer=studio.State.ViewFor(BookSide.Original,"second.xhtml").Reading;
+        Check(peer!=null&&peer.Location.BlockIndex==reading.Location.BlockIndex&&Math.Abs(peer.Fraction-reading.Fraction)<.01,studio.GlobalStatus.Text!);
+        Check(studio.State.ActiveSide==BookSide.Revision&&studio.State.ReadingResources[BookSide.Original]=="second.xhtml");
+    }
+    studio.CloseTestSession();
+});
+Test("Locked PDF page navigation leads only selected sources and manual shortcut aligns on demand", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));
+    Pump(studio.ExecuteAsync("sync-pdf-revision"));Pump(studio.ExecuteAsync("sync-locked"));
+    var original=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First(t=>t.Tag is DocumentLocation {Side:BookSide.Original});
+    var before=studio.State.ViewFor(BookSide.Original,"original.html").Position;var pdfBytes=studio.Session.Project.PdfBytes!.ToArray();
+    Pump(studio.ExecuteAsync("pdf-previous"));Pump(studio.SynchronizationTask);
+    Check(studio.Session.Project.PdfPage==1&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position is {BlockIndex:1},$"{studio.GlobalStatus.Text}; PDF={studio.Session.Project.PdfPage}; position={studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position}");
+    Check(studio.State.ViewFor(BookSide.Original,"original.html").Position==before&&original.GetVisualAncestors().Any());
+    Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("pdf-next"));Pump(studio.SynchronizationTask);
+    Check(studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position?.BlockIndex==1,"Manual PDF navigation moved a peer");
+    studio.KeyPress(Key.J,RawInputModifiers.Control|RawInputModifiers.Shift,PhysicalKey.J,"J");studio.KeyRelease(Key.J,RawInputModifiers.Control|RawInputModifiers.Shift,PhysicalKey.J,"J");Dispatcher.UIThread.RunJobs();Pump(studio.SynchronizationTask);
+    Check(studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position?.BlockIndex==2&&studio.State.PdfFocused,studio.GlobalStatus.Text!);
+    Check(studio.Commands["sync-manual"].OfType<MenuItem>().Single().IsChecked&&studio.Commands["sync-pdf-revision"].OfType<MenuItem>().Single().IsChecked);
+    Check(pdfBytes.SequenceEqual(studio.Session.Project.PdfBytes)&&!studio.Session.HasDrafts);
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {
+        Directory.CreateDirectory(captures);Pump(studio.ExecuteAsync("sync"));var button=studio.Commands["sync"].OfType<Button>().Single(b=>b.ContextMenu!=null);Dispatcher.UIThread.RunJobs();
+        studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"synchronization-options.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);button.ContextMenu!.Close();
+    }
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

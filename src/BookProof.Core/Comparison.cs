@@ -13,7 +13,11 @@ public sealed record TextChange(int Number, int BeforeStart, int BeforeLength, i
     private static string Short(string value) => value.Replace('\n', ' ').Trim() is var t && t.Length > 68 ? t[..68] + "…" : t;
     public override string ToString() => Summary;
 }
-public sealed record Comparison(TextProjection Before, TextProjection After, List<TextChange> Changes);
+public sealed record TokenMatchRun(int BeforeIndex,int AfterIndex,int Count);
+public sealed record Comparison(TextProjection Before, TextProjection After, List<TextChange> Changes)
+{
+    public IReadOnlyList<TokenMatchRun> Matches {get;init;}=[];
+}
 
 public static class ComparisonEngine
 {
@@ -26,9 +30,13 @@ public static class ComparisonEngine
         var diffs = new Differ().CreateCustomDiffs(left.Text, right.Text, false,
             text => TextProjection.Tokenize(text, options).Select(x => x.Key).ToArray());
         var changes = new List<TextChange>();
+        var matches=new List<TokenMatchRun>();var beforeIndex=0;var afterIndex=0;
         foreach (var block in diffs.DiffBlocks)
         {
             ct.ThrowIfCancellationRequested();
+            var matched=block.DeleteStartA-beforeIndex;
+            if(matched>0)matches.Add(new(beforeIndex,afterIndex,matched));
+            beforeIndex=block.DeleteStartA+block.DeleteCountA;afterIndex=block.InsertStartB+block.InsertCountB;
             var (ls, ll) = Range(left, block.DeleteStartA, block.DeleteCountA);
             var (rs, rl) = Range(right, block.InsertStartB, block.InsertCountB);
             var oldText = left.Text.Substring(ls, ll);
@@ -38,7 +46,8 @@ public static class ComparisonEngine
             var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{options.Scope}|{ls}|{oldText}|{newText}|{context}")));
             changes.Add(new TextChange(changes.Count + 1, ls, ll, rs, rl, oldText, newText, fingerprint));
         }
-        return new Comparison(left, right, changes);
+        if(beforeIndex<left.Tokens.Count)matches.Add(new(beforeIndex,afterIndex,left.Tokens.Count-beforeIndex));
+        return new Comparison(left, right, changes) {Matches=matches};
     }
     private static (int Start, int Length) Range(TextProjection p, int index, int count)
     {

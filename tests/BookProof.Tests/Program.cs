@@ -868,6 +868,54 @@ await Test("Synchronization groups persist every pair and migrate legacy prefere
     }
     finally{File.Delete(path);}
 });
+await Test("Navigation aligns matched tokens across different wrapping inline markup and resource splits", async () =>
+{
+    var original=await Html("<h1>Title</h1><p id='first'>Alpha <em>unchanged</em> text with old ending.</p><p id='last'>Gamma end.</p>",name:"original.html");
+    var revision=await Html("<h1>Title</h1>",name:"one.html");
+    var second=await Html("<p id='different'>Alpha&nbsp;  \n<strong>unchanged</strong> text with new ending.</p><p>Gamma end.</p>",name:"two.html");
+    revision.Documents.Add(second.Documents[0]);revision.Resources["two.html"]=second.OriginalBytes;
+    using var map=new NavigationMap(NavigationInput.Capture(original,[]),NavigationInput.Capture(revision,[]));
+    var target=map.Map(new(BookSide.Original,"original.html","first",8),BookSide.Revision);
+    Check(target is {Location:{Path:"two.html",ElementId:"different"},Approximate:false});
+    using var model=new DesignDocument(second.Documents[0].OriginalHtml);
+    Check(model.LocationAtSource(BookSide.Revision,"two.html",target!.Location.SourceOffset!.Value).TextOffset==target.Location.TextOffset);
+    Check(map.Map(target.Location,BookSide.Original)?.Location is {Path:"original.html",TextOffset:8});
+    var comparison=map.Comparison!;var raw=comparison.Before.Text.IndexOf("old",StringComparison.Ordinal);
+    Check(NavigationMap.MapOffset(comparison,BookSide.Original,raw) is {Approximate:true});
+    Check(original.Documents.All(d=>!d.Dirty)&&revision.Documents.All(d=>!d.Dirty));
+});
+await Test("Navigation snapshots use valid drafts and reject ambiguous absent and unrelated anchors", async () =>
+{
+    var original=await Html("<p id='p'>Alpha stable text</p>",name:"a.html");var revision=await Html("<p id='q'>Alpha stable text</p>",name:"b.html");
+    var buffer=new SourceBuffer(BookSide.Revision,"b.html",revision.Documents[0].OriginalHtml,false);buffer.Update(buffer.Draft.Replace("Alpha","Inserted Alpha"),false);
+    buffer.Update("<html",true);Check(buffer.Error!=null);
+    using var map=new NavigationMap(NavigationInput.Capture(original,[]),NavigationInput.Capture(revision,[buffer]));
+    Check(map.Map(new(BookSide.Original,"a.html","p",6),BookSide.Revision)?.Location.TextOffset==15);
+    Check(map.Map(new(BookSide.Original,"a.html","missing"),BookSide.Revision)==null);
+    var other=await Html("<p>Different</p>");using var unrelated=new NavigationMap(NavigationInput.Capture(original,[]),NavigationInput.Capture(other,[]));
+    Check(unrelated.Map(new(BookSide.Original,"a.html","p"),BookSide.Revision)==null);
+    var duplicate=await Html("<p id='p'>Alpha</p><p id='p'>stable text</p>",name:"dup.html");
+    using var ambiguous=new NavigationMap(NavigationInput.Capture(duplicate,[]),NavigationInput.Capture(revision,[]));
+    Check(ambiguous.Map(new(BookSide.Original,"dup.html","p"),BookSide.Revision)==null);
+});
+await Test("PDF inverse navigation requires one calibrated physical page and preserves printed labels", async () =>
+{
+    var original=await Html("<p>Start <span id='i' role='doc-pagebreak' aria-label='i'></span>Alpha.</p><p><span id='ii' role='doc-pagebreak' aria-label='ii'></span>Beta.</p>",name:"original.html");
+    var revision=await Html("<p>Start Alpha.</p><p id='beta'>Beta.</p>",name:"revision.html");
+    using var map=new NavigationMap(NavigationInput.Capture(original,[]),NavigationInput.Capture(revision,[]));var mapping=new PageMapping();
+    Check(map.FromPdf(2,mapping,BookSide.Revision)==null);mapping.Calibrate(map.OriginalPages[0],1);
+    Check(map.FromPdf(2,mapping,BookSide.Revision)?.Location.ElementId=="beta");
+    Check(map.PageFor(new(BookSide.Revision,"revision.html","beta",1))?.Label=="ii");
+    mapping.Calibrate(map.OriginalPages[1],1);Check(map.FromPdf(1,mapping,BookSide.Revision)==null);
+    Check(map.FromPdf(3,mapping,BookSide.Original)==null&&map.OriginalPages[0].Label=="i");
+});
+await Test("Synchronization mode copies safely and migrates an unlocked legacy workspace", () =>
+{
+    Check(WorkspaceState.Restore(new(){SyncScrolling=false},null,null,false).EffectiveSyncMode==SynchronizationMode.Manual);
+    Check(WorkspaceState.Restore(new(){SyncMode=SynchronizationMode.Manual},null,null,false).EffectiveSyncMode==SynchronizationMode.Manual);
+    Check(WorkspaceState.Restore(new(){SyncMode=(SynchronizationMode)99},null,null,false).EffectiveSyncMode==SynchronizationMode.Locked);
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

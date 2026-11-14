@@ -59,6 +59,9 @@ public sealed partial class StudioWindow
         if(StyleSelection==selection&&State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path&&!_pdfFocused)return;
         StyleSelection=selection;
         ActivateBookSource(buffer.Side,buffer.Path);
+        var view=State.ViewFor(buffer.Side,buffer.Path);
+        if(view.Position?.BlockIndex!=index&&_designAnchors.TryGetValue((buffer.Side,buffer.Path,index),out var target)&&target.Tag is DocumentLocation location)
+        {view.Position=location with {BlockIndex=index};view.Selection=new(view.Position,view.Position);NavigationChanged(buffer.Side,false);}
     }
 
     private void SelectCodeParagraph(SourceBuffer buffer,int offset)

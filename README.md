@@ -209,3 +209,7 @@ Avalonia 12.1.5, AvaloniaEdit 12.0.0, AngleSharp 1.10.0, AngleSharp.Css 1.4.0,
 DiffPlex 1.9.0, PDFtoImage 5.2.0, PDFium 152.0.7961, and transitive SkiaSharp/
 HarfBuzz libraries. PDFtoImage uses the compatible SkiaSharp 3 ABI. DejaVu Serif
 is embedded for book text. See [third-party notices](THIRD-PARTY-NOTICES.md).
+
+The local **Sync** menu supports Locked following or Manual **Sync now** for any
+two or all three sources. See [synchronization](docs/SYNCHRONIZATION.md) for semantic
+book linkage, conservative PDF page anchors and unresolved-position behavior.

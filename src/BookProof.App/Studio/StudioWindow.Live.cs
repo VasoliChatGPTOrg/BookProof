@@ -20,6 +20,15 @@ public sealed partial class StudioWindow
     private bool _rendering;
     private readonly List<DesignDocument> _designDocuments = [];
     private readonly List<Action> _viewCleanup=[];
+    private readonly Dictionary<BookSide,List<Action>> _paneCleanup=[];
+    private readonly Dictionary<BookSide,ContentControl> _bookPanes=[];
+    private BookSide? _buildingPane;
+    private void RegisterViewCleanup(Action cleanup)
+    {
+        if(_buildingPane is {} side)
+        {if(!_paneCleanup.TryGetValue(side,out var actions))_paneCleanup[side]=actions=[];actions.Add(cleanup);}
+        else _viewCleanup.Add(cleanup);
+    }
     private SourceBuffer? _designChanging;
     private readonly Dictionary<string, ScrollViewer> _scrolls = [];
     private TextBox? _activeText;
@@ -38,6 +47,7 @@ public sealed partial class StudioWindow
 
     internal Task RefreshLiveAsync(bool captureLocations=true)
     {
+        CancelSynchronization();
         if(captureLocations)CaptureWorkspaceReading();
         _restoringLocations=true;var built=false;
         _rendering = true;
@@ -98,6 +108,13 @@ public sealed partial class StudioWindow
 
     private Control LivePane(BookSide side,string? title=null)
     {
+        var host=new ContentControl();_bookPanes[side]=host;
+        _buildingPane=side;
+        try{host.Content=BuildBookPane(side,title);}finally{_buildingPane=null;}
+        return host;
+    }
+    private Control BuildBookPane(BookSide side,string? title=null)
+    {
         var book = Session.BookFor(side)!;
         var path = State.ResourceFor(side,book)!;
         var buffers = State.Scope==BookViewScope.EntireEpub
@@ -118,12 +135,29 @@ public sealed partial class StudioWindow
         return pane;
     }
 
+    private void RebuildBookPane(BookSide side)
+    {
+        if(!_bookPanes.TryGetValue(side,out var host))return;
+        if(_paneCleanup.Remove(side,out var actions))foreach(var cleanup in actions)cleanup();
+        host.Content=null;
+        foreach(var key in _designAnchors.Keys.Where(k=>k.Side==side).ToArray())_designAnchors.Remove(key);
+        foreach(var key in CodeEditors.Keys.Where(k=>k.StartsWith(side+":",StringComparison.Ordinal)).ToArray())CodeEditors.Remove(key);
+        foreach(var key in _scrolls.Keys.Where(k=>k.StartsWith(side+":",StringComparison.Ordinal)).ToArray())_scrolls.Remove(key);
+        _codeBookScrolls.Remove(side);
+        foreach(var buffer in _codeStyleModels.Keys.Where(b=>b.Side==side).ToArray()){_codeStyleModels[buffer].Model.Dispose();_codeStyleModels.Remove(buffer);}
+        _buildingPane=side;
+        try{host.Content=BuildBookPane(side,State.ThreeWay?(side==BookSide.Original?(Session.BookFor(side)!.IsEpub?"ORIGINAL EPUB":"ORIGINAL HTML"):"REVISED EPUB"):null);}
+        finally{_buildingPane=null;}
+        UpdateLayout();
+    }
+
     private NativeCodeEditor LiveCode(SourceBuffer buffer)
     {
         var state = State.ViewFor(buffer.Side,buffer.Path);
         var resource=Session.BookFor(buffer.Side)!.GetResourceCatalog().First(r=>r.Path==buffer.Path);
         var syntax=resource.Group==ResourceGroup.Styles?"CSS":resource.IsContent||resource.MediaType.EndsWith("xml",StringComparison.OrdinalIgnoreCase)?"XML":null;
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=syntax==null?null:HighlightingManager.Instance.GetDefinition(syntax), FontFamily = Mono, FontSize = state.SourceFontSize*state.Zoom, Padding = new Thickness(8), WordWrap=false };
+        source.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivateBookSource(buffer.Side,buffer.Path),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         source.Tag=new DocumentLocation(buffer.Side,buffer.Path);RestoreCodeSelection(buffer,source,state);
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         var syncing=false;
@@ -157,7 +191,7 @@ public sealed partial class StudioWindow
             }
             finally { syncing=false; }
         }
-        buffer.Changed+=SyncSource;_viewCleanup.Add(()=>buffer.Changed-=SyncSource);
+        buffer.Changed+=SyncSource;RegisterViewCleanup(()=>buffer.Changed-=SyncSource);
         source.TextChanged += (_, _) =>
         {
             if (_rendering || buffer.ReadOnly || source.Text == buffer.Draft) return;
@@ -209,6 +243,7 @@ public sealed partial class StudioWindow
                 FontStyle=formatting.GetValueOrDefault("font-style") is "italic" or "oblique"?FontStyle.Italic:FontStyle.Normal };
             AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
             display.Tag=new DocumentLocation(buffer.Side,buffer.Path,string.IsNullOrEmpty(element.Id)?null:element.Id){SourceOffset=element.SourceReference?.Position.Index};
+            display.GotFocus+=(_,_)=>{if(!retired&&!_rendering&&!_restoringLocations)SelectParagraph(buffer,blockIndex);};
             var updatingDisplay=false;
             display.PropertyChanged+=(_,e)=>
             {if(!updatingDisplay&&!retired&&!_rendering&&!_restoringLocations&&renderedRevision==buffer.Revision&&(e.Property==SelectableTextBlock.SelectionStartProperty||e.Property==SelectableTextBlock.SelectionEndProperty))CaptureDesignSelection(buffer,blockIndex,element.Id,display.SelectionStart,display.SelectionEnd,element.TextContent.Length);};
@@ -250,6 +285,7 @@ public sealed partial class StudioWindow
         scroll.AddHandler(PointerWheelChangedEvent,(_,_)=>
         {
             var path=State.ReadingResources.GetValueOrDefault(buffers[0].Side,buffers[0].Path);
+            ActivateBookSource(buffers[0].Side,path);
             State.ViewFor(buffers[0].Side,path).ActiveSubview=EditorView.Design;
         },Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         foreach(var buffer in buffers)_scrolls[buffer.Side+":"+buffer.Path]=scroll;
@@ -271,11 +307,12 @@ public sealed partial class StudioWindow
             await Dispatcher.UIThread.InvokeAsync(()=>{if(!retired&&current==generation)preview.Content=LiveDesignDocuments(buffers);});
         }
         foreach(var buffer in buffers)buffer.Changed+=RefreshPreview;
-        _viewCleanup.Add(()=>{retired=true;generation++;foreach(var buffer in buffers)buffer.Changed-=RefreshPreview;});
+        RegisterViewCleanup(()=>{retired=true;generation++;foreach(var buffer in buffers)buffer.Changed-=RefreshPreview;});
         return LinkedSplitLayout(buffers,code,preview);
     }
     private void CleanupLiveViews()
     {
+        foreach(var actions in _paneCleanup.Values)foreach(var cleanup in actions)cleanup();_paneCleanup.Clear();_bookPanes.Clear();
         _designAnchors.Clear();
         CodeEditors.Clear();_scrolls.Clear();_codeBookScrolls.Clear();_renderedBooks.Clear();
         foreach(var cleanup in _viewCleanup)cleanup();_viewCleanup.Clear();

@@ -69,17 +69,17 @@ public sealed partial class StudioWindow
             var offset=(int)(this.FindControl<NumericUpDown>("StudioPdfOffset")!.Value??0);
             if(offset==Session.Project.PageMapping.Offset)return;Session.Project.PageMapping.Offset=offset;Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();
         };
-        this.FindControl<CheckBox>("StudioPdfFollow")!.IsCheckedChanged+=async(_,_)=>
+        this.FindControl<CheckBox>("StudioPdfFollow")!.IsCheckedChanged+=(_,_)=>
         {
             if(_settingPdfAlignment)return;
             State.FollowPdf=this.FindControl<CheckBox>("StudioPdfFollow")!.IsChecked==true;
             if(!State.FollowPdf)SelectSyncGroup(SyncPanes.Books);
             else SelectSyncGroup(State.EffectiveSyncGroup|SyncPanes.Pdf);
-            await FollowLivePdfAsync();
         };
         KeyDown += async (_, e) =>
         {
             if(e.Key==Key.F5&&this.FindControl<TreeView>("StudioBookTree")!.IsKeyboardFocusWithin){e.Handled=true;await ExecuteAsync("refresh-outline");return;}
+            if((e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta))&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.J){e.Handled=true;await ExecuteAsync("sync-now");return;}
             var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
             string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
             if(id!=null){e.Handled=true;await ExecuteAsync(id);}
@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
             catch(Exception ex){GlobalStatus.Text=ex.Message;}
             finally{_confirmingClose=false;}
         };
-        Closed+=(_,_)=>{_closed=true;CancelFind();if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
+        Closed+=(_,_)=>{_closed=true;CancelFind();DisposeSynchronization();if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
         _ = RefreshLiveAsync();
     }
 
@@ -188,8 +188,11 @@ public sealed partial class StudioWindow
                 case "find-previous":await MoveFindAsync(-1);break;
                 case "find-selected":await NavigateFindResultAsync();break;
                 case "validation":CaptureValidation();UpdateFileCommands();await FocusToolAsync("focus-validation");break;
-                case "sync":var sync=Commands["sync"].OfType<Button>().Single();sync.ContextMenu!.Open(sync);break;
+                case "sync":var sync=Commands["sync"].OfType<Button>().Single(b=>b.ContextMenu!=null);sync.ContextMenu!.Open(sync);break;
                 case "sync-books":case "sync-pdf-original":case "sync-pdf-revision":case "sync-all":SelectSyncGroup(SyncGroups.Single(g=>g.Id==id).Group);break;
+                case "sync-locked":SetSyncMode(SynchronizationMode.Locked);break;
+                case "sync-manual":SetSyncMode(SynchronizationMode.Manual);break;
+                case "sync-now":await StartSynchronization(true);break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 case "auto-panels":RestoreAutomaticPanels();break;
                 case "refresh-outline":RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";break;

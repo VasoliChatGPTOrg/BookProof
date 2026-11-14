@@ -1,0 +1,163 @@
+using AngleSharp.Dom;
+
+namespace BookProof.Core;
+
+public sealed record NavigationDocument(string Path,string Source,bool InSpine);
+public sealed record NavigationInput(string Name,IReadOnlyList<NavigationDocument> Documents,IReadOnlyDictionary<string,byte[]> Resources)
+{
+    public static NavigationInput Capture(Book book,IEnumerable<SourceBuffer> buffers)
+    {
+        var drafts=buffers.ToDictionary(b=>b.Path,b=>b.ValidPreview,StringComparer.Ordinal);
+        return new(book.Name,book.AllDocuments.Select(d=>new NavigationDocument(d.Path,drafts.GetValueOrDefault(d.Path)??d.Serialize(),book.Documents.Contains(d))).ToArray(),
+            new Dictionary<string,byte[]>(book.Resources,StringComparer.Ordinal));
+    }
+}
+public sealed record NavigationTarget(DocumentLocation Location,bool Approximate,string Detail);
+
+/// <summary>A disposable navigation-only snapshot; it never applies drafts or changes either book.</summary>
+public sealed class NavigationMap : IDisposable
+{
+    private sealed class Source : IDisposable
+    {
+        public Book Book {get;}
+        public Dictionary<string,DesignDocument> Models {get;}=[];
+        public TextProjection Projection {get;set;}=null!;
+        public Source(NavigationInput input,CancellationToken ct)
+        {
+            Book=new() {Name=input.Name,OriginalBytes=[]};
+            foreach(var pair in input.Resources)Book.Resources[pair.Key]=pair.Value;
+            try
+            {
+                foreach(var document in input.Documents)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    var model=new DesignDocument(document.Source,Book,document.Path);Models[document.Path]=model;
+                    var content=new ContentDocument {Path=document.Path,OriginalHtml=document.Source,Dom=model.Document};
+                    (document.InSpine?Book.Documents:Book.AuxiliaryDocuments).Add(content);
+                }
+            }
+            catch{Dispose();throw;}
+        }
+        public void Dispose(){foreach(var model in Models.Values)model.Dispose();Models.Clear();}
+    }
+    private readonly Source? _before,_after;
+    public Comparison? Comparison {get;}
+    public IReadOnlyList<PageMarker> OriginalPages=>_before?.Projection.Pages.DistinctBy(p=>p.Key).ToArray()??[];
+    public NavigationMap(NavigationInput? before,NavigationInput? after,CancellationToken ct=default)
+    {
+        try
+        {
+            if(before!=null)_before=new(before,ct);if(after!=null)_after=new(after,ct);
+            if(_before!=null&&_after!=null)
+            {
+                Comparison=ComparisonEngine.Compare(_before.Book,_after.Book,new(Scope:TextScope.All),ct);
+                _before.Projection=Comparison.Before;_after.Projection=Comparison.After;
+            }
+            else
+            {
+                if(_before!=null)_before.Projection=TextProjection.Build(_before.Book,new(Scope:TextScope.All));
+                if(_after!=null)_after.Projection=TextProjection.Build(_after.Book,new(Scope:TextScope.All));
+            }
+        }
+        catch{Dispose();throw;}
+    }
+    private Source? For(BookSide side)=>side==BookSide.Original?_before:_after;
+    public int? ProjectionOffset(DocumentLocation location)
+    {
+        var source=For(location.Side);if(source==null||!source.Models.TryGetValue(location.Path,out var model))return null;
+        var target=location.ElementId is {} id?model.Document.All.Where(e=>e.Id==id).ToArray():[];
+        if(target.Length>1||location.ElementId!=null&&target.Length==0)return null;
+        if(target.FirstOrDefault() is {} marker&&Semantics.IsPage(marker))
+            return source.Projection.Pages.FirstOrDefault(p=>p.Key==location.Path+"#"+marker.Id)?.Position;
+        var element=target.FirstOrDefault()??(location.BlockIndex is {} index&&index>=0&&index<model.Blocks.Count?model.Blocks[index]:null);
+        if(element==null&&location.SourceOffset is {} raw)
+        {
+            var semantic=model.LocationAtSource(location.Side,location.Path,raw);
+            if(semantic.BlockIndex==null)return null;
+            return ProjectionOffset(semantic);
+        }
+        if(element==null)return null;
+        var offset=Math.Clamp(location.TextOffset,0,element.TextContent.Length);var text=0;int? nearest=null;
+        var segments=source.Projection.Segments.Where(s=>s.Document.Path==location.Path).ToDictionary(s=>s.Node);
+        foreach(var node in TextNodes(element))
+        {
+            if(segments.TryGetValue(node,out var segment))
+            {
+                if(offset<=text+node.Data.Length)return segment.Start+Math.Clamp(offset-text,0,node.Data.Length);
+                nearest=segment.Start+segment.Length;
+            }
+            text+=node.Data.Length;
+        }
+        return nearest;
+    }
+    public NavigationTarget? LocationAt(BookSide side,int offset,bool approximate=false)
+    {
+        var source=For(side);if(source==null)return null;
+        var segments=source.Projection.Segments;
+        var segment=segments.FirstOrDefault(s=>s.Start<=offset&&offset<s.Start+s.Length)
+            ??segments.FirstOrDefault(s=>s.Start>=offset)??segments.LastOrDefault();
+        if(segment==null||!source.Models.TryGetValue(segment.Document.Path,out var model))return null;
+        var block=model.Blocks.FirstOrDefault(b=>segment.Node.Ancestors<IElement>().Contains(b));if(block==null)return null;
+        var textOffset=0;
+        foreach(var node in TextNodes(block)){if(node==segment.Node)break;textOffset+=node.Data.Length;}
+        textOffset+=Math.Clamp(offset-segment.Start,0,segment.Length);
+        var index=Enumerable.Range(0,model.Blocks.Count).First(i=>model.Blocks[i]==block);
+        var id=string.IsNullOrEmpty(block.Id)?null:block.Id;
+        if(id!=null&&model.Document.All.Count(e=>e.Id==id)>1)id=null;
+        var location=new DocumentLocation(side,segment.Document.Path,id,textOffset){BlockIndex=index};
+        location=location with {SourceOffset=model.SourceOffsetAtLocation(location)};
+        return new(location,approximate,approximate?"Nearest matched text boundary":"Matched text");
+    }
+    public NavigationTarget? Map(DocumentLocation location,BookSide target)
+    {
+        var offset=ProjectionOffset(location);if(offset==null)return null;
+        if(location.Side==target)return LocationAt(target,offset.Value);
+        if(Comparison==null)return null;
+        var mapped=MapOffset(Comparison,location.Side,offset.Value);
+        return mapped is {} result?LocationAt(target,result.Offset,result.Approximate):null;
+    }
+    public PageMarker? PageFor(DocumentLocation location)
+    {
+        var original=location.Side==BookSide.Original?location:Map(location,BookSide.Original)?.Location;
+        var offset=original==null?null:ProjectionOffset(original);
+        return offset==null?null:_before?.Projection.PageAt(offset.Value);
+    }
+    public NavigationTarget? FromPdf(int physicalPage,PageMapping mapping,BookSide target)
+    {
+        var matches=OriginalPages.Where(p=>mapping.Resolve(p,OriginalPages)==physicalPage).ToArray();
+        if(matches.Length!=1)return null;
+        var original=LocationAt(BookSide.Original,matches[0].Position);if(original==null)return null;
+        return target==BookSide.Original?original:Map(original.Location,target);
+    }
+    public static (int Offset,bool Approximate)? MapOffset(Comparison comparison,BookSide from,int offset)
+    {
+        var source=from==BookSide.Original?comparison.Before:comparison.After;
+        var target=from==BookSide.Original?comparison.After:comparison.Before;
+        var tokens=source.Tokens;if(tokens.Count==0||target.Tokens.Count==0||comparison.Matches.Count==0)return null;
+        var lo=0;var hi=tokens.Count;
+        while(lo<hi){var mid=(lo+hi)/2;if(tokens[mid].Start<=offset)lo=mid+1;else hi=mid;}
+        var tokenIndex=Math.Max(0,lo-1);
+        var runs=comparison.Matches;lo=0;hi=runs.Count;
+        int Start(TokenMatchRun run)=>from==BookSide.Original?run.BeforeIndex:run.AfterIndex;
+        int TargetStart(TokenMatchRun run)=>from==BookSide.Original?run.AfterIndex:run.BeforeIndex;
+        while(lo<hi){var mid=(lo+hi)/2;if(Start(runs[mid])<=tokenIndex)lo=mid+1;else hi=mid;}
+        var previous=lo-1;
+        if(previous>=0&&tokenIndex<Start(runs[previous])+runs[previous].Count)
+        {
+            var token=tokens[tokenIndex];var mapped=target.Tokens[TargetStart(runs[previous])+tokenIndex-Start(runs[previous])];
+            var same=token.Value==mapped.Value;
+            return (mapped.Start+Math.Clamp(offset-token.Start,0,mapped.Length),!same||offset>token.End);
+        }
+        var before=previous>=0?runs[previous]:null;var after=lo<runs.Count?runs[lo]:null;
+        var beforeToken=before==null?null:tokens[Start(before)+before.Count-1];var afterToken=after==null?null:tokens[Start(after)];
+        if(beforeToken!=null&&(afterToken==null||offset-beforeToken.End<=afterToken.Start-offset))
+            return (target.Tokens[TargetStart(before!)+before!.Count-1].End,true);
+        return after==null?null:(target.Tokens[TargetStart(after)].Start,true);
+    }
+    private static IEnumerable<IText> TextNodes(INode node)
+    {
+        if(node is IText text)yield return text;
+        else foreach(var child in node.ChildNodes)foreach(var descendant in TextNodes(child))yield return descendant;
+    }
+    public void Dispose(){_before?.Dispose();_after?.Dispose();}
+}

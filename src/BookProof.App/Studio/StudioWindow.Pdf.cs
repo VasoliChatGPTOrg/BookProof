@@ -53,6 +53,7 @@ public sealed partial class StudioWindow
             var page=Math.Clamp((int)(_livePdfPageInput.Value??1),1,Math.Max(1,_livePdfCount));
             if(page==Session.Project.PdfPage)return;
             Session.Project.PdfPage=page;Session.Touch();
+            PdfNavigationChanged();
             try{await RenderLivePdfAsync();}catch(Exception ex){GlobalStatus.Text=ex.Message;}
         };
         _livePdfZoomLabel=Text("Fit width","muted");
@@ -65,6 +66,8 @@ public sealed partial class StudioWindow
         Place(grid,scroll,1);scroll.SizeChanged+=(_,_)=>ApplyLivePdfZoom();scroll.ScrollChanged+=(_,_)=>CapturePdfReading();
         var pane=SourcePane("ORIGINAL PDF",Session.Project.PdfName??"PDF",grid);pane.Tag="pdf-reference";
         pane.AddHandler(PointerPressedEvent,(_,_)=>ActivatePdfSource(),Avalonia.Interactivity.RoutingStrategies.Bubble,true);
+        pane.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivatePdfSource(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        pane.GotFocus+=(_,_)=>{if(!_rendering&&!_restoringLocations&&!_synchronizing)ActivatePdfSource();};
         return pane;
     }
     private Button PdfIconButton(string id,string label,string icon)
@@ -73,11 +76,13 @@ public sealed partial class StudioWindow
     }
     internal void ActivatePdfSource()
     {
+        if(!_pdfFocused)CancelSynchronization();
         _pdfFocused=true;UpdateDocumentStatus();UpdateEditorContext();UpdateStyleInspector();
     }
     internal void ActivateBookSource(BookSide side,string path)
     {
         var book=Session.BookFor(side);if(book==null)return;
+        if(_pdfFocused||State.ActiveSide!=side)CancelSynchronization();
         ClearResourceInspection();
         if(!WorkspaceState.IsTextResource(book,path))path=State.ResourceFor(side,book)??book.Documents.First().Path;
         if(book.Documents.All(d=>d.Path!=path))State.Scope=BookViewScope.CurrentHtml;
@@ -129,7 +134,7 @@ public sealed partial class StudioWindow
         if(_livePdfCount==0)return;
         var page=Math.Clamp(Session.Project.PdfPage+delta,1,_livePdfCount);
         if(page==Session.Project.PdfPage)return;
-        Session.Project.PdfPage=page;Session.Touch();await RenderLivePdfAsync();
+        Session.Project.PdfPage=page;Session.Touch();PdfNavigationChanged();await RenderLivePdfAsync();
     }
     private bool _settingPdfAlignment;
     private PageMarker? SelectedLiveSourceMarker()
@@ -168,7 +173,7 @@ public sealed partial class StudioWindow
         if(resolved<1||resolved>_livePdfCount){label.Text=$"EPUB p. {marker.Label} → PDF {resolved}: outside the loaded PDF";return;}
         var calibrated=Session.Project.PageMapping.Anchors.Any(a=>_liveBaselinePages.Any(p=>p.Key==a.MarkerKey&&p.Order<=marker.Order));
         label.Text=$"EPUB p. {marker.Label} → PDF {resolved} · {(calibrated?"calibrated":"offset")}";
-        if(!State.FollowPdf||!State.SyncScrolling||!State.EffectiveSyncGroup.HasFlag(SyncPanes.Pdf)||!State.EffectiveSyncGroup.HasFlag(ActiveSyncPane)||_pdfFocused||Session.Project.PdfPage==resolved)return;
+        if(!State.FollowPdf||!State.SyncScrolling||State.EffectiveSyncMode!=SynchronizationMode.Locked||!State.EffectiveSyncGroup.HasFlag(SyncPanes.Pdf)||!State.EffectiveSyncGroup.HasFlag(ActiveSyncPane)||_pdfFocused||Session.Project.PdfPage==resolved)return;
         Session.Project.PdfPage=resolved.Value;
         try{await RenderLivePdfAsync();}catch(Exception ex){GlobalStatus.Text="PDF rendering failed: "+ex.Message;}
     }

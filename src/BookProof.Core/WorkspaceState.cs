@@ -8,6 +8,7 @@ public enum BookSide { Original, Revision }
 public enum SelectionDirection { None,Forward,Backward }
 [Flags]
 public enum SyncPanes { Original=1, Revision=2, Pdf=4, Books=Original|Revision, All=Books|Pdf }
+public enum SynchronizationMode { Locked,Manual }
 
 /// <summary>A source location, independent of renderer coordinates or wrapped lines.</summary>
 public sealed record DocumentLocation(BookSide Side, string Path, string? ElementId = null, int TextOffset = 0)
@@ -71,6 +72,9 @@ public sealed partial class WorkspaceState
     public bool SyncScrolling { get; set; } = true;
     public bool FollowPdf { get; set; } = true;
     public SyncPanes? SyncGroup {get;set;}
+    public SynchronizationMode? SyncMode {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore]
+    public SynchronizationMode EffectiveSyncMode=>SyncMode??(SyncScrolling?SynchronizationMode.Locked:SynchronizationMode.Manual);
     [System.Text.Json.Serialization.JsonIgnore]
     public SyncPanes EffectiveSyncGroup=>SyncGroup??(FollowPdf?SyncPanes.All:SyncPanes.Books);
     public bool ShowRuler { get; set; }

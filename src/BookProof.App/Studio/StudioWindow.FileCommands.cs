@@ -19,12 +19,13 @@ public sealed partial class StudioWindow
         _saveFailure=_exportFailure=null;_exportValidationBlocked=false;
         _validatedRevision=_validatedOriginal=null;_validatedProfile=_validationFailure=null;_validatedVersion=-1;_validationIssues=[];
         CancelFind();_findSession=null;
+        DisposeSynchronization();
         SetFindResults([],"Select a search target and enter text.");FindTask=Task.CompletedTask;
     }
     private void OnFileSessionChanged(object? sender,EventArgs args)
     {
         if(_closed)return;
-        void Update(){UpdateValidationStatus();UpdateFileCommands();if(this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex==2)QueueFind(true);}
+        void Update(){CancelSynchronization();UpdateValidationStatus();UpdateFileCommands();if(this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex==2)QueueFind(true);}
         if(Avalonia.Threading.Dispatcher.UIThread.CheckAccess())Update();
         else Avalonia.Threading.Dispatcher.UIThread.Post(()=>{if(!_closed)Update();});
     }
@@ -72,6 +73,7 @@ public sealed partial class StudioWindow
 
     private (Control Control,bool Enabled)[] LockFileInputs()
     {
+        CancelSynchronization();
         var inputs=new[]{DocumentHost,LeftHost,InspectorHost}.Select(c=>(Control:(Control)c,Enabled:c.IsEnabled)).ToArray();
         foreach(var input in inputs)input.Control.IsEnabled=false;
         UpdateFileCommands();return inputs;

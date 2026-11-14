@@ -21,6 +21,7 @@ public sealed partial class StudioWindow
         var anchor=editor.SelectionLength==0?active:active<=start?end:start;
         state.SelectionStart=start;state.SelectionEnd=end;
         state.Selection=new(SourceLocation(buffer,anchor),SourceLocation(buffer,active));state.Position=state.Selection.Active;
+        if(editor.IsKeyboardFocusWithin)NavigationChanged(buffer.Side,false);
     }
 
     private int ResolveSourceOffset(SourceBuffer buffer,DocumentLocation? location,int fallback)
@@ -43,5 +44,6 @@ public sealed partial class StudioWindow
         state.Selection=new(new(buffer.Side,buffer.Path,string.IsNullOrEmpty(id)?null:id,Math.Clamp(anchor,0,textLength)){BlockIndex=index},
             new(buffer.Side,buffer.Path,string.IsNullOrEmpty(id)?null:id,Math.Clamp(active,0,textLength)){BlockIndex=index});
         state.Position=state.Selection.Active;
+        NavigationChanged(buffer.Side,false);
     }
 }

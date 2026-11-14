@@ -94,3 +94,7 @@ operation's error. Late drafts remain unsaved after an exported snapshot.
 The optional workspace `SyncGroup` stores one of the four supported two/three-source
 groups. Hidden or missing inputs retain membership; older `FollowPdf=false` projects
 default to Original + Revision. Invalid group flags fall back to legacy preferences.
+
+The optional `SyncMode` is `Locked` or `Manual`. Older `SyncScrolling=false`
+workspaces restore Manual. Mode/group changes preserve current positions; manual
+alignment is an explicit command, and hidden group members retain their preference.
