@@ -19,6 +19,9 @@ The ribbon has a consistent height across tasks. Its selected tab has a visible
 underline above the command surface. Save and Export remain available outside the
 selected tab. Side panels align with source headers, and paper centers in the
 available document viewport. Code/Split/Design stays in the local status line.
+Edit mode opens Home and Book, hides Correction and comparison decorations, and
+keeps validation scoped to issues in the committed revision. Compare restores
+Changes and Correction without discarding drafts.
 
 See [the style policy](../STYLES.md) for CSS generation and current renderer
 limitations, and [verification](../../../VALIDATION.md) for test evidence.

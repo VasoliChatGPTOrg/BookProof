@@ -7,7 +7,7 @@ Verified locally using .NET SDK 10.0.404:
 - Fresh solution build: zero warnings/errors.
 - Core regression suite: 40 passing checks, including semantic styles, clean CSS,
   export/reimport, draft safety, and transactional Undo.
-- Native GUI suite: 36 passing checks, including an assembly/resource check that
+- Native GUI suite: 37 passing checks, including an assembly/resource check that
   the retired MainWindow GUI is absent and normal/demo startup uses StudioWindow.
 - Packaging suite: two passing tests covering all seven archive layouts and
   startup instructions for the new default UI.

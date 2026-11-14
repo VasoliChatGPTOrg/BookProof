@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
+using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform;
@@ -80,7 +81,7 @@ public sealed partial class StudioWindow : Window
 
     private Control BuildNavigation()
     {
-        var tabs = new TabControl { Classes = { "studio-tool-tabs" } };
+        var tabs = Named("StudioNavigator",new TabControl { Classes = { "studio-tool-tabs" } });
         var changes = new Grid { RowDefinitions = new("Auto,Auto,Auto,*,Auto") };
         changes.Children.Add(Named("StudioChangeCount",Heading("24 changes"))); Place(changes, Named("StudioChangeSearch",Field("Search changes…")), 1);
         Place(changes, Row(Named("StudioReviewFilter",Choice("Review filter", "All", "Pending", "Reviewed")), Named("StudioReviewedCount",Text("8 reviewed", "muted"))), 2);
@@ -93,6 +94,7 @@ public sealed partial class StudioWindow : Window
         var tree = Named("StudioBookTree", new TreeView { Margin = new Thickness(5) });
         tree.Items.Add(new TreeViewItem { Header = Preview.Title+".epub", IsExpanded = true, Items = { new TreeViewItem { Header = "Text", IsExpanded = true, Items = { new TreeViewItem { Header = "Predgovor.xhtml" }, new TreeViewItem { Header = "Uvod.xhtml" } } }, new TreeViewItem { Header = "Styles", Items = { new TreeViewItem { Header = "book.css" } } }, new TreeViewItem { Header = "Images" }, new TreeViewItem { Header = "Fonts" }, new TreeViewItem { Header = "package.opf" } } });
         tabs.Items.Add(new TabItem { Header = "Book", Content = tree });
+        tabs.SelectedIndex=State.Mode==WorkMode.Edit?1:0;
         return Surface(tabs);
     }
 
@@ -152,13 +154,18 @@ public sealed partial class StudioWindow : Window
         Place(correction, Labeled("Original", Named("StudioBeforeChange", new TextBox { Text = Preview.OriginalSnippet, IsReadOnly = true })), 1);
         Place(correction, Labeled("Revision", Named("StudioAfterChange", new TextBox { Text = Preview.RevisionSnippet })), 1, 1);
         Place(correction, Row(Cmd("restore", "Restore", "restore"), Cmd("apply-next", "Apply & next", "apply-next", true), Cmd("reviewed", "Mark reviewed", "reviewed")), 1, 2);
-        tabs.Items.Add(new TabItem { Header = "Correction", Content = correction });
-        tabs.Items.Add(new TabItem { Header = "Validation", Content = Named("StudioProblems", new ListBox { Items = { "No validation has run — design preview", "Problems show severity, description, file and location." } }) });
+        tabs.Items.Add(Named("StudioCorrectionTab",new TabItem { Header = "Correction", Content = correction, IsVisible=State.Mode==WorkMode.Compare }));
+        var problems=Named("StudioProblems",new ListBox { ItemTemplate=new FuncDataTemplate<InspectionRow>((problem,_)=>problem==null?new TextBlock():new StackPanel { Spacing=4, Margin=new Thickness(8), Children={
+            Row(Glyph(problem.Severity=="Error"?"error":"warning"),Text(problem.Severity+" · "+problem.Name,"strong")),
+            new TextBlock { Text=problem.Value, TextWrapping=TextWrapping.Wrap },Text(problem.Location,"muted") } }) });
+        tabs.Items.Add(new TabItem { Header="Validation", Content=new Grid { RowDefinitions=new("Auto,*"), Children={
+            Named("StudioValidationScope",new TextBlock { Text="No revision validated.", Margin=new Thickness(8), Classes={"studio-muted"} }),At(problems,1) } } });
         tabs.Items.Add(new TabItem { Header = "Find in EPUB", Content = new StackPanel { Margin = new Thickness(8), Spacing = 8, Children = { Row(Named("StudioFind", Field("Find…", 190)), Named("StudioReplace", Field("Replace…", 190)), Cmd("find-next", "Next", "next"), Cmd("replace", "Replace", "replace"), Cmd("replace-all", "Replace all")), Row(new CheckBox { Content = "Match case" }, new CheckBox { Content = "Whole word" }, new CheckBox { Content = "Regex" }, Choice("Search scope", "Current HTML", "Entire EPUB")) } } });
         tabs.Items.Add(new TabItem { Header = "PDF alignment", Content = new StackPanel { Margin = new Thickness(8), Spacing = 8, Children = {
             Wrap(Text("PDF page"),Named("StudioPdfAlignmentPage",new NumericUpDown{Minimum=1,Maximum=1,Value=1,Width=62,ShowButtonSpinner=false}),Text("Offset"),Named("StudioPdfOffset",new NumericUpDown{Minimum=-10000,Maximum=10000,Value=0,Width=70,ShowButtonSpinner=false}),Cmd("set-anchor","Set page anchor","page-anchor"),Cmd("remove-anchor","Remove anchor"),Cmd("reset-anchors","Reset anchors")),
             Wrap(Named("StudioPdfFollow",new CheckBox{Content="Follow selected change",IsChecked=true}),Named("StudioPdfMapping",Text("No source page selected","muted")),Cmd("verify-pdf","Verify selected change","reviewed"))
         } } });
+        tabs.SelectedIndex=State.Mode==WorkMode.Edit?1:0;
         return tabs;
     }
 

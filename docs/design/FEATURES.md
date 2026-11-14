@@ -28,7 +28,6 @@ stable for issues, commits, and dependency tracking.
 
 - [ ] UI-04 Preserve ribbon collapse and its keyboard shortcut; expanding a ribbon tab must retain the working context.
 - [ ] UI-05 Do not add a permanent Mode/Editor/Layout/Scope switchboard; expose these choices through context, menus, and shortcuts.
-- [ ] UI-06 Place understated Code/Split/Design text actions in the active document status line below the content, without large pill buttons.
 - [ ] UI-07 The local status line identifies the active source and file; changing focus updates context without changing another document unintentionally.
 - [ ] UI-08 The global status line shows validation, local processing, position, and zoom without duplicating editor switches.
 - [ ] UI-09 Give Save and Export EPUB a clear hierarchy; disabled, busy, and error states must reflect the actual project state.

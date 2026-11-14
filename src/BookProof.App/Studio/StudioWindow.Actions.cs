@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
                     var pdfPath=await PickLiveAsync("Original PDF",["*.pdf"]);if(pdfPath==null)return;
                     if(new FileInfo(pdfPath).Length>768L*1024*1024)throw new InvalidDataException("PDF exceeds the 768 MiB limit.");
                     await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdfPath),Path.GetFileName(pdfPath));break;
-                case "three-way":State.ThreeWay=true;State.Mode=WorkMode.Compare;await RefreshLiveAsync();break;
+                case "three-way":State.ThreeWay=true;SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();break;
                 case "two-way":State.ThreeWay=false;await RefreshLiveAsync();break;
                 case "pdf-previous":await MoveLivePdfAsync(-1);break;
                 case "pdf-next":await MoveLivePdfAsync(1);break;
@@ -130,8 +130,8 @@ public sealed partial class StudioWindow
                     else Session.Project.PageMapping.Anchors.RemoveAll(a=>a.MarkerKey==marker.Key);
                     Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
                 case "reset-anchors":Session.Project.PageMapping.Anchors.Clear();Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
-                case "mode-edit": State.Mode=WorkMode.Edit;Ribbon.SelectedIndex=1;await RefreshLiveAsync();break;
-                case "mode-compare": State.Mode=WorkMode.Compare;Ribbon.SelectedIndex=3;await RefreshLiveAsync();break;
+                case "mode-edit": SetWorkMode(WorkMode.Edit);await RefreshLiveAsync();break;
+                case "mode-compare": SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();break;
                 case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
                 case "view-split": await SetActiveEditorAsync(EditorView.Split);break;
                 case "view-design": await SetActiveEditorAsync(EditorView.Design);break;

@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
     {
         Session.SetBook(side, book);_pdfFocused=false;
         if (side == BookSide.Revision) State.ActiveSide = BookSide.Revision;
-        Ribbon.SelectedIndex=State.Mode==WorkMode.Edit?1:3;
+        SetWorkMode(State.Mode);
         await RefreshLiveAsync();
     }
 
@@ -39,6 +39,7 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
+            UpdateWorkModeControls();
             CleanupLiveViews(); _scrolls.Clear(); CodeEditors.Clear();
             var triple=State.ThreeWay&&State.Mode==WorkMode.Compare;
             _pdfFocused &= triple;
@@ -57,8 +58,9 @@ public sealed partial class StudioWindow
             FilterLiveChanges();
             var problems = this.FindControl<ListBox>("StudioProblems")!;
             var inspected=after==null?[]:Inspector.Inspect(after,Session.Project.Profile);
-            problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource=inspected;
+            problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource=inspected.Where(p=>p.Category=="Issues").ToArray();
             this.FindControl<TextBlock>("StudioInspectorValidation")!.Text=after==null?"Open a revision to validate it.":$"{inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
+            this.FindControl<TextBlock>("StudioValidationScope")!.Text=after==null?"No revision validated.":$"Committed revision · {inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
             var tree = this.FindControl<TreeView>("StudioBookTree")!; tree.Items.Clear();
             foreach (var (side, book) in new[] { (BookSide.Revision,after), (BookSide.Original,before) })
             {
@@ -100,7 +102,7 @@ public sealed partial class StudioWindow
             EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : Columns(panes.ToArray());
             DocumentStatus.Text = $"{State.ActiveSide} · {State.ActivePath ?? "No document"} · {State.Editor} · {State.Scope}";
             UpdateLiveCorrection();UpdateEditorContext();UpdateStyleCatalog();
-            GlobalStatus.Text = $"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
+            GlobalStatus.Text = State.Mode==WorkMode.Edit?"Editing revision · local processing":$"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
             UpdateLivePdfControls();
             return FollowLivePdfAsync();
         }
@@ -244,7 +246,7 @@ public sealed partial class StudioWindow
     private Dictionary<IText,int> MapProjectionPositions(SourceBuffer buffer,DesignDocument model)
     {
         var result=new Dictionary<IText,int>();
-        if(buffer.Modified||_liveComparison==null)return result;
+        if(State.Mode!=WorkMode.Compare||buffer.Modified||_liveComparison==null)return result;
         var projection=buffer.Side==BookSide.Original?_liveComparison.Before:_liveComparison.After;
         var segments=projection.Segments.Where(s=>s.Document.Path==buffer.Path).ToDictionary(s=>s.Node,s=>s.Start);
         var original=Session.BookFor(buffer.Side)?.AllDocuments.FirstOrDefault(d=>d.Path==buffer.Path)?.Dom.Body;

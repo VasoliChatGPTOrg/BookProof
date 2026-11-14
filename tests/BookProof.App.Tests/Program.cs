@@ -192,6 +192,29 @@ Test("Contextual editor switch changes one source and original stays read only",
     studio.CloseTestSession();
 });
 
+Test("Edit chrome hides review tools and contextual editor actions remain below the document", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    var flow=studio.State.Flow;var scope=studio.State.Scope;var original=studio.Session.Project.Before!.GetDocumentSource("original.html");
+    Pump(studio.ExecuteAsync("mode-edit"));studio.UpdateLayout();
+    Check(studio.Ribbon.SelectedIndex==1&&studio.FindControl<TabControl>("StudioNavigator")!.SelectedIndex==1);
+    Check(!studio.FindControl<TabItem>("StudioCorrectionTab")!.IsVisible&&studio.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex!=0);
+    Check(studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany(t=>t.Inlines??[]).OfType<Run>().All(r=>r.Background==null),"Compare decoration leaked into Edit mode");
+    var contentBottom=studio.EditorHost.TranslatePoint(default,studio)!.Value.Y+studio.EditorHost.Bounds.Height;
+    var toolsTop=studio.BottomHost.TranslatePoint(default,studio)!.Value.Y;
+    foreach(var id in new[]{"view-code","view-split","view-design"})
+    {
+        var button=studio.Commands[id].OfType<Button>().Single();var y=button.TranslatePoint(default,studio)!.Value.Y;
+        Check(y>=contentBottom&&y<toolsTop&&button.Bounds.Height<=24,"Editor switch escaped the discreet document status line");
+    }
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Pending edit"));
+    Pump(studio.ExecuteAsync("mode-compare"));
+    Check(studio.Ribbon.SelectedIndex==3&&studio.FindControl<TabControl>("StudioNavigator")!.SelectedIndex==0&&studio.FindControl<TabItem>("StudioCorrectionTab")!.IsVisible);
+    Check(buffer.Modified&&buffer.Draft.Contains("Pending edit")&&studio.State.Flow==flow&&studio.State.Scope==scope);
+    Check(studio.Session.Project.Before.GetDocumentSource("original.html")==original);
+    studio.CloseTestSession();
+});
+
 Test("Pages and Continuous are view-only layouts of the same document", () =>
 {
     var studio=new StudioWindow("edit",false);studio.Show();

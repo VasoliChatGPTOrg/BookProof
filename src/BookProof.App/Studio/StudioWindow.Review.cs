@@ -9,6 +9,19 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private void SetWorkMode(WorkMode mode)
+    {
+        State.Mode=mode;Ribbon.SelectedIndex=mode==WorkMode.Edit?1:3;
+        this.FindControl<TabControl>("StudioNavigator")!.SelectedIndex=mode==WorkMode.Edit?1:0;
+        this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=mode==WorkMode.Edit?1:0;
+        UpdateWorkModeControls();
+    }
+    private void UpdateWorkModeControls()
+    {
+        this.FindControl<TabItem>("StudioCorrectionTab")!.IsVisible=State.Mode==WorkMode.Compare;
+        var tools=this.FindControl<TabControl>("StudioToolTabs")!;
+        if(State.Mode==WorkMode.Edit&&tools.SelectedIndex==0)tools.SelectedIndex=1;
+    }
     private void FilterLiveChanges()
     {
         var list=this.FindControl<ListBox>("StudioChanges")!;
