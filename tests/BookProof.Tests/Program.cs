@@ -774,6 +774,25 @@ await Test("Incomplete validation profiles fail explicitly instead of producing 
     var rejected=false;try{Inspector.Inspect(book,profile);}catch(InvalidDataException ex){rejected=ex.Message.Contains("AllowedElements");}Check(rejected);
     Check(Inspector.Inspect(book,new ValidationProfile()).All(r=>r.Severity!="Error"));
 });
+await Test("Literal source search preserves Unicode offsets, case rules and actual line positions", () =>
+{
+    var source="<p>😀 č ć</p>\r\n<p>Č ć Ж</p>";var input=new SourceSearchInput(BookSide.Original,"text.xhtml",source,true);
+    var result=SourceSearch.Find([input],"Č ć");Check(result.Matches.Count==2&&!result.Truncated);
+    Check(result.Matches[0].Offset==source.IndexOf("č ć",StringComparison.Ordinal)&&result.Matches[1] is {Line:2,Column:4});
+    Check(result.Matches.All(m=>m.Document.ReadOnly&&source.Substring(m.Offset,m.Length).Equals("č ć",StringComparison.OrdinalIgnoreCase)));
+    Check(SourceSearch.Find([input],"c c").Matches.Count==0&&SourceSearch.Find([input],"c\u030c").Matches.Count==0);
+    return Task.CompletedTask;
+});
+await Test("Source search never crosses resources and identifies truncated or cancelled work", () =>
+{
+    var inputs=new[]{new SourceSearchInput(BookSide.Revision,"one.xhtml","first needle needle",false),new SourceSearchInput(BookSide.Revision,"two.xhtml","second needle",false)};
+    Check(SourceSearch.Find(inputs,"first needle needle second").Matches.Count==0);
+    var limited=SourceSearch.Find(inputs,"needle",2);Check(limited.Truncated&&limited.Matches.Count==2&&limited.Matches.All(m=>m.Document.Path=="one.xhtml"));
+    Check(SourceSearch.Find(inputs,"",2).Matches.Count==0);
+    using var cancelled=new CancellationTokenSource();cancelled.Cancel();var stopped=false;
+    try{SourceSearch.Find(inputs,"needle",ct:cancelled.Token);}catch(OperationCanceledException){stopped=true;}Check(stopped);
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

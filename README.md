@@ -120,6 +120,11 @@ selection, and invalid source drafts never receive a guessed caret location.
 Book's context menu, F5 while focused, and command search can refresh the outline
 without replacing the current editor.
 
+Ctrl/Cmd+F opens Find with explicit **Current document**, **Revision EPUB**, and
+**Changes** targets. Literal source results include drafts and navigate to the
+actual file/range in Code; Changes uses the visible review filter. Searching keeps
+originals and pending drafts intact. See [Find targets and current capabilities](docs/FIND.md).
+
 Split shows source and editable Design beside each other with one shared draft
 and transaction history. Drag its divider, or focus it and use Left/Right arrow
 keys. Home or a double-click restores equal widths. The divider ratio survives

@@ -100,7 +100,7 @@ public sealed partial class StudioWindow
             tabs.SelectedIndex=id switch {"focus-correction"=>0,"focus-validation"=>1,"focus-find"=>2,_=>3};
         }
         (tabs.SelectedItem as Control)?.Focus();
-        if(id=="focus-find")this.FindControl<TextBox>("StudioFind")!.Focus();
+        if(id=="focus-find"){EnsureFindPaneSpace();this.FindControl<TextBox>("StudioFind")!.Focus();}
         GlobalStatus.Text="Opened "+(tabs.SelectedItem as TabItem)?.Header;
     }
 }

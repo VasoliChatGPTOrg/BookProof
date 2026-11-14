@@ -28,6 +28,7 @@ public sealed partial class StudioWindow
             }
         _actionsAttached=true;
         AttachStyleActions();
+        AttachFindActions();
         AttachCommandSearch();
         AttachRibbonActions();
         DocumentTabs.SelectionChanged += async (_, _) =>
@@ -91,7 +92,7 @@ public sealed partial class StudioWindow
             catch(Exception ex){GlobalStatus.Text=ex.Message;}
             finally{_confirmingClose=false;}
         };
-        Closed+=(_,_)=>{_closed=true;if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
+        Closed+=(_,_)=>{_closed=true;CancelFind();if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
         _ = RefreshLiveAsync();
     }
 
@@ -177,7 +178,11 @@ public sealed partial class StudioWindow
                     if(_liveChange==null||_liveComparison==null)return;
                     var replacement=id=="restore"?_liveChange.BeforeText:this.FindControl<TextBox>("StudioAfterChange")!.Text??"";
                     await Session.ReplaceChangeAsync(_liveComparison,_liveChange,replacement);await RefreshLiveAsync();break;
-                case "find":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=2;break;
+                case "find":await FocusToolAsync("focus-find");break;
+                case "find-run":QueueFind(true);await FindTask;break;
+                case "find-next":await MoveFindAsync(1);break;
+                case "find-previous":await MoveFindAsync(-1);break;
+                case "find-selected":await NavigateFindResultAsync();break;
                 case "validation":CaptureValidation();UpdateFileCommands();await FocusToolAsync("focus-validation");break;
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;

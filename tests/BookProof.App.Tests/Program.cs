@@ -1154,6 +1154,62 @@ Test("Validation includes original semantic audit and marks profile changes stal
     studio.CloseTestSession();
 });
 
+Test("Find scopes distinguish the current original from complete revision drafts and open the actual source", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();
+    Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Original,original));
+    studio.ActivateBookSource(BookSide.Original,"second.xhtml");Pump(studio.RefreshLiveAsync());
+    RunFind(studio,"Shared title",0);var results=studio.FindControl<ListBox>("StudioFindResults")!;
+    Check(results.ItemCount==2&&results.Items.OfType<FindPanelResult>().All(r=>r.Target is SourceSearchMatch {Document:{Side:BookSide.Original,ReadOnly:true}}));
+    Check(studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("Current document · Original · second.xhtml"));
+    Pump(studio.ExecuteAsync("find-next"));Check(studio.CodeEditors.ContainsKey("Original:second.xhtml"),$"Find navigation: {studio.GlobalStatus.Text}; {studio.State.ActiveSide}/{studio.State.ActivePath}/{studio.State.Editor}; selected={results.SelectedIndex}");var editor=studio.CodeEditors["Original:second.xhtml"];
+    Check(editor.IsReadOnly&&editor.Text.Substring(editor.SelectionStart,editor.SelectionLength)=="Shared title");
+    var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Shared title","Revision draft target"));var draft=buffer.Draft;
+    RunFind(studio,"Revision draft target",1);
+    Check(results.ItemCount==2&&results.Items.OfType<FindPanelResult>().All(r=>r.Target is SourceSearchMatch {Document:{Side:BookSide.Revision,Path:"second.xhtml"}}));
+    Check(studio.State.ActiveSide==BookSide.Original&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.StartsWith("Revision EPUB"));
+    Pump(studio.ExecuteAsync("find-next"));editor=studio.CodeEditors["Revision:second.xhtml"];
+    Check(!editor.IsReadOnly&&editor.Text.Substring(editor.SelectionStart,editor.SelectionLength)=="Revision draft target"&&buffer.Modified&&buffer.Draft==draft&&studio.State.Scope==BookViewScope.CurrentHtml);
+    Check(original.Resources["second.xhtml"].SequenceEqual(NavigationBook().Resources["second.xhtml"]));
+    studio.UpdateLayout();Check(results.Bounds.Height>=64,"The Find result list is not tall enough to read its rows");
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.UpdateLayout();studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"find-source-scopes.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.CloseTestSession();
+});
+Test("Find Changes scope uses committed excerpts and the visible review filter", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    RunFind(studio,"error",2);var results=studio.FindControl<ListBox>("StudioFindResults")!;
+    Check(results.ItemCount>0&&results.Items.OfType<FindPanelResult>().All(r=>r.Target is TextChange));
+    var change=(TextChange)results.Items.OfType<FindPanelResult>().First().Target;studio.FindControl<ListBox>("StudioChanges")!.SelectedItem=null;Pump(studio.ExecuteAsync("find-next"));
+    Check(studio.FindControl<ListBox>("StudioChanges")!.SelectedItem is TextChange selected&&selected.Fingerprint==change.Fingerprint);
+    studio.Session.MarkReviewed(change,true);studio.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex=2;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);
+    Check(studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("Reviewed filter")&&results.Items.OfType<FindPanelResult>().All(r=>r.Target is TextChange c&&studio.Session.Project.Reviewed.Contains(c.Fingerprint)));
+    studio.FindControl<TextBox>("StudioFind")!.Text="";Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(string.IsNullOrEmpty(studio.FindControl<TextBox>("StudioChangeSearch")!.Text));
+    Check(!studio.Session.HasDrafts&&studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));studio.CloseTestSession();
+});
+Test("Find keeps only the newest query and searches malformed drafts without applying them", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+    Pump(studio.ExecuteAsync("find"));studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=1;
+    var query=studio.FindControl<TextBox>("StudioFind")!;query.Text="Paragraph";Dispatcher.UIThread.RunJobs();query.Text="No such needle";Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);
+    Check(studio.FindControl<ListBox>("StudioFindResults")!.ItemCount==0&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("0 results"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,"<html><broken>needle draft");
+    RunFind(studio,"needle draft",0);Check(studio.FindControl<ListBox>("StudioFindResults")!.ItemCount==1);
+    Pump(studio.ExecuteAsync("find-next"));Check(studio.CodeEditors.ContainsKey("Revision:book.xhtml"),$"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{studio.State.Editor}");var editor=studio.CodeEditors["Revision:book.xhtml"];
+    Check(editor.Text.Substring(editor.SelectionStart,editor.SelectionLength)=="needle draft"&&buffer.Draft=="<html><broken>needle draft"&&buffer.Error!=null&&buffer.Modified);
+    studio.CloseTestSession();
+});
+Test("Find identifies PDF context and reports unreadable revision resources without losing valid results", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("three-way"));studio.ActivatePdfSource();RunFind(studio,"error",0);
+    Check(studio.FindControl<ListBox>("StudioFindResults")!.ItemCount==0&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("PDF is not a text search target"));
+    studio.Session.Project.After!.Resources["unreadable.css"]=[0xff,0xff];RunFind(studio,"error",1);
+    Check(studio.FindControl<ListBox>("StudioFindResults")!.ItemCount>0&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("1 unreadable resources")&&studio.State.PdfFocused);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -1193,6 +1249,11 @@ Book NavigationBook()=>Task.Run(async()=>
     book.Resources["nav.xhtml"]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>");
     return await Book.LoadBytesAsync(book.Name,await book.ExportBytesAsync());
 }).GetAwaiter().GetResult();
+void RunFind(StudioWindow studio,string query,int scope)
+{
+    Pump(studio.ExecuteAsync("find"));studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=scope;
+    studio.FindControl<TextBox>("StudioFind")!.Text=query;Dispatcher.UIThread.RunJobs();Pump(studio.ExecuteAsync("find-run"));
+}
 void Test(string name, Action body)
 {
     var filter=Environment.GetEnvironmentVariable("BOOKPROOF_TEST_FILTER");
