@@ -699,6 +699,31 @@ Test("Optional ruler stays hidden by default, preserves drafts and returns with 
     studio.CloseTestSession();restored.CloseTestSession();
 });
 
+Test("Comparison content scope is independent of visible book scope and pending drafts", () =>
+{
+    string Source(string main,string note)=>"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Scope fixture</title></head><body><p>"+main+"<a id='r' role='doc-noteref' href='#n'>1</a></p><aside id='n' role='doc-footnote'><p>"+note+" <a role='doc-backlink' href='#r'>back</a></p></aside></body></html>";
+    var before=Task.Run(()=>Book.LoadBytesAsync("original.html",System.Text.Encoding.UTF8.GetBytes(Source("Alpha main.","Old note.")))).GetAwaiter().GetResult();
+    var after=Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult();
+    Pump(after.ReplaceDocumentSourceAsync("book.xhtml",Source("Beta main.","New note.")));
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,before));Pump(studio.LoadBookAsync(BookSide.Revision,after));
+    Pump(studio.ExecuteAsync("view-code"));Pump(studio.ExecuteAsync("entire-epub"));
+    var changes=studio.FindControl<ListBox>("StudioChanges")!;Check(changes.Items.OfType<TextChange>().All(c=>(c.BeforeText+c.AfterText).Contains("main",StringComparison.OrdinalIgnoreCase)||(c.BeforeText+c.AfterText).Contains("Alpha")));
+    var mainChanges=changes.Items.OfType<TextChange>().ToArray();Check(mainChanges.Length>0);
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Beta main.","Pending main draft."));var draft=buffer.Draft;
+    Pump(studio.ExecuteAsync("compare-notes"));
+    Check(studio.State.Scope==BookViewScope.EntireEpub&&studio.State.Editor==EditorView.Code&&buffer.Modified&&buffer.Draft==draft);
+    var notes=changes.Items.OfType<TextChange>().ToArray();Check(notes.Length>0&&notes.All(c=>!(c.BeforeText+c.AfterText).Contains("Alpha")));
+    Check(studio.FindControl<MenuItem>("StudioComparisonOptions")!.Header!.ToString()!.Contains("Notes")&&studio.FindControl<TextBlock>("StudioCorrectionCaption")!.Text!.Contains("Footnotes"));
+    Pump(studio.ExecuteAsync("compare-all"));Check(changes.Items.OfType<TextChange>().Count()>=2&&studio.State.Scope==BookViewScope.EntireEpub);
+    Pump(studio.ExecuteAsync("current-html"));Check(studio.Session.Project.Options.Scope==TextScope.All&&studio.State.Scope==BookViewScope.CurrentHtml&&buffer.Draft==draft);
+    Pump(studio.ExecuteAsync("compare-main"));Check(changes.Items.OfType<TextChange>().Select(c=>c.Fingerprint).SequenceEqual(mainChanges.Select(c=>c.Fingerprint)));
+    buffer.Discard();Pump(studio.ExecuteAsync("compare-notes"));
+    var path=Path.Combine(temp,"comparison-scope.bookproof");Pump(studio.Session.Project.SaveAsync(path));
+    var restored=new StudioWindow("compare",false);restored.Show();Pump(restored.LoadProjectLiveAsync(path));
+    Check(restored.Session.Project.Options.Scope==TextScope.Footnotes&&restored.State.Scope==BookViewScope.CurrentHtml);
+    studio.CloseTestSession();restored.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

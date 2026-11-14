@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
             var text=change.Kind=="Added"?change.AfterText:change.Kind=="Removed"?change.BeforeText:change.BeforeText+" → "+change.AfterText;
             return new Border { Padding=new Thickness(4,8), BorderThickness=new Thickness(0,0,0,1), BorderBrush=this.FindResource("Studio.Border") as IBrush,
                 Child=Row(Glyph(change.Kind=="Added"?"plus":change.Kind=="Removed"?"reject":"edit"),new StackPanel { Spacing=4, Children={
-                    Text(title,"strong"),Text(System.IO.Path.GetFileName(block?.Document??"")+" · "+(block?.Kind??"Text"),"muted"),
+                    Text(title,"strong"),Text(System.IO.Path.GetFileName(block?.Document??"")+" · "+(string.IsNullOrEmpty(block?.Label)?block?.Kind??"Text":block.Label),"muted"),
                     new TextBlock { Text=text, TextWrapping=TextWrapping.Wrap, MaxWidth=192, MaxLines=3, TextTrimming=TextTrimming.CharacterEllipsis } } }) };
         });
         var filter=this.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex;
@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
     {
         this.FindControl<TextBox>("StudioBeforeChange")!.Text=_liveChange?.BeforeText??"";
         this.FindControl<TextBox>("StudioAfterChange")!.Text=_liveChange?.AfterText??"";
-        this.FindControl<TextBlock>("StudioCorrectionCaption")!.Text=_liveChange==null?"No selected change":$"Change {_liveChange.Number} of {_liveComparison?.Changes.Count??0} · {_liveChange.Kind} · {(Session.Project.Reviewed.Contains(_liveChange.Fingerprint)?"Reviewed":"Pending")}";
+        this.FindControl<TextBlock>("StudioCorrectionCaption")!.Text=_liveChange==null?"No selected change":$"Change {_liveChange.Number} of {_liveComparison?.Changes.Count??0} · {_liveChange.Kind} · {(Session.Project.Reviewed.Contains(_liveChange.Fingerprint)?"Reviewed":"Pending")} · {ContentScopeLabel(Session.Project.Options.Scope)}";
         foreach(var button in (Commands.GetValueOrDefault("reviewed")??[]).OfType<Button>())
         {
             var label=_liveChange!=null&&Session.Project.Reviewed.Contains(_liveChange.Fingerprint)?"Mark pending":"Mark reviewed";

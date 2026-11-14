@@ -101,6 +101,9 @@ public sealed partial class StudioWindow
             switch(id)
             {
                 case "modify-style":case "new-style":await EditNamedStyleAsync(id=="new-style");break;
+                case "compare-main":await SetComparisonContentAsync(TextScope.MainText);break;
+                case "compare-notes":await SetComparisonContentAsync(TextScope.Footnotes);break;
+                case "compare-all":await SetComparisonContentAsync(TextScope.All);break;
                 case "theme-light":case "theme-dark":case "theme-system":
                     var theme=id=="theme-light"?AppearancePreference.Light:id=="theme-dark"?AppearancePreference.Dark:AppearancePreference.System;
                     StudioAppearance.Apply(theme);UpdateAppearanceStatus();GlobalStatus.Text=$"Appearance: {theme} · local processing";return;

@@ -32,3 +32,10 @@ Workspace restoration does not modify book resources, CSS, or the PDF. Global
 Light/Dark/System appearance remains a local machine preference. Floating panel
 geometry, complete open-tab state, recovery/autosave, and full semantic scroll
 restoration remain tracked separately in the feature backlog.
+
+Comparison content and document-view scope are separate settings. Compare →
+Options → Text content chooses Main text, Footnotes/endnotes, or Main text +
+footnotes. View → Presentation chooses Current HTML or Entire EPUB. Changing
+comparison content recalculates the queue from committed sources without applying
+pending drafts or changing the visible editor/book scope. The chosen comparison
+content is also stored in the project; reviewed fingerprints remain scope-specific.

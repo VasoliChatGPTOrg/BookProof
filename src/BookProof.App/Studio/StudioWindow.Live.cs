@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
             _liveBaselinePages=before==null?[]:TextProjection.Build(before,new CompareOptions()).Pages;
             _liveChange=_liveComparison?.Changes.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)
                 ?? _liveComparison?.Changes.ElementAtOrDefault(Math.Clamp((_liveChange?.Number??1)-1,0,Math.Max(0,(_liveComparison?.Changes.Count??0)-1)));
-            FilterLiveChanges();
+            FilterLiveChanges();UpdateCompareScopeControls();
             var problems = this.FindControl<ListBox>("StudioProblems")!;
             var inspected=after==null?[]:Inspector.Inspect(after,Session.Project.Profile);
             problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource=inspected.Where(p=>p.Category=="Issues").ToArray();

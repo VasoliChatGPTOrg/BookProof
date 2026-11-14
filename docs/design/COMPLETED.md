@@ -108,3 +108,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] UI-12 Keep the optional ruler hidden by default; expose it through View and remember the preference.
   - Evidence: The ruler is absent by default and enabled through a checked View > Presentation menu item. A themed CSS-pixel ruler aligns to the actual text area in Design/Split; Code and PDF keep their own controls. Native tests verify draft/content preservation, unavailable Code context, and project save/reopen restoring the preference. Both focused ruler checks pass; inspected and committed the runtime capture.
 
+- [x] MODE-09 Distinguish Current HTML/Entire EPUB view scope from Main text/Footnotes/Main + footnotes comparison content scope.
+  - Evidence: Compare > Options > Text content selects Main text, Footnotes/endnotes, or Main text + footnotes, independently of Current HTML/Entire EPUB document scope. The checked menu, correction caption and note locations identify comparison content; project persistence retains both axes. Native tests verify real main/note differences, unchanged editor/book scope and drafts, scope-specific fingerprints and project reopen. All 49 GUI checks pass.
+

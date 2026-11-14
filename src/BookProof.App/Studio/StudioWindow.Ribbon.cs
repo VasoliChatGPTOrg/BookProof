@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         Ribbon.Items.Add(RibbonTab("Compare",
             Group("Sources", Cmd("open-original", "Original", "document"), Cmd("open-revision", "Revision", "document"), Cmd("open-pdf", "PDF source", "pdf-source")),
             Group("Changes", Cmd("previous", "Previous", "previous"), Cmd("next", "Next", "next"), Cmd("accept", "Accept", "accept"), Cmd("restore", "Reject", "reject")),
-            Group("Review", Cmd("reviewed", "Mark reviewed", "reviewed"), Menu("Options", ("Semantic text", "semantic"), ("Source diff", "source-diff"), ("Ignore whitespace", "ignore-whitespace"), ("Include hidden", "include-hidden"))),
+            Group("Review", Cmd("reviewed", "Mark reviewed", "reviewed"), CompareOptionsMenu()),
             Group("Comparison", Cmd("two-way", "2-way", "compare"), Cmd("three-way", "3-way", "three-way"))));
         Ribbon.Items.Add(RibbonTab("Review", Group("Changes", Cmd("previous", "Previous", "previous"), Cmd("next", "Next", "next"), Cmd("reviewed", "Reviewed", "reviewed"), Cmd("restore", "Restore original", "restore")),
             Group("History", Cmd("undo", "Undo", "undo"), Cmd("redo", "Redo", "redo")), Group("Proofing", Cmd("validation", "Validation", "validation"), Cmd("report", "Export report", "report"))));
