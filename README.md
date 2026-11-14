@@ -27,8 +27,9 @@ dotnet run --project src/BookProof.App -- --mockup pdf
 
 Svaki ekran koristi prave Avalonia kontrole i SVG geometrije. Native tabovi i
 meniji mogu se pregledati, ali Open/Save/Export i editor komande u `--mockup`
-ne izvršavaju operacije nad knjigom. Bez tog argumenta pokreće se postojeća
-funkcionalna aplikacija. Ovaj početni checkpoint čuva vizuelnu osnovu pre
+ne izvršavaju operacije nad knjigom. `--studio` pokreće novi interfejs sa postepeno povezanim akcijama: otvaranjem
+knjiga, Edit režimom, nacrtima i Light/Dark/System temom. Bez tih argumenata
+pokreće se postojeća funkcionalna aplikacija. Ovaj početni checkpoint čuva vizuelnu osnovu pre
 postepenog povezivanja funkcija.
 
 ## Ulazi

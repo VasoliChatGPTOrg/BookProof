@@ -1,0 +1,134 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Documents;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
+using BookProof.Core;
+using AngleSharp.Dom;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    internal EditingSession Session = null!;
+    private Comparison? _liveComparison;
+    private bool _rendering;
+    private readonly List<DesignDocument> _designDocuments = [];
+    private readonly Dictionary<string, ScrollViewer> _scrolls = [];
+    private TextBox? _activeText;
+
+    internal async Task LoadBookAsync(BookSide side, Book book)
+    {
+        Session.SetBook(side, book);
+        if (side == BookSide.Revision) State.ActiveSide = BookSide.Revision;
+        await RefreshLiveAsync();
+    }
+
+    internal Task RefreshLiveAsync()
+    {
+        _rendering = true;
+        try
+        {
+            foreach (var doc in _designDocuments) doc.Dispose(); _designDocuments.Clear(); _scrolls.Clear();
+            var after = Session.Project.After; var before = Session.Project.Before;
+            ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
+            SaveLabel.Text = Session.Dirty || Session.HasDrafts ? "● Unsaved" : "✓ Saved";
+            _liveComparison = before != null && after != null ? ComparisonEngine.Compare(before,after,Session.Project.Options) : null;
+            var changes = this.FindControl<ListBox>("StudioChanges")!;
+            changes.ItemsSource=null; changes.Items.Clear(); changes.ItemsSource = _liveComparison?.Changes;
+            var problems = this.FindControl<ListBox>("StudioProblems")!;
+            problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource = after == null ? [] : Inspector.Inspect(after,Session.Project.Profile);
+            var tree = this.FindControl<TreeView>("StudioBookTree")!; tree.Items.Clear();
+            foreach (var (side, book) in new[] { (BookSide.Revision,after), (BookSide.Original,before) })
+            {
+                if (book == null) continue;
+                var parent = new TreeViewItem { Header = side + " · " + book.Name, IsExpanded = true };
+                foreach (var doc in book.AllDocuments) parent.Items.Add(new TreeViewItem { Header = doc.Path, Tag = new DocumentLocation(side,doc.Path) });
+                tree.Items.Add(parent);
+            }
+            DocumentTabs.Items.Clear();
+            var activeBook = Session.BookFor(State.ActiveSide) ?? after ?? before;
+            if (State.ActivePath == null || activeBook?.Resources.ContainsKey(State.ActivePath) != true)
+                State.ActivePath = activeBook?.Documents.FirstOrDefault()?.Path;
+            if (activeBook == after) State.ActiveSide = BookSide.Revision;
+            if (activeBook == before) State.ActiveSide = BookSide.Original;
+            foreach (var doc in activeBook?.Documents ?? [])
+                DocumentTabs.Items.Add(new TabItem { Header = System.IO.Path.GetFileName(doc.Path), Tag = new DocumentLocation(State.ActiveSide, doc.Path) });
+            DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(t => ((DocumentLocation)t.Tag!).Path == State.ActivePath);
+            var panes = new List<Control>();
+            if (State.Mode == WorkMode.Compare && before != null) panes.Add(LivePane(BookSide.Original));
+            if (after != null) panes.Add(LivePane(BookSide.Revision));
+            else if (before != null && panes.Count == 0) panes.Add(LivePane(BookSide.Original));
+            EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : Columns(panes.ToArray());
+            DocumentStatus.Text = $"{State.ActiveSide} · {State.ActivePath ?? "No document"} · {State.Editor} · {State.Scope}";
+            GlobalStatus.Text = $"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
+            return Task.CompletedTask;
+        }
+        finally { _rendering = false; }
+    }
+
+    private Control LivePane(BookSide side)
+    {
+        var book = Session.BookFor(side)!;
+        var path = book.Resources.ContainsKey(State.ActivePath ?? "") ? State.ActivePath! : book.Documents.First().Path;
+        var buffer = Session.Open(side,path);
+        Control view = State.Editor switch
+        {
+            EditorView.Code => LiveCode(buffer),
+            EditorView.Split => Columns(LiveCode(buffer), LiveDesign(buffer)),
+            _ => LiveDesign(buffer)
+        };
+        return SourcePane(side == BookSide.Original ? "ORIGINAL" : "REVISION", book.Name, view);
+    }
+
+    private TextBox LiveCode(SourceBuffer buffer)
+    {
+        var state = State.ViewFor(buffer.Side,buffer.Path);
+        var source = new TextBox { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, AcceptsReturn = true, AcceptsTab = true, FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(12), BorderThickness = new Thickness(0), TextWrapping = TextWrapping.NoWrap };
+        source.SelectionStart = Math.Min(state.SelectionStart,buffer.Draft.Length); source.SelectionEnd = Math.Min(state.SelectionEnd,buffer.Draft.Length);
+        source.GotFocus += (_, _) => { _activeText = source; State.ActiveSide = buffer.Side; State.ActivePath = buffer.Path; };
+        source.PropertyChanged += (_, e) => { if (e.Property == TextBox.SelectionStartProperty || e.Property == TextBox.SelectionEndProperty) { state.SelectionStart=source.SelectionStart; state.SelectionEnd=source.SelectionEnd; } };
+        source.TextChanged += (_, _) =>
+        {
+            if (_rendering || buffer.ReadOnly) return;
+            Session.UpdateDraft(buffer,source.Text ?? ""); SaveLabel.Text = "● Draft";
+            DocumentStatus.Text = buffer.Error ?? $"{buffer.Path} · valid draft · {source.CaretIndex}";
+        };
+        return source;
+    }
+
+    private Control LiveDesign(SourceBuffer buffer)
+    {
+        var model = new DesignDocument(buffer.ValidPreview); _designDocuments.Add(model);
+        var stack = new StackPanel { Margin = new Thickness(28,18), Spacing = 12 };
+        foreach (var element in model.Blocks)
+        {
+            var heading = element.LocalName.StartsWith('h') && element.LocalName.Length == 2;
+            var display = new SelectableTextBlock { FontFamily=Serif, FontSize=heading?24:16, LineHeight=heading?32:26, TextWrapping=TextWrapping.Wrap, FontWeight=heading?FontWeight.Bold:FontWeight.Normal };
+            AddInlines(display.Inlines!, element);
+            if (buffer.ReadOnly) { stack.Children.Add(display); continue; }
+            var edit = new TextBox { Text=element.TextContent, FontFamily=Serif, FontSize=heading?24:16, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
+            var cell = new Grid { Children={display,edit} };
+            display.PointerPressed += (_, e) => { if(e.ClickCount==2) { display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0; } };
+            edit.GotFocus += (_, _) => { _activeText=edit; State.ActiveSide=buffer.Side;State.ActivePath=buffer.Path; State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
+            edit.TextChanged += (_, _) => { if(_rendering)return;model.ReplaceBlockText(element,edit.Text??"");Session.UpdateDraft(buffer,model.Source);SaveLabel.Text="● Draft"; };
+            edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element);display.IsVisible=true;edit.IsVisible=false; };
+            ToolTip.SetTip(cell,"Double-click to edit this paragraph");stack.Children.Add(cell);
+        }
+        var paper = new Border { Classes={"studio-paper"},Child=stack,Margin=new Thickness(8),MinHeight=500 };
+        var scroll = new ScrollViewer { Content=paper }; _scrolls[buffer.Side+":"+buffer.Path]=scroll;
+        return scroll;
+    }
+    private static void AddInlines(InlineCollection target, INode node, bool bold=false, bool italic=false)
+    {
+        if(node is IText text) { target.Add(new Run(text.Data){FontWeight=bold?FontWeight.Bold:FontWeight.Normal,FontStyle=italic?FontStyle.Italic:FontStyle.Normal});return; }
+        if(node is IElement el)
+        {
+            if(el.LocalName is "script" or "style" or "template")return;
+            bold |= el.LocalName is "b" or "strong";italic |= el.LocalName is "i" or "em" or "cite";
+            if(el.LocalName=="br")target.Add(new LineBreak());
+        }
+        foreach(var child in node.ChildNodes)AddInlines(target,child,bold,italic);
+    }
+}

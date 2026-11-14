@@ -257,6 +257,38 @@ await Test("HTML source edits normalize legacy encoding declarations for UTF-8 e
     var reloaded=await Book.LoadBytesAsync("test.html",await book.ExportBytesAsync());
     Check(reloaded.Documents[0].Dom.Body!.TextContent=="č ć ш");
 });
+await Test("Design edits preserve inline tags, links and page marker identities", () =>
+{
+    using var design = new DesignDocument("<html xmlns='http://www.w3.org/1999/xhtml'><body><p id='p1'>Ovo je <em>loš</em> tekst <a id='r1' href='#n1'>1</a><span id='pg7' role='doc-pagebreak'></span>.</p></body></html>");
+    design.ReplaceBlockText(design.Blocks[0], "Ovo je dobar tekst 1.");
+    var xml = XDocument.Parse(design.Source);
+    Check(design.Source.Contains("<em>dobar</em>"));
+    Check(xml.Descendants().Any(e => (string?)e.Attribute("id") == "pg7"));
+    Check(xml.Descendants().Any(e => (string?)e.Attribute("href") == "#n1"));
+    Check(design.Blocks[0].TextContent == "Ovo je dobar tekst 1.");
+    return Task.CompletedTask;
+});
+await Test("Shared drafts are atomic, retain invalid source and support Undo/Redo", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    var session=new EditingSession();session.SetBook(BookSide.Revision,book);
+    Check(session.Workspace.Mode==WorkMode.Edit && session.Project.Before==null);
+    var buffer=session.Open(BookSide.Revision,"book.xhtml");
+    var nav=session.Open(BookSide.Revision,"nav.xhtml");
+    var original=buffer.Baseline;
+    session.UpdateDraft(buffer,original.Replace("OCR error","Edited text"));
+    session.UpdateDraft(nav,"<html><broken>");
+    Check(nav.Error!=null && nav.ValidPreview==nav.Baseline);
+    var rejected=false;try{await session.ApplyDraftsAsync();}catch(InvalidDataException){rejected=true;}
+    Check(rejected && ReferenceEquals(session.Project.After,book));
+    Check(buffer.Draft.Contains("Edited text"));nav.Discard();
+    await session.ApplyDraftsAsync();
+    Check(session.Project.After!.GetDocumentSource("book.xhtml").Contains("Edited text"));
+    await session.UndoAsync();Check(buffer.Draft==original);
+    await session.RedoAsync();Check(buffer.Draft.Contains("Edited text"));
+    Check(book.Resources.Where(x=>x.Key!="book.xhtml").All(x=>x.Value.SequenceEqual(session.Project.After!.Resources[x.Key])));
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

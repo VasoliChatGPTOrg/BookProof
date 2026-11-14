@@ -18,7 +18,8 @@ public sealed partial class StudioWindow : Window
     private readonly NameScope _names = new();
     private static readonly Dictionary<string, string> IconPaths = ReadIcons();
     internal Grid Shell = null!, Body = null!;
-    internal ContentControl LeftHost = null!, DocumentHost = null!, InspectorHost = null!, BottomHost = null!;
+    internal ContentControl LeftHost = null!, DocumentHost = null!, InspectorHost = null!, BottomHost = null!, EditorHost = null!;
+    internal TabControl DocumentTabs = null!;
     internal TabControl Ribbon = null!;
     internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!;
     internal string Screen;
@@ -102,7 +103,7 @@ public sealed partial class StudioWindow : Window
     internal Control BuildDocument(string screen)
     {
         var editor = new Grid { RowDefinitions = new("30,*,24,5,155") };
-        var documents = Named("StudioDocumentTabs", new TabControl { SelectedIndex = 0 });
+        var documents = DocumentTabs = Named("StudioDocumentTabs", new TabControl { SelectedIndex = 0 });
         documents.Items.Add(new TabItem { Header = Row(Glyph("document"), Text("Predgovor.xhtml"), Cmd("close-tab", "Close document", "close")) });
         documents.Items.Add(new TabItem { Header = "Uvod.xhtml" });
         editor.Children.Add(documents);
@@ -114,7 +115,7 @@ public sealed partial class StudioWindow : Window
             "pdf" => Columns(SourcePane("ORIGINAL PDF", "Kant_scan.pdf", PdfPreview()), SourcePane("ORIGINAL EPUB", "Kant_original.epub", Paper(true, false)), SourcePane("REVISED EPUB", "Kant_revision.epub", Paper(false, false))),
             _ => Columns(SourcePane("ORIGINAL", "Kant_original.epub", Paper(true, false)), SourcePane("REVISION", "Kant_revision.epub", Paper(false, false)))
         };
-        Place(editor, Named("StudioEditorContent", new ContentControl { Content = content }), 1);
+        Place(editor, EditorHost = Named("StudioEditorContent", new ContentControl { Content = content }), 1);
         var local = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(8,0) };
         DocumentStatus = Named("StudioDocumentStatus", Text("Revision · Predgovor.xhtml", "muted")); local.Children.Add(DocumentStatus);
         Place(local, Row(Cmd("view-code", "Code"), Cmd("view-split", "Split"), Cmd("view-design", "Design"), Cmd("sync", "Sync", "link")), 0, 1);

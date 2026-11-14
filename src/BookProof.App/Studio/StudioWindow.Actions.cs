@@ -1,11 +1,18 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Platform.Storage;
+using BookProof.Core;
 
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private bool _executing;
+    private string? _liveProjectPath;
     private void AttachActions()
     {
+        Session = new EditingSession(workspace:State);
         StudioAppearance.Load();
         foreach (var (id, controls) in Commands)
             foreach (var control in controls)
@@ -13,21 +20,103 @@ public sealed partial class StudioWindow
                 if (control is Button button) button.Click += async (_, _) => await ExecuteAsync(id);
                 else if (control is MenuItem menu) menu.Click += async (_, _) => await ExecuteAsync(id);
             }
-        GlobalStatus.Text = "Local processing · workspace";
+        DocumentTabs.SelectionChanged += async (_, _) =>
+        {
+            if(_rendering || DocumentTabs.SelectedItem is not TabItem {Tag:DocumentLocation location})return;
+            State.ActivePath=location.Path;State.ActiveSide=location.Side;await RefreshLiveAsync();
+        };
+        this.FindControl<TreeView>("StudioBookTree")!.SelectionChanged += async (_, _) =>
+        {
+            if(_rendering || this.FindControl<TreeView>("StudioBookTree")!.SelectedItem is not TreeViewItem {Tag:DocumentLocation location})return;
+            State.ActivePath=location.Path;State.ActiveSide=location.Side;Session.Open(location.Side,location.Path);await RefreshLiveAsync();
+        };
+        KeyDown += async (_, e) =>
+        {
+            var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
+            string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
+            if(id!=null){e.Handled=true;await ExecuteAsync(id);}
+        };
+        _ = RefreshLiveAsync();
     }
 
-    internal Task ExecuteAsync(string id)
+    internal async Task ExecuteAsync(string id)
     {
+        if(_executing)return;
+        _executing=true;
         try
         {
-            if (id.StartsWith("theme-", StringComparison.Ordinal))
+            switch(id)
             {
-                var theme = id switch { "theme-light" => AppearancePreference.Light, "theme-dark" => AppearancePreference.Dark, _ => AppearancePreference.System };
-                StudioAppearance.Apply(theme);
-                GlobalStatus.Text = $"Appearance: {theme} · local processing";
+                case "theme-light":case "theme-dark":case "theme-system":
+                    var theme=id=="theme-light"?AppearancePreference.Light:id=="theme-dark"?AppearancePreference.Dark:AppearancePreference.System;
+                    StudioAppearance.Apply(theme);GlobalStatus.Text=$"Appearance: {theme} · local processing";return;
+                case "open-original":case "open-revision":
+                    var side=id=="open-original"?BookSide.Original:BookSide.Revision;
+                    var input=await PickLiveAsync(side+" book",side==BookSide.Original?["*.epub","*.html","*.xhtml"]:["*.epub"]);
+                    if(input==null || !await ConfirmLiveReplacementAsync())return;
+                    await LoadBookAsync(side,await Task.Run(()=>Book.LoadAsync(input)));break;
+                case "mode-edit": State.Mode=WorkMode.Edit;await RefreshLiveAsync();break;
+                case "mode-compare": State.Mode=WorkMode.Compare;await RefreshLiveAsync();break;
+                case "view-code": State.Editor=EditorView.Code;await RefreshLiveAsync();break;
+                case "view-split": State.Editor=EditorView.Split;await RefreshLiveAsync();break;
+                case "view-design": State.Editor=EditorView.Design;await RefreshLiveAsync();break;
+                case "pages":State.Flow=DocumentFlow.Pages;await RefreshLiveAsync();break;
+                case "continuous":State.Flow=DocumentFlow.Continuous;await RefreshLiveAsync();break;
+                case "current-html":State.Scope=BookViewScope.CurrentHtml;await RefreshLiveAsync();break;
+                case "entire-epub":State.Scope=BookViewScope.EntireEpub;await RefreshLiveAsync();break;
+                case "apply-drafts":await Session.ApplyDraftsAsync();await RefreshLiveAsync();break;
+                case "discard-draft":
+                    var current=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);current?.Discard();await RefreshLiveAsync();break;
+                case "undo":await Session.UndoAsync();await RefreshLiveAsync();break;
+                case "redo":await Session.RedoAsync();await RefreshLiveAsync();break;
+                case "save":await SaveLiveAsync();break;
+                case "export":await ExportLiveAsync();break;
+                case "open-project":
+                    var path=await PickLiveAsync("Open project",["*.bookproof"]);if(path==null||!await ConfirmLiveReplacementAsync())return;
+                    var project=await ReviewProject.LoadAsync(path);Session=new EditingSession(project,State);_liveProjectPath=path;await RefreshLiveAsync();break;
+                case "find":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=2;break;
+                case "validation":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=1;break;
+                case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
+                case "collapse-ribbon":Ribbon.IsVisible=!Ribbon.IsVisible;break;
             }
         }
-        catch (Exception ex) { GlobalStatus.Text = ex.Message; }
-        return Task.CompletedTask;
+        catch(Exception ex){GlobalStatus.Text=ex.Message;}
+        finally{_executing=false;}
+    }
+
+    private async Task<string?> PickLiveAsync(string title,string[] patterns)
+    {
+        var picked=await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions{Title=title,AllowMultiple=false,FileTypeFilter=[new FilePickerFileType(title){Patterns=patterns}]});
+        return picked.FirstOrDefault()?.TryGetLocalPath();
+    }
+    private async Task<string?> SaveLivePathAsync(string name,string pattern)
+        =>(await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions{SuggestedFileName=name,ShowOverwritePrompt=true,FileTypeChoices=[new FilePickerFileType(pattern){Patterns=[pattern]}]}))?.TryGetLocalPath();
+    private async Task SaveLiveAsync()
+    {
+        await Session.ApplyDraftsAsync();
+        var path=_liveProjectPath??await SaveLivePathAsync("review.bookproof","*.bookproof");if(path==null)return;
+        await Session.Project.SaveAsync(path);_liveProjectPath=path;Session.MarkSaved();SaveLabel.Text="✓ Saved";GlobalStatus.Text="Project saved";
+    }
+    private async Task ExportLiveAsync()
+    {
+        await Session.ApplyDraftsAsync();var book=Session.Project.After;if(book==null)return;
+        var issues=Inspector.Inspect(book,Session.Project.Profile);
+        if(Session.Project.Before!=null)issues.AddRange(Inspector.CompareSemantics(Session.Project.Before,book));
+        if(Session.Project.Profile.BlockExportOnErrors&&issues.Any(i=>i.Severity=="Error"))throw new InvalidOperationException("Export blocked: resolve validation errors or explicitly change the profile.");
+        var path=await SaveLivePathAsync(System.IO.Path.GetFileNameWithoutExtension(book.Name)+".reviewed.epub","*.epub");if(path==null)return;
+        var temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+        try{await File.WriteAllBytesAsync(temporary,await book.ExportBytesAsync());File.Move(temporary,path,true);}finally{if(File.Exists(temporary))File.Delete(temporary);}
+        GlobalStatus.Text="Reviewed EPUB exported";
+    }
+    private async Task<bool> ConfirmLiveReplacementAsync()
+    {
+        if(!Session.Dirty&&!Session.HasDrafts)return true;
+        var dialog=new Window{Title="Unsaved project",Width=460,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+        var panel=new StackPanel{Margin=new Thickness(20),Spacing=16,Children={Text("Save the current project before continuing?")}};
+        var choices=Row();
+        foreach(var (label,value) in new[]{("Save","save"),("Discard","discard"),("Cancel","cancel")}){var b=new Button{Content=label};b.Click+=(_,_)=>dialog.Close(value);choices.Children.Add(b);}
+        panel.Children.Add(choices);dialog.Content=panel;var result=await dialog.ShowDialog<string>(this);
+        if(result=="save"){await SaveLiveAsync();return !Session.Dirty&&!Session.HasDrafts;}
+        return result=="discard";
     }
 }

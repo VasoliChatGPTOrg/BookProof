@@ -139,6 +139,19 @@ foreach (var screen in new[] { "compare", "edit", "split", "code", "pdf" })
     });
 }
 
+Test("Edit-only workspace opens a single revision without a baseline", () =>
+{
+    var studio = new StudioWindow("edit", false);
+    studio.Show();
+    var book = Task.Run(() => Book.LoadAsync(Path.Combine(root, "samples/revision.epub"))).GetAwaiter().GetResult();
+    Pump(studio.LoadBookAsync(BookSide.Revision, book));
+    Check(studio.Session.Project.Before == null);
+    Check(studio.State.Mode == WorkMode.Edit);
+    Check(studio.FindControl<TextBlock>("StudioProjectTitle")!.Text == book.Title);
+    Check(studio.Session.Buffers.Any(b => b.Side == BookSide.Revision && !b.ReadOnly));
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
