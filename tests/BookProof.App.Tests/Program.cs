@@ -139,6 +139,22 @@ foreach (var screen in new[] { "compare", "edit", "split", "code", "pdf" })
     });
 }
 
+Test("Appearance persists and native System restores OS tracking", () =>
+{
+    StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
+    var studio = new StudioWindow("compare", false);
+    studio.Show();
+    Pump(studio.ExecuteAsync("theme-dark"));
+    Check(studio.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark);
+    StudioAppearance.Apply(AppearancePreference.Light, false);
+    StudioAppearance.Load();
+    Check(StudioAppearance.Current == AppearancePreference.Dark);
+    Pump(studio.ExecuteAsync("theme-system"));
+    Check(Application.Current!.RequestedThemeVariant == Avalonia.Styling.ThemeVariant.Default);
+    studio.Close();
+    StudioAppearance.Apply(AppearancePreference.Light, false);
+});
+
 Set("_closingApproved", true);
 window.Close();
 Directory.Delete(temp, true);

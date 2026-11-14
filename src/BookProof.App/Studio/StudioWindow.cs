@@ -35,9 +35,9 @@ public sealed partial class StudioWindow : Window
     ];
     internal const string SampleSource = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"sr-Latn\">\n  <head>\n    <title>Predgovor</title>\n    <link rel=\"stylesheet\" href=\"../Styles/book.css\" />\n  </head>\n  <body>\n    <section id=\"predgovor\">\n      <h1>PREDGOVOR</h1>\n      <p class=\"subtitle\">Prvom izdanju</p>\n      <p>Moć saznanja iz principa <em>a priori</em>\n      može se nazvati čistim umom.</p>\n      <p>Kritika moći suđenja predstavlja vezu između\n      teorijske i praktične filozofije.</p>\n    </section>\n  </body>\n</html>";
 
-    public StudioWindow(string screen = "compare")
+    public StudioWindow(string screen = "compare", bool mockup = true)
     {
-        Screen = screen; State = WorkspaceState.ForPreview(screen); Mockup = true;
+        Screen = screen; State = WorkspaceState.ForPreview(screen); Mockup = mockup;
         NameScope.SetNameScope(this, _names);
         Title = "BookProof · Workspace preview"; Width = 1480; Height = 960; MinWidth = 980; MinHeight = 680;
         Classes.Add("studio");
@@ -55,6 +55,7 @@ public sealed partial class StudioWindow : Window
         status.Children.Add(GlobalStatus);
         Place(status, Row(Text("Light"), Text("│", "muted"), Text("100%"), new Slider { Minimum = 50, Maximum = 200, Value = 100, Width = 90 }), 0, 1);
         Place(Shell, status, 3); Content = Shell;
+        if (!Mockup) AttachActions();
     }
 
     private Control BuildTitle()

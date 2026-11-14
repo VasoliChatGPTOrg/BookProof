@@ -21,7 +21,7 @@ public partial class App : Application
             var preview = Array.IndexOf(args, "--mockup");
             desktop.MainWindow = preview >= 0
                 ? new StudioWindow(preview + 1 < args.Length ? args[preview + 1] : "compare")
-                : new MainWindow();
+                : args.Contains("--studio") ? new StudioWindow("compare", false) : new MainWindow();
         }
         base.OnFrameworkInitializationCompleted();
     }

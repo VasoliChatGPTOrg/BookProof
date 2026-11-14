@@ -245,7 +245,6 @@ i odluku o lokalnoj obradi. PDF pane ne postaje treći merge-able XHTML izvor.
 
 ## 15. Light / Dark / System i ikonice — P1 — dodatni zahtev korisnika
 
-- [ ] THEME-01 Uvesti Light, Dark i System izbor; System prati promenu OS teme bez restarta i uz lokalno pamćenje preference.
 - [ ] THEME-02 Ukloniti hardkodovane UI boje iz shell-a, panela, menija, editor statusa, popup-a i floating prozora u korist zajedničkih theme resursa.
 - [ ] THEME-03 Tema obuhvata code syntax, selekciju, caret, diff tekst/podlogu, minimap, validation i hover/focus/disabled stanja.
 - [ ] THEME-04 Posebno kontrolisati document canvas/paper i tekst: omogućiti tamni dokument ili svetli papir u tamnoj aplikaciji, bez promene EPUB-a.
