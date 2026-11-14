@@ -128,20 +128,21 @@ public sealed partial class StudioWindow
         foreach(var buffer in buffers)
         {
         var model = new DesignDocument(buffer.ValidPreview); _designDocuments.Add(model);
+        var positions=MapProjectionPositions(buffer,model);
         if(State.Scope==BookViewScope.EntireEpub)
             flow.Children.Add(new TextBlock{Text=buffer.Path+" · Chapter boundary",Classes={"studio-muted"},Margin=new Thickness(0,12,0,4),Tag=new DocumentLocation(buffer.Side,buffer.Path)});
         foreach (var element in model.Blocks)
         {
             var heading = element.LocalName.StartsWith('h') && element.LocalName.Length == 2;
             var display = new SelectableTextBlock { FontFamily=Serif, FontSize=heading?24:16, LineHeight=heading?32:26, TextWrapping=TextWrapping.Wrap, FontWeight=heading?FontWeight.Bold:FontWeight.Normal };
-            AddInlines(display.Inlines!, element);
+            AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
             if (buffer.ReadOnly) { flow.Children.Add(display); continue; }
             var edit = new TextBox { Text=element.TextContent, FontFamily=Serif, FontSize=heading?24:16, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Children={display,edit} };
             display.PointerPressed += (_, e) => { if(e.ClickCount==2) { display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0; } };
             edit.GotFocus += (_, _) => { _activeText=edit; State.ActiveSide=buffer.Side;State.ActivePath=buffer.Path; State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
             edit.TextChanged += (_, _) => { if(_rendering || (edit.Text??"")==element.TextContent)return;model.ReplaceBlockText(element,edit.Text??"");Session.UpdateDraft(buffer,model.Source);SaveLabel.Text="● Draft"; };
-            edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element);display.IsVisible=true;edit.IsVisible=false; };
+            edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element,positions:positions,side:buffer.Side);display.IsVisible=true;edit.IsVisible=false; };
             ToolTip.SetTip(cell,"Double-click to edit this paragraph");flow.Children.Add(cell);
         }
         }
@@ -149,15 +150,59 @@ public sealed partial class StudioWindow
         foreach(var buffer in buffers)_scrolls[buffer.Side+":"+buffer.Path]=scroll;
         return scroll;
     }
-    private static void AddInlines(InlineCollection target, INode node, bool bold=false, bool italic=false)
+    private Dictionary<IText,int> MapProjectionPositions(SourceBuffer buffer,DesignDocument model)
     {
-        if(node is IText text) { target.Add(new Run(text.Data){FontWeight=bold?FontWeight.Bold:FontWeight.Normal,FontStyle=italic?FontStyle.Italic:FontStyle.Normal});return; }
+        var result=new Dictionary<IText,int>();
+        if(buffer.Modified||_liveComparison==null)return result;
+        var projection=buffer.Side==BookSide.Original?_liveComparison.Before:_liveComparison.After;
+        var segments=projection.Segments.Where(s=>s.Document.Path==buffer.Path).ToDictionary(s=>s.Node,s=>s.Start);
+        var original=Session.BookFor(buffer.Side)?.AllDocuments.FirstOrDefault(d=>d.Path==buffer.Path)?.Dom.Body;
+        var copy=model.Blocks.FirstOrDefault()?.Owner?.Body;
+        if(original==null||copy==null)return result;
+        void Map(INode left,INode right)
+        {
+            if(left is IText lt&&right is IText rt&&lt.Data==rt.Data&&segments.TryGetValue(lt,out var position))result[rt]=position;
+            if(left.ChildNodes.Length!=right.ChildNodes.Length)return;
+            for(var i=0;i<left.ChildNodes.Length;i++)Map(left.ChildNodes[i],right.ChildNodes[i]);
+        }
+        Map(original,copy);return result;
+    }
+    private void AddInlines(InlineCollection target, INode node, bool bold=false, bool italic=false, Dictionary<IText,int>? positions=null,BookSide side=BookSide.Revision)
+    {
+        if(node is IText text)
+        {
+            var start=0;var mapped=positions?.TryGetValue(text,out start)==true;
+            var changes=mapped?_liveComparison!.Changes.Where(c=>start<(side==BookSide.Original?c.BeforeStart+c.BeforeLength:c.AfterStart+c.AfterLength)&&start+text.Data.Length>(side==BookSide.Original?c.BeforeStart:c.AfterStart)).ToArray():[];
+            var cuts=new SortedSet<int>{0,text.Data.Length};
+            foreach(var change in changes)
+            {
+                var a=(side==BookSide.Original?change.BeforeStart:change.AfterStart)-start;
+                var b=a+(side==BookSide.Original?change.BeforeLength:change.AfterLength);
+                cuts.Add(Math.Clamp(a,0,text.Data.Length));cuts.Add(Math.Clamp(b,0,text.Data.Length));
+            }
+            var points=cuts.ToArray();
+            for(var i=0;i<points.Length-1;i++)
+            {
+                var a=points[i];var b=points[i+1];
+                var changed=changes.Any(c=>start+a<(side==BookSide.Original?c.BeforeStart+c.BeforeLength:c.AfterStart+c.AfterLength)&&start+b>(side==BookSide.Original?c.BeforeStart:c.AfterStart));
+                var run=new Run(text.Data[a..b]){FontWeight=bold?FontWeight.Bold:FontWeight.Normal,FontStyle=italic?FontStyle.Italic:FontStyle.Normal};
+                if(changed)
+                {
+                    var token=side==BookSide.Original?"Delete":"Insert";
+                    run.Bind(Run.BackgroundProperty,this.GetResourceObservable("Studio.Diff."+token+"Background"));
+                    run.Bind(Run.ForegroundProperty,this.GetResourceObservable("Studio.Diff."+token+"Text"));
+                    run.TextDecorations=side==BookSide.Original?TextDecorations.Strikethrough:TextDecorations.Underline;
+                }
+                target.Add(run);
+            }
+            return;
+        }
         if(node is IElement el)
         {
             if(el.LocalName is "script" or "style" or "template")return;
             bold |= el.LocalName is "b" or "strong";italic |= el.LocalName is "i" or "em" or "cite";
             if(el.LocalName=="br")target.Add(new LineBreak());
         }
-        foreach(var child in node.ChildNodes)AddInlines(target,child,bold,italic);
+        foreach(var child in node.ChildNodes)AddInlines(target,child,bold,italic,positions,side);
     }
 }

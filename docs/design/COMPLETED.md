@@ -26,3 +26,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] CODE-01 Zameniti obični source TextBox editorom sa XHTML/CSS syntax highlighting-om i brojevima redova.
   - Provera: Native code editor highlights XHTML, numbers lines and updates the shared draft: 18 GUI checks pass; AvaloniaEdit 12.0.0 is pinned and licensed.
 
+- [x] DIFF-04 Renderovani diff naglašava promenjene reči i pasuse bez bojenja celih dokumenata ili zaglavlja u crveno/zeleno.
+  - Provera: Visual differences decorate precise text without serializing review markup: GUI assertions for eror/error strikethrough/underline; 19 GUI checks pass, no draft or source changes.
+

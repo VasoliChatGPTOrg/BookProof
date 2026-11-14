@@ -140,7 +140,6 @@ radna režima bez gubitka izmena. Nepodržane kombinacije ne proizvode lažni pr
 - [ ] DIFF-01 Dva istovremena panela jasno označavaju original i reviziju, fajlove i read-only/editable status.
 - [ ] DIFF-02 Semantic text compare ostaje nezavisan od podele fajlova/markup-a; ponuditi zasebni XHTML/CSS source compare.
 - [ ] DIFF-03 Code diff podržava side-by-side i inline prikaz sa tačnim brojevima redova po strani.
-- [ ] DIFF-04 Renderovani diff naglašava promenjene reči i pasuse bez bojenja celih dokumenata ili zaglavlja u crveno/zeleno.
 - [ ] DIFF-05 Brisanje/dodavanje razlikuje se i oznakom/dekoracijom, ne samo bojom; tema menja kontrast oba sloja.
 - [ ] DIFF-06 Povezati selected change, dva editora, correction i inspector; navigacija ne gubi fokus korisničkog unosa.
 - [ ] DIFF-07 Sync scroll radi po tekstualnim/strukturnim sidrima, uz nezavisno isključivanje i različite širine/prelome.

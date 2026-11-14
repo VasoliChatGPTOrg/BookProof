@@ -6,6 +6,8 @@ using Avalonia.Headless;
 using Avalonia.Interactivity;
 using Avalonia.Input;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Avalonia.Controls.Documents;
 using BookProof.App;
 using BookProof.Core;
 
@@ -236,6 +238,19 @@ Test("Native code editor highlights XHTML, numbers lines and updates the shared 
     studio.State.ActiveSide=BookSide.Revision;studio.State.ActivePath="test.css";studio.State.Scope=BookViewScope.CurrentHtml;
     Pump(studio.ExecuteAsync("view-code"));
     Check(studio.CodeEditors["Revision:test.css"].SyntaxHighlighting.Name=="CSS");
+    studio.Close();
+});
+
+Test("Visual differences decorate precise text without serializing review markup", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var source=studio.Session.Project.After!.GetDocumentSource("book.xhtml");
+    var runs=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany(t=>t.Inlines!.OfType<Run>()).ToArray();
+    Check(runs.Any(r=>r.Text?.Contains("eror")==true&&r.TextDecorations==Avalonia.Media.TextDecorations.Strikethrough));
+    Check(runs.Any(r=>r.Text?.Contains("error")==true&&r.TextDecorations==Avalonia.Media.TextDecorations.Underline));
+    Check(studio.Session.Project.After.GetDocumentSource("book.xhtml")==source&&!studio.Session.HasDrafts);
     studio.Close();
 });
 
