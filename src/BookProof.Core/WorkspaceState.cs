@@ -36,6 +36,7 @@ public sealed class WorkspaceState
     public bool FollowPdf { get; set; } = true;
     public bool ShowRuler { get; set; }
     public bool DarkPaper { get; set; }
+    public bool RibbonCollapsed { get; set; }
     public Dictionary<string, DocumentViewState> Documents { get; set; } = new(StringComparer.Ordinal);
     public DocumentViewState ViewFor(BookSide side, string path)
     {

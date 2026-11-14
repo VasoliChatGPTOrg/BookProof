@@ -39,9 +39,11 @@ public sealed partial class StudioWindow
             Group("Appearance", Menu("Theme", ("Light", "theme-light"), ("Dark", "theme-dark"), ("System", "theme-system"), ("Dark document paper", "paper-theme")))));
         var host = new Grid();
         host.Children.Add(Ribbon);
+        var collapse=IconCommand("collapse-ribbon","Collapse ribbon","chevron-down");collapse.Classes.Add("studio-ribbon-toggle");
         host.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right,
-            VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0,1,8,0), Children = { OutlineCommand("save", "Save", "save"), Cmd("export", "Export EPUB", "export-epub", true) } });
+            VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0,1,8,0), Children = { collapse, OutlineCommand("save", "Save", "save"), Cmd("export", "Export EPUB", "export-epub", true) } });
         Ribbon.SelectedIndex = Screen is "edit" or "split"?1:3;
+        SetRibbonCollapsed(State.RibbonCollapsed);
         return host;
     }
 

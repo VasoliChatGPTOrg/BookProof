@@ -49,6 +49,26 @@ Test("Compact ribbon collapses and expands", () =>
     foreach(var id in new[]{"save","export"})
         Check(window.Commands[id].OfType<Button>().Any(b=>b.IsEffectivelyVisible&&b.TranslatePoint(default,window)?.Y<80),id+" is missing from the permanent command row");
 });
+Test("Ribbon shortcut and header expansion retain the pending editor context", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-code"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Pending ribbon edit"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Select(10,5);editor.CaretOffset=15;editor.Focus();
+    var location=studio.State.ActivePath;var revision=buffer.Revision;var tab=studio.Ribbon.SelectedIndex;
+    studio.KeyPress(Key.F1,RawInputModifiers.Control,PhysicalKey.F1,null);studio.KeyRelease(Key.F1,RawInputModifiers.Control,PhysicalKey.F1,null);Dispatcher.UIThread.RunJobs();
+    Check(studio.State.RibbonCollapsed&&studio.Ribbon.Classes.Contains("collapsed"));
+    studio.UpdateLayout();var header=(TabItem)studio.Ribbon.SelectedItem!;var point=header.TranslatePoint(new Point(header.Bounds.Width/2,16),studio)!.Value;
+    studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);Dispatcher.UIThread.RunJobs();
+    Check(!studio.State.RibbonCollapsed,"Clicking the already selected header did not expand the ribbon");
+    Check(ReferenceEquals(editor,studio.CodeEditors["Revision:book.xhtml"])&&editor.SelectionLength==5&&editor.CaretOffset==15);
+    Check(buffer.Modified&&buffer.Draft.Contains("Pending ribbon edit")&&buffer.Revision==revision&&studio.State.ActivePath==location&&studio.Ribbon.SelectedIndex==tab);
+    Pump(studio.ExecuteAsync("collapse-ribbon"));
+    studio.Commands["collapse-ribbon"].OfType<Button>().Single(b=>b.Classes.Contains("studio-ribbon-toggle")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();
+    Check(!studio.State.RibbonCollapsed);
+    studio.CloseTestSession();
+});
 Test("Task ribbon exposes its selected tab and stable content geometry", () =>
 {
     window.Ribbon.SelectedIndex=3;window.UpdateLayout();

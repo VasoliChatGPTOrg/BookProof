@@ -93,3 +93,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] UI-06 Place understated Code/Split/Design text actions in the active document status line below the content, without large pill buttons.
   - Evidence: Code/Split/Design remains a compact text action group beneath the active document. A native geometry test proves the actions are below editor content, above bottom tools, and at most 24 pixels high. Edit opens Home/Book, hides Correction and diff decoration, and Compare restores review context without losing drafts or changing view axes. Validation now lists actual issues rather than book inventory. All 37 GUI checks pass; updated light/dark native captures are committed.
 
+- [x] UI-04 Preserve ribbon collapse and its keyboard shortcut; expanding a ribbon tab must retain the working context.
+  - Evidence: Ribbon collapse has a permanent compact toggle, Ctrl/Cmd+F1 tunnel routing from the code editor, active-header expansion and double-click behavior. Native keyboard/mouse checks retain the same editor object, selection, caret, draft revision, active source and ribbon task. All four focused ribbon checks pass.
+

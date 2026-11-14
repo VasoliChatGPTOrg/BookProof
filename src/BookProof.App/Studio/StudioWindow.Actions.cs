@@ -27,8 +27,7 @@ public sealed partial class StudioWindow
             }
         _actionsAttached=true;
         AttachStyleActions();
-        Ribbon.SelectionChanged+=(_,_)=>Ribbon.Classes.Remove("collapsed");
-        Ribbon.PointerPressed+=(_,_)=>Ribbon.Classes.Remove("collapsed");
+        AttachRibbonActions();
         DocumentTabs.SelectionChanged += async (_, _) =>
         {
             if(_rendering || DocumentTabs.SelectedItem is not TabItem {Tag:DocumentLocation location})return;
@@ -73,7 +72,7 @@ public sealed partial class StudioWindow
         KeyDown += async (_, e) =>
         {
             var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
-            string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",Key.F1=>"collapse-ribbon",_=>null}:null;
+            string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
             if(id!=null){e.Handled=true;await ExecuteAsync(id);}
         };
         Closing+=async(_,e)=>
@@ -170,7 +169,7 @@ public sealed partial class StudioWindow
                 case "find":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=2;break;
                 case "validation":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=1;break;
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
-                case "collapse-ribbon":Ribbon.Classes.Set("collapsed",!Ribbon.Classes.Contains("collapsed"));break;
+                case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 default:
                     if(id.StartsWith("select-style:",StringComparison.Ordinal))await ApplySelectedStyleAsync(id[13..]);
                     break;
