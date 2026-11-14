@@ -196,7 +196,6 @@ Acceptance: Search scope is explicit; replacement preserves markup, respects res
 - [ ] VALID-01 Validate well-formed XHTML, archive paths, internal links, IDs, footnote/backlink integrity, and pagebreak markers before applying edits.
 - [ ] VALID-02 Apply the existing element/attribute/class/CSS/metadata profile to WYSIWYG, source, and batch changes.
 - [ ] VALID-03 Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation.
-- [ ] VALID-04 No issues and counters identify the last validated version/scope; never retain a green success state for stale or failed validation.
 - [ ] VALID-05 Preview never executes scripts, event handlers, executable URLs, or external resources; preserve local processing.
 - [ ] VALID-06 Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them.
 - [ ] VALID-07 Export uses the active profile and semantic errors; profile changes are explicit and persisted.

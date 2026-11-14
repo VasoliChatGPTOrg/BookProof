@@ -150,6 +150,11 @@ changes only review state. Apply & next applies a correction before advancing.
 Read-only originals and unchanged EPUB resources remain preserved. Closing or
 replacing inputs offers save/discard/cancel when changes exist.
 
+Validation identifies its captured project version and committed-revision scope.
+Pending drafts, stale profile/book results, and failed validation have explicit
+states in both Inspector and the Validation tool window. Review → Validation
+re-runs the check without applying drafts. See [validation scope and freshness](docs/VALIDATION-SCOPE.md).
+
 Three-way comparison displays the rendered original PDF, original book, and
 revised EPUB simultaneously. PDF page navigation and zoom are independent of
 EPUB editor modes. The Inspector collapses to make room for the three panes.

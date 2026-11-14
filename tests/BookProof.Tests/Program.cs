@@ -768,6 +768,12 @@ await Test("Design anchors resolve exact duplicate headings, inline IDs and cont
     Check(model.BlockAtAnchor("hidden",null)==null&&model.BlockAtAnchor("missing",null)==null);
     return Task.CompletedTask;
 });
+await Test("Incomplete validation profiles fail explicitly instead of producing successful counters", async () =>
+{
+    var book=await Html("<p>Validate</p>");var profile=new ValidationProfile {AllowedElements=null!};
+    var rejected=false;try{Inspector.Inspect(book,profile);}catch(InvalidDataException ex){rejected=ex.Message.Contains("AllowedElements");}Check(rejected);
+    Check(Inspector.Inspect(book,new ValidationProfile()).All(r=>r.Severity!="Error"));
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

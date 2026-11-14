@@ -1109,6 +1109,51 @@ Test("Explorer navigation retains original bytes and opens auxiliary document an
     studio.CloseTestSession();
 });
 
+Test("Validation scope identifies the committed version and never treats pending drafts as validated", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));studio.Session.MarkSaved();
+    var scope=studio.FindControl<TextBlock>("StudioValidationScope")!;var summary=studio.FindControl<TextBlock>("StudioInspectorValidation")!;
+    Check(scope.Text!.Contains("project version "+studio.Session.ChangeVersion)&&!scope.Classes.Contains("studio-validation-stale"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var valid=buffer.Draft;studio.Session.UpdateDraft(buffer,"<html><broken>");
+    Check(scope.Text!.Contains("Drafts not validated")&&scope.Text.Contains("1 invalid")&&summary.Text!.StartsWith("Drafts not validated")&&scope.Classes.Contains("studio-validation-stale"));
+    Pump(studio.ExecuteAsync("validation"));Check(scope.Text!.Contains("Drafts not validated")&&buffer.Draft=="<html><broken>");
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.UpdateLayout();studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"validation-pending-draft.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.Session.UpdateDraft(buffer,valid.Replace("</body>","<p id='duplicate'>One</p><p id='duplicate'>Two</p></body>"));
+    Check(scope.Text!.Contains("Drafts not validated")&&!scope.Text.Contains("1 invalid"));
+    Pump(studio.ExecuteAsync("apply-drafts"));
+    Check(!scope.Classes.Contains("studio-validation-stale")&&scope.Text!.Contains("project version "+studio.Session.ChangeVersion)&&!scope.Text.Contains("Drafts not validated"));
+    Check(studio.FindControl<ListBox>("StudioProblems")!.Items.OfType<InspectionRow>().Any(r=>r.Name=="Duplicate ID")&&studio.Commands["export"].All(c=>!c.IsEnabled));
+    studio.CloseTestSession();
+});
+Test("Validation failure clears result counters and a successful retry restores the real result", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();studio.Session.Project.Profile.AllowedElements=null!;
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var scope=studio.FindControl<TextBlock>("StudioValidationScope")!;var summary=studio.FindControl<TextBlock>("StudioInspectorValidation")!;
+    Check(scope.Text!.StartsWith("Validation failed")&&scope.Text.Contains("AllowedElements")&&!scope.Text.Contains("0 errors")&&summary.Text=="Validation failed · results unavailable");
+    Check(studio.FindControl<ListBox>("StudioProblems")!.ItemCount==0&&studio.Commands["export"].All(c=>!c.IsEnabled)&&studio.SearchCommandsFor("export").Single(c=>c.Id=="export").DisabledReason!.Contains("Validation failed"));
+    studio.Session.Project.Profile=new ValidationProfile();studio.Session.Touch();Pump(studio.ExecuteAsync("validation"));
+    Check(scope.Text!.Contains("Committed revision")&&!scope.Text.Contains("failed")&&!scope.Classes.Contains("studio-validation-stale")&&studio.Commands["export"].All(c=>c.IsEnabled));
+    studio.CloseTestSession();
+});
+Test("Validation includes original semantic audit and marks profile changes stale before retry", () =>
+{
+    var original=Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult();
+    var revision=Task.Run(()=>Book.LoadBytesAsync("changed.epub",original.OriginalBytes)).GetAwaiter().GetResult();
+    var document=revision.Documents[0];document.Dom.QuerySelectorAll("[role='doc-pagebreak']").First().Remove();document.Dirty=true;
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,revision));
+    var scope=studio.FindControl<TextBlock>("StudioValidationScope")!;
+    Check(scope.Text!.Contains("original semantic audit")&&studio.FindControl<ListBox>("StudioProblems")!.Items.OfType<InspectionRow>().Any(r=>r.Name=="Page marker removed"&&r.Severity=="Error"));
+    studio.Session.Project.Profile.AllowedElements.Remove("p");studio.Session.Touch();
+    Check(scope.Text!.Contains("Stale results")&&scope.Classes.Contains("studio-validation-stale"));
+    Pump(studio.ExecuteAsync("validation"));
+    Check(!scope.Text!.Contains("Stale results")&&studio.FindControl<ListBox>("StudioProblems")!.Items.OfType<InspectionRow>().Any(r=>r.Name=="Unapproved element"&&r.Value=="<p>"));
+    Check(original.Resources["book.xhtml"].SequenceEqual(Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult().Resources["book.xhtml"]));
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

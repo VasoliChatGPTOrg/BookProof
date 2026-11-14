@@ -19,6 +19,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Linked source/Design with a persisted, keyboard-resizable divider | [Linked Split](linked-split.png) |
 | Three full sources at the 980-pixel minimum width | [Narrow three-way workspace](narrow-three-way.png) |
 | Complete grouped resources and safe binary metadata inspection | [Book explorer](resource-explorer.png) |
+| Last committed validation with an explicitly unvalidated draft | [Pending draft validation](validation-pending-draft.png) |
 
 The ribbon has a consistent height across tasks. Its selected tab has a visible
 underline above the command surface. Save and Export remain available outside the

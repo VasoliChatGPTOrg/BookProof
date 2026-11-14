@@ -178,7 +178,7 @@ public sealed partial class StudioWindow
                     var replacement=id=="restore"?_liveChange.BeforeText:this.FindControl<TextBox>("StudioAfterChange")!.Text??"";
                     await Session.ReplaceChangeAsync(_liveComparison,_liveChange,replacement);await RefreshLiveAsync();break;
                 case "find":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=2;break;
-                case "validation":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=1;break;
+                case "validation":CaptureValidation();UpdateFileCommands();await FocusToolAsync("focus-validation");break;
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 case "auto-panels":RestoreAutomaticPanels();break;

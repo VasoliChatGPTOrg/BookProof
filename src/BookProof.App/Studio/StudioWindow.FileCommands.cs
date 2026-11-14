@@ -17,12 +17,14 @@ public sealed partial class StudioWindow
         if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;
         _observedSession=Session;Session.Changed+=OnFileSessionChanged;
         _saveFailure=_exportFailure=null;_exportValidationBlocked=false;
+        _validatedRevision=_validatedOriginal=null;_validatedProfile=_validationFailure=null;_validatedVersion=-1;_validationIssues=[];
     }
     private void OnFileSessionChanged(object? sender,EventArgs args)
     {
         if(_closed)return;
-        if(Avalonia.Threading.Dispatcher.UIThread.CheckAccess())UpdateFileCommands();
-        else Avalonia.Threading.Dispatcher.UIThread.Post(()=>{if(!_closed)UpdateFileCommands();});
+        void Update(){UpdateValidationStatus();UpdateFileCommands();}
+        if(Avalonia.Threading.Dispatcher.UIThread.CheckAccess())Update();
+        else Avalonia.Threading.Dispatcher.UIThread.Post(()=>{if(!_closed)Update();});
     }
 
     private string? FileCommandUnavailable(string id)
@@ -33,6 +35,7 @@ public sealed partial class StudioWindow
             return "Open a book or source PDF before saving a project.";
         if(Session.Buffers.FirstOrDefault(b=>b.Modified&&b.Error!=null) is {} invalid)
             return "Fix or discard the invalid draft in "+invalid.Path+" before "+(id=="save"?"saving.":"exporting.");
+        if(id=="export"&&!Session.HasDrafts&&_validationFailure!=null)return "Validation failed. Run Validation after correcting the profile/input: "+_validationFailure;
         if(id=="export"&&!Session.HasDrafts&&_exportValidationBlocked&&Session.Project.Profile.BlockExportOnErrors)
             return "Export blocked by validation errors. Open Validation to review the committed revision.";
         return null;

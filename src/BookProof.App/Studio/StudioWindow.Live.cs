@@ -53,12 +53,7 @@ public sealed partial class StudioWindow
             _liveChange=_liveComparison?.Changes.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)
                 ?? _liveComparison?.Changes.ElementAtOrDefault(Math.Clamp((_liveChange?.Number??1)-1,0,Math.Max(0,(_liveComparison?.Changes.Count??0)-1)));
             FilterLiveChanges();UpdateCompareScopeControls();
-            var problems = this.FindControl<ListBox>("StudioProblems")!;
-            var inspected=after==null?[]:Inspector.Inspect(after,Session.Project.Profile);
-            _exportValidationBlocked=inspected.Any(i=>i.Severity=="Error")||(before!=null&&after!=null&&Inspector.CompareSemantics(before,after).Any(i=>i.Severity=="Error"));
-            problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource=inspected.Where(p=>p.Category=="Issues").ToArray();
-            this.FindControl<TextBlock>("StudioInspectorValidation")!.Text=after==null?"Open a revision to validate it.":$"{inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
-            this.FindControl<TextBlock>("StudioValidationScope")!.Text=after==null?"No revision validated.":$"Committed revision · {inspected.Count(p=>p.Severity=="Error")} errors · {inspected.Count(p=>p.Severity=="Warning")} warnings";
+            CaptureValidation();
             RefreshBookExplorer();
             DocumentTabs.Items.Clear();
             var activeBook = Session.BookFor(State.ActiveSide) ?? after ?? before;

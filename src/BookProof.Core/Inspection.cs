@@ -9,6 +9,13 @@ namespace BookProof.Core;
 
 public sealed class ValidationProfile
 {
+    public void ValidateConfiguration()
+    {
+        foreach(var (name,values) in new[]{(nameof(AllowedElements),AllowedElements),(nameof(AllowedClasses),AllowedClasses),
+            (nameof(AllowedCssProperties),AllowedCssProperties),(nameof(AllowedMetadata),AllowedMetadata),
+            (nameof(AllowedMetadataProperties),AllowedMetadataProperties),(nameof(AllowedAttributes),AllowedAttributes)})
+            if(values==null)throw new InvalidDataException("The validation profile is missing "+name+".");
+    }
     public HashSet<string> AllowedElements { get; set; } = ["html", "head", "title", "meta", "link", "style", "body", "p", "div", "span", "section", "article", "header", "footer", "main", "nav", "aside", "h1", "h2", "h3", "h4", "h5", "h6", "a", "em", "i", "strong", "b", "small", "sup", "sub", "br", "hr", "blockquote", "cite", "q", "ol", "ul", "li", "dl", "dt", "dd", "figure", "figcaption", "img", "table", "thead", "tbody", "tfoot", "tr", "th", "td", "colgroup", "col", "pre", "code", "abbr", "s", "u", "ruby", "rt", "rp", "wbr"];
     public HashSet<string> AllowedClasses { get; set; } = ["title", "subtitle", "author", "chapter", "section", "body-text", "first-paragraph", "quotation", "poetry", "verse", "footnote", "footnote-ref", "pagebreak", "caption", "center", "right", "small-caps", "indent", "no-indent", "epigraph", "reference", "keep-with-footnote", "label", "block"];
     public HashSet<string> AllowedCssProperties { get; set; } = ["font-family", "font-size", "font-weight", "font-style", "font-variant", "font-variant-caps", "line-height", "text-align", "text-indent", "text-decoration", "text-transform", "letter-spacing", "word-spacing", "white-space", "vertical-align", "color", "background-color", "margin", "margin-top", "margin-bottom", "margin-left", "margin-right", "padding", "padding-top", "padding-bottom", "padding-left", "padding-right", "border", "border-top", "border-bottom", "border-left", "border-right", "border-collapse", "border-spacing", "border-color", "border-width", "border-style", "width", "height", "max-width", "max-height", "min-width", "display", "break-before", "break-after", "break-inside", "page-break-before", "page-break-after", "page-break-inside", "orphans", "widows", "list-style", "list-style-type", "list-style-position", "hyphens", "-epub-hyphens", "-webkit-hyphens", "counter-reset", "counter-increment", "content", "src"];
@@ -31,6 +38,7 @@ public static class Inspector
 {
     public static List<InspectionRow> Inspect(Book book, ValidationProfile profile)
     {
+        ArgumentNullException.ThrowIfNull(profile);profile.ValidateConfiguration();
         var rows = new List<InspectionRow>();
         void Issue(string name, string message, string location, string severity = "Warning") => rows.Add(new InspectionRow("Issues", name, message, location, severity));
         foreach (var warning in book.ImportWarnings) Issue("Import", warning, book.Name, "Error");
