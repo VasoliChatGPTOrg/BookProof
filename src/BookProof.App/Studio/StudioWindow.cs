@@ -26,16 +26,17 @@ public sealed partial class StudioWindow : Window
     internal WorkspaceState State;
     internal bool Mockup;
     private bool _actionsAttached;
-    internal static readonly string[] Paragraphs = [
-        "Moć saznanja iz principa a priori može se nazvati čistim umom, a ispitivanje njegove mogućnosti i granica uopšte kritikom čistoga uma.",
-        "Kritika moći suđenja predstavlja vezu između teorijske i praktične filozofije.",
-        "Ona ima zadatak da ispita princip mogućnosti iskustva uopšte, odnosno uslove pod kojima su objekti iskustva uopšte mogući.",
-        "Time se ne proširuje domen saznanja, već se razjašnjava njegova granica, koja je od najveće važnosti i za teorijsku i za praktičnu upotrebu uma.",
-        "U tom smislu, ona ne stvara novu filozofiju, već kroz analizu moći suđenja određuje mesto posredovanja između prirode i slobode.",
-        "Stoga će se u ovom delu nastojati da se pokaže kako je moć suđenja neophodna za celinu Kantovog sistema.",
-        "Pri tom se, naravno, polazi od ranije ustanovljenih principa kritike čistoga uma."
-    ];
-    internal const string SampleSource = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"sr-Latn\">\n  <head>\n    <title>Predgovor</title>\n    <link rel=\"stylesheet\" href=\"../Styles/book.css\" />\n  </head>\n  <body>\n    <section id=\"predgovor\">\n      <h1>PREDGOVOR</h1>\n      <p class=\"subtitle\">Prvom izdanju</p>\n      <p>Moć saznanja iz principa <em>a priori</em>\n      može se nazvati čistim umom.</p>\n      <p>Kritika moći suđenja predstavlja vezu između\n      teorijske i praktične filozofije.</p>\n    </section>\n  </body>\n</html>";
+    private sealed record PreviewBook(string Title,string Heading,string Subtitle,string NextHeading,string OriginalWord,string RevisedWord,string OriginalSnippet,string RevisionSnippet,string[] Excerpts,string[] Paragraphs,string Source);
+    private static readonly PreviewBook Preview=ReadPreviewBook();
+    internal static readonly string[] Paragraphs=Preview.Paragraphs;
+    internal static readonly string SampleSource=Preview.Source;
+    private static PreviewBook ReadPreviewBook()
+    {
+        using var stream=AssetLoader.Open(new Uri("avares://BookProof/Assets/Preview/book.json"));
+        return JsonSerializer.Deserialize<PreviewBook>(stream)??throw new InvalidDataException("Preview book data is missing.");
+    }
+
+
 
     public StudioWindow(string screen = "compare", bool mockup = true)
     {
@@ -64,7 +65,7 @@ public sealed partial class StudioWindow : Window
     {
         var header = new Grid { ColumnDefinitions = new("Auto,*,Auto"), Margin = new Thickness(12,4) };
         var logo = new Border { Classes = { "studio-logo" }, CornerRadius = new CornerRadius(4), Padding = new Thickness(6,0), Child = new TextBlock { Text = "B", FontSize = 21, FontWeight = FontWeight.Bold, Foreground = Brushes.White } };
-        ProjectLabel = Named("StudioProjectTitle", Text("Kritika moći suđenja")); SaveLabel = Named("StudioSaveState", Text("Preview", "muted"));
+        ProjectLabel = Named("StudioProjectTitle", Text(Preview.Title)); SaveLabel = Named("StudioSaveState", Text("Preview", "muted"));
         header.Children.Add(Row(logo, Text("BookProof", "brand"), Text("│", "muted"), ProjectLabel, SaveLabel));
         Place(header, Row(Field("Search commands…", 190), Cmd("settings", "Settings", "settings")), 0, 2);
         return header;
@@ -90,13 +91,13 @@ public sealed partial class StudioWindow : Window
         changes.Children.Add(Named("StudioChangeCount",Heading("24 changes"))); Place(changes, Named("StudioChangeSearch",Field("Search changes…")), 1);
         Place(changes, Row(Named("StudioReviewFilter",Choice("Review filter", "All", "Pending", "Reviewed")), Named("StudioReviewedCount",Text("8 reviewed", "muted"))), 2);
         var list = Named("StudioChanges", new ListBox { SelectedIndex = 0 });
-        var entries = new[] { ("OCR correction", "sudjenja → suđenja", "error"), ("Punctuation", "iskustva, → iskustva;", "warning"), ("Missing word", "… u granicama → u samim granicama", "plus"), ("Paragraph break", "Join paragraphs → Insert break", "paragraph"), ("Italic style", "čisti um → čisti um", "italic") };
+        var entries = new[] { ("OCR correction", Preview.Excerpts[0], "error"), ("Punctuation", Preview.Excerpts[1], "warning"), ("Missing word", Preview.Excerpts[2], "plus"), ("Paragraph break", Preview.Excerpts[3], "paragraph"), ("Italic style", Preview.Excerpts[4], "italic") };
         foreach (var (title, excerpt, icon) in entries)
             list.Items.Add(Row(Glyph(icon), new StackPanel { Spacing = 3, Children = { Text(title, "strong"), Text("Predgovor.xhtml · ¶3 · p. 7", "muted"), new TextBlock { Text = excerpt, TextWrapping = TextWrapping.Wrap, MaxWidth = 165 } } }));
         Place(changes, list, 3); Place(changes, new StackPanel { Margin = new Thickness(8), Spacing = 5, Children = { Named("StudioReviewProgressLabel",Text("8 of 24 reviewed", "muted")), Named("StudioReviewProgress",new ProgressBar { Value = 33, Height = 4 }) } }, 4);
         tabs.Items.Add(new TabItem { Header = "Changes", Content = changes });
         var tree = Named("StudioBookTree", new TreeView { Margin = new Thickness(5) });
-        tree.Items.Add(new TreeViewItem { Header = "Kritika moći suđenja.epub", IsExpanded = true, Items = { new TreeViewItem { Header = "Text", IsExpanded = true, Items = { new TreeViewItem { Header = "Predgovor.xhtml" }, new TreeViewItem { Header = "Uvod.xhtml" } } }, new TreeViewItem { Header = "Styles", Items = { new TreeViewItem { Header = "book.css" } } }, new TreeViewItem { Header = "Images" }, new TreeViewItem { Header = "Fonts" }, new TreeViewItem { Header = "package.opf" } } });
+        tree.Items.Add(new TreeViewItem { Header = Preview.Title+".epub", IsExpanded = true, Items = { new TreeViewItem { Header = "Text", IsExpanded = true, Items = { new TreeViewItem { Header = "Predgovor.xhtml" }, new TreeViewItem { Header = "Uvod.xhtml" } } }, new TreeViewItem { Header = "Styles", Items = { new TreeViewItem { Header = "book.css" } } }, new TreeViewItem { Header = "Images" }, new TreeViewItem { Header = "Fonts" }, new TreeViewItem { Header = "package.opf" } } });
         tabs.Items.Add(new TabItem { Header = "Book", Content = tree });
         return Surface(tabs);
     }
@@ -154,8 +155,8 @@ public sealed partial class StudioWindow : Window
         var tabs = Named("StudioToolTabs", new TabControl());
         var correction = new Grid { RowDefinitions = new("28,*"), ColumnDefinitions = new("*,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8,0,8,8) };
         var caption = Named("StudioCorrectionCaption",Text("Change 1 of 24 · OCR correction", "muted")); Grid.SetColumnSpan(caption, 3); correction.Children.Add(caption);
-        Place(correction, Labeled("Original", Named("StudioBeforeChange", new TextBox { Text = "Kritika moći sudjenja", IsReadOnly = true })), 1);
-        Place(correction, Labeled("Revision", Named("StudioAfterChange", new TextBox { Text = "Kritika moći suđenja" })), 1, 1);
+        Place(correction, Labeled("Original", Named("StudioBeforeChange", new TextBox { Text = Preview.OriginalSnippet, IsReadOnly = true })), 1);
+        Place(correction, Labeled("Revision", Named("StudioAfterChange", new TextBox { Text = Preview.RevisionSnippet })), 1, 1);
         Place(correction, Row(Cmd("restore", "Restore", "restore"), Cmd("apply-next", "Apply & next", "apply-next", true), Cmd("reviewed", "Mark reviewed", "reviewed")), 1, 2);
         tabs.Items.Add(new TabItem { Header = "Correction", Content = correction });
         tabs.Items.Add(new TabItem { Header = "Validation", Content = Named("StudioProblems", new ListBox { Items = { "No validation has run — design preview", "Problems show severity, description, file and location." } }) });
@@ -167,23 +168,23 @@ public sealed partial class StudioWindow : Window
     internal Control Paper(bool original, bool entire)
     {
         var text = new StackPanel { Margin = new Thickness(28,20), Spacing = 14 };
-        text.Children.Add(new TextBlock { Text = "PREDGOVOR", FontSize = 25, FontWeight = FontWeight.Bold, HorizontalAlignment = HorizontalAlignment.Center, FontFamily = Serif });
-        text.Children.Add(new TextBlock { Text = "Prvom izdanju", FontSize = 16, FontStyle = FontStyle.Italic, HorizontalAlignment = HorizontalAlignment.Center, FontFamily = Serif, Margin = new Thickness(0,0,0,12) });
+        text.Children.Add(new TextBlock { Text = Preview.Heading, FontSize = 25, FontWeight = FontWeight.Bold, HorizontalAlignment = HorizontalAlignment.Center, FontFamily = Serif });
+        text.Children.Add(new TextBlock { Text = Preview.Subtitle, FontSize = 16, FontStyle = FontStyle.Italic, HorizontalAlignment = HorizontalAlignment.Center, FontFamily = Serif, Margin = new Thickness(0,0,0,12) });
         for (var i = 0; i < Paragraphs.Length; i++)
         {
-            var p = Paragraphs[i]; if (original) p = p.Replace("suđenja", "sudjenja");
+            var p = Paragraphs[i]; if (original) p = p.Replace(Preview.RevisedWord, Preview.OriginalWord);
             var block = new SelectableTextBlock { Text = p, TextWrapping = TextWrapping.Wrap, FontSize = 16, LineHeight = 25, FontFamily = Serif };
             text.Children.Add(block);
         }
         if (entire)
         {
             text.Children.Add(Text("──── Text/Uvod.xhtml · Chapter boundary ────", "muted"));
-            text.Children.Add(new TextBlock { Text = "UVOD", FontFamily = Serif, FontSize = 25, FontWeight = FontWeight.Bold });
+            text.Children.Add(new TextBlock { Text = Preview.NextHeading, FontFamily = Serif, FontSize = 25, FontWeight = FontWeight.Bold });
             foreach (var p in Paragraphs.Take(3)) text.Children.Add(new SelectableTextBlock { Text = p, TextWrapping = TextWrapping.Wrap, FontFamily = Serif, FontSize = 16, LineHeight = 25 });
         }
         return new ScrollViewer { Content = new Border { Classes = { "studio-paper" }, Child = text, Margin = new Thickness(7), MinHeight = 560 } };
     }
-    private Control CodePreview(bool original = false) => new TextBox { Text = original ? SampleSource.Replace("suđenja", "sudjenja") : SampleSource, IsReadOnly = true, AcceptsReturn = true, AcceptsTab = true, FontFamily = Mono, FontSize = 13, BorderThickness = new Thickness(0), Padding = new Thickness(12), TextWrapping = TextWrapping.NoWrap };
+    private Control CodePreview(bool original = false) => new TextBox { Text = original ? SampleSource.Replace(Preview.RevisedWord, Preview.OriginalWord) : SampleSource, IsReadOnly = true, AcceptsReturn = true, AcceptsTab = true, FontFamily = Mono, FontSize = 13, BorderThickness = new Thickness(0), Padding = new Thickness(12), TextWrapping = TextWrapping.NoWrap };
     private Control PdfPreview() => new Grid { RowDefinitions = new("32,*"), Children = { Row(Cmd("pdf-previous", "Previous PDF page", "previous"), Text("7 / 286"), Cmd("pdf-next", "Next PDF page", "next"), Choice("PDF zoom", "Fit width", "100%", "150%")), At(new Border { Classes = { "studio-scan" }, Margin = new Thickness(7), Child = Paper(false, false) }, 1) } };
     internal Control SourcePane(string title, string filename, Control content)
     {

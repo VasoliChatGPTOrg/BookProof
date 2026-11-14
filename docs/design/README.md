@@ -1,69 +1,69 @@
-# BookProof — katalog mokapova i smer dizajna
+# BookProof mockup catalog and design direction
 
-Datum: 2026-11-14. Ovo je specifikacija predloženog interfejsa, ne opis već
-implementiranih funkcija. Glavni reper je savremeni Word UX; poređenje se oslanja
-na WinMerge, radni prostor na Visual Studio/JetBrains, EPUB alati na Calibre, a
-diskretni Code / Split / Design izbor na Dreamweaver.
+Updated: 2026-11-14. This is the design specification, not a claim that every
+illustrated feature is implemented. Contemporary Word is the primary UX reference;
+comparison draws on WinMerge, the workspace on Visual Studio/JetBrains, EPUB tools
+on Calibre, and the discreet editor switch on Dreamweaver.
 
-## Aktuelni vizuelni reper
+## Current visual reference
 
-**M08 je poslednja verzija koju je korisnik ocenio kao bolju.** Njena hijerarhija
-i položaj komandi imaju prednost nad ranijim prikazima. Ostali ekrani prikazuju
-funkcionalni obuhvat; njihov gornji interfejs treba uskladiti sa M08 pri implementaciji.
+**M08 is the latest iteration the user preferred.** Its hierarchy and command
+placement supersede earlier layouts. Other screens define functional scope;
+implement their upper chrome using M08 rather than the rejected switchboard.
 
-![Aktuelni BookProof mokap: kontekstualni status dokumenta](mockups/08-compare-contextual-status.png)
+![Current BookProof mockup with contextual document status](mockups/08-compare-contextual-status.png)
 
-## Lista mokapova
+## Mockup list
 
-| ID | Slika | Sadržaj i status |
+| ID | Image | Scope and status |
 |---|---|---|
-| M01 | [Prvi Word smer](mockups/01-initial-word-direction.png) | Istorijski početni koncept; zamenjen kasnijim iteracijama. |
-| M02 | [Vizuelno poređenje po stranicama](mockups/02-visual-compare-pages.png) | Original / revision, pregled razlika, korekcije, inspektor. Funkcionalni primer; pretrpan red Mode/Editor/Layout/Scope je odbačen. |
-| M03 | [WYSIWYG cele knjige u kontinuitetu](mockups/03-edit-entire-epub-continuous.png) | Edit bez poređenja, neprekidni tekst preko EPUB spine fajlova, bogato formatiranje. Gornje kontrole uskladiti sa M08. |
-| M04 | [HTML i Design split editor](mockups/04-edit-code-design-split.png) | Jedan dokument, source i povezani uređivi vizuelni prikaz, CSS/DOM, validacija. Gornje kontrole uskladiti sa M08. |
-| M05 | [Poređenje HTML koda](mockups/05-code-compare-entire-epub.png) | Source diff kroz više fajlova sa eksplicitnim granicama dokumenata. Gornje kontrole uskladiti sa M08. |
-| M06 | [Trostruko poređenje sa PDF-om](mockups/06-three-way-pdf-compare.png) | Originalni PDF / originalni EPUB / revidirani EPUB; nezavisni zum, usidravanje i povezivanje. Gornje kontrole uskladiti sa M08. |
-| M07 | [Kompaktniji ribbon i editor](mockups/07-compare-compact-ribbon.png) | Međukorak: bez velikog reda prekidača i bez lenjira. Code/Split/Design iznad teksta je zatim dodatno promenjen. |
-| M08 | [Kontekstualna statusna linija](mockups/08-compare-contextual-status.png) | **Aktuelni smer:** Code/Split/Design diskretno ispod teksta, vezan za aktivni dokument; gornji red uklonjen. |
+| M01 | [Initial Word direction](mockups/01-initial-word-direction.png) | Historical first concept, superseded by later iterations. |
+| M02 | [Paginated visual comparison](mockups/02-visual-compare-pages.png) | Original/revision, changes, corrections, and Inspector. Functional reference; the crowded Mode/Editor/Layout/Scope row was rejected. |
+| M03 | [Continuous whole-book WYSIWYG editing](mockups/03-edit-entire-epub-continuous.png) | Edit without comparison, continuous text across spine resources, rich formatting. Apply M08 command hierarchy. |
+| M04 | [HTML and Design split editor](mockups/04-edit-code-design-split.png) | One document with linked source/editable Design, CSS/DOM, and validation. Apply M08 command hierarchy. |
+| M05 | [HTML source comparison](mockups/05-code-compare-entire-epub.png) | Source differences across separate resources with explicit file boundaries. Apply M08 command hierarchy. |
+| M06 | [Three-way comparison with PDF](mockups/06-three-way-pdf-compare.png) | Original PDF, original EPUB, and revised EPUB with independent zoom, anchors, and linked navigation. Apply M08 command hierarchy. |
+| M07 | [Compact ribbon and editor](mockups/07-compare-compact-ribbon.png) | Intermediate revision without the switchboard/rulers; its top Code/Split/Design strip was subsequently moved. |
+| M08 | [Contextual status line](mockups/08-compare-contextual-status.png) | **Current direction:** discreet Code/Split/Design below the text, scoped to the active document; no duplicated top row. |
 
-Sve slike su statični, generisani dizajnerski mokapovi. Tekst, brojevi promena,
-stanja dugmadi, eventualni artefakti i poruke na slikama nisu dokaz implementacije.
-U M05 diff dekoracije u source-u nisu predlog da se `<s>`/`<u>` upisuju u EPUB;
-dekoracije poređenja moraju biti zaseban prikaz. Oznaka „Verified against PDF”
-iz M06 zahteva eksplicitnu korisničku potvrdu, ne automatsku pretpostavku.
+Images are static generated mockups. Text, counts, button states, artifacts, and
+messages are not implementation evidence. In M05, diff styling is not a request
+to write strike/underline tags into EPUB source. In M06, Verified against PDF
+requires an explicit user decision, never an automatic assumption.
 
-## Usvojene odluke iz povratnih informacija
+## Decisions from user feedback
 
-1. Svetao, miran profesionalni desktop interfejs sa kompaktnim Word ribbonom.
-   Ikone i povezane komande su blizu; nema razvlačenja preko cele širine.
-2. Nema stalnog velikog reda `Mode / Editor / Layout / Scope`. Mogućnosti ostaju
-   dostupne kroz kontekst dokumenta, menije i prečice.
-3. **Code / Split / Design je tih tekstualni izbor u lokalnoj statusnoj liniji
-   ispod dokumenta**, iznad donjeg tool window-a. Menja aktivni EPUB dokument;
-   ne menja PDF. Globalna statusna linija ne duplira taj izbor.
-4. Edit/Compare, Code/Split/Design, Pages/Continuous i Current HTML/Entire EPUB
-   su nezavisne ose stanja, a ne četiri obavezne trake na ekranu. Nema gubitka
-   nacrta, kursora ili lokacije pri promeni prikaza.
-5. Lenjir je opcionalan i podrazumevano skriven. Kada je potreban, dostupan je
-   kroz View; ne troši stalno prostor obe strane.
-6. Centralni tekst ima prednost. Inspektor, razlike, PDF i korekcije su dokabilni;
-   u trostrukom poređenju inspektor može biti sklopljen radi čitljivosti.
-7. PDF je izvorni read-only referentni prikaz. Original i revidirani EPUB imaju
-   svoje jasne uloge; tri strane su istovremeno vidljive, ne PDF thumbnail/tab.
-8. **Light / Dark / System** su obavezan deo specifikacije, iako su mokapovi
-   aplikacije trenutno svetli. Tema obuhvata i odvojene prozore i dokumente;
-   boja papira može biti zasebna čitalačka preferencija, bez izmene EPUB CSS-a.
-9. Ikone imaju zajedničku geometriju i dobijaju boju iz teme (`currentColor`,
-   nativni Avalonia stroke ili maska). Ne održavati zasebne light/dark putanje.
+1. Use restrained desktop chrome and a compact Word-style ribbon. Keep related
+   icons/labels close instead of distributing them across the full width.
+2. Do not permanently display the large Mode/Editor/Layout/Scope switchboard.
+   Keep capabilities discoverable through context, menus, and shortcuts.
+3. **Code/Split/Design belongs in the local status line below document content**,
+   above the bottom tool window. It affects the active EPUB source, not PDF, and
+   is not repeated in the global status line.
+4. Work mode, editor, pagination, and book scope are independent state axes, not
+   four obligatory toolbar rows. Switching must preserve drafts and locations.
+5. Hide rulers by default and expose them as an optional View preference.
+6. Prioritize central text. Inspector, Changes, PDF, and Correction are dockable;
+   Inspector can collapse in three-way mode to retain readable columns.
+7. PDF is the read-only printed source. Original and revision have distinct roles;
+   three-way comparison shows three full panes, not a PDF thumbnail or hidden tab.
+8. **Light/Dark/System is required**, although application mockup images are
+   currently light. Theme floating windows and document surfaces; paper color may
+   be a separate reading preference without changing exported EPUB CSS.
+9. Icons share geometry and receive theme color through currentColor, native
+   Avalonia stroke brushes, or masks. Do not maintain duplicate light/dark paths.
+10. The new workspace is the actual application UI. The retired MainWindow and
+    its styles are removed; incomplete actions are developed in this same UI.
 
-## Ikone i plan implementacije
+## Assets and implementation tracking
 
-- [Ikonice: izvor, SVG i Avalonia resursi](../../src/BookProof.App/Assets/Icons/README.md)
-- [Tačan svetli pregled seta](icons/contact-sheet-light.svg)
-- [Tačan tamni pregled seta](icons/contact-sheet-dark.svg)
-- [Generisani vizuelni reper za ikonice](icons/icon-style-reference.png)
-- [Kompletan TODO feature set](FEATURES.md)
+- [Icon source, SVG files, and Avalonia resources](../../src/BookProof.App/Assets/Icons/README.md)
+- [Exact light contact sheet](icons/contact-sheet-light.svg)
+- [Exact dark contact sheet](icons/contact-sheet-dark.svg)
+- [Generated icon style reference](icons/icon-style-reference.png)
+- [Active feature backlog](FEATURES.md)
+- [Completed features and evidence](COMPLETED.md)
 
-PNG ikonice na vizuelnom reperu su ilustracija smera, ne proizvodni sprite.
-Autoritativne pojedinačne ikonice i oba pregleda dolaze iz istog vektorskog
-manifesta. Ikonice u ovom commitu još nisu povezane sa komandama postojećeg UI-ja.
+The PNG icon reference illustrates style, not a production sprite. Exact SVG/
+Avalonia paths and both contact sheets come from one manifest. StudioWindow uses
+these vector paths; command availability follows the implementation backlog.

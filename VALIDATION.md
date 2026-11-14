@@ -1,4 +1,23 @@
-# Verification · 13 November 2026
+# Verification
+
+## 14 November 2026 — new workspace, version 0.3.0
+
+Verified locally using .NET SDK 10.0.404:
+
+- Fresh solution build: zero warnings/errors.
+- Core regression suite: 34 passing checks.
+- Native GUI suite: 28 passing checks, including an assembly/resource check that
+  the retired MainWindow GUI is absent and normal/demo startup uses StudioWindow.
+- Packaging suite: two passing tests covering all seven archive layouts and
+  startup instructions for the new default UI.
+- Icon generator: 92 icons and all 96 generated assets match their manifests.
+- Source main was pushed and remotely verified at commit 502a545. This does not
+  by itself establish that a GitHub Actions run or artifact has completed.
+
+The notes below describe the earlier baseline and must not be mistaken for
+current cross-platform execution or current feature completion evidence.
+
+## Historical baseline — 13 November 2026
 
 Verified in this cloud Linux workspace using .NET SDK 10.0.404:
 

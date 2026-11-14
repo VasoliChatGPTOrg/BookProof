@@ -1,8 +1,9 @@
 # BookProof Outline
 
 92 original vector icons for the proposed BookProof workspace. Licensed under the
-repository's [MIT license](../../../../LICENSE). These are design assets, ready
-for integration; this commit does not replace application controls or implement themes.
+repository's [MIT license](../../../../LICENSE). StudioWindow renders these shared
+paths through native geometry. The asset package alone does not establish that
+all application actions or theme requirements are implemented.
 
 ## Source and generated assets
 

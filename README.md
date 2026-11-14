@@ -1,109 +1,141 @@
 # BookProof
 
-C#/.NET desktop aplikacija za proveru AI obradenih OCR knjiga. Avalonia interfejs za Windows, Linux i macOS. Obrada knjiga i PDF-a je lokalna. Aplikacija ne poziva LLM i ne šalje knjige na server.
+A C#/.NET desktop application for reviewing AI-processed OCR books. The native
+Avalonia UI runs on Windows, Linux, and macOS. Book and PDF processing stays local;
+the application does not call an LLM or upload books to a server.
 
-## Novi interfejs i status implementacije
+## Current interface and implementation status
 
-**Novi native UI je podrazumevani interfejs aplikacije.** Pokretanje bez posebnih
-argumenata otvara novi radni prostor; `--demo` u njega učitava demonstracione
-knjige i PDF. Ribbon, editori, tabovi, inspektor i donji paneli razvijaju se u tom
-istom interfejsu. Prvi UI commit je postavio sve UX elemente, a akcije se povezuju
-jedna po jedna kroz feature komite.
+**The new workspace is the default application UI.** Normal startup opens it;
+`--demo` loads the included books and PDF into that same workspace. Ribbon,
+editors, tabs, Inspector, and bottom panels are developed in this interface.
+The first UI commit established the controls; their actions are implemented
+incrementally through feature commits.
 
-[Katalog mokapova](docs/design/README.md) određuje vizuelni smer, a
-[TODO feature set](docs/design/FEATURES.md) prati preostali rad. Završene stavke
-uklanjaju se iz aktivne liste i beleže sa dokazima u
-[COMPLETED.md](docs/design/COMPLETED.md). Prisustvo UX komande nije samo po sebi
-potvrda da je njena funkcionalnost završena.
+The [mockup catalog](docs/design/README.md) defines the visual direction.
+[FEATURES.md](docs/design/FEATURES.md) tracks remaining requirements; verified
+items move to [COMPLETED.md](docs/design/COMPLETED.md) with their IDs and evidence.
+The presence of a control does not imply that its feature is complete.
 
-[BookProof Outline](src/BookProof.App/Assets/Icons/README.md) sadrži 92 SVG
-ikonice, Avalonia geometrije i svetli/tamni pregled zajedničkog seta.
-`--mockup compare|edit|split|code|pdf` ostaje razvojna alatka za izolovane
-vizuelne provere bez akcija nad knjigom; nije potreban za korišćenje novog UI-ja.
+[BookProof Outline](src/BookProof.App/Assets/Icons/README.md) provides 92 SVG icons,
+Avalonia geometries, and light/dark contact sheets using shared paths.
+`--mockup compare|edit|split|code|pdf` is an isolated development fixture without
+book actions. No special flag is needed to use the new production UI.
+The previous MainWindow implementation and its styles have been removed.
 
-## Ulazi
+## Inputs
 
-1. **Original:** EPUB ili HTML/XHTML iz FineReader-a.
-2. **Revision:** obrađeni EPUB koji se proverava i koriguje.
-3. **Source PDF:** opcioni PDF izvornog skena.
+1. **Original:** EPUB or HTML/XHTML exported by FineReader or another baseline.
+2. **Revision:** the processed EPUB to inspect and correct.
+3. **Source PDF:** an optional scan of the printed source.
 
-Ugrađeni primer nalazi se u `samples/`. `--demo` automatski učitava sva tri demonstraciona fajla. Korisnikova knjiga nije uključena u distributivni paket.
+The included `samples/` are synthetic examples. `--demo` loads all three files;
+user-supplied books are not included in distributions.
 
-## Pokretanje
+## Run from source
 
-Izvorni projekat zahteva .NET 10 SDK. Otvoriti `BookProof.slnx` u Rider-u ili Visual Studio-u, ili izvršiti:
+Install the .NET 10 SDK and open `BookProof.slnx` in Rider/Visual Studio, or run:
 
 ```sh
 dotnet run --project src/BookProof.App
 dotnet run --project src/BookProof.App -- --demo
 ```
 
-## Preuzimanje i buildovi
+## Downloads and builds
 
-GitHub Actions workflow **Build desktop apps** pri svakom push-u, pull request-u i ručnom pokretanju prvo proverava aplikaciju i testove, pa gradi sve podržane desktop pakete:
+The **Build desktop apps** GitHub Actions workflow validates the solution on
+push, pull request, and manual dispatch, then builds these distributions:
 
-| Sistem | Arhitekture | Format |
-| --- | --- | --- |
-| Windows | x64, ARM64, x86 | ZIP sa `BookProof.exe` i `BookProof.cmd` |
-| Linux (glibc) | x64, ARM64 | tar.gz sa izvršnim `BookProof` i `BookProof.sh` |
-| macOS | Intel x64, Apple Silicon ARM64 | ZIP sa `BookProof.app` i `BookProof.sh` |
+| Platform | Architectures | Package |
+|---|---|---|
+| Windows | x64, ARM64, x86 | ZIP with BookProof.exe and BookProof.cmd |
+| Linux (glibc) | x64, ARM64 | tar.gz with BookProof and BookProof.sh |
+| macOS | Intel x64, Apple Silicon ARM64 | ZIP with BookProof.app and BookProof.sh |
 
-Paketi su **self-contained**: .NET Runtime i SDK nisu potrebni na korisničkom računaru. Arhivu prvo u celosti raspakovati. `samples/`, licence i uputstvo `START-HERE.txt` su uključeni. Svaki paket ima SHA-256 kontrolnu sumu.
+Packages are self-contained: users do not need .NET Runtime or SDK. Extract the
+whole archive before launching. Samples, licenses, START-HERE.txt, and SHA-256
+checksums are included.
 
-**Novi GUI je u verziji 0.3.0.** Arhive verzije 0.2 sadrže prethodni UI.
-Za novi UI preuzeti artefakt uspešnog **main** builda verzije **0.3.0**;
-stara preuzeta arhiva se ne ažurira git push-om.
+**The new GUI is version 0.3.0.** Version 0.2 archives contain the retired UI.
+Download a successful **main** build with **0.3.0** in the package name; a Git push
+does not update an archive that was already downloaded.
 
-Za razvojne buildove otvoriti **Actions → Build desktop apps → uspešan run → Artifacts** i preuzeti paket za svoj sistem. Actions artefakti se čuvaju 30 dana i zahtevaju pristup repozitorijumu. Tag oblika `v0.3.0` pokreće iste buildove i objavljuje sve arhive i kontrolne sume na GitHub **Releases**, gde ostaju dostupne i nakon isteka Actions artefakata. Release se objavljuje tek kad testovi i svih sedam buildova prođu.
+Open **Actions → Build desktop apps → successful main run → Artifacts** and select
+your platform. Artifacts require repository access and remain available for 30
+days. A tag such as `v0.3.0` also publishes packages/checksums to GitHub Releases
+after tests and all seven builds pass. A release tag is a separate publication;
+ordinary branch pushes do not replace older release downloads.
 
-Na Windowsu pokrenuti `BookProof.exe` ili `BookProof.cmd`; na Linuxu `./BookProof.sh`; na macOS-u otvoriti `BookProof.app` ili pokrenuti `./BookProof.sh`. Argument `--demo` učitava primere. Linux zahteva grafički desktop sa X11/XWayland i fontconfig/X11 sistemskim bibliotekama. macOS paketi nisu potpisani niti notarizovani. Buildovi za druge arhitekture mogu da se kompajliraju sa jednog računara, ali izvršavanje treba proveriti na ciljnom sistemu.
+Run BookProof.exe/BookProof.cmd on Windows, ./BookProof.sh on Linux, or
+BookProof.app/./BookProof.sh on macOS. Add `--demo` to load samples. Linux needs
+X11/XWayland, glibc, fontconfig, and X11 libraries. macOS bundles are unsigned and
+not notarized. Cross-compilation alone does not establish runtime correctness on
+another platform.
 
-Za lokalno izdavanje:
+Local distribution build:
 
 ```sh
 sh scripts/publish.sh linux-x64
 python3 scripts/package.py --runtime linux-x64 --publish-dir artifacts/linux-x64
 ```
 
-Na Windowsu može i `./scripts/publish.ps1 -Runtime win-arm64`, pa `python scripts/package.py --runtime win-arm64 --publish-dir artifacts/win-arm64`. Python 3.11+ je potreban samo za pakovanje, ne za rad aplikacije.
+On Windows use `./scripts/publish.ps1 -Runtime win-arm64`, then package that publish
+directory with `scripts/package.py`. Python 3.11+ is needed for packaging only.
 
-## Rad u novom interfejsu
+## Working in the new interface
 
-**File** otvara original, reviziju i projekat. Jedna revizija može se uređivati bez
-originala; **View → Mode** menja Edit/Compare. **Code / Split / Design** u lokalnom
-statusu ispod dokumenta odnosi se na aktivni EPUB izvor. **View → Presentation**
-bira Pages/Continuous i Current HTML/Entire EPUB; lenjir nije obavezna traka.
+**File** opens originals, revisions, and projects. A single revision can be edited
+without a baseline. **View → Mode** switches Edit/Compare. The local
+**Code / Split / Design** actions below the document affect the active EPUB
+source. **View → Presentation** selects Pages/Continuous and Current HTML/Entire
+EPUB. Rulers are optional rather than a permanent toolbar.
 
-U Design prikazu dvostruki klik otvara uređivanje pasusa. Source i Design koriste
-zajedničke nacrte; `Ctrl+Enter`/`Cmd+Enter` primenjuje validne nacrte. Neispravan
-source ostaje nacrt uz poslednji validan preview. **Save** čuva projekat,
-**Export EPUB** izvozi novu reviziju prema aktivnom validacionom profilu.
-**View → Theme** bira Light/Dark/System.
+Double-click a paragraph in Design to edit it. Source and Design share drafts;
+`Ctrl+Enter`/`Cmd+Enter` applies valid drafts. Invalid source remains intact and
+keeps the last valid preview. **Save** stores a project; **Export EPUB** writes a
+new revision under the active validation profile. **View → Theme** selects
+Light/Dark/System.
 
-Changes i Correction prate izabranu izmenu. Mark reviewed/Mark pending menja samo
-review stanje, a Apply & next primenjuje korekciju pre prelaska. Neizmenjeni EPUB
-resursi i read-only original ostaju sačuvani. Zatvaranje i zamena ulaza pitaju za
-čuvanje, odbacivanje ili odustajanje kad postoje izmene.
+Changes and Correction follow the selected difference. Mark reviewed/Mark pending
+changes only review state. Apply & next applies a correction before advancing.
+Read-only originals and unchanged EPUB resources remain preserved. Closing or
+replacing inputs offers save/discard/cancel when changes exist.
 
-[Pun backlog](docs/design/FEATURES.md) je autoritativan za preostale funkcije,
-uključujući dalju migraciju docking-a, PDF tokova, naprednog formatiranja i
-inspektora. [Raniji tokovi i jezgrena semantika](docs/LEGACY-WORKFLOWS.md) čuvaju
-opis prethodnog UI-ja tokom migracije.
+Three-way comparison displays the rendered original PDF, original book, and
+revised EPUB simultaneously. PDF page navigation and zoom are independent of
+EPUB editor modes. The Inspector collapses to make room for the three panes.
 
-## Provere i arhitektura
+The [active backlog](docs/design/FEATURES.md) remains authoritative for unfinished
+features, including further docking, PDF alignment, formatting, and inspection.
+[Historical workflows](docs/LEGACY-WORKFLOWS.md) document the retired interface and
+existing core semantics during migration; they are not a second production UI.
+
+## Verification and architecture
 
 ```sh
 dotnet build BookProof.slnx -m:1
 dotnet run --project tests/BookProof.Tests
 dotnet run --project tests/BookProof.App.Tests
 python3 -m unittest discover -s tests/packaging -v
+python3 scripts/generate_icons.py --check
 dotnet run --project tests/BookProof.Tests -- "/path/to/Kant.epub"
 ```
 
-Test runner proverava razlike nezavisne od markup-a, Unicode, inline granice reči, crtice, fusnote i njihovo premeštanje, pokvarene veze, skrivene sadržaje, ručne korekcije, putanje arhive, projektni round-trip i kalibraciju PDF-a. Dodatni test sa dostavljenim Kantovim EPUB-om proverava 80 referenci, 80 tela fusnota i 393 oznake stranica, kao i očuvanje svih neizmenjenih resursa.
+Core checks cover markup-independent comparison, Unicode, inline word boundaries,
+hyphens, footnotes/relocation, links, hidden content, corrections, archive paths,
+project round trips, PDF calibration, and content preservation. The optional
+external Kant fixture checks 80 references, 80 note bodies, and 393 page markers;
+it is not bundled. Native GUI checks use Avalonia Headless with real Skia drawing
+and embedded fonts, including an assertion that the legacy GUI is absent.
 
-`BookProof.Core` sadrži parser, tekstualnu projekciju sa vezom do DOM čvorova, DiffPlex adapter, korekcije, inspektor, mapiranje stranica i projektni format. `BookProof.App` sadrži Avalonia GUI, nativni tekstualni prikaz i PDFium/Skia rasterizaciju. Interfejs i logika su u C# i XAML-u; nema Electron-a, web servera ni JavaScript aplikacije u omotaču.
+`BookProof.Core` contains parsing, DOM-linked text projection, the DiffPlex adapter,
+editing, inspection, mapping, and portable project storage. `BookProof.App`
+contains the native workspace, AvaloniaEdit source editor, and PDFium/Skia
+rendering. Application code is C#/XAML, without Electron or a web-server wrapper.
 
-## Zavisnosti
+## Dependencies
 
-Avalonia 12.1.5, AngleSharp 1.10.0, AngleSharp.Css 1.4.0, DiffPlex 1.9.0, PDFtoImage 5.2.0, PDFium 152.0.7961 i tranzitivne SkiaSharp/HarfBuzz biblioteke. PDFtoImage 5.2 koristi SkiaSharp 3 ABI, kompatibilan sa ovom verzijom Avalonia-e; PDFium je zasebno pinovan na noviju verziju. Font za tekst knjige je ugrađeni DejaVu Serif. Pregled licenci je u `THIRD-PARTY-NOTICES.md`.
+Avalonia 12.1.5, AvaloniaEdit 12.0.0, AngleSharp 1.10.0, AngleSharp.Css 1.4.0,
+DiffPlex 1.9.0, PDFtoImage 5.2.0, PDFium 152.0.7961, and transitive SkiaSharp/
+HarfBuzz libraries. PDFtoImage uses the compatible SkiaSharp 3 ABI. DejaVu Serif
+is embedded for book text. See [third-party notices](THIRD-PARTY-NOTICES.md).

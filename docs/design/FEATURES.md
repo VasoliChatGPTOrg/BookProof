@@ -1,280 +1,297 @@
-# BookProof — kompletan TODO feature set iz mokapova
+# BookProof feature implementation backlog
 
-Datum: 2026-11-14. Izvor zahteva: razgovor i [katalog M01–M08](README.md).
-**M08 je reper za hijerarhiju interfejsa.** M02–M06 definišu dodatne radne tokove,
-ne obavezu da se zadrži njihov pretrpan raspored komandi.
-Završene stavke sa dokazima nalaze se u [COMPLETED.md](COMPLETED.md).
+Updated: 2026-11-14. Requirements come from the conversation and the
+[mockup catalog](README.md). **M08 governs interface hierarchy**; M02–M06 define
+additional workflows rather than requiring their superseded crowded controls.
+Completed items move to [COMPLETED.md](COMPLETED.md), preserving IDs and evidence.
 
-Ovo je backlog, ne tvrdnja da mokapovi predstavljaju gotovu aplikaciju. Sve
-stavke ostaju `[ ]` dok implementacija i kriterijumi prihvatanja nisu provereni.
-Postojeće osnove se proširuju i čuvaju; ne treba ih implementirati ponovo.
+This is a backlog, not a claim that the mockups are finished software. Keep items
+unchecked until implementation and acceptance checks pass. Extend existing
+foundations instead of implementing the same engine behavior twice.
 
-Prioriteti: **P0** = osnovni model/podaci/pouzdano čuvanje; **P1** = glavni prikazani
-tokovi i pristupačnost/teme; **P2** = napredne prikazane ili implicirane mogućnosti.
-ID oznake su stabilne radi issue-a, PR-ova i praćenja zavisnosti.
+Priority: **P0** = data/state/safe persistence; **P1** = primary workflows and
+accessibility/themes; **P2** = advanced shown or implied capabilities. IDs remain
+stable for issues, commits, and dependency tracking.
 
-## Postojeća osnova koju treba sačuvati
+## Existing foundations to preserve
 
-Pregled izvornog koda i postojećeg README-a, bez tvrdnje o novom runtime testiranju:
-
-| Oblast | Postojeća osnova | Šta nedostaje do mokapova |
+| Area | Existing foundation | Remaining design work |
 |---|---|---|
-| UI i docking | Avalonia, ribbon File/Review/View; pomeranje, floating i lokalno pamćenje panela (`DockWorkspace.cs`). | Nova hijerarhija M08, fleksibilni centralni dokumenti, tri istovremene strane, teme. |
-| EPUB izvor | Stablo resursa i naslova, više source tabova, read-only original, nacrti, XHTML provera i primena (`MainWindow.Editor.cs`). | Pravi code editor, WYSIWYG, linked split, CSS i drugi resursi koji su sada read-only. |
-| Tekst i diff | Projekcija knjige preko spine-a, diff, filteri, navigacija, ručna korekcija, restore, reviewed i Undo. | Objedinjeni režimi i dokument lokacije, paginacija, napredni merge i redo. |
-| PDF | Renderovanje, navigacija/zum, offset i segmentna kalibracija sidrima. | Pun treći pane, usklađeno praćenje lokacije i upravljanje pouzdanošću mapiranja. |
-| Provera | Struktura, CSS, fusnote, stranice, semantika i profil validacije. | Kontekstualni editor/inspektor i objedinjeni problems prikaz. |
-| Čuvanje | Prenosivi projekat, primena nacrta, export revizije, očuvanje neizmenjenih resursa. | Edit-only projekat, novo UI stanje i sidra selekcije pri svim novim režimima. |
-| Dizajn resursi | Ovaj commit dodaje katalog i 92 SVG/Avalonia geometrije sa light/dark pregledima. | Povezivanje sa aplikacijom i implementacija aplikacijske teme. |
+| UI | StudioWindow is the only production UI; the legacy MainWindow and its styles have been removed. | Complete action wiring, flexible docking, layout persistence, and remaining inspector tools. |
+| EPUB source | Resource/heading inspection, strict XHTML application, portable projects, and unchanged-resource preservation. | Advanced source editing, editable CSS/resources, structural commands, and complete linked editing. |
+| Text comparison | Spine-wide projection, Unicode-aware comparison, footnotes/page markers, correction, review status, and Undo. | Complete source comparison, stable selection, advanced merging, and asynchronous incremental work. |
+| PDF | Native rendering, page mapping, offsets, and calibration; the new UI has a real third pane. | Full linked navigation, anchor management, explicit verification, and detailed mapping provenance. |
+| Validation | Structure/CSS/footnote/page/metadata inspection and configurable export gating. | Contextual problem navigation and unified editor feedback. |
+| Assets | Eight mockups and 92 themeable SVG/Avalonia geometries with light/dark contact sheets. | Remaining command integration and complete runtime appearance coverage. |
 
-## 1. Shell, ribbon i hijerarhija — P1 — M08
+## 1. Application shell, ribbon, and hierarchy — P1 — M08
 
-- [ ] UI-02 Organizovati File, Home, Insert, Compare, Review, EPUB i View; sadržaj ribbona prati zadatak, ne prikazuje sve komande odjednom.
-- [ ] UI-03 Napraviti kompaktan ribbon: bliske ikone i labele, jasne grupe Sources/Changes/Review, bez razvlačenja razmaka po celoj širini.
-- [ ] UI-04 Zadržati sklapanje ribbona i tastaturnu prečicu; ne resetovati radni kontekst pri otvaranju taba.
-- [ ] UI-05 Ne uvoditi trajni široki red Mode/Editor/Layout/Scope; izbori su u menijima, lokalnom kontekstu i prečicama.
-- [ ] UI-06 Code/Split/Design prikazati kao diskretne tekstualne akcije u statusu aktivnog dokumenta ispod sadržaja, bez velikih pill dugmadi.
-- [ ] UI-07 Lokalni status prikazuje aktivni izvor/fajl; promene fokusa menjaju kontekst, ali sam prikaz nikad ne menja drugi dokument nenamerno.
-- [ ] UI-08 Globalni status prikazuje validaciju, lokalnu obradu, poziciju i zum bez dupliranja editor prekidača.
-- [ ] UI-09 Save i Export EPUB imaju jasnu hijerarhiju; disabled/busy/error stanja odgovaraju stvarnom stanju projekta.
-- [ ] UI-10 Uvesti command search sa pretragom naziva, prečicom i otvaranjem odgovarajuće komande/panela.
-- [ ] UI-11 Aktivni, hover, fokus, dirty i read-only statusi moraju biti različiti i dostupni tastaturi/čitaču ekrana.
-- [ ] UI-12 Lenjir ostaje isključen po početnom podešavanju; uključivanje kroz View je opciono i pamti se.
+- [ ] UI-02 Organize File, Home, Insert, Compare, Review, EPUB, and View around the current task instead of displaying every command at once.
+- [ ] UI-03 Keep the ribbon compact: closely grouped icons and labels, clear Sources/Changes/Review groups, and no full-width spacing between commands.
+- [ ] UI-04 Preserve ribbon collapse and its keyboard shortcut; expanding a ribbon tab must retain the working context.
+- [ ] UI-05 Do not add a permanent Mode/Editor/Layout/Scope switchboard; expose these choices through context, menus, and shortcuts.
+- [ ] UI-06 Place understated Code/Split/Design text actions in the active document status line below the content, without large pill buttons.
+- [ ] UI-07 The local status line identifies the active source and file; changing focus updates context without changing another document unintentionally.
+- [ ] UI-08 The global status line shows validation, local processing, position, and zoom without duplicating editor switches.
+- [ ] UI-09 Give Save and Export EPUB a clear hierarchy; disabled, busy, and error states must reflect the actual project state.
+- [ ] UI-10 Provide command search with names, keyboard access, and navigation to the selected command or panel.
+- [ ] UI-11 Distinguish active, hover, focus, dirty, and read-only states and expose them to keyboard users and screen readers.
+- [ ] UI-12 Keep the optional ruler hidden by default; expose it through View and remember the preference.
 
-Prihvatanje: na podrazumevanoj veličini prozora ne postoje odbačeni redovi iz M02;
-dokument počinje odmah ispod tabova i kratkih source zaglavlja. Pri minimalnoj
-podržanoj veličini kontrole ne prekrivaju tekst, a komande ostaju dostupne.
+Acceptance: The default application uses M08 hierarchy, with no discarded switchboard rows. Document content starts directly beneath tabs/source headers, and controls remain reachable at the supported minimum window size.
 
-## 2. Model režima i lokacije — P0 — svi ekrani
+## 2. Workspace state and document locations — P0 — All screens
 
-- [ ] MODE-05 Strukturna lokacija sadrži izvor, putanju resursa, element/tekstualni offset i smer selekcije; ne zavisi samo od broja reda ili piksela.
-- [ ] MODE-06 Prebacivanje prikaza čuva aktivni tab, selekciju, kursor, zum gde je smislen i približnu lokaciju čitanja.
-- [ ] MODE-08 Split ima jednu zajedničku document sesiju, dva prikaza i jedan dirty/undo model, umesto dve divergentne kopije.
-- [ ] MODE-09 Razlikovati view scope Current HTML/Entire EPUB od postojećeg compare sadržaja Main text/Footnotes/Main + footnotes.
-- [ ] MODE-10 Sačuvati režime i fokus u projektu ili lokalnoj radnoj sesiji uz verzionisanje i razuman fallback za stare projekte.
+- [ ] MODE-05 Represent a location with source, resource path, element/text offset, and selection direction rather than only line numbers or pixels.
+- [ ] MODE-06 Changing views preserves the active tab, selection, caret, appropriate zoom, and approximate reading location.
+- [ ] MODE-08 Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies.
+- [ ] MODE-09 Distinguish Current HTML/Entire EPUB view scope from Main text/Footnotes/Main + footnotes comparison content scope.
+- [ ] MODE-10 Persist modes and focus in the project or local session with versioning and a safe fallback for older projects.
 
-Prihvatanje: isti izmenjeni pasus može se otvoriti kroz sva tri editora i oba
-radna režima bez gubitka izmena. Nepodržane kombinacije ne proizvode lažni prikaz.
+Acceptance: Open the same edited paragraph in every supported editor/work mode without losing content. Unsupported combinations never pretend to render a valid alternative view.
 
-## 3. Dokument tabovi i radni prostor — P1 — M03/M04/M06/M08
+## 3. Document tabs and dockable workspace — P1 — M03/M04/M06/M08
 
-- [ ] WORK-01 Centralni dokument tabovi su odvojeni od tool window tabova; prikazuju naziv, dirty oznaku, close i tooltip sa punom putanjom/izvorom.
-- [ ] WORK-02 Više otvorenih HTML/CSS dokumenata zadržava nacrte, selekciju, scroll i kontekst čak i kad panel promeni dock region.
-- [ ] WORK-03 Prevlačenje i redosled tabova, otvaranje dodatnog taba i zatvaranje poštuju postojeća save/discard/cancel pravila.
-- [ ] WORK-04 Višestruke editor grupe i resizable splitteri podržavaju dva i tri istovremena izvora.
-- [ ] WORK-05 Differences/Book, Inspector/Structure, Correction, Validation i Find in EPUB mogu se dockovati, sakriti, pinovati i izdvojiti.
-- [ ] WORK-06 Povećati postojeći docking tako da hide/floating ne prekida aktivne komande, selekciju ili ažuriranje dokumenta.
-- [ ] WORK-07 Uvesti sačuvane rasporede Edit, Compare i PDF 3-way uz Reset layout.
-- [ ] WORK-08 Pamćenje rasporeda obuhvata grupe, veličine i vidljivost; floating prozori posle promene monitora ostaju dostupni.
-- [ ] WORK-09 Zatvaranje floating prozora vraća panel; meniji i tastatura nude alternativu drag-and-drop radnjama.
-- [ ] WORK-10 Sužavanje prostora sklapa manje važne panele; centralni tekst zadržava čitljivu minimalnu širinu.
+- [ ] WORK-01 Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip.
+- [ ] WORK-02 Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions.
+- [ ] WORK-03 Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts.
+- [ ] WORK-04 Support multiple editor groups and resizable splitters for two or three simultaneous sources.
+- [ ] WORK-05 Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float.
+- [ ] WORK-06 Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats.
+- [ ] WORK-07 Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout.
+- [ ] WORK-08 Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes.
+- [ ] WORK-09 Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop.
+- [ ] WORK-10 At narrower widths, collapse secondary panels while keeping the central text readable.
 
-## 4. WYSIWYG / Design i prikaz knjige — P0/P1 — M02/M03/M08
+Acceptance: Moving, floating, hiding, or restoring a panel retains document content, pending drafts, selection, and accessible navigation.
 
-- [ ] DESIGN-01 Implementirati pravi uređivi rich-text prikaz revizije, ne samo read-only projekciju teksta.
-- [ ] DESIGN-02 Čitati i upisivati semantički XHTML uz očuvanje ID-jeva, referenci, inline granica, fusnota, oznaka stranica i nepoznate dozvoljene strukture.
-- [ ] DESIGN-03 Predstaviti naslove, pasuse, liste, citate, isticanja, slike, tabele i fusnote bez tihog odbacivanja nepodržanog sadržaja.
-- [ ] DESIGN-04 Definisati podržani podskup CSS-a i jasan fallback; ne predstavljati ga kao proizvoljan browser sa potpunim CSS/JS izvršavanjem.
-- [ ] DESIGN-05 Obezbediti kursor, selekciju preko inline elemenata, copy/cut/paste i IME/Unicode unos, uključujući srpsku latinicu i ćirilicu.
-- [ ] DESIGN-06 Razdvojiti neutralnu proofing tipografiju, EPUB stilove i čitalačke preference; zum, tamni papir i display font ne menjaju izvoz.
-- [ ] DESIGN-07 Original ima read-only pregled i selekciju/kopiranje bez koda koji može da upiše promenu u original.
-- [ ] DESIGN-08 Diff i reviewed dekoracije su vizuelni sloj; ne smeju postati `<s>`, `<u>`, klase ili stilovi u serijalizovanom EPUB-u.
-- [ ] DESIGN-09 Izmena u WYSIWYG ažurira isti source model, validaciju i diff, uz debouncing i pouzdanu transakciju.
-- [ ] DESIGN-10 Nepodržani elementi ostaju sačuvani, prepoznatljivo prikazani i dostupni za Code/Structure uređivanje.
+## 4. WYSIWYG editing and book rendering — P0/P1 — M02/M03/M08
 
-## 5. Pages, Continuous i obuhvat EPUB-a — P0/P1 — M02/M03/M05
+- [ ] DESIGN-01 Implement an editable rich-text revision view rather than only a read-only text projection.
+- [ ] DESIGN-02 Read and write semantic XHTML while preserving IDs, references, inline boundaries, footnotes, page markers, and unknown permitted structures.
+- [ ] DESIGN-03 Render headings, paragraphs, lists, quotations, emphasis, images, tables, and footnotes without silently discarding unsupported content.
+- [ ] DESIGN-04 Define the supported CSS subset and a clear fallback; do not present the renderer as an unrestricted browser with complete CSS/JavaScript execution.
+- [ ] DESIGN-05 Support caret placement, selection across inline elements, copy/cut/paste, IME, and Unicode input including Serbian Latin and Cyrillic.
+- [ ] DESIGN-06 Separate neutral proofing typography, EPUB styles, and reading preferences; zoom, dark paper, and reading fonts must not alter exports.
+- [ ] DESIGN-07 Originals allow reading, selection, and copying without any write path to the original book.
+- [ ] DESIGN-08 Diff and reviewed decorations are view-only and must never become strike/underline tags, classes, or styles in serialized EPUB content.
+- [ ] DESIGN-09 WYSIWYG changes update the shared source model, validation, and comparison with debouncing and reliable transactions.
+- [ ] DESIGN-10 Keep unsupported elements intact, visibly identifiable, and accessible through Code/Structure editing.
 
-- [ ] FLOW-06 Prelazak na Current HTML bira fajl trenutne lokacije; povratak u Entire EPUB čuva tu lokaciju.
-- [ ] FLOW-07 Razlikovati renderovanu editor stranicu, štampanu oznaku stranice EPUB-a i fizički PDF indeks u svim statusima i navigaciji.
-- [ ] FLOW-08 Definisati veličinu stranice, margine, zum i ponašanje prelamanja kao view preference sa jasnim resetom.
-- [ ] FLOW-10 Za velike knjige koristiti lenjo učitavanje/virtualizaciju i očuvati selekciju i tačne lokacije pri recikliranju vidljivih blokova.
-- [ ] FLOW-11 Ne primenjivati nedozvoljeno uređivanje preko granice fajlova; ponuditi jasnu poruku ili eksplicitnu strukturnu komandu.
-- [ ] FLOW-12 Navigacija po naslovu, ID-ju, strani ili razlici radi u oba layout-a i oba scope-a.
+Acceptance: Edits survive Code/Design switching and export/reopen while retaining inline markup and structural identities. Unsupported rendering never silently deletes book content.
 
-## 6. Napredni code editor i linked split — P1/P2 — M04
+## 5. Pages, continuous flow, and EPUB scope — P0/P1 — M02/M03/M05
 
-- [ ] CODE-02 Folding, indentation guides, uparivanje tagova/zagrada, uvlačenje/odvlačenje i word wrap imaju nezavisne preference.
-- [ ] CODE-03 Autocomplete nudi važeće elemente, atribute, klase, ID-jeve, linkove i putanje resursa iz aktivnog EPUB-a.
-- [ ] CODE-04 Dijagnostika daje stvarni fajl, red, kolonu i opseg greške; problems stavka vodi na source lokaciju.
-- [ ] CODE-05 Format source je eksplicitna radnja sa undo; ne menja sadržaj teksta niti nestaje korisnički markup bez potvrđene transformacije.
-- [ ] CODE-06 Clean HTML prikazuje preview transformacija i posledice po tekst/strukturu pre primene.
-- [ ] CODE-07 Wrap/unwrap selection i rename tag proveravaju well-formedness i čuvaju selekciju i semantiku.
-- [ ] CODE-08 Go to line, find/replace, matching tag i navigacija do referenciranog resursa rade kroz tabove.
-- [ ] CODE-09 Omogućiti kontrolisano uređivanje CSS-a i potrebnih tekstualnih EPUB resursa koji su trenutno read-only, uz odgovarajuću validaciju.
-- [ ] CODE-10 Prikazati caret line/column, encoding, source tip i read-only/draft stanje u lokalnom statusu.
-- [ ] CODE-11 Split prikazuje source i uređivi Design istog dokumenta side-by-side, sa podesivim razdelnikom.
-- [ ] CODE-12 Selekcija source elementa osvetljava odgovarajući Design element; Design selekcija vodi na source i CSS/DOM inspektor.
-- [ ] CODE-13 Linked scrolling je opcion i semantički usidren; ručni scroll ostaje moguć bez rekurzivnog „skakanja”.
-- [ ] CODE-14 Neispravan privremeni source ostaje nacrt: poslednji validni Design je jasno označen zastarelim i ne pregazi source.
-- [ ] CODE-16 Opcioni horizontalni/vertikalni raspored splita i nezavisni zum/veličina source fonta čuvaju se lokalno.
+- [ ] FLOW-06 Switching to Current HTML selects the file at the current location; switching back to Entire EPUB retains that location.
+- [ ] FLOW-07 Distinguish rendered editor page numbers, printed EPUB page labels, and physical PDF page indices in status and navigation.
+- [ ] FLOW-08 Define page size, margins, zoom, and wrapping as view preferences with a clear reset action.
+- [ ] FLOW-10 Use lazy loading/virtualization for large books while retaining selections and accurate locations as visible blocks are recycled.
+- [ ] FLOW-11 Prevent unsupported edits across file boundaries; provide a clear explanation or an explicit structural command.
+- [ ] FLOW-12 Heading, ID, page, and change navigation works in both layouts and both view scopes.
 
-## 7. Napredno uređivanje sadržaja — P1/P2 — M03/M04
+Acceptance: Use at least two spine documents in each layout/scope. Boundaries remain visible metadata and each source resource exports independently.
 
-- [ ] EDIT-01 Stilovi Body, Heading 1–6, Quote, subtitle i postojeće klase knjige primenjuju se semantički.
-- [ ] EDIT-02 Podebljavanje, kurziv, underline i strikethrough imaju konzistentno ponašanje za mešovitu selekciju.
-- [ ] EDIT-03 Font, veličina, boja i highlight imaju politiku CSS klasa/pravila; izbeći nekontrolisano gomilanje inline stilova.
-- [ ] EDIT-04 Alignment, indent, before/after spacing i line spacing prikazuju stvarne vrednosti izabrane selekcije.
-- [ ] EDIT-05 Uređivanje numerisanih/nenumerisanih lista čuva odgovarajuću XHTML strukturu i ugnježđivanje.
-- [ ] EDIT-06 Insert/edit/remove link nudi postojeće ID-jeve i proverava interne ciljeve; blokirati izvršive URL-ove prema profilu.
-- [ ] EDIT-07 Insert image dodaje manifest resurs i uređuje alt tekst, dimenzije i opis uz bezbedne arhivske putanje.
-- [ ] EDIT-08 Table komande pokrivaju red/kolonu, zaglavlja i caption; sačuvati semantiku, ne pretvarati tabelu u sliku.
-- [ ] EDIT-09 Footnote komande kreiraju/menjaju noteref, telo i povratni link sa jedinstvenim ID-jevima.
-- [ ] EDIT-10 Omogućiti uređivanje pagebreak oznaka, njihovih labela i ID-jeva bez unošenja razmaka usred reči.
-- [ ] EDIT-11 Paste nudi plain text / retain supported formatting / match style i čisti nepodržani clipboard sadržaj bez izvršavanja skripti.
-- [ ] EDIT-12 Clear formatting i format painter rade na selekciji, ne uklanjaju linkove, fusnote ili semantičke ID-jeve nenamerno.
-- [ ] EDIT-13 Smart quotes, neraskidivi razmaci, soft hyphen i dijakritičke/OCR zamene su eksplicitne, jezički podesive i undo-able.
-- [ ] EDIT-14 Jezik dokumenta/elementa podržava sr-Latn, sr-Cyrl i druge BCP 47 oznake; nema tihog prepisivanja jezika cele knjige.
-- [ ] EDIT-15 Show formatting marks i opcioni ruler/whitespace view služe uređivanju, bez uticaja na izvoz.
-- [ ] EDIT-16 Undo/redo je transakcioni i zajednički za source, Design, korekciju, replace i strukturne komande.
-- [ ] EDIT-17 Dirty stanje, istorija i Apply draft ponašanje imaju dosledno značenje u svim editorima i tabovima.
+## 6. Advanced source editor and linked split — P1/P2 — M04
 
-## 8. Dvostruko vizuelno i code poređenje — P0/P1 — M02/M05/M08
+- [ ] CODE-02 Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap.
+- [ ] CODE-03 Autocomplete valid elements, attributes, classes, IDs, links, and resource paths from the active EPUB.
+- [ ] CODE-04 Diagnostics identify the actual file, line, column, and error range; selecting a problem navigates to its source.
+- [ ] CODE-05 Format source is an explicit undoable action and must not change text content or silently discard markup.
+- [ ] CODE-06 Clean HTML previews proposed transformations and their text/structure effects before applying them.
+- [ ] CODE-07 Wrap/unwrap selection and rename-tag commands check well-formedness while retaining selection and semantics.
+- [ ] CODE-08 Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs.
+- [ ] CODE-09 Allow controlled editing of CSS and required textual EPUB resources currently read-only, with appropriate validation.
+- [ ] CODE-10 Show caret line/column, encoding, source type, and read-only/draft state in the local status line.
+- [ ] CODE-11 Split displays source and editable Design side by side for the same document with a resizable divider.
+- [ ] CODE-12 Source element selection highlights the corresponding Design element; Design selection navigates to source and CSS/DOM inspection.
+- [ ] CODE-13 Linked scrolling is optional and uses semantic anchors; manual scrolling must not cause recursive jumping.
+- [ ] CODE-14 Invalid temporary source remains a draft: clearly label the last valid Design view as stale and never overwrite the invalid source.
+- [ ] CODE-16 Optionally support horizontal/vertical split layouts and independently persisted source font size and zoom.
 
-- [ ] DIFF-01 Dva istovremena panela jasno označavaju original i reviziju, fajlove i read-only/editable status.
-- [ ] DIFF-02 Semantic text compare ostaje nezavisan od podele fajlova/markup-a; ponuditi zasebni XHTML/CSS source compare.
-- [ ] DIFF-03 Code diff podržava side-by-side i inline prikaz sa tačnim brojevima redova po strani.
-- [ ] DIFF-05 Brisanje/dodavanje razlikuje se i oznakom/dekoracijom, ne samo bojom; tema menja kontrast oba sloja.
-- [ ] DIFF-06 Povezati selected change, dva editora, correction i inspector; navigacija ne gubi fokus korisničkog unosa.
-- [ ] DIFF-07 Sync scroll radi po tekstualnim/strukturnim sidrima, uz nezavisno isključivanje i različite širine/prelome.
-- [ ] DIFF-08 Pregledna diff mapa/minimap označava hunks i lokaciju i omogućava skok tastaturom ili mišem.
-- [ ] DIFF-09 Previous/Next change i postojeće prečice rade kroz fajlove, na oba scope-a i uz aktivne filtere.
-- [ ] DIFF-10 Kontrole ignore spacing/soft hyphens/include hidden i footnote scope ostaju eksplicitne i objašnjene.
-- [ ] DIFF-11 Moguće je razlikovati izmenu teksta, interpunkcije, nedostajuće reči, pasusa, stilova i semantike; ne obećavati nepouzdanu automatsku klasifikaciju kao činjenicu.
-- [ ] DIFF-12 Source diff ima pregled po fajlovima i prelazak Next file; različita imena/spine podele ne smeju pokvariti semantic compare.
-- [ ] DIFF-13 Izmena revizije osvežava samo potrebne diff delove i čuva izbor preko stabilnih sidara; jasno označiti zastarelo računanje.
-- [ ] DIFF-14 Razlikovati vizuelne dekoracije, source formatiranje i stvarno semantičko formatiranje; nikada ih serijalizovati kao diff markup.
+Acceptance: Source and Design share one draft; malformed source remains intact and cannot overwrite a valid book or be silently replaced by stale preview content.
 
-## 9. Trostruko poređenje i originalni PDF — P0/P1 — M06
+## 7. Advanced content editing — P1/P2 — M03/M04
 
-- [ ] PDF-02 PDF ima pun centralni pane jednake početne važnosti, ne samo thumbnail ili sakriven tab.
-- [ ] PDF-03 PDF ostaje read-only rasterizovan izvor, sa sopstvenim page input-om, previous/next, zoom-om, fit width/page i scroll-om.
-- [ ] PDF-04 Svi izvori imaju nezavisni zum i mogu pratiti istu semantičku lokaciju uz različite prelome i geometriju.
-- [ ] PDF-05 Iskoristiti postojeće pagebreak markere, offset i segmentna kalibraciona sidra; sačuvati rimske/nenumeričke labele.
-- [ ] PDF-06 Set/adjust/remove anchor povezuje izabrani EPUB marker/lokaciju sa fizičkom PDF stranom; pokazati efektivnu mapu i poreklo.
-- [ ] PDF-07 Jasno prikazati PDF indeks, štampanu stranu i aktivni EPUB dokument/pasus; ne izjednačavati različite numeracije.
-- [ ] PDF-08 Match PDF to text je opcion; nenadmašena/nepouzdana lokacija prikazuje se kao takva umesto lažne preciznosti.
-- [ ] PDF-09 Lokalno označavanje PDF regiona/pasusa moguće je tek uz postojeće koordinate ili korisnički izbor; page sidro samo po sebi ne daje bounding box reči.
-- [ ] PDF-10 „Verified against PDF” je eksplicitna korisnička radnja vezana za izmenu i stranicu/sidro; samo otvaranje ili mapiranje PDF-a ne potvrđuje tačnost.
-- [ ] PDF-11 PDF nema Code/Split/Design niti editable diff; boje izmena pripadaju EPUB poređenju, PDF referenca koristi zasebno neutralno označavanje.
-- [ ] PDF-12 Promena režima ili skrivanje PDF-a ne gubi njegove sidra/poziciju; zamena PDF-a validira i resetuje/potvrđuje zastarela sidra.
-- [ ] PDF-13 U tri kolone inspektor se može sklopiti; splitterima i keyboard rasporedom obezbediti upotrebljivu širinu svake strane.
-- [ ] PDF-14 PDF render keširati i učitavati van UI niti; navigacija velikim skenom ne blokira uređivanje.
+- [ ] EDIT-01 Apply Body, Heading 1–6, Quote, subtitle, and existing book classes semantically.
+- [ ] EDIT-02 Provide consistent bold, italic, underline, and strikethrough behavior for mixed selections.
+- [ ] EDIT-03 Define CSS class/rule policies for font, size, color, and highlight; avoid uncontrolled inline-style accumulation.
+- [ ] EDIT-04 Alignment, indentation, before/after spacing, and line spacing show actual values for the current selection.
+- [ ] EDIT-05 Edit ordered/unordered lists while preserving valid XHTML structure and nesting.
+- [ ] EDIT-06 Insert/edit/remove links using existing IDs and validate internal targets; block executable URLs under the active profile.
+- [ ] EDIT-07 Image insertion updates manifest resources and edits alternative text, dimensions, and descriptions using safe archive paths.
+- [ ] EDIT-08 Table commands cover rows, columns, headers, and captions while preserving table semantics rather than rasterizing content.
+- [ ] EDIT-09 Footnote commands create/edit noteref links, bodies, and backlinks with unique IDs.
+- [ ] EDIT-10 Edit pagebreak markers, labels, and IDs without inserting spaces inside words.
+- [ ] EDIT-11 Paste offers plain text, supported formatting, or matching the target style; sanitize unsupported clipboard content without executing scripts.
+- [ ] EDIT-12 Clear formatting and format painter affect the selection without unintentionally removing links, footnotes, or semantic IDs.
+- [ ] EDIT-13 Smart quotes, nonbreaking spaces, soft hyphens, and diacritic/OCR substitutions are explicit, language-aware, configurable, and undoable.
+- [ ] EDIT-14 Document/element language supports sr-Latn, sr-Cyrl, and other BCP 47 tags without silently changing the entire book language.
+- [ ] EDIT-15 Optional formatting marks, rulers, and whitespace display assist editing without changing exported content.
+- [ ] EDIT-16 Provide transactional Undo/Redo shared by source, Design, corrections, replacement, and structural commands.
+- [ ] EDIT-17 Dirty state, history, and Apply draft behavior have consistent meanings across editors and tabs.
 
-PDF OCR i automatsko dokazivanje tekstualne podudarnosti **nisu** obećani ovim
-mokapovima. Ako se naknadno uvode, zahtevaju zasebnu specifikaciju, dokaz pouzdanosti
-i odluku o lokalnoj obradi. PDF pane ne postaje treći merge-able XHTML izvor.
+Acceptance: Formatting and structural edits are semantic, undoable, validated, and limited to the intended revision content.
 
-## 10. Pregled izmena i korekcije — P0/P1 — M02/M05/M06/M08
+## 8. Visual and source comparison — P0/P1 — M02/M05/M08
 
-- [ ] REVIEW-01 Changes lista ima kompaktan excerpt, vrstu, putanju, pasus/liniju i stranicu kada je poznata.
-- [ ] REVIEW-02 Pretraga/filter All/Pending/Reviewed i grupisanje po fajlu rade bez gubitka odabira kada je promena i dalje vidljiva.
-- [ ] REVIEW-05 Accept zadržava revidirani tekst i beleži odluku; Reject/Restore original vraća baseline za precizan hunk. Semantiku imenovati dosledno u UI-ju.
-- [ ] REVIEW-08 Accept all in file/batch radnje imaju scope, preview broja izmena i transakcioni undo; ne smeju preći na nevidljive fajlove nenamerno.
-- [ ] REVIEW-09 Merge dugme/gutter strelica ima jasan smer i dostupno ime; original se nikada ne prepisuje.
-- [ ] REVIEW-10 Review odluke pratiti stabilnim identitetom/sadržajem, konzervativno invalidirati kada se odgovarajući tekst promeni.
-- [ ] REVIEW-11 Čuvati ručne PDF provere uz identitet promene i sidro; pomerena/izmenjena promena ne nasleđuje automatski verifikaciju.
-- [ ] REVIEW-12 Correction, source drafts i Undo imaju jedinstvenu politiku za nerešene nacrte i poruke o konfliktu.
+- [ ] DIFF-01 Two simultaneous panes clearly identify original/revision, file names, and read-only/editable roles.
+- [ ] DIFF-02 Keep semantic text comparison independent of file splits and markup; offer separate XHTML/CSS source comparison.
+- [ ] DIFF-03 Source comparison supports side-by-side and inline views with accurate line numbers for each side.
+- [ ] DIFF-05 Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast.
+- [ ] DIFF-06 Connect the selected change, both editors, Correction, and Inspector without stealing typing focus.
+- [ ] DIFF-07 Synchronize scrolling through semantic/structural anchors, with an independent off switch and support for different widths/wrapping.
+- [ ] DIFF-08 Provide a change overview/minimap showing hunks and location with keyboard and mouse navigation.
+- [ ] DIFF-09 Previous/Next change and existing shortcuts work across files, both scopes, and active filters.
+- [ ] DIFF-10 Keep ignore spacing/soft hyphens/include hidden and footnote scope explicit and explained.
+- [ ] DIFF-11 Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact.
+- [ ] DIFF-12 Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison.
+- [ ] DIFF-13 After revision edits, recompute necessary diff regions, retain selection through stable anchors, and clearly mark stale results.
+- [ ] DIFF-14 Keep visual decorations, source formatting, and semantic formatting distinct; never serialize comparison decorations as book markup.
 
-## 11. EPUB explorer, DOM/CSS i metapodaci — P1/P2 — M03/M04/M08
+Acceptance: Comparison remains correct across different wrapping/file splits, and view decorations never become exported markup.
 
-- [ ] EPUB-01 Stablo pokazuje spine, sve resurse, grupe Text/Styles/Images/Fonts, naslove i ID-jeve, uz read-only status originala.
-- [ ] EPUB-02 Izbor naslova/ID-ja vodi do aktivnog Code/Design prikaza i odgovarajuće lokacije.
-- [ ] EPUB-03 Dodavanje/rename/remove/reorder fajlova je eksplicitna operacija koja atomarno ažurira manifest, spine i interne reference.
-- [ ] EPUB-04 Inspektor Text prikazuje i menja stil, font, pasus, jezik i semantički tag za aktuelnu selekciju.
-- [ ] EPUB-05 Structure prikazuje DOM i breadcrumb; selekcija DOM-a, source-a i Design-a međusobno se povezuje.
-- [ ] EPUB-06 CSS inspektor razlikuje zadate i computed vrednosti, naslednost, selektor i source lokaciju pravila.
-- [ ] EPUB-07 Bezbedno uređivati klasu, ID i dozvoljene atribute sa proverom pokvarenih referenci i jedinstvenosti.
-- [ ] EPUB-08 TOC editor prikazuje hijerarhiju, ciljeve i spine redosled i proverava svaku promenu pre primene.
-- [ ] EPUB-09 Metadata editor pokriva naslov, autora, jezik, identifikator i postojeće metapodatke; izmena ne briše nepoznata polja.
-- [ ] EPUB-10 Slike, fontovi i ostali binarni resursi imaju inspect/preview i bezbednu zamenu; nije svaki fajl source editor.
-- [ ] EPUB-11 PDF source u inspektoru može biti sklopljen/preview; puni treći pane ostaje zaseban workflow.
+## 9. Three-way comparison and original PDF — P0/P1 — M06
 
-## 12. Pretraga i zamena — P1/P2 — M03/M04/M05
+- [ ] PDF-02 Give the PDF a full central pane with equal initial importance rather than a thumbnail or hidden tab.
+- [ ] PDF-03 Keep PDF as a read-only rendered source with its own page entry, previous/next, zoom, fit width/page, and scrolling.
+- [ ] PDF-04 Each source has independent zoom and can follow the same semantic location despite different wrapping and geometry.
+- [ ] PDF-05 Reuse pagebreak markers, offset, and segmented calibration anchors, including Roman-numeral and nonnumeric labels.
+- [ ] PDF-06 Set/adjust/remove anchors link a selected EPUB marker/location to a physical PDF page and show the effective mapping and provenance.
+- [ ] PDF-07 Clearly display PDF index, printed page label, and active EPUB document/paragraph without conflating their numbering.
+- [ ] PDF-08 Following PDF to text is optional; unresolved or unreliable locations must remain visibly unresolved instead of implying false precision.
+- [ ] PDF-09 Highlight a PDF word/paragraph region only when coordinates or a user-selected region exist; a page anchor alone supplies no word bounding box.
+- [ ] PDF-10 Verified against PDF requires an explicit user action tied to the change and page/anchor; opening or mapping a PDF is not verification.
+- [ ] PDF-11 PDF has no Code/Split/Design or editable diff; EPUB changes and PDF reference highlighting use distinct representations.
+- [ ] PDF-12 Hiding/changing modes retains PDF anchors and position; replacing PDF validates and resets/confirms stale mappings.
+- [ ] PDF-13 Allow Inspector collapse in three-column mode and provide usable pane widths through splitters and keyboard layout controls.
+- [ ] PDF-14 Cache PDF rendering and perform it off the UI thread so navigating a large scan does not block editing.
 
-- [ ] FIND-01 Pretraga trenutnog dokumenta, cele revizije/EPUB-a i izmena ima jasno označen cilj.
-- [ ] FIND-02 Odvojiti rendered-text i raw-source pretragu kako tagovi i skriveni sadržaj ne bi davali neočekivane rezultate.
-- [ ] FIND-03 Match case, whole word, regex i Unicode ponašanje su eksplicitni; ne uklanjati srpske dijakritike prećutno.
-- [ ] FIND-04 Rezultati sadrže fajl, excerpt i stvarnu source/semantic lokaciju; Next/Previous i otvaranje rezultata rade u svim editorima.
-- [ ] FIND-05 Replace prikazuje selekciju i radi samo u uređivoj reviziji; Replace all ima preview i transakcioni undo.
-- [ ] FIND-06 Tekstualna zamena preko inline oznaka čuva strukturu; granice fajlova i neprihvatljive regex transformacije daju razumljivu poruku.
-- [ ] FIND-07 Zadržati pretragu kao kompaktan donji tool window; ne dodavati novi trajni gornji toolbar.
+Acceptance: Show all three sources with independent controls. Calibration and unresolved mappings remain explicit; verification requires an actual user decision.
 
-## 13. Validacija i bezbednost sadržaja — P0/P1 — svi ekrani
+PDF OCR and automatic proof of textual equivalence are not promised by these mockups. They require a separate specification and reliability evidence if introduced. A PDF reference never becomes a third mergeable XHTML source.
 
-- [ ] VALID-01 Proveravati well-formed XHTML, arhivske putanje, interne veze, ID-jeve, footnote/backlink i pagebreak integritet pre primene.
-- [ ] VALID-02 Postojeći profil elemenata/atributa/klasa/CSS/metapodataka radi i za WYSIWYG, source i batch izmene.
-- [ ] VALID-03 Problems/Validation razlikuje error, warning i suggestion sa opisom, pravilom, lokacijom i source jump-om.
-- [ ] VALID-04 „No issues” i brojači označavaju poslednju proverenu verziju i scope; ne ostavljati zeleno stanje tokom zastarele/neuspele provere.
-- [ ] VALID-05 Skripte, event handleri, izvršivi URL-ovi i spoljni resursi se ne izvršavaju kroz preview; zadržati lokalnu obradu.
-- [ ] VALID-06 Neispravni nacrti ne prepisuju validnu knjigu; Save/Export objašnjava i fokusira blokirajuću grešku.
-- [ ] VALID-07 Export gate koristi aktivni profil i semantičke greške; promena profila je eksplicitna i sačuvana.
-- [ ] VALID-08 EPUBCheck razlikovati od interne validacije; ponuditi integraciju ili dokumentovan spoljašnji korak bez lažne tvrdnje o punoj kompatibilnosti.
-- [ ] VALID-09 Izvoz JSON izveštaja uključuje scope, verziju i lokacije; ne sadrži UI-only diff dekoracije.
+## 10. Review queue and corrections — P0/P1 — M02/M05/M06/M08
 
-## 14. Projekat, Save i Export — P0 — svi ekrani
+- [ ] REVIEW-01 Each Changes entry shows a concise excerpt, type, path, paragraph/line, and page when known.
+- [ ] REVIEW-02 Search, All/Pending/Reviewed filters, and grouping by file retain the selected change when it remains visible.
+- [ ] REVIEW-05 Accept retains the revision and records the decision; Reject/Restore original restores the exact baseline hunk. Use consistent command semantics.
+- [ ] REVIEW-08 Accept all in file and batch commands have an explicit scope, preview counts, and transactional Undo; never silently include hidden files.
+- [ ] REVIEW-09 Merge buttons/gutter arrows clearly show direction and accessible names; never overwrite the original.
+- [ ] REVIEW-10 Track review decisions by stable identity/content and conservatively invalidate them when corresponding text changes.
+- [ ] REVIEW-11 Tie manual PDF verification to change identity and anchor; moved or edited changes must not silently inherit verification.
+- [ ] REVIEW-12 Correction, source drafts, and Undo follow one policy for unresolved drafts and conflict messages.
 
-- [ ] SAVE-01 Prenosivi projekat podržava original, reviziju i opcioni PDF, kao i Edit-only sesiju sa jednom knjigom.
-- [ ] SAVE-02 Verzionisati novo stanje: review odluke, PDF sidra/provere, validacioni profil, otvoreni dokumenti i editor lokacije.
-- [ ] SAVE-03 Apply/Save/Export tretiraju sve otvorene draftove dosledno i ne preskaču CSS ili dokument van aktivnog taba.
-- [ ] SAVE-04 Save je atomaran, sa jasnim greškama i dirty statusom; neuspešan upis ne prikazuje „Saved”.
-- [ ] SAVE-05 Export pravi novu kopiju revizije, nikada ne menja original/PDF, i održava EPUB mimetype/manifest/spine/encoding pravila.
-- [ ] SAVE-06 Neizmenjeni resursi ostaju bajt-po-bajt očuvani; dokumentovati dozvoljene source serijalizacione razlike izmenjenih resursa.
-- [ ] SAVE-07 UI teme, zum, page canvas, lenjir i neutralni reading font ne ulaze u izvoz knjige.
-- [ ] SAVE-08 Otvaranje drugog projekta, zamena ulaza, zatvaranje taba/prozora i aplikacije poštuje save/discard/cancel uz sve draftove.
-- [ ] SAVE-09 Podržati crash recovery/oporavak nacrta sa jasnim izborom verzije; ne tvrditi da je recovery isto što i korisnički Save.
-- [ ] SAVE-10 Zadržati otvaranje starih projekata ili dati jasan kompatibilnosni razlog bez tihog gubitka stanja.
+Acceptance: Review-only actions leave book bytes unchanged. Corrections apply atomically before selection advances and preserve the current change on failure.
 
-## 15. Light / Dark / System i ikonice — P1 — dodatni zahtev korisnika
+## 11. Explorer, DOM/CSS, and metadata — P1/P2 — M03/M04/M08
 
-- [ ] THEME-02 Ukloniti hardkodovane UI boje iz shell-a, panela, menija, editor statusa, popup-a i floating prozora u korist zajedničkih theme resursa.
-- [ ] THEME-03 Tema obuhvata code syntax, selekciju, caret, diff tekst/podlogu, minimap, validation i hover/focus/disabled stanja.
-- [ ] THEME-04 Posebno kontrolisati document canvas/paper i tekst: omogućiti tamni dokument ili svetli papir u tamnoj aplikaciji, bez promene EPUB-a.
-- [ ] THEME-05 Originalni PDF ostaje veran skenu; opcioni noćni prikaz je display-only i ne menja PDF ili dokazni prikaz bez jasne indikacije.
-- [ ] THEME-06 Povezati 92 isporučene geometrije sa stvarnim komandama; ne koristiti generisanu PNG tablu kao sprite.
-- [ ] THEME-07 Isti SVG koristi `currentColor` ili vektorsku/alfa masku; Avalonia koristi `StreamGeometry` i dinamički Stroke brush. Nema duplih light/dark path fajlova.
-- [ ] THEME-08 Za spoljašnji SVG/Image obezbediti renderer/masku ili koristiti native geometriju; ne pretpostaviti da nasleđuje parent foreground.
-- [ ] THEME-09 Definisati normal/muted/selected/success/danger/warning/disabled brushes za obe teme; `themes.json` je početna specifikacija.
-- [ ] THEME-10 Proveriti oba contact sheet-a i stvarne kontrole na 16/20/24 px, različitim DPI i OS high-contrast temi.
-- [ ] THEME-11 Obezbediti najmanje 4.5:1 za normalni UI tekst i 3:1 za relevantne ikone/fokus prema stvarnoj podlozi; disabled stanje je odvojeno.
-- [ ] THEME-12 Svaki status koristi oblik/tekst pored boje; svetli i tamni prikaz ne menjaju značenje Accept/Reject/Reviewed/Warning.
-- [ ] THEME-13 Sačuvati brand logo kao poseban asset sa proverljivim kontrastom, ne maskirati semantičke ikonice logotipom.
-- [ ] THEME-14 Dodati dark-mode ekvivalente ključnih aplikacijskih mokapova posle povezivanja theme resursa; trenutno su dostavljeni dark pregledi ikonica, ne dark runtime aplikacije.
+- [ ] EPUB-01 Show spine order, all resources, Text/Styles/Images/Fonts groups, headings, IDs, and read-only original status in the tree.
+- [ ] EPUB-02 Selecting a heading/ID navigates to the active Code/Design view and its actual location.
+- [ ] EPUB-03 Add/rename/remove/reorder files through explicit operations that atomically update manifest, spine, and internal references.
+- [ ] EPUB-04 The Text inspector displays and edits style, font, paragraph settings, language, and semantic tag for the current selection.
+- [ ] EPUB-05 Structure shows the DOM and breadcrumb, with linked DOM/source/Design selection.
+- [ ] EPUB-06 CSS inspection distinguishes specified/computed values, inheritance, selector, and source rule location.
+- [ ] EPUB-07 Safely edit class, ID, and permitted attributes while validating references and uniqueness.
+- [ ] EPUB-08 The table-of-contents editor shows hierarchy, targets, and spine order and validates every applied change.
+- [ ] EPUB-09 Metadata editing covers title, author, language, identifier, and existing metadata without deleting unknown fields.
+- [ ] EPUB-10 Images, fonts, and other binary resources have inspection/preview and safe replacement; not every resource is a source editor.
+- [ ] EPUB-11 Allow a collapsed PDF source preview in Inspector while retaining the full third-pane workflow.
 
-## 16. Pristupačnost, lokalizacija i performanse — P1/P2
+Acceptance: Resource/DOM/CSS commands update the actual model and all affected references atomically, without dropping unknown permitted data.
 
-- [ ] QUALITY-01 Ribbon, meniji, dokument tabovi, statusni izbori i paneli dostupni su tastaturi sa vidljivim fokusom i logičnim redosledom.
-- [ ] QUALITY-02 Ikone imaju smislen accessible name; tooltip nije jedini način razumevanja komande. Code/Split/Design najavljuje aktivni prikaz.
-- [ ] QUALITY-03 Najave promene selekcije, problema i završenog Save-a ne spam-uju čitač ekrana pri svakom scroll-u ili kucanju.
-- [ ] QUALITY-04 Podržati skaliranje fonta/DPI bez klipovanja sitnih statusnih kontrola; artwork može biti diskretan, hit area ostaje upotrebljiv.
-- [ ] QUALITY-05 Centralizovati UI stringove za srpski/engleski i poštovati OS prečice Ctrl/Cmd bez menjanja jezika knjige.
-- [ ] QUALITY-06 Dugačke putanje/naslovi imaju truncation i puni dostupni naziv, ne razvlače ribbon ili prekrivaju dokument.
-- [ ] QUALITY-07 Učitavanje, paginacija, PDF render, diff i validacija imaju cancellation i progress; zastareli task ne prepisuje noviji rezultat.
-- [ ] QUALITY-08 Veliki EPUB i skenirani PDF testirati za responsive scrolling, memoriju i čuvanje, uz objavljene merene budžete pre prihvatanja.
-- [ ] QUALITY-09 Windows/Linux/macOS imaju jednako dostupne osnovne tokove, native file dijaloge i ponašanje floating prozora.
-- [ ] QUALITY-10 Sve operacije nad knjigom ostaju lokalne; command search, ikone, preview i validacija ne zahtevaju mrežu za osnovni rad.
+## 12. Find and replace — P1/P2 — M03/M04/M05
 
-## Redosled isporuke i prihvatanje
+- [ ] FIND-01 Clearly identify whether search targets the current document, complete revision/EPUB, or changes.
+- [ ] FIND-02 Separate rendered-text and raw-source searches to avoid surprising matches in tags or hidden content.
+- [ ] FIND-03 Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics.
+- [ ] FIND-04 Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors.
+- [ ] FIND-05 Replace previews the selection and affects only editable revision content; Replace all has preview and transactional Undo.
+- [ ] FIND-06 Text replacement across inline tags preserves structure; file boundaries and unsupported regex transformations produce clear errors.
+- [ ] FIND-07 Keep search in a compact bottom tool window instead of adding another permanent top toolbar.
 
-1. **Osnova:** MODE, model lokacije, transakcije/undo, SAVE i VALID. Prvo dokazati
-   bezbedan round-trip na postojećim primerima i knjizi sa fusnotama/stranicama.
-2. **Shell i teme:** UI M08, WORK, THEME i integracija ikonica. Proveriti oba
-   appearance-a i tastaturu pre širenja kontrola po svim ekranima.
-3. **Editori:** DESIGN/FLOW i CODE linked split; zatim napredni EDIT/EPUB/FIND.
-4. **Poređenje:** DIFF/REVIEW i PDF 3-way sa tačnim sidrima i ručnom verifikacijom.
-5. **Završna provera:** podržane kombinacije ispod, performanse i cross-platform
-   smoke testovi. Označiti pojedinačne stavke završenim samo uz dokaz u PR-u.
+Acceptance: Search scope is explicit; replacement preserves markup, respects resource boundaries, and is reversible.
 
-| Workflow | Obavezni dokaz prihvatanja |
+## 13. Validation and content safety — P0/P1 — All screens
+
+- [ ] VALID-01 Validate well-formed XHTML, archive paths, internal links, IDs, footnote/backlink integrity, and pagebreak markers before applying edits.
+- [ ] VALID-02 Apply the existing element/attribute/class/CSS/metadata profile to WYSIWYG, source, and batch changes.
+- [ ] VALID-03 Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation.
+- [ ] VALID-04 No issues and counters identify the last validated version/scope; never retain a green success state for stale or failed validation.
+- [ ] VALID-05 Preview never executes scripts, event handlers, executable URLs, or external resources; preserve local processing.
+- [ ] VALID-06 Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them.
+- [ ] VALID-07 Export uses the active profile and semantic errors; profile changes are explicit and persisted.
+- [ ] VALID-08 Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence.
+- [ ] VALID-09 JSON report export includes scope, version, and locations and excludes view-only comparison decorations.
+
+Acceptance: Validation identifies its source version/scope and blocks unsafe application/export without destroying drafts.
+
+## 14. Projects, saving, and export — P0 — All screens
+
+- [ ] SAVE-01 Portable projects support original, revision, optional PDF, and a single-book Edit-only session.
+- [ ] SAVE-02 Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations.
+- [ ] SAVE-03 Apply/Save/Export treat all open drafts consistently, including CSS and inactive document tabs.
+- [ ] SAVE-04 Save atomically with clear errors and correct dirty state; failed writes must never display Saved.
+- [ ] SAVE-05 Export a new revision copy, never modify original/PDF, and maintain EPUB mimetype, manifest, spine, and encoding requirements.
+- [ ] SAVE-06 Preserve unchanged resource bytes exactly and document permitted serialization differences for edited resources.
+- [ ] SAVE-07 Application theme, zoom, page canvas, rulers, and neutral reading fonts never enter book exports.
+- [ ] SAVE-08 Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft.
+- [ ] SAVE-09 Provide crash recovery with explicit version selection; recovery is not the same as a user Save.
+- [ ] SAVE-10 Open older projects or explain incompatibility without silently losing state.
+
+Acceptance: Save/reopen retains project content and supported state; failures/cancellation never claim success or lose drafts.
+
+## 15. Light/Dark/System and icons — P1 — Additional user requirement
+
+- [ ] THEME-02 Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources.
+- [ ] THEME-03 Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states.
+- [ ] THEME-04 Control document canvas/paper and text separately: allow dark documents or light paper in a dark app without changing EPUB content.
+- [ ] THEME-05 Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data.
+- [ ] THEME-06 Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite.
+- [ ] THEME-07 Use one SVG geometry with currentColor or a vector/alpha mask; Avalonia uses StreamGeometry and a dynamic stroke brush, without duplicate light/dark paths.
+- [ ] THEME-08 External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them.
+- [ ] THEME-09 Define normal/muted/selected/success/danger/warning/disabled brushes for both themes, using themes.json as the initial specification.
+- [ ] THEME-10 Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast.
+- [ ] THEME-11 Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately.
+- [ ] THEME-12 Every status uses shape/text as well as color; themes must preserve Accept/Reject/Reviewed/Warning meanings.
+- [ ] THEME-13 Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding.
+- [ ] THEME-14 Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI.
+
+Acceptance: Check Light/Dark/System, shared icon paths, readable text/diff/caret, floating windows, and unchanged exported content.
+
+## 16. Accessibility, localization, and performance — P1/P2 — All screens
+
+- [ ] QUALITY-01 Ribbon, menus, document tabs, status actions, and panels support keyboard navigation with visible focus and logical ordering.
+- [ ] QUALITY-02 Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view.
+- [ ] QUALITY-03 Selection, problem, and save announcements do not flood screen readers on every scroll or keystroke.
+- [ ] QUALITY-04 Support font/DPI scaling without clipping small status actions; discreet artwork still has usable hit targets.
+- [ ] QUALITY-05 Centralize UI strings for English/Serbian localization and respect Ctrl/Cmd conventions without changing the book language.
+- [ ] QUALITY-06 Long paths/titles truncate with full accessible labels and never stretch the ribbon or overlap document content.
+- [ ] QUALITY-07 Loading, pagination, PDF rendering, comparison, and validation support progress/cancellation; stale work never overwrites newer results.
+- [ ] QUALITY-08 Test large EPUBs/scans for responsive scrolling, memory use, and saving, with measured budgets before acceptance.
+- [ ] QUALITY-09 Provide equivalent core workflows, native file dialogs, and floating-window behavior on Windows, Linux, and macOS.
+- [ ] QUALITY-10 Keep basic book operations local; command search, icons, preview, and validation must not require network access.
+
+Acceptance: Exercise core workflows with keyboard, scaling, supported platforms, and representative large local documents.
+
+## Delivery order and acceptance matrix
+
+1. **Foundations:** independent modes/locations, transactions/history, saving, and validation. Prove safe round trips on sample books with footnotes/page markers.
+2. **Shell/themes:** M08 hierarchy, workspace behavior, appearance, and icons. Check both appearances and keyboard access before multiplying controls.
+3. **Editors:** Design/flow and linked source editing, followed by advanced formatting, structure, and search.
+4. **Comparison:** review/merge and PDF three-way workflows with accurate anchors and explicit verification.
+5. **Final checks:** supported combinations below, measured performance, and platform smoke tests. Close each item only with evidence.
+
+| Workflow | Required acceptance evidence |
 |---|---|
-| Edit · Design · Current HTML | Unos/formatiranje/fusnota → Code → Save → reopen → Export; očuvana struktura i Undo/Redo. |
-| Edit · Design · Entire EPUB | Pages i Continuous kroz najmanje dva spine fajla; granice vidljive, izvoz ih ne dodaje u sadržaj. |
-| Edit · Split | Source/Design selekcija i izmena u oba smera; privremeno nevažeći XHTML ne uništava validni model. |
-| Compare · Design | Original/revizija ostaju poravnati po smislu pri različitim prelomima; reviewed nije izmena teksta. |
-| Compare · Code | Inline/side-by-side i prelazak između fajlova; merge menja samo reviziju i ne upisuje diff dekoracije. |
-| PDF 3-way | Tri puna panela, nezavisni zum, kalibracija numeričkog i nenumeričkog markera, nerešena mapa i ručna PDF provera. |
-| Promena režima | Dirty draft, selekcija, aktivni dokument i undo sačuvani pri svakom podržanom prelasku. |
-| Teme | Light/Dark/System, isti icon paths, čitljiv tekst/diff/caret, floating prozori i neizmenjen sadržaj izvoza. |
-| Projekat i greške | Save/reopen starog i novog projekta, otkazan dijalog, nevažeći draft, neuspeo export i oporavak bez gubitka podataka. |
+| Edit · Design · Current HTML | Type/format/add a footnote, switch to Code, save/reopen/export, and retain structure plus Undo/Redo. |
+| Edit · Design · Entire EPUB | Pages and Continuous cross at least two spine files; visible boundaries do not enter exported content. |
+| Edit · Split | Selection/editing works in both directions; temporary invalid XHTML does not destroy the valid model. |
+| Compare · Design | Original/revision align semantically despite different wrapping; Reviewed never changes text. |
+| Compare · Code | Inline/side-by-side and cross-file navigation; merging changes only revision content and never exports decorations. |
+| PDF three-way | Three full panes, independent zoom, numeric/nonnumeric calibration, unresolved mapping, and explicit manual verification. |
+| Mode changes | Retain dirty drafts, selection, active document, and history across every supported transition. |
+| Appearance | Light/Dark/System, shared icon geometry, readable text/diff/caret, floating windows, and unchanged exports. |
+| Persistence/errors | Old/new project round trips, cancelled dialogs, invalid drafts, failed export, and recovery without data loss. |
 
-Novi testovi treba da štite ove ishode i očuvanje sadržaja. Vizuelno usaglašavanje
-proveravati prema M08, a ne testovima koji samo ponavljaju strukturu kontrola.
+Tests should protect these outcomes and content preservation. Review visual alignment
+against M08 rather than tests that merely repeat the control hierarchy.

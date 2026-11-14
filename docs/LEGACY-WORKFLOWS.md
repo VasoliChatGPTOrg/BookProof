@@ -1,65 +1,136 @@
-# Raniji interfejs i postojeća jezgrena logika
+# Historical interface and existing core semantics
 
-Izvorni `MainWindow` i njegovi stilovi uklonjeni su iz aplikacijskog projekta.
-Ovaj dokument čuva istorijski opis ranijeg interfejsa i semantiku njegovih
-postojećih tokova. Novi `StudioWindow` je podrazumevani UI. Dostupnost pojedinačnih
-migriranih komandi prati se u [COMPLETED.md](design/COMPLETED.md), a preostali rad
-u [FEATURES.md](design/FEATURES.md). Ovaj istorijski opis nije obećanje da je svaka
-komanda već povezana u novom interfejsu.
+The original MainWindow and its styles have been removed from the application.
+This document preserves the previous interface's workflow descriptions and core
+semantics. StudioWindow is the only production UI. [COMPLETED.md](design/COMPLETED.md)
+tracks migrated behavior; [FEATURES.md](design/FEATURES.md) tracks remaining work.
+A historical description is not a claim that every command is already connected
+in the new workspace.
 
-## Radni prostor, ribon i tabovi
+## Workspace, ribbon, and tabs
 
-Otvaranje knjiga, PDF-a i projekta nalazi se na ribonu **File**. Poređenje i njegovi filteri su na **Review**, a **View** ponovo otvara svaki skriveni panel i vraća početni raspored. Dugme `⌃` ili `Ctrl+F1` sklapa ribon; klik na njegov tab ga ponovo otvara.
+The previous File ribbon opened books, PDF, and projects. Review contained
+comparison filters; View reopened hidden panels/reset the layout. Ctrl+F1
+collapsed the ribbon, and selecting its tab expanded it.
 
-Paneli **Differences**, **EPUB files**, **Original**, **Revision**, **HTML editor**, **Inspection**, **PDF source** i **Corrections** imaju tabove. Prevlačenjem naslova taba panel se premešta u levu, srednju, desnu ili donju grupu; unutar grupe se menja redosled. Prevlačenje izvan radnog prostora otvara zaseban prozor. Meni `⋯` uz svaki tab nudi eksplicitne komande za pristajanje, odvajanje i skrivanje. Zasebni prozori mogu da se pomeraju i povećavaju; njihovo zatvaranje vraća panel u radni prostor. Razdelnici menjaju širinu i visinu grupa. Raspored se pamti lokalno; **View → Reset layout** vraća početni raspored. Original i revizija su početno prikazani jedan pored drugog, dok PDF deli desnu grupu kao poseban tab.
+Differences, EPUB files, Original, Revision, HTML editor, Inspection, PDF source,
+and Corrections were tabbed panels. Dragging titles moved/reordered panels across
+left, center, right, and bottom groups. Dragging outside floated a native window;
+the tab menu also exposed dock/float/hide commands. Closing a floating window
+redocked it. Splitters resized groups and the layout persisted locally. The
+initial layout displayed original/revision side by side with PDF as another tab
+in the right group.
 
-## HTML editovanje i struktura EPUB-a
+## HTML editing and EPUB structure
 
-**View → EPUB files** otvara stablo sa redosledom čitanja (*spine*), svim putanjama arhive i naslovima/identifikatorima unutar HTML/XHTML dokumenata. Mogu da se pretražuju fajlovi i naslovi. Izbor fajla otvara njegov source u posebnom tabu HTML editora; izbor naslova ili obeleženog elementa postavlja kursor na njegovu lokaciju. Mogu da budu otvoreni različiti fajlovi i sačuvani nezavršeni nacrti u više tabova. Original i ostali resursi, npr. OPF, CSS i slike, dostupni su za čitanje; HTML/XHTML sadržaj revizije može da se menja.
+The resource tree listed spine order, archive paths, headings, and IDs. Searching
+filtered files/headings. Selecting a file opened source; selecting a heading/ID
+navigated to its source offset. Multiple documents retained drafts. Originals and
+noncontent resources such as OPF/CSS/images were read-only; revision XHTML was
+editable.
 
-**Review → Edit change in HTML** vodi do dokumenta izabrane razlike. Inspektor ima **Edit selected HTML** za odlazak do lokacije elementa. `*` označava neprimenjeni nacrt. **Apply all HTML drafts** ili `Ctrl+Enter` / `Cmd+Enter` proverava sve nacrte i tek onda menja reviziju. Neispravan XHTML ostavlja knjigu neizmenjenu i prikazuje grešku uz naziv fajla. Promene ponovo računaju poređenje i validaciju, resetuju oznake pregleda i mogu da se vrate komandom **Undo**. **Discard current draft** odbacuje izmene samo aktivnog nacrta.
+Edit change in HTML opened the selected change's resource; inspection could also
+navigate to source. An asterisk marked unapplied drafts. Apply all HTML drafts or
+Ctrl+Enter/Cmd+Enter validated every draft before changing the revision. Invalid
+XHTML retained the unchanged book and identified the failing file. Successful
+application refreshed comparison/validation, reset review markers, and supported
+Undo. Discard current draft affected only that buffer.
 
-**Save project**, `Ctrl+S` / `Cmd+S` i **Export EPUB** prvo primenjuju sve HTML nacrte. Poređenje može da se pregleda i sa nacrtima, ali za tekstualnu korekciju ili Undo potrebno ih je prvo primeniti ili odbaciti. Pri zameni revizije, otvaranju drugog projekta ili zatvaranju aplikacije postoji izbor čuvanja/odbacivanja/odustajanja. Source editor koristi običan tekst bez browser izvršavanja; nije WYSIWYG editor. EPUB izvoz i dalje podleže aktivnom validacionom profilu.
+Save project and Export EPUB first applied HTML drafts. Pending drafts could be
+viewed, but correction and Undo required application/discard first. Replacing a
+revision, opening another project, or closing offered save/discard/cancel.
+The old source editor was plain text, not a WYSIWYG browser. Export remained
+subject to the active validation profile.
 
 ## Text comparison
 
-Prikazuje se čitljiv tekst sa neutralnom tipografijom, naslovima, kurzivom i podebljavanjem. Prikaz nije browser i ne rekonstruiše sve CSS detalje izvornog izdanja. Razlike su označene crvenom bojom u originalu i zelenom u reviziji. Leva lista razlika, pretraga, prethodna/sledeća razlika i `Alt+Up` / `Alt+Down` vode do odgovarajućeg odlomka na obe strane.
+The reader used neutral typography with headings, italic, and bold. It did not
+reconstruct arbitrary source CSS as a browser would. Original deletions and
+revision additions were distinguished visually. The Changes list, search, and
+Previous/Next or Alt+Up/Down navigated to corresponding blocks.
 
-Poređenje obuhvata ceo sadržaj knjige po EPUB spine redosledu. Nije vezano za isto ime, broj ili podelu XHTML fajlova. HTML oznake, CSS klase i tehničko formatiranje koda ne ulaze u leksički diff. Znakovi se porede u Unicode NFC obliku; č/ć, interpunkcija, brojevi i velika/mala slova ostaju različiti. Razmaci i soft hyphen mogu se uključiti u poređenje. Crtice na prelomu reči se ne uklanjaju automatski.
+Comparison projected complete books in spine order, independent of matching
+resource names/counts/splits. Tags, CSS classes, and technical source formatting
+were excluded from lexical comparison. Unicode NFC normalization equated
+canonically equivalent spelling, while diacritics, punctuation, numbers, and case
+remained significant. Whitespace/soft hyphens were configurable; line-break
+hyphenation was not removed automatically.
 
-CSS `display:none`, skrivena vidljivost i `hidden` atribut uzimaju se u obzir pri tekstualnoj projekciji. `Include hidden` ih uključuje za dodatnu proveru. Skripte se ne izvršavaju. Generisani CSS sadržaj i brojači prijavljuju se u inspektoru, ali se ne računaju kao deo izvornog teksta. Složene tabele, formule, SVG i slike nisu potpuno vizuelno reprodukovani u čitalačkom prikazu; njihova struktura i atributi mogu da se pregledaju u inspektoru.
+Text projection respected display:none, hidden visibility, and hidden attributes;
+Include hidden exposed them for inspection. Scripts never executed. Generated
+CSS content/counters were reported separately rather than treated as source text.
+Complex tables, formulas, SVG, and images required separate structural inspection.
 
-Donji panel prikazuje izabranu izmenu. `Mark reviewed` beleži pregled bez menjanja EPUB-a. `Restore source text` vraća tekst originala u toj izmeni. `Apply correction` upisuje ručnu korekciju u tekstualne čvorove revizije i ponovo računa razlike. Oznake oko teksta ostaju sačuvane; ne radi se konverzija celog EPUB-a u plain text. `Undo` vraća prethodno stanje revizije tokom te sesije. Korekcija koja bi prešla granicu između dva XHTML dokumenta odbija se sa objašnjenjem. Prazne oznake nastale brisanjem teksta ne uklanjaju se automatski.
+Correction showed the selected hunk. Mark reviewed changed only review state.
+Restore source text restored the baseline hunk; Apply correction changed revision
+text nodes and recalculated differences. Inline elements remained intact rather
+than converting the whole EPUB to plain text. Undo restored session snapshots.
+Edits crossing XHTML resource boundaries were rejected. Empty elements left by
+text deletion were not automatically removed.
 
-## Fusnote
+## Footnotes
 
-Prepoznaju se `epub:type="noteref"`, `footnote`, `endnote` i odgovarajuće ARIA uloge. Proveravaju se ciljevi referenci, povratni linkovi, dupli identifikatori i fusnote bez poziva.
+The engine recognizes epub:type noteref/footnote/endnote and equivalent ARIA
+roles. It checks targets, backlinks, duplicate identifiers, and unreferenced notes.
 
-Režim **Main text** izuzima tela fusnota i brojeve njihovih referenci. **Footnotes** poredi samo tela fusnota, bez oznaka povratnih linkova. **Main + footnotes** prvo poredi glavni tekst, pa tela fusnota u redosledu prvih poziva. Premeštanje tela fusnote na kraj poglavlja zato ne proizvodi masovno brisanje i dodavanje glavnog teksta. Fusnote se ne izbacuju iz provere: njihov sadržaj ima poseban režim, a promena oznaka, broja, veza, teksta i konteksta poziva prijavljuje se u **Semantic changes**.
+Main text excludes footnote bodies and reference labels. Footnotes compares only
+note bodies, excluding backlink labels. Main + footnotes compares main text first,
+then note bodies in first-reference order. Relocating a note body therefore does
+not create a large false deletion/insertion in the main text. Semantic inspection
+still reports changes to labels, counts, links, text, and reference context.
 
-Ako su identifikatori očuvani, služe kao prvi izbor pri proveri veza između izdanja. Kada ih nema ili su promenjeni, koristi se redosled referenci; to nije dokaz identiteta fusnota, pa izmene redosleda zahtevaju ručan pregled. Čipovi `Note …` ispod odlomka otvaraju tekst povezane fusnote. Neoznačene fusnote predstavljene običnim pasusima ne mogu pouzdano da se identifikuju automatski.
+Preserved IDs are the preferred association. If missing/changed, reference order
+is a fallback rather than proof of identity; reordering requires manual review.
+Note chips open associated content. Unmarked notes represented as ordinary
+paragraphs cannot be reliably identified automatically.
 
-## Oznake stranica i PDF
+## Page markers and PDF mapping
 
-Prepoznaju se `epub:type="pagebreak"` i `role="doc-pagebreak"`. Broj/naziv stranice čita se iz `aria-label`, zatim `title`, `data-page` ili sadržaja oznake. Identitet uključuje putanju dokumenta i `id`, pa isti broj na više mesta ne postaje isti marker.
+The engine recognizes epub:type pagebreak and role doc-pagebreak. Labels come
+from aria-label, title, data-page, then marker text. Identity includes resource
+path and ID, so repeated labels remain separate markers.
 
-Oznaka usred reči ne dodaje razmak niti deli reč u poređenju. U **Semantic changes** prijavljuju se uklonjene/dodate oznake, promenjene oznake brojeva i promena teksta oko markera. Promena okolnog teksta može biti legitimna OCR korekcija, pa ova poruka traži pregled i ne tvrdi automatski da je marker pomeren pogrešno.
+A marker inside a word neither inserts a space nor splits the lexical word.
+Semantic inspection reports added/removed markers, label changes, and surrounding
+text changes. Context changes may be valid OCR corrections; they request review
+rather than automatically proving an incorrect move.
 
-Izbor razlike bira poslednju prethodnu oznaku stranice iz originala i pozicionira PDF. Početna mapa za numeričke oznake je **PDF indeks = štampana stranica + Offset**, pri čemu PDF indeks počinje od 1. Klik na čip `p. …` ili izbor stavke iz originalovog **Pages** inventara omogućava isto pozicioniranje.
+The previous selected-change navigation used the latest preceding original page
+marker. Numeric mapping is PDF index = printed page + Offset, with physical PDF
+indices starting at one. Page chips and original page inventory could navigate
+through the same mapping.
 
-Za korice i predlistove podesiti `Offset`. Za umetnute/izostavljene listove: izabrati EPUB oznaku, ručno otvoriti odgovarajuću PDF stranicu i kliknuti **Calibrate here**. Više kalibracionih tačaka određuje mapu po segmentima. Rimske i nenumeričke oznake zahtevaju kalibracionu tačku. **Reset anchors** uklanja te tačke, ali čuva globalni offset. Aplikacija ne izvodi OCR PDF-a i ne tvrdi da je automatski dokazala podudarnost stranica.
+Offset accounts for covers/front matter. Calibration links a selected EPUB marker
+to the currently displayed physical PDF page; multiple anchors define segments
+for inserted/missing sheets. Roman/nonnumeric labels require an anchor. Reset
+anchors retains the global offset. No PDF OCR or automatic proof of page-text
+equivalence is implied.
 
-## Structure & styles
+## Structure, styles, and validation
 
-Original i revizija imaju zasebne inventare: struktura/naslovi, elementi, klase, atributi, CSS selektori i deklaracije, fusnote, oznake stranica i metapodaci. Izbor stavke prikazuje lokaciju i detalje. **Semantic changes** prikazuje promene stranica, fusnota i metapodataka između izdanja. Izveštaj se izvozi kao JSON.
+Original and revision have separate structure/heading, element, class, attribute,
+CSS selector/declaration, footnote, page-marker, and metadata inventories.
+Semantic comparison reports page, note, and metadata changes. Inspection reports
+can be exported as JSON.
 
-Validacioni profil je JSON koji se uređuje unutar aplikacije. Sadrži dozvoljene elemente, atribute, klase, CSS svojstva i metapodatke. `Adopt original classes` dodaje klase originala u dozvoljeni skup, pa nove klase revizije ostaju označene. Inline stilovi se posebno prijavljuju. Skripte, izvršivi URL-ovi, event handleri, spoljni resursi i pokvarene veze fusnota prijavljuju se kao greške. Neodobrene klase i većina estetskih odluka prijavljuju se kao upozorenja.
+The JSON validation profile controls allowed elements, attributes, classes, CSS
+properties, and metadata. Adopting original classes makes baseline classes
+permitted while new revision classes remain visible. Inline styles are reported
+separately. Scripts, executable URLs, event handlers, external resources, and
+broken note links are errors. Unapproved classes and most aesthetic choices are
+warnings.
 
-`BlockExportOnErrors` podrazumevano blokira izvoz dok postoje greške revizije ili semantičke greške, uključujući uklonjene oznake stranica i promenjen broj fusnota. Profil se može eksplicitno promeniti. Ovo nije puna EPUBCheck implementacija; pre objave izdanja potreban je i EPUBCheck.
+BlockExportOnErrors defaults to blocking revision/semantic errors, including
+removed page markers and changed footnote counts. Users can explicitly change
+the profile. Internal checks are not a complete EPUBCheck implementation.
 
-## Čuvanje
+## Persistence
 
-`Save project` čuva prenosivi `.bookproof` ZIP: obe knjige, opcioni PDF, pregledane izmene, aktivni profil i mapu stranica. HTML resursi uključeni su u projekat. `Ctrl+S` čuva trenutni projekat. `Export EPUB` čuva novu kopiju revizije; status pregleda ostaje u projektu.
+Portable .bookproof ZIP projects contain both books, optional PDF, review state,
+validation profile, and page mapping. HTML assets travel with the project. EPUB
+export writes a revision copy; review state remains in the project.
 
-Neizmenjeni EPUB resursi kopiraju se bez promene njihovih bajtova. Menjaju se samo XHTML fajlovi u kojima je ručno korigovan tekst ili primenjen HTML nacrt. Primenjeni HTML source čuva svoj raspored, uz UTF-8 deklaracije; naknadne tekstualne korekcije serijalizuju dokument kao UTF-8 XHTML, pa mogu da promene tehnički raspored atributa i XML zapisa. ZIP kompresija i kontejnerski bajtovi se ponovo generišu. Original se ne menja tokom pregleda.
-
+Unchanged resource bytes remain intact. Only edited XHTML is replaced. Applied
+source drafts preserve source layout with UTF-8 declarations; later text-node
+corrections serialize XHTML and can change technical attribute/XML formatting.
+ZIP container/compression bytes are regenerated. Review never changes the original.
