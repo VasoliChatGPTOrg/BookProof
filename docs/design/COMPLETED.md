@@ -50,3 +50,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] FLOW-09 Prelom stranice u view-u ne menja izvorni tekst, spine, pagebreak markere ili CSS.
   - Provera: Pages/Continuous and whole-book scope tests assert original document source and unchanged draft state across layout switches.
 
+- [x] REVIEW-03 Brojači i reviewed progress računaju se iz stvarnog skupa i jasno razlikuju filtrirani i ukupan broj.
+  - Provera: Reviewed/Pending GUI test asserts actual filtered/total change counts, a single reviewed item, and exact review progress without modifying either book.
+
