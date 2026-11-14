@@ -15,6 +15,8 @@ using BookProof.Core;
 [assembly: SupportedOSPlatform("windows")]
 [assembly: SupportedOSPlatform("macos")]
 
+if(args.Length==4&&args[0]=="--crash-probe")return CrashReportChecks.Probe(args);
+
 var failed = 0;
 var passed = 0;
 var temp = Path.Combine(Path.GetTempPath(), "bookproof-ui-" + Guid.NewGuid().ToString("N"));
@@ -31,6 +33,10 @@ var window = (StudioWindow)BookProof.App.App.CreateMainWindow([]);
 window.Show();
 Pump(window.LoadBookAsync(BookSide.Original,project.Before!));
 Pump(window.LoadBookAsync(BookSide.Revision,project.After!));
+
+foreach(var scenario in new[]{"startup","ui","thread","task"})
+    Test("Crash report captures "+scenario+" failures in a child process",()=>CrashReportChecks.Check(scenario,temp));
+Test("Crash report falls back when the application folder is not writable",()=>CrashReportChecks.Check("startup",temp,true));
 
 Test("Application assembly no longer contains the legacy GUI", () =>
 {

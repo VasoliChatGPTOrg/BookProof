@@ -13,7 +13,11 @@ public partial class App : Application
     public static AppBuilder ConfigureFonts(AppBuilder builder) => builder.WithInterFont()
         .With(new FontManagerOptions { DefaultFamilyName = "fonts:Inter#Inter" });
 
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void Initialize()
+    {
+        CrashReporting.InstallDispatcher();
+        AvaloniaXamlLoader.Load(this);
+    }
     internal static Window CreateMainWindow(string[] args)
     {
         var preview=Array.IndexOf(args,"--mockup");

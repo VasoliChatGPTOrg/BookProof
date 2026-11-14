@@ -6,3 +6,4 @@ artifacts/
 *.reviewed.epub
 .DS_Store
 __pycache__/
+BookProof-crash-*.txt

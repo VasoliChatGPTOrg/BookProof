@@ -96,3 +96,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] UI-04 Preserve ribbon collapse and its keyboard shortcut; expanding a ribbon tab must retain the working context.
   - Evidence: Ribbon collapse has a permanent compact toggle, Ctrl/Cmd+F1 tunnel routing from the code editor, active-header expansion and double-click behavior. Native keyboard/mouse checks retain the same editor object, selection, caret, draft revision, active source and ribbon task. All four focused ribbon checks pass.
 
+- [x] QUALITY-11 Capture startup, UI dispatcher, and managed background failures in a local crash report beside the application, with complete exception details and a writable fallback.
+  - Evidence: Wrapped the production entry point and registered Avalonia dispatcher, AppDomain, and unobserved-task handlers. Reports include UTC/version/platform/runtime and complete exception chains, flush beside the application, deduplicate the same exception, and fall back to local data/temp directories without masking the original error. Five child-process probes verify real failure paths and fallback. Fresh solution build has zero warnings/errors; all 43 GUI checks and both packaging tests pass.
+

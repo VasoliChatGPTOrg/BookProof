@@ -23,6 +23,14 @@ Avalonia geometries, and light/dark contact sheets using shared paths.
 book actions. No special flag is needed to use the new production UI.
 The previous MainWindow implementation and its styles have been removed.
 
+## Crash reports
+
+Unhandled managed errors produce `BookProof-crash-*.txt` beside the application
+before it exits. The report includes the version, runtime/platform information,
+and complete exception/inner-exception stack traces. If that directory is not
+writable, a local application-data or temporary fallback is used. See
+[crash report locations and coverage](docs/CRASH-REPORTS.md).
+
 ## Inputs
 
 1. **Original:** EPUB or HTML/XHTML exported by FineReader or another baseline.
