@@ -93,7 +93,6 @@ Acceptance: Use at least two spine documents in each layout/scope. Boundaries re
 - [ ] CODE-07 Wrap/unwrap selection and rename-tag commands check well-formedness while retaining selection and semantics.
 - [ ] CODE-08 Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs.
 - [ ] CODE-09 Allow controlled editing of CSS and required textual EPUB resources currently read-only, with appropriate validation.
-- [ ] CODE-10 Show caret line/column, encoding, source type, and read-only/draft state in the local status line.
 - [ ] CODE-11 Split displays source and editable Design side by side for the same document with a resizable divider.
 - [ ] CODE-12 Source element selection highlights the corresponding Design element; Design selection navigates to source and CSS/DOM inspection.
 - [ ] CODE-13 Linked scrolling is optional and uses semantic anchors; manual scrolling must not cause recursive jumping.

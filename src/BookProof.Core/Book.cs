@@ -190,12 +190,19 @@ public sealed partial class Book
     }
     public static string Decode(byte[] bytes)
     {
+        using var reader=SourceReader(bytes);return reader.ReadToEnd();
+    }
+    public static string SourceEncodingName(byte[] bytes)
+    {
+        using var reader=SourceReader(bytes);reader.Peek();return reader.CurrentEncoding.WebName;
+    }
+    private static StreamReader SourceReader(byte[] bytes)
+    {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var header = Encoding.Latin1.GetString(bytes.AsSpan(0, Math.Min(4096, bytes.Length)));
         var declaration = Regex.Match(header, "(?:encoding\\s*=\\s*['\"]|charset\\s*=\\s*['\"]?)([a-zA-Z0-9_-]+)", RegexOptions.IgnoreCase);
         var encoding = declaration.Success ? Encoding.GetEncoding(declaration.Groups[1].Value, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback) : new UTF8Encoding(false, true);
-        using var reader = new StreamReader(new MemoryStream(bytes), encoding, true);
-        return reader.ReadToEnd();
+        return new StreamReader(new MemoryStream(bytes),encoding,true);
     }
     public static bool IsRemote(string value) => value.StartsWith("//") || (Uri.TryCreate(value, UriKind.Absolute, out var uri) && uri.Scheme is not "data");
     public static string ResolvePath(string from, string href)

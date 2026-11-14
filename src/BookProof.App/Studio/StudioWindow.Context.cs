@@ -22,5 +22,17 @@ public sealed partial class StudioWindow
         }
         else text="No document selected";
         DocumentStatus.Text=text;ToolTip.SetTip(DocumentStatus,text);AutomationProperties.SetName(DocumentStatus,text);
+        SourcePositionStatus.IsVisible=false;
+        if(!_pdfFocused&&(State.Editor is EditorView.Code or EditorView.Split)&&State.ActivePath is {} active&&
+            CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor)&&Session.BookFor(State.ActiveSide) is {} book)
+        {
+            var buffer=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==active);
+            var document=book.AllDocuments.FirstOrDefault(d=>d.Path==active);
+            var encoding=buffer?.Modified==true?"UTF-8 on Apply":document?.Dirty==true?"UTF-8":Book.SourceEncodingName(book.Resources[active]).ToUpperInvariant();
+            var kind=document!=null?(book.IsEpub?"XHTML":"HTML"):System.IO.Path.GetExtension(active).TrimStart('.').ToUpperInvariant();
+            var position=$"{kind} · {encoding} · Source {editor.TextArea.Caret.Line}:{editor.TextArea.Caret.Column}";
+            SourcePositionStatus.Text=position;SourcePositionStatus.IsVisible=true;
+            ToolTip.SetTip(SourcePositionStatus,position);AutomationProperties.SetName(SourcePositionStatus,position);
+        }
     }
 }

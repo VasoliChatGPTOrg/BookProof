@@ -23,6 +23,7 @@ public sealed partial class StudioWindow : Window
     internal TabControl DocumentTabs = null!;
     internal TabControl Ribbon = null!;
     internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!, AppearanceStatus = null!;
+    internal TextBlock SourcePositionStatus=null!;
     internal string Screen;
     internal WorkspaceState State;
     internal bool Mockup;
@@ -114,9 +115,11 @@ public sealed partial class StudioWindow : Window
             _ => Columns(SourcePane("ORIGINAL", "Kant_original.epub", Paper(true, false)), SourcePane("REVISION", "Kant_revision.epub", Paper(false, false)))
         };
         Place(editor, EditorHost = Named("StudioEditorContent", new ContentControl { Content = content }), 1);
-        var local = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(8,0) };
+        var local = new Grid { ColumnDefinitions = new("*,Auto,Auto"), Margin = new Thickness(8,0) };
         DocumentStatus = Named("StudioDocumentStatus", Text("Revision · Predgovor.xhtml", "muted"));DocumentStatus.TextTrimming=TextTrimming.CharacterEllipsis; local.Children.Add(DocumentStatus);
-        Place(local, Row(EditorModeButton("view-code", "Code"), EditorModeButton("view-split", "Split"), EditorModeButton("view-design", "Design"), EditorModeButton("sync", "Sync")), 0, 1);
+        SourcePositionStatus=Named("StudioSourcePosition",Text("","muted"));SourcePositionStatus.IsVisible=false;SourcePositionStatus.Margin=new Thickness(8,0);
+        Place(local,SourcePositionStatus,0,1);
+        Place(local, Row(EditorModeButton("view-code", "Code"), EditorModeButton("view-split", "Split"), EditorModeButton("view-design", "Design"), EditorModeButton("sync", "Sync")), 0, 2);
         Place(editor, local, 2); Place(editor, Splitter(true), 3);
         BottomHost = Named("StudioBottom", new ContentControl { Content = BuildBottom() }); Place(editor, BottomHost, 4);
         return editor;

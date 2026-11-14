@@ -140,12 +140,20 @@ public sealed partial class StudioWindow
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         var syncing=false;
         source.GotFocus += (_, _) =>{if(_rendering)return;ActivateBookSource(buffer.Side,buffer.Path);SelectCodeParagraph(buffer,source.CaretOffset);};
-        source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; if(!syncing&&!_rendering&&source.IsKeyboardFocusWithin&&source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset); };
+        source.TextArea.SelectionChanged += (_, _) =>
+        {
+            state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength;
+            if(syncing||_rendering||source.Text!=buffer.Draft)return;
+            if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
+            if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
+        };
         source.TextArea.Caret.PositionChanged+=(_,_)=>
         {
             state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength;
             state.Position=new(buffer.Side,buffer.Path){SourceOffset=source.CaretOffset};
-            if(!syncing&&!_rendering&&source.IsKeyboardFocusWithin&&source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset);
+            if(syncing||_rendering||source.Text!=buffer.Draft)return;
+            if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
+            if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
         };
         void SyncSource(object? sender,EventArgs args)
         {

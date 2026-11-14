@@ -724,6 +724,22 @@ Test("Comparison content scope is independent of visible book scope and pending 
     studio.CloseTestSession();restored.CloseTestSession();
 });
 
+Test("Code status reports actual caret, source type, encoding and pending UTF8 export", () =>
+{
+    System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+    var original=Task.Run(()=>Book.LoadBytesAsync("legacy.html",System.Text.Encoding.GetEncoding(1250).GetBytes("<html><head><meta charset='windows-1250'/></head><body><p>Legacy source.</p></body></html>"))).GetAwaiter().GetResult();
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,original));
+    Pump(studio.ExecuteAsync("view-code"));
+    Check(studio.SourcePositionStatus.IsVisible&&studio.SourcePositionStatus.Text!.Contains("HTML · WINDOWS-1250")&&studio.DocumentStatus.Text!.Contains("Read-only"));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));Pump(studio.ExecuteAsync("view-code"));
+    var source=studio.CodeEditors["Revision:book.xhtml"];source.TextArea.Focus();source.CaretOffset=source.Text.IndexOf("judgement",StringComparison.Ordinal)+4;Dispatcher.UIThread.RunJobs();
+    Check(studio.SourcePositionStatus.Text!.Contains($"XHTML · UTF-8 · Source {source.TextArea.Caret.Line}:{source.TextArea.Caret.Column}"));
+    source.Text=source.Text.Replace("OCR error","Status draft");Dispatcher.UIThread.RunJobs();
+    Check(studio.SourcePositionStatus.Text!.Contains("UTF-8 on Apply")&&studio.DocumentStatus.Text!.Contains("Draft"));
+    Pump(studio.ExecuteAsync("view-design"));Check(!studio.SourcePositionStatus.IsVisible);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

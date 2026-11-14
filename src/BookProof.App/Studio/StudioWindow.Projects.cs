@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
         State.FollowPdf=follow;UpdateLivePdfControls();State.PdfFocused=pdfFocus;
         if(pdfFocus)ActivatePdfSource();
         Ribbon.SelectedIndex=ribbon;SetRibbonCollapsed(collapsed);
-        if(!pdfFocus&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor))editor.Focus();
+        if(!pdfFocus&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor))editor.TextArea.Focus();
         Session.MarkSaved();SaveLabel.Text="✓ Saved";
         if(project.LoadWarnings.Count>0)GlobalStatus.Text=string.Join(" ",project.LoadWarnings);
     }

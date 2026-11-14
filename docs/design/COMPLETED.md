@@ -111,3 +111,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] MODE-09 Distinguish Current HTML/Entire EPUB view scope from Main text/Footnotes/Main + footnotes comparison content scope.
   - Evidence: Compare > Options > Text content selects Main text, Footnotes/endnotes, or Main text + footnotes, independently of Current HTML/Entire EPUB document scope. The checked menu, correction caption and note locations identify comparison content; project persistence retains both axes. Native tests verify real main/note differences, unchanged editor/book scope and drafts, scope-specific fingerprints and project reopen. All 49 GUI checks pass.
 
+- [x] CODE-10 Show caret line/column, encoding, source type, and read-only/draft state in the local status line.
+  - Evidence: A discreet Code/Split status cell shows source type, BOM/declaration-aware encoding and actual source caret line/column; original read-only and revision draft/error state stays in the adjacent source status. Pending edits explicitly report UTF-8 on Apply. Caret/selection navigation updates metadata without background source focus changes, and project reopen focuses the actual TextArea. All 46 core and 50 GUI checks pass, including legacy encoding, BOM detection and status changes.
+

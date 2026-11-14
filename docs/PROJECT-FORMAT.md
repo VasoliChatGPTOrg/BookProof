@@ -39,3 +39,7 @@ footnotes. View → Presentation chooses Current HTML or Entire EPUB. Changing
 comparison content recalculates the queue from committed sources without applying
 pending drafts or changing the visible editor/book scope. The chosen comparison
 content is also stored in the project; reviewed fingerprints remain scope-specific.
+
+Code/Split status includes source type, the actual declared/BOM-detected encoding,
+and the source caret line/column. Modified drafts explicitly say UTF-8 on Apply;
+unmodified read-only originals keep their original encoding label.

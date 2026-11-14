@@ -531,6 +531,17 @@ await Test("Workspace retains a different current resource for each source", asy
     restored.ActiveSide=BookSide.Revision;restored.ActivePath="missing.xhtml";
     Check(restored.ResourceFor(BookSide.Revision,after)=="nav.xhtml"&&restored.ActivePath=="nav.xhtml");
 });
+await Test("Source encoding metadata agrees with decoding declarations and byte-order marks", () =>
+{
+    Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+    var legacy=Encoding.GetEncoding(1250).GetBytes("<html><head><meta charset='windows-1250'/></head><body>Encoding fixture</body></html>");
+    Check(Book.SourceEncodingName(legacy)=="windows-1250"&&Book.Decode(legacy).Contains("Encoding fixture"));
+    var utf16=Encoding.Unicode.GetPreamble().Concat(Encoding.Unicode.GetBytes("<html><body>UTF16 fixture</body></html>")).ToArray();
+    Check(Book.SourceEncodingName(utf16)=="utf-16"&&Book.Decode(utf16).Contains("UTF16 fixture"));
+    var utf8=Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes("<html><body>UTF8 fixture</body></html>")).ToArray();
+    Check(Book.SourceEncodingName(utf8)=="utf-8"&&Book.Decode(utf8).Contains("UTF8 fixture"));
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();
