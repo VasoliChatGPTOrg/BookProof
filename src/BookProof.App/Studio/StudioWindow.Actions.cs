@@ -57,9 +57,9 @@ public sealed partial class StudioWindow
                     await LoadBookAsync(side,await Task.Run(()=>Book.LoadAsync(input)));break;
                 case "mode-edit": State.Mode=WorkMode.Edit;await RefreshLiveAsync();break;
                 case "mode-compare": State.Mode=WorkMode.Compare;await RefreshLiveAsync();break;
-                case "view-code": State.Editor=EditorView.Code;await RefreshLiveAsync();break;
-                case "view-split": State.Editor=EditorView.Split;await RefreshLiveAsync();break;
-                case "view-design": State.Editor=EditorView.Design;await RefreshLiveAsync();break;
+                case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
+                case "view-split": await SetActiveEditorAsync(EditorView.Split);break;
+                case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
                 case "pages":State.Flow=DocumentFlow.Pages;await RefreshLiveAsync();break;
                 case "continuous":State.Flow=DocumentFlow.Continuous;await RefreshLiveAsync();break;
                 case "current-html":State.Scope=BookViewScope.CurrentHtml;await RefreshLiveAsync();break;
@@ -82,6 +82,14 @@ public sealed partial class StudioWindow
         }
         catch(Exception ex){GlobalStatus.Text=ex.Message;}
         finally{_executing=false;}
+    }
+
+    private async Task SetActiveEditorAsync(EditorView editor)
+    {
+        if(State.ActivePath==null)return;
+        State.ViewFor(State.ActiveSide,State.ActivePath).Editor=editor;
+        State.Editor=editor;
+        await RefreshLiveAsync();
     }
 
     private async Task<string?> PickLiveAsync(string title,string[] patterns)

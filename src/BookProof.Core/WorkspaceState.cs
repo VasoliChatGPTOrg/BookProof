@@ -11,6 +11,7 @@ public sealed record DocumentLocation(BookSide Side, string Path, string? Elemen
 
 public sealed class DocumentViewState
 {
+    public EditorView? Editor { get; set; }
     public int SelectionStart { get; set; }
     public int SelectionEnd { get; set; }
     public double SourceFontSize { get; set; } = 13;

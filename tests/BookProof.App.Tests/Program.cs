@@ -170,6 +170,22 @@ Test("Edit and Compare switches retain the same pending revision draft", () =>
     studio.Close();
 });
 
+Test("Contextual editor switch changes one source and original stays read only", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var before=studio.Session.Project.Before!;
+    studio.State.ActiveSide=BookSide.Original;studio.State.ActivePath=before.Documents[0].Path;
+    Pump(studio.ExecuteAsync("view-code"));
+    Check(studio.State.ViewFor(BookSide.Original,before.Documents[0].Path).Editor==EditorView.Code);
+    Check(studio.State.ViewFor(BookSide.Revision,"book.xhtml").Editor==null);
+    var buffer=studio.Session.Open(BookSide.Original,before.Documents[0].Path);
+    var rejected=false;try{studio.Session.UpdateDraft(buffer,"altered");}catch(InvalidOperationException){rejected=true;}
+    Check(rejected&&buffer.ReadOnly);
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

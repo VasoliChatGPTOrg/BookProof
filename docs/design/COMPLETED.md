@@ -14,3 +14,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] MODE-03 Omogućiti Compare originala i revizije; prelazak iz Edit čuva sadržaj, dirty stanje, undo i lokaciju.
   - Provera: Edit and Compare switches retain the same pending revision draft: real two-book GUI test passes; original applied source remains unchanged.
 
+- [x] MODE-04 Kontrole menjaju aktivni EPUB pane; original ostaje read-only; PDF nema Code/Design niti HTML scope.
+  - Provera: Contextual editor switch changes one source and original stays read only: GUI check. PDF is excluded from BookSide/editor state and has no HTML editor controls.
+

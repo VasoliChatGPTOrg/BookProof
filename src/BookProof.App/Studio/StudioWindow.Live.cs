@@ -73,13 +73,20 @@ public sealed partial class StudioWindow
         var book = Session.BookFor(side)!;
         var path = book.Resources.ContainsKey(State.ActivePath ?? "") ? State.ActivePath! : book.Documents.First().Path;
         var buffer = Session.Open(side,path);
-        Control view = State.Editor switch
+        var presentation=State.ViewFor(side,path).Editor??EditorView.Design;
+        Control view = presentation switch
         {
             EditorView.Code => LiveCode(buffer),
             EditorView.Split => Columns(LiveCode(buffer), LiveDesign(buffer)),
             _ => LiveDesign(buffer)
         };
-        return SourcePane(side == BookSide.Original ? "ORIGINAL" : "REVISION", book.Name, view);
+        var pane=SourcePane(side == BookSide.Original ? "ORIGINAL" : "REVISION", book.Name, view);
+        pane.PointerPressed+=(_,_)=>
+        {
+            State.ActiveSide=side;State.ActivePath=path;State.Editor=presentation;
+            DocumentStatus.Text=$"{side} · {path} · {presentation}";
+        };
+        return pane;
     }
 
     private TextBox LiveCode(SourceBuffer buffer)
