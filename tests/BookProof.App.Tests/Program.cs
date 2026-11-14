@@ -1045,6 +1045,70 @@ Test("Book explorer binary inspection and failed text opening preserve the curre
     studio.CloseTestSession();
 });
 
+Test("Explorer navigation reveals actual Design anchors in both flows and book scopes", () =>
+{
+    foreach(var flow in Enum.GetValues<DocumentFlow>())foreach(var scope in Enum.GetValues<BookViewScope>())
+    {
+        var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+        studio.State.Flow=flow;studio.State.Scope=scope;Pump(studio.RefreshLiveAsync());studio.Session.MarkSaved();
+        var tree=studio.FindControl<TreeView>("StudioBookTree")!;
+        tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Side:BookSide.Revision,Path:"second.xhtml",ElementId:"target-heading"}});Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+        Check(studio.State.ActivePath=="second.xhtml"&&studio.State.Scope==scope&&studio.State.Flow==flow&&studio.State.Editor==EditorView.Design);
+        var target=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {Path:"second.xhtml",ElementId:"target-heading"});
+        var scroll=target.GetVisualAncestors().OfType<ScrollViewer>().First();var y=target.TranslatePoint(default,scroll)!.Value.Y;
+        Check(scroll.Offset.Y>0&&y>=-2&&y<scroll.Bounds.Height,$"Design anchor stayed outside {flow}/{scope}: offset={scroll.Offset.Y}, y={y}, viewport={scroll.Bounds.Height}");
+        Check(studio.State.ViewFor(BookSide.Revision,"second.xhtml").Position?.ElementId=="target-heading"&&!studio.Session.Dirty&&!studio.Session.HasDrafts);
+        studio.CloseTestSession();
+    }
+});
+Test("Explorer navigation resolves shifted draft anchors and refuses invalid source positions", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+    studio.State.ViewFor(BookSide.Revision,"second.xhtml").Editor=EditorView.Code;
+    var tree=studio.FindControl<TreeView>("StudioBookTree")!;var target=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Path:"second.xhtml",ElementId:"target-heading"}});
+    var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("<body>","<body><!-- moved source anchor -->\n"));var draft=buffer.Draft;
+    tree.SelectedItem=target;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    var editor=studio.CodeEditors["Revision:second.xhtml"];
+    Check(editor.CaretOffset==draft.IndexOf("<h2 id='target-heading'>",StringComparison.Ordinal)&&editor.IsKeyboardFocusWithin&&buffer.Draft==draft&&buffer.Modified);
+    Check(studio.State.ViewFor(BookSide.Revision,"second.xhtml").Position?.ElementId=="target-heading");
+    editor.Text="<html><broken>";editor.CaretOffset=3;
+    tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is DocumentLocation {Path:"second.xhtml",SourceOffset:null});Dispatcher.UIThread.RunJobs();
+    editor=studio.CodeEditors["Revision:second.xhtml"];editor.CaretOffset=3;
+    tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Path:"second.xhtml",ElementId:"target-heading"}});Dispatcher.UIThread.RunJobs();
+    Check(editor.Text=="<html><broken>"&&editor.CaretOffset==3&&ReferenceEquals(editor,studio.CodeEditors["Revision:second.xhtml"])&&studio.GlobalStatus.Text!.Contains("invalid source draft"));
+    studio.CloseTestSession();
+});
+Test("Explorer navigation refreshes ambiguous draft headings before selecting a current source location", () =>
+{
+    var book=NavigationBook();var draft=book.GetDocumentSource("second.xhtml").Replace("<h2 id='target-heading'>Shared title</h2>","<h2>Duplicate</h2>\n<h2>Duplicate</h2>");
+    Pump(book.ReplaceDocumentSourceAsync("second.xhtml",draft));
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var tree=studio.FindControl<TreeView>("StudioBookTree")!;
+    var target=TreeNodes(tree).Last(n=>n.Tag is ExplorerHeading {Location:{Path:"second.xhtml",ElementId:null},Label:"h2 · Duplicate"});
+    var editor=studio.CodeEditors["Revision:second.xhtml"];var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");
+    studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("<body>","<body><!-- inserted before duplicate headings -->"));var changed=buffer.Draft;
+    tree.SelectedItem=target;Dispatcher.UIThread.RunJobs();
+    Check(studio.GlobalStatus.Text!.Contains("outline was refreshed")&&ReferenceEquals(editor,studio.CodeEditors["Revision:second.xhtml"])&&buffer.Draft==changed);
+    tree.SelectedItem=TreeNodes(tree).Last(n=>n.Tag is ExplorerHeading {Location:{Path:"second.xhtml",ElementId:null},Label:"h2 · Duplicate"});Dispatcher.UIThread.RunJobs();
+    Check(studio.CodeEditors["Revision:second.xhtml"].CaretOffset==changed.LastIndexOf("<h2>Duplicate</h2>",StringComparison.Ordinal)&&buffer.Draft==changed);
+    studio.CloseTestSession();
+});
+
+Test("Explorer navigation retains original bytes and opens auxiliary document anchors", () =>
+{
+    var book=NavigationBook();var bytes=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Original,book));
+    var tree=studio.FindControl<TreeView>("StudioBookTree")!;
+    tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Side:BookSide.Original,Path:"second.xhtml",ElementId:"inline-anchor"}});Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(studio.State.ActiveSide==BookSide.Original&&studio.State.ActivePath=="second.xhtml"&&studio.Session.Open(BookSide.Original,"second.xhtml").ReadOnly);
+    Check(studio.State.ViewFor(BookSide.Original,"second.xhtml").Position?.ElementId=="inline-anchor"&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));
+    studio.State.Scope=BookViewScope.EntireEpub;Pump(studio.RefreshLiveAsync());
+    tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Side:BookSide.Revision,Path:"nav.xhtml",ElementId:"toc-heading"}});Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(studio.State.ActiveSide==BookSide.Revision&&studio.State.ActivePath=="nav.xhtml"&&studio.State.Scope==BookViewScope.CurrentHtml&&studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Position?.ElementId=="toc-heading");
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -1073,6 +1137,17 @@ IEnumerable<TreeViewItem> TreeNodes(ItemsControl parent)
     foreach(var node in parent.Items.OfType<TreeViewItem>())
     {yield return node;foreach(var child in TreeNodes(node))yield return child;}
 }
+Book NavigationBook()=>Task.Run(async()=>
+{
+    var book=await Book.LoadAsync(Path.Combine(root,"samples/revision.epub"));var package=Book.ReadXml(book.Resources[book.PackagePath!]);var ns=package.Root!.Name.Namespace;
+    package.Descendants(ns+"manifest").Single().Add(new System.Xml.Linq.XElement(ns+"item",new System.Xml.Linq.XAttribute("id","second"),new System.Xml.Linq.XAttribute("href","second.xhtml"),new System.Xml.Linq.XAttribute("media-type","application/xhtml+xml")));
+    package.Descendants(ns+"spine").Single().Add(new System.Xml.Linq.XElement(ns+"itemref",new System.Xml.Linq.XAttribute("idref","second")));
+    book.Resources[book.PackagePath!]=System.Text.Encoding.UTF8.GetBytes(package.ToString());
+    var paragraphs=string.Join("\n",Enumerable.Range(0,45).Select(i=>$"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>"));
+    book.Resources["second.xhtml"]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n"+paragraphs+"\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>");
+    book.Resources["nav.xhtml"]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>");
+    return await Book.LoadBytesAsync(book.Name,await book.ExportBytesAsync());
+}).GetAwaiter().GetResult();
 void Test(string name, Action body)
 {
     var filter=Environment.GetEnvironmentVariable("BOOKPROOF_TEST_FILTER");

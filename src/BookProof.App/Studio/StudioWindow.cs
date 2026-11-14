@@ -97,6 +97,8 @@ public sealed partial class StudioWindow : Window
         Place(changes, list, 3); Place(changes, new StackPanel { Margin = new Thickness(8), Spacing = 5, Children = { Named("StudioReviewProgressLabel",Text("8 of 24 reviewed", "muted")), Named("StudioReviewProgress",new ProgressBar { Value = 33, Height = 4 }) } }, 4);
         tabs.Items.Add(new TabItem { Header = "Changes", Content = changes });
         var tree = Named("StudioBookTree", new TreeView { Margin = new Thickness(5) });
+        var refresh=new MenuItem {Header="Refresh outline",InputGesture=new Avalonia.Input.KeyGesture(Avalonia.Input.Key.F5)};
+        Track("refresh-outline",refresh);tree.ContextMenu=new ContextMenu {Items={refresh}};
         tree.Items.Add(new TreeViewItem { Header = Preview.Title+".epub", IsExpanded = true, Items = { new TreeViewItem { Header = "Text", IsExpanded = true, Items = { new TreeViewItem { Header = "Predgovor.xhtml" }, new TreeViewItem { Header = "Uvod.xhtml" } } }, new TreeViewItem { Header = "Styles", Items = { new TreeViewItem { Header = "book.css" } } }, new TreeViewItem { Header = "Images" }, new TreeViewItem { Header = "Fonts" }, new TreeViewItem { Header = "package.opf" } } });
         tabs.Items.Add(new TabItem { Header = "Book", Content = tree });
         tabs.SelectedIndex=State.Mode==WorkMode.Edit?1:0;

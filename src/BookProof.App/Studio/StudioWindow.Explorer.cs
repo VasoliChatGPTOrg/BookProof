@@ -5,10 +5,16 @@ using BookProof.Core;
 namespace BookProof.App;
 
 internal sealed record ExplorerResource(BookSide Side,string Path);
+internal sealed record ExplorerHeading(DocumentLocation Location,string Label,int Revision);
 
 public sealed partial class StudioWindow
 {
     private ExplorerResource? _inspectedResource;
+    private void RefreshBookOutline()
+    {
+        var rendering=_rendering;_rendering=true;
+        try{RefreshBookExplorer();}finally{_rendering=rendering;}
+    }
     private static IEnumerable<TreeViewItem> ExplorerNodes(ItemsControl parent)
     {
         foreach(var item in parent.Items.OfType<TreeViewItem>())
@@ -49,7 +55,8 @@ public sealed partial class StudioWindow
                         var source=Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==resource.Path)?.ValidPreview??book.GetDocumentSource(resource.Path);
                         foreach(var mark in Book.GetSourceOutline(source))
                         {
-                            var heading=new TreeViewItem {Header=mark.Label,Tag=location with {ElementId=mark.Id,SourceOffset=mark.Offset}};
+                            var heading=new TreeViewItem {Header=mark.Label,Tag=new ExplorerHeading(location with {ElementId=mark.Id,SourceOffset=mark.Offset},mark.Label,
+                                Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==resource.Path)?.Revision??0)};
                             AutomationProperties.SetName(heading,$"{side} · {resource.Path} · {mark.Label} · source line {mark.Line} · {role}");file.Items.Add(heading);
                         }
                     }

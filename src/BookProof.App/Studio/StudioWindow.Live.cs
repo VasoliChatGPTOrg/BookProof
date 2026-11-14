@@ -186,6 +186,7 @@ public sealed partial class StudioWindow
         flow.DetachedFromVisualTree+=(_,_)=>{foreach(var model in ownedModels)if(_designDocuments.Remove(model))model.Dispose();};
         foreach(var buffer in buffers)
         {
+        foreach(var key in _designAnchors.Keys.Where(k=>k.Side==buffer.Side&&k.Path==buffer.Path).ToArray())_designAnchors.Remove(key);
         var model = new DesignDocument(buffer.ValidPreview,Session.BookFor(buffer.Side),buffer.Path); _designDocuments.Add(model);ownedModels.Add(model);
         var renderedRevision=buffer.Revision;
         if(buffer.Error!=null)flow.Children.Add(new TextBlock{Text="Preview shows last valid XHTML. Fix source errors to resume Design editing.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}});
@@ -203,10 +204,12 @@ public sealed partial class StudioWindow
                 FontWeight=formatting.GetValueOrDefault("font-weight") is "bold" or "600" or "700" or "800" or "900"?FontWeight.Bold:FontWeight.Normal,
                 FontStyle=formatting.GetValueOrDefault("font-style") is "italic" or "oblique"?FontStyle.Italic:FontStyle.Normal };
             AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
+            display.Tag=new DocumentLocation(buffer.Side,buffer.Path,string.IsNullOrEmpty(element.Id)?null:element.Id){SourceOffset=element.SourceReference?.Position.Index};
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,_)=>SelectParagraph(buffer,blockIndex),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
-            if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display); continue; }
+            if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display);_designAnchors[(buffer.Side,buffer.Path,index)]=display;continue; }
             var edit = new TextBox { Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, CaretBrush=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
-            var cell = new Grid { Children={display,edit} };
+            var cell = new Grid { Tag=display.Tag,Children={display,edit} };
+            _designAnchors[(buffer.Side,buffer.Path,index)]=cell;
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,e)=>{if(e.ClickCount==2){display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0;e.Handled=true;}},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
             edit.GotFocus += (_, _) => { _activeText=edit;SelectParagraph(buffer,blockIndex);State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
             edit.TextChanged += (_, _) =>
@@ -247,6 +250,7 @@ public sealed partial class StudioWindow
     }
     private void CleanupLiveViews()
     {
+        _designAnchors.Clear();
         foreach(var cleanup in _viewCleanup)cleanup();_viewCleanup.Clear();
         foreach(var cached in _codeStyleModels.Values)cached.Model.Dispose();_codeStyleModels.Clear();
         foreach(var model in _designDocuments.ToArray())if(_designDocuments.Remove(model))model.Dispose();

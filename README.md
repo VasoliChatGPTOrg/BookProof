@@ -111,6 +111,15 @@ source view; non-content resources remain read-only. Binary selections show
 type/path/size metadata in Inspector without changing the active document or draft.
 Binary preview/replacement and controlled CSS/resource editing remain in the backlog.
 
+Selecting a heading or ID navigates to its actual Code/Design location, including
+the Design half of Split, both page flows, and cross-file Entire EPUB views.
+Nested IDs navigate to their containing visible block. Elements without a visible
+Design block explain that Code inspection is required. Unique anchors are resolved
+again after draft edits; ambiguous headings refresh the outline before another
+selection, and invalid source drafts never receive a guessed caret location.
+Book's context menu, F5 while focused, and command search can refresh the outline
+without replacing the current editor.
+
 Split shows source and editable Design beside each other with one shared draft
 and transaction history. Drag its divider, or focus it and use Left/Right arrow
 keys. Home or a double-click restores equal widths. The divider ratio survives

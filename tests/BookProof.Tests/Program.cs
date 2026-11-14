@@ -759,6 +759,15 @@ await Test("Resource catalog reports committed edited sizes and preserves standa
     Check(catalog.Single(r=>r.IsContent).ByteLength==Encoding.UTF8.GetByteCount(book.Documents[0].Serialize()));
     Check(catalog.Single(r=>r.Path=="image.png").Group==ResourceGroup.Images&&catalog.Single(r=>r.Path=="font.woff2").Group==ResourceGroup.Fonts&&catalog.Single(r=>r.Path=="main.css").Group==ResourceGroup.Styles);
 });
+await Test("Design anchors resolve exact duplicate headings, inline IDs and containers without inventing hidden blocks", () =>
+{
+    var source="<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Anchors</title></head><body><section id='chapter'><h1 id='duplicate'>Title</h1><p>Inline <span id='inline'>anchor</span>.</p><h2 id='duplicate'>Title</h2><div hidden='hidden'><p id='hidden'>Hidden</p></div></section></body></html>";
+    using var model=new DesignDocument(source);
+    Check(model.BlockAtAnchor("duplicate",source.IndexOf("<h2",StringComparison.Ordinal))==2);
+    Check(model.BlockAtAnchor("inline",null)==1&&model.BlockAtAnchor("chapter",null)==0);
+    Check(model.BlockAtAnchor("hidden",null)==null&&model.BlockAtAnchor("missing",null)==null);
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

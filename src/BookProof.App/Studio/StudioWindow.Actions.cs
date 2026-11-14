@@ -39,15 +39,10 @@ public sealed partial class StudioWindow
         {
             if(!_rendering&&this.FindControl<TreeView>("StudioBookTree")!.SelectedItem is TreeViewItem {Tag:ExplorerResource resource})
             {ShowResourceInspection(resource);return;}
-            if(_rendering || this.FindControl<TreeView>("StudioBookTree")!.SelectedItem is not TreeViewItem {Tag:DocumentLocation location})return;
+            if(_rendering)return;
             try
             {
-                Session.Open(location.Side,location.Path);ActivateBookSource(location.Side,location.Path);
-                if(location.SourceOffset is {} offset)
-                {
-                    var view=State.ViewFor(location.Side,location.Path);view.Position=location;view.SelectionStart=view.SelectionEnd=offset;
-                }
-                await RefreshLiveAsync();
+                await OpenExplorerLocationAsync((this.FindControl<TreeView>("StudioBookTree")!.SelectedItem as TreeViewItem)?.Tag);
             }
             catch(Exception ex){GlobalStatus.Text="Could not open resource: "+ex.Message;}
         };
@@ -79,6 +74,7 @@ public sealed partial class StudioWindow
         };
         KeyDown += async (_, e) =>
         {
+            if(e.Key==Key.F5&&this.FindControl<TreeView>("StudioBookTree")!.IsKeyboardFocusWithin){e.Handled=true;await ExecuteAsync("refresh-outline");return;}
             var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
             string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
             if(id!=null){e.Handled=true;await ExecuteAsync(id);}
@@ -186,6 +182,7 @@ public sealed partial class StudioWindow
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 case "auto-panels":RestoreAutomaticPanels();break;
+                case "refresh-outline":RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";break;
                 default:
                     if(id.StartsWith("select-style:",StringComparison.Ordinal))await ApplySelectedStyleAsync(id[13..]);
                     else if(id.StartsWith("focus-",StringComparison.Ordinal))await FocusToolAsync(id);

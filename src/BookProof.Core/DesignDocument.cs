@@ -54,6 +54,15 @@ public sealed class DesignDocument : IDisposable
             if(Blocks[i].SourceReference?.Position.Index is {} start && start<=offset && _sourceEnds.TryGetValue(start,out var end) && offset<end)return i;
         return null;
     }
+    public int? BlockAtAnchor(string? elementId,int? sourceOffset)
+    {
+        if(sourceOffset is {} offset&&BlockAtSourceOffset(offset) is {} sourceBlock)return sourceBlock;
+        var target=string.IsNullOrEmpty(elementId)?null:_document.GetElementById(elementId);
+        if(target==null)return null;
+        for(var i=0;i<Blocks.Count;i++)
+            if(Blocks[i]==target||target.Ancestors<IElement>().Contains(Blocks[i])||Blocks[i].Ancestors<IElement>().Contains(target))return i;
+        return null;
+    }
     private static Dictionary<int,int> ReadSourceEnds(string source)
     {
         var result=new Dictionary<int,int>();var lines=new List<int>{0};
