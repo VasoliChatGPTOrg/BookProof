@@ -51,7 +51,6 @@ Acceptance: Open the same edited paragraph in every supported editor/work mode w
 - [ ] WORK-07 Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout.
 - [ ] WORK-08 Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes.
 - [ ] WORK-09 Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop.
-- [ ] WORK-10 At narrower widths, collapse secondary panels while keeping the central text readable.
 
 Acceptance: Moving, floating, hiding, or restoring a panel retains document content, pending drafts, selection, and accessible navigation.
 

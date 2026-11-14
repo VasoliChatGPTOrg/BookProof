@@ -17,6 +17,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Explicitly enabled, text-aligned CSS-pixel ruler | [Optional ruler](optional-ruler.png) |
 | Persistent, accessible export failure and Retry action | [File command error](file-command-error.png) |
 | Linked source/Design with a persisted, keyboard-resizable divider | [Linked Split](linked-split.png) |
+| Three full sources at the 980-pixel minimum width | [Narrow three-way workspace](narrow-three-way.png) |
 
 The ribbon has a consistent height across tasks. Its selected tab has a visible
 underline above the command surface. Save and Export remain available outside the
@@ -51,3 +52,9 @@ be dragged or focused and resized with Left/Right arrows. Home or double-click
 balances both halves; the per-document ratio is stored in the project. Resizing
 does not recreate the editor or discard its selection/draft, and original sources
 remain read-only in both halves.
+
+At narrower widths secondary panels auto-hide to preserve readable document
+columns. Existing Panels menus and command search reveal them; Automatic panel
+layout returns to automatic visibility. Resizing retains the live editor objects,
+source selections/drafts and prior sidebar widths. The minimum-width capture
+shows three full sources with both secondary sidebars automatically collapsed.

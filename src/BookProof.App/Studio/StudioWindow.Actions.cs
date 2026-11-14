@@ -179,6 +179,7 @@ public sealed partial class StudioWindow
                 case "validation":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=1;break;
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
+                case "auto-panels":RestoreAutomaticPanels();break;
                 default:
                     if(id.StartsWith("select-style:",StringComparison.Ordinal))await ApplySelectedStyleAsync(id[13..]);
                     else if(id.StartsWith("focus-",StringComparison.Ordinal))await FocusToolAsync(id);

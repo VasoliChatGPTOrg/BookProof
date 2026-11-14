@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
         return gallery;
     }
 
-    private Menu PanelMenu() => Menu("Panels", ("Changes", "panel-changes"), ("Book", "panel-book"), ("Inspector", "panel-inspector"), ("Correction", "panel-correction"), ("Reset layout", "reset-layout"));
+    private Menu PanelMenu() => Menu("Panels", ("Changes", "focus-changes"), ("Book", "focus-book"), ("Inspector", "focus-inspector"), ("Correction", "focus-correction"), ("Validation", "focus-validation"), ("Find in EPUB", "focus-find"), ("PDF alignment", "focus-pdf-alignment"), ("Automatic panel layout", "auto-panels"));
 
     private Button IconCommand(string id, string label, string icon)
     {

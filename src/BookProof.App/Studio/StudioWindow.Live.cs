@@ -17,8 +17,7 @@ public sealed partial class StudioWindow
     private Comparison? _liveComparison;
     private TextChange? _liveChange;
     private List<PageMarker> _liveBaselinePages=[];
-    private bool _rendering,_tripleLayout;
-    private GridLength _inspectorBeforeTriple=new(230);
+    private bool _rendering;
     private readonly List<DesignDocument> _designDocuments = [];
     private readonly List<Action> _viewCleanup=[];
     private SourceBuffer? _designChanging;
@@ -45,10 +44,7 @@ public sealed partial class StudioWindow
             CleanupLiveViews(); _scrolls.Clear(); CodeEditors.Clear();
             var triple=State.ThreeWay&&State.Mode==WorkMode.Compare;
             _pdfFocused &= triple;
-            if(triple&&!_tripleLayout)_inspectorBeforeTriple=Body.ColumnDefinitions[4].Width;
-            if(triple&&!State.InspectorPinned)Body.ColumnDefinitions[4].Width=new GridLength(0);
-            else if(_tripleLayout||triple)Body.ColumnDefinitions[4].Width=_inspectorBeforeTriple;
-            Body.ColumnDefinitions[3].Width=new GridLength(Body.ColumnDefinitions[4].Width.Value==0?0:5);InspectorHost.IsVisible=Body.ColumnDefinitions[4].Width.Value>0;_tripleLayout=triple;
+            ApplyResponsiveWorkspace();
             if(!triple){_livePdfImage=null;_livePdfPageInput=null;_livePdfViewport=null;_livePdfZoomLabel=null;}
             var after = Session.Project.After; var before = Session.Project.Before;
             ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";

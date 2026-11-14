@@ -12,7 +12,7 @@ public sealed partial class WorkspaceState
             Flow=Known(saved?.Flow,DocumentFlow.Pages),Scope=Known(saved?.Scope,BookViewScope.CurrentHtml),
             ActiveSide=Known(saved?.ActiveSide,after!=null?BookSide.Revision:BookSide.Original),ActivePath=saved?.ActivePath,
             ThreeWay=saved?.ThreeWay??false,SyncScrolling=saved?.SyncScrolling??true,FollowPdf=saved?.FollowPdf??true,
-            ShowRuler=saved?.ShowRuler??false,DarkPaper=saved?.DarkPaper??false,RibbonCollapsed=saved?.RibbonCollapsed??false,InspectorPinned=saved?.InspectorPinned??false,
+            ShowRuler=saved?.ShowRuler??false,DarkPaper=saved?.DarkPaper??false,RibbonCollapsed=saved?.RibbonCollapsed??false,InspectorPinned=saved?.InspectorPinned??false,NavigatorPinned=saved?.NavigatorPinned??false,
             RibbonTab=saved?.RibbonTab is >=0 and <=6?saved.RibbonTab:fallbackMode==WorkMode.Edit?1:3
         };
         if(state.Mode==WorkMode.Edit&&after==null)state.Mode=WorkMode.Compare;

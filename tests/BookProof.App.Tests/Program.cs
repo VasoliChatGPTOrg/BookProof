@@ -480,6 +480,56 @@ Test("Linked Split edits both views in one buffer and restores its divider from 
     studio.CloseTestSession();
 });
 
+Test("Responsive workspace gives documents room without recreating the editor or losing pane sizes", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-code"));studio.Body.ColumnDefinitions[0].Width=new(286);studio.Body.ColumnDefinitions[4].Width=new(230);studio.UpdateLayout();
+    var editor=studio.CodeEditors["Revision:book.xhtml"];var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");
+    editor.Text=editor.Text.Replace("OCR error","Narrow draft");editor.Select(10,8);editor.CaretOffset=18;
+    var draft=buffer.Draft;var version=studio.Session.ChangeVersion;
+    studio.Width=1220;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(studio.LeftHost.IsVisible&&!studio.InspectorHost.IsVisible&&studio.DocumentHost.Bounds.Width>900);
+    studio.Width=980;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(!studio.LeftHost.IsVisible&&!studio.InspectorHost.IsVisible&&studio.DocumentHost.Bounds.Width>950);
+    Check(studio.Body.ColumnDefinitions[1].Width.Value==0&&studio.Body.ColumnDefinitions[3].Width.Value==0);
+    Check(ReferenceEquals(editor,studio.CodeEditors["Revision:book.xhtml"])&&editor.SelectionLength==8&&editor.CaretOffset==18&&buffer.Draft==draft&&studio.Session.ChangeVersion==version);
+    studio.Width=1480;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(studio.LeftHost.IsVisible&&studio.InspectorHost.IsVisible&&studio.Body.ColumnDefinitions[0].Width.Value==286&&studio.Body.ColumnDefinitions[4].Width.Value==230);
+    Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error")&&buffer.Modified);
+    studio.CloseTestSession();
+});
+Test("Responsive workspace panels remain reachable from menus and retain explicit visibility in the project", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    studio.Width=980;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();Check(!studio.LeftHost.IsVisible&&!studio.InspectorHost.IsVisible);
+    studio.Commands["focus-book"].OfType<MenuItem>().First().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Dispatcher.UIThread.RunJobs();
+    Check(studio.LeftHost.IsVisible&&studio.State.NavigatorPinned&&studio.FindControl<TabControl>("StudioNavigator")!.SelectedIndex==1);
+    var path=Path.Combine(temp,"responsive-panels.bookproof");Pump(studio.SaveProjectToAsync(path));
+    studio.Commands["focus-inspector"].OfType<MenuItem>().First().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Dispatcher.UIThread.RunJobs();
+    Check(studio.InspectorHost.IsVisible&&studio.State.InspectorPinned);
+    studio.Commands["auto-panels"].OfType<MenuItem>().First().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(!studio.LeftHost.IsVisible&&!studio.InspectorHost.IsVisible&&!studio.State.NavigatorPinned&&!studio.State.InspectorPinned&&studio.DocumentHost.Bounds.Width>950);
+    Pump(studio.LoadProjectLiveAsync(path));studio.UpdateLayout();
+    Check(studio.LeftHost.IsVisible&&studio.State.NavigatorPinned&&!studio.InspectorHost.IsVisible);
+    Pump(studio.ExecuteAsync("auto-panels"));studio.CloseTestSession();
+});
+Test("Responsive workspace keeps three full sources usable at the minimum window width", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("three-way"));var pdf=studio.Session.Project.PdfBytes!.ToArray();
+    studio.Width=980;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    var sources=(Grid)studio.EditorHost.Content!;
+    Check(!studio.LeftHost.IsVisible&&!studio.InspectorHost.IsVisible&&sources.ColumnDefinitions.Count==5);
+    Check(new[]{0,2,4}.All(i=>sources.ColumnDefinitions[i].ActualWidth>300));
+    Check(studio.Session.Project.PdfBytes.SequenceEqual(pdf)&&!studio.Session.HasDrafts);
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"narrow-three-way.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.CloseTestSession();
+});
+
 Test("Normal startup selects the new workspace and demo populates that same UI", () =>
 {
     var normal=BookProof.App.App.CreateMainWindow([]);

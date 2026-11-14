@@ -14,8 +14,8 @@ project save records:
   location, source font size, zoom preference, and Code/Design split ratio.
 - Pages/Continuous and Current HTML/Entire EPUB axes independently.
 - PDF-follow and linked-scrolling preferences, optional ruler, document paper,
-  selected ribbon task, collapsed ribbon state, and an explicitly pinned Inspector
-  in three-way comparison.
+  selected ribbon task, collapsed ribbon state, and explicit navigator/Inspector
+  visibility overrides for narrower windows or three-way comparison.
 
 Opening a project reconnects the UI and editing session to the same workspace
 object. A saved PDF page is restored before automatic following resumes, so the
@@ -38,6 +38,14 @@ Workspace restoration does not modify book resources, CSS, or the PDF. Global
 Light/Dark/System appearance remains a local machine preference. Floating panel
 geometry, complete open-tab state, recovery/autosave, and full semantic scroll
 restoration remain tracked separately in the feature backlog.
+
+Window resizing reflows the current editors without replacing them. Below 1280
+client pixels Inspector auto-hides; below 1080 the navigator also auto-hides.
+Panels/command-search navigation reveals either tool and records an explicit
+visibility override. Automatic panel layout clears these overrides. Wider windows
+restore the prior visible pane widths within the running session; full persisted
+docking geometry remains separate work. Three-way comparison continues to hide
+Inspector automatically unless explicitly revealed.
 
 Comparison content and document-view scope are separate settings. Compare →
 Options → Text content chooses Main text, Footnotes/endnotes, or Main text +

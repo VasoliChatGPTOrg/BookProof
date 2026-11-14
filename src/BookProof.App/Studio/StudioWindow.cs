@@ -61,6 +61,8 @@ public sealed partial class StudioWindow : Window
         Place(status, Row(AppearanceStatus=Named("StudioAppearanceStatus",Text("Light")), Text("│", "muted"), Text("100%"), new Slider { Minimum = 50, Maximum = 200, Value = 100, Width = 90 }), 0, 1);
         Place(Shell, status, 3); Content = Shell;
         ActualThemeVariantChanged+=(_,_)=>UpdateAppearanceStatus();UpdateAppearanceStatus();
+        SizeChanged+=(_,_)=>ApplyResponsiveWorkspace();
+        ApplyResponsiveWorkspace();
         if (!Mockup) AttachActions();
     }
 

@@ -137,6 +137,13 @@ Three-way comparison displays the rendered original PDF, original book, and
 revised EPUB simultaneously. PDF page navigation and zoom are independent of
 EPUB editor modes. The Inspector collapses to make room for the three panes.
 
+Narrower windows automatically hide Inspector below 1280 pixels and the navigator
+below 1080 pixels, keeping the document area usable down to the supported 980-pixel
+minimum. **Panels** or command search reveals a tool and keeps it visible until
+**Panels → Automatic panel layout** restores automatic behavior. Explicitly
+revealed panels are remembered in the project; resizing preserves the existing
+editors, drafts, caret and panel widths.
+
 The [active backlog](docs/design/FEATURES.md) remains authoritative for unfinished
 features, including further docking, PDF alignment, formatting, and inspection.
 [Historical workflows](docs/LEGACY-WORKFLOWS.md) document the retired interface and

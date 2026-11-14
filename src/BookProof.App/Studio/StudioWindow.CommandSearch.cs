@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         new("previous","Previous change","Review"),new("next","Next change","Review"),new("reviewed","Toggle reviewed status","Review"),new("accept","Accept selected change","Review"),new("restore","Restore original text for selected change","Review"),new("apply-next","Apply correction and next","Review"),
         new("undo","Undo transaction","Edit"),new("redo","Redo transaction","Edit"),new("apply-drafts","Apply all source drafts","EPUB","Ctrl/Cmd+Enter"),new("discard-draft","Discard active draft","EPUB"),
         new("modify-style","Modify named style","Styles"),new("new-style","Create named style","Styles"),new("stylesheet","Open stylesheet source","EPUB"),
-        new("focus-changes","Changes panel","Panels"),new("focus-book","Book explorer panel","Panels"),new("focus-inspector","Inspector panel","Panels"),new("focus-correction","Correction panel","Panels"),new("focus-validation","Validation panel","Panels"),new("focus-find","Find in EPUB panel","Panels","Ctrl/Cmd+F"),new("focus-pdf-alignment","PDF alignment panel","Panels"),
+        new("focus-changes","Changes panel","Panels"),new("focus-book","Book explorer panel","Panels"),new("focus-inspector","Inspector panel","Panels"),new("focus-correction","Correction panel","Panels"),new("focus-validation","Validation panel","Panels"),new("focus-find","Find in EPUB panel","Panels","Ctrl/Cmd+F"),new("focus-pdf-alignment","PDF alignment panel","Panels"),new("auto-panels","Automatic panel layout","Panels"),
         new("theme-light","Light theme","Appearance"),new("theme-dark","Dark theme","Appearance"),new("theme-system","System theme","Appearance"),new("paper-theme","Toggle dark document paper","Appearance"),new("collapse-ribbon","Collapse or expand ribbon","View","Ctrl/Cmd+F1"),
         new("pdf-previous","Previous PDF page","PDF"),new("pdf-next","Next PDF page","PDF"),new("pdf-fit","Fit PDF width","PDF"),new("pdf-fit-page","Fit PDF page","PDF"),new("pdf-zoom-in","Zoom in PDF","PDF"),new("pdf-zoom-out","Zoom out PDF","PDF"),new("set-anchor","Calibrate PDF page anchor","PDF"),new("remove-anchor","Remove PDF page anchor","PDF"),new("reset-anchors","Reset PDF page anchors","PDF")
     ];
@@ -90,9 +90,9 @@ public sealed partial class StudioWindow
     {
         TabControl tabs;
         if(id is "focus-changes" or "focus-book")
-        {LeftHost.IsVisible=true;Body.ColumnDefinitions[0].Width=new(260);tabs=this.FindControl<TabControl>("StudioNavigator")!;tabs.SelectedIndex=id=="focus-book"?1:0;}
+        {State.NavigatorPinned=true;ApplyResponsiveWorkspace();tabs=this.FindControl<TabControl>("StudioNavigator")!;tabs.SelectedIndex=id=="focus-book"?1:0;}
         else if(id=="focus-inspector")
-        {State.InspectorPinned=true;await RefreshLiveAsync();tabs=this.FindControl<TabControl>("StudioInspectorTabs")!;}
+        {State.InspectorPinned=true;ApplyResponsiveWorkspace();tabs=this.FindControl<TabControl>("StudioInspectorTabs")!;}
         else
         {
             if(id=="focus-correction"&&State.Mode!=WorkMode.Compare){SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();}
