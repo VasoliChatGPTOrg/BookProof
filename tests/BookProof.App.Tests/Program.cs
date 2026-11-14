@@ -1241,6 +1241,64 @@ Test("Design and read-only original selections record semantic anchors without e
     studio.CloseTestSession();
 });
 
+Test("View continuity maps a reverse selection between Code Design and Split without applying its draft", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+    studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-code"));var editor=studio.CodeEditors["Revision:second.xhtml"];
+    var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Target <span","Pending target <span"));
+    editor=studio.CodeEditors["Revision:second.xhtml"];editor.TextArea.Focus();var start=editor.Text.IndexOf("inline anchor",StringComparison.Ordinal);var end=start+6;
+    editor.TextArea.Selection=AvaloniaEdit.Editing.Selection.Create(editor.TextArea,end,start);editor.CaretOffset=start;editor.ScrollToLine(editor.Document.GetLineByOffset(start).LineNumber);Dispatcher.UIThread.RunJobs();
+    var semantic=studio.State.ViewFor(BookSide.Revision,"second.xhtml").Selection!;var draft=buffer.Draft;
+    Pump(studio.ExecuteAsync("view-design"));studio.UpdateLayout();
+    var edit=studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Single(t=>t.IsVisible&&t.Text?.StartsWith("Pending target inline anchor")==true);
+    Check(edit.IsKeyboardFocusWithin&&edit.CaretIndex==semantic.Active.TextOffset&&Math.Min(edit.SelectionStart,edit.SelectionEnd)==semantic.Active.TextOffset);
+    Pump(studio.ExecuteAsync("view-code"));editor=studio.CodeEditors["Revision:second.xhtml"];
+    Check(editor.CaretOffset==start&&editor.SelectionLength==6&&buffer.Modified&&buffer.Draft==draft&&studio.State.ActivePath=="second.xhtml");
+    Pump(studio.ExecuteAsync("view-split"));Check(studio.CodeEditors["Revision:second.xhtml"].CaretOffset==start&&buffer.Draft==draft);
+    studio.CloseTestSession();
+});
+Test("View continuity retains the visible second resource through flow and scope changes", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("entire-epub"));
+    var tree=studio.FindControl<TreeView>("StudioBookTree")!;tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Path:"second.xhtml",ElementId:"target-heading"}});Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Pump(studio.ExecuteAsync("continuous"));studio.UpdateLayout();
+    Check(studio.State.ReadingResources[BookSide.Revision]=="second.xhtml"&&studio.State.ViewFor(BookSide.Revision,"second.xhtml").Reading?.Location.BlockIndex!=null);
+    Pump(studio.ExecuteAsync("current-html"));studio.UpdateLayout();Check(studio.State.ActivePath=="second.xhtml");
+    var target=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {Path:"second.xhtml",ElementId:"target-heading"});
+    var scroll=target.GetVisualAncestors().OfType<ScrollViewer>().First();Check(scroll.Offset.Y>0);
+    Pump(studio.ExecuteAsync("entire-epub"));Pump(studio.ExecuteAsync("pages"));studio.UpdateLayout();
+    Check(studio.State.ReadingResources[BookSide.Revision]=="second.xhtml"&&!studio.Session.HasDrafts);
+    studio.CloseTestSession();
+});
+Test("View continuity preserves independent book zoom and PDF viewport across modes and project reopen", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);studio.State.FollowPdf=false;
+    var originalBytes=studio.Session.Project.Before!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var revisionBytes=studio.Session.Project.After!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var pdfBytes=studio.Session.Project.PdfBytes!.ToArray();
+    Pump(studio.ExecuteAsync("three-way"));studio.ActivateBookSource(BookSide.Revision,"book.xhtml");studio.ZoomSlider.Value=150;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1.5&&studio.State.ViewFor(BookSide.Original,"original.html").Zoom==1);
+    studio.ActivatePdfSource();studio.ZoomSlider.Value=200;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    var pdf=studio.EditorHost.GetVisualDescendants().OfType<Control>().Single(c=>Equals(c.Tag,"pdf-reference"));var viewport=pdf.GetVisualDescendants().OfType<ScrollViewer>().Single(s=>s.Content is Image);
+    viewport.Offset=new(0,400);Dispatcher.UIThread.RunJobs();var page=studio.Session.Project.PdfPage;var beforeY=viewport.Offset.Y;var beforeStored=studio.State.PdfView.ViewportY;
+    Pump(studio.ExecuteAsync("mode-edit"));var hiddenStored=studio.State.PdfView.ViewportY;Pump(studio.ExecuteAsync("mode-compare"));studio.UpdateLayout();
+    pdf=studio.EditorHost.GetVisualDescendants().OfType<Control>().Single(c=>Equals(c.Tag,"pdf-reference"));viewport=pdf.GetVisualDescendants().OfType<ScrollViewer>().Single(s=>s.Content is Image);
+    Check(studio.State.PdfView.Zoom==2&&Math.Abs(viewport.Offset.Y-400)<3&&studio.Session.Project.PdfPage==page&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1.5,
+        $"PDF restore: zoom={studio.State.PdfView.Zoom}, y={viewport.Offset.Y}, savedY={studio.State.PdfView.ViewportY}, before={beforeY}/{beforeStored}, hidden={hiddenStored}, page={studio.Session.Project.PdfPage}/{page}, bookZoom={studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom}");
+    var path=Path.Combine(temp,"view-continuity.bookproof");Pump(studio.SaveProjectToAsync(path));studio.ActivatePdfSource();studio.ZoomSlider.Value=50;Dispatcher.UIThread.RunJobs();
+    Pump(studio.LoadProjectLiveAsync(path));studio.UpdateLayout();
+    Check(studio.State.PdfView.Zoom==2&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1.5&&studio.Session.Project.PdfPage==page);
+    Check(originalBytes.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&revisionBytes.All(r=>studio.Session.Project.After!.Resources[r.Key].SequenceEqual(r.Value))&&studio.Session.Project.PdfBytes!.SequenceEqual(pdfBytes));
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"three-source-view-continuity.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.CloseTestSession();
+});
+Test("View continuity enters Edit on the revision when the original was active", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));
+    studio.ActivateBookSource(BookSide.Original,"second.xhtml");Pump(studio.RefreshLiveAsync());Pump(studio.ExecuteAsync("mode-edit"));
+    Check(studio.State.ActiveSide==BookSide.Revision&&studio.DocumentStatus.Text!.StartsWith("Revision")&&((Grid)studio.EditorHost.Content!).ColumnDefinitions.Count==1);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

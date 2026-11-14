@@ -130,6 +130,10 @@ and transaction history. Drag its divider, or focus it and use Left/Right arrow
 keys. Home or a double-click restores equal widths. The divider ratio survives
 view changes and project save/reopen; originals remain read-only in both halves.
 
+View changes retain directional selections and approximate reading anchors.
+The footer zoom affects the active source without changing EPUB styles; PDF keeps
+its own zoom/fit and page viewport. See [view continuity](docs/VIEW-CONTINUITY.md).
+
 Double-click a paragraph in Design to edit it. Source and Design share drafts;
 `Ctrl+Enter`/`Cmd+Enter` applies valid drafts. Invalid source remains intact and
 keeps the last valid preview. **Save** stores a project; **Export EPUB** writes a

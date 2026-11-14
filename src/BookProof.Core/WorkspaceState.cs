@@ -28,6 +28,16 @@ public sealed record DocumentSelection(DocumentLocation Anchor,DocumentLocation 
         }
     }
 }
+public sealed record ReadingPosition(DocumentLocation Location,double Fraction=0);
+public sealed class PdfViewState
+{
+    public double Zoom {get;set;}=1;
+    public bool FitWidth {get;set;}=true;
+    public bool FitPage {get;set;}
+    public double ViewportX {get;set;}
+    public double ViewportY {get;set;}
+    public int Page {get;set;}=1;
+}
 
 public sealed class DocumentViewState
 {
@@ -39,6 +49,9 @@ public sealed class DocumentViewState
     public double SplitRatio {get;set;}=.5;
     public DocumentLocation? Position { get; set; }
     public DocumentSelection? Selection {get;set;}
+    public ReadingPosition? Reading {get;set;}
+    public double SourceHorizontalOffset {get;set;}
+    public EditorView ActiveSubview {get;set;}=EditorView.Design;
 }
 
 /// <summary>Independent axes: changing a renderer must not change mode, scope or content.</summary>
@@ -62,7 +75,9 @@ public sealed partial class WorkspaceState
     public bool PdfFocused { get; set; }
     public bool InspectorPinned {get;set;}
     public bool NavigatorPinned {get;set;}
+    public PdfViewState PdfView {get;set;}=new();
     public Dictionary<BookSide,string> ActiveResources { get; set; }=[];
+    public Dictionary<BookSide,string> ReadingResources {get;set;}=[];
     public Dictionary<string, DocumentViewState> Documents { get; set; } = new(StringComparer.Ordinal);
     public DocumentViewState ViewFor(BookSide side, string path)
     {

@@ -46,6 +46,7 @@ public sealed partial class StudioWindow
     private void UpdateFileCommands()
     {
         if(Mockup||Session==null)return;
+        UpdateZoomStatus();
         SaveLabel.Text=_savingProject?"Saving…":_saveFailure!=null?"Save failed":Session.Dirty||Session.HasDrafts?"● Unsaved":"✓ Saved";
         SaveLabel.Classes.Set("studio-file-error",_saveFailure!=null);
         ToolTip.SetTip(SaveLabel,_saveFailure??(Session.Dirty||Session.HasDrafts?"The project has unsaved changes.":"The project has no pending content changes."));

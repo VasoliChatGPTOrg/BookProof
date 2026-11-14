@@ -29,6 +29,7 @@ public sealed partial class StudioWindow
         _actionsAttached=true;
         AttachStyleActions();
         AttachFindActions();
+        AttachZoomActions();
         AttachCommandSearch();
         AttachRibbonActions();
         DocumentTabs.SelectionChanged += async (_, _) =>
@@ -153,8 +154,8 @@ public sealed partial class StudioWindow
                 case "ruler":
                     if(State.Editor==EditorView.Code){GlobalStatus.Text="The ruler is available in Design or Split.";return;}
                     State.ShowRuler=!State.ShowRuler;await RefreshLiveAsync();break;
-                case "current-html":State.Scope=BookViewScope.CurrentHtml;await RefreshLiveAsync();break;
-                case "entire-epub":State.Scope=BookViewScope.EntireEpub;await RefreshLiveAsync();break;
+                case "current-html":await SetBookScopeAsync(BookViewScope.CurrentHtml);break;
+                case "entire-epub":await SetBookScopeAsync(BookViewScope.EntireEpub);break;
                 case "apply-drafts":await Session.ApplyDraftsAsync();await RefreshLiveAsync();break;
                 case "discard-draft":
                     var current=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);current?.Discard();await RefreshLiveAsync();break;
@@ -188,6 +189,8 @@ public sealed partial class StudioWindow
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 case "auto-panels":RestoreAutomaticPanels();break;
                 case "refresh-outline":RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";break;
+                case "zoom-active":await SetActiveZoomAsync(ZoomSlider.Value/100);break;
+                case "zoom-reset":await SetActiveZoomAsync(1);break;
                 default:
                     if(id.StartsWith("select-style:",StringComparison.Ordinal))await ApplySelectedStyleAsync(id[13..]);
                     else if(id.StartsWith("focus-",StringComparison.Ordinal))await FocusToolAsync(id);
@@ -203,9 +206,10 @@ public sealed partial class StudioWindow
         if(State.ActivePath==null)return;
         if(editor!=EditorView.Code&&Session.BookFor(State.ActiveSide)?.AllDocuments.Any(d=>d.Path==State.ActivePath)!=true)
         {GlobalStatus.Text="Design and Split are available for HTML/XHTML documents. This resource uses Code.";return;}
-        State.ViewFor(State.ActiveSide,State.ActivePath).Editor=editor;
+        CaptureWorkspaceReading();var view=State.ViewFor(State.ActiveSide,State.ActivePath);view.Editor=editor;
+        if(editor!=EditorView.Split)view.ActiveSubview=editor;
         State.Editor=editor;
-        await RefreshLiveAsync();
+        _focusRestoredDocument=true;await RefreshLiveAsync(false);
     }
 
     private async Task<string?> PickLiveAsync(string title,string[] patterns)

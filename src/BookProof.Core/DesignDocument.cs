@@ -21,6 +21,18 @@ public sealed class DesignDocument : IDisposable
         _document = new HtmlParser(new HtmlParserOptions { IsKeepingSourceReferences=true }, BrowsingContext.New(Configuration.Default.WithCss())).ParseDocument(source);
         _sourceEnds=ReadSourceEnds(source);
         Blocks = GetBlocks(_document);
+        var blockStarts=Blocks.Select(b=>b.SourceReference?.Position.Index??source.Length).ToArray();
+        for(var blockIndex=0;blockIndex<Blocks.Count;blockIndex++)
+        {
+            var block=Blocks[blockIndex];
+            if(block.SourceReference?.Position.Index is {} opening&&!_sourceEnds.ContainsKey(opening))
+            {
+                var next=blockIndex+1<blockStarts.Length?blockStarts[blockIndex+1]:source.Length;
+                var closing=source.IndexOf("</"+block.LocalName,opening,Math.Max(0,next-opening),StringComparison.OrdinalIgnoreCase);
+                var end=closing<0?next:source.IndexOf('>',closing)+1;
+                _sourceEnds[opening]=Math.Clamp(Math.Min(end,next),opening,source.Length);
+            }
+        }
         if(book != null && path != null)
             foreach(var link in _document.QuerySelectorAll("link[rel~='stylesheet'][href]"))
             {
@@ -73,6 +85,53 @@ public sealed class DesignDocument : IDisposable
         using var prefix=new HtmlParser().ParseDocument(_source[start..offset]);
         var textOffset=Math.Clamp(prefix.Body?.TextContent.Length??0,0,block.TextContent.Length);
         return new(side,path,string.IsNullOrEmpty(block.Id)?null:block.Id,textOffset){SourceOffset=offset,BlockIndex=index};
+    }
+    public int? SourceOffsetAtLocation(DocumentLocation location)
+    {
+        var target=string.IsNullOrEmpty(location.ElementId)?null:_document.GetElementById(location.ElementId);
+        if(!string.IsNullOrEmpty(location.ElementId)&&target==null)return null;
+        if(!string.IsNullOrEmpty(location.ElementId)&&target==null)return null;
+        var index=location.BlockIndex is {} candidate&&candidate>=0&&candidate<Blocks.Count?candidate:BlockAtAnchor(location.ElementId,null);
+        var element=target??(index is {} block?Blocks[block]:null);
+        if(element?.SourceReference?.Position.Index is not {} start)
+            return location.SourceOffset is {} raw?Math.Clamp(raw,0,_source.Length):null;
+        if(!_sourceEnds.TryGetValue(start,out var end))
+        {
+            var closing=_source.IndexOf("</"+element.LocalName,start,StringComparison.OrdinalIgnoreCase);
+            end=closing>=0?_source.IndexOf('>',closing)+1:Blocks.Select(b=>b.SourceReference?.Position.Index??int.MaxValue).FirstOrDefault(p=>p>start,_source.Length);
+        }
+        end=Math.Clamp(end,start,_source.Length);
+        if(location.SourceOffset is {} existing&&existing>=start&&existing<=end)
+        {
+            using var prefix=new HtmlParser().ParseDocument(_source[start..existing]);
+            if((prefix.Body?.TextContent.Length??0)==location.TextOffset)return existing;
+        }
+        var wanted=Math.Clamp(location.TextOffset,0,element.TextContent.Length);var count=0;var last=start;
+        for(var i=start;i<end;)
+        {
+            if(_source[i]=='<')
+            {
+                if(_source.AsSpan(i).StartsWith("<!--")){var close=_source.IndexOf("-->",i+4,StringComparison.Ordinal);i=close<0?end:close+3;continue;}
+                var quote='\0';
+                do{var c=_source[i++];if(quote!='\0'){if(c==quote)quote='\0';}else if(c is '\'' or '"')quote=c;else if(c=='>')break;}while(i<end);
+                continue;
+            }
+            if(count>=wanted)return i;
+            var length=1;var characters=1;
+            if(_source[i]=='&')
+            {
+                var semicolon=_source.IndexOf(';',i+1,Math.Min(40,end-i-1));
+                if(semicolon>=0)
+                {
+                    var entity=_source[i..(semicolon+1)];using var decoded=new HtmlParser().ParseDocument(entity);
+                    var value=decoded.Body?.TextContent??entity;
+                    if(value!=entity){length=entity.Length;characters=value.Length;}
+                }
+            }
+            else if(_source[i]=='\r'&&i+1<end&&_source[i+1]=='\n')length=2;
+            count+=characters;i+=length;last=i;if(count>=wanted)return i;
+        }
+        return last;
     }
     private static Dictionary<int,int> ReadSourceEnds(string source)
     {

@@ -11,7 +11,9 @@ project save records:
 - Edit/Compare mode, two/three-way layout, active book source/resource, and PDF
   focus. Each book source retains its own current resource.
 - Each document's Code/Split/Design view, directional anchor/active selection,
-  semantic/source location, source font size, zoom preference, and split ratio.
+  semantic/source location, reading anchor, active subview, source horizontal
+  offset, source font size, zoom preference, and split ratio.
+- Each source's reading resource and PDF zoom/fit/panning preferences.
 - Pages/Continuous and Current HTML/Entire EPUB axes independently.
 - PDF-follow and linked-scrolling preferences, optional ruler, document paper,
   selected ribbon task, collapsed ribbon state, and explicit navigator/Inspector
@@ -40,8 +42,9 @@ history. Home/double-click on the focused divider restores a balanced split.
 
 Workspace restoration does not modify book resources, CSS, or the PDF. Global
 Light/Dark/System appearance remains a local machine preference. Floating panel
-geometry, complete open-tab state, recovery/autosave, and full semantic scroll
-restoration remain tracked separately in the feature backlog.
+geometry, complete open-tab state and recovery/autosave remain tracked separately
+in the feature backlog. See [view continuity](VIEW-CONTINUITY.md) for reading-anchor
+restoration, source zoom and PDF viewport persistence.
 
 Window resizing reflows the current editors without replacing them. Below 1280
 client pixels Inspector auto-hides; below 1080 the navigator also auto-hides.

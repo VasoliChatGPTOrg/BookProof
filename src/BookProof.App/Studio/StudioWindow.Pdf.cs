@@ -34,6 +34,8 @@ public sealed partial class StudioWindow
         Session.Project.PdfBytes=bytes;Session.Project.PdfName=name;_livePdfSourcePath=sourcePath;
         Session.Project.PdfPage=preserveMapping?Math.Clamp(Session.Project.PdfPage,1,count):1;
         if(!preserveMapping)Session.Project.PageMapping=new();
+        if(!preserveMapping)State.PdfView=new();
+        _livePdfZoom=State.PdfView.Zoom;_pdfFitWidth=State.PdfView.FitWidth;_pdfFitPage=State.PdfView.FitPage;
         if(markDirty)Session.Touch();
         await RenderLivePdfAsync();await RefreshLiveAsync();
     }
@@ -42,6 +44,7 @@ public sealed partial class StudioWindow
         var grid=new Grid{RowDefinitions=new("Auto,*")};
         if(Session.Project.PdfBytes==null)
             return SourcePane("ORIGINAL PDF","No PDF loaded",new StackPanel{Margin=new Thickness(20),Spacing=12,Children={new TextBlock{Text="Open the original scanned PDF to compare all three sources.",TextWrapping=TextWrapping.Wrap},Cmd("open-pdf","Open PDF","pdf-source")}});
+        _livePdfZoom=State.PdfView.Zoom;_pdfFitWidth=State.PdfView.FitWidth;_pdfFitPage=State.PdfView.FitPage;
         var toolbar=new WrapPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(4)};
         _livePdfPageInput=new NumericUpDown{Minimum=1,Maximum=Math.Max(1,_livePdfCount),Value=Session.Project.PdfPage,Width=62,MinHeight=27,ShowButtonSpinner=false};
         Avalonia.Automation.AutomationProperties.SetName(_livePdfPageInput,"PDF page");
@@ -59,7 +62,7 @@ public sealed partial class StudioWindow
         _livePdfImage=new Image{Source=_livePdfBitmap,Stretch=Stretch.Uniform,VerticalAlignment=VerticalAlignment.Top,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(8)};
         var scroll=new ScrollViewer{Content=_livePdfImage,HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,VerticalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto};
         _livePdfViewport=scroll;
-        Place(grid,scroll,1);scroll.SizeChanged+=(_,_)=>ApplyLivePdfZoom();
+        Place(grid,scroll,1);scroll.SizeChanged+=(_,_)=>ApplyLivePdfZoom();scroll.ScrollChanged+=(_,_)=>CapturePdfReading();
         var pane=SourcePane("ORIGINAL PDF",Session.Project.PdfName??"PDF",grid);pane.Tag="pdf-reference";
         pane.AddHandler(PointerPressedEvent,(_,_)=>ActivatePdfSource(),Avalonia.Interactivity.RoutingStrategies.Bubble,true);
         return pane;
@@ -89,6 +92,8 @@ public sealed partial class StudioWindow
     {
         var bytes=Session.Project.PdfBytes;if(bytes==null||_livePdfCount==0)return;
         var page=Math.Clamp(Session.Project.PdfPage,1,_livePdfCount);var generation=++_livePdfGeneration;
+        if(State.PdfView.Page!=page)
+        {State.PdfView.Page=page;State.PdfView.ViewportX=State.PdfView.ViewportY=0;if(_livePdfViewport!=null)_livePdfViewport.Offset=default;}
         if(!_livePdfCache.TryGetValue(page,out var png))
         {
             png=await Task.Run(()=>
@@ -114,7 +119,10 @@ public sealed partial class StudioWindow
         if(_pdfFitWidth||_pdfFitPage)_livePdfZoom=Math.Max(100,available-20)/_livePdfBitmap.Size.Width;
         if(_pdfFitPage)_livePdfZoom=Math.Min(_livePdfZoom,Math.Max(100,(_livePdfViewport?.Bounds.Height??600)-20)/_livePdfBitmap.Size.Height);
         _livePdfImage.Width=_livePdfBitmap.Size.Width*_livePdfZoom;
+        _livePdfImage.Height=_livePdfBitmap.Size.Height*_livePdfZoom;
+        State.PdfView.Zoom=_livePdfZoom;State.PdfView.FitWidth=_pdfFitWidth;State.PdfView.FitPage=_pdfFitPage;
         if(_livePdfZoomLabel!=null)_livePdfZoomLabel.Text=_pdfFitPage?"Fit page":_pdfFitWidth?"Fit width":$"{_livePdfZoom:P0}";
+        UpdateZoomStatus();
     }
     private async Task MoveLivePdfAsync(int delta)
     {

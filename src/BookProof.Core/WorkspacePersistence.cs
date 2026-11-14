@@ -21,6 +21,9 @@ public sealed partial class WorkspaceState
         if(state.Mode==WorkMode.Edit&&after!=null)state.ActiveSide=BookSide.Revision;
         if(state.ActiveSide==BookSide.Original&&before==null)state.ActiveSide=BookSide.Revision;
         if(state.ActiveSide==BookSide.Revision&&after==null&&before!=null)state.ActiveSide=BookSide.Original;
+        var pdf=saved?.PdfView;
+        state.PdfView=new() {Zoom=Finite(pdf?.Zoom??1,.1,4,1),FitWidth=pdf?.FitPage!=true&&(pdf?.FitWidth??true),FitPage=pdf?.FitPage??false,
+            ViewportX=Finite(pdf?.ViewportX??0,0,1,0),ViewportY=Finite(pdf?.ViewportY??0,0,1,0),Page=Math.Max(1,pdf?.Page??1)};
         foreach(var (side,book) in new[]{(BookSide.Original,before),(BookSide.Revision,after)})
         {
             if(book==null)continue;
@@ -60,6 +63,8 @@ public sealed partial class WorkspaceState
                 state.Documents[pair.Key]=new() {
                     Editor=view.Editor is {} editor&&Enum.IsDefined(editor)?editor:null,
                     SelectionStart=selectionStart,SelectionEnd=selectionEnd,Selection=selection,
+                    Reading=view.Reading?.Location is {} reading?new(NormalizeLocation(reading)!,Finite(view.Reading.Fraction,0,1,0)):null,
+                    SourceHorizontalOffset=Finite(view.SourceHorizontalOffset,0,1e9,0),ActiveSubview=view.ActiveSubview==EditorView.Code?EditorView.Code:EditorView.Design,
                     SourceFontSize=Finite(view.SourceFontSize,8,72,13),Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
                 };
             }
@@ -70,6 +75,7 @@ public sealed partial class WorkspaceState
         {
             if(book==null)continue;
             if(saved?.ActiveResources?.TryGetValue(side,out var path)==true&&IsTextResource(book,path))state.ActiveResources[side]=path;
+            if(saved?.ReadingResources?.TryGetValue(side,out var readingPath)==true&&IsTextResource(book,readingPath)&&state.ViewFor(side,readingPath).Reading!=null)state.ReadingResources[side]=readingPath;
             state.ResourceFor(side,book);
         }
         if(state.ActivePath is {} selected)

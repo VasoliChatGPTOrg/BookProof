@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     private void UpdateDocumentStatus()
     {
         QueueFind();
+        UpdateZoomStatus();
         string text;
         if(_pdfFocused)
             text=$"PDF · {Session.Project.PdfName??"No PDF"} · Read-only · PDF page {Session.Project.PdfPage} of {_livePdfCount}";

@@ -12,6 +12,8 @@ public sealed partial class StudioWindow
     private void SetWorkMode(WorkMode mode)
     {
         State.Mode=mode;Ribbon.SelectedIndex=mode==WorkMode.Edit?1:3;
+        if(mode==WorkMode.Edit&&Session.Project.After is {} revision)
+        {State.ActiveSide=BookSide.Revision;State.PdfFocused=false;State.ActivePath=State.ResourceFor(BookSide.Revision,revision);}
         this.FindControl<TabControl>("StudioNavigator")!.SelectedIndex=mode==WorkMode.Edit?1:0;
         this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=mode==WorkMode.Edit?1:0;
         UpdateWorkModeControls();

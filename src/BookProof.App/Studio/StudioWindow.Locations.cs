@@ -23,16 +23,23 @@ public sealed partial class StudioWindow
         state.Selection=new(SourceLocation(buffer,anchor),SourceLocation(buffer,active));state.Position=state.Selection.Active;
     }
 
-    private static void RestoreCodeSelection(NativeCodeEditor editor,DocumentViewState state)
+    private int ResolveSourceOffset(SourceBuffer buffer,DocumentLocation? location,int fallback)
     {
-        var anchor=Math.Clamp(state.Selection?.Anchor.SourceOffset??state.SelectionStart,0,editor.Text.Length);
-        var active=Math.Clamp(state.Selection?.Active.SourceOffset??state.SelectionEnd,0,editor.Text.Length);
+        if(location==null)return Math.Clamp(fallback,0,buffer.Draft.Length);
+        if(buffer.Error!=null||Session.BookFor(buffer.Side)?.AllDocuments.Any(d=>d.Path==buffer.Path)!=true)return Math.Clamp(location.SourceOffset??fallback,0,buffer.Draft.Length);
+        using var model=new DesignDocument(buffer.ValidPreview);return model.SourceOffsetAtLocation(location)??Math.Clamp(location.SourceOffset??fallback,0,buffer.Draft.Length);
+    }
+    private void RestoreCodeSelection(SourceBuffer buffer,NativeCodeEditor editor,DocumentViewState state)
+    {
+        var anchor=ResolveSourceOffset(buffer,state.Selection?.Anchor,state.SelectionStart);
+        var active=ResolveSourceOffset(buffer,state.Selection?.Active,state.SelectionEnd);
         editor.TextArea.Selection=AvaloniaEdit.Editing.Selection.Create(editor.TextArea,anchor,active);editor.CaretOffset=active;
     }
 
     private void CaptureDesignSelection(SourceBuffer buffer,int index,string? id,int anchor,int active,int textLength)
     {
         var state=State.ViewFor(buffer.Side,buffer.Path);
+        state.ActiveSubview=EditorView.Design;
         state.Selection=new(new(buffer.Side,buffer.Path,string.IsNullOrEmpty(id)?null:id,Math.Clamp(anchor,0,textLength)){BlockIndex=index},
             new(buffer.Side,buffer.Path,string.IsNullOrEmpty(id)?null:id,Math.Clamp(active,0,textLength)){BlockIndex=index});
         state.Position=state.Selection.Active;

@@ -69,6 +69,11 @@ public sealed partial class EditingSession
     {
         if (HasDrafts) throw new InvalidOperationException("Apply or discard drafts before replacing a book.");
         if (side == BookSide.Revision && !book.IsEpub) throw new InvalidDataException("The revision must be an EPUB.");
+        if(BookFor(side)!=null)
+        {
+            foreach(var key in Workspace.Documents.Keys.Where(k=>k.StartsWith(side+":",StringComparison.Ordinal)).ToArray())Workspace.Documents.Remove(key);
+            Workspace.ActiveResources.Remove(side);Workspace.ReadingResources.Remove(side);
+        }
         if (side == BookSide.Original) { Project.Before = book; Project.PageMapping = new(); }
         else { Project.After = book; _undo.Clear(); _redo.Clear(); }
         Buffers.RemoveAll(b => b.Side == side);

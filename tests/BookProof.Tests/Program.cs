@@ -823,6 +823,33 @@ await Test("Portable workspace preserves reverse selections and sanitizes malfor
     }
     finally{File.Delete(path);}
 });
+await Test("Semantic locations resolve back to entity-aware source boundaries including original HTML", () =>
+{
+    var source="<html><head><title>Positions</title></head><body><p id='p'>A &amp; <em data-x='a>b'>😀 Ж</em> tail.<br>End.</p></body></html>";
+    using var model=new DesignDocument(source);
+    foreach(var textOffset in new[]{0,4,6,8})
+    {
+        var location=new DocumentLocation(BookSide.Original,"original.html","p",textOffset){BlockIndex=0};
+        var resolved=model.SourceOffsetAtLocation(location);Check(resolved!=null&&model.LocationAtSource(BookSide.Original,"original.html",resolved.Value).TextOffset==textOffset);
+    }
+    var raw=source.IndexOf("a>b",StringComparison.Ordinal)+1;var exact=model.LocationAtSource(BookSide.Original,"original.html",raw);
+    Check(model.SourceOffsetAtLocation(exact)==raw&&model.SourceOffsetAtLocation(new(BookSide.Original,"original.html","missing"))==null);
+    return Task.CompletedTask;
+});
+await Test("Reading and PDF view preferences restore safely and replacing one book retains its peer", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var session=new EditingSession();session.SetBook(BookSide.Original,await Book.LoadAsync(Path.Combine(samples,"original.html")));session.SetBook(BookSide.Revision,await Book.LoadAsync(Path.Combine(samples,"revision.epub")));
+    var original=session.Workspace.ViewFor(BookSide.Original,"original.html");original.Reading=new(new(BookSide.Original,"original.html"){BlockIndex=0},.4);
+    session.Workspace.ReadingResources[BookSide.Original]="original.html";
+    var revision=session.Workspace.ViewFor(BookSide.Revision,"book.xhtml");revision.SourceHorizontalOffset=double.NaN;revision.Reading=new(new(BookSide.Revision,"book.xhtml"){BlockIndex=int.MaxValue},double.NaN);
+    session.Workspace.PdfView=new() {Zoom=double.NaN,ViewportX=-1,ViewportY=double.PositiveInfinity,Page=-10};
+    var restored=WorkspaceState.Restore(session.Workspace,session.Project.Before,session.Project.After,true);
+    Check(restored.ViewFor(BookSide.Revision,"book.xhtml").Reading is {Fraction:0,Location:{BlockIndex:null}}&&restored.ViewFor(BookSide.Revision,"book.xhtml").SourceHorizontalOffset==0);
+    Check(restored.PdfView is {Zoom:1,ViewportX:0,ViewportY:0,Page:1}&&restored.ReadingResources[BookSide.Original]=="original.html");
+    session.SetBook(BookSide.Revision,await Book.LoadAsync(Path.Combine(samples,"revision.epub")));
+    Check(ReferenceEquals(original,session.Workspace.ViewFor(BookSide.Original,"original.html"))&&!session.Workspace.Documents.ContainsKey("Revision:book.xhtml")&&session.Workspace.ReadingResources[BookSide.Original]=="original.html");
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();
