@@ -41,3 +41,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] FLOW-03 Obezbediti i paginirani prikaz celog EPUB-a, uz prelazak između spine dokumenata.
   - Provera: Two-chapter GUI test measures a real DocumentFlowPanel in Pages mode, verifies ordered file boundaries and unchanged buffers; 22 GUI checks pass.
 
+- [x] FLOW-04 U Entire EPUB prikazu diskretno označiti putanju i granicu fajla; te oznake su UI, nisu sadržaj knjige.
+  - Provera: Two-chapter GUI test asserts ordered book.xhtml/second.xhtml boundary labels and checks separate source stays unchanged and parseable.
+
