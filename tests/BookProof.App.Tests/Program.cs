@@ -200,6 +200,27 @@ Test("Pages and Continuous are view-only layouts of the same document", () =>
     studio.Close();
 });
 
+Test("Entire EPUB renders two spine documents and retains separate source buffers", () =>
+{
+    var book=Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult();
+    var package=Book.ReadXml(book.Resources[book.PackagePath!]);
+    var ns=package.Root!.Name.Namespace;
+    package.Descendants(ns+"manifest").Single().Add(new System.Xml.Linq.XElement(ns+"item",new System.Xml.Linq.XAttribute("id","second"),new System.Xml.Linq.XAttribute("href","second.xhtml"),new System.Xml.Linq.XAttribute("media-type","application/xhtml+xml")));
+    package.Descendants(ns+"spine").Single().Add(new System.Xml.Linq.XElement(ns+"itemref",new System.Xml.Linq.XAttribute("idref","second")));
+    book.Resources[book.PackagePath!]=System.Text.Encoding.UTF8.GetBytes(package.ToString());
+    book.Resources["second.xhtml"]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>");
+    book=Task.Run(async()=>await Book.LoadBytesAsync(book.Name,await book.ExportBytesAsync())).GetAwaiter().GetResult();
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    Pump(studio.ExecuteAsync("continuous"));Pump(studio.ExecuteAsync("entire-epub"));
+    Check(studio.Session.Buffers.Any(b=>b.Path=="book.xhtml")&&studio.Session.Buffers.Any(b=>b.Path=="second.xhtml"));
+    var second=studio.Session.Open(BookSide.Revision,"second.xhtml");
+    Check(second.Draft.Contains("Second chapter")&&!second.Draft.Contains("OCR error"));
+    Pump(studio.ExecuteAsync("pages"));Check(!studio.Session.HasDrafts);
+    Pump(studio.ExecuteAsync("current-html"));Check(studio.State.Scope==BookViewScope.CurrentHtml);
+    Check(book.GetDocumentSource("second.xhtml")==second.Baseline);
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

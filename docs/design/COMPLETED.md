@@ -20,3 +20,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] FLOW-01 Prikazati jedan HTML/XHTML fajl kao stranice sa prelomima ili kao neprekidni dokument.
   - Provera: Pages and Continuous are view-only layouts of the same document: GUI regression passes; custom paper panel preserves source and handles oversized nonbreaking blocks without clipping.
 
+- [x] FLOW-02 Prikazati ceo EPUB u spine redosledu kao kontinuirani tok preko fajlova bez ručnog otvaranja sledećeg HTML-a.
+  - Provera: Entire EPUB renders two spine documents and retains separate source buffers: headless GUI test passes in Continuous and Pages; 17 GUI checks passing.
+

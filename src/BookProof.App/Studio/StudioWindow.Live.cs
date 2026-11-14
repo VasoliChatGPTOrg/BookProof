@@ -72,18 +72,20 @@ public sealed partial class StudioWindow
     {
         var book = Session.BookFor(side)!;
         var path = book.Resources.ContainsKey(State.ActivePath ?? "") ? State.ActivePath! : book.Documents.First().Path;
-        var buffer = Session.Open(side,path);
+        var buffers = State.Scope==BookViewScope.EntireEpub
+            ? book.Documents.Select(d=>Session.Open(side,d.Path)).ToArray()
+            : [Session.Open(side,path)];
         var presentation=State.ViewFor(side,path).Editor??EditorView.Design;
         Control view = presentation switch
         {
-            EditorView.Code => LiveCode(buffer),
-            EditorView.Split => Columns(LiveCode(buffer), LiveDesign(buffer)),
-            _ => LiveDesign(buffer)
+            EditorView.Code => LiveCodeDocuments(buffers),
+            EditorView.Split => Columns(LiveCodeDocuments(buffers), LiveDesignDocuments(buffers)),
+            _ => LiveDesignDocuments(buffers)
         };
         var pane=SourcePane(side == BookSide.Original ? "ORIGINAL" : "REVISION", book.Name, view);
         pane.PointerPressed+=(_,_)=>
         {
-            State.ActiveSide=side;State.ActivePath=path;State.Editor=presentation;
+            State.ActiveSide=side;if(State.Scope==BookViewScope.CurrentHtml)State.ActivePath=path;State.Editor=presentation;
             DocumentStatus.Text=$"{side} · {path} · {presentation}";
         };
         return pane;
@@ -105,10 +107,25 @@ public sealed partial class StudioWindow
         return source;
     }
 
-    private Control LiveDesign(SourceBuffer buffer)
+    private Control LiveCodeDocuments(SourceBuffer[] buffers)
     {
-        var model = new DesignDocument(buffer.ValidPreview); _designDocuments.Add(model);
+        if(buffers.Length==1)return LiveCode(buffers[0]);
+        var stack=new StackPanel{Spacing=10};
+        foreach(var buffer in buffers)
+        {
+            stack.Children.Add(Text(buffer.Path+" · Source document", "muted"));
+            stack.Children.Add(LiveCode(buffer));
+        }
+        return new ScrollViewer{Content=stack};
+    }
+    private Control LiveDesignDocuments(SourceBuffer[] buffers)
+    {
         var flow = new DocumentFlowPanel { Flow=State.Flow };
+        foreach(var buffer in buffers)
+        {
+        var model = new DesignDocument(buffer.ValidPreview); _designDocuments.Add(model);
+        if(State.Scope==BookViewScope.EntireEpub)
+            flow.Children.Add(new TextBlock{Text=buffer.Path+" · Chapter boundary",Classes={"studio-muted"},Margin=new Thickness(0,12,0,4),Tag=new DocumentLocation(buffer.Side,buffer.Path)});
         foreach (var element in model.Blocks)
         {
             var heading = element.LocalName.StartsWith('h') && element.LocalName.Length == 2;
@@ -123,7 +140,9 @@ public sealed partial class StudioWindow
             edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element);display.IsVisible=true;edit.IsVisible=false; };
             ToolTip.SetTip(cell,"Double-click to edit this paragraph");flow.Children.Add(cell);
         }
-        var scroll = new ScrollViewer { Content=flow }; _scrolls[buffer.Side+":"+buffer.Path]=scroll;
+        }
+        var scroll = new ScrollViewer { Content=flow };
+        foreach(var buffer in buffers)_scrolls[buffer.Side+":"+buffer.Path]=scroll;
         return scroll;
     }
     private static void AddInlines(InlineCollection target, INode node, bool bold=false, bool italic=false)
