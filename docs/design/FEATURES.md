@@ -89,7 +89,6 @@ radna režima bez gubitka izmena. Nepodržane kombinacije ne proizvode lažni pr
 - [ ] FLOW-06 Prelazak na Current HTML bira fajl trenutne lokacije; povratak u Entire EPUB čuva tu lokaciju.
 - [ ] FLOW-07 Razlikovati renderovanu editor stranicu, štampanu oznaku stranice EPUB-a i fizički PDF indeks u svim statusima i navigaciji.
 - [ ] FLOW-08 Definisati veličinu stranice, margine, zum i ponašanje prelamanja kao view preference sa jasnim resetom.
-- [ ] FLOW-09 Prelom stranice u view-u ne menja izvorni tekst, spine, pagebreak markere ili CSS.
 - [ ] FLOW-10 Za velike knjige koristiti lenjo učitavanje/virtualizaciju i očuvati selekciju i tačne lokacije pri recikliranju vidljivih blokova.
 - [ ] FLOW-11 Ne primenjivati nedozvoljeno uređivanje preko granice fajlova; ponuditi jasnu poruku ili eksplicitnu strukturnu komandu.
 - [ ] FLOW-12 Navigacija po naslovu, ID-ju, strani ili razlici radi u oba layout-a i oba scope-a.

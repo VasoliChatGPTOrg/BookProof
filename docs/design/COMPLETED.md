@@ -47,3 +47,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] FLOW-05 Code Entire EPUB prikazuje odvojene source dokumente sa zaglavljima i lokalnim redovima; ne spaja više XML korenova u jedan sačuvani fajl.
   - Provera: Two-chapter GUI test checks two distinct native TextDocuments, parses each XHTML root, and verifies no neighboring document or UI boundary label enters source.
 
+- [x] FLOW-09 Prelom stranice u view-u ne menja izvorni tekst, spine, pagebreak markere ili CSS.
+  - Provera: Pages/Continuous and whole-book scope tests assert original document source and unchanged draft state across layout switches.
+
