@@ -232,6 +232,10 @@ Test("Native code editor highlights XHTML, numbers lines and updates the shared 
     Dispatcher.UIThread.RunJobs();
     Check(studio.Session.Open(BookSide.Revision,"book.xhtml").Draft.Contains("Native editor draft"));
     Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
+    studio.Session.Project.After.Resources["test.css"]=System.Text.Encoding.UTF8.GetBytes("p { font-weight: bold; }");
+    studio.State.ActiveSide=BookSide.Revision;studio.State.ActivePath="test.css";studio.State.Scope=BookViewScope.CurrentHtml;
+    Pump(studio.ExecuteAsync("view-code"));
+    Check(studio.CodeEditors["Revision:test.css"].SyntaxHighlighting.Name=="CSS");
     studio.Close();
 });
 

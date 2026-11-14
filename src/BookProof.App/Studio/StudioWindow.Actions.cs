@@ -74,6 +74,10 @@ public sealed partial class StudioWindow
                 case "open-project":
                     var path=await PickLiveAsync("Open project",["*.bookproof"]);if(path==null||!await ConfirmLiveReplacementAsync())return;
                     var project=await ReviewProject.LoadAsync(path);Session=new EditingSession(project,State);_liveProjectPath=path;await RefreshLiveAsync();break;
+                case "stylesheet":
+                    var css=Session.Project.After?.Resources.Keys.FirstOrDefault(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
+                    if(css!=null){State.ActiveSide=BookSide.Revision;State.ActivePath=css;State.Scope=BookViewScope.CurrentHtml;State.ViewFor(BookSide.Revision,css).Editor=EditorView.Code;State.Editor=EditorView.Code;await RefreshLiveAsync();}
+                    break;
                 case "find":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=2;break;
                 case "validation":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=1;break;
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
