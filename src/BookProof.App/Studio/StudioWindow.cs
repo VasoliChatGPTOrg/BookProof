@@ -86,8 +86,8 @@ public sealed partial class StudioWindow : Window
     {
         var tabs = new TabControl();
         var changes = new Grid { RowDefinitions = new("Auto,Auto,Auto,*,Auto") };
-        changes.Children.Add(Heading("24 changes")); Place(changes, Field("Search changes…"), 1);
-        Place(changes, Row(Choice("Review filter", "All", "Pending", "Reviewed"), Text("8 reviewed", "muted")), 2);
+        changes.Children.Add(Named("StudioChangeCount",Heading("24 changes"))); Place(changes, Named("StudioChangeSearch",Field("Search changes…")), 1);
+        Place(changes, Row(Named("StudioReviewFilter",Choice("Review filter", "All", "Pending", "Reviewed")), Named("StudioReviewedCount",Text("8 reviewed", "muted"))), 2);
         var list = Named("StudioChanges", new ListBox { SelectedIndex = 0 });
         var entries = new[] { ("OCR correction", "sudjenja → suđenja", "error"), ("Punctuation", "iskustva, → iskustva;", "warning"), ("Missing word", "… u granicama → u samim granicama", "plus"), ("Paragraph break", "Join paragraphs → Insert break", "paragraph"), ("Italic style", "čisti um → čisti um", "italic") };
         foreach (var (title, excerpt, icon) in entries)
@@ -152,7 +152,7 @@ public sealed partial class StudioWindow : Window
     {
         var tabs = Named("StudioToolTabs", new TabControl());
         var correction = new Grid { RowDefinitions = new("28,*"), ColumnDefinitions = new("*,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8,0,8,8) };
-        var caption = Text("Change 1 of 24 · OCR correction", "muted"); Grid.SetColumnSpan(caption, 3); correction.Children.Add(caption);
+        var caption = Named("StudioCorrectionCaption",Text("Change 1 of 24 · OCR correction", "muted")); Grid.SetColumnSpan(caption, 3); correction.Children.Add(caption);
         Place(correction, Labeled("Original", Named("StudioBeforeChange", new TextBox { Text = "Kritika moći sudjenja", IsReadOnly = true })), 1);
         Place(correction, Labeled("Revision", Named("StudioAfterChange", new TextBox { Text = "Kritika moći suđenja" })), 1, 1);
         Place(correction, Row(Cmd("restore", "Restore", "restore"), Cmd("apply-next", "Apply & next", "apply-next", true), Cmd("reviewed", "Mark reviewed", "reviewed")), 1, 2);

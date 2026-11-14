@@ -254,6 +254,22 @@ Test("Visual differences decorate precise text without serializing review markup
     studio.Close();
 });
 
+Test("Correction fields always refer to the same selected change", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var list=studio.FindControl<ListBox>("StudioChanges")!;
+    foreach(var change in list.Items.OfType<TextChange>().ToArray())
+    {
+        list.SelectedItem=change;Dispatcher.UIThread.RunJobs();
+        var before=studio.FindControl<TextBox>("StudioBeforeChange")!;
+        var after=studio.FindControl<TextBox>("StudioAfterChange")!;
+        Check(before.IsReadOnly&&before.Text==change.BeforeText&&!after.IsReadOnly&&after.Text==change.AfterText);
+    }
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

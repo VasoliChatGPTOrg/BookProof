@@ -29,3 +29,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] DIFF-04 Renderovani diff naglašava promenjene reči i pasuse bez bojenja celih dokumenata ili zaglavlja u crveno/zeleno.
   - Provera: Visual differences decorate precise text without serializing review markup: GUI assertions for eror/error strikethrough/underline; 19 GUI checks pass, no draft or source changes.
 
+- [x] REVIEW-04 Correction prikazuje original read-only i uređivu reviziju; oba odgovaraju istoj selektovanoj promeni.
+  - Provera: Correction fields always refer to the same selected change: GUI loops through actual diff results and checks original/read-only and revision/editable correspondence; 20 GUI checks pass.
+

@@ -30,6 +30,14 @@ public sealed partial class StudioWindow
             if(_rendering || this.FindControl<TreeView>("StudioBookTree")!.SelectedItem is not TreeViewItem {Tag:DocumentLocation location})return;
             State.ActivePath=location.Path;State.ActiveSide=location.Side;Session.Open(location.Side,location.Path);await RefreshLiveAsync();
         };
+        this.FindControl<ListBox>("StudioChanges")!.SelectionChanged+=(_,_)=>
+        {
+            if(_rendering)return;
+            _liveChange=this.FindControl<ListBox>("StudioChanges")!.SelectedItem as TextChange;
+            UpdateLiveCorrection();
+        };
+        this.FindControl<TextBox>("StudioChangeSearch")!.TextChanged+=(_,_)=>{if(!_rendering)FilterLiveChanges();};
+        this.FindControl<ComboBox>("StudioReviewFilter")!.SelectionChanged+=(_,_)=>{if(!_rendering)FilterLiveChanges();};
         KeyDown += async (_, e) =>
         {
             var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
@@ -78,6 +86,15 @@ public sealed partial class StudioWindow
                     var css=Session.Project.After?.Resources.Keys.FirstOrDefault(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
                     if(css!=null){State.ActiveSide=BookSide.Revision;State.ActivePath=css;State.Scope=BookViewScope.CurrentHtml;State.ViewFor(BookSide.Revision,css).Editor=EditorView.Code;State.Editor=EditorView.Code;await RefreshLiveAsync();}
                     break;
+                case "previous":MoveLiveChange(-1);break;
+                case "next":MoveLiveChange(1);break;
+                case "accept":case "reviewed":
+                    if(_liveChange!=null){Session.MarkReviewed(_liveChange,id=="accept"||!Session.Project.Reviewed.Contains(_liveChange.Fingerprint));FilterLiveChanges();UpdateLiveCorrection();SaveLabel.Text="● Unsaved";}
+                    break;
+                case "restore":case "apply-next":
+                    if(_liveChange==null||_liveComparison==null)return;
+                    var replacement=id=="restore"?_liveChange.BeforeText:this.FindControl<TextBox>("StudioAfterChange")!.Text??"";
+                    await Session.ReplaceChangeAsync(_liveComparison,_liveChange,replacement);await RefreshLiveAsync();break;
                 case "find":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=2;break;
                 case "validation":this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=1;break;
                 case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;

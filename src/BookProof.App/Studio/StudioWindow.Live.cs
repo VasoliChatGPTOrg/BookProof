@@ -15,6 +15,7 @@ public sealed partial class StudioWindow
 {
     internal EditingSession Session = null!;
     private Comparison? _liveComparison;
+    private TextChange? _liveChange;
     private bool _rendering;
     private readonly List<DesignDocument> _designDocuments = [];
     private readonly Dictionary<string, ScrollViewer> _scrolls = [];
@@ -38,8 +39,9 @@ public sealed partial class StudioWindow
             ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
             SaveLabel.Text = Session.Dirty || Session.HasDrafts ? "● Unsaved" : "✓ Saved";
             _liveComparison = before != null && after != null ? ComparisonEngine.Compare(before,after,Session.Project.Options) : null;
-            var changes = this.FindControl<ListBox>("StudioChanges")!;
-            changes.ItemsSource=null; changes.Items.Clear(); changes.ItemsSource = _liveComparison?.Changes;
+            _liveChange=_liveComparison?.Changes.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)
+                ?? _liveComparison?.Changes.ElementAtOrDefault(Math.Clamp((_liveChange?.Number??1)-1,0,Math.Max(0,(_liveComparison?.Changes.Count??0)-1)));
+            FilterLiveChanges();
             var problems = this.FindControl<ListBox>("StudioProblems")!;
             problems.ItemsSource=null; problems.Items.Clear(); problems.ItemsSource = after == null ? [] : Inspector.Inspect(after,Session.Project.Profile);
             var tree = this.FindControl<TreeView>("StudioBookTree")!; tree.Items.Clear();
@@ -65,6 +67,7 @@ public sealed partial class StudioWindow
             else if (before != null && panes.Count == 0) panes.Add(LivePane(BookSide.Original));
             EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : Columns(panes.ToArray());
             DocumentStatus.Text = $"{State.ActiveSide} · {State.ActivePath ?? "No document"} · {State.Editor} · {State.Scope}";
+            UpdateLiveCorrection();
             GlobalStatus.Text = $"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
             return Task.CompletedTask;
         }
