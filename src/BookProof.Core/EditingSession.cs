@@ -16,9 +16,11 @@ public sealed class SourceBuffer(BookSide side, string path, string source, bool
     public string? Error { get; private set; }
     public int Revision { get; private set; }
     public bool Modified => !ReadOnly && Draft != Baseline;
+    public event EventHandler? Changed;
     public void Update(string value, bool requireXhtml = true)
     {
         if (ReadOnly) throw new InvalidOperationException("The original is read only.");
+        if(value==Draft)return;
         Draft = value; Revision++;
         try
         {
@@ -27,9 +29,10 @@ public sealed class SourceBuffer(BookSide side, string path, string source, bool
         }
         catch (XmlException ex) { Error = $"Line {ex.LineNumber}, column {ex.LinePosition}: {ex.Message}"; }
         catch (InvalidDataException ex) { Error = ex.Message; }
+        Changed?.Invoke(this,EventArgs.Empty);
     }
-    public void Discard() { Draft = Baseline; ValidPreview = Baseline; Error = null; Revision++; }
-    internal void Accept(string source) { Baseline = source; Draft = source; ValidPreview = source; Error = null; Revision++; }
+    public void Discard() { Draft = Baseline; ValidPreview = Baseline; Error = null; Revision++; Changed?.Invoke(this,EventArgs.Empty); }
+    internal void Accept(string source) { Baseline = source; Draft = source; ValidPreview = source; Error = null; Revision++; Changed?.Invoke(this,EventArgs.Empty); }
     public static void ValidateXhtml(string source)
     {
         using var reader = XmlReader.Create(new StringReader(source), new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null });

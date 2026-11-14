@@ -44,6 +44,7 @@ public sealed partial class StudioWindow
             string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
             if(id!=null){e.Handled=true;await ExecuteAsync(id);}
         };
+        Closed+=(_,_)=>CleanupLiveViews();
         _ = RefreshLiveAsync();
     }
 

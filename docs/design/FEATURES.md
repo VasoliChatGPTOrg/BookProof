@@ -108,7 +108,6 @@ radna režima bez gubitka izmena. Nepodržane kombinacije ne proizvode lažni pr
 - [ ] CODE-12 Selekcija source elementa osvetljava odgovarajući Design element; Design selekcija vodi na source i CSS/DOM inspektor.
 - [ ] CODE-13 Linked scrolling je opcion i semantički usidren; ručni scroll ostaje moguć bez rekurzivnog „skakanja”.
 - [ ] CODE-14 Neispravan privremeni source ostaje nacrt: poslednji validni Design je jasno označen zastarelim i ne pregazi source.
-- [ ] CODE-15 Validan nacrt osvežava preview bez vraćanja kursora/scroll-a; koalescirati promene i obeležiti jednu logičku undo radnju.
 - [ ] CODE-16 Opcioni horizontalni/vertikalni raspored splita i nezavisni zum/veličina source fonta čuvaju se lokalno.
 
 ## 7. Napredno uređivanje sadržaja — P1/P2 — M03/M04

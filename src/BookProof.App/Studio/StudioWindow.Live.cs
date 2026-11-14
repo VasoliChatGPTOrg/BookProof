@@ -18,6 +18,8 @@ public sealed partial class StudioWindow
     private TextChange? _liveChange;
     private bool _rendering;
     private readonly List<DesignDocument> _designDocuments = [];
+    private readonly List<Action> _viewCleanup=[];
+    private SourceBuffer? _designChanging;
     private readonly Dictionary<string, ScrollViewer> _scrolls = [];
     private TextBox? _activeText;
     internal readonly Dictionary<string,NativeCodeEditor> CodeEditors=[];
@@ -34,7 +36,7 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
-            foreach (var doc in _designDocuments) doc.Dispose(); _designDocuments.Clear(); _scrolls.Clear(); CodeEditors.Clear();
+            CleanupLiveViews(); _scrolls.Clear(); CodeEditors.Clear();
             var after = Session.Project.After; var before = Session.Project.Before;
             ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
             SaveLabel.Text = Session.Dirty || Session.HasDrafts ? "● Unsaved" : "✓ Saved";
@@ -85,7 +87,7 @@ public sealed partial class StudioWindow
         Control view = presentation switch
         {
             EditorView.Code => LiveCodeDocuments(buffers),
-            EditorView.Split => Columns(LiveCodeDocuments(buffers), LiveDesignDocuments(buffers)),
+            EditorView.Split => LiveSplit(buffers),
             _ => LiveDesignDocuments(buffers)
         };
         var pane=SourcePane(side == BookSide.Original ? "ORIGINAL" : "REVISION", book.Name, view);
@@ -105,6 +107,15 @@ public sealed partial class StudioWindow
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         source.GotFocus += (_, _) => { State.ActiveSide = buffer.Side; State.ActivePath = buffer.Path; };
         source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; };
+        void SyncSource(object? sender,EventArgs args)
+        {
+            if(source.Text==buffer.Draft)return;
+            var start=source.SelectionStart;var length=source.SelectionLength;var caret=source.CaretOffset;
+            source.Text=buffer.Draft;
+            source.Select(Math.Min(start,source.Text.Length),Math.Min(length,Math.Max(0,source.Text.Length-start)));
+            source.CaretOffset=Math.Min(caret,source.Text.Length);
+        }
+        buffer.Changed+=SyncSource;_viewCleanup.Add(()=>buffer.Changed-=SyncSource);
         source.TextChanged += (_, _) =>
         {
             if (_rendering || buffer.ReadOnly || source.Text == buffer.Draft) return;
@@ -128,9 +139,13 @@ public sealed partial class StudioWindow
     private Control LiveDesignDocuments(SourceBuffer[] buffers)
     {
         var flow = new DocumentFlowPanel { Flow=State.Flow };
+        var ownedModels=new List<DesignDocument>();
+        flow.DetachedFromVisualTree+=(_,_)=>{foreach(var model in ownedModels)if(_designDocuments.Remove(model))model.Dispose();};
         foreach(var buffer in buffers)
         {
-        var model = new DesignDocument(buffer.ValidPreview); _designDocuments.Add(model);
+        var model = new DesignDocument(buffer.ValidPreview); _designDocuments.Add(model);ownedModels.Add(model);
+        var renderedRevision=buffer.Revision;
+        if(buffer.Error!=null)flow.Children.Add(new TextBlock{Text="Preview shows last valid XHTML. Fix source errors to resume Design editing.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}});
         var positions=MapProjectionPositions(buffer,model);
         if(State.Scope==BookViewScope.EntireEpub)
             flow.Children.Add(new TextBlock{Text=buffer.Path+" · Chapter boundary",Classes={"studio-muted"},Margin=new Thickness(0,12,0,4),Tag=new DocumentLocation(buffer.Side,buffer.Path)});
@@ -139,13 +154,21 @@ public sealed partial class StudioWindow
             var heading = element.LocalName.StartsWith('h') && element.LocalName.Length == 2;
             var display = new SelectableTextBlock { FontFamily=Serif, FontSize=heading?24:16, LineHeight=heading?32:26, TextWrapping=TextWrapping.Wrap, FontWeight=heading?FontWeight.Bold:FontWeight.Normal };
             AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
-            if (buffer.ReadOnly) { flow.Children.Add(display); continue; }
+            if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display); continue; }
             var edit = new TextBox { Text=element.TextContent, FontFamily=Serif, FontSize=heading?24:16, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Children={display,edit} };
             display.PointerPressed += (_, e) => { if(e.ClickCount==2) { display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0; } };
             edit.GotFocus += (_, _) => { _activeText=edit; State.ActiveSide=buffer.Side;State.ActivePath=buffer.Path; State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
-            edit.TextChanged += (_, _) => { if(_rendering || (edit.Text??"")==element.TextContent)return;model.ReplaceBlockText(element,edit.Text??"");Session.UpdateDraft(buffer,model.Source);SaveLabel.Text="● Draft"; };
-            edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element,positions:positions,side:buffer.Side);display.IsVisible=true;edit.IsVisible=false; };
+            edit.TextChanged += (_, _) =>
+            {
+                if(_rendering || (edit.Text??"")==element.TextContent)return;
+                if(renderedRevision!=buffer.Revision){edit.IsReadOnly=true;DocumentStatus.Text="Document changed in another view; reopen this paragraph before editing.";return;}
+                model.ReplaceBlockText(element,edit.Text??"");
+                _designChanging=buffer;
+                try{Session.UpdateDraft(buffer,model.Source);renderedRevision=buffer.Revision;SaveLabel.Text="● Draft";}
+                finally{_designChanging=null;}
+            };
+            edit.LostFocus += (_, _) => { display.Inlines!.Clear();AddInlines(display.Inlines,element,positions:buffer.Modified?null:positions,side:buffer.Side);display.IsVisible=true;edit.IsVisible=false; };
             ToolTip.SetTip(cell,"Double-click to edit this paragraph");flow.Children.Add(cell);
         }
         }
@@ -153,6 +176,29 @@ public sealed partial class StudioWindow
         foreach(var buffer in buffers)_scrolls[buffer.Side+":"+buffer.Path]=scroll;
         return scroll;
     }
+    private Control LiveSplit(SourceBuffer[] buffers)
+    {
+        var code=LiveCodeDocuments(buffers);
+        var preview=new ContentControl{Content=LiveDesignDocuments(buffers)};
+        var generation=0;var retired=false;
+        async void RefreshPreview(object? sender,EventArgs args)
+        {
+            if(ReferenceEquals(sender,_designChanging))return;
+            var current=++generation;
+            await Task.Delay(250);
+            if(retired||current!=generation)return;
+            await Dispatcher.UIThread.InvokeAsync(()=>{if(!retired&&current==generation)preview.Content=LiveDesignDocuments(buffers);});
+        }
+        foreach(var buffer in buffers)buffer.Changed+=RefreshPreview;
+        _viewCleanup.Add(()=>{retired=true;generation++;foreach(var buffer in buffers)buffer.Changed-=RefreshPreview;});
+        return Columns(SourcePane("HTML SOURCE",buffers[0].Path,code),SourcePane("DESIGN","Linked preview",preview));
+    }
+    private void CleanupLiveViews()
+    {
+        foreach(var cleanup in _viewCleanup)cleanup();_viewCleanup.Clear();
+        foreach(var model in _designDocuments.ToArray())if(_designDocuments.Remove(model))model.Dispose();
+    }
+
     private Dictionary<IText,int> MapProjectionPositions(SourceBuffer buffer,DesignDocument model)
     {
         var result=new Dictionary<IText,int>();

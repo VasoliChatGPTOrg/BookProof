@@ -53,3 +53,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] REVIEW-03 Brojači i reviewed progress računaju se iz stvarnog skupa i jasno razlikuju filtrirani i ukupan broj.
   - Provera: Reviewed/Pending GUI test asserts actual filtered/total change counts, a single reviewed item, and exact review progress without modifying either book.
 
+- [x] CODE-15 Validan nacrt osvežava preview bez vraćanja kursora/scroll-a; koalescirati promene i obeležiti jednu logičku undo radnju.
+  - Provera: Focused Split GUI test updates a valid source draft, observes new rendered text, retains the same code control and caret offset, and keeps applied EPUB unchanged. Core suite: 34 passing checks.
+

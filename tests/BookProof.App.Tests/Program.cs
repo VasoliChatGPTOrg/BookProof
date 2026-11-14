@@ -324,6 +324,27 @@ Test("Apply and next is atomic and a blocked draft keeps the current change", ()
     studio.Close();
 });
 
+Test("Split refreshes valid source and keeps caret and invalid drafts intact", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-split"));
+    var source=studio.CodeEditors["Revision:book.xhtml"];
+    source.CaretOffset=7;
+    var offset=source.Text.IndexOf("OCR error",StringComparison.Ordinal);
+    source.Document.Replace(offset,"OCR error".Length,"linked preview");
+    Pump(Task.Delay(400));studio.UpdateLayout();
+    Check(ReferenceEquals(source,studio.CodeEditors["Revision:book.xhtml"])&&source.CaretOffset==7);
+    var visible=string.Concat(studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany(t=>t.Inlines!.OfType<Run>()).Select(r=>r.Text));
+    Check(visible.Contains("linked preview"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var lastValid=buffer.ValidPreview;
+    source.Text="<html><broken>";Pump(Task.Delay(400));studio.UpdateLayout();
+    Check(buffer.Draft=="<html><broken>"&&buffer.Error!=null&&buffer.ValidPreview==lastValid);
+    Check(studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.Text?.Contains("last valid XHTML")==true));
+    Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -353,6 +374,8 @@ object? Call(string name, params object?[] args) => typeof(MainWindow).GetMethod
 void Check(bool condition, string message = "Assertion failed") { if (!condition) throw new Exception(message); }
 void Test(string name, Action body)
 {
+    var filter=Environment.GetEnvironmentVariable("BOOKPROOF_TEST_FILTER");
+    if(!string.IsNullOrWhiteSpace(filter)&&!name.Contains(filter,StringComparison.OrdinalIgnoreCase))return;
     try { body(); passed++; Console.WriteLine("PASS " + name); }
     catch (Exception ex) { failed++; Console.WriteLine("FAIL " + name + ": " + ex); }
 }
