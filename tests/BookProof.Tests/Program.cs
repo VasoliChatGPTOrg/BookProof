@@ -458,7 +458,7 @@ await Test("Versioned projects restore independent workspace axes and source sta
     var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
     var project=new ReviewProject { Before=await Book.LoadAsync(Path.Combine(samples,"original.html")),After=await Book.LoadAsync(Path.Combine(samples,"revision.epub")),PdfBytes=[1,2,3] };
     var state=new WorkspaceState { Mode=WorkMode.Compare,Editor=EditorView.Code,Flow=DocumentFlow.Continuous,Scope=BookViewScope.EntireEpub,
-        ActiveSide=BookSide.Original,ActivePath="original.html",ThreeWay=true,PdfFocused=true,FollowPdf=false,SyncScrolling=false,ShowRuler=true,DarkPaper=true,RibbonCollapsed=true,RibbonTab=5 };
+        ActiveSide=BookSide.Original,ActivePath="original.html",ThreeWay=true,PdfFocused=true,FollowPdf=false,SyncScrolling=false,ShowRuler=true,DarkPaper=true,RibbonCollapsed=true,RibbonTab=5,InspectorPinned=true };
     var original=state.ViewFor(BookSide.Original,"original.html");original.Editor=EditorView.Code;original.SelectionStart=10;original.SelectionEnd=15;original.SourceFontSize=21;original.Zoom=1.4;
     original.Position=new(BookSide.Original,"original.html","page1",2){SourceOffset=12};
     var revision=state.ViewFor(BookSide.Revision,"book.xhtml");revision.Editor=EditorView.Split;revision.SelectionStart=20;revision.SelectionEnd=24;
@@ -470,7 +470,7 @@ await Test("Versioned projects restore independent workspace axes and source sta
         await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);var restored=loaded.Workspace;
         Check(restored.Mode==WorkMode.Compare&&restored.Editor==EditorView.Code&&restored.Flow==DocumentFlow.Continuous&&restored.Scope==BookViewScope.EntireEpub);
         Check(restored.ActiveSide==BookSide.Original&&restored.ActivePath=="original.html"&&restored.ThreeWay&&restored.PdfFocused);
-        Check(!restored.FollowPdf&&!restored.SyncScrolling&&restored.ShowRuler&&restored.DarkPaper&&restored.RibbonCollapsed&&restored.RibbonTab==5);
+        Check(!restored.FollowPdf&&!restored.SyncScrolling&&restored.ShowRuler&&restored.DarkPaper&&restored.RibbonCollapsed&&restored.RibbonTab==5&&restored.InspectorPinned);
         var view=restored.ViewFor(BookSide.Original,"original.html");Check(view.SelectionStart==10&&view.SelectionEnd==15&&view.SourceFontSize==21&&view.Zoom==1.4&&view.Position?.SourceOffset==12);
         Check(restored.ViewFor(BookSide.Revision,"book.xhtml").Editor==EditorView.Split&&restored.ViewFor(BookSide.Revision,"book.xhtml").SelectionStart==20);
         Check(project.After.Resources.All(p=>loaded.After!.Resources[p.Key].SequenceEqual(p.Value)),"View persistence changed EPUB resources");

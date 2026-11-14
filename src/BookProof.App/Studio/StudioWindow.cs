@@ -76,7 +76,9 @@ public sealed partial class StudioWindow : Window
         var logo = new Border { Classes = { "studio-logo" }, CornerRadius = new CornerRadius(4), Padding = new Thickness(6,0), Child = new TextBlock { Text = "B", FontSize = 21, FontWeight = FontWeight.Bold, Foreground = Brushes.White } };
         ProjectLabel = Named("StudioProjectTitle", Text(Preview.Title)); SaveLabel = Named("StudioSaveState", Text("Preview", "muted"));
         header.Children.Add(Row(logo, Text("BookProof", "brand"), Text("│", "muted"), ProjectLabel, SaveLabel));
-        Place(header, Row(Field("Search commands…", 250), IconCommand("settings", "Settings", "settings")), 0, 2);
+        var search=OutlineCommand("command-search","Search commands…","search");search.Width=250;search.HorizontalContentAlignment=HorizontalAlignment.Left;
+        ToolTip.SetTip(search,"Search commands (Ctrl+Q or Ctrl/Cmd+Shift+P)");
+        Place(header, Row(search, IconCommand("settings", "Settings", "settings")), 0, 2);
         return header;
     }
 
@@ -129,7 +131,7 @@ public sealed partial class StudioWindow : Window
     {
         var stack = new StackPanel { Margin = new Thickness(10), Spacing = 12 };
         stack.Children.Add(Heading("Inspector"));
-        var tabs = new TabControl { Classes = { "studio-tool-tabs" } };
+        var tabs = Named("StudioInspectorTabs",new TabControl { Classes = { "studio-tool-tabs" } });
         var fields = new StackPanel { Spacing = 10, Margin = new Thickness(0,8) };
         fields.Children.Add(Named("StudioParagraphSelection",new TextBlock { Text="Select a paragraph to inspect or style it.", TextWrapping=TextWrapping.Wrap, Classes={"studio-muted"} }));
         fields.Children.Add(InspectorField("Style",Named("StudioInspectorStyle",new ComboBox { ItemsSource=BookStyles.Defaults, PlaceholderText="Select a paragraph", IsEnabled=false })));

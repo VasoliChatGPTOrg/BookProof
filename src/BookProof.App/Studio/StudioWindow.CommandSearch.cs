@@ -1,0 +1,105 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+using BookProof.Core;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
+    private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
+    private static readonly CommandDefinition[] SearchCommands=[
+        new("open-original","Open original book","File"),new("open-revision","Open revision EPUB","File"),new("open-pdf","Open original PDF","File"),new("open-project","Open project","File"),
+        new("save","Save project","File","Ctrl/Cmd+S"),new("export","Export reviewed EPUB","File"),
+        new("mode-edit","Edit mode","Workspace"),new("mode-compare","Compare mode","Workspace"),new("two-way","Two-way comparison","Compare"),new("three-way","Three-way PDF comparison","Compare"),
+        new("view-code","Code view: HTML XML CSS","View"),new("view-split","Split view: Code and Design","View"),new("view-design","Design view: WYSIWYG","View"),
+        new("pages","Pages","View"),new("continuous","Continuous layout","View"),new("current-html","Current HTML file","View"),new("entire-epub","Entire EPUB view","View"),new("ruler","Toggle document ruler","View"),
+        new("compare-main","Compare main text","Compare"),new("compare-notes","Compare footnotes and endnotes","Compare"),new("compare-all","Compare main text and footnotes","Compare"),
+        new("previous","Previous change","Review"),new("next","Next change","Review"),new("reviewed","Toggle reviewed status","Review"),new("accept","Accept selected change","Review"),new("restore","Restore original text for selected change","Review"),new("apply-next","Apply correction and next","Review"),
+        new("undo","Undo transaction","Edit"),new("redo","Redo transaction","Edit"),new("apply-drafts","Apply all source drafts","EPUB","Ctrl/Cmd+Enter"),new("discard-draft","Discard active draft","EPUB"),
+        new("modify-style","Modify named style","Styles"),new("new-style","Create named style","Styles"),new("stylesheet","Open stylesheet source","EPUB"),
+        new("focus-changes","Changes panel","Panels"),new("focus-book","Book explorer panel","Panels"),new("focus-inspector","Inspector panel","Panels"),new("focus-correction","Correction panel","Panels"),new("focus-validation","Validation panel","Panels"),new("focus-find","Find in EPUB panel","Panels","Ctrl/Cmd+F"),new("focus-pdf-alignment","PDF alignment panel","Panels"),
+        new("theme-light","Light theme","Appearance"),new("theme-dark","Dark theme","Appearance"),new("theme-system","System theme","Appearance"),new("paper-theme","Toggle dark document paper","Appearance"),new("collapse-ribbon","Collapse or expand ribbon","View","Ctrl/Cmd+F1"),
+        new("pdf-previous","Previous PDF page","PDF"),new("pdf-next","Next PDF page","PDF"),new("pdf-fit","Fit PDF width","PDF"),new("pdf-fit-page","Fit PDF page","PDF"),new("pdf-zoom-in","Zoom in PDF","PDF"),new("pdf-zoom-out","Zoom out PDF","PDF"),new("set-anchor","Calibrate PDF page anchor","PDF"),new("remove-anchor","Remove PDF page anchor","PDF"),new("reset-anchors","Reset PDF page anchors","PDF")
+    ];
+
+    internal IReadOnlyList<CommandMatch> SearchCommandsFor(string query)
+    {
+        var definitions=SearchCommands.AsEnumerable();
+        if(Session.Project.After is {} book)definitions=definitions.Concat(BookStyles.Catalog(book).Select(s=>new CommandDefinition("select-style:"+s.Id,"Apply style: "+s.Name,"Styles")));
+        var terms=query.Split(' ',StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries);
+        static string Compact(string value)=>new(value.Where(char.IsLetterOrDigit).ToArray());
+        return definitions.Where(d=>terms.All(t=>(d.Title+" "+d.Category+" "+d.Id).Contains(t,StringComparison.OrdinalIgnoreCase)||Compact(d.Title+d.Id).Contains(Compact(t),StringComparison.OrdinalIgnoreCase)))
+            .OrderByDescending(d=>d.Title.StartsWith(query,StringComparison.OrdinalIgnoreCase)).ThenBy(d=>d.Category,StringComparer.Ordinal).ThenBy(d=>d.Title,StringComparer.Ordinal)
+            .Take(60).Select(d=>new CommandMatch(d.Id,d.Title,d.Category,d.Shortcut,CommandUnavailable(d.Id))).ToArray();
+    }
+
+    private string? CommandUnavailable(string id)
+    {
+        var after=Session.Project.After;var both=after!=null&&Session.Project.Before!=null;
+        var book=Session.BookFor(State.ActiveSide);var content=book?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
+        var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
+        if(_savingProject)return "Wait for the project save to finish.";
+        if(id.StartsWith("select-style:",StringComparison.Ordinal))return CanApplyNamedStyle()?null:"Select a writable revision paragraph first.";
+        if(id.StartsWith("pdf-",StringComparison.Ordinal)||id is "set-anchor" or "remove-anchor" or "reset-anchors")
+            return Session.Project.PdfBytes==null?"Open an original PDF first.":(id is "set-anchor" or "remove-anchor")&&SelectedLiveSourceMarker()==null?"Select an original page marker first.":null;
+        return id switch {
+            "export" or "modify-style" or "new-style" or "mode-edit"=>after==null?"Open a revision EPUB first.":null,
+            "stylesheet"=>after?.Resources.Keys.Any(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase))!=true?"This revision has no stylesheet resource.":null,
+            "compare-main" or "compare-notes" or "compare-all"=>!both?"Open an original and revision to compare content.":null,
+            "previous" or "next" or "accept" or "restore" or "apply-next" or "reviewed"=>_liveChange==null?"Select a visible change first.":null,
+            "view-code" or "continuous" or "current-html" or "entire-epub"=>_pdfFocused||book==null?"Select a book source first.":null,
+            "view-split" or "view-design"=>_pdfFocused||!content?"Select an HTML/XHTML book document first.":null,
+            "pages" or "ruler"=>_pdfFocused||!content||State.Editor==EditorView.Code?"Use Design or Split in a book source.":null,
+            "undo"=>!Session.CanUndo||Session.HasDrafts?"Apply/discard drafts and provide a transaction to undo.":null,
+            "redo"=>!Session.CanRedo||Session.HasDrafts?"Apply/discard drafts and provide a transaction to redo.":null,
+            "apply-drafts"=>!Session.HasDrafts?"There are no modified drafts.":null,
+            "discard-draft"=>active?.Modified!=true?"The active resource has no draft to discard.":null,
+            _=>null
+        };
+    }
+
+    private void AttachCommandSearch()
+    {
+        AddHandler(KeyDownEvent,async(_,e)=>
+        {
+            var modifier=e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
+            if(!modifier||!(e.Key==Key.P&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)||e.Key==Key.Q&&!OperatingSystem.IsMacOS()))return;
+            e.Handled=true;await ExecuteAsync("command-search");
+        },Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+    }
+
+    private async Task ShowCommandSearchAsync()
+    {
+        if(_executing||ActiveCommandPalette!=null)return;
+        string? command;
+        try
+        {
+            ActiveCommandPalette=new CommandPaletteWindow(SearchCommandsFor);
+            command=await ActiveCommandPalette.ShowDialog<string?>(this);
+        }
+        finally {ActiveCommandPalette=null;}
+        if(command==null||_closed)return;
+        var reason=CommandUnavailable(command);if(reason!=null){GlobalStatus.Text=reason;return;}
+        await ExecuteAsync(command);
+        if((command is "view-code" or "view-split")&&State.ActivePath is {} path&&CodeEditors.TryGetValue(State.ActiveSide+":"+path,out var editor))editor.TextArea.Focus();
+    }
+
+    private async Task FocusToolAsync(string id)
+    {
+        TabControl tabs;
+        if(id is "focus-changes" or "focus-book")
+        {LeftHost.IsVisible=true;Body.ColumnDefinitions[0].Width=new(260);tabs=this.FindControl<TabControl>("StudioNavigator")!;tabs.SelectedIndex=id=="focus-book"?1:0;}
+        else if(id=="focus-inspector")
+        {State.InspectorPinned=true;await RefreshLiveAsync();tabs=this.FindControl<TabControl>("StudioInspectorTabs")!;}
+        else
+        {
+            if(id=="focus-correction"&&State.Mode!=WorkMode.Compare){SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();}
+            BottomHost.IsVisible=true;tabs=this.FindControl<TabControl>("StudioToolTabs")!;
+            tabs.SelectedIndex=id switch {"focus-correction"=>0,"focus-validation"=>1,"focus-find"=>2,_=>3};
+        }
+        (tabs.SelectedItem as Control)?.Focus();
+        if(id=="focus-find")this.FindControl<TextBox>("StudioFind")!.Focus();
+        GlobalStatus.Text="Opened "+(tabs.SelectedItem as TabItem)?.Header;
+    }
+}

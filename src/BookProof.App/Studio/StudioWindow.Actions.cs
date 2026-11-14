@@ -27,6 +27,7 @@ public sealed partial class StudioWindow
             }
         _actionsAttached=true;
         AttachStyleActions();
+        AttachCommandSearch();
         AttachRibbonActions();
         DocumentTabs.SelectionChanged += async (_, _) =>
         {
@@ -94,6 +95,7 @@ public sealed partial class StudioWindow
     internal async Task ExecuteAsync(string id)
     {
         if(_savingProject){GlobalStatus.Text="A project save is in progress. New edits remain unsaved.";return;}
+        if(id=="command-search"){await ShowCommandSearchAsync();return;}
         if(_executing)return;
         _executing=true;
         try
@@ -177,6 +179,7 @@ public sealed partial class StudioWindow
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 default:
                     if(id.StartsWith("select-style:",StringComparison.Ordinal))await ApplySelectedStyleAsync(id[13..]);
+                    else if(id.StartsWith("focus-",StringComparison.Ordinal))await FocusToolAsync(id);
                     break;
             }
         }

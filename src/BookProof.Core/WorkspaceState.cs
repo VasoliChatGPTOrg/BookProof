@@ -41,6 +41,7 @@ public sealed partial class WorkspaceState
     public bool RibbonCollapsed { get; set; }
     public int RibbonTab { get; set; }=3;
     public bool PdfFocused { get; set; }
+    public bool InspectorPinned {get;set;}
     public Dictionary<BookSide,string> ActiveResources { get; set; }=[];
     public Dictionary<string, DocumentViewState> Documents { get; set; } = new(StringComparer.Ordinal);
     public DocumentViewState ViewFor(BookSide side, string path)

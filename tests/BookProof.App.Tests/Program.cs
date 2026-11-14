@@ -781,6 +781,34 @@ Test("Closing during a save waits for the completed atomic project", () =>
     release.SetResult();Pump(saving);Dispatcher.UIThread.RunJobs();Check(!studio.IsVisible&&File.Exists(path));
 });
 
+Test("Command search opens by keyboard and explains unavailable commands", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    studio.KeyPress(Key.P,RawInputModifiers.Control|RawInputModifiers.Shift,PhysicalKey.P,"P");Dispatcher.UIThread.RunJobs();
+    var palette=studio.ActiveCommandPalette;Check(palette!=null&&palette.IsVisible);
+    palette!.Query.Text="export";Dispatcher.UIThread.RunJobs();
+    var result=palette.Results.Items.OfType<CommandMatch>().Single(c=>c.Id=="export");Check(result.DisabledReason!=null);
+    palette.Results.SelectedItem=result;palette.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.Enter});Dispatcher.UIThread.RunJobs();
+    Check(palette.IsVisible&&palette.FindControl<TextBlock>("CommandHint")!.Text!.Contains("revision EPUB"));
+    palette.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.Escape});Dispatcher.UIThread.RunJobs();
+    Check(studio.ActiveCommandPalette==null&&!studio.Session.Dirty);studio.CloseTestSession();
+});
+Test("Command search runs a real content command and navigates to Inspector without losing three sources", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Search draft"));var draft=buffer.Draft;
+    var task=studio.ExecuteAsync("command-search");Dispatcher.UIThread.RunJobs();var palette=studio.ActiveCommandPalette!;
+    palette.Query.Text="footnotes";Dispatcher.UIThread.RunJobs();palette.Results.SelectedItem=palette.Results.Items.OfType<CommandMatch>().Single(c=>c.Id=="compare-notes");
+    palette.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.Enter});Pump(task);
+    Check(studio.Session.Project.Options.Scope==TextScope.Footnotes&&buffer.Modified&&buffer.Draft==draft);
+    Pump(studio.ExecuteAsync("three-way"));Check(!studio.InspectorHost.IsVisible);
+    task=studio.ExecuteAsync("command-search");Dispatcher.UIThread.RunJobs();palette=studio.ActiveCommandPalette!;palette.Query.Text="inspector";Dispatcher.UIThread.RunJobs();
+    palette.Results.SelectedIndex=0;palette.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.Enter});Pump(task);
+    Check(studio.InspectorHost.IsVisible&&studio.State.ThreeWay&&studio.State.InspectorPinned&&((Grid)studio.EditorHost.Content!).ColumnDefinitions.Count==5);
+    Pump(studio.RefreshLiveAsync());Check(studio.InspectorHost.IsVisible&&buffer.Draft==draft);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

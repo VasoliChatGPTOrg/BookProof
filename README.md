@@ -109,6 +109,12 @@ keeps the last valid preview. **Save** stores a project; **Export EPUB** writes 
 new revision under the active validation profile. **View → Theme** selects
 Light/Dark/System.
 
+The header's **Search commands** button opens a keyboard-searchable command list
+(`Ctrl/Cmd+Shift+P`, or `Ctrl+Q` on Windows/Linux). Search by action, panel, or named
+style; unavailable commands explain which input or selection is needed. Enter
+runs the selected available action, and Escape closes the list. Searching for
+Inspector can reveal it while retaining all three comparison sources.
+
 Changes and Correction follow the selected difference. Mark reviewed/Mark pending
 changes only review state. Apply & next applies a correction before advancing.
 Read-only originals and unchanged EPUB resources remain preserved. Closing or

@@ -14,7 +14,8 @@ project save records:
   location, source font size, and zoom preference.
 - Pages/Continuous and Current HTML/Entire EPUB axes independently.
 - PDF-follow and linked-scrolling preferences, optional ruler, document paper,
-  selected ribbon task, and collapsed ribbon state.
+  selected ribbon task, collapsed ribbon state, and an explicitly pinned Inspector
+  in three-way comparison.
 
 Opening a project reconnects the UI and editing session to the same workspace
 object. A saved PDF page is restored before automatic following resumes, so the

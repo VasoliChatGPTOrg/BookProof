@@ -29,7 +29,6 @@ stable for issues, commits, and dependency tracking.
 - [ ] UI-05 Do not add a permanent Mode/Editor/Layout/Scope switchboard; expose these choices through context, menus, and shortcuts.
 - [ ] UI-08 The global status line shows validation, local processing, position, and zoom without duplicating editor switches.
 - [ ] UI-09 Give Save and Export EPUB a clear hierarchy; disabled, busy, and error states must reflect the actual project state.
-- [ ] UI-10 Provide command search with names, keyboard access, and navigation to the selected command or panel.
 - [ ] UI-11 Distinguish active, hover, focus, dirty, and read-only states and expose them to keyboard users and screen readers.
 
 Acceptance: The default application uses M08 hierarchy, with no discarded switchboard rows. Document content starts directly beneath tabs/source headers, and controls remain reachable at the supported minimum window size.
