@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
 {
     private void AttachRibbonActions()
     {
-        Ribbon.SelectionChanged+=(_,_)=>SetRibbonCollapsed(false);
+        Ribbon.SelectionChanged+=(_,_)=>{State.RibbonTab=Ribbon.SelectedIndex;SetRibbonCollapsed(false);};
         Ribbon.AddHandler(PointerPressedEvent,(_,e)=>
         {
             var header=(e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<TabItem>().FirstOrDefault(t=>Ribbon.Items.Contains(t));

@@ -31,6 +31,9 @@ and complete exception/inner-exception stack traces. If that directory is not
 writable, a local application-data or temporary fallback is used. See
 [crash report locations and coverage](docs/CRASH-REPORTS.md).
 
+An explicit project save also stores editor modes, active source, selections,
+ribbon preferences, and PDF focus. See [project/workspace persistence](docs/PROJECT-FORMAT.md).
+
 ## Inputs
 
 1. **Original:** EPUB or HTML/XHTML exported by FineReader or another baseline.

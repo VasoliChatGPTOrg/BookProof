@@ -55,7 +55,7 @@ public sealed partial class EditingSession
     public bool CanRedo => _redo.Count > 0;
     public EditingSession(ReviewProject? project = null, WorkspaceState? workspace = null)
     {
-        Project = project ?? new(); Workspace = workspace ?? new();
+        Project = project ?? new(); Workspace = workspace ?? Project.Workspace;Project.Workspace=Workspace;
     }
     public Book? BookFor(BookSide side) => side == BookSide.Original ? Project.Before : Project.After;
     public void SetBook(BookSide side, Book book)

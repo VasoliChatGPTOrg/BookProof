@@ -453,6 +453,72 @@ await Test("Imported paragraph styles keep common CSS specificity and legacy cat
     var updated=Encoding.UTF8.GetString(session.Project.After!.Resources[path]);
     Check(updated.StartsWith("/* BookProof named styles v2")&&updated.Contains("p.prose {")&&updated.Contains("p.bp-body {"));
 });
+await Test("Versioned projects restore independent workspace axes and source state", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var project=new ReviewProject { Before=await Book.LoadAsync(Path.Combine(samples,"original.html")),After=await Book.LoadAsync(Path.Combine(samples,"revision.epub")),PdfBytes=[1,2,3] };
+    var state=new WorkspaceState { Mode=WorkMode.Compare,Editor=EditorView.Code,Flow=DocumentFlow.Continuous,Scope=BookViewScope.EntireEpub,
+        ActiveSide=BookSide.Original,ActivePath="original.html",ThreeWay=true,PdfFocused=true,FollowPdf=false,SyncScrolling=false,ShowRuler=true,DarkPaper=true,RibbonCollapsed=true,RibbonTab=5 };
+    var original=state.ViewFor(BookSide.Original,"original.html");original.Editor=EditorView.Code;original.SelectionStart=10;original.SelectionEnd=15;original.SourceFontSize=21;original.Zoom=1.4;
+    original.Position=new(BookSide.Original,"original.html","page1",2){SourceOffset=12};
+    var revision=state.ViewFor(BookSide.Revision,"book.xhtml");revision.Editor=EditorView.Split;revision.SelectionStart=20;revision.SelectionEnd=24;
+    var session=new EditingSession(project,state);Check(ReferenceEquals(project.Workspace,state)&&ReferenceEquals(session.Workspace,state));
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);var restored=loaded.Workspace;
+        Check(restored.Mode==WorkMode.Compare&&restored.Editor==EditorView.Code&&restored.Flow==DocumentFlow.Continuous&&restored.Scope==BookViewScope.EntireEpub);
+        Check(restored.ActiveSide==BookSide.Original&&restored.ActivePath=="original.html"&&restored.ThreeWay&&restored.PdfFocused);
+        Check(!restored.FollowPdf&&!restored.SyncScrolling&&restored.ShowRuler&&restored.DarkPaper&&restored.RibbonCollapsed&&restored.RibbonTab==5);
+        var view=restored.ViewFor(BookSide.Original,"original.html");Check(view.SelectionStart==10&&view.SelectionEnd==15&&view.SourceFontSize==21&&view.Zoom==1.4&&view.Position?.SourceOffset==12);
+        Check(restored.ViewFor(BookSide.Revision,"book.xhtml").Editor==EditorView.Split&&restored.ViewFor(BookSide.Revision,"book.xhtml").SelectionStart==20);
+        Check(project.After.Resources.All(p=>loaded.After!.Resources[p.Key].SequenceEqual(p.Value)),"View persistence changed EPUB resources");
+        using var zip=ZipFile.OpenRead(path);using var manifest=System.Text.Json.JsonDocument.Parse(zip.GetEntry("project.json")!.Open());
+        Check(manifest.RootElement.GetProperty("Version").GetInt32()==2&&manifest.RootElement.GetProperty("Workspace").GetProperty("Version").GetInt32()==1);
+    }
+    finally { File.Delete(path); }
+});
+await Test("Legacy and malformed workspace settings retain books and use safe views", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+    var project=new ReviewProject { After=await Book.LoadAsync(Path.Combine(samples,"revision.epub")),Reviewed=["retained"] };
+    foreach(var kind in new[]{"legacy","future","malformed"})
+    {
+        var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+        try
+        {
+            await project.SaveAsync(path);
+            using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
+            {
+                var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode node;
+                using(var stream=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(stream)!;
+                if(kind=="legacy"){node["Version"]=1;node.AsObject().Remove("Workspace");}
+                else if(kind=="future")node["Workspace"]!["Version"]=999;
+                else node["Workspace"]!["Mode"]="unsupported-mode";
+                entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(Encoding.UTF8.GetBytes(node.ToJsonString()));
+            }
+            var loaded=await ReviewProject.LoadAsync(path);
+            Check(loaded.After!.GetDocumentSource("book.xhtml")==project.After.GetDocumentSource("book.xhtml")&&loaded.Reviewed.Contains("retained"));
+            Check(loaded.Workspace.Mode==WorkMode.Edit&&loaded.Workspace.ActiveSide==BookSide.Revision&&loaded.Workspace.ActivePath=="book.xhtml");
+            Check(loaded.LoadWarnings.Count==(kind=="legacy"?0:1));
+        }
+        finally { File.Delete(path); }
+    }
+});
+await Test("Workspace restoration rejects stale resources and bounds invalid view values without mutating live state", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var after=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    var raw=new WorkspaceState { Mode=(WorkMode)99,Editor=(EditorView)99,Flow=(DocumentFlow)99,Scope=(BookViewScope)99,ActiveSide=BookSide.Original,ActivePath="missing.xhtml",PdfFocused=true,ThreeWay=true,RibbonTab=99 };
+    var view=raw.ViewFor(BookSide.Revision,"book.xhtml");view.Editor=(EditorView)99;view.SelectionStart=-5;view.SelectionEnd=int.MaxValue;view.SourceFontSize=double.NaN;view.Zoom=double.PositiveInfinity;
+    view.Position=new(BookSide.Original,"missing.xhtml","absent",int.MaxValue){SourceOffset=int.MaxValue};
+    raw.ViewFor(BookSide.Revision,"missing.xhtml");
+    var restored=WorkspaceState.Restore(raw,null,after,false);var clean=restored.ViewFor(BookSide.Revision,"book.xhtml");
+    Check(restored.Mode==WorkMode.Edit&&restored.ActiveSide==BookSide.Revision&&restored.ActivePath=="book.xhtml"&&!restored.PdfFocused);
+    Check(clean.SelectionStart==0&&clean.SelectionEnd==after.GetDocumentSource("book.xhtml").Length&&clean.SourceFontSize==13&&clean.Zoom==1);
+    Check(clean.Position is {Side:BookSide.Revision,Path:"book.xhtml",ElementId:null}&&restored.Documents.Count==1);
+    Check(view.SelectionEnd==int.MaxValue&&double.IsNaN(view.SourceFontSize),"Restoration mutated live state");
+    return;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

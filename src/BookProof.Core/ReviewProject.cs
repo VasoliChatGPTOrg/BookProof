@@ -14,6 +14,8 @@ public sealed class ReviewProject
     public CompareOptions Options { get; set; } = new();
     public ValidationProfile Profile { get; set; } = new();
     public HashSet<string> Reviewed { get; set; } = [];
+    public WorkspaceState Workspace { get; set; }=new();
+    public List<string> LoadWarnings { get; }=[];
 
     public async Task SaveAsync(string path)
     {
@@ -23,7 +25,8 @@ public sealed class ReviewProject
             await using (var output = File.Create(temp))
             using (var zip = new ZipArchive(output, ZipArchiveMode.Create))
             {
-                var manifest = new ProjectManifest(1, Before?.Name, After?.Name, PdfName, PdfPage, Options, Profile, PageMapping, Reviewed);
+                var workspace=WorkspaceState.Restore(Workspace,Before,After,PdfBytes!=null);
+                var manifest = new ProjectManifest(2, Before?.Name, After?.Name, PdfName, PdfPage, Options, Profile, PageMapping, Reviewed,JsonSerializer.SerializeToElement(workspace,ValidationProfile.JsonOptions));
                 await Write("project.json", JsonSerializer.SerializeToUtf8Bytes(manifest, ValidationProfile.JsonOptions));
                 if (Before != null) await Write("before.bin", await Before.ExportBytesAsync());
                 if (After != null) await Write("after.bin", await After.ExportBytesAsync());
@@ -47,7 +50,7 @@ public sealed class ReviewProject
         if (zip.Entries.Sum(x => x.Length) > 1536L * 1024 * 1024) throw new InvalidDataException("Project exceeds the decompressed size limit.");
         var json = await Read("project.json") ?? throw new InvalidDataException("Not a BookProof project.");
         var manifest = JsonSerializer.Deserialize<ProjectManifest>(json, ValidationProfile.JsonOptions) ?? throw new InvalidDataException("Invalid project manifest.");
-        if (manifest.Version != 1) throw new InvalidDataException("Unsupported project version.");
+        if (manifest.Version is not (1 or 2)) throw new InvalidDataException("Unsupported project version.");
         var project = new ReviewProject { Options = manifest.Options, Profile = manifest.Profile, PageMapping = manifest.Mapping, Reviewed = manifest.Reviewed, PdfName = manifest.PdfName, PdfPage = manifest.PdfPage };
         if (manifest.BeforeName != null) project.Before = await Book.LoadBytesAsync(manifest.BeforeName, await Read("before.bin") ?? throw new InvalidDataException("Missing original book."));
         if (manifest.AfterName != null) project.After = await Book.LoadBytesAsync(manifest.AfterName, await Read("after.bin") ?? throw new InvalidDataException("Missing revision book."));
@@ -59,6 +62,18 @@ public sealed class ReviewProject
                 await book.AttachStylesAsync();
             }
         project.PdfBytes = await Read("source.pdf");
+        WorkspaceState? saved=null;
+        if(manifest.Workspace is {ValueKind:JsonValueKind.Object} settings)
+        {
+            try
+            {
+                saved=settings.Deserialize<WorkspaceState>(ValidationProfile.JsonOptions);
+                if(saved?.Version!=WorkspaceState.CurrentVersion)project.LoadWarnings.Add("Unsupported workspace settings version; default views were restored.");
+            }
+            catch(JsonException) { project.LoadWarnings.Add("Invalid workspace settings; default views were restored."); }
+        }
+        else if(manifest.Workspace is {ValueKind:not JsonValueKind.Null})project.LoadWarnings.Add("Invalid workspace settings; default views were restored.");
+        project.Workspace=WorkspaceState.Restore(saved,project.Before,project.After,project.PdfBytes!=null);
         return project;
         async Task<byte[]?> Read(string name)
         {
@@ -66,5 +81,5 @@ public sealed class ReviewProject
             await using var stream = entry.Open(); using var memory = new MemoryStream(); await stream.CopyToAsync(memory); return memory.ToArray();
         }
     }
-    private sealed record ProjectManifest(int Version, string? BeforeName, string? AfterName, string? PdfName, int PdfPage, CompareOptions Options, ValidationProfile Profile, PageMapping Mapping, HashSet<string> Reviewed);
+    private sealed record ProjectManifest(int Version, string? BeforeName, string? AfterName, string? PdfName, int PdfPage, CompareOptions Options, ValidationProfile Profile, PageMapping Mapping, HashSet<string> Reviewed,JsonElement? Workspace=null);
 }

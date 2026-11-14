@@ -42,7 +42,6 @@ Acceptance: The default application uses M08 hierarchy, with no discarded switch
 - [ ] MODE-06 Changing views preserves the active tab, selection, caret, appropriate zoom, and approximate reading location.
 - [ ] MODE-08 Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies.
 - [ ] MODE-09 Distinguish Current HTML/Entire EPUB view scope from Main text/Footnotes/Main + footnotes comparison content scope.
-- [ ] MODE-10 Persist modes and focus in the project or local session with versioning and a safe fallback for older projects.
 
 Acceptance: Open the same edited paragraph in every supported editor/work mode without losing content. Unsupported combinations never pretend to render a valid alternative view.
 

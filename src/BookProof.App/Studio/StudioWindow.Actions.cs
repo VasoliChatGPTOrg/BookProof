@@ -149,10 +149,7 @@ public sealed partial class StudioWindow
                 case "export":await ExportLiveAsync();break;
                 case "open-project":
                     var path=await PickLiveAsync("Open project",["*.bookproof"]);if(path==null||!await ConfirmLiveReplacementAsync())return;
-                    var project=await ReviewProject.LoadAsync(path);Session=new EditingSession(project,State);_liveProjectPath=path;
-                    if(project.PdfBytes!=null)await LoadLivePdfAsync(project.PdfBytes,project.PdfName??"source.pdf",preserveMapping:true,markDirty:false);
-                    else ClearLivePdfData();
-                    await RefreshLiveAsync();break;
+                    await LoadProjectLiveAsync(path);break;
                 case "stylesheet":
                     var css=Session.Project.After?.Resources.Keys.FirstOrDefault(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
                     if(css!=null){State.ActiveSide=BookSide.Revision;State.ActivePath=css;State.Scope=BookViewScope.CurrentHtml;State.ViewFor(BookSide.Revision,css).Editor=EditorView.Code;State.Editor=EditorView.Code;await RefreshLiveAsync();}

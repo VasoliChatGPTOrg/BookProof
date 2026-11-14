@@ -23,8 +23,10 @@ public sealed class DocumentViewState
 }
 
 /// <summary>Independent axes: changing a renderer must not change mode, scope or content.</summary>
-public sealed class WorkspaceState
+public sealed partial class WorkspaceState
 {
+    public const int CurrentVersion=1;
+    public int Version { get; set; }=CurrentVersion;
     public WorkMode Mode { get; set; } = WorkMode.Compare;
     public EditorView Editor { get; set; } = EditorView.Design;
     public DocumentFlow Flow { get; set; } = DocumentFlow.Pages;
@@ -37,6 +39,8 @@ public sealed class WorkspaceState
     public bool ShowRuler { get; set; }
     public bool DarkPaper { get; set; }
     public bool RibbonCollapsed { get; set; }
+    public int RibbonTab { get; set; }=3;
+    public bool PdfFocused { get; set; }
     public Dictionary<string, DocumentViewState> Documents { get; set; } = new(StringComparer.Ordinal);
     public DocumentViewState ViewFor(BookSide side, string path)
     {
@@ -50,6 +54,7 @@ public sealed class WorkspaceState
         Editor = screen switch { "split" => EditorView.Split, "code" => EditorView.Code, _ => EditorView.Design },
         Flow = screen is "edit" or "code" or "pdf" ? DocumentFlow.Continuous : DocumentFlow.Pages,
         Scope = screen is "edit" or "code" or "pdf" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml,
-        ThreeWay = screen == "pdf"
+        ThreeWay = screen == "pdf",
+        RibbonTab=screen is "edit" or "split"?1:3
     };
 }

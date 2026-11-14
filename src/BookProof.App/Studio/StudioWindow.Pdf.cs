@@ -18,7 +18,8 @@ public sealed partial class StudioWindow
     private readonly Dictionary<int,byte[]> _livePdfCache=[];
     private int _livePdfCount,_livePdfGeneration;
     private double _livePdfZoom=1;
-    private bool _pdfFitWidth=true,_pdfFitPage,_pdfFocused,_pdfRetired;
+    private bool _pdfFitWidth=true,_pdfFitPage,_pdfRetired;
+    private bool _pdfFocused {get=>State.PdfFocused;set=>State.PdfFocused=value;}
     internal int LivePdfCount=>_livePdfCount;
 
     internal async Task LoadLivePdfAsync(byte[] bytes,string name,bool preserveMapping=false,bool markDirty=true)

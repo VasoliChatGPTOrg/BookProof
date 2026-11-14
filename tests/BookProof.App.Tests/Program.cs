@@ -618,6 +618,35 @@ Test("Document paper and ink switch independently of the app theme without chang
     }
 });
 
+Test("Opening a project restores editor mode, context, selection and ribbon preferences", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    studio.State.Flow=DocumentFlow.Continuous;studio.State.Scope=BookViewScope.CurrentHtml;studio.State.DarkPaper=true;
+    studio.State.ViewFor(BookSide.Revision,"book.xhtml").SourceFontSize=19;
+    Pump(studio.ExecuteAsync("view-code"));var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Select(30,7);
+    studio.Ribbon.SelectedIndex=5;Pump(studio.ExecuteAsync("collapse-ribbon"));
+    var path=Path.Combine(temp,"workspace.bookproof");Pump(studio.Session.Project.SaveAsync(path));
+    var restored=new StudioWindow("compare",false);restored.Show();Pump(restored.LoadProjectLiveAsync(path));
+    Check(restored.State.Mode==WorkMode.Edit&&restored.State.Editor==EditorView.Code&&restored.State.Flow==DocumentFlow.Continuous&&restored.State.Scope==BookViewScope.CurrentHtml&&restored.State.DarkPaper);
+    Check(restored.State.ActiveSide==BookSide.Revision&&restored.State.ActivePath=="book.xhtml"&&restored.Ribbon.SelectedIndex==5&&restored.State.RibbonCollapsed);
+    var opened=restored.CodeEditors["Revision:book.xhtml"];Check(opened.FontSize==19&&opened.SelectionStart==30&&opened.SelectionLength==7);
+    Check(ReferenceEquals(restored.State,restored.Session.Workspace)&&ReferenceEquals(restored.State,restored.Session.Project.Workspace)&&!restored.Session.Dirty);
+    studio.CloseTestSession();restored.CloseTestSession();
+});
+Test("Project restores PDF focus and physical page without an initial follow jump", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("three-way"));studio.State.FollowPdf=false;Pump(studio.ExecuteAsync("pdf-next"));
+    var savedPage=studio.Session.Project.PdfPage;studio.State.FollowPdf=true;studio.ActivatePdfSource();
+    var path=Path.Combine(temp,"pdf-focus.bookproof");Pump(studio.Session.Project.SaveAsync(path));
+    var restored=new StudioWindow("compare",false);restored.Show();Pump(restored.LoadProjectLiveAsync(path));
+    Check(restored.State.ThreeWay&&restored.State.PdfFocused&&restored.State.FollowPdf&&restored.Session.Project.PdfPage==savedPage);
+    Check(restored.DocumentStatus.Text!.StartsWith("PDF ·")&&restored.Commands["view-code"].All(c=>!c.IsVisible));
+    Check(restored.LivePdfCount==studio.LivePdfCount&&!restored.Session.Dirty);
+    studio.CloseTestSession();restored.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

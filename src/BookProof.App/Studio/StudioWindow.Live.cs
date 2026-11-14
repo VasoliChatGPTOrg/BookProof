@@ -139,7 +139,12 @@ public sealed partial class StudioWindow
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         source.GotFocus += (_, _) =>{ActivateBookSource(buffer.Side,buffer.Path);SelectCodeParagraph(buffer,source.CaretOffset);};
         source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; if(source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset); };
-        source.TextArea.Caret.PositionChanged+=(_,_)=>{if(!_rendering&&source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset);};
+        source.TextArea.Caret.PositionChanged+=(_,_)=>
+        {
+            state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength;
+            state.Position=new(buffer.Side,buffer.Path){SourceOffset=source.CaretOffset};
+            if(!_rendering&&source.Text==buffer.Draft)SelectCodeParagraph(buffer,source.CaretOffset);
+        };
         void SyncSource(object? sender,EventArgs args)
         {
             if(source.Text==buffer.Draft)return;
