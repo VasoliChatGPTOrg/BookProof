@@ -156,7 +156,6 @@ Acceptance: Comparison remains correct across different wrapping/file splits, an
 - [ ] PDF-04 Each source has independent zoom and can follow the same semantic location despite different wrapping and geometry.
 - [ ] PDF-06 Set/adjust/remove anchors link a selected EPUB marker/location to a physical PDF page and show the effective mapping and provenance.
 - [ ] PDF-07 Clearly display PDF index, printed page label, and active EPUB document/paragraph without conflating their numbering.
-- [ ] PDF-08 Following PDF to text is optional; unresolved or unreliable locations must remain visibly unresolved instead of implying false precision.
 - [ ] PDF-09 Highlight a PDF word/paragraph region only when coordinates or a user-selected region exist; a page anchor alone supplies no word bounding box.
 - [ ] PDF-10 Verified against PDF requires an explicit user action tied to the change and page/anchor; opening or mapping a PDF is not verification.
 - [ ] PDF-11 PDF has no Code/Split/Design or editable diff; EPUB changes and PDF reference highlighting use distinct representations.

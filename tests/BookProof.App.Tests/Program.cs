@@ -430,6 +430,20 @@ Test("PDF page controls navigate and fit the source without changing its bytes",
     Check(bytes.SequenceEqual(studio.Session.Project.PdfBytes));studio.CloseTestSession();
 });
 
+Test("PDF follow is optional and invalid mappings do not move to an invented page", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    var originalPage=studio.Session.Project.PdfPage;
+    studio.FindControl<CheckBox>("StudioPdfFollow")!.IsChecked=false;Dispatcher.UIThread.RunJobs();
+    var changes=studio.FindControl<ListBox>("StudioChanges")!;changes.SelectedIndex=changes.ItemCount-1;Dispatcher.UIThread.RunJobs();
+    Check(studio.Session.Project.PdfPage==originalPage&&!studio.State.FollowPdf);
+    studio.FindControl<NumericUpDown>("StudioPdfOffset")!.Value=-99;Dispatcher.UIThread.RunJobs();
+    studio.FindControl<CheckBox>("StudioPdfFollow")!.IsChecked=true;Dispatcher.UIThread.RunJobs();
+    Check(studio.Session.Project.PdfPage==originalPage);
+    Check(studio.FindControl<TextBlock>("StudioPdfMapping")!.Text!.Contains("calibration required"));
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

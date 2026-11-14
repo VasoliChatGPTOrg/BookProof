@@ -34,13 +34,14 @@ public sealed class PageMapping
             .Where(x => x.p != null && x.p.Order <= marker.Order).OrderByDescending(x => x.p!.Order).FirstOrDefault();
         if (anchor.p != null)
         {
-            if (marker.Key == anchor.p.Key) return anchor.a.PdfPage;
+            if (marker.Key == anchor.p.Key) return ValidIndex(anchor.a.PdfPage);
             if (int.TryParse(marker.Label, out var current) && int.TryParse(anchor.p.Label, out var start))
-                return Math.Max(1, anchor.a.PdfPage + current - start);
-            return Math.Max(1, anchor.a.PdfPage + marker.Order - anchor.p.Order);
+                return ValidIndex((long)anchor.a.PdfPage + current - start);
+            return ValidIndex((long)anchor.a.PdfPage + marker.Order - anchor.p.Order);
         }
-        return int.TryParse(marker.Label, out var printed) ? Math.Max(1, printed + Offset) : null;
+        return int.TryParse(marker.Label, out var printed) ? ValidIndex((long)printed + Offset) : null;
     }
+    private static int? ValidIndex(long value) => value is >= 1 and <= int.MaxValue ? (int)value : null;
     public void Calibrate(PageMarker marker, int pdfPage)
     {
         Anchors.RemoveAll(x => x.MarkerKey == marker.Key);

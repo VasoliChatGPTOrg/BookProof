@@ -71,3 +71,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] PDF-03 Keep PDF as a read-only rendered source with its own page entry, previous/next, zoom, fit width/page, and scrolling.
   - Evidence: Focused native GUI test navigates next/previous pages, fits the complete rendered page within its viewport, and verifies the PDF bytes remain unchanged; dedicated page entry, fit width and independent zoom are wired.
 
+- [x] PDF-08 Following PDF to text is optional; unresolved or unreliable locations must remain visibly unresolved instead of implying false precision.
+  - Evidence: Core tests pass (35 total), including invalid and overflowing indices. The focused native UI test verifies disabling follow and refusing an invalid offset without moving the PDF to a plausible but invented page.
+

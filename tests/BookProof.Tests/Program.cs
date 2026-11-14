@@ -302,6 +302,15 @@ await Test("Rejected correction leaves revision and Undo history unchanged", asy
     Check(rejected&&ReferenceEquals(after,session.Project.After)&&!session.CanUndo);
     Check(!after.AllDocuments.Any(d=>d.Dirty));
 });
+await Test("PDF mapping never clamps invalid or overflowing indices into a plausible page", () =>
+{
+    var first=new PageMarker("a#one","1","a",0,0);var second=new PageMarker("a#two","2","a",10,1);
+    var pages=new[]{first,second};var map=new PageMapping{Offset=-4};
+    Check(map.Resolve(first,pages)==null);
+    map.Offset=int.MaxValue;Check(map.Resolve(second,pages)==null);
+    map.Calibrate(first,int.MaxValue);Check(map.Resolve(second,pages)==null);
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();
