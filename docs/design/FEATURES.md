@@ -86,7 +86,6 @@ radna režima bez gubitka izmena. Nepodržane kombinacije ne proizvode lažni pr
 
 ## 5. Pages, Continuous i obuhvat EPUB-a — P0/P1 — M02/M03/M05
 
-- [ ] FLOW-03 Obezbediti i paginirani prikaz celog EPUB-a, uz prelazak između spine dokumenata.
 - [ ] FLOW-04 U Entire EPUB prikazu diskretno označiti putanju i granicu fajla; te oznake su UI, nisu sadržaj knjige.
 - [ ] FLOW-05 Code Entire EPUB prikazuje odvojene source dokumente sa zaglavljima i lokalnim redovima; ne spaja više XML korenova u jedan sačuvani fajl.
 - [ ] FLOW-06 Prelazak na Current HTML bira fajl trenutne lokacije; povratak u Entire EPUB čuva tu lokaciju.

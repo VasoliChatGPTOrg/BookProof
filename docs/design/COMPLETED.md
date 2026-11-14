@@ -38,3 +38,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] REVIEW-07 Apply & next atomarno proverava i primenjuje korekciju pa bira sledeću relevantnu pending izmenu; neuspeh ostaje na istoj promeni.
   - Provera: Apply and next is atomic and a blocked draft keeps the current change: GUI check; invalid XML correction leaves revision and history unchanged: core check. 34 core and 22 GUI checks pass.
 
+- [x] FLOW-03 Obezbediti i paginirani prikaz celog EPUB-a, uz prelazak između spine dokumenata.
+  - Provera: Two-chapter GUI test measures a real DocumentFlowPanel in Pages mode, verifies ordered file boundaries and unchanged buffers; 22 GUI checks pass.
+
