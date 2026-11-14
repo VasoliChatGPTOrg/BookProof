@@ -23,3 +23,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] FLOW-02 Prikazati ceo EPUB u spine redosledu kao kontinuirani tok preko fajlova bez ručnog otvaranja sledećeg HTML-a.
   - Provera: Entire EPUB renders two spine documents and retains separate source buffers: headless GUI test passes in Continuous and Pages; 17 GUI checks passing.
 
+- [x] CODE-01 Zameniti obični source TextBox editorom sa XHTML/CSS syntax highlighting-om i brojevima redova.
+  - Provera: Native code editor highlights XHTML, numbers lines and updates the shared draft: 18 GUI checks pass; AvaloniaEdit 12.0.0 is pinned and licensed.
+

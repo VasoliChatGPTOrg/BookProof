@@ -6,6 +6,8 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using BookProof.Core;
 using AngleSharp.Dom;
+using NativeCodeEditor = AvaloniaEdit.TextEditor;
+using AvaloniaEdit.Highlighting;
 
 namespace BookProof.App;
 
@@ -17,6 +19,7 @@ public sealed partial class StudioWindow
     private readonly List<DesignDocument> _designDocuments = [];
     private readonly Dictionary<string, ScrollViewer> _scrolls = [];
     private TextBox? _activeText;
+    internal readonly Dictionary<string,NativeCodeEditor> CodeEditors=[];
 
     internal async Task LoadBookAsync(BookSide side, Book book)
     {
@@ -30,7 +33,7 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
-            foreach (var doc in _designDocuments) doc.Dispose(); _designDocuments.Clear(); _scrolls.Clear();
+            foreach (var doc in _designDocuments) doc.Dispose(); _designDocuments.Clear(); _scrolls.Clear(); CodeEditors.Clear();
             var after = Session.Project.After; var before = Session.Project.Before;
             ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
             SaveLabel.Text = Session.Dirty || Session.HasDrafts ? "● Unsaved" : "✓ Saved";
@@ -91,18 +94,19 @@ public sealed partial class StudioWindow
         return pane;
     }
 
-    private TextBox LiveCode(SourceBuffer buffer)
+    private NativeCodeEditor LiveCode(SourceBuffer buffer)
     {
         var state = State.ViewFor(buffer.Side,buffer.Path);
-        var source = new TextBox { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, AcceptsReturn = true, AcceptsTab = true, FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(12), BorderThickness = new Thickness(0), TextWrapping = TextWrapping.NoWrap };
-        source.SelectionStart = Math.Min(state.SelectionStart,buffer.Draft.Length); source.SelectionEnd = Math.Min(state.SelectionEnd,buffer.Draft.Length);
-        source.GotFocus += (_, _) => { _activeText = source; State.ActiveSide = buffer.Side; State.ActivePath = buffer.Path; };
-        source.PropertyChanged += (_, e) => { if (e.Property == TextBox.SelectionStartProperty || e.Property == TextBox.SelectionEndProperty) { state.SelectionStart=source.SelectionStart; state.SelectionEnd=source.SelectionEnd; } };
+        var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=HighlightingManager.Instance.GetDefinition("XML"), FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(8), WordWrap=false };
+        source.Select(Math.Min(state.SelectionStart,buffer.Draft.Length), Math.Max(0,Math.Min(state.SelectionEnd,buffer.Draft.Length)-Math.Min(state.SelectionStart,buffer.Draft.Length)));
+        CodeEditors[buffer.Side+":"+buffer.Path]=source;
+        source.GotFocus += (_, _) => { State.ActiveSide = buffer.Side; State.ActivePath = buffer.Path; };
+        source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; };
         source.TextChanged += (_, _) =>
         {
             if (_rendering || buffer.ReadOnly || source.Text == buffer.Draft) return;
-            Session.UpdateDraft(buffer,source.Text ?? ""); SaveLabel.Text = "● Draft";
-            DocumentStatus.Text = buffer.Error ?? $"{buffer.Path} · valid draft · {source.CaretIndex}";
+            Session.UpdateDraft(buffer,source.Text); SaveLabel.Text = "● Draft";
+            DocumentStatus.Text = buffer.Error ?? $"{buffer.Path} · valid draft · line {source.TextArea.Caret.Line}";
         };
         return source;
     }

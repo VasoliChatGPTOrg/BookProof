@@ -221,6 +221,20 @@ Test("Entire EPUB renders two spine documents and retains separate source buffer
     studio.Close();
 });
 
+Test("Native code editor highlights XHTML, numbers lines and updates the shared draft", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-code"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];
+    Check(editor.ShowLineNumbers&&editor.SyntaxHighlighting!=null&&!editor.IsReadOnly);
+    editor.Text=editor.Text.Replace("OCR error","Native editor draft");
+    Dispatcher.UIThread.RunJobs();
+    Check(studio.Session.Open(BookSide.Revision,"book.xhtml").Draft.Contains("Native editor draft"));
+    Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
+    studio.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

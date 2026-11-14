@@ -5,6 +5,7 @@ BookProof uses the following open-source components. Their licenses remain appli
 | Component | License | Upstream |
 |---|---|---|
 | Avalonia / Avalonia themes / Inter font integration | MIT (font: SIL OFL) | https://github.com/AvaloniaUI/Avalonia |
+| AvaloniaEdit | MIT | https://github.com/AvaloniaUI/AvaloniaEdit |
 | AngleSharp | MIT | https://github.com/AngleSharp/AngleSharp |
 | AngleSharp.Css | MIT | https://github.com/AngleSharp/AngleSharp.Css |
 | DiffPlex | Apache-2.0 | https://github.com/mmanela/diffplex |

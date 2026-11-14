@@ -99,7 +99,6 @@ radna režima bez gubitka izmena. Nepodržane kombinacije ne proizvode lažni pr
 
 ## 6. Napredni code editor i linked split — P1/P2 — M04
 
-- [ ] CODE-01 Zameniti obični source TextBox editorom sa XHTML/CSS syntax highlighting-om i brojevima redova.
 - [ ] CODE-02 Folding, indentation guides, uparivanje tagova/zagrada, uvlačenje/odvlačenje i word wrap imaju nezavisne preference.
 - [ ] CODE-03 Autocomplete nudi važeće elemente, atribute, klase, ID-jeve, linkove i putanje resursa iz aktivnog EPUB-a.
 - [ ] CODE-04 Dijagnostika daje stvarni fajl, red, kolonu i opseg greške; problems stavka vodi na source lokaciju.
