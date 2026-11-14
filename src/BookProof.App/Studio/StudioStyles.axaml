@@ -1,0 +1,32 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Studio.Canvas">#F0F2F6</SolidColorBrush><SolidColorBrush x:Key="Studio.Surface">#FFFFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Foreground">#263244</SolidColorBrush><SolidColorBrush x:Key="Studio.Muted">#5C6675</SolidColorBrush><SolidColorBrush x:Key="Studio.Border">#D7DDE6</SolidColorBrush><SolidColorBrush x:Key="Studio.Accent">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.Source">#F5F7FA</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Studio.Canvas">#171B22</SolidColorBrush><SolidColorBrush x:Key="Studio.Surface">#222730</SolidColorBrush><SolidColorBrush x:Key="Studio.Foreground">#E4E8EF</SolidColorBrush><SolidColorBrush x:Key="Studio.Muted">#B0BAC9</SolidColorBrush><SolidColorBrush x:Key="Studio.Border">#414A58</SolidColorBrush><SolidColorBrush x:Key="Studio.Accent">#80B4FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Source">#292F39</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="Window.studio"><Setter Property="Background" Value="{DynamicResource Studio.Canvas}"/><Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style Selector="Window.studio TextBlock.studio-muted"><Setter Property="Foreground" Value="{DynamicResource Studio.Muted}"/><Setter Property="FontSize" Value="11"/></Style>
+  <Style Selector="Window.studio TextBlock.studio-strong"><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Window.studio TextBlock.studio-brand"><Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Window.studio Border.studio-surface"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/></Style>
+  <Style Selector="Window.studio Border.studio-source"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
+  <Style Selector="Window.studio Border.studio-group"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/></Style>
+  <Style Selector="Window.studio Border.studio-logo"><Setter Property="Background" Value="#0057CC"/></Style>
+  <Style Selector="Window.studio Border.studio-paper"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/></Style>
+  <Style Selector="Window.studio Border.studio-scan"><Setter Property="Background" Value="#E9E4DA"/></Style>
+  <Style Selector="Window.studio Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Foreground}"/></Style>
+  <Style Selector="Window.studio Button.studio-command"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="Window.studio Button.studio-primary"><Setter Property="Background" Value="#0057CC"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Window.studio Button.studio-primary TextBlock"><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Window.studio Button.studio-primary Path"><Setter Property="Stroke" Value="White"/></Style>
+  <Style Selector="Window.studio TextBox"><Setter Property="MinWidth" Value="0"/><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="6,4"/></Style>
+  <Style Selector="Window.studio ComboBox"><Setter Property="Padding" Value="6,3"/></Style>
+  <Style Selector="Window.studio TabItem"><Setter Property="Padding" Value="9,4"/><Setter Property="FontSize" Value="12"/></Style>
+</Styles>

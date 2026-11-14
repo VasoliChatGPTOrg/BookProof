@@ -120,6 +120,25 @@ Test("Docking and floating preserve editor content and state", () =>
     workspace.Reset();
 });
 
+foreach (var screen in new[] { "compare", "edit", "split", "code", "pdf" })
+{
+    Test("Native mockup route constructs without book actions: " + screen, () =>
+    {
+        var preview = new StudioWindow(screen);
+        preview.Show();
+        Dispatcher.UIThread.RunJobs();
+        Check(preview.FindControl<Control>("StudioEditorContent") != null);
+        Check(preview.FindControl<TextBlock>("StudioDocumentStatus") != null);
+        Check(preview.FindControl<TextBlock>("StudioStatus")!.Text!.Contains("no book actions"));
+        if (Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is { Length: > 0 } captures)
+        {
+            Directory.CreateDirectory(captures);
+            preview.CaptureRenderedFrame()?.Save(Path.Combine(captures, screen + ".png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+        }
+        preview.Close();
+    });
+}
+
 Set("_closingApproved", true);
 window.Close();
 Directory.Delete(temp, true);

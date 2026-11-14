@@ -16,5 +16,6 @@
     <Style Selector="TabControl.collapsed /template/ ContentPresenter#PART_SelectedContentHost"><Setter Property="IsVisible" Value="False" /></Style>
     <Style Selector="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch" /></Style>
     <Style Selector="ListBox.reader ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="#F7F6EF" /></Style>
+    <StyleInclude Source="avares://BookProof/Studio/StudioStyles.axaml" />
   </Application.Styles>
 </Application>

@@ -13,6 +13,24 @@ originalnim PDF-om, napredno uređivanje i Light/Dark/System temu.
 Avalonia geometrije i svetli/tamni pregled istog seta. Ovo su dizajnerski resursi i
 backlog; nove mogućnosti još nisu implementirane u aplikaciji opisanoj ispod.
 
+## Native UI mokap (bez akcija nad knjigom)
+
+Novi interfejs može se pregledati nezavisno od postojećeg radnog editora:
+
+```sh
+dotnet run --project src/BookProof.App -- --mockup compare
+dotnet run --project src/BookProof.App -- --mockup edit
+dotnet run --project src/BookProof.App -- --mockup split
+dotnet run --project src/BookProof.App -- --mockup code
+dotnet run --project src/BookProof.App -- --mockup pdf
+```
+
+Svaki ekran koristi prave Avalonia kontrole i SVG geometrije. Native tabovi i
+meniji mogu se pregledati, ali Open/Save/Export i editor komande u `--mockup`
+ne izvršavaju operacije nad knjigom. Bez tog argumenta pokreće se postojeća
+funkcionalna aplikacija. Ovaj početni checkpoint čuva vizuelnu osnovu pre
+postepenog povezivanja funkcija.
+
 ## Ulazi
 
 1. **Original:** EPUB ili HTML/XHTML iz FineReader-a.
