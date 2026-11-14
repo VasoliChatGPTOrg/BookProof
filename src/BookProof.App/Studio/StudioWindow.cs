@@ -48,9 +48,9 @@ public sealed partial class StudioWindow : Window
         Shell.Children.Add(BuildTitle());
         Place(Shell, BuildRibbon(), 1);
         Body = new Grid { ColumnDefinitions = new("260,5,*,5,250"), Margin = new Thickness(6,4) };
-        LeftHost = Named("StudioLeft", new ContentControl { Content = BuildNavigation() });
+        LeftHost = Named("StudioLeft", new ContentControl { Content = BuildNavigation(), Margin=new Thickness(0,34,0,0) });
         DocumentHost = Named("StudioDocument", new ContentControl { Content = BuildDocument(screen) });
-        InspectorHost = Named("StudioInspector", new ContentControl { Content = BuildInspector() });
+        InspectorHost = Named("StudioInspector", new ContentControl { Content = BuildInspector(), Margin=new Thickness(0,34,0,0) });
         Place(Body, LeftHost, 0, 0); Place(Body, Splitter(), 0, 1); Place(Body, DocumentHost, 0, 2); Place(Body, Splitter(), 0, 3); Place(Body, InspectorHost, 0, 4);
         Place(Shell, Body, 2);
         var status = new Grid { ColumnDefinitions = new("*,Auto"), Classes = { "studio-status" }, Margin = new Thickness(8,0) };
@@ -77,7 +77,7 @@ public sealed partial class StudioWindow : Window
         var changes = new Grid { RowDefinitions = new("Auto,Auto,Auto,*,Auto") };
         changes.Children.Add(Named("StudioChangeCount",Heading("24 changes"))); Place(changes, Named("StudioChangeSearch",Field("Search changes…")), 1);
         Place(changes, Row(Named("StudioReviewFilter",Choice("Review filter", "All", "Pending", "Reviewed")), Named("StudioReviewedCount",Text("8 reviewed", "muted"))), 2);
-        var list = Named("StudioChanges", new ListBox { SelectedIndex = 0 });
+        var list = Named("StudioChanges", new ListBox { SelectedIndex = 0, Classes={"studio-changes"} });
         var entries = new[] { ("OCR correction", Preview.Excerpts[0], "error"), ("Punctuation", Preview.Excerpts[1], "warning"), ("Missing word", Preview.Excerpts[2], "plus"), ("Paragraph break", Preview.Excerpts[3], "paragraph"), ("Italic style", Preview.Excerpts[4], "italic") };
         foreach (var (title, excerpt, icon) in entries)
             list.Items.Add(Row(Glyph(icon), new StackPanel { Spacing = 3, Children = { Text(title, "strong"), Text("Predgovor.xhtml · ¶3 · p. 7", "muted"), new TextBlock { Text = excerpt, TextWrapping = TextWrapping.Wrap, MaxWidth = 165 } } }));
@@ -182,8 +182,10 @@ public sealed partial class StudioWindow : Window
         var header=new Grid{ColumnDefinitions=new("Auto,*")};
         header.Children.Add(Row(Glyph(title.Contains("ORIGINAL")?"lock":title=="HTML SOURCE"?"code":"edit"),Text(title,"strong")));
         var file=Text(filename,"muted");file.TextTrimming=TextTrimming.CharacterEllipsis;file.Margin=new Thickness(8,0,0,0);ToolTip.SetTip(file,filename);Place(header,file,0,1);
-        grid.Children.Add(new Border { Classes = { "studio-source" }, Padding = new Thickness(10,5), Child = header });
-        Place(grid, content, 1); var surface=Surface(grid);if(title.Contains("REVISION")||title.Contains("REVISED"))surface.Classes.Add("studio-revision");return surface;
+        var heading=new Border { Classes={"studio-source"}, Padding=new Thickness(10,5), Child=header };
+        if(title.Contains("REVISION")||title.Contains("REVISED"))heading.Classes.Add("studio-revision-header");
+        grid.Children.Add(heading);
+        Place(grid, content, 1); return Surface(grid);
     }
     internal static FontFamily Serif => new("avares://BookProof/Assets/Fonts#DejaVu Serif");
     internal static FontFamily Mono => new("avares://BookProof/Assets/Fonts#DejaVu Sans Mono");
@@ -195,6 +197,9 @@ public sealed partial class StudioWindow : Window
     internal Button Cmd(string id, string label, string? icon = null, bool primary = false)
     {
         var button = new Button { Tag = id, Padding = new Thickness(8,5), MinHeight = 30, VerticalAlignment = VerticalAlignment.Center, Classes = { primary ? "studio-primary" : "studio-command" } };
+        if(id is "open-revision" or "previous" or "next" or "reviewed")button.Classes.Add("studio-accent-command");
+        if(id=="accept")button.Classes.Add("studio-success-command");
+        if(id is "open-pdf" or "reject")button.Classes.Add("studio-danger-command");
         button.Content = icon == null ? Text(label) : Row(Glyph(icon), Text(label));
         AutomationProperties.SetName(button, label); ToolTip.SetTip(button, label);
         Track(id, button);

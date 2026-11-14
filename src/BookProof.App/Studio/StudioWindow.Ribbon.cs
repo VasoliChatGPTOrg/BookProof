@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
 
     private Button IconCommand(string id, string label, string icon)
     {
-        var button = Cmd(id, label, icon); button.Content = Glyph(icon); button.Width = 30; button.Padding = new Thickness(5); return button;
+        var button = Cmd(id, label, icon); button.Content = Glyph(icon); button.Width = 28; button.MinHeight=25; button.Padding = new Thickness(4); return button;
     }
 
     private Button OutlineCommand(string id, string label, string icon)
@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
 
     private static Control Group(string label, params Control[] controls)
     {
-        var grid = new Grid { RowDefinitions = new("*,16"), MinHeight = 68 };
+        var grid = new Grid { RowDefinitions = new("55,13"), Height = 68 };
         grid.Children.Add(Row(controls));
         Place(grid, new TextBlock { Text = label, FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center, Classes = { "studio-muted" } }, 1);
         return new Border { Classes = { "studio-group" }, BorderThickness = new Thickness(0,0,1,0), Padding = new Thickness(12,0), Child = grid };

@@ -26,6 +26,8 @@ public sealed class DocumentFlowPanel : Panel
     {
         _papers.Clear();_positions.Clear();
         var width=Math.Min(740,Math.Max(180,double.IsFinite(availableSize.Width)?availableSize.Width-16:600));
+        var viewport=double.IsFinite(availableSize.Width)?Math.Max(width+16,availableSize.Width):width+16;
+        var left=(viewport-width)/2;
         var pageHeight=width*1.4142;
         var top=8d;var cursor=top+Inset;var start=top;var currentHeight=pageHeight;
         foreach(var child in Children.Skip(1))
@@ -34,15 +36,15 @@ public sealed class DocumentFlowPanel : Panel
             var h=child.DesiredSize.Height;
             if(Flow==DocumentFlow.Pages&&cursor>start+Inset&&cursor+h>start+currentHeight-Inset-22)
             {
-                _papers.Add(new Rect(8,start,width,currentHeight));start+=currentHeight+Gap;cursor=start+Inset;currentHeight=pageHeight;
+                _papers.Add(new Rect(left,start,width,currentHeight));start+=currentHeight+Gap;cursor=start+Inset;currentHeight=pageHeight;
             }
             // A nonbreaking table/paragraph can be taller than a normal sheet; retain its content.
             if(Flow==DocumentFlow.Pages)currentHeight=Math.Max(currentHeight,h+2*Inset+22);
-            _positions.Add(new Rect(8+Inset,cursor,width-2*Inset,h));cursor+=h+12;
+            _positions.Add(new Rect(left+Inset,cursor,width-2*Inset,h));cursor+=h+12;
         }
         var lastHeight=Flow==DocumentFlow.Pages?currentHeight:Math.Max(100,cursor-start+Inset);
-        _papers.Add(new Rect(8,start,width,lastHeight));
-        return new Size(width+16,start+lastHeight+8);
+        _papers.Add(new Rect(left,start,width,lastHeight));
+        return new Size(viewport,start+lastHeight+8);
     }
     protected override Size ArrangeOverride(Size finalSize)
     {

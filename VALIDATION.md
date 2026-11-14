@@ -5,14 +5,17 @@
 Verified locally using .NET SDK 10.0.404:
 
 - Fresh solution build: zero warnings/errors.
-- Core regression suite: 34 passing checks.
-- Native GUI suite: 28 passing checks, including an assembly/resource check that
+- Core regression suite: 40 passing checks, including semantic styles, clean CSS,
+  export/reimport, draft safety, and transactional Undo.
+- Native GUI suite: 35 passing checks, including an assembly/resource check that
   the retired MainWindow GUI is absent and normal/demo startup uses StudioWindow.
 - Packaging suite: two passing tests covering all seven archive layouts and
   startup instructions for the new default UI.
 - Icon generator: 92 icons and all 96 generated assets match their manifests.
-- Source main was pushed and remotely verified at commit 502a545. This does not
-  by itself establish that a GitHub Actions run or artifact has completed.
+- Source changes are pushed to main after each feature. Local checks and a
+  successful push do not establish that a GitHub Actions artifact has completed.
+- Native Skia captures are recorded in [the implementation gallery](docs/design/implementation/README.md).
+  They show the actual new UI; remaining capabilities are tracked in the backlog.
 
 The notes below describe the earlier baseline and must not be mistaken for
 current cross-platform execution or current feature completion evidence.

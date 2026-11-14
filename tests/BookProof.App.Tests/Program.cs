@@ -49,6 +49,22 @@ Test("Compact ribbon collapses and expands", () =>
     foreach(var id in new[]{"save","export"})
         Check(window.Commands[id].OfType<Button>().Any(b=>b.IsEffectivelyVisible&&b.TranslatePoint(default,window)?.Y<80),id+" is missing from the permanent command row");
 });
+Test("Task ribbon exposes its selected tab and stable content geometry", () =>
+{
+    window.Ribbon.SelectedIndex=3;window.UpdateLayout();
+    var selected=(TabItem)window.Ribbon.SelectedItem!;
+    var line=selected.GetVisualDescendants().OfType<Border>().Single(b=>b.Name=="SelectionLine");
+    Check(line.IsVisible&&line.Bounds.Width>40,"The selected ribbon tab has no visible underline");
+    Check(line.TranslatePoint(default,window)!.Value.Y<74,"The ribbon surface covers the selected tab underline");
+    var compareHeight=window.Ribbon.Bounds.Height;
+    foreach(var tab in new[]{0,1,2,4,5,6})
+    {
+        window.Ribbon.SelectedIndex=tab;window.UpdateLayout();
+        Check(Math.Abs(window.Ribbon.Bounds.Height-compareHeight)<1,"Ribbon height changes between tasks");
+    }
+    window.Ribbon.SelectedIndex=3;
+
+});
 Test("EPUB tree opens a heading at its source offset", () =>
 {
     Pump(window.ExecuteAsync("view-code"));

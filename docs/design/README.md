@@ -13,6 +13,13 @@ implement their upper chrome using M08 rather than the rejected switchboard.
 
 ![Current BookProof mockup with contextual document status](mockups/08-compare-contextual-status.png)
 
+## Native implementation
+
+[Current application captures](implementation/README.md) show the actual ribbon,
+comparison workspace, named styles, and three-way PDF view alongside this design
+specification. They are verification captures rather than additional generated
+concepts.
+
 ## Mockup list
 
 | ID | Image | Scope and status |

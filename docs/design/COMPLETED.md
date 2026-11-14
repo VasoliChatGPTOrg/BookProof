@@ -83,3 +83,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] EDIT-01 Apply Body, Heading 1–6, Quote, subtitle, and existing book classes semantically.
   - Evidence: All nine built-in styles and imported book classes apply to actual revision paragraphs from Design clicks, Code caret selection, the Home gallery, and Inspector. Semantic tags, IDs, inline emphasis, links, page markers, list items, and table cells are preserved; originals, PDF focus, stale selections, and invalid drafts are protected. Linked CSS is rendered and inspected. All 40 core and 34 native GUI checks pass, including mouse-driven paragraph selection, style export/reimport and Undo/Redo; solution build has zero warnings/errors.
 
+- [x] UI-02 Organize File, Home, Insert, Compare, Review, EPUB, and View around the current task instead of displaying every command at once.
+  - Evidence: File, Home, Insert, Compare, Review, EPUB and View have distinct task groups. Edit/Compare selects the corresponding Home/Compare context. Fixed Fluent default tab minimum heights that hid the ribbon underline, kept every task ribbon the same height, aligned source/side panels, centered document paper, and added native captures to the design catalog. All 35 GUI checks pass; packaging (2) and all 96 generated icon assets pass.
+

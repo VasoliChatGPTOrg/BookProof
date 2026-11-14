@@ -31,7 +31,9 @@ public sealed partial class StudioWindow
         Track("apply-style-choice",choices);if(_actionsAttached)_viewCleanup.Add(()=>Commands["apply-style-choice"].Remove(choices));
         Avalonia.Automation.AutomationProperties.SetName(choices,"All paragraph styles");
         choices.SelectionChanged+=async(_,_)=>{if(!_rendering&&!_updatingStyleControls&&choices.SelectedItem is NamedStyle style)await ExecuteAsync("select-style:"+style.Id);};
-        cards.Children.Add(new StackPanel { Spacing=2, Children={choices,Row(Cmd("modify-style","Modify…","stylesheet"),Cmd("new-style","New…","plus"))} });
+        var modify=Cmd("modify-style","Modify…","stylesheet");var create=Cmd("new-style","New…","plus");
+        foreach(var button in new[]{modify,create}){button.MinHeight=24;button.Padding=new Thickness(6,1);}
+        cards.Children.Add(new StackPanel { Spacing=2, Children={choices,Row(modify,create)} });
         return cards;
     }
 

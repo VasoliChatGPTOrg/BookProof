@@ -1,0 +1,22 @@
+# Native application captures
+
+These images were rendered from the actual Avalonia workspace on 14 November
+2026 using Avalonia Headless with Skia and the repository's sample book. They
+document the implementation and do not replace [M08](../mockups/08-compare-contextual-status.png)
+as the design reference. Native OS window decorations are not part of these
+captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md).
+
+| View | Capture |
+|---|---|
+| Original/revision comparison and compact task ribbon | [Compare](compare.png) |
+| Home ribbon, semantic style gallery, selected paragraph, and Inspector | [Home and styles](home-styles.png) |
+| Word-style modification with simultaneous visual and clean CSS previews | [Modify style](modify-style.png) |
+| Original PDF, original text, and revised EPUB | [Three-way comparison](three-way.png) |
+
+The ribbon has a consistent height across tasks. Its selected tab has a visible
+underline above the command surface. Save and Export remain available outside the
+selected tab. Side panels align with source headers, and paper centers in the
+available document viewport. Code/Split/Design stays in the local status line.
+
+See [the style policy](../STYLES.md) for CSS generation and current renderer
+limitations, and [verification](../../../VALIDATION.md) for test evidence.
