@@ -16,7 +16,8 @@ public sealed partial class StudioWindow
     internal EditingSession Session = null!;
     private Comparison? _liveComparison;
     private TextChange? _liveChange;
-    private bool _rendering;
+    private bool _rendering,_tripleLayout;
+    private GridLength _inspectorBeforeTriple=new(230);
     private readonly List<DesignDocument> _designDocuments = [];
     private readonly List<Action> _viewCleanup=[];
     private SourceBuffer? _designChanging;
@@ -26,7 +27,7 @@ public sealed partial class StudioWindow
 
     internal async Task LoadBookAsync(BookSide side, Book book)
     {
-        Session.SetBook(side, book);
+        Session.SetBook(side, book);_pdfFocused=false;
         if (side == BookSide.Revision) State.ActiveSide = BookSide.Revision;
         await RefreshLiveAsync();
     }
@@ -37,6 +38,13 @@ public sealed partial class StudioWindow
         try
         {
             CleanupLiveViews(); _scrolls.Clear(); CodeEditors.Clear();
+            var triple=State.ThreeWay&&State.Mode==WorkMode.Compare;
+            _pdfFocused &= triple;
+            if(triple&&!_tripleLayout)_inspectorBeforeTriple=Body.ColumnDefinitions[4].Width;
+            if(triple)Body.ColumnDefinitions[4].Width=new GridLength(0);
+            else if(_tripleLayout)Body.ColumnDefinitions[4].Width=_inspectorBeforeTriple;
+            Body.ColumnDefinitions[3].Width=new GridLength(triple||Body.ColumnDefinitions[4].Width.Value==0?0:5);InspectorHost.IsVisible=!triple&&Body.ColumnDefinitions[4].Width.Value>0;_tripleLayout=triple;
+            if(!triple){_livePdfImage=null;_livePdfPageInput=null;_livePdfViewport=null;_livePdfZoomLabel=null;}
             var after = Session.Project.After; var before = Session.Project.Before;
             ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
             SaveLabel.Text = Session.Dirty || Session.HasDrafts ? "● Unsaved" : "✓ Saved";
@@ -65,9 +73,18 @@ public sealed partial class StudioWindow
                 DocumentTabs.Items.Add(new TabItem { Header = System.IO.Path.GetFileName(doc.Path), Tag = new DocumentLocation(State.ActiveSide, doc.Path) });
             DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(t => ((DocumentLocation)t.Tag!).Path == State.ActivePath);
             var panes = new List<Control>();
-            if (State.Mode == WorkMode.Compare && before != null) panes.Add(LivePane(BookSide.Original));
-            if (after != null) panes.Add(LivePane(BookSide.Revision));
-            else if (before != null && panes.Count == 0) panes.Add(LivePane(BookSide.Original));
+            if(State.Mode==WorkMode.Compare&&State.ThreeWay)
+            {
+                panes.Add(LivePdfPane());
+                panes.Add(before!=null?LivePane(BookSide.Original,before.IsEpub?"ORIGINAL EPUB":"ORIGINAL HTML"):SourcePane("ORIGINAL EPUB","No original loaded",Cmd("open-original","Open original","document")));
+                panes.Add(after!=null?LivePane(BookSide.Revision,"REVISED EPUB"):SourcePane("REVISED EPUB","No revision loaded",Cmd("open-revision","Open revision","document")));
+            }
+            else
+            {
+                if (State.Mode == WorkMode.Compare && before != null) panes.Add(LivePane(BookSide.Original));
+                if (after != null) panes.Add(LivePane(BookSide.Revision));
+                else if (before != null && panes.Count == 0) panes.Add(LivePane(BookSide.Original));
+            }
             EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : Columns(panes.ToArray());
             DocumentStatus.Text = $"{State.ActiveSide} · {State.ActivePath ?? "No document"} · {State.Editor} · {State.Scope}";
             UpdateLiveCorrection();UpdateEditorContext();
@@ -77,7 +94,7 @@ public sealed partial class StudioWindow
         finally { _rendering = false; }
     }
 
-    private Control LivePane(BookSide side)
+    private Control LivePane(BookSide side,string? title=null)
     {
         var book = Session.BookFor(side)!;
         var path = book.Resources.ContainsKey(State.ActivePath ?? "") ? State.ActivePath! : book.Documents.First().Path;
@@ -91,11 +108,10 @@ public sealed partial class StudioWindow
             EditorView.Split => LiveSplit(buffers),
             _ => LiveDesignDocuments(buffers)
         };
-        var pane=SourcePane(side == BookSide.Original ? "ORIGINAL" : "REVISION", book.Name, view);
+        var pane=SourcePane(title??(side == BookSide.Original ? "ORIGINAL" : "REVISION"), book.Name, view);
         pane.PointerPressed+=(_,_)=>
         {
-            State.ActiveSide=side;if(State.Scope==BookViewScope.CurrentHtml)State.ActivePath=path;State.Editor=presentation;
-            DocumentStatus.Text=$"{side} · {path} · {presentation}";UpdateEditorContext();
+            ActivateBookSource(side,State.Scope==BookViewScope.CurrentHtml?path:State.ActivePath??path);
         };
         return pane;
     }
@@ -106,7 +122,7 @@ public sealed partial class StudioWindow
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=HighlightingManager.Instance.GetDefinition(buffer.Path.EndsWith(".css",StringComparison.OrdinalIgnoreCase)?"CSS":"XML"), FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(8), WordWrap=false };
         source.Select(Math.Min(state.SelectionStart,buffer.Draft.Length), Math.Max(0,Math.Min(state.SelectionEnd,buffer.Draft.Length)-Math.Min(state.SelectionStart,buffer.Draft.Length)));
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
-        source.GotFocus += (_, _) => { State.ActiveSide = buffer.Side; State.ActivePath = buffer.Path; State.Editor=State.ViewFor(buffer.Side,buffer.Path).Editor??EditorView.Design;UpdateEditorContext(); };
+        source.GotFocus += (_, _) =>ActivateBookSource(buffer.Side,buffer.Path);
         source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; };
         void SyncSource(object? sender,EventArgs args)
         {
@@ -156,10 +172,10 @@ public sealed partial class StudioWindow
             var display = new SelectableTextBlock { FontFamily=Serif, FontSize=heading?24:16, LineHeight=heading?32:26, TextWrapping=TextWrapping.Wrap, FontWeight=heading?FontWeight.Bold:FontWeight.Normal };
             AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
             if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display); continue; }
-            var edit = new TextBox { Text=element.TextContent, FontFamily=Serif, FontSize=heading?24:16, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
+            var edit = new TextBox { Text=element.TextContent, FontFamily=Serif, FontSize=heading?24:16, FontWeight=heading?FontWeight.Bold:FontWeight.Normal, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Children={display,edit} };
             display.PointerPressed += (_, e) => { if(e.ClickCount==2) { display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0; } };
-            edit.GotFocus += (_, _) => { _activeText=edit; State.ActiveSide=buffer.Side;State.ActivePath=buffer.Path; State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex);State.Editor=State.ViewFor(buffer.Side,buffer.Path).Editor??EditorView.Design;UpdateEditorContext(); };
+            edit.GotFocus += (_, _) => { _activeText=edit;ActivateBookSource(buffer.Side,buffer.Path);State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
             edit.TextChanged += (_, _) =>
             {
                 if(_rendering || (edit.Text??"")==element.TextContent)return;
@@ -250,7 +266,7 @@ public sealed partial class StudioWindow
         if(node is IElement el)
         {
             if(el.LocalName is "script" or "style" or "template")return;
-            bold |= el.LocalName is "b" or "strong";italic |= el.LocalName is "i" or "em" or "cite";
+            bold |= el.LocalName is "b" or "strong" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6";italic |= el.LocalName is "i" or "em" or "cite";
             if(el.LocalName=="br")target.Add(new LineBreak());
         }
         foreach(var child in node.ChildNodes)AddInlines(target,child,bold,italic,positions,side);

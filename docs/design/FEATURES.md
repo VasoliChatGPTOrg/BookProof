@@ -146,7 +146,6 @@ radna režima bez gubitka izmena. Nepodržane kombinacije ne proizvode lažni pr
 
 ## 9. Trostruko poređenje i originalni PDF — P0/P1 — M06
 
-- [ ] PDF-01 Ponuditi 2-way i 3-way raspored; 3-way istovremeno prikazuje PDF / originalni EPUB / revidirani EPUB.
 - [ ] PDF-02 PDF ima pun centralni pane jednake početne važnosti, ne samo thumbnail ili sakriven tab.
 - [ ] PDF-03 PDF ostaje read-only rasterizovan izvor, sa sopstvenim page input-om, previous/next, zoom-om, fit width/page i scroll-om.
 - [ ] PDF-04 Svi izvori imaju nezavisni zum i mogu pratiti istu semantičku lokaciju uz različite prelome i geometriju.

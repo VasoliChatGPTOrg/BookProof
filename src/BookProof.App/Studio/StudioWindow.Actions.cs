@@ -25,6 +25,7 @@ public sealed partial class StudioWindow
                 if (control is Button button) button.Click += async (_, _) => await ExecuteAsync(id);
                 else if (control is MenuItem menu) menu.Click += async (_, _) => await ExecuteAsync(id);
             }
+        _actionsAttached=true;
         DocumentTabs.SelectionChanged += async (_, _) =>
         {
             if(_rendering || DocumentTabs.SelectedItem is not TabItem {Tag:DocumentLocation location})return;
@@ -60,7 +61,7 @@ public sealed partial class StudioWindow
             catch(Exception ex){GlobalStatus.Text=ex.Message;}
             finally{_confirmingClose=false;}
         };
-        Closed+=(_,_)=>CleanupLiveViews();
+        Closed+=(_,_)=>{CleanupLiveViews();DisposeLivePdf();};
         _ = RefreshLiveAsync();
     }
 
@@ -70,6 +71,8 @@ public sealed partial class StudioWindow
         _executing=true;
         try
         {
+            if(_pdfFocused&&id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler")
+            {GlobalStatus.Text="Select an EPUB source to change its editor or document presentation. PDF has its own page controls.";return;}
             switch(id)
             {
                 case "theme-light":case "theme-dark":case "theme-system":
@@ -80,6 +83,17 @@ public sealed partial class StudioWindow
                     var input=await PickLiveAsync(side+" book",side==BookSide.Original?["*.epub","*.html","*.xhtml"]:["*.epub"]);
                     if(input==null || !await ConfirmLiveReplacementAsync())return;
                     await LoadBookAsync(side,await Task.Run(()=>Book.LoadAsync(input)));break;
+                case "open-pdf":
+                    var pdfPath=await PickLiveAsync("Original PDF",["*.pdf"]);if(pdfPath==null)return;
+                    if(new FileInfo(pdfPath).Length>768L*1024*1024)throw new InvalidDataException("PDF exceeds the 768 MiB limit.");
+                    await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdfPath),Path.GetFileName(pdfPath));break;
+                case "three-way":State.ThreeWay=true;State.Mode=WorkMode.Compare;await RefreshLiveAsync();break;
+                case "two-way":State.ThreeWay=false;await RefreshLiveAsync();break;
+                case "pdf-previous":await MoveLivePdfAsync(-1);break;
+                case "pdf-next":await MoveLivePdfAsync(1);break;
+                case "pdf-fit":_pdfFitWidth=true;ApplyLivePdfZoom();break;
+                case "pdf-zoom-in":case "pdf-zoom-out":
+                    _pdfFitWidth=false;_livePdfZoom=Math.Clamp(_livePdfZoom+(id=="pdf-zoom-in" ? .25 : -.25),.1,4);ApplyLivePdfZoom();break;
                 case "mode-edit": State.Mode=WorkMode.Edit;await RefreshLiveAsync();break;
                 case "mode-compare": State.Mode=WorkMode.Compare;await RefreshLiveAsync();break;
                 case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
@@ -100,7 +114,10 @@ public sealed partial class StudioWindow
                 case "export":await ExportLiveAsync();break;
                 case "open-project":
                     var path=await PickLiveAsync("Open project",["*.bookproof"]);if(path==null||!await ConfirmLiveReplacementAsync())return;
-                    var project=await ReviewProject.LoadAsync(path);Session=new EditingSession(project,State);_liveProjectPath=path;await RefreshLiveAsync();break;
+                    var project=await ReviewProject.LoadAsync(path);Session=new EditingSession(project,State);_liveProjectPath=path;
+                    if(project.PdfBytes!=null)await LoadLivePdfAsync(project.PdfBytes,project.PdfName??"source.pdf",preserveMapping:true,markDirty:false);
+                    else ClearLivePdfData();
+                    await RefreshLiveAsync();break;
                 case "stylesheet":
                     var css=Session.Project.After?.Resources.Keys.FirstOrDefault(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
                     if(css!=null){State.ActiveSide=BookSide.Revision;State.ActivePath=css;State.Scope=BookViewScope.CurrentHtml;State.ViewFor(BookSide.Revision,css).Editor=EditorView.Code;State.Editor=EditorView.Code;await RefreshLiveAsync();}
@@ -163,7 +180,7 @@ public sealed partial class StudioWindow
         await LoadBookAsync(BookSide.Original,await Book.LoadAsync(Path.Combine(directory,"original.html")));
         await LoadBookAsync(BookSide.Revision,await Book.LoadAsync(Path.Combine(directory,"revision.epub")));
         var pdf=Path.Combine(directory,"source.pdf");
-        if(File.Exists(pdf)){Session.Project.PdfBytes=await File.ReadAllBytesAsync(pdf);Session.Project.PdfName="source.pdf";}
+        if(File.Exists(pdf))await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdf),"source.pdf",markDirty:false);
         Session.MarkSaved();await RefreshLiveAsync();SaveLabel.Text="Demo";GlobalStatus.Text="Demo loaded · local processing";
         Ribbon.SelectedIndex=3;
     }

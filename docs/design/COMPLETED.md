@@ -62,3 +62,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] MODE-07 Code koristi prirodni kontinualni source prikaz; Pages i lenjir su nedostupni/neskriveno objašnjeni kada ne važe za aktivni renderer.
   - Provera: Code-context GUI check disables Pages and Ruler with an explanation, keeps source layout unchanged on direct invocation, and restores controls for Design without creating a draft.
 
+- [x] PDF-01 Ponuditi 2-way i 3-way raspored; 3-way istovremeno prikazuje PDF / originalni EPUB / revidirani EPUB.
+  - Provera: Real three-way GUI check renders a PDF bitmap and original/revised book panes, verifies all three headers, independent PDF controls, unchanged PDF bytes and contextual editor guards. Full suite: 27 GUI checks; focused PDF check repeated after visual corrections.
+

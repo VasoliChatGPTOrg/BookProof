@@ -25,6 +25,7 @@ public sealed partial class StudioWindow : Window
     internal string Screen;
     internal WorkspaceState State;
     internal bool Mockup;
+    private bool _actionsAttached;
     internal static readonly string[] Paragraphs = [
         "Moć saznanja iz principa a priori može se nazvati čistim umom, a ispitivanje njegove mogućnosti i granica uopšte kritikom čistoga uma.",
         "Kritika moći suđenja predstavlja vezu između teorijske i praktične filozofije.",
@@ -187,7 +188,10 @@ public sealed partial class StudioWindow : Window
     internal Control SourcePane(string title, string filename, Control content)
     {
         var grid = new Grid { RowDefinitions = new("30,*") };
-        grid.Children.Add(new Border { Classes = { "studio-source" }, Padding = new Thickness(10,5), Child = Row(Glyph(title.Contains("ORIGINAL") ? "lock" : "edit"), Text(title, "strong"), Text(filename, "muted")) });
+        var header=new Grid{ColumnDefinitions=new("Auto,*")};
+        header.Children.Add(Row(Glyph(title.Contains("ORIGINAL")?"lock":title=="HTML SOURCE"?"code":"edit"),Text(title,"strong")));
+        var file=Text(filename,"muted");file.TextTrimming=TextTrimming.CharacterEllipsis;file.Margin=new Thickness(8,0,0,0);ToolTip.SetTip(file,filename);Place(header,file,0,1);
+        grid.Children.Add(new Border { Classes = { "studio-source" }, Padding = new Thickness(10,5), Child = header });
         Place(grid, content, 1); return Surface(grid);
     }
     internal static FontFamily Serif => new("avares://BookProof/Assets/Fonts#DejaVu Serif");
@@ -202,7 +206,9 @@ public sealed partial class StudioWindow : Window
         var button = new Button { Tag = id, Padding = new Thickness(8,5), MinHeight = 27, VerticalAlignment = VerticalAlignment.Center, Classes = { primary ? "studio-primary" : "studio-command" } };
         button.Content = icon == null ? Text(label) : Row(Glyph(icon), Text(label));
         AutomationProperties.SetName(button, label); ToolTip.SetTip(button, label);
-        Track(id, button); return button;
+        Track(id, button);
+        if(_actionsAttached){button.Click+=async(_,_)=>await ExecuteAsync(id);_viewCleanup.Add(()=>Commands[id].Remove(button));}
+        return button;
     }
     private Menu Menu(string title, params (string Label, string Id)[] entries)
     {

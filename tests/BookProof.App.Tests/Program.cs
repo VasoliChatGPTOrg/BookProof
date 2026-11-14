@@ -381,6 +381,31 @@ Test("Code context disables page and ruler commands without altering the documen
     Check(!studio.Session.HasDrafts);studio.CloseTestSession();
 });
 
+Test("Three-way workspace renders a full PDF pane with independent controls", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Check(studio.LivePdfCount>0);
+    var pdf=studio.Session.Project.PdfBytes!.ToArray();
+    Pump(studio.ExecuteAsync("three-way"));studio.UpdateLayout();
+    Check(studio.State.ThreeWay&&((Grid)studio.EditorHost.Content!).ColumnDefinitions.Count==5&&!studio.InspectorHost.IsVisible);
+    Check(studio.EditorHost.GetVisualDescendants().OfType<Image>().Any(i=>i.Source!=null&&i.Bounds.Width>100));
+    var headers=studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Select(t=>t.Text).ToArray();
+    Check(headers.Contains("ORIGINAL PDF")&&headers.Contains(studio.Session.Project.Before!.IsEpub?"ORIGINAL EPUB":"ORIGINAL HTML")&&headers.Contains("REVISED EPUB"));
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {
+        Directory.CreateDirectory(captures);
+        studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"live-three-way.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+    }
+    var currentPage=studio.Session.Project.PdfPage;
+    studio.Commands["pdf-zoom-in"].OfType<Button>().Single().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();
+    Check(studio.Session.Project.PdfPage==currentPage&&studio.Session.Project.PdfBytes.SequenceEqual(pdf));
+    studio.ActivatePdfSource();var editor=studio.State.Editor;Pump(studio.ExecuteAsync("view-code"));
+    Check(studio.State.Editor==editor&&studio.Commands["view-code"].All(c=>!c.IsVisible));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Check(studio.Commands["view-code"].All(c=>c.IsVisible));
+    Pump(studio.ExecuteAsync("two-way"));Check(((Grid)studio.EditorHost.Content!).ColumnDefinitions.Count==3&&studio.InspectorHost.IsVisible);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

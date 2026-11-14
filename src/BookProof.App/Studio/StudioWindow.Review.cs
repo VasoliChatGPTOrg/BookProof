@@ -48,9 +48,11 @@ public sealed partial class StudioWindow
         foreach(var id in new[]{"pages","ruler"})
             foreach(var control in Commands.GetValueOrDefault(id)??[])
             {
-                control.IsEnabled=!code;
+                control.IsEnabled=!code&&!_pdfFocused;
                 ToolTip.SetTip(control,code?"Available in Design or Split view; source code is continuous.":id=="pages"?"Show document pages":"Show the optional ruler");
             }
+        foreach(var id in new[]{"current-html","entire-epub","continuous"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=!_pdfFocused;
+        foreach(var id in new[]{"view-code","view-split","view-design"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsVisible=!_pdfFocused;
         foreach(var (id,view) in new[]{("view-code",EditorView.Code),("view-split",EditorView.Split),("view-design",EditorView.Design)})
             foreach(var control in Commands.GetValueOrDefault(id)??[])control.Classes.Set("studio-editor-active",State.Editor==view);
     }
