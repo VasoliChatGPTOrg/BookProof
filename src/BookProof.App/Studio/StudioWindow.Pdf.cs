@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
         var image=new Bitmap(new MemoryStream(png));var old=_livePdfBitmap;_livePdfBitmap=image;
         if(_livePdfImage!=null)_livePdfImage.Source=image;old?.Dispose();
         if(_livePdfPageInput!=null)_livePdfPageInput.Value=page;
-        ApplyLivePdfZoom();
+        ApplyLivePdfZoom();UpdateLivePdfControls();
         if(_pdfFocused)DocumentStatus.Text=$"PDF · {Session.Project.PdfName} · page {page} of {_livePdfCount}";
     }
     private void ApplyLivePdfZoom()
@@ -112,6 +112,48 @@ public sealed partial class StudioWindow
         if(page==Session.Project.PdfPage)return;
         Session.Project.PdfPage=page;Session.Touch();await RenderLivePdfAsync();
     }
+    private bool _settingPdfAlignment;
+    private PageMarker? SelectedLiveSourceMarker()
+    {
+        if(State.ActiveSide==BookSide.Original&&State.ActivePath is {} path)
+        {
+            var location=State.ViewFor(BookSide.Original,path).Position;
+            if(location?.ElementId is {} id)
+            {
+                var markers=_liveBaselinePages.Where(p=>p.Document==path&&p.Key==path+"#"+id).ToArray();
+                if(markers.Length==1)return markers[0];
+            }
+        }
+        var projected=_liveChange==null?null:_liveComparison?.Before.PageAt(_liveChange.BeforeStart);
+        return projected==null?null:_liveBaselinePages.FirstOrDefault(p=>p.Key==projected.Key);
+    }
+    private void UpdateLivePdfControls()
+    {
+        _settingPdfAlignment=true;
+        try
+        {
+            var page=this.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!;page.Maximum=Math.Max(1,_livePdfCount);page.Value=Session.Project.PdfPage;page.IsEnabled=_livePdfCount>0;
+            var offset=this.FindControl<NumericUpDown>("StudioPdfOffset")!;offset.Value=Session.Project.PageMapping.Offset;offset.IsEnabled=_livePdfCount>0;
+            var follow=this.FindControl<CheckBox>("StudioPdfFollow")!;follow.IsChecked=State.FollowPdf;follow.IsEnabled=_livePdfCount>0;
+        }
+        finally{_settingPdfAlignment=false;}
+    }
+    internal async Task FollowLivePdfAsync()
+    {
+        if(_pdfRetired)return;
+        var label=this.FindControl<TextBlock>("StudioPdfMapping")!;var marker=SelectedLiveSourceMarker();
+        if(Session.Project.PdfBytes==null){label.Text="No PDF loaded";return;}
+        if(marker==null){label.Text="No source page marker at this change";return;}
+        var resolved=Session.Project.PageMapping.Resolve(marker,_liveBaselinePages);
+        if(!resolved.HasValue){label.Text=$"EPUB p. {marker.Label}: calibration required";return;}
+        if(resolved<1||resolved>_livePdfCount){label.Text=$"EPUB p. {marker.Label} → PDF {resolved}: outside the loaded PDF";return;}
+        var calibrated=Session.Project.PageMapping.Anchors.Any(a=>_liveBaselinePages.Any(p=>p.Key==a.MarkerKey&&p.Order<=marker.Order));
+        label.Text=$"EPUB p. {marker.Label} → PDF {resolved} · {(calibrated?"calibrated":"offset")}";
+        if(!State.FollowPdf||Session.Project.PdfPage==resolved)return;
+        Session.Project.PdfPage=resolved.Value;
+        try{await RenderLivePdfAsync();}catch(Exception ex){GlobalStatus.Text="PDF rendering failed: "+ex.Message;}
+    }
+
     private void ClearLivePdfData()
     {
         _livePdfGeneration++;_livePdfCount=0;_livePdfCache.Clear();

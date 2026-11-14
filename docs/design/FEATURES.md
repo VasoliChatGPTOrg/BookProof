@@ -155,7 +155,6 @@ Acceptance: Comparison remains correct across different wrapping/file splits, an
 - [ ] PDF-02 Give the PDF a full central pane with equal initial importance rather than a thumbnail or hidden tab.
 - [ ] PDF-03 Keep PDF as a read-only rendered source with its own page entry, previous/next, zoom, fit width/page, and scrolling.
 - [ ] PDF-04 Each source has independent zoom and can follow the same semantic location despite different wrapping and geometry.
-- [ ] PDF-05 Reuse pagebreak markers, offset, and segmented calibration anchors, including Roman-numeral and nonnumeric labels.
 - [ ] PDF-06 Set/adjust/remove anchors link a selected EPUB marker/location to a physical PDF page and show the effective mapping and provenance.
 - [ ] PDF-07 Clearly display PDF index, printed page label, and active EPUB document/paragraph without conflating their numbering.
 - [ ] PDF-08 Following PDF to text is optional; unresolved or unreliable locations must remain visibly unresolved instead of implying false precision.

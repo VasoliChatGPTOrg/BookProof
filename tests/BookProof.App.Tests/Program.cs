@@ -388,6 +388,34 @@ Test("Three-way workspace renders a full PDF pane with independent controls", ()
     studio.CloseTestSession();
 });
 
+Test("PDF alignment follows page markers, offsets and calibrated anchors", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Check(studio.Session.Project.PdfPage==2);
+    studio.Session.Project.PageMapping.Offset=1;Pump(studio.FollowLivePdfAsync());Check(studio.Session.Project.PdfPage==3);
+    studio.State.FollowPdf=false;
+    studio.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!.Value=1;Dispatcher.UIThread.RunJobs();
+    Pump(studio.ExecuteAsync("set-anchor"));
+    Check(studio.Session.Project.PageMapping.Anchors.Count==1&&studio.Session.Project.PdfPage==1);
+    studio.State.FollowPdf=true;Pump(studio.FollowLivePdfAsync());Check(studio.Session.Project.PdfPage==1);
+    Pump(studio.ExecuteAsync("reset-anchors"));
+    Check(studio.Session.Project.PageMapping.Offset==1&&studio.Session.Project.PdfPage==3);
+    studio.CloseTestSession();
+});
+Test("Nonnumeric source pages remain unresolved until explicit calibration", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();
+    var original=File.ReadAllText(Path.Combine(root,"samples/original.html")).Replace("aria-label=\"2\"","aria-label=\"ii\"");
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadBytesAsync("roman.html",System.Text.Encoding.UTF8.GetBytes(original))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.LoadLivePdfAsync(File.ReadAllBytes(Path.Combine(root,"samples/source.pdf")),"source.pdf"));
+    Check(studio.FindControl<TextBlock>("StudioPdfMapping")!.Text!.Contains("calibration required"));
+    studio.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!.Value=2;Dispatcher.UIThread.RunJobs();
+    Pump(studio.ExecuteAsync("set-anchor"));
+    Check(studio.Session.Project.PdfPage==2&&studio.FindControl<TextBlock>("StudioPdfMapping")!.Text!.Contains("calibrated"));
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

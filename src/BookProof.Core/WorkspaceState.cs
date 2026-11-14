@@ -33,6 +33,7 @@ public sealed class WorkspaceState
     public string? ActivePath { get; set; }
     public bool ThreeWay { get; set; }
     public bool SyncScrolling { get; set; } = true;
+    public bool FollowPdf { get; set; } = true;
     public bool ShowRuler { get; set; }
     public bool DarkPaper { get; set; } = true;
     public Dictionary<string, DocumentViewState> Documents { get; set; } = new(StringComparer.Ordinal);

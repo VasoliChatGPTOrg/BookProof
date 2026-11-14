@@ -161,7 +161,10 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add(new TabItem { Header = "Correction", Content = correction });
         tabs.Items.Add(new TabItem { Header = "Validation", Content = Named("StudioProblems", new ListBox { Items = { "No validation has run — design preview", "Problems show severity, description, file and location." } }) });
         tabs.Items.Add(new TabItem { Header = "Find in EPUB", Content = new StackPanel { Margin = new Thickness(8), Spacing = 8, Children = { Row(Named("StudioFind", Field("Find…", 190)), Named("StudioReplace", Field("Replace…", 190)), Cmd("find-next", "Next", "next"), Cmd("replace", "Replace", "replace"), Cmd("replace-all", "Replace all")), Row(new CheckBox { Content = "Match case" }, new CheckBox { Content = "Whole word" }, new CheckBox { Content = "Regex" }, Choice("Search scope", "Current HTML", "Entire EPUB")) } } });
-        tabs.Items.Add(new TabItem { Header = "PDF alignment", Content = new StackPanel { Margin = new Thickness(8), Spacing = 8, Children = { Row(Text("PDF page"), new NumericUpDown { Minimum = 1, Value = 7, Width = 85 }, Text("Offset"), new NumericUpDown { Value = 0, Width = 85 }, Cmd("set-anchor", "Set page anchor", "page-anchor"), Cmd("reset-anchors", "Reset anchors")), Row(Cmd("verify-pdf", "Verify selected change", "reviewed"), Text("Verification is a manual review action.", "muted")) } } });
+        tabs.Items.Add(new TabItem { Header = "PDF alignment", Content = new StackPanel { Margin = new Thickness(8), Spacing = 8, Children = {
+            Wrap(Text("PDF page"),Named("StudioPdfAlignmentPage",new NumericUpDown{Minimum=1,Maximum=1,Value=1,Width=62,ShowButtonSpinner=false}),Text("Offset"),Named("StudioPdfOffset",new NumericUpDown{Minimum=-10000,Maximum=10000,Value=0,Width=70,ShowButtonSpinner=false}),Cmd("set-anchor","Set page anchor","page-anchor"),Cmd("remove-anchor","Remove anchor"),Cmd("reset-anchors","Reset anchors")),
+            Wrap(Named("StudioPdfFollow",new CheckBox{Content="Follow selected change",IsChecked=true}),Named("StudioPdfMapping",Text("No source page selected","muted")),Cmd("verify-pdf","Verify selected change","reviewed"))
+        } } });
         return tabs;
     }
 
@@ -229,6 +232,10 @@ public sealed partial class StudioWindow : Window
     internal static TextBox Field(string placeholder, double width = double.NaN) { var t = new TextBox { PlaceholderText = placeholder, Width = width, MinHeight = 29 }; AutomationProperties.SetName(t, placeholder); return t; }
     private static ComboBox Choice(string label, params string[] values) { var box = new ComboBox { ItemsSource = values, SelectedIndex = 0, MinWidth = 65, MinHeight = 27 }; AutomationProperties.SetName(box, label); return box; }
     private static Control Labeled(string label, Control control) => new StackPanel { Spacing = 4, Children = { Text(label, "muted"), control } };
+    private static WrapPanel Wrap(params Control[] controls)
+    {
+        var panel=new WrapPanel{Orientation=Orientation.Horizontal};foreach(var control in controls){control.Margin=new Thickness(3);panel.Children.Add(control);}return panel;
+    }
     internal static StackPanel Row(params Control[] controls) { var s = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, VerticalAlignment = VerticalAlignment.Center }; foreach (var c in controls) s.Children.Add(c); return s; }
     private static Control Group(string label, params Control[] controls) => new Border { Classes = { "studio-group" }, BorderThickness = new Thickness(0,0,1,0), Padding = new Thickness(10,3), Child = new StackPanel { Spacing = 2, Children = { Row(controls), new TextBlock { Text = label, FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center, Classes = { "studio-muted" } } } } };
     private static TabItem RibbonTab(string name, params Control[] groups) => new() { Header = name, Content = new ScrollViewer { HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled, Content = Row(groups) } };

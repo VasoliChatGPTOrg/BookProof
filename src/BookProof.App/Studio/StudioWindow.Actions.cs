@@ -47,10 +47,28 @@ public sealed partial class StudioWindow
         {
             if(_rendering)return;
             _liveChange=this.FindControl<ListBox>("StudioChanges")!.SelectedItem as TextChange;
-            UpdateLiveCorrection();
+            UpdateLiveCorrection();_ = FollowLivePdfAsync();
         };
         this.FindControl<TextBox>("StudioChangeSearch")!.TextChanged+=(_,_)=>{if(!_rendering)FilterLiveChanges();};
         this.FindControl<ComboBox>("StudioReviewFilter")!.SelectionChanged+=(_,_)=>{if(!_rendering)FilterLiveChanges();};
+        this.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!.ValueChanged+=async(_,_)=>
+        {
+            if(_settingPdfAlignment||_livePdfCount==0)return;
+            var page=Math.Clamp((int)(this.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!.Value??1),1,_livePdfCount);
+            if(page==Session.Project.PdfPage)return;Session.Project.PdfPage=page;Session.Touch();
+            try{await RenderLivePdfAsync();}catch(Exception ex){GlobalStatus.Text=ex.Message;}
+        };
+        this.FindControl<NumericUpDown>("StudioPdfOffset")!.ValueChanged+=async(_,_)=>
+        {
+            if(_settingPdfAlignment)return;
+            var offset=(int)(this.FindControl<NumericUpDown>("StudioPdfOffset")!.Value??0);
+            if(offset==Session.Project.PageMapping.Offset)return;Session.Project.PageMapping.Offset=offset;Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();
+        };
+        this.FindControl<CheckBox>("StudioPdfFollow")!.IsCheckedChanged+=async(_,_)=>
+        {
+            if(_settingPdfAlignment)return;
+            State.FollowPdf=this.FindControl<CheckBox>("StudioPdfFollow")!.IsChecked==true;await FollowLivePdfAsync();
+        };
         KeyDown += async (_, e) =>
         {
             var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
@@ -101,6 +119,13 @@ public sealed partial class StudioWindow
                 case "pdf-fit":_pdfFitWidth=true;ApplyLivePdfZoom();break;
                 case "pdf-zoom-in":case "pdf-zoom-out":
                     _pdfFitWidth=false;_livePdfZoom=Math.Clamp(_livePdfZoom+(id=="pdf-zoom-in" ? .25 : -.25),.1,4);ApplyLivePdfZoom();break;
+                case "set-anchor":case "remove-anchor":
+                    var marker=SelectedLiveSourceMarker();
+                    if(marker==null||Session.Project.PdfBytes==null){GlobalStatus.Text="Select an original page marker or a change with a known source page first.";return;}
+                    if(id=="set-anchor")Session.Project.PageMapping.Calibrate(marker,Session.Project.PdfPage);
+                    else Session.Project.PageMapping.Anchors.RemoveAll(a=>a.MarkerKey==marker.Key);
+                    Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
+                case "reset-anchors":Session.Project.PageMapping.Anchors.Clear();Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
                 case "mode-edit": State.Mode=WorkMode.Edit;await RefreshLiveAsync();break;
                 case "mode-compare": State.Mode=WorkMode.Compare;await RefreshLiveAsync();break;
                 case "view-code": await SetActiveEditorAsync(EditorView.Code);break;

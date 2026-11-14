@@ -16,6 +16,7 @@ public sealed partial class StudioWindow
     internal EditingSession Session = null!;
     private Comparison? _liveComparison;
     private TextChange? _liveChange;
+    private List<PageMarker> _liveBaselinePages=[];
     private bool _rendering,_tripleLayout;
     private GridLength _inspectorBeforeTriple=new(230);
     private readonly List<DesignDocument> _designDocuments = [];
@@ -49,6 +50,7 @@ public sealed partial class StudioWindow
             ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
             SaveLabel.Text = Session.Dirty || Session.HasDrafts ? "● Unsaved" : "✓ Saved";
             _liveComparison = before != null && after != null ? ComparisonEngine.Compare(before,after,Session.Project.Options) : null;
+            _liveBaselinePages=before==null?[]:TextProjection.Build(before,new CompareOptions()).Pages;
             _liveChange=_liveComparison?.Changes.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)
                 ?? _liveComparison?.Changes.ElementAtOrDefault(Math.Clamp((_liveChange?.Number??1)-1,0,Math.Max(0,(_liveComparison?.Changes.Count??0)-1)));
             FilterLiveChanges();
@@ -96,7 +98,8 @@ public sealed partial class StudioWindow
             DocumentStatus.Text = $"{State.ActiveSide} · {State.ActivePath ?? "No document"} · {State.Editor} · {State.Scope}";
             UpdateLiveCorrection();UpdateEditorContext();
             GlobalStatus.Text = $"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
-            return Task.CompletedTask;
+            UpdateLivePdfControls();
+            return FollowLivePdfAsync();
         }
         finally { _rendering = false; }
     }

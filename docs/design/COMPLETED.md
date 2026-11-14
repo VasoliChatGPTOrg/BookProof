@@ -65,3 +65,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] PDF-01 Offer two-way and three-way layouts; three-way simultaneously shows PDF, original book, and revised EPUB.
   - Evidence: Real three-way GUI check renders a PDF bitmap and original/revised book panes, verifies all three headers, independent PDF controls, unchanged PDF bytes and contextual editor guards. Full suite: 27 GUI checks; focused PDF check repeated after visual corrections.
 
+- [x] PDF-05 Reuse pagebreak markers, offset, and segmented calibration anchors, including Roman-numeral and nonnumeric labels.
+  - Evidence: PDF alignment GUI checks follow original markers through offsets and segmented anchors, preserve offset on reset, and require explicit calibration for Roman page labels. All 30 GUI checks pass.
+
