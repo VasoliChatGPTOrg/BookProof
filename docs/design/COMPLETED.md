@@ -56,3 +56,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] CODE-15 Validan nacrt osvežava preview bez vraćanja kursora/scroll-a; koalescirati promene i obeležiti jednu logičku undo radnju.
   - Provera: Focused Split GUI test updates a valid source draft, observes new rendered text, retains the same code control and caret offset, and keeps applied EPUB unchanged. Core suite: 34 passing checks.
 
+- [x] UI-01 Zameniti teško tamno zaglavlje mirnim title bar-om sa naslovom knjige, statusom čuvanja i komandama prozora za svaku platformu.
+  - Provera: Normal startup selects StudioWindow (not preview); --demo populates that same UI with both books and PDF. Dirty close Cancel/Discard checks pass. Clean build and 25 GUI checks pass.
+

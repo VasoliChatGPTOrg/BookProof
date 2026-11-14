@@ -151,7 +151,7 @@ Test("Edit-only workspace opens a single revision without a baseline", () =>
     Check(studio.State.Mode == WorkMode.Edit);
     Check(studio.FindControl<TextBlock>("StudioProjectTitle")!.Text == book.Title);
     Check(studio.Session.Buffers.Any(b => b.Side == BookSide.Revision && !b.ReadOnly));
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Edit and Compare switches retain the same pending revision draft", () =>
@@ -169,7 +169,7 @@ Test("Edit and Compare switches retain the same pending revision draft", () =>
     Check(buffer.Modified && buffer.Draft.Contains("Pending draft"));
     Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
     Check(studio.FindControl<ListBox>("StudioChanges")!.ItemCount>0);
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Contextual editor switch changes one source and original stays read only", () =>
@@ -185,7 +185,7 @@ Test("Contextual editor switch changes one source and original stays read only",
     var buffer=studio.Session.Open(BookSide.Original,before.Documents[0].Path);
     var rejected=false;try{studio.Session.UpdateDraft(buffer,"altered");}catch(InvalidOperationException){rejected=true;}
     Check(rejected&&buffer.ReadOnly);
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Pages and Continuous are view-only layouts of the same document", () =>
@@ -199,7 +199,7 @@ Test("Pages and Continuous are view-only layouts of the same document", () =>
     Pump(studio.ExecuteAsync("continuous"));Dispatcher.UIThread.RunJobs();
     Check(studio.State.Flow==DocumentFlow.Continuous);
     Check(book.GetDocumentSource("book.xhtml")==before && !studio.Session.HasDrafts);
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Entire EPUB renders two spine documents and retains separate source buffers", () =>
@@ -230,7 +230,7 @@ Test("Entire EPUB renders two spine documents and retains separate source buffer
     Check(!studio.CodeEditors["Revision:second.xhtml"].Text.Contains("OCR error"));
     Pump(studio.ExecuteAsync("current-html"));Check(studio.State.Scope==BookViewScope.CurrentHtml);
     Check(book.GetDocumentSource("second.xhtml")==second.Baseline);
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Native code editor highlights XHTML, numbers lines and updates the shared draft", () =>
@@ -248,7 +248,7 @@ Test("Native code editor highlights XHTML, numbers lines and updates the shared 
     studio.State.ActiveSide=BookSide.Revision;studio.State.ActivePath="test.css";studio.State.Scope=BookViewScope.CurrentHtml;
     Pump(studio.ExecuteAsync("view-code"));
     Check(studio.CodeEditors["Revision:test.css"].SyntaxHighlighting.Name=="CSS");
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Visual differences decorate precise text without serializing review markup", () =>
@@ -261,7 +261,7 @@ Test("Visual differences decorate precise text without serializing review markup
     Check(runs.Any(r=>r.Text?.Contains("eror")==true&&r.TextDecorations==Avalonia.Media.TextDecorations.Strikethrough));
     Check(runs.Any(r=>r.Text?.Contains("error")==true&&r.TextDecorations==Avalonia.Media.TextDecorations.Underline));
     Check(studio.Session.Project.After.GetDocumentSource("book.xhtml")==source&&!studio.Session.HasDrafts);
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Correction fields always refer to the same selected change", () =>
@@ -277,7 +277,7 @@ Test("Correction fields always refer to the same selected change", () =>
         var after=studio.FindControl<TextBox>("StudioAfterChange")!;
         Check(before.IsReadOnly&&before.Text==change.BeforeText&&!after.IsReadOnly&&after.Text==change.AfterText);
     }
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Reviewed toggles back to pending without editing either book", () =>
@@ -301,7 +301,7 @@ Test("Reviewed toggles back to pending without editing either book", () =>
     Check(!studio.Session.Project.Reviewed.Contains(selected.Fingerprint));
     Check(studio.Session.Project.Before.GetDocumentSource("original.html")==before);
     Check(studio.Session.Project.After.GetDocumentSource("book.xhtml")==after&&!studio.Session.HasDrafts);
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Apply and next is atomic and a blocked draft keeps the current change", () =>
@@ -321,7 +321,7 @@ Test("Apply and next is atomic and a blocked draft keeps the current change", ()
     Pump(studio.ExecuteAsync("apply-next"));
     Check(ReferenceEquals(book,studio.Session.Project.After)&&ReferenceEquals(list.SelectedItem,next));
     Check(studio.FindControl<TextBlock>("StudioStatus")!.Text!.Contains("draft",StringComparison.OrdinalIgnoreCase));
-    studio.Close();
+    studio.CloseTestSession();
 });
 
 Test("Split refreshes valid source and keeps caret and invalid drafts intact", () =>
@@ -342,7 +342,30 @@ Test("Split refreshes valid source and keeps caret and invalid drafts intact", (
     Check(buffer.Draft=="<html><broken>"&&buffer.Error!=null&&buffer.ValidPreview==lastValid);
     Check(studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.Text?.Contains("last valid XHTML")==true));
     Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
-    studio.Close();
+    studio.CloseTestSession();
+});
+
+Test("Normal startup selects the new workspace and demo populates that same UI", () =>
+{
+    var normal=BookProof.App.App.CreateMainWindow([]);
+    Check(normal is StudioWindow {Mockup:false});
+    ((StudioWindow)normal).CloseTestSession();
+    var demo=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);
+    demo.Show();Dispatcher.UIThread.RunJobs();Pump(demo.StartupTask);
+    Check(!demo.Mockup&&demo.Session.Project.Before!=null&&demo.Session.Project.After!=null);
+    Check(demo.Session.Project.PdfBytes?.Length>0);
+    Check(demo.FindControl<ListBox>("StudioChanges")!.ItemCount>0);
+    demo.CloseTestSession();
+});
+Test("New workspace Cancel preserves a dirty document and Discard closes it", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    var draft=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(draft,draft.Draft+"<!--unsaved-->");
+    studio.ConfirmChoiceOverride=()=>Task.FromResult("cancel");studio.Close();Dispatcher.UIThread.RunJobs();
+    Check(studio.IsVisible&&draft.Modified);
+    studio.ConfirmChoiceOverride=()=>Task.FromResult("discard");studio.Close();Dispatcher.UIThread.RunJobs();
+    Check(!studio.IsVisible&&!studio.Session.HasDrafts);
 });
 
 Test("Appearance persists and native System restores OS tracking", () =>
@@ -357,7 +380,7 @@ Test("Appearance persists and native System restores OS tracking", () =>
     Check(StudioAppearance.Current == AppearancePreference.Dark);
     Pump(studio.ExecuteAsync("theme-system"));
     Check(Application.Current!.RequestedThemeVariant == Avalonia.Styling.ThemeVariant.Default);
-    studio.Close();
+    studio.CloseTestSession();
     StudioAppearance.Apply(AppearancePreference.Light, false);
 });
 

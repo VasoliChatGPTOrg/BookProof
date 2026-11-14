@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 
@@ -13,15 +14,24 @@ public partial class App : Application
         .With(new FontManagerOptions { DefaultFamilyName = "fonts:Inter#Inter" });
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    internal static Window CreateMainWindow(string[] args)
+    {
+        var preview=Array.IndexOf(args,"--mockup");
+        if(preview>=0)return new StudioWindow(preview+1<args.Length?args[preview+1]:"compare");
+        var window=new StudioWindow("compare",false);
+        if(args.Contains("--demo"))window.Opened+=async(_,_)=>
+        {
+            try{window.StartupTask=window.LoadDemoLiveAsync();await window.StartupTask;}
+            catch(Exception ex){window.GlobalStatus.Text="Demo could not be loaded: "+ex.Message;}
+        };
+        return window;
+    }
+
     public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var args = desktop.Args ?? [];
-            var preview = Array.IndexOf(args, "--mockup");
-            desktop.MainWindow = preview >= 0
-                ? new StudioWindow(preview + 1 < args.Length ? args[preview + 1] : "compare")
-                : args.Contains("--studio") ? new StudioWindow("compare", false) : new MainWindow();
+            desktop.MainWindow = CreateMainWindow(desktop.Args ?? []);
         }
         base.OnFrameworkInitializationCompleted();
     }

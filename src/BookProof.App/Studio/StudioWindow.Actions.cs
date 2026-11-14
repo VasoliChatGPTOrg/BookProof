@@ -9,6 +9,11 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private bool _executing;
+    private bool _liveClosingApproved,_confirmingClose;
+    internal Func<Task<string>>? ConfirmChoiceOverride;
+    internal Task StartupTask=Task.CompletedTask;
+    internal void CloseTestSession(){_liveClosingApproved=true;Close();}
+
     private string? _liveProjectPath;
     private void AttachActions()
     {
@@ -43,6 +48,17 @@ public sealed partial class StudioWindow
             var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
             string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
             if(id!=null){e.Handled=true;await ExecuteAsync(id);}
+        };
+        Closing+=async(_,e)=>
+        {
+            if(_liveClosingApproved||(!Session.Dirty&&!Session.HasDrafts))return;
+            e.Cancel=true;if(_confirmingClose)return;_confirmingClose=true;
+            try
+            {
+                if(await ConfirmLiveReplacementAsync()){_liveClosingApproved=true;Avalonia.Threading.Dispatcher.UIThread.Post(Close);}
+            }
+            catch(Exception ex){GlobalStatus.Text=ex.Message;}
+            finally{_confirmingClose=false;}
         };
         Closed+=(_,_)=>CleanupLiveViews();
         _ = RefreshLiveAsync();
@@ -138,15 +154,32 @@ public sealed partial class StudioWindow
         try{await File.WriteAllBytesAsync(temporary,await book.ExportBytesAsync());File.Move(temporary,path,true);}finally{if(File.Exists(temporary))File.Delete(temporary);}
         GlobalStatus.Text="Reviewed EPUB exported";
     }
+    internal async Task LoadDemoLiveAsync()
+    {
+        var directory=Path.Combine(AppContext.BaseDirectory,"samples");
+        if(!Directory.Exists(directory))directory=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+        await LoadBookAsync(BookSide.Original,await Book.LoadAsync(Path.Combine(directory,"original.html")));
+        await LoadBookAsync(BookSide.Revision,await Book.LoadAsync(Path.Combine(directory,"revision.epub")));
+        var pdf=Path.Combine(directory,"source.pdf");
+        if(File.Exists(pdf)){Session.Project.PdfBytes=await File.ReadAllBytesAsync(pdf);Session.Project.PdfName="source.pdf";}
+        Session.MarkSaved();await RefreshLiveAsync();SaveLabel.Text="Demo";GlobalStatus.Text="Demo loaded · local processing";
+        Ribbon.SelectedIndex=3;
+    }
     private async Task<bool> ConfirmLiveReplacementAsync()
     {
         if(!Session.Dirty&&!Session.HasDrafts)return true;
+        var result=ConfirmChoiceOverride!=null?await ConfirmChoiceOverride():await ShowUnsavedDialogAsync();
+        if(result=="save"){await SaveLiveAsync();return !Session.Dirty&&!Session.HasDrafts;}
+        if(result!="discard")return false;
+        foreach(var buffer in Session.Buffers.Where(b=>b.Modified))buffer.Discard();
+        Session.MarkSaved();return true;
+    }
+    private async Task<string?> ShowUnsavedDialogAsync()
+    {
         var dialog=new Window{Title="Unsaved project",Width=460,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner};
         var panel=new StackPanel{Margin=new Thickness(20),Spacing=16,Children={Text("Save the current project before continuing?")}};
         var choices=Row();
         foreach(var (label,value) in new[]{("Save","save"),("Discard","discard"),("Cancel","cancel")}){var b=new Button{Content=label};b.Click+=(_,_)=>dialog.Close(value);choices.Children.Add(b);}
-        panel.Children.Add(choices);dialog.Content=panel;var result=await dialog.ShowDialog<string>(this);
-        if(result=="save"){await SaveLiveAsync();return !Session.Dirty&&!Session.HasDrafts;}
-        return result=="discard";
+        panel.Children.Add(choices);dialog.Content=panel;return await dialog.ShowDialog<string>(this);
     }
 }

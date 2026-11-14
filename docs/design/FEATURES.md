@@ -29,7 +29,6 @@ Pregled izvornog koda i postojećeg README-a, bez tvrdnje o novom runtime testir
 
 ## 1. Shell, ribbon i hijerarhija — P1 — M08
 
-- [ ] UI-01 Zameniti teško tamno zaglavlje mirnim title bar-om sa naslovom knjige, statusom čuvanja i komandama prozora za svaku platformu.
 - [ ] UI-02 Organizovati File, Home, Insert, Compare, Review, EPUB i View; sadržaj ribbona prati zadatak, ne prikazuje sve komande odjednom.
 - [ ] UI-03 Napraviti kompaktan ribbon: bliske ikone i labele, jasne grupe Sources/Changes/Review, bez razvlačenja razmaka po celoj širini.
 - [ ] UI-04 Zadržati sklapanje ribbona i tastaturnu prečicu; ne resetovati radni kontekst pri otvaranju taba.
