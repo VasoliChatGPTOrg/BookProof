@@ -49,7 +49,6 @@ podržanoj veličini kontrole ne prekrivaju tekst, a komande ostaju dostupne.
 
 - [ ] MODE-05 Strukturna lokacija sadrži izvor, putanju resursa, element/tekstualni offset i smer selekcije; ne zavisi samo od broja reda ili piksela.
 - [ ] MODE-06 Prebacivanje prikaza čuva aktivni tab, selekciju, kursor, zum gde je smislen i približnu lokaciju čitanja.
-- [ ] MODE-07 Code koristi prirodni kontinualni source prikaz; Pages i lenjir su nedostupni/neskriveno objašnjeni kada ne važe za aktivni renderer.
 - [ ] MODE-08 Split ima jednu zajedničku document sesiju, dva prikaza i jedan dirty/undo model, umesto dve divergentne kopije.
 - [ ] MODE-09 Razlikovati view scope Current HTML/Entire EPUB od postojećeg compare sadržaja Main text/Footnotes/Main + footnotes.
 - [ ] MODE-10 Sačuvati režime i fokus u projektu ili lokalnoj radnoj sesiji uz verzionisanje i razuman fallback za stare projekte.

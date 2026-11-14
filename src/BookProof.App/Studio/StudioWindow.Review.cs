@@ -42,6 +42,18 @@ public sealed partial class StudioWindow
         foreach(var id in new[]{"accept","reviewed","restore","apply-next"})
             foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=_liveChange!=null;
     }
+    private void UpdateEditorContext()
+    {
+        var code=State.Editor==EditorView.Code;
+        foreach(var id in new[]{"pages","ruler"})
+            foreach(var control in Commands.GetValueOrDefault(id)??[])
+            {
+                control.IsEnabled=!code;
+                ToolTip.SetTip(control,code?"Available in Design or Split view; source code is continuous.":id=="pages"?"Show document pages":"Show the optional ruler");
+            }
+        foreach(var (id,view) in new[]{("view-code",EditorView.Code),("view-split",EditorView.Split),("view-design",EditorView.Design)})
+            foreach(var control in Commands.GetValueOrDefault(id)??[])control.Classes.Set("studio-editor-active",State.Editor==view);
+    }
     private void MoveLiveChange(int delta)
     {
         var list=this.FindControl<ListBox>("StudioChanges")!;

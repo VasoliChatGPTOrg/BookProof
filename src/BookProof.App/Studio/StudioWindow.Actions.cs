@@ -85,7 +85,9 @@ public sealed partial class StudioWindow
                 case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
                 case "view-split": await SetActiveEditorAsync(EditorView.Split);break;
                 case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
-                case "pages":State.Flow=DocumentFlow.Pages;await RefreshLiveAsync();break;
+                case "pages":
+                    if(State.Editor==EditorView.Code){GlobalStatus.Text="Pages are available in Design or Split view. Code uses continuous source lines.";return;}
+                    State.Flow=DocumentFlow.Pages;await RefreshLiveAsync();break;
                 case "continuous":State.Flow=DocumentFlow.Continuous;await RefreshLiveAsync();break;
                 case "current-html":State.Scope=BookViewScope.CurrentHtml;await RefreshLiveAsync();break;
                 case "entire-epub":State.Scope=BookViewScope.EntireEpub;await RefreshLiveAsync();break;

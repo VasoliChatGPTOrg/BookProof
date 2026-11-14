@@ -30,4 +30,5 @@
   <Style Selector="Window.studio ComboBox"><Setter Property="Padding" Value="6,3"/></Style>
   <Style Selector="Window.studio TabItem"><Setter Property="Padding" Value="9,4"/><Setter Property="FontSize" Value="12"/></Style>
   <Style Selector="studio|DocumentFlowPanel"><Setter Property="Paper" Value="{DynamicResource Studio.Surface}"/><Setter Property="Edge" Value="{DynamicResource Studio.Border}"/><Setter Property="Ink" Value="{DynamicResource Studio.Muted}"/></Style>
+  <Style Selector="Window.studio Button.studio-editor-active"><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
 </Styles>

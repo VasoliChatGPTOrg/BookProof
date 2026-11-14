@@ -59,3 +59,6 @@ Stavke su uklonjene iz [aktivne TODO liste](FEATURES.md) tek posle provere.
 - [x] UI-01 Zameniti teško tamno zaglavlje mirnim title bar-om sa naslovom knjige, statusom čuvanja i komandama prozora za svaku platformu.
   - Provera: Normal startup selects StudioWindow (not preview); --demo populates that same UI with both books and PDF. Dirty close Cancel/Discard checks pass. Clean build and 25 GUI checks pass.
 
+- [x] MODE-07 Code koristi prirodni kontinualni source prikaz; Pages i lenjir su nedostupni/neskriveno objašnjeni kada ne važe za aktivni renderer.
+  - Provera: Code-context GUI check disables Pages and Ruler with an explanation, keeps source layout unchanged on direct invocation, and restores controls for Design without creating a draft.
+

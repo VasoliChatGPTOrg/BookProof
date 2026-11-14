@@ -118,7 +118,7 @@ public sealed partial class StudioWindow : Window
         Place(editor, EditorHost = Named("StudioEditorContent", new ContentControl { Content = content }), 1);
         var local = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(8,0) };
         DocumentStatus = Named("StudioDocumentStatus", Text("Revision · Predgovor.xhtml", "muted")); local.Children.Add(DocumentStatus);
-        Place(local, Row(Cmd("view-code", "Code"), Cmd("view-split", "Split"), Cmd("view-design", "Design"), Cmd("sync", "Sync", "link")), 0, 1);
+        Place(local, Row(EditorModeButton("view-code", "Code"), EditorModeButton("view-split", "Split"), EditorModeButton("view-design", "Design"), EditorModeButton("sync", "Sync")), 0, 1);
         Place(editor, local, 2); Place(editor, Splitter(true), 3);
         BottomHost = Named("StudioBottom", new ContentControl { Content = BuildBottom() }); Place(editor, BottomHost, 4);
         return editor;
@@ -193,6 +193,10 @@ public sealed partial class StudioWindow : Window
     internal static FontFamily Serif => new("avares://BookProof/Assets/Fonts#DejaVu Serif");
     internal static FontFamily Mono => new("avares://BookProof/Assets/Fonts#DejaVu Sans Mono");
     internal T Named<T>(string name, T control) where T : Control { control.Name = name; _names.Register(name, control); return control; }
+    private Button EditorModeButton(string id,string label)
+    {
+        var button=Cmd(id,label);button.MinHeight=20;button.Padding=new Thickness(4,0);button.FontSize=11;return button;
+    }
     internal Button Cmd(string id, string label, string? icon = null, bool primary = false)
     {
         var button = new Button { Tag = id, Padding = new Thickness(8,5), MinHeight = 27, VerticalAlignment = VerticalAlignment.Center, Classes = { primary ? "studio-primary" : "studio-command" } };

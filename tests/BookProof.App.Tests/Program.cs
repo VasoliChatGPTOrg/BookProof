@@ -368,6 +368,19 @@ Test("New workspace Cancel preserves a dirty document and Discard closes it", ()
     Check(!studio.IsVisible&&!studio.Session.HasDrafts);
 });
 
+Test("Code context disables page and ruler commands without altering the document", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
+    Pump(studio.ExecuteAsync("view-code"));
+    Check(studio.Commands["pages"].All(c=>!c.IsEnabled)&&studio.Commands["ruler"].All(c=>!c.IsEnabled));
+    var flow=studio.State.Flow;Pump(studio.ExecuteAsync("pages"));
+    Check(studio.State.Flow==flow&&studio.FindControl<TextBlock>("StudioStatus")!.Text!.Contains("continuous"));
+    Pump(studio.ExecuteAsync("view-design"));
+    Check(studio.Commands["pages"].All(c=>c.IsEnabled)&&studio.Commands["ruler"].All(c=>c.IsEnabled));
+    Check(!studio.Session.HasDrafts);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

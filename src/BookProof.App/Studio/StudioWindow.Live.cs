@@ -60,6 +60,7 @@ public sealed partial class StudioWindow
                 State.ActivePath = activeBook?.Documents.FirstOrDefault()?.Path;
             if (activeBook == after) State.ActiveSide = BookSide.Revision;
             if (activeBook == before) State.ActiveSide = BookSide.Original;
+            State.Editor=State.ActivePath==null?EditorView.Design:State.ViewFor(State.ActiveSide,State.ActivePath).Editor??EditorView.Design;
             foreach (var doc in activeBook?.Documents ?? [])
                 DocumentTabs.Items.Add(new TabItem { Header = System.IO.Path.GetFileName(doc.Path), Tag = new DocumentLocation(State.ActiveSide, doc.Path) });
             DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(t => ((DocumentLocation)t.Tag!).Path == State.ActivePath);
@@ -69,7 +70,7 @@ public sealed partial class StudioWindow
             else if (before != null && panes.Count == 0) panes.Add(LivePane(BookSide.Original));
             EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : Columns(panes.ToArray());
             DocumentStatus.Text = $"{State.ActiveSide} · {State.ActivePath ?? "No document"} · {State.Editor} · {State.Scope}";
-            UpdateLiveCorrection();
+            UpdateLiveCorrection();UpdateEditorContext();
             GlobalStatus.Text = $"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
             return Task.CompletedTask;
         }
@@ -94,7 +95,7 @@ public sealed partial class StudioWindow
         pane.PointerPressed+=(_,_)=>
         {
             State.ActiveSide=side;if(State.Scope==BookViewScope.CurrentHtml)State.ActivePath=path;State.Editor=presentation;
-            DocumentStatus.Text=$"{side} · {path} · {presentation}";
+            DocumentStatus.Text=$"{side} · {path} · {presentation}";UpdateEditorContext();
         };
         return pane;
     }
@@ -105,7 +106,7 @@ public sealed partial class StudioWindow
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=HighlightingManager.Instance.GetDefinition(buffer.Path.EndsWith(".css",StringComparison.OrdinalIgnoreCase)?"CSS":"XML"), FontFamily = Mono, FontSize = state.SourceFontSize, Padding = new Thickness(8), WordWrap=false };
         source.Select(Math.Min(state.SelectionStart,buffer.Draft.Length), Math.Max(0,Math.Min(state.SelectionEnd,buffer.Draft.Length)-Math.Min(state.SelectionStart,buffer.Draft.Length)));
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
-        source.GotFocus += (_, _) => { State.ActiveSide = buffer.Side; State.ActivePath = buffer.Path; };
+        source.GotFocus += (_, _) => { State.ActiveSide = buffer.Side; State.ActivePath = buffer.Path; State.Editor=State.ViewFor(buffer.Side,buffer.Path).Editor??EditorView.Design;UpdateEditorContext(); };
         source.TextArea.SelectionChanged += (_, _) => { state.SelectionStart=source.SelectionStart;state.SelectionEnd=source.SelectionStart+source.SelectionLength; };
         void SyncSource(object? sender,EventArgs args)
         {
@@ -158,7 +159,7 @@ public sealed partial class StudioWindow
             var edit = new TextBox { Text=element.TextContent, FontFamily=Serif, FontSize=heading?24:16, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Children={display,edit} };
             display.PointerPressed += (_, e) => { if(e.ClickCount==2) { display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0; } };
-            edit.GotFocus += (_, _) => { _activeText=edit; State.ActiveSide=buffer.Side;State.ActivePath=buffer.Path; State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };
+            edit.GotFocus += (_, _) => { _activeText=edit; State.ActiveSide=buffer.Side;State.ActivePath=buffer.Path; State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex);State.Editor=State.ViewFor(buffer.Side,buffer.Path).Editor??EditorView.Design;UpdateEditorContext(); };
             edit.TextChanged += (_, _) =>
             {
                 if(_rendering || (edit.Text??"")==element.TextContent)return;
