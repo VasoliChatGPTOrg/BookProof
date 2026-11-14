@@ -1299,6 +1299,26 @@ Test("View continuity enters Edit on the revision when the original was active",
     studio.CloseTestSession();
 });
 
+Test("Synchronization group choices retain live editors drafts focus and excluded PDF position", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("three-way"));studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];editor.TextArea.Focus();editor.CaretOffset=100;
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Group draft"));
+    var page=studio.Session.Project.PdfPage;
+    foreach(var (id,group) in new[]{("sync-books",SyncPanes.Books),("sync-pdf-original",SyncPanes.Pdf|SyncPanes.Original),("sync-pdf-revision",SyncPanes.Pdf|SyncPanes.Revision),("sync-all",SyncPanes.All)})
+    {
+        Pump(studio.ExecuteAsync(id));Check(studio.State.EffectiveSyncGroup==group);
+        Check(ReferenceEquals(editor,studio.CodeEditors["Revision:book.xhtml"])&&editor.IsKeyboardFocusWithin&&buffer.Modified&&buffer.Draft.Contains("Group draft"));
+        Check(studio.Commands[id].OfType<MenuItem>().Single().IsChecked&&studio.Session.Project.PdfPage==page);
+        Check(studio.SearchCommandsFor("sync group").Any(c=>c.Id==id));
+    }
+    Pump(studio.ExecuteAsync("sync-pdf-original"));Pump(studio.FollowLivePdfAsync());Check(studio.Session.Project.PdfPage==page,"An excluded revision initiated PDF movement");
+    Pump(studio.ExecuteAsync("sync-books"));studio.Session.Project.PdfPage=1;Pump(studio.FollowLivePdfAsync());Check(studio.Session.Project.PdfPage==1,"Excluded PDF moved");
+    Pump(studio.ExecuteAsync("two-way"));Check(studio.State.EffectiveSyncGroup==SyncPanes.Books);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

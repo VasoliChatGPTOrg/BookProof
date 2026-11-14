@@ -850,6 +850,24 @@ await Test("Reading and PDF view preferences restore safely and replacing one bo
     session.SetBook(BookSide.Revision,await Book.LoadAsync(Path.Combine(samples,"revision.epub")));
     Check(ReferenceEquals(original,session.Workspace.ViewFor(BookSide.Original,"original.html"))&&!session.Workspace.Documents.ContainsKey("Revision:book.xhtml")&&session.Workspace.ReadingResources[BookSide.Original]=="original.html");
 });
+await Test("Synchronization groups persist every pair and migrate legacy preferences", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        foreach(var group in new[]{SyncPanes.Books,SyncPanes.Pdf|SyncPanes.Original,SyncPanes.Pdf|SyncPanes.Revision,SyncPanes.All})
+        {
+            var project=new ReviewProject {After=book};project.Workspace.SyncGroup=group;
+            await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);
+            Check(loaded.Workspace.EffectiveSyncGroup==group);
+            Check(WorkspaceState.Restore(loaded.Workspace,null,book,false).EffectiveSyncGroup==group);
+        }
+        Check(WorkspaceState.Restore(new(){FollowPdf=false},null,book,false).EffectiveSyncGroup==SyncPanes.Books);
+        Check(WorkspaceState.Restore(new(){SyncGroup=(SyncPanes)99},null,book,false).EffectiveSyncGroup==SyncPanes.All);
+    }
+    finally{File.Delete(path);}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

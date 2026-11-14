@@ -168,7 +168,7 @@ public sealed partial class StudioWindow
         if(resolved<1||resolved>_livePdfCount){label.Text=$"EPUB p. {marker.Label} → PDF {resolved}: outside the loaded PDF";return;}
         var calibrated=Session.Project.PageMapping.Anchors.Any(a=>_liveBaselinePages.Any(p=>p.Key==a.MarkerKey&&p.Order<=marker.Order));
         label.Text=$"EPUB p. {marker.Label} → PDF {resolved} · {(calibrated?"calibrated":"offset")}";
-        if(!State.FollowPdf||Session.Project.PdfPage==resolved)return;
+        if(!State.FollowPdf||!State.SyncScrolling||!State.EffectiveSyncGroup.HasFlag(SyncPanes.Pdf)||!State.EffectiveSyncGroup.HasFlag(ActiveSyncPane)||_pdfFocused||Session.Project.PdfPage==resolved)return;
         Session.Project.PdfPage=resolved.Value;
         try{await RenderLivePdfAsync();}catch(Exception ex){GlobalStatus.Text="PDF rendering failed: "+ex.Message;}
     }

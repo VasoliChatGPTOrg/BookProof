@@ -130,7 +130,7 @@ public sealed partial class StudioWindow : Window
         DocumentStatus = Named("StudioDocumentStatus", Text("Revision · Predgovor.xhtml", "muted"));DocumentStatus.TextTrimming=TextTrimming.CharacterEllipsis; local.Children.Add(DocumentStatus);
         SourcePositionStatus=Named("StudioSourcePosition",Text("","muted"));SourcePositionStatus.IsVisible=false;SourcePositionStatus.Margin=new Thickness(8,0);
         Place(local,SourcePositionStatus,0,1);
-        Place(local, Row(EditorModeButton("view-code", "Code"), EditorModeButton("view-split", "Split"), EditorModeButton("view-design", "Design"), EditorModeButton("sync", "Sync")), 0, 2);
+        Place(local, Row(EditorModeButton("view-code", "Code"), EditorModeButton("view-split", "Split"), EditorModeButton("view-design", "Design"), SyncControl()), 0, 2);
         Place(editor, local, 2); Place(editor, Splitter(true), 3);
         BottomHost = Named("StudioBottom", new ContentControl { Content = BuildBottom() }); Place(editor, BottomHost, 4);
         return editor;

@@ -72,7 +72,10 @@ public sealed partial class StudioWindow
         this.FindControl<CheckBox>("StudioPdfFollow")!.IsCheckedChanged+=async(_,_)=>
         {
             if(_settingPdfAlignment)return;
-            State.FollowPdf=this.FindControl<CheckBox>("StudioPdfFollow")!.IsChecked==true;await FollowLivePdfAsync();
+            State.FollowPdf=this.FindControl<CheckBox>("StudioPdfFollow")!.IsChecked==true;
+            if(!State.FollowPdf)SelectSyncGroup(SyncPanes.Books);
+            else SelectSyncGroup(State.EffectiveSyncGroup|SyncPanes.Pdf);
+            await FollowLivePdfAsync();
         };
         KeyDown += async (_, e) =>
         {
@@ -185,7 +188,8 @@ public sealed partial class StudioWindow
                 case "find-previous":await MoveFindAsync(-1);break;
                 case "find-selected":await NavigateFindResultAsync();break;
                 case "validation":CaptureValidation();UpdateFileCommands();await FocusToolAsync("focus-validation");break;
-                case "sync":State.SyncScrolling=!State.SyncScrolling;GlobalStatus.Text=State.SyncScrolling?"Linked scrolling enabled":"Linked scrolling disabled";break;
+                case "sync":var sync=Commands["sync"].OfType<Button>().Single();sync.ContextMenu!.Open(sync);break;
+                case "sync-books":case "sync-pdf-original":case "sync-pdf-revision":case "sync-all":SelectSyncGroup(SyncGroups.Single(g=>g.Id==id).Group);break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 case "auto-panels":RestoreAutomaticPanels();break;
                 case "refresh-outline":RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";break;

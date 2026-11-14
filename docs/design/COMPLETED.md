@@ -153,3 +153,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] MODE-06 Changing views preserves the active tab, selection, caret, appropriate zoom, and approximate reading location.
   - Evidence: 65 core and 84 native GUI checks pass. Directional source/Design/Split selection, semantic reading anchors across resource scopes and flows, independent book/PDF zoom, PDF viewport and project restoration, and switching from original Compare to revision Edit are covered. See docs/VIEW-CONTINUITY.md and the native three-source-view-continuity capture.
 
+- [x] SYNC-01 Select any two or all three source panes as a synchronization group: Original/Revision, PDF/Original, PDF/Revision, or all three. Persist the group and leave excluded panes independent.
+  - Evidence: 66 core and 85 GUI checks pass. Every pair and all-three membership round-trips through portable projects, survives missing/hidden sources, migrates legacy settings, and leaves live editor identity, focus, draft and excluded PDF page unchanged. Configuration is exposed through the local Sync menu and command search; see docs/SYNCHRONIZATION.md.
+

@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("sync-books","Sync group: Original + Revision","Synchronization"),new("sync-pdf-original","Sync group: PDF + Original","Synchronization"),new("sync-pdf-revision","Sync group: PDF + Revision","Synchronization"),new("sync-all","Sync group: PDF + Original + Revision","Synchronization"),
         new("open-original","Open original book","File"),new("open-revision","Open revision EPUB","File"),new("open-pdf","Open original PDF","File"),new("open-project","Open project","File"),
         new("save","Save project","File","Ctrl/Cmd+S"),new("export","Export reviewed EPUB","File"),
         new("mode-edit","Edit mode","Workspace"),new("mode-compare","Compare mode","Workspace"),new("two-way","Two-way comparison","Compare"),new("three-way","Three-way PDF comparison","Compare"),

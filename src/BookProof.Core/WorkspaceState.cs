@@ -6,6 +6,8 @@ public enum DocumentFlow { Pages, Continuous }
 public enum BookViewScope { CurrentHtml, EntireEpub }
 public enum BookSide { Original, Revision }
 public enum SelectionDirection { None,Forward,Backward }
+[Flags]
+public enum SyncPanes { Original=1, Revision=2, Pdf=4, Books=Original|Revision, All=Books|Pdf }
 
 /// <summary>A source location, independent of renderer coordinates or wrapped lines.</summary>
 public sealed record DocumentLocation(BookSide Side, string Path, string? ElementId = null, int TextOffset = 0)
@@ -68,6 +70,9 @@ public sealed partial class WorkspaceState
     public bool ThreeWay { get; set; }
     public bool SyncScrolling { get; set; } = true;
     public bool FollowPdf { get; set; } = true;
+    public SyncPanes? SyncGroup {get;set;}
+    [System.Text.Json.Serialization.JsonIgnore]
+    public SyncPanes EffectiveSyncGroup=>SyncGroup??(FollowPdf?SyncPanes.All:SyncPanes.Books);
     public bool ShowRuler { get; set; }
     public bool DarkPaper { get; set; }
     public bool RibbonCollapsed { get; set; }

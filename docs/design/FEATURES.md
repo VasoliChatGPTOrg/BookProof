@@ -138,7 +138,6 @@ Acceptance: Comparison remains correct across different wrapping/file splits, an
 
 ## 9. Three-way comparison and original PDF — P0/P1 — M06
 
-- [ ] SYNC-01 Select any two or all three source panes as a synchronization group: Original/Revision, PDF/Original, PDF/Revision, or all three. Persist the group and leave excluded panes independent.
 - [ ] SYNC-02 Provide Locked continuous synchronization and Manual synchronization through an explicit Sync now command from the active source to the selected group. Preserve focus and all excluded positions, prevent feedback loops, and report unresolved anchors without invented alignment.
 - [ ] PDF-02 Give the PDF a full central pane with equal initial importance rather than a thumbnail or hidden tab.
 - [ ] PDF-04 Each source has independent zoom and can follow the same semantic location despite different wrapping and geometry.

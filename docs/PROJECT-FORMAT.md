@@ -90,3 +90,7 @@ Closing waits for export as well as Save, then performs the usual unsaved check.
 Failed operations retain the previous output, restore input and show a Retry
 action with the actual error across view changes. A successful retry clears that
 operation's error. Late drafts remain unsaved after an exported snapshot.
+
+The optional workspace `SyncGroup` stores one of the four supported two/three-source
+groups. Hidden or missing inputs retain membership; older `FollowPdf=false` projects
+default to Original + Revision. Invalid group flags fall back to legacy preferences.
