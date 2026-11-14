@@ -21,7 +21,7 @@ public sealed partial class StudioWindow : Window
     internal ContentControl LeftHost = null!, DocumentHost = null!, InspectorHost = null!, BottomHost = null!, EditorHost = null!;
     internal TabControl DocumentTabs = null!;
     internal TabControl Ribbon = null!;
-    internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!;
+    internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!, AppearanceStatus = null!;
     internal string Screen;
     internal WorkspaceState State;
     internal bool Mockup;
@@ -56,9 +56,16 @@ public sealed partial class StudioWindow : Window
         var status = new Grid { ColumnDefinitions = new("*,Auto"), Classes = { "studio-status" }, Margin = new Thickness(8,0) };
         GlobalStatus = Named("StudioStatus", Text("Design preview · no book actions · local processing", "muted"));
         status.Children.Add(GlobalStatus);
-        Place(status, Row(Text("Light"), Text("│", "muted"), Text("100%"), new Slider { Minimum = 50, Maximum = 200, Value = 100, Width = 90 }), 0, 1);
+        Place(status, Row(AppearanceStatus=Named("StudioAppearanceStatus",Text("Light")), Text("│", "muted"), Text("100%"), new Slider { Minimum = 50, Maximum = 200, Value = 100, Width = 90 }), 0, 1);
         Place(Shell, status, 3); Content = Shell;
+        ActualThemeVariantChanged+=(_,_)=>UpdateAppearanceStatus();UpdateAppearanceStatus();
         if (!Mockup) AttachActions();
+    }
+
+    private void UpdateAppearanceStatus()
+    {
+        AppearanceStatus.Text=ActualThemeVariant==ThemeVariant.Dark?"Dark":"Light";
+        ToolTip.SetTip(AppearanceStatus,"App appearance: "+StudioAppearance.Current);
     }
 
     private Control BuildTitle()

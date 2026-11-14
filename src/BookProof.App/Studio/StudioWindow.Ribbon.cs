@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
         Ribbon.Items.Add(RibbonTab("View",
             Group("Document", Menu("Presentation", ("Pages", "pages"), ("Continuous", "continuous"), ("Current HTML", "current-html"), ("Entire EPUB", "entire-epub"), ("Ruler", "ruler")), Menu("Mode", ("Edit", "mode-edit"), ("Compare", "mode-compare")), Cmd("sync", "Sync scrolling", "sync")),
             Group("Workspace", PanelMenu(), Cmd("collapse-ribbon", "Collapse ribbon", "chevron-down")),
-            Group("Appearance", Menu("Theme", ("Light", "theme-light"), ("Dark", "theme-dark"), ("System", "theme-system"), ("Toggle document paper", "paper-theme")))));
+            Group("Appearance", Menu("Theme", ("Light", "theme-light"), ("Dark", "theme-dark"), ("System", "theme-system"), ("Dark document paper", "paper-theme")))));
         var host = new Grid();
         host.Children.Add(Ribbon);
         host.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right,

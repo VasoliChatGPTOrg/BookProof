@@ -58,6 +58,11 @@ public sealed partial class StudioWindow
     }
     private void UpdateEditorContext()
     {
+        foreach(var item in (Commands.GetValueOrDefault("paper-theme")??[]).OfType<MenuItem>())
+        {
+            item.ToggleType=MenuItemToggleType.CheckBox;item.IsChecked=State.DarkPaper;
+            ToolTip.SetTip(item,"Display dark document paper without changing book colors or the PDF scan.");
+        }
         var code=State.Editor==EditorView.Code;
         foreach(var id in new[]{"pages","ruler"})
             foreach(var control in Commands.GetValueOrDefault(id)??[])

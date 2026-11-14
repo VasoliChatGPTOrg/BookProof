@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
     private void AttachActions()
     {
         Session = new EditingSession(workspace:State);
-        StudioAppearance.Load();
+        StudioAppearance.Load();UpdateAppearanceStatus();
         foreach (var (id, controls) in Commands)
             foreach (var control in controls)
             {
@@ -104,7 +104,8 @@ public sealed partial class StudioWindow
                 case "modify-style":case "new-style":await EditNamedStyleAsync(id=="new-style");break;
                 case "theme-light":case "theme-dark":case "theme-system":
                     var theme=id=="theme-light"?AppearancePreference.Light:id=="theme-dark"?AppearancePreference.Dark:AppearancePreference.System;
-                    StudioAppearance.Apply(theme);GlobalStatus.Text=$"Appearance: {theme} · local processing";return;
+                    StudioAppearance.Apply(theme);UpdateAppearanceStatus();GlobalStatus.Text=$"Appearance: {theme} · local processing";return;
+                case "paper-theme":State.DarkPaper=!State.DarkPaper;await RefreshLiveAsync();GlobalStatus.Text=State.DarkPaper?"Dark document paper":"Light document paper";break;
                 case "open-original":case "open-revision":
                     var side=id=="open-original"?BookSide.Original:BookSide.Revision;
                     var input=await PickLiveAsync(side+" book",side==BookSide.Original?["*.epub","*.html","*.xhtml"]:["*.epub"]);

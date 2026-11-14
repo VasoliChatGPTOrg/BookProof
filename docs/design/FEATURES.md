@@ -237,7 +237,6 @@ Acceptance: Save/reopen retains project content and supported state; failures/ca
 
 - [ ] THEME-02 Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources.
 - [ ] THEME-03 Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states.
-- [ ] THEME-04 Control document canvas/paper and text separately: allow dark documents or light paper in a dark app without changing EPUB content.
 - [ ] THEME-05 Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data.
 - [ ] THEME-06 Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite.
 - [ ] THEME-07 Use one SVG geometry with currentColor or a vector/alpha mask; Avalonia uses StreamGeometry and a dynamic stroke brush, without duplicate light/dark paths.

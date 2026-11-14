@@ -40,7 +40,7 @@ internal sealed class StyleEditorDialog : Window
         form.Children.Add(Pair("Alignment",Options("text-align","left","center","right","justify","start","end"),"Line spacing",Value("line-height","1.4")));
         form.Children.Add(Pair("Space before",Value("margin-top","0em"),"Space after",Value("margin-bottom","0.5em")));
         form.Children.Add(Pair("First line indent",Value("text-indent","1.25em"),"Decoration",Options("text-decoration","none","underline","line-through","underline line-through")));
-        _preview=new TextBlock { Text="The judgement of taste\nA named style keeps your book consistent.", TextWrapping=TextWrapping.Wrap, FontFamily=StudioWindow.Serif };
+        _preview=Register("StyleVisualPreview",new TextBlock { Text="The judgement of taste\nA named style keeps your book consistent.", TextWrapping=TextWrapping.Wrap, FontFamily=StudioWindow.Serif });
         _css=Register("StyleCssPreview",new TextBox { IsReadOnly=true, AcceptsReturn=true, FontFamily=StudioWindow.Mono, FontSize=12, MinHeight=150, TextWrapping=TextWrapping.NoWrap });
         var details=new StackPanel { Spacing=12, Children={
             new TextBlock { Text="Style preview", FontWeight=FontWeight.SemiBold },

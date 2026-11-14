@@ -39,3 +39,8 @@ font, weight, color, highlight, alignment, and line-height preview. It is not ye
 a complete browser layout engine: exact margin collapsing, first-line indentation,
 all installed font matching, and full rule-source/inheritance inspection remain
 tracked separately. Generated CSS retains these properties for EPUB readers.
+
+Dark document paper is a reading preference, separate from named styles. It
+overrides text/highlight colors in the native reading view without modifying
+style definitions. The style dialog's light preview and generated CSS retain the
+actual book colors, including CSS RGBA hex alpha ordering.

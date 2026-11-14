@@ -170,7 +170,9 @@ public sealed partial class StudioWindow
     }
     private Control LiveDesignDocuments(SourceBuffer[] buffers)
     {
-        var flow = new DocumentFlowPanel { Flow=State.Flow, Paper=Brushes.White };
+        var paperVariant=State.DarkPaper?"Dark":"Light";
+        var paperInk=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Ink")!;
+        var flow = new DocumentFlowPanel { Flow=State.Flow, Paper=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Paper")!, Edge=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Edge")!, Ink=paperInk };
         var ownedModels=new List<DesignDocument>();
         flow.DetachedFromVisualTree+=(_,_)=>{foreach(var model in ownedModels)if(_designDocuments.Remove(model))model.Dispose();};
         foreach(var buffer in buffers)
@@ -188,13 +190,13 @@ public sealed partial class StudioWindow
             if(formatting.GetValueOrDefault("display")=="none"||formatting.GetValueOrDefault("visibility") is "hidden" or "collapse")continue;
             var fontSize=StylePresentation.Length(formatting.GetValueOrDefault("font-size"),16);
             var display = new SelectableTextBlock { FontFamily=StylePresentation.Font(formatting.GetValueOrDefault("font-family")), FontSize=Math.Max(1,fontSize), LineHeight=StylePresentation.LineHeight(formatting.GetValueOrDefault("line-height"),fontSize), TextWrapping=TextWrapping.Wrap,
-                Foreground=StylePresentation.Brush(formatting.GetValueOrDefault("color"))??Brushes.Black, Background=StylePresentation.Brush(formatting.GetValueOrDefault("background-color")), TextAlignment=StylePresentation.Alignment(formatting.GetValueOrDefault("text-align")), TextDecorations=StylePresentation.Decorations(formatting.GetValueOrDefault("text-decoration")),
+                Foreground=State.DarkPaper?paperInk:StylePresentation.Brush(formatting.GetValueOrDefault("color"))??paperInk, Background=State.DarkPaper?Brushes.Transparent:StylePresentation.Brush(formatting.GetValueOrDefault("background-color")), TextAlignment=StylePresentation.Alignment(formatting.GetValueOrDefault("text-align")), TextDecorations=StylePresentation.Decorations(formatting.GetValueOrDefault("text-decoration")),
                 FontWeight=formatting.GetValueOrDefault("font-weight") is "bold" or "600" or "700" or "800" or "900"?FontWeight.Bold:FontWeight.Normal,
                 FontStyle=formatting.GetValueOrDefault("font-style") is "italic" or "oblique"?FontStyle.Italic:FontStyle.Normal };
             AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,_)=>SelectParagraph(buffer,blockIndex),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
             if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display); continue; }
-            var edit = new TextBox { Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
+            var edit = new TextBox { Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, CaretBrush=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Children={display,edit} };
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,e)=>{if(e.ClickCount==2){display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0;e.Handled=true;}},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
             edit.GotFocus += (_, _) => { _activeText=edit;SelectParagraph(buffer,blockIndex);State.ViewFor(buffer.Side,buffer.Path).Position=new(buffer.Side,buffer.Path,element.Id,edit.CaretIndex); };

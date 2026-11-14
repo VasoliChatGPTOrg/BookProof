@@ -11,6 +11,12 @@
           <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#542B34</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.DeleteText">#FFCED3</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertBackground">#213F32</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertText">#AAE5BB</SolidColorBrush><SolidColorBrush x:Key="Studio.Canvas">#171B22</SolidColorBrush><SolidColorBrush x:Key="Studio.Surface">#222730</SolidColorBrush><SolidColorBrush x:Key="Studio.Foreground">#E4E8EF</SolidColorBrush><SolidColorBrush x:Key="Studio.Muted">#B0BAC9</SolidColorBrush><SolidColorBrush x:Key="Studio.Border">#414A58</SolidColorBrush><SolidColorBrush x:Key="Studio.Accent">#80B4FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Source">#292F39</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
+      <SolidColorBrush x:Key="Studio.Document.LightPaper">#FFFFFF</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.LightInk">#202020</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.LightEdge">#D7DDE6</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.DarkPaper">#1F242C</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.DarkInk">#E4E8EF</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.DarkEdge">#465465</SolidColorBrush>
     </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio"><Setter Property="Background" Value="{DynamicResource Studio.Canvas}"/><Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}"/><Setter Property="FontSize" Value="13"/></Style>

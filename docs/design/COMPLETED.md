@@ -86,3 +86,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] UI-02 Organize File, Home, Insert, Compare, Review, EPUB, and View around the current task instead of displaying every command at once.
   - Evidence: File, Home, Insert, Compare, Review, EPUB and View have distinct task groups. Edit/Compare selects the corresponding Home/Compare context. Fixed Fluent default tab minimum heights that hid the ribbon underline, kept every task ribbon the same height, aligned source/side panels, centered document paper, and added native captures to the design catalog. All 35 GUI checks pass; packaging (2) and all 96 generated icon assets pass.
 
+- [x] THEME-04 Control document canvas/paper and text separately: allow dark documents or light paper in a dark app without changing EPUB content.
+  - Evidence: View > Theme now switches document paper and ink independently of Light/Dark/System app appearance. Light paper preserves book colors; dark reading colors are view-only, with visible diff decoration and caret. The actual appearance status updates with theme changes. Native tests verify both paper modes, CSS RGBA preview ordering, unchanged EPUB resources/history and unchanged original/PDF bytes. Fresh solution build has zero warnings/errors; 40 core and 36 GUI checks pass. Both dark runtime captures are committed.
+

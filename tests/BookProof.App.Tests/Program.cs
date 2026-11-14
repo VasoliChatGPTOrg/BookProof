@@ -480,6 +480,8 @@ Test("Word-style dialog validates CSS, previews it and commits through the actua
     Check(dialog.FindControl<TextBox>("StyleCssPreview")!.Text!.Contains("font-size: 18pt;"));
     dialog.FindControl<TextBox>("Style-color")!.Text="red; background:url(x)";Dispatcher.UIThread.RunJobs();
     Check(dialog.Candidate==null&&!dialog.FindControl<Button>("StyleApply")!.IsEnabled);
+    dialog.FindControl<TextBox>("Style-color")!.Text="#33445580";Dispatcher.UIThread.RunJobs();
+    Check(((Avalonia.Media.ISolidColorBrush)dialog.FindControl<TextBlock>("StyleVisualPreview")!.Foreground!).Color==Avalonia.Media.Color.FromArgb(128,51,68,85),"CSS RGBA color preview used native ARGB ordering");
     dialog.FindControl<TextBox>("Style-color")!.Text="#445566";Dispatcher.UIThread.RunJobs();
     Check(dialog.Candidate!=null);
     if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
@@ -532,6 +534,39 @@ Test("Design and Code paragraph selection apply semantic styles through the Home
     var after=studio.Session.Project.After;
     studio.ActivatePdfSource();Pump(studio.ExecuteAsync("select-style:body"));Check(ReferenceEquals(after,studio.Session.Project.After));
     studio.CloseTestSession();
+});
+
+Test("Document paper and ink switch independently of the app theme without changing EPUB or PDF", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("mode-edit"));
+    var style=BookStyles.Copy(BookStyles.Defaults[0]);style.Properties["color"]="#334455";style.Properties["background-color"]="#fff3cc";
+    Pump(studio.Session.ModifyStyleAsync(style));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.SelectParagraph(buffer,1);Pump(studio.ExecuteAsync("select-style:body"));
+    var resources=studio.Session.Project.After!.Resources.ToDictionary(p=>p.Key,p=>p.Value.ToArray());
+    var original=studio.Session.Project.Before!.OriginalBytes.ToArray();var pdf=studio.Session.Project.PdfBytes!.ToArray();
+    var source=buffer.Draft;var dirty=studio.Session.Dirty;var canUndo=studio.Session.CanUndo;
+    Pump(studio.ExecuteAsync("theme-dark"));studio.UpdateLayout();
+    Check(studio.FindControl<TextBlock>("StudioAppearanceStatus")!.Text=="Dark");
+    Check(((Avalonia.Media.ISolidColorBrush)studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().Paper!).Color==Avalonia.Media.Colors.White);
+    Check(((Avalonia.Media.ISolidColorBrush)studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt(1).Foreground!).Color==Avalonia.Media.Color.Parse("#334455"));
+    Capture("dark-light-paper.png");
+    Pump(studio.ExecuteAsync("paper-theme"));studio.UpdateLayout();
+    Check(studio.State.DarkPaper);
+    Check(((Avalonia.Media.ISolidColorBrush)studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().Paper!).Color==Avalonia.Media.Color.Parse("#1F242C"));
+    Check(((Avalonia.Media.ISolidColorBrush)studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt(1).Foreground!).Color==Avalonia.Media.Color.Parse("#E4E8EF"));
+    Capture("dark-dark-paper.png");
+    Pump(studio.ExecuteAsync("theme-light"));Check(studio.State.DarkPaper);
+    Pump(studio.ExecuteAsync("paper-theme"));Check(!studio.State.DarkPaper);
+    Check(source==buffer.Draft&&studio.Session.Dirty==dirty&&studio.Session.CanUndo==canUndo);
+    Check(resources.All(p=>studio.Session.Project.After.Resources[p.Key].SequenceEqual(p.Value))&&resources.Count==studio.Session.Project.After.Resources.Count);
+    Check(studio.Session.Project.Before.OriginalBytes.SequenceEqual(original)&&studio.Session.Project.PdfBytes.SequenceEqual(pdf));
+    studio.CloseTestSession();
+    void Capture(string name)
+    {
+        if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is not {Length:>0} captures)return;
+        Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,name),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+    }
 });
 
 Test("Appearance persists and native System restores OS tracking", () =>

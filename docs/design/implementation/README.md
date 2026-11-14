@@ -12,6 +12,8 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Home ribbon, semantic style gallery, selected paragraph, and Inspector | [Home and styles](home-styles.png) |
 | Word-style modification with simultaneous visual and clean CSS previews | [Modify style](modify-style.png) |
 | Original PDF, original text, and revised EPUB | [Three-way comparison](three-way.png) |
+| Dark application chrome with original book colors on light paper | [Dark UI, light paper](dark-light-paper.png) |
+| Dark application chrome with a separate dark reading surface | [Dark UI, dark paper](dark-dark-paper.png) |
 
 The ribbon has a consistent height across tasks. Its selected tab has a visible
 underline above the command surface. Save and Export remain available outside the
@@ -20,3 +22,9 @@ available document viewport. Code/Split/Design stays in the local status line.
 
 See [the style policy](../STYLES.md) for CSS generation and current renderer
 limitations, and [verification](../../../VALIDATION.md) for test evidence.
+
+View → Theme → Dark document paper changes the reading surface independently of
+Light/Dark/System application appearance. Light paper retains book colors; dark
+paper uses readable view-only ink and suppresses ordinary book highlights. Diff
+decorations remain visible. The EPUB's CSS/colors and the original PDF bytes do
+not change. The global appearance label reports the actual current app theme.
