@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         _livePdfGeneration++;PdfRenderer.Bind(bytes);_livePdfCount=count;
         _livePdfIdentity=identity;Session.Project.PdfBytes=bytes;Session.Project.PdfName=name;_livePdfSourcePath=sourcePath;
         Session.Project.PdfPage=preserveMapping?Math.Clamp(Session.Project.PdfPage,1,count):1;
-        if(!preserveMapping){Session.Project.PageMapping=new();Session.Project.PdfRegions.Clear();}
+        if(!preserveMapping){Session.Project.PageMapping=new();Session.Project.PdfRegions.Clear();Session.Project.PdfVerifications.Clear();}
         if(!preserveMapping)State.PdfView=new();
         _livePdfZoom=State.PdfView.Zoom;_pdfFitWidth=State.PdfView.FitWidth;_pdfFitPage=State.PdfView.FitPage;
         if(markDirty)Session.Touch();
@@ -135,7 +135,7 @@ public sealed partial class StudioWindow
             UpdateLayout();RestorePdfReading();UpdateLayout();
             }
             finally{_restoringPdf=restoring;}
-            QueuePositionStatus();
+            QueuePositionStatus();UpdateSelectedChangeDetails();
             if(_pdfFocused)UpdateDocumentStatus();
         }
         catch(Exception ex)
@@ -210,7 +210,7 @@ public sealed partial class StudioWindow
             var follow=this.FindControl<CheckBox>("StudioPdfFollow")!;follow.IsChecked=State.FollowPdf;follow.IsEnabled=_livePdfCount>0;
         }
         finally{_settingPdfAlignment=false;}
-        RefreshPdfAnchorChoices();
+        RefreshPdfAnchorChoices();UpdatePdfVerificationControls();
     }
     internal async Task FollowLivePdfAsync(bool allowNavigation=true)
     {

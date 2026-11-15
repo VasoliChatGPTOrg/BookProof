@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("verify-pdf","Toggle manual verification of selected change against PDF","Review"),
         new("pdf-reference-region","Set PDF reference rectangle","PDF"),new("pdf-clear-region","Clear PDF reference rectangle","PDF"),
         new("group-changes-file","Toggle Changes grouping by file","Review"),
         new("source-view-preferences","Code and Split preferences","View"),
@@ -48,6 +49,7 @@ public sealed partial class StudioWindow
         var book=Session.BookFor(State.ActiveSide);var content=book?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
         var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
+        if(id=="verify-pdf")return PdfVerificationUnavailable();
         if(id=="sync-now")return SyncUnavailable();
         if(id is "balance-source-columns" or "focus-source-divider")return ActiveSourceColumns==null?"Show at least two source columns first.":null;
         if(id=="split-scroll-link")return SplitScrollingUnavailable();

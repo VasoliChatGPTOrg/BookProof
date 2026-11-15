@@ -129,3 +129,21 @@ regions. Invalid, missing or different-source coordinates are not displayed.
 Clear reference rectangle removes the current page's annotation. Selecting a
 rectangle never marks a review decision or PDF verification and never changes
 EPUB markup, original resources or the input PDF bytes.
+
+## Explicit PDF verification (PDF-10)
+
+PDF alignment → Verify selected change against PDF records the user's explicit
+manual comparison of a committed change with the successfully rendered scan page.
+It is independent of Accept/Reviewed. Opening a scan, linking pages, scrolling and
+reference rectangles never create this statement. Pending revision drafts must be
+applied/discarded first. If a calibrated source marker resolves to another page,
+show that physical page or correct its calibration before recording verification.
+An unresolved marker can use the explicitly selected scan page as manual context.
+
+The record binds the change fingerprint and exact original/revision ranges and
+paths to PDF content identity, physical page, mapping provenance, optional reference
+rectangle and a UTC timestamp. Inspector labels it as manual verification. The
+same action clears an existing current record. Verification remains associated
+with its recorded page when the viewer moves elsewhere, and survives project
+reopening. Changed context never becomes an automatic new verification; replacing
+the scan resets these statements. EPUB/PDF bytes and Reviewed status are untouched.

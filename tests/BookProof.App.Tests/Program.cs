@@ -2134,6 +2134,19 @@ Test("PDF region dialog rejects empty and out-of-page coordinates", () =>
     dialog.FindControl<NumericUpDown>("RegionX")!.Value=10;dialog.FindControl<NumericUpDown>("RegionWidth")!.Value=0;Dispatcher.UIThread.RunJobs();Check(!dialog.FindControl<Button>("RegionApply")!.IsEnabled);dialog.Close();
 });
 
+Test("PDF verification is an explicit page-bound user action independent of Reviewed and survives project reopen", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    var pdf=studio.Session.Project.PdfBytes!.ToArray();var reviewed=studio.Session.Project.Reviewed.ToArray();Check(studio.CurrentPdfVerification()==null&&studio.Session.Project.PdfVerifications.Count==0);
+    Pump(studio.ExecuteAsync("verify-pdf"));var proof=studio.CurrentPdfVerification();Check(proof!=null&&proof.Page==studio.Session.Project.PdfPage&&reviewed.SequenceEqual(studio.Session.Project.Reviewed));
+    Check(studio.FindControl<TextBlock>("StudioSelectedChangeDetails")!.Text!.Contains("Manually verified against PDF page"));
+    Pump(studio.ExecuteAsync("pdf-next"));Check(studio.CurrentPdfVerification()==proof);Pump(studio.ExecuteAsync("verify-pdf"));Check(studio.CurrentPdfVerification()==null&&studio.Session.Project.PdfVerifications.Count==0);
+    Pump(studio.ExecuteAsync("verify-pdf"));Check(studio.CurrentPdfVerification()==null&&studio.GlobalStatus.Text!.Contains("resolved physical PDF page"));
+    Pump(studio.ExecuteAsync("pdf-previous"));Pump(studio.ExecuteAsync("verify-pdf"));proof=studio.CurrentPdfVerification();Check(proof!=null);
+    var path=Path.Combine(temp,"pdf-verification.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));Check(studio.CurrentPdfVerification()==proof&&studio.FindControl<TextBlock>("StudioSelectedChangeDetails")!.Text!.Contains("Manually verified"));
+    Pump(studio.LoadLivePdfAsync(pdf.ToArray(),"replacement.pdf"));Check(studio.Session.Project.PdfVerifications.Count==0&&studio.CurrentPdfVerification()==null&&pdf.SequenceEqual(studio.Session.Project.PdfBytes)&&reviewed.SequenceEqual(studio.Session.Project.Reviewed));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

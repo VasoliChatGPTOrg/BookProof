@@ -127,3 +127,8 @@ Optional `PdfRegions` metadata records explicit normalized reference rectangles,
 physical page indices and the exact PDF content hash. It is independent of EPUB
 content, page calibration and review flags. Regions are validated against the
 loaded scan before display; older projects have no regions.
+
+Optional `PdfVerifications` records explicit user statements with exact change
+ranges/paths/fingerprint, PDF hash/page, mapping signature, optional reference
+rectangle and UTC timestamp. Display compares the current context; it does not
+infer validity from a matching filename or Reviewed flag. Older projects have none.

@@ -144,6 +144,7 @@ public sealed partial class StudioWindow
                 case "two-way":State.ThreeWay=false;await RefreshLiveAsync();break;
                 case "pdf-previous":await MoveLivePdfAsync(-1);break;
                 case "pdf-next":await MoveLivePdfAsync(1);break;
+                case "verify-pdf":TogglePdfVerification();UpdateSelectedChangeDetails();break;
                 case "pdf-reference-region":await EditPdfRegionAsync(false);break;
                 case "pdf-clear-region":await EditPdfRegionAsync(true);break;
                 case "pdf-retry":await RenderLivePdfAsync();break;

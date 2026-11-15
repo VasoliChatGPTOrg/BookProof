@@ -1099,6 +1099,14 @@ await Test("PDF reference rectangles validate explicit coordinates and persist t
     try{await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(loaded.PdfRegions.Single()==region);}
     finally{File.Delete(path);}
 });
+await Test("PDF verification records exact change and source context and ignores only its display timestamp", async () =>
+{
+    var proof=new PdfVerification("change",new string('A',64),2,10,3,15,4,"a.xhtml","b.xhtml","anchor",null,DateTimeOffset.UtcNow);
+    Check(proof.Matches(proof with {RecordedAt=proof.RecordedAt.AddHours(1)}));
+    Check(!proof.Matches(proof with {AfterStart=16})&&!proof.Matches(proof with {MappingSignature="new anchor"})&&!proof.Matches(proof with {SourceHash=new string('B',64)})&&!proof.Matches(proof with {Fingerprint="edited"}));
+    var project=new ReviewProject {PdfVerifications=[proof]};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try{await project.SaveAsync(path);Check((await ReviewProject.LoadAsync(path)).PdfVerifications.Single()==proof);}finally{File.Delete(path);}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();
