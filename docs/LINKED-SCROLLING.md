@@ -38,3 +38,13 @@ while retaining the source role's linkage preference.
 AvaloniaEdit 12's public horizontal/vertical offset methods only apply its template.
 BookProof adjusts the actual native ScrollViewer instead. Regression checks use
 nonzero viewport positions so a no-op offset call cannot be mistaken for linkage.
+
+## Preview validity (CODE-14)
+
+Split reports an invalid Code draft immediately, before the debounced preview
+rebuild. The notice names the affected resources and exposes validation details in
+accessible help and a tooltip. Design continues showing the last valid XHTML;
+its old controls cannot write over a newer source revision. A valid replacement
+shows Updating Design preview until the matching preview revision is installed.
+The notice then disappears. Fixing Code or explicitly discarding the draft are
+user actions; switching views never silently repairs or applies malformed input.

@@ -2011,6 +2011,21 @@ Test("Whole-book source selection and invalid typing remain inside one explained
     studio.CloseTestSession();
 });
 
+Test("Split immediately labels invalid and updating previews without letting stale Design overwrite Code", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-split"));
+    var source=studio.CodeEditors["Revision:book.xhtml"];var original=source.Text;var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");
+    var stale=studio.EditorHost.GetVisualDescendants().OfType<TextBox>().First(t=>t.Text?.Contains("judgement of taste")==true);
+    source.Text="<html";var label=studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single(t=>t.Classes.Contains("studio-preview-state"));
+    Check(label.IsVisible&&label.Text!.Contains("last valid XHTML")&&label.Text.Contains("book.xhtml"));
+    stale.Text="Attempt from an old Design editor";Dispatcher.UIThread.RunJobs();Check(buffer.Draft=="<html"&&stale.IsReadOnly);
+    WaitForUi(()=>!stale.GetVisualAncestors().Contains(studio));Check(buffer.Error!=null&&buffer.Draft=="<html"&&label.IsVisible);
+    source.Text=original.Replace("OCR error","Recovered source");Check(label.IsVisible&&label.Text=="Updating Design preview…");
+    WaitForUi(()=>!label.IsVisible);Check(!label.IsVisible&&buffer.Error==null&&buffer.Draft.Contains("Recovered source")&&studio.Session.Project.After!.GetDocumentSource("book.xhtml")==original);
+    Check(studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any(t=>t.Text?.Contains("Recovered source")==true));
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -2082,4 +2097,11 @@ void Pump(Task task)
     while (!task.IsCompleted && watch.Elapsed < TimeSpan.FromSeconds(20)) { Dispatcher.UIThread.RunJobs(); Thread.Sleep(1); }
     if (!task.IsCompleted) throw new TimeoutException("UI task did not complete");
     task.GetAwaiter().GetResult(); Dispatcher.UIThread.RunJobs();
+}
+
+void WaitForUi(Func<bool> ready)
+{
+    var watch=System.Diagnostics.Stopwatch.StartNew();
+    while(!ready()&&watch.Elapsed<TimeSpan.FromSeconds(20)){Dispatcher.UIThread.RunJobs();Thread.Sleep(1);}
+    Check(ready(),"The expected UI state did not arrive.");
 }

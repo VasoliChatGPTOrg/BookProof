@@ -4,6 +4,7 @@ using Avalonia.Controls.Documents;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using BookProof.Core;
 using AngleSharp.Dom;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
@@ -230,7 +231,7 @@ public sealed partial class StudioWindow
         scroll.AddHandler(PointerPressedEvent,(_,_)=>ActivateCode(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         scroll.ScrollChanged+=(_,_)=>QueueViewportReading(buffers[0].Side,EditorView.Code);return scroll;
     }
-    private Control LiveDesignDocuments(SourceBuffer[] buffers)
+    private Control LiveDesignDocuments(SourceBuffer[] buffers,bool split=false)
     {
         var paperVariant=State.DarkPaper?"Dark":"Light";
         var paperInk=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Ink")!;
@@ -244,7 +245,7 @@ public sealed partial class StudioWindow
         var model = new DesignDocument(buffer.ValidPreview,Session.BookFor(buffer.Side),buffer.Path); _designDocuments.Add(model);ownedModels.Add(model);
         var renderedRevision=buffer.Revision;
             _designRenderRevisions[(buffer.Side,buffer.Path)]=buffer.Revision;
-        if(buffer.Error!=null)flow.Children.Add(new TextBlock{Text="Preview shows last valid XHTML. Fix source errors to resume Design editing.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}});
+        if(buffer.Error!=null&&!split)flow.Children.Add(new TextBlock{Text=buffer.Path+" · Preview shows last valid XHTML. Fix source errors to resume Design editing.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}});
         var positions=MapProjectionPositions(buffer,model);
         if(State.Scope==BookViewScope.EntireEpub)
             flow.Children.Add(ResourceBoundary(buffer,Session.BookFor(buffer.Side)!.Documents.Any(d=>d.Path==buffer.Path)?" · Chapter boundary":" · Auxiliary HTML · outside the spine",design:true));
@@ -313,19 +314,35 @@ public sealed partial class StudioWindow
     private Control LiveSplit(SourceBuffer[] buffers)
     {
         var code=LiveCodeDocuments(buffers);
-        var preview=new ContentControl{Content=LiveDesignDocuments(buffers)};
+        var preview=new ContentControl{Content=LiveDesignDocuments(buffers,split:true)};
+        var validity=new TextBlock {TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8,4),Classes={"studio-preview-state"}};
+        var design=new Grid {RowDefinitions=new("Auto,*")};design.Children.Add(validity);Place(design,preview,1);
+        void UpdatePreviewStatus()
+        {
+            var invalid=buffers.Where(b=>b.Error!=null).ToArray();
+            var stale=buffers.Any(b=>!_designRenderRevisions.TryGetValue((b.Side,b.Path),out var revision)||revision!=b.Revision);
+            validity.Text=invalid.Length>0?"Design shows last valid XHTML · invalid Code: "+string.Join(", ",invalid.Select(b=>b.Path)):stale?"Updating Design preview…":"";
+            validity.IsVisible=invalid.Length>0||stale;
+            foreach(var buffer in buffers.Where(b=>b.Error!=null||!_designRenderRevisions.TryGetValue((b.Side,b.Path),out var revision)||revision!=b.Revision))
+                foreach(var editor in preview.GetVisualDescendants().OfType<TextBox>().Where(e=>e.Parent is Grid {Tag:DocumentLocation location}&&location.Path==buffer.Path))editor.IsReadOnly=true;
+            var help=invalid.Length>0?string.Join("\n",invalid.Select(b=>b.Path+": "+b.Error))+"\nThe invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.":validity.Text;
+            Avalonia.Automation.AutomationProperties.SetName(validity,validity.Text);
+            Avalonia.Automation.AutomationProperties.SetHelpText(validity,help);ToolTip.SetTip(validity,help);
+        }
+        UpdatePreviewStatus();
         var generation=0;var retired=false;
         async void RefreshPreview(object? sender,EventArgs args)
         {
             if(ReferenceEquals(sender,_designChanging))return;
+            UpdatePreviewStatus();
             var current=++generation;
             await Task.Delay(250);
             if(retired||current!=generation)return;
-            await Dispatcher.UIThread.InvokeAsync(()=>{if(!retired&&current==generation){preview.Content=LiveDesignDocuments(buffers);UpdateLayout();foreach(var buffer in buffers)RestoreLinkedSelection(buffer,true);}});
+            await Dispatcher.UIThread.InvokeAsync(()=>{if(!retired&&current==generation){preview.Content=LiveDesignDocuments(buffers,split:true);UpdatePreviewStatus();UpdateLayout();foreach(var buffer in buffers)RestoreLinkedSelection(buffer,true);}});
         }
         foreach(var buffer in buffers)buffer.Changed+=RefreshPreview;
         RegisterViewCleanup(()=>{retired=true;generation++;foreach(var buffer in buffers)buffer.Changed-=RefreshPreview;});
-        return LinkedSplitLayout(buffers,code,preview);
+        return LinkedSplitLayout(buffers,code,design);
     }
     private void CleanupLiveViews()
     {
