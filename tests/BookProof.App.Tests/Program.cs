@@ -2147,6 +2147,24 @@ Test("PDF verification is an explicit page-bound user action independent of Revi
     Pump(studio.LoadLivePdfAsync(pdf.ToArray(),"replacement.pdf"));Check(studio.Session.Project.PdfVerifications.Count==0&&studio.CurrentPdfVerification()==null&&pdf.SequenceEqual(studio.Session.Project.PdfBytes)&&reviewed.SequenceEqual(studio.Session.Project.Reviewed));studio.CloseTestSession();
 });
 
+Test("PDF verification becomes stale after moved edited recalibrated or reselected-region change context", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("view-code"));
+    Pump(studio.ExecuteAsync("verify-pdf"));var proof=studio.CurrentPdfVerification()!;var original=studio.Session.Project.Before!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("The judgement","Additional opening words. The judgement"));Pump(studio.ExecuteAsync("apply-drafts"));
+    Check(studio.CurrentPdfVerification()==null&&studio.FindControl<TextBlock>("StudioSelectedChangeDetails")!.Text!.Contains("verification is stale"));
+    Check(((TextChange)studio.FindControl<ListBox>("StudioChanges")!.SelectedItem!).Fingerprint==proof.Fingerprint,"An unrelated prefix changed the stable original hunk identity.");
+    Pump(studio.ExecuteAsync("verify-pdf"));Check(studio.CurrentPdfVerification()!=null&&studio.Session.Project.PdfVerifications.Count==1);
+    studio.FindControl<NumericUpDown>("StudioPdfOffset")!.Value=1;Dispatcher.UIThread.RunJobs();Check(studio.CurrentPdfVerification()==null);studio.FindControl<NumericUpDown>("StudioPdfOffset")!.Value=0;Dispatcher.UIThread.RunJobs();
+    studio.PdfRegionDialogOverride=current=>Task.FromResult<PdfReferenceRegion?>(current with {X=.2,Y=.2,Width=.3,Height=.3});Pump(studio.ExecuteAsync("pdf-reference-region"));Check(studio.CurrentPdfVerification()==null);
+    Pump(studio.ExecuteAsync("verify-pdf"));Check(studio.CurrentPdfVerification()?.Region!=null);
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","OCR mistake"));Pump(studio.ExecuteAsync("apply-drafts"));
+    Check(studio.CurrentPdfVerification()==null&&studio.FindControl<TextBlock>("StudioSelectedChangeDetails")!.Text!.Contains("verification is stale"));
+    var selected=((TextChange)studio.FindControl<ListBox>("StudioChanges")!.SelectedItem!).Fingerprint;var path=Path.Combine(temp,"stale-pdf-verification.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));
+    var list=studio.FindControl<ListBox>("StudioChanges")!;list.SelectedItem=list.Items.OfType<TextChange>().Single(c=>c.Fingerprint==selected);Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+    Check(studio.CurrentPdfVerification()==null&&original.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&studio.Session.Project.Reviewed.Count==0);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

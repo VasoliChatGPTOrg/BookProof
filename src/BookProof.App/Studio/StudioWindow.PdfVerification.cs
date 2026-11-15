@@ -16,12 +16,18 @@ public sealed partial class StudioWindow
         var signature=JsonSerializer.Serialize(new {marker?.Key,marker?.Label,marker?.Order,mapping?.Basis,Anchor=mapping?.Anchor,Session.Project.PageMapping.Offset},ValidationProfile.JsonOptions);
         var region=Session.Project.PdfRegions.LastOrDefault(r=>r.IsValid(_livePdfCount)&&r.SourceHash==_livePdfIdentity&&r.Page==page);
         return new(change.Fingerprint,_livePdfIdentity,page,change.BeforeStart,change.BeforeLength,change.AfterStart,change.AfterLength,
-            comparison.Before.BlockAt(change.BeforeStart)?.Document,comparison.After.BlockAt(change.AfterStart)?.Document,signature,region,DateTimeOffset.UtcNow);
+            comparison.Before.BlockAt(change.BeforeStart)?.Document,comparison.After.BlockAt(change.AfterStart)?.Document,signature,region,DateTimeOffset.UtcNow,comparison.Options.Scope);
     }
     internal PdfVerification? CurrentPdfVerification()
     {
         if(_liveChange==null)return null;
         return Session.Project.PdfVerifications.LastOrDefault(v=>v.Fingerprint==_liveChange.Fingerprint&&VerificationContext(v.Page) is {} context&&v.Matches(context));
+    }
+    private bool HasStalePdfVerification()
+    {
+        if(_liveChange==null||_liveComparison==null||CurrentPdfVerification()!=null)return false;
+        var path=_liveComparison.Before.BlockAt(_liveChange.BeforeStart)?.Document;
+        return Session.Project.PdfVerifications.Any(v=>v.Fingerprint==_liveChange.Fingerprint||v.Scope==_liveComparison.Options.Scope&&v.BeforeStart==_liveChange.BeforeStart&&v.BeforeLength==_liveChange.BeforeLength&&v.BeforePath==path);
     }
     private string? PdfVerificationUnavailable()
     {
@@ -47,7 +53,7 @@ public sealed partial class StudioWindow
         if(CurrentPdfVerification() is {} existing)
         {Session.Project.PdfVerifications.RemoveAll(v=>v.Fingerprint==existing.Fingerprint);Session.Touch();GlobalStatus.Text="PDF verification cleared";return;}
         var context=VerificationContext(Session.Project.PdfPage)!;
-        Session.Project.PdfVerifications.RemoveAll(v=>v.Fingerprint==context.Fingerprint);Session.Project.PdfVerifications.Add(context);Session.Touch();
+        Session.Project.PdfVerifications.RemoveAll(v=>v.Fingerprint==context.Fingerprint||v.Scope==context.Scope&&v.BeforeStart==context.BeforeStart&&v.BeforeLength==context.BeforeLength&&v.BeforePath==context.BeforePath);Session.Project.PdfVerifications.Add(context);Session.Touch();
         GlobalStatus.Text=$"Manual PDF verification recorded for change {_liveChange!.Number} · physical PDF page {context.Page}";
     }
 }

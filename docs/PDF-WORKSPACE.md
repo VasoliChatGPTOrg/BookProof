@@ -147,3 +147,18 @@ same action clears an existing current record. Verification remains associated
 with its recorded page when the viewer moves elsewhere, and survives project
 reopening. Changed context never becomes an automatic new verification; replacing
 the scan resets these statements. EPUB/PDF bytes and Reviewed status are untouched.
+
+## Verification identity and staleness (REVIEW-11)
+
+A prior statement is current only when change identity, exact source ranges/paths,
+comparison scope, PDF content/page, mapping provenance and reference rectangle
+still match. Inserting unrelated revision text before a hunk can retain its stable
+original fingerprint for navigation, while moving its revision range invalidates
+PDF verification. Editing the hunk, recalibrating its page or changing the manual
+reference rectangle likewise prevents that statement from being inherited.
+
+Inspector explicitly labels prior verification as stale when its original anchor
+is still identifiable. Re-verifying supersedes the previous statement for that
+original anchor within the same comparison scope. The timestamp is never refreshed
+by navigation or reopening. Restoring the exact recorded context can make its old
+statement applicable again; it remains the original timestamp, not a new decision.

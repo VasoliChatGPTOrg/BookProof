@@ -1103,7 +1103,7 @@ await Test("PDF verification records exact change and source context and ignores
 {
     var proof=new PdfVerification("change",new string('A',64),2,10,3,15,4,"a.xhtml","b.xhtml","anchor",null,DateTimeOffset.UtcNow);
     Check(proof.Matches(proof with {RecordedAt=proof.RecordedAt.AddHours(1)}));
-    Check(!proof.Matches(proof with {AfterStart=16})&&!proof.Matches(proof with {MappingSignature="new anchor"})&&!proof.Matches(proof with {SourceHash=new string('B',64)})&&!proof.Matches(proof with {Fingerprint="edited"}));
+    Check(!proof.Matches(proof with {AfterStart=16})&&!proof.Matches(proof with {MappingSignature="new anchor"})&&!proof.Matches(proof with {SourceHash=new string('B',64)})&&!proof.Matches(proof with {Fingerprint="edited"})&&!proof.Matches(proof with {Scope=TextScope.Footnotes}));
     var project=new ReviewProject {PdfVerifications=[proof]};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
     try{await project.SaveAsync(path);Check((await ReviewProject.LoadAsync(path)).PdfVerifications.Single()==proof);}finally{File.Delete(path);}
 });

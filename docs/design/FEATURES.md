@@ -136,7 +136,6 @@ PDF OCR and automatic proof of textual equivalence are not promised by these moc
 - [ ] REVIEW-08 Accept all in file and batch commands have an explicit scope, preview counts, and transactional Undo; never silently include hidden files.
 - [ ] REVIEW-09 Merge buttons/gutter arrows clearly show direction and accessible names; never overwrite the original.
 - [ ] REVIEW-10 Track review decisions by stable identity/content and conservatively invalidate them when corresponding text changes.
-- [ ] REVIEW-11 Tie manual PDF verification to change identity and anchor; moved or edited changes must not silently inherit verification.
 - [ ] REVIEW-12 Correction, source drafts, and Undo follow one policy for unresolved drafts and conflict messages.
 
 Acceptance: Review-only actions leave book bytes unchanged. Corrections apply atomically before selection advances and preserve the current change on failure.

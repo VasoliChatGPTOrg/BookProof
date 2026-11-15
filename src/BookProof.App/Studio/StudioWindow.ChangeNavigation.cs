@@ -52,6 +52,7 @@ public sealed partial class StudioWindow
         var text=$"Change {change.Number} · {change.Kind} · Committed\n"+Detail(comparison.Before,change.BeforeStart,"Original")+"\n"+Detail(comparison.After,change.AfterStart,"Revision");
         if(Session.Buffers.Any(b=>b.Side==BookSide.Revision&&b.Modified))text+="\nCommitted comparison · revision drafts not located";
         if(CurrentPdfVerification() is {} verification)text+=$"\nManually verified against PDF page {verification.Page} · {verification.RecordedAt:yyyy-MM-dd HH:mm} UTC";
+        else if(HasStalePdfVerification())text+="\nPrevious PDF verification is stale for this change/context. Verify again after checking the scan.";
         if(navigation!=null)text+="\n"+navigation;
         label.Text=text;AutomationProperties.SetName(label,text);ToolTip.SetTip(label,text);
     }
