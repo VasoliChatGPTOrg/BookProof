@@ -18,3 +18,9 @@
 - Verify the behavior before removing an item from the active list. Preserve its ID and verification evidence in `docs/design/COMPLETED.md`.
 - Commit completed work and push after every commit. The active delivery branch is `main`.
 - Preserve book content, read-only originals, valid drafts, and unrelated edits while changing views or adding features.
+
+## CI pipeline
+
+- After a feature's focused checks pass, commit and push it, then work on the next feature while GitHub Actions runs.
+- Track remote CI results by commit SHA. Inspect failed job logs, fix the cause, and push the fix; do not assume the newest push proves earlier checks passed.
+- Keep local checks proportional to the change. If remote CI cannot be read, report the concrete access blocker and run relevant local checks without claiming GitHub verification.
