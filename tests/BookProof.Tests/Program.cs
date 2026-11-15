@@ -1118,6 +1118,18 @@ await Test("Safe source formatting preserves mixed text opaque XML sections and 
     try{SourceFormatting.FormatXhtml("<html");throw new Exception("Formatted invalid source");}catch(System.Xml.XmlException){}
     return Task.CompletedTask;
 });
+await Test("Cleanup previews enumerate exact opt-in source edits without changing text or foreign markup", () =>
+{
+    var source="<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Clean</title></head><body><p class='  '>Čć <b class='x x y'>bold <i>italic</i></b> &amp; text.</p><c:b class='x x'>foreign</c:b><!-- <b class='x x'> --> <![CDATA[<b>raw</b>]]></body></html>";
+    var none=SourceCleanup.Preview(source,new(false,false,false));Check(none.After==source&&none.Changes.Count==0);
+    var empty=SourceCleanup.Preview(source,new());Check(empty.Changes.Count==1&&!empty.After.Contains("class='  '")&&empty.After.Contains("<b class='x x y'>"));
+    var all=SourceCleanup.Preview(source,new(true,true,true));Check(all.Changes.Count==6&&all.After.Contains("<strong class='x y'>bold <em>italic</em></strong>"));
+    Check(all.After.Contains("<c:b class='x x'>foreign</c:b>")&&all.After.Contains("<!-- <b class='x x'> -->")&&all.After.Contains("<![CDATA[<b>raw</b>]]>"));
+    var word=source.IndexOf("italic",StringComparison.Ordinal);Check(all.After.Substring(all.MapOffset(word),6)=="italic");Check(SourceCleanup.Preview(all.After,new(true,true,true)).Changes.Count==0);
+    var namespaced="<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:b id='x'>Č</h:b></h:body></h:html>";Check(SourceCleanup.Preview(namespaced,new(false,false,true)).After.Contains("<h:strong id='x'>Č</h:strong>"));
+    try{SourceCleanup.Preview("<html",new());throw new Exception("Cleaned malformed source");}catch(System.Xml.XmlException){}
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

@@ -240,3 +240,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] CODE-05 Format source is an explicit undoable action and must not change text content or silently discard markup.
   - Evidence: Strict attribute-only formatting preserves text/opaque markup and validates XML event equivalence before changing the active draft. Selection offsets are mapped and the edit has one native Code Undo; unrelated drafts/books remain untouched. Zero-warning Release build, all 87 core checks and the focused native formatting/Undo regression pass. See docs/SOURCE-TRANSFORMATIONS.md.
 
+- [x] CODE-06 Clean HTML previews proposed transformations and their text/structure effects before applying them.
+  - Evidence: Clean HTML provides independent explicit options, exact changed ranges and current/proposed source before acceptance, with documented CSS/semantic effects. Lexical edits preserve unknown markup/text; stale previews, malformed drafts and original writes are rejected. Zero-warning Release build, all 88 core checks and native preview/cancel/concurrency/Undo regression pass. See docs/SOURCE-TRANSFORMATIONS.md.
+

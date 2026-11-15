@@ -2176,6 +2176,25 @@ Test("Format source is one native undoable draft edit and never applies other re
     editor.Text="<html";Pump(studio.ExecuteAsync("format-source"));Check(editor.Text=="<html"&&studio.GlobalStatus.Text!.Contains("invalid"));studio.CloseTestSession();
 });
 
+Test("Clean HTML requires an exact preview and preserves cancellation concurrent drafts and native Undo", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Text=editor.Text.Replace("judgement","<b class='x x'>judgement</b>");var source=editor.Text;var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");
+    editor.Select(source.IndexOf("judgement",StringComparison.Ordinal),9);editor.CaretOffset=editor.SelectionStart+9;
+    var other=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(other,other.Draft+"<!-- unrelated -->");var preserved=other.Draft;
+    var dialog=new SourceCleanupDialog(source);dialog.Width=680;dialog.Show(studio);dialog.UpdateLayout();
+    var boxes=dialog.GetVisualDescendants().OfType<TextBox>().Where(b=>b.IsReadOnly).ToArray();Check(boxes.Length==2&&boxes.All(b=>b.Text==source));
+    dialog.GetVisualDescendants().OfType<CheckBox>().Single(b=>b.Content?.ToString()!.StartsWith("Convert b/i")==true).IsChecked=true;Dispatcher.UIThread.RunJobs();
+    Check(boxes.Any(b=>b.Text!.Contains("<strong"))&&buffer.Draft==source);dialog.Close();
+    studio.CleanupDialogOverride=_=>Task.FromResult<SourceCleanupPreview?>(null);Pump(studio.ExecuteAsync("clean-html"));Check(editor.Text==source);
+    studio.CleanupDialogOverride=value=>Task.FromResult<SourceCleanupPreview?>(SourceCleanup.Preview(value,new(true,true,true)));Pump(studio.ExecuteAsync("clean-html"));
+    Check(editor.Text.Contains("<strong class='x'>judgement</strong>")&&editor.SelectedText=="judgement"&&other.Draft==preserved&&!book.GetDocumentSource("book.xhtml").Contains("<strong"));
+    editor.TextArea.Focus();studio.KeyPress(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();Check(editor.Text==source);
+    studio.CleanupDialogOverride=value=>{studio.Session.UpdateDraft(buffer,value+"<!-- newer -->");return Task.FromResult<SourceCleanupPreview?>(SourceCleanup.Preview(value,new(true,true,true)));};Pump(studio.ExecuteAsync("clean-html"));Check(buffer.Draft.EndsWith("<!-- newer -->")&&studio.GlobalStatus.Text!.Contains("changed while"));
+    editor.Text="<html";Pump(studio.ExecuteAsync("clean-html"));Check(buffer.Draft=="<html"&&studio.GlobalStatus.Text!.Contains("invalid"));
+    studio.ActivateBookSource(BookSide.Original,"book.xhtml");Check(studio.SearchCommandsFor("Clean HTML").Single().DisabledReason!=null);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
