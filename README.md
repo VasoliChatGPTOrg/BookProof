@@ -221,3 +221,7 @@ and respecting Manual/Locked groups and pending drafts.
 [Linked Code/Design selection](docs/LINKED-SELECTION.md) keeps directional ranges
 and focus, highlights inline context, and exposes the actual element in Structure
 and CSS without applying a draft or changing an original.
+
+[Optional Split scrolling](docs/LINKED-SCROLLING.md) links Code and Design through
+semantic anchors or retains independent reading viewports, with separate source
+preferences and project persistence.

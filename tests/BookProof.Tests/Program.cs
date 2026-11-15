@@ -951,6 +951,28 @@ await Test("Duplicate block IDs use an explicit structural location and never gu
     Check(model.SourceOffsetAtLocation(new(BookSide.Revision,"text.xhtml","same",3))==null);
     return Task.CompletedTask;
 });
+await Test("Split scroll settings and separate viewport anchors persist and sanitize safely", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));
+    var project=new ReviewProject {After=book};var view=project.Workspace.ViewFor(BookSide.Revision,"book.xhtml");
+    project.Workspace.SplitScrollLinks[BookSide.Revision]=false;project.Workspace.SplitScrollLinks[BookSide.Original]=false;
+    view.CodeReading=new(new(BookSide.Revision,"book.xhtml"){BlockIndex=1,SourceOffset=200},.2);view.DesignReading=new(new(BookSide.Revision,"book.xhtml"){BlockIndex=2},.6);
+    project.Workspace.CodeReadingResources[BookSide.Revision]=project.Workspace.DesignReadingResources[BookSide.Revision]="book.xhtml";
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);var restored=loaded.Workspace.ViewFor(BookSide.Revision,"book.xhtml");
+        Check(!loaded.Workspace.IsSplitScrollLinked(BookSide.Revision)&&!loaded.Workspace.IsSplitScrollLinked(BookSide.Original));
+        Check(restored.CodeReading?.Location.BlockIndex==1&&restored.DesignReading?.Location.BlockIndex==2&&restored.DesignReading.Fraction==.6);
+        Check(loaded.Workspace.CodeReadingResources[BookSide.Revision]=="book.xhtml"&&loaded.Workspace.DesignReadingResources[BookSide.Revision]=="book.xhtml");
+        view.CodeReading=new(new(BookSide.Revision,"book.xhtml"){BlockIndex=int.MaxValue},double.NaN);view.DesignReading=new(new(BookSide.Revision,"book.xhtml"),double.PositiveInfinity);
+        project.Workspace.CodeReadingResources[BookSide.Original]="missing.xhtml";
+        var clean=WorkspaceState.Restore(project.Workspace,null,book,false);
+        Check(clean.ViewFor(BookSide.Revision,"book.xhtml").CodeReading is {Fraction:0,Location:{BlockIndex:null}}&&clean.ViewFor(BookSide.Revision,"book.xhtml").DesignReading?.Fraction==0);
+        Check(!clean.CodeReadingResources.ContainsKey(BookSide.Original)&&new WorkspaceState().IsSplitScrollLinked(BookSide.Revision));
+    }
+    finally{File.Delete(path);}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

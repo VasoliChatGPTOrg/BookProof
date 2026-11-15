@@ -98,3 +98,8 @@ default to Original + Revision. Invalid group flags fall back to legacy preferen
 The optional `SyncMode` is `Locked` or `Manual`. Older `SyncScrolling=false`
 workspaces restore Manual. Mode/group changes preserve current positions; manual
 alignment is an explicit command, and hidden group members retain their preference.
+
+Split optionally retains independent `CodeReading`/`DesignReading` anchors and
+resource dictionaries. `SplitScrollLinks` stores a preference for each source role;
+older projects default to linked viewports and their shared reading anchor.
+All new locations/fractions/resources are sanitized during restore.

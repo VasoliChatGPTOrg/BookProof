@@ -30,6 +30,7 @@ public sealed partial class StudioWindow
         menu.Items.Add(new Separator());
         var now=new MenuItem {Header="Sync now",InputGesture=new Avalonia.Input.KeyGesture(Avalonia.Input.Key.J,Avalonia.Input.KeyModifiers.Control|Avalonia.Input.KeyModifiers.Shift)};
         Track("sync-now",now);menu.Items.Add(now);
+        var split=new MenuItem {Header="Link Code and Design scrolling",ToggleType=MenuItemToggleType.CheckBox};Track("split-scroll-link",split);menu.Items.Add(split);
         button.ContextMenu=menu;return button;
     }
     private SyncPanes ActiveSyncPane=>_pdfFocused?SyncPanes.Pdf:State.ActiveSide==BookSide.Original?SyncPanes.Original:SyncPanes.Revision;
@@ -43,6 +44,8 @@ public sealed partial class StudioWindow
     private void UpdateSyncControls()
     {
         var group=State.EffectiveSyncGroup;
+        foreach(var item in (Commands.GetValueOrDefault("split-scroll-link")??[]).OfType<MenuItem>())
+        {item.IsVisible=SplitScrollingUnavailable()==null;item.IsChecked=State.IsSplitScrollLinked(State.ActiveSide);ToolTip.SetTip(item,"Link viewports inside this source. Changing this preference retains both positions.");}
         foreach(var (id,_,value) in SyncGroups)
             foreach(var item in (Commands.GetValueOrDefault(id)??[]).OfType<MenuItem>())item.IsChecked=value==group;
         foreach(var (id,mode) in new[]{("sync-locked",SynchronizationMode.Locked),("sync-manual",SynchronizationMode.Manual)})
@@ -192,7 +195,7 @@ public sealed partial class StudioWindow
             var y=(line-1+fraction)*code.TextArea.TextView.DefaultLineHeight;
             if(_codeBookScrolls.TryGetValue(side,out var outer)&&outer.Content is Control content)
                 outer.Offset=new(outer.Offset.X,(code.TranslatePoint(default,content)?.Y??0)+y);
-            else code.ScrollToVerticalOffset(y);
+            else SetSourceViewport(code,y:y);
         }
         if(location.BlockIndex is {} block&&_designAnchors.TryGetValue((side,path,block),out var target)&&target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is {} scroll&&scroll.Content is Control surface)
         {

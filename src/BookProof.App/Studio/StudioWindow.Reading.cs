@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
+using Avalonia.Threading;
 using BookProof.Core;
 using NativeCodeEditor=AvaloniaEdit.TextEditor;
 
@@ -11,6 +12,22 @@ public sealed partial class StudioWindow
     private readonly Dictionary<BookSide,ScrollViewer> _codeBookScrolls=[];
     private readonly Dictionary<BookSide,Book> _renderedBooks=[];
     private bool _restoringLocations,_focusRestoredDocument,_capturingWorkspaceReading;
+    private readonly Dictionary<(BookSide Side,EditorView Renderer),int> _pendingViewportReads=[];
+    private int _viewportReadSequence;
+    private void QueueViewportReading(BookSide side,EditorView renderer)
+    {
+        if(_rendering||_restoringLocations||_capturingWorkspaceReading||_closed||_pdfFocused||State.ActiveSide!=side||ReadingInput(side)!=renderer)return;
+        var key=(side,renderer);if(_pendingViewportReads.ContainsKey(key))return;
+        var sequence=++_viewportReadSequence;_pendingViewportReads[key]=sequence;
+        Dispatcher.UIThread.Post(()=>
+        {
+            if(!_pendingViewportReads.TryGetValue(key,out var pending)||pending!=sequence)return;
+            _pendingViewportReads.Remove(key);
+            if(_closed||_rendering||_restoringLocations||ReadingInput(side)!=renderer)return;
+            if(renderer==EditorView.Code)CaptureCodeReading(side);
+            else if(_scrolls.FirstOrDefault(p=>p.Key.StartsWith(side+":",StringComparison.Ordinal)).Value is {} scroll)CaptureDesignReading(side,scroll);
+        },DispatcherPriority.Background);
+    }
     private async Task SetBookScopeAsync(BookViewScope scope)
     {
         CaptureWorkspaceReading();
@@ -24,16 +41,17 @@ public sealed partial class StudioWindow
     private void CaptureWorkspaceReading()
     {
         if(_restoringLocations||Mockup)return;
+        _pendingViewportReads.Clear();
         _capturingWorkspaceReading=true;
         try
         {
         foreach(var side in Enum.GetValues<BookSide>())
         {
             if(!_renderedBooks.TryGetValue(side,out var book)||!ReferenceEquals(book,Session.BookFor(side)))continue;
-            var path=State.ResourceFor(side,book);if(path==null)continue;var view=State.ViewFor(side,path);
+            var path=State.ResourceFor(side,book);if(path==null)continue;
             var code=CodeEditors.Values.Where(c=>c.Tag is DocumentLocation l&&l.Side==side).ToArray();
-            if(code.Length>0&&(view.ActiveSubview==EditorView.Code||!_scrolls.Keys.Any(k=>k.StartsWith(side+":",StringComparison.Ordinal))))CaptureCodeReading(side);
-            else if(_scrolls.FirstOrDefault(p=>p.Key.StartsWith(side+":",StringComparison.Ordinal)).Value is {} scroll)CaptureDesignReading(side,scroll);
+            if(code.Length>0)CaptureCodeReading(side);
+            if(_scrolls.FirstOrDefault(p=>p.Key.StartsWith(side+":",StringComparison.Ordinal)).Value is {} scroll)CaptureDesignReading(side,scroll);
         }
         CapturePdfReading();
         }
@@ -43,6 +61,14 @@ public sealed partial class StudioWindow
     {
         State.ViewFor(reading.Location.Side,reading.Location.Path).Reading=reading;
         State.ReadingResources[reading.Location.Side]=reading.Location.Path;
+        StoreRendererReading(reading,EditorView.Code,false);StoreRendererReading(reading,EditorView.Design,false);
+    }
+    private void StoreRendererReading(ReadingPosition reading,EditorView renderer,bool logical)
+    {
+        var side=reading.Location.Side;var path=reading.Location.Path;var view=State.ViewFor(side,path);
+        if(renderer==EditorView.Code){view.CodeReading=reading;State.CodeReadingResources[side]=path;}
+        else{view.DesignReading=reading;State.DesignReadingResources[side]=path;}
+        if(logical){view.Reading=reading;State.ReadingResources[side]=path;}
     }
     private void CaptureDesignReading(BookSide side,ScrollViewer scroll)
     {
@@ -52,8 +78,9 @@ public sealed partial class StudioWindow
         var target=candidates.FirstOrDefault(p=>p.Top+p.Control.Bounds.Height>=scroll.Offset.Y);
         if(target.Control==null)return;
         var location=(DocumentLocation)target.Control.Tag!;
-        StoreReading(new(location with {BlockIndex=target.Key.Index,SourceOffset=null},Math.Clamp((scroll.Offset.Y-target.Top)/Math.Max(1,target.Control.Bounds.Height),0,1)));
-        NavigationChanged(side,true);
+        var reading=new ReadingPosition(location with {BlockIndex=target.Key.Index,SourceOffset=null},Math.Clamp((scroll.Offset.Y-target.Top)/Math.Max(1,target.Control.Bounds.Height),0,1));
+        var active=ReadingInput(side)==EditorView.Design;StoreRendererReading(reading,EditorView.Design,active);
+        if(active){FollowSplitViewport(reading,EditorView.Design);NavigationChanged(side,true);}
     }
     private void CaptureCodeReading(BookSide side)
     {
@@ -68,9 +95,20 @@ public sealed partial class StudioWindow
         else{editor=editors[0];offset=editor.VerticalOffset;}
         var location=(DocumentLocation)editor.Tag!;var buffer=Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==location.Path);if(buffer==null)return;
         var height=Math.Max(1,editor.TextArea.TextView.DefaultLineHeight);var line=Math.Clamp((int)(offset/height)+1,1,editor.Document.LineCount);
-        var view=State.ViewFor(side,buffer.Path);view.SourceHorizontalOffset=editor.HorizontalOffset;
-        StoreReading(new(SourceLocation(buffer,editor.Document.GetLineByNumber(line).Offset),(offset%height)/height));
-        NavigationChanged(side,true);
+        var view=State.ViewFor(side,buffer.Path);view.SourceHorizontalOffset=editor.HorizontalOffset+(outer?.Offset.X??0);
+        var sourceLine=editor.Document.GetLineByNumber(line);var x=editor.HorizontalOffset;
+        if(outer?.Content is Control canvas&&editor.TextArea.TextView.TranslatePoint(default,canvas) is {} origin)x+=Math.Max(0,outer.Offset.X-origin.X);
+        var hit=editor.TextArea.TextView.GetPosition(new Point(x,offset+height*.1));
+        var raw=hit is {} position&&position.Line==line?editor.Document.GetOffset(position.Line,position.Column):sourceLine.Offset;
+        var sourceLocation=SourceLocation(buffer,raw);
+        if(sourceLocation.BlockIndex==null&&buffer.Error==null&&Session.BookFor(side)?.AllDocuments.Any(d=>d.Path==buffer.Path)==true)
+        {
+            var opening=SourceLocationModel(buffer).Blocks.Select(b=>b.SourceReference?.Position.Index).FirstOrDefault(p=>p>=raw&&p<=sourceLine.EndOffset);
+            if(opening is {} start)sourceLocation=SourceLocation(buffer,start);
+        }
+        var reading=new ReadingPosition(sourceLocation,(offset%height)/height);var active=ReadingInput(side)==EditorView.Code;
+        StoreRendererReading(reading,EditorView.Code,active);
+        if(active){FollowSplitViewport(reading,EditorView.Code);NavigationChanged(side,true);}
     }
     private void CapturePdfReading()
     {
@@ -88,24 +126,20 @@ public sealed partial class StudioWindow
             var active=State.ResourceFor(side,book);if(active==null)continue;
             var path=State.Scope==BookViewScope.EntireEpub&&State.ReadingResources.TryGetValue(side,out var remembered)&&book.Documents.Any(d=>d.Path==remembered)?remembered:active;
             var view=State.ViewFor(side,path);var reading=view.Reading??(view.Position==null?null:new ReadingPosition(view.Position));
-            if(reading?.Location is {} location)
+            var independent=HasSplit(side,active)&&!State.IsSplitScrollLinked(side);
+            ReadingPosition? RendererReading(EditorView renderer)
             {
-                if(CodeEditors.TryGetValue(side+":"+path,out var code))
-                {
-                    var buffer=Session.Open(side,path);var offset=ResolveSourceOffset(buffer,location,0);var line=code.Document.GetLineByOffset(offset).LineNumber;
-                    var y=(line-1+reading.Fraction)*code.TextArea.TextView.DefaultLineHeight;
-                    if(_codeBookScrolls.TryGetValue(side,out var outer)&&outer.Content is Control content)
-                        outer.Offset=new(outer.Offset.X,(code.TranslatePoint(default,content)?.Y??0)+y);
-                    else code.ScrollToVerticalOffset(y);
-                    code.ScrollToHorizontalOffset(view.SourceHorizontalOffset);
-                }
-                var semantic=location.BlockIndex==null&&location.ElementId==null&&view.Position is {BlockIndex:not null} caret?caret:location;
-                var index=semantic.BlockIndex;
-                if(index==null)
-                {using var model=new DesignDocument(Session.Open(side,path).ValidPreview);index=model.BlockAtAnchor(semantic.ElementId,semantic.SourceOffset);}
-                if(index is {} block&&_designAnchors.TryGetValue((side,path,block),out var target)&&target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is {} scroll&&scroll.Content is Control surface)
-                    scroll.Offset=new(scroll.Offset.X,(target.TranslatePoint(default,surface)?.Y??0)+reading.Fraction*target.Bounds.Height);
+                if(!independent)return reading;
+                var resources=renderer==EditorView.Code?State.CodeReadingResources:State.DesignReadingResources;
+                var resource=State.Scope==BookViewScope.EntireEpub&&resources.TryGetValue(side,out var saved)&&book.Documents.Any(d=>d.Path==saved)?saved:active;
+                var preference=State.ViewFor(side,resource);
+                return (renderer==EditorView.Code?preference.CodeReading:preference.DesignReading)??reading;
             }
+            RestoreCodeViewport(side,RendererReading(EditorView.Code));
+            var design=RendererReading(EditorView.Design);
+            if(design is {Location:{BlockIndex:null,ElementId:null}}&&Session.Open(side,design.Location.Path).Error!=null)
+                design=State.ViewFor(side,design.Location.Path).DesignReading;
+            RestoreDesignViewport(side,design);
         }
         foreach(var (key,target) in _designAnchors)
         {

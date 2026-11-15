@@ -140,6 +140,7 @@ public sealed partial class StudioWindow
 
     private void RebuildBookPane(BookSide side)
     {
+        foreach(var key in _pendingViewportReads.Keys.Where(k=>k.Side==side).ToArray())_pendingViewportReads.Remove(key);
         if(!_bookPanes.TryGetValue(side,out var host))return;
         if(_paneCleanup.Remove(side,out var actions))foreach(var cleanup in actions)cleanup();
         host.Content=null;
@@ -161,12 +162,13 @@ public sealed partial class StudioWindow
         var resource=Session.BookFor(buffer.Side)!.GetResourceCatalog().First(r=>r.Path==buffer.Path);
         var syntax=resource.Group==ResourceGroup.Styles?"CSS":resource.IsContent||resource.MediaType.EndsWith("xml",StringComparison.OrdinalIgnoreCase)?"XML":null;
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=syntax==null?null:HighlightingManager.Instance.GetDefinition(syntax), FontFamily = Mono, FontSize = state.SourceFontSize*state.Zoom, Padding = new Thickness(8), WordWrap=false };
-        source.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivateBookSource(buffer.Side,buffer.Path),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        source.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        source.AddHandler(PointerPressedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         source.Tag=new DocumentLocation(buffer.Side,buffer.Path);RestoreCodeSelection(buffer,source,state);
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         var syncing=false;
-        source.GotFocus += (_, _) =>{if(_rendering)return;state.ActiveSubview=EditorView.Code;ActivateBookSource(buffer.Side,buffer.Path);SelectCodeParagraph(buffer,source.CaretOffset);};
-        source.TextArea.TextView.ScrollOffsetChanged+=(_,_)=>CaptureCodeReading(buffer.Side);
+        source.TextArea.GotFocus += (_, _) =>{if(_rendering)return;ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);SelectCodeParagraph(buffer,source.CaretOffset);};
+        source.TextArea.TextView.ScrollOffsetChanged+=(_,_)=>QueueViewportReading(buffer.Side,EditorView.Code);
         source.TextArea.SelectionChanged += (_, _) =>
         {
             if(syncing||_rendering||_restoringLocations||source.Text!=buffer.Draft)return;
@@ -217,7 +219,10 @@ public sealed partial class StudioWindow
             stack.Children.Add(LiveCode(buffer));
         }
         var scroll=new ScrollViewer{Content=stack};_codeBookScrolls[buffers[0].Side]=scroll;
-        scroll.ScrollChanged+=(_,_)=>CaptureCodeReading(buffers[0].Side);return scroll;
+        void ActivateCode(){ActivateRenderedSubview(buffers[0].Side,State.ActiveResources.GetValueOrDefault(buffers[0].Side,buffers[0].Path),EditorView.Code);}
+        scroll.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivateCode(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        scroll.AddHandler(PointerPressedEvent,(_,_)=>ActivateCode(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        scroll.ScrollChanged+=(_,_)=>QueueViewportReading(buffers[0].Side,EditorView.Code);return scroll;
     }
     private Control LiveDesignDocuments(SourceBuffer[] buffers)
     {
@@ -249,11 +254,11 @@ public sealed partial class StudioWindow
                 FontStyle=formatting.GetValueOrDefault("font-style") is "italic" or "oblique"?FontStyle.Italic:FontStyle.Normal };
             AddInlines(display.Inlines!, element, positions:positions,side:buffer.Side);
             display.Tag=new DocumentLocation(buffer.Side,buffer.Path,string.IsNullOrEmpty(element.Id)?null:element.Id){SourceOffset=element.SourceReference?.Position.Index};
-            display.GotFocus+=(_,_)=>{if(!retired&&!_rendering&&!_restoringLocations)SelectParagraph(buffer,blockIndex);};
+            display.GotFocus+=(_,_)=>{if(!retired&&!_rendering&&!_restoringLocations){ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Design);SelectParagraph(buffer,blockIndex);}};
             var updatingDisplay=false;
             display.PropertyChanged+=(_,e)=>
             {if(!updatingDisplay&&!retired&&!_rendering&&!_restoringLocations&&renderedRevision==buffer.Revision&&(e.Property==SelectableTextBlock.SelectionStartProperty||e.Property==SelectableTextBlock.SelectionEndProperty))CaptureDesignSelection(buffer,blockIndex,element.Id,display.SelectionStart,display.SelectionEnd,element.TextContent.Length);};
-            display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,_)=>SelectParagraph(buffer,blockIndex),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+            display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Design);SelectParagraph(buffer,blockIndex);},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
             if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display);_designAnchors[(buffer.Side,buffer.Path,index)]=display;continue; }
             var edit = new TextBox { Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, CaretBrush=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Tag=display.Tag,Children={display,edit} };
@@ -267,7 +272,7 @@ public sealed partial class StudioWindow
                 CaptureDesignSelection(buffer,blockIndex,element.Id,anchor,edit.CaretIndex,element.TextContent.Length);
             }
             edit.PropertyChanged+=(_,e)=>{if(e.Property==TextBox.CaretIndexProperty||e.Property==TextBox.SelectionStartProperty||e.Property==TextBox.SelectionEndProperty)RememberDesignSelection();};
-            edit.GotFocus += (_, _) => { _activeText=edit;State.ViewFor(buffer.Side,buffer.Path).ActiveSubview=EditorView.Design;SelectParagraph(buffer,blockIndex);RememberDesignSelection(); };
+            edit.GotFocus += (_, _) => { _activeText=edit;ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Design);SelectParagraph(buffer,blockIndex);RememberDesignSelection(); };
             edit.TextChanged += (_, _) =>
             {
                 if(retired||_rendering || (edit.Text??"")==element.TextContent)return;
@@ -287,13 +292,13 @@ public sealed partial class StudioWindow
         }
         }
         var scroll = new ScrollViewer { Content=flow };
-        scroll.ScrollChanged+=(_,_)=>CaptureDesignReading(buffers[0].Side,scroll);
+        scroll.ScrollChanged+=(_,_)=>QueueViewportReading(buffers[0].Side,EditorView.Design);
         scroll.AddHandler(PointerWheelChangedEvent,(_,_)=>
         {
-            var path=State.ReadingResources.GetValueOrDefault(buffers[0].Side,buffers[0].Path);
-            ActivateBookSource(buffers[0].Side,path);
-            State.ViewFor(buffers[0].Side,path).ActiveSubview=EditorView.Design;
+            var path=State.DesignReadingResources.GetValueOrDefault(buffers[0].Side,buffers[0].Path);
+            ActivateRenderedSubview(buffers[0].Side,path,EditorView.Design);
         },Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        scroll.AddHandler(PointerPressedEvent,(_,_)=>ActivateRenderedSubview(buffers[0].Side,State.DesignReadingResources.GetValueOrDefault(buffers[0].Side,buffers[0].Path),EditorView.Design),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         foreach(var buffer in buffers)_scrolls[buffer.Side+":"+buffer.Path]=scroll;
         if(!State.ShowRuler)return scroll;
         var ruled=new Grid { RowDefinitions=new("20,*") };
@@ -318,6 +323,7 @@ public sealed partial class StudioWindow
     }
     private void CleanupLiveViews()
     {
+        _pendingViewportReads.Clear();
         foreach(var actions in _paneCleanup.Values)foreach(var cleanup in actions)cleanup();_paneCleanup.Clear();_bookPanes.Clear();
         _designAnchors.Clear();
         _designRenderRevisions.Clear();

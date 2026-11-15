@@ -19,6 +19,8 @@ public sealed partial class WorkspaceState
             ShowRuler=saved?.ShowRuler??false,DarkPaper=saved?.DarkPaper??false,RibbonCollapsed=saved?.RibbonCollapsed??false,InspectorPinned=saved?.InspectorPinned??false,NavigatorPinned=saved?.NavigatorPinned??false,
             RibbonTab=saved?.RibbonTab is >=0 and <=6?saved.RibbonTab:fallbackMode==WorkMode.Edit?1:3
         };
+        foreach(var side in Enum.GetValues<BookSide>())
+            if(saved?.SplitScrollLinks?.TryGetValue(side,out var linked)==true)state.SplitScrollLinks[side]=linked;
         if(state.Mode==WorkMode.Edit&&after==null)state.Mode=WorkMode.Compare;
         if(state.Mode==WorkMode.Edit&&after!=null)state.ActiveSide=BookSide.Revision;
         if(state.ActiveSide==BookSide.Original&&before==null)state.ActiveSide=BookSide.Revision;
@@ -66,6 +68,8 @@ public sealed partial class WorkspaceState
                     Editor=view.Editor is {} editor&&Enum.IsDefined(editor)?editor:null,
                     SelectionStart=selectionStart,SelectionEnd=selectionEnd,Selection=selection,
                     Reading=view.Reading?.Location is {} reading?new(NormalizeLocation(reading)!,Finite(view.Reading.Fraction,0,1,0)):null,
+                    CodeReading=view.CodeReading?.Location is {} codeReading?new(NormalizeLocation(codeReading)!,Finite(view.CodeReading.Fraction,0,1,0)):null,
+                    DesignReading=view.DesignReading?.Location is {} designReading?new(NormalizeLocation(designReading)!,Finite(view.DesignReading.Fraction,0,1,0)):null,
                     SourceHorizontalOffset=Finite(view.SourceHorizontalOffset,0,1e9,0),ActiveSubview=view.ActiveSubview==EditorView.Code?EditorView.Code:EditorView.Design,
                     SourceFontSize=Finite(view.SourceFontSize,8,72,13),Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
                 };
@@ -78,6 +82,8 @@ public sealed partial class WorkspaceState
             if(book==null)continue;
             if(saved?.ActiveResources?.TryGetValue(side,out var path)==true&&IsTextResource(book,path))state.ActiveResources[side]=path;
             if(saved?.ReadingResources?.TryGetValue(side,out var readingPath)==true&&IsTextResource(book,readingPath)&&state.ViewFor(side,readingPath).Reading!=null)state.ReadingResources[side]=readingPath;
+            if(saved?.CodeReadingResources?.TryGetValue(side,out var codePath)==true&&IsTextResource(book,codePath)&&state.ViewFor(side,codePath).CodeReading!=null)state.CodeReadingResources[side]=codePath;
+            if(saved?.DesignReadingResources?.TryGetValue(side,out var designPath)==true&&book.AllDocuments.Any(d=>d.Path==designPath)&&state.ViewFor(side,designPath).DesignReading!=null)state.DesignReadingResources[side]=designPath;
             state.ResourceFor(side,book);
         }
         if(state.ActivePath is {} selected)

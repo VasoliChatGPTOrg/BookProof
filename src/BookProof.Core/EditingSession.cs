@@ -72,7 +72,7 @@ public sealed partial class EditingSession
         if(BookFor(side)!=null)
         {
             foreach(var key in Workspace.Documents.Keys.Where(k=>k.StartsWith(side+":",StringComparison.Ordinal)).ToArray())Workspace.Documents.Remove(key);
-            Workspace.ActiveResources.Remove(side);Workspace.ReadingResources.Remove(side);
+            Workspace.ActiveResources.Remove(side);Workspace.ReadingResources.Remove(side);Workspace.CodeReadingResources.Remove(side);Workspace.DesignReadingResources.Remove(side);
         }
         if (side == BookSide.Original) { Project.Before = book; Project.PageMapping = new(); }
         else { Project.After = book; _undo.Clear(); _redo.Clear(); }

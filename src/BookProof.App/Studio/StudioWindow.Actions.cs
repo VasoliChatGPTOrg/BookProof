@@ -201,6 +201,7 @@ public sealed partial class StudioWindow
                 case "sync-locked":SetSyncMode(SynchronizationMode.Locked);break;
                 case "sync-manual":SetSyncMode(SynchronizationMode.Manual);break;
                 case "sync-now":await StartSynchronization(true);break;
+                case "split-scroll-link":ToggleSplitScrolling();break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 case "auto-panels":RestoreAutomaticPanels();break;
                 case "refresh-outline":RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";break;

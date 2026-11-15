@@ -53,6 +53,8 @@ public sealed class DocumentViewState
     public DocumentLocation? Position { get; set; }
     public DocumentSelection? Selection {get;set;}
     public ReadingPosition? Reading {get;set;}
+    public ReadingPosition? CodeReading {get;set;}
+    public ReadingPosition? DesignReading {get;set;}
     public double SourceHorizontalOffset {get;set;}
     public EditorView ActiveSubview {get;set;}=EditorView.Design;
 }
@@ -87,6 +89,10 @@ public sealed partial class WorkspaceState
     public PdfViewState PdfView {get;set;}=new();
     public Dictionary<BookSide,string> ActiveResources { get; set; }=[];
     public Dictionary<BookSide,string> ReadingResources {get;set;}=[];
+    public Dictionary<BookSide,string> CodeReadingResources {get;set;}=[];
+    public Dictionary<BookSide,string> DesignReadingResources {get;set;}=[];
+    public Dictionary<BookSide,bool> SplitScrollLinks {get;set;}=[];
+    public bool IsSplitScrollLinked(BookSide side)=>SplitScrollLinks?.GetValueOrDefault(side,true)??true;
     public Dictionary<string, DocumentViewState> Documents { get; set; } = new(StringComparer.Ordinal);
     public DocumentViewState ViewFor(BookSide side, string path)
     {

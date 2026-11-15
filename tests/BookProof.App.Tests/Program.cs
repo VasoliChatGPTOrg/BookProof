@@ -1347,9 +1347,9 @@ Test("Locked synchronization follows semantic caret and scrolling without replac
     var offset=leader.Text.IndexOf("Paragraph 20",StringComparison.Ordinal)+5;leader.CaretOffset=offset;Pump(studio.SynchronizationTask);
     Check(studio.State.ViewFor(BookSide.Original,"second.xhtml").Position?.TextOffset==5,studio.GlobalStatus.Text!);
     Check(leader.IsKeyboardFocusWithin&&peer.CaretOffset==offset&&ReferenceEquals(peer,studio.CodeEditors["Original:second.xhtml"]));
-    leader.ScrollToVerticalOffset(leader.TextArea.TextView.DefaultLineHeight*25);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();Pump(studio.SynchronizationTask);
-    Check(Math.Abs(peer.VerticalOffset-leader.VerticalOffset)<2,"Locked source scrolling failed");
-    Pump(studio.ExecuteAsync("sync-manual"));var y=peer.VerticalOffset;leader.ScrollToVerticalOffset(0);Dispatcher.UIThread.RunJobs();Pump(studio.SynchronizationTask);Check(Math.Abs(peer.VerticalOffset-y)<2);
+    ScrollSource(leader,leader.TextArea.TextView.DefaultLineHeight*25);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();Pump(studio.SynchronizationTask);
+    Check(leader.VerticalOffset>0&&peer.VerticalOffset>0&&Math.Abs(peer.VerticalOffset-leader.VerticalOffset)<2,"Locked source scrolling failed");
+    Pump(studio.ExecuteAsync("sync-manual"));var y=peer.VerticalOffset;ScrollSource(leader,0);Dispatcher.UIThread.RunJobs();Pump(studio.SynchronizationTask);Check(Math.Abs(peer.VerticalOffset-y)<2);
     studio.CloseTestSession();
 });
 Test("Manual synchronization supports every PDF pair and leaves the excluded book editor untouched", () =>
@@ -1585,6 +1585,75 @@ Test("Linked element selection supports a read-only original without changing ei
     studio.CloseTestSession();
 });
 
+Test("Split scrolling follows semantic positions in both directions without moving selection or focus", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("current-html"));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-split"));
+    var code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();code.CaretOffset=code.Text.IndexOf("Paragraph 1:",StringComparison.Ordinal);var caret=code.CaretOffset;var selection=code.SelectionLength;
+    foreach(var flowName in new[]{"pages","continuous"})
+    {
+        Pump(studio.ExecuteAsync(flowName));code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();Pump(Task.Delay(30));
+        var block=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {ElementId:"target-paragraph"});var scroll=block.GetVisualAncestors().OfType<ScrollViewer>().First();
+        var line=code.Document.GetLineByOffset(code.Text.IndexOf("Paragraph 15:",StringComparison.Ordinal)).LineNumber;
+        ScrollSource(code,(line-1)*code.TextArea.TextView.DefaultLineHeight);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
+        Check(scroll.Offset.Y>0&&studio.State.ViewFor(BookSide.Revision,"second.xhtml").DesignReading?.Location.BlockIndex==studio.State.ViewFor(BookSide.Revision,"second.xhtml").CodeReading?.Location.BlockIndex,$"{flowName}: y={scroll.Offset.Y}, code={studio.State.ViewFor(BookSide.Revision,"second.xhtml").CodeReading}, design={studio.State.ViewFor(BookSide.Revision,"second.xhtml").DesignReading}, mode={studio.State.ViewFor(BookSide.Revision,"second.xhtml").ActiveSubview}, offset={code.VerticalOffset}/{code.TextArea.TextView.ScrollOffset.Y}, bounds={code.Bounds}, lines={code.Document.LineCount}, same={ReferenceEquals(code,studio.CodeEditors["Revision:second.xhtml"])}, height={code.TextArea.TextView.DefaultLineHeight}");
+        Check(code.IsKeyboardFocusWithin&&code.CaretOffset==caret&&code.SelectionLength==selection&&!studio.Session.HasDrafts);
+        studio.State.ViewFor(BookSide.Revision,"second.xhtml").ActiveSubview=EditorView.Design;
+        var candidate=studio.EditorHost.GetVisualDescendants().OfType<Grid>().First(c=>c.Tag is DocumentLocation {Path:"second.xhtml"}&&c.Children.OfType<TextBox>().Any(t=>t.Text?.StartsWith("Paragraph 25:")==true));
+        scroll.Offset=new(0,candidate.TranslatePoint(default,(Control)scroll.Content!)!.Value.Y);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
+        var mapped=code.TextArea.TextView.GetVisualPosition(new AvaloniaEdit.TextViewPosition(code.Document.GetLineByOffset(code.Text.IndexOf("Paragraph 25:",StringComparison.Ordinal)).LineNumber,1),AvaloniaEdit.Rendering.VisualYPosition.LineMiddle)-code.TextArea.TextView.ScrollOffset;
+        Check(code.VerticalOffset>0&&mapped.Y>=0&&mapped.Y<=code.TextArea.TextView.Bounds.Height,"The semantic target is outside the source viewport");
+        Check(code.CaretOffset==caret&&code.IsKeyboardFocusWithin&&code.SelectionLength==selection);
+        var y=scroll.Offset.Y;var sourceY=code.VerticalOffset;for(var i=0;i<4;i++){studio.UpdateLayout();Dispatcher.UIThread.RunJobs();}
+        Check(Math.Abs(scroll.Offset.Y-y)<1&&Math.Abs(code.VerticalOffset-sourceY)<1,"Split scrolling oscillated after layout callbacks");
+    }
+    studio.CloseTestSession();
+});
+Test("Split scrolling can stay independent across view rebuild and project reopen without losing a draft", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("current-html"));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-split"));
+    Pump(studio.ExecuteAsync("split-scroll-link"));Check(!studio.State.IsSplitScrollLinked(BookSide.Revision)&&!studio.Commands["split-scroll-link"].OfType<MenuItem>().Single().IsChecked);
+    var code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Paragraph 1:","Pending paragraph 1:"));Pump(Task.Delay(350));
+    var block=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {ElementId:"target-paragraph"});var scroll=block.GetVisualAncestors().OfType<ScrollViewer>().First();var initial=scroll.Offset.Y;
+    ScrollSource(code,code.TextArea.TextView.DefaultLineHeight*15);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();Check(Math.Abs(scroll.Offset.Y-initial)<1);
+    studio.State.ViewFor(BookSide.Revision,"second.xhtml").ActiveSubview=EditorView.Design;
+    var candidate=studio.EditorHost.GetVisualDescendants().OfType<Grid>().First(c=>c.Tag is DocumentLocation {Path:"second.xhtml"}&&c.Children.OfType<TextBox>().Any(t=>t.Text?.StartsWith("Paragraph 25:")==true));
+    scroll.Offset=new(0,candidate.TranslatePoint(default,(Control)scroll.Content!)!.Value.Y);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();var y=scroll.Offset.Y;var sourceY=code.VerticalOffset;
+    Pump(studio.RefreshLiveAsync());code=studio.CodeEditors["Revision:second.xhtml"];scroll=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().GetVisualAncestors().OfType<ScrollViewer>().First();
+    Check(Math.Abs(code.VerticalOffset-sourceY)<2&&Math.Abs(scroll.Offset.Y-y)<2&&buffer.Modified&&buffer.Draft.Contains("Pending paragraph 1:"));
+    Pump(studio.ExecuteAsync("split-scroll-link"));Check(Math.Abs(code.VerticalOffset-sourceY)<2&&Math.Abs(scroll.Offset.Y-y)<2,"Enabling linkage jumped before navigation");Pump(studio.ExecuteAsync("split-scroll-link"));
+    var path=Path.Combine(temp,"independent-split.bookproof");Pump(studio.SaveProjectToAsync(path));var loaded=new StudioWindow("edit",false);loaded.Show();Pump(loaded.LoadProjectLiveAsync(path));
+    var restored=loaded.CodeEditors["Revision:second.xhtml"];var restoredScroll=loaded.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().GetVisualAncestors().OfType<ScrollViewer>().First();
+    Check(!loaded.State.IsSplitScrollLinked(BookSide.Revision)&&Math.Abs(restored.VerticalOffset-sourceY)<2&&Math.Abs(restoredScroll.Offset.Y-y)<2);
+    loaded.CloseTestSession();studio.CloseTestSession();
+});
+Test("Split scrolling spans resources while retaining Split presentation and cannot follow invalid Code", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-split"));
+    var code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();Check(studio.State.Editor==EditorView.Split&&studio.State.ActivePath=="second.xhtml",$"Actual {studio.State.Editor}/{studio.State.ActivePath}; focus={code.IsKeyboardFocusWithin}; document={studio.State.ViewFor(BookSide.Revision,"second.xhtml").Editor}");
+    var outer=code.GetVisualAncestors().OfType<ScrollViewer>().First(s=>s.Content is StackPanel);var block=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {ElementId:"target-paragraph"});var scroll=block.GetVisualAncestors().OfType<ScrollViewer>().First();
+    outer.Offset=new(0,code.TranslatePoint(default,(Control)outer.Content!)!.Value.Y+code.TextArea.TextView.DefaultLineHeight*22);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
+    Check(studio.State.DesignReadingResources[BookSide.Revision]=="second.xhtml"&&scroll.Offset.Y>0&&code.IsKeyboardFocusWithin);
+    code.Text="<html";Pump(Task.Delay(350));scroll=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().GetVisualAncestors().OfType<ScrollViewer>().First();var before=scroll.Offset.Y;
+    outer.Offset=default;studio.UpdateLayout();Dispatcher.UIThread.RunJobs();Check(code.Text=="<html"&&studio.Session.Open(BookSide.Revision,"second.xhtml").Error!=null&&Math.Abs(scroll.Offset.Y-before)<1);
+    studio.CloseTestSession();
+});
+
+Test("Split scrolling preferences remain independent per source with read-only originals", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("current-html"));
+    studio.ActivateBookSource(BookSide.Original,"second.xhtml");Pump(studio.ExecuteAsync("view-split"));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-split"));
+    var original=studio.CodeEditors["Original:second.xhtml"];var revision=studio.CodeEditors["Revision:second.xhtml"];
+    var originalFlow=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single(f=>f.Children.Any(c=>c.Tag is DocumentLocation {Side:BookSide.Original}));var originalScroll=originalFlow.GetVisualAncestors().OfType<ScrollViewer>().First();
+    original.TextArea.Focus();Pump(studio.ExecuteAsync("split-scroll-link"));var start=originalScroll.Offset.Y;ScrollSource(original,original.TextArea.TextView.DefaultLineHeight*15);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
+    Check(original.IsReadOnly&&original.VerticalOffset>0&&Math.Abs(originalScroll.Offset.Y-start)<1&&!studio.State.IsSplitScrollLinked(BookSide.Original));
+    var originalY=original.VerticalOffset;revision.TextArea.Focus();Pump(Task.Delay(30));
+    Check(studio.State.IsSplitScrollLinked(BookSide.Revision)&&studio.Commands["split-scroll-link"].OfType<MenuItem>().Single().IsChecked);
+    ScrollSource(revision,revision.TextArea.TextView.DefaultLineHeight*15);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
+    var revised=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single(f=>f.Children.Any(c=>c.Tag is DocumentLocation {Side:BookSide.Revision}));
+    Check(revised.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y>0&&Math.Abs(original.VerticalOffset-originalY)<1&&Math.Abs(originalScroll.Offset.Y-start)<1&&!studio.Session.HasDrafts);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -1624,6 +1693,10 @@ Book NavigationBook()=>Task.Run(async()=>
     book.Resources["nav.xhtml"]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>");
     return await Book.LoadBytesAsync(book.Name,await book.ExportBytesAsync());
 }).GetAwaiter().GetResult();
+void ScrollSource(AvaloniaEdit.TextEditor editor,double y)
+{
+    var scroll=editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First(s=>s.GetVisualAncestors().Contains(editor));scroll.Offset=new(scroll.Offset.X,y);
+}
 void RunFind(StudioWindow studio,string query,int scope)
 {
     Pump(studio.ExecuteAsync("find"));studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=scope;

@@ -9,7 +9,7 @@ Design caret/selection maps back through inline tags and entities to source
 boundaries. Both directions retain the anchor/active endpoint, including reverse
 selections. Source navigation scrolls the other representation into view without
 moving keyboard focus. Explicit element selection is distinct from optional
-continuous viewport linkage (CODE-13).
+[continuous viewport linkage](LINKED-SCROLLING.md) (CODE-13).
 
 The paragraph Inspector retains paragraph-style editing. Structure and CSS inspect
 the actual innermost source element when a valid range is available, including its

@@ -52,10 +52,9 @@ mark any listed feature as implemented.
 
 ## Verified progress
 
-- Completed: MODE-05, MODE-06, FLOW-06, SYNC-01, SYNC-02, DIFF-06, DIFF-07, DIFF-09 and CODE-12.
+- Completed: MODE-05, MODE-06, FLOW-06, SYNC-01, SYNC-02, DIFF-06, DIFF-07, DIFF-09, CODE-12 and CODE-13.
 - Remaining priority work includes stable diff selection/staleness (DIFF-13),
-  complete navigation in every scope (FLOW-12), optional within-pane Code/Design
-  scrolling (CODE-13), and richer PDF anchor/provenance and
+  complete navigation in every scope (FLOW-12), and richer PDF anchor/provenance and
   numbering/retention behavior (PDF-06/PDF-07/PDF-12).
 
 Use COMPLETED.md for exact verification evidence. This progress record does not

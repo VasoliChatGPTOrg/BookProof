@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("split-scroll-link","Toggle Code and Design linked scrolling","Synchronization"),
         new("sync-locked","Locked synchronization: follow navigation","Synchronization"),new("sync-manual","Manual synchronization: keep independent positions","Synchronization"),new("sync-now","Sync now from the active source","Synchronization","Ctrl/Cmd+Shift+J"),
         new("sync-books","Sync group: Original + Revision","Synchronization"),new("sync-pdf-original","Sync group: PDF + Original","Synchronization"),new("sync-pdf-revision","Sync group: PDF + Revision","Synchronization"),new("sync-all","Sync group: PDF + Original + Revision","Synchronization"),
         new("open-original","Open original book","File"),new("open-revision","Open revision EPUB","File"),new("open-pdf","Open original PDF","File"),new("open-project","Open project","File"),
@@ -43,6 +44,7 @@ public sealed partial class StudioWindow
         var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
         if(id=="sync-now")return SyncUnavailable();
+        if(id=="split-scroll-link")return SplitScrollingUnavailable();
         if(id is "save" or "export")return FileCommandUnavailable(id);
         if(id.StartsWith("select-style:",StringComparison.Ordinal))return CanApplyNamedStyle()?null:"Select a writable revision paragraph first.";
         if(id.StartsWith("pdf-",StringComparison.Ordinal)||id is "set-anchor" or "remove-anchor" or "reset-anchors")
