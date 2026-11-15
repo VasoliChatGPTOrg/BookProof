@@ -279,3 +279,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] FIND-02 Separate rendered-text and raw-source searches to avoid surprising matches in tags or hidden content.
   - Evidence: Find independently selects Raw source or Rendered proofreading text. Inline/entity matches map to actual source ranges while tags/attributes/hidden content are excluded in rendered mode; invalid resources, unmapped text and cross-file spans are explicit. Bounded worker snapshots preserve drafts/originals and reject stale results. Corrected shared CR-only source-end mapping. Zero-warning Release build, all 92 core checks and focused native representation/navigation regression pass. See docs/FIND-REPRESENTATIONS.md.
 
+- [x] FIND-03 Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics.
+  - Evidence: Bottom Find Options exposes case, Unicode whole-word and bounded .NET regex modes with explicit status and unchanged-pattern matching. Invalid/timeout patterns report failure, zero-length matches navigate carets, and Changes retains its separate filter. Zero-warning Release build, all 93 core checks and native live-option/count/error/minimum-size regression pass. See docs/FIND-OPTIONS.md.
+

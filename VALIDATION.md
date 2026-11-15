@@ -5,9 +5,9 @@
 Verified locally using .NET SDK 10.0.404:
 
 - Fresh Release solution build: zero warnings/errors.
-- Core regression suite: 90 passing checks, including semantic styles, clean CSS,
+- Core regression suite: 93 passing checks, including semantic styles, clean CSS,
   export/reimport, draft safety, and transactional Undo.
-- Native GUI suite: 140 passing checks, including an assembly/resource check that
+- Native GUI suite: 142 passing checks, including an assembly/resource check that
   the retired MainWindow GUI is absent and normal/demo startup uses StudioWindow.
 - Crash reporting: five isolated child-process checks cover startup, UI, managed
   thread, unobserved task, and blocked application-folder fallback.
@@ -22,6 +22,10 @@ Verified locally using .NET SDK 10.0.404:
 - The full run also includes DESIGN-07 original reading/copy across all twelve
   view/scope/flow combinations, SAVE-07 export isolation and CODE-03 local XHTML
   completion with native popup/prefix/Escape/Undo and stale-context guards.
+- The full run also covers CODE-04 exact syntax diagnostics and FIND-02 rendered
+  versus raw source search, including the shared CR-only source mapping fix.
+- FIND-03 passes the focused native options/minimum-size check and core Unicode,
+  whole-word, regex syntax/timeout and zero-length match regressions.
 - VALID-08 additionally passes the focused native internal-check scope regression.
   The external EPUBCheck workflow is documented; EPUBCheck itself was not run.
 - Remote Actions results for these pushes could not be read: this environment

@@ -2347,6 +2347,19 @@ Test("Find representation separates rendered draft text from raw attributes hidd
     representation.SelectedIndex=0;RunFind(studio,"VisibleUnique",0);Check(list.ItemCount==1&&buffer.Error!=null);studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=2;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(!representation.IsEnabled);studio.CloseTestSession();
 });
 
+Test("Find options expose case word and regex modes without normalizing text or claiming invalid regex success", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var source=buffer.Draft;var offset=source.IndexOf("judgement",StringComparison.Ordinal);var draft=source[..offset]+"Čaj čaj čajnik ć c\u0301"+source[(offset+9)..];studio.Session.UpdateDraft(buffer,draft);
+    var matchCase=studio.FindControl<MenuItem>("StudioFindMatchCase")!;var whole=studio.FindControl<MenuItem>("StudioFindWholeWord")!;var regex=studio.FindControl<MenuItem>("StudioFindRegex")!;var results=studio.FindControl<ListBox>("StudioFindResults")!;
+    RunFind(studio,"čaj",0);Check(results.ItemCount==3);matchCase.IsChecked=true;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(results.ItemCount==2);
+    whole.IsChecked=true;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(results.ItemCount==1);matchCase.IsChecked=false;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(results.ItemCount==2);
+    regex.IsChecked=true;RunFind(studio,"čaj(?:nik)?",0);Check(results.ItemCount==3&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains(".NET regex"));
+    RunFind(studio,"[",0);Check(results.ItemCount==0&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.StartsWith("Search failed:")&&buffer.Draft==draft&&buffer.Error==null);
+    regex.IsChecked=false;whole.IsChecked=false;RunFind(studio,"ć",0);Check(results.ItemCount==1&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("no normalization"));
+    studio.Width=980;studio.Height=680;studio.UpdateLayout();Check(results.Bounds.Height>=64,"Find options left no readable result area at minimum size");
+    studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=2;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(!studio.FindControl<Button>("StudioFindOptions")!.IsEnabled);studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(studio.FindControl<Button>("StudioFindOptions")!.IsEnabled&&buffer.Draft==draft);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

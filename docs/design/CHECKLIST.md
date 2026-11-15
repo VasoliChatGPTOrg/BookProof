@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**92 completed · 99 remaining · 191 total**
+**93 completed · 98 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -154,7 +154,7 @@ to check freshness without changing files.
 | ☐ | [EPUB-11](FEATURES.md) | Book structure and resources | Allow a collapsed PDF source preview in Inspector while retaining the full third-pane workflow. |
 | ☑ | [FIND-01](COMPLETED.md) | Find and replace | Clearly identify whether search targets the current document, complete revision/EPUB, or changes. |
 | ☑ | [FIND-02](COMPLETED.md) | Find and replace | Separate rendered-text and raw-source searches to avoid surprising matches in tags or hidden content. |
-| ☐ | [FIND-03](FEATURES.md) | Find and replace | Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics. |
+| ☑ | [FIND-03](COMPLETED.md) | Find and replace | Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics. |
 | ☐ | [FIND-04](FEATURES.md) | Find and replace | Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors. |
 | ☐ | [FIND-05](FEATURES.md) | Find and replace | Replace previews the selection and affects only editable revision content; Replace all has preview and transactional Undo. |
 | ☐ | [FIND-06](FEATURES.md) | Find and replace | Text replacement across inline tags preserves structure; file boundaries and unsupported regex transformations produce clear errors. |

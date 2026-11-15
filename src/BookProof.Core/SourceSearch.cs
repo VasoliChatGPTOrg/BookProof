@@ -13,21 +13,20 @@ public sealed record SourceSearchResult(IReadOnlyList<SourceSearchMatch> Matches
 
 public static partial class SourceSearch
 {
-    public static SourceSearchResult Find(IReadOnlyList<SourceSearchInput> documents,string query,int limit=1000,CancellationToken ct=default)
+    public static SourceSearchResult Find(IReadOnlyList<SourceSearchInput> documents,string query,int limit=1000,CancellationToken ct=default,SourceSearchOptions? options=null)
     {
         if(limit<1)throw new ArgumentOutOfRangeException(nameof(limit));
-        var matches=new List<SourceSearchMatch>();if(query.Length==0)return new(matches,false);
+        var matches=new List<SourceSearchMatch>();if(query.Length==0)return new(matches,false);var settings=options??new();var pattern=SearchPattern(query,settings);
         foreach(var document in documents)
         {
-            ct.ThrowIfCancellationRequested();var source=document.Source;var starts=SearchLineStarts(source,ct);var position=0;
-            while(position<=source.Length-query.Length)
+            ct.ThrowIfCancellationRequested();var source=document.Source;var starts=SearchLineStarts(source,ct);
+            foreach(var (offset,length) in SearchMatches(source,query,settings,pattern,ct))
             {
-                ct.ThrowIfCancellationRequested();var offset=source.IndexOf(query,position,StringComparison.OrdinalIgnoreCase);if(offset<0)break;
                 if(matches.Count==limit)return new(matches,true);
                 var line=Array.BinarySearch(starts,offset);if(line<0)line=~line-1;
                 var excerptStart=Math.Max(0,offset-30);var excerptLength=Math.Min(source.Length-excerptStart,100);
                 var excerpt=new string(source.AsSpan(excerptStart,excerptLength).ToArray().Select(c=>char.IsControl(c)?' ':c).ToArray());
-                matches.Add(new(document,offset,query.Length,line+1,offset-starts[line]+1,excerpt));position=offset+query.Length;
+                matches.Add(new(document,offset,length,line+1,offset-starts[line]+1,excerpt));
             }
         }
         return new(matches,false);

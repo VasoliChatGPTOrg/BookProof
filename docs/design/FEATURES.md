@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**92 completed · 99 remaining · 191 total**
+**93 completed · 98 remaining · 191 total**
 
 [Full feature checkbox table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -19,7 +19,7 @@
 | ☑ | Synchronization | 2 | 0 |
 | ☐ | Review queue | 6 | 6 |
 | ☐ | Book structure and resources | 2 | 9 |
-| ☐ | Find and replace | 3 | 4 |
+| ☐ | Find and replace | 4 | 3 |
 | ☐ | Validation | 2 | 7 |
 | ☐ | Projects and export | 4 | 6 |
 | ☐ | Themes and icons | 4 | 10 |
@@ -174,7 +174,6 @@ Acceptance: Resource/DOM/CSS commands update the actual model and all affected r
 
 ## 12. Find and replace — P1/P2 — M03/M04/M05
 
-- [ ] FIND-03 Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics.
 - [ ] FIND-04 Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors.
 - [ ] FIND-05 Replace previews the selection and affects only editable revision content; Replace all has preview and transactional Undo.
 - [ ] FIND-06 Text replacement across inline tags preserves structure; file boundaries and unsupported regex transformations produce clear errors.

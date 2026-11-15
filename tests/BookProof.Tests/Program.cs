@@ -1194,6 +1194,21 @@ await Test("Rendered search separates visible text from raw markup hidden conten
     using var cancel=new CancellationTokenSource();cancel.Cancel();try{SourceSearch.FindRendered(new[]{input},"Needle",resources,ct:cancel.Token);throw new Exception("Ignored search cancellation");}catch(OperationCanceledException){}
     return Task.CompletedTask;
 });
+await Test("Find options preserve Unicode distinctions and bound literal whole-word regex and zero-length matching", () =>
+{
+    var text="Čaj čaj čajnik čaj_2 čaj2 čaj-čaj ć c\u0301 Жж жж";var input=new SourceSearchInput(BookSide.Revision,"source.txt",text,false);
+    int Count(string query,SourceSearchOptions? options=null)=>SourceSearch.Find(new[]{input},query,options:options).Matches.Count;
+    Check(Count("čaj")==7&&Count("čaj",new(MatchCase:true))==6&&Count("čaj",new(WholeWord:true))==4&&Count("čaj",new(true,true))==3);
+    Check(Count("ć")==1&&Count("c",new(WholeWord:true))==0&&Count("жж")==2&&Count("жж",new(MatchCase:true))==1);
+    Check(Count("čaj(?:nik|_2|2)",new(UseRegex:true))==3&&Count("čaj",new(WholeWord:true,UseRegex:true))==4);
+    var zero=SourceSearch.Find(new[]{input},"(?=čaj)",options:new(UseRegex:true));Check(zero.Matches.Count==7&&zero.Matches.All(m=>m.Length==0));
+    try{Count("[",new(WholeWord:true,UseRegex:true));throw new Exception("Invalid regex accepted");}catch(ArgumentException){}
+    var slow=input with {Source=new string('a',30000)+"!"};try{SourceSearch.Find(new[]{slow},"^(a+)+$",options:new(UseRegex:true));throw new Exception("Unbounded regex completed");}catch(System.Text.RegularExpressions.RegexMatchTimeoutException){}
+    var html=input with {Path="chapter.xhtml",Source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Č<em>aj</em> čajnik</p></body></html>",RequireXhtml=true};var resources=new Dictionary<BookSide,IReadOnlyDictionary<string,byte[]>>();
+    var rendered=SourceSearch.FindRendered(new[]{html},"čaj",resources,options:new(WholeWord:true));Check(rendered.Matches.Count==1&&rendered.Matches[0].Length>3);
+    var caret=SourceSearch.FindRendered(new[]{html},"(?=Čaj)",resources,options:new(MatchCase:true,UseRegex:true));Check(caret.Matches.Count==1&&caret.Matches[0].Length==0&&html.Source[caret.Matches[0].Offset]=='Č');
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

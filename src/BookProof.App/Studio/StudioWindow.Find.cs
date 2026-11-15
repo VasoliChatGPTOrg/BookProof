@@ -36,13 +36,26 @@ public sealed partial class StudioWindow
             new StackPanel {Spacing=2,Margin=new Thickness(6,3),Children={new TextBlock {Text=hit.Excerpt,TextTrimming=TextTrimming.CharacterEllipsis},Text(hit.Location,"muted")} })});
         AutomationProperties.SetName(results,"Find results");
         var layout=new Grid {RowDefinitions=new("Auto,Auto,*,Auto"),Margin=new Thickness(8)};
-        layout.Children.Add(Wrap(Named("StudioFind",Field("Find…",170)),scope,representation,Cmd("find-run","Find","search"),IconCommand("find-previous","Previous result","previous"),IconCommand("find-next","Next result","next")));
+        layout.Children.Add(Wrap(Named("StudioFind",Field("Find…",170)),scope,representation,BuildFindOptions(),Cmd("find-run","Find","search"),IconCommand("find-previous","Previous result","previous"),IconCommand("find-next","Next result","next")));
         Place(layout,Named("StudioFindStatus",new TextBlock {Text="Select a search target and enter text.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}}),1);
         Place(layout,results,2);
         var replace=Named("StudioReplace",Field("Replace…",170));replace.IsEnabled=false;
         var replaceOne=Cmd("replace","Replace","replace");var replaceAll=Cmd("replace-all","Replace all");replaceOne.IsEnabled=replaceAll.IsEnabled=false;
         Place(layout,new Expander {Header="Replacement tools",Content=Wrap(replace,replaceOne,replaceAll),IsEnabled=false},3);
         return layout;
+    }
+
+    private Control BuildFindOptions()
+    {
+        var menu=new ContextMenu();
+        foreach(var (name,title) in new[]{("StudioFindMatchCase","Match case"),("StudioFindWholeWord","Whole word"),("StudioFindRegex","Regular expression (.NET)")})
+        {
+            var item=Named(name,new MenuItem {Header=title,ToggleType=MenuItemToggleType.CheckBox});item.PropertyChanged+=(_,e)=>{if(e.Property==MenuItem.IsCheckedProperty)QueueFind(true);};menu.Items.Add(item);
+        }
+        menu.Items.Add(new Separator());menu.Items.Add(new MenuItem {Header="Unicode · no accent stripping or normalization",IsEnabled=false});
+        var button=Named("StudioFindOptions",new Button {Content="Options",ContextMenu=menu,MinHeight=27,Padding=new Thickness(6,3)});button.Click+=(_,_)=>menu.Open(button);
+        var help="Literal matching preserves exact Unicode characters. Whole word uses Unicode letters, marks, numbers and underscore as word characters. Regex uses culture-invariant .NET UTF-16 matching with multiline anchors, no implicit single-line dot, and a 250 ms timeout. No accent stripping or normalization is performed. Changes uses its own case-insensitive excerpt filter.";
+        AutomationProperties.SetName(button,"Find options");AutomationProperties.SetHelpText(button,help);ToolTip.SetTip(button,help);return button;
     }
 
     private void AttachFindActions()
@@ -68,8 +81,9 @@ public sealed partial class StudioWindow
         },Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
     }
     private int FindScope=>this.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex;
+    private SourceSearchOptions FindSettings=>new(this.FindControl<MenuItem>("StudioFindMatchCase")!.IsChecked==true,this.FindControl<MenuItem>("StudioFindWholeWord")!.IsChecked==true,this.FindControl<MenuItem>("StudioFindRegex")!.IsChecked==true);
     private bool FindRendered=>this.FindControl<ComboBox>("StudioFindRepresentation")!.SelectedIndex==1;
-    private string FindContext=>State.ActiveSide+":"+State.ActivePath+":"+State.PdfFocused+":"+FindScope+":"+FindRendered;
+    private string FindContext=>State.ActiveSide+":"+State.ActivePath+":"+State.PdfFocused+":"+FindScope+":"+FindRendered+":"+FindSettings;
     private void CancelFind()
     {_findGeneration++;_findCancellation?.Cancel();_findCancellation?.Dispose();_findCancellation=null;}
 
@@ -78,6 +92,7 @@ public sealed partial class StudioWindow
         if(Mockup||Session==null||_closed||_navigatingFind)return;
         if(!force&&(_findContext==FindContext||this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex!=2))return;
         this.FindControl<ComboBox>("StudioFindRepresentation")!.IsEnabled=FindScope!=2;
+        this.FindControl<Button>("StudioFindOptions")!.IsEnabled=FindScope!=2;
         _findContext=FindContext;CancelFind();
         _findCancellation=new();FindTask=RunFindAsync(_findGeneration,_findCancellation.Token);
     }
@@ -97,10 +112,10 @@ public sealed partial class StudioWindow
                     try{this.FindControl<TextBox>("StudioChangeSearch")!.Text="";FilterLiveChanges();}finally{_syncingChangeSearch=false;}
                 }
                 var targetCaption=FindScope==2?"Changes":FindScope==1?"Revision EPUB":"Current document · "+State.ActiveSide+" · "+(State.ActivePath??"no book selected");
-                SetFindResults([],targetCaption+" · enter text. "+(FindScope==2?"Committed change excerpt":FindRendered?"Rendered proofreading text":"Raw-source")+" search ignores case.");return;
+                SetFindResults([],targetCaption+" · enter text. "+(FindScope==2?"Committed change excerpt":FindRendered?"Rendered proofreading text":"Raw-source")+" search · "+(FindScope==2?"Ignore case":FindSettings.Description));return;
             }
             await Task.Delay(180,ct);ct.ThrowIfCancellationRequested();
-            var scope=FindScope;var rendered=FindRendered;_findSession=Session;
+            var scope=FindScope;var rendered=FindRendered;var settings=FindSettings;_findSession=Session;
             if(scope==2)
             {
                 if(_liveComparison==null){SetFindResults([],"Changes · open an original and revision to compare first.");return;}
@@ -137,23 +152,24 @@ public sealed partial class StudioWindow
                 target="Revision EPUB · "+book.Name;
                 foreach(var resource in book.GetResourceCatalog().Where(r=>rendered?r.IsContent:r.IsText))Add(BookSide.Revision,book,resource.Path);
             }
-            var result=rendered?await FindRenderedSnapshotAsync(inputs,query,resources,ct):await Task.Run(()=>SourceSearch.Find(inputs,query,ct:ct),ct);
+            var result=rendered?await FindRenderedSnapshotAsync(inputs,query,resources,settings,ct):await Task.Run(()=>SourceSearch.Find(inputs,query,ct:ct,options:settings),ct);
             if(generation!=_findGeneration||_closed)return;
             unreadable.AddRange(result.SkippedResources);
             var rows=result.Matches.Select(m=>new FindPanelResult(m.Excerpt,$"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {(m.Document.ReadOnly?"Read-only":"Revision source")}",m)).ToArray();
             var status=target+$" · {rows.Length}"+(result.Truncated?"+":"")+" results · "+(rendered?"rendered proofreading text from valid sources/drafts · opens Code range (may include markup)":"raw source including drafts · opens Code");
             if(result.Unmapped>0)status+=$" · {result.Unmapped} matches without a reliable source range";
             if(unreadable.Count>0)status+=$" · {unreadable.Count} "+(rendered?"skipped resources":"unreadable resources");
+            status+=" · "+settings.Description;
             SetFindResults(rows,status);ToolTip.SetTip(this.FindControl<TextBlock>("StudioFindStatus")!,status+(unreadable.Count>0?"\n"+string.Join("\n",unreadable):""));
         }
         catch(OperationCanceledException){ }
         catch(Exception ex){if(generation==_findGeneration&&!_closed)SetFindResults([],"Search failed: "+ex.Message);}
     }
 
-    private async Task<SourceSearchResult> FindRenderedSnapshotAsync(IReadOnlyList<SourceSearchInput> inputs,string query,IReadOnlyDictionary<BookSide,IReadOnlyDictionary<string,byte[]>> resources,CancellationToken ct)
+    private async Task<SourceSearchResult> FindRenderedSnapshotAsync(IReadOnlyList<SourceSearchInput> inputs,string query,IReadOnlyDictionary<BookSide,IReadOnlyDictionary<string,byte[]>> resources,SourceSearchOptions settings,CancellationToken ct)
     {
         await _renderedFindGate.WaitAsync(ct);
-        try{return await Task.Run(()=>SourceSearch.FindRendered(inputs,query,resources,ct:ct),ct);}
+        try{return await Task.Run(()=>SourceSearch.FindRendered(inputs,query,resources,ct:ct,options:settings),ct);}
         finally{_renderedFindGate.Release();}
     }
 

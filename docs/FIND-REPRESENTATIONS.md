@@ -3,8 +3,9 @@
 The compact bottom Find tool independently selects its target and representation.
 **Raw source** remains the default. It searches exact source characters, including
 tags, attributes, comments, hidden content and malformed drafts. **Rendered text**
-searches the native proofreading text projection. Both currently ignore case;
-configurable case/word/regex behavior remains FIND-03.
+searches the native proofreading text projection. Both default to case-insensitive literal matching; the
+[Options menu](FIND-OPTIONS.md) configures case, Unicode whole-word boundaries and
+bounded .NET regex matching independently.
 
 Rendered proofreading text joins inline text and decodes entities. It excludes
 head/script/style/template content, hidden/display-none/visibility-hidden content,
