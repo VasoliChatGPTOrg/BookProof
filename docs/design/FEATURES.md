@@ -154,7 +154,6 @@ Acceptance: Resource/DOM/CSS commands update the actual model and all affected r
 - [ ] FIND-04 Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors.
 - [ ] FIND-05 Replace previews the selection and affects only editable revision content; Replace all has preview and transactional Undo.
 - [ ] FIND-06 Text replacement across inline tags preserves structure; file boundaries and unsupported regex transformations produce clear errors.
-- [ ] FIND-07 Keep search in a compact bottom tool window instead of adding another permanent top toolbar.
 
 Acceptance: Search scope is explicit; replacement preserves markup, respects resource boundaries, and is reversible.
 

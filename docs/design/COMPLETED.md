@@ -270,3 +270,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] UI-05 Do not add a permanent Mode/Editor/Layout/Scope switchboard; expose these choices through context, menus, and shortcuts.
   - Evidence: Verified the existing M08 workspace contract through the complete 140-check native GUI run: editor switches stay below content, Mode/Presentation choices use menus, compact task ribbon behavior and three sources remain usable at minimum width. No permanent Mode/Editor/Layout/Scope row exists; source headers lead directly into content. This records an already-implemented requirement after acceptance review. See docs/WORKSPACE-HIERARCHY.md.
 
+- [x] FIND-07 Keep search in a compact bottom tool window instead of adding another permanent top toolbar.
+  - Evidence: Verified the existing bottom Find tool after the complete 140-check native GUI run: Ctrl/Cmd+F/Home/Panels opens the compact bottom tab, native source-scope regression checks readable result height and actual navigation, and query/draft/filter/PDF cases preserve document state. No permanent top Find toolbar is added. Remaining rendered/replace behavior stays in its own TODOs. See docs/WORKSPACE-HIERARCHY.md.
+
