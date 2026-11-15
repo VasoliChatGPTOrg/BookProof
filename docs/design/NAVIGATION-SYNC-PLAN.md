@@ -27,7 +27,7 @@ PDF linkage is page-based unless actual region coordinates exist.
 2. **Selected change navigation:** DIFF-06, DIFF-09, DIFF-13 and FLOW-12. Connect
    the queue, both book editors, Inspector, Correction and anchored PDF page;
    cross file boundaries and retain valid selection after edits/filters.
-3. **Linked scrolling and selection:** SYNC-01, SYNC-02, DIFF-07, CODE-12 and CODE-13. Use semantic
+3. **Linked scrolling and selection:** SYNC-01, SYNC-02, DIFF-07, CODE-12, CODE-13 and PDF-07. Use semantic
    anchors across different wrapping and file splits, preserve the input focus,
    and prevent recursive scrolling. Provide an explicit independent off switch.
 4. **PDF page linkage:** PDF-06, PDF-07 and PDF-12. Manage calibrated anchors,
@@ -52,10 +52,10 @@ mark any listed feature as implemented.
 
 ## Verified progress
 
-- Completed: MODE-05, MODE-06, FLOW-06, SYNC-01, SYNC-02, DIFF-06, DIFF-07, DIFF-09, CODE-12 and CODE-13.
+- Completed: MODE-05, MODE-06, FLOW-06, SYNC-01, SYNC-02, DIFF-06, DIFF-07, DIFF-09, CODE-12, CODE-13 and PDF-07.
 - Remaining priority work includes stable diff selection/staleness (DIFF-13),
   complete navigation in every scope (FLOW-12), and richer PDF anchor/provenance and
-  numbering/retention behavior (PDF-06/PDF-07/PDF-12).
+  retention behavior (PDF-06/PDF-12).
 
 Use COMPLETED.md for exact verification evidence. This progress record does not
 claim completion of the remaining priority group or of the broader backlog.

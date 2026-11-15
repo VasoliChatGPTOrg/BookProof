@@ -1654,6 +1654,43 @@ Test("Split scrolling preferences remain independent per source with read-only o
     studio.CloseTestSession();
 });
 
+Test("Position status distinguishes printed labels editor sheets physical PDF and paragraph context", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    var tree=studio.FindControl<TreeView>("StudioBookTree")!;tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Side:BookSide.Revision,ElementId:"page3"}});Dispatcher.UIThread.RunJobs();PumpPosition(studio);
+    var status=studio.PositionStatus.Text!;Check(status.Contains("EPUB p. 3")&&status.Contains("PDF page 2/3")&&status.Contains("¶5")&&status.Contains("Editor sheet"),status);
+    Check(Avalonia.Automation.AutomationProperties.GetHelpText(studio.PositionStatus)!.Contains("book.xhtml"));
+    Pump(studio.ExecuteAsync("continuous"));PumpPosition(studio);Check(!studio.PositionStatus.Text!.Contains("Editor sheet"));
+    Check(studio.Session.Project.PdfPage==2&&!studio.Session.HasDrafts);
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"source-position-numbering.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.CloseTestSession();
+});
+Test("Position status uses calibrated roman labels and refuses ambiguous or missing inverse pages", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.ExecuteAsync("sync-manual"));
+    var source=File.ReadAllText(Path.Combine(root,"samples/original.html")).Replace("aria-label=\"2\"","aria-label=\"ii\"");
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadBytesAsync("roman.html",System.Text.Encoding.UTF8.GetBytes(source))).GetAwaiter().GetResult()));
+    Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));Pump(studio.LoadLivePdfAsync(File.ReadAllBytes(Path.Combine(root,"samples/source.pdf")),"source.pdf"));Pump(studio.ExecuteAsync("three-way"));
+    studio.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!.Value=2;Dispatcher.UIThread.RunJobs();Pump(studio.ExecuteAsync("set-anchor"));studio.ActivatePdfSource();PumpPosition(studio);
+    Check(studio.PositionStatus.Text!.Contains("PDF page 2/3")&&studio.PositionStatus.Text.Contains("EPUB p. ii")&&studio.PositionStatus.Text.Contains("¶3"),studio.PositionStatus.Text!);
+    var markers=TextProjection.Build(studio.Session.Project.Before!,new()).Pages;studio.Session.Project.PageMapping.Calibrate(markers[0],2);studio.ActivatePdfSource();PumpPosition(studio);
+    Check(studio.PositionStatus.Text!.Contains("ambiguous")&&!studio.PositionStatus.Text.Contains("¶"));
+    studio.Session.Project.PageMapping.Anchors.Clear();studio.Session.Project.PageMapping.Offset=-99;studio.ActivatePdfSource();PumpPosition(studio);
+    Check(studio.PositionStatus.Text!.Contains("unmapped")&&studio.PositionStatus.Text.Contains("PDF page 2/3")&&studio.Session.Project.PdfPage==2);
+    studio.CloseTestSession();
+});
+Test("Position status follows reading separately from the caret and never describes invalid Code as a known page", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("current-html"));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();code.CaretOffset=code.Text.IndexOf("Paragraph 1:",StringComparison.Ordinal);PumpPosition(studio);var caret=code.CaretOffset;
+    Check(studio.PositionStatus.Text!.Contains("¶3")&&studio.PositionStatus.Text.Contains("EPUB p. 3"),studio.PositionStatus.Text!);
+    ScrollSource(code,code.TextArea.TextView.DefaultLineHeight*17);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();PumpPosition(studio);
+    Check(studio.PositionStatus.Text!.Contains("Reading ¶17")&&code.CaretOffset==caret&&studio.SourcePositionStatus.Text!.Contains("Source 4:"),studio.PositionStatus.Text!);
+    code.Text="<html";PumpPosition(studio);Check(studio.PositionStatus.Text!.Contains("unavailable")&&studio.PositionStatus.Text.Contains("invalid Code"),studio.PositionStatus.Text!);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -1693,6 +1730,11 @@ Book NavigationBook()=>Task.Run(async()=>
     book.Resources["nav.xhtml"]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>");
     return await Book.LoadBytesAsync(book.Name,await book.ExportBytesAsync());
 }).GetAwaiter().GetResult();
+void PumpPosition(StudioWindow studio)
+{
+    for(var i=0;i<20;i++){var current=studio.PositionStatusTask;Pump(current);if(ReferenceEquals(current,studio.PositionStatusTask))return;}
+    throw new Exception("Position status did not settle after queued view updates.");
+}
 void ScrollSource(AvaloniaEdit.TextEditor editor,double y)
 {
     var scroll=editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First(s=>s.GetVisualAncestors().Contains(editor));scroll.Offset=new(scroll.Offset.X,y);

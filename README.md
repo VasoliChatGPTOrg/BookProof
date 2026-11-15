@@ -225,3 +225,7 @@ and CSS without applying a draft or changing an original.
 [Optional Split scrolling](docs/LINKED-SCROLLING.md) links Code and Design through
 semantic anchors or retains independent reading viewports, with separate source
 preferences and project persistence.
+
+[Source position status](docs/SOURCE-POSITION.md) distinguishes printed EPUB labels,
+physical PDF indices, editor sheets and paragraph context, including independent
+Manual positions and unresolved calibration.

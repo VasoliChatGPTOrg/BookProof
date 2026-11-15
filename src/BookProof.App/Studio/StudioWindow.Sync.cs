@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
     private NavigationInput? _navigationBefore,_navigationAfter;
     internal Task SynchronizationTask=Task.CompletedTask;
     private void CancelSynchronization(){_syncGeneration++;_syncCancellation?.Cancel();_syncCancellation?.Dispose();_syncCancellation=null;CancelChangeNavigation();}
-    private void DisposeSynchronization(){CancelSynchronization();_navigationMap?.Dispose();_navigationMap=null;_navigationBefore=_navigationAfter=null;_syncReading.Clear();_syncDetail=null;}
+    private void DisposeSynchronization(){CancelSynchronization();CancelPositionStatus();_navigationMap?.Dispose();_navigationMap=null;_navigationBefore=_navigationAfter=null;_syncReading.Clear();_syncDetail=null;}
     private void NavigationChanged(BookSide side,bool reading)
     {
         if(_rendering||_restoringLocations||_capturingWorkspaceReading||_synchronizing||_applyingChangeNavigation||_closed||FileWriteInProgress||ActiveSyncPane!=(side==BookSide.Original?SyncPanes.Original:SyncPanes.Revision))return;

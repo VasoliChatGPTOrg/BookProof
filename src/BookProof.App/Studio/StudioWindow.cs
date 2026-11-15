@@ -24,6 +24,7 @@ public sealed partial class StudioWindow : Window
     internal TabControl Ribbon = null!;
     internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!, AppearanceStatus = null!;
     internal TextBlock SourcePositionStatus=null!;
+    internal TextBlock PositionStatus=null!;
     internal TextBlock ZoomLabel=null!;
     internal Slider ZoomSlider=null!;
     internal string Screen;
@@ -58,12 +59,13 @@ public sealed partial class StudioWindow : Window
         Place(Body, LeftHost, 0, 0); Place(Body, Splitter(), 0, 1); Place(Body, DocumentHost, 0, 2); Place(Body, Splitter(), 0, 3); Place(Body, InspectorHost, 0, 4);
         Place(Shell, Body, 2);
         var status = new Grid { ColumnDefinitions = new("*,Auto"), Classes = { "studio-status" }, Margin = new Thickness(8,0) };
-        GlobalStatus = Named("StudioStatus", Text("Design preview · no book actions · local processing", "muted"));
+        GlobalStatus = Named("StudioStatus", Text("Design preview · no book actions · local processing", "muted"));GlobalStatus.TextTrimming=TextTrimming.CharacterEllipsis;
         status.Children.Add(GlobalStatus);
         ZoomLabel=Named("StudioZoomLabel",Text("100%"));ZoomSlider=Named("StudioZoom",new Slider {Minimum=10,Maximum=500,Value=100,Width=90});
         AutomationProperties.SetName(ZoomSlider,"Active source zoom");
         var resetZoom=new MenuItem {Header="Reset zoom"};Track("zoom-reset",resetZoom);ZoomSlider.ContextMenu=new ContextMenu {Items={resetZoom}};
-        Place(status, Row(AppearanceStatus=Named("StudioAppearanceStatus",Text("Light")), Text("│", "muted"), ZoomLabel,ZoomSlider), 0, 1);
+        PositionStatus=Named("StudioPositionStatus",Text("","muted"));PositionStatus.TextTrimming=TextTrimming.CharacterEllipsis;
+        Place(status, Row(PositionStatus,AppearanceStatus=Named("StudioAppearanceStatus",Text("Light")), Text("│", "muted"), ZoomLabel,ZoomSlider), 0, 1);
         Place(Shell, status, 3); Content = Shell;
         ActualThemeVariantChanged+=(_,_)=>UpdateAppearanceStatus();UpdateAppearanceStatus();
         SizeChanged+=(_,_)=>ApplyResponsiveWorkspace();

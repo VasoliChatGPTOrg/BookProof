@@ -47,6 +47,7 @@ public sealed partial class StudioWindow
 
     internal Task RefreshLiveAsync(bool captureLocations=true)
     {
+        CancelPositionStatus();
         CancelSynchronization();
         if(captureLocations)CaptureWorkspaceReading();
         _restoringLocations=true;var built=false;
@@ -104,6 +105,7 @@ public sealed partial class StudioWindow
         finally { _rendering = false;if(!built)_restoringLocations=false; }
         try{RestoreWorkspaceReading();}finally{_restoringLocations=false;_focusRestoredDocument=false;}
         foreach(var buffer in Session.Buffers)RestoreLinkedSelection(buffer);
+        QueuePositionStatus();
         return FollowLivePdfAsync();
     }
 

@@ -115,6 +115,7 @@ public sealed partial class StudioWindow
         if(_livePdfImage!=null)_livePdfImage.Source=image;old?.Dispose();
         if(_livePdfPageInput!=null)_livePdfPageInput.Value=page;
         ApplyLivePdfZoom();UpdateLivePdfControls();
+        QueuePositionStatus();
         if(_pdfFocused)UpdateDocumentStatus();
     }
     private void ApplyLivePdfZoom()

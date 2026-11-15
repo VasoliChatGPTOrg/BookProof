@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
         var location=(DocumentLocation)target.Control.Tag!;
         var reading=new ReadingPosition(location with {BlockIndex=target.Key.Index,SourceOffset=null},Math.Clamp((scroll.Offset.Y-target.Top)/Math.Max(1,target.Control.Bounds.Height),0,1));
         var active=ReadingInput(side)==EditorView.Design;StoreRendererReading(reading,EditorView.Design,active);
-        if(active){FollowSplitViewport(reading,EditorView.Design);NavigationChanged(side,true);}
+        if(active){FollowSplitViewport(reading,EditorView.Design);NavigationChanged(side,true);if(!_capturingWorkspaceReading)QueuePositionStatus();}
     }
     private void CaptureCodeReading(BookSide side)
     {
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
         }
         var reading=new ReadingPosition(sourceLocation,(offset%height)/height);var active=ReadingInput(side)==EditorView.Code;
         StoreRendererReading(reading,EditorView.Code,active);
-        if(active){FollowSplitViewport(reading,EditorView.Code);NavigationChanged(side,true);}
+        if(active){FollowSplitViewport(reading,EditorView.Code);NavigationChanged(side,true);if(!_capturingWorkspaceReading)QueuePositionStatus();}
     }
     private void CapturePdfReading()
     {

@@ -27,6 +27,7 @@ public sealed class DocumentFlowPanel : Panel
     private readonly List<Rect> _papers=[];
     private readonly List<Rect> _positions=[];
     public int PageCount=>_papers.Count;
+    internal int? SheetAt(double y)=>Flow==DocumentFlow.Pages&&_papers.Count>0?Math.Clamp(_papers.FindLastIndex(p=>p.Top<=y)+1,1,_papers.Count):null;
     internal Rect FirstTextBounds=>_positions.FirstOrDefault();
     private const double Gap=18,Inset=25;
     protected override Size MeasureOverride(Size availableSize)

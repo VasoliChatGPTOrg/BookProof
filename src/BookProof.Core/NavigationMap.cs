@@ -63,6 +63,10 @@ public sealed class NavigationMap : IDisposable
         catch{Dispose();throw;}
     }
     private Source? For(BookSide side)=>side==BookSide.Original?_before:_after;
+    public PageMarker? SourcePageAt(DocumentLocation location)
+    {
+        var offset=ProjectionOffset(location);return offset==null?null:For(location.Side)?.Projection.PageAt(offset.Value);
+    }
     public int? ProjectionOffset(DocumentLocation location)
     {
         var source=For(location.Side);if(source==null||!source.Models.TryGetValue(location.Path,out var model))return null;

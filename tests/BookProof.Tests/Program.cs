@@ -973,6 +973,14 @@ await Test("Split scroll settings and separate viewport anchors persist and sani
     }
     finally{File.Delete(path);}
 });
+await Test("Printed source labels remain separate from original PDF mapping labels", async () =>
+{
+    var original=await Html("<p id='text'><span id='page' role='doc-pagebreak' aria-label='12'></span>Same text.</p>",name:"original.html");
+    var revision=await Html("<p id='text'><span id='page' role='doc-pagebreak' aria-label='xii'></span>Same text.</p>",name:"revision.html");
+    using var map=new NavigationMap(NavigationInput.Capture(original,[]),NavigationInput.Capture(revision,[]));var location=new DocumentLocation(BookSide.Revision,"revision.html","text",3){BlockIndex=0};
+    Check(map.SourcePageAt(location)?.Label=="xii"&&map.PageFor(location)?.Label=="12");
+    Check(map.SourcePageAt(new(BookSide.Revision,"revision.html","missing"))==null);
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

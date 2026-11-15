@@ -183,3 +183,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] PDF-11 PDF has no Code/Split/Design or editable diff; EPUB changes and PDF reference highlighting use distinct representations.
   - Evidence: Verified through all 104 GUI checks, including PDF toolbar focus identifies the read-only scan and scopes editor actions, contextual editor switching, unchanged PDF bytes under page/zoom/theme navigation, and three-way source roles. PDF hides/rejects Code/Split/Design, has no source buffer or merge path, and uses a rendered Image rather than editable diff text. See docs/PDF-WORKSPACE.md.
 
+- [x] PDF-07 Clearly display PDF index, printed page label, and active EPUB document/paragraph without conflating their numbering.
+  - Evidence: 76 core and all 107 native GUI checks pass; the solution builds with zero warnings/errors. The existing global status distinguishes literal source EPUB labels, editor sheets, physical PDF index/total and source paragraph/path. Roman calibration, ambiguous/unmapped inverse links, Manual mismatches, source scrolling versus caret and immediate invalid-Code clearing are covered. Lookups are cancellable and never reposition or edit sources. See docs/SOURCE-POSITION.md and the native source-position-numbering capture.
+
