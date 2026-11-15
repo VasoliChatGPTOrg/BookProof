@@ -114,3 +114,7 @@ projects restore the existing automatic behavior and equal source columns.
 `Presentations` optionally stores per-book-source paper width/height, four margins
 and reflow/fixed-width preference in view pixels. Nonfinite or out-of-range values
 are normalized. Missing values retain the legacy responsive reading geometry.
+
+`StackedSplits` optionally stores a per-source Code-above-Design preference.
+`DocumentViewState.SourceZoom` is a bounded Code scale factor, separate from
+SourceFontSize and document Zoom. Missing settings restore side-by-side and 1x.

@@ -164,6 +164,7 @@ public sealed partial class StudioWindow
                 case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
                 case "view-split": await SetActiveEditorAsync(EditorView.Split);break;
                 case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
+                case "source-view-preferences":await EditSourceViewAsync();break;
                 case "document-view-preferences":await EditPresentationAsync(false);break;
                 case "reset-document-view":await EditPresentationAsync(true);break;
                 case "pages":

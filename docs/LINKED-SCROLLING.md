@@ -48,3 +48,19 @@ its old controls cannot write over a newer source revision. A valid replacement
 shows Updating Design preview until the matching preview revision is installed.
 The notice then disappears. Fixing Code or explicitly discarding the draft are
 user actions; switching views never silently repairs or applies malformed input.
+
+## Code appearance and Split orientation (CODE-16)
+
+View → Presentation → Code and Split preferences configures the active HTML
+resource's Code font size and scale, independently of the reading geometry.
+Code scale multiplies the active document zoom; changing it leaves the document
+zoom and Design typography unchanged. Defaults preserve existing source sizing.
+The same dialog selects Code beside Design or Code above Design for the active
+book source. It does not switch the selected editor mode or modify either book.
+
+The stacked divider supports Up/Down, while side-by-side supports Left/Right.
+Both retain Home/double-click balance and the persisted split ratio. Source font
+size/scale are per resource; orientation is per Original/Revision source role.
+Projects restore these preferences with bounded numeric values and compatible
+side-by-side/100% defaults. Reading anchors, selection and the shared draft remain
+owned by the same session through orientation and font changes.

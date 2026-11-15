@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("source-view-preferences","Code and Split preferences","View"),
         new("document-view-preferences","Document view preferences","View"),new("reset-document-view","Reset document paper and zoom","View"),
         new("hide-inspector","Hide Inspector","Panels"),new("balance-source-columns","Balance source columns","Workspace"),new("focus-source-divider","Resize source columns with keyboard","Workspace"),
         new("split-scroll-link","Toggle Code and Design linked scrolling","Synchronization"),
@@ -59,7 +60,7 @@ public sealed partial class StudioWindow
             "previous" or "next"=>this.FindControl<ListBox>("StudioChanges")!.ItemCount==0?"No changes match the current filters.":null,
             "accept" or "restore" or "apply-next" or "reviewed"=>_liveChange==null?"Select a visible change first.":null,
             "view-code" or "continuous" or "current-html" or "entire-epub"=>_pdfFocused||book==null?"Select a book source first.":null,
-            "document-view-preferences" or "reset-document-view"=>_pdfFocused||!content?"Select an HTML/XHTML book source first.":null,
+            "source-view-preferences" or "document-view-preferences" or "reset-document-view"=>_pdfFocused||!content?"Select an HTML/XHTML book source first.":null,
             "view-split" or "view-design"=>_pdfFocused||!content?"Select an HTML/XHTML book document first.":null,
             "pages" or "ruler"=>_pdfFocused||!content||State.Editor==EditorView.Code?"Use Design or Split in a book source.":null,
             "undo"=>!Session.CanUndo||Session.HasDrafts?"Apply/discard drafts and provide a transaction to undo.":null,

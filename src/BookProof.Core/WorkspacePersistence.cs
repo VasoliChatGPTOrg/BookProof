@@ -23,6 +23,8 @@ public sealed partial class WorkspaceState
         foreach(var side in Enum.GetValues<BookSide>())
             state.Presentations[side]=DocumentPresentation.Normalize(saved?.Presentations?.GetValueOrDefault(side));
         foreach(var side in Enum.GetValues<BookSide>())
+            if(saved?.StackedSplits?.TryGetValue(side,out var stacked)==true)state.StackedSplits[side]=stacked;
+        foreach(var side in Enum.GetValues<BookSide>())
             if(saved?.SplitScrollLinks?.TryGetValue(side,out var linked)==true)state.SplitScrollLinks[side]=linked;
         if(state.Mode==WorkMode.Edit&&after==null)state.Mode=WorkMode.Compare;
         if(state.Mode==WorkMode.Edit&&after!=null)state.ActiveSide=BookSide.Revision;
@@ -74,7 +76,7 @@ public sealed partial class WorkspaceState
                     CodeReading=view.CodeReading?.Location is {} codeReading?new(NormalizeLocation(codeReading)!,Finite(view.CodeReading.Fraction,0,1,0)):null,
                     DesignReading=view.DesignReading?.Location is {} designReading?new(NormalizeLocation(designReading)!,Finite(view.DesignReading.Fraction,0,1,0)):null,
                     SourceHorizontalOffset=Finite(view.SourceHorizontalOffset,0,1e9,0),ActiveSubview=view.ActiveSubview==EditorView.Code?EditorView.Code:EditorView.Design,
-                    SourceFontSize=Finite(view.SourceFontSize,8,72,13),Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
+                    SourceZoom=Finite(view.SourceZoom,.1,5,1),SourceFontSize=Finite(view.SourceFontSize,8,72,13),Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
                 };
             }
         }

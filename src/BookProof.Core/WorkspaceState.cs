@@ -47,6 +47,7 @@ public sealed class DocumentViewState
     public EditorView? Editor { get; set; }
     public int SelectionStart { get; set; }
     public int SelectionEnd { get; set; }
+    public double SourceZoom {get;set;}=1;
     public double SourceFontSize { get; set; } = 13;
     public double Zoom { get; set; } = 1;
     public double SplitRatio {get;set;}=.5;
@@ -98,6 +99,7 @@ public sealed partial class WorkspaceState
     public Dictionary<BookSide,string> ReadingResources {get;set;}=[];
     public Dictionary<BookSide,string> CodeReadingResources {get;set;}=[];
     public Dictionary<BookSide,string> DesignReadingResources {get;set;}=[];
+    public Dictionary<BookSide,bool> StackedSplits {get;set;}=[];
     public Dictionary<BookSide,bool> SplitScrollLinks {get;set;}=[];
     public bool IsSplitScrollLinked(BookSide side)=>SplitScrollLinks?.GetValueOrDefault(side,true)??true;
     public Dictionary<string, DocumentViewState> Documents { get; set; } = new(StringComparer.Ordinal);

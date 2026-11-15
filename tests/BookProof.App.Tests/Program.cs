@@ -2056,6 +2056,23 @@ Test("Document view preferences reflow one source preserve drafts and reset inde
     studio.ActivatePdfSource();Check(studio.SearchCommandsFor("Document view preferences").Single().DisabledReason!=null);studio.CloseTestSession();
 });
 
+Test("Stacked Split resizes vertically and persists Code appearance without changing the shared draft", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-split"));
+    var code=studio.CodeEditors["Revision:book.xhtml"];code.Text=code.Text.Replace("OCR error","Stacked draft");code.Select(12,7);code.CaretOffset=19;
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var draft=buffer.Draft;
+    studio.SourceViewDialogOverride=current=>Task.FromResult<SourceViewChoice?>(new(19,1.25,true));Pump(studio.ExecuteAsync("source-view-preferences"));studio.UpdateLayout();
+    code=studio.CodeEditors["Revision:book.xhtml"];Check(Math.Abs(code.FontSize-23.75)<.01&&code.SelectionLength==7&&code.CaretOffset==19&&buffer.Draft==draft&&buffer.Modified);
+    var split=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(g=>g.Classes.Contains("studio-linked-split"));var divider=split.Children.OfType<GridSplitter>().Single();
+    Check(split.RowDefinitions.Count==3&&divider.ResizeDirection==GridResizeDirection.Rows&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1);
+    var height=split.RowDefinitions[0].ActualHeight;divider.Focus();studio.KeyPress(Key.Down,RawInputModifiers.None,PhysicalKey.ArrowDown,null);studio.KeyRelease(Key.Down,RawInputModifiers.None,PhysicalKey.ArrowDown,null);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(split.RowDefinitions[0].ActualHeight>height+8&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio>.5);
+    var path=Path.Combine(temp,"stacked-code.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));
+    Check(studio.State.StackedSplits[BookSide.Revision]&&studio.State.ViewFor(BookSide.Revision,"book.xhtml") is {SourceFontSize:19,SourceZoom:1.25}&&studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(g=>g.Classes.Contains("studio-linked-split")).RowDefinitions.Count==3);
+    studio.SourceViewDialogOverride=current=>Task.FromResult<SourceViewChoice?>(new(13,1,false));Pump(studio.ExecuteAsync("source-view-preferences"));Check(studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(g=>g.Classes.Contains("studio-linked-split")).ColumnDefinitions.Count==3);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

@@ -85,7 +85,6 @@ Acceptance: Use at least two spine documents in each layout/scope. Boundaries re
 - [ ] CODE-07 Wrap/unwrap selection and rename-tag commands check well-formedness while retaining selection and semantics.
 - [ ] CODE-08 Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs.
 - [ ] CODE-09 Allow controlled editing of CSS and required textual EPUB resources currently read-only, with appropriate validation.
-- [ ] CODE-16 Optionally support horizontal/vertical split layouts and independently persisted source font size and zoom.
 
 Acceptance: Source and Design share one draft; malformed source remains intact and cannot overwrite a valid book or be silently replaced by stale preview content.
 
