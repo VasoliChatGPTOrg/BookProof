@@ -14,3 +14,19 @@ PDF-02 acceptance is covered by the native full three-way capture and GUI checks
 for three distinct source headers, equal initial columns, an actual rendered Image,
 independent controls and unchanged PDF bytes. Minimum-width coverage checks the
 same three full sources with secondary panels collapsed.
+
+## Reference-only boundary (PDF-11)
+
+Focusing PDF identifies the source as read-only, including its physical page. The
+local Code/Split/Design controls disappear, and their commands reject PDF context
+with an explicit request to select a book source. PDF has its own page/fit/zoom
+controls and never becomes a third XHTML merge target.
+
+Code/Design selection, source buffers and corrections remain book operations. EPUB
+insertions/deletions retain their own text decorations; the scan is a rendered
+reference image. Page alignment supplies no automatic word/paragraph rectangle or
+editing overlay. Navigation, zoom and view changes preserve the PDF input bytes.
+
+The GUI checks exercise actual PDF toolbar focus, command availability, attempted
+editor commands, both book contexts and unchanged scan/source data. Pending book
+drafts retain their input owner when the PDF context is activated.
