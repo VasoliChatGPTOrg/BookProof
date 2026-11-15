@@ -264,3 +264,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] CODE-03 Autocomplete valid elements, attributes, classes, IDs, links, and resource paths from the active EPUB.
   - Evidence: Ctrl/Cmd+Space and source context/search commands show a bounded local XHTML completion list for profile names, contextual tags, classes, IDs/references and escaped relative resource paths. Immutable source/catalog work runs on a worker; insertion preserves unrelated drafts and rejects stale source/book/profile/context. Zero-warning Release build, all 90 core checks and native popup/prefix/Escape/Undo/safety regression pass. Packaging and icon checks also pass. See docs/SOURCE-COMPLETION.md.
 
+- [x] VALID-08 Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence.
+  - Evidence: Validation scope explicitly labels BookProof internal checks and EPUBCheck not run. Linked documentation gives final-export Linux/macOS and Windows commands, distribution/Java requirements, exit/output handling and exact-file result boundaries without claiming external execution. Zero-warning Release build and native scope/draft regression pass. The latest full GUI run passes 140 checks; core passes 90. See docs/EPUBCHECK.md.
+

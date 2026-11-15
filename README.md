@@ -229,3 +229,7 @@ preferences and project persistence.
 [Source position status](docs/SOURCE-POSITION.md) distinguishes printed EPUB labels,
 physical PDF indices, editor sheets and paragraph context, including independent
 Manual positions and unresolved calibration.
+
+External EPUB conformance checking is a separate step: see the
+[EPUBCheck workflow](docs/EPUBCHECK.md). BookProof Validation and a successful export
+do not imply an EPUBCheck result.

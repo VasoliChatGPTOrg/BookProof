@@ -167,7 +167,6 @@ Acceptance: Search scope is explicit; replacement preserves markup, respects res
 - [ ] VALID-05 Preview never executes scripts, event handlers, executable URLs, or external resources; preserve local processing.
 - [ ] VALID-06 Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them.
 - [ ] VALID-07 Export uses the active profile and semantic errors; profile changes are explicit and persisted.
-- [ ] VALID-08 Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence.
 - [ ] VALID-09 JSON report export includes scope, version, and locations and excludes view-only comparison decorations.
 
 Acceptance: Validation identifies its source version/scope and blocks unsafe application/export without destroying drafts.

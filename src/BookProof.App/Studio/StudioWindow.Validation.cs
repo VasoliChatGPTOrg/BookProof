@@ -59,6 +59,7 @@ public sealed partial class StudioWindow
             else if(!ReferenceEquals(_validatedRevision,Session.Project.After)||!ReferenceEquals(_validatedOriginal,Session.Project.Before)||_validatedProfile!=ValidationProfileKey())
             {text+=" · Stale results; run Validation";shortText="Stale results · run Validation";stale=true;}
         }
+        if(Session.Project.After!=null)text+=" · BookProof internal checks · EPUBCheck not run";
         caption.Text=text;summary.Text=shortText;
         ToolTip.SetTip(caption,text);ToolTip.SetTip(summary,text);AutomationProperties.SetName(caption,text);AutomationProperties.SetName(summary,shortText);
         caption.Classes.Set("studio-validation-stale",stale);summary.Classes.Set("studio-validation-stale",stale);

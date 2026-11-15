@@ -1114,7 +1114,7 @@ Test("Validation scope identifies the committed version and never treats pending
     var studio=new StudioWindow("edit",false);studio.Show();
     Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));studio.Session.MarkSaved();
     var scope=studio.FindControl<TextBlock>("StudioValidationScope")!;var summary=studio.FindControl<TextBlock>("StudioInspectorValidation")!;
-    Check(scope.Text!.Contains("project version "+studio.Session.ChangeVersion)&&!scope.Classes.Contains("studio-validation-stale"));
+    Check(scope.Text!.Contains("project version "+studio.Session.ChangeVersion)&&scope.Text.Contains("BookProof internal checks · EPUBCheck not run")&&!scope.Classes.Contains("studio-validation-stale"));
     var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var valid=buffer.Draft;studio.Session.UpdateDraft(buffer,"<html><broken>");
     Check(scope.Text!.Contains("Drafts not validated")&&scope.Text.Contains("1 invalid")&&summary.Text!.StartsWith("Drafts not validated")&&scope.Classes.Contains("studio-validation-stale"));
     Pump(studio.ExecuteAsync("validation"));Check(scope.Text!.Contains("Drafts not validated")&&buffer.Draft=="<html><broken>");

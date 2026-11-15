@@ -26,3 +26,7 @@ A successful retry clears the failed/stale state and restores actual counters.
 These checks do not change original/revision content, apply pending drafts, or
 acknowledge a project Save. Scope/failure messages also have accessible text and
 tooltips; stale state uses explicit words and weight, rather than color alone.
+
+The caption explicitly identifies these as **BookProof internal checks** and says
+**EPUBCheck not run**. See the [external EPUBCheck workflow](EPUBCHECK.md) for the
+separate final-export check and the boundary between conformance and proofreading.
