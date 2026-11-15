@@ -131,7 +131,6 @@ Acceptance: Comparison remains correct across different wrapping/file splits, an
 
 ## 9. Three-way comparison and original PDF — P0/P1 — M06
 
-- [ ] PDF-04 Each source has independent zoom and can follow the same semantic location despite different wrapping and geometry.
 - [ ] PDF-06 Set/adjust/remove anchors link a selected EPUB marker/location to a physical PDF page and show the effective mapping and provenance.
 - [ ] PDF-09 Highlight a PDF word/paragraph region only when coordinates or a user-selected region exist; a page anchor alone supplies no word bounding box.
 - [ ] PDF-10 Verified against PDF requires an explicit user action tied to the change and page/anchor; opening or mapping a PDF is not verification.

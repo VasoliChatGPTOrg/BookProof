@@ -189,3 +189,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] FLOW-07 Distinguish rendered editor page numbers, printed EPUB page labels, and physical PDF page indices in status and navigation.
   - Evidence: Printed-page outline landmarks explicitly name EPUB labels, including roman labels and markers without IDs, while the contextual position status distinguishes paragraph, rendered editor sheet, and physical PDF index. Exact marker offsets preserve navigation in Pages and Continuous without modifying sources. Verified by 77 core and 108 native GUI checks; see docs/SOURCE-POSITION.md.
 
+- [x] PDF-04 Each source has independent zoom and can follow the same semantic location despite different wrapping and geometry.
+  - Evidence: Each book and the PDF retains independent zoom while semantic navigation aligns distinct paragraph geometry and calibrated scan pages. Explicit outline navigation now suppresses its own layout/scroll notifications so both Locked follow and Manual Sync now retain the chosen marker. Native regression covers Original 125%, Revision 175%, PDF 200%, both flows/modes, relocated footnote ordering and unchanged source bytes. Build has zero warnings/errors; 77 core and 109 GUI checks pass. See docs/SYNCHRONIZATION.md.
+

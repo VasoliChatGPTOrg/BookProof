@@ -1706,6 +1706,30 @@ Test("Printed EPUB navigation identifies roman pages without IDs separately from
     studio.CloseTestSession();
 });
 
+Test("Three-source semantic navigation retains independent zoom and distinct paragraph geometry", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+    Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("sync-all"));
+    var original=studio.Session.Project.Before!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var revision=studio.Session.Project.After!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var pdf=studio.Session.Project.PdfBytes!.ToArray();
+    studio.ActivateBookSource(BookSide.Original,"original.html");studio.ZoomSlider.Value=125;Dispatcher.UIThread.RunJobs();
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");studio.ZoomSlider.Value=175;Dispatcher.UIThread.RunJobs();
+    studio.ActivatePdfSource();studio.ZoomSlider.Value=200;Dispatcher.UIThread.RunJobs();
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");
+    foreach(var flow in new[]{"pages","continuous"})foreach(var mode in new[]{"sync-manual","sync-locked"})
+    {
+        Pump(studio.ExecuteAsync(mode));Pump(studio.ExecuteAsync(flow));var tree=studio.FindControl<TreeView>("StudioBookTree")!;
+        tree.SelectedItem=null;tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Side:BookSide.Revision,ElementId:"page3"}});
+        Dispatcher.UIThread.RunJobs();if(mode=="sync-manual")Pump(studio.ExecuteAsync("sync-now"));else Pump(studio.SynchronizationTask);PumpPosition(studio);
+        Check(studio.Session.Project.PdfPage==3,$"{flow}/{mode}: PDF {studio.Session.Project.PdfPage}; {studio.GlobalStatus.Text}; active={studio.State.ActiveSide}/{studio.State.PdfFocused}; position={studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position}; reading={studio.State.ViewFor(BookSide.Revision,"book.xhtml").Reading}");
+        Check(studio.State.ViewFor(BookSide.Original,"original.html").Position is {BlockIndex:5}&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position is {ElementId:"page3"}&&studio.StyleSelection is {Index:4},studio.GlobalStatus.Text!);
+        Check(studio.State.ViewFor(BookSide.Original,"original.html").Zoom==1.25&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1.75&&studio.State.PdfView.Zoom==2);
+        Check(studio.State.ActiveSide==BookSide.Revision&&!studio.State.PdfFocused&&studio.PositionStatus.Text!.Contains("EPUB p. 3")&&studio.PositionStatus.Text.Contains("PDF page 3/3"));
+    }
+    Check(original.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&revision.All(r=>studio.Session.Project.After!.Resources[r.Key].SequenceEqual(r.Value))&&pdf.SequenceEqual(studio.Session.Project.PdfBytes)&&!studio.Session.HasDrafts);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

@@ -53,10 +53,26 @@ the chosen group, each pane's presentation and PDF calibration. Switching back t
 Locked does not jump immediately; the next navigation in a selected source leads.
 Sync now is available in either mode. Code and Design scroll through semantic
 anchors across different wrapping and chapter splits; source/Design linkage inside
-one Split pane remains the separate CODE-13 requirement.
+one Split pane has its own per-source switch (CODE-13).
 
 Regression evidence includes matched text across different resource splits and
 inline markup, Locked Code scrolling with no editor replacement, Manual movement
 leaving peers fixed, and Design scrolling through both paper flows with an
 independently zoomed original. Target updates suppress their own scroll/selection
 callbacks rather than feeding a second navigation request back into the leader.
+
+## Independent three-source geometry (PDF-04)
+
+Original and Revision zoom independently through the contextual status slider.
+The same control changes PDF zoom when the PDF is active; fit width/page remains
+local to the scan. Semantic linkage does not copy zoom or pixel scroll positions.
+The matching block can have a different ordinal, height or resource in each book.
+The PDF target is a calibrated physical page, with no invented position inside it.
+
+Explicit Book outline navigation suppresses viewport notifications produced by its
+own reveal/layout operation. That keeps the selected EPUB marker authoritative
+for both Locked following and Manual Sync now, even when the previous paragraph
+remains at the top of a short viewport. Subsequent user scrolling can lead again.
+A native regression covers all three sources at 125%, 175% and 200%, both flows,
+both synchronization modes, and a paragraph relocated around a footnote. It also
+checks all original/revision/PDF bytes remain unchanged.

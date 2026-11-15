@@ -33,7 +33,13 @@ public sealed partial class StudioWindow
 
     private void NavigateToBookLocation(DocumentLocation location,SourceBuffer buffer)
     {
-        UpdateLayout();var found=false;
+        var restoring=_restoringLocations;_restoringLocations=true;
+        _pendingViewportReads.Remove((location.Side,EditorView.Code));
+        _pendingViewportReads.Remove((location.Side,EditorView.Design));
+        var found=false;
+        try
+        {
+        UpdateLayout();
         if(State.Editor is EditorView.Code or EditorView.Split&&CodeEditors.TryGetValue(location.Side+":"+location.Path,out var editor))
         {
             if(location.SourceOffset is {} offset){editor.Select(Math.Clamp(offset,0,editor.Text.Length),0);editor.ScrollToLine(editor.TextArea.Caret.Line);}
@@ -45,9 +51,13 @@ public sealed partial class StudioWindow
             if(model.BlockAtAnchor(location.ElementId,location.SourceOffset) is {} index&&_designAnchors.TryGetValue((location.Side,location.Path,index),out var target))
             {target.BringIntoView();SelectParagraph(buffer,index);found=true;}
         }
+        UpdateLayout();
+        }
+        finally{_restoringLocations=restoring;}
         State.ViewFor(location.Side,location.Path).Position=location;
         GlobalStatus.Text=found?$"{location.Side} · {location.Path}"+(location.ElementId!=null?" #"+location.ElementId:"")+" · location selected":
             "This element has no visible Design block. Use Code to inspect its source.";
         NavigationChanged(location.Side,false);
+        QueuePositionStatus();
     }
 }
