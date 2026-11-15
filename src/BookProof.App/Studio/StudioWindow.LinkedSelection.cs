@@ -63,20 +63,24 @@ public sealed partial class StudioWindow
             code.TextArea.Selection=Selection.Create(code.TextArea,anchor.Value,active.Value);code.CaretOffset=active.Value;
             if(navigate)
             {
-                code.ScrollTo(code.TextArea.Caret.Line,code.TextArea.Caret.Column);
-                if(_codeBookScrolls.TryGetValue(buffer.Side,out var outer)&&outer.Content is Control content)
-                {
-                    UpdateLayout();var textView=code.TextArea.TextView;
-                    var point=textView.GetVisualPosition(code.TextArea.Caret.Position,VisualYPosition.LineMiddle)-textView.ScrollOffset;
-                    if(textView.TranslatePoint(point,content) is {} caret)
-                        outer.Offset=new(Math.Max(0,caret.X-outer.Viewport.Width/2),Math.Max(0,caret.Y-outer.Viewport.Height/2));
-                }
+                RevealCodeCaret(buffer.Side,code);
             }
             if(selection.Active.BlockIndex is {} block&&_designAnchors.TryGetValue((buffer.Side,buffer.Path,block),out var target))
                 target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectElementBlock(target);
             UpdateLayout();
         }
         finally{_restoringLocations=restore;}
+    }
+    private void RevealCodeCaret(BookSide side,AvaloniaEdit.TextEditor code)
+    {
+        code.ScrollTo(code.TextArea.Caret.Line,code.TextArea.Caret.Column);
+        if(_codeBookScrolls.TryGetValue(side,out var outer)&&outer.Content is Control content)
+        {
+            UpdateLayout();var textView=code.TextArea.TextView;
+            var point=textView.GetVisualPosition(code.TextArea.Caret.Position,VisualYPosition.LineMiddle)-textView.ScrollOffset;
+            if(textView.TranslatePoint(point,content) is {} caret)
+                outer.Offset=new(Math.Max(0,caret.X-outer.Viewport.Width/2),Math.Max(0,caret.Y-outer.Viewport.Height/2));
+        }
     }
     private void RestoreLinkedSelection(SourceBuffer buffer,bool navigate=false)
     {

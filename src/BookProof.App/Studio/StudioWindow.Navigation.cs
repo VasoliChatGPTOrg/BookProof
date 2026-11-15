@@ -34,30 +34,32 @@ public sealed partial class StudioWindow
     private void NavigateToBookLocation(DocumentLocation location,SourceBuffer buffer)
     {
         var restoring=_restoringLocations;_restoringLocations=true;
-        _pendingViewportReads.Remove((location.Side,EditorView.Code));
-        _pendingViewportReads.Remove((location.Side,EditorView.Design));
+        SuppressBookRevealReads(location.Side);
         var found=false;
+        var reading=SourceLocation(buffer,ResolveSourceOffset(buffer,location,location.SourceOffset??0));
         try
         {
         UpdateLayout();
         if(State.Editor is EditorView.Code or EditorView.Split&&CodeEditors.TryGetValue(location.Side+":"+location.Path,out var editor))
         {
-            if(location.SourceOffset is {} offset){editor.Select(Math.Clamp(offset,0,editor.Text.Length),0);editor.ScrollToLine(editor.TextArea.Caret.Line);}
+            if(location.SourceOffset is {} offset)editor.Select(Math.Clamp(offset,0,editor.Text.Length),0);
             editor.TextArea.Focus();found=true;
+            RevealCodeCaret(location.Side,editor);
         }
         if(State.Editor is EditorView.Design or EditorView.Split)
         {
             using var model=new DesignDocument(buffer.ValidPreview,Session.BookFor(location.Side),location.Path);
             if(model.BlockAtAnchor(location.ElementId,location.SourceOffset) is {} index&&_designAnchors.TryGetValue((location.Side,location.Path,index),out var target))
-            {target.BringIntoView();SelectParagraph(buffer,index);found=true;}
+            {target.BringIntoView();SelectParagraph(buffer,index);reading=reading with {BlockIndex=index};found=true;}
         }
         UpdateLayout();
         }
         finally{_restoringLocations=restoring;}
         State.ViewFor(location.Side,location.Path).Position=location;
+        if(found)StoreReading(new(reading));
         GlobalStatus.Text=found?$"{location.Side} · {location.Path}"+(location.ElementId!=null?" #"+location.ElementId:"")+" · location selected":
             "This element has no visible Design block. Use Code to inspect its source.";
-        NavigationChanged(location.Side,false);
+        NavigationChanged(location.Side,false,true);
         QueuePositionStatus();
     }
 }

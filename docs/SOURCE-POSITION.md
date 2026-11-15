@@ -47,3 +47,10 @@ PDF page controls select physical indices. Rendered Design sheet numbers belong 
 view-only pagination and appear only in Pages; Continuous and Code do not acquire
 synthetic physical-page numbering. The status and navigation therefore name the
 numbering system instead of silently substituting one kind of page for another.
+
+
+Source-local position lookup also covers auxiliary HTML outside the comparison
+projection. Its own DOM page markers provide literal printed labels (including
+multiple no-ID markers); inherited note/reference labels remain a fallback. This
+source-local label has no physical scan-page claim without the separate original
+PDF calibration and cross-source navigation mapping.

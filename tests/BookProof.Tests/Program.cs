@@ -1026,6 +1026,18 @@ await Test("Source column weights and explicit Inspector hiding persist with con
     }
     finally{File.Delete(path);}
 });
+await Test("Auxiliary source navigation resolves its own blocks and repeated no-ID page labels outside lexical comparison", () =>
+{
+    var auxiliary="<html><head><title>Auxiliary</title></head><body><h1 id='heading'>Appendix</h1><p id='text'><span role='doc-pagebreak' aria-label='iv'></span>First text. <span role='doc-pagebreak' aria-label='ix'></span>Later text.</p></body></html>";
+    var input=new NavigationInput("auxiliary",[new("main.xhtml","<html><head><title>Main</title></head><body><p>Main spine.</p></body></html>",true),new("aux.xhtml",auxiliary,false)],new Dictionary<string,byte[]>());
+    using var map=new NavigationMap(null,input);var offset=auxiliary.LastIndexOf("<span",StringComparison.Ordinal);
+    var location=new DocumentLocation(BookSide.Revision,"aux.xhtml"){SourceOffset=offset};
+    Check(map.Map(location,BookSide.Revision)?.Location is {Path:"aux.xhtml",BlockIndex:1,TextOffset:12});
+    Check(map.SourcePageAt(location) is {Label:"ix",Document:"aux.xhtml",SourceOffset:not null});
+    Check(map.Map(new(BookSide.Revision,"aux.xhtml","heading"),BookSide.Revision)?.Location is {BlockIndex:0});
+    Check(map.Map(new(BookSide.Revision,"aux.xhtml","missing"),BookSide.Revision)==null&&map.Map(location,BookSide.Original)==null);
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

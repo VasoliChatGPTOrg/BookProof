@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         if(FileWriteInProgress)throw new InvalidOperationException("Wait for the file write before replacing a book.");
         CaptureWorkspaceReading();
         _saveFailure=_exportFailure=null;
-        Session.SetBook(side, book);_pdfFocused=false;
+        Session.SetBook(side, book);_bookRevealReads.Remove(side);_pdfFocused=false;
         if (side == BookSide.Revision) State.ActiveSide = BookSide.Revision;
         SetWorkMode(State.Mode);
         await RefreshLiveAsync();
@@ -121,7 +121,8 @@ public sealed partial class StudioWindow
         var book = Session.BookFor(side)!;
         var path = State.ResourceFor(side,book)!;
         var buffers = State.Scope==BookViewScope.EntireEpub
-            ? book.Documents.Select(d=>Session.Open(side,d.Path)).ToArray()
+            ? book.Documents.Concat(book.AuxiliaryDocuments.Where(d=>State.Documents.ContainsKey(side+":"+d.Path)))
+                .Select(d=>Session.Open(side,d.Path)).ToArray()
             : [Session.Open(side,path)];
         var presentation=State.ViewFor(side,path).Editor??EditorView.Design;
         Control view = presentation switch
@@ -134,9 +135,11 @@ public sealed partial class StudioWindow
         pane.AddHandler(PointerPressedEvent,(_,_)=>
         {
             CancelChangeNavigation();
+            _bookRevealReads.Remove(side);
             ActivateBookSource(side,State.ActiveResources.GetValueOrDefault(side,path));
         },Avalonia.Interactivity.RoutingStrategies.Bubble,true);
-        pane.AddHandler(PointerWheelChangedEvent,(_,_)=>CancelChangeNavigation(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        pane.AddHandler(PointerWheelChangedEvent,(_,_)=>{_bookRevealReads.Remove(side);CancelChangeNavigation();},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+        pane.AddHandler(KeyDownEvent,(_,_)=>_bookRevealReads.Remove(side),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         return pane;
     }
 
@@ -217,7 +220,7 @@ public sealed partial class StudioWindow
         var stack=new StackPanel{Spacing=10};
         foreach(var buffer in buffers)
         {
-            stack.Children.Add(Text(buffer.Path+" · Source document", "muted"));
+            stack.Children.Add(Text(buffer.Path+(Session.BookFor(buffer.Side)!.Documents.Any(d=>d.Path==buffer.Path)?" · Source document":" · Auxiliary HTML · outside the spine"), "muted"));
             stack.Children.Add(LiveCode(buffer));
         }
         var scroll=new ScrollViewer{Content=stack};_codeBookScrolls[buffers[0].Side]=scroll;
@@ -243,7 +246,7 @@ public sealed partial class StudioWindow
         if(buffer.Error!=null)flow.Children.Add(new TextBlock{Text="Preview shows last valid XHTML. Fix source errors to resume Design editing.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}});
         var positions=MapProjectionPositions(buffer,model);
         if(State.Scope==BookViewScope.EntireEpub)
-            flow.Children.Add(new TextBlock{Text=buffer.Path+" · Chapter boundary",Classes={"studio-muted"},Margin=new Thickness(0,12,0,4),Tag=new DocumentLocation(buffer.Side,buffer.Path)});
+            flow.Children.Add(new TextBlock{Text=buffer.Path+(Session.BookFor(buffer.Side)!.Documents.Any(d=>d.Path==buffer.Path)?" · Chapter boundary":" · Auxiliary HTML · outside the spine"),Classes={"studio-muted"},Margin=new Thickness(0,12,0,4),Tag=new DocumentLocation(buffer.Side,buffer.Path)});
         for(var index=0;index<model.Blocks.Count;index++)
         {
             var blockIndex=index;var element=model.Blocks[index];

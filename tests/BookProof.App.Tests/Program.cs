@@ -1105,7 +1105,7 @@ Test("Explorer navigation retains original bytes and opens auxiliary document an
     Check(studio.State.ViewFor(BookSide.Original,"second.xhtml").Position?.ElementId=="inline-anchor"&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));
     studio.State.Scope=BookViewScope.EntireEpub;Pump(studio.RefreshLiveAsync());
     tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Side:BookSide.Revision,Path:"nav.xhtml",ElementId:"toc-heading"}});Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
-    Check(studio.State.ActiveSide==BookSide.Revision&&studio.State.ActivePath=="nav.xhtml"&&studio.State.Scope==BookViewScope.CurrentHtml&&studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Position?.ElementId=="toc-heading");
+    Check(studio.State.ActiveSide==BookSide.Revision&&studio.State.ActivePath=="nav.xhtml"&&studio.State.Scope==BookViewScope.EntireEpub&&studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Position?.ElementId=="toc-heading");
     studio.CloseTestSession();
 });
 
@@ -1489,7 +1489,7 @@ Test("Selected change retains Code presentation typing focus and active tab acro
     studio.CloseTestSession();
 });
 
-Test("Selected change explains auxiliary scope and locates external notes in Current HTML without losing positions", () =>
+Test("Selected change locates external notes in both scopes without changing the visible scope", () =>
 {
     Book ExternalNote(string text)=>Task.Run(async()=>
     {
@@ -1497,13 +1497,22 @@ Test("Selected change explains auxiliary scope and locates external notes in Cur
         return book;
     }).GetAwaiter().GetResult();
     var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,ExternalNote("Original")));Pump(studio.LoadBookAsync(BookSide.Revision,ExternalNote("Revised")));
-    Pump(studio.ExecuteAsync("compare-notes"));Pump(studio.ExecuteAsync("entire-epub"));var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==1);
-    var original=studio.State.ActiveResources[BookSide.Original];var revision=studio.State.ActiveResources[BookSide.Revision];
-    list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
-    Check(studio.State.ActiveResources[BookSide.Original]==original&&studio.State.ActiveResources[BookSide.Revision]==revision&&studio.GlobalStatus.Text!.Contains("auxiliary HTML requires Current HTML"));
-    Pump(studio.ExecuteAsync("current-html"));list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
-    Check(studio.State.ActiveResources[BookSide.Original]=="nav.xhtml"&&studio.State.ActiveResources[BookSide.Revision]=="nav.xhtml",studio.GlobalStatus.Text!);
-    Check(studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Selection?.Active.BlockIndex==0);
+    Pump(studio.ExecuteAsync("compare-notes"));
+    var bytes=studio.Session.Project.Before!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    foreach(var editor in Enum.GetValues<EditorView>())foreach(var flow in new[]{"pages","continuous"})foreach(var scope in new[]{"entire-epub","current-html"})
+    {
+        foreach(var side in Enum.GetValues<BookSide>())
+        {foreach(var document in studio.Session.BookFor(side)!.AllDocuments)studio.State.ViewFor(side,document.Path).Editor=editor;studio.ActivateBookSource(side,"book.xhtml");}
+        Pump(studio.RefreshLiveAsync());Pump(studio.ExecuteAsync(scope));if(editor!=EditorView.Code)Pump(studio.ExecuteAsync(flow));
+        var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==1);list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+        Check(studio.State.Scope==(scope=="entire-epub"?BookViewScope.EntireEpub:BookViewScope.CurrentHtml)&&studio.State.ActiveResources[BookSide.Original]=="nav.xhtml"&&studio.State.ActiveResources[BookSide.Revision]=="nav.xhtml",studio.GlobalStatus.Text!);
+        Check(studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Selection?.Active.BlockIndex==0);
+        if(editor!=EditorView.Code&&scope=="entire-epub")Check(studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.Text=="nav.xhtml · Auxiliary HTML · outside the spine"));
+    }
+    var before=studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Position;var invalid=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(invalid,"<html");
+    var changes=studio.FindControl<ListBox>("StudioChanges")!;changes.SelectedIndex=-1;changes.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+    Check(invalid.Draft=="<html"&&studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Position==before&&studio.GlobalStatus.Text!.Contains("Revision drafts retained"));
+    Check(bytes.All(r=>studio.Session.Project.Before.Resources[r.Key].SequenceEqual(r.Value)));
     studio.CloseTestSession();
 });
 
@@ -1937,6 +1946,54 @@ Test("Source editor groups compose independent Code Split and PDF layouts withou
     Check(buffer.Modified&&buffer.Draft==draft&&revision.SelectionLength==7&&revision.CaretOffset==19&&originalBytes.All(r=>studio.Session.Project.Before.Resources[r.Key].SequenceEqual(r.Value))&&pdf.SequenceEqual(studio.Session.Project.PdfBytes));
     Pump(studio.ExecuteAsync("two-way"));Check(((Grid)studio.EditorHost.Content!).ColumnDefinitions.Count==3&&studio.State.ViewFor(BookSide.Original,"original.html").Editor==EditorView.Code&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Editor==EditorView.Split);
     Check(ReferenceEquals(buffer,studio.Session.Open(BookSide.Revision,"book.xhtml"))&&buffer.Draft==draft&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio==ratio);
+    studio.CloseTestSession();
+});
+
+Test("Heading ID and printed-page navigation reveals spine and auxiliary resources in every book view", () =>
+{
+    var book=Task.Run(async()=>
+    {
+        var value=NavigationBook();await value.ReplaceDocumentSourceAsync("nav.xhtml","<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Appendix</title></head><body><h1 id='aux-heading'>Appendix</h1><p id='aux-text'><span role='doc-pagebreak' aria-label='iv'></span>First text. <span role='doc-pagebreak' aria-label='ix'></span>Later text.</p></body></html>");return value;
+    }).GetAwaiter().GetResult();
+    var bytes=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    foreach(var editor in new[]{"view-design","view-code","view-split"})foreach(var scope in new[]{"current-html","entire-epub"})foreach(var flow in new[]{"pages","continuous"})
+    {
+        foreach(var document in book.AllDocuments)studio.State.ViewFor(BookSide.Revision,document.Path).Editor=editor=="view-code"?EditorView.Code:editor=="view-split"?EditorView.Split:EditorView.Design;
+        studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync(editor));Pump(studio.ExecuteAsync(scope));
+        if(editor!="view-code")Pump(studio.ExecuteAsync(flow));
+        foreach(var target in new[]{"aux-heading","aux-text","page","target-heading"})
+        {
+            var tree=studio.FindControl<TreeView>("StudioBookTree")!;tree.SelectedItem=null;
+            tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading heading&&(target=="page"?heading.Label=="EPUB page ix":heading.Location.ElementId==target));
+            Dispatcher.UIThread.RunJobs();studio.UpdateLayout();PumpPosition(studio);
+            var path=target=="target-heading"?"second.xhtml":"nav.xhtml";
+            Check(studio.State.ActivePath==path&&studio.State.Scope==(scope=="entire-epub"?BookViewScope.EntireEpub:BookViewScope.CurrentHtml)&&studio.State.Editor==(editor=="view-code"?EditorView.Code:editor=="view-split"?EditorView.Split:EditorView.Design),$"{editor}/{scope}/{flow}/{target}: {studio.GlobalStatus.Text}");
+            if(target=="page")Check(studio.PositionStatus.Text!.Contains("EPUB p. ix")&&studio.PositionStatus.Text.Contains("¶2"),studio.PositionStatus.Text!);
+            if(editor!="view-code")
+            {
+                var block=studio.EditorHost.GetVisualDescendants().OfType<Grid>().First(c=>c.Tag is DocumentLocation {Side:BookSide.Revision} location&&location.Path==path&&((target=="page"||target=="aux-text")?location.ElementId=="aux-text":location.ElementId==target));
+                var scroll=block.GetVisualAncestors().OfType<ScrollViewer>().First();var y=block.TranslatePoint(default,scroll)!.Value.Y;
+                Check(y>=-2&&y<scroll.Bounds.Height,$"Hidden target {target}: {y} / {scroll.Bounds.Height}");
+            }
+        }
+    }
+    Check(!studio.Session.HasDrafts&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
+});
+
+Test("Explicit auxiliary navigation survives scope and project changes then yields to real wheel scrolling", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    foreach(var document in book.AllDocuments)studio.State.ViewFor(BookSide.Revision,document.Path).Editor=EditorView.Code;
+    Pump(studio.ExecuteAsync("view-code"));Pump(studio.ExecuteAsync("entire-epub"));
+    var tree=studio.FindControl<TreeView>("StudioBookTree")!;tree.SelectedItem=TreeNodes(tree).Single(n=>n.Tag is ExplorerHeading {Location:{Path:"nav.xhtml",ElementId:"toc-heading"}});Dispatcher.UIThread.RunJobs();PumpPosition(studio);
+    Check(studio.State.ActivePath=="nav.xhtml"&&!studio.PositionStatus.Text!.Contains("Reading"),studio.PositionStatus.Text!);
+    Pump(studio.ExecuteAsync("current-html"));Check(studio.State.ActivePath=="nav.xhtml");Pump(studio.ExecuteAsync("entire-epub"));
+    var path=Path.Combine(temp,"auxiliary-navigation.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));studio.UpdateLayout();
+    Check(studio.State.Scope==BookViewScope.EntireEpub&&studio.State.ActivePath=="nav.xhtml"&&studio.CodeEditors.ContainsKey("Revision:nav.xhtml"));
+    var auxiliary=studio.CodeEditors["Revision:nav.xhtml"];var point=auxiliary.TranslatePoint(new Point(20,Math.Min(20,auxiliary.Bounds.Height/2)),studio)!.Value;
+    studio.MouseWheel(point,new Vector(0,20),RawInputModifiers.None);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();PumpPosition(studio);
+    Check(studio.PositionStatus.Text!.Contains("Reading")&&studio.State.ReadingResources[BookSide.Revision]!="nav.xhtml",studio.PositionStatus.Text!);
+    var reading=studio.State.ReadingResources[BookSide.Revision];Pump(studio.ExecuteAsync("current-html"));Check(studio.State.ActivePath==reading&&!studio.Session.HasDrafts);
     studio.CloseTestSession();
 });
 

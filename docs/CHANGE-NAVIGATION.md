@@ -31,10 +31,25 @@ Selecting a new change, changing source, editing content or starting a file writ
 cancels obsolete asynchronous navigation. Diff recomputation and stable selection
 through arbitrary edits remain tracked separately as DIFF-13.
 
-Entire EPUB currently renders the spine. A change in an auxiliary note file
-reports that Current HTML is required and retains both panes rather than recording
-a false visible location. Switching explicitly to Current HTML permits navigation
-to that auxiliary resource. Full auxiliary navigation in every scope remains FLOW-12.
+Entire EPUB retains spine order and includes previously opened auxiliary HTML as
+labeled supplements outside the spine. Heading/ID/page navigation and selected
+changes can reveal those resources without changing scope. An unvisited auxiliary
+target is added to that source pane; unrelated source panes remain intact. Current
+HTML still shows the one selected resource, and auxiliary content exports as its
+own resource. Visiting a supplement never inserts it into the EPUB spine.
+
+Direct source navigation resolves supported blocks and literal printed labels even
+outside the lexical comparison projection, including repeated no-ID page markers.
+Cross-book/PDF linkage still requires a real matching text/page anchor. A label in
+an auxiliary source alone does not invent a scan mapping. Notes can retain their
+existing reference-page linkage.
+
+Explicit outline navigation records its semantic reading anchor and reveals the
+actual caret horizontally/vertically in whole-book Code. Scroll notifications from
+that reveal do not take over reading/sync leadership. A real pointer, wheel or
+keyboard action releases the guard. Switching to Current HTML follows the reading
+resource after user scrolling, or the explicitly active file after navigation.
+Visited auxiliary views and active resources survive project reopening.
 
 ## Previous/Next (DIFF-09)
 

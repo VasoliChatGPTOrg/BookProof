@@ -82,10 +82,12 @@ public sealed partial class StudioWindow
     private NavigationInput? _navigationBefore,_navigationAfter;
     internal Task SynchronizationTask=Task.CompletedTask;
     private void CancelSynchronization(){_syncGeneration++;_syncCancellation?.Cancel();_syncCancellation?.Dispose();_syncCancellation=null;CancelChangeNavigation();}
-    private void DisposeSynchronization(){CancelSynchronization();CancelPositionStatus();_navigationMap?.Dispose();_navigationMap=null;_navigationBefore=_navigationAfter=null;_syncReading.Clear();_syncDetail=null;}
-    private void NavigationChanged(BookSide side,bool reading)
+    private void DisposeSynchronization(){CancelSynchronization();CancelPositionStatus();_navigationMap?.Dispose();_navigationMap=null;_navigationBefore=_navigationAfter=null;_syncReading.Clear();_bookRevealReads.Clear();_syncDetail=null;}
+    private void NavigationChanged(BookSide side,bool reading,bool explicitReveal=false)
     {
         if(_rendering||_restoringLocations||_capturingWorkspaceReading||_synchronizing||_applyingChangeNavigation||_closed||FileWriteInProgress||ActiveSyncPane!=(side==BookSide.Original?SyncPanes.Original:SyncPanes.Revision))return;
+        if(!reading&&!explicitReveal)_bookRevealReads.Remove(side);
+        if(reading&&_bookRevealReads.Contains(side))return;
         // Reflow/caret visibility can emit scroll events while an explicit change is loading.
         // Actual pointer input cancels that navigation at the source pane boundary instead.
         if(reading&&!SelectedChangeTask.IsCompleted&&_changeNavigationCancellation is {IsCancellationRequested:false})return;
@@ -172,8 +174,8 @@ public sealed partial class StudioWindow
     }
     private void SetSyncResult(string text){_syncDetail=text;GlobalStatus.Text=text;UpdateSyncControls();}
     private string? SynchronizedLocationUnavailable(DocumentLocation location)=>
-        State.Scope==BookViewScope.EntireEpub&&Session.BookFor(location.Side)?.Documents.All(d=>d.Path!=location.Path)==true?
-            location.Side+": auxiliary HTML requires Current HTML scope ("+location.Path+")":null;
+        Session.BookFor(location.Side)?.AllDocuments.Any(d=>d.Path==location.Path)!=true?
+            location.Side+": HTML source is unavailable ("+location.Path+")":null;
     private void PositionSynchronizedBook(DocumentLocation location,double fraction,bool selection)
     {
         var side=location.Side;var path=location.Path;var view=State.ViewFor(side,path);var buffer=Session.Open(side,path);
@@ -181,7 +183,8 @@ public sealed partial class StudioWindow
         if(resourceChanged&&previousPath!=null)view.Editor??=State.ViewFor(side,previousPath).Editor;
         State.ActiveResources[side]=path;
         if(State.ActiveSide==side){State.ActivePath=path;if(!_pdfFocused)State.Editor=view.Editor??EditorView.Design;UpdateActiveDocumentTabs();}
-        if(resourceChanged&&State.Scope==BookViewScope.CurrentHtml)RebuildBookPane(side);
+        var rendered=CodeEditors.ContainsKey(side+":"+path)||_designRenderRevisions.ContainsKey((side,path));
+        if(resourceChanged&&State.Scope==BookViewScope.CurrentHtml||State.Scope==BookViewScope.EntireEpub&&!rendered)RebuildBookPane(side);
         if(selection)
         {
             view.Position=location;view.Selection=new(location,location);

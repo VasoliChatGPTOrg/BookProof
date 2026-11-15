@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
         if(_pdfFocused||State.ActiveSide!=side)CancelSynchronization();
         ClearResourceInspection();
         if(!WorkspaceState.IsTextResource(book,path))path=State.ResourceFor(side,book)??book.Documents.First().Path;
-        if(book.Documents.All(d=>d.Path!=path))State.Scope=BookViewScope.CurrentHtml;
+        if(book.AllDocuments.All(d=>d.Path!=path))State.Scope=BookViewScope.CurrentHtml;
         if(side==BookSide.Original&&State.Mode==WorkMode.Edit)SetWorkMode(WorkMode.Compare);
         _pdfFocused=false;State.ActiveSide=side;State.ActivePath=path;State.ActiveResources[side]=path;
         var view=State.ViewFor(side,path);

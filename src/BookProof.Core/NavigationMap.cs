@@ -14,6 +14,7 @@ public sealed record NavigationInput(string Name,IReadOnlyList<NavigationDocumen
 }
 public sealed record NavigationTarget(DocumentLocation Location,bool Approximate,string Detail);
 public sealed record NavigationRange(DocumentLocation Start,DocumentLocation End,bool Truncated);
+public sealed record PrintedSourcePage(string Key,string Label,string Document,int? SourceOffset);
 
 /// <summary>A disposable navigation-only snapshot; it never applies drafts or changes either book.</summary>
 public sealed class NavigationMap : IDisposable
@@ -64,9 +65,15 @@ public sealed class NavigationMap : IDisposable
         catch{Dispose();throw;}
     }
     private Source? For(BookSide side)=>side==BookSide.Original?_before:_after;
-    public PageMarker? SourcePageAt(DocumentLocation location)
+    public PrintedSourcePage? SourcePageAt(DocumentLocation location)
     {
-        var offset=ProjectionOffset(location);return offset==null?null:For(location.Side)?.Projection.PageAt(offset.Value);
+        var source=For(location.Side);if(source==null||!source.Models.TryGetValue(location.Path,out var model))return null;
+        if(location.ElementId is {} id&&model.Document.All.Count(e=>e.Id==id)!=1)return null;
+        var raw=model.SourceOffsetAtLocation(location);
+        if(raw is {} offset&&model.Document.All.LastOrDefault(e=>Semantics.IsPage(e)&&e.SourceReference?.Position.Index<=offset) is {} page)
+            return new(Semantics.Key(location.Path,page),Semantics.PageLabel(page),location.Path,page.SourceReference!.Position.Index);
+        var projected=ProjectionOffset(location);var inherited=projected==null?null:source.Projection.PageAt(projected.Value);
+        return inherited==null?null:new(inherited.Key,inherited.Label,inherited.Document,null);
     }
     public int? ProjectionOffset(DocumentLocation location)
     {
@@ -138,8 +145,13 @@ public sealed class NavigationMap : IDisposable
     }
     public NavigationTarget? Map(DocumentLocation location,BookSide target)
     {
+        if(location.Side==target)
+        {
+            var source=For(target);if(source==null||!source.Models.TryGetValue(location.Path,out var model))return null;
+            var raw=model.SourceOffsetAtLocation(location);
+            return raw==null?null:new(model.LocationAtSource(target,location.Path,raw.Value),false,"Source location");
+        }
         var offset=ProjectionOffset(location);if(offset==null)return null;
-        if(location.Side==target)return LocationAt(target,offset.Value);
         if(Comparison==null)return null;
         var mapped=MapOffset(Comparison,location.Side,offset.Value);
         return mapped is {} result?LocationAt(target,result.Offset,result.Approximate):null;

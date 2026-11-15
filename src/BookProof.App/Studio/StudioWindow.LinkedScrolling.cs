@@ -28,6 +28,7 @@ public sealed partial class StudioWindow
     {
         var view=State.ViewFor(side,path);view.ActiveSubview=renderer;
         if(_rendering||_restoringLocations)return;
+        _bookRevealReads.Remove(side);
         view.Editor=HasSplit(side,path)?EditorView.Split:renderer;
         ActivateBookSource(side,path);UpdateActiveDocumentTabs();
     }

@@ -13,17 +13,23 @@ public sealed partial class StudioWindow
     private readonly Dictionary<BookSide,Book> _renderedBooks=[];
     private bool _restoringLocations,_focusRestoredDocument,_capturingWorkspaceReading;
     private readonly Dictionary<(BookSide Side,EditorView Renderer),int> _pendingViewportReads=[];
+    private readonly HashSet<BookSide> _bookRevealReads=[];
     private int _viewportReadSequence;
+    private void SuppressBookRevealReads(BookSide side)
+    {
+        _bookRevealReads.Add(side);
+        _pendingViewportReads.Remove((side,EditorView.Code));_pendingViewportReads.Remove((side,EditorView.Design));
+    }
     private void QueueViewportReading(BookSide side,EditorView renderer)
     {
-        if(_rendering||_restoringLocations||_capturingWorkspaceReading||_closed||_pdfFocused||State.ActiveSide!=side||ReadingInput(side)!=renderer)return;
+        if(_rendering||_restoringLocations||_capturingWorkspaceReading||_closed||_pdfFocused||_bookRevealReads.Contains(side)||State.ActiveSide!=side||ReadingInput(side)!=renderer)return;
         var key=(side,renderer);if(_pendingViewportReads.ContainsKey(key))return;
         var sequence=++_viewportReadSequence;_pendingViewportReads[key]=sequence;
         Dispatcher.UIThread.Post(()=>
         {
             if(!_pendingViewportReads.TryGetValue(key,out var pending)||pending!=sequence)return;
             _pendingViewportReads.Remove(key);
-            if(_closed||_rendering||_restoringLocations||ReadingInput(side)!=renderer)return;
+            if(_closed||_rendering||_restoringLocations||_bookRevealReads.Contains(side)||ReadingInput(side)!=renderer)return;
             if(renderer==EditorView.Code)CaptureCodeReading(side);
             else if(_scrolls.FirstOrDefault(p=>p.Key.StartsWith(side+":",StringComparison.Ordinal)).Value is {} scroll)CaptureDesignReading(side,scroll);
         },DispatcherPriority.Background);
@@ -33,7 +39,7 @@ public sealed partial class StudioWindow
         CaptureWorkspaceReading();
         if(scope==BookViewScope.CurrentHtml)
             foreach(var (side,path) in State.ReadingResources)
-                if(Session.BookFor(side) is {} book&&WorkspaceState.IsTextResource(book,path))
+                if(_syncReading.GetValueOrDefault(side)&&Session.BookFor(side) is {} book&&WorkspaceState.IsTextResource(book,path))
                 {State.ActiveResources[side]=path;if(State.ActiveSide==side)State.ActivePath=path;}
         State.Scope=scope;await RefreshLiveAsync(false);
     }
@@ -124,14 +130,14 @@ public sealed partial class StudioWindow
         {
             var book=Session.BookFor(side);if(book==null)continue;
             var active=State.ResourceFor(side,book);if(active==null)continue;
-            var path=State.Scope==BookViewScope.EntireEpub&&State.ReadingResources.TryGetValue(side,out var remembered)&&book.Documents.Any(d=>d.Path==remembered)?remembered:active;
+            var path=State.Scope==BookViewScope.EntireEpub&&State.ReadingResources.TryGetValue(side,out var remembered)&&book.AllDocuments.Any(d=>d.Path==remembered)?remembered:active;
             var view=State.ViewFor(side,path);var reading=view.Reading??(view.Position==null?null:new ReadingPosition(view.Position));
             var independent=HasSplit(side,active)&&!State.IsSplitScrollLinked(side);
             ReadingPosition? RendererReading(EditorView renderer)
             {
                 if(!independent)return reading;
                 var resources=renderer==EditorView.Code?State.CodeReadingResources:State.DesignReadingResources;
-                var resource=State.Scope==BookViewScope.EntireEpub&&resources.TryGetValue(side,out var saved)&&book.Documents.Any(d=>d.Path==saved)?saved:active;
+                var resource=State.Scope==BookViewScope.EntireEpub&&resources.TryGetValue(side,out var saved)&&book.AllDocuments.Any(d=>d.Path==saved)?saved:active;
                 var preference=State.ViewFor(side,resource);
                 return (renderer==EditorView.Code?preference.CodeReading:preference.DesignReading)??reading;
             }

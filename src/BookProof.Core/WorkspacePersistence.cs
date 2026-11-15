@@ -99,7 +99,7 @@ public sealed partial class WorkspaceState
 
     public string? ResourceFor(BookSide side,Book book)
     {
-        bool Available(string? candidate)=>Scope==BookViewScope.EntireEpub?book.Documents.Any(d=>d.Path==candidate):IsTextResource(book,candidate);
+        bool Available(string? candidate)=>Scope==BookViewScope.EntireEpub?book.AllDocuments.Any(d=>d.Path==candidate):IsTextResource(book,candidate);
         var path=side==ActiveSide&&Available(ActivePath)?ActivePath:
             ActiveResources.TryGetValue(side,out var saved)&&Available(saved)?saved:
             Available(ActivePath)?ActivePath:book.Documents.FirstOrDefault()?.Path;

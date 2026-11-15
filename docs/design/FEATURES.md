@@ -74,7 +74,6 @@ Acceptance: Edits survive Code/Design switching and export/reopen while retainin
 - [ ] FLOW-08 Define page size, margins, zoom, and wrapping as view preferences with a clear reset action.
 - [ ] FLOW-10 Use lazy loading/virtualization for large books while retaining selections and accurate locations as visible blocks are recycled.
 - [ ] FLOW-11 Prevent unsupported edits across file boundaries; provide a clear explanation or an explicit structural command.
-- [ ] FLOW-12 Heading, ID, page, and change navigation works in both layouts and both view scopes.
 
 Acceptance: Use at least two spine documents in each layout/scope. Boundaries remain visible metadata and each source resource exports independently.
 
