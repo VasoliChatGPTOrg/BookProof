@@ -58,6 +58,7 @@ public sealed partial class StudioWindow
                             var heading=new TreeViewItem {Header=mark.Label,Tag=new ExplorerHeading(location with {ElementId=mark.Id,SourceOffset=mark.Offset},mark.Label,
                                 Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==resource.Path)?.Revision??0)};
                             AutomationProperties.SetName(heading,$"{side} · {resource.Path} · {mark.Label} · source line {mark.Line} · {role}");file.Items.Add(heading);
+                            ToolTip.SetTip(heading,mark.Kind==SourceLandmarkKind.PrintedPage?$"Printed EPUB label: {mark.PrintedLabel}. This is not an editor sheet or physical PDF index.\n{resource.Path} · source line {mark.Line}":$"{mark.Label}\n{resource.Path} · source line {mark.Line}");
                         }
                     }
                     folder.Items.Add(file);

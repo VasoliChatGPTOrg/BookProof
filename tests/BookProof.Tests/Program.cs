@@ -981,6 +981,14 @@ await Test("Printed source labels remain separate from original PDF mapping labe
     Check(map.SourcePageAt(location)?.Label=="xii"&&map.PageFor(location)?.Label=="12");
     Check(map.SourcePageAt(new(BookSide.Revision,"revision.html","missing"))==null);
 });
+await Test("Source outline explicitly identifies printed EPUB pages including labels without IDs", () =>
+{
+    var source="<html><head><title>Outline</title></head><body><h1>Heading</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Text <span id='numbered' role='doc-pagebreak' aria-label='42'></span>tail.</p></body></html>";
+    var outline=Book.GetSourceOutline(source);var pages=outline.Where(m=>m.Kind==SourceLandmarkKind.PrintedPage).ToArray();
+    Check(pages.Length==2&&pages[0] is {Id:null,PrintedLabel:"vii"}&&pages[0].Label=="EPUB page vii");
+    Check(pages[1].Label=="EPUB page 42 · #numbered"&&source[pages[0].Offset..].StartsWith("<span role="));
+    Check(outline.Single(m=>m.Kind==SourceLandmarkKind.Heading).Label.StartsWith("h1"));return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

@@ -1691,6 +1691,21 @@ Test("Position status follows reading separately from the caret and never descri
     studio.CloseTestSession();
 });
 
+Test("Printed EPUB navigation identifies roman pages without IDs separately from editor sheets", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();var source="<html><head><title>Printed</title></head><body><h1>Printed pages</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Printed text.</p></body></html>";
+    Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadBytesAsync("printed.html",System.Text.Encoding.UTF8.GetBytes(source))).GetAwaiter().GetResult()));
+    foreach(var flow in new[]{"pages","continuous"})
+    {
+        Pump(studio.ExecuteAsync(flow));var tree=studio.FindControl<TreeView>("StudioBookTree")!;var page=TreeNodes(tree).Single(n=>n.Header is string label&&label=="EPUB page vii");
+        Check(Avalonia.Automation.AutomationProperties.GetName(page)!.Contains("EPUB page vii"));tree.SelectedItem=page;Dispatcher.UIThread.RunJobs();PumpPosition(studio);
+        Check(studio.PositionStatus.Text!.Contains("EPUB p. vii"),studio.PositionStatus.Text!);
+        Check(studio.PositionStatus.Text.Contains("Editor sheet")== (flow=="pages"));
+    }
+    Check(!studio.Session.HasDrafts&&studio.Session.Project.Before!.Resources["printed.html"].SequenceEqual(System.Text.Encoding.UTF8.GetBytes(source)));
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

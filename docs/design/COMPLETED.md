@@ -186,3 +186,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] PDF-07 Clearly display PDF index, printed page label, and active EPUB document/paragraph without conflating their numbering.
   - Evidence: 76 core and all 107 native GUI checks pass; the solution builds with zero warnings/errors. The existing global status distinguishes literal source EPUB labels, editor sheets, physical PDF index/total and source paragraph/path. Roman calibration, ambiguous/unmapped inverse links, Manual mismatches, source scrolling versus caret and immediate invalid-Code clearing are covered. Lookups are cancellable and never reposition or edit sources. See docs/SOURCE-POSITION.md and the native source-position-numbering capture.
 
+- [x] FLOW-07 Distinguish rendered editor page numbers, printed EPUB page labels, and physical PDF page indices in status and navigation.
+  - Evidence: Printed-page outline landmarks explicitly name EPUB labels, including roman labels and markers without IDs, while the contextual position status distinguishes paragraph, rendered editor sheet, and physical PDF index. Exact marker offsets preserve navigation in Pages and Continuous without modifying sources. Verified by 77 core and 108 native GUI checks; see docs/SOURCE-POSITION.md.
+

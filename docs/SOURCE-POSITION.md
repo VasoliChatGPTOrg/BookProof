@@ -33,3 +33,17 @@ Book lookup uses cancellable, debounced navigation snapshots off the UI thread.
 Changing source, resource or physical page discards obsolete results. Position
 updates read model/view state and never apply a draft, mark a review decision or
 reposition another pane.
+
+## Numbering in navigation (FLOW-07)
+
+Book outline landmarks now identify pagebreak entries as **EPUB page label**.
+Numeric, roman and other printed labels are preserved, even when a marker has no
+ID. The stored source offset still targets the exact marker, rather than searching
+for its label text. Accessible help explains that this is neither an editor sheet
+nor a physical PDF index. Ordinary headings and ID landmarks retain their existing
+labels and source navigation.
+
+PDF page controls select physical indices. Rendered Design sheet numbers belong to
+view-only pagination and appear only in Pages; Continuous and Code do not acquire
+synthetic physical-page numbering. The status and navigation therefore name the
+numbering system instead of silently substituting one kind of page for another.
