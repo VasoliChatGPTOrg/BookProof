@@ -1997,6 +1997,20 @@ Test("Explicit auxiliary navigation survives scope and project changes then yiel
     studio.CloseTestSession();
 });
 
+Test("Whole-book source selection and invalid typing remain inside one explained resource boundary", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-code"));Pump(studio.ExecuteAsync("entire-epub"));
+    var first=studio.CodeEditors["Revision:book.xhtml"];var second=studio.CodeEditors["Revision:second.xhtml"];var preserved=second.Text;
+    first.TextArea.Focus();studio.KeyPress(Key.A,RawInputModifiers.Control,PhysicalKey.A,"a");studio.KeyRelease(Key.A,RawInputModifiers.Control,PhysicalKey.A,"a");Dispatcher.UIThread.RunJobs();
+    Check(first.SelectionLength==first.Text.Length&&second.SelectionLength==0);
+    var boundaries=studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where(t=>Avalonia.Automation.AutomationProperties.GetName(t)?.Contains("resource boundary:")==true).ToArray();
+    Check(boundaries.Length==2&&boundaries.All(t=>Avalonia.Automation.AutomationProperties.GetHelpText(t)!.Contains("not available here")));
+    first.Text="<html";Pump(studio.ExecuteAsync("view-split"));
+    Check(studio.Session.Open(BookSide.Revision,"book.xhtml") is {Draft:"<html",Error:not null}&&studio.Session.Open(BookSide.Revision,"second.xhtml").Draft==preserved);
+    Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml")!="<html"&&studio.Session.Project.After.GetDocumentSource("second.xhtml")==preserved);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

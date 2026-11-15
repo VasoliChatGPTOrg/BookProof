@@ -68,3 +68,12 @@ Viewport events caused by reflow or automatic caret visibility do not replace an
 explicit change-navigation request. Actual text/caret or pointer navigation can
 cancel it. Capturing view state for a scope change/save does not itself initiate
 linked scrolling.
+
+## Resource editing boundaries (FLOW-11)
+
+Whole-book flow retains independent HTML editors and drafts. File-boundary labels
+expose accessible help and a tooltip explaining that selection, typing, paste and
+paragraph editing stay in one resource. Source editors expose the same help in
+Current HTML. Joining/splitting EPUB resources requires a separate structural
+command; the reading surface never silently performs that operation. A malformed
+replacement remains a draft in its own file and cannot modify another resource.

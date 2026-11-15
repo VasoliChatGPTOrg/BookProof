@@ -169,7 +169,8 @@ public sealed partial class StudioWindow
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=syntax==null?null:HighlightingManager.Instance.GetDefinition(syntax), FontFamily = Mono, FontSize = state.SourceFontSize*state.Zoom, Padding = new Thickness(8), WordWrap=false };
         source.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         source.AddHandler(PointerPressedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
-        source.Tag=new DocumentLocation(buffer.Side,buffer.Path);RestoreCodeSelection(buffer,source,state);
+        source.Tag=new DocumentLocation(buffer.Side,buffer.Path);
+        Avalonia.Automation.AutomationProperties.SetHelpText(source,ResourceEditingHelp);RestoreCodeSelection(buffer,source,state);
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         var syncing=false;
         source.TextArea.GotFocus += (_, _) =>{if(_rendering)return;ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);SelectCodeParagraph(buffer,source.CaretOffset);};
@@ -220,7 +221,7 @@ public sealed partial class StudioWindow
         var stack=new StackPanel{Spacing=10};
         foreach(var buffer in buffers)
         {
-            stack.Children.Add(Text(buffer.Path+(Session.BookFor(buffer.Side)!.Documents.Any(d=>d.Path==buffer.Path)?" · Source document":" · Auxiliary HTML · outside the spine"), "muted"));
+            stack.Children.Add(ResourceBoundary(buffer,Session.BookFor(buffer.Side)!.Documents.Any(d=>d.Path==buffer.Path)?" · Source document":" · Auxiliary HTML · outside the spine"));
             stack.Children.Add(LiveCode(buffer));
         }
         var scroll=new ScrollViewer{Content=stack};_codeBookScrolls[buffers[0].Side]=scroll;
@@ -246,7 +247,7 @@ public sealed partial class StudioWindow
         if(buffer.Error!=null)flow.Children.Add(new TextBlock{Text="Preview shows last valid XHTML. Fix source errors to resume Design editing.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}});
         var positions=MapProjectionPositions(buffer,model);
         if(State.Scope==BookViewScope.EntireEpub)
-            flow.Children.Add(new TextBlock{Text=buffer.Path+(Session.BookFor(buffer.Side)!.Documents.Any(d=>d.Path==buffer.Path)?" · Chapter boundary":" · Auxiliary HTML · outside the spine"),Classes={"studio-muted"},Margin=new Thickness(0,12,0,4),Tag=new DocumentLocation(buffer.Side,buffer.Path)});
+            flow.Children.Add(ResourceBoundary(buffer,Session.BookFor(buffer.Side)!.Documents.Any(d=>d.Path==buffer.Path)?" · Chapter boundary":" · Auxiliary HTML · outside the spine",design:true));
         for(var index=0;index<model.Blocks.Count;index++)
         {
             var blockIndex=index;var element=model.Blocks[index];
