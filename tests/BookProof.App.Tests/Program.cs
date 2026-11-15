@@ -2195,6 +2195,20 @@ Test("Clean HTML requires an exact preview and preserves cancellation concurrent
     studio.ActivateBookSource(BookSide.Original,"book.xhtml");Check(studio.SearchCommandsFor("Clean HTML").Single().DisabledReason!=null);studio.CloseTestSession();
 });
 
+Test("Source structural commands retain reverse selections native Undo and unrelated drafts", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];var source=editor.Text;var start=source.IndexOf("judgement",StringComparison.Ordinal);editor.TextArea.Selection=AvaloniaEdit.Editing.Selection.Create(editor.TextArea,start+9,start);editor.CaretOffset=start;
+    var other=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(other,other.Draft+"<!-- unrelated -->");var preserved=other.Draft;
+    studio.SourceTagDialogOverride=_=>Task.FromResult<string?>("em");Pump(studio.ExecuteAsync("source-wrap"));Check(editor.SelectedText=="judgement"&&editor.CaretOffset==editor.SelectionStart&&editor.Text.Contains("<em>judgement</em>"));
+    studio.SourceTagDialogOverride=_=>Task.FromResult<string?>("strong");Pump(studio.ExecuteAsync("source-rename"));Check(editor.Text.Contains("<strong>judgement</strong>")&&editor.SelectedText=="judgement");
+    Pump(studio.ExecuteAsync("source-unwrap"));Check(editor.Text==source&&editor.SelectedText=="judgement"&&editor.CaretOffset==start);
+    editor.TextArea.Focus();studio.KeyPress(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();Check(editor.Text.Contains("<strong>judgement</strong>")&&other.Draft==preserved&&book.GetDocumentSource("book.xhtml")==source);
+    studio.SourceTagDialogOverride=_=>{editor.CaretOffset=0;return Task.FromResult<string?>("em");};var stable=editor.Text;Pump(studio.ExecuteAsync("source-rename"));Check(editor.Text==stable&&studio.GlobalStatus.Text!.Contains("selection changed"));
+    editor.Text="<html";Pump(studio.ExecuteAsync("source-unwrap"));Check(editor.Text=="<html"&&studio.GlobalStatus.Text!.Contains("invalid"));
+    studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));Check(studio.SearchCommandsFor("Unwrap containing").Single().DisabledReason!=null);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

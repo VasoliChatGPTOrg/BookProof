@@ -43,3 +43,29 @@ Core regression covers option independence, exact edit enumeration, CRLF/Unicode
 foreign namespaces, prefixed XHTML, opaque sections and idempotence. Native checks
 exercise the actual narrow preview dialog, cancellation, selection, native Undo,
 concurrent draft invalidation, original protection and unrelated pending resources.
+
+## Wrap, Unwrap and Rename tag
+
+Code/Split source context menus and command search provide structural commands for
+the active writable revision resource. **Wrap** uses a supported inline tag around
+complete phrasing content inside a compatible XHTML body container. It rejects
+partial XML/entity/Unicode boundaries, block descendants and unsupported contexts
+such as raw style content or direct list children. **Unwrap** removes a containing
+supported inline element only when it has no attributes; IDs, language, classes
+and references must never disappear as a side effect. **Rename** stays within
+inline tags or within paragraph/heading tags, retains prefixes and every attribute,
+and rejects foreign/structural containers or unsupported descendants. These are
+conservative helpers; other structures remain available through explicit Code
+editing rather than guessed conversions.
+
+Commands validate the complete candidate before changing the source and preserve
+all text and markup outside the deliberate tag edits. They retain directional
+selections and use one native Code Undo step. A changed selection, resource,
+session or source revision invalidates an open tag dialog. Each operation affects
+only the current shared draft, never the original, committed book or other drafts.
+Tags can intentionally change meaning and CSS matching; the dialog explains this.
+
+Core regression covers mixed inline content, IDs, quoted tag characters, UTF-16,
+foreign/prefixed namespaces, paragraph/heading conversion and rejected boundaries.
+Native regression covers reverse selection through Wrap/Rename/Unwrap, Undo,
+selection invalidation, malformed drafts and original/unrelated-resource protection.

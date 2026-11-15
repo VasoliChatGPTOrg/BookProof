@@ -38,7 +38,7 @@ public static class SourceFormatting
         for(var i=0;i<source.Length;)
         {
             if(source[i]!='<'){output.Append(source[i++]);continue;}
-            var end=End(source,i);var raw=source[i..end];
+            var end=TagEnd(source,i);var raw=source[i..end];
             if(raw.StartsWith("</",StringComparison.Ordinal)){depth=Math.Max(0,depth-1);output.Append(raw);}
             else if(raw.StartsWith("<!",StringComparison.Ordinal)||raw.StartsWith("<?",StringComparison.Ordinal))output.Append(raw);
             else
@@ -60,7 +60,7 @@ public static class SourceFormatting
         if(!Equivalent(source,result))throw new InvalidDataException("Formatting would change XML content; source was retained.");
         return new(result,edits);
     }
-    private static int End(string source,int start)
+    internal static int TagEnd(string source,int start)
     {
         if(source.AsSpan(start).StartsWith("<!--"))return source.IndexOf("-->",start+4,StringComparison.Ordinal)+3;
         if(source.AsSpan(start).StartsWith("<![CDATA["))return source.IndexOf("]]>",start+9,StringComparison.Ordinal)+3;

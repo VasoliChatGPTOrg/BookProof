@@ -170,6 +170,7 @@ public sealed partial class StudioWindow
                 case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
                 case "format-source":await FormatSourceAsync();break;
                 case "clean-html":await CleanSourceAsync();break;
+                case "source-wrap":case "source-unwrap":case "source-rename":await EditSourceStructureAsync(id);break;
                 case "source-view-preferences":await EditSourceViewAsync();break;
                 case "document-view-preferences":await EditPresentationAsync(false);break;
                 case "reset-document-view":await EditPresentationAsync(true);break;
