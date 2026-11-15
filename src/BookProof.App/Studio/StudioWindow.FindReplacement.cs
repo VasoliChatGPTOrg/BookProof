@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     {
         await FindTask;
         if(!ReferenceEquals(_findSession,Session))throw new InvalidOperationException("Run Find in the current session before replacing.");
-        if(all&&!_findReplacementComplete)throw new InvalidOperationException("Replace all requires complete results without truncation, skipped resources or unmapped matches. Narrow the search and retry.");
+        if(all&&!_findReplacementComplete)throw new InvalidOperationException("Replace all requires complete results without truncation, skipped resources or cross-file/unmapped matches. Narrow the search and retry.");
         var list=this.FindControl<ListBox>("StudioFindResults")!;
         var hits=(all?list.Items.OfType<FindPanelResult>():list.SelectedItem is FindPanelResult selected?[selected]:Array.Empty<FindPanelResult>()).Select(row=>row.Target).OfType<SourceSearchMatch>().ToArray();
         var plan=Session.PreviewReplacement(hits,this.FindControl<TextBox>("StudioReplace")!.Text??"");

@@ -28,7 +28,8 @@ they never claim a zero-result successful search. Cancellation is observed betwe
 matches. The existing cap bounds displayed results, including zero-length regex
 matches. A zero-length raw or mapped rendered hit navigates a caret rather than
 inventing selected characters. Search does not apply drafts. [Replacement tools](FIND-REPLACEMENT.md) use literal
-replacement text even when the search pattern is a regex.
+replacement text even when the search pattern is a regex; unsupported .NET
+capture/context substitution syntax is rejected explicitly.
 
 Core regression covers Serbian Latin/Cyrillic case distinctions, combining marks,
 underscores/numbers/punctuation, literal versus regex, combined whole-word regex,

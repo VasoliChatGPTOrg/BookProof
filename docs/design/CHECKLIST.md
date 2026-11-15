@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**95 completed · 96 remaining · 191 total**
+**96 completed · 95 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -157,7 +157,7 @@ to check freshness without changing files.
 | ☑ | [FIND-03](COMPLETED.md) | Find and replace | Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics. |
 | ☑ | [FIND-04](COMPLETED.md) | Find and replace | Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors. |
 | ☑ | [FIND-05](COMPLETED.md) | Find and replace | Replace previews the selection and affects only editable revision content; Replace all has preview and transactional Undo. |
-| ☐ | [FIND-06](FEATURES.md) | Find and replace | Text replacement across inline tags preserves structure; file boundaries and unsupported regex transformations produce clear errors. |
+| ☑ | [FIND-06](COMPLETED.md) | Find and replace | Text replacement across inline tags preserves structure; file boundaries and unsupported regex transformations produce clear errors. |
 | ☑ | [FIND-07](COMPLETED.md) | Find and replace | Keep search in a compact bottom tool window instead of adding another permanent top toolbar. |
 | ☐ | [VALID-01](FEATURES.md) | Validation | Validate well-formed XHTML, archive paths, internal links, IDs, footnote/backlink integrity, and pagebreak markers before applying edits. |
 | ☐ | [VALID-02](FEATURES.md) | Validation | Apply the existing element/attribute/class/CSS/metadata profile to WYSIWYG, source, and batch changes. |

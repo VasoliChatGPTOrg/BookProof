@@ -170,12 +170,14 @@ public sealed class TextProjection
         for (var i = 0; i < raw.Length; i++)
             if (!options.IgnoreSoftHyphens || raw[i] != '\u00ad') { clean.Append(raw[i]); map.Add(i); }
         var tokens = new List<TextToken>();
-        var pattern = options.IgnoreWhitespace ? @"[\p{L}\p{M}\p{N}_]+|[^\s]" : @"[\p{L}\p{M}\p{N}_]+|\s+|[^\s]";
+        var pattern = options.IgnoreWhitespace ? @"[\p{L}\p{M}\p{N}_]+|[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\s]" : @"[\p{L}\p{M}\p{N}_]+|\s+|[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\s]";
         foreach (Match m in Regex.Matches(clean.ToString(), pattern))
         {
             var start = map[m.Index];
             var end = map[m.Index + m.Length - 1] + 1;
-            tokens.Add(new TextToken(raw[start..end], m.Value.Normalize(NormalizationForm.FormC).Replace("\r\n", "\n"), start, end - start));
+            // Keep a supplementary scalar together; malformed legacy input retains its exact token instead of crashing normalization.
+            var key=m.Value.Length==1&&char.IsSurrogate(m.Value[0])?m.Value:m.Value.Normalize(NormalizationForm.FormC);
+            tokens.Add(new TextToken(raw[start..end], key.Replace("\r\n", "\n"), start, end - start));
         }
         return tokens;
     }

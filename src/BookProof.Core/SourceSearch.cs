@@ -7,7 +7,10 @@ public sealed record SourceSearchInput(BookSide Side,string Path,string Source,b
 public sealed record SourceSearchMatch(SourceSearchInput Document,int Offset,int Length,int Line,int Column,string Excerpt)
 {
     public DocumentSelection? Selection {get;init;}
+    public IReadOnlyList<SourceTextRange>? TextRanges {get;init;}
+    public bool UsesRegex {get;init;}
 }
+public sealed record SourceTextRange(int Offset,int Length);
 public sealed record SourceSearchResult(IReadOnlyList<SourceSearchMatch> Matches,bool Truncated)
 {
     public int Unmapped {get;init;}
@@ -29,7 +32,7 @@ public static partial class SourceSearch
                 var line=Array.BinarySearch(starts,offset);if(line<0)line=~line-1;
                 var excerptStart=Math.Max(0,offset-30);var excerptLength=Math.Min(source.Length-excerptStart,100);
                 var excerpt=new string(source.AsSpan(excerptStart,excerptLength).ToArray().Select(c=>char.IsControl(c)?' ':c).ToArray());
-                matches.Add(new(document,offset,length,line+1,offset-starts[line]+1,excerpt));
+                matches.Add(new(document,offset,length,line+1,offset-starts[line]+1,excerpt) {UsesRegex=settings.UseRegex});
             }
         }
         return new(matches,false);

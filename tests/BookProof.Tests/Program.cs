@@ -1234,6 +1234,51 @@ await Test("Replacement previews validate all files and undo a whole draft batch
     session.UpdateDraft(a,body);undo=session.ApplyReplacement(session.PreviewReplacement(Hits().Where(hit=>hit.Document.Path==a.Path).ToArray(),"Safe"));var changed=a.Draft;session.UpdateDraft(a,changed+"<!-- typing -->");
     try{session.ApplyReplacement(undo);throw new Exception("Undo erased subsequent typing");}catch(InvalidOperationException){}Check(a.Draft.EndsWith("<!-- typing -->"));
 });
+await Test("Projection tokenization retains supplementary scalars and never normalizes isolated surrogate halves", async () =>
+{
+    var raw="Čaj 😀 𐐀 e\u0301";var tokens=TextProjection.Tokenize(raw,new());Check(tokens.Count==4&&tokens[1].Value=="😀"&&tokens[2].Value=="𐐀"&&tokens[3].Key=="é");
+    Check(tokens.All(token=>raw.Substring(token.Start,token.Length)==token.Value)&&tokens[1].Length==2&&tokens[2].Length==2);
+    var malformed=TextProjection.Tokenize("bad\uD83D",new());Check(malformed.Last().Value=="\uD83D"&&malformed.Last().Key=="\uD83D");
+    Check(Compare(await Html("<p>Čaj 😀</p>"),await Html("<p>Čaj 😃</p>")).Changes.Count==1);
+});
+await Test("Rendered replacement preserves inline markup hidden text entities and references byte for byte", async () =>
+{
+    var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));
+    var session=new EditingSession();session.SetBook(BookSide.Revision,book);var buffer=session.Open(BookSide.Revision,"book.xhtml");
+    var body="<p id='p' data-keep='x > y'>A <em id='e'>bo<strong>ld</strong></em><span hidden='hidden'>SECRET</span> &amp; Čć <a id='page12' role='doc-pagebreak' aria-label='12'>12</a>end<a id='ref' href='#note' epub:type='noteref'>1</a></p>";
+    var source="<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>"+body+"<!-- keep comment --><aside id='note' epub:type='footnote'><p>Note <em>body</em> &amp; stuff<a href='#ref' epub:type='backlink'>Back</a></p></aside></body></html>";
+    session.UpdateDraft(buffer,source);var committed=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var resources=new Dictionary<BookSide,IReadOnlyDictionary<string,byte[]>> {{BookSide.Revision,book.Resources}};
+    SourceSearchResult Find(string query,SourceSearchOptions? settings=null)=>SourceSearch.FindRendered([new(BookSide.Revision,buffer.Path,buffer.Draft,false) {RequireXhtml=true}],query,resources,options:settings);
+    var hit=Find("A bold & Čć end").Matches.Single();Check(hit.TextRanges is {Count:5},"Expected individual visible text contributions");
+    var replacement="New <&> 😀";var plan=session.PreviewReplacement([hit],replacement);var expectedBody="<p id='p' data-keep='x > y'>"+System.Net.WebUtility.HtmlEncode(replacement)+"<em id='e'><strong></strong></em><span hidden='hidden'>SECRET</span><a id='page12' role='doc-pagebreak' aria-label='12'>12</a><a id='ref' href='#note' epub:type='noteref'>1</a></p>";
+    Check(plan.Edits.Single().After==source.Replace(body,expectedBody),"Inline source or skipped content changed");var undo=session.ApplyReplacement(plan);session.ApplyReplacement(undo);Check(buffer.Draft==source);
+    hit=Find("Note body & stuff").Matches.Single();undo=session.ApplyReplacement(session.PreviewReplacement([hit],"Changed note"));Check(buffer.Draft.Contains("<p>Changed note<em></em><a href='#ref' epub:type='backlink'>Back</a></p>"));session.ApplyReplacement(undo);
+    session.UpdateDraft(buffer,source.Replace(body,"<p>repeat<b id='one'>word</b>repeat<b id='two'>word</b></p>"));
+    var repeated=buffer.Draft;var hits=Find("repeatword").Matches;Check(hits.Count==2);undo=session.ApplyReplacement(session.PreviewReplacement(hits,"X"));Check(buffer.Draft.Contains("<p>X<b id='one'></b>X<b id='two'></b></p>"));session.ApplyReplacement(undo);Check(buffer.Draft==repeated);
+    session.UpdateDraft(buffer,source.Replace(body,"<p>First\r\n<em>second</em>&#13;last</p>"));hits=Find("First\nsecond\rlast").Matches;Check(hits.Count==1&&hits[0].TextRanges!=null);session.ApplyReplacement(session.PreviewReplacement(hits,"Line"));Check(buffer.Draft.Contains("<p>Line<em></em></p>"));
+    Check(committed.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)),"Replacement changed committed book bytes");
+});
+await Test("Replacement refuses generated gaps cross-file ranges partial scalars and unsupported regex substitutions", async () =>
+{
+    var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));
+    var session=new EditingSession();session.SetBook(BookSide.Revision,book);var buffer=session.Open(BookSide.Revision,"book.xhtml");
+    var source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Needle &amp; &#x1F600; 😀</p><p>Next</p></body></html>";session.UpdateDraft(buffer,source);
+    var resources=new Dictionary<BookSide,IReadOnlyDictionary<string,byte[]>>();
+    SourceSearchInput Input()=>new(BookSide.Revision,buffer.Path,buffer.Draft,false) {RequireXhtml=true};
+    SourceSearchResult Rendered(string query,SourceSearchOptions? options=null)=>SourceSearch.FindRendered([Input()],query,resources,options:options);
+    void Reject(IReadOnlyList<SourceSearchMatch> hits,string replacement,string message)
+    {try{session.PreviewReplacement(hits,replacement);throw new Exception("Unsafe replacement accepted");}catch(InvalidOperationException ex){Check(ex.Message.Contains(message),ex.Message);}Check(buffer.Draft==source);}
+    Reject(Rendered("😀\nNext").Matches,"X","generated separator");
+    var partial=Rendered("\uD83D",new(UseRegex:true)).Matches.Where(m=>m.TextRanges==null).ToArray();Check(partial.Length==1);Reject(partial,"X","partial text boundary");
+    var split=SourceSearch.Find([Input()],"\uD83D",options:new(UseRegex:true)).Matches;Reject(split,"X","Unicode scalar");
+    var regex=SourceSearch.Find([Input()],"Needle",options:new(UseRegex:true)).Matches;
+    foreach(var replacement in new[]{"$1","${name}","$&","$$","$`","$'","$+","$_"})Reject(regex,replacement,"substitutions are not supported");
+    var literal=SourceSearch.Find([Input()],"Needle").Matches;Check(session.PreviewReplacement(literal,"$1").Edits.Single().After.Contains("$1"));
+    var inline=Rendered("Needle &").Matches.Single();var across=inline with {Selection=inline.Selection! with {Active=inline.Selection!.Active with {Path="nav.xhtml"}}};Reject([across],"X","file boundaries");
+    var caret=Rendered("(?=😀)",new(UseRegex:true)).Matches;Check(caret.Count==2&&caret.All(hit=>hit.TextRanges is {Count:1}));var undo=session.ApplyReplacement(session.PreviewReplacement(caret,"X"));Check(buffer.Draft.Contains("X&#x1F600; X😀"));session.ApplyReplacement(undo);Check(buffer.Draft==source);
+    var foreign=Input() with {Path="next.xhtml",Source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Firstword</p></body></html>"};var boundary=SourceSearch.FindRendered([Input(),foreign],"Next\nFirstword",resources);Check(boundary.Matches.Count==0&&boundary.Unmapped==1);
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

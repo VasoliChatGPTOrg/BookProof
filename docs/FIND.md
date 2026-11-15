@@ -18,7 +18,8 @@ Rendered text searches visible proofreading text across inline markup. The
 [Options menu](FIND-OPTIONS.md) exposes case, Unicode whole-word boundaries and
 bounded .NET regex matching without accent stripping or normalization.
 [Replacement tools](FIND-REPLACEMENT.md) preview changes to editable revision drafts
-and provide explicit batch Undo. Structured cross-inline replacement remains FIND-06.
+and provide explicit batch Undo. Rendered replacement preserves intervening inline
+markup and skips hidden/reference text rather than replacing the whole source span.
 
 Each source result includes its role, actual file, line/column and read-only
 status. Rendered results also identify their semantic block/text position. Raw

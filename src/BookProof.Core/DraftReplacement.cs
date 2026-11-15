@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text;
 
 namespace BookProof.Core;
 
@@ -28,23 +29,45 @@ public sealed partial class EditingSession
             var buffer=Open(BookSide.Revision,group.Key);
             if(buffer.ReadOnly)throw new InvalidOperationException("This resource is read only: "+group.Key);
             if(group.Any(hit=>hit.Document.Source!=buffer.Draft))throw new InvalidOperationException("The source changed since search. Run Find again: "+group.Key);
-            var source=buffer.Draft;var end=source.Length+1;var after=source;var seen=new HashSet<(int,int)>();
+            var source=buffer.Draft;var end=source.Length+1;var seen=new HashSet<(int,int)>();var spans=new List<(int Offset,int Length,string Text)>();
             foreach(var hit in group.OrderByDescending(hit=>hit.Offset))
             {
+                if(hit.UsesRegex&&HasRegexSubstitution(replacement))throw new InvalidOperationException("Regex capture/context substitutions are not supported in replacement text. Use a literal replacement without $1, ${name}, $&, $$ or related substitution syntax.");
                 if(hit.Offset<0||hit.Length<0||hit.Offset>source.Length-hit.Length||hit.Offset+hit.Length>end||!seen.Add((hit.Offset,hit.Length)))throw new InvalidOperationException("Overlapping or invalid replacement ranges in "+group.Key);
-                var text=replacement;
-                if(hit.Selection!=null)
+                if(hit.Selection is {} selection)
                 {
-                    var selected=source.AsSpan(hit.Offset,hit.Length);
-                    if(selected.Contains('<')||selected.Contains('>')||selected.Contains('&'))throw new InvalidOperationException("This rendered match crosses markup or entities. Structured inline replacement is required; use Code for an explicit source edit.");
-                    text=WebUtility.HtmlEncode(replacement);
+                    if(selection.Anchor.Path!=group.Key||selection.Active.Path!=group.Key)throw new InvalidOperationException("A replacement cannot cross XHTML file boundaries. Replace each file separately.");
+                    if(hit.TextRanges is not {Count:>0} ranges)throw new InvalidOperationException("This rendered match includes a generated separator or an unsupported/partial text boundary. Select complete text within a file and retry.");
+                    var first=true;
+                    foreach(var range in ranges)
+                    {
+                        if(range.Offset<hit.Offset||range.Length<0||range.Offset>source.Length-range.Length||range.Offset+range.Length>hit.Offset+hit.Length||source.AsSpan(range.Offset,range.Length).Contains('<'))throw new InvalidOperationException("The rendered text range is not safely mapped. Run Find again.");
+                        spans.Add((range.Offset,range.Length,first?WebUtility.HtmlEncode(replacement):""));first=false;
+                    }
                 }
-                after=after.Remove(hit.Offset,hit.Length).Insert(hit.Offset,text);end=hit.Offset;
+                else spans.Add((hit.Offset,hit.Length,replacement));
+                end=hit.Offset;
             }
+            var builder=new StringBuilder();var cursor=0;seen.Clear();
+            foreach(var span in spans.OrderBy(span=>span.Offset).ThenBy(span=>span.Length))
+            {
+                if(span.Offset<cursor||!seen.Add((span.Offset,span.Length)))throw new InvalidOperationException("Overlapping rendered text ranges in "+group.Key);
+                if(SplitsScalar(source,span.Offset)||SplitsScalar(source,span.Offset+span.Length))throw new InvalidOperationException("Replacement cannot split a Unicode scalar. Adjust the regex to match complete characters.");
+                builder.Append(source,cursor,span.Offset-cursor);builder.Append(span.Text);cursor=span.Offset+span.Length;
+            }
+            builder.Append(source,cursor,source.Length-cursor);var after=builder.ToString();
             SourceBuffer.ValidateXhtml(after);
             edits.Add(new(group.Key,source,after,group.Count()));
         }
         return new(this,book,edits);
+    }
+
+    private static bool SplitsScalar(string source,int offset)=>offset>0&&offset<source.Length&&char.IsHighSurrogate(source[offset-1])&&char.IsLowSurrogate(source[offset]);
+    private static bool HasRegexSubstitution(string replacement)
+    {
+        for(var i=0;i+1<replacement.Length;i++)
+            if(replacement[i]=='$'&&(char.IsAsciiDigit(replacement[i+1])||"{&$`'+_".Contains(replacement[i+1])))return true;
+        return false;
     }
 
     public DraftReplacementPlan ApplyReplacement(DraftReplacementPlan plan)

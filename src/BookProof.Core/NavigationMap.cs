@@ -17,7 +17,7 @@ public sealed record NavigationRange(DocumentLocation Start,DocumentLocation End
 public sealed record PrintedSourcePage(string Key,string Label,string Document,int? SourceOffset);
 
 /// <summary>A disposable navigation-only snapshot; it never applies drafts or changes either book.</summary>
-public sealed class NavigationMap : IDisposable
+public sealed partial class NavigationMap : IDisposable
 {
     private sealed class Source : IDisposable
     {

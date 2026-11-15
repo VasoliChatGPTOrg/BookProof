@@ -2400,6 +2400,23 @@ Test("Replacement preview cancellation application and batch undo retain other d
     studio.CloseTestSession();
 });
 
+Test("Structured replacement preserves markup and draft ownership through Code Design Split preview and Undo", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    var saved=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var unrelated=studio.Session.Open(BookSide.Revision,"nav.xhtml");studio.Session.UpdateDraft(unrelated,"<html");
+    var source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p id='keep'>Target <span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text</p></body></html>";
+    foreach(var editor in new[]{"code","design","split"})
+    {
+        studio.Session.UpdateDraft(buffer,source);studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-"+editor));studio.FindControl<ComboBox>("StudioFindRepresentation")!.SelectedIndex=1;RunFind(studio,"Target inline & text",0);Pump(studio.ExecuteAsync("find-next"));
+        studio.FindControl<TextBox>("StudioReplace")!.Text="New <&>";var command=studio.ExecuteAsync("replace");WaitForUi(()=>command.IsCompleted||studio.OwnedWindows.Any(w=>w.Name=="StudioReplacementPreview"));Check(!command.IsCompleted,studio.GlobalStatus.Text??editor);
+        var dialog=studio.OwnedWindows.Single(w=>w.Name=="StudioReplacementPreview");dialog.FindControl<Button>("StudioConfirmReplacement")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump(command);
+        Check(buffer.Draft.Contains("<p id='keep'>New &lt;&amp;&gt;<span hidden='hidden'>Hidden</span><em id='inline'></em></p>")&&unrelated.Draft=="<html",editor+" lost markup");Check(studio.State.Editor.ToString().Equals(editor,StringComparison.OrdinalIgnoreCase));Pump(studio.ExecuteAsync("undo-replacement"));Check(buffer.Draft==source&&unrelated.Draft=="<html");
+    }
+    studio.FindControl<MenuItem>("StudioFindRegex")!.IsChecked=true;RunFind(studio,"Target (inline)",0);studio.FindControl<TextBox>("StudioReplace")!.Text="$1";Pump(studio.ExecuteAsync("replace-all"));Check(studio.GlobalStatus.Text!.Contains("substitutions are not supported")&&buffer.Draft==source&&!studio.OwnedWindows.Any(w=>w.Name=="StudioReplacementPreview"));
+    studio.FindControl<MenuItem>("StudioFindRegex")!.IsChecked=false;studio.Session.UpdateDraft(buffer,source.Replace("Target ","EndFile").Replace("<span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text",""));var second=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(second,source.Replace("Target ","NextFile").Replace("<span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text",""));RunFind(studio,"EndFile\nNextFile",1);Check(studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("cross file/generated boundaries"));Pump(studio.ExecuteAsync("replace-all"));Check(studio.GlobalStatus.Text!.Contains("cross-file/unmapped"));
+    Check(saved.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
