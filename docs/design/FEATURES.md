@@ -148,7 +148,6 @@ Acceptance: Resource/DOM/CSS commands update the actual model and all affected r
 
 ## 12. Find and replace — P1/P2 — M03/M04/M05
 
-- [ ] FIND-02 Separate rendered-text and raw-source searches to avoid surprising matches in tags or hidden content.
 - [ ] FIND-03 Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics.
 - [ ] FIND-04 Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors.
 - [ ] FIND-05 Replace previews the selection and affects only editable revision content; Replace all has preview and transactional Undo.

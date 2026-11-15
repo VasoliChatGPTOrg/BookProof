@@ -128,6 +128,7 @@ public sealed class NavigationMap : IDisposable
         location=location with {SourceOffset=model.SourceOffsetAtLocation(location,preferPrevious)};
         return new(location,approximate,approximate?"Nearest matched text boundary":"Matched text");
     }
+    public string? ProjectionText(BookSide side)=>For(side)?.Projection.Text;
     public NavigationRange? RangeAt(BookSide side,int offset,int length)
     {
         var source=For(side);if(source==null)return null;

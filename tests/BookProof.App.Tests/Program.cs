@@ -2335,6 +2335,18 @@ Test("Source diagnostics navigate exact invalid draft ranges across resources wi
     Pump(studio.ExecuteAsync("discard-draft"));Check(list.ItemCount==0&&!studio.FindControl<StackPanel>("StudioSourceDiagnosticsPanel")!.IsVisible&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
 });
 
+Test("Find representation separates rendered draft text from raw attributes hidden content and broken previews", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");
+    var draft=buffer.Draft.Replace("Target <span id='inline-anchor'>inline anchor</span>.","Find <em>across</em> markup &amp; text.").Replace("</body>","<p hidden='hidden'>HiddenUnique</p><p title='AttributeUnique'>VisibleUnique</p><!-- CommentUnique --></body>");studio.Session.UpdateDraft(buffer,draft);
+    var representation=studio.FindControl<ComboBox>("StudioFindRepresentation")!;representation.SelectedIndex=1;RunFind(studio,"Find across markup & text",1);var list=studio.FindControl<ListBox>("StudioFindResults")!;Check(list.ItemCount==1&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("rendered proofreading text"));
+    Pump(studio.ExecuteAsync("find-next"));var editor=studio.CodeEditors["Revision:second.xhtml"];Check(editor.SelectedText=="Find <em>across</em> markup &amp; text"&&buffer.Draft==draft&&book.GetDocumentSource("second.xhtml")!=draft);
+    foreach(var query in new[]{"AttributeUnique","HiddenUnique","CommentUnique"})
+    {RunFind(studio,query,0);Check(list.ItemCount==0);representation.SelectedIndex=0;RunFind(studio,query,0);Check(list.ItemCount==1);representation.SelectedIndex=1;}
+    studio.Session.UpdateDraft(buffer,"<html><broken>VisibleUnique");RunFind(studio,"VisibleUnique",0);Check(list.ItemCount==0&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("1 skipped resources")&&buffer.Draft=="<html><broken>VisibleUnique");
+    representation.SelectedIndex=0;RunFind(studio,"VisibleUnique",0);Check(list.ItemCount==1&&buffer.Error!=null);studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=2;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(!representation.IsEnabled);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

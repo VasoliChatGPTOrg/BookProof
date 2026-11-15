@@ -13,6 +13,7 @@ internal sealed record FindPanelResult(string Excerpt,string Location,object Tar
 public sealed partial class StudioWindow
 {
     private CancellationTokenSource? _findCancellation;
+    private readonly SemaphoreSlim _renderedFindGate=new(1,1);
     private int _findGeneration;
     private bool _settingFindResults,_navigatingFind,_syncingChangeSearch;
     private string? _findContext;
@@ -30,11 +31,12 @@ public sealed partial class StudioWindow
     {
         var scope=Named("StudioFindScope",new ComboBox {ItemsSource=new[]{"Current document","Revision EPUB","Changes"},SelectedIndex=0,Width=155});
         AutomationProperties.SetName(scope,"Search target");
+        var representation=Named("StudioFindRepresentation",new ComboBox {ItemsSource=new[]{"Raw source","Rendered text"},SelectedIndex=0,Width=140});AutomationProperties.SetName(representation,"Search representation");ToolTip.SetTip(representation,"Raw source searches tags, attributes and exact source characters. Rendered text searches the visible proofreading projection, excluding hidden text, tags, scripts, page/ref labels; source navigation can include intervening markup.");
         var results=Named("StudioFindResults",new ListBox {ItemTemplate=new FuncDataTemplate<FindPanelResult>((hit,_)=>hit==null?new TextBlock():
             new StackPanel {Spacing=2,Margin=new Thickness(6,3),Children={new TextBlock {Text=hit.Excerpt,TextTrimming=TextTrimming.CharacterEllipsis},Text(hit.Location,"muted")} })});
         AutomationProperties.SetName(results,"Find results");
         var layout=new Grid {RowDefinitions=new("Auto,Auto,*,Auto"),Margin=new Thickness(8)};
-        layout.Children.Add(Wrap(Named("StudioFind",Field("Find…",170)),scope,Cmd("find-run","Find","search"),IconCommand("find-previous","Previous result","previous"),IconCommand("find-next","Next result","next")));
+        layout.Children.Add(Wrap(Named("StudioFind",Field("Find…",170)),scope,representation,Cmd("find-run","Find","search"),IconCommand("find-previous","Previous result","previous"),IconCommand("find-next","Next result","next")));
         Place(layout,Named("StudioFindStatus",new TextBlock {Text="Select a search target and enter text.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}}),1);
         Place(layout,results,2);
         var replace=Named("StudioReplace",Field("Replace…",170));replace.IsEnabled=false;
@@ -47,6 +49,7 @@ public sealed partial class StudioWindow
     {
         this.FindControl<TextBox>("StudioFind")!.TextChanged+=(_,_)=>QueueFind(true);
         this.FindControl<ComboBox>("StudioFindScope")!.SelectionChanged+=(_,_)=>QueueFind(true);
+        this.FindControl<ComboBox>("StudioFindRepresentation")!.SelectionChanged+=(_,_)=>QueueFind(true);
         var tabs=this.FindControl<TabControl>("StudioToolTabs")!;
         tabs.SelectionChanged+=(_,e)=>{if(ReferenceEquals(e.Source,tabs)&&tabs.SelectedIndex==2){EnsureFindPaneSpace();QueueFind(true);}};
         this.FindControl<ComboBox>("StudioReviewFilter")!.SelectionChanged+=(_,_)=>{if(FindScope==2)QueueFind(true);};
@@ -65,7 +68,8 @@ public sealed partial class StudioWindow
         },Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
     }
     private int FindScope=>this.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex;
-    private string FindContext=>State.ActiveSide+":"+State.ActivePath+":"+State.PdfFocused+":"+FindScope;
+    private bool FindRendered=>this.FindControl<ComboBox>("StudioFindRepresentation")!.SelectedIndex==1;
+    private string FindContext=>State.ActiveSide+":"+State.ActivePath+":"+State.PdfFocused+":"+FindScope+":"+FindRendered;
     private void CancelFind()
     {_findGeneration++;_findCancellation?.Cancel();_findCancellation?.Dispose();_findCancellation=null;}
 
@@ -73,6 +77,7 @@ public sealed partial class StudioWindow
     {
         if(Mockup||Session==null||_closed||_navigatingFind)return;
         if(!force&&(_findContext==FindContext||this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex!=2))return;
+        this.FindControl<ComboBox>("StudioFindRepresentation")!.IsEnabled=FindScope!=2;
         _findContext=FindContext;CancelFind();
         _findCancellation=new();FindTask=RunFindAsync(_findGeneration,_findCancellation.Token);
     }
@@ -92,10 +97,10 @@ public sealed partial class StudioWindow
                     try{this.FindControl<TextBox>("StudioChangeSearch")!.Text="";FilterLiveChanges();}finally{_syncingChangeSearch=false;}
                 }
                 var targetCaption=FindScope==2?"Changes":FindScope==1?"Revision EPUB":"Current document · "+State.ActiveSide+" · "+(State.ActivePath??"no book selected");
-                SetFindResults([],targetCaption+" · enter text. Raw-source search ignores case.");return;
+                SetFindResults([],targetCaption+" · enter text. "+(FindScope==2?"Committed change excerpt":FindRendered?"Rendered proofreading text":"Raw-source")+" search ignores case.");return;
             }
             await Task.Delay(180,ct);ct.ThrowIfCancellationRequested();
-            var scope=FindScope;_findSession=Session;
+            var scope=FindScope;var rendered=FindRendered;_findSession=Session;
             if(scope==2)
             {
                 if(_liveComparison==null){SetFindResults([],"Changes · open an original and revision to compare first.");return;}
@@ -107,13 +112,15 @@ public sealed partial class StudioWindow
                 ct.ThrowIfCancellationRequested();
                 SetFindResults(changes,$"Changes · {filter} filter · {changes.Length} results · excerpts from committed comparison");return;
             }
-            var inputs=new List<SourceSearchInput>();var unreadable=new List<string>();string target;
+            var inputs=new List<SourceSearchInput>();var unreadable=new List<string>();var resources=new Dictionary<BookSide,IReadOnlyDictionary<string,byte[]>>();string target;
             void Add(BookSide side,Book book,string path)
             {
                 try
                 {
                     var buffer=Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==path);var document=book.AllDocuments.FirstOrDefault(d=>d.Path==path);
-                    inputs.Add(new(side,path,buffer?.Draft??document?.Serialize()??Book.Decode(book.Resources[path]),side==BookSide.Original||document==null));
+                    if(rendered&&(document==null||buffer?.Error!=null)){unreadable.Add(path+": "+(document==null?"Rendered search requires HTML/XHTML content.":"Invalid source draft; rendered search is unavailable."));return;}
+                    if(rendered&&!resources.ContainsKey(side))resources[side]=new Dictionary<string,byte[]>(book.Resources,StringComparer.Ordinal);
+                    inputs.Add(new(side,path,buffer?.Draft??document?.Serialize()??Book.Decode(book.Resources[path]),side==BookSide.Original||document==null) {RequireXhtml=book.IsEpub&&document!=null});
                 }
                 catch(Exception ex) when(ex is ArgumentException or System.Text.DecoderFallbackException or InvalidDataException){unreadable.Add(path+": "+ex.Message);}
             }
@@ -128,17 +135,26 @@ public sealed partial class StudioWindow
                 var book=Session.Project.After;
                 if(book==null){SetFindResults([],"Revision EPUB · open a revision first.");return;}
                 target="Revision EPUB · "+book.Name;
-                foreach(var resource in book.GetResourceCatalog().Where(r=>r.IsText))Add(BookSide.Revision,book,resource.Path);
+                foreach(var resource in book.GetResourceCatalog().Where(r=>rendered?r.IsContent:r.IsText))Add(BookSide.Revision,book,resource.Path);
             }
-            var result=await Task.Run(()=>SourceSearch.Find(inputs,query,ct:ct),ct);
+            var result=rendered?await FindRenderedSnapshotAsync(inputs,query,resources,ct):await Task.Run(()=>SourceSearch.Find(inputs,query,ct:ct),ct);
             if(generation!=_findGeneration||_closed)return;
+            unreadable.AddRange(result.SkippedResources);
             var rows=result.Matches.Select(m=>new FindPanelResult(m.Excerpt,$"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {(m.Document.ReadOnly?"Read-only":"Revision source")}",m)).ToArray();
-            var status=target+$" · {rows.Length}"+(result.Truncated?"+":"")+" results · raw source including drafts · opens Code";
-            if(unreadable.Count>0)status+=$" · {unreadable.Count} unreadable resources";
+            var status=target+$" · {rows.Length}"+(result.Truncated?"+":"")+" results · "+(rendered?"rendered proofreading text from valid sources/drafts · opens Code range (may include markup)":"raw source including drafts · opens Code");
+            if(result.Unmapped>0)status+=$" · {result.Unmapped} matches without a reliable source range";
+            if(unreadable.Count>0)status+=$" · {unreadable.Count} "+(rendered?"skipped resources":"unreadable resources");
             SetFindResults(rows,status);ToolTip.SetTip(this.FindControl<TextBlock>("StudioFindStatus")!,status+(unreadable.Count>0?"\n"+string.Join("\n",unreadable):""));
         }
         catch(OperationCanceledException){ }
         catch(Exception ex){if(generation==_findGeneration&&!_closed)SetFindResults([],"Search failed: "+ex.Message);}
+    }
+
+    private async Task<SourceSearchResult> FindRenderedSnapshotAsync(IReadOnlyList<SourceSearchInput> inputs,string query,IReadOnlyDictionary<BookSide,IReadOnlyDictionary<string,byte[]>> resources,CancellationToken ct)
+    {
+        await _renderedFindGate.WaitAsync(ct);
+        try{return await Task.Run(()=>SourceSearch.FindRendered(inputs,query,resources,ct:ct),ct);}
+        finally{_renderedFindGate.Release();}
     }
 
     private void SetFindResults(FindPanelResult[] results,string status)

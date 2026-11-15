@@ -1178,6 +1178,22 @@ await Test("Source diagnostics retain exact CRLF Unicode EOF and root ranges and
     var imported=await Book.LoadBytesAsync(book.Name,await book.ExportBytesAsync());var session=new EditingSession();session.SetBook(BookSide.Revision,imported);var baseline=session.Open(BookSide.Revision,"book.xhtml");
     Check(!baseline.Modified&&baseline.Diagnostic!=null);baseline.Update(valid);Check(baseline.Diagnostic==null);baseline.Discard();Check(!baseline.Modified&&baseline.Diagnostic!=null&&baseline.Draft==bad);
 });
+await Test("Rendered search separates visible text from raw markup hidden content and invalid source snapshots", () =>
+{
+    var source="<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>HeadNeedle</title><link rel='stylesheet' href='../styles/site.css'/></head><body>\r\n<p id='p' title='AttributeNeedle'>A <em>bold</em> &amp; čĆ</p><p hidden='hidden'>HiddenNeedle</p><p class='concealed'>CssNeedle</p><!-- CommentNeedle --><script>ScriptNeedle</script><p>Second Needle</p><p>Third Needle</p><aside epub:type='footnote' id='note'><p>NoteNeedle</p></aside></body></html>";
+    var input=new SourceSearchInput(BookSide.Revision,"Text/chapter.xhtml",source,false) {RequireXhtml=true};var resources=new Dictionary<BookSide,IReadOnlyDictionary<string,byte[]>> {{BookSide.Revision,new Dictionary<string,byte[]> {{"styles/site.css",Encoding.UTF8.GetBytes(".concealed { display: none; }")}}}};
+    var rendered=SourceSearch.FindRendered(new[]{input},"A bold & čĆ",resources);var hit=rendered.Matches.Single();Check(hit.Line==2&&source.Substring(hit.Offset,hit.Length)=="A <em>bold</em> &amp; čĆ"&&hit.Excerpt.Contains("A bold & čĆ"));
+    foreach(var query in new[]{"AttributeNeedle","HiddenNeedle","CssNeedle","CommentNeedle","ScriptNeedle","HeadNeedle","<em>"})Check(SourceSearch.Find(new[]{input},query).Matches.Count==1&&SourceSearch.FindRendered(new[]{input},query,resources).Matches.Count==0,query);
+    Check(SourceSearch.FindRendered(new[]{input},"NoteNeedle",resources).Matches.Count==1);
+    var limited=SourceSearch.FindRendered(new[]{input},"Needle",resources,limit:1);Check(limited.Truncated&&limited.Matches.Count==1);
+    var broken=input with {Path="broken.xhtml",Source="<html><broken>"};var validAndBroken=SourceSearch.FindRendered(new[]{input,broken},"A bold",resources);Check(validAndBroken.Matches.Count==1&&validAndBroken.SkippedResources.Single().StartsWith("broken.xhtml:"));
+    var noBlock=input with {Source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body>Unsupported direct text</body></html>"};Check(SourceSearch.FindRendered(new[]{noBlock},"Unsupported",resources).Unmapped==1);
+    var first=input with {Path="first.xhtml",Source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>lastword</p></body></html>"};var next=input with {Path="next.xhtml",Source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>firstword</p></body></html>"};var cross=SourceSearch.FindRendered(new[]{first,next},"lastword\nfirstword",resources);Check(cross.Matches.Count==0&&cross.Unmapped==1);
+    var original=input with {Side=BookSide.Original,ReadOnly=true};Check(SourceSearch.FindRendered(new[]{original},"A bold",resources).Matches.Single().Document.ReadOnly);
+    var cr=input with {Source=source.Replace("\r\n","\r")};Check(SourceSearch.FindRendered(new[]{cr},"A bold",resources).Matches.Single().Line==2&&SourceSearch.Find(new[]{cr},"AttributeNeedle").Matches.Single().Line==2);
+    using var cancel=new CancellationTokenSource();cancel.Cancel();try{SourceSearch.FindRendered(new[]{input},"Needle",resources,ct:cancel.Token);throw new Exception("Ignored search cancellation");}catch(OperationCanceledException){}
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();
