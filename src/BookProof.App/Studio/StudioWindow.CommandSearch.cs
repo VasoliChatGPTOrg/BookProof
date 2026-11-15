@@ -11,6 +11,7 @@ public sealed partial class StudioWindow
     private static readonly CommandDefinition[] SearchCommands=[
         new("format-source","Format XHTML attributes without changing text","EPUB"),
         new("clean-html","Preview Clean HTML transformations","EPUB"),
+        new("source-complete","Complete XHTML names classes IDs links and resources","EPUB","Ctrl/Cmd+Space"),
         new("source-wrap","Wrap source selection in an inline tag","EPUB"),new("source-unwrap","Unwrap containing source inline element","EPUB"),new("source-rename","Rename containing source tag","EPUB"),
         new("verify-pdf","Toggle manual verification of selected change against PDF","Review"),
         new("pdf-reference-region","Set PDF reference rectangle","PDF"),new("pdf-clear-region","Clear PDF reference rectangle","PDF"),
@@ -54,6 +55,7 @@ public sealed partial class StudioWindow
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
         if(id=="verify-pdf")return PdfVerificationUnavailable();
         if(id is "format-source" or "clean-html")return _pdfFocused||State.ActiveSide!=BookSide.Revision||!content?"Select a writable revision XHTML resource first.":active?.Error!=null?"Fix the invalid source draft before transforming it.":null;
+        if(id=="source-complete")return _pdfFocused||State.ActiveSide!=BookSide.Revision||!content||State.Editor==EditorView.Design||!CodeEditors.ContainsKey("Revision:"+State.ActivePath)?"Select writable revision XHTML in Code or Split first.":null;
         if(id is "source-wrap" or "source-unwrap" or "source-rename")return _pdfFocused||State.ActiveSide!=BookSide.Revision||!content||State.Editor==EditorView.Design||!CodeEditors.ContainsKey("Revision:"+State.ActivePath)?"Select writable revision XHTML in Code or Split first.":active?.Error!=null?"Fix the invalid source draft before changing structure.":null;
         if(id=="sync-now")return SyncUnavailable();
         if(id is "balance-source-columns" or "focus-source-divider")return ActiveSourceColumns==null?"Show at least two source columns first.":null;

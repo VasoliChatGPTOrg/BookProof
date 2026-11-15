@@ -76,7 +76,6 @@ Acceptance: Use at least two spine documents in each layout/scope. Boundaries re
 ## 6. Advanced source editor and linked split — P1/P2 — M04
 
 - [ ] CODE-02 Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap.
-- [ ] CODE-03 Autocomplete valid elements, attributes, classes, IDs, links, and resource paths from the active EPUB.
 - [ ] CODE-04 Diagnostics identify the actual file, line, column, and error range; selecting a problem navigates to its source.
 - [ ] CODE-08 Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs.
 - [ ] CODE-09 Allow controlled editing of CSS and required textual EPUB resources currently read-only, with appropriate validation.

@@ -261,3 +261,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] SAVE-07 Application theme, zoom, page canvas, rulers, and neutral reading fonts never enter book exports.
   - Evidence: Native export/reopen regression compares every EPUB resource byte before and after theme/dark-paper/ruler/Code-font-and-scale/stacked-Split/canvas/margins/zoom/scope/flow changes. Project save/reopen separately retains preferences with unchanged author CSS/resources and no drafts. Zero-warning Release build and focused export-isolation regression pass; core remains 89 passing checks. See docs/READING-PREFERENCES.md.
 
+- [x] CODE-03 Autocomplete valid elements, attributes, classes, IDs, links, and resource paths from the active EPUB.
+  - Evidence: Ctrl/Cmd+Space and source context/search commands show a bounded local XHTML completion list for profile names, contextual tags, classes, IDs/references and escaped relative resource paths. Immutable source/catalog work runs on a worker; insertion preserves unrelated drafts and rejects stale source/book/profile/context. Zero-warning Release build, all 90 core checks and native popup/prefix/Escape/Undo/safety regression pass. Packaging and icon checks also pass. See docs/SOURCE-COMPLETION.md.
+

@@ -2301,6 +2301,27 @@ Test("EPUB export excludes theme paper ruler source fonts and all document prese
     Check(baseline.All(r=>studio.Session.Project.After!.Resources[r.Key].SequenceEqual(r.Value)));Pump(studio.ExecuteAsync("theme-system"));Pump(studio.ExecuteAsync("theme-light"));studio.CloseTestSession();
 });
 
+Test("Local XHTML completion opens by keyboard inserts with native Undo and rejects stale context", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];var baseline=editor.Text;editor.Text=baseline.Replace("judgement","<span class='bo'>judgement</span>");var source=editor.Text;editor.CaretOffset=source.IndexOf("class='bo",StringComparison.Ordinal)+9;editor.TextArea.Focus();
+    var other=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(other,other.Draft+"<!-- unrelated -->");var preserved=other.Draft;
+    studio.KeyPress(Key.Space,RawInputModifiers.Control,PhysicalKey.Space," ");studio.KeyRelease(Key.Space,RawInputModifiers.Control,PhysicalKey.Space," ");WaitForUi(()=>studio.ActiveSourceCompletion!=null);
+    var popup=studio.ActiveSourceCompletion!;var item=popup.CompletionList.CompletionData.Single(d=>d.Text=="body-text");popup.CompletionList.SelectedItem=item;popup.CompletionList.RequestInsertion(EventArgs.Empty);Dispatcher.UIThread.RunJobs();
+    Check(editor.Text.Contains("class='body-text'")&&other.Draft==preserved&&book.GetDocumentSource("book.xhtml")==baseline);
+    editor.TextArea.Focus();studio.KeyPress(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();Check(editor.Text==source);
+    editor.CaretOffset=source.IndexOf("class='bo",StringComparison.Ordinal)+9;Pump(studio.ExecuteAsync("source-complete"));studio.KeyPress(Key.Escape,RawInputModifiers.None,PhysicalKey.Escape,null);studio.KeyRelease(Key.Escape,RawInputModifiers.None,PhysicalKey.Escape,null);Dispatcher.UIThread.RunJobs();Check(studio.ActiveSourceCompletion==null&&editor.Text==source);
+    Pump(studio.ExecuteAsync("source-complete"));studio.KeyTextInput("d");Dispatcher.UIThread.RunJobs();popup=studio.ActiveSourceCompletion??throw new Exception("Typing a prefix closed completion");item=popup.CompletionList.CompletionData.Single(d=>d.Text=="body-text");popup.CompletionList.SelectedItem=item;popup.CompletionList.RequestInsertion(EventArgs.Empty);Dispatcher.UIThread.RunJobs();Check(editor.Text.Contains("class='body-text'"));
+    editor.Text=source;editor.CaretOffset=source.IndexOf("class='bo",StringComparison.Ordinal)+9;Pump(studio.ExecuteAsync("source-complete"));popup=studio.ActiveSourceCompletion!;item=popup.CompletionList.CompletionData.Single(d=>d.Text=="body-text");
+    studio.Session.Project.Profile.AllowedClasses.Add("profile-changed");studio.Session.Touch();item.Complete(editor.TextArea,new AvaloniaEdit.Document.SimpleSegment(editor.CaretOffset-2,2),EventArgs.Empty);Check(editor.Text==source&&studio.GlobalStatus.Text!.Contains("context changed"));studio.ActiveSourceCompletion?.Close();
+    editor.Text=baseline[..baseline.LastIndexOf("</body>",StringComparison.Ordinal)]+"<st";editor.CaretOffset=editor.Text.Length;var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");Check(buffer.Error!=null);Pump(studio.ExecuteAsync("source-complete"));
+    popup=studio.ActiveSourceCompletion??throw new Exception("No completion popup for an incomplete tag");item=popup.CompletionList.CompletionData.Single(d=>d.Text=="strong");var offset=editor.CaretOffset-2;
+    studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("<title>","<title>New "));var newer=buffer.Draft;
+    item.Complete(editor.TextArea,new AvaloniaEdit.Document.SimpleSegment(offset,2),EventArgs.Empty);Check(buffer.Draft==newer&&studio.GlobalStatus.Text!.Contains("context changed"));studio.ActiveSourceCompletion?.Close();
+    editor.Text="<!-- incomplete";editor.CaretOffset=editor.Text.Length;Pump(studio.ExecuteAsync("source-complete"));Check(studio.ActiveSourceCompletion==null&&editor.Text=="<!-- incomplete");
+    studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));Pump(studio.ExecuteAsync("source-complete"));Check(studio.ActiveSourceCompletion==null&&other.Draft==preserved&&studio.SearchCommandsFor("Complete XHTML names").Single().DisabledReason!=null);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

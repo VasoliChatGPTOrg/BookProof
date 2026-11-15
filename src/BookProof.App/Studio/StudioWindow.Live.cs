@@ -172,7 +172,7 @@ public sealed partial class StudioWindow
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=syntax==null?null:HighlightingManager.Instance.GetDefinition(syntax), FontFamily = Mono, FontSize = state.SourceFontSize*state.SourceZoom*state.Zoom, Padding = new Thickness(8), WordWrap=false };
         source.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         source.AddHandler(PointerPressedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
-        AttachSourceContextMenu(source,buffer);
+        AttachSourceContextMenu(source,buffer);AttachSourceCompletion(source,buffer);
         source.Tag=new DocumentLocation(buffer.Side,buffer.Path);
         Avalonia.Automation.AutomationProperties.SetHelpText(source,(buffer.ReadOnly?"Read-only source. Select and copy text; book content cannot be edited here. ":"")+ResourceEditingHelp);RestoreCodeSelection(buffer,source,state);
         CodeEditors[buffer.Side+":"+buffer.Path]=source;

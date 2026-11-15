@@ -1148,6 +1148,24 @@ await Test("Source structural commands preserve ranges identities Unicode and re
     var prefixed="<h:html xmlns:h='http://www.w3.org/1999/xhtml'>\r<h:head/><h:body><h:em>word</h:em></h:body></h:html>";var caret=prefixed.IndexOf("word",StringComparison.Ordinal);Check(SourceStructure.Rename(prefixed,caret,caret,"strong").Text.Contains("<h:strong>word</h:strong>"));
     return Task.CompletedTask;
 });
+await Test("XHTML completion uses local profile context classes IDs resources namespaces and exact ranges", async () =>
+{
+    var profile=new ValidationProfile();var book=await Html("<p class='book-class' id='other'>Book</p>");book.Resources["styles/site.css"]=Encoding.UTF8.GetBytes(".style-only { color: red; background: url('image.svg'); } /* .ghost {} */ @media screen { [title='.fake'] .nested { color: blue; } }");
+    var catalog=SourceCompletionCatalog.Capture(book,profile,"Text/chapter.xhtml") with {Paths=["Text/chapter.xhtml","Images/cover & page.png","Text/notes.xhtml"],Targets=[new("Text/notes.xhtml","note-č")]};
+    const string header="<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>";
+    SourceCompletionResult? At(string fragment){var mark=fragment.IndexOf('|');var source=header+fragment.Replace("|","");return SourceCompletion.Suggest(catalog,source,"Text/chapter.xhtml",header.Length+mark);}
+    Check(At("<ul><|>")!.Entries.Select(e=>e.Text).SequenceEqual(new[]{"li"}));Check(At("<p><st|rong>")!.Entries.Single().Text=="strong");
+    var range=At("<p><st|rong>")!;Check(range.End-range.Start==6);Check(At("<p></|>")!.Entries.Single().Text=="p");
+    Check(At("<p id='p' cl|ass='x'>")!.Entries.Single().Text=="class");Check(!At("<p id='p' |>")!.Entries.Any(e=>e.Text=="id"));
+    Check(At("<p class='bo|'>")!.Entries.Any(e=>e.Text=="book-class"));Check(At("<p class='body-text style-|'>")!.Entries.Single().Text=="style-only");Check(!At("<p class='|'>")!.Entries.Any(e=>e.Text is "svg" or "ghost" or "fake"));Check(At("<p class='nested|'>")!.Entries.Single().Text=="nested");
+    Check(At("<p id='here'>Text</p><a href='#he|'>")!.Entries.Single().Text=="#here");
+    Check(At("<a href='notes|'>")!.Entries.Any(e=>e.Text=="notes.xhtml#note-%C4%8D"));Check(At("<img src='../Images/co|'/>")!.Entries.Single().Text=="../Images/cover%20%26%20page.png");
+    Check(At("<p id='item'/><p id='item|'>")!.Entries.All(e=>e.Text!="item"));Check(At("<p id='label'/><p aria-labelledby='la|'>")!.Entries.Single().Text=="label");
+    Check(At("<!-- <p cl| -->")==null&&At("<![CDATA[<p cl|]]>")==null&&At("<p>Plain |text")==null&&At("<p onclick='|'>")==null);
+    Check(At("<p xmlns:c='urn:custom'><c:box cl|>")==null);
+    var qualified="<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:st";Check(SourceCompletion.Suggest(catalog,qualified,"Text/chapter.xhtml",qualified.Length)!.Entries.Single().Text=="h:strong");
+    var many=catalog with {Classes=Enumerable.Range(0,250).Select(i=>"class-"+i).ToArray()};var large=header+"<p class='class-";var bounded=SourceCompletion.Suggest(many,large,"Text/chapter.xhtml",large.Length)!;Check(bounded.Total==250&&bounded.Entries.Count==200);
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();
