@@ -76,3 +76,6 @@ remains at the top of a short viewport. Subsequent user scrolling can lead again
 A native regression covers all three sources at 125%, 175% and 200%, both flows,
 both synchronization modes, and a paragraph relocated around a footnote. It also
 checks all original/revision/PDF bytes remain unchanged.
+
+The [PDF alignment panel](PDF-ALIGNMENT.md) manages calibration and explains the
+effective mapping without replacing the synchronization group/mode controls.

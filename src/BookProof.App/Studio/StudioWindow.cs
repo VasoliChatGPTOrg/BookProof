@@ -180,10 +180,7 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add(new TabItem { Header="Validation", Content=new Grid { RowDefinitions=new("Auto,*"), Children={
             Named("StudioValidationScope",new TextBlock { Text="No revision validated.", TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8), Classes={"studio-muted"} }),At(problems,1) } } });
         tabs.Items.Add(new TabItem {Header="Find in EPUB",Content=BuildFindPanel()});
-        tabs.Items.Add(new TabItem { Header = "PDF alignment", Content = new StackPanel { Margin = new Thickness(8), Spacing = 8, Children = {
-            Wrap(Text("PDF page"),Named("StudioPdfAlignmentPage",new NumericUpDown{Minimum=1,Maximum=1,Value=1,Width=62,ShowButtonSpinner=false}),Text("Offset"),Named("StudioPdfOffset",new NumericUpDown{Minimum=-10000,Maximum=10000,Value=0,Width=70,ShowButtonSpinner=false}),Cmd("set-anchor","Set page anchor","page-anchor"),Cmd("remove-anchor","Remove anchor"),Cmd("reset-anchors","Reset anchors")),
-            Wrap(Named("StudioPdfFollow",new CheckBox{Content="Include PDF in sync group",IsChecked=true}),Named("StudioPdfMapping",Text("No source page selected","muted")),Cmd("verify-pdf","Verify selected change","reviewed"))
-        } } });
+        tabs.Items.Add(new TabItem {Header="PDF alignment",Content=BuildPdfAlignmentPanel()});
         tabs.SelectedIndex=State.Mode==WorkMode.Edit?1:0;
         return tabs;
     }

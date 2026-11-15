@@ -47,8 +47,8 @@ public sealed partial class StudioWindow
         if(id=="split-scroll-link")return SplitScrollingUnavailable();
         if(id is "save" or "export")return FileCommandUnavailable(id);
         if(id.StartsWith("select-style:",StringComparison.Ordinal))return CanApplyNamedStyle()?null:"Select a writable revision paragraph first.";
-        if(id.StartsWith("pdf-",StringComparison.Ordinal)||id is "set-anchor" or "remove-anchor" or "reset-anchors")
-            return Session.Project.PdfBytes==null?"Open an original PDF first.":(id is "set-anchor" or "remove-anchor")&&SelectedLiveSourceMarker()==null?"Select an original page marker first.":null;
+        if(id is "set-anchor" or "remove-anchor" or "reset-anchors")return PdfAnchorUnavailable(id);
+        if(id.StartsWith("pdf-",StringComparison.Ordinal))return Session.Project.PdfBytes==null?"Open an original PDF first.":null;
         return id switch {
             "export" or "modify-style" or "new-style" or "mode-edit"=>after==null?"Open a revision EPUB first.":null,
             "stylesheet"=>after?.Resources.Keys.Any(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase))!=true?"This revision has no stylesheet resource.":null,
@@ -107,6 +107,7 @@ public sealed partial class StudioWindow
         }
         (tabs.SelectedItem as Control)?.Focus();
         if(id=="focus-find"){EnsureFindPaneSpace();this.FindControl<TextBox>("StudioFind")!.Focus();}
+        if(id=="focus-pdf-alignment")EnsurePdfAlignmentSpace();
         GlobalStatus.Text="Opened "+(tabs.SelectedItem as TabItem)?.Header;
     }
 }

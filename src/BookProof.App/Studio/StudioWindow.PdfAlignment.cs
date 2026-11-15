@@ -1,0 +1,116 @@
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Layout;
+using Avalonia.Media;
+using BookProof.Core;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private sealed record PdfMarkerChoice(PageMarker? Marker,string Label){public override string ToString()=>Label;}
+    private sealed record PdfAnchorChoice(PageCalibration Anchor,string Label){public override string ToString()=>Label;}
+    private string? _pdfCalibrationKey;
+    private PageCalibration? _pdfSelectedAnchor;
+    private Book? _pdfMarkerBook;
+    private bool _updatingPdfMarkers;
+
+    private Control BuildPdfAlignmentPanel()
+    {
+        var panel=new Grid {RowDefinitions=new("Auto,*"),ColumnDefinitions=new("3*,2*"),ColumnSpacing=14,RowSpacing=8,Margin=new Thickness(8)};
+        var actions=Wrap(Text("Physical PDF page"),Named("StudioPdfAlignmentPage",new NumericUpDown{Minimum=1,Maximum=1,Value=1,Width=62,ShowButtonSpinner=false}),
+            Text("Fallback offset"),Named("StudioPdfOffset",new NumericUpDown{Minimum=-10000,Maximum=10000,Value=0,Width=70,ShowButtonSpinner=false}),
+            Cmd("set-anchor","Set / update anchor","page-anchor"),Cmd("remove-anchor","Remove anchor"),Cmd("reset-anchors","Reset anchors"));
+        Grid.SetColumnSpan(actions,2);panel.Children.Add(actions);
+        var sources=new Grid {RowDefinitions=new("Auto,*"),RowSpacing=4};
+        var markers=Named("StudioPdfMarkers",new ComboBox {HorizontalAlignment=HorizontalAlignment.Stretch,MinHeight=28});
+        AutomationProperties.SetName(markers,"Original EPUB marker for PDF calibration");
+        ToolTip.SetTip(markers,"Choose a printed EPUB marker without moving any document. Set / update anchors it to the current physical PDF page.");
+        sources.Children.Add(markers);
+        var anchors=Named("StudioPdfAnchors",new ListBox {MinHeight=35,ItemTemplate=new FuncDataTemplate<PdfAnchorChoice>((item,_)=>new TextBlock {Text=item?.Label,TextWrapping=TextWrapping.Wrap,FontSize=11,Margin=new Thickness(4,2)})});
+        AutomationProperties.SetName(anchors,"Existing PDF calibration anchors");
+        ToolTip.SetTip(anchors,"Select an existing anchor to adjust or remove it. Selection retains all document positions.");
+        Place(sources,anchors,1);Place(panel,sources,1);
+        var details=new StackPanel {Spacing=5,Children={Named("StudioPdfMapping",new TextBlock {Text="No source page selected",TextWrapping=TextWrapping.Wrap,FontSize=12}),
+            Wrap(Named("StudioPdfFollow",new CheckBox {Content="Include PDF in sync group",IsChecked=true}),Cmd("verify-pdf","Verify selected change","reviewed"))}};
+        Place(panel,new ScrollViewer {Content=details,HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled},1,1);
+        return panel;
+    }
+    private void AttachPdfAlignmentActions()
+    {
+        var tabs=this.FindControl<TabControl>("StudioToolTabs")!;
+        tabs.SelectionChanged+=(_,e)=>{if(ReferenceEquals(e.Source,tabs)&&tabs.SelectedIndex==3)EnsurePdfAlignmentSpace();};
+        AutomationProperties.SetName(this.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!,"Physical PDF page for calibration");
+        AutomationProperties.SetName(this.FindControl<NumericUpDown>("StudioPdfOffset")!,"Fallback offset for numeric EPUB labels");
+        this.FindControl<ComboBox>("StudioPdfMarkers")!.SelectionChanged+=async(_,_)=>
+        {
+            if(_updatingPdfMarkers)return;
+            _pdfCalibrationKey=(this.FindControl<ComboBox>("StudioPdfMarkers")!.SelectedItem as PdfMarkerChoice)?.Marker?.Key;
+            _pdfSelectedAnchor=null;RefreshPdfAnchorChoices();await FollowLivePdfAsync(false);
+        };
+        this.FindControl<ListBox>("StudioPdfAnchors")!.SelectionChanged+=async(_,_)=>
+        {
+            if(_updatingPdfMarkers||this.FindControl<ListBox>("StudioPdfAnchors")!.SelectedItem is not PdfAnchorChoice choice)return;
+            _pdfSelectedAnchor=choice.Anchor;_pdfCalibrationKey=choice.Anchor.MarkerKey;
+            RefreshPdfAnchorChoices();await FollowLivePdfAsync(false);
+        };
+    }
+    private void EnsurePdfAlignmentSpace()
+    {
+        if(DocumentHost.Content is Grid document&&document.RowDefinitions[4].Height.Value<240)
+            document.RowDefinitions[4].Height=new GridLength(240);
+    }
+    private void RefreshPdfAnchorChoices()
+    {
+        _updatingPdfMarkers=true;
+        try
+        {
+            if(!ReferenceEquals(_pdfMarkerBook,Session.Project.Before))
+            {_pdfMarkerBook=Session.Project.Before;_pdfCalibrationKey=null;_pdfSelectedAnchor=null;}
+            if(_pdfSelectedAnchor!=null&&!Session.Project.PageMapping.Anchors.Contains(_pdfSelectedAnchor))_pdfSelectedAnchor=null;
+            var markers=this.FindControl<ComboBox>("StudioPdfMarkers")!;
+            var choices=new List<PdfMarkerChoice>{new(null,"From current original location / selected change")};
+            choices.AddRange(_liveBaselinePages.Select(p=>new PdfMarkerChoice(p,$"EPUB p. {p.Label} · {p.Key}")));
+            if(_pdfCalibrationKey!=null&&choices.All(c=>c.Marker?.Key!=_pdfCalibrationKey))choices.Add(new(null,"Missing marker · "+_pdfCalibrationKey));
+            markers.ItemsSource=choices;markers.SelectedItem=choices.FirstOrDefault(c=>c.Marker?.Key==_pdfCalibrationKey)??choices[^1];
+            markers.IsEnabled=_liveBaselinePages.Count>0&&_livePdfCount>0;
+            var anchors=this.FindControl<ListBox>("StudioPdfAnchors")!;
+            var rows=Session.Project.PageMapping.Anchors.Select(a=>
+            {
+                var matches=_liveBaselinePages.Where(p=>p.Key==a.MarkerKey).ToArray();
+                var issue=matches.Length==0?" · missing marker":matches.Length>1?" · ambiguous marker":a.PdfPage<1||a.PdfPage>_livePdfCount?" · outside PDF":"";
+                return new PdfAnchorChoice(a,$"EPUB p. {(matches.Length==1?matches[0].Label:"?")} → PDF {a.PdfPage} · {a.MarkerKey}{issue}");
+            }).ToArray();
+            anchors.ItemsSource=rows;anchors.SelectedItem=rows.FirstOrDefault(r=>r.Anchor==_pdfSelectedAnchor);
+            AutomationProperties.SetHelpText(anchors,rows.Length==0?"No explicit anchors. Numeric labels use the fallback offset.":$"{rows.Length} explicit anchors. Select a row to adjust or remove it.");
+            foreach(var id in new[]{"set-anchor","remove-anchor","reset-anchors"})foreach(var control in Commands.GetValueOrDefault(id)??[])
+            {var reason=PdfAnchorUnavailable(id);control.IsEnabled=reason==null;ToolTip.SetTip(control,reason??(id=="set-anchor"?"Link the selected EPUB marker to the current physical PDF page.":id=="remove-anchor"?"Remove this explicit calibration; fallback mapping may apply.":"Remove all explicit calibrations; retain the numeric fallback offset."));}
+        }
+        finally{_updatingPdfMarkers=false;}
+    }
+    private string? PdfAnchorUnavailable(string id)
+    {
+        if(FileWriteInProgress)return "Wait for the current file write to finish.";
+        if(Session.Project.PdfBytes==null)return "Open an original PDF first.";
+        if(id=="reset-anchors")return Session.Project.PageMapping.Anchors.Count==0?"No explicit anchors to reset.":null;
+        if(id=="remove-anchor"&&_pdfSelectedAnchor!=null)return null;
+        var marker=SelectedLiveSourceMarker();if(marker==null)return "Select an unambiguous original page marker first.";
+        return id=="remove-anchor"&&!Session.Project.PageMapping.Anchors.Any(a=>a.MarkerKey==marker.Key)?"This marker has no explicit anchor.":null;
+    }
+    private string MappingDescription(PageMarker marker,PageMappingResolution mapping)
+    {
+        var text=$"EPUB p. {marker.Label} · {marker.Key}\n";
+        text+=mapping.PdfPage is {} page?$"→ Physical PDF page {page}"+(page>_livePdfCount?" · outside the loaded PDF":""):"→ calibration required";
+        text+="\n"+(mapping.Basis switch {
+            PageMappingBasis.Offset=>$"Numeric EPUB label + fallback offset {Session.Project.PageMapping.Offset:+0;-0;0}.",
+            PageMappingBasis.ExplicitAnchor=>"Direct calibrated anchor.",
+            PageMappingBasis.NumericFromAnchor=>"Numeric label difference from calibrated anchor.",
+            PageMappingBasis.OrdinalFromAnchor=>"Marker-order continuation from calibrated anchor; printed labels are nonnumeric.",
+            _=>"No unambiguous effective mapping."});
+        if(mapping.Anchor is {} anchor&&mapping.AnchorMarker is {} source)text+=$"\nBased on EPUB p. {source.Label} · {source.Key} → PDF {anchor.PdfPage}.";
+        if(mapping.Problem!=null)text+="\n"+mapping.Problem;
+        return text;
+    }
+}

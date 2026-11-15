@@ -140,6 +140,8 @@ public sealed partial class StudioWindow
     private bool _settingPdfAlignment;
     private PageMarker? SelectedLiveSourceMarker()
     {
+        if(_pdfCalibrationKey is {} chosen)
+        {var matches=_liveBaselinePages.Where(p=>p.Key==chosen).ToArray();return matches.Length==1?matches[0]:null;}
         if(State.ActiveSide==BookSide.Original&&State.ActivePath is {} path)
         {
             var location=State.ViewFor(BookSide.Original,path).Position;
@@ -147,6 +149,17 @@ public sealed partial class StudioWindow
             {
                 var markers=_liveBaselinePages.Where(p=>p.Document==path&&p.Key==path+"#"+id).ToArray();
                 if(markers.Length==1)return markers[0];
+            }
+            if(location!=null)
+            {
+                var buffer=Session.Open(BookSide.Original,path);var offset=ResolveSourceOffset(buffer,location,0);
+                var sourcePage=Book.GetSourceOutline(buffer.ValidPreview).LastOrDefault(p=>p.Kind==SourceLandmarkKind.PrintedPage&&p.Offset<=offset);
+                if(sourcePage!=null)
+                {
+                    var matches=_liveBaselinePages.Where(p=>p.Key==path+"#"+sourcePage.Id).ToArray();
+                    if(matches.Length==1)return matches[0];
+                }
+                return null;
             }
         }
         var projected=_liveChange==null?null:_liveComparison?.Before.PageAt(_liveChange.BeforeStart);
@@ -162,19 +175,20 @@ public sealed partial class StudioWindow
             var follow=this.FindControl<CheckBox>("StudioPdfFollow")!;follow.IsChecked=State.FollowPdf;follow.IsEnabled=_livePdfCount>0;
         }
         finally{_settingPdfAlignment=false;}
+        RefreshPdfAnchorChoices();
     }
-    internal async Task FollowLivePdfAsync()
+    internal async Task FollowLivePdfAsync(bool allowNavigation=true)
     {
         if(_pdfRetired)return;
+        RefreshPdfAnchorChoices();
         var label=this.FindControl<TextBlock>("StudioPdfMapping")!;var marker=SelectedLiveSourceMarker();
         if(Session.Project.PdfBytes==null){label.Text="No PDF loaded";return;}
-        if(marker==null){label.Text="No source page marker at this change";return;}
-        var resolved=Session.Project.PageMapping.Resolve(marker,_liveBaselinePages);
-        if(!resolved.HasValue){label.Text=$"EPUB p. {marker.Label}: calibration required";return;}
-        if(resolved<1||resolved>_livePdfCount){label.Text=$"EPUB p. {marker.Label} → PDF {resolved}: outside the loaded PDF";return;}
-        var calibrated=Session.Project.PageMapping.Anchors.Any(a=>_liveBaselinePages.Any(p=>p.Key==a.MarkerKey&&p.Order<=marker.Order));
-        label.Text=$"EPUB p. {marker.Label} → PDF {resolved} · {(calibrated?"calibrated":"offset")}";
-        if(!State.FollowPdf||!State.SyncScrolling||State.EffectiveSyncMode!=SynchronizationMode.Locked||!State.EffectiveSyncGroup.HasFlag(SyncPanes.Pdf)||!State.EffectiveSyncGroup.HasFlag(ActiveSyncPane)||_pdfFocused||Session.Project.PdfPage==resolved)return;
+        if(marker==null){label.Text=_pdfCalibrationKey==null?"No source page marker at this location/change. Choose an original EPUB marker.":"Missing or ambiguous original marker · "+_pdfCalibrationKey;return;}
+        var mapping=Session.Project.PageMapping.Describe(marker,_liveBaselinePages);var resolved=mapping.PdfPage;
+        label.Text=MappingDescription(marker,mapping);
+        Avalonia.Automation.AutomationProperties.SetName(label,label.Text);ToolTip.SetTip(label,label.Text);
+        QueuePositionStatus();
+        if(!resolved.HasValue||resolved>_livePdfCount||!allowNavigation||_pdfCalibrationKey!=null||!State.FollowPdf||!State.SyncScrolling||State.EffectiveSyncMode!=SynchronizationMode.Locked||!State.EffectiveSyncGroup.HasFlag(SyncPanes.Pdf)||!State.EffectiveSyncGroup.HasFlag(ActiveSyncPane)||_pdfFocused||Session.Project.PdfPage==resolved)return;
         Session.Project.PdfPage=resolved.Value;
         try{await RenderLivePdfAsync();}catch(Exception ex){GlobalStatus.Text="PDF rendering failed: "+ex.Message;}
     }

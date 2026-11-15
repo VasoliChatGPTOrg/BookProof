@@ -989,6 +989,25 @@ await Test("Source outline explicitly identifies printed EPUB pages including la
     Check(pages[1].Label=="EPUB page 42 · #numbered"&&source[pages[0].Offset..].StartsWith("<span role="));
     Check(outline.Single(m=>m.Kind==SourceLandmarkKind.Heading).Label.StartsWith("h1"));return Task.CompletedTask;
 });
+await Test("PDF mapping exposes exact numeric ordinal and unresolved provenance without inventing identities", () =>
+{
+    var pages=new[]{new PageMarker("a#first","10","a",0,0),new PageMarker("a#second","12","a",20,1),new PageMarker("b#roman","iv","b",40,2)};
+    var mapping=new PageMapping {Offset=2};var offset=mapping.Describe(pages[0],pages);
+    Check(offset is {PdfPage:12,Basis:PageMappingBasis.Offset,Anchor:null,Problem:null});
+    mapping.Calibrate(pages[0],3);var direct=mapping.Describe(pages[0],pages);var numeric=mapping.Describe(pages[1],pages);var ordinal=mapping.Describe(pages[2],pages);
+    Check(direct is {PdfPage:3,Basis:PageMappingBasis.ExplicitAnchor}&&direct.AnchorMarker==pages[0]);
+    Check(mapping.Resolve(pages[0],[..pages,pages[0] with {Position=100}])==3);
+    Check(numeric is {PdfPage:5,Basis:PageMappingBasis.NumericFromAnchor}&&numeric.Anchor?.MarkerKey=="a#first");
+    Check(ordinal is {PdfPage:5,Basis:PageMappingBasis.OrdinalFromAnchor}&&ordinal.AnchorMarker==pages[0]);
+    mapping.Calibrate(pages[1],8);Check(mapping.Describe(pages[2],pages) is {PdfPage:9,AnchorMarker:{Key:"a#second"}});
+    mapping.Anchors.RemoveAll(a=>a.MarkerKey==pages[1].Key);Check(mapping.Resolve(pages[2],pages)==5);
+    mapping.Anchors.Clear();Check(mapping.Describe(pages[2],pages) is {PdfPage:null,Basis:PageMappingBasis.Unresolved,Problem:not null});
+    var duplicates=new[]{pages[0],pages[0] with {Order=1}};mapping.Calibrate(pages[0],2);
+    Check(mapping.Describe(pages[0],duplicates) is {PdfPage:null,Problem:not null});
+    Check(mapping.Describe(pages[0],[]) is {PdfPage:null,Problem:not null});
+    mapping.Anchors.Add(new(pages[0].Key,3));Check(mapping.Describe(pages[1],pages) is {PdfPage:null,Problem:not null});
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

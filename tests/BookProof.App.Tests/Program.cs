@@ -1730,6 +1730,51 @@ Test("Three-source semantic navigation retains independent zoom and distinct par
     studio.CloseTestSession();
 });
 
+Test("PDF anchor manager selects adjusts removes and reopens piecewise calibration without moving source views", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("focus-pdf-alignment"));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));
+    var code=studio.CodeEditors["Revision:book.xhtml"];code.CaretOffset=80;
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Calibration draft"));var draft=buffer.Draft;
+    var original=studio.Session.Project.Before!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var pdf=studio.Session.Project.PdfBytes!.ToArray();
+    var markers=studio.FindControl<ComboBox>("StudioPdfMarkers")!;var anchors=studio.FindControl<ListBox>("StudioPdfAnchors")!;var details=studio.FindControl<TextBlock>("StudioPdfMapping")!;
+    var page=studio.Session.Project.PdfPage;var position=studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position;
+    Pump(studio.ExecuteAsync("sync-locked"));
+    markers.SelectedIndex=1;Dispatcher.UIThread.RunJobs();Check(studio.Session.Project.PdfPage==page&&ReferenceEquals(code,studio.CodeEditors["Revision:book.xhtml"])&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Position==position);
+    Pump(studio.ExecuteAsync("sync-manual"));
+    studio.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!.Value=1;Dispatcher.UIThread.RunJobs();Pump(studio.ExecuteAsync("set-anchor"));
+    Check(studio.Session.Project.PageMapping.Anchors.Single() is {MarkerKey:"original.html#page1",PdfPage:1}&&details.Text!.Contains("Direct calibrated anchor"));
+    studio.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!.Value=2;Dispatcher.UIThread.RunJobs();Pump(studio.ExecuteAsync("set-anchor"));
+    Check(studio.Session.Project.PageMapping.Anchors.Count==1&&studio.Session.Project.PageMapping.Anchors[0].PdfPage==2);
+    markers.SelectedIndex=3;Dispatcher.UIThread.RunJobs();Check(details.Text!.Contains("Physical PDF page 4")&&details.Text.Contains("outside the loaded PDF")&&details.Text.Contains("Numeric label difference")&&details.Text.Contains("original.html#page1"));
+    studio.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!.Value=3;Dispatcher.UIThread.RunJobs();Pump(studio.ExecuteAsync("set-anchor"));
+    Check(anchors.ItemCount==2&&details.Text!.Contains("Direct calibrated anchor")&&studio.Session.Project.PdfPage==3);
+    anchors.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Check(studio.Session.Project.PdfPage==3&&markers.SelectedIndex==1);
+    Pump(studio.ExecuteAsync("remove-anchor"));Check(anchors.ItemCount==1&&studio.Session.Project.PageMapping.Anchors.Single().MarkerKey=="original.html#page3");
+    Check(details.Text!.Contains("fallback offset")&&details.Text.Contains("Physical PDF page 1")&&studio.Session.Project.PdfPage==3);
+    Check(buffer.Draft==draft&&buffer.Modified&&code.CaretOffset==80&&original.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&pdf.SequenceEqual(studio.Session.Project.PdfBytes));
+    var path=Path.Combine(temp,"anchor-manager.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));
+    markers=studio.FindControl<ComboBox>("StudioPdfMarkers")!;markers.SelectedIndex=3;Dispatcher.UIThread.RunJobs();
+    Check(studio.Session.Project.PageMapping.Anchors.Single() is {MarkerKey:"original.html#page3",PdfPage:3}&&details.Text!.Contains("Direct calibrated anchor"));
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);Pump(studio.ExecuteAsync("focus-pdf-alignment"));studio.UpdateLayout();studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"pdf-anchor-manager.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.CloseTestSession();
+});
+Test("PDF anchor manager explains missing identities removes orphan anchors and uses the current original caret", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("sync-manual"));
+    studio.ActivateBookSource(BookSide.Original,"original.html");Pump(studio.ExecuteAsync("view-code"));var code=studio.CodeEditors["Original:original.html"];
+    code.TextArea.Focus();code.CaretOffset=code.Text.IndexOf("Numbers matter",StringComparison.Ordinal)+3;Pump(studio.FollowLivePdfAsync(false));
+    var details=studio.FindControl<TextBlock>("StudioPdfMapping")!;Check(details.Text!.Contains("EPUB p. 3"),details.Text!);
+    studio.Session.Project.PageMapping.Anchors.Add(new("missing.xhtml#lost",2));Pump(studio.FollowLivePdfAsync(false));
+    var anchors=studio.FindControl<ListBox>("StudioPdfAnchors")!;anchors.SelectedIndex=0;Dispatcher.UIThread.RunJobs();var page=studio.Session.Project.PdfPage;
+    Check(details.Text!.Contains("Missing or ambiguous")&&anchors.Items[0]!.ToString()!.Contains("missing marker"));
+    Check(studio.Commands["set-anchor"].All(c=>!c.IsEnabled)&&studio.Commands["remove-anchor"].All(c=>c.IsEnabled));
+    Pump(studio.ExecuteAsync("remove-anchor"));Check(studio.Session.Project.PageMapping.Anchors.Count==0&&studio.Session.Project.PdfPage==page);
+    Check(studio.SearchCommandsFor("Reset PDF page anchors").Single().DisabledReason!=null&&!studio.Session.HasDrafts);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

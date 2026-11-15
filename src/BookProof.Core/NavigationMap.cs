@@ -43,7 +43,8 @@ public sealed class NavigationMap : IDisposable
     }
     private readonly Source? _before,_after;
     public Comparison? Comparison {get;}
-    public IReadOnlyList<PageMarker> OriginalPages=>_before?.Projection.Pages.DistinctBy(p=>p.Key).ToArray()??[];
+    // Notes inherit a marker's key/order at another projection offset; they are not new markers.
+    public IReadOnlyList<PageMarker> OriginalPages=>_before?.Projection.Pages.DistinctBy(p=>(p.Key,p.Order)).ToArray()??[];
     public NavigationMap(NavigationInput? before,NavigationInput? after,CancellationToken ct=default)
     {
         try

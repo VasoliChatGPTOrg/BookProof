@@ -24,24 +24,34 @@ public static class Semantics
 
 public sealed record PageMarker(string Key, string Label, string Document, int Position, int Order);
 public sealed record PageCalibration(string MarkerKey, int PdfPage);
+public enum PageMappingBasis { Unresolved,Offset,ExplicitAnchor,NumericFromAnchor,OrdinalFromAnchor }
+public sealed record PageMappingResolution(int? PdfPage,PageMappingBasis Basis,PageCalibration? Anchor,PageMarker? AnchorMarker,string? Problem);
 public sealed class PageMapping
 {
     public int Offset { get; set; }
     public List<PageCalibration> Anchors { get; set; } = [];
-    public int? Resolve(PageMarker marker, IReadOnlyList<PageMarker> pages)
+    public int? Resolve(PageMarker marker, IReadOnlyList<PageMarker> pages)=>Describe(marker,pages).PdfPage;
+    public PageMappingResolution Describe(PageMarker marker,IReadOnlyList<PageMarker> pages)
     {
+        var identities=pages.Where(p=>p.Key==marker.Key).Select(p=>p.Order).Distinct().Count();
+        if(identities!=1)return new(null,PageMappingBasis.Unresolved,null,null,identities==0?"Source marker is missing.":"Source marker identity is ambiguous.");
         var anchor = Anchors.Select(a => (a, p: pages.FirstOrDefault(p => p.Key == a.MarkerKey)))
             .Where(x => x.p != null && x.p.Order <= marker.Order).OrderByDescending(x => x.p!.Order).FirstOrDefault();
         if (anchor.p != null)
         {
-            if (marker.Key == anchor.p.Key) return ValidIndex(anchor.a.PdfPage);
+            if(pages.Where(p=>p.Key==anchor.p.Key).Select(p=>p.Order).Distinct().Count()!=1||Anchors.Count(a=>a.MarkerKey==anchor.p.Key)!=1)
+                return new(null,PageMappingBasis.Unresolved,anchor.a,anchor.p,"Calibration anchor identity is ambiguous.");
+            if (marker.Key == anchor.p.Key) return Result(anchor.a.PdfPage,PageMappingBasis.ExplicitAnchor,anchor.a,anchor.p);
             if (int.TryParse(marker.Label, out var current) && int.TryParse(anchor.p.Label, out var start))
-                return ValidIndex((long)anchor.a.PdfPage + current - start);
-            return ValidIndex((long)anchor.a.PdfPage + marker.Order - anchor.p.Order);
+                return Result((long)anchor.a.PdfPage+current-start,PageMappingBasis.NumericFromAnchor,anchor.a,anchor.p);
+            return Result((long)anchor.a.PdfPage+marker.Order-anchor.p.Order,PageMappingBasis.OrdinalFromAnchor,anchor.a,anchor.p);
         }
-        return int.TryParse(marker.Label, out var printed) ? ValidIndex((long)printed + Offset) : null;
+        return int.TryParse(marker.Label,out var printed)?Result((long)printed+Offset,PageMappingBasis.Offset,null,null):
+            new(null,PageMappingBasis.Unresolved,null,null,"A nonnumeric printed label requires calibration.");
     }
     private static int? ValidIndex(long value) => value is >= 1 and <= int.MaxValue ? (int)value : null;
+    private static PageMappingResolution Result(long value,PageMappingBasis basis,PageCalibration? anchor,PageMarker? marker)
+        =>new(ValidIndex(value),basis,anchor,marker,ValidIndex(value)==null?"The mapping does not produce a positive physical PDF index.":null);
     public void Calibrate(PageMarker marker, int pdfPage)
     {
         Anchors.RemoveAll(x => x.MarkerKey == marker.Key);

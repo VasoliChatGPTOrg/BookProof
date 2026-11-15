@@ -31,6 +31,7 @@ public sealed partial class StudioWindow
         AttachStyleActions();
         AttachFindActions();
         AttachZoomActions();
+        AttachPdfAlignmentActions();
         AttachCommandSearch();
         AttachRibbonActions();
         DocumentTabs.SelectionChanged += async (_, _) =>
@@ -69,7 +70,7 @@ public sealed partial class StudioWindow
         {
             if(_settingPdfAlignment)return;
             var offset=(int)(this.FindControl<NumericUpDown>("StudioPdfOffset")!.Value??0);
-            if(offset==Session.Project.PageMapping.Offset)return;Session.Project.PageMapping.Offset=offset;Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();
+            if(offset==Session.Project.PageMapping.Offset)return;CancelSynchronization();Session.Project.PageMapping.Offset=offset;Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();
         };
         this.FindControl<CheckBox>("StudioPdfFollow")!.IsCheckedChanged+=(_,_)=>
         {
@@ -147,12 +148,16 @@ public sealed partial class StudioWindow
                 case "pdf-zoom-in":case "pdf-zoom-out":
                     _pdfFitPage=false;_pdfFitWidth=false;_livePdfZoom=Math.Clamp(_livePdfZoom+(id=="pdf-zoom-in" ? .25 : -.25),.1,4);ApplyLivePdfZoom();break;
                 case "set-anchor":case "remove-anchor":
+                    if(PdfAnchorUnavailable(id) is {} anchorReason){GlobalStatus.Text=anchorReason;return;}
+                    CancelSynchronization();
                     var marker=SelectedLiveSourceMarker();
+                    if(id=="remove-anchor"&&_pdfSelectedAnchor is {} selectedAnchor)
+                    {Session.Project.PageMapping.Anchors.Remove(selectedAnchor);_pdfSelectedAnchor=null;Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;}
                     if(marker==null||Session.Project.PdfBytes==null){GlobalStatus.Text="Select an original page marker or a change with a known source page first.";return;}
                     if(id=="set-anchor")Session.Project.PageMapping.Calibrate(marker,Session.Project.PdfPage);
                     else Session.Project.PageMapping.Anchors.RemoveAll(a=>a.MarkerKey==marker.Key);
                     Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
-                case "reset-anchors":Session.Project.PageMapping.Anchors.Clear();Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
+                case "reset-anchors":CancelSynchronization();Session.Project.PageMapping.Anchors.Clear();Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
                 case "mode-edit": SetWorkMode(WorkMode.Edit);await RefreshLiveAsync();break;
                 case "mode-compare": SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();break;
                 case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
