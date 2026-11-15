@@ -51,3 +51,30 @@ or project-restored position. Book drafts, selections and original bytes survive
 Native regression covers calibration retention through two-way/Edit/Compare,
 rejection of invalid PDF bytes, replacement on the same physical index after
 panning the previous scan, and project reopening after changing the old view.
+
+## Background page rendering (PDF-14)
+
+PDFium rasterization/PNG encoding and display-bitmap decoding run on workers.
+The UI owns cache metadata and controls. At most two native page conversions run
+at once, and repeated in-flight requests for the same source/page share a task.
+A least-recently-used cache retains at most four encoded pages or 48 MiB of PNG
+data. An individual result above that byte budget is displayed without caching;
+the current decoded display bitmap and input PDF have separate lifetimes.
+
+A requested page shows **Rendering PDF page N…** while its old image is hidden.
+Book editing and selection remain available. A failed page remains explicitly
+unavailable and offers **Retry page**, also exposed through command search. Failed
+renders are not cached. Retrying preserves the current page's normalized viewport;
+moving to a different physical page starts at its own initial position.
+
+Display generations reject late page results. Replacing/opening a source retires
+its cache epoch; late workers cannot cache data in the new scan or replace its
+image. Closing disposes cache/display state and ignores outstanding results.
+Native conversions already in progress finish on workers; no unsafe native-thread
+abort is attempted. Source bytes remain unchanged by rendering, zoom or retry.
+
+Regression checks use blocked workers and distinct generated page images to verify
+UI responsiveness, real Code editing during a pending page, request coalescing,
+LRU count/byte limits, oversize bypass, failure/retry, old-page ordering, source
+replacement and closing. The full native Skia GUI suite also exercises the actual
+PDFium sample pipeline, fits/zoom, calibration and persisted viewport restoration.

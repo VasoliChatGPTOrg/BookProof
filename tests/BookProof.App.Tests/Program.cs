@@ -1802,6 +1802,75 @@ Test("PDF lifecycle retains calibration while hidden rejects invalid replacement
     studio.CloseTestSession();
 });
 
+Test("PDF page cache coalesces workers bounds LRU memory retries errors and discards retired source results", () =>
+{
+    var calls=new System.Collections.Concurrent.ConcurrentDictionary<int,int>();var entered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    using var gate=new ManualResetEventSlim();var blockedPage=1;var ranOnUi=0;
+    using var cache=new PdfPageCache((bytes,page)=>
+    {
+        if(Dispatcher.UIThread.CheckAccess())Interlocked.Exchange(ref ranOnUi,1);
+        var count=calls.AddOrUpdate(page,1,(_,value)=>value+1);
+        if(page==blockedPage){entered.TrySetResult();gate.Wait();}
+        if(page==5&&count==1)throw new InvalidDataException("Render failed once");
+        return Enumerable.Repeat(bytes[0],page==4?24:8).ToArray();
+    },maxPages:2,maxBytes:18);
+    cache.Bind([1]);var first=cache.GetAsync(1);Check(ReferenceEquals(first,cache.GetAsync(1)));Pump(entered.Task);
+    var dispatched=false;Dispatcher.UIThread.Post(()=>dispatched=true);Dispatcher.UIThread.RunJobs();Check(dispatched&&!first.IsCompleted&&cache.PendingPages==1);
+    gate.Set();Pump(first);Pump(cache.GetAsync(2));Pump(cache.GetAsync(1));Pump(cache.GetAsync(3));
+    Check(calls[1]==1&&cache.CachedPages==2&&cache.CachedBytes==16&&ranOnUi==0);
+    Pump(cache.GetAsync(2));Check(calls[2]==2);Pump(cache.GetAsync(4));Pump(cache.GetAsync(4));Check(calls[4]==2&&cache.CachedBytes<=18);
+    try{Pump(cache.GetAsync(5));throw new Exception("Accepted failed render");}catch(InvalidDataException){}
+    Pump(cache.GetAsync(5));Check(calls[5]==2&&cache.PendingPages==0);
+    entered=new(TaskCreationOptions.RunContinuationsAsynchronously);blockedPage=6;gate.Reset();var old=cache.GetAsync(6);Pump(entered.Task);
+    cache.Bind([2]);Pump(cache.GetAsync(1));gate.Set();Pump(old);Check(cache.CachedPages==1&&cache.CachedBytes==8&&cache.GetAsync(1).Result[0]==2);
+    entered=new(TaskCreationOptions.RunContinuationsAsynchronously);blockedPage=7;gate.Reset();var retired=cache.GetAsync(7);Pump(entered.Task);cache.Dispose();gate.Set();Pump(retired);
+    Check(cache.CachedPages==0&&cache.CachedBytes==0&&cache.PendingPages==0);
+});
+Test("Slow PDF rendering keeps Code editable rejects stale pages and offers a page-specific retry", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));var code=studio.CodeEditors["Revision:book.xhtml"];
+    using var gate=new ManualResetEventSlim();var entered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);var attempts=0;var onUi=0;
+    studio.PdfRenderer.Dispose();studio.PdfRenderer=new((_,page)=>
+    {
+        if(Dispatcher.UIThread.CheckAccess())Interlocked.Exchange(ref onUi,1);
+        if(page==3){entered.TrySetResult();gate.Wait();}
+        if(page==2&&Interlocked.Increment(ref attempts)==1)throw new InvalidDataException("Simulated page decode failure");
+        return PdfPng(20+page);
+    });studio.PdfRenderer.Bind(studio.Session.Project.PdfBytes);
+    var input=studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();input.Value=3;Dispatcher.UIThread.RunJobs();var delayed=studio.PdfRenderTask;Pump(entered.Task);
+    var image=studio.EditorHost.GetVisualDescendants().OfType<Image>().Single(i=>i.Source!=null);
+    Check(!image.IsVisible&&studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.IsVisible&&t.Text=="Rendering PDF page 3…"));
+    code.Text+="\n<!-- Editable while the scan renders -->";code.TextArea.Focus();code.CaretOffset=30;
+    Check(studio.Session.Open(BookSide.Revision,"book.xhtml").Modified&&code.Text.Contains("Editable while")&&!delayed.IsCompleted&&onUi==0);
+    input.Value=1;Dispatcher.UIThread.RunJobs();Pump(studio.PdfRenderTask);Check(image.IsVisible&&((Avalonia.Media.Imaging.Bitmap)image.Source!).PixelSize.Width==21);
+    gate.Set();Pump(delayed);Check(studio.Session.Project.PdfPage==1&&((Avalonia.Media.Imaging.Bitmap)image.Source!).PixelSize.Width==21&&code.CaretOffset==30);
+    input.Value=2;Dispatcher.UIThread.RunJobs();try{Pump(studio.PdfRenderTask);}catch(InvalidDataException){}
+    Check(!image.IsVisible&&studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.IsVisible&&t.Text!.Contains("PDF page 2 could not be rendered")));
+    Check(studio.Commands["pdf-retry"].OfType<Button>().Single().IsVisible);Pump(studio.ExecuteAsync("pdf-retry"));
+    Check(image.IsVisible&&((Avalonia.Media.Imaging.Bitmap)image.Source!).PixelSize.Width==22&&attempts==2&&ReferenceEquals(code,studio.CodeEditors["Revision:book.xhtml"]));
+    studio.CloseTestSession();
+});
+Test("Late PDF workers cannot replace a new scan or repopulate a closed workspace", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    var original=studio.Session.Project.PdfBytes!;var replacement=original.ToArray();
+    using var oldGate=new ManualResetEventSlim();using var closeGate=new ManualResetEventSlim();
+    var oldEntered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);var closeEntered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+    studio.PdfRenderer.Dispose();studio.PdfRenderer=new((bytes,page)=>
+    {
+        if(page==2){if(ReferenceEquals(bytes,original)){oldEntered.TrySetResult();oldGate.Wait();}else{closeEntered.TrySetResult();closeGate.Wait();}}
+        return PdfPng((ReferenceEquals(bytes,original)?30:40)+page);
+    });studio.PdfRenderer.Bind(original);
+    var input=studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();input.Value=1;Dispatcher.UIThread.RunJobs();Pump(studio.PdfRenderTask);
+    input.Value=2;Dispatcher.UIThread.RunJobs();var obsolete=studio.PdfRenderTask;Pump(oldEntered.Task);
+    Pump(studio.LoadLivePdfAsync(replacement,"new-scan.pdf"));var image=studio.EditorHost.GetVisualDescendants().OfType<Image>().Single(i=>i.Source!=null);
+    Check(((Avalonia.Media.Imaging.Bitmap)image.Source!).PixelSize.Width==41&&studio.Session.Project.PdfPage==1);
+    oldGate.Set();Pump(obsolete);Check(studio.Session.Project.PdfName=="new-scan.pdf"&&((Avalonia.Media.Imaging.Bitmap)image.Source!).PixelSize.Width==41&&studio.PdfRenderer.CachedPages==1);
+    input=studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();input.Value=2;Dispatcher.UIThread.RunJobs();var closing=studio.PdfRenderTask;Pump(closeEntered.Task);
+    studio.CloseTestSession();closeGate.Set();Pump(closing);Check(!studio.IsVisible&&studio.PdfRenderer.CachedPages==0&&studio.PdfRenderer.PendingPages==0);
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -1849,6 +1918,11 @@ void PumpPosition(StudioWindow studio)
 void ScrollSource(AvaloniaEdit.TextEditor editor,double y)
 {
     var scroll=editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First(s=>s.GetVisualAncestors().Contains(editor));scroll.Offset=new(scroll.Offset.X,y);
+}
+byte[] PdfPng(int width)
+{
+    using var bitmap=new SkiaSharp.SKBitmap(width,40);using var canvas=new SkiaSharp.SKCanvas(bitmap);canvas.Clear(SkiaSharp.SKColors.White);
+    using var encoded=bitmap.Encode(SkiaSharp.SKEncodedImageFormat.Png,100);return encoded.ToArray();
 }
 void RunFind(StudioWindow studio,string query,int scope)
 {

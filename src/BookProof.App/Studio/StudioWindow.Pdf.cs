@@ -4,7 +4,6 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using BookProof.Core;
-using SkiaSharp;
 
 namespace BookProof.App;
 
@@ -15,7 +14,11 @@ public sealed partial class StudioWindow
     private ScrollViewer? _livePdfViewport;
     private NumericUpDown? _livePdfPageInput;
     private TextBlock? _livePdfZoomLabel;
-    private readonly Dictionary<int,byte[]> _livePdfCache=[];
+    internal PdfPageCache PdfRenderer {get;set;}=new();
+    private TextBlock? _livePdfRenderStatus;
+    private Button? _livePdfRetry;
+    private bool _livePdfRendering;
+    private string? _livePdfRenderError;
     private int _livePdfCount,_livePdfGeneration;
     private double _livePdfZoom=1;
     private bool _pdfFitWidth=true,_pdfFitPage,_pdfRetired,_restoringPdf;
@@ -32,7 +35,7 @@ public sealed partial class StudioWindow
         if(_pdfRetired)return;
         var replaced=Session.Project.PdfBytes!=null&&!preserveMapping;
         if(!preserveMapping)CaptureWorkspaceReading();
-        _livePdfGeneration++;_livePdfCache.Clear();_livePdfCount=count;
+        _livePdfGeneration++;PdfRenderer.Bind(bytes);_livePdfCount=count;
         Session.Project.PdfBytes=bytes;Session.Project.PdfName=name;_livePdfSourcePath=sourcePath;
         Session.Project.PdfPage=preserveMapping?Math.Clamp(Session.Project.PdfPage,1,count):1;
         if(!preserveMapping)Session.Project.PageMapping=new();
@@ -40,7 +43,7 @@ public sealed partial class StudioWindow
         _livePdfZoom=State.PdfView.Zoom;_pdfFitWidth=State.PdfView.FitWidth;_pdfFitPage=State.PdfView.FitPage;
         if(markDirty)Session.Touch();
         _restoringPdf=true;
-        try{await RenderLivePdfAsync();await RefreshLiveAsync(false);}
+        try{await RenderLivePdfAsync();if(!_pdfRetired&&ReferenceEquals(bytes,Session.Project.PdfBytes))await RefreshLiveAsync(false);}
         finally{_restoringPdf=false;}
         if(replaced)GlobalStatus.Text="PDF replaced · calibration reset for the new scan";
     }
@@ -65,10 +68,13 @@ public sealed partial class StudioWindow
         foreach(var control in new Control[]{PdfIconButton("pdf-previous","Previous PDF page","previous"),_livePdfPageInput,Text($"/ {_livePdfCount}","muted"),PdfIconButton("pdf-next","Next PDF page","next"),PdfIconButton("pdf-fit","Fit width","fit-width"),PdfIconButton("pdf-fit-page","Fit PDF page","pages"),PdfIconButton("pdf-zoom-out","Zoom out PDF","zoom-out"),PdfIconButton("pdf-zoom-in","Zoom in PDF","zoom-in"),_livePdfZoomLabel})
         {control.Margin=new Thickness(2);toolbar.Children.Add(control);}
         grid.Children.Add(toolbar);
-        _livePdfImage=new Image{Source=_livePdfBitmap,Stretch=Stretch.Uniform,VerticalAlignment=VerticalAlignment.Top,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(8)};
+        _livePdfImage=new Image{Source=_livePdfBitmap,Stretch=Stretch.Uniform,VerticalAlignment=VerticalAlignment.Top,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(8),IsVisible=!_livePdfRendering&&_livePdfRenderError==null};
         var scroll=new ScrollViewer{Content=_livePdfImage,HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,VerticalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto};
         _livePdfViewport=scroll;
         Place(grid,scroll,1);scroll.SizeChanged+=(_,_)=>ApplyLivePdfZoom();scroll.ScrollChanged+=(_,_)=>CapturePdfReading();
+        _livePdfRenderStatus=new TextBlock {TextWrapping=TextWrapping.Wrap};
+        _livePdfRetry=Cmd("pdf-retry","Retry page","redo");_livePdfRetry.HorizontalAlignment=HorizontalAlignment.Left;
+        Place(grid,new StackPanel {Margin=new Thickness(16),Spacing=8,VerticalAlignment=VerticalAlignment.Top,Children={_livePdfRenderStatus,_livePdfRetry}},1);UpdatePdfRenderStatus();
         var pane=SourcePane("ORIGINAL PDF",Session.Project.PdfName??"PDF",grid);pane.Tag="pdf-reference";
         pane.AddHandler(PointerPressedEvent,(_,_)=>{CancelChangeNavigation();ActivatePdfSource();},Avalonia.Interactivity.RoutingStrategies.Bubble,true);
         pane.AddHandler(PointerWheelChangedEvent,(_,_)=>{CancelChangeNavigation();ActivatePdfSource();},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
@@ -98,30 +104,49 @@ public sealed partial class StudioWindow
         State.Editor=view.Editor.Value;
         UpdateDocumentStatus();UpdateEditorContext();UpdateStyleInspector();
     }
-    private async Task RenderLivePdfAsync()
+    internal Task PdfRenderTask {get;private set;}=Task.CompletedTask;
+    private Task RenderLivePdfAsync()=>PdfRenderTask=RenderLivePdfCoreAsync();
+    private async Task RenderLivePdfCoreAsync()
     {
         var bytes=Session.Project.PdfBytes;if(bytes==null||_livePdfCount==0)return;
         var page=Math.Clamp(Session.Project.PdfPage,1,_livePdfCount);var generation=++_livePdfGeneration;
         if(State.PdfView.Page!=page)
         {State.PdfView.Page=page;State.PdfView.ViewportX=State.PdfView.ViewportY=0;if(_livePdfViewport!=null)_livePdfViewport.Offset=default;}
-        if(!_livePdfCache.TryGetValue(page,out var png))
+        _livePdfRendering=true;_livePdfRenderError=null;UpdatePdfRenderStatus();
+        try
         {
-            png=await Task.Run(()=>
-            {
-                using var stream=new MemoryStream(bytes);
-                using var bitmap=PDFtoImage.Conversion.ToImage(stream,page:page-1,options:new PDFtoImage.RenderOptions(Dpi:110));
-                using var encoded=bitmap.Encode(SKEncodedImageFormat.Png,100);return encoded.ToArray();
-            });
+            var png=await PdfRenderer.GetAsync(page);
             if(generation!=_livePdfGeneration||_pdfRetired||!ReferenceEquals(bytes,Session.Project.PdfBytes))return;
-            if(_livePdfCache.Count>=4)_livePdfCache.Clear();_livePdfCache[page]=png;
+            var image=await Task.Run(()=>new Bitmap(new MemoryStream(png)));
+            if(generation!=_livePdfGeneration||_pdfRetired||!ReferenceEquals(bytes,Session.Project.PdfBytes)){image.Dispose();return;}
+            var restoring=_restoringPdf;_restoringPdf=true;
+            try
+            {
+            var old=_livePdfBitmap;_livePdfBitmap=image;
+            if(_livePdfImage!=null)_livePdfImage.Source=image;old?.Dispose();
+            if(_livePdfPageInput!=null)_livePdfPageInput.Value=page;
+            _livePdfRendering=false;UpdatePdfRenderStatus();
+            ApplyLivePdfZoom();UpdateLivePdfControls();
+            UpdateLayout();RestorePdfReading();UpdateLayout();
+            }
+            finally{_restoringPdf=restoring;}
+            QueuePositionStatus();
+            if(_pdfFocused)UpdateDocumentStatus();
         }
-        if(generation!=_livePdfGeneration||_pdfRetired)return;
-        var image=new Bitmap(new MemoryStream(png));var old=_livePdfBitmap;_livePdfBitmap=image;
-        if(_livePdfImage!=null)_livePdfImage.Source=image;old?.Dispose();
-        if(_livePdfPageInput!=null)_livePdfPageInput.Value=page;
-        ApplyLivePdfZoom();UpdateLivePdfControls();
-        QueuePositionStatus();
-        if(_pdfFocused)UpdateDocumentStatus();
+        catch(Exception ex)
+        {
+            if(generation!=_livePdfGeneration||_pdfRetired||!ReferenceEquals(bytes,Session.Project.PdfBytes))return;
+            _livePdfRendering=false;_livePdfRenderError=$"PDF page {page} could not be rendered. Use Render this PDF page again to retry.\n{ex.Message}";UpdatePdfRenderStatus();throw;
+        }
+    }
+    private void UpdatePdfRenderStatus()
+    {
+        if(_livePdfImage!=null)_livePdfImage.IsVisible=!_livePdfRendering&&_livePdfRenderError==null;
+        if(_livePdfRetry!=null)_livePdfRetry.IsVisible=_livePdfRenderError!=null;
+        if(_livePdfRenderStatus==null)return;
+        _livePdfRenderStatus.Text=_livePdfRendering?$"Rendering PDF page {Session.Project.PdfPage}…":_livePdfRenderError;
+        _livePdfRenderStatus.IsVisible=_livePdfRendering||_livePdfRenderError!=null;
+        Avalonia.Automation.AutomationProperties.SetName(_livePdfRenderStatus,_livePdfRenderStatus.Text??"");
     }
     private void ApplyLivePdfZoom()
     {
@@ -200,12 +225,12 @@ public sealed partial class StudioWindow
 
     private void ClearLivePdfData()
     {
-        _livePdfGeneration++;_livePdfCount=0;_livePdfCache.Clear();
+        _livePdfGeneration++;_livePdfCount=0;PdfRenderer.Bind(null);_livePdfRendering=false;_livePdfRenderError=null;
         if(_livePdfImage!=null)_livePdfImage.Source=null;
         _livePdfBitmap?.Dispose();_livePdfBitmap=null;
     }
     private void DisposeLivePdf()
     {
-        _pdfRetired=true;_livePdfGeneration++;_livePdfBitmap?.Dispose();_livePdfBitmap=null;_livePdfCache.Clear();
+        _pdfRetired=true;_livePdfGeneration++;_livePdfBitmap?.Dispose();_livePdfBitmap=null;PdfRenderer.Dispose();
     }
 }
