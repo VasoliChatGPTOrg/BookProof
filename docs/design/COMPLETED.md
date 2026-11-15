@@ -177,3 +177,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] CODE-13 Linked scrolling is optional and uses semantic anchors; manual scrolling must not cause recursive jumping.
   - Evidence: 75 core and all 104 native GUI checks pass; the solution builds with zero warnings/errors. Both scroll directions, Pages/Continuous, multi-resource Split focus/presentation, separate source preferences, independent project/view restoration with drafts, invalid-Code pause, nonzero native offsets and feedback suppression are covered. AvaloniaEdit 12 offset stubs are bypassed through the actual viewport, including existing cross-source linkage. See docs/LINKED-SCROLLING.md.
 
+- [x] PDF-02 Give the PDF a full central pane with equal initial importance rather than a thumbnail or hidden tab.
+  - Evidence: Verified existing production implementation through the current full 104-check GUI suite: Three-way workspace renders a full PDF pane with independent controls and responsive minimum-width coverage. The central grid has three equal initial source columns, an actual PDF Image, distinct headers/filename and independent controls; PDF is never a thumbnail/tab. See docs/PDF-WORKSPACE.md and docs/design/implementation/three-way.png.
+

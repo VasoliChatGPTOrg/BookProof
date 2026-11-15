@@ -132,7 +132,6 @@ Acceptance: Comparison remains correct across different wrapping/file splits, an
 
 ## 9. Three-way comparison and original PDF — P0/P1 — M06
 
-- [ ] PDF-02 Give the PDF a full central pane with equal initial importance rather than a thumbnail or hidden tab.
 - [ ] PDF-04 Each source has independent zoom and can follow the same semantic location despite different wrapping and geometry.
 - [ ] PDF-06 Set/adjust/remove anchors link a selected EPUB marker/location to a physical PDF page and show the effective mapping and provenance.
 - [ ] PDF-07 Clearly display PDF index, printed page label, and active EPUB document/paragraph without conflating their numbering.
