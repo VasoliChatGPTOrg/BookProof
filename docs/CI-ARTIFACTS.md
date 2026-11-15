@@ -76,3 +76,13 @@ jobs before continuing.
 Read the exact pushed SHA's jobs/logs through the connected GitHub GET fetch when
 direct CLI networking is blocked. The commit-workflow wrapper lists pull-request
 events and must not be used to infer main push results.
+
+## Optional self-hosted VM mode
+
+[VMware runner setup](SELF-HOSTED-RUNNERS.md) provisions both Windows and Linux
+inside guests. `BOOKPROOF_SELF_HOSTED=true` selects their custom labels for trusted
+main/tag runs, uses preinstalled tools and preserves versioned downloads on guest
+disks. In this explicit mode Actions artifact upload/rotation and automatic tag
+release are disabled, so artifact storage quota does not block local build output.
+Job summaries identify the local download path. Hosted mode retains the strict
+upload failure behavior described above.

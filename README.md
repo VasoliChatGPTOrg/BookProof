@@ -107,6 +107,9 @@ python3 scripts/package.py --runtime linux-x64 --publish-dir artifacts/linux-x64
 On Windows use `./scripts/publish.ps1 -Runtime win-arm64`, then package that publish
 directory with `scripts/package.py`. Python 3.11+ is needed for packaging only.
 
+For two isolated VMware Workstation Pro runners and the optional self-hosted
+workflow mode, see [VM runner setup](docs/SELF-HOSTED-RUNNERS.md).
+
 ## Working in the new interface
 
 **File** opens originals, revisions, and projects. A single revision can be edited
