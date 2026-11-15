@@ -267,3 +267,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] VALID-08 Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence.
   - Evidence: Validation scope explicitly labels BookProof internal checks and EPUBCheck not run. Linked documentation gives final-export Linux/macOS and Windows commands, distribution/Java requirements, exit/output handling and exact-file result boundaries without claiming external execution. Zero-warning Release build and native scope/draft regression pass. The latest full GUI run passes 140 checks; core passes 90. See docs/EPUBCHECK.md.
 
+- [x] UI-05 Do not add a permanent Mode/Editor/Layout/Scope switchboard; expose these choices through context, menus, and shortcuts.
+  - Evidence: Verified the existing M08 workspace contract through the complete 140-check native GUI run: editor switches stay below content, Mode/Presentation choices use menus, compact task ribbon behavior and three sources remain usable at minimum width. No permanent Mode/Editor/Layout/Scope row exists; source headers lead directly into content. This records an already-implemented requirement after acceptance review. See docs/WORKSPACE-HIERARCHY.md.
+

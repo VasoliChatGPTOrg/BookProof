@@ -29,7 +29,6 @@ is verified. Continue the remaining backlog one verified feature/commit/push at 
 
 ## 1. Application shell, ribbon, and hierarchy — P1 — M08
 
-- [ ] UI-05 Do not add a permanent Mode/Editor/Layout/Scope switchboard; expose these choices through context, menus, and shortcuts.
 - [ ] UI-11 Distinguish active, hover, focus, dirty, and read-only states and expose them to keyboard users and screen readers.
 
 Acceptance: The default application uses M08 hierarchy, with no discarded switchboard rows. Document content starts directly beneath tabs/source headers, and controls remain reachable at the supported minimum window size.
