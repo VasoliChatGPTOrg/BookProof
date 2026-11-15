@@ -86,7 +86,7 @@ public sealed partial class StudioWindow
         details.Text=$"{selected.Side} · {book!.Name}\n\n{resource.Path}\n\n{resource.Group}\n{resource.MediaType}\n{resource.ByteLength:N0} committed bytes\n\nRead-only resource metadata\nPreview and replacement unavailable.";
         details.IsVisible=true;this.FindControl<TextBlock>("StudioParagraphStructure")!.IsVisible=false;
         if(!reveal)return;
-        State.InspectorPinned=true;ApplyResponsiveWorkspace();
+        State.InspectorHidden=false;State.InspectorPinned=true;ApplyResponsiveWorkspace();
         this.FindControl<TabControl>("StudioInspectorTabs")!.SelectedIndex=1;
         GlobalStatus.Text=$"{selected.Side} · {resource.Path} · resource metadata in Inspector";
     }

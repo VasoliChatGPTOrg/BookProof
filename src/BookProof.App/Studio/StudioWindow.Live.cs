@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
                 if (after != null) panes.Add(LivePane(BookSide.Revision));
                 else if (before != null && panes.Count == 0) panes.Add(LivePane(BookSide.Original));
             }
-            EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : Columns(panes.ToArray());
+            EditorHost.Content = panes.Count == 0 ? new TextBlock { Text = "Open a revision EPUB to edit, or load an original and revision to compare.", Margin = new Thickness(30), TextWrapping = TextWrapping.Wrap } : ComparisonColumns(panes);
             UpdateDocumentStatus();
             UpdateLiveCorrection();UpdateEditorContext();UpdateStyleCatalog();
             GlobalStatus.Text = State.Mode==WorkMode.Edit?"Editing revision · local processing":$"{_liveComparison?.Changes.Count ?? 0} changes · local processing";

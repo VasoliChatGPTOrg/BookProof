@@ -17,6 +17,7 @@ public sealed partial class WorkspaceState
             SyncGroup=saved?.SyncGroup is SyncPanes.Books or (SyncPanes.Pdf|SyncPanes.Original) or (SyncPanes.Pdf|SyncPanes.Revision) or SyncPanes.All?saved.SyncGroup:null,
             SyncMode=saved?.SyncMode is {} syncMode&&Enum.IsDefined(syncMode)?syncMode:null,
             ShowRuler=saved?.ShowRuler??false,DarkPaper=saved?.DarkPaper??false,RibbonCollapsed=saved?.RibbonCollapsed??false,InspectorPinned=saved?.InspectorPinned??false,NavigatorPinned=saved?.NavigatorPinned??false,
+            InspectorHidden=saved?.InspectorHidden??false,TwoWayPaneWeights=NormalizePaneWeights(saved?.TwoWayPaneWeights,2),ThreeWayPaneWeights=NormalizePaneWeights(saved?.ThreeWayPaneWeights,3),
             RibbonTab=saved?.RibbonTab is >=0 and <=6?saved.RibbonTab:fallbackMode==WorkMode.Edit?1:3
         };
         foreach(var side in Enum.GetValues<BookSide>())
@@ -109,4 +110,10 @@ public sealed partial class WorkspaceState
         (book.AllDocuments.Any(d=>d.Path==path)||new[]{".css",".opf",".xml",".ncx",".svg"}.Contains(Path.GetExtension(path).ToLowerInvariant())||book.GetResourceCatalog().Any(r=>r.Path==path&&r.IsText));
     private static T Known<T>(T? value,T fallback) where T:struct,Enum=>value is {} present&&Enum.IsDefined(present)?present:fallback;
     private static double Finite(double value,double min,double max,double fallback)=>double.IsFinite(value)?Math.Clamp(value,min,max):fallback;
+    private static List<double> NormalizePaneWeights(IReadOnlyList<double>? values,int count)
+    {
+        if(count<1)return [];
+        if(values?.Count!=count||values.Any(v=>!double.IsFinite(v)||v<=0||v>1e6))return Enumerable.Repeat(1d/count,count).ToList();
+        var total=values.Sum();return values.Select(v=>v/total).ToList();
+    }
 }

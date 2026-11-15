@@ -11,6 +11,7 @@ public sealed partial class StudioWindow
         QueueFind();
         UpdateZoomStatus();
         UpdateSyncControls();
+        UpdateSourceColumnCommands();
         QueuePositionStatus();
         string text;
         if(_pdfFocused)

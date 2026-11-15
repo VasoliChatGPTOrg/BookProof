@@ -103,3 +103,10 @@ Split optionally retains independent `CodeReading`/`DesignReading` anchors and
 resource dictionaries. `SplitScrollLinks` stores a preference for each source role;
 older projects default to linked viewports and their shared reading anchor.
 All new locations/fractions/resources are sanitized during restore.
+
+
+`TwoWayPaneWeights` and `ThreeWayPaneWeights` optionally store separate relative
+source-column widths. Positive finite lists of the expected size are normalized;
+missing or malformed lists restore equal columns. `InspectorHidden` records an
+explicit collapsed Inspector independently of automatic responsive pinning. Older
+projects restore the existing automatic behavior and equal source columns.

@@ -18,6 +18,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Explicitly enabled, text-aligned CSS-pixel ruler | [Optional ruler](optional-ruler.png) |
 | Persistent, accessible export failure and Retry action | [File command error](file-command-error.png) |
 | Linked source/Design with a persisted, keyboard-resizable divider | [Linked Split](linked-split.png) |
+| Keyboard/mouse source dividers and explicit Inspector collapse with a retained Code draft | [Resizable source columns](resizable-three-source-columns.png) |
 | Three full sources at the 980-pixel minimum width | [Narrow three-way workspace](narrow-three-way.png) |
 | Complete grouped resources and safe binary metadata inspection | [Book explorer](resource-explorer.png) |
 | Last committed validation with an explicitly unvalidated draft | [Pending draft validation](validation-pending-draft.png) |

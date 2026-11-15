@@ -1871,6 +1871,52 @@ Test("Late PDF workers cannot replace a new scan or repopulate a closed workspac
     studio.CloseTestSession();closeGate.Set();Pump(closing);Check(!studio.IsVisible&&studio.PdfRenderer.CachedPages==0&&studio.PdfRenderer.PendingPages==0);
 });
 
+Test("Three-source columns resize by keyboard and mouse while Inspector collapse retains live drafts", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));studio.UpdateLayout();
+    var source=studio.CodeEditors["Revision:book.xhtml"];source.Text=source.Text.Replace("OCR error","Column draft");source.Select(12,7);source.CaretOffset=19;
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var draft=buffer.Draft;var pdf=studio.Session.Project.PdfBytes!.ToArray();var original=studio.Session.Project.Before!.OriginalBytes.ToArray();
+    var columns=(Grid)studio.EditorHost.Content!;var dividers=columns.Children.OfType<GridSplitter>().ToArray();var start=columns.ColumnDefinitions[0].ActualWidth;
+    Pump(studio.ExecuteAsync("focus-source-divider"));Check(dividers[0].IsFocused);
+    studio.KeyPress(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);studio.KeyRelease(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(columns.ColumnDefinitions[0].ActualWidth>start+10&&studio.State.ThreeWayPaneWeights[0]>1d/3);
+    var point=dividers[0].TranslatePoint(new Point(2,dividers[0].Bounds.Height/2),studio)!.Value;
+    studio.MouseDown(point,MouseButton.Left);studio.MouseMove(point+new Vector(-36,0));studio.MouseUp(point+new Vector(-36,0),MouseButton.Left);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(columns.ColumnDefinitions[0].ActualWidth<start&&buffer.Draft==draft&&source.CaretOffset==19&&source.SelectionLength==7);
+    dividers[1].Focus();studio.KeyPress(Key.Home,RawInputModifiers.None,PhysicalKey.Home,null);studio.KeyRelease(Key.Home,RawInputModifiers.None,PhysicalKey.Home,null);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(studio.State.ThreeWayPaneWeights.All(v=>Math.Abs(v-1d/3)<1e-9)&&Math.Abs(columns.ColumnDefinitions[0].ActualWidth-columns.ColumnDefinitions[4].ActualWidth)<2);
+    Check(Avalonia.Automation.AutomationProperties.GetName(dividers[0])!.Contains("PDF and Original")&&Avalonia.Automation.AutomationProperties.GetHelpText(dividers[1])!.Contains("Left/Right"));
+    Pump(studio.ExecuteAsync("focus-inspector"));studio.UpdateLayout();Check(studio.InspectorHost.IsVisible);
+    studio.Commands["hide-inspector"].OfType<Button>().Single().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(!studio.InspectorHost.IsVisible&&studio.State.InspectorHidden&&ReferenceEquals(columns,studio.EditorHost.Content)&&ReferenceEquals(source,studio.CodeEditors["Revision:book.xhtml"]));
+    studio.Width=980;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();Check(columns.ColumnDefinitions.Where((_,i)=>i%2==0).All(c=>c.ActualWidth>=179)&&!studio.LeftHost.IsVisible);
+    Check(buffer.Modified&&buffer.Draft==draft&&source.SelectionLength==7&&pdf.SequenceEqual(studio.Session.Project.PdfBytes)&&original.SequenceEqual(studio.Session.Project.Before.OriginalBytes));
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"resizable-three-source-columns.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    studio.CloseTestSession();
+});
+Test("Source column layouts remain independent through mode changes project reopen and explicit panel hiding", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("sync-manual"));
+    void Resize()
+    {Pump(studio.ExecuteAsync("focus-source-divider"));studio.KeyPress(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);studio.KeyRelease(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();}
+    Pump(studio.ExecuteAsync("two-way"));Resize();var two=studio.State.TwoWayPaneWeights.ToArray();
+    Pump(studio.ExecuteAsync("three-way"));Resize();var three=studio.State.ThreeWayPaneWeights.ToArray();
+    Check(two[0]>.5&&three[0]>1d/3);Pump(studio.ExecuteAsync("focus-inspector"));Pump(studio.ExecuteAsync("hide-inspector"));
+    Pump(studio.ExecuteAsync("continuous"));Check(studio.State.ThreeWayPaneWeights.SequenceEqual(three));
+    var path=Path.Combine(temp,"source-columns.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.ExecuteAsync("balance-source-columns"));Pump(studio.ExecuteAsync("focus-inspector"));
+    Pump(studio.LoadProjectLiveAsync(path));studio.UpdateLayout();
+    Check(studio.State.InspectorHidden&&!studio.InspectorHost.IsVisible&&studio.State.ThreeWayPaneWeights.Zip(three).All(p=>Math.Abs(p.First-p.Second)<1e-9));
+    Pump(studio.ExecuteAsync("two-way"));Check(studio.State.TwoWayPaneWeights.Zip(two).All(p=>Math.Abs(p.First-p.Second)<1e-9));
+    var columns=(Grid)studio.EditorHost.Content!;Check(columns.ColumnDefinitions[0].ActualWidth>columns.ColumnDefinitions[2].ActualWidth);
+    Pump(studio.ExecuteAsync("mode-edit"));Check(studio.SearchCommandsFor("Resize source columns with keyboard").Single().DisabledReason!=null);
+    Check(studio.Commands["focus-source-divider"].All(c=>!c.IsEnabled)&&studio.Commands["balance-source-columns"].All(c=>!c.IsEnabled));
+    Pump(studio.ExecuteAsync("mode-compare"));Check(studio.State.TwoWayPaneWeights.Zip(two).All(p=>Math.Abs(p.First-p.Second)<1e-9));
+    Pump(studio.ExecuteAsync("focus-inspector"));Check(!studio.State.InspectorHidden&&studio.InspectorHost.IsVisible);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("hide-inspector","Hide Inspector","Panels"),new("balance-source-columns","Balance source columns","Workspace"),new("focus-source-divider","Resize source columns with keyboard","Workspace"),
         new("split-scroll-link","Toggle Code and Design linked scrolling","Synchronization"),
         new("sync-locked","Locked synchronization: follow navigation","Synchronization"),new("sync-manual","Manual synchronization: keep independent positions","Synchronization"),new("sync-now","Sync now from the active source","Synchronization","Ctrl/Cmd+Shift+J"),
         new("sync-books","Sync group: Original + Revision","Synchronization"),new("sync-pdf-original","Sync group: PDF + Original","Synchronization"),new("sync-pdf-revision","Sync group: PDF + Revision","Synchronization"),new("sync-all","Sync group: PDF + Original + Revision","Synchronization"),
@@ -44,6 +45,7 @@ public sealed partial class StudioWindow
         var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
         if(id=="sync-now")return SyncUnavailable();
+        if(id is "balance-source-columns" or "focus-source-divider")return ActiveSourceColumns==null?"Show at least two source columns first.":null;
         if(id=="split-scroll-link")return SplitScrollingUnavailable();
         if(id is "save" or "export")return FileCommandUnavailable(id);
         if(id.StartsWith("select-style:",StringComparison.Ordinal))return CanApplyNamedStyle()?null:"Select a writable revision paragraph first.";
@@ -98,7 +100,7 @@ public sealed partial class StudioWindow
         if(id is "focus-changes" or "focus-book")
         {State.NavigatorPinned=true;ApplyResponsiveWorkspace();tabs=this.FindControl<TabControl>("StudioNavigator")!;tabs.SelectedIndex=id=="focus-book"?1:0;}
         else if(id=="focus-inspector")
-        {State.InspectorPinned=true;ApplyResponsiveWorkspace();tabs=this.FindControl<TabControl>("StudioInspectorTabs")!;}
+        {State.InspectorHidden=false;State.InspectorPinned=true;ApplyResponsiveWorkspace();tabs=this.FindControl<TabControl>("StudioInspectorTabs")!;}
         else
         {
             if(id=="focus-correction"&&State.Mode!=WorkMode.Compare){SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();}

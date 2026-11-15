@@ -210,6 +210,9 @@ public sealed partial class StudioWindow
                 case "split-scroll-link":ToggleSplitScrolling();break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 case "auto-panels":RestoreAutomaticPanels();break;
+                case "hide-inspector":HideInspector();break;
+                case "balance-source-columns":BalanceSourceColumns();break;
+                case "focus-source-divider":FocusSourceDivider();break;
                 case "refresh-outline":RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";break;
                 case "zoom-active":await SetActiveZoomAsync(ZoomSlider.Value/100);break;
                 case "zoom-reset":await SetActiveZoomAsync(1);break;

@@ -8,7 +8,8 @@ and zoom. The PDF is not a thumbnail or a hidden tab.
 The three columns start with equal star widths. Inspector automatically collapses
 at narrower widths to retain readable central sources; explicit panel commands can
 restore it. Two-way hides the PDF column without removing the loaded scan or its
-calibration. Actual panel resizing/keyboard group controls remain PDF-13/WORK-04.
+calibration. Source column resizing and keyboard controls are described below. General tool
+docking remains separate backlog work.
 
 PDF-02 acceptance is covered by the native full three-way capture and GUI checks
 for three distinct source headers, equal initial columns, an actual rendered Image,
@@ -78,3 +79,21 @@ UI responsiveness, real Code editing during a pending page, request coalescing,
 LRU count/byte limits, oversize bypass, failure/retry, old-page ordering, source
 replacement and closing. The full native Skia GUI suite also exercises the actual
 PDFium sample pipeline, fits/zoom, calibration and persisted viewport restoration.
+
+## Source column layout (PDF-13)
+
+The dividers between PDF, Original and Revision are focusable. Drag to resize, or
+use Left/Right arrows in 24-pixel steps. Home or double-click balances all visible
+source columns. **Panels → Resize source columns** focuses the first divider;
+**Balance source columns** and both commands are also in command search. They are
+unavailable with only one visible source. Width constraints retain a usable minimum
+as the window changes size. Two-way and three-way star weights are stored separately
+and survive reflow, mode changes and project reopening.
+
+Inspector's close control and **Panels → Hide Inspector** explicitly collapse it;
+its preference is persisted. **Panels → Inspector**, command search or selecting
+binary resource metadata reveals it again. Automatic panel layout clears explicit
+hiding/pinning and restores responsive behavior. At minimum width, secondary panels
+collapse automatically unless pinned. Resizing/hiding operates on the existing
+layout and preserves live book editor instances, drafts and selection; it does not
+replace a source or change PDF calibration.

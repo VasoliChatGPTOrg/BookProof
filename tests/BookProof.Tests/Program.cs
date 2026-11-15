@@ -1008,6 +1008,24 @@ await Test("PDF mapping exposes exact numeric ordinal and unresolved provenance 
     mapping.Anchors.Add(new(pages[0].Key,3));Check(mapping.Describe(pages[1],pages) is {PdfPage:null,Problem:not null});
     return Task.CompletedTask;
 });
+await Test("Source column weights and explicit Inspector hiding persist with conservative layout defaults", async () =>
+{
+    var book=await Html("<p>Layout preferences do not change book content.</p>");
+    var saved=new WorkspaceState {InspectorHidden=true,TwoWayPaneWeights=[2,3],ThreeWayPaneWeights=[1,2,3]};
+    var clean=WorkspaceState.Restore(saved,null,book,false);
+    Check(clean.InspectorHidden&&Math.Abs(clean.TwoWayPaneWeights[0]-.4)<1e-9&&Math.Abs(clean.ThreeWayPaneWeights[2]-.5)<1e-9);
+    var project=new ReviewProject {After=book,Workspace=clean};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);
+        Check(loaded.Workspace.InspectorHidden&&loaded.Workspace.TwoWayPaneWeights.SequenceEqual(clean.TwoWayPaneWeights)&&loaded.Workspace.ThreeWayPaneWeights.SequenceEqual(clean.ThreeWayPaneWeights));
+        saved.TwoWayPaneWeights=[double.NaN,1];saved.ThreeWayPaneWeights=[0,-1,2];clean=WorkspaceState.Restore(saved,null,book,false);
+        Check(clean.TwoWayPaneWeights.SequenceEqual(new[]{.5,.5})&&clean.ThreeWayPaneWeights.All(v=>Math.Abs(v-1d/3)<1e-9));
+        saved.TwoWayPaneWeights=null!;saved.ThreeWayPaneWeights=[1];clean=WorkspaceState.Restore(saved,null,book,false);
+        Check(clean.SourcePaneWeights(2).All(v=>v==.5)&&clean.SourcePaneWeights(1).Single()==1);
+    }
+    finally{File.Delete(path);}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

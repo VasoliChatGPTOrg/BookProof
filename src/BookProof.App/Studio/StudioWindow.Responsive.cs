@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
         var width=ClientSize.Width>0?ClientSize.Width:Width;
         var triple=State.Mode==WorkMode.Compare&&State.ThreeWay;
         ApplyPanel(LeftHost,0,1,width<1080&&!State.NavigatorPinned,ref _navigatorPanelWidth);
-        ApplyPanel(InspectorHost,4,3,(width<1280||triple)&&!State.InspectorPinned,ref _inspectorPanelWidth);
+        ApplyPanel(InspectorHost,4,3,State.InspectorHidden||(width<1280||triple)&&!State.InspectorPinned,ref _inspectorPanelWidth);
     }
 
     private void ApplyPanel(Control panel,int column,int gutter,bool hide,ref GridLength remembered)
@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
 
     private void RestoreAutomaticPanels()
     {
-        State.NavigatorPinned=State.InspectorPinned=false;
+        State.NavigatorPinned=State.InspectorPinned=State.InspectorHidden=false;
         ApplyResponsiveWorkspace();
         GlobalStatus.Text="Automatic panel layout restored · use Panels or Search commands to reveal a tool";
     }

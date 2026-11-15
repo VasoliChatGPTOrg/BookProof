@@ -85,7 +85,11 @@ public sealed partial class WorkspaceState
     public int RibbonTab { get; set; }=3;
     public bool PdfFocused { get; set; }
     public bool InspectorPinned {get;set;}
+    public bool InspectorHidden {get;set;}
     public bool NavigatorPinned {get;set;}
+    public List<double> TwoWayPaneWeights {get;set;}=[1,1];
+    public List<double> ThreeWayPaneWeights {get;set;}=[1,1,1];
+    public IReadOnlyList<double> SourcePaneWeights(int count)=>NormalizePaneWeights(count==3?ThreeWayPaneWeights:count==2?TwoWayPaneWeights:null,count);
     public PdfViewState PdfView {get;set;}=new();
     public Dictionary<BookSide,string> ActiveResources { get; set; }=[];
     public Dictionary<BookSide,string> ReadingResources {get;set;}=[];

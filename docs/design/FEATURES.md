@@ -23,7 +23,7 @@ synchronization](NAVIGATION-SYNC-PLAN.md) before unrelated features.
 | UI | StudioWindow is the only production UI; the legacy MainWindow and its styles have been removed. | Complete action wiring, flexible docking, layout persistence, and remaining inspector tools. |
 | EPUB source | Resource/heading inspection, strict XHTML application, portable projects, and unchanged-resource preservation. | Advanced source editing, editable CSS/resources, structural commands, and complete linked editing. |
 | Text comparison | Spine-wide projection, Unicode-aware comparison, footnotes/page markers, correction, review status, and Undo. | Complete source comparison, stable selection, advanced merging, and asynchronous incremental work. |
-| PDF | Native rendering, page mapping, offsets, and calibration; the new UI has a real third pane. | Full linked navigation, anchor management, explicit verification, and detailed mapping provenance. |
+| PDF | Bounded background rendering, a full source column, semantic page links and a calibration manager with mapping provenance. | Coordinate-backed regions, explicit verification and stable review identity. |
 | Validation | Structure/CSS/footnote/page/metadata inspection and configurable export gating. | Contextual problem navigation and unified editor feedback. |
 | Assets | Eight mockups and 92 themeable SVG/Avalonia geometries with light/dark contact sheets. | Remaining command integration and complete runtime appearance coverage. |
 
@@ -133,7 +133,6 @@ Acceptance: Comparison remains correct across different wrapping/file splits, an
 
 - [ ] PDF-09 Highlight a PDF word/paragraph region only when coordinates or a user-selected region exist; a page anchor alone supplies no word bounding box.
 - [ ] PDF-10 Verified against PDF requires an explicit user action tied to the change and page/anchor; opening or mapping a PDF is not verification.
-- [ ] PDF-13 Allow Inspector collapse in three-column mode and provide usable pane widths through splitters and keyboard layout controls.
 
 Acceptance: Show all three sources with independent controls. Calibration and unresolved mappings remain explicit; verification requires an actual user decision.
 

@@ -141,7 +141,7 @@ public sealed partial class StudioWindow : Window
     private Control BuildInspector()
     {
         var stack = new StackPanel { Margin = new Thickness(10), Spacing = 12 };
-        stack.Children.Add(Heading("Inspector"));
+        var header=new Grid {ColumnDefinitions=new("*,Auto")};header.Children.Add(Heading("Inspector"));Place(header,IconCommand("hide-inspector","Hide Inspector","close"),0,1);stack.Children.Add(header);
         stack.Children.Add(Named("StudioSelectedChangeDetails",new TextBlock {Text="No selected change.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}}));
         var tabs = Named("StudioInspectorTabs",new TabControl { Classes = { "studio-tool-tabs" } });
         var fields = new StackPanel { Spacing = 10, Margin = new Thickness(0,8) };
