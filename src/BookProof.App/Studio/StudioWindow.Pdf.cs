@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
     private readonly Dictionary<int,byte[]> _livePdfCache=[];
     private int _livePdfCount,_livePdfGeneration;
     private double _livePdfZoom=1;
-    private bool _pdfFitWidth=true,_pdfFitPage,_pdfRetired;
+    private bool _pdfFitWidth=true,_pdfFitPage,_pdfRetired,_restoringPdf;
     private string? _livePdfSourcePath;
     private bool _pdfFocused {get=>State.PdfFocused;set=>State.PdfFocused=value;}
     internal int LivePdfCount=>_livePdfCount;
@@ -30,6 +30,8 @@ public sealed partial class StudioWindow
         var count=await Task.Run(()=>PDFtoImage.Conversion.GetPageCount(new MemoryStream(bytes)));
         if(count<1)throw new InvalidDataException("PDF has no readable pages.");
         if(_pdfRetired)return;
+        var replaced=Session.Project.PdfBytes!=null&&!preserveMapping;
+        if(!preserveMapping)CaptureWorkspaceReading();
         _livePdfGeneration++;_livePdfCache.Clear();_livePdfCount=count;
         Session.Project.PdfBytes=bytes;Session.Project.PdfName=name;_livePdfSourcePath=sourcePath;
         Session.Project.PdfPage=preserveMapping?Math.Clamp(Session.Project.PdfPage,1,count):1;
@@ -37,7 +39,10 @@ public sealed partial class StudioWindow
         if(!preserveMapping)State.PdfView=new();
         _livePdfZoom=State.PdfView.Zoom;_pdfFitWidth=State.PdfView.FitWidth;_pdfFitPage=State.PdfView.FitPage;
         if(markDirty)Session.Touch();
-        await RenderLivePdfAsync();await RefreshLiveAsync();
+        _restoringPdf=true;
+        try{await RenderLivePdfAsync();await RefreshLiveAsync(false);}
+        finally{_restoringPdf=false;}
+        if(replaced)GlobalStatus.Text="PDF replaced · calibration reset for the new scan";
     }
     private Control LivePdfPane()
     {

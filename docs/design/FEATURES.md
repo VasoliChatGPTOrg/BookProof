@@ -133,7 +133,6 @@ Acceptance: Comparison remains correct across different wrapping/file splits, an
 
 - [ ] PDF-09 Highlight a PDF word/paragraph region only when coordinates or a user-selected region exist; a page anchor alone supplies no word bounding box.
 - [ ] PDF-10 Verified against PDF requires an explicit user action tied to the change and page/anchor; opening or mapping a PDF is not verification.
-- [ ] PDF-12 Hiding/changing modes retains PDF anchors and position; replacing PDF validates and resets/confirms stale mappings.
 - [ ] PDF-13 Allow Inspector collapse in three-column mode and provide usable pane widths through splitters and keyboard layout controls.
 - [ ] PDF-14 Cache PDF rendering and perform it off the UI thread so navigating a large scan does not block editing.
 

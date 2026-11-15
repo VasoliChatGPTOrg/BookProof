@@ -1285,7 +1285,9 @@ Test("View continuity preserves independent book zoom and PDF viewport across mo
         $"PDF restore: zoom={studio.State.PdfView.Zoom}, y={viewport.Offset.Y}, savedY={studio.State.PdfView.ViewportY}, before={beforeY}/{beforeStored}, hidden={hiddenStored}, page={studio.Session.Project.PdfPage}/{page}, bookZoom={studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom}");
     var path=Path.Combine(temp,"view-continuity.bookproof");Pump(studio.SaveProjectToAsync(path));studio.ActivatePdfSource();studio.ZoomSlider.Value=50;Dispatcher.UIThread.RunJobs();
     Pump(studio.LoadProjectLiveAsync(path));studio.UpdateLayout();
+    pdf=studio.EditorHost.GetVisualDescendants().OfType<Control>().Single(c=>Equals(c.Tag,"pdf-reference"));viewport=pdf.GetVisualDescendants().OfType<ScrollViewer>().Single(s=>s.Content is Image);
     Check(studio.State.PdfView.Zoom==2&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1.5&&studio.Session.Project.PdfPage==page);
+    Check(Math.Abs(viewport.Offset.Y-400)<3,$"Project reopen lost the saved physical PDF viewport: {viewport.Offset}");
     Check(originalBytes.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&revisionBytes.All(r=>studio.Session.Project.After!.Resources[r.Key].SequenceEqual(r.Value))&&studio.Session.Project.PdfBytes!.SequenceEqual(pdfBytes));
     if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
     {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"three-source-view-continuity.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
@@ -1772,6 +1774,31 @@ Test("PDF anchor manager explains missing identities removes orphan anchors and 
     Check(studio.Commands["set-anchor"].All(c=>!c.IsEnabled)&&studio.Commands["remove-anchor"].All(c=>c.IsEnabled));
     Pump(studio.ExecuteAsync("remove-anchor"));Check(studio.Session.Project.PageMapping.Anchors.Count==0&&studio.Session.Project.PdfPage==page);
     Check(studio.SearchCommandsFor("Reset PDF page anchors").Single().DisabledReason!=null&&!studio.Session.HasDrafts);
+    studio.CloseTestSession();
+});
+
+Test("PDF lifecycle retains calibration while hidden rejects invalid replacements and resets the new scan viewport", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));var code=studio.CodeEditors["Revision:book.xhtml"];code.CaretOffset=90;
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Retained draft"));var draft=buffer.Draft;
+    var original=studio.Session.Project.Before!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var revision=studio.Session.Project.After!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var mapping=studio.Session.Project.PageMapping;mapping.Offset=4;var markers=TextProjection.Build(studio.Session.Project.Before!,new()).Pages;mapping.Calibrate(markers[1],2);
+    Pump(studio.ExecuteAsync("pdf-previous"));Check(studio.Session.Project.PdfPage==1);studio.ActivatePdfSource();studio.ZoomSlider.Value=200;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    var viewport=studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single(s=>s.Content is Image);viewport.Offset=new(50,400);Dispatcher.UIThread.RunJobs();var x=viewport.Offset.X;var y=viewport.Offset.Y;
+    foreach(var mode in new[]{"two-way","mode-edit","mode-compare","three-way"})Pump(studio.ExecuteAsync(mode));studio.UpdateLayout();
+    viewport=studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single(s=>s.Content is Image);
+    Check(studio.Session.Project.PdfPage==1&&studio.State.PdfView.Zoom==2&&Math.Abs(viewport.Offset.Y-y)<2&&Math.Abs(viewport.Offset.X-x)<2&&ReferenceEquals(mapping,studio.Session.Project.PageMapping)&&mapping.Offset==4&&mapping.Anchors.Count==1);
+    var bytes=studio.Session.Project.PdfBytes!;var name=studio.Session.Project.PdfName;var view=studio.State.PdfView;
+    try{Pump(studio.LoadLivePdfAsync(System.Text.Encoding.ASCII.GetBytes("This is not a PDF."),"broken.pdf"));throw new Exception("Accepted an invalid PDF");}
+    catch(Exception ex) when(ex is not Exception {Message:"Accepted an invalid PDF"}){}
+    Check(ReferenceEquals(bytes,studio.Session.Project.PdfBytes)&&studio.Session.Project.PdfName==name&&ReferenceEquals(mapping,studio.Session.Project.PageMapping)&&studio.State.PdfView==view&&Math.Abs(viewport.Offset.Y-y)<2);
+    Pump(studio.LoadLivePdfAsync(bytes.ToArray(),"replacement.pdf"));studio.UpdateLayout();
+    viewport=studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single(s=>s.Content is Image);
+    Check(studio.Session.Project.PdfName=="replacement.pdf"&&studio.Session.Project.PdfPage==1&&studio.Session.Project.PageMapping is {Offset:0,Anchors.Count:0});
+    Check(studio.GlobalStatus.Text!.Contains("calibration reset"));
+    Check(studio.State.PdfView.FitWidth&&!studio.State.PdfView.FitPage&&viewport.Offset.X<1&&viewport.Offset.Y<1,$"Replacement retained stale viewport: {viewport.Offset}; saved={studio.State.PdfView.ViewportX}/{studio.State.PdfView.ViewportY}");
+    Check(buffer.Draft==draft&&buffer.Modified&&studio.CodeEditors["Revision:book.xhtml"].CaretOffset==90&&original.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&revision.All(r=>studio.Session.Project.After!.Resources[r.Key].SequenceEqual(r.Value)));
     studio.CloseTestSession();
 });
 

@@ -30,3 +30,24 @@ editing overlay. Navigation, zoom and view changes preserve the PDF input bytes.
 The GUI checks exercise actual PDF toolbar focus, command availability, attempted
 editor commands, both book contexts and unchanged scan/source data. Pending book
 drafts retain their input owner when the PDF context is activated.
+
+## Retention and replacement (PDF-12)
+
+Two-way/Edit hides the scan while retaining the PDF bytes, calibration anchors,
+numeric offset, physical page, zoom/fit and normalized viewport. Showing three-way
+again restores those values. Project reopening also restores the actual physical
+viewport, rather than inheriting the visible rectangle from the previously open
+project or scan.
+
+A replacement is checked for input size and a readable, nonempty page count off
+the UI thread before any current scan state is replaced. Failure retains the old
+PDF, name, calibration and view. A successful replacement resets explicit anchors,
+fallback offset, page and fit/viewport preferences, with a visible calibration-reset
+message. Existing Locked navigation may then follow the current book location;
+Manual remains independent. The replacement's initial render/rebuild suppresses
+PDF viewport capture so the old visual controls cannot overwrite the new/reset
+or project-restored position. Book drafts, selections and original bytes survive.
+
+Native regression covers calibration retention through two-way/Edit/Compare,
+rejection of invalid PDF bytes, replacement on the same physical index after
+panning the previous scan, and project reopening after changing the old view.
