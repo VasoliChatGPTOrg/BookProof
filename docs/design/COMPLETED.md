@@ -258,3 +258,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] DESIGN-07 Originals allow reading, selection, and copying without any write path to the original book.
   - Evidence: Original Code/Design/Split provide explicit read-only help and Copy/Select context commands with no Design editing textbox. Native regression covers all 12 view/scope/flow combinations, real clipboard selection copies, typing/Backspace/paste and direct-session write rejection, unchanged original bytes and preserved revision drafts. Zero-warning Release build and focused original-reading regression pass; existing core remains 89 passing checks. See docs/ORIGINAL-READING.md.
 
+- [x] SAVE-07 Application theme, zoom, page canvas, rulers, and neutral reading fonts never enter book exports.
+  - Evidence: Native export/reopen regression compares every EPUB resource byte before and after theme/dark-paper/ruler/Code-font-and-scale/stacked-Split/canvas/margins/zoom/scope/flow changes. Project save/reopen separately retains preferences with unchanged author CSS/resources and no drafts. Zero-warning Release build and focused export-isolation regression pass; core remains 89 passing checks. See docs/READING-PREFERENCES.md.
+

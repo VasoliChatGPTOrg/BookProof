@@ -2286,6 +2286,21 @@ Test("Original reading copies real selections in every view and blocks keyboard 
     var buffer=studio.Session.Open(BookSide.Original,"book.xhtml");var refused=false;try{studio.Session.UpdateDraft(buffer,"<html/>");}catch(InvalidOperationException){refused=true;}Check(refused&&bytes.All(r=>original.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
 });
 
+Test("EPUB export excludes theme paper ruler source fonts and all document presentation preferences", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    var baseline=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var before=Path.Combine(temp,"before-presentation.epub");Pump(studio.ExportRevisionToAsync(before));
+    Pump(studio.ExecuteAsync("view-split"));studio.SourceViewDialogOverride=_=>Task.FromResult<SourceViewChoice?>(new(23,1.7,true));Pump(studio.ExecuteAsync("source-view-preferences"));
+    studio.PresentationDialogOverride=(paper,zoom)=>Task.FromResult<PresentationChoice?>(new(new() {Width=920,Height=1150,Top=50,Bottom=60,Left=70,Right=80,FitToPane=false},1.4));Pump(studio.ExecuteAsync("document-view-preferences"));
+    Pump(studio.ExecuteAsync("ruler"));Pump(studio.ExecuteAsync("paper-theme"));Pump(studio.ExecuteAsync("theme-dark"));Pump(studio.ExecuteAsync("entire-epub"));Pump(studio.ExecuteAsync("continuous"));
+    var after=Path.Combine(temp,"after-presentation.epub");Pump(studio.ExportRevisionToAsync(after));
+    var first=Task.Run(()=>Book.LoadAsync(before)).GetAwaiter().GetResult();var second=Task.Run(()=>Book.LoadAsync(after)).GetAwaiter().GetResult();
+    Check(baseline.Count==first.Resources.Count&&first.Resources.Count==second.Resources.Count&&baseline.All(r=>first.Resources[r.Key].SequenceEqual(r.Value)&&second.Resources[r.Key].SequenceEqual(r.Value)));
+    Check(!studio.Session.HasDrafts&&studio.State.DarkPaper&&studio.State.ShowRuler&&studio.State.PresentationFor(BookSide.Revision).Width==920&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").SourceFontSize==23);
+    var projectPath=Path.Combine(temp,"presentation-only.bookproof");Pump(studio.SaveProjectToAsync(projectPath));Pump(studio.LoadProjectLiveAsync(projectPath));Check(studio.State.DarkPaper&&studio.State.ShowRuler&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").SourceFontSize==23);
+    Check(baseline.All(r=>studio.Session.Project.After!.Resources[r.Key].SequenceEqual(r.Value)));Pump(studio.ExecuteAsync("theme-system"));Pump(studio.ExecuteAsync("theme-light"));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
