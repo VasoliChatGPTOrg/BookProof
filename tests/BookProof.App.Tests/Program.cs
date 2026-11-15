@@ -2165,6 +2165,17 @@ Test("PDF verification becomes stale after moved edited recalibrated or reselect
     Check(studio.CurrentPdfVerification()==null&&original.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&studio.Session.Project.Reviewed.Count==0);studio.CloseTestSession();
 });
 
+Test("Format source is one native undoable draft edit and never applies other resources", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];var source=editor.Text;var caret=source.IndexOf("judgement",StringComparison.Ordinal);editor.Select(caret,9);editor.CaretOffset=caret+9;
+    var other=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(other,other.Draft+"<!-- unrelated draft -->");var preserved=other.Draft;
+    Pump(studio.ExecuteAsync("format-source"));Check(editor.Text!=source&&editor.SelectedText=="judgement"&&studio.Session.Open(BookSide.Revision,"book.xhtml").Modified&&book.GetDocumentSource("book.xhtml")==source&&other.Draft==preserved);
+    editor.TextArea.Focus();studio.KeyPress(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();
+    Check(editor.Text==source&&!studio.Session.Open(BookSide.Revision,"book.xhtml").Modified&&other.Draft==preserved);
+    editor.Text="<html";Pump(studio.ExecuteAsync("format-source"));Check(editor.Text=="<html"&&studio.GlobalStatus.Text!.Contains("invalid"));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

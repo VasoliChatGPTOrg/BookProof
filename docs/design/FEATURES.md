@@ -80,7 +80,6 @@ Acceptance: Use at least two spine documents in each layout/scope. Boundaries re
 - [ ] CODE-02 Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap.
 - [ ] CODE-03 Autocomplete valid elements, attributes, classes, IDs, links, and resource paths from the active EPUB.
 - [ ] CODE-04 Diagnostics identify the actual file, line, column, and error range; selecting a problem navigates to its source.
-- [ ] CODE-05 Format source is an explicit undoable action and must not change text content or silently discard markup.
 - [ ] CODE-06 Clean HTML previews proposed transformations and their text/structure effects before applying them.
 - [ ] CODE-07 Wrap/unwrap selection and rename-tag commands check well-formedness while retaining selection and semantics.
 - [ ] CODE-08 Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs.

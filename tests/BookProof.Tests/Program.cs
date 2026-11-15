@@ -1107,6 +1107,17 @@ await Test("PDF verification records exact change and source context and ignores
     var project=new ReviewProject {PdfVerifications=[proof]};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
     try{await project.SaveAsync(path);Check((await ReviewProject.LoadAsync(path)).PdfVerifications.Single()==proof);}finally{File.Delete(path);}
 });
+await Test("Safe source formatting preserves mixed text opaque XML sections and selection offsets", () =>
+{
+    var source="<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Format</title></head><body><p id='p' class='body'>A <em title='1 > 0' data-x='yes'>word</em> &amp; text.</p><!-- <fake a='1' b='2'> --><c:box id='box' data-a='x'><![CDATA[<fake a='1' b='2'>]]></c:box></body></html>";
+    var result=SourceFormatting.FormatXhtml(source);Check(result.Edits.Count>0&&result.Text.Contains("\r\n  xmlns="));
+    var word=source.IndexOf("word",StringComparison.Ordinal);Check(result.Text.Substring(result.MapOffset(word),4)=="word");
+    var attribute=source.IndexOf("1 > 0",StringComparison.Ordinal);Check(result.Text.Substring(result.MapOffset(attribute),5)=="1 > 0");
+    Check(result.Text.Contains("<!-- <fake a='1' b='2'> -->")&&result.Text.Contains("<![CDATA[<fake a='1' b='2'>]]>"));
+    Check(SourceFormatting.FormatXhtml(result.Text).Edits.Count==0);
+    try{SourceFormatting.FormatXhtml("<html");throw new Exception("Formatted invalid source");}catch(System.Xml.XmlException){}
+    return Task.CompletedTask;
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();
