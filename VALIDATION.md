@@ -5,9 +5,9 @@
 Verified locally using .NET SDK 10.0.404:
 
 - Fresh Release solution build: zero warnings/errors.
-- Core regression suite: 82 passing checks, including semantic styles, clean CSS,
+- Core regression suite: 89 passing checks, including semantic styles, clean CSS,
   export/reimport, draft safety, and transactional Undo.
-- Native GUI suite: 125 passing checks, including an assembly/resource check that
+- Native GUI suite: 137 passing checks, including an assembly/resource check that
   the retired MainWindow GUI is absent and normal/demo startup uses StudioWindow.
 - Crash reporting: five isolated child-process checks cover startup, UI, managed
   thread, unobserved task, and blocked application-folder fallback.
@@ -16,8 +16,13 @@ Verified locally using .NET SDK 10.0.404:
 - Icon generator: 92 icons and all 96 generated assets match their manifests.
 - Source changes are pushed to main after each feature. Local checks and a
   successful push do not establish that a GitHub Actions artifact has completed.
-- Latest iterative checks additionally cover FLOW-08 reading geometry/reset and
-  CODE-16 stacked Split, independent Code font/scale, persistence and draft safety.
+- The latest complete GUI run covers REVIEW-02 grouping, DIFF-13 incremental
+  comparison/selection, PDF-09 rectangles, PDF-10/REVIEW-11 context-bound proof,
+  CODE-05/06/07 source transformations, UI-08 status and THEME-07/09 icon roles.
+- Two subsequent focused native checks also pass: DESIGN-07 original reading/copy
+  across all twelve view/scope/flow combinations and SAVE-07 export isolation.
+  Their complete combined GUI run is being recorded separately; no remote result
+  is inferred from these local checks.
 - Remote Actions results for these pushes could not be read: this environment
   blocks `api.github.com`. Release build, core, GUI and packaging results above
   are local evidence; GitHub CI completion remains unverified.

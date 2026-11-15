@@ -1,3 +1,8 @@
+# Reading preferences and export isolation
+
+The application stores reading state separately from author content. See
+[document view preferences](DOCUMENT-VIEW-PREFERENCES.md) for canvas controls and
+[linked scrolling](LINKED-SCROLLING.md) for independent Code presentation.
 
 ## Export isolation acceptance
 

@@ -13,8 +13,8 @@ Priority: **P0** = data/state/safe persistence; **P1** = primary workflows and
 accessibility/themes; **P2** = advanced shown or implied capabilities. IDs remain
 stable for issues, commits, and dependency tracking.
 
-Current user priority: after FIND-01, complete [navigation and three-source
-synchronization](NAVIGATION-SYNC-PLAN.md) before unrelated features.
+The [navigation and three-source synchronization priority group](NAVIGATION-SYNC-PLAN.md)
+is verified. Continue the remaining backlog one verified feature/commit/push at a time.
 
 ## Existing foundations to preserve
 
@@ -22,8 +22,8 @@ synchronization](NAVIGATION-SYNC-PLAN.md) before unrelated features.
 |---|---|---|
 | UI | StudioWindow is the only production UI; the legacy MainWindow and its styles have been removed. | Complete action wiring, flexible docking, layout persistence, and remaining inspector tools. |
 | EPUB source | Resource/heading inspection, strict XHTML application, portable projects, and unchanged-resource preservation. | Advanced source editing, editable CSS/resources, structural commands, and complete linked editing. |
-| Text comparison | Spine-wide projection, Unicode-aware comparison, footnotes/page markers, correction, review status, and Undo. | Complete source comparison, stable selection, advanced merging, and asynchronous incremental work. |
-| PDF | Bounded background rendering, a full source column, semantic page links and a calibration manager with mapping provenance. | Coordinate-backed regions, explicit verification and stable review identity. |
+| Text comparison | Spine-wide projection, Unicode-aware comparison, footnotes/page markers, correction, review status, and Undo. | Separate source comparison, advanced merging, and remaining comparison presentation. |
+| PDF | Bounded background rendering, a full source column, semantic page links and a calibration manager with mapping provenance. | Remaining general editor/review integration; coordinate regions and context-bound manual verification are implemented. |
 | Validation | Structure/CSS/footnote/page/metadata inspection and configurable export gating. | Contextual problem navigation and unified editor feedback. |
 | Assets | Eight mockups and 92 themeable SVG/Avalonia geometries with light/dark contact sheets. | Remaining command integration and complete runtime appearance coverage. |
 
