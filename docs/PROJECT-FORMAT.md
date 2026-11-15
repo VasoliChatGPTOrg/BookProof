@@ -110,3 +110,7 @@ source-column widths. Positive finite lists of the expected size are normalized;
 missing or malformed lists restore equal columns. `InspectorHidden` records an
 explicit collapsed Inspector independently of automatic responsive pinning. Older
 projects restore the existing automatic behavior and equal source columns.
+
+`Presentations` optionally stores per-book-source paper width/height, four margins
+and reflow/fixed-width preference in view pixels. Nonfinite or out-of-range values
+are normalized. Missing values retain the legacy responsive reading geometry.

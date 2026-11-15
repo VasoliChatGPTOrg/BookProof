@@ -1038,6 +1038,21 @@ await Test("Auxiliary source navigation resolves its own blocks and repeated no-
     Check(map.Map(new(BookSide.Revision,"aux.xhtml","missing"),BookSide.Revision)==null&&map.Map(location,BookSide.Original)==null);
     return Task.CompletedTask;
 });
+await Test("Document reading geometry normalizes and persists independently for each source", async () =>
+{
+    var book=await Html("<p>Reading preferences preserve source content.</p>");
+    var workspace=new WorkspaceState();workspace.Presentations[BookSide.Revision]=new() {Width=960,Height=1200,Left=60,Right=70,Top=40,Bottom=50,FitToPane=false};
+    var project=new ReviewProject {After=book,Workspace=workspace};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);var paper=loaded.Workspace.PresentationFor(BookSide.Revision);
+        Check(paper is {Width:960,Height:1200,Left:60,Right:70,Top:40,Bottom:50,FitToPane:false});
+        Check(loaded.Workspace.PresentationFor(BookSide.Original) is {Width:740,Left:25,FitToPane:true});
+        var bad=DocumentPresentation.Normalize(new() {Width=double.NaN,Height=-1,Left=double.PositiveInfinity,Right=9999,Top=-5});
+        Check(bad.Width==740&&bad.Height==240&&bad.Left==25&&bad.Right==222&&bad.Top==0);
+    }
+    finally{File.Delete(path);}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

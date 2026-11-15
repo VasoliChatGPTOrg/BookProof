@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         Ribbon.Items.Add(RibbonTab("EPUB", Group("Source", Cmd("format-source", "Format source", "format-source"), Cmd("clean-html", "Clean HTML", "clean-html"), Cmd("apply-drafts", "Apply drafts", "accept"), Cmd("discard-draft", "Discard draft", "restore")),
             Group("Book", Cmd("toc", "Contents", "outline"), Cmd("metadata", "Metadata", "metadata"), Cmd("stylesheet", "Stylesheet", "stylesheet"))));
         Ribbon.Items.Add(RibbonTab("View",
-            Group("Document", Menu("Presentation", ("Pages", "pages"), ("Continuous", "continuous"), ("Current HTML", "current-html"), ("Entire EPUB", "entire-epub"), ("Ruler", "ruler")), Menu("Mode", ("Edit", "mode-edit"), ("Compare", "mode-compare")), Cmd("sync", "Sync scrolling", "sync")),
+            Group("Document", Menu("Presentation", ("Pages", "pages"), ("Continuous", "continuous"), ("Current HTML", "current-html"), ("Entire EPUB", "entire-epub"), ("Ruler", "ruler"), ("Document view preferences…", "document-view-preferences"), ("Reset paper and zoom", "reset-document-view")), Menu("Mode", ("Edit", "mode-edit"), ("Compare", "mode-compare")), Cmd("sync", "Sync scrolling", "sync")),
             Group("Workspace", PanelMenu(), Cmd("collapse-ribbon", "Collapse ribbon", "chevron-down")),
             Group("Appearance", Menu("Theme", ("Light", "theme-light"), ("Dark", "theme-dark"), ("System", "theme-system"), ("Dark document paper", "paper-theme")))));
         var host = new Grid();

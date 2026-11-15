@@ -2026,6 +2026,36 @@ Test("Split immediately labels invalid and updating previews without letting sta
     studio.CloseTestSession();
 });
 
+Test("Document view dialog validates margins and resets its working copy", () =>
+{
+    var paper=new DocumentPresentation {Width=960,Left=40,FitToPane=false};var dialog=new PresentationDialog(paper,1.5);dialog.Show();Dispatcher.UIThread.RunJobs();
+    dialog.FindControl<NumericUpDown>("PresentationLeft")!.Value=500;Dispatcher.UIThread.RunJobs();Check(!dialog.FindControl<Button>("PresentationApply")!.IsEnabled);
+    dialog.FindControl<Button>("PresentationReset")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();
+    Check(dialog.FindControl<NumericUpDown>("PresentationWidth")!.Value==740&&dialog.FindControl<NumericUpDown>("PresentationZoom")!.Value==100&&dialog.FindControl<CheckBox>("PresentationFit")!.IsChecked==true);
+    Check(paper.Width==960&&paper.Left==40&&!paper.FitToPane);
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);dialog.UpdateLayout();dialog.CaptureRenderedFrame()?.Save(Path.Combine(captures,"document-view-preferences.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    dialog.Close();
+});
+Test("Document view preferences reflow one source preserve drafts and reset independently of PDF", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-split"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Geometry draft"));var draft=buffer.Draft;
+    var original=studio.Session.Project.Before!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var pdf=studio.Session.Project.PdfBytes!.ToArray();var page=studio.Session.Project.PdfPage;
+    studio.PresentationDialogOverride=(paper,zoom)=>Task.FromResult<PresentationChoice?>(new(new() {Width=960,Height=1200,Top=40,Bottom=50,Left=60,Right=70,FitToPane=false},1.4));
+    Pump(studio.ExecuteAsync("document-view-preferences"));studio.UpdateLayout();
+    var flow=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single(f=>f.Children.Any(c=>c.Tag is DocumentLocation {Side:BookSide.Revision}));
+    Check(flow.Presentation is {Width:960,FitToPane:false}&&Math.Abs(flow.FirstTextBounds.Width-830)<2&&flow.Bounds.Width>=960);
+    Check(studio.State.PresentationFor(BookSide.Original).Width==740&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1.4&&buffer.Modified&&buffer.Draft==draft);
+    Pump(studio.ExecuteAsync("continuous"));Check(studio.State.PresentationFor(BookSide.Revision).Left==60);
+    var path=Path.Combine(temp,"document-geometry.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));
+    Check(studio.State.PresentationFor(BookSide.Revision) is {Width:960,Bottom:50,FitToPane:false});
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("reset-document-view"));Check(studio.State.PresentationFor(BookSide.Revision) is {Width:740,Left:25,FitToPane:true}&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1);
+    Check(original.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&pdf.SequenceEqual(studio.Session.Project.PdfBytes)&&studio.Session.Project.PdfPage==page);
+    studio.ActivatePdfSource();Check(studio.SearchCommandsFor("Document view preferences").Single().DisabledReason!=null);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

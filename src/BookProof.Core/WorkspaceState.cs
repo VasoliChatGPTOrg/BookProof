@@ -91,6 +91,9 @@ public sealed partial class WorkspaceState
     public List<double> ThreeWayPaneWeights {get;set;}=[1,1,1];
     public IReadOnlyList<double> SourcePaneWeights(int count)=>NormalizePaneWeights(count==3?ThreeWayPaneWeights:count==2?TwoWayPaneWeights:null,count);
     public PdfViewState PdfView {get;set;}=new();
+    public Dictionary<BookSide,DocumentPresentation> Presentations {get;set;}=[];
+    public DocumentPresentation PresentationFor(BookSide side)
+    {if(!Presentations.TryGetValue(side,out var value))Presentations[side]=value=new();return value;}
     public Dictionary<BookSide,string> ActiveResources { get; set; }=[];
     public Dictionary<BookSide,string> ReadingResources {get;set;}=[];
     public Dictionary<BookSide,string> CodeReadingResources {get;set;}=[];

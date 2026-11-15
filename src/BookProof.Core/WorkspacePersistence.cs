@@ -21,6 +21,8 @@ public sealed partial class WorkspaceState
             RibbonTab=saved?.RibbonTab is >=0 and <=6?saved.RibbonTab:fallbackMode==WorkMode.Edit?1:3
         };
         foreach(var side in Enum.GetValues<BookSide>())
+            state.Presentations[side]=DocumentPresentation.Normalize(saved?.Presentations?.GetValueOrDefault(side));
+        foreach(var side in Enum.GetValues<BookSide>())
             if(saved?.SplitScrollLinks?.TryGetValue(side,out var linked)==true)state.SplitScrollLinks[side]=linked;
         if(state.Mode==WorkMode.Edit&&after==null)state.Mode=WorkMode.Compare;
         if(state.Mode==WorkMode.Edit&&after!=null)state.ActiveSide=BookSide.Revision;

@@ -8,6 +8,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 
 | View | Capture |
 |---|---|
+| View-only paper size, margins, reflow and zoom with reset | [Document view preferences](document-view-preferences.png) |
 | Original/revision comparison and compact task ribbon | [Compare](compare.png) |
 | Home ribbon, semantic style gallery, selected paragraph, and Inspector | [Home and styles](home-styles.png) |
 | Word-style modification with simultaneous visual and clean CSS previews | [Modify style](modify-style.png) |

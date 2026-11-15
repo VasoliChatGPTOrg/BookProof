@@ -164,6 +164,8 @@ public sealed partial class StudioWindow
                 case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
                 case "view-split": await SetActiveEditorAsync(EditorView.Split);break;
                 case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
+                case "document-view-preferences":await EditPresentationAsync(false);break;
+                case "reset-document-view":await EditPresentationAsync(true);break;
                 case "pages":
                     if(State.Editor==EditorView.Code){GlobalStatus.Text="Pages are available in Design or Split view. Code uses continuous source lines.";return;}
                     State.Flow=DocumentFlow.Pages;await RefreshLiveAsync();break;

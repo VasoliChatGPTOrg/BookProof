@@ -235,7 +235,7 @@ public sealed partial class StudioWindow
     {
         var paperVariant=State.DarkPaper?"Dark":"Light";
         var paperInk=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Ink")!;
-        var flow = new DocumentFlowPanel { Flow=State.Flow, Paper=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Paper")!, Edge=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Edge")!, Ink=paperInk };
+        var flow = new DocumentFlowPanel { Flow=State.Flow, Presentation=State.PresentationFor(buffers[0].Side), Paper=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Paper")!, Edge=(IBrush)this.FindResource("Studio.Document."+paperVariant+"Edge")!, Ink=paperInk };
         flow.Bind(DocumentFlowPanel.ChangeAccentProperty,this.GetResourceObservable("Studio.Accent"));
         var ownedModels=new List<DesignDocument>();var retired=false;
         flow.DetachedFromVisualTree+=(_,_)=>{retired=true;foreach(var model in ownedModels)if(_designDocuments.Remove(model))model.Dispose();};
@@ -298,7 +298,7 @@ public sealed partial class StudioWindow
             ToolTip.SetTip(cell,"Double-click to edit this paragraph");flow.Children.Add(cell);
         }
         }
-        var scroll = new ScrollViewer { Content=flow };
+        var scroll = new ScrollViewer { Content=flow, HorizontalScrollBarVisibility=State.PresentationFor(buffers[0].Side).FitToPane?Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled:Avalonia.Controls.Primitives.ScrollBarVisibility.Auto };
         scroll.ScrollChanged+=(_,_)=>QueueViewportReading(buffers[0].Side,EditorView.Design);
         scroll.AddHandler(PointerWheelChangedEvent,(_,_)=>
         {

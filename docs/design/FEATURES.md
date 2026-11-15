@@ -71,7 +71,6 @@ Acceptance: Edits survive Code/Design switching and export/reopen while retainin
 
 ## 5. Pages, continuous flow, and EPUB scope — P0/P1 — M02/M03/M05
 
-- [ ] FLOW-08 Define page size, margins, zoom, and wrapping as view preferences with a clear reset action.
 - [ ] FLOW-10 Use lazy loading/virtualization for large books while retaining selections and accurate locations as visible blocks are recycled.
 
 Acceptance: Use at least two spine documents in each layout/scope. Boundaries remain visible metadata and each source resource exports independently.

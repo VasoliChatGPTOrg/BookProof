@@ -22,6 +22,7 @@ public sealed class DocumentFlowPanel : Panel
     public IBrush? Edge { get=>GetValue(EdgeProperty);set=>SetValue(EdgeProperty,value); }
     public IBrush? Ink { get=>GetValue(InkProperty);set=>SetValue(InkProperty,value); }
     public DocumentFlow Flow { get; init; }
+    public DocumentPresentation Presentation {get;init;}=new();
     private readonly PageBackdrop _backdrop;
     public DocumentFlowPanel() { _backdrop=new PageBackdrop(this){IsHitTestVisible=false};Children.Add(_backdrop); }
     private readonly List<Rect> _papers=[];
@@ -29,28 +30,31 @@ public sealed class DocumentFlowPanel : Panel
     public int PageCount=>_papers.Count;
     internal int? SheetAt(double y)=>Flow==DocumentFlow.Pages&&_papers.Count>0?Math.Clamp(_papers.FindLastIndex(p=>p.Top<=y)+1,1,_papers.Count):null;
     internal Rect FirstTextBounds=>_positions.FirstOrDefault();
-    private const double Gap=18,Inset=25;
+    private const double Gap=18;
     protected override Size MeasureOverride(Size availableSize)
     {
         _papers.Clear();_positions.Clear();
-        var width=Math.Min(740,Math.Max(180,double.IsFinite(availableSize.Width)?availableSize.Width-16:600));
+        var settings=DocumentPresentation.Normalize(Presentation);
+        var width=settings.FitToPane?Math.Min(settings.Width,Math.Max(180,double.IsFinite(availableSize.Width)?availableSize.Width-16:settings.Width)):settings.Width;
         var viewport=double.IsFinite(availableSize.Width)?Math.Max(width+16,availableSize.Width):width+16;
         var left=(viewport-width)/2;
-        var pageHeight=width*1.4142;
-        var top=8d;var cursor=top+Inset;var start=top;var currentHeight=pageHeight;
+        var pageHeight=width*settings.Height/settings.Width;
+        var insetTop=Math.Min(settings.Top,pageHeight*.3);var insetBottom=Math.Min(settings.Bottom,pageHeight*.3);
+        var insetLeft=Math.Min(settings.Left,width*.3);var insetRight=Math.Min(settings.Right,width*.3);
+        var top=8d;var cursor=top+insetTop;var start=top;var currentHeight=pageHeight;
         foreach(var child in Children.Skip(1))
         {
-            child.Measure(new Size(width-2*Inset,double.PositiveInfinity));
+            child.Measure(new Size(width-insetLeft-insetRight,double.PositiveInfinity));
             var h=child.DesiredSize.Height;
-            if(Flow==DocumentFlow.Pages&&cursor>start+Inset&&cursor+h>start+currentHeight-Inset-22)
+            if(Flow==DocumentFlow.Pages&&cursor>start+insetTop&&cursor+h>start+currentHeight-insetBottom-22)
             {
-                _papers.Add(new Rect(left,start,width,currentHeight));start+=currentHeight+Gap;cursor=start+Inset;currentHeight=pageHeight;
+                _papers.Add(new Rect(left,start,width,currentHeight));start+=currentHeight+Gap;cursor=start+insetTop;currentHeight=pageHeight;
             }
             // A nonbreaking table/paragraph can be taller than a normal sheet; retain its content.
-            if(Flow==DocumentFlow.Pages)currentHeight=Math.Max(currentHeight,h+2*Inset+22);
-            _positions.Add(new Rect(left+Inset,cursor,width-2*Inset,h));cursor+=h+12;
+            if(Flow==DocumentFlow.Pages)currentHeight=Math.Max(currentHeight,h+insetTop+insetBottom+22);
+            _positions.Add(new Rect(left+insetLeft,cursor,width-insetLeft-insetRight,h));cursor+=h+12;
         }
-        var lastHeight=Flow==DocumentFlow.Pages?currentHeight:Math.Max(100,cursor-start+Inset);
+        var lastHeight=Flow==DocumentFlow.Pages?currentHeight:Math.Max(100,cursor-start+insetBottom);
         _papers.Add(new Rect(left,start,width,lastHeight));
         return new Size(viewport,start+lastHeight+8);
     }
