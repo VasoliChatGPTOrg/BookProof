@@ -2434,6 +2434,28 @@ Test("Shared draft history spans Code Design Split view rebuilds keyboard Undo R
     var after=buffer.Draft;studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));var original=studio.CodeEditors["Original:book.xhtml"];original.TextArea.Focus();studio.KeyPress(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();Check(buffer.Draft==after&&studio.GlobalStatus.Text!.Contains("read only"));studio.CloseTestSession();
 });
 
+Test("Validation JSON report exports captured scope and failure state without applying drafts or acknowledging Save", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Check(studio.SearchCommandsFor("validation JSON").Single().DisabledReason!=null);var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));Pump(studio.ExecuteAsync("validation"));
+    var baseline=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var captured=studio.CreateValidationReport().CapturedProjectVersion;var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,"<html>UNSAVED_REPORT_SECRET");var draft=buffer.Draft;var version=studio.Session.ChangeVersion;var saveLabel=studio.SaveLabel.Text;
+    studio.ReportPathOverride=()=>Task.FromResult<string?>(null);Pump(studio.ExecuteAsync("report"));Check(buffer.Draft==draft&&studio.Session.ChangeVersion==version);var path=Path.Combine(temp,"validation-report.json");studio.ReportPathOverride=()=>Task.FromResult<string?>(path);Pump(studio.ExecuteAsync("report"));
+    using(var json=System.Text.Json.JsonDocument.Parse(File.ReadAllText(path)))
+    {var value=json.RootElement;Check(value.GetProperty("capturedProjectVersion").GetInt64()==captured&&value.GetProperty("scope").GetString()=="Committed revision + original semantic audit");Check(value.GetProperty("atExport").GetProperty("hasUnvalidatedDrafts").GetBoolean()&&value.GetProperty("atExport").GetProperty("unvalidatedDrafts")[0].GetProperty("hasSyntaxError").GetBoolean()&&!File.ReadAllText(path).Contains("UNSAVED_REPORT_SECRET"));}
+    Check(buffer.Draft==draft&&studio.Session.ChangeVersion==version&&studio.SaveLabel.Text==saveLabel&&baseline.All(r=>book.Resources[r.Key].SequenceEqual(r.Value))&&studio.GlobalStatus.Text!.Contains("drafts excluded"));
+    studio.Session.Project.Profile.AllowedClasses.Remove("body-text");studio.Session.Touch();Check(studio.CreateValidationReport().AtExport.ProfileChanged&&studio.CreateValidationReport().Profile.GetProperty("AllowedClasses").EnumerateArray().Any(value=>value.GetString()=="body-text"));
+    studio.Session.Project.Profile.AllowedElements=null!;Pump(studio.ExecuteAsync("validation"));var failed=studio.CreateValidationReport();Check(!failed.ValidationCompleted&&failed.Failure!.Contains("AllowedElements")&&studio.Commands["report"].All(control=>control.IsEnabled));Pump(studio.ExecuteAsync("report"));using(var json=System.Text.Json.JsonDocument.Parse(File.ReadAllText(path)))Check(!json.RootElement.GetProperty("validationCompleted").GetBoolean());
+    Check(buffer.Draft==draft&&baseline.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
+});
+Test("Validation JSON report write failures restore controls and concurrent edits do not change the exported snapshot", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var path=Path.Combine(temp,"report-failure.json");var done=new TaskCompletionSource();ValidationReportDocument? captured=null;
+    studio.ReportWriteOverride=(report,_,_)=>{captured=report;return done.Task;};var pending=studio.ExportValidationReportToAsync(path);Check(captured!=null&&!studio.DocumentHost.IsEnabled&&studio.Commands["report"].All(control=>!control.IsEnabled));
+    try{Pump(studio.SaveProjectToAsync(Path.Combine(temp,"blocked-during-report.bookproof")));throw new Exception("Save raced report export");}catch(InvalidOperationException ex){Check(ex.Message.Contains("report export"));}
+    studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- newer draft -->");Check(!captured!.AtExport.HasUnvalidatedDrafts&&studio.Session.HasDrafts);done.SetResult();Pump(pending);Check(studio.DocumentHost.IsEnabled&&studio.Commands["report"].All(control=>control.IsEnabled)&&buffer.Modified);
+    studio.ReportWriteOverride=(_,_,_)=>throw new IOException("Simulated report disk failure");studio.ReportPathOverride=()=>Task.FromResult<string?>(path);Pump(studio.ExecuteAsync("report"));Check(studio.DocumentHost.IsEnabled&&studio.GlobalStatus.Text!.Contains("Simulated report disk failure")&&studio.Commands["report"].All(control=>control.Classes.Contains("studio-file-error")));
+    studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

@@ -11,12 +11,14 @@ public sealed partial class StudioWindow
     private string? _validatedProfile,_validationFailure;
     private long _validatedVersion=-1;
     private InspectionRow[] _validationIssues=[];
+    private ValidationReportSnapshot? _validationReport;
 
     private string ValidationProfileKey()=>JsonSerializer.Serialize(Session.Project.Profile,ValidationProfile.JsonOptions);
 
     private void CaptureValidation()
     {
-        _validationFailure=null;_validationIssues=[];_validatedVersion=-1;
+        _validationFailure=null;_validationIssues=[];_validatedVersion=-1;_validationReport=null;
+        var capturedVersion=Session.ChangeVersion;var validatedAt=DateTimeOffset.UtcNow;
         _validatedRevision=Session.Project.After;_validatedOriginal=Session.Project.Before;_validatedProfile=ValidationProfileKey();
         if(_validatedRevision!=null)
         {
@@ -27,6 +29,7 @@ public sealed partial class StudioWindow
                 _validationIssues=issues.ToArray();_validatedVersion=Session.ChangeVersion;
             }
             catch(Exception ex){_validationFailure=ex.Message;}
+            _validationReport=ValidationReportSnapshot.Capture(_validatedRevision,_validatedOriginal,Session.Project.Profile,capturedVersion,_validationIssues,_validationFailure,validatedAt);
         }
         var problems=this.FindControl<ListBox>("StudioProblems")!;
         problems.ItemsSource=null;problems.Items.Clear();problems.ItemsSource=_validationIssues;

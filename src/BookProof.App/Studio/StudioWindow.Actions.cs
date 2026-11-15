@@ -224,6 +224,7 @@ public sealed partial class StudioWindow
                 case "replace":await PreviewFindReplacementAsync(false);break;
                 case "replace-all":await PreviewFindReplacementAsync(true);break;
                 case "undo-replacement":await UndoFindReplacementAsync();break;
+                case "report":await ExportValidationReportAsync();break;
                 case "validation":CaptureValidation();UpdateFileCommands();await FocusToolAsync("focus-validation");break;
                 case "sync":var sync=Commands["sync"].OfType<Button>().Single(b=>b.ContextMenu!=null);sync.ContextMenu!.Open(sync);break;
                 case "sync-books":case "sync-pdf-original":case "sync-pdf-revision":case "sync-all":SelectSyncGroup(SyncGroups.Single(g=>g.Id==id).Group);break;

@@ -34,7 +34,7 @@ public static class EpubExport
         finally {if(File.Exists(temporary))File.Delete(temporary);}
     }
 
-    private static string ResolveLinks(string full)
+    internal static string ResolveLinks(string full)
     {
         var root=Path.GetPathRoot(full)!;var resolved=root;
         foreach(var part in Path.GetRelativePath(root,full).Split([Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar],StringSplitOptions.RemoveEmptyEntries))

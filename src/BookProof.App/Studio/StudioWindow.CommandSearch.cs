@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("report","Export validation JSON report","Review"),
         new("licenses","Licenses and third-party notices","Help"),
         new("format-source","Format XHTML attributes without changing text","EPUB"),
         new("clean-html","Preview Clean HTML transformations","EPUB"),
@@ -54,6 +55,7 @@ public sealed partial class StudioWindow
         var book=Session.BookFor(State.ActiveSide);var content=book?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
         var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
+        if(id=="report")return ReportUnavailable();
         if(id=="verify-pdf")return PdfVerificationUnavailable();
         if(id is "format-source" or "clean-html")return _pdfFocused||State.ActiveSide!=BookSide.Revision||!content?"Select a writable revision XHTML resource first.":active?.Error!=null?"Fix the invalid source draft before transforming it.":null;
         if(id=="source-complete")return _pdfFocused||State.ActiveSide!=BookSide.Revision||!content||State.Editor==EditorView.Design||!CodeEditors.ContainsKey("Revision:"+State.ActivePath)?"Select writable revision XHTML in Code or Split first.":null;

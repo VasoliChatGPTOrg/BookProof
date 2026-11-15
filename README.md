@@ -248,3 +248,7 @@ Manual positions and unresolved calibration.
 External EPUB conformance checking is a separate step: see the
 [EPUBCheck workflow](docs/EPUBCHECK.md). BookProof Validation and a successful export
 do not imply an EPUBCheck result.
+
+Validation snapshots can be saved through **Review → Report JSON**, including
+explicit scope/version, stale state and excluded drafts. See
+[validation JSON reports](docs/VALIDATION-REPORT.md).

@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private EditingSession? _observedSession;
     private string? _saveFailure,_exportFailure;
     private bool _exportingRevision,_exportValidationBlocked;
-    private bool FileWriteInProgress=>_savingProject||_exportingRevision;
+    private bool FileWriteInProgress=>_savingProject||_exportingRevision||_exportingReport;
     internal Func<Book,string,IEnumerable<string?>,Task>? RevisionExportOverride;
 
     private void ObserveFileSession()
@@ -17,6 +17,7 @@ public sealed partial class StudioWindow
         if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;
         _observedSession=Session;Session.Changed+=OnFileSessionChanged;
         _saveFailure=_exportFailure=null;_exportValidationBlocked=false;
+        _validationReport=null;_reportFailure=null;
         _validatedRevision=_validatedOriginal=null;_validatedProfile=_validationFailure=null;_validatedVersion=-1;_validationIssues=[];
         CancelFind();_findSession=null;
         DisposeSynchronization();
@@ -32,7 +33,7 @@ public sealed partial class StudioWindow
 
     private string? FileCommandUnavailable(string id)
     {
-        if(FileWriteInProgress)return _savingProject?"Wait for the project save to finish.":"Wait for the EPUB export to finish.";
+        if(FileWriteInProgress)return _savingProject?"Wait for the project save to finish.":_exportingRevision?"Wait for the EPUB export to finish.":"Wait for the report export to finish.";
         if(id=="export"&&Session.Project.After is not {IsEpub:true})return "Open a revision EPUB first.";
         if(id=="save"&&Session.Project.Before==null&&Session.Project.After==null&&Session.Project.PdfBytes==null)
             return "Open a book or source PDF before saving a project.";
@@ -47,7 +48,7 @@ public sealed partial class StudioWindow
     private void UpdateFileCommands()
     {
         if(Mockup||Session==null)return;
-        UpdateZoomStatus();UpdateHistoryCommands();
+        UpdateZoomStatus();UpdateHistoryCommands();UpdateReportCommand();
         SaveLabel.Text=_savingProject?"Saving…":_saveFailure!=null?"Save failed":Session.Dirty||Session.HasDrafts?"● Unsaved":"✓ Saved";
         SaveLabel.Classes.Set("studio-file-error",_saveFailure!=null);
         ToolTip.SetTip(SaveLabel,_saveFailure??(Session.Dirty||Session.HasDrafts?"The project has unsaved changes.":"The project has no pending content changes."));

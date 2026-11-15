@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**97 completed · 94 remaining · 191 total**
+**98 completed · 93 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -20,7 +20,7 @@
 | ☐ | Review queue | 6 | 6 |
 | ☐ | Book structure and resources | 2 | 9 |
 | ☑ | Find and replace | 7 | 0 |
-| ☐ | Validation | 2 | 7 |
+| ☐ | Validation | 3 | 6 |
 | ☐ | Projects and export | 4 | 6 |
 | ☐ | Themes and icons | 4 | 10 |
 | ☐ | Accessibility and performance | 1 | 10 |
@@ -184,7 +184,6 @@ Acceptance: Search scope is explicit; replacement preserves markup, respects res
 - [ ] VALID-05 Preview never executes scripts, event handlers, executable URLs, or external resources; preserve local processing.
 - [ ] VALID-06 Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them.
 - [ ] VALID-07 Export uses the active profile and semantic errors; profile changes are explicit and persisted.
-- [ ] VALID-09 JSON report export includes scope, version, and locations and excludes view-only comparison decorations.
 
 Acceptance: Validation identifies its source version/scope and blocks unsafe application/export without destroying drafts.
 
@@ -255,7 +254,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**97 completed · 94 remaining · 191 total**
+**98 completed · 93 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -416,7 +415,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [VALID-06](FEATURES.md) | Validation | Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them. |
 | ☐ | [VALID-07](FEATURES.md) | Validation | Export uses the active profile and semantic errors; profile changes are explicit and persisted. |
 | ☑ | [VALID-08](COMPLETED.md) | Validation | Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence. |
-| ☐ | [VALID-09](FEATURES.md) | Validation | JSON report export includes scope, version, and locations and excludes view-only comparison decorations. |
+| ☑ | [VALID-09](COMPLETED.md) | Validation | JSON report export includes scope, version, and locations and excludes view-only comparison decorations. |
 | ☐ | [SAVE-01](FEATURES.md) | Projects and export | Portable projects support original, revision, optional PDF, and a single-book Edit-only session. |
 | ☐ | [SAVE-02](FEATURES.md) | Projects and export | Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations. |
 | ☐ | [SAVE-03](FEATURES.md) | Projects and export | Apply/Save/Export treat all open drafts consistently, including CSS and inactive document tabs. |

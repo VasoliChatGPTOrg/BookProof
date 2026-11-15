@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**97 completed · 94 remaining · 191 total**
+**98 completed · 93 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -167,7 +167,7 @@ to check freshness without changing files.
 | ☐ | [VALID-06](FEATURES.md) | Validation | Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them. |
 | ☐ | [VALID-07](FEATURES.md) | Validation | Export uses the active profile and semantic errors; profile changes are explicit and persisted. |
 | ☑ | [VALID-08](COMPLETED.md) | Validation | Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence. |
-| ☐ | [VALID-09](FEATURES.md) | Validation | JSON report export includes scope, version, and locations and excludes view-only comparison decorations. |
+| ☑ | [VALID-09](COMPLETED.md) | Validation | JSON report export includes scope, version, and locations and excludes view-only comparison decorations. |
 | ☐ | [SAVE-01](FEATURES.md) | Projects and export | Portable projects support original, revision, optional PDF, and a single-book Edit-only session. |
 | ☐ | [SAVE-02](FEATURES.md) | Projects and export | Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations. |
 | ☐ | [SAVE-03](FEATURES.md) | Projects and export | Apply/Save/Export treat all open drafts consistently, including CSS and inactive document tabs. |

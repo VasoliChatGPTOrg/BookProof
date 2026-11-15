@@ -1305,6 +1305,33 @@ await Test("Shared draft history bounds retained edits without retaining whole v
     var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));var session=new EditingSession();session.SetBook(BookSide.Revision,book);var buffer=session.Open(BookSide.Revision,"book.xhtml");var baseline=buffer.Draft;
     for(var i=0;i<300;i++)session.UpdateDraft(buffer,baseline+$"<!-- {i} -->");var count=0;while(session.UndoDraft(buffer))count++;Check(count==256&&!buffer.CanUndo&&buffer.CanRedo&&buffer.Modified);while(session.RedoDraft(buffer)){}Check(buffer.Draft==baseline+"<!-- 299 -->");
 });
+await Test("Validation JSON freezes semantic findings profile scope versions and unvalidated draft metadata", async () =>
+{
+    var book=await Html("<p id='p'>Text</p>");var profile=new ValidationProfile();var rows=new List<InspectionRow> {new("Issues","Broken internal link","missing","book.xhtml#ref","Error","Real <s>content</s>"),new("Changes","Page marker removed","12","original.html#p12","Error"),new("Issues","Unapproved class","custom","book.xhtml · p","Warning"),new("Structure","p","view-only detail","book.xhtml","Info","decorated UI must not be serialized")};
+    var snapshot=ValidationReportSnapshot.Capture(book,book,profile,42,rows,validatedAt:DateTimeOffset.Parse("2026-11-16T00:00:00+01:00"));rows.Clear();profile.AllowedClasses.Clear();
+    var buffer=new SourceBuffer(BookSide.Revision,"book.xhtml","<html xmlns='http://www.w3.org/1999/xhtml'><head/><body/></html>",false);buffer.Update("<html>UNSAVED_SECRET");var exported=snapshot.Export("0.3.0.104",43,true,true,[buffer],DateTimeOffset.Parse("2026-11-16T01:00:00+01:00"));buffer.Update("<html>NEWER_SECRET");
+    using var json=System.Text.Json.JsonDocument.Parse(ValidationReportExport.ToJson(exported));var root=json.RootElement;Check(root.GetProperty("schemaVersion").GetInt32()==1&&root.GetProperty("applicationVersion").GetString()=="0.3.0.104"&&root.GetProperty("capturedProjectVersion").GetInt64()==42);
+    Check(root.GetProperty("scope").GetString()=="Committed revision + original semantic audit"&&root.GetProperty("validationCompleted").GetBoolean()&&!root.GetProperty("epubCheckRun").GetBoolean()&&root.GetProperty("errors").GetInt32()==2&&root.GetProperty("warnings").GetInt32()==1);
+    Check(root.GetProperty("profile").GetProperty("AllowedClasses").GetArrayLength()>0&&root.GetProperty("findings").GetArrayLength()==3&&root.GetProperty("findings")[0].GetProperty("location").GetString()=="book.xhtml#ref"&&root.GetProperty("findings")[0].GetProperty("detail").GetString()=="Real <s>content</s>");
+    var state=root.GetProperty("atExport");Check(state.GetProperty("committedResultsStale").GetBoolean()&&state.GetProperty("hasUnvalidatedDrafts").GetBoolean()&&state.GetProperty("unvalidatedDrafts")[0].GetProperty("revision").GetInt32()==1&&state.GetProperty("unvalidatedDrafts")[0].GetProperty("hasSyntaxError").GetBoolean());
+    var text=ValidationReportExport.ToJson(exported);Check(!text.Contains("UNSAVED_SECRET")&&!text.Contains("NEWER_SECRET")&&!text.Contains("decorated UI")&&exported.ValidatedAtUtc.Offset==TimeSpan.Zero&&exported.GeneratedAtUtc.Offset==TimeSpan.Zero);
+    var failed=ValidationReportSnapshot.Capture(book,null,profile,44,[],"Profile failed").Export("test",44,false,false,[]);Check(!failed.ValidationCompleted&&failed.Failure=="Profile failed"&&failed.Scope=="Committed revision"&&failed.Findings.Count==0);
+});
+await Test("Validation JSON writes atomically protects known inputs and retains prior output on cancellation", async () =>
+{
+    var directory=Path.Combine(Path.GetTempPath(),"bookproof-report-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);
+    try
+    {
+        var book=await Html("<p>Source</p>");var report=ValidationReportSnapshot.Capture(book,null,new(),7,[]).Export("0.3.0.105",7,false,false,[]);var path=Path.Combine(directory,"report.json");var input=Path.Combine(directory,"input.json");await File.WriteAllTextAsync(input,"Original input");await File.WriteAllTextAsync(path,"Previous report");
+        using var cancellation=new CancellationTokenSource();cancellation.Cancel();try{await ValidationReportExport.WriteAsync(report,path,[input],cancellation.Token);throw new Exception("Cancellation ignored");}catch(OperationCanceledException){}Check(await File.ReadAllTextAsync(path)=="Previous report"&&!Directory.EnumerateFiles(directory,"*.tmp").Any());
+        try{await ValidationReportExport.WriteAsync(report,input,[input]);throw new Exception("Known input overwritten");}catch(InvalidOperationException){}Check(await File.ReadAllTextAsync(input)=="Original input");
+        try{ValidationReportExport.ValidateDestination(Path.Combine(directory,"report.epub"),[]);throw new Exception("Non-JSON output accepted");}catch(InvalidDataException){}
+        if(!OperatingSystem.IsWindows())
+        {var alias=Path.Combine(directory,"alias.json");File.CreateSymbolicLink(alias,input);try{await ValidationReportExport.WriteAsync(report,alias,[input]);throw new Exception("Input alias overwritten");}catch(InvalidOperationException){}Check(await File.ReadAllTextAsync(input)=="Original input");}
+        await ValidationReportExport.WriteAsync(report,path,[input]);using var json=System.Text.Json.JsonDocument.Parse(await File.ReadAllTextAsync(path));Check(json.RootElement.GetProperty("capturedProjectVersion").GetInt64()==7&&!Directory.EnumerateFiles(directory,"*.tmp").Any());
+    }
+    finally{Directory.Delete(directory,true);}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();
