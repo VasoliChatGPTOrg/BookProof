@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 import re
+from build_feature_checklist import generate
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -24,5 +25,6 @@ if re.search(r'^- \[x\] ' + re.escape(args.feature_id) + r'\s', history, re.M):
     raise SystemExit('Feature already recorded as complete')
 completed.write_text(history + entry + '\n  - Evidence: ' + args.evidence + '\n\n', encoding='utf-8')
 active.write_text(text[:match.start()] + text[match.end()+1:], encoding='utf-8')
+generate(root)
 remaining = len(re.findall(r"^- \[ \] ", active.read_text(encoding="utf-8"), re.M))
 print(f"Moved {args.feature_id}; {remaining} TODOs remain.")

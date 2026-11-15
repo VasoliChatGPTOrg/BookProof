@@ -26,6 +26,7 @@ jobs:
       - run: dotnet run --project tests/BookProof.Tests -c Release --no-build
       - run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
       - run: python3 -m unittest discover -s tests/packaging -v
+      - run: python3 scripts/build_feature_checklist.py --check
 
   desktop:
     needs: test

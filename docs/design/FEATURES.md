@@ -1,5 +1,31 @@
 # BookProof feature implementation backlog
 
+<!-- checklist-summary:start -->
+**92 completed · 99 remaining · 191 total**
+
+[Full feature checkbox table](CHECKLIST.md) · ☑ completed · ☐ remaining
+
+| Done | Area | Completed | Remaining |
+|:---:|---|---:|---:|
+| ☐ | Application shell | 11 | 1 |
+| ☐ | Workspace state | 9 | 1 |
+| ☐ | Tabs and docking | 2 | 8 |
+| ☐ | WYSIWYG and rendering | 1 | 9 |
+| ☐ | Pages and EPUB flow | 11 | 1 |
+| ☐ | Source editor | 13 | 3 |
+| ☐ | Content editing | 2 | 15 |
+| ☐ | Comparison | 5 | 9 |
+| ☑ | PDF reference | 14 | 0 |
+| ☑ | Synchronization | 2 | 0 |
+| ☐ | Review queue | 6 | 6 |
+| ☐ | Book structure and resources | 2 | 9 |
+| ☐ | Find and replace | 3 | 4 |
+| ☐ | Validation | 2 | 7 |
+| ☐ | Projects and export | 4 | 6 |
+| ☐ | Themes and icons | 4 | 10 |
+| ☐ | Accessibility and performance | 1 | 10 |
+<!-- checklist-summary:end -->
+
 Updated: 2026-11-15. Requirements come from the conversation and the
 [mockup catalog](README.md). **M08 governs interface hierarchy**; M02–M06 define
 additional workflows rather than requiring their superseded crowded controls.
