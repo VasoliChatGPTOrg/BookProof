@@ -118,7 +118,6 @@ Acceptance: Formatting and structural edits are semantic, undoable, validated, a
 - [ ] DIFF-10 Keep ignore spacing/soft hyphens/include hidden and footnote scope explicit and explained.
 - [ ] DIFF-11 Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact.
 - [ ] DIFF-12 Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison.
-- [ ] DIFF-13 After revision edits, recompute necessary diff regions, retain selection through stable anchors, and clearly mark stale results.
 - [ ] DIFF-14 Keep visual decorations, source formatting, and semantic formatting distinct; never serialize comparison decorations as book markup.
 
 Acceptance: Comparison remains correct across different wrapping/file splits, and view decorations never become exported markup.

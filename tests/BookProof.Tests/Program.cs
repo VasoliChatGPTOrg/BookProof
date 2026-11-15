@@ -1066,6 +1066,31 @@ await Test("Code appearance and Split orientation persist independently of readi
     }
     finally{File.Delete(path);}
 });
+await Test("Incremental comparison reuses stable outer regions and retains a changed original anchor", async () =>
+{
+    var body=string.Join("",Enumerable.Range(0,120).Select(i=>$"<p id='p{i}'>Paragraph {i} alpha{i} beta{i} gamma{i} delta{i} epsilon{i} zeta{i} eta{i} theta{i} final{i}.</p>"));
+    var before=await Html(body,name:"original.html");var text=body.Replace("gamma20","changed20").Replace("gamma80","changed80");var after=await Html(text,name:"revision.html");
+    var previous=ComparisonEngine.Compare(before,after,new());var selected=previous.Changes.Last();
+    var revised=await Html(text.Replace("gamma50","changed50"),name:"revision.html");var updated=ComparisonEngine.Update(previous,before,revised,new());var full=ComparisonEngine.Compare(before,revised,new());
+    Check(updated.Changes.SequenceEqual(full.Changes));Check(updated.RecomputedTokens<full.RecomputedTokens/2);
+    Check(ComparisonEngine.RetainSelection(previous,selected,updated)?.Fingerprint==selected.Fingerprint);
+    var edited=await Html(text.Replace("changed80","revised80"),name:"revision.html");var next=ComparisonEngine.Update(previous,before,edited,new());var retained=ComparisonEngine.RetainSelection(previous,selected,next);
+    Check(retained!=null&&retained.BeforeStart==selected.BeforeStart&&retained.Fingerprint!=selected.Fingerprint);
+    var resolved=await Html(text.Replace("changed80","gamma80"),name:"revision.html");Check(ComparisonEngine.RetainSelection(previous,selected,ComparisonEngine.Update(previous,before,resolved,new()))==null);
+    for(var round=0;round<12;round++)
+    {
+        var current=await Html(body.Replace($"gamma{10+round*8}",$"updated{round} čćž"),name:"revision.html");var actual=ComparisonEngine.Update(previous,before,current,new());var expected=ComparisonEngine.Compare(before,current,new());
+        Check(actual.Changes.SequenceEqual(expected.Changes),"Incremental result differs from a fresh comparison.");previous=actual;
+    }
+});
+await Test("Incremental comparison falls back for repeated anchors and invalidates changed options", async () =>
+{
+    var repeated=Enumerable.Repeat("<p>The same repeated sentence has many common words and no unique textual anchor at all.</p>",100).ToArray();
+    var before=await Html(string.Concat(repeated));var old=ComparisonEngine.Compare(before,before,new());repeated[50]="<p>A changed sentence with punctuation!</p>";var after=await Html(string.Concat(repeated));
+    var updated=ComparisonEngine.Update(old,before,after,new());var full=ComparisonEngine.Compare(before,after,new());Check(updated.Changes.SequenceEqual(full.Changes)&&updated.RecomputedTokens==full.RecomputedTokens);
+    var options=new CompareOptions(IgnoreWhitespace:false);var changed=ComparisonEngine.Update(updated,before,after,options);Check(changed.Changes.SequenceEqual(ComparisonEngine.Compare(before,after,options).Changes));
+    using var cancel=new CancellationTokenSource();cancel.Cancel();try{ComparisonEngine.Update(old,before,after,new(),cancel.Token);throw new Exception("Ignored cancellation");}catch(OperationCanceledException){}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

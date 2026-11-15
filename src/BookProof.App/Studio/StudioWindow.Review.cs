@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
         var after=_liveComparison?.After.BlockAt(change.AfterStart)?.Document;
         return change.Kind=="Removed"?"Original · "+(before??"Unknown resource"):"Revision · "+(after??before??"Unknown resource");
     }
-    private void FilterLiveChanges()
+    private void FilterLiveChanges(bool selectFirst=true)
     {
         var list=this.FindControl<ListBox>("StudioChanges")!;
         list.ItemTemplate ??= new FuncDataTemplate<TextChange>((change, _) =>
@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
         try
         {
             list.ItemsSource=null;list.Items.Clear();list.ItemsSource=visible;
-            _liveChange=visible.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)??visible.FirstOrDefault();
+            _liveChange=visible.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)??(selectFirst?visible.FirstOrDefault():null);
             list.SelectedItem=_liveChange;
             this.FindControl<TextBlock>("StudioChangeCount")!.Text=$"{visible.Count} of {all.Count} changes";
             var reviewed=all.Count(c=>Session.Project.Reviewed.Contains(c.Fingerprint));
@@ -75,7 +75,17 @@ public sealed partial class StudioWindow
             this.FindControl<ProgressBar>("StudioReviewProgress")!.Value=all.Count==0?0:100d*reviewed/all.Count;
         }
         finally{_rendering=wasRendering;}
+        UpdateComparisonFreshness();
         if(!wasRendering)UpdateLiveCorrection();
+    }
+    private void UpdateComparisonFreshness()
+    {
+        var label=this.FindControl<TextBlock>("StudioChangeCount")!;var count=this.FindControl<ListBox>("StudioChanges")!.ItemCount;var total=_liveComparison?.Changes.Count??0;
+        var draft=Session.Buffers.Any(b=>b.Side==BookSide.Revision&&b.Modified);
+        var stale=_liveComparison!=null&&(!ReferenceEquals(_liveComparison.After.Book,Session.Project.After)||!ReferenceEquals(_liveComparison.Before.Book,Session.Project.Before)||_liveComparison.Options!=Session.Project.Options);
+        label.Text=$"{count} of {total} changes"+(draft?" · committed / drafts pending":stale?" · stale":"");
+        var help=draft?"Comparison describes committed sources; revision drafts are pending and have not been compared.":stale?"The committed source changed. Comparison will update on refresh.":"Comparison describes the current committed sources.";
+        ToolTip.SetTip(label,help);AutomationProperties.SetName(label,label.Text);AutomationProperties.SetHelpText(label,help);
     }
     private void UpdateLiveCorrection()
     {

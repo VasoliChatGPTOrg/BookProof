@@ -199,7 +199,15 @@ public sealed partial class StudioWindow
                 case "restore":case "apply-next":
                     if(_liveChange==null||_liveComparison==null)return;
                     var replacement=id=="restore"?_liveChange.BeforeText:this.FindControl<TextBox>("StudioAfterChange")!.Text??"";
-                    await Session.ReplaceChangeAsync(_liveComparison,_liveChange,replacement);await RefreshLiveAsync();break;
+                    var originalAnchor=_liveChange.BeforeStart;
+                    await Session.ReplaceChangeAsync(_liveComparison,_liveChange,replacement);await RefreshLiveAsync();
+                    if(_liveChange==null)
+                    {
+                        var queue=this.FindControl<ListBox>("StudioChanges")!;var items=queue.Items.OfType<TextChange>().ToArray();
+                        queue.SelectedItem=items.Where(c=>c.BeforeStart>=originalAnchor).OrderBy(c=>c.BeforeStart).FirstOrDefault()??items.LastOrDefault();
+                        await SelectedChangeTask;
+                    }
+                    break;
                 case "find":await FocusToolAsync("focus-find");break;
                 case "find-run":QueueFind(true);await FindTask;break;
                 case "find-next":await MoveFindAsync(1);break;

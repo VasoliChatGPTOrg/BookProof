@@ -63,11 +63,12 @@ public sealed partial class StudioWindow
             if(!triple){_livePdfImage=null;_livePdfPageInput=null;_livePdfViewport=null;_livePdfZoomLabel=null;}
             var after = Session.Project.After; var before = Session.Project.Before;
             ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
-            _liveComparison = before != null && after != null ? ComparisonEngine.Compare(before,after,Session.Project.Options) : null;
+            var previousComparison=_liveComparison;var previousChange=_liveChange;
+            _liveComparison=before!=null&&after!=null?(previousComparison==null?ComparisonEngine.Compare(before,after,Session.Project.Options):ComparisonEngine.Update(previousComparison,before,after,Session.Project.Options)):null;
             _liveBaselinePages=before==null?[]:TextProjection.Build(before,new CompareOptions()).Pages;
-            _liveChange=_liveComparison?.Changes.FirstOrDefault(c=>c.Fingerprint==_liveChange?.Fingerprint)
-                ?? _liveComparison?.Changes.ElementAtOrDefault(Math.Clamp((_liveChange?.Number??1)-1,0,Math.Max(0,(_liveComparison?.Changes.Count??0)-1)));
-            FilterLiveChanges();UpdateCompareScopeControls();
+            _liveChange=_liveComparison==null?null:previousComparison==null?_liveComparison.Changes.FirstOrDefault():ComparisonEngine.RetainSelection(previousComparison,previousChange,_liveComparison);
+            var selectionLost=previousChange!=null&&_liveChange==null&&previousComparison?.Options==Session.Project.Options&&ReferenceEquals(previousComparison.Before.Book,before);
+            FilterLiveChanges(!selectionLost);UpdateCompareScopeControls();
             CaptureValidation();
             RefreshBookExplorer();
             DocumentTabs.Items.Clear();
@@ -98,6 +99,7 @@ public sealed partial class StudioWindow
             UpdateDocumentStatus();
             UpdateLiveCorrection();UpdateEditorContext();UpdateStyleCatalog();
             GlobalStatus.Text = State.Mode==WorkMode.Edit?"Editing revision · local processing":$"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
+            if(selectionLost)GlobalStatus.Text="The selected change no longer has a unique original anchor. Select a current change.";
             UpdateLivePdfControls();
             UpdateFileCommands();
             _renderedBooks.Clear();if(before!=null)_renderedBooks[BookSide.Original]=before;if(after!=null)_renderedBooks[BookSide.Revision]=after;

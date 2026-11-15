@@ -2091,6 +2091,20 @@ Test("File grouping and review filters retain a visible change and search full r
     studio.CloseTestSession();
 });
 
+Test("Comparison update retains the original change anchor marks pending drafts and clears resolved selection", () =>
+{
+    var original=NavigationBook();var revision=Task.Run(async()=>{var book=NavigationBook();await book.ReplaceDocumentSourceAsync("book.xhtml",book.GetDocumentSource("book.xhtml").Replace("OCR error","OCR mistake"));await book.ReplaceDocumentSourceAsync("second.xhtml",book.GetDocumentSource("second.xhtml").Replace("Paragraph 20:","Paragraph twenty:"));return book;}).GetAwaiter().GetResult();
+    var bytes=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,revision));Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("view-code"));
+    var list=studio.FindControl<ListBox>("StudioChanges")!;list.SelectedIndex=1;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);var selected=(TextChange)list.SelectedItem!;Pump(studio.ExecuteAsync("reviewed"));
+    var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Paragraph twenty:","Paragraph thirty:"));
+    Check(studio.FindControl<TextBlock>("StudioChangeCount")!.Text!.Contains("drafts pending")&&((TextChange)list.SelectedItem!).Fingerprint==selected.Fingerprint);
+    Pump(studio.ExecuteAsync("apply-drafts"));var retained=(TextChange)list.SelectedItem!;Check(retained.BeforeStart==selected.BeforeStart&&retained.BeforeText==selected.BeforeText&&retained.Fingerprint!=selected.Fingerprint&&!studio.Session.Project.Reviewed.Contains(retained.Fingerprint));
+    Check(!studio.FindControl<TextBlock>("StudioChangeCount")!.Text!.Contains("drafts pending"));
+    buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Paragraph thirty:","Paragraph 20:"));Pump(studio.ExecuteAsync("apply-drafts"));
+    Check(list.ItemCount==1&&list.SelectedItem==null&&studio.FindControl<TextBlock>("StudioCorrectionCaption")!.Text=="No selected change",studio.GlobalStatus.Text!);
+    Check(bytes.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

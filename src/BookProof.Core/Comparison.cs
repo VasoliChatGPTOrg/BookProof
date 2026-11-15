@@ -13,32 +13,50 @@ public sealed record TextChange(int Number, int BeforeStart, int BeforeLength, i
     private static string Short(string value) => value.Replace('\n', ' ').Trim() is var t && t.Length > 68 ? t[..68] + "…" : t;
     public override string ToString() => Summary;
 }
+public sealed record TokenHunk(int BeforeIndex,int BeforeCount,int AfterIndex,int AfterCount);
 public sealed record TokenMatchRun(int BeforeIndex,int AfterIndex,int Count);
 public sealed record Comparison(TextProjection Before, TextProjection After, List<TextChange> Changes)
 {
+    public CompareOptions Options {get;init;}=new();
+    public IReadOnlyList<TokenHunk> TokenHunks {get;init;}=[];
+    public int RecomputedTokens {get;init;}
     public IReadOnlyList<TokenMatchRun> Matches {get;init;}=[];
 }
 
-public static class ComparisonEngine
+public static partial class ComparisonEngine
 {
     public static Comparison Compare(Book before, Book after, CompareOptions options, CancellationToken ct = default)
     {
         ct.ThrowIfCancellationRequested();
         var left = TextProjection.Build(before, options);
         var right = TextProjection.Build(after, options);
+        return CompareProjected(left,right,options,ct);
+    }
+    private static Comparison CompareProjected(TextProjection left,TextProjection right,CompareOptions options,CancellationToken ct)
+    {
+        var hunks=DiffRegion(left,right,0,left.Tokens.Count,0,right.Tokens.Count,options,ct);
+        return Build(left,right,options,hunks,left.Tokens.Count+right.Tokens.Count,ct);
+    }
+    private static List<TokenHunk> DiffRegion(TextProjection left,TextProjection right,int l,int lc,int r,int rc,CompareOptions options,CancellationToken ct)
+    {
         ct.ThrowIfCancellationRequested();
-        var diffs = new Differ().CreateCustomDiffs(left.Text, right.Text, false,
-            text => TextProjection.Tokenize(text, options).Select(x => x.Key).ToArray());
+        string Region(TextProjection projection,int start,int count)
+        {var (offset,length)=Range(projection,start,count);return count==0?"":projection.Text.Substring(offset,length);}
+        var diffs=new Differ().CreateCustomDiffs(Region(left,l,lc),Region(right,r,rc),false,text=>TextProjection.Tokenize(text,options).Select(t=>t.Key).ToArray());
+        return diffs.DiffBlocks.Select(b=>new TokenHunk(l+b.DeleteStartA,b.DeleteCountA,r+b.InsertStartB,b.InsertCountB)).ToList();
+    }
+    private static Comparison Build(TextProjection left,TextProjection right,CompareOptions options,List<TokenHunk> hunks,int recomputed,CancellationToken ct)
+    {
         var changes = new List<TextChange>();
         var matches=new List<TokenMatchRun>();var beforeIndex=0;var afterIndex=0;
-        foreach (var block in diffs.DiffBlocks)
+        foreach (var block in hunks)
         {
             ct.ThrowIfCancellationRequested();
-            var matched=block.DeleteStartA-beforeIndex;
+            var matched=block.BeforeIndex-beforeIndex;
             if(matched>0)matches.Add(new(beforeIndex,afterIndex,matched));
-            beforeIndex=block.DeleteStartA+block.DeleteCountA;afterIndex=block.InsertStartB+block.InsertCountB;
-            var (ls, ll) = Range(left, block.DeleteStartA, block.DeleteCountA);
-            var (rs, rl) = Range(right, block.InsertStartB, block.InsertCountB);
+            beforeIndex=block.BeforeIndex+block.BeforeCount;afterIndex=block.AfterIndex+block.AfterCount;
+            var (ls, ll) = Range(left, block.BeforeIndex, block.BeforeCount);
+            var (rs, rl) = Range(right, block.AfterIndex, block.AfterCount);
             var oldText = left.Text.Substring(ls, ll);
             var newText = right.Text.Substring(rs, rl);
             var contextStart = Math.Max(0, ls - 80);
@@ -47,7 +65,7 @@ public static class ComparisonEngine
             changes.Add(new TextChange(changes.Count + 1, ls, ll, rs, rl, oldText, newText, fingerprint));
         }
         if(beforeIndex<left.Tokens.Count)matches.Add(new(beforeIndex,afterIndex,left.Tokens.Count-beforeIndex));
-        return new Comparison(left, right, changes) {Matches=matches};
+        return new Comparison(left, right, changes) {Matches=matches,Options=options,TokenHunks=hunks,RecomputedTokens=recomputed};
     }
     private static (int Start, int Length) Range(TextProjection p, int index, int count)
     {

@@ -28,8 +28,8 @@ verbatim and are never applied by navigation; locating a committed revision rang
 is suspended while revision drafts exist, with an explicit explanation. The
 original and resolved PDF can still be located according to the group/mode.
 Selecting a new change, changing source, editing content or starting a file write
-cancels obsolete asynchronous navigation. Diff recomputation and stable selection
-through arbitrary edits remain tracked separately as DIFF-13.
+cancels obsolete asynchronous navigation. Committed comparison updates and conservative original-anchor selection continuity
+are described in [comparison updates](COMPARISON-UPDATES.md).
 
 Entire EPUB retains spine order and includes previously opened auxiliary HTML as
 labeled supplements outside the spine. Heading/ID/page navigation and selected
