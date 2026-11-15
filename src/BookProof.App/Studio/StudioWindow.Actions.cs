@@ -89,8 +89,8 @@ public sealed partial class StudioWindow
         {
             if(e.Key==Key.F5&&this.FindControl<TreeView>("StudioBookTree")!.IsKeyboardFocusWithin){e.Handled=true;await ExecuteAsync("refresh-outline");return;}
             if((e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta))&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.J){e.Handled=true;await ExecuteAsync("sync-now");return;}
-            var command = e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
-            string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
+            var command = !e.KeyModifiers.HasFlag(KeyModifiers.Alt)&&(e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta));
+            string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>e.KeyModifiers.HasFlag(KeyModifiers.Shift)?"redo":"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
             if(id!=null){e.Handled=true;await ExecuteAsync(id);}
         };
         Closing+=async(_,e)=>
@@ -188,8 +188,8 @@ public sealed partial class StudioWindow
                 case "apply-drafts":await Session.ApplyDraftsAsync();await RefreshLiveAsync();break;
                 case "discard-draft":
                     var current=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);current?.Discard();await RefreshLiveAsync();break;
-                case "undo":await Session.UndoAsync();await RefreshLiveAsync();break;
-                case "redo":await Session.RedoAsync();await RefreshLiveAsync();break;
+                case "undo":await UndoOrRedoAsync(false);break;
+                case "redo":await UndoOrRedoAsync(true);break;
                 case "save":await SaveLiveAsync();break;
                 case "export":await ExportLiveAsync();break;
                 case "open-project":

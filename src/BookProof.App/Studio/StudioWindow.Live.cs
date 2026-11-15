@@ -170,6 +170,7 @@ public sealed partial class StudioWindow
         var resource=Session.BookFor(buffer.Side)!.GetResourceCatalog().First(r=>r.Path==buffer.Path);
         var syntax=resource.Group==ResourceGroup.Styles?"CSS":resource.IsContent||resource.MediaType.EndsWith("xml",StringComparison.OrdinalIgnoreCase)?"XML":null;
         var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=syntax==null?null:HighlightingManager.Instance.GetDefinition(syntax), FontFamily = Mono, FontSize = state.SourceFontSize*state.SourceZoom*state.Zoom, Padding = new Thickness(8), WordWrap=false };
+        source.Document.UndoStack.SizeLimit=0;AttachDraftHistory(source,buffer,EditorView.Code);
         source.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         source.AddHandler(PointerPressedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         AttachSourceContextMenu(source,buffer);AttachSourceCompletion(source,buffer);
@@ -269,9 +270,11 @@ public sealed partial class StudioWindow
             display.PropertyChanged+=(_,e)=>
             {if(!updatingDisplay&&!retired&&!_rendering&&!_restoringLocations&&renderedRevision==buffer.Revision&&(e.Property==SelectableTextBlock.SelectionStartProperty||e.Property==SelectableTextBlock.SelectionEndProperty))CaptureDesignSelection(buffer,blockIndex,element.Id,display.SelectionStart,display.SelectionEnd,element.TextContent.Length);};
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Design);SelectParagraph(buffer,blockIndex);},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+            AttachDraftHistory(display,buffer,EditorView.Design);
             if(buffer.ReadOnly)AttachOriginalReading(display,buffer);
             if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display);_designAnchors[(buffer.Side,buffer.Path,index)]=display;continue; }
-            var edit = new TextBox { Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, CaretBrush=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
+            var edit = new TextBox { IsUndoEnabled=false,Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, CaretBrush=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
+            AttachDraftHistory(edit,buffer,EditorView.Design);AttachDesignDraftMenu(edit,buffer);
             var cell = new Grid { Tag=display.Tag,Children={display,edit} };
             _designAnchors[(buffer.Side,buffer.Path,index)]=cell;
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,e)=>{if(e.ClickCount==2){display.IsVisible=false;edit.IsVisible=true;edit.Focus();edit.CaretIndex=edit.Text?.Length??0;e.Handled=true;}},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);

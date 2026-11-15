@@ -1,14 +1,14 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**96 completed · 95 remaining · 191 total**
+**97 completed · 94 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
 | Done | Area | Completed | Remaining |
 |:---:|---|---:|---:|
 | ☐ | Application shell | 11 | 1 |
-| ☐ | Workspace state | 9 | 1 |
+| ☑ | Workspace state | 10 | 0 |
 | ☐ | Tabs and docking | 2 | 8 |
 | ☐ | WYSIWYG and rendering | 1 | 9 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
@@ -26,7 +26,7 @@
 | ☐ | Accessibility and performance | 1 | 10 |
 <!-- checklist-summary:end -->
 
-Updated: 2026-11-15. Requirements come from the conversation and the
+Updated: 2026-11-16. Requirements come from the conversation and the
 [mockup catalog](README.md). **M08 governs interface hierarchy**; M02–M06 define
 additional workflows rather than requiring their superseded crowded controls.
 Completed items move to [COMPLETED.md](COMPLETED.md), preserving IDs and evidence.
@@ -61,7 +61,6 @@ Acceptance: The default application uses M08 hierarchy, with no discarded switch
 
 ## 2. Workspace state and document locations — P0 — All screens
 
-- [ ] MODE-08 Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies.
 
 Acceptance: Open the same edited paragraph in every supported editor/work mode without losing content. Unsupported combinations never pretend to render a valid alternative view.
 
@@ -256,7 +255,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**96 completed · 95 remaining · 191 total**
+**97 completed · 94 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -281,7 +280,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [MODE-05](COMPLETED.md) | Workspace state | Represent a location with source, resource path, element/text offset, and selection direction rather than only line numbers or pixels. |
 | ☑ | [MODE-06](COMPLETED.md) | Workspace state | Changing views preserves the active tab, selection, caret, appropriate zoom, and approximate reading location. |
 | ☑ | [MODE-07](COMPLETED.md) | Workspace state | Code uses continuous source lines; disable or clearly explain Pages and rulers when they do not apply to the current renderer. |
-| ☐ | [MODE-08](FEATURES.md) | Workspace state | Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies. |
+| ☑ | [MODE-08](COMPLETED.md) | Workspace state | Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies. |
 | ☑ | [MODE-09](COMPLETED.md) | Workspace state | Distinguish Current HTML/Entire EPUB view scope from Main text/Footnotes/Main + footnotes comparison content scope. |
 | ☑ | [MODE-10](COMPLETED.md) | Workspace state | Persist modes and focus in the project or local session with versioning and a safe fallback for older projects. |
 | ☐ | [WORK-01](FEATURES.md) | Tabs and docking | Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip. |

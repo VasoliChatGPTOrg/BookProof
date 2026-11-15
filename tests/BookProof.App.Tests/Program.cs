@@ -2417,6 +2417,23 @@ Test("Structured replacement preserves markup and draft ownership through Code D
     Check(saved.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
 });
 
+Test("Shared draft history spans Code Design Split view rebuilds keyboard Undo Redo and commit boundaries", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("view-split"));
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var baseline=buffer.Draft;var other=studio.Session.Open(BookSide.Revision,"nav.xhtml");studio.Session.UpdateDraft(other,"<html");var committed=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var source=studio.CodeEditors["Revision:book.xhtml"];
+    source.Text=source.Text.Replace("OCR error","Code edit");Dispatcher.UIThread.RunJobs();WaitForUi(()=>studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any(t=>t.Text?.Contains("Code edit")==true));
+    var edit=studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Single(t=>t.Text?.Contains("Code edit")==true);var display=((Grid)edit.Parent!).Children.OfType<SelectableTextBlock>().Single();display.BringIntoView();studio.UpdateLayout();var point=display.TranslatePoint(new Point(8,8),studio)!.Value;
+    for(var click=0;click<2;click++){studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);}Dispatcher.UIThread.RunJobs();Check(edit.IsVisible&&edit.IsKeyboardFocusWithin,$"Design editor did not activate at {point}; display {display.Bounds}; visible {edit.IsVisible}; focus {edit.IsKeyboardFocusWithin}");
+    edit.Text=edit.Text!.Replace("Code edit","Design edit");Dispatcher.UIThread.RunJobs();Check(source.Text==buffer.Draft&&buffer.Draft.Contains("Design edit")&&buffer.CanUndo&&source.Document.UndoStack.SizeLimit==0&&!edit.IsUndoEnabled);
+    studio.KeyPress(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();Check(buffer.Draft.Contains("Code edit")&&!buffer.Draft.Contains("Design edit")&&buffer.CanRedo);Check(studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any(t=>t.IsVisible&&t.IsKeyboardFocusWithin&&t.Text!.Contains("Code edit")),"Undo lost the Design typing focus");
+    studio.KeyPress(Key.Z,RawInputModifiers.Control|RawInputModifiers.Shift,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control|RawInputModifiers.Shift,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();Check(buffer.Draft.Contains("Design edit"));
+    Pump(studio.ExecuteAsync("view-code"));Pump(studio.ExecuteAsync("view-design"));Pump(studio.ExecuteAsync("view-split"));Check(ReferenceEquals(buffer,studio.Session.Open(BookSide.Revision,"book.xhtml"))&&buffer.CanUndo);source=studio.CodeEditors["Revision:book.xhtml"];source.TextArea.Focus();
+    studio.KeyPress(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();Check(buffer.Draft.Contains("Code edit")&&source.Text==buffer.Draft);Pump(studio.ExecuteAsync("undo"));Check(buffer.Draft==baseline&&!buffer.Modified&&other.Draft=="<html");Pump(studio.ExecuteAsync("redo"));Pump(studio.ExecuteAsync("redo"));Check(buffer.Draft.Contains("Design edit")&&other.Draft=="<html");
+    source.Text="<html";Dispatcher.UIThread.RunJobs();Pump(studio.ExecuteAsync("undo"));Check(buffer.Error==null&&buffer.Draft.Contains("Design edit"));Check(committed.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));
+    other.Discard();Pump(studio.ExecuteAsync("apply-drafts"));Check(!buffer.Modified&&!buffer.CanUndo&&studio.Session.CanUndo);Pump(studio.ExecuteAsync("undo"));Check(buffer.Draft==baseline&&!buffer.Modified);Pump(studio.ExecuteAsync("redo"));Check(buffer.Draft.Contains("Design edit"));
+    var after=buffer.Draft;studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));var original=studio.CodeEditors["Original:book.xhtml"];original.TextArea.Focus();studio.KeyPress(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");studio.KeyRelease(Key.Z,RawInputModifiers.Control,PhysicalKey.Z,"z");Dispatcher.UIThread.RunJobs();Check(buffer.Draft==after&&studio.GlobalStatus.Text!.Contains("read only"));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

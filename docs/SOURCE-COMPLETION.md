@@ -3,7 +3,7 @@
 In writable revision Code/Split, Ctrl/Cmd+Space, the source context menu or command
 search opens a native completion list. Enter/Tab inserts; Escape leaves the source
 unchanged. Suggestions replace the complete token around the caret, including its
-remaining suffix, as one native Code Undo edit. Typing more while the list is open
+remaining suffix, as one shared document Undo edit. Typing more while the list is open
 narrows the prefix. Completion does not apply the draft or modify another resource.
 
 The local catalog includes:
@@ -40,5 +40,7 @@ Core regression covers profile/catalog inputs, common parent contexts, closing
 names, namespaces, exact replacement suffixes, Unicode fragments, escaped paths,
 class token lists, ID references, duplicate IDs, opaque sections and the result cap.
 Native regression covers Ctrl/Cmd+Space, actual list insertion, prefix typing,
-Escape, native Undo, malformed drafts, stale source/profile rejection and
+Escape, document Undo, malformed drafts, stale source/profile rejection and
 original/committed/unrelated-draft preservation.
+
+Code, Design and Split share [document draft history](DRAFT-HISTORY.md).

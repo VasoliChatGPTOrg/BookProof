@@ -14,12 +14,12 @@ editor mutation. Malformed drafts are retained and cannot be formatted.
 Formatting updates only the active shared source draft. It never applies other
 resources or alters the committed EPUB automatically. Code or Split keeps the
 selection direction and maps its endpoints through the changed tag spacing.
-Ctrl/Cmd+Z in the current Code editor reverses the operation as one native edit;
-application-wide cross-view history is tracked separately by EDIT-16.
+Ctrl/Cmd+Z reverses the operation as one [shared document draft edit](DRAFT-HISTORY.md)
+from Code, Design or Split. Full cross-resource transaction history remains EDIT-16.
 
 Core regression covers CRLF, Unicode, entities, mixed text, quoted tag characters,
 opaque sections, idempotence and offset mapping. Native regression covers selected
-text, native Undo, malformed input, unchanged committed resources and an unrelated
+text, document Undo, malformed input, unchanged committed resources and an unrelated
 pending draft.
 
 ## Clean HTML
@@ -36,12 +36,12 @@ elements, comments, CDATA, IDs, links, unknown attributes and text stay intact.
 Strict XHTML validation and an XML text-event comparison precede mutation. Cancel
 leaves the draft unchanged. A changed resource revision/session/context invalidates
 the preview rather than overwriting newer work. Accepted changes enter only the
-active draft as one native Code Undo step with mapped selection. They require the
+active draft as one shared document Undo step with mapped selection. They require the
 normal Apply drafts operation before becoming committed book content.
 
 Core regression covers option independence, exact edit enumeration, CRLF/Unicode,
 foreign namespaces, prefixed XHTML, opaque sections and idempotence. Native checks
-exercise the actual narrow preview dialog, cancellation, selection, native Undo,
+exercise the actual narrow preview dialog, cancellation, selection, document Undo,
 concurrent draft invalidation, original protection and unrelated pending resources.
 
 ## Wrap, Unwrap and Rename tag
@@ -60,7 +60,7 @@ editing rather than guessed conversions.
 
 Commands validate the complete candidate before changing the source and preserve
 all text and markup outside the deliberate tag edits. They retain directional
-selections and use one native Code Undo step. A changed selection, resource,
+selections and use one shared document Undo step. A changed selection, resource,
 session or source revision invalidates an open tag dialog. Each operation affects
 only the current shared draft, never the original, committed book or other drafts.
 Tags can intentionally change meaning and CSS matching; the dialog explains this.

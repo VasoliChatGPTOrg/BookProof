@@ -1279,6 +1279,32 @@ await Test("Replacement refuses generated gaps cross-file ranges partial scalars
     var caret=Rendered("(?=😀)",new(UseRegex:true)).Matches;Check(caret.Count==2&&caret.All(hit=>hit.TextRanges is {Count:1}));var undo=session.ApplyReplacement(session.PreviewReplacement(caret,"X"));Check(buffer.Draft.Contains("X&#x1F600; X😀"));session.ApplyReplacement(undo);Check(buffer.Draft==source);
     var foreign=Input() with {Path="next.xhtml",Source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Firstword</p></body></html>"};var boundary=SourceSearch.FindRendered([Input(),foreign],"Next\nFirstword",resources);Check(boundary.Matches.Count==0&&boundary.Unmapped==1);
 });
+await Test("Shared draft history restores valid previews through invalid edits and clears redo only on a new branch", async () =>
+{
+    var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));var session=new EditingSession();session.SetBook(BookSide.Revision,book);
+    var buffer=session.Open(BookSide.Revision,"book.xhtml");var baseline=buffer.Draft;var other=session.Open(BookSide.Revision,"nav.xhtml");session.UpdateDraft(other,"<html");
+    var a=baseline.Replace("OCR error","First");var b=baseline.Replace("OCR error","Second");session.UpdateDraft(buffer,a);session.UpdateDraft(buffer,"<html");session.UpdateDraft(buffer,b);var revision=buffer.Revision;
+    Check(session.UndoDraft(buffer)&&buffer.Draft=="<html"&&buffer.Error!=null&&buffer.ValidPreview==a&&buffer.Revision>revision);
+    Check(session.UndoDraft(buffer)&&buffer.Draft==a&&buffer.Error==null&&buffer.ValidPreview==a);
+    Check(session.UndoDraft(buffer)&&buffer.Draft==baseline&&!buffer.Modified&&!buffer.CanUndo&&buffer.CanRedo&&other.Draft=="<html");
+    Check(session.RedoDraft(buffer)&&buffer.Draft==a);session.UpdateDraft(buffer,a);Check(buffer.CanRedo);session.UpdateDraft(buffer,b);Check(!buffer.CanRedo);Check(session.UndoDraft(buffer)&&buffer.Draft==a);
+    buffer.Discard();Check(buffer.Draft==baseline&&!buffer.CanUndo&&!buffer.CanRedo);Check(!session.UndoDraft(buffer));
+    var original=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/original.html")));session.Project.Before=original;var readOnly=session.Open(BookSide.Original,original.Documents[0].Path);
+    try{session.UndoDraft(readOnly);throw new Exception("Original draft history was writable");}catch(InvalidOperationException){}Check(!readOnly.CanUndo&&!readOnly.CanRedo);
+    var foreign=new EditingSession();try{foreign.UndoDraft(buffer);throw new Exception("Foreign buffer accepted");}catch(InvalidOperationException){}
+});
+await Test("Draft history forms a commit boundary and retains only unapplied concurrent text after Apply", async () =>
+{
+    var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));var session=new EditingSession();session.SetBook(BookSide.Revision,book);var buffer=session.Open(BookSide.Revision,"book.xhtml");var baseline=buffer.Draft;
+    session.UpdateDraft(buffer,baseline.Replace("OCR error","Committed edit"));await session.ApplyDraftsAsync();Check(!buffer.CanUndo&&!buffer.CanRedo&&!buffer.Modified&&session.CanUndo);await session.UndoAsync();Check(buffer.Draft==baseline&&!buffer.CanUndo);await session.RedoAsync();Check(buffer.Draft.Contains("Committed edit")&&!buffer.CanUndo);
+    session.UpdateDraft(buffer,buffer.Draft.Replace("Committed edit","Staged edit"));var staged=buffer.Draft;var pending=session.ApplyDraftsAsync();session.UpdateDraft(buffer,staged.Replace("Staged edit","Later typing"));await pending;
+    Check(buffer.Baseline==staged&&buffer.Draft.Contains("Later typing")&&buffer.Modified&&buffer.CanUndo);Check(session.UndoDraft(buffer)&&buffer.Draft==staged&&!buffer.Modified);Check(!buffer.CanUndo&&buffer.CanRedo);Check(session.RedoDraft(buffer)&&buffer.Draft.Contains("Later typing"));
+});
+await Test("Shared draft history bounds retained edits without retaining whole valid document snapshots", async () =>
+{
+    var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));var session=new EditingSession();session.SetBook(BookSide.Revision,book);var buffer=session.Open(BookSide.Revision,"book.xhtml");var baseline=buffer.Draft;
+    for(var i=0;i<300;i++)session.UpdateDraft(buffer,baseline+$"<!-- {i} -->");var count=0;while(session.UndoDraft(buffer))count++;Check(count==256&&!buffer.CanUndo&&buffer.CanRedo&&buffer.Modified);while(session.RedoDraft(buffer)){}Check(buffer.Draft==baseline+"<!-- 299 -->");
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

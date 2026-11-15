@@ -5,7 +5,7 @@ using System.Xml.Linq;
 namespace BookProof.Core;
 
 /// <summary>A source buffer lives independently of its open/closed editor controls.</summary>
-public sealed class SourceBuffer(BookSide side, string path, string source, bool readOnly)
+public sealed partial class SourceBuffer(BookSide side, string path, string source, bool readOnly)
 {
     public BookSide Side { get; } = side;
     public string Path { get; } = path;
@@ -23,8 +23,9 @@ public sealed class SourceBuffer(BookSide side, string path, string source, bool
     {
         if (ReadOnly) throw new InvalidOperationException("The original is read only.");
         if(value==Draft)return;
+        var before=Draft;var beforeXhtml=_requireXhtml;var beforePreview=Error==null?null:ValidPreview;
         Draft = value; Revision++;
-        _requireXhtml=requireXhtml;ValidateCurrent();
+        _requireXhtml=requireXhtml;ValidateCurrent();RecordDraftEdit(before,beforeXhtml,beforePreview);
         Changed?.Invoke(this,EventArgs.Empty);
     }
     internal void Inspect(bool requireXhtml){_requireXhtml=requireXhtml;ValidateCurrent();}
@@ -38,12 +39,12 @@ public sealed class SourceBuffer(BookSide side, string path, string source, bool
         catch(XmlException ex){Error=$"Line {ex.LineNumber}, column {ex.LinePosition}: {ex.Message}";Diagnostic=SourceDiagnostic.Syntax(Draft,ex);}
         catch(InvalidDataException ex){Error=ex.Message;Diagnostic=SourceDiagnostic.Root(Draft,ex.Message);}
     }
-    public void Discard(){Draft=Baseline;ValidPreview=Baseline;ValidateCurrent();Revision++;Changed?.Invoke(this,EventArgs.Empty);}
-    internal void Accept(string source){Baseline=source;Draft=source;ValidPreview=source;ValidateCurrent();Revision++;Changed?.Invoke(this,EventArgs.Empty);}
+    public void Discard(){ClearDraftHistory();Draft=Baseline;ValidPreview=Baseline;ValidateCurrent();Revision++;Changed?.Invoke(this,EventArgs.Empty);}
+    internal void Accept(string source){ClearDraftHistory();Baseline=source;Draft=source;ValidPreview=source;ValidateCurrent();Revision++;Changed?.Invoke(this,EventArgs.Empty);}
     internal void CommitBaseline(string source,int stagedRevision)
     {
         if(Revision==stagedRevision){Accept(source);return;}
-        Baseline=source;Revision++;Changed?.Invoke(this,EventArgs.Empty);
+        Baseline=source;RebaseDraftHistory(source);Revision++;Changed?.Invoke(this,EventArgs.Empty);
     }
     public static void ValidateXhtml(string source)
     {
@@ -103,7 +104,7 @@ public sealed partial class EditingSession
     public void UpdateDraft(SourceBuffer buffer, string source)
     {
         if (!Buffers.Contains(buffer)) throw new InvalidOperationException("Buffer belongs to another session.");
-        buffer.Update(source, BookFor(buffer.Side)?.IsEpub == true); Touch();
+        var revision=buffer.Revision;buffer.Update(source, BookFor(buffer.Side)?.IsEpub == true);if(buffer.Revision!=revision)Touch();
     }
     public async Task ApplyDraftsAsync(CancellationToken ct = default)
     {

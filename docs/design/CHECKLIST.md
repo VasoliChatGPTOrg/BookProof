@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**96 completed · 95 remaining · 191 total**
+**97 completed · 94 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -31,7 +31,7 @@ to check freshness without changing files.
 | ☑ | [MODE-05](COMPLETED.md) | Workspace state | Represent a location with source, resource path, element/text offset, and selection direction rather than only line numbers or pixels. |
 | ☑ | [MODE-06](COMPLETED.md) | Workspace state | Changing views preserves the active tab, selection, caret, appropriate zoom, and approximate reading location. |
 | ☑ | [MODE-07](COMPLETED.md) | Workspace state | Code uses continuous source lines; disable or clearly explain Pages and rulers when they do not apply to the current renderer. |
-| ☐ | [MODE-08](FEATURES.md) | Workspace state | Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies. |
+| ☑ | [MODE-08](COMPLETED.md) | Workspace state | Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies. |
 | ☑ | [MODE-09](COMPLETED.md) | Workspace state | Distinguish Current HTML/Entire EPUB view scope from Main text/Footnotes/Main + footnotes comparison content scope. |
 | ☑ | [MODE-10](COMPLETED.md) | Workspace state | Persist modes and focus in the project or local session with versioning and a safe fallback for older projects. |
 | ☐ | [WORK-01](FEATURES.md) | Tabs and docking | Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip. |
