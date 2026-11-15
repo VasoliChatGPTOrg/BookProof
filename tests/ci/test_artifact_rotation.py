@@ -17,27 +17,24 @@ def artifact(identifier=1, run=10, name='BookProof-win-x64', branch='main', expi
 
 
 class FakeGitHub:
-    def __init__(self, head=SHA, second_head=None):
-        self.head = head
-        self.second_head = second_head
-        self.head_reads = 0
+    def __init__(self, include_newer=False):
+        self.include_newer = include_newer
         self.deleted = []
 
     def request(self, path, method='GET'):
         if method == 'DELETE':
             self.deleted.append(path)
             return None
-        if path == '/git/ref/heads/main':
-            self.head_reads += 1
-            return {'object': {'sha': self.second_head if self.head_reads > 1 and self.second_head else self.head}}
         if path == '/actions/runs/20':
             return CURRENT
         if path == '/actions/runs/10':
             return CURRENT | dict(id=10, created_at='2026-11-14T20:00:00Z')
+        if path == '/actions/runs/21':
+            return CURRENT | dict(id=21, created_at='2026-11-16T00:00:00Z')
         raise AssertionError(path)
 
     def artifacts(self, name):
-        return [artifact(), artifact(2, 20), artifact(3, 21), artifact(4, 8, branch='v0.3.0')]
+        return [artifact(), artifact(2, 20), artifact(4, 8, branch='v0.3.0')] + ([artifact(3, 21)] if self.include_newer else [])
 
     def workflow_runs(self, needed):
         return {identifier: self.request(f'/actions/runs/{identifier}') for identifier in needed}
@@ -62,15 +59,16 @@ class RotationTests(unittest.TestCase):
         self.assertEqual(api.deleted, ['/actions/artifacts/1'])
 
     def test_superseded_run_cannot_delete_or_publish(self):
-        api = FakeGitHub(head='b' * 40)
+        api = FakeGitHub(include_newer=True)
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertFalse(rotate(api, 20, SHA, 'win-x64', apply=True))
         self.assertEqual(api.deleted, [])
 
-    def test_head_change_during_rotation_prevents_publication(self):
-        api = FakeGitHub(second_head='b' * 40)
+    def test_incoming_push_does_not_cancel_current_distribution(self):
+        api = FakeGitHub()
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertFalse(rotate(api, 20, SHA, 'win-x64', apply=True))
+            self.assertTrue(rotate(api, 20, SHA, 'win-x64', apply=True))
+        self.assertEqual(api.deleted, ['/actions/artifacts/1'])
 
     def test_wrong_run_or_runtime_is_rejected(self):
         with self.assertRaises(ValueError):

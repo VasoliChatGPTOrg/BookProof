@@ -122,6 +122,7 @@ public sealed partial class StudioWindow
             {GlobalStatus.Text="Select an EPUB source to change its editor or document presentation. PDF has its own page controls.";return;}
             switch(id)
             {
+                case "licenses":await ShowLicensesAsync();break;
                 case "modify-style":case "new-style":await EditNamedStyleAsync(id=="new-style");break;
                 case "group-changes-file":State.GroupChangesByFile=!State.GroupChangesByFile;FilterLiveChanges();break;
                 case "compare-main":await SetComparisonContentAsync(TextScope.MainText);break;
@@ -276,12 +277,9 @@ public sealed partial class StudioWindow
     }
     internal async Task LoadDemoLiveAsync()
     {
-        var directory=Path.Combine(AppContext.BaseDirectory,"samples");
-        if(!Directory.Exists(directory))directory=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
-        await LoadBookAsync(BookSide.Original,await Book.LoadAsync(Path.Combine(directory,"original.html")));
-        await LoadBookAsync(BookSide.Revision,await Book.LoadAsync(Path.Combine(directory,"revision.epub")));
-        var pdf=Path.Combine(directory,"source.pdf");
-        if(File.Exists(pdf))await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdf),"source.pdf",markDirty:false,sourcePath:pdf);
+        await LoadBookAsync(BookSide.Original,await Book.LoadBytesAsync("original.html",BundledAssets.Sample("original.html")));
+        await LoadBookAsync(BookSide.Revision,await Book.LoadBytesAsync("revision.epub",BundledAssets.Sample("revision.epub")));
+        await LoadLivePdfAsync(BundledAssets.Sample("source.pdf"),"source.pdf",markDirty:false);
         Session.MarkSaved();await RefreshLiveAsync();SaveLabel.Text="Demo";GlobalStatus.Text="Demo loaded · local processing";
         Ribbon.SelectedIndex=3;
     }

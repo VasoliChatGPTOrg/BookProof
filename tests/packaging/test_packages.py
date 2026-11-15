@@ -22,6 +22,14 @@ class PackageTests(unittest.TestCase):
                     publish = root / runtime
                     publish.mkdir()
                     (publish / "samples").mkdir()
+                    if runtime.startswith("win-"):
+                        payload = b"MZ" + b"standalone executable fixture"
+                        (publish / "BookProof.exe").write_bytes(payload)
+                        target = packaging.package(runtime, publish, root / "downloads", "1.2.3.45")
+                        self.assertEqual(target.name, f"BookProof-1.2.3.45-{runtime}.exe")
+                        self.assertEqual(target.read_bytes(), payload)
+                        self.assertFalse(target.with_name(target.name + '.sha256').exists())
+                        continue
                     for file in ("BookProof", "BookProof.exe", "BookProof.dll", "BookProof.runtimeconfig.json", "libhostfxr.so", "hostfxr.dll", "libhostfxr.dylib", "pdfium.dll", "libpdfium.so", "libpdfium.dylib", "libSkiaSharp.dll", "libSkiaSharp.so", "libSkiaSharp.dylib", "samples/revision.epub"):
                         (publish / file).write_bytes(b"test fixture")
                     archive = packaging.package(runtime, publish, root / "downloads")
@@ -46,6 +54,19 @@ class PackageTests(unittest.TestCase):
                                 self.assertEqual(plist["CFBundleExecutable"], "BookProof")
                             else:
                                 self.assertTrue(any(p.endswith("/BookProof.cmd") for p in z.namelist()))
+
+    def test_windows_publish_cannot_silently_lose_external_native_dependencies(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'BookProof.exe').write_bytes(b'MZapphost')
+            (root / 'pdfium.dll').write_bytes(b'native dependency')
+            with self.assertRaisesRegex(ValueError, 'external runtime files'):
+                packaging.package('win-x64', root, root / 'downloads', '1.2.3.4')
+
+    def test_invalid_filename_version_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, 'version'):
+                packaging.package('win-x64', Path(temp), Path(temp) / 'downloads', '../unsafe')
 
     def test_incomplete_publish_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

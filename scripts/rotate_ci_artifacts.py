@@ -86,23 +86,26 @@ def rotate(api, run_id, sha, runtime, apply=False):
     current = api.request(f'/actions/runs/{run_id}')
     if current.get('head_sha') != sha or not eligible_run(current):
         raise ValueError('The supplied run is not a matching main distribution run')
-    if api.request('/git/ref/heads/main')['object']['sha'] != sha:
-        print('A newer main commit exists; packaging passed, distribution is superseded.')
-        return False
     artifacts = list(api.artifacts('BookProof-' + runtime))
     needed = set()
     for artifact in artifacts:
         owner = artifact.get('workflow_run') or {}
-        if artifact.get('name') == 'BookProof-' + runtime and not artifact.get('expired') and owner.get('head_branch') == MAIN and isinstance(owner.get('id'), int) and owner['id'] < run_id:
+        if artifact.get('name') == 'BookProof-' + runtime and not artifact.get('expired') and owner.get('head_branch') == MAIN and isinstance(owner.get('id'), int) and owner['id'] != run_id:
             needed.add(owner['id'])
     runs = api.workflow_runs(needed)
+    for artifact in artifacts:
+        owner = artifact.get('workflow_run') or {}
+        newer = runs.get(owner.get('id'), {})
+        if artifact.get('name') == 'BookProof-' + runtime and not artifact.get('expired') and eligible_run(newer) and newer.get('id', 0) > run_id:
+            print('A newer main run already published this runtime; this rerun will not replace it.')
+            return False
     obsolete = obsolete_artifacts(artifacts, current, runtime, lambda identifier: runs.get(identifier, {}))
     print(f'{len(obsolete)} obsolete {runtime} CI archives; {sum(a["size_in_bytes"] for a in obsolete):,} stored bytes.')
     for artifact in obsolete:
         if apply:
             api.request(f'/actions/artifacts/{int(artifact["id"])}', method='DELETE')
         print(('Deleted' if apply else 'Would delete') + f' artifact {artifact["id"]} from run {artifact["workflow_run"]["id"]}.')
-    return api.request('/git/ref/heads/main')['object']['sha'] == sha
+    return True
 
 
 def main():

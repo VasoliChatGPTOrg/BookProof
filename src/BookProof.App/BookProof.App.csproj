@@ -4,8 +4,23 @@
     <AssemblyName>BookProof</AssemblyName>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.3.0</Version>
+    <Version Condition="'$(BuildVersion)' == ''">0.3.0</Version>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' Or '$(RuntimeIdentifier)' == 'win-arm64' Or '$(RuntimeIdentifier)' == 'win-x86'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../samples/original.html;../../samples/revision.epub;../../samples/source.pdf" LogicalName="BookProof.Bundled.Samples.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="BookProof.Bundled.LICENSE" />
+    <EmbeddedResource Include="../../THIRD-PARTY-NOTICES.md" LogicalName="BookProof.Bundled.THIRD-PARTY-NOTICES.md" />
+    <EmbeddedResource Include="Assets/Fonts/LICENSE.txt" LogicalName="BookProof.Bundled.FONT-LICENSE.txt" />
+    <EmbeddedResource Include="Assets/Fonts/DejaVuSerif.ttf" LogicalName="BookProof.Bundled.DejaVuSerif.ttf" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.Core/BookProof.Core.csproj" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
@@ -17,6 +32,6 @@
     <PackageReference Include="bblanchon.PDFium.Win32" Version="152.0.7961" />
     <PackageReference Include="bblanchon.PDFium.macOS" Version="152.0.7961" />
   </ItemGroup>
-  <ItemGroup><Content Include="../../samples/**" Link="samples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="../../samples/**" ExcludeFromSingleFile="true" Link="samples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><AvaloniaResource Include="Assets/**" /></ItemGroup>
 </Project>

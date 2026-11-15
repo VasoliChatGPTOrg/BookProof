@@ -4,6 +4,7 @@ import argparse
 import hashlib
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import stat
 import tarfile
@@ -15,20 +16,38 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNTIMES = ("win-x64", "win-arm64", "win-x86", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64")
 
 
-def package(runtime: str, publish_dir: Path, output_dir: Path) -> Path:
+def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> Path:
     if runtime not in RUNTIMES:
         raise ValueError(f"Unsupported runtime: {runtime}")
     publish_dir, output_dir = publish_dir.resolve(), output_dir.resolve()
+    base = ET.parse(ROOT / "src/BookProof.App/BookProof.App.csproj").findtext(".//Version")
+    version = version or base + ".0"
+    if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", version) or any(int(part) > 65534 for part in version.split('.')):
+        raise ValueError("Distribution version must be major.minor.modification.build with .NET-compatible components")
     executable = "BookProof.exe" if runtime.startswith("win-") else "BookProof"
-    pdfium = "pdfium.dll" if runtime.startswith("win-") else "libpdfium.dylib" if runtime.startswith("osx-") else "libpdfium.so"
-    skia = "libSkiaSharp.dll" if runtime.startswith("win-") else "libSkiaSharp.dylib" if runtime.startswith("osx-") else "libSkiaSharp.so"
-    hostfxr = "hostfxr.dll" if runtime.startswith("win-") else "libhostfxr.dylib" if runtime.startswith("osx-") else "libhostfxr.so"
+    name = f"BookProof-{version}-{runtime}"
+    if runtime.startswith("win-"):
+        binary = publish_dir / executable
+        if not binary.is_file():
+            raise ValueError(f"Incomplete single-file publish for {runtime}: missing Windows executable")
+        with binary.open("rb") as stream:
+            signature = stream.read(2)
+        if signature != b"MZ":
+            raise ValueError(f"Incomplete single-file publish for {runtime}: missing Windows executable")
+        external = [file for file in publish_dir.rglob('*') if file.is_file() and (file.suffix.lower() == '.dll' or file.name.endswith(('.runtimeconfig.json', '.deps.json')))]
+        if external:
+            raise ValueError("Windows publish still requires external runtime files: " + ', '.join(file.name for file in external[:5]))
+        output_dir.mkdir(parents=True, exist_ok=True)
+        target = output_dir / (name + '.exe')
+        shutil.copy2(binary, target)
+        return target
+    pdfium = "libpdfium.dylib" if runtime.startswith("osx-") else "libpdfium.so"
+    skia = "libSkiaSharp.dylib" if runtime.startswith("osx-") else "libSkiaSharp.so"
+    hostfxr = "libhostfxr.dylib" if runtime.startswith("osx-") else "libhostfxr.so"
     for required in (executable, "BookProof.dll", "BookProof.runtimeconfig.json", hostfxr, pdfium, skia, "samples/revision.epub"):
         if not (publish_dir / required).is_file():
             raise ValueError(f"Incomplete self-contained publish for {runtime}: missing {required}")
     output_dir.mkdir(parents=True, exist_ok=True)
-    version = ET.parse(ROOT / "src/BookProof.App/BookProof.App.csproj").findtext(".//Version")
-    name = f"BookProof-{version}-{runtime}"
     archive_path = output_dir / (name + (".tar.gz" if runtime.startswith("linux-") else ".zip"))
     with tempfile.TemporaryDirectory(prefix="bookproof-package-") as temp:
         staging = Path(temp) / name
@@ -41,8 +60,8 @@ def package(runtime: str, publish_dir: Path, output_dir: Path) -> Path:
             (app / "Info.plist").write_bytes(plistlib.dumps({
                 "CFBundleName": "BookProof", "CFBundleDisplayName": "BookProof",
                 "CFBundleIdentifier": "org.bookproof.desktop", "CFBundleExecutable": "BookProof",
-                "CFBundlePackageType": "APPL", "CFBundleShortVersionString": version,
-                "CFBundleVersion": version, "LSMinimumSystemVersion": "12.0",
+                "CFBundlePackageType": "APPL", "CFBundleShortVersionString": ".".join(version.split(".")[:3]),
+                "CFBundleVersion": version.split(".")[-1], "BookProofBuildVersion": version, "LSMinimumSystemVersion": "12.0",
                 "NSHighResolutionCapable": True,
             }))
             (app / "PkgInfo").write_text("APPL????", encoding="ascii")
@@ -52,18 +71,14 @@ def package(runtime: str, publish_dir: Path, output_dir: Path) -> Path:
         for doc in ("LICENSE", "THIRD-PARTY-NOTICES.md", "README.md"):
             shutil.copy2(ROOT / doc, staging / doc)
         shutil.copy2(ROOT / "src/BookProof.App/Assets/Fonts/LICENSE.txt", staging / "FONT-LICENSE.txt")
-        if runtime.startswith("win-"):
-            (staging / "BookProof.cmd").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\n"%~dp0BookProof.exe" %*\r\n')
-        else:
-            (binaries / executable).chmod(0o755)
-            launcher = staging / "BookProof.sh"
-            target = "BookProof.app/Contents/MacOS/BookProof" if runtime.startswith("osx-") else "BookProof"
-            launcher.write_text('#!/bin/sh\nset -eu\ncd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "./' + target + '" "$@"\n', encoding="utf-8")
-            launcher.chmod(0o755)
+        (binaries / executable).chmod(0o755)
+        launcher = staging / "BookProof.sh"
+        target = "BookProof.app/Contents/MacOS/BookProof" if runtime.startswith("osx-") else "BookProof"
+        launcher.write_text('#!/bin/sh\nset -eu\ncd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "./' + target + '" "$@"\n', encoding="utf-8")
+        launcher.chmod(0o755)
         (staging / "START-HERE.txt").write_text(
             f"BookProof {version} - {runtime}\n\nExtract the entire archive before starting. .NET installation is not required.\n"
-            + ("Run BookProof.exe or BookProof.cmd.\n" if runtime.startswith("win-") else
-               "Open BookProof.app or run ./BookProof.sh. This build is unsigned and not notarized.\n" if runtime.startswith("osx-") else
+            + ("Open BookProof.app or run ./BookProof.sh. This build is unsigned and not notarized.\n" if runtime.startswith("osx-") else
                "Run ./BookProof.sh on an X11/XWayland desktop (glibc, fontconfig and X11 libraries required).\n")
             + "This build opens the new workspace UI by default; no preview flag is required.\n"
             + "Use --demo to load the included samples. See README.md for editing and workspace controls.\n"
@@ -91,5 +106,6 @@ if __name__ == "__main__":
     parser.add_argument("--runtime", required=True, choices=RUNTIMES)
     parser.add_argument("--publish-dir", required=True, type=Path)
     parser.add_argument("--output-dir", default=Path("artifacts/downloads"), type=Path)
+    parser.add_argument("--version")
     args = parser.parse_args()
-    print(package(args.runtime, args.publish_dir, args.output_dir))
+    print(package(args.runtime, args.publish_dir, args.output_dir, args.version))

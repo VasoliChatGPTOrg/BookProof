@@ -61,29 +61,41 @@ push, pull request, and manual dispatch, then builds these distributions:
 
 | Platform | Architectures | Package |
 |---|---|---|
-| Windows | x64, ARM64, x86 | ZIP with BookProof.exe and BookProof.cmd |
+| Windows | x64, ARM64, x86 | One versioned self-contained EXE |
 | Linux (glibc) | x64, ARM64 | tar.gz with BookProof and BookProof.sh |
 | macOS | Intel x64, Apple Silicon ARM64 | ZIP with BookProof.app and BookProof.sh |
 
-Packages are self-contained: users do not need .NET Runtime or SDK. Extract the
-whole archive before launching. Samples, licenses, START-HERE.txt, and SHA-256
-checksums are included.
+Users do not need the .NET Runtime or SDK. Windows downloads contain only
+`BookProof-major.minor.modification.build-win-architecture.exe`; run it directly.
+The EXE bundles native libraries, demo books, a font, and licenses. Native libraries
+extract automatically into the runtime's temporary bundle cache. Open **Licenses**
+in the command palette to read bundled notices. Linux/macOS archives include
+launchers, samples, notices, START-HERE.txt, and SHA-256 checksums; extract the whole
+archive before launching.
 
-**The new GUI is version 0.3.0.** Version 0.2 archives contain the retired UI.
-Download a successful **main** build with **0.3.0** in the package name; a Git push
-does not update an archive that was already downloaded.
+The new GUI starts at version **0.3.0**. CI appends its workflow run number, for
+example `BookProof-0.3.0.123-win-x64.exe`. The same four-part version is embedded in
+.NET/Windows metadata. Reruns keep their original number; coalesced runs can leave
+gaps. Tags such as `v0.3.1` select the first three components for that release.
 
 Open **Actions → Build desktop apps → successful main run → Artifacts** and select
-your platform. Artifacts require repository access and remain available for 30
-days. A tag such as `v0.3.0` also publishes packages/checksums to GitHub Releases
-after tests and all seven builds pass. A release tag is a separate publication;
-ordinary branch pushes do not replace older release downloads.
+your platform. GitHub wraps Actions artifacts in ZIP during download, even when
+the artifact contains one EXE; this is GitHub's transport format. Tagged **Releases**
+provide direct EXE downloads. Ordinary branch pushes do not change older releases.
+Main artifacts replace older eligible runtime archives and have one-day retention;
+tag artifacts keep 30 days. See [CI distribution](docs/CI-ARTIFACTS.md) for cleanup,
+quota recovery, and the test-only exception while GitHub recalculates storage.
 
-Run BookProof.exe/BookProof.cmd on Windows, ./BookProof.sh on Linux, or
-BookProof.app/./BookProof.sh on macOS. Add `--demo` to load samples. Linux needs
-X11/XWayland, glibc, fontconfig, and X11 libraries. macOS bundles are unsigned and
-not notarized. Cross-compilation alone does not establish runtime correctness on
-another platform.
+One workflow runs at a time per branch/ref. New pushes wait; the newest pending
+run contains the accumulated commits. The active run finishes, and each job checks
+out the same immutable commit. Windows x64/x86 distributions are executed from an
+otherwise empty directory to verify version metadata, native PDF/image/font
+loading, bundled books/notices, and the crash-report directory. ARM64 is
+cross-published, without claiming a native execution check.
+
+Run the EXE on Windows, ./BookProof.sh on Linux, or BookProof.app/./BookProof.sh on
+macOS. Add `--demo` to load samples. Linux needs X11/XWayland, glibc, fontconfig,
+and X11 libraries. macOS bundles are unsigned and not notarized.
 
 Local distribution build:
 

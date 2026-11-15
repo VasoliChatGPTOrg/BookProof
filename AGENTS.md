@@ -27,7 +27,7 @@
 
 ## Build checkpoints
 
-- After at most ten completed features, pause feature implementation until the pushed GitHub Actions workflow passes, including all platform packaging and distribution uploads.
-- Pause immediately for a known failing CI run. Do not resume the backlog until the build/delivery failure is resolved; local passing checks do not replace that remote checkpoint.
+- After at most ten completed features, pause feature implementation until the pushed GitHub Actions test job passes; inspect platform publishing/packaging and fix code or packaging failures.
+- Pause for code/build/test/packaging failures and fix them before proceeding. The user explicitly permits continuing features while GitHub artifact storage quota alone blocks upload; keep that delivery failure visible, require passing tests, and never treat unrelated upload failures as a quota exception.
 - Use the GitHub connector's GET fetch for workflow runs and job logs when direct `gh` API access is blocked. The generic fetch supports push-run collections; the commit-workflow wrapper only lists pull-request runs.
 - Maintain the generated full checkbox table, including every completed and remaining feature, in the active TODO document as well as CHECKLIST.md.

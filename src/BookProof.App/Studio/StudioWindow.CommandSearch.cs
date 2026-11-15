@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("licenses","Licenses and third-party notices","Help"),
         new("format-source","Format XHTML attributes without changing text","EPUB"),
         new("clean-html","Preview Clean HTML transformations","EPUB"),
         new("source-complete","Complete XHTML names classes IDs links and resources","EPUB","Ctrl/Cmd+Space"),
