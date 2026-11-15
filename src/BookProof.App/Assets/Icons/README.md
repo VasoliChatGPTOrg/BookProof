@@ -94,3 +94,19 @@ on the existing controls. Every normal stroke changes to the expected foreground
 without changing geometry. This verifies the shared-path rendering contract;
 command coverage, all interaction states, contrast and OS high contrast remain
 separate backlog items.
+
+## Semantic brush roles
+
+Both runtime theme dictionaries define normal (`Studio.Foreground`), muted,
+selected (`Studio.SelectedForeground` with `Studio.Selection` background), success,
+danger, warning and disabled brushes. Their initial colors match `themes.json`
+(selected uses the accent token). `Glyph(id, role)` can explicitly select a role;
+ordinary glyphs keep normal foreground. Validation glyphs select warning/danger,
+semantic command classes select their existing action colors, and disabled
+commands resolve `Studio.Disabled` before returning to their semantic color when
+enabled. Roles change brushes, never the cached path.
+
+Native regression compares every role with the manifest in both themes and checks
+that a disabled Accept command changes from disabled to success and back. Disabled
+colors are separate from ordinary text contrast requirements. Complete runtime
+contrast and interaction-state coverage remain THEME-03/THEME-10/THEME-11 work.

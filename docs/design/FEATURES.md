@@ -193,7 +193,6 @@ Acceptance: Save/reopen retains project content and supported state; failures/ca
 - [ ] THEME-05 Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data.
 - [ ] THEME-06 Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite.
 - [ ] THEME-08 External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them.
-- [ ] THEME-09 Define normal/muted/selected/success/danger/warning/disabled brushes for both themes, using themes.json as the initial specification.
 - [ ] THEME-10 Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast.
 - [ ] THEME-11 Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately.
 - [ ] THEME-12 Every status uses shape/text as well as color; themes must preserve Accept/Reject/Reviewed/Warning meanings.

@@ -180,7 +180,7 @@ public sealed partial class StudioWindow : Window
         Place(correction, Row(Cmd("restore", "Restore", "restore"), Cmd("apply-next", "Apply & next", "apply-next", true), Cmd("reviewed", "Mark reviewed", "reviewed")), 1, 2);
         tabs.Items.Add(Named("StudioCorrectionTab",new TabItem { Header = "Correction", Content = correction, IsVisible=State.Mode==WorkMode.Compare }));
         var problems=Named("StudioProblems",new ListBox { ItemTemplate=new FuncDataTemplate<InspectionRow>((problem,_)=>problem==null?new TextBlock():new StackPanel { Spacing=4, Margin=new Thickness(8), Children={
-            Row(Glyph(problem.Severity=="Error"?"error":"warning"),Text(problem.Severity+" · "+problem.Name,"strong")),
+            Row(Glyph(problem.Severity=="Error"?"error":"warning",problem.Severity=="Error"?"danger":"warning"),Text(problem.Severity+" · "+problem.Name,"strong")),
             new TextBlock { Text=problem.Value, TextWrapping=TextWrapping.Wrap },Text(problem.Location,"muted") } }) });
         tabs.Items.Add(new TabItem { Header="Validation", Content=new Grid { RowDefinitions=new("Auto,*"), Children={
             Named("StudioValidationScope",new TextBlock { Text="No revision validated.", TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8), Classes={"studio-muted"} }),At(problems,1) } } });
@@ -248,7 +248,12 @@ public sealed partial class StudioWindow : Window
         return new Menu { Items = { parent }, VerticalAlignment = VerticalAlignment.Center };
     }
     private void Track(string id, Control control) { if (!Commands.TryGetValue(id, out var list)) Commands[id] = list = []; list.Add(control); }
-    internal Control Glyph(string id) => new Viewbox { Width = 17, Height = 17, Child = new Avalonia.Controls.Shapes.Path { Width = 24, Height = 24, Data = IconGeometries.GetValueOrDefault(id, IconGeometries["document"]), StrokeThickness = 1.75, StrokeLineCap = PenLineCap.Round, StrokeJoin = PenLineJoin.Round, Classes = { "studio-icon" } } };
+    internal Control Glyph(string id,string? role=null)
+    {
+        if(role!=null&&role is not ("muted" or "selected" or "success" or "danger" or "warning" or "disabled"))throw new ArgumentOutOfRangeException(nameof(role));
+        var path=new Avalonia.Controls.Shapes.Path {Width=24,Height=24,Data=IconGeometries.GetValueOrDefault(id,IconGeometries["document"]),StrokeThickness=1.75,StrokeLineCap=PenLineCap.Round,StrokeJoin=PenLineJoin.Round,Classes={"studio-icon"}};
+        if(role!=null)path.Classes.Add("studio-icon-"+role);return new Viewbox {Width=17,Height=17,Child=path};
+    }
     private static IReadOnlyDictionary<string, StreamGeometry> ReadIcons()
     {
         using var stream = AssetLoader.Open(new Uri("avares://BookProof/Assets/Icons/icons.json")); using var json = JsonDocument.Parse(stream);

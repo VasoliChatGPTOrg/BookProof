@@ -2242,6 +2242,23 @@ Test("All action icons share cached native geometry and recolor live without dar
     gallery.Close();StudioAppearance.Apply(AppearancePreference.Light,false);studio.CloseTestSession();
 });
 
+Test("Semantic icon brushes match the shared light dark tokens and disabled command state", () =>
+{
+    using var tokens=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"src/BookProof.App/Assets/Icons/themes.json")));
+    var studio=new StudioWindow("edit",true);var panel=new StackPanel();var paths=new Dictionary<string,Avalonia.Controls.Shapes.Path>();
+    foreach(var role in new[]{"normal","muted","selected","success","danger","warning","disabled"})
+    {var icon=(Viewbox)studio.Glyph("document",role=="normal"?null:role);paths[role]=(Avalonia.Controls.Shapes.Path)icon.Child!;panel.Children.Add(icon);}
+    var button=studio.Cmd("accept","Accept","accept");button.IsEnabled=false;panel.Children.Add(button);var gallery=new Window {Width=300,Height=360,Content=panel,Classes={"studio"}};gallery.Show();
+    foreach(var (preference,key) in new[]{(AppearancePreference.Light,"light"),(AppearancePreference.Dark,"dark")})
+    {
+        StudioAppearance.Apply(preference,false);Dispatcher.UIThread.RunJobs();gallery.UpdateLayout();var theme=tokens.RootElement.GetProperty(key);
+        foreach(var (role,path) in paths){var token=role=="normal"?"foreground":role=="selected"?"accent":role;Check(((Avalonia.Media.ISolidColorBrush)path.Stroke!).Color==Avalonia.Media.Color.Parse(theme.GetProperty(token).GetString()!),key+" "+role);}
+        var disabled=button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();Check(((Avalonia.Media.ISolidColorBrush)disabled.Stroke!).Color==Avalonia.Media.Color.Parse(theme.GetProperty("disabled").GetString()!));
+        button.IsEnabled=true;Dispatcher.UIThread.RunJobs();Check(((Avalonia.Media.ISolidColorBrush)disabled.Stroke!).Color==Avalonia.Media.Color.Parse(theme.GetProperty("success").GetString()!));button.IsEnabled=false;
+    }
+    gallery.Close();StudioAppearance.Apply(AppearancePreference.Light,false);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

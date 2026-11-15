@@ -252,3 +252,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] THEME-07 Use one SVG geometry with currentColor or a vector/alpha mask; Avalonia uses StreamGeometry and a dynamic stroke brush, without duplicate light/dark paths.
   - Evidence: All 92 canonical paths are parsed once as cached StreamGeometry and reused per ID; runtime Path strokes use dynamic theme resources, including primary-icon foreground. A native regression exercises every icon at 16/20/24 px and live Light/Dark recoloring with unchanged geometry identity. Zero-warning Release build, focused native check and 96-asset generator validation pass. See Assets/Icons/README.md.
 
+- [x] THEME-09 Define normal/muted/selected/success/danger/warning/disabled brushes for both themes, using themes.json as the initial specification.
+  - Evidence: Both theme dictionaries now supply normal/muted/selected/success/danger/warning/disabled brushes from the initial themes.json specification. Explicit glyph roles, validation warning/error glyphs and disabled semantic command styling use these dynamic brushes. Zero-warning Release build and native all-role/Light/Dark/disabled-to-enabled regression pass. See Assets/Icons/README.md.
+
