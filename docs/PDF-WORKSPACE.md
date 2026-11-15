@@ -97,3 +97,19 @@ hiding/pinning and restores responsive behavior. At minimum width, secondary pan
 collapse automatically unless pinned. Resizing/hiding operates on the existing
 layout and preserves live book editor instances, drafts and selection; it does not
 replace a source or change PDF calibration.
+
+## Independent editor groups (WORK-04)
+
+Compare provides an Original group and a Revision group; three-way adds the
+reference-only PDF group. Each book retains its own active resource, zoom and
+Code/Design/Split choice. Split creates a nested Code/Design divider inside that
+book's group. Resizing/balancing the source groups does not change this nested
+ratio, and resizing a nested Split does not change the surrounding source weights.
+Source focus selects the correct contextual commands and read-only/editable role.
+Switching two-/three-way retains the book buffers and each group's presentation.
+
+Native acceptance composes Original Code, Revision Split and PDF at the same time,
+changes both levels of dividers by keyboard, checks actual editor identity and
+pending draft/selection, changes input ownership between the groups, and hides the
+PDF while retaining the book session. Free tool-window docking, arbitrary tab
+rearrangement and floating remain separate WORK requirements.

@@ -1917,6 +1917,29 @@ Test("Source column layouts remain independent through mode changes project reop
     studio.CloseTestSession();
 });
 
+Test("Source editor groups compose independent Code Split and PDF layouts without crossing input ownership", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    var originalBytes=studio.Session.Project.Before!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var pdf=studio.Session.Project.PdfBytes!.ToArray();
+    studio.ActivateBookSource(BookSide.Original,"original.html");Pump(studio.ExecuteAsync("view-code"));
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-split"));studio.UpdateLayout();
+    var original=studio.CodeEditors["Original:original.html"];var revision=studio.CodeEditors["Revision:book.xhtml"];revision.Text=revision.Text.Replace("OCR error","Grouped draft");revision.Select(12,7);revision.CaretOffset=19;
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var draft=buffer.Draft;
+    var groups=(Grid)studio.EditorHost.Content!;var nested=groups.GetVisualDescendants().OfType<Grid>().Single(g=>g.Classes.Contains("studio-linked-split"));
+    var parentWeights=studio.State.ThreeWayPaneWeights.ToArray();var inner=nested.Children.OfType<GridSplitter>().Single();inner.Focus();
+    studio.KeyPress(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);studio.KeyRelease(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    var ratio=studio.State.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio;Check(ratio>.5&&studio.State.ThreeWayPaneWeights.SequenceEqual(parentWeights));
+    Pump(studio.ExecuteAsync("focus-source-divider"));studio.KeyPress(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);studio.KeyRelease(Key.Right,RawInputModifiers.None,PhysicalKey.ArrowRight,null);Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    Check(studio.State.ThreeWayPaneWeights[0]>1d/3&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio==ratio&&ReferenceEquals(original,studio.CodeEditors["Original:original.html"])&&ReferenceEquals(revision,studio.CodeEditors["Revision:book.xhtml"]));
+    original.TextArea.Focus();Dispatcher.UIThread.RunJobs();Check(studio.State.ActiveSide==BookSide.Original&&studio.State.Editor==EditorView.Code&&original.IsReadOnly);
+    revision.TextArea.Focus();Dispatcher.UIThread.RunJobs();Check(studio.State.ActiveSide==BookSide.Revision&&studio.State.Editor==EditorView.Split&&!revision.IsReadOnly);
+    studio.ActivatePdfSource();Check(studio.DocumentStatus.Text!.Contains("PDF")&&studio.Commands["view-code"].All(c=>!c.IsVisible));
+    Check(buffer.Modified&&buffer.Draft==draft&&revision.SelectionLength==7&&revision.CaretOffset==19&&originalBytes.All(r=>studio.Session.Project.Before.Resources[r.Key].SequenceEqual(r.Value))&&pdf.SequenceEqual(studio.Session.Project.PdfBytes));
+    Pump(studio.ExecuteAsync("two-way"));Check(((Grid)studio.EditorHost.Content!).ColumnDefinitions.Count==3&&studio.State.ViewFor(BookSide.Original,"original.html").Editor==EditorView.Code&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").Editor==EditorView.Split);
+    Check(ReferenceEquals(buffer,studio.Session.Open(BookSide.Revision,"book.xhtml"))&&buffer.Draft==draft&&studio.State.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio==ratio);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

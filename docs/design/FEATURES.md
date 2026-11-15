@@ -46,7 +46,6 @@ Acceptance: Open the same edited paragraph in every supported editor/work mode w
 - [ ] WORK-01 Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip.
 - [ ] WORK-02 Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions.
 - [ ] WORK-03 Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts.
-- [ ] WORK-04 Support multiple editor groups and resizable splitters for two or three simultaneous sources.
 - [ ] WORK-05 Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float.
 - [ ] WORK-06 Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats.
 - [ ] WORK-07 Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout.
