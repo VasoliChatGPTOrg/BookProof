@@ -249,3 +249,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] UI-08 The global status line shows validation, local processing, position, and zoom without duplicating editor switches.
   - Evidence: Persistent validation and Local processing cells now coexist with source position, appearance and active-source zoom independently of transient messages. Keyboard-focusable validation action preserves drafts and explains current/stale/failed/committed scope through text and accessible help. Zero-warning Release build and native message/draft/action/theme/minimum-size regression pass; core remains 89 passing checks. See docs/GLOBAL-STATUS.md.
 
+- [x] THEME-07 Use one SVG geometry with currentColor or a vector/alpha mask; Avalonia uses StreamGeometry and a dynamic stroke brush, without duplicate light/dark paths.
+  - Evidence: All 92 canonical paths are parsed once as cached StreamGeometry and reused per ID; runtime Path strokes use dynamic theme resources, including primary-icon foreground. A native regression exercises every icon at 16/20/24 px and live Light/Dark recoloring with unchanged geometry identity. Zero-warning Release build, focused native check and 96-asset generator validation pass. See Assets/Icons/README.md.
+

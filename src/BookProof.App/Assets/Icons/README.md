@@ -77,3 +77,20 @@ No dependencies or network access. Edit the manifest, not the generated SVG,
 sprite, sheets or XAML. `--check` detects missing/stale outputs, duplicate IDs,
 duplicate resource keys, unexpected SVG files and malformed XML. It does not
 replace Avalonia compilation or manual checks at 16/20/24 px.
+
+## Verified native runtime integration
+
+StudioWindow reads the embedded canonical manifest once and parses one cached
+`StreamGeometry` per ID. Every occurrence of that ID reuses the geometry; theme
+changes retain the same object. `Path.Stroke` resolves dynamic Studio theme
+resources, including foreground/semantic command brushes and `Studio.OnPrimary`
+on primary actions. The runtime does not load standalone SVG files into Image
+controls and does not use PNG sheets as a sprite. SVG/XAML outputs remain available
+for other consumers of the same canonical paths.
+
+The native regression constructs all 92 IDs at 16/20/24 logical pixels, checks
+shared StreamGeometry instances/no fill/1.75-unit stroke, and changes Light to Dark
+on the existing controls. Every normal stroke changes to the expected foreground
+without changing geometry. This verifies the shared-path rendering contract;
+command coverage, all interaction states, contrast and OS high contrast remain
+separate backlog items.

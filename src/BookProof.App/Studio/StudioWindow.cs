@@ -17,7 +17,7 @@ public sealed partial class StudioWindow : Window
 {
     internal readonly Dictionary<string, List<Control>> Commands = new(StringComparer.Ordinal);
     private readonly NameScope _names = new();
-    private static readonly Dictionary<string, string> IconPaths = ReadIcons();
+    private static readonly IReadOnlyDictionary<string, StreamGeometry> IconGeometries = ReadIcons();
     internal Grid Shell = null!, Body = null!;
     internal ContentControl LeftHost = null!, DocumentHost = null!, InspectorHost = null!, BottomHost = null!, EditorHost = null!;
     internal TabControl DocumentTabs = null!;
@@ -248,11 +248,11 @@ public sealed partial class StudioWindow : Window
         return new Menu { Items = { parent }, VerticalAlignment = VerticalAlignment.Center };
     }
     private void Track(string id, Control control) { if (!Commands.TryGetValue(id, out var list)) Commands[id] = list = []; list.Add(control); }
-    internal Control Glyph(string id) => new Viewbox { Width = 17, Height = 17, Child = new Avalonia.Controls.Shapes.Path { Width = 24, Height = 24, Data = Geometry.Parse(IconPaths.GetValueOrDefault(id, IconPaths["document"])), StrokeThickness = 1.75, StrokeLineCap = PenLineCap.Round, StrokeJoin = PenLineJoin.Round, Classes = { "studio-icon" } } };
-    private static Dictionary<string, string> ReadIcons()
+    internal Control Glyph(string id) => new Viewbox { Width = 17, Height = 17, Child = new Avalonia.Controls.Shapes.Path { Width = 24, Height = 24, Data = IconGeometries.GetValueOrDefault(id, IconGeometries["document"]), StrokeThickness = 1.75, StrokeLineCap = PenLineCap.Round, StrokeJoin = PenLineJoin.Round, Classes = { "studio-icon" } } };
+    private static IReadOnlyDictionary<string, StreamGeometry> ReadIcons()
     {
         using var stream = AssetLoader.Open(new Uri("avares://BookProof/Assets/Icons/icons.json")); using var json = JsonDocument.Parse(stream);
-        return json.RootElement.GetProperty("icons").EnumerateArray().ToDictionary(i => i.GetProperty("id").GetString()!, i => string.Join(" ", i.GetProperty("paths").EnumerateArray().Select(p => p.GetString())));
+        return json.RootElement.GetProperty("icons").EnumerateArray().ToDictionary(i => i.GetProperty("id").GetString()!, i => StreamGeometry.Parse(string.Join(" ", i.GetProperty("paths").EnumerateArray().Select(p => p.GetString()))));
     }
     internal static TextBlock Text(string text, string? kind = null) { var c = new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center }; if (kind != null) c.Classes.Add("studio-" + kind); return c; }
     private static TextBlock Heading(string text) => new() { Text = text, FontWeight = FontWeight.SemiBold, Margin = new Thickness(8) };

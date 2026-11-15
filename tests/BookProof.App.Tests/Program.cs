@@ -2225,6 +2225,23 @@ Test("Global status retains validation local processing position and zoom indepe
     Pump(studio.ExecuteAsync("theme-dark"));Check(label.Text!.Contains("warnings")&&studio.ValidationStatus.IsVisible);Pump(studio.ExecuteAsync("theme-light"));studio.CloseTestSession();
 });
 
+Test("All action icons share cached native geometry and recolor live without dark artwork", () =>
+{
+    using var manifest=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"src/BookProof.App/Assets/Icons/icons.json")));
+    var ids=manifest.RootElement.GetProperty("icons").EnumerateArray().Select(i=>i.GetProperty("id").GetString()!).ToArray();Check(ids.Length==92);
+    var studio=new StudioWindow("edit",true);var panel=new WrapPanel();var paths=new List<Avalonia.Controls.Shapes.Path>();
+    foreach(var id in ids)foreach(var size in new[]{16d,20d,24d})
+    {
+        var icon=(Viewbox)studio.Glyph(id);icon.Width=icon.Height=size;var path=(Avalonia.Controls.Shapes.Path)icon.Child!;var second=(Avalonia.Controls.Shapes.Path)((Viewbox)studio.Glyph(id)).Child!;
+        Check(path.Data is Avalonia.Media.StreamGeometry&&ReferenceEquals(path.Data,second.Data)&&path.Fill==null&&path.StrokeThickness==1.75);paths.Add(path);panel.Children.Add(icon);
+    }
+    var gallery=new Window {Width=640,Height=480,Content=panel,Classes={"studio"}};StudioAppearance.Apply(AppearancePreference.Light,false);gallery.Show();gallery.UpdateLayout();Dispatcher.UIThread.RunJobs();
+    var data=paths.Select(p=>p.Data).ToArray();var light=paths.Select(p=>((Avalonia.Media.ISolidColorBrush)p.Stroke!).Color).ToArray();Check(light.All(c=>c==Avalonia.Media.Color.Parse("#263244")));
+    StudioAppearance.Apply(AppearancePreference.Dark,false);Dispatcher.UIThread.RunJobs();gallery.UpdateLayout();Check(paths.Select((p,i)=>ReferenceEquals(p.Data,data[i])&&((Avalonia.Media.ISolidColorBrush)p.Stroke!).Color==Avalonia.Media.Color.Parse("#E4E8EF")).All(v=>v));
+    Check(ReferenceEquals(((Avalonia.Controls.Shapes.Path)((Viewbox)studio.Glyph("unknown-icon")).Child!).Data,((Avalonia.Controls.Shapes.Path)((Viewbox)studio.Glyph("document")).Child!).Data));
+    gallery.Close();StudioAppearance.Apply(AppearancePreference.Light,false);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

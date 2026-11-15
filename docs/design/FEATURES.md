@@ -192,7 +192,6 @@ Acceptance: Save/reopen retains project content and supported state; failures/ca
 - [ ] THEME-03 Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states.
 - [ ] THEME-05 Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data.
 - [ ] THEME-06 Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite.
-- [ ] THEME-07 Use one SVG geometry with currentColor or a vector/alpha mask; Avalonia uses StreamGeometry and a dynamic stroke brush, without duplicate light/dark paths.
 - [ ] THEME-08 External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them.
 - [ ] THEME-09 Define normal/muted/selected/success/danger/warning/disabled brushes for both themes, using themes.json as the initial specification.
 - [ ] THEME-10 Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast.
