@@ -2259,6 +2259,33 @@ Test("Semantic icon brushes match the shared light dark tokens and disabled comm
     gallery.Close();StudioAppearance.Apply(AppearancePreference.Light,false);studio.CloseTestSession();
 });
 
+Test("Original reading copies real selections in every view and blocks keyboard and source write paths", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();var bytes=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+    var revision=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(revision,revision.Draft+"<!-- pending revision -->");var pending=revision.Draft;
+    string? ClipboardText(){var task=Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync(studio.Clipboard!);Pump(task);return task.GetAwaiter().GetResult();}
+    foreach(var scope in new[]{BookViewScope.CurrentHtml,BookViewScope.EntireEpub})foreach(var flow in new[]{DocumentFlow.Pages,DocumentFlow.Continuous})foreach(var view in new[]{"view-code","view-split","view-design"})
+    {
+        studio.ActivateBookSource(BookSide.Original,"book.xhtml");studio.State.Scope=scope;studio.State.Flow=flow;Pump(studio.ExecuteAsync(view));studio.UpdateLayout();
+        if(view!="view-design")
+        {
+            var code=studio.CodeEditors["Original:book.xhtml"];var source=code.Text;var offset=source.IndexOf("judgement",StringComparison.Ordinal);code.Select(offset,9);code.CaretOffset=offset+9;code.TextArea.Focus();
+            code.ContextMenu!.Items.OfType<MenuItem>().Single(m=>m.Header?.ToString()=="Copy selected source").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Dispatcher.UIThread.RunJobs();Check(ClipboardText()=="judgement");
+            studio.KeyTextInput("BROKEN");studio.KeyPress(Key.Back,RawInputModifiers.None,PhysicalKey.Backspace,null);studio.KeyRelease(Key.Back,RawInputModifiers.None,PhysicalKey.Backspace,null);
+            studio.KeyPress(Key.V,RawInputModifiers.Control,PhysicalKey.V,"v");studio.KeyRelease(Key.V,RawInputModifiers.Control,PhysicalKey.V,"v");Dispatcher.UIThread.RunJobs();Check(code.IsReadOnly&&code.Text==source);
+        }
+        if(view!="view-code")
+        {
+            var display=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First(t=>t.Tag is DocumentLocation {Side:BookSide.Original,Path:"book.xhtml"}&&t.Inlines!.OfType<Run>().Sum(r=>r.Text?.Length??0)>20);
+            display.Focus();display.SelectAll();var selected=display.SelectedText;Check(!string.IsNullOrWhiteSpace(selected));display.ContextMenu!.Items.OfType<MenuItem>().Single(m=>m.Header?.ToString()=="Copy selected text").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Dispatcher.UIThread.RunJobs();Check(ClipboardText()==selected);
+            studio.KeyTextInput("BROKEN");Dispatcher.UIThread.RunJobs();Check(display.SelectedText==selected&&Avalonia.Automation.AutomationProperties.GetHelpText(display)!.Contains("Read-only original"));
+        }
+        Check(studio.Session.Buffers.Where(b=>b.Side==BookSide.Original).All(b=>b.ReadOnly&&!b.Modified)&&revision.Draft==pending&&bytes.All(r=>original.Resources[r.Key].SequenceEqual(r.Value)));
+    }
+    var buffer=studio.Session.Open(BookSide.Original,"book.xhtml");var refused=false;try{studio.Session.UpdateDraft(buffer,"<html/>");}catch(InvalidOperationException){refused=true;}Check(refused&&bytes.All(r=>original.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

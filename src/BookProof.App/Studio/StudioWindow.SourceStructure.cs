@@ -26,7 +26,8 @@ public sealed partial class StudioWindow
     }
     private void AttachSourceContextMenu(AvaloniaEdit.TextEditor editor,SourceBuffer buffer)
     {
-        var menu=new ContextMenu();
+        var menu=new ContextMenu();var copy=new MenuItem {Header="Copy selected source"};var all=new MenuItem {Header="Select resource source"};copy.Click+=(_,_)=>editor.Copy();all.Click+=(_,_)=>editor.SelectAll();
+        menu.Items.Add(copy);menu.Items.Add(all);menu.Items.Add(new Separator());menu.Opening+=(_,_)=>copy.IsEnabled=editor.SelectionLength>0;
         foreach(var (title,id) in new[]{("Format source attributes","format-source"),("Preview Clean HTML…","clean-html"),("Wrap selection…","source-wrap"),("Unwrap containing inline element","source-unwrap"),("Rename containing element…","source-rename")})
         {
             var item=new MenuItem {Header=title};item.Click+=async(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);await ExecuteAsync(id);};

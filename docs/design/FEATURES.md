@@ -61,7 +61,6 @@ Acceptance: Moving, floating, hiding, or restoring a panel retains document cont
 - [ ] DESIGN-04 Define the supported CSS subset and a clear fallback; do not present the renderer as an unrestricted browser with complete CSS/JavaScript execution.
 - [ ] DESIGN-05 Support caret placement, selection across inline elements, copy/cut/paste, IME, and Unicode input including Serbian Latin and Cyrillic.
 - [ ] DESIGN-06 Separate neutral proofing typography, EPUB styles, and reading preferences; zoom, dark paper, and reading fonts must not alter exports.
-- [ ] DESIGN-07 Originals allow reading, selection, and copying without any write path to the original book.
 - [ ] DESIGN-08 Diff and reviewed decorations are view-only and must never become strike/underline tags, classes, or styles in serialized EPUB content.
 - [ ] DESIGN-09 WYSIWYG changes update the shared source model, validation, and comparison with debouncing and reliable transactions.
 - [ ] DESIGN-10 Keep unsupported elements intact, visibly identifiable, and accessible through Code/Structure editing.

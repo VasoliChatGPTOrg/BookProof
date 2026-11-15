@@ -255,3 +255,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] THEME-09 Define normal/muted/selected/success/danger/warning/disabled brushes for both themes, using themes.json as the initial specification.
   - Evidence: Both theme dictionaries now supply normal/muted/selected/success/danger/warning/disabled brushes from the initial themes.json specification. Explicit glyph roles, validation warning/error glyphs and disabled semantic command styling use these dynamic brushes. Zero-warning Release build and native all-role/Light/Dark/disabled-to-enabled regression pass. See Assets/Icons/README.md.
 
+- [x] DESIGN-07 Originals allow reading, selection, and copying without any write path to the original book.
+  - Evidence: Original Code/Design/Split provide explicit read-only help and Copy/Select context commands with no Design editing textbox. Native regression covers all 12 view/scope/flow combinations, real clipboard selection copies, typing/Backspace/paste and direct-session write rejection, unchanged original bytes and preserved revision drafts. Zero-warning Release build and focused original-reading regression pass; existing core remains 89 passing checks. See docs/ORIGINAL-READING.md.
+

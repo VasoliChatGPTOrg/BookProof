@@ -174,7 +174,7 @@ public sealed partial class StudioWindow
         source.AddHandler(PointerPressedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         AttachSourceContextMenu(source,buffer);
         source.Tag=new DocumentLocation(buffer.Side,buffer.Path);
-        Avalonia.Automation.AutomationProperties.SetHelpText(source,ResourceEditingHelp);RestoreCodeSelection(buffer,source,state);
+        Avalonia.Automation.AutomationProperties.SetHelpText(source,(buffer.ReadOnly?"Read-only source. Select and copy text; book content cannot be edited here. ":"")+ResourceEditingHelp);RestoreCodeSelection(buffer,source,state);
         CodeEditors[buffer.Side+":"+buffer.Path]=source;
         var syncing=false;
         source.TextArea.GotFocus += (_, _) =>{if(_rendering)return;ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);SelectCodeParagraph(buffer,source.CaretOffset);};
@@ -269,6 +269,7 @@ public sealed partial class StudioWindow
             display.PropertyChanged+=(_,e)=>
             {if(!updatingDisplay&&!retired&&!_rendering&&!_restoringLocations&&renderedRevision==buffer.Revision&&(e.Property==SelectableTextBlock.SelectionStartProperty||e.Property==SelectableTextBlock.SelectionEndProperty))CaptureDesignSelection(buffer,blockIndex,element.Id,display.SelectionStart,display.SelectionEnd,element.TextContent.Length);};
             display.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent,(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Design);SelectParagraph(buffer,blockIndex);},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+            if(buffer.ReadOnly)AttachOriginalReading(display,buffer);
             if (buffer.ReadOnly||buffer.Error!=null) { flow.Children.Add(display);_designAnchors[(buffer.Side,buffer.Path,index)]=display;continue; }
             var edit = new TextBox { Text=element.TextContent, FontFamily=display.FontFamily, FontSize=display.FontSize, FontWeight=display.FontWeight, FontStyle=display.FontStyle, Foreground=display.Foreground, CaretBrush=display.Foreground, TextAlignment=display.TextAlignment, TextWrapping=TextWrapping.Wrap, AcceptsReturn=true, BorderThickness=new Thickness(0), Background=Brushes.Transparent, Padding=new Thickness(0), IsVisible=false };
             var cell = new Grid { Tag=display.Tag,Children={display,edit} };
