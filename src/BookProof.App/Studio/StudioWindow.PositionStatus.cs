@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
     private string PdfIndex()=>Session.Project.PdfBytes==null?"PDF not loaded":$"PDF page {Session.Project.PdfPage}/{_livePdfCount}";
     private void SetPositionText(string text,string detail)
     {
-        PositionStatus.MaxWidth=Bounds.Width<1100?300:570;PositionStatus.Text=text;PositionStatus.IsVisible=text.Length>0;
+        PositionStatus.MaxWidth=Bounds.Width<1100?240:570;PositionStatus.Text=text;PositionStatus.IsVisible=text.Length>0;
         AutomationProperties.SetName(PositionStatus,text);AutomationProperties.SetHelpText(PositionStatus,detail);ToolTip.SetTip(PositionStatus,detail);
     }
     private async Task ResolvePositionStatusAsync(CancellationToken ct)

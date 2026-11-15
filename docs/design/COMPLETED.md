@@ -246,3 +246,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] CODE-07 Wrap/unwrap selection and rename-tag commands check well-formedness while retaining selection and semantics.
   - Evidence: Source context menus and command search offer validated Wrap/Unwrap/Rename helpers with explicit supported structures, directional selection retention and native Undo. Attribute-bearing unwrap, invalid ranges/Unicode/XML, unsafe contexts and foreign/structural renames are rejected without mutation. Zero-warning Release build, all 89 core checks and focused native structural-command regression pass. See docs/SOURCE-TRANSFORMATIONS.md.
 
+- [x] UI-08 The global status line shows validation, local processing, position, and zoom without duplicating editor switches.
+  - Evidence: Persistent validation and Local processing cells now coexist with source position, appearance and active-source zoom independently of transient messages. Keyboard-focusable validation action preserves drafts and explains current/stale/failed/committed scope through text and accessible help. Zero-warning Release build and native message/draft/action/theme/minimum-size regression pass; core remains 89 passing checks. See docs/GLOBAL-STATUS.md.
+

@@ -2209,6 +2209,22 @@ Test("Source structural commands retain reverse selections native Undo and unrel
     studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));Check(studio.SearchCommandsFor("Unwrap containing").Single().DisabledReason!=null);studio.CloseTestSession();
 });
 
+Test("Global status retains validation local processing position and zoom independently of messages", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var label=studio.FindControl<TextBlock>("StudioValidationStatusText")!;Check(label.Text=="Validation: no revision");
+    Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-code"));PumpPosition(studio);Check(label.Text!.Contains("errors")&&label.Text.Contains("warnings"));
+    var result=label.Text;studio.GlobalStatus.Text="A transient editing message";Check(label.Text==result&&studio.FindControl<TextBlock>("StudioLocalProcessing")!.Text=="Local processing");
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var source=buffer.Draft;studio.Session.UpdateDraft(buffer,"<html");Check(label.Text=="Drafts unvalidated"&&Avalonia.Automation.AutomationProperties.GetHelpText(studio.ValidationStatus)!.Contains("1 invalid"));
+    studio.ValidationStatus.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();Check(studio.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex==1&&buffer.Draft=="<html"&&label.Text=="Drafts unvalidated");
+    studio.Session.UpdateDraft(buffer,source);studio.Session.Project.Profile.AllowedElements.Remove("p");studio.Session.Touch();Check(label.Text=="Validation stale");
+    Pump(studio.ExecuteAsync("validation"));Check(label.Text!.Contains("errors")&&label.Text.Contains("warnings"));
+    studio.Width=980;studio.Height=680;PumpPosition(studio);studio.UpdateLayout();
+    var controls=new Control[]{studio.ValidationStatus,studio.GlobalStatus,studio.FindControl<TextBlock>("StudioLocalProcessing")!,studio.PositionStatus,studio.ZoomLabel,studio.ZoomSlider};
+    foreach(var control in controls){var point=control.TranslatePoint(default,studio)!.Value;Check(control.Bounds.Width>15&&point.X>=0&&point.X+control.Bounds.Width<=studio.Bounds.Width&&point.Y+control.Bounds.Height<=studio.Bounds.Height,"Status cell clipped: "+control.Name);}
+    Check(studio.GlobalStatus.Bounds.Width>40&&studio.PositionStatus.Text!.Length>0&&studio.ZoomSlider.IsEnabled);
+    Pump(studio.ExecuteAsync("theme-dark"));Check(label.Text!.Contains("warnings")&&studio.ValidationStatus.IsVisible);Pump(studio.ExecuteAsync("theme-light"));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

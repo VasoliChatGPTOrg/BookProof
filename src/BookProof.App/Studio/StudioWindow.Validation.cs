@@ -62,5 +62,9 @@ public sealed partial class StudioWindow
         caption.Text=text;summary.Text=shortText;
         ToolTip.SetTip(caption,text);ToolTip.SetTip(summary,text);AutomationProperties.SetName(caption,text);AutomationProperties.SetName(summary,shortText);
         caption.Classes.Set("studio-validation-stale",stale);summary.Classes.Set("studio-validation-stale",stale);
+        var global=Session.Project.After==null?"Validation: no revision":_validationFailure!=null?"Validation failed":_validatedVersion<0?"Validation pending":Session.HasDrafts?"Drafts unvalidated":stale?"Validation stale":shortText;
+        _globalValidationText.Text=global;_globalValidationText.Classes.Set("studio-validation-stale",stale);
+        var help=text+". Activate to validate committed content and open Validation. Pending drafts are retained and are not included in this check.";
+        AutomationProperties.SetName(ValidationStatus,"Validation: "+global);AutomationProperties.SetHelpText(ValidationStatus,help);ToolTip.SetTip(ValidationStatus,help);
     }
 }

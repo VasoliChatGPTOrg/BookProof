@@ -25,6 +25,8 @@ public sealed partial class StudioWindow : Window
     internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!, AppearanceStatus = null!;
     internal TextBlock SourcePositionStatus=null!;
     internal TextBlock PositionStatus=null!;
+    internal Button ValidationStatus=null!;
+    private TextBlock _globalValidationText=null!;
     internal TextBlock ZoomLabel=null!;
     internal Slider ZoomSlider=null!;
     internal string Screen;
@@ -60,12 +62,15 @@ public sealed partial class StudioWindow : Window
         Place(Shell, Body, 2);
         var status = new Grid { ColumnDefinitions = new("*,Auto"), Classes = { "studio-status" }, Margin = new Thickness(8,0) };
         GlobalStatus = Named("StudioStatus", Text("Design preview · no book actions · local processing", "muted"));GlobalStatus.TextTrimming=TextTrimming.CharacterEllipsis;
-        status.Children.Add(GlobalStatus);
+        _globalValidationText=Named("StudioValidationStatusText",Text("Validation pending","muted"));_globalValidationText.TextTrimming=TextTrimming.CharacterEllipsis;
+        ValidationStatus=Named("StudioValidationStatus",new Button {Content=_globalValidationText,MaxWidth=220,Height=24,MinHeight=24,Padding=new Thickness(4,0),Classes={"studio-status-action"}});Track("validation",ValidationStatus);
+        var messages=new Grid {ColumnDefinitions=new("Auto,*"),ColumnSpacing=12};messages.Children.Add(ValidationStatus);Place(messages,GlobalStatus,0,1);status.Children.Add(messages);
         ZoomLabel=Named("StudioZoomLabel",Text("100%"));ZoomSlider=Named("StudioZoom",new Slider {Minimum=10,Maximum=500,Value=100,Width=90});
         AutomationProperties.SetName(ZoomSlider,"Active source zoom");
         var resetZoom=new MenuItem {Header="Reset zoom"};Track("zoom-reset",resetZoom);ZoomSlider.ContextMenu=new ContextMenu {Items={resetZoom}};
         PositionStatus=Named("StudioPositionStatus",Text("","muted"));PositionStatus.TextTrimming=TextTrimming.CharacterEllipsis;
-        Place(status, Row(PositionStatus,AppearanceStatus=Named("StudioAppearanceStatus",Text("Light")), Text("│", "muted"), ZoomLabel,ZoomSlider), 0, 1);
+        var localProcessing=Named("StudioLocalProcessing",Text("Local processing","muted"));AutomationProperties.SetName(localProcessing,"Book content is processed locally");ToolTip.SetTip(localProcessing,"Reading, editing, comparison, validation and PDF rendering process book content locally.");
+        Place(status, Row(localProcessing,Text("│","muted"),PositionStatus,AppearanceStatus=Named("StudioAppearanceStatus",Text("Light")), Text("│", "muted"), ZoomLabel,ZoomSlider), 0, 1);
         Place(Shell, status, 3); Content = Shell;
         ActualThemeVariantChanged+=(_,_)=>UpdateAppearanceStatus();UpdateAppearanceStatus();
         SizeChanged+=(_,_)=>ApplyResponsiveWorkspace();
