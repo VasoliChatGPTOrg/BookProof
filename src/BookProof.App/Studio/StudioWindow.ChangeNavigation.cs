@@ -33,6 +33,8 @@ public sealed partial class StudioWindow
     {
         CancelSynchronization();UpdateSelectedChangeDetails();
         if(_liveChange==null||_liveComparison==null||FileWriteInProgress)return;
+        // A queued layout/caret reveal must not replace explicit review navigation.
+        if(!_pdfFocused)SuppressBookRevealReads(State.ActiveSide);
         _changeNavigationCancellation=new();
         SelectedChangeTask=NavigateSelectedChangeAsync(_liveComparison,_liveChange,_changeNavigationCancellation.Token);
     }

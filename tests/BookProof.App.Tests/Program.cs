@@ -1505,7 +1505,7 @@ Test("Selected change locates external notes in both scopes without changing the
         {foreach(var document in studio.Session.BookFor(side)!.AllDocuments)studio.State.ViewFor(side,document.Path).Editor=editor;studio.ActivateBookSource(side,"book.xhtml");}
         Pump(studio.RefreshLiveAsync());Pump(studio.ExecuteAsync(scope));if(editor!=EditorView.Code)Pump(studio.ExecuteAsync(flow));
         var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==1);list.SelectedIndex=-1;list.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
-        Check(studio.State.Scope==(scope=="entire-epub"?BookViewScope.EntireEpub:BookViewScope.CurrentHtml)&&studio.State.ActiveResources[BookSide.Original]=="nav.xhtml"&&studio.State.ActiveResources[BookSide.Revision]=="nav.xhtml",studio.GlobalStatus.Text!);
+        Check(studio.State.Scope==(scope=="entire-epub"?BookViewScope.EntireEpub:BookViewScope.CurrentHtml)&&studio.State.ActiveResources[BookSide.Original]=="nav.xhtml"&&studio.State.ActiveResources[BookSide.Revision]=="nav.xhtml",$"{editor}/{flow}/{scope}: {studio.GlobalStatus.Text}; original={studio.State.ActiveResources[BookSide.Original]}, revision={studio.State.ActiveResources[BookSide.Revision]}");
         Check(studio.State.ViewFor(BookSide.Revision,"nav.xhtml").Selection?.Active.BlockIndex==0);
         if(editor!=EditorView.Code&&scope=="entire-epub")Check(studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.Text=="nav.xhtml · Auxiliary HTML · outside the spine"));
     }
