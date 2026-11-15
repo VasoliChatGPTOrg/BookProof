@@ -24,3 +24,10 @@
 - After a feature's focused checks pass, commit and push it, then work on the next feature while GitHub Actions runs.
 - Track remote CI results by commit SHA. Inspect failed job logs, fix the cause, and push the fix; do not assume the newest push proves earlier checks passed.
 - Keep local checks proportional to the change. If remote CI cannot be read, report the concrete access blocker and run relevant local checks without claiming GitHub verification.
+
+## Build checkpoints
+
+- After at most ten completed features, pause feature implementation until the pushed GitHub Actions workflow passes, including all platform packaging and distribution uploads.
+- Pause immediately for a known failing CI run. Do not resume the backlog until the build/delivery failure is resolved; local passing checks do not replace that remote checkpoint.
+- Use the GitHub connector's GET fetch for workflow runs and job logs when direct `gh` API access is blocked. The generic fetch supports push-run collections; the commit-workflow wrapper only lists pull-request runs.
+- Maintain the generated full checkbox table, including every completed and remaining feature, in the active TODO document as well as CHECKLIST.md.

@@ -51,3 +51,13 @@ Verified in this cloud Linux workspace using .NET SDK 10.0.404:
 - GitHub Actions execution and tag-triggered release publication require the workflow to be present in the remote repository. Local packaging checks do not establish that a remote Actions run or release has completed.
 
 The reader still uses neutral native typography. Complex math, SVG, tables and generated CSS content need separate visual inspection. HTML source editing is plain-text editing, with XHTML validation for EPUB content; it is not a WYSIWYG browser. Profile checks do not replace EPUBCheck.
+
+## GitHub delivery failure investigation
+
+On 15 November 2026, connected GitHub run/job reads established that commit
+`9a41013` passed the test job and all seven runtime publish/package steps. All
+seven uploads failed because GitHub Actions artifact storage quota was exhausted.
+See [CI artifact rotation](docs/CI-ARTIFACTS.md) for the scoped recovery policy.
+The current fix must pass remote distribution before the feature loop resumes.
+Direct CLI API access remains blocked; the GitHub connector's generic GET fetch
+can read push workflow runs and job logs and is now the verification path.

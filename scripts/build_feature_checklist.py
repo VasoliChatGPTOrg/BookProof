@@ -15,6 +15,8 @@ AREAS = {
 }
 START = '<!-- checklist-summary:start -->'
 END = '<!-- checklist-summary:end -->'
+FULL_START = '<!-- full-checklist:start -->'
+FULL_END = '<!-- full-checklist:end -->'
 
 
 def entries(active, history):
@@ -41,7 +43,7 @@ def generate(root, check=False):
     done_count = sum(done for done, _ in features.values())
     remaining = len(features) - done_count
     counts = f'**{done_count} completed · {remaining} remaining · {len(features)} total**'
-    summary = [START, counts, '', '[Full feature checkbox table](CHECKLIST.md) · ☑ completed · ☐ remaining', '',
+    summary = [START, counts, '', '[All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining', '',
                '| Done | Area | Completed | Remaining |', '|:---:|---|---:|---:|']
     for prefix in prefixes:
         area = [done for key, (done, _) in features.items() if key.split('-')[0] == prefix]
@@ -74,6 +76,14 @@ def generate(root, check=False):
         area = AREAS.get(feature_id.split('-')[0], feature_id.split('-')[0])
         table.append(f'| {"☑" if done else "☐"} | [{feature_id}]({source}) | {area} | {task} |')
     rendered = '\n'.join(table) + '\n'
+    feature_rows = '\n'.join(table[table.index('| Done | ID | Area | Feature |'):])
+    full = FULL_START + '\n## All features: completed and remaining\n\n' + counts + '\n\n☑ completed · ☐ remaining\n\n' + feature_rows + '\n' + FULL_END
+    if FULL_START in updated or FULL_END in updated:
+        if updated.count(FULL_START) != 1 or updated.count(FULL_END) != 1:
+            raise ValueError('Expected one complete full checklist block')
+        updated = re.sub(re.escape(FULL_START) + r'.*?' + re.escape(FULL_END), lambda _: full, updated, flags=re.S)
+    else:
+        updated = updated.rstrip() + '\n\n' + full + '\n'
     if check:
         if active != updated or not checklist_path.exists() or checklist_path.read_text(encoding='utf-8') != rendered:
             raise ValueError('Feature tables are stale; run python3 scripts/build_feature_checklist.py')
