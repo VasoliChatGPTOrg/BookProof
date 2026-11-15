@@ -273,3 +273,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] FIND-07 Keep search in a compact bottom tool window instead of adding another permanent top toolbar.
   - Evidence: Verified the existing bottom Find tool after the complete 140-check native GUI run: Ctrl/Cmd+F/Home/Panels opens the compact bottom tab, native source-scope regression checks readable result height and actual navigation, and query/draft/filter/PDF cases preserve document state. No permanent top Find toolbar is added. Remaining rendered/replace behavior stays in its own TODOs. See docs/WORKSPACE-HIERARCHY.md.
 
+- [x] CODE-04 Diagnostics identify the actual file, line, column, and error range; selecting a problem navigates to its source.
+  - Evidence: Structured source syntax diagnostics carry exact file/UTF-16 range/line/column and draft-versus-committed scope. Validation selection opens the real Code range across resources while preserving scope/drafts and rejecting stale buffer/source identities. Imported invalid baselines remain diagnosed after Discard. Zero-warning Release build, all 91 core checks and focused native range/navigation/Discard regression pass. General profile Problem navigation remains VALID-03. See docs/SOURCE-DIAGNOSTICS.md.
+

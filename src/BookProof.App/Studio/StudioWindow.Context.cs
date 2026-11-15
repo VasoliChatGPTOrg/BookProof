@@ -8,6 +8,7 @@ public sealed partial class StudioWindow
 {
     private void UpdateDocumentStatus()
     {
+        UpdateSourceDiagnostics();
         QueueFind();
         UpdateZoomStatus();
         UpdateSyncControls();
@@ -20,7 +21,7 @@ public sealed partial class StudioWindow
         {
             var buffer=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==path);
             var readOnly=State.ActiveSide==BookSide.Original||buffer?.ReadOnly==true;
-            var status=buffer?.Error!=null?"Invalid draft":buffer?.Modified==true?"Draft":readOnly?"Read-only":"Editable";
+            var status=buffer?.Error!=null?(readOnly?"Read-only · Invalid source":buffer.Modified?"Invalid draft":"Invalid source"):buffer?.Modified==true?"Draft":readOnly?"Read-only":"Editable";
             var scope=State.Scope==BookViewScope.CurrentHtml?"Current HTML":"Entire EPUB";
             text=$"{State.ActiveSide} · {path} · {status} · {State.Editor} · {scope}";
             if(buffer?.Error is {} error)text+=" · "+error;

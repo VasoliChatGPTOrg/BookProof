@@ -36,6 +36,7 @@ public sealed partial class StudioWindow
 
     private void UpdateValidationStatus()
     {
+        UpdateSourceDiagnostics();
         var caption=this.FindControl<TextBlock>("StudioValidationScope")!;
         var summary=this.FindControl<TextBlock>("StudioInspectorValidation")!;
         string text,shortText;

@@ -1166,6 +1166,18 @@ await Test("XHTML completion uses local profile context classes IDs resources na
     var qualified="<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:st";Check(SourceCompletion.Suggest(catalog,qualified,"Text/chapter.xhtml",qualified.Length)!.Entries.Single().Text=="h:strong");
     var many=catalog with {Classes=Enumerable.Range(0,250).Select(i=>"class-"+i).ToArray()};var large=header+"<p class='class-";var bounded=SourceCompletion.Suggest(many,large,"Text/chapter.xhtml",large.Length)!;Check(bounded.Total==250&&bounded.Entries.Count==200);
 });
+await Test("Source diagnostics retain exact CRLF Unicode EOF and root ranges and clear only with valid text", async () =>
+{
+    var valid="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Valid</p></body></html>";var buffer=new SourceBuffer(BookSide.Revision,"chapter.xhtml",valid,false);
+    var bad="<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body>\r\n<p>Čć 😀</wrong></body></html>";buffer.Update(bad);var error=buffer.Diagnostic!;
+    Check(buffer.Error!=null&&error.Line==3&&bad.Substring(error.Offset,error.Length)=="wrong"&&buffer.ValidPreview==valid);
+    Check(error.Column==error.Offset-bad.LastIndexOf('\n',error.Offset)&&buffer.Draft==bad);buffer.Update("<html xmlns='http://www.w3.org/1999/xhtml'>");Check(buffer.Diagnostic is {Length:0} eof&&eof.Offset==buffer.Draft.Length);
+    buffer.Update("<?xml version='1.0'?>\r\n<html><head/><body/></html>");Check(buffer.Diagnostic is {Rule:"XHTML root",Line:2,Column:1} root&&buffer.Draft.Substring(root.Offset,root.Length)=="<html>");
+    buffer.Discard();Check(buffer.Draft==valid&&buffer.Error==null&&buffer.Diagnostic==null);
+    var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));book.Resources["book.xhtml"]=Encoding.UTF8.GetBytes(bad);
+    var imported=await Book.LoadBytesAsync(book.Name,await book.ExportBytesAsync());var session=new EditingSession();session.SetBook(BookSide.Revision,imported);var baseline=session.Open(BookSide.Revision,"book.xhtml");
+    Check(!baseline.Modified&&baseline.Diagnostic!=null);baseline.Update(valid);Check(baseline.Diagnostic==null);baseline.Discard();Check(!baseline.Modified&&baseline.Diagnostic!=null&&baseline.Draft==bad);
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

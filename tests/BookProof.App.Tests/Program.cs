@@ -2322,6 +2322,19 @@ Test("Local XHTML completion opens by keyboard inserts with native Undo and reje
     studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));Pump(studio.ExecuteAsync("source-complete"));Check(studio.ActiveSourceCompletion==null&&other.Draft==preserved&&studio.SearchCommandsFor("Complete XHTML names").Single().DisabledReason!=null);studio.CloseTestSession();
 });
 
+Test("Source diagnostics navigate exact invalid draft ranges across resources without applying or guessing stale errors", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();var bytes=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    var first=studio.Session.Open(BookSide.Revision,"book.xhtml");var second=studio.Session.Open(BookSide.Revision,"second.xhtml");var valid=first.Draft;var other=second.Draft;
+    var bad="<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body><p>Čć</wrong></body></html>";studio.Session.UpdateDraft(first,bad);studio.Session.UpdateDraft(second,other.Replace("</body>","<broken></body>"));
+    Pump(studio.ExecuteAsync("validation"));var list=studio.FindControl<ListBox>("StudioSourceDiagnostics")!;Check(list.ItemCount==2&&studio.FindControl<StackPanel>("StudioSourceDiagnosticsPanel")!.IsVisible);
+    var row=list.Items.OfType<SourceDiagnosticRow>().Single(r=>r.Path=="book.xhtml");Check(row.IsDraft&&row.Diagnostic.Line==2);studio.State.Scope=BookViewScope.EntireEpub;list.SelectedItem=row;Dispatcher.UIThread.RunJobs();Pump(studio.DiagnosticNavigationTask);
+    var editor=studio.CodeEditors["Revision:book.xhtml"];Check(editor.SelectedText=="wrong"&&editor.IsKeyboardFocusWithin&&studio.State.Scope==BookViewScope.EntireEpub&&first.Draft==bad&&second.Modified&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));
+    studio.Session.UpdateDraft(first,valid);Check(list.ItemCount==1);var active=studio.State.ActivePath;Pump(studio.NavigateSourceDiagnosticAsync(row));Check(studio.State.ActivePath==active&&studio.GlobalStatus.Text!.Contains("stale"));
+    row=list.Items.OfType<SourceDiagnosticRow>().Single();studio.State.Scope=BookViewScope.CurrentHtml;list.SelectedItem=row;Dispatcher.UIThread.RunJobs();Pump(studio.DiagnosticNavigationTask);Check(studio.State.ActivePath=="second.xhtml"&&studio.CodeEditors["Revision:second.xhtml"].SelectionLength==row.Diagnostic.Length&&second.Draft==row.Source);
+    Pump(studio.ExecuteAsync("discard-draft"));Check(list.ItemCount==0&&!studio.FindControl<StackPanel>("StudioSourceDiagnosticsPanel")!.IsVisible&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

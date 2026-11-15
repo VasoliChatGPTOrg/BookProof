@@ -14,25 +14,32 @@ public sealed class SourceBuffer(BookSide side, string path, string source, bool
     public string Draft { get; private set; } = source;
     public string ValidPreview { get; private set; } = source;
     public string? Error { get; private set; }
+    public SourceDiagnostic? Diagnostic {get;private set;}
     public int Revision { get; private set; }
     public bool Modified => !ReadOnly && Draft != Baseline;
+    private bool _requireXhtml=true;
     public event EventHandler? Changed;
     public void Update(string value, bool requireXhtml = true)
     {
         if (ReadOnly) throw new InvalidOperationException("The original is read only.");
         if(value==Draft)return;
         Draft = value; Revision++;
-        try
-        {
-            if (requireXhtml) ValidateXhtml(value);
-            ValidPreview = value; Error = null;
-        }
-        catch (XmlException ex) { Error = $"Line {ex.LineNumber}, column {ex.LinePosition}: {ex.Message}"; }
-        catch (InvalidDataException ex) { Error = ex.Message; }
+        _requireXhtml=requireXhtml;ValidateCurrent();
         Changed?.Invoke(this,EventArgs.Empty);
     }
-    public void Discard() { Draft = Baseline; ValidPreview = Baseline; Error = null; Revision++; Changed?.Invoke(this,EventArgs.Empty); }
-    internal void Accept(string source) { Baseline = source; Draft = source; ValidPreview = source; Error = null; Revision++; Changed?.Invoke(this,EventArgs.Empty); }
+    internal void Inspect(bool requireXhtml){_requireXhtml=requireXhtml;ValidateCurrent();}
+    private void ValidateCurrent()
+    {
+        try
+        {
+            if(_requireXhtml)ValidateXhtml(Draft);
+            ValidPreview=Draft;Error=null;Diagnostic=null;
+        }
+        catch(XmlException ex){Error=$"Line {ex.LineNumber}, column {ex.LinePosition}: {ex.Message}";Diagnostic=SourceDiagnostic.Syntax(Draft,ex);}
+        catch(InvalidDataException ex){Error=ex.Message;Diagnostic=SourceDiagnostic.Root(Draft,ex.Message);}
+    }
+    public void Discard(){Draft=Baseline;ValidPreview=Baseline;ValidateCurrent();Revision++;Changed?.Invoke(this,EventArgs.Empty);}
+    internal void Accept(string source){Baseline=source;Draft=source;ValidPreview=source;ValidateCurrent();Revision++;Changed?.Invoke(this,EventArgs.Empty);}
     internal void CommitBaseline(string source,int stagedRevision)
     {
         if(Revision==stagedRevision){Accept(source);return;}
@@ -91,7 +98,7 @@ public sealed partial class EditingSession
         var document = book.AllDocuments.FirstOrDefault(d => d.Path == path);
         var editable = side == BookSide.Revision && document != null;
         var buffer = new SourceBuffer(side, path, document?.Serialize() ?? Book.Decode(bytes), !editable);
-        Buffers.Add(buffer); return buffer;
+        buffer.Inspect(book.IsEpub&&document!=null);Buffers.Add(buffer); return buffer;
     }
     public void UpdateDraft(SourceBuffer buffer, string source)
     {

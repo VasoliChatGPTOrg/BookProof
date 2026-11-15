@@ -182,8 +182,8 @@ public sealed partial class StudioWindow : Window
         var problems=Named("StudioProblems",new ListBox { ItemTemplate=new FuncDataTemplate<InspectionRow>((problem,_)=>problem==null?new TextBlock():new StackPanel { Spacing=4, Margin=new Thickness(8), Children={
             Row(Glyph(problem.Severity=="Error"?"error":"warning",problem.Severity=="Error"?"danger":"warning"),Text(problem.Severity+" · "+problem.Name,"strong")),
             new TextBlock { Text=problem.Value, TextWrapping=TextWrapping.Wrap },Text(problem.Location,"muted") } }) });
-        tabs.Items.Add(new TabItem { Header="Validation", Content=new Grid { RowDefinitions=new("Auto,*"), Children={
-            Named("StudioValidationScope",new TextBlock { Text="No revision validated.", TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8), Classes={"studio-muted"} }),At(problems,1) } } });
+        tabs.Items.Add(new TabItem { Header="Validation", Content=new Grid { RowDefinitions=new("Auto,Auto,*"), Children={
+            Named("StudioValidationScope",new TextBlock { Text="No revision validated.", TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8), Classes={"studio-muted"} }),At(BuildSourceDiagnostics(),1),At(problems,2) } } });
         tabs.Items.Add(new TabItem {Header="Find in EPUB",Content=BuildFindPanel()});
         tabs.Items.Add(new TabItem {Header="PDF alignment",Content=BuildPdfAlignmentPanel()});
         tabs.SelectedIndex=State.Mode==WorkMode.Edit?1:0;
