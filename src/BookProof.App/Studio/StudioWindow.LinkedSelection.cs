@@ -17,6 +17,11 @@ public sealed partial class StudioWindow
     private void LinkCodeSelection(SourceBuffer buffer,bool navigate=true)
     {
         if(_rendering||_restoringLocations||!CanLinkSelection(buffer))return;
+        HighlightDesignSelection(buffer,navigate);
+    }
+    private void HighlightDesignSelection(SourceBuffer buffer,bool navigate=false,bool expandCaretElement=true)
+    {
+        if(buffer.Error!=null||_designRenderRevisions.GetValueOrDefault((buffer.Side,buffer.Path),-1)!=buffer.Revision)return;
         var selection=State.ViewFor(buffer.Side,buffer.Path).Selection;if(selection==null)return;
         var restore=_restoringLocations;_restoringLocations=true;
         try
@@ -35,7 +40,7 @@ public sealed partial class StudioWindow
                 var a=key.Index==first?start.TextOffset:0;var b=key.Index==last?end.TextOffset:model.Blocks[key.Index].TextContent.Length;
                 display.SelectionStart=backward?b:a;display.SelectionEnd=backward?a:b;
             }
-            if(selection.Direction==SelectionDirection.None&&selection.Active.SourceOffset is {} offset&&model.ElementAtSourceOffset(offset) is {} inline&&
+            if(expandCaretElement&&selection.Direction==SelectionDirection.None&&selection.Active.SourceOffset is {} offset&&model.ElementAtSourceOffset(offset) is {} inline&&
                 inline!=model.Blocks[active]&&inline.Ancestors<IElement>().Contains(model.Blocks[active])&&inline.SourceReference?.Position.Index is {} opening)
             {
                 var display=target as SelectableTextBlock??(target as Grid)?.Children.OfType<SelectableTextBlock>().FirstOrDefault();

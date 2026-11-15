@@ -4,7 +4,10 @@ public sealed record SourceSearchInput(BookSide Side,string Path,string Source,b
 {
     public bool RequireXhtml {get;init;}
 }
-public sealed record SourceSearchMatch(SourceSearchInput Document,int Offset,int Length,int Line,int Column,string Excerpt);
+public sealed record SourceSearchMatch(SourceSearchInput Document,int Offset,int Length,int Line,int Column,string Excerpt)
+{
+    public DocumentSelection? Selection {get;init;}
+}
 public sealed record SourceSearchResult(IReadOnlyList<SourceSearchMatch> Matches,bool Truncated)
 {
     public int Unmapped {get;init;}

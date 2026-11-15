@@ -23,7 +23,7 @@ public static partial class SourceSearch
                 {unmapped++;continue;}
                 var starts=lines[document.Path];var line=Array.BinarySearch(starts,start);if(line<0)line=~line-1;
                 var excerptStart=Math.Max(0,offset-30);var excerptLength=Math.Min(text.Length-excerptStart,length+60);var excerpt=new string(text.AsSpan(excerptStart,excerptLength).ToArray().Select(c=>char.IsControl(c)?' ':c).ToArray());
-                matches.Add(new(document,start,end-start,line+1,start-starts[line]+1,excerpt));
+                matches.Add(new(document,start,end-start,line+1,start-starts[line]+1,excerpt) {Selection=new(range.Start,range.End)});
             }
         }
         return new(matches,false) {Unmapped=unmapped,SkippedResources=skipped};

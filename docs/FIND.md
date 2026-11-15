@@ -13,16 +13,20 @@ target selector is independent of Current HTML/Entire EPUB document presentation
   filter and comparison content scope. The Changes search and Find query stay in
   sync while this target is selected; clearing the query clears that text filter.
 
-The initial implementation is literal, case-insensitive raw-source search. It
-preserves diacritics and does not normalize composed/decomposed Unicode. Source
-results may match markup; the scope caption says so explicitly. Rendered-text
-search, configurable case/word/regex options and replacement remain separate
-backlog features. Replacement controls remain disabled.
+Raw source searches exact source characters, including markup and malformed drafts.
+Rendered text searches visible proofreading text across inline markup. The
+[Options menu](FIND-OPTIONS.md) exposes case, Unicode whole-word boundaries and
+bounded .NET regex matching without accent stripping or normalization.
+Replacement remains a separate backlog feature; its controls remain disabled.
 
 Each source result includes its role, actual file, line/column and read-only
-status. Selecting it opens Current HTML/Code and selects the exact source range.
-Previous/Next, F3/Shift+F3 and Enter from the query navigate results. A changed
-source cannot receive an obsolete match range; run Find again to refresh it.
+status. Rendered results also identify their semantic block/text position. Raw
+results open Code; rendered results retain the target's Code/Design/Split editor,
+including Split's active subview. Both retain page/continuous flow and Current
+HTML/Entire EPUB scope, reveal the actual range and focus its editor. A resource
+without a stored editor inherits its source's prior editor. Previous/Next,
+F3/Shift+F3 and Enter navigate results. Changed source snapshots and replaced books
+cannot receive an obsolete rendered location; run Find again to refresh it.
 Changes results select the corresponding review-queue item.
 
 Searching does not apply drafts, edit books, acknowledge Save, or search PDF scan

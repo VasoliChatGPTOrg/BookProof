@@ -282,3 +282,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] FIND-03 Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics.
   - Evidence: Bottom Find Options exposes case, Unicode whole-word and bounded .NET regex modes with explicit status and unchanged-pattern matching. Invalid/timeout patterns report failure, zero-length matches navigate carets, and Changes retains its separate filter. Zero-warning Release build, all 93 core checks and native live-option/count/error/minimum-size regression pass. See docs/FIND-OPTIONS.md.
 
+- [x] FIND-04 Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors.
+  - Evidence: Search rows expose excerpts, role/file, exact source line/column and mapped semantic block/text positions. Rendered Next/Previous retains Code/Design/Split, active Split subview, flow and document scope; raw hits reveal exact Code ranges without collapsing whole-book scope. Snapshot/book guards reject stale navigation, and zero-length inline matches remain carets. Release build has zero warnings/errors; all 93 core and 144 native GUI checks pass, including the 24-combination navigation matrix. See docs/FIND-REPRESENTATIONS.md.
+

@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**93 completed · 98 remaining · 191 total**
+**94 completed · 97 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -19,7 +19,7 @@
 | ☑ | Synchronization | 2 | 0 |
 | ☐ | Review queue | 6 | 6 |
 | ☐ | Book structure and resources | 2 | 9 |
-| ☐ | Find and replace | 4 | 3 |
+| ☐ | Find and replace | 5 | 2 |
 | ☐ | Validation | 2 | 7 |
 | ☐ | Projects and export | 4 | 6 |
 | ☐ | Themes and icons | 4 | 10 |
@@ -174,7 +174,6 @@ Acceptance: Resource/DOM/CSS commands update the actual model and all affected r
 
 ## 12. Find and replace — P1/P2 — M03/M04/M05
 
-- [ ] FIND-04 Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors.
 - [ ] FIND-05 Replace previews the selection and affects only editable revision content; Replace all has preview and transactional Undo.
 - [ ] FIND-06 Text replacement across inline tags preserves structure; file boundaries and unsupported regex transformations produce clear errors.
 
@@ -259,7 +258,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**93 completed · 98 remaining · 191 total**
+**94 completed · 97 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -408,7 +407,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [FIND-01](COMPLETED.md) | Find and replace | Clearly identify whether search targets the current document, complete revision/EPUB, or changes. |
 | ☑ | [FIND-02](COMPLETED.md) | Find and replace | Separate rendered-text and raw-source searches to avoid surprising matches in tags or hidden content. |
 | ☑ | [FIND-03](COMPLETED.md) | Find and replace | Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics. |
-| ☐ | [FIND-04](FEATURES.md) | Find and replace | Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors. |
+| ☑ | [FIND-04](COMPLETED.md) | Find and replace | Results include file, excerpt, and actual source/semantic location; Next/Previous and result navigation work in all editors. |
 | ☐ | [FIND-05](FEATURES.md) | Find and replace | Replace previews the selection and affects only editable revision content; Replace all has preview and transactional Undo. |
 | ☐ | [FIND-06](FEATURES.md) | Find and replace | Text replacement across inline tags preserves structure; file boundaries and unsupported regex transformations produce clear errors. |
 | ☑ | [FIND-07](COMPLETED.md) | Find and replace | Keep search in a compact bottom tool window instead of adding another permanent top toolbar. |

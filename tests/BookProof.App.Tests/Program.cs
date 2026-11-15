@@ -2337,7 +2337,7 @@ Test("Source diagnostics navigate exact invalid draft ranges across resources wi
 
 Test("Find representation separates rendered draft text from raw attributes hidden content and broken previews", () =>
 {
-    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");
     var draft=buffer.Draft.Replace("Target <span id='inline-anchor'>inline anchor</span>.","Find <em>across</em> markup &amp; text.").Replace("</body>","<p hidden='hidden'>HiddenUnique</p><p title='AttributeUnique'>VisibleUnique</p><!-- CommentUnique --></body>");studio.Session.UpdateDraft(buffer,draft);
     var representation=studio.FindControl<ComboBox>("StudioFindRepresentation")!;representation.SelectedIndex=1;RunFind(studio,"Find across markup & text",1);var list=studio.FindControl<ListBox>("StudioFindResults")!;Check(list.ItemCount==1&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("rendered proofreading text"));
     Pump(studio.ExecuteAsync("find-next"));var editor=studio.CodeEditors["Revision:second.xhtml"];Check(editor.SelectedText=="Find <em>across</em> markup &amp; text"&&buffer.Draft==draft&&book.GetDocumentSource("second.xhtml")!=draft);
@@ -2358,6 +2358,33 @@ Test("Find options expose case word and regex modes without normalizing text or 
     regex.IsChecked=false;whole.IsChecked=false;RunFind(studio,"ć",0);Check(results.ItemCount==1&&studio.FindControl<TextBlock>("StudioFindStatus")!.Text!.Contains("no normalization"));
     studio.Width=980;studio.Height=680;studio.UpdateLayout();Check(results.Bounds.Height>=64,"Find options left no readable result area at minimum size");
     studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=2;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(!studio.FindControl<Button>("StudioFindOptions")!.IsEnabled);studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Pump(studio.FindTask);Check(studio.FindControl<Button>("StudioFindOptions")!.IsEnabled&&buffer.Draft==draft);studio.CloseTestSession();
+});
+
+Test("Rendered Find Next Previous retains Code Design Split flow scope roles and draft selections", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();var revision=NavigationBook();var before=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var after=revision.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,revision));Pump(studio.ExecuteAsync("sync-manual"));
+    var pending=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(pending,pending.Draft.Replace("Shared title","Shared title revised"));var draft=pending.Draft;
+    var other=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(other,other.Draft+"<!-- unrelated -->");var preserved=other.Draft;studio.FindControl<ComboBox>("StudioFindRepresentation")!.SelectedIndex=1;
+    foreach(var side in new[]{BookSide.Original,BookSide.Revision})foreach(var scope in new[]{BookViewScope.CurrentHtml,BookViewScope.EntireEpub})foreach(var flow in new[]{DocumentFlow.Pages,DocumentFlow.Continuous})foreach(var editorView in new[]{EditorView.Code,EditorView.Design,EditorView.Split})
+    {
+        var context=$"{side}/{scope}/{flow}/{editorView}";var path=side==BookSide.Revision?"book.xhtml":"second.xhtml";studio.ActivateBookSource(side,path);studio.State.Scope=scope;studio.State.Flow=flow;Pump(studio.ExecuteAsync("view-"+editorView.ToString().ToLowerInvariant()));
+        var target=studio.State.ViewFor(side,"second.xhtml");target.Editor=editorView;target.ActiveSubview=flow==DocumentFlow.Pages?EditorView.Code:EditorView.Design;
+        var query=side==BookSide.Revision?"Shared title revised":"Shared title";RunFind(studio,query,side==BookSide.Revision?1:0);var results=studio.FindControl<ListBox>("StudioFindResults")!;Check(results.ItemCount==2,context+" results");
+        Pump(studio.ExecuteAsync("find-next"));studio.UpdateLayout();Check(studio.State.ActiveSide==side&&studio.State.ActivePath=="second.xhtml"&&studio.State.Editor==editorView&&studio.State.Scope==scope&&studio.State.Flow==flow,context+" presentation: "+studio.GlobalStatus.Text);
+        var first=target.Selection!.Active.BlockIndex;Check(target.Selection.Anchor.BlockIndex==first&&target.Selection.Active.TextOffset-target.Selection.Anchor.TextOffset==query.Length,context+" semantic selection");
+        if(editorView!=EditorView.Design)Check(studio.CodeEditors[side+":second.xhtml"].SelectedText==query,context+" source selection");
+        if(editorView!=EditorView.Code)
+        {
+            var displays=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where(t=>t.Tag is DocumentLocation l&&l.Side==side&&l.Path=="second.xhtml").ToArray();Check(displays.Count(t=>t.SelectedText==query)==1,context+" Design selection");
+            if(editorView==EditorView.Design||flow==DocumentFlow.Continuous)Check(displays.Any(t=>t.IsKeyboardFocusWithin),context+" Design focus");
+        }
+        Pump(studio.ExecuteAsync("find-next"));Check(target.Selection!.Active.BlockIndex!=first,context+" next");Pump(studio.ExecuteAsync("find-previous"));Check(target.Selection!.Active.BlockIndex==first,context+" previous");
+        Check(pending.Draft==draft&&other.Draft==preserved&&studio.Session.Buffers.Where(b=>b.Side==BookSide.Original).All(b=>b.ReadOnly&&!b.Modified),context+" draft safety");
+    }
+    studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-design"));studio.FindControl<MenuItem>("StudioFindRegex")!.IsChecked=true;RunFind(studio,"(?=inline anchor)",0);Pump(studio.ExecuteAsync("find-next"));
+    Check(studio.State.ViewFor(BookSide.Revision,"second.xhtml").Selection!.Direction==SelectionDirection.None&&studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where(t=>t.Tag is DocumentLocation {Side:BookSide.Revision,Path:"second.xhtml"}).All(t=>string.IsNullOrEmpty(t.SelectedText)),"Zero-length rendered match expanded to its inline element");
+    Check(before.All(r=>original.Resources[r.Key].SequenceEqual(r.Value))&&after.All(r=>revision.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
 });
 
 Test("Appearance persists and native System restores OS tracking", () =>
