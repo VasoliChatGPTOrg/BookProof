@@ -2387,6 +2387,19 @@ Test("Rendered Find Next Previous retains Code Design Split flow scope roles and
     Check(before.All(r=>original.Resources[r.Key].SequenceEqual(r.Value))&&after.All(r=>revision.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
 });
 
+Test("Replacement preview cancellation application and batch undo retain other drafts and original data", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));
+    var saved=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var a=studio.Session.Open(BookSide.Revision,"book.xhtml");var b=studio.Session.Open(BookSide.Revision,"second.xhtml");var unrelated=studio.Session.Open(BookSide.Revision,"nav.xhtml");studio.Session.UpdateDraft(unrelated,"<html");
+    studio.Session.UpdateDraft(a,a.Draft.Replace("judgement","Shared title"));var before=a.Draft;var other=b.Draft;studio.FindControl<TextBox>("StudioReplace")!.Text="NEW";RunFind(studio,"Shared title",1);
+    var replace=studio.ExecuteAsync("replace-all");WaitForUi(()=>replace.IsCompleted||studio.OwnedWindows.Any(w=>w.Name=="StudioReplacementPreview"));Check(!replace.IsCompleted,studio.GlobalStatus.Text??"Preview closed early");var dialog=studio.OwnedWindows.Single(w=>w.Name=="StudioReplacementPreview");Check(a.Draft==before&&b.Draft==other);
+    dialog.FindControl<Button>("StudioCancelReplacement")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump(replace);Check(a.Draft==before&&b.Draft==other);
+    replace=studio.ExecuteAsync("replace-all");WaitForUi(()=>replace.IsCompleted||studio.OwnedWindows.Any(w=>w.Name=="StudioReplacementPreview"));Check(!replace.IsCompleted,studio.GlobalStatus.Text??"Preview closed early");dialog=studio.OwnedWindows.Single(w=>w.Name=="StudioReplacementPreview");dialog.FindControl<Button>("StudioConfirmReplacement")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump(replace);Check(a.Draft.Contains("NEW")&&b.Draft.Contains("NEW")&&unrelated.Draft=="<html");
+    Check(saved.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));Pump(studio.ExecuteAsync("undo-replacement"));Check(a.Draft==before&&b.Draft==other&&unrelated.Draft=="<html");
+    studio.ActivateBookSource(BookSide.Original,"book.xhtml");RunFind(studio,"title",0);Pump(studio.ExecuteAsync("find-next"));Pump(studio.ExecuteAsync("replace"));Check(studio.GlobalStatus.Text!.Contains("only for editable revision")&&!studio.OwnedWindows.Any(w=>w.Name=="StudioReplacementPreview"));
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

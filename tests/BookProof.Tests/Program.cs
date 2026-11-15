@@ -1209,6 +1209,31 @@ await Test("Find options preserve Unicode distinctions and bound literal whole-w
     var caret=SourceSearch.FindRendered(new[]{html},"(?=Čaj)",resources,options:new(MatchCase:true,UseRegex:true));Check(caret.Matches.Count==1&&caret.Matches[0].Length==0&&html.Source[caret.Matches[0].Offset]=='Č');
     return Task.CompletedTask;
 });
+await Test("Replacement previews validate all files and undo a whole draft batch without touching committed content", async () =>
+{
+    var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));
+    var session=new EditingSession();session.SetBook(BookSide.Revision,book);
+    var body="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>NeedleNeedle čć</p></body></html>";
+    var a=session.Open(BookSide.Revision,"book.xhtml");var b=session.Open(BookSide.Revision,"nav.xhtml");session.UpdateDraft(a,body);session.UpdateDraft(b,body);
+    var original=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    SourceSearchMatch[] Hits()=>SourceSearch.Find(new[]{new SourceSearchInput(BookSide.Revision,a.Path,a.Draft,false),new SourceSearchInput(BookSide.Revision,b.Path,b.Draft,false)},"Needle").Matches.ToArray();
+    var plan=session.PreviewReplacement(Hits(),"Čć");Check(plan.Matches==4&&plan.Edits.Count==2&&a.Draft==body&&b.Draft==body);
+    var undo=session.ApplyReplacement(plan);Check(a.Draft.Contains("ČćČć čć")&&b.Draft==a.Draft&&session.HasDrafts);session.ApplyReplacement(undo);Check(a.Draft==body&&b.Draft==body);
+    Check(original.All(r=>book.Resources[r.Key].SequenceEqual(r.Value))&&!session.CanUndo);
+    try{session.PreviewReplacement(Hits(),"<");throw new Exception("Invalid XHTML preview accepted");}catch(System.Xml.XmlException){}
+    Check(a.Draft==body&&b.Draft==body);
+    plan=session.PreviewReplacement(Hits(),"Changed");session.UpdateDraft(b,body+"<!-- newer -->");
+    try{session.ApplyReplacement(plan);throw new Exception("Stale preview applied");}catch(InvalidOperationException){}
+    Check(a.Draft==body&&b.Draft.EndsWith("<!-- newer -->"));
+    session.UpdateDraft(b,"<html");plan=session.PreviewReplacement(Hits().Where(hit=>hit.Document.Path==a.Path).ToArray(),"Only");undo=session.ApplyReplacement(plan);Check(b.Draft=="<html"&&b.Error!=null);session.ApplyReplacement(undo);Check(a.Draft==body&&b.Draft=="<html");
+    var readOnly=new SourceSearchMatch(new(BookSide.Original,a.Path,body,true),0,1,1,1,"original");
+    try{session.PreviewReplacement([readOnly],"X");throw new Exception("Original replacement accepted");}catch(InvalidOperationException){}
+    session.UpdateDraft(a,body.Replace("</p>","</wrong>"));var malformed=a.Draft;
+    var fix=SourceSearch.Find(new[]{new SourceSearchInput(BookSide.Revision,a.Path,a.Draft,false)},"wrong").Matches;
+    undo=session.ApplyReplacement(session.PreviewReplacement(fix,"p"));Check(a.Error==null);session.ApplyReplacement(undo);Check(a.Draft==malformed&&a.Error!=null);
+    session.UpdateDraft(a,body);undo=session.ApplyReplacement(session.PreviewReplacement(Hits().Where(hit=>hit.Document.Path==a.Path).ToArray(),"Safe"));var changed=a.Draft;session.UpdateDraft(a,changed+"<!-- typing -->");
+    try{session.ApplyReplacement(undo);throw new Exception("Undo erased subsequent typing");}catch(InvalidOperationException){}Check(a.Draft.EndsWith("<!-- typing -->"));
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

@@ -17,7 +17,8 @@ Raw source searches exact source characters, including markup and malformed draf
 Rendered text searches visible proofreading text across inline markup. The
 [Options menu](FIND-OPTIONS.md) exposes case, Unicode whole-word boundaries and
 bounded .NET regex matching without accent stripping or normalization.
-Replacement remains a separate backlog feature; its controls remain disabled.
+[Replacement tools](FIND-REPLACEMENT.md) preview changes to editable revision drafts
+and provide explicit batch Undo. Structured cross-inline replacement remains FIND-06.
 
 Each source result includes its role, actual file, line/column and read-only
 status. Rendered results also identify their semantic block/text position. Raw

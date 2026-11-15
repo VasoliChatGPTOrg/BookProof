@@ -42,9 +42,9 @@ public sealed partial class StudioWindow
         layout.Children.Add(Wrap(Named("StudioFind",Field("Find…",170)),scope,representation,BuildFindOptions(),Cmd("find-run","Find","search"),IconCommand("find-previous","Previous result","previous"),IconCommand("find-next","Next result","next")));
         Place(layout,Named("StudioFindStatus",new TextBlock {Text="Select a search target and enter text.",TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}}),1);
         Place(layout,results,2);
-        var replace=Named("StudioReplace",Field("Replace…",170));replace.IsEnabled=false;
-        var replaceOne=Cmd("replace","Replace","replace");var replaceAll=Cmd("replace-all","Replace all");replaceOne.IsEnabled=replaceAll.IsEnabled=false;
-        Place(layout,new Expander {Header="Replacement tools",Content=Wrap(replace,replaceOne,replaceAll),IsEnabled=false},3);
+        var replace=Named("StudioReplace",Field("Replace…",170));ToolTip.SetTip(replace,"Replacement is literal text, including when search uses regex. Rendered text is escaped; raw source must remain valid XHTML.");
+        var replaceOne=Cmd("replace","Preview replace","replace");var replaceAll=Cmd("replace-all","Preview replace all");var undo=Cmd("undo-replacement","Undo replacement","undo");undo.IsEnabled=false;
+        Place(layout,new Expander {Header="Replacement tools",Content=Wrap(replace,replaceOne,replaceAll,undo)},3);
         return layout;
     }
 
@@ -111,7 +111,7 @@ public sealed partial class StudioWindow
     {
         try
         {
-            SetFindResults([],"Searching… · local processing");
+            _findReplacementComplete=false;SetFindResults([],"Searching… · local processing");
             var query=this.FindControl<TextBox>("StudioFind")!.Text??"";
             if(query.Length==0)
             {
@@ -165,7 +165,7 @@ public sealed partial class StudioWindow
             }
             var result=rendered?await FindRenderedSnapshotAsync(inputs,query,resources,settings,ct):await Task.Run(()=>SourceSearch.Find(inputs,query,ct:ct,options:settings),ct);
             if(generation!=_findGeneration||_closed)return;
-            unreadable.AddRange(result.SkippedResources);
+            unreadable.AddRange(result.SkippedResources);_findReplacementComplete=!result.Truncated&&result.Unmapped==0&&unreadable.Count==0;
             var rows=result.Matches.Select(m=>new FindPanelResult(m.Excerpt,$"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {(m.Document.ReadOnly?"Read-only":"Revision source")}"+(m.Selection?.Anchor.BlockIndex is {} block?$" · block {block+1}, text {m.Selection.Anchor.TextOffset+1}":""),m)).ToArray();
             var status=target+$" · {rows.Length}"+(result.Truncated?"+":"")+" results · "+(rendered?"rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)":"raw source including drafts · opens Code");
             if(result.Unmapped>0)status+=$" · {result.Unmapped} matches without a reliable source range";
