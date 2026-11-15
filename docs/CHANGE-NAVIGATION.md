@@ -77,3 +77,19 @@ paragraph editing stay in one resource. Source editors expose the same help in
 Current HTML. Joining/splitting EPUB resources requires a separate structural
 command; the reading surface never silently performs that operation. A malformed
 replacement remains a draft in its own file and cannot modify another resource.
+
+## Review filtering and file groups (REVIEW-02)
+
+Compare → Options → Group changes by file groups the visible queue by source role
+and full resource path, with a count for each visible group. Removed text belongs
+to its original resource; inserted/changed text belongs to the revision resource.
+Groups are ordered by role/path and retain comparison order within a file. Previous
+and Next continue traversing the visible queue. Group headings are explanatory
+metadata, not selectable fake changes.
+
+Search matches excerpts, kinds and original/revision paths. All/Pending/Reviewed,
+search and grouping retain the selected fingerprint whenever it is still visible;
+otherwise the first visible result is selected. Changing the group preference does
+not recreate book editors or apply drafts. The preference persists in the project;
+older workspaces retain the ungrouped comparison order. Queue rows expose full-path
+source context through accessible names and tooltips.

@@ -71,6 +71,7 @@ public sealed partial class WorkspaceState
     public BookViewScope Scope { get; set; } = BookViewScope.CurrentHtml;
     public BookSide ActiveSide { get; set; } = BookSide.Revision;
     public string? ActivePath { get; set; }
+    public bool GroupChangesByFile {get;set;}
     public bool ThreeWay { get; set; }
     public bool SyncScrolling { get; set; } = true;
     public bool FollowPdf { get; set; } = true;

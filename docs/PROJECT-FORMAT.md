@@ -118,3 +118,7 @@ are normalized. Missing values retain the legacy responsive reading geometry.
 `StackedSplits` optionally stores a per-source Code-above-Design preference.
 `DocumentViewState.SourceZoom` is a bounded Code scale factor, separate from
 SourceFontSize and document Zoom. Missing settings restore side-by-side and 1x.
+
+`GroupChangesByFile` optionally persists the review queue's role/resource grouping.
+The default is false; transient queries and review filters still affect visible
+results without changing comparison identities or book content.

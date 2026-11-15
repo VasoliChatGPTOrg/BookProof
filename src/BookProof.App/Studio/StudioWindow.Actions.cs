@@ -123,6 +123,7 @@ public sealed partial class StudioWindow
             switch(id)
             {
                 case "modify-style":case "new-style":await EditNamedStyleAsync(id=="new-style");break;
+                case "group-changes-file":State.GroupChangesByFile=!State.GroupChangesByFile;FilterLiveChanges();break;
                 case "compare-main":await SetComparisonContentAsync(TextScope.MainText);break;
                 case "compare-notes":await SetComparisonContentAsync(TextScope.Footnotes);break;
                 case "compare-all":await SetComparisonContentAsync(TextScope.All);break;

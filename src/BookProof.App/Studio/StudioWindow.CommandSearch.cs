@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("group-changes-file","Toggle Changes grouping by file","Review"),
         new("source-view-preferences","Code and Split preferences","View"),
         new("document-view-preferences","Document view preferences","View"),new("reset-document-view","Reset document paper and zoom","View"),
         new("hide-inspector","Hide Inspector","Panels"),new("balance-source-columns","Balance source columns","Workspace"),new("focus-source-divider","Resize source columns with keyboard","Workspace"),

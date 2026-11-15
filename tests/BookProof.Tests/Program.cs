@@ -1056,12 +1056,12 @@ await Test("Document reading geometry normalizes and persists independently for 
 await Test("Code appearance and Split orientation persist independently of reading zoom", async () =>
 {
     var book=await Html("<p>Code view settings are not book content.</p>");var state=new WorkspaceState();var view=state.ViewFor(BookSide.Revision,book.Documents[0].Path);
-    view.SourceFontSize=21;view.SourceZoom=1.7;view.Zoom=1.2;state.StackedSplits[BookSide.Revision]=true;
+    state.GroupChangesByFile=true;view.SourceFontSize=21;view.SourceZoom=1.7;view.Zoom=1.2;state.StackedSplits[BookSide.Revision]=true;
     var project=new ReviewProject {After=book,Workspace=state};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
     try
     {
         await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);var restored=loaded.Workspace.ViewFor(BookSide.Revision,book.Documents[0].Path);
-        Check(restored.SourceFontSize==21&&restored.SourceZoom==1.7&&restored.Zoom==1.2&&loaded.Workspace.StackedSplits[BookSide.Revision]);
+        Check(loaded.Workspace.GroupChangesByFile&&restored.SourceFontSize==21&&restored.SourceZoom==1.7&&restored.Zoom==1.2&&loaded.Workspace.StackedSplits[BookSide.Revision]);
         view.SourceZoom=double.NaN;Check(WorkspaceState.Restore(state,null,book,false).ViewFor(BookSide.Revision,book.Documents[0].Path).SourceZoom==1);
     }
     finally{File.Delete(path);}

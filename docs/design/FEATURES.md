@@ -135,7 +135,6 @@ PDF OCR and automatic proof of textual equivalence are not promised by these moc
 ## 10. Review queue and corrections — P0/P1 — M02/M05/M06/M08
 
 - [ ] REVIEW-01 Each Changes entry shows a concise excerpt, type, path, paragraph/line, and page when known.
-- [ ] REVIEW-02 Search, All/Pending/Reviewed filters, and grouping by file retain the selected change when it remains visible.
 - [ ] REVIEW-05 Accept retains the revision and records the decision; Reject/Restore original restores the exact baseline hunk. Use consistent command semantics.
 - [ ] REVIEW-08 Accept all in file and batch commands have an explicit scope, preview counts, and transactional Undo; never silently include hidden files.
 - [ ] REVIEW-09 Merge buttons/gutter arrows clearly show direction and accessible names; never overwrite the original.

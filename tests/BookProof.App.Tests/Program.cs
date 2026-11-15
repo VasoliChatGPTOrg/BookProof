@@ -2073,6 +2073,24 @@ Test("Stacked Split resizes vertically and persists Code appearance without chan
     studio.CloseTestSession();
 });
 
+Test("File grouping and review filters retain a visible change and search full resource paths", () =>
+{
+    var original=NavigationBook();var revision=Task.Run(async()=>
+    {var book=NavigationBook();await book.ReplaceDocumentSourceAsync("book.xhtml",book.GetDocumentSource("book.xhtml").Replace("OCR error","OCR mistake"));await book.ReplaceDocumentSourceAsync("second.xhtml",book.GetDocumentSource("second.xhtml").Replace("Paragraph 20:","Paragraph twenty:"));return book;}).GetAwaiter().GetResult();
+    var bytes=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,revision));Pump(studio.ExecuteAsync("sync-manual"));Pump(studio.ExecuteAsync("view-code"));
+    var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==2);list.SelectedIndex=1;Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);var selected=(TextChange)list.SelectedItem!;
+    var editor=studio.CodeEditors["Revision:second.xhtml"];Pump(studio.ExecuteAsync("group-changes-file"));studio.UpdateLayout();
+    Check(((TextChange)list.SelectedItem!).Fingerprint==selected.Fingerprint&&ReferenceEquals(editor,studio.CodeEditors["Revision:second.xhtml"]));
+    Check(studio.Commands["group-changes-file"].OfType<MenuItem>().Single().IsChecked&&studio.LeftHost.GetVisualDescendants().OfType<TextBlock>().Count(t=>t.Classes.Contains("studio-change-group"))==2);
+    var search=studio.FindControl<TextBox>("StudioChangeSearch")!;search.Text="second.xhtml";Dispatcher.UIThread.RunJobs();Check(list.ItemCount==1&&((TextChange)list.SelectedItem!).Fingerprint==selected.Fingerprint);
+    search.Text="";Dispatcher.UIThread.RunJobs();Pump(studio.ExecuteAsync("reviewed"));
+    studio.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex=2;Dispatcher.UIThread.RunJobs();Check(list.ItemCount==1&&((TextChange)list.SelectedItem!).Fingerprint==selected.Fingerprint);
+    studio.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex=1;Dispatcher.UIThread.RunJobs();Check(list.ItemCount==1&&((TextChange)list.SelectedItem!).Fingerprint!=selected.Fingerprint);
+    studio.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex=0;Dispatcher.UIThread.RunJobs();Check(list.ItemCount==2);
+    var path=Path.Combine(temp,"grouped-review.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));Check(studio.State.GroupChangesByFile&&bytes.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value))&&!studio.Session.HasDrafts);
+    studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

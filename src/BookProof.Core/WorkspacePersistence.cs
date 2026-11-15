@@ -13,7 +13,7 @@ public sealed partial class WorkspaceState
             Mode=Known(saved?.Mode,fallbackMode),Editor=Known(saved?.Editor,EditorView.Design),
             Flow=Known(saved?.Flow,DocumentFlow.Pages),Scope=Known(saved?.Scope,BookViewScope.CurrentHtml),
             ActiveSide=Known(saved?.ActiveSide,after!=null?BookSide.Revision:BookSide.Original),ActivePath=saved?.ActivePath,
-            ThreeWay=saved?.ThreeWay??false,SyncScrolling=saved?.SyncScrolling??true,FollowPdf=saved?.FollowPdf??true,
+            GroupChangesByFile=saved?.GroupChangesByFile??false,ThreeWay=saved?.ThreeWay??false,SyncScrolling=saved?.SyncScrolling??true,FollowPdf=saved?.FollowPdf??true,
             SyncGroup=saved?.SyncGroup is SyncPanes.Books or (SyncPanes.Pdf|SyncPanes.Original) or (SyncPanes.Pdf|SyncPanes.Revision) or SyncPanes.All?saved.SyncGroup:null,
             SyncMode=saved?.SyncMode is {} syncMode&&Enum.IsDefined(syncMode)?syncMode:null,
             ShowRuler=saved?.ShowRuler??false,DarkPaper=saved?.DarkPaper??false,RibbonCollapsed=saved?.RibbonCollapsed??false,InspectorPinned=saved?.InspectorPinned??false,NavigatorPinned=saved?.NavigatorPinned??false,

@@ -24,25 +24,44 @@ public sealed partial class StudioWindow
         var tools=this.FindControl<TabControl>("StudioToolTabs")!;
         if(State.Mode==WorkMode.Edit&&tools.SelectedIndex==0)tools.SelectedIndex=1;
     }
+    private readonly Dictionary<TextChange,string> _changeGroupHeaders=[];
+    private string ChangeFile(TextChange change)
+    {
+        var before=_liveComparison?.Before.BlockAt(change.BeforeStart)?.Document;
+        var after=_liveComparison?.After.BlockAt(change.AfterStart)?.Document;
+        return change.Kind=="Removed"?"Original · "+(before??"Unknown resource"):"Revision · "+(after??before??"Unknown resource");
+    }
     private void FilterLiveChanges()
     {
         var list=this.FindControl<ListBox>("StudioChanges")!;
         list.ItemTemplate ??= new FuncDataTemplate<TextChange>((change, _) =>
         {
             if(change==null)return new TextBlock();
-            var block=_liveComparison?.After.BlockAt(change.AfterStart)??_liveComparison?.Before.BlockAt(change.BeforeStart);
+            var block=change.Kind=="Removed"?_liveComparison?.Before.BlockAt(change.BeforeStart):_liveComparison?.After.BlockAt(change.AfterStart)??_liveComparison?.Before.BlockAt(change.BeforeStart);
             var title=$"{change.Number:00}  {change.Kind}";
+            var groupLabel=ChangeFile(change);
+            var row=new StackPanel {Spacing=4};
+            if(_changeGroupHeaders.TryGetValue(change,out var heading))row.Children.Add(new TextBlock {Text=heading,FontWeight=FontWeight.SemiBold,TextWrapping=TextWrapping.Wrap,Classes={"studio-change-group"}});
             var text=change.Kind=="Added"?change.AfterText:change.Kind=="Removed"?change.BeforeText:change.BeforeText+" → "+change.AfterText;
-            return new Border { Padding=new Thickness(4,8), BorderThickness=new Thickness(0,0,0,1), BorderBrush=this.FindResource("Studio.Border") as IBrush,
+            var border=new Border { Padding=new Thickness(4,8), BorderThickness=new Thickness(0,0,0,1), BorderBrush=this.FindResource("Studio.Border") as IBrush,
                 Child=Row(Glyph(change.Kind=="Added"?"plus":change.Kind=="Removed"?"reject":"edit"),new StackPanel { Spacing=4, Children={
                     Text(title,"strong"),Text(System.IO.Path.GetFileName(block?.Document??"")+" · "+(string.IsNullOrEmpty(block?.Label)?block?.Kind??"Text":block.Label),"muted"),
                     new TextBlock { Text=text, TextWrapping=TextWrapping.Wrap, MaxWidth=192, MaxLines=3, TextTrimming=TextTrimming.CharacterEllipsis } } }) };
+            AutomationProperties.SetName(border,groupLabel+" · "+title+" · "+text);ToolTip.SetTip(border,groupLabel);
+            row.Children.Add(border);return row;
         });
         var filter=this.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex;
         var query=this.FindControl<TextBox>("StudioChangeSearch")!.Text??"";
         var all=_liveComparison?.Changes??[];
         var visible=all.Where(c=>filter==0||(filter==1?!Session.Project.Reviewed.Contains(c.Fingerprint):Session.Project.Reviewed.Contains(c.Fingerprint)))
-            .Where(c=>(c.BeforeText+" "+c.AfterText+" "+c.Kind).Contains(query,StringComparison.OrdinalIgnoreCase)).ToList();
+            .Where(c=>(c.BeforeText+" "+c.AfterText+" "+c.Kind+" "+ChangeFile(c)+" "+_liveComparison?.Before.BlockAt(c.BeforeStart)?.Document+" "+_liveComparison?.After.BlockAt(c.AfterStart)?.Document).Contains(query,StringComparison.OrdinalIgnoreCase)).ToList();
+        _changeGroupHeaders.Clear();
+        if(State.GroupChangesByFile)
+        {
+            visible=visible.OrderBy(ChangeFile,StringComparer.Ordinal).ThenBy(c=>c.Number).ToList();
+            foreach(var group in visible.GroupBy(ChangeFile))_changeGroupHeaders[group.First()]=group.Key+" · "+group.Count()+(group.Count()==1?" change":" changes");
+        }
+        foreach(var menu in (Commands.GetValueOrDefault("group-changes-file")??[]).OfType<MenuItem>())menu.IsChecked=State.GroupChangesByFile;
         var wasRendering=_rendering;_rendering=true;
         try
         {

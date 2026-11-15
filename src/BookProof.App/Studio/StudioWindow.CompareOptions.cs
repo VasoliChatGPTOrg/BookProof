@@ -16,6 +16,7 @@ public sealed partial class StudioWindow
             scope.Items.Add(item);Track(id,item);
         }
         root.Items.Add(scope);
+        var grouping=new MenuItem {Header="Group changes by file",ToggleType=MenuItemToggleType.CheckBox};Track("group-changes-file",grouping);root.Items.Add(grouping);
         foreach(var (label,id) in new[]{("Semantic text","semantic"),("Source diff","source-diff"),("Ignore whitespace","ignore-whitespace"),("Include hidden","include-hidden")})
         {var item=new MenuItem { Header=label,Tag=id };root.Items.Add(item);Track(id,item);}
         return new Menu { Items={root},VerticalAlignment=VerticalAlignment.Center };
