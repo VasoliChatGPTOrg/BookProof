@@ -2105,6 +2105,35 @@ Test("Comparison update retains the original change anchor marks pending drafts 
     Check(bytes.All(r=>studio.Session.Project.Before!.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
 });
 
+Test("PDF reference rectangles require explicit coordinates follow zoom and never imply verification", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));studio.UpdateLayout();
+    var bytes=studio.Session.Project.PdfBytes!.ToArray();var reviewed=studio.Session.Project.Reviewed.ToArray();var image=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
+    Check(image.Region==null&&studio.Session.Project.PdfRegions.Count==0);
+    studio.PdfRegionDialogOverride=current=>Task.FromResult<PdfReferenceRegion?>(current with {X=.2,Y=.3,Width=.25,Height=.2});Pump(studio.ExecuteAsync("pdf-reference-region"));studio.UpdateLayout();
+    var region=image.Region!;Check(region is {X:.2,Y:.3,Width:.25,Height:.2}&&Math.Abs(image.RegionBounds.Width-image.Bounds.Width*.25)<.01&&reviewed.SequenceEqual(studio.Session.Project.Reviewed));
+    studio.ZoomSlider.Value=200;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();Check(image.Region==region&&Math.Abs(image.RegionBounds.Y-image.Bounds.Height*.3)<.01);
+    Pump(studio.ExecuteAsync("pdf-fit"));studio.UpdateLayout();
+    if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+    {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"pdf-reference-rectangle.png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    Pump(studio.ExecuteAsync("pdf-next"));Check(image.Region==null);Pump(studio.ExecuteAsync("pdf-previous"));Check(image.Region==region);
+    var path=Path.Combine(temp,"pdf-regions.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));
+    image=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();Check(image.Region==region&&studio.Session.Project.Reviewed.SequenceEqual(reviewed));
+    Pump(studio.ExecuteAsync("pdf-clear-region"));Check(image.Region==null);
+    var foreignHash=(region.SourceHash[0]=='A'?"B":"A")+region.SourceHash[1..];studio.Session.Project.PdfRegions.Add(region with {SourceHash=foreignHash});Pump(studio.RefreshLiveAsync());
+    image=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();Check(image.Region==null);studio.Session.Project.PdfRegions.Clear();
+    studio.PdfRegionDialogOverride=current=>Task.FromResult<PdfReferenceRegion?>(current with {X=.9,Width=.5});Pump(studio.ExecuteAsync("pdf-reference-region"));Check(image.Region==null&&studio.Session.Project.PdfRegions.Count==0);
+    studio.PdfRegionDialogOverride=current=>Task.FromResult<PdfReferenceRegion?>(current);Pump(studio.ExecuteAsync("pdf-reference-region"));Check(image.Region!=null);
+    Pump(studio.LoadLivePdfAsync(bytes.ToArray(),"replacement.pdf"));Check(studio.Session.Project.PdfRegions.Count==0&&bytes.SequenceEqual(studio.Session.Project.PdfBytes));studio.CloseTestSession();
+});
+
+Test("PDF region dialog rejects empty and out-of-page coordinates", () =>
+{
+    var dialog=new PdfRegionDialog(new(new string('A',64),1,.1,.1,.2,.2),3);dialog.Show();Dispatcher.UIThread.RunJobs();
+    Check(dialog.FindControl<Button>("RegionApply")!.IsEnabled);dialog.FindControl<NumericUpDown>("RegionX")!.Value=95;Dispatcher.UIThread.RunJobs();Check(!dialog.FindControl<Button>("RegionApply")!.IsEnabled);
+    dialog.FindControl<NumericUpDown>("RegionX")!.Value=10;dialog.FindControl<NumericUpDown>("RegionWidth")!.Value=0;Dispatcher.UIThread.RunJobs();Check(!dialog.FindControl<Button>("RegionApply")!.IsEnabled);dialog.Close();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");

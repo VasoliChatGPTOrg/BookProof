@@ -13,6 +13,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Home ribbon, semantic style gallery, selected paragraph, and Inspector | [Home and styles](home-styles.png) |
 | Word-style modification with simultaneous visual and clean CSS previews | [Modify style](modify-style.png) |
 | Distinct printed EPUB label and independent physical PDF index in the global status | [Source numbering](source-position-numbering.png) |
+| Explicit coordinate-backed, source-bound scan annotation without automatic verification | [PDF reference rectangle](pdf-reference-rectangle.png) |
 | Original PDF, original text, and revised EPUB | [Three-way comparison](three-way.png) |
 | Dark application chrome with original book colors on light paper | [Dark UI, light paper](dark-light-paper.png) |
 | Dark application chrome with a separate dark reading surface | [Dark UI, dark paper](dark-dark-paper.png) |

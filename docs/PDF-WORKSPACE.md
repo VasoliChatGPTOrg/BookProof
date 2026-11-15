@@ -113,3 +113,19 @@ changes both levels of dividers by keyboard, checks actual editor identity and
 pending draft/selection, changes input ownership between the groups, and hides the
 PDF while retaining the book session. Free tool-window docking, arbitrary tab
 rearrangement and floating remain separate WORK requirements.
+
+## Coordinate-backed reference regions (PDF-09)
+
+Right-click the scan or use command search → Set PDF reference rectangle. Enter
+X/Y/width/height as percentages of the actual scanned image from its top-left.
+Only an explicit valid nonempty rectangle creates a highlight; a page anchor,
+selected text change, PDF opening or synchronization never invents a word box.
+These are manually supplied coordinates, not OCR output or automatic word matching.
+
+The view-only overlay follows the image during zoom/pan and appears only on its
+recorded physical page. It is bound to the SHA-256 identity of the exact PDF bytes.
+Its project metadata survives hide/show and reopening; replacing a scan resets the
+regions. Invalid, missing or different-source coordinates are not displayed.
+Clear reference rectangle removes the current page's annotation. Selecting a
+rectangle never marks a review decision or PDF verification and never changes
+EPUB markup, original resources or the input PDF bytes.

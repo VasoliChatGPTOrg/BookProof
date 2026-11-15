@@ -1091,6 +1091,14 @@ await Test("Incremental comparison falls back for repeated anchors and invalidat
     var options=new CompareOptions(IgnoreWhitespace:false);var changed=ComparisonEngine.Update(updated,before,after,options);Check(changed.Changes.SequenceEqual(ComparisonEngine.Compare(before,after,options).Changes));
     using var cancel=new CancellationTokenSource();cancel.Cancel();try{ComparisonEngine.Update(old,before,after,new(),cancel.Token);throw new Exception("Ignored cancellation");}catch(OperationCanceledException){}
 });
+await Test("PDF reference rectangles validate explicit coordinates and persist their exact source identity", async () =>
+{
+    var hash=new string('A',64);var region=new PdfReferenceRegion(hash,2,.1,.2,.3,.4);Check(region.IsValid(3));
+    Check(!(region with {X=.9}).IsValid(3)&&!(region with {Width=0}).IsValid(3)&&!(region with {Y=double.NaN}).IsValid(3)&&!region.IsValid(1)&&!(region with {SourceHash="bad"}).IsValid(3));
+    var project=new ReviewProject {PdfRegions=[region]};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try{await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(loaded.PdfRegions.Single()==region);}
+    finally{File.Delete(path);}
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

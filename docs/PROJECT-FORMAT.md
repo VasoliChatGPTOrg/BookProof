@@ -122,3 +122,8 @@ SourceFontSize and document Zoom. Missing settings restore side-by-side and 1x.
 `GroupChangesByFile` optionally persists the review queue's role/resource grouping.
 The default is false; transient queries and review filters still affect visible
 results without changing comparison identities or book content.
+
+Optional `PdfRegions` metadata records explicit normalized reference rectangles,
+physical page indices and the exact PDF content hash. It is independent of EPUB
+content, page calibration and review flags. Regions are validated against the
+loaded scan before display; older projects have no regions.

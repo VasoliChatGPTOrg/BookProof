@@ -8,6 +8,7 @@ public sealed class ReviewProject
     public Book? Before { get; set; }
     public Book? After { get; set; }
     public byte[]? PdfBytes { get; set; }
+    public List<PdfReferenceRegion> PdfRegions {get;set;}=[];
     public string? PdfName { get; set; }
     public int PdfPage { get; set; } = 1;
     public PageMapping PageMapping { get; set; } = new();
@@ -26,7 +27,7 @@ public sealed class ReviewProject
             using (var zip = new ZipArchive(output, ZipArchiveMode.Create))
             {
                 var workspace=WorkspaceState.Restore(Workspace,Before,After,PdfBytes!=null);
-                var manifest = new ProjectManifest(2, Before?.Name, After?.Name, PdfName, PdfPage, Options, Profile, PageMapping, Reviewed,JsonSerializer.SerializeToElement(workspace,ValidationProfile.JsonOptions));
+                var manifest = new ProjectManifest(2, Before?.Name, After?.Name, PdfName, PdfPage, Options, Profile, PageMapping, Reviewed,JsonSerializer.SerializeToElement(workspace,ValidationProfile.JsonOptions),PdfRegions);
                 await Write("project.json", JsonSerializer.SerializeToUtf8Bytes(manifest, ValidationProfile.JsonOptions));
                 if (Before != null) await Write("before.bin", await Before.ExportBytesAsync());
                 if (After != null) await Write("after.bin", await After.ExportBytesAsync());
@@ -51,7 +52,7 @@ public sealed class ReviewProject
         var json = await Read("project.json") ?? throw new InvalidDataException("Not a BookProof project.");
         var manifest = JsonSerializer.Deserialize<ProjectManifest>(json, ValidationProfile.JsonOptions) ?? throw new InvalidDataException("Invalid project manifest.");
         if (manifest.Version is not (1 or 2)) throw new InvalidDataException("Unsupported project version.");
-        var project = new ReviewProject { Options = manifest.Options, Profile = manifest.Profile, PageMapping = manifest.Mapping, Reviewed = manifest.Reviewed, PdfName = manifest.PdfName, PdfPage = manifest.PdfPage };
+        var project = new ReviewProject { Options = manifest.Options, Profile = manifest.Profile, PdfRegions=manifest.PdfRegions?.Where(r=>r!=null).ToList()??[], PageMapping = manifest.Mapping, Reviewed = manifest.Reviewed, PdfName = manifest.PdfName, PdfPage = manifest.PdfPage };
         if (manifest.BeforeName != null) project.Before = await LoadBook(manifest.BeforeName,"before.bin","before-assets/");
         if (manifest.AfterName != null) project.After = await LoadBook(manifest.AfterName,"after.bin","after-assets/");
         foreach (var (prefix, book) in new[] { ("before-assets/", project.Before), ("after-assets/", project.After) })
@@ -99,5 +100,5 @@ public sealed class ReviewProject
             await using var stream = entry.Open(); using var memory = new MemoryStream(); await stream.CopyToAsync(memory); return memory.ToArray();
         }
     }
-    private sealed record ProjectManifest(int Version, string? BeforeName, string? AfterName, string? PdfName, int PdfPage, CompareOptions Options, ValidationProfile Profile, PageMapping Mapping, HashSet<string> Reviewed,JsonElement? Workspace=null);
+    private sealed record ProjectManifest(int Version, string? BeforeName, string? AfterName, string? PdfName, int PdfPage, CompareOptions Options, ValidationProfile Profile, PageMapping Mapping, HashSet<string> Reviewed,JsonElement? Workspace=null,List<PdfReferenceRegion>? PdfRegions=null);
 }

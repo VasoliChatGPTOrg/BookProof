@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("pdf-reference-region","Set PDF reference rectangle","PDF"),new("pdf-clear-region","Clear PDF reference rectangle","PDF"),
         new("group-changes-file","Toggle Changes grouping by file","Review"),
         new("source-view-preferences","Code and Split preferences","View"),
         new("document-view-preferences","Document view preferences","View"),new("reset-document-view","Reset document paper and zoom","View"),
@@ -53,6 +54,7 @@ public sealed partial class StudioWindow
         if(id is "save" or "export")return FileCommandUnavailable(id);
         if(id.StartsWith("select-style:",StringComparison.Ordinal))return CanApplyNamedStyle()?null:"Select a writable revision paragraph first.";
         if(id is "set-anchor" or "remove-anchor" or "reset-anchors")return PdfAnchorUnavailable(id);
+        if(id is "pdf-reference-region" or "pdf-clear-region")return PdfRegionUnavailable();
         if(id.StartsWith("pdf-",StringComparison.Ordinal))return Session.Project.PdfBytes==null?"Open an original PDF first.":null;
         return id switch {
             "export" or "modify-style" or "new-style" or "mode-edit"=>after==null?"Open a revision EPUB first.":null,
