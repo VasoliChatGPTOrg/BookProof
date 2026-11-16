@@ -70,6 +70,8 @@ public sealed partial class StudioWindow
     {
         var available=State.EffectiveSyncGroup&VisibleSyncPanes;
         if(!available.HasFlag(ActiveSyncPane))return "The active pane is outside the visible synchronization group.";
+        foreach(var (side,pane) in new[]{(BookSide.Original,SyncPanes.Original),(BookSide.Revision,SyncPanes.Revision)})
+            if(available.HasFlag(pane)&&Session.BookFor(side) is {} book&&State.ResourceFor(side,book)==null)return "Open a document in each selected book source before synchronizing.";
         var count=Enum.GetValues<SyncPanes>().Where(v=>v is SyncPanes.Original or SyncPanes.Revision or SyncPanes.Pdf).Count(v=>available.HasFlag(v));
         return count<2?"Show and load at least two selected sources to synchronize.":null;
     }

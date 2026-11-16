@@ -16,6 +16,12 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Explicit empty document lists preserve closed views while retaining resources and inactive editor context", async () =>
+{
+    var book=await Html("<p>Retained book.</p>",name:"closed.html");var state=new WorkspaceState {Mode=WorkMode.Compare,ActiveSide=BookSide.Original,ActivePath=null};state.OpenDocuments[BookSide.Original]=[];state.ViewFor(BookSide.Original,"closed.html").SelectionStart=4;state.ViewFor(BookSide.Original,"closed.html").SelectionEnd=10;var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try{await new ReviewProject {Before=book,Workspace=state}.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(loaded.Workspace.ActivePath==null&&loaded.Workspace.OpenDocuments[BookSide.Original].Count==0&&loaded.Workspace.ResourceFor(BookSide.Original,loaded.Before!)==null&&loaded.Workspace.ViewFor(BookSide.Original,"closed.html").SelectionStart==4&&loaded.Before!.GetDocumentSource("closed.html")==book.GetDocumentSource("closed.html"));loaded.Workspace.ActivePath="closed.html";Check(loaded.Workspace.OpenDocumentPathsFor(BookSide.Original,loaded.Before).SequenceEqual(new[]{"closed.html"}));}finally{File.Delete(path);}
+});
+
 await Test("Versioned project manifests retain review proof calibration profile and independent editor locations together", async () =>
 {
     var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var before=await Book.LoadAsync(Path.Combine(samples,"original.html"));var after=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));var pdf=await File.ReadAllBytesAsync(Path.Combine(samples,"source.pdf"));var options=new CompareOptions(false,false,true,TextScope.All);var comparison=ComparisonEngine.Compare(before,after,options);var change=comparison.Changes.First();var marker=comparison.Before.Pages.First();var region=new PdfReferenceRegion(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(pdf)),2,.1,.2,.3,.4);var proof=new PdfVerification(change.Fingerprint,region.SourceHash,2,change.BeforeStart,change.BeforeLength,change.AfterStart,change.AfterLength,"original.html","book.xhtml","versioned-calibration",region,DateTimeOffset.Parse("2026-11-16T12:00:00Z"),TextScope.All);

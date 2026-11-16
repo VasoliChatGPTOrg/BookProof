@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**121 completed · 70 remaining · 191 total**
+**122 completed · 69 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -9,7 +9,7 @@
 |:---:|---|---:|---:|
 | ☑ | Application shell | 12 | 0 |
 | ☑ | Workspace state | 10 | 0 |
-| ☐ | Tabs and docking | 3 | 7 |
+| ☐ | Tabs and docking | 4 | 6 |
 | ☐ | WYSIWYG and rendering | 1 | 9 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
@@ -65,7 +65,6 @@ Acceptance: Open the same edited paragraph in every supported editor/work mode w
 
 ## 3. Document tabs and dockable workspace — P1 — M03/M04/M06/M08
 
-- [ ] WORK-01 Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip.
 - [ ] WORK-02 Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions.
 - [ ] WORK-03 Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts.
 - [ ] WORK-05 Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float.
@@ -231,7 +230,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**121 completed · 70 remaining · 191 total**
+**122 completed · 69 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -259,7 +258,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [MODE-08](COMPLETED.md) | Workspace state | Split uses one document session, two views, and one dirty/Undo model rather than two divergent document copies. |
 | ☑ | [MODE-09](COMPLETED.md) | Workspace state | Distinguish Current HTML/Entire EPUB view scope from Main text/Footnotes/Main + footnotes comparison content scope. |
 | ☑ | [MODE-10](COMPLETED.md) | Workspace state | Persist modes and focus in the project or local session with versioning and a safe fallback for older projects. |
-| ☐ | [WORK-01](FEATURES.md) | Tabs and docking | Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip. |
+| ☑ | [WORK-01](COMPLETED.md) | Tabs and docking | Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip. |
 | ☐ | [WORK-02](FEATURES.md) | Tabs and docking | Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions. |
 | ☐ | [WORK-03](FEATURES.md) | Tabs and docking | Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts. |
 | ☑ | [WORK-04](COMPLETED.md) | Tabs and docking | Support multiple editor groups and resizable splitters for two or three simultaneous sources. |

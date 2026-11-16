@@ -20,8 +20,8 @@ public sealed partial class StudioWindow
     {text.Text=value;ToolTip.SetTip(text,value);AutomationProperties.SetName(text,value);}
     private TabItem DocumentTab(BookSide side,string path)
     {
-        var tab=new TabItem {Header=ChromeText(System.IO.Path.GetFileName(path),maxWidth:190),MaxWidth=230,Tag=new DocumentLocation(side,path)};
-        var label=$"{side} · {path}";ToolTip.SetTip(tab,label);AutomationProperties.SetName(tab,label);UpdateDocumentTabState(tab);return tab;
+        var tab=new TabItem {Classes={"studio-document-tab"},Header=ChromeText(System.IO.Path.GetFileName(path),maxWidth:190),MaxWidth=230,Tag=new DocumentLocation(side,path)};
+        var label=$"{side} · {path}";ToolTip.SetTip(tab,label);AutomationProperties.SetName(tab,label);UpdateDocumentTabState(tab);AttachDocumentTab(tab,new(side,path));return tab;
     }
     private static IDataTemplate TreeChromeHeader(TreeView tree,int depth)=>new FuncDataTemplate<string>((value,_)=>
     {

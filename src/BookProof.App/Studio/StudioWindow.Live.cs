@@ -73,11 +73,9 @@ public sealed partial class StudioWindow
             RefreshBookExplorer();
             DocumentTabs.Items.Clear();
             var activeBook = Session.BookFor(State.ActiveSide) ?? after ?? before;
-            if (State.ActivePath == null || activeBook?.Resources.ContainsKey(State.ActivePath) != true)
-                State.ActivePath = activeBook?.Documents.FirstOrDefault()?.Path;
             if (activeBook == after) State.ActiveSide = BookSide.Revision;
             if (activeBook == before) State.ActiveSide = BookSide.Original;
-            if(activeBook!=null)State.ActivePath=State.ResourceFor(State.ActiveSide,activeBook);
+            State.ActivePath=activeBook==null?null:State.ResourceFor(State.ActiveSide,activeBook);
             State.Editor=State.ActivePath==null?EditorView.Design:State.ViewFor(State.ActiveSide,State.ActivePath).Editor??EditorView.Design;
             foreach (var path in activeBook==null?[]:State.OpenDocumentPathsFor(State.ActiveSide,activeBook))
                 DocumentTabs.Items.Add(DocumentTab(State.ActiveSide,path));
@@ -122,9 +120,10 @@ public sealed partial class StudioWindow
     private Control BuildBookPane(BookSide side,string? title=null)
     {
         var book = Session.BookFor(side)!;
-        var path = State.ResourceFor(side,book)!;
+        var path = State.ResourceFor(side,book);
+        if(path==null)return SourcePane(title??(side==BookSide.Original?"ORIGINAL":"REVISION"),book.Name,new StackPanel {Margin=new Thickness(20),Spacing=12,Children={new TextBlock {Text="No document open. Choose a resource from Book.",TextWrapping=TextWrapping.Wrap},Cmd("focus-book","Choose a document","outline")}},role:side==BookSide.Original?"Read-only":"Editable");
         var buffers = State.Scope==BookViewScope.EntireEpub
-            ? book.Documents.Concat(book.AuxiliaryDocuments.Where(d=>State.Documents.ContainsKey(side+":"+d.Path)))
+            ? book.Documents.Concat(book.AuxiliaryDocuments.Where(d=>State.OpenDocuments.GetValueOrDefault(side)?.Contains(d.Path)==true))
                 .Select(d=>Session.Open(side,d.Path)).ToArray()
             : [Session.Open(side,path)];
         var presentation=State.ViewFor(side,path).Editor??EditorView.Design;

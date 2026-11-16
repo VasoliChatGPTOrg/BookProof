@@ -32,6 +32,10 @@ zero steps; test, desktop and release jobs were skipped.
 
 ## Current implementation batch
 
-**0 / 10 features since the verified checkpoint.** No pending feature IDs yet.
+**1 / 10 features since the verified checkpoint.**
+
+| Feature | Implementation | Verification |
+|---|---|---|
+| WORK-01 | Document tab closing, scoped draft prompts and empty view persistence | Pending checkpoint 131 |
 Each next feature is implemented with tests, committed and pushed; its test
 execution is deferred until feature 131 completes this batch.

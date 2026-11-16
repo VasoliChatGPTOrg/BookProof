@@ -101,7 +101,10 @@
         <Grid>
         <Border Name="TabSurface" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1">
           <Grid RowDefinitions="*,3">
-            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Width="22" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False"/>
+            </Grid>
             <Border Name="SelectionLine" Grid.Row="1" Background="{DynamicResource Studio.Accent}" IsVisible="False"/>
           </Grid>
         </Border>
@@ -116,6 +119,7 @@
   </Style>
   <Style Selector="Window.studio TabItem:selected"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{DynamicResource Studio.Accent}"/></Style>
   <Style Selector="Window.studio TabItem:selected /template/ Border#SelectionLine"><Setter Property="IsVisible" Value="True"/></Style>
+  <Style Selector="Window.studio TabItem.studio-document-tab /template/ Button#CloseDocumentButton"><Setter Property="IsVisible" Value="True"/></Style>
   <Style Selector="Window.studio TabItem:focus-visible /template/ Border#FocusOutline"><Setter Property="IsVisible" Value="True"/></Style>
   <Style Selector="Window.studio Button:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="2"/></Style>
   <Style Selector="Window.studio TabItem.studio-draft"><Setter Property="FontStyle" Value="Italic"/></Style>

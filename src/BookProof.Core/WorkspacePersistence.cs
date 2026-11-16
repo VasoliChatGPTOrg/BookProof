@@ -82,7 +82,7 @@ public sealed partial class WorkspaceState
             }
         }
         var active=state.ActiveSide==BookSide.Original?before:after;
-        if(active==null||!IsTextResource(active,state.ActivePath))state.ActivePath=active?.Documents.FirstOrDefault()?.Path;
+        if(active==null||!IsTextResource(active,state.ActivePath))state.ActivePath=saved?.OpenDocuments?.GetValueOrDefault(state.ActiveSide) is {Count:0}?null:active?.Documents.FirstOrDefault()?.Path;
         foreach(var (side,book) in new[]{(BookSide.Original,before),(BookSide.Revision,after)})
         {
             if(book==null)continue;
@@ -90,8 +90,8 @@ public sealed partial class WorkspaceState
             if(saved?.ReadingResources?.TryGetValue(side,out var readingPath)==true&&IsTextResource(book,readingPath)&&state.ViewFor(side,readingPath).Reading!=null)state.ReadingResources[side]=readingPath;
             if(saved?.CodeReadingResources?.TryGetValue(side,out var codePath)==true&&IsTextResource(book,codePath)&&state.ViewFor(side,codePath).CodeReading!=null)state.CodeReadingResources[side]=codePath;
             if(saved?.DesignReadingResources?.TryGetValue(side,out var designPath)==true&&book.AllDocuments.Any(d=>d.Path==designPath)&&state.ViewFor(side,designPath).DesignReading!=null)state.DesignReadingResources[side]=designPath;
-            state.ResourceFor(side,book);
             state.OpenDocuments[side]=saved?.OpenDocuments?.GetValueOrDefault(side)?.ToList()??book.Documents.Select(document=>document.Path).ToList();
+            state.ResourceFor(side,book);
             state.OpenDocumentPathsFor(side,book);
         }
         if(state.ActivePath is {} selected)
@@ -111,16 +111,17 @@ public sealed partial class WorkspaceState
         var paths=(OpenDocuments.GetValueOrDefault(side)??book.Documents.Select(document=>document.Path).ToList()).Where(Available).Distinct(StringComparer.Ordinal).ToList();
         var active=side==ActiveSide?ActivePath:ActiveResources.GetValueOrDefault(side);
         if(Available(active)&&!paths.Contains(active!,StringComparer.Ordinal))paths.Add(active!);
-        if(paths.Count==0&&book.Documents.FirstOrDefault() is {} first)paths.Add(first.Path);
         OpenDocuments[side]=paths;return paths;
     }
 
     public string? ResourceFor(BookSide side,Book book)
     {
         bool Available(string? candidate)=>Scope==BookViewScope.EntireEpub?book.AllDocuments.Any(d=>d.Path==candidate):IsTextResource(book,candidate);
+        if(OpenDocuments.GetValueOrDefault(side) is {Count:0}&&(side!=ActiveSide||!Available(ActivePath)))
+        {ActiveResources.Remove(side);if(side==ActiveSide)ActivePath=null;return null;}
         var path=side==ActiveSide&&Available(ActivePath)?ActivePath:
             ActiveResources.TryGetValue(side,out var saved)&&Available(saved)?saved:
-            Available(ActivePath)?ActivePath:book.Documents.FirstOrDefault()?.Path;
+            OpenDocuments.GetValueOrDefault(side)?.FirstOrDefault(Available)??(Available(ActivePath)?ActivePath:book.Documents.FirstOrDefault()?.Path);
         if(path!=null){ActiveResources[side]=path;if(side==ActiveSide)ActivePath=path;}return path;
     }
 

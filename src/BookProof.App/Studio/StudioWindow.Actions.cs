@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
         AttachFindActions();
         AttachZoomActions();
         AttachPdfAlignmentActions();
-        AttachCommandSearch();
+        AttachCommandSearch();AttachDocumentTabActions();
         AttachRibbonActions();
         DocumentTabs.SelectionChanged += async (_, _) =>
         {
@@ -202,6 +202,7 @@ public sealed partial class StudioWindow
                     var current=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);current?.Discard();await RefreshLiveAsync();break;
                 case "undo":await UndoOrRedoAsync(false);break;
                 case "redo":await UndoOrRedoAsync(true);break;
+                case "close-document":if(!_pdfFocused&&State.ActivePath is {} closing)await CloseDocumentTabAsync(new(State.ActiveSide,closing));else GlobalStatus.Text="Select an open book document to close.";break;
                 case "save":await SaveLiveAsync();break;
                 case "export":await ExportLiveAsync();break;
                 case "open-project":

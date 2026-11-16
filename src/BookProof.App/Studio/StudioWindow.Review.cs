@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     {
         State.Mode=mode;Ribbon.SelectedIndex=mode==WorkMode.Edit?1:3;
         if(mode==WorkMode.Edit&&Session.Project.After is {} revision)
-        {State.ActiveSide=BookSide.Revision;State.PdfFocused=false;State.ActivePath=State.ResourceFor(BookSide.Revision,revision);}
+        {State.ActiveSide=BookSide.Revision;State.PdfFocused=false;State.ActivePath=State.ActiveResources.GetValueOrDefault(BookSide.Revision);State.ActivePath=State.ResourceFor(BookSide.Revision,revision);}
         this.FindControl<TabControl>("StudioNavigator")!.SelectedIndex=mode==WorkMode.Edit?1:0;
         this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=mode==WorkMode.Edit?1:0;
         UpdateWorkModeControls();
@@ -118,6 +118,7 @@ public sealed partial class StudioWindow
         var code=State.Editor==EditorView.Code;
         foreach(var item in (Commands.GetValueOrDefault("ruler")??[]).OfType<MenuItem>()){item.ToggleType=MenuItemToggleType.CheckBox;item.IsChecked=State.ShowRuler;}
         var content=Session.BookFor(State.ActiveSide)?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
+        foreach(var control in Commands.GetValueOrDefault("view-code")??[])control.IsEnabled=State.ActivePath!=null&&!_pdfFocused;
         foreach(var id in new[]{"view-split","view-design"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=content&&!_pdfFocused;
         foreach(var id in new[]{"pages","ruler"})
             foreach(var control in Commands.GetValueOrDefault(id)??[])
