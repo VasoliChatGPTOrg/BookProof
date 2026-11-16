@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**125 completed · 66 remaining · 191 total**
+**126 completed · 65 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -9,7 +9,7 @@
 |:---:|---|---:|---:|
 | ☑ | Application shell | 12 | 0 |
 | ☑ | Workspace state | 10 | 0 |
-| ☐ | Tabs and docking | 7 | 3 |
+| ☐ | Tabs and docking | 8 | 2 |
 | ☐ | WYSIWYG and rendering | 1 | 9 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
@@ -67,7 +67,6 @@ Acceptance: Open the same edited paragraph in every supported editor/work mode w
 
 - [ ] WORK-02 Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions.
 - [ ] WORK-08 Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes.
-- [ ] WORK-09 Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop.
 
 Acceptance: Moving, floating, hiding, or restoring a panel retains document content, pending drafts, selection, and accessible navigation.
 
@@ -227,7 +226,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**125 completed · 66 remaining · 191 total**
+**126 completed · 65 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -263,7 +262,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [WORK-06](COMPLETED.md) | Tabs and docking | Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats. |
 | ☑ | [WORK-07](COMPLETED.md) | Tabs and docking | Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout. |
 | ☐ | [WORK-08](FEATURES.md) | Tabs and docking | Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes. |
-| ☐ | [WORK-09](FEATURES.md) | Tabs and docking | Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop. |
+| ☑ | [WORK-09](COMPLETED.md) | Tabs and docking | Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop. |
 | ☑ | [WORK-10](COMPLETED.md) | Tabs and docking | At narrower widths, collapse secondary panels while keeping the central text readable. |
 | ☐ | [DESIGN-01](FEATURES.md) | WYSIWYG and rendering | Implement an editable rich-text revision view rather than only a read-only text projection. |
 | ☐ | [DESIGN-02](FEATURES.md) | WYSIWYG and rendering | Read and write semantic XHTML while preserving IDs, references, inline boundaries, footnotes, page markers, and unknown permitted structures. |

@@ -82,6 +82,16 @@ public sealed partial class StudioWindow
         switch(action){case "left":ToolDock.Dock(id,DockRegion.Left);break;case "right":ToolDock.Dock(id,DockRegion.Right);break;case "bottom":ToolDock.Dock(id,DockRegion.Bottom);break;case "float":ToolDock.Float(id);break;case "hide":ToolDock.Hide(id);break;case "pin":ToolDock.Pin(id,!ToolDock.IsPinned(id));break;case "show":SelectToolPane(id);break;}
         UpdateDockRegions();GlobalStatus.Text=id+" panel · "+action;
     }
+    private IEnumerable<CommandDefinition> ToolDockCommandDefinitions()
+    {
+        foreach(var id in ToolDock?.PaneIds??[])
+            foreach(var action in new[]{"show","left","right","bottom","float","pin","hide"})
+            {
+                var verb=action is "left" or "right" or "bottom"?"Dock "+action:char.ToUpperInvariant(action[0])+action[1..];
+                yield return new("tool:"+action+":"+id,verb+" "+id.Replace('-',' ')+" panel","Panels");
+            }
+    }
+
     private void OpenToolDockOptions()
     {
         if(ToolDock==null)return;var menu=new ContextMenu();

@@ -2569,6 +2569,20 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Closing floating production tools returns them to their original group slot once and retains live controls and draft selection", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("current-html"));Pump(studio.ExecuteAsync("view-code"));var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Text+="<!-- float close keeps draft -->";editor.Select(12,4);var draft=editor.Text;var tabs=studio.FindControl<TabControl>("StudioToolTabs")!;var order=tabs.Items.OfType<TabItem>().Select(tab=>tab.Tag as string).ToArray();var find=studio.FindControl<TextBox>("StudioFind")!;
+    for(var attempt=0;attempt<3;attempt++)
+    {Pump(studio.ExecuteAsync("tool:float:find"));var window=studio.ToolDock!.FloatingWindow("find")!;Pump(studio.ExecuteAsync("tool:float:find"));Check(ReferenceEquals(window,studio.ToolDock.FloatingWindow("find")));window.Close();Dispatcher.UIThread.RunJobs();Check(!studio.ToolDock.IsFloating("find")&&tabs.Items.OfType<TabItem>().Select(tab=>tab.Tag as string).SequenceEqual(order)&&ReferenceEquals(find,studio.FindControl<TextBox>("StudioFind"))&&editor.Text==draft&&editor.SelectionStart==12&&editor.SelectionLength==4);}
+    studio.CloseTestSession();
+});
+Test("Canceled owner closing keeps floating tool redocking active and search exposes every pane action without pointer dragging", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- canceled owner close -->");studio.ConfirmChoiceOverride=()=>Task.FromResult("cancel");
+    foreach(var action in new[]{"show","left","right","bottom","float","pin","hide"})Check(studio.SearchCommandsFor(action+" find").Any(match=>match.Id=="tool:"+action+":find"));
+    Pump(studio.ExecuteAsync("tool:float:find"));var window=studio.ToolDock!.FloatingWindow("find")!;studio.Close();Dispatcher.UIThread.RunJobs();Check(studio.IsVisible&&window.IsVisible&&buffer.Modified);window.Close();Dispatcher.UIThread.RunJobs();Check(!studio.ToolDock.IsFloating("find")&&!studio.ToolDock.IsHidden("find")&&buffer.Modified);Pump(studio.ExecuteAsync("tool:right:find"));Check(studio.ToolDock.RegionFor("find")==DockRegion.Right);Pump(studio.ExecuteAsync("tool:hide:find"));Check(studio.ToolDock.IsHidden("find"));Pump(studio.ExecuteAsync("tool:show:find"));Check(!studio.ToolDock.IsHidden("find"));studio.CloseTestSession();
+});
+
 Test("Docked hidden and floating Find keeps live draft search controls and result navigation connected", () =>
 {
     var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();var bytes=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("current-html"));Pump(studio.ExecuteAsync("view-code"));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- unique-floating-needle -->");var field=studio.FindControl<TextBox>("StudioFind")!;var results=studio.FindControl<ListBox>("StudioFindResults")!;

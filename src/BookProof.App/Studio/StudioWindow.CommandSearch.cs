@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
 
     internal IReadOnlyList<CommandMatch> SearchCommandsFor(string query)
     {
-        var definitions=SearchCommands.AsEnumerable();
+        var definitions=SearchCommands.Concat(ToolDockCommandDefinitions());
         if(Session.Project.After is {} book)definitions=definitions.Concat(BookStyles.Catalog(book).Select(s=>new CommandDefinition("select-style:"+s.Id,"Apply style: "+s.Name,"Styles")));
         var terms=query.Split(' ',StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries);
         static string Compact(string value)=>new(value.Where(char.IsLetterOrDigit).ToArray());
@@ -74,6 +74,7 @@ public sealed partial class StudioWindow
         if(id is "source-toggle-fold" or "source-collapse-folds" or "source-expand-folds")return SourceFoldingUnavailable();
         if(id is "source-match-bracket" or "source-go-line" or "source-match-tag" or "source-open-reference" or "source-find" or "source-replace")return SourceNavigationUnavailable(id);
         if(id is "language" or "element-language" or "document-language")return LanguageUnavailable(id!="element-language");
+        if(id.StartsWith("tool:",StringComparison.Ordinal))return ToolDock==null||_closingDocument?"Wait for the current tool or document operation.":null;
         if(id.StartsWith("layout-",StringComparison.Ordinal))return WorkspaceLayoutUnavailable(id);
         if(id=="show-blocking-error")return BlockingFileIssue()==null?"No blocking source or validation error is available.":null;
         if(id is "move-tab-left" or "move-tab-right")return _pdfFocused||State.ActivePath==null?"Select an open book document to reorder.":null;

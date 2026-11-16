@@ -40,7 +40,7 @@ public sealed class DockWorkspace
 
     public DockWorkspace(Window owner, Grid container, params (string Id, string Title, Control Content, DockRegion Region)[] panes)
     {
-        _owner = owner;
+        _owner = owner;AttachClosingIntent();
         container.Children.Clear();
         container.Children.Add(_grid);
         foreach (var region in Enum.GetValues<DockRegion>())
@@ -71,7 +71,7 @@ public sealed class DockWorkspace
 
     public DockWorkspace(Window owner,Grid coordinateRoot,IReadOnlyDictionary<DockRegion,TabControl> regions,params (string Id,string Title,TabItem Tab,DockRegion Region)[] panes)
     {
-        _owner=owner;_grid=coordinateRoot;_externalRegions=true;
+        _owner=owner;_grid=coordinateRoot;_externalRegions=true;AttachClosingIntent();
         foreach(var (region,tabs) in regions){_regions[region]=tabs;_defaults[region]=panes.Where(pane=>pane.Region==region).Select(pane=>pane.Id).ToArray();tabs.SelectionChanged+=(_,args)=>{if(!ReferenceEquals(args.Source,tabs))return;LastSelectedId=(tabs.SelectedItem as TabItem)?.Tag as string;LayoutChanged?.Invoke();};}
         foreach(var (id,title,tab,region) in panes)
         {
@@ -94,6 +94,15 @@ public sealed class DockWorkspace
         var pin=new MenuItem {Header="Pin panel",ToggleType=MenuItemToggleType.CheckBox};pin.Click+=(_,_)=>Pin(pane.Id,!pane.Pinned);menu.Items.Add(pin);
         var hide=new MenuItem {Header="Hide panel"};hide.Click+=(_,_)=>Hide(pane.Id);menu.Items.Add(hide);
         menu.Opening+=(_,_)=>{pin.IsChecked=pane.Pinned;foreach(var item in menu.Items.OfType<MenuItem>())item.IsEnabled=CanModifyLayout?.Invoke()!=false;};return menu;
+    }
+
+    private void AttachClosingIntent()
+    {
+        _owner.Closing+=(_,args)=>
+        {
+            _shuttingDown=!args.Cancel;
+            Avalonia.Threading.Dispatcher.UIThread.Post(()=>{if(_owner.IsVisible)_shuttingDown=false;});
+        };
     }
 
     private void AddSplitter(int column, int row, bool horizontal)
@@ -235,13 +244,15 @@ public sealed class DockWorkspace
         pane.Tab.Content=pane.Content;pane.Tab.Tag=pane.Id;
         var tabs = _regions[region];
         tabs.Items.Insert(Math.Clamp(index ?? tabs.ItemCount, 0, tabs.ItemCount), pane.Tab);
-        tabs.SelectedItem = pane.Tab;
+        tabs.SelectedItem = pane.Tab;pane.ReturnIndex=tabs.Items.IndexOf(pane.Tab);
         UpdateRegions();
     }
 
     private void Float(Pane pane)
     {
         if(CanModifyLayout?.Invoke()==false)return;
+        if(pane.Floating is {} existing){existing.Activate();return;}
+        if(pane.Tab!=null)pane.ReturnIndex=_regions[pane.Region].Items.IndexOf(pane.Tab);
         Detach(pane);
         var window = new Window { Title = pane.Title + " · BookProof", Width = 850, Height = 650, MinWidth = 340, MinHeight = 250, WindowStartupLocation = WindowStartupLocation.CenterOwner, Classes={"studio"} };
         var panel = new DockPanel();
@@ -257,7 +268,7 @@ public sealed class DockWorkspace
             if(CanModifyLayout?.Invoke()==false){args.Cancel=true;return;}
             pane.Floating = null;
             panel.Children.Remove(pane.Content); window.Content = null;
-            Dock(pane, pane.Region);
+            Dock(pane, pane.Region,pane.ReturnIndex);
         };
         window.Show(_owner);
         UpdateRegions();
@@ -322,6 +333,7 @@ public sealed class DockWorkspace
         public string Title { get; } = title;
         public Control Content { get; } = content;
         public DockRegion Region { get; set; } = region;
+        public int ReturnIndex {get;set;}
         public bool Pinned {get;set;}
         public TabItem? OriginalTab {get;init;}
         public TabItem? Tab { get; set; }

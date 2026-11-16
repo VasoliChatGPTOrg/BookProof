@@ -124,6 +124,10 @@ public sealed partial class StudioWindow
         {
             if(_pdfFocused&&id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler")
             {GlobalStatus.Text="Select an EPUB source to change its editor or document presentation. PDF has its own page controls.";return;}
+            if(id.StartsWith("tool:",StringComparison.Ordinal))
+            {
+                var parts=id.Split(':',3);if(parts.Length==3&&ToolDock?.PaneIds.Contains(parts[2])==true)await ChangeToolDockAsync(parts[1],parts[2]);return;
+            }
             switch(id)
             {
                 case "language":var languages=Commands["language"].OfType<Button>().Single();languages.ContextMenu!.Open(languages);break;
