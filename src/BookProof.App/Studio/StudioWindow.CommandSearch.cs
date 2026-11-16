@@ -10,6 +10,7 @@ public sealed partial class StudioWindow
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
         new("report","Export validation JSON report","Review"),
+        new("show-blocking-error","Go to blocking Save or Export error","Validation"),
         new("pdf-night-colors","Toggle PDF night colors (display only)","PDF"),
         new("licenses","Licenses and third-party notices","Help"),
         new("format-source","Format XHTML attributes without changing text","EPUB"),
@@ -56,6 +57,7 @@ public sealed partial class StudioWindow
         var book=Session.BookFor(State.ActiveSide);var content=book?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
         var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
+        if(id=="show-blocking-error")return BlockingFileIssue()==null?"No blocking source or validation error is available.":null;
         if(id=="report")return ReportUnavailable();
         if(id=="verify-pdf")return PdfVerificationUnavailable();
         if(id is "format-source" or "clean-html")return _pdfFocused||State.ActiveSide!=BookSide.Revision||!content?"Select a writable revision XHTML resource first.":active?.Error!=null?"Fix the invalid source draft before transforming it.":null;

@@ -113,7 +113,10 @@ public sealed partial class StudioWindow
     {
         if(FileWriteInProgress){GlobalStatus.Text="A file write is in progress. New edits remain unsaved.";return;}
         if(id=="command-search"){await ShowCommandSearchAsync();return;}
-        if((id is "save" or "export")&&FileCommandUnavailable(id) is {} unavailable){GlobalStatus.Text=unavailable;return;}
+        if((id is "save" or "export")&&FileCommandUnavailable(id) is {} unavailable)
+        {if(BlockingFileIssue()!=null)await ShowFileBlockAsync(unavailable);else GlobalStatus.Text=unavailable;return;}
+        if(id=="show-blocking-error")
+        {if(BlockingFileIssue() is {} block)await ShowFileBlockAsync(block);else GlobalStatus.Text="No blocking source or validation error is available.";return;}
         if(_executing)return;
         _executing=true;
         try

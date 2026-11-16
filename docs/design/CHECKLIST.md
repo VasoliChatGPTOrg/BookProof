@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**102 completed · 89 remaining · 191 total**
+**103 completed · 88 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -164,7 +164,7 @@ to check freshness without changing files.
 | ☑ | [VALID-03](COMPLETED.md) | Validation | Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation. |
 | ☑ | [VALID-04](COMPLETED.md) | Validation | No issues and counters identify the last validated version/scope; never retain a green success state for stale or failed validation. |
 | ☐ | [VALID-05](FEATURES.md) | Validation | Preview never executes scripts, event handlers, executable URLs, or external resources; preserve local processing. |
-| ☐ | [VALID-06](FEATURES.md) | Validation | Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them. |
+| ☑ | [VALID-06](COMPLETED.md) | Validation | Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them. |
 | ☐ | [VALID-07](FEATURES.md) | Validation | Export uses the active profile and semantic errors; profile changes are explicit and persisted. |
 | ☑ | [VALID-08](COMPLETED.md) | Validation | Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence. |
 | ☑ | [VALID-09](COMPLETED.md) | Validation | JSON report export includes scope, version, and locations and excludes view-only comparison decorations. |

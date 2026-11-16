@@ -968,6 +968,32 @@ Test("File commands follow live inputs, invalid drafts and export validation", (
     studio.Session.UpdateDraft(buffer,valid);Check(studio.Commands["export"].All(c=>c.IsEnabled));
     studio.CloseTestSession();
 });
+Test("Blocked Save and Export navigate inactive invalid drafts without applying any source or writing files", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));var bytes=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var first=studio.Session.Open(BookSide.Revision,"book.xhtml");var second=studio.Session.Open(BookSide.Revision,"second.xhtml");var valid=first.Draft;studio.Session.UpdateDraft(first,first.Draft+"<!-- valid pending draft -->");
+    const string bad="<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body><p>Č😀</wrong></body></html>";studio.Session.UpdateDraft(second,bad);var pending=first.Draft;var version=studio.Session.ChangeVersion;var saves=0;var exports=0;
+    studio.ProjectSaveOverride=(_,_)=>{saves++;return Task.CompletedTask;};studio.RevisionExportOverride=(_,_,_)=>{exports++;return Task.CompletedTask;};
+    studio.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.S,KeyModifiers=KeyModifiers.Control});Pump(studio.FileBlockNavigationTask);
+    Check(studio.State.ActivePath=="second.xhtml"&&studio.State.Editor==EditorView.Code&&studio.CodeEditors["Revision:second.xhtml"].SelectedText=="wrong"&&studio.CodeEditors["Revision:second.xhtml"].IsKeyboardFocusWithin);
+    Check(studio.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex==1&&studio.GlobalStatus.Text!.Contains("No files were written")&&studio.GlobalStatus.Text.Contains("second.xhtml"));
+    Check(first.Draft==pending&&second.Draft==bad&&studio.Session.ChangeVersion==version&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value))&&saves==0&&exports==0);
+    studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-design"));Pump(studio.ExecuteAsync("export"));Check(studio.State.ActivePath=="second.xhtml"&&studio.GlobalStatus.Text!.Contains("exporting")&&second.Draft==bad&&saves==0&&exports==0);
+    Check(studio.SearchCommandsFor("blocking Save").Single().DisabledReason==null);studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("show-blocking-error"));Check(studio.State.ActivePath=="second.xhtml"&&first.Draft==pending&&second.Draft==bad);
+    var path=Path.Combine(temp,"invalid-blocked.bookproof");try{Pump(studio.SaveProjectToAsync(path));throw new Exception("Invalid project was saved");}catch(InvalidDataException){}
+    Check(!File.Exists(path)&&saves==0&&first.Modified&&second.Draft==bad&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));
+    studio.CloseTestSession();
+});
+Test("Blocked semantic Export navigates committed errors and profile failures without claiming a write", () =>
+{
+    var book=NavigationBook();var source=book.GetDocumentSource("second.xhtml").Replace("</body>","<p id='export-duplicate'>A</p><p id='export-duplicate'>B</p></body>");Pump(book.ReplaceDocumentSourceAsync("second.xhtml",source));
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,book));studio.FindControl<ComboBox>("StudioProblemFilter")!.SelectedIndex=2;
+    Pump(studio.ExecuteAsync("export"));Check(studio.State.ActivePath=="second.xhtml"&&studio.CodeEditors["Revision:second.xhtml"].SelectedText=="<p id='export-duplicate'>"&&studio.GlobalStatus.Text!.Contains("Export blocked")&&studio.GlobalStatus.Text.Contains("No files were written"));
+    Check(studio.FindControl<ComboBox>("StudioProblemFilter")!.SelectedIndex==1&&studio.FindControl<ListBox>("StudioProblems")!.SelectedItem is InspectionRow {Severity:"Error"});
+    studio.Session.Project.Profile.AllowedElements.Remove("p");studio.Session.Touch();Pump(studio.ExecuteAsync("export"));Check(studio.GlobalStatus.Text!.Contains("stale")&&studio.GlobalStatus.Text.Contains("No files were written"));
+    studio.Session.Project.Profile.AllowedElements=null!;Pump(studio.ExecuteAsync("validation"));Pump(studio.ExecuteAsync("export"));Check(studio.GlobalStatus.Text!.Contains("Validation failed")&&studio.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex==1&&!studio.Session.HasDrafts);
+    studio.Session.Project.Profile=new ValidationProfile {BlockExportOnErrors=false};Pump(studio.ExecuteAsync("validation"));Check(studio.SearchCommandsFor("blocking Save").Single().DisabledReason!=null);studio.CloseTestSession();
+});
 Test("Busy export locks input and defers closing without losing a late draft", () =>
 {
     var studio=new StudioWindow("edit",false);studio.Show();
