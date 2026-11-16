@@ -16,6 +16,57 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Project compatibility rejects unsupported ambiguous and malformed manifests without changing files", async () =>
+{
+    var project=new ReviewProject {After=await Html("<p>Book</p>")};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        foreach(var kind in new[]{"future","zero","missing","string","null-state","unknown-state","malformed","duplicate-field","duplicate-nested","duplicate-entry","unsafe-entry"})
+        {
+            await project.SaveAsync(path);
+            using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
+            {
+                var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonObject node;using(var input=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(input)!.AsObject();
+                if(kind=="future")node["Version"]=999;else if(kind=="zero")node["Version"]=0;else if(kind=="missing")node.Remove("Version");else if(kind=="string")node["Version"]="2";else if(kind=="null-state")node["Profile"]=null;else if(kind=="unknown-state")node["Profile"]!["FutureRule"]=true;
+                var json=node.ToJsonString();if(kind=="malformed")json="{";if(kind=="duplicate-field")json=json.Insert(1,"\"version\":2,");if(kind=="duplicate-nested")json=json.Replace("\"Profile\":{","\"Profile\":{\"AllowInlineStyles\":false,");entry.Delete();using(var output=zip.CreateEntry("project.json").Open())output.Write(Encoding.UTF8.GetBytes(json));
+                if(kind is "duplicate-entry" or "unsafe-entry"){using var output=zip.CreateEntry(kind=="duplicate-entry"?"project.json":"../outside.txt").Open();output.WriteByte(42);}
+            }
+            var original=await File.ReadAllBytesAsync(path);var rejected=false;try{await ReviewProject.LoadAsync(path);}catch(InvalidDataException ex){rejected=true;Check(ex.Message.Length>30&&(!kind.Equals("future")||ex.Message.Contains("999")&&ex.Message.Contains("versions 1 and 2")),ex.Message);}
+            Check(rejected&&(await File.ReadAllBytesAsync(path)).SequenceEqual(original),kind);
+        }
+    }
+    finally{File.Delete(path);}
+});
+await Test("Project compatibility retains unknown top-level settings and attachments through repeated saves", async () =>
+{
+    var project=new ReviewProject {After=await Html("<p id='x'>Book</p>"),Reviewed=["reviewed"],PageMapping=new() {Offset=4}};var directory=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());Directory.CreateDirectory(directory);var path=Path.Combine(directory,"input.bookproof");var copy=Path.Combine(directory,"copy.bookproof");var attachment=new byte[]{0,1,255,17};
+    try
+    {
+        await project.SaveAsync(path);using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
+        {
+            var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonObject node;using(var input=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(input)!.AsObject();node["FutureOptionalData"]=System.Text.Json.Nodes.JsonNode.Parse("{\"nested\":[1,\"Unicode čćж\",null]}");entry.Delete();using(var output=zip.CreateEntry("project.json").Open())output.Write(Encoding.UTF8.GetBytes(node.ToJsonString()));using(var output=zip.CreateEntry("extensions/future.bin").Open())output.Write(attachment);
+        }
+        var loaded=await ReviewProject.LoadAsync(path);Check(!loaded.RequiresCompatibilityCopy&&loaded.LoadWarnings.Count==0);await loaded.SaveAsync(copy);loaded=await ReviewProject.LoadAsync(copy);await loaded.SaveAsync(copy);
+        using var saved=ZipFile.OpenRead(copy);using var document=System.Text.Json.JsonDocument.Parse(saved.GetEntry("project.json")!.Open());Check(document.RootElement.GetProperty("Version").GetInt32()==ReviewProject.CurrentVersion&&document.RootElement.GetProperty("FutureOptionalData").GetProperty("nested")[1].GetString()=="Unicode čćж");using var stream=saved.GetEntry("extensions/future.bin")!.Open();using var memory=new MemoryStream();stream.CopyTo(memory);Check(memory.ToArray().SequenceEqual(attachment));Check(loaded.Reviewed.Contains("reviewed")&&loaded.PageMapping.Offset==4&&loaded.After!.Resources.All(r=>project.After.Resources[r.Key].SequenceEqual(r.Value)));
+    }
+    finally{Directory.Delete(directory,true);}
+});
+await Test("Project compatibility recovery protects its input and symlink aliases while allowing an explicit copy", async () =>
+{
+    var directory=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());Directory.CreateDirectory(directory);var path=Path.Combine(directory,"future-workspace.bookproof");var copy=Path.Combine(directory,"copy.bookproof");
+    try
+    {
+        var project=new ReviewProject {After=await Html("<p>Book</p>"),Reviewed=["retained"]};await project.SaveAsync(path);using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
+        {
+            var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonObject node;using(var input=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(input)!.AsObject();node["Workspace"]!["UnknownViewPreference"]=17;entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(Encoding.UTF8.GetBytes(node.ToJsonString()));
+        }
+        var original=await File.ReadAllBytesAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(loaded.RequiresCompatibilityCopy&&loaded.LoadWarnings.Last().Contains("different filename")&&loaded.Reviewed.Contains("retained"));
+        var destinations=new List<string>{path,Path.Combine(directory,".",Path.GetFileName(path))};if(!OperatingSystem.IsWindows()){var alias=Path.Combine(directory,"alias.bookproof");File.CreateSymbolicLink(alias,path);destinations.Add(alias);}
+        foreach(var destination in destinations){var rejected=false;try{await loaded.SaveAsync(destination);}catch(InvalidOperationException ex){rejected=ex.Message.Contains("compatibility copy");}Check(rejected&&(await File.ReadAllBytesAsync(path)).SequenceEqual(original)&&!Directory.GetFiles(directory,"*.tmp").Any());}
+        await loaded.SaveAsync(copy);var restored=await ReviewProject.LoadAsync(copy);Check(!restored.RequiresCompatibilityCopy&&restored.Reviewed.Contains("retained")&&(await File.ReadAllBytesAsync(path)).SequenceEqual(original));
+    }
+    finally{Directory.Delete(directory,true);}
+});
 await Test("Source navigation resolves exact lines Unicode and paired XML tags without modifying source", () =>
 {
     var text="<r>\r\n<p title='>'>😀<b>text</b></p>\r<x/>\n</r>";
@@ -536,7 +587,7 @@ await Test("Legacy and malformed workspace settings retain books and use safe vi
             var loaded=await ReviewProject.LoadAsync(path);
             Check(loaded.After!.GetDocumentSource("book.xhtml")==project.After.GetDocumentSource("book.xhtml")&&loaded.Reviewed.Contains("retained"));
             Check(loaded.Workspace.Mode==WorkMode.Edit&&loaded.Workspace.ActiveSide==BookSide.Revision&&loaded.Workspace.ActivePath=="book.xhtml");
-            Check(loaded.LoadWarnings.Count==(kind=="legacy"?0:1));
+            Check(loaded.LoadWarnings.Count==(kind=="legacy"?0:2)&&loaded.RequiresCompatibilityCopy==(kind!="legacy"));
         }
         finally { File.Delete(path); }
     }

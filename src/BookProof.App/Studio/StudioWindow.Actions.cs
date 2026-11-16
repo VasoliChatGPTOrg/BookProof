@@ -83,7 +83,7 @@ public sealed partial class StudioWindow
         {
             if(e.KeyModifiers!=KeyModifiers.Alt||e.Key is not (Key.Down or Key.Up))return;
             if(e.Source is Control origin&&(origin is ComboBox||origin.GetVisualAncestors().OfType<ComboBox>().Any()))return;
-            e.Handled=true;await ExecuteAsync(e.Key==Key.Down?"next":"previous");
+            e.Handled=true;ChangeShortcutTask=ExecuteAsync(e.Key==Key.Down?"next":"previous");await ChangeShortcutTask;
         },Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         KeyDown += async (_, e) =>
         {
@@ -200,8 +200,8 @@ public sealed partial class StudioWindow
                 case "save":await SaveLiveAsync();break;
                 case "export":await ExportLiveAsync();break;
                 case "open-project":
-                    var path=await PickLiveAsync("Open project",["*.bookproof"]);if(path==null||!await ConfirmLiveReplacementAsync())return;
-                    await LoadProjectLiveAsync(path);break;
+                    var path=await PickLiveAsync("Open project",["*.bookproof"]);if(path==null)return;
+                    await LoadProjectLiveAsync(path,confirmReplacement:true);break;
                 case "stylesheet":
                     var css=Session.Project.After?.Resources.Keys.FirstOrDefault(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
                     if(css!=null){State.ActiveSide=BookSide.Revision;State.ActivePath=css;State.Scope=BookViewScope.CurrentHtml;State.ViewFor(BookSide.Revision,css).Editor=EditorView.Code;State.Editor=EditorView.Code;await RefreshLiveAsync();}
@@ -277,7 +277,7 @@ public sealed partial class StudioWindow
         =>(await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions{SuggestedFileName=name,ShowOverwritePrompt=true,FileTypeChoices=[new FilePickerFileType(pattern){Patterns=[pattern]}]}))?.TryGetLocalPath();
     private async Task SaveLiveAsync()
     {
-        var path=_liveProjectPath??await SaveLivePathAsync("review.bookproof","*.bookproof");if(path==null)return;
+        var path=_liveProjectPath??await SaveLivePathAsync(Session.Project.RequiresCompatibilityCopy?"review-compatibility-copy.bookproof":"review.bookproof","*.bookproof");if(path==null)return;
         await SaveProjectToAsync(path);
     }
     private async Task ExportLiveAsync()

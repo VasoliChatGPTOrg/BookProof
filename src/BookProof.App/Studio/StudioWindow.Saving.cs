@@ -14,6 +14,7 @@ public sealed partial class StudioWindow
         if(_savingProject){if(_projectSaveTask!=null)await _projectSaveTask;return;}
         if(_exportingRevision)throw new InvalidOperationException("Wait for the EPUB export before saving a project.");
         if(_exportingReport)throw new InvalidOperationException("Wait for the report export before saving a project.");
+        Session.Project.ValidateSaveDestination(path);
         CaptureWorkspaceReading();
         _savingProject=true;_saveFailure=null;
         var session=Session;

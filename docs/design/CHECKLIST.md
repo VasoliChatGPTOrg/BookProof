@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**107 completed · 84 remaining · 191 total**
+**108 completed · 83 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -177,7 +177,7 @@ to check freshness without changing files.
 | ☑ | [SAVE-07](COMPLETED.md) | Projects and export | Application theme, zoom, page canvas, rulers, and neutral reading fonts never enter book exports. |
 | ☐ | [SAVE-08](FEATURES.md) | Projects and export | Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft. |
 | ☐ | [SAVE-09](FEATURES.md) | Projects and export | Provide crash recovery with explicit version selection; recovery is not the same as a user Save. |
-| ☐ | [SAVE-10](FEATURES.md) | Projects and export | Open older projects or explain incompatibility without silently losing state. |
+| ☑ | [SAVE-10](COMPLETED.md) | Projects and export | Open older projects or explain incompatibility without silently losing state. |
 | ☑ | [THEME-01](COMPLETED.md) | Themes and icons | Offer Light, Dark, and System; System follows OS changes without restarting and remembers the local preference. |
 | ☐ | [THEME-02](FEATURES.md) | Themes and icons | Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources. |
 | ☑ | [THEME-03](COMPLETED.md) | Themes and icons | Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states. |

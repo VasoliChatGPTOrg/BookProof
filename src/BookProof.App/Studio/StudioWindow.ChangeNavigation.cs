@@ -10,6 +10,7 @@ public sealed partial class StudioWindow
     private CancellationTokenSource? _changeNavigationCancellation;
     private bool _applyingChangeNavigation;
     internal Task SelectedChangeTask=Task.CompletedTask;
+    internal Task ChangeShortcutTask {get;private set;}=Task.CompletedTask;
     private void CancelChangeNavigation(){_changeNavigationCancellation?.Cancel();_changeNavigationCancellation?.Dispose();_changeNavigationCancellation=null;}
     private void UpdateActiveDocumentTabs()
     {

@@ -1645,13 +1645,13 @@ Test("Previous Next change shortcuts cross files and scopes respect filters and 
         Check(studio.State.ActivePath=="book.xhtml"&&((TextChange)list.SelectedItem!).AfterText=="mistake");
         studio.CodeEditors["Revision:book.xhtml"].TextArea.Focus();
         var input=studio.Session.Project.After!.Documents.ToDictionary(d=>d.Path,d=>d.Serialize());
-        studio.KeyPress(Key.Down,RawInputModifiers.Alt,PhysicalKey.ArrowDown,null);studio.KeyRelease(Key.Down,RawInputModifiers.Alt,PhysicalKey.ArrowDown,null);Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+        studio.KeyPress(Key.Down,RawInputModifiers.Alt,PhysicalKey.ArrowDown,null);studio.KeyRelease(Key.Down,RawInputModifiers.Alt,PhysicalKey.ArrowDown,null);Dispatcher.UIThread.RunJobs();Pump(studio.ChangeShortcutTask);
         Check(studio.State.ActivePath=="second.xhtml"&&((TextChange)list.SelectedItem!).AfterText=="twenty",$"{scope}: {studio.GlobalStatus.Text}; path={studio.State.ActivePath}; selected={list.SelectedIndex}; drafts={studio.Session.HasDrafts}");
         Check(studio.CodeEditors["Revision:second.xhtml"].IsKeyboardFocusWithin&&!studio.Session.HasDrafts&&input.All(p=>studio.Session.Project.After.GetDocumentSource(p.Key)==p.Value),"Alt+Down edited source or lost input focus");
-        Pump(studio.ExecuteAsync("next"));Check(studio.GlobalStatus.Text=="Last visible change");
-        studio.KeyPress(Key.Up,RawInputModifiers.Alt,PhysicalKey.ArrowUp,null);studio.KeyRelease(Key.Up,RawInputModifiers.Alt,PhysicalKey.ArrowUp,null);Dispatcher.UIThread.RunJobs();Pump(studio.SelectedChangeTask);
+        Pump(studio.ExecuteAsync("next"));Check(studio.GlobalStatus.Text=="Last visible change",$"{scope}: {studio.GlobalStatus.Text}");
+        studio.KeyPress(Key.Up,RawInputModifiers.Alt,PhysicalKey.ArrowUp,null);studio.KeyRelease(Key.Up,RawInputModifiers.Alt,PhysicalKey.ArrowUp,null);Dispatcher.UIThread.RunJobs();Pump(studio.ChangeShortcutTask);
         Check(studio.State.ActivePath=="book.xhtml"&&((TextChange)list.SelectedItem!).AfterText=="mistake");
-        Pump(studio.ExecuteAsync("previous"));Check(studio.GlobalStatus.Text=="First visible change");
+        Pump(studio.ExecuteAsync("previous"));Check(studio.GlobalStatus.Text=="First visible change",$"{scope}: {studio.GlobalStatus.Text}");
     }
     Pump(studio.ExecuteAsync("reviewed"));studio.FindControl<ComboBox>("StudioReviewFilter")!.SelectedIndex=1;Dispatcher.UIThread.RunJobs();Check(list.ItemCount==1);
     list.SelectedIndex=-1;Pump(studio.ExecuteAsync("next"));Check(((TextChange)list.SelectedItem!).AfterText=="twenty");
@@ -2567,6 +2567,40 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- newer draft -->");Check(!captured!.AtExport.HasUnvalidatedDrafts&&studio.Session.HasDrafts);done.SetResult();Pump(pending);Check(studio.DocumentHost.IsEnabled&&studio.Commands["report"].All(control=>control.IsEnabled)&&buffer.Modified);
     studio.ReportWriteOverride=(_,_,_)=>throw new IOException("Simulated report disk failure");studio.ReportPathOverride=()=>Task.FromResult<string?>(path);Pump(studio.ExecuteAsync("report"));Check(studio.DocumentHost.IsEnabled&&studio.GlobalStatus.Text!.Contains("Simulated report disk failure")&&studio.Commands["report"].All(control=>control.Classes.Contains("studio-file-error")));
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
+});
+
+Test("Project compatibility validates candidates before prompting or discarding the current session", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-code"));var session=studio.Session;var buffer=session.Open(BookSide.Revision,"book.xhtml");session.UpdateDraft(buffer,buffer.Draft+"<!-- keep current edits -->");var draft=buffer.Draft;var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Select(8,3);var prompts=0;studio.ConfirmChoiceOverride=()=>{prompts++;return Task.FromResult("discard");};
+    var candidate=new ReviewProject {After=NavigationBook()};var path=Path.Combine(temp,"incompatible-candidate.bookproof");Pump(candidate.SaveAsync(path));
+    using(var zip=System.IO.Compression.ZipFile.Open(path,System.IO.Compression.ZipArchiveMode.Update))
+    {var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonObject node;using(var input=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(input)!.AsObject();node["Version"]=999;entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(System.Text.Encoding.UTF8.GetBytes(node.ToJsonString()));}
+    var unchanged=File.ReadAllBytes(path);var rejected=false;try{Pump(studio.LoadProjectLiveAsync(path,confirmReplacement:true));}catch(InvalidDataException ex){rejected=ex.Message.Contains("versions 1 and 2");}Check(rejected&&prompts==0&&ReferenceEquals(studio.Session,session)&&ReferenceEquals(studio.CodeEditors["Revision:book.xhtml"],editor)&&buffer.Draft==draft&&buffer.Modified&&editor.SelectionStart==8&&editor.SelectionLength==3&&unchanged.SequenceEqual(File.ReadAllBytes(path)));
+    candidate.PdfBytes=new byte[]{1,2,3};Pump(candidate.SaveAsync(path));rejected=false;try{Pump(studio.LoadProjectLiveAsync(path,confirmReplacement:true));}catch(Exception){rejected=true;}Check(rejected&&prompts==0&&ReferenceEquals(studio.Session,session)&&buffer.Draft==draft);
+    candidate.PdfBytes=null;Pump(candidate.SaveAsync(path));studio.ConfirmChoiceOverride=()=>{prompts++;return Task.FromResult("cancel");};Pump(studio.LoadProjectLiveAsync(path,confirmReplacement:true));Check(prompts==1&&ReferenceEquals(studio.Session,session)&&buffer.Draft==draft);
+    studio.ConfirmChoiceOverride=()=>Task.FromResult("discard");Pump(studio.LoadProjectLiveAsync(path,confirmReplacement:true));Check(!ReferenceEquals(studio.Session,session)&&!studio.Session.HasDrafts);studio.CloseTestSession();
+});
+Test("Project compatibility workspace recovery explains copy-only Save and blocks overwrite before applying drafts", () =>
+{
+    var path=Path.Combine(temp,"recovered-workspace.bookproof");var copy=Path.Combine(temp,"recovered-copy.bookproof");var project=new ReviewProject {After=NavigationBook(),Reviewed=["retained"]};Pump(project.SaveAsync(path));
+    using(var zip=System.IO.Compression.ZipFile.Open(path,System.IO.Compression.ZipArchiveMode.Update))
+    {var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonObject node;using(var input=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(input)!.AsObject();node["Workspace"]!["Version"]=999;entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(System.Text.Encoding.UTF8.GetBytes(node.ToJsonString()));}
+    var original=File.ReadAllBytes(path);var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadProjectLiveAsync(path));Check(studio.Session.Project.RequiresCompatibilityCopy&&studio.Session.Project.Reviewed.Contains("retained")&&studio.GlobalStatus.Text!.Contains("different filename"));var baseline=studio.Session.Project.After!.GetDocumentSource("book.xhtml");var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,baseline+"<!-- retained edit -->");var draft=buffer.Draft;
+    var rejected=false;try{Pump(studio.SaveProjectToAsync(path));}catch(InvalidOperationException ex){rejected=ex.Message.Contains("compatibility copy");}Check(rejected&&buffer.Modified&&buffer.Draft==draft&&studio.Session.Project.After.GetDocumentSource("book.xhtml")==baseline&&original.SequenceEqual(File.ReadAllBytes(path)));
+    Pump(studio.SaveProjectToAsync(copy));Check(!studio.Session.HasDrafts&&!studio.Session.Dirty&&original.SequenceEqual(File.ReadAllBytes(path)));var loading=ReviewProject.LoadAsync(copy);Pump(loading);var loaded=loading.GetAwaiter().GetResult();Check(!loaded.RequiresCompatibilityCopy&&loaded.Reviewed.SetEquals(studio.Session.Project.Reviewed)&&loaded.After!.GetDocumentSource("book.xhtml").Contains("retained edit"));studio.CloseTestSession();
+});
+
+Test("Project compatibility retains recovered input protection for EPUB and JSON outputs after saving a copy", () =>
+{
+    foreach(var extension in new[]{".epub",".json"})
+    {
+        var path=Path.Combine(temp,"protected-recovery"+extension);var project=new ReviewProject {After=NavigationBook()};Pump(project.SaveAsync(path));
+        using(var zip=System.IO.Compression.ZipFile.Open(path,System.IO.Compression.ZipArchiveMode.Update))
+        {var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonObject node;using(var input=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(input)!.AsObject();node["Workspace"]!["Version"]=999;entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(System.Text.Encoding.UTF8.GetBytes(node.ToJsonString()));}
+        var original=File.ReadAllBytes(path);var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadProjectLiveAsync(path));var copy=path+"-copy.bookproof";Pump(studio.SaveProjectToAsync(copy));Pump(studio.ExecuteAsync("validation"));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var committed=buffer.Draft;studio.Session.UpdateDraft(buffer,committed+"<!-- do not apply on blocked output -->");var draft=buffer.Draft;
+        var rejected=false;try{Pump(extension==".epub"?studio.ExportRevisionToAsync(path):studio.ExportValidationReportToAsync(path));}catch(InvalidOperationException ex){rejected=ex.Message.Contains(extension==".epub"?"separate reviewed copy":"different path");}
+        Check(rejected&&buffer.Modified&&buffer.Draft==draft&&studio.Session.Project.After!.GetDocumentSource("book.xhtml")==committed&&original.SequenceEqual(File.ReadAllBytes(path)));studio.CloseTestSession();
+    }
 });
 
 Test("Source navigation keyboard line dialog tag pairing and raw Find retain exact drafts and reject stale carets", () =>

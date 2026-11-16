@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
     internal async Task ExportValidationReportToAsync(string path)
     {
         if(ReportUnavailable() is {} reason)throw new InvalidOperationException(reason);
-        var report=CreateValidationReport();var inputs=new[]{Session.Project.Before?.SourcePath,Session.Project.After?.SourcePath,_livePdfSourcePath,_liveProjectPath};
+        var report=CreateValidationReport();var inputs=new[]{Session.Project.Before?.SourcePath,Session.Project.After?.SourcePath,_livePdfSourcePath,_liveProjectPath,Session.Project.CompatibilitySourcePath};
         ValidationReportExport.ValidateDestination(path,inputs);
         _exportingReport=true;_reportFailure=null;var controls=LockFileInputs();
         try

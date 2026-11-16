@@ -49,15 +49,15 @@ public sealed partial class StudioWindow
     {
         if(Mockup||Session==null)return;
         UpdateZoomStatus();UpdateHistoryCommands();UpdateReportCommand();
-        SaveLabel.Text=_savingProject?"Saving…":_saveFailure!=null?"Save failed":Session.Dirty||Session.HasDrafts?"● Unsaved":"✓ Saved";
+        SaveLabel.Text=_savingProject?"Saving…":_saveFailure!=null?"Save failed":Session.Dirty||Session.HasDrafts?"● Unsaved":Session.Project.RequiresCompatibilityCopy&&_liveProjectPath==null?"Compatibility copy":"✓ Saved";
         SaveLabel.Classes.Set("studio-file-error",_saveFailure!=null);
-        ToolTip.SetTip(SaveLabel,_saveFailure??(Session.Dirty||Session.HasDrafts?"The project has unsaved changes.":"The project has no pending content changes."));
+        ToolTip.SetTip(SaveLabel,_saveFailure??(Session.Project.RequiresCompatibilityCopy?string.Join(" ",Session.Project.LoadWarnings):Session.Dirty||Session.HasDrafts?"The project has unsaved changes.":"The project has no pending content changes."));
         foreach(var id in new[]{"save","export"})
         {
             var reason=FileCommandUnavailable(id);var error=id=="save"?_saveFailure:_exportFailure;
             var busy=id=="save"?_savingProject:_exportingRevision;
             var label=busy?(id=="save"?"Saving…":"Exporting…"):error!=null?(id=="save"?"Retry save":"Retry export"):(id=="save"?"Save":"Export EPUB");
-            var help=reason??(error!=null?"Last attempt failed: "+error+" Retry when ready.":id=="save"?"Save the portable project, applying valid drafts. Export is a separate action.":"Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.");
+            var help=reason??(error!=null?"Last attempt failed: "+error+" Retry when ready.":id=="save"?(Session.Project.RequiresCompatibilityCopy?"Save a compatibility copy with a different filename. Original project settings are protected from overwrite.":"Save the portable project, applying valid drafts. Export is a separate action."):"Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.");
             foreach(var control in Commands.GetValueOrDefault(id)??[])
             {
                 control.IsEnabled=reason==null;control.Classes.Set("studio-file-error",error!=null&&!busy);
@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
         try
         {
             var book=Session.Project.After??throw new InvalidOperationException("Open a revision EPUB first.");
-            var protectedPaths=new[]{Session.Project.Before?.SourcePath,book.SourcePath,_livePdfSourcePath,_liveProjectPath};
+            var protectedPaths=new[]{Session.Project.Before?.SourcePath,book.SourcePath,_livePdfSourcePath,_liveProjectPath,Session.Project.CompatibilitySourcePath};
             EpubExport.ValidateDestination(book,path,protectedPaths);
             await Session.ApplyDraftsAsync();book=Session.Project.After!;await RefreshLiveAsync();
             var issues=Inspector.Inspect(book,Session.Project.Profile);

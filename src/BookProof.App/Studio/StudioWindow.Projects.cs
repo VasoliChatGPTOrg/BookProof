@@ -5,7 +5,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    internal async Task LoadProjectLiveAsync(string path)
+    internal async Task LoadProjectLiveAsync(string path,bool confirmReplacement=false)
     {
         if(FileWriteInProgress)throw new InvalidOperationException("Wait for the file write before opening another project.");
         var project=await ReviewProject.LoadAsync(path);
@@ -15,8 +15,9 @@ public sealed partial class StudioWindow
             var count=await Task.Run(()=>PDFtoImage.Conversion.GetPageCount(new MemoryStream(bytes)));
             if(count<1)throw new InvalidDataException("PDF has no readable pages.");
         }
+        if(confirmReplacement&&!await ConfirmLiveReplacementAsync())return;
         CleanupLiveViews();_bookRevealReads.Clear();ClearLivePdfData();StyleSelection=null;_livePdfSourcePath=null;
-        State=project.Workspace;Session=new EditingSession(project);_liveProjectPath=path;
+        State=project.Workspace;Session=new EditingSession(project);_liveProjectPath=project.RequiresCompatibilityCopy?null:path;
         ObserveFileSession();
         _liveChange=null;_liveComparison=null;
         var ribbon=State.RibbonTab;var collapsed=State.RibbonCollapsed;var pdfFocus=State.PdfFocused;var follow=State.FollowPdf;
@@ -28,7 +29,7 @@ public sealed partial class StudioWindow
         if(pdfFocus)ActivatePdfSource();
         Ribbon.SelectedIndex=ribbon;SetRibbonCollapsed(collapsed);
         if(!pdfFocus&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor))editor.TextArea.Focus();
-        Session.MarkSaved();SaveLabel.Text="✓ Saved";
+        Session.MarkSaved();UpdateFileCommands();
         if(project.LoadWarnings.Count>0)GlobalStatus.Text=string.Join(" ",project.LoadWarnings);
     }
 }
