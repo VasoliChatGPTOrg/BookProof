@@ -105,7 +105,7 @@ public sealed partial class StudioWindow
             catch(Exception ex){GlobalStatus.Text=ex.Message;}
             finally{_confirmingClose=false;}
         };
-        Closed+=(_,_)=>{_closed=true;CancelFind();DisposeSynchronization();if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
+        Closed+=(_,_)=>{_closed=true;CancelSourceNavigation();CancelFind();DisposeSynchronization();if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
         _ = RefreshLiveAsync();
     }
 
@@ -175,6 +175,9 @@ public sealed partial class StudioWindow
                 case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
                 case "format-source":await FormatSourceAsync();break;
                 case "clean-html":await CleanSourceAsync();break;
+                case "source-go-line":case "source-match-tag":case "source-open-reference":SourceNavigationTask=NavigateSourceAsync(id);await SourceNavigationTask;break;
+                case "source-find":await FindSourceAsync(false);break;
+                case "source-replace":await FindSourceAsync(true);break;
                 case "source-complete":await CompleteSourceAsync();break;
                 case "source-wrap":case "source-unwrap":case "source-rename":await EditSourceStructureAsync(id);break;
                 case "source-view-preferences":await EditSourceViewAsync();break;

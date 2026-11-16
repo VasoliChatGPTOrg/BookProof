@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
     {
         var menu=new ContextMenu();AddDraftHistoryMenu(menu,buffer,EditorView.Code);var copy=new MenuItem {Header="Copy selected source"};var all=new MenuItem {Header="Select resource source"};copy.Click+=(_,_)=>editor.Copy();all.Click+=(_,_)=>editor.SelectAll();
         menu.Items.Add(copy);menu.Items.Add(all);menu.Items.Add(new Separator());menu.Opening+=(_,_)=>copy.IsEnabled=editor.SelectionLength>0;
-        foreach(var (title,id) in new[]{("Complete XHTML…","source-complete"),("Format source attributes","format-source"),("Preview Clean HTML…","clean-html"),("Wrap selection…","source-wrap"),("Unwrap containing inline element","source-unwrap"),("Rename containing element…","source-rename")})
+        foreach(var (title,id) in new[]{("Go to line and column…","source-go-line"),("Go to matching XML tag","source-match-tag"),("Open local reference","source-open-reference"),("Find in current source…","source-find"),("Replace in current source…","source-replace"),("Complete XHTML…","source-complete"),("Format source attributes","format-source"),("Preview Clean HTML…","clean-html"),("Wrap selection…","source-wrap"),("Unwrap containing inline element","source-unwrap"),("Rename containing element…","source-rename")})
         {
             var item=new MenuItem {Header=title};item.Click+=async(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);await ExecuteAsync(id);};
             menu.Opening+=(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);item.IsEnabled=CommandUnavailable(id)==null;};menu.Items.Add(item);

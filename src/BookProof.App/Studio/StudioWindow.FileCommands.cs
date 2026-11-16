@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         _saveFailure=_exportFailure=null;_exportValidationBlocked=false;
         _validationReport=null;_reportFailure=null;
         _validatedRevision=_validatedOriginal=null;_validatedProfile=_validationFailure=null;_validatedVersion=-1;_validationIssues=[];
-        CancelFind();_findSession=null;
+        CancelSourceNavigation();CancelFind();_findSession=null;
         DisposeSynchronization();
         SetFindResults([],"Select a search target and enter text.");FindTask=Task.CompletedTask;
     }

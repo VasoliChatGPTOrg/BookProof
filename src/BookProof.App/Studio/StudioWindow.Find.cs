@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
         Place(layout,results,2);
         var replace=Named("StudioReplace",Field("Replace…",170));ToolTip.SetTip(replace,"Replacement is literal text. Regex capture/context substitutions are unsupported. Rendered replacement preserves inline structure and escapes inserted text; raw source must remain valid XHTML.");
         var replaceOne=Cmd("replace","Preview replace","replace");var replaceAll=Cmd("replace-all","Preview replace all");var undo=Cmd("undo-replacement","Undo replacement","undo");undo.IsEnabled=false;
-        Place(layout,new Expander {Header="Replacement tools",Content=Wrap(replace,replaceOne,replaceAll,undo)},3);
+        Place(layout,Named("StudioReplacementTools",new Expander {Header="Replacement tools",Content=Wrap(replace,replaceOne,replaceAll,undo)}),3);
         return layout;
     }
 

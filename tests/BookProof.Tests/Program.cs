@@ -16,6 +16,41 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Source navigation resolves exact lines Unicode and paired XML tags without modifying source", () =>
+{
+    var text="<r>\r\n<p title='>'>😀<b>text</b></p>\r<x/>\n</r>";
+    Check(SourceNavigation.AtLine(text,2,1).Offset==5);Check(SourceNavigation.AtLine(text,2,15).Column==14,"Caret must not split an emoji scalar");
+    Check(SourceNavigation.AtLine(text,3).Offset==text.IndexOf("<x/>",StringComparison.Ordinal));
+    foreach(var position in new[]{(0,1),(5,1),(1,99)}){var rejected=false;try{SourceNavigation.AtLine(text,position.Item1,position.Item2);}catch(InvalidDataException){rejected=true;}Check(rejected);}
+    var open=text.IndexOf("<p",StringComparison.Ordinal);var close=text.IndexOf("</p>",StringComparison.Ordinal);var paired=SourceNavigation.MatchingTag(text,open+3);Check(paired.Range==new SourceSpan(close,4)&&paired.Name=="p");
+    Check(SourceNavigation.MatchingTag(text,close).Range==new SourceSpan(open,text.IndexOf("😀",StringComparison.Ordinal)-open));
+    var empty=SourceNavigation.MatchingTag(text,text.IndexOf("<x/>",StringComparison.Ordinal));Check(empty.Empty&&text.Substring(empty.Range.Offset,empty.Range.Length)=="<x/>");
+    var nested="<q:r xmlns:q='urn:test'><!-- <bad/> --><![CDATA[<bad/>]]><q:r>x</q:r></q:r>";var target=SourceNavigation.MatchingTag(nested,nested.IndexOf(">x<",StringComparison.Ordinal)+1);Check(target.Name=="q:r"&&nested.Substring(target.Range.Offset,target.Range.Length)=="</q:r>");
+    var invalid=false;try{SourceNavigation.MatchingTag("<r><b></r>",3);}catch(System.Xml.XmlException){invalid=true;}Check(invalid);
+    var canceled=false;try{SourceNavigation.MatchingTag(text,0,new CancellationToken(true));}catch(OperationCanceledException){canceled=true;}Check(canceled);return Task.CompletedTask;
+});
+await Test("Source navigation parses XML HTML and CSS references rather than comment or string lookalikes", () =>
+{
+    var xml="<r>\r\n<a href = 'next.xhtml?x=1&amp;y=2#n' title='>'>go</a><!-- href='fake' --></r>";
+    var link=SourceNavigation.ReferenceAt(xml,xml.IndexOf("next",StringComparison.Ordinal));Check(link.Value=="next.xhtml?x=1&y=2#n"&&xml.Substring(link.Range.Offset,link.Range.Length)=="next.xhtml?x=1&amp;y=2#n");
+    var html="<HTML><body><A HREF=next.xhtml#p>next<script>const x=\"href='fake'\";</script>";
+    Check(SourceNavigation.ReferenceAt(html,html.IndexOf("next.xhtml",StringComparison.Ordinal),html:true).Value=="next.xhtml#p");
+    var css="/* url(fake) */ a{content:'url(fake)';background:url( '../images/a b.png' )} @import \"theme.css\";";
+    Check(SourceNavigation.ReferenceAt(css,css.IndexOf("../images",StringComparison.Ordinal),css:true).Value=="../images/a b.png");Check(SourceNavigation.ReferenceAt(css,css.IndexOf("theme.css",StringComparison.Ordinal),css:true).Value=="theme.css");
+    foreach(var tuple in new[]{("<r xml:base='other/'><a href='next'/></r>","next",false,false),("<a href='one' href='two'>x","one",false,true),(css,"fake",true,false),(html,"fake",false,true),("a{background:url(a\\20 b.png)}","a\\20",true,false)})
+    {var rejected=false;try{SourceNavigation.ReferenceAt(tuple.Item1,tuple.Item1.IndexOf(tuple.Item2,StringComparison.Ordinal),tuple.Item3,tuple.Item4);}catch(InvalidDataException){rejected=true;}Check(rejected,tuple.Item1);}
+    return Task.CompletedTask;
+});
+await Test("Source navigation resolves only loaded book resources and unambiguous current IDs", async () =>
+{
+    var book=await Html("<p id='a'>Text</p>");var path=book.AllDocuments.Single().Path;book.Resources["folder/other file.xhtml"]=Encoding.UTF8.GetBytes("<r id='a b'/>");
+    Check(SourceNavigation.Resolve(book,path,"#a")==new LocalSourceTarget(path,"a"));Check(SourceNavigation.Resolve(book,path,"folder/other%20file.xhtml#a%20b")==new LocalSourceTarget("folder/other file.xhtml","a b"));
+    foreach(var value in new[]{"https://example.com/","//example.com/x","data:text/plain,x","javascript:alert(1)","file:///tmp/a","../escape.xhtml","/root.xhtml","missing.xhtml"," #a","folder%2F..%2F..%2Fescape"})
+    {var rejected=false;try{SourceNavigation.Resolve(book,path,value);}catch(InvalidDataException){rejected=true;}Check(rejected,value);}
+    var text="<r>\r\n<p id='a b' title='>'>Text</p></r>";var range=SourceNavigation.FindId(text,"a b");Check(text.Substring(range.Offset,range.Length)=="<p id='a b' title='>'>");
+    Check(SourceNavigation.FindId("<HTML><P ID=foo>hello","foo",html:true).Offset==6);
+    foreach(var source in new[]{"<r/>","<r><p id='a'/><p id='a'/></r>"}){var rejected=false;try{SourceNavigation.FindId(source,"a");}catch(InvalidDataException){rejected=true;}Check(rejected);}
+});
 await Test("Workspace axes and source locations stay independent", () =>
 {
     var state = WorkspaceState.ForPreview("pdf");

@@ -9,6 +9,11 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("source-go-line","Go to source line and column","Source","Ctrl/Cmd+G"),
+        new("source-match-tag","Go to matching XML tag","Source","Ctrl/Cmd+Shift+M"),
+        new("source-open-reference","Open local source reference","Source","F12"),
+        new("source-find","Find in current raw source","Source","Ctrl/Cmd+F"),
+        new("source-replace","Replace in current raw source","Source","Ctrl/Cmd+H"),
         new("report","Export validation JSON report","Review"),
         new("show-blocking-error","Go to blocking Save or Export error","Validation"),
         new("pdf-night-colors","Toggle PDF night colors (display only)","PDF"),
@@ -57,6 +62,7 @@ public sealed partial class StudioWindow
         var book=Session.BookFor(State.ActiveSide);var content=book?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
         var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
+        if(id is "source-go-line" or "source-match-tag" or "source-open-reference" or "source-find" or "source-replace")return SourceNavigationUnavailable(id);
         if(id=="show-blocking-error")return BlockingFileIssue()==null?"No blocking source or validation error is available.":null;
         if(id=="report")return ReportUnavailable();
         if(id=="verify-pdf")return PdfVerificationUnavailable();

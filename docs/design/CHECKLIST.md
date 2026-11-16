@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**106 completed · 85 remaining · 191 total**
+**107 completed · 84 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -73,7 +73,7 @@ to check freshness without changing files.
 | ☑ | [CODE-05](COMPLETED.md) | Source editor | Format source is an explicit undoable action and must not change text content or silently discard markup. |
 | ☑ | [CODE-06](COMPLETED.md) | Source editor | Clean HTML previews proposed transformations and their text/structure effects before applying them. |
 | ☑ | [CODE-07](COMPLETED.md) | Source editor | Wrap/unwrap selection and rename-tag commands check well-formedness while retaining selection and semantics. |
-| ☐ | [CODE-08](FEATURES.md) | Source editor | Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs. |
+| ☑ | [CODE-08](COMPLETED.md) | Source editor | Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs. |
 | ☐ | [CODE-09](FEATURES.md) | Source editor | Allow controlled editing of CSS and required textual EPUB resources currently read-only, with appropriate validation. |
 | ☑ | [CODE-10](COMPLETED.md) | Source editor | Show caret line/column, encoding, source type, and read-only/draft state in the local status line. |
 | ☑ | [CODE-11](COMPLETED.md) | Source editor | Split displays source and editable Design side by side for the same document with a resizable divider. |

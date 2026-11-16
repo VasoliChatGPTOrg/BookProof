@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**106 completed · 85 remaining · 191 total**
+**107 completed · 84 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -12,7 +12,7 @@
 | ☐ | Tabs and docking | 2 | 8 |
 | ☐ | WYSIWYG and rendering | 1 | 9 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
-| ☐ | Source editor | 13 | 3 |
+| ☐ | Source editor | 14 | 2 |
 | ☐ | Content editing | 2 | 15 |
 | ☐ | Comparison | 5 | 9 |
 | ☑ | PDF reference | 14 | 0 |
@@ -100,7 +100,6 @@ Acceptance: Use at least two spine documents in each layout/scope. Boundaries re
 ## 6. Advanced source editor and linked split — P1/P2 — M04
 
 - [ ] CODE-02 Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap.
-- [ ] CODE-08 Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs.
 - [ ] CODE-09 Allow controlled editing of CSS and required textual EPUB resources currently read-only, with appropriate validation.
 
 Acceptance: Source and Design share one draft; malformed source remains intact and cannot overwrite a valid book or be silently replaced by stale preview content.
@@ -246,7 +245,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**106 completed · 85 remaining · 191 total**
+**107 completed · 84 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -313,7 +312,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [CODE-05](COMPLETED.md) | Source editor | Format source is an explicit undoable action and must not change text content or silently discard markup. |
 | ☑ | [CODE-06](COMPLETED.md) | Source editor | Clean HTML previews proposed transformations and their text/structure effects before applying them. |
 | ☑ | [CODE-07](COMPLETED.md) | Source editor | Wrap/unwrap selection and rename-tag commands check well-formedness while retaining selection and semantics. |
-| ☐ | [CODE-08](FEATURES.md) | Source editor | Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs. |
+| ☑ | [CODE-08](COMPLETED.md) | Source editor | Provide Go to line, find/replace, matching-tag navigation, and navigation to referenced resources across tabs. |
 | ☐ | [CODE-09](FEATURES.md) | Source editor | Allow controlled editing of CSS and required textual EPUB resources currently read-only, with appropriate validation. |
 | ☑ | [CODE-10](COMPLETED.md) | Source editor | Show caret line/column, encoding, source type, and read-only/draft state in the local status line. |
 | ☑ | [CODE-11](COMPLETED.md) | Source editor | Split displays source and editable Design side by side for the same document with a resizable divider. |
