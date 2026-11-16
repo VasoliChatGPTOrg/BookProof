@@ -12,6 +12,7 @@ public sealed partial class StudioWindow
         _livePdfRendering||_livePdfRenderError!=null||_livePdfBitmap==null||_livePdfRenderedPage!=Session.Project.PdfPage||_livePdfIdentity==null?"Wait for the selected PDF page to render successfully.":null;
     private void UpdatePdfReferenceRegion()
     {
+        UpdatePdfInspector();
         if(_livePdfImage is not PdfReferenceImage image)return;
         image.Region=Session.Project.PdfRegions.LastOrDefault(r=>r.IsValid(_livePdfCount)&&r.Page==Session.Project.PdfPage&&string.Equals(r.SourceHash,_livePdfIdentity,StringComparison.OrdinalIgnoreCase));
         var help=$"Read-only PDF page {Session.Project.PdfPage}. "+(image.Region==null?"No coordinate-backed reference region.":"Manual reference rectangle. This does not mark any change verified.");

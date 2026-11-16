@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**101 completed · 90 remaining · 191 total**
+**102 completed · 89 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -18,7 +18,7 @@
 | ☑ | PDF reference | 14 | 0 |
 | ☑ | Synchronization | 2 | 0 |
 | ☐ | Review queue | 6 | 6 |
-| ☐ | Book structure and resources | 2 | 9 |
+| ☐ | Book structure and resources | 3 | 8 |
 | ☑ | Find and replace | 7 | 0 |
 | ☐ | Validation | 4 | 5 |
 | ☐ | Projects and export | 4 | 6 |
@@ -167,7 +167,6 @@ Acceptance: Review-only actions leave book bytes unchanged. Corrections apply at
 - [ ] EPUB-08 The table-of-contents editor shows hierarchy, targets, and spine order and validates every applied change.
 - [ ] EPUB-09 Metadata editing covers title, author, language, identifier, and existing metadata without deleting unknown fields.
 - [ ] EPUB-10 Images, fonts, and other binary resources have inspection/preview and safe replacement; not every resource is a source editor.
-- [ ] EPUB-11 Allow a collapsed PDF source preview in Inspector while retaining the full third-pane workflow.
 
 Acceptance: Resource/DOM/CSS commands update the actual model and all affected references atomically, without dropping unknown permitted data.
 
@@ -251,7 +250,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**101 completed · 90 remaining · 191 total**
+**102 completed · 89 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -396,7 +395,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [EPUB-08](FEATURES.md) | Book structure and resources | The table-of-contents editor shows hierarchy, targets, and spine order and validates every applied change. |
 | ☐ | [EPUB-09](FEATURES.md) | Book structure and resources | Metadata editing covers title, author, language, identifier, and existing metadata without deleting unknown fields. |
 | ☐ | [EPUB-10](FEATURES.md) | Book structure and resources | Images, fonts, and other binary resources have inspection/preview and safe replacement; not every resource is a source editor. |
-| ☐ | [EPUB-11](FEATURES.md) | Book structure and resources | Allow a collapsed PDF source preview in Inspector while retaining the full third-pane workflow. |
+| ☑ | [EPUB-11](COMPLETED.md) | Book structure and resources | Allow a collapsed PDF source preview in Inspector while retaining the full third-pane workflow. |
 | ☑ | [FIND-01](COMPLETED.md) | Find and replace | Clearly identify whether search targets the current document, complete revision/EPUB, or changes. |
 | ☑ | [FIND-02](COMPLETED.md) | Find and replace | Separate rendered-text and raw-source searches to avoid surprising matches in tags or hidden content. |
 | ☑ | [FIND-03](COMPLETED.md) | Find and replace | Expose match case, whole word, regex, and Unicode behavior explicitly; never silently strip diacritics. |

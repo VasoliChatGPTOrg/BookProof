@@ -167,7 +167,7 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add(new TabItem { Header = "CSS", Content = new StackPanel { Spacing=8, Margin=new Thickness(0,10), Children={Text("Computed preview","muted"),Named("StudioParagraphCss",new TextBox { IsReadOnly=true, AcceptsReturn=true, FontFamily=Mono, FontSize=11, TextWrapping=TextWrapping.Wrap, MinHeight=180 }),Cmd("stylesheet","Open stylesheet","stylesheet")} } });
         stack.Children.Add(tabs);
         stack.Children.Add(new Expander { Header="Validation", IsExpanded=true, Content=Named("StudioInspectorValidation",new TextBlock { Text="Open a revision to validate it.", TextWrapping=TextWrapping.Wrap, Classes={"studio-muted"} }) });
-        stack.Children.Add(new Expander { Header="PDF source", Content=Row(Cmd("open-pdf","Open PDF","pdf-source"),Cmd("three-way","3-way","three-way")) });
+        stack.Children.Add(BuildPdfInspector());
         return Surface(new ScrollViewer { Content=stack });
     }
 

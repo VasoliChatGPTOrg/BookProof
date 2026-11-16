@@ -19,6 +19,7 @@ public sealed partial class StudioWindow
     }
     private void UpdatePdfAppearanceControls()
     {
+        UpdatePdfInspector();
         foreach(var item in (Commands.GetValueOrDefault("pdf-night-colors")??[]).OfType<MenuItem>())item.IsChecked=State.PdfView.NightColors;
         var appearance=State.PdfView.NightColors?"Night colors (display only; turn off to inspect original scan colors)":"Original scan colors";
         if(_livePdfZoomLabel!=null)

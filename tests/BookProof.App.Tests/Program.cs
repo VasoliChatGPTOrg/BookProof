@@ -1893,7 +1893,7 @@ Test("Slow PDF rendering keeps Code editable rejects stale pages and offers a pa
     gate.Set();Pump(delayed);Check(studio.Session.Project.PdfPage==1&&((Avalonia.Media.Imaging.Bitmap)image.Source!).PixelSize.Width==21&&code.CaretOffset==30);
     input.Value=2;Dispatcher.UIThread.RunJobs();try{Pump(studio.PdfRenderTask);}catch(InvalidDataException){}
     Check(!image.IsVisible&&studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.IsVisible&&t.Text!.Contains("PDF page 2 could not be rendered")));
-    Check(studio.Commands["pdf-retry"].OfType<Button>().Single().IsVisible);Pump(studio.ExecuteAsync("pdf-retry"));
+    Check(studio.EditorHost.GetVisualDescendants().OfType<Button>().Single(button=>studio.Commands["pdf-retry"].Contains(button)).IsVisible);Pump(studio.ExecuteAsync("pdf-retry"));
     Check(image.IsVisible&&((Avalonia.Media.Imaging.Bitmap)image.Source!).PixelSize.Width==22&&attempts==2&&ReferenceEquals(code,studio.CodeEditors["Revision:book.xhtml"]));
     studio.CloseTestSession();
 });
@@ -2493,6 +2493,35 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-code"));
+    var expander=studio.FindControl<Expander>("StudioInspectorPdf")!;var preview=studio.FindControl<PdfReferenceImage>("StudioInspectorPdfImage")!;var status=studio.FindControl<TextBlock>("StudioInspectorPdfStatus")!;
+    Check(!expander.IsExpanded&&preview.Source==null);expander.IsExpanded=true;studio.UpdateLayout();Check(preview.Source==null&&status.Text!.Contains("No PDF")&&!studio.FindControl<Button>("StudioInspectorPdfNext")!.IsEnabled);
+    var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- preview draft -->");var draft=buffer.Draft;var bytes=File.ReadAllBytes(Path.Combine(root,"samples/source.pdf"));var calls=0;
+    studio.PdfRenderer=new PdfPageCache((_,page)=>{Interlocked.Increment(ref calls);return PdfPng(80+page);});Pump(studio.LoadLivePdfAsync(bytes,"inspector.pdf"));
+    var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Select(15,5);editor.CaretOffset=20;var raster=preview.Source;Check(raster!=null&&status.Text!.Contains("PDF page 1 of "+studio.LivePdfCount)&&calls==1);
+    var version=studio.Session.ChangeVersion;expander.IsExpanded=false;Check(preview.Source==null);expander.IsExpanded=true;Check(ReferenceEquals(raster,preview.Source)&&calls==1&&studio.Session.ChangeVersion==version&&editor.SelectionLength==5);
+    studio.FindControl<Button>("StudioInspectorPdfNext")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump(studio.PdfRenderTask);Check(studio.Session.Project.PdfPage==2&&!studio.State.PdfFocused&&studio.State.Mode==WorkMode.Edit&&studio.State.ActivePath=="book.xhtml"&&ReferenceEquals(editor,studio.CodeEditors["Revision:book.xhtml"])&&buffer.Draft==draft);
+    Pump(studio.ExecuteAsync("pdf-night-colors"));Check(status.Text!.Contains("Night colors")&&Avalonia.Automation.AutomationProperties.GetName(preview)!.Contains("display only"));
+    Pump(studio.ExecuteAsync("three-way"));var full=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();Check(expander.IsExpanded&&ReferenceEquals(full.Source,preview.Source));
+    studio.PdfRegionDialogOverride=region=>Task.FromResult<PdfReferenceRegion?>(region);Pump(studio.ExecuteAsync("pdf-reference-region"));Check(preview.Region!=null&&preview.Region==full.Region&&studio.Session.Project.PdfVerifications.Count==0);
+    Pump(studio.ExecuteAsync("pdf-previous"));Check(ReferenceEquals(preview.Source,full.Source)&&preview.Region==null);Pump(studio.ExecuteAsync("pdf-next"));Check(preview.Region!=null&&preview.Region==full.Region);
+    expander.IsExpanded=false;studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-split"));Check(studio.State.Editor==EditorView.Split&&!expander.IsExpanded&&preview.Source==null&&buffer.Draft==draft&&studio.Session.Project.PdfBytes!.SequenceEqual(bytes));
+    studio.CloseTestSession();Check(preview.Source==null);
+});
+Test("Inspector PDF preview hides stale pages offers retry and clears when opening a project without a scan", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));var expander=studio.FindControl<Expander>("StudioInspectorPdf")!;expander.IsExpanded=true;
+    var preview=studio.FindControl<PdfReferenceImage>("StudioInspectorPdfImage")!;var status=studio.FindControl<TextBlock>("StudioInspectorPdfStatus")!;var release=new ManualResetEventSlim();var started=new ManualResetEventSlim();var block=true;
+    studio.PdfRenderer=new PdfPageCache((_,page)=>{if(page==2&&block){started.Set();if(!release.Wait(TimeSpan.FromSeconds(10)))throw new TimeoutException("Preview worker was not released");throw new IOException("Preview render failure");}return PdfPng(70+page);});
+    Pump(studio.LoadLivePdfAsync(File.ReadAllBytes(Path.Combine(root,"samples/source.pdf")),"preview-errors.pdf"));Check(preview.Source!=null);
+    var pending=studio.ExecuteAsync("pdf-next");WaitForUi(()=>started.IsSet);Check(preview.Source==null&&!preview.IsVisible&&status.Text!.Contains("Rendering PDF page 2"));release.Set();Pump(pending);
+    Check(preview.Source==null&&status.Text!.Contains("Preview render failure")&&studio.FindControl<Button>("StudioInspectorPdfRetry")!.IsVisible);block=false;
+    studio.FindControl<Button>("StudioInspectorPdfRetry")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump(studio.PdfRenderTask);Check(preview.Source!=null&&!studio.FindControl<Button>("StudioInspectorPdfRetry")!.IsVisible&&status.Text!.Contains("PDF page 2"));
+    var withoutPdf=new ReviewProject {After=NavigationBook()};var path=Path.Combine(temp,"inspector-without-pdf.bookproof");Pump(withoutPdf.SaveAsync(path));Pump(studio.LoadProjectLiveAsync(path));
+    Check(preview.Source==null&&!preview.IsVisible&&status.Text!.Contains("No PDF")&&expander.IsExpanded&&!studio.FindControl<Button>("StudioInspectorPdfNext")!.IsEnabled);studio.CloseTestSession();
+});
 Test("PDF night display transforms a copy while original raster colors dimensions and cache input remain intact", () =>
 {
     var png=PdfColorPng();var copy=png.ToArray();using var original=PdfDisplayBitmap.Create(png,false);using var night=PdfDisplayBitmap.Create(png,true);

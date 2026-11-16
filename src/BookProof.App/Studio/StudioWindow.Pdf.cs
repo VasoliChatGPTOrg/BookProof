@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
             try
             {
             _livePdfRenderedPage=page;var old=_livePdfBitmap;_livePdfBitmap=image;
-            if(_livePdfImage!=null)_livePdfImage.Source=image;old?.Dispose();
+            if(_livePdfImage!=null)_livePdfImage.Source=image;UpdatePdfInspector();old?.Dispose();
             if(_livePdfPageInput!=null)_livePdfPageInput.Value=page;
             _livePdfRendering=false;UpdatePdfRenderStatus();
             ApplyLivePdfZoom();UpdateLivePdfControls();UpdatePdfReferenceRegion();
@@ -154,6 +154,7 @@ public sealed partial class StudioWindow
     }
     private void UpdatePdfRenderStatus()
     {
+        UpdatePdfInspector();
         if(_livePdfImage!=null)_livePdfImage.IsVisible=!_livePdfRendering&&_livePdfRenderError==null;
         if(_livePdfRetry!=null)_livePdfRetry.IsVisible=_livePdfRenderError!=null;
         if(_livePdfRenderStatus==null)return;
@@ -178,7 +179,9 @@ public sealed partial class StudioWindow
         if(_livePdfCount==0)return;
         var page=Math.Clamp(Session.Project.PdfPage+delta,1,_livePdfCount);
         if(page==Session.Project.PdfPage)return;
-        Session.Project.PdfPage=page;Session.Touch();PdfNavigationChanged();await RenderLivePdfAsync();
+        Session.Project.PdfPage=page;Session.Touch();
+        if(State.ThreeWay&&State.Mode==WorkMode.Compare)PdfNavigationChanged();
+        await RenderLivePdfAsync();
     }
     private bool _settingPdfAlignment;
     private PageMarker? SelectedLiveSourceMarker()
@@ -240,10 +243,13 @@ public sealed partial class StudioWindow
     {
         _livePdfIdentity=null;_livePdfRenderedPage=0;_livePdfGeneration++;_livePdfCount=0;PdfRenderer.Bind(null);_livePdfRendering=false;_livePdfRenderError=null;
         if(_livePdfImage!=null)_livePdfImage.Source=null;
+        if(_pdfInspectorImage!=null)_pdfInspectorImage.Source=null;
         _livePdfBitmap?.Dispose();_livePdfBitmap=null;
+        UpdatePdfInspector();
     }
     private void DisposeLivePdf()
     {
-        _pdfRetired=true;_livePdfGeneration++;_livePdfBitmap?.Dispose();_livePdfBitmap=null;PdfRenderer.Dispose();
+        _pdfRetired=true;_livePdfGeneration++;if(_livePdfImage!=null)_livePdfImage.Source=null;if(_pdfInspectorImage!=null)_pdfInspectorImage.Source=null;
+        _livePdfBitmap?.Dispose();_livePdfBitmap=null;PdfRenderer.Dispose();
     }
 }
