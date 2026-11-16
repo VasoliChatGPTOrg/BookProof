@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**128 completed · 63 remaining · 191 total**
+**129 completed · 62 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -175,7 +175,7 @@ to check freshness without changing files.
 | ☑ | [SAVE-05](COMPLETED.md) | Projects and export | Export a new revision copy, never modify original/PDF, and maintain EPUB mimetype, manifest, spine, and encoding requirements. |
 | ☑ | [SAVE-06](COMPLETED.md) | Projects and export | Preserve unchanged resource bytes exactly and document permitted serialization differences for edited resources. |
 | ☑ | [SAVE-07](COMPLETED.md) | Projects and export | Application theme, zoom, page canvas, rulers, and neutral reading fonts never enter book exports. |
-| ☐ | [SAVE-08](FEATURES.md) | Projects and export | Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft. |
+| ☑ | [SAVE-08](COMPLETED.md) | Projects and export | Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft. |
 | ☐ | [SAVE-09](FEATURES.md) | Projects and export | Provide crash recovery with explicit version selection; recovery is not the same as a user Save. |
 | ☑ | [SAVE-10](COMPLETED.md) | Projects and export | Open older projects or explain incompatibility without silently losing state. |
 | ☑ | [THEME-01](COMPLETED.md) | Themes and icons | Offer Light, Dark, and System; System follows OS changes without restarting and remembers the local preference. |

@@ -147,12 +147,10 @@ public sealed partial class StudioWindow
                 case "open-original":case "open-revision":
                     var side=id=="open-original"?BookSide.Original:BookSide.Revision;
                     var input=await PickLiveAsync(side+" book",side==BookSide.Original?["*.epub","*.html","*.xhtml"]:["*.epub"]);
-                    if(input==null || !await ConfirmLiveReplacementAsync())return;
-                    await LoadBookAsync(side,await Task.Run(()=>Book.LoadAsync(input)));break;
+                    if(input!=null)await OpenBookFromPathAsync(side,input);break;
                 case "open-pdf":
                     var pdfPath=await PickLiveAsync("Original PDF",["*.pdf"]);if(pdfPath==null)return;
-                    if(new FileInfo(pdfPath).Length>768L*1024*1024)throw new InvalidDataException("PDF exceeds the 768 MiB limit.");
-                    await LoadLivePdfAsync(await File.ReadAllBytesAsync(pdfPath),Path.GetFileName(pdfPath),sourcePath:pdfPath);break;
+                    await OpenPdfFromPathAsync(pdfPath);break;
                 case "three-way":State.ThreeWay=true;SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();break;
                 case "two-way":State.ThreeWay=false;await RefreshLiveAsync();break;
                 case "pdf-previous":await MoveLivePdfAsync(-1);break;
@@ -283,14 +281,15 @@ public sealed partial class StudioWindow
 
     private async Task<string?> PickLiveAsync(string title,string[] patterns)
     {
+        if(OpenPathOverride!=null)return await OpenPathOverride(title,patterns);
         var picked=await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions{Title=title,AllowMultiple=false,FileTypeFilter=[new FilePickerFileType(title){Patterns=patterns}]});
         return picked.FirstOrDefault()?.TryGetLocalPath();
     }
     private async Task<string?> SaveLivePathAsync(string name,string pattern)
-        =>(await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions{SuggestedFileName=name,ShowOverwritePrompt=true,FileTypeChoices=[new FilePickerFileType(pattern){Patterns=[pattern]}]}))?.TryGetLocalPath();
+        =>SavePathOverride!=null?await SavePathOverride(name,pattern):(await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions{SuggestedFileName=name,ShowOverwritePrompt=true,FileTypeChoices=[new FilePickerFileType(pattern){Patterns=[pattern]}]}))?.TryGetLocalPath();
     private async Task SaveLiveAsync()
     {
-        var path=_liveProjectPath??await SaveLivePathAsync(Session.Project.RequiresCompatibilityCopy?"review-compatibility-copy.bookproof":"review.bookproof","*.bookproof");if(path==null)return;
+        var session=Session;var path=_liveProjectPath??await SaveLivePathAsync(Session.Project.RequiresCompatibilityCopy?"review-compatibility-copy.bookproof":"review.bookproof","*.bookproof");if(path==null||!ReplacementSessionCurrent(session))return;
         await SaveProjectToAsync(path);
     }
     private async Task ExportLiveAsync()
@@ -309,17 +308,19 @@ public sealed partial class StudioWindow
     }
     private async Task<bool> ConfirmLiveReplacementAsync()
     {
-        if(!Session.Dirty&&!Session.HasDrafts)return true;
+        if(_closed||FileWriteInProgress)return false;var session=Session;var version=session.ChangeVersion;
+        if(!session.Dirty&&!session.HasDrafts)return true;
         var result=ConfirmChoiceOverride!=null?await ConfirmChoiceOverride():await ShowUnsavedDialogAsync();
-        if(result=="save"){await SaveLiveAsync();return !Session.Dirty&&!Session.HasDrafts;}
+        if(!ReplacementSessionCurrent(session)||session.ChangeVersion!=version){GlobalStatus.Text="Project changed while the confirmation was open. Repeat the operation.";return false;}
+        if(result=="save"){await SaveLiveAsync();return ReplacementSessionCurrent(session)&&!session.Dirty&&!session.HasDrafts;}
         if(result!="discard")return false;
-        foreach(var buffer in Session.Buffers.Where(b=>b.Modified))buffer.Discard();
-        Session.MarkSaved();return true;
+        foreach(var buffer in session.Buffers.Where(b=>b.Modified))buffer.Discard();
+        session.MarkSaved();return true;
     }
     private async Task<string?> ShowUnsavedDialogAsync()
     {
         var dialog=new Window{Name="StudioUnsavedDialog",Classes={"studio"},Title="Unsaved project",Width=460,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner};
-        var panel=new StackPanel{Margin=new Thickness(20),Spacing=16,Children={Text("Save the current project before continuing?")}};
+        var panel=new StackPanel{Margin=new Thickness(20),Spacing=16,Children={new TextBlock {Text="Save the current project before continuing? Save includes all source drafts. Discard discards all unapplied source drafts across open and inactive files. Cancel keeps the current session.",TextWrapping=TextWrapping.Wrap}}};
         var choices=Row();
         foreach(var (label,value) in new[]{("Save","save"),("Discard","discard"),("Cancel","cancel")}){var b=new Button{Content=label};b.Click+=(_,_)=>dialog.Close(value);choices.Children.Add(b);}
         panel.Children.Add(choices);dialog.Content=panel;return await dialog.ShowDialog<string>(this);

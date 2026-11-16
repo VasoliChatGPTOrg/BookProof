@@ -42,8 +42,8 @@ The authoritative current batch and verification checkpoint are in
 include all completed and remaining IDs. Implemented items may be marked pending
 verification until the ten-feature checkpoint.
 
-Current batch: seven implemented/pushed items (WORK-01, WORK-03, WORK-05, WORK-06,
-WORK-09, WORK-08, WORK-02). Three more items remain before the mandatory checkpoint at
+Current batch: eight implemented/pushed items (WORK-01, WORK-03, WORK-05, WORK-06,
+WORK-09, WORK-08, WORK-02, SAVE-08). Two more items remain before the mandatory checkpoint at
 131 completed features. Docking persistence and floating-screen geometry have
 been implemented with tests but not built or run yet. Check the live status file
 and working tree rather than assuming this paragraph is still the latest state.

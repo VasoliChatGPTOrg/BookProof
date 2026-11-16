@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**128 completed · 63 remaining · 191 total**
+**129 completed · 62 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -21,7 +21,7 @@
 | ☐ | Book structure and resources | 3 | 8 |
 | ☑ | Find and replace | 7 | 0 |
 | ☐ | Validation | 5 | 4 |
-| ☐ | Projects and export | 7 | 3 |
+| ☐ | Projects and export | 8 | 2 |
 | ☐ | Themes and icons | 10 | 4 |
 | ☐ | Accessibility and performance | 4 | 7 |
 <!-- checklist-summary:end -->
@@ -172,7 +172,6 @@ Acceptance: Validation identifies its source version/scope and blocks unsafe app
 ## 14. Projects, saving, and export — P0 — All screens
 
 - [ ] SAVE-03 Apply/Save/Export treat all open drafts consistently, including CSS and inactive document tabs.
-- [ ] SAVE-08 Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft.
 - [ ] SAVE-09 Provide crash recovery with explicit version selection; recovery is not the same as a user Save.
 
 Acceptance: Save/reopen retains project content and supported state; failures/cancellation never claim success or lose drafts.
@@ -224,7 +223,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**128 completed · 63 remaining · 191 total**
+**129 completed · 62 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -393,7 +392,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [SAVE-05](COMPLETED.md) | Projects and export | Export a new revision copy, never modify original/PDF, and maintain EPUB mimetype, manifest, spine, and encoding requirements. |
 | ☑ | [SAVE-06](COMPLETED.md) | Projects and export | Preserve unchanged resource bytes exactly and document permitted serialization differences for edited resources. |
 | ☑ | [SAVE-07](COMPLETED.md) | Projects and export | Application theme, zoom, page canvas, rulers, and neutral reading fonts never enter book exports. |
-| ☐ | [SAVE-08](FEATURES.md) | Projects and export | Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft. |
+| ☑ | [SAVE-08](COMPLETED.md) | Projects and export | Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft. |
 | ☐ | [SAVE-09](FEATURES.md) | Projects and export | Provide crash recovery with explicit version selection; recovery is not the same as a user Save. |
 | ☑ | [SAVE-10](COMPLETED.md) | Projects and export | Open older projects or explain incompatibility without silently losing state. |
 | ☑ | [THEME-01](COMPLETED.md) | Themes and icons | Offer Light, Dark, and System; System follows OS changes without restarting and remembers the local preference. |

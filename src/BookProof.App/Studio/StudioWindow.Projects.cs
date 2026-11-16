@@ -8,14 +8,14 @@ public sealed partial class StudioWindow
     internal async Task LoadProjectLiveAsync(string path,bool confirmReplacement=false)
     {
         if(FileWriteInProgress)throw new InvalidOperationException("Wait for the file write before opening another project.");
-        var project=await ReviewProject.LoadAsync(path);
+        var currentSession=Session;var project=await ReviewProject.LoadAsync(path);
         if(project.PdfBytes is {} bytes)
         {
             if(bytes.LongLength>768L*1024*1024)throw new InvalidDataException("PDF exceeds the 768 MiB limit.");
             var count=await Task.Run(()=>PDFtoImage.Conversion.GetPageCount(new MemoryStream(bytes)));
             if(count<1)throw new InvalidDataException("PDF has no readable pages.");
         }
-        if(confirmReplacement&&!await ConfirmLiveReplacementAsync())return;
+        if(!ReplacementSessionCurrent(currentSession)||confirmReplacement&&!await ConfirmLiveReplacementAsync()||!ReplacementSessionCurrent(currentSession))return;
         CleanupLiveViews();_bookRevealReads.Clear();ClearLivePdfData();StyleSelection=null;_livePdfSourcePath=null;
         var savedTools=project.Workspace.ToolLayout;var savedDocking=project.Workspace.Docking;
         _restoringToolLayout=true;
