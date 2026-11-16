@@ -16,6 +16,36 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Portable projects reopen moved HTML EPUB optional PDF and Edit-only sessions after all input files are removed", async () =>
+{
+    var directory=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());var inputs=Path.Combine(directory,"inputs");var packages=Path.Combine(directory,"packages");var moved=Path.Combine(directory,"moved");Directory.CreateDirectory(Path.Combine(inputs,"assets"));Directory.CreateDirectory(packages);Directory.CreateDirectory(moved);
+    try
+    {
+        var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));
+        await File.WriteAllTextAsync(Path.Combine(inputs,"baseline.html"),"<html><head><title>Portable baseline</title><link rel='stylesheet' href='assets/book.css'/></head><body><p class='hidden'>Hidden original</p><p id='text'>Portable čćж original</p><img src='assets/pixel.png' alt='Pixel'/></body></html>");await File.WriteAllTextAsync(Path.Combine(inputs,"assets/book.css"),".hidden { display:none; }");await File.WriteAllBytesAsync(Path.Combine(inputs,"assets/pixel.png"),Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII="));File.Copy(Path.Combine(samples,"revision.epub"),Path.Combine(inputs,"baseline.epub"));File.Copy(Path.Combine(samples,"revision.epub"),Path.Combine(inputs,"revision.epub"));File.Copy(Path.Combine(samples,"source.pdf"),Path.Combine(inputs,"scan.pdf"));
+        var html=await Book.LoadAsync(Path.Combine(inputs,"baseline.html"));var epub=await Book.LoadAsync(Path.Combine(inputs,"baseline.epub"));var revision=await Book.LoadAsync(Path.Combine(inputs,"revision.epub"));var pdf=await File.ReadAllBytesAsync(Path.Combine(inputs,"scan.pdf"));
+        var cases=new[]{("html-compare",html,true,false),("html-pdf",html,true,true),("epub-compare",epub,true,false),("epub-pdf",epub,true,true),("edit-only",(Book?)null,true,false),("edit-pdf",(Book?)null,true,true),("original-only",html,false,false)};
+        var expected=new Dictionary<string,ReviewProject>();
+        foreach(var (name,before,hasRevision,hasPdf) in cases)
+        {
+            var project=new ReviewProject {Before=before,After=hasRevision?revision:null,PdfBytes=hasPdf?pdf:null,PdfName=hasPdf?"scan.pdf":null,Workspace=new() {Mode=before==null?WorkMode.Edit:WorkMode.Compare,ActiveSide=hasRevision?BookSide.Revision:BookSide.Original},Reviewed=["proof-state"]};expected.Add(name,project);await project.SaveAsync(Path.Combine(packages,name+".bookproof"));
+        }
+        Directory.Delete(inputs,true);
+        foreach(var (name,project) in expected)
+        {
+            var path=Path.Combine(moved,name+".bookproof");File.Move(Path.Combine(packages,name+".bookproof"),path);var loaded=await ReviewProject.LoadAsync(path);Check(!loaded.RequiresCompatibilityCopy&&loaded.LoadWarnings.Count==0&&loaded.Reviewed.Contains("proof-state"),name);
+            foreach(var pair in new[]{(project.Before,loaded.Before),(project.After,loaded.After)})
+            {
+                Check((pair.Item1==null)==(pair.Item2==null),name);if(pair.Item1==null)continue;Check(pair.Item2!.Name==pair.Item1.Name&&pair.Item2.IsEpub==pair.Item1.IsEpub&&pair.Item2.SourcePath==null&&pair.Item1.Resources.Count==pair.Item2.Resources.Count&&pair.Item1.Resources.All(r=>pair.Item2.Resources[r.Key].SequenceEqual(r.Value)),name+" resource bytes");
+            }
+            Check(project.PdfBytes==null?loaded.PdfBytes==null:loaded.PdfBytes!.SequenceEqual(pdf)&&loaded.PdfName=="scan.pdf",name+" PDF");
+            if(project.Before==html)Check(!TextProjection.Build(loaded.Before!,new CompareOptions()).Text.Contains("Hidden original")&&loaded.Before!.Resources.ContainsKey("assets/pixel.png"));
+            if(project.Before==null)Check(loaded.Workspace.Mode==WorkMode.Edit&&loaded.Workspace.ActiveSide==BookSide.Revision&&loaded.Before==null);
+            using var zip=ZipFile.OpenRead(path);Check((zip.GetEntry("before.bin")!=null)==(project.Before!=null)&&(zip.GetEntry("after.bin")!=null)==(project.After!=null)&&(zip.GetEntry("source.pdf")!=null)==(project.PdfBytes!=null),name+" payloads");
+        }
+    }
+    finally{Directory.Delete(directory,true);}
+});
 await Test("Project compatibility rejects unsupported ambiguous and malformed manifests without changing files", async () =>
 {
     var project=new ReviewProject {After=await Html("<p>Book</p>")};var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");

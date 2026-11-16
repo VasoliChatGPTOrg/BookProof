@@ -2569,6 +2569,21 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Portable Edit-only projects retain applied text source selection and optional PDF after moving away from deleted inputs", () =>
+{
+    foreach(var withPdf in new[]{false,true})
+    {
+        var inputs=Path.Combine(temp,"portable-inputs-"+withPdf);Directory.CreateDirectory(inputs);var input=Path.Combine(inputs,"revision.epub");var fixture=NavigationBook();var exporting=fixture.ExportBytesAsync();Pump(exporting);File.WriteAllBytes(input,exporting.GetAwaiter().GetResult());var reading=Book.LoadAsync(input);Pump(reading);
+        var studio=new StudioWindow("edit",false);studio.Show();studio.PdfRenderer=new PdfPageCache((_,_)=>PdfPng(60));Pump(studio.LoadBookAsync(BookSide.Revision,reading.GetAwaiter().GetResult()));byte[]? pdf=null;
+        if(withPdf){pdf=File.ReadAllBytes(Path.Combine(root,"samples/source.pdf"));var pdfPath=Path.Combine(inputs,"scan.pdf");File.WriteAllBytes(pdfPath,pdf);Pump(studio.LoadLivePdfAsync(pdf,"scan.pdf",sourcePath:pdfPath));}
+        studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.ExecuteAsync("view-code"));var editor=studio.CodeEditors["Revision:second.xhtml"];editor.Text=editor.Text.Replace("Paragraph 0:","Portable correction:");var text=editor.Text;editor.Select(30,7);PumpPosition(studio);
+        var initial=Path.Combine(inputs,"session.bookproof");Pump(studio.SaveProjectToAsync(initial));var resources=studio.Session.Project.After!.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());studio.CloseTestSession();var moved=Path.Combine(temp,"portable-edit-"+withPdf+".bookproof");File.Move(initial,moved);Directory.Delete(inputs,true);
+        var restored=new StudioWindow("compare",false);restored.Show();restored.PdfRenderer=new PdfPageCache((_,_)=>PdfPng(60));Pump(restored.LoadProjectLiveAsync(moved));Check(restored.State.Mode==WorkMode.Edit&&restored.Session.Project.Before==null&&restored.State.ActiveSide==BookSide.Revision&&restored.State.ActivePath=="second.xhtml"&&restored.State.Editor==EditorView.Code&&!restored.Session.HasDrafts&&!restored.Session.Dirty);
+        var reopened=restored.CodeEditors["Revision:second.xhtml"];Check(reopened.Text==text&&reopened.SelectionStart==30&&reopened.SelectionLength==7&&resources.All(r=>restored.Session.Project.After!.Resources[r.Key].SequenceEqual(r.Value)));
+        Check(withPdf?restored.Session.Project.PdfBytes!.SequenceEqual(pdf!)&&restored.Session.Project.PdfName=="scan.pdf":restored.Session.Project.PdfBytes==null);restored.CloseTestSession();
+    }
+});
+
 Test("Project compatibility validates candidates before prompting or discarding the current session", () =>
 {
     var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-code"));var session=studio.Session;var buffer=session.Open(BookSide.Revision,"book.xhtml");session.UpdateDraft(buffer,buffer.Draft+"<!-- keep current edits -->");var draft=buffer.Draft;var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Select(8,3);var prompts=0;studio.ConfirmChoiceOverride=()=>{prompts++;return Task.FromResult("discard");};
