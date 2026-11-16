@@ -23,6 +23,8 @@ public sealed partial class DockWorkspace
     private readonly string _layoutPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "BookProof", "workspace.json");
     private bool _shuttingDown;
     private readonly bool _externalRegions;
+    public event Action? LayoutChanging;
+    public event Action? LayoutMutationCompleted;
     public event Action? LayoutChanged;
     public event Action<string,bool>? PinChanged;
     public Func<bool>? CanModifyLayout {get;set;}
@@ -86,8 +88,8 @@ public sealed partial class DockWorkspace
     }
     public void Dock(string id,DockRegion region){if(_regions.ContainsKey(region))Dock(_panes[id],region);}
     public void Float(string id)=>Float(_panes[id]);
-    public void Hide(string id){if(CanModifyLayout?.Invoke()==false)return;Detach(_panes[id]);UpdateRegions();}
-    public void Pin(string id,bool pinned){if(CanModifyLayout?.Invoke()==false)return;_panes[id].Pinned=pinned;PinChanged?.Invoke(id,pinned);UpdateRegions();}
+    public void Hide(string id){if(CanModifyLayout?.Invoke()==false)return;using var mutation=BeginLayoutChange();Detach(_panes[id]);UpdateRegions();}
+    public void Pin(string id,bool pinned){if(CanModifyLayout?.Invoke()==false)return;using var mutation=BeginLayoutChange();_panes[id].Pinned=pinned;PinChanged?.Invoke(id,pinned);UpdateRegions();}
     private ContextMenu PaneContextMenu(Pane pane)
     {
         var menu=new ContextMenu();
@@ -240,6 +242,7 @@ public sealed partial class DockWorkspace
     private void Dock(Pane pane,DockRegion region,int? index=null)
     {
         if(CanModifyLayout?.Invoke()==false||!_regions.ContainsKey(region))return;
+        using var mutation=BeginLayoutChange();
         var order=LogicalOrderFor(region);var visible=_regions[region].Items.OfType<TabItem>().Where(tab=>tab!=pane.Tab).ToArray();
         if(index.HasValue&&pane.Region==region&&pane.Tab!=null&&_regions[region].Items.IndexOf(pane.Tab)<index.Value)index--;
         if(pane.Region!=region||index.HasValue||!order.Contains(pane.Id))
@@ -256,6 +259,7 @@ public sealed partial class DockWorkspace
     {
         if(CanModifyLayout?.Invoke()==false)return;
         if(pane.Floating is {} existing){existing.Activate();return;}
+        using var mutation=BeginLayoutChange();
         if(pane.Tab!=null)pane.ReturnIndex=LogicalOrderFor(pane.Region).IndexOf(pane.Id);
         Detach(pane);
         var window = new Window { Title = pane.Title + " · BookProof", Width = 850, Height = 650, MinWidth = 340, MinHeight = 250, WindowStartupLocation = WindowStartupLocation.CenterOwner, Classes={"studio"} };

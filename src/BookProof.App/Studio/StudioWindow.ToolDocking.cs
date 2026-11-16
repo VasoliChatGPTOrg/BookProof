@@ -30,6 +30,7 @@ public sealed partial class StudioWindow
         _lastNavigatorTool=State.Mode==WorkMode.Edit?1:0;_lastBottomTool=State.Mode==WorkMode.Edit?1:0;
         ToolDock.Show(NavigatorToolIds[_lastNavigatorTool],false);ToolDock.Show("inspector",false);ToolDock.Show(BottomToolIds[_lastBottomTool],false);
         ToolDock.LayoutChanged+=UpdateDockRegions;
+        ToolDock.LayoutChanging+=BeginDockReadingScope;ToolDock.LayoutMutationCompleted+=EndDockReadingScope;
         ToolDock.PinChanged+=(id,_)=>
         {
             var region=ToolDock.RegionFor(id);var pinned=ToolDock.PaneIds.Any(pane=>ToolDock.RegionFor(pane)==region&&ToolDock.IsPinned(pane));
@@ -53,6 +54,7 @@ public sealed partial class StudioWindow
             var nav=Array.IndexOf(NavigatorToolIds,id);if(nav>=0)this.FindControl<TabControl>("StudioNavigator")!.SelectedIndex=nav;
             var bottom=Array.IndexOf(BottomToolIds,id);if(bottom>=0)this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=bottom;return;
         }
+        using var mutation=ToolDock.BeginLayoutChange();
         ToolDock.Show(id,activate);var region=ToolDock.RegionFor(id);
         if(activate&&!ToolDock.IsFloating(id))
         {

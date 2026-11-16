@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**127 completed · 64 remaining · 191 total**
+**128 completed · 63 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -35,7 +35,7 @@ to check freshness without changing files.
 | ☑ | [MODE-09](COMPLETED.md) | Workspace state | Distinguish Current HTML/Entire EPUB view scope from Main text/Footnotes/Main + footnotes comparison content scope. |
 | ☑ | [MODE-10](COMPLETED.md) | Workspace state | Persist modes and focus in the project or local session with versioning and a safe fallback for older projects. |
 | ☑ | [WORK-01](COMPLETED.md) | Tabs and docking | Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip. |
-| ☐ | [WORK-02](FEATURES.md) | Tabs and docking | Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions. |
+| ☑ | [WORK-02](COMPLETED.md) | Tabs and docking | Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions. |
 | ☑ | [WORK-03](COMPLETED.md) | Tabs and docking | Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts. |
 | ☑ | [WORK-04](COMPLETED.md) | Tabs and docking | Support multiple editor groups and resizable splitters for two or three simultaneous sources. |
 | ☑ | [WORK-05](COMPLETED.md) | Tabs and docking | Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float. |

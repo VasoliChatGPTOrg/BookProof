@@ -5,9 +5,20 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private bool _restoringDockLayout;
+    private bool _restoringDockLayout,_dockReadingScope,_dockPreviousRestoringLocations;
     private DispatcherTimer? _dockScreenTimer;
     private string? _dockScreenSignature;
+    private void BeginDockReadingScope()
+    {
+        if(_dockReadingScope||_rendering||_restoringDockLayout||_restoringToolLayout||_closed)return;
+        CaptureWorkspaceReading();_dockPreviousRestoringLocations=_restoringLocations;_restoringLocations=true;_dockReadingScope=true;
+    }
+    private void EndDockReadingScope()
+    {
+        if(!_dockReadingScope)return;
+        try{UpdateDockRegions();RestoreWorkspaceReading();}
+        finally{_restoringLocations=_dockPreviousRestoringLocations;_dockReadingScope=false;}
+    }
     private void CaptureToolDockState()
     {if(ToolDock!=null&&!_restoringDockLayout&&!_restoringToolLayout)State.Docking=ToolDock.CaptureProjectState();}
     private void RestoreToolDockState(WorkspaceDockingState? saved)

@@ -8,6 +8,19 @@ public sealed partial class DockWorkspace
 {
     private readonly Dictionary<DockRegion,List<string>> _logicalOrder=[];
     private bool _restoringProjectLayout;
+    private int _layoutMutationDepth;
+    public IDisposable BeginLayoutChange()
+    {
+        var notify=_layoutMutationDepth++==0&&!_restoringProjectLayout;
+        try{if(notify)LayoutChanging?.Invoke();}catch{_layoutMutationDepth--;throw;}
+        return new LayoutMutation(this);
+    }
+    private void EndLayoutChange(){if(--_layoutMutationDepth==0&&!_restoringProjectLayout)LayoutMutationCompleted?.Invoke();}
+    private sealed class LayoutMutation(DockWorkspace owner):IDisposable
+    {
+        private DockWorkspace? _owner=owner;
+        public void Dispose(){var current=_owner;_owner=null;current?.EndLayoutChange();}
+    }
     private List<string> LogicalOrderFor(DockRegion region)
     {if(!_logicalOrder.TryGetValue(region,out var order))_logicalOrder[region]=order=[];return order;}
     private void NotifyLayoutChanged(){if(!_restoringProjectLayout)LayoutChanged?.Invoke();}

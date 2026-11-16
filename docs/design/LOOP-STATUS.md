@@ -32,7 +32,7 @@ zero steps; test, desktop and release jobs were skipped.
 
 ## Current implementation batch
 
-**6 / 10 features since the verified checkpoint.**
+**7 / 10 features since the verified checkpoint.**
 
 | Feature | Implementation | Verification |
 |---|---|---|
@@ -42,6 +42,7 @@ zero steps; test, desktop and release jobs were skipped.
 | WORK-06 | Floating command/input locks and live hidden/docked tool updates | Pending checkpoint 131 |
 | WORK-09 | Original-slot redocking and per-pane keyboard/Search actions | Pending checkpoint 131 |
 | WORK-08 | Portable dock groups/presets and monitor/DPI-safe floating placement | Pending checkpoint 131 |
+| WORK-02 | Nested docking transactions preserving HTML/CSS reading and drafts | Pending checkpoint 131 |
 Each next feature is implemented with tests, committed and pushed; its test
 execution is deferred until feature 131 completes this batch.
 
