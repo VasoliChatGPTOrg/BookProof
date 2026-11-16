@@ -175,7 +175,8 @@ public sealed partial class StudioWindow
                 case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
                 case "format-source":await FormatSourceAsync();break;
                 case "clean-html":await CleanSourceAsync();break;
-                case "source-go-line":case "source-match-tag":case "source-open-reference":SourceNavigationTask=NavigateSourceAsync(id);await SourceNavigationTask;break;
+                case "source-toggle-fold":case "source-collapse-folds":case "source-expand-folds":ChangeSourceFolding(id);break;
+                case "source-go-line":case "source-match-bracket":case "source-match-tag":case "source-open-reference":SourceNavigationTask=NavigateSourceAsync(id);await SourceNavigationTask;break;
                 case "source-find":await FindSourceAsync(false);break;
                 case "source-replace":await FindSourceAsync(true);break;
                 case "source-complete":await CompleteSourceAsync();break;

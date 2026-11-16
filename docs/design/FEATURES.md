@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**109 completed · 82 remaining · 191 total**
+**110 completed · 81 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -12,7 +12,7 @@
 | ☐ | Tabs and docking | 2 | 8 |
 | ☐ | WYSIWYG and rendering | 1 | 9 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
-| ☐ | Source editor | 14 | 2 |
+| ☐ | Source editor | 15 | 1 |
 | ☐ | Content editing | 2 | 15 |
 | ☐ | Comparison | 5 | 9 |
 | ☑ | PDF reference | 14 | 0 |
@@ -99,7 +99,6 @@ Acceptance: Use at least two spine documents in each layout/scope. Boundaries re
 
 ## 6. Advanced source editor and linked split — P1/P2 — M04
 
-- [ ] CODE-02 Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap.
 - [ ] CODE-09 Allow controlled editing of CSS and required textual EPUB resources currently read-only, with appropriate validation.
 
 Acceptance: Source and Design share one draft; malformed source remains intact and cannot overwrite a valid book or be silently replaced by stale preview content.
@@ -243,7 +242,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**109 completed · 82 remaining · 191 total**
+**110 completed · 81 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -304,7 +303,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [FLOW-11](COMPLETED.md) | Pages and EPUB flow | Prevent unsupported edits across file boundaries; provide a clear explanation or an explicit structural command. |
 | ☑ | [FLOW-12](COMPLETED.md) | Pages and EPUB flow | Heading, ID, page, and change navigation works in both layouts and both view scopes. |
 | ☑ | [CODE-01](COMPLETED.md) | Source editor | Replace the plain source TextBox with an XHTML/CSS editor supporting syntax highlighting and line numbers. |
-| ☐ | [CODE-02](FEATURES.md) | Source editor | Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap. |
+| ☑ | [CODE-02](COMPLETED.md) | Source editor | Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap. |
 | ☑ | [CODE-03](COMPLETED.md) | Source editor | Autocomplete valid elements, attributes, classes, IDs, links, and resource paths from the active EPUB. |
 | ☑ | [CODE-04](COMPLETED.md) | Source editor | Diagnostics identify the actual file, line, column, and error range; selecting a problem navigates to its source. |
 | ☑ | [CODE-05](COMPLETED.md) | Source editor | Format source is an explicit undoable action and must not change text content or silently discard markup. |

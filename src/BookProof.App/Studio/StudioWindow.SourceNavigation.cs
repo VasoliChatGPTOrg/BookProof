@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
         var book=Session.BookFor(State.ActiveSide);var key=State.ActiveSide+":"+State.ActivePath;
         if(_pdfFocused||book==null||State.ActivePath==null||State.Editor==EditorView.Design||!CodeEditors.ContainsKey(key))return "Use Code or Split in a textual book resource first.";
         var resource=book.GetResourceCatalog().First(item=>item.Path==State.ActivePath);
-        if(command=="source-match-tag"&&(resource.Group==ResourceGroup.Styles||!resource.IsContent&&!resource.MediaType.EndsWith("xml",StringComparison.OrdinalIgnoreCase)))return "Matching tags requires XML or XHTML source.";
+        if((command=="source-match-tag"||command=="source-match-bracket"&&resource.Group!=ResourceGroup.Styles)&&(resource.Group==ResourceGroup.Styles||!resource.IsContent&&!resource.MediaType.EndsWith("xml",StringComparison.OrdinalIgnoreCase)))return "Matching tags requires XML or XHTML source.";
         if(command=="source-replace"&&Session.Open(State.ActiveSide,State.ActivePath).ReadOnly)return "This source is read-only. Use Find to inspect it; replacement requires writable revision XHTML.";
         return null;
     }
@@ -46,12 +46,18 @@ public sealed partial class StudioWindow
                 var target=BookProof.Core.SourceNavigation.AtLine(context.Text,choice.Line,choice.Column);SelectSourceRange(context.Editor,context.Buffer,new(target.Offset,0));
                 GlobalStatus.Text=$"{context.Buffer.Side} · {context.Buffer.Path} · source {target.Line}:{target.Column}";return;
             }
-            GlobalStatus.Text=command=="source-match-tag"?"Finding the paired XML tag…":"Resolving a local source reference…";
-            if(command=="source-match-tag")
+            GlobalStatus.Text=command is "source-match-tag" or "source-match-bracket"?"Finding the paired source tag or bracket…":"Resolving a local source reference…";
+            if(command is "source-match-tag" or "source-match-bracket")
             {
-                var target=await Task.Run(()=>BookProof.Core.SourceNavigation.MatchingTag(context.Text,context.Length>0?context.Start:context.Caret,token),token);
-                if(!CurrentSourceContext(context)){GlobalStatus.Text="Source or caret changed; matching-tag navigation was not applied.";return;}
-                SelectSourceRange(context.Editor,context.Buffer,target.Range);GlobalStatus.Text=target.Empty?"Self-closing tag · no separate closing tag":$"Paired XML tag · {target.Name}";return;
+                var css=context.Book.GetResourceCatalog().First(item=>item.Path==context.Buffer.Path).Group==ResourceGroup.Styles;
+                var caret=context.Length>0?context.Start:context.Caret;
+                var target=await Task.Run(()=>
+                {
+                    if(!css)return BookProof.Core.SourceNavigation.MatchingTag(context.Text,caret,token);
+                    var layout=SourceLayout.Analyze(context.Text,true,token);return new SourceTagTarget(layout.MatchAt(caret)??throw new InvalidDataException(layout.Truncated?"CSS bracket indexing reached its region limit. Use explicit source coordinates.":"Place the caret on a paired CSS delimiter."),"CSS bracket",false);
+                },token);
+                if(!CurrentSourceContext(context)){GlobalStatus.Text="Source or caret changed; paired source navigation was not applied.";return;}
+                SelectSourceRange(context.Editor,context.Buffer,target.Range);GlobalStatus.Text=target.Empty?"Self-closing tag · no separate closing tag":css?"Paired CSS bracket":$"Paired XML tag · {target.Name}";return;
             }
             var resource=context.Book.GetResourceCatalog().First(item=>item.Path==context.Buffer.Path);var html=!context.Book.IsEpub&&resource.IsContent;
             var reference=await Task.Run(()=>BookProof.Core.SourceNavigation.ReferenceAt(context.Text,context.Caret,resource.Group==ResourceGroup.Styles,html,token),token);
@@ -78,13 +84,13 @@ public sealed partial class StudioWindow
         finally{CancelSourceNavigation();}
     }
     private void SelectSourceRange(NativeCodeEditor editor,SourceBuffer buffer,SourceSpan range)
-    {editor.Select(range.Offset,range.Length);editor.CaretOffset=range.Offset;editor.TextArea.Focus();RevealCodeCaret(buffer.Side,editor);}
+    {SourceFeatures.GetValueOrDefault(editor)?.Reveal(range.Offset,range.Length);editor.Select(range.Offset,range.Length);editor.CaretOffset=range.Offset;editor.TextArea.Focus();RevealCodeCaret(buffer.Side,editor);}
     private void AttachSourceNavigation(NativeCodeEditor editor,SourceBuffer buffer)
     {
         EventHandler<KeyEventArgs> handler=async(_,e)=>
         {
             var command=(e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta))&&!e.KeyModifiers.HasFlag(KeyModifiers.Alt);
-            var id=command&&e.Key==Key.G?"source-go-line":command&&e.Key==Key.F?"source-find":command&&e.Key==Key.H?"source-replace":
+            var id=command&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.F?"source-toggle-fold":command&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.B?"source-match-bracket":command&&e.Key==Key.G?"source-go-line":command&&e.Key==Key.F?"source-find":command&&e.Key==Key.H?"source-replace":
                 command&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.M?"source-match-tag":e.Key==Key.F12&&e.KeyModifiers==KeyModifiers.None?"source-open-reference":null;
             if(id==null)return;e.Handled=true;ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);SourceNavigationTask=ExecuteAsync(id);await SourceNavigationTask;
         };

@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**109 completed · 82 remaining · 191 total**
+**110 completed · 81 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -67,7 +67,7 @@ to check freshness without changing files.
 | ☑ | [FLOW-11](COMPLETED.md) | Pages and EPUB flow | Prevent unsupported edits across file boundaries; provide a clear explanation or an explicit structural command. |
 | ☑ | [FLOW-12](COMPLETED.md) | Pages and EPUB flow | Heading, ID, page, and change navigation works in both layouts and both view scopes. |
 | ☑ | [CODE-01](COMPLETED.md) | Source editor | Replace the plain source TextBox with an XHTML/CSS editor supporting syntax highlighting and line numbers. |
-| ☐ | [CODE-02](FEATURES.md) | Source editor | Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap. |
+| ☑ | [CODE-02](COMPLETED.md) | Source editor | Provide folding, indentation guides, matching tags/brackets, indentation controls, and independently configurable word wrap. |
 | ☑ | [CODE-03](COMPLETED.md) | Source editor | Autocomplete valid elements, attributes, classes, IDs, links, and resource paths from the active EPUB. |
 | ☑ | [CODE-04](COMPLETED.md) | Source editor | Diagnostics identify the actual file, line, column, and error range; selecting a problem navigates to its source. |
 | ☑ | [CODE-05](COMPLETED.md) | Source editor | Format source is an explicit undoable action and must not change text content or silently discard markup. |

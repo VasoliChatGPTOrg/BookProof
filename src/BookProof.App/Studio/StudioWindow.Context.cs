@@ -38,8 +38,11 @@ public sealed partial class StudioWindow
             var kind=document!=null?(book.IsEpub?"XHTML":"HTML"):System.IO.Path.GetExtension(active).TrimStart('.').ToUpperInvariant();
             if(kind.Length==0)kind=book.GetResourceCatalog().First(r=>r.Path==active).Group==ResourceGroup.Styles?"CSS":"Text";
             var position=$"{kind} · {encoding} · Source {editor.TextArea.Caret.Line}:{editor.TextArea.Caret.Column}";
+            var feature=SourceFeatures.GetValueOrDefault(editor);
+            if(feature?.Truncated==true)position+=" · folding/highlight region limit reached";
+            if(feature?.AnalysisError!=null)position+=" · folding/matching unavailable";
             SourcePositionStatus.Text=position;SourcePositionStatus.IsVisible=true;
-            ToolTip.SetTip(SourcePositionStatus,position);AutomationProperties.SetName(SourcePositionStatus,position);
+            ToolTip.SetTip(SourcePositionStatus,position+(feature?.AnalysisError is {} detail?"\n"+detail:feature?.Truncated==true?$"\nUp to {SourceLayout.MaximumRegions} fold regions and tag/bracket pairs are indexed.":""));AutomationProperties.SetName(SourcePositionStatus,position);
         }
     }
 }

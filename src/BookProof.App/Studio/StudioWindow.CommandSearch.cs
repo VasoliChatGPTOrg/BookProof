@@ -9,6 +9,9 @@ public sealed partial class StudioWindow
     internal CommandPaletteWindow? ActiveCommandPalette {get;private set;}
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
+        new("source-toggle-fold","Toggle current source folding","Source","Ctrl/Cmd+Shift+F"),
+        new("source-collapse-folds","Collapse source folds","Source"),new("source-expand-folds","Expand source folds","Source"),
+        new("source-match-bracket","Go to matching XML tag or CSS bracket","Source","Ctrl/Cmd+Shift+B"),
         new("source-go-line","Go to source line and column","Source","Ctrl/Cmd+G"),
         new("source-match-tag","Go to matching XML tag","Source","Ctrl/Cmd+Shift+M"),
         new("source-open-reference","Open local source reference","Source","F12"),
@@ -62,7 +65,8 @@ public sealed partial class StudioWindow
         var book=Session.BookFor(State.ActiveSide);var content=book?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;
         var active=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
-        if(id is "source-go-line" or "source-match-tag" or "source-open-reference" or "source-find" or "source-replace")return SourceNavigationUnavailable(id);
+        if(id is "source-toggle-fold" or "source-collapse-folds" or "source-expand-folds")return SourceFoldingUnavailable();
+        if(id is "source-match-bracket" or "source-go-line" or "source-match-tag" or "source-open-reference" or "source-find" or "source-replace")return SourceNavigationUnavailable(id);
         if(id=="show-blocking-error")return BlockingFileIssue()==null?"No blocking source or validation error is available.":null;
         if(id=="report")return ReportUnavailable();
         if(id=="verify-pdf")return PdfVerificationUnavailable();

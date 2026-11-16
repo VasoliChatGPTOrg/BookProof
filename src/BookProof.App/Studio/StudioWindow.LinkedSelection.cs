@@ -78,6 +78,7 @@ public sealed partial class StudioWindow
     }
     private void RevealCodeCaret(BookSide side,AvaloniaEdit.TextEditor code)
     {
+        SourceFeatures.GetValueOrDefault(code)?.Reveal(code.SelectionStart,code.SelectionLength);
         code.ScrollTo(code.TextArea.Caret.Line,code.TextArea.Caret.Column);
         if(_codeBookScrolls.TryGetValue(side,out var outer)&&outer.Content is Control content)
         {

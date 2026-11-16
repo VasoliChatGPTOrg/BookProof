@@ -76,7 +76,7 @@ public sealed partial class WorkspaceState
                     CodeReading=view.CodeReading?.Location is {} codeReading?new(NormalizeLocation(codeReading)!,Finite(view.CodeReading.Fraction,0,1,0)):null,
                     DesignReading=view.DesignReading?.Location is {} designReading?new(NormalizeLocation(designReading)!,Finite(view.DesignReading.Fraction,0,1,0)):null,
                     SourceHorizontalOffset=Finite(view.SourceHorizontalOffset,0,1e9,0),ActiveSubview=view.ActiveSubview==EditorView.Code?EditorView.Code:EditorView.Design,
-                    SourceZoom=Finite(view.SourceZoom,.1,5,1),SourceFontSize=Finite(view.SourceFontSize,8,72,13),ShowSourceOverview=view.ShowSourceOverview,Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
+                    SourceZoom=Finite(view.SourceZoom,.1,5,1),SourceFontSize=Finite(view.SourceFontSize,8,72,13),ShowSourceOverview=view.ShowSourceOverview,SourceWordWrap=view.SourceWordWrap,SourceIndentationSize=Math.Clamp(view.SourceIndentationSize,2,8),SourceTabsToSpaces=view.SourceTabsToSpaces,SourceFolding=view.SourceFolding,SourceIndentationGuides=view.SourceIndentationGuides,SourceMatchBrackets=view.SourceMatchBrackets,Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
                 };
             }
         }

@@ -28,10 +28,16 @@ public sealed partial class StudioWindow
     {
         var menu=new ContextMenu();AddDraftHistoryMenu(menu,buffer,EditorView.Code);var copy=new MenuItem {Header="Copy selected source"};var all=new MenuItem {Header="Select resource source"};copy.Click+=(_,_)=>editor.Copy();all.Click+=(_,_)=>editor.SelectAll();
         menu.Items.Add(copy);menu.Items.Add(all);menu.Items.Add(new Separator());menu.Opening+=(_,_)=>copy.IsEnabled=editor.SelectionLength>0;
-        foreach(var (title,id) in new[]{("Go to line and column…","source-go-line"),("Go to matching XML tag","source-match-tag"),("Open local reference","source-open-reference"),("Find in current source…","source-find"),("Replace in current source…","source-replace"),("Complete XHTML…","source-complete"),("Format source attributes","format-source"),("Preview Clean HTML…","clean-html"),("Wrap selection…","source-wrap"),("Unwrap containing inline element","source-unwrap"),("Rename containing element…","source-rename")})
+        var css=Session.BookFor(buffer.Side)!.GetResourceCatalog().First(resource=>resource.Path==buffer.Path).Group==ResourceGroup.Styles;
+        foreach(var (title,id) in new[]{("Go to line and column…","source-go-line"),(css?"Go to matching CSS bracket":"Go to matching XML tag",css?"source-match-bracket":"source-match-tag"),("Open local reference","source-open-reference"),("Find in current source…","source-find"),("Replace in current source…","source-replace")})Add(menu,title,id);
+        var folding=new MenuItem {Header="Folding"};menu.Items.Add(folding);
+        foreach(var (title,id) in new[]{("Toggle current fold","source-toggle-fold"),("Collapse source folds","source-collapse-folds"),("Expand source folds","source-expand-folds")})Add(folding,title,id);
+        menu.Items.Add(new Separator());
+        foreach(var (title,id) in new[]{("Complete XHTML…","source-complete"),("Format source attributes","format-source"),("Preview Clean HTML…","clean-html"),("Wrap selection…","source-wrap"),("Unwrap containing inline element","source-unwrap"),("Rename containing element…","source-rename")})Add(menu,title,id);
+        void Add(ItemsControl parent,string title,string id)
         {
             var item=new MenuItem {Header=title};item.Click+=async(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);await ExecuteAsync(id);};
-            menu.Opening+=(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);item.IsEnabled=CommandUnavailable(id)==null;};menu.Items.Add(item);
+            menu.Opening+=(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);item.IsEnabled=CommandUnavailable(id)==null;};parent.Items.Add(item);
         }
         editor.ContextMenu=menu;
     }

@@ -9,6 +9,8 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 
 | View | Capture |
 |---|---|
+| Resource-local wrap, indentation, folding, guides and matching with reachable Apply/Cancel | [Source preferences](source-preferences.png) |
+| Native folding, wrapped source, indentation guides and matching tag outlines | [Light source options](source-options-theme-light.png) · [Dark source options](source-options-theme-dark.png) |
 | Dark Home/Edit with semantic style selection and separate dark reading paper | [Dark Edit](dark-edit-design.png) |
 | Dark production Code/Design workspace, readable syntax, optional overview and contextual switch | [Dark Split](dark-edit-split.png) |
 | Dark comparison, original/revision diff, correction and Inspector | [Dark Compare](dark-compare-design.png) |

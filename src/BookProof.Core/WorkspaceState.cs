@@ -51,6 +51,12 @@ public sealed class DocumentViewState
     public double SourceZoom {get;set;}=1;
     public double SourceFontSize { get; set; } = 13;
     public bool ShowSourceOverview {get;set;}
+    public bool SourceWordWrap {get;set;}
+    public int SourceIndentationSize {get;set;}=4;
+    public bool SourceTabsToSpaces {get;set;}=true;
+    public bool SourceFolding {get;set;}
+    public bool SourceIndentationGuides {get;set;}
+    public bool SourceMatchBrackets {get;set;}=true;
     public double Zoom { get; set; } = 1;
     public double SplitRatio {get;set;}=.5;
     public DocumentLocation? Position { get; set; }

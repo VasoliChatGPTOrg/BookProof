@@ -16,6 +16,29 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Source layout maps multiline XML folds and exact paired names through quotes namespaces comments and CRLF", () =>
+{
+    var text="<r xmlns:q='urn:q'>\r\n<q:p a='>'>\n<!-- <fake/> -->text<![CDATA[<fake>]]></q:p>\r<x/>\n</r>";var result=SourceLayout.Analyze(text);Check(result.Folds.Count==2&&result.Pairs.Count==2&&!result.Truncated);
+    var start=text.IndexOf("<q:p",StringComparison.Ordinal)+1;var close=text.IndexOf("</q:p>",StringComparison.Ordinal)+2;Check(result.MatchAt(start)==new SourceSpan(close,3)&&result.MatchAt(close)==new SourceSpan(start,3));Check(result.PairAt(text.IndexOf("fake",StringComparison.Ordinal))==null);
+    var fold=result.Folds.Single(fold=>fold.Label=="q:p");Check(text.Substring(fold.Offset,fold.Length)=="\n<!-- <fake/> -->text<![CDATA[<fake>]]>"&&result.Folds.All(fold=>fold.Offset>=0&&fold.Offset+fold.Length<=text.Length));
+    var rejected=false;try{SourceLayout.Analyze("<r>\n<p></r>");}catch(System.Xml.XmlException){rejected=true;}Check(rejected);return Task.CompletedTask;
+});
+await Test("Source layout CSS delimiters exclude escaped text comments strings and URL payloads and avoid mismatched pairs", () =>
+{
+    var css="/* { ignored } */\n.x {\n content:'{} [()]';\n color:rgb(1,2,3);\n &[data='('] { x:y; }\n background:url(images/a{b}[c].png);\n escaped\\{name:1;\n}";var result=SourceLayout.Analyze(css,true);Check(result.Pairs.Count==5&&result.Folds.Count==1,"CSS pairs: "+result.Pairs.Count);
+    var start=css.IndexOf(".x {",StringComparison.Ordinal)+3;Check(result.MatchAt(start)==new SourceSpan(css.LastIndexOf('}'),1));Check(result.PairAt(css.IndexOf("{b}",StringComparison.Ordinal))==null);Check(result.PairAt(css.IndexOf("{}",StringComparison.Ordinal))==null);
+    Check(SourceLayout.Analyze(".x{[)}",true).Pairs.Count==0);Check(SourceLayout.Analyze(".x{ content:'unclosed {}",true).Pairs.Count==0);Check(SourceLayout.Analyze(".x{ /* unclosed {}",true).Pairs.Count==0);
+    var url=css.IndexOf("url(",StringComparison.Ordinal)+3;Check(result.MatchAt(url)==new SourceSpan(css.IndexOf(");",url,StringComparison.Ordinal),1));return Task.CompletedTask;
+});
+await Test("Source layout bounds region storage cancels work and restores resource-local editing preferences", async () =>
+{
+    var large="<r>"+string.Concat(Enumerable.Repeat("<p>\ntext\n</p>",SourceLayout.MaximumRegions+5))+"</r>";var result=SourceLayout.Analyze(large);Check(result.Truncated&&result.Folds.Count==SourceLayout.MaximumRegions&&result.Pairs.Count==SourceLayout.MaximumRegions);
+    var canceled=false;try{SourceLayout.Analyze(large,ct:new CancellationToken(true));}catch(OperationCanceledException){canceled=true;}Check(canceled);
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));var state=new WorkspaceState();var view=state.ViewFor(BookSide.Revision,"book.xhtml");view.SourceWordWrap=true;view.SourceIndentationSize=999;view.SourceTabsToSpaces=false;view.SourceFolding=true;view.SourceIndentationGuides=true;view.SourceMatchBrackets=false;
+    var restored=WorkspaceState.Restore(state,null,book,false).ViewFor(BookSide.Revision,"book.xhtml");Check(restored.SourceWordWrap&&restored.SourceIndentationSize==8&&!restored.SourceTabsToSpaces&&restored.SourceFolding&&restored.SourceIndentationGuides&&!restored.SourceMatchBrackets);Check(view.SourceIndentationSize==999);
+    var legacy=System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>("{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}")!;var defaults=WorkspaceState.Restore(legacy,null,book,false).ViewFor(BookSide.Revision,"book.xhtml");Check(!defaults.SourceWordWrap&&defaults.SourceIndentationSize==4&&defaults.SourceTabsToSpaces&&!defaults.SourceFolding&&!defaults.SourceIndentationGuides&&defaults.SourceMatchBrackets);
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");try{await new ReviewProject {After=book,Workspace=state}.SaveAsync(path);var project=await ReviewProject.LoadAsync(path);var saved=project.Workspace.ViewFor(BookSide.Revision,"book.xhtml");Check(!project.RequiresCompatibilityCopy&&saved.SourceWordWrap&&saved.SourceIndentationSize==8&&!saved.SourceTabsToSpaces&&saved.SourceFolding&&saved.SourceIndentationGuides&&!saved.SourceMatchBrackets);}finally{File.Delete(path);}
+});
 await Test("Portable projects reopen moved HTML EPUB optional PDF and Edit-only sessions after all input files are removed", async () =>
 {
     var directory=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());var inputs=Path.Combine(directory,"inputs");var packages=Path.Combine(directory,"packages");var moved=Path.Combine(directory,"moved");Directory.CreateDirectory(Path.Combine(inputs,"assets"));Directory.CreateDirectory(packages);Directory.CreateDirectory(moved);
