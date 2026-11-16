@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
         _livePdfRenderStatus=new TextBlock {TextWrapping=TextWrapping.Wrap};
         _livePdfRetry=Cmd("pdf-retry","Retry page","redo");_livePdfRetry.HorizontalAlignment=HorizontalAlignment.Left;
         Place(grid,new StackPanel {Margin=new Thickness(16),Spacing=8,VerticalAlignment=VerticalAlignment.Top,Children={_livePdfRenderStatus,_livePdfRetry}},1);UpdatePdfRenderStatus();
-        var pane=SourcePane("ORIGINAL PDF",Session.Project.PdfName??"PDF",grid);pane.Tag="pdf-reference";
+        var pane=SourcePane("ORIGINAL PDF",Session.Project.PdfName??"PDF",grid,role:"Read-only");pane.Tag="pdf-reference";
         pane.AddHandler(PointerPressedEvent,(_,_)=>{CancelChangeNavigation();ActivatePdfSource();},Avalonia.Interactivity.RoutingStrategies.Bubble,true);
         pane.AddHandler(PointerWheelChangedEvent,(_,_)=>{CancelChangeNavigation();ActivatePdfSource();},Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         pane.GotFocus+=(_,_)=>{if(!_rendering&&!_restoringLocations&&!_synchronizing)ActivatePdfSource();};

@@ -134,7 +134,7 @@ public sealed partial class StudioWindow
             EditorView.Split => LiveSplit(buffers),
             _ => LiveDesignDocuments(buffers)
         };
-        var pane=SourcePane(title??(side == BookSide.Original ? "ORIGINAL" : "REVISION"), book.Name, view);
+        var pane=SourcePane(title??(side == BookSide.Original ? "ORIGINAL" : "REVISION"), path, view,bookSide:side);
         pane.AddHandler(PointerPressedEvent,(_,_)=>
         {
             CancelChangeNavigation();

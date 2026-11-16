@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**115 completed · 76 remaining · 191 total**
+**116 completed · 75 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -14,7 +14,7 @@
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
 | ☐ | Content editing | 3 | 14 |
-| ☐ | Comparison | 5 | 9 |
+| ☐ | Comparison | 6 | 8 |
 | ☑ | PDF reference | 14 | 0 |
 | ☑ | Synchronization | 2 | 0 |
 | ☐ | Review queue | 6 | 6 |
@@ -123,7 +123,6 @@ Acceptance: Formatting and structural edits are semantic, undoable, validated, a
 
 ## 8. Visual and source comparison — P0/P1 — M02/M05/M08
 
-- [ ] DIFF-01 Two simultaneous panes clearly identify original/revision, file names, and read-only/editable roles.
 - [ ] DIFF-02 Keep semantic text comparison independent of file splits and markup; offer separate XHTML/CSS source comparison.
 - [ ] DIFF-03 Source comparison supports side-by-side and inline views with accurate line numbers for each side.
 - [ ] DIFF-05 Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast.
@@ -237,7 +236,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**115 completed · 76 remaining · 191 total**
+**116 completed · 75 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -330,7 +329,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [EDIT-15](FEATURES.md) | Content editing | Optional formatting marks, rulers, and whitespace display assist editing without changing exported content. |
 | ☐ | [EDIT-16](FEATURES.md) | Content editing | Provide transactional Undo/Redo shared by source, Design, corrections, replacement, and structural commands. |
 | ☐ | [EDIT-17](FEATURES.md) | Content editing | Dirty state, history, and Apply draft behavior have consistent meanings across editors and tabs. |
-| ☐ | [DIFF-01](FEATURES.md) | Comparison | Two simultaneous panes clearly identify original/revision, file names, and read-only/editable roles. |
+| ☑ | [DIFF-01](COMPLETED.md) | Comparison | Two simultaneous panes clearly identify original/revision, file names, and read-only/editable roles. |
 | ☐ | [DIFF-02](FEATURES.md) | Comparison | Keep semantic text comparison independent of file splits and markup; offer separate XHTML/CSS source comparison. |
 | ☐ | [DIFF-03](FEATURES.md) | Comparison | Source comparison supports side-by-side and inline views with accurate line numbers for each side. |
 | ☑ | [DIFF-04](COMPLETED.md) | Comparison | Highlight changed words and paragraphs without tinting whole documents or source headers red/green. |

@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
 {
     private void UpdateDocumentStatus()
     {
-        UpdateSourceDiagnostics();UpdateHistoryCommands();
+        UpdateBookSourceHeaders();UpdateSourceDiagnostics();UpdateHistoryCommands();
         QueueFind();
         UpdateZoomStatus();
         UpdateSyncControls();

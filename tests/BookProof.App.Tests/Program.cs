@@ -2569,6 +2569,35 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Source pane identities show independent files and persistent readable roles across both sources renderers and PDF", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();var revision=NavigationBook();var baseline=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,revision));Pump(studio.ExecuteAsync("sync-manual"));
+    TextBlock Label(BookSide side,string suffix)=>studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single(item=>item.Name==$"Studio{side}Source{suffix}");
+    Border Heading(BookSide side)=>studio.EditorHost.GetVisualDescendants().OfType<Border>().Single(item=>item.Name==$"Studio{side}SourceHeader");
+    foreach(var command in new[]{"view-code","view-split","view-design"})
+    {
+        Pump(studio.ExecuteAsync(command));Check(Label(BookSide.Original,"Role").Text=="Read-only"&&Label(BookSide.Revision,"Role").Text=="Editable"&&Label(BookSide.Original,"File").Text=="book.xhtml"&&Label(BookSide.Revision,"File").Text=="book.xhtml");
+        Check(Avalonia.Automation.AutomationProperties.GetName(Heading(BookSide.Original))==$"Original · {original.Name} · book.xhtml · Read-only"&&Avalonia.Automation.AutomationProperties.GetHelpText(Heading(BookSide.Revision))!.Contains("revision draft"));
+    }
+    studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Pump(studio.RefreshLiveAsync(false));Check(Label(BookSide.Revision,"File").Text=="second.xhtml"&&Label(BookSide.Original,"File").Text=="book.xhtml");var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- roles retain draft -->");var draft=buffer.Draft;
+    studio.PdfRenderer=new PdfPageCache((_,page)=>PdfPng(80+page));var bytes=File.ReadAllBytes(Path.Combine(root,"samples/source.pdf"));Pump(studio.LoadLivePdfAsync(bytes,"identity-scan.pdf"));Pump(studio.ExecuteAsync("three-way"));Check(studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Count(item=>item.Classes.Contains("studio-source-role"))==3&&Label(BookSide.Revision,"File").Text=="second.xhtml"&&Label(BookSide.Original,"File").Text=="book.xhtml");
+    foreach(var theme in new[]{"theme-light","theme-dark"})
+    {
+        Pump(studio.ExecuteAsync(theme));studio.Width=980;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+        foreach(var role in studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where(item=>item.Classes.Contains("studio-source-role")))Check(role.IsEffectivelyVisible&&role.Bounds.Width>35&&role.Bounds.Height>10,"Read-only/editable role was clipped at minimum width");
+        if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures){Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"source-identities-"+theme+".png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    }
+    Check(buffer.Draft==draft&&buffer.Modified&&baseline.All(r=>original.Resources[r.Key].SequenceEqual(r.Value))&&studio.Session.Project.PdfBytes!.SequenceEqual(bytes));studio.CloseTestSession();
+});
+Test("Source pane revision metadata and CSS resources honestly remain read-only and identities survive repeated pane rebuilds", () =>
+{
+    var seed=new EditingSession(new ReviewProject {After=NavigationBook()});Pump(seed.ModifyStyleAsync(BookStyles.Defaults[0] with {Properties=new() {["font-size"]="12pt"}}));var book=seed.Project.After!;var path=book.Resources.Keys.Single(path=>path.EndsWith(".css",StringComparison.OrdinalIgnoreCase));var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    studio.ActivateBookSource(BookSide.Revision,path);Pump(studio.RefreshLiveAsync(false));var source=studio.CodeEditors["Revision:"+path];Check(source.IsReadOnly&&studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single(item=>item.Name=="StudioRevisionSourceRole").Text=="Read-only");
+    foreach(var resource in new[]{"book.xhtml","second.xhtml",book.PackagePath!,"book.xhtml"})
+    {studio.ActivateBookSource(BookSide.Revision,resource);Pump(studio.RefreshLiveAsync(false));Check(studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single(item=>item.Name=="StudioRevisionSourceFile").Text==resource&&studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single(item=>item.Name=="StudioRevisionSourceRole").Text==(resource==book.PackagePath?"Read-only":"Editable"));}
+    studio.CloseTestSession();
+});
+
 Test("Workspace layouts preserve valid and invalid drafts selections source views and custom panel slots", () =>
 {
     var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();var book=NavigationBook();var bytes=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,book));

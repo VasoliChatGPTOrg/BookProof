@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**115 completed · 76 remaining · 191 total**
+**116 completed · 75 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -99,7 +99,7 @@ to check freshness without changing files.
 | ☐ | [EDIT-15](FEATURES.md) | Content editing | Optional formatting marks, rulers, and whitespace display assist editing without changing exported content. |
 | ☐ | [EDIT-16](FEATURES.md) | Content editing | Provide transactional Undo/Redo shared by source, Design, corrections, replacement, and structural commands. |
 | ☐ | [EDIT-17](FEATURES.md) | Content editing | Dirty state, history, and Apply draft behavior have consistent meanings across editors and tabs. |
-| ☐ | [DIFF-01](FEATURES.md) | Comparison | Two simultaneous panes clearly identify original/revision, file names, and read-only/editable roles. |
+| ☑ | [DIFF-01](COMPLETED.md) | Comparison | Two simultaneous panes clearly identify original/revision, file names, and read-only/editable roles. |
 | ☐ | [DIFF-02](FEATURES.md) | Comparison | Keep semantic text comparison independent of file splits and markup; offer separate XHTML/CSS source comparison. |
 | ☐ | [DIFF-03](FEATURES.md) | Comparison | Source comparison supports side-by-side and inline views with accurate line numbers for each side. |
 | ☑ | [DIFF-04](COMPLETED.md) | Comparison | Highlight changed words and paragraphs without tinting whole documents or source headers red/green. |
