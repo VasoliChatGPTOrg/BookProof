@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**117 completed · 74 remaining · 191 total**
+**118 completed · 73 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -14,7 +14,7 @@
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
 | ☐ | Content editing | 3 | 14 |
-| ☐ | Comparison | 7 | 7 |
+| ☐ | Comparison | 8 | 6 |
 | ☑ | PDF reference | 14 | 0 |
 | ☑ | Synchronization | 2 | 0 |
 | ☐ | Review queue | 6 | 6 |
@@ -129,7 +129,6 @@ Acceptance: Formatting and structural edits are semantic, undoable, validated, a
 - [ ] DIFF-08 Provide a change overview/minimap showing hunks and location with keyboard and mouse navigation.
 - [ ] DIFF-11 Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact.
 - [ ] DIFF-12 Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison.
-- [ ] DIFF-14 Keep visual decorations, source formatting, and semantic formatting distinct; never serialize comparison decorations as book markup.
 
 Acceptance: Comparison remains correct across different wrapping/file splits, and view decorations never become exported markup.
 
@@ -235,7 +234,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**117 completed · 74 remaining · 191 total**
+**118 completed · 73 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -341,7 +340,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [DIFF-11](FEATURES.md) | Comparison | Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact. |
 | ☐ | [DIFF-12](FEATURES.md) | Comparison | Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison. |
 | ☑ | [DIFF-13](COMPLETED.md) | Comparison | After revision edits, recompute necessary diff regions, retain selection through stable anchors, and clearly mark stale results. |
-| ☐ | [DIFF-14](FEATURES.md) | Comparison | Keep visual decorations, source formatting, and semantic formatting distinct; never serialize comparison decorations as book markup. |
+| ☑ | [DIFF-14](COMPLETED.md) | Comparison | Keep visual decorations, source formatting, and semantic formatting distinct; never serialize comparison decorations as book markup. |
 | ☑ | [PDF-01](COMPLETED.md) | PDF reference | Offer two-way and three-way layouts; three-way simultaneously shows PDF, original book, and revised EPUB. |
 | ☑ | [PDF-02](COMPLETED.md) | PDF reference | Give the PDF a full central pane with equal initial importance rather than a thumbnail or hidden tab. |
 | ☑ | [PDF-03](COMPLETED.md) | PDF reference | Keep PDF as a read-only rendered source with its own page entry, previous/next, zoom, fit width/page, and scrolling. |

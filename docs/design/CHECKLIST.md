@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**117 completed · 74 remaining · 191 total**
+**118 completed · 73 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -112,7 +112,7 @@ to check freshness without changing files.
 | ☐ | [DIFF-11](FEATURES.md) | Comparison | Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact. |
 | ☐ | [DIFF-12](FEATURES.md) | Comparison | Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison. |
 | ☑ | [DIFF-13](COMPLETED.md) | Comparison | After revision edits, recompute necessary diff regions, retain selection through stable anchors, and clearly mark stale results. |
-| ☐ | [DIFF-14](FEATURES.md) | Comparison | Keep visual decorations, source formatting, and semantic formatting distinct; never serialize comparison decorations as book markup. |
+| ☑ | [DIFF-14](COMPLETED.md) | Comparison | Keep visual decorations, source formatting, and semantic formatting distinct; never serialize comparison decorations as book markup. |
 | ☑ | [PDF-01](COMPLETED.md) | PDF reference | Offer two-way and three-way layouts; three-way simultaneously shows PDF, original book, and revised EPUB. |
 | ☑ | [PDF-02](COMPLETED.md) | PDF reference | Give the PDF a full central pane with equal initial importance rather than a thumbnail or hidden tab. |
 | ☑ | [PDF-03](COMPLETED.md) | PDF reference | Keep PDF as a read-only rendered source with its own page entry, previous/next, zoom, fit width/page, and scrolling. |
