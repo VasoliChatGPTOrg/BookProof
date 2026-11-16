@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**116 completed · 75 remaining · 191 total**
+**117 completed · 74 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -14,7 +14,7 @@
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
 | ☐ | Content editing | 3 | 14 |
-| ☐ | Comparison | 6 | 8 |
+| ☐ | Comparison | 7 | 7 |
 | ☑ | PDF reference | 14 | 0 |
 | ☑ | Synchronization | 2 | 0 |
 | ☐ | Review queue | 6 | 6 |
@@ -127,7 +127,6 @@ Acceptance: Formatting and structural edits are semantic, undoable, validated, a
 - [ ] DIFF-03 Source comparison supports side-by-side and inline views with accurate line numbers for each side.
 - [ ] DIFF-05 Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast.
 - [ ] DIFF-08 Provide a change overview/minimap showing hunks and location with keyboard and mouse navigation.
-- [ ] DIFF-10 Keep ignore spacing/soft hyphens/include hidden and footnote scope explicit and explained.
 - [ ] DIFF-11 Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact.
 - [ ] DIFF-12 Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison.
 - [ ] DIFF-14 Keep visual decorations, source formatting, and semantic formatting distinct; never serialize comparison decorations as book markup.
@@ -236,7 +235,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**116 completed · 75 remaining · 191 total**
+**117 completed · 74 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -338,7 +337,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [DIFF-07](COMPLETED.md) | Comparison | Synchronize scrolling through semantic/structural anchors, with an independent off switch and support for different widths/wrapping. |
 | ☐ | [DIFF-08](FEATURES.md) | Comparison | Provide a change overview/minimap showing hunks and location with keyboard and mouse navigation. |
 | ☑ | [DIFF-09](COMPLETED.md) | Comparison | Previous/Next change and existing shortcuts work across files, both scopes, and active filters. |
-| ☐ | [DIFF-10](FEATURES.md) | Comparison | Keep ignore spacing/soft hyphens/include hidden and footnote scope explicit and explained. |
+| ☑ | [DIFF-10](COMPLETED.md) | Comparison | Keep ignore spacing/soft hyphens/include hidden and footnote scope explicit and explained. |
 | ☐ | [DIFF-11](FEATURES.md) | Comparison | Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact. |
 | ☐ | [DIFF-12](FEATURES.md) | Comparison | Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison. |
 | ☑ | [DIFF-13](COMPLETED.md) | Comparison | After revision edits, recompute necessary diff regions, retain selection through stable anchors, and clearly mark stale results. |

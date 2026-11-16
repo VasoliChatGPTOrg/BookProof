@@ -41,6 +41,7 @@ public sealed partial class StudioWindow
         new("mode-edit","Edit mode","Workspace"),new("mode-compare","Compare mode","Workspace"),new("two-way","Two-way comparison","Compare"),new("three-way","Three-way PDF comparison","Compare"),
         new("view-code","Code view: HTML XML CSS","View"),new("view-split","Split view: Code and Design","View"),new("view-design","Design view: WYSIWYG","View"),
         new("pages","Pages","View"),new("continuous","Continuous layout","View"),new("current-html","Current HTML file","View"),new("entire-epub","Entire EPUB view","View"),new("ruler","Toggle document ruler","View"),
+        new("ignore-whitespace","Toggle ignoring whitespace in comparison","Compare"),new("ignore-soft-hyphens","Toggle ignoring soft hyphens in comparison","Compare"),new("include-hidden","Toggle including hidden text in comparison","Compare"),
         new("compare-main","Compare main text","Compare"),new("compare-notes","Compare footnotes and endnotes","Compare"),new("compare-all","Compare main text and footnotes","Compare"),
         new("previous","Previous change","Review","Alt+Up"),new("next","Next change","Review","Alt+Down"),new("reviewed","Toggle reviewed status","Review"),new("accept","Accept selected change","Review"),new("restore","Restore original text for selected change","Review"),new("apply-next","Apply correction and next","Review"),
         new("undo","Undo active draft or committed transaction","Edit","Ctrl/Cmd+Z"),new("redo","Redo active draft or committed transaction","Edit","Ctrl/Cmd+Shift+Z"),new("apply-drafts","Apply all source drafts","EPUB","Ctrl/Cmd+Enter"),new("discard-draft","Discard active draft","EPUB"),new("validation","Validate committed revision","Review"),
@@ -88,7 +89,7 @@ public sealed partial class StudioWindow
         return id switch {
             "export" or "modify-style" or "new-style" or "mode-edit"=>after==null?"Open a revision EPUB first.":null,
             "stylesheet"=>after?.Resources.Keys.Any(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase))!=true?"This revision has no stylesheet resource.":null,
-            "compare-main" or "compare-notes" or "compare-all"=>!both?"Open an original and revision to compare content.":null,
+            "compare-main" or "compare-notes" or "compare-all" or "ignore-whitespace" or "ignore-soft-hyphens" or "include-hidden"=>!both?"Open an original and revision to compare content.":null,
             "previous" or "next"=>this.FindControl<ListBox>("StudioChanges")!.ItemCount==0?"No changes match the current filters.":null,
             "accept" or "restore" or "apply-next" or "reviewed"=>_liveChange==null?"Select a visible change first.":null,
             "view-code" or "continuous" or "current-html" or "entire-epub"=>_pdfFocused||book==null?"Select a book source first.":null,

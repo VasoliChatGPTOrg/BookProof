@@ -2569,6 +2569,33 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Comparison normalization options update checked states and actual committed diffs while preserving draft selections and source bytes", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();var before=NavigationBook();var after=NavigationBook();var baseline=before.GetDocumentSource("book.xhtml");var changed=baseline.Replace("judgement of taste","judge\u00adment  of taste");Check(changed!=baseline);Pump(after.ReplaceDocumentSourceAsync("book.xhtml",changed));var original=before.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.LoadBookAsync(BookSide.Original,before));Pump(studio.LoadBookAsync(BookSide.Revision,after));Pump(studio.ExecuteAsync("view-code"));
+    var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==0);var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- options preserve draft -->");var other=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(other,"<invalid");var draft=buffer.Draft;var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Select(12,4);editor.TextArea.Focus();var scope=studio.State.Scope;var flow=studio.State.Flow;
+    MenuItem Option(string command)=>studio.Commands[command].OfType<MenuItem>().Single();
+    Check(Option("ignore-whitespace").IsChecked&&Option("ignore-soft-hyphens").IsChecked&&!Option("include-hidden").IsChecked&&Option("ignore-soft-hyphens").ToggleType==MenuItemToggleType.CheckBox);
+    Option("ignore-soft-hyphens").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Dispatcher.UIThread.RunJobs();Check(studio.FindControl<MenuItem>("StudioComparisonOptions")!.Header!.ToString()!.Contains("Custom"));Check(!studio.Session.Project.Options.IgnoreSoftHyphens&&!Option("ignore-soft-hyphens").IsChecked&&list.ItemCount>0);Pump(studio.ExecuteAsync("ignore-soft-hyphens"));Check(list.ItemCount==0);
+    Pump(studio.ExecuteAsync("ignore-whitespace"));Check(!studio.Session.Project.Options.IgnoreWhitespace&&!Option("ignore-whitespace").IsChecked&&list.ItemCount>0);Pump(studio.ExecuteAsync("ignore-whitespace"));Check(list.ItemCount==0&&Option("ignore-whitespace").IsChecked);
+    editor=studio.CodeEditors["Revision:book.xhtml"];Check(editor.SelectionStart==12&&editor.SelectionLength==4&&buffer.Draft==draft&&other.Draft=="<invalid"&&other.Modified&&before.Resources.All(r=>r.Value.SequenceEqual(original[r.Key]))&&after.GetDocumentSource("book.xhtml")==changed&&studio.State.Scope==scope&&studio.State.Flow==flow);
+    var help=Avalonia.Automation.AutomationProperties.GetHelpText(studio.FindControl<MenuItem>("StudioComparisonOptions")!)!;Check(help.Contains("Ignore whitespace: On")&&help.Contains("Ignore soft hyphens: On")&&help.Contains("pending drafts are not compared")&&help.Contains("Hidden text: Excluded"));Check(Avalonia.Automation.AutomationProperties.GetHelpText(Option("ignore-soft-hyphens"))!.Contains("U+00AD"));studio.CloseTestSession();
+});
+Test("Comparison normalization hidden content and footnote scope stay explicit independent and portable", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();var before=NavigationBook();var after=NavigationBook();var source=before.GetDocumentSource("book.xhtml");var first=source.Replace("</head>","<style>.comparison-hidden{display:none}</style></head>").Replace("</body>","<p class='comparison-hidden'>Hidden original</p><script>ignored original</script></body>");var second=first.Replace("Hidden original","Hidden revision").Replace("ignored original","ignored revision");Pump(before.ReplaceDocumentSourceAsync("book.xhtml",first));Pump(after.ReplaceDocumentSourceAsync("book.xhtml",second));Pump(studio.LoadBookAsync(BookSide.Original,before));Pump(studio.LoadBookAsync(BookSide.Revision,after));var list=studio.FindControl<ListBox>("StudioChanges")!;Check(list.ItemCount==0);
+    Pump(studio.ExecuteAsync("include-hidden"));Check(studio.Session.Project.Options.IncludeHidden&&studio.Commands["include-hidden"].OfType<MenuItem>().Single().IsChecked&&list.ItemCount>0&&list.Items.OfType<TextChange>().All(change=>!change.BeforeText.Contains("ignored")&&!change.AfterText.Contains("ignored")));
+    Pump(studio.ExecuteAsync("compare-notes"));Check(studio.Session.Project.Options.Scope==TextScope.Footnotes&&studio.Session.Project.Options.IncludeHidden&&list.ItemCount==0);Pump(studio.ExecuteAsync("compare-all"));Check(list.ItemCount>0&&studio.Session.Project.Options.IncludeHidden);Pump(studio.ExecuteAsync("ignore-whitespace"));Pump(studio.ExecuteAsync("ignore-soft-hyphens"));
+    var expected=studio.Session.Project.Options;var path=Path.Combine(temp,"comparison-normalization.bookproof");Pump(studio.SaveProjectToAsync(path));studio.CloseTestSession();var reopened=new StudioWindow("edit",false);reopened.Show();Pump(reopened.LoadProjectLiveAsync(path));Check(reopened.Session.Project.Options==expected&&reopened.Commands["include-hidden"].OfType<MenuItem>().Single().IsChecked&&!reopened.Commands["ignore-whitespace"].OfType<MenuItem>().Single().IsChecked&&!reopened.Commands["ignore-soft-hyphens"].OfType<MenuItem>().Single().IsChecked&&reopened.FindControl<ListBox>("StudioChanges")!.ItemCount>0);reopened.CloseTestSession();
+});
+
+Test("Comparison normalization unavailable inputs retain options without dirtying the empty workspace", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var expected=studio.Session.Project.Options;
+    foreach(var command in new[]{"ignore-whitespace","ignore-soft-hyphens","include-hidden"})
+    {Check(!studio.Commands[command].OfType<MenuItem>().Single().IsEnabled);Pump(studio.ExecuteAsync(command));Check(studio.Session.Project.Options==expected&&!studio.Session.Dirty&&studio.GlobalStatus.Text!.Contains("Open an original and revision"));}
+    studio.CloseTestSession();
+});
+
 Test("Source pane identities show independent files and persistent readable roles across both sources renderers and PDF", () =>
 {
     var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();var revision=NavigationBook();var baseline=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,revision));Pump(studio.ExecuteAsync("sync-manual"));
