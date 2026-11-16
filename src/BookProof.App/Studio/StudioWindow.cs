@@ -222,7 +222,11 @@ public sealed partial class StudioWindow : Window
         {
             var roleText=ChromeText(role??"","muted");roleText.Margin=new Thickness(8,0,0,0);roleText.Classes.Add("studio-source-role");Place(header,roleText,0,2);
             if(bookSide is {} side)AttachBookSourceHeader(side,heading,file,roleText,(Viewbox)sourceIcon);
-            else {var identity=$"{title} · {filename} · {role}";AutomationProperties.SetName(heading,identity);ToolTip.SetTip(heading,identity);}
+            else
+            {
+                var identity=$"{title} · {filename} · {role}";AutomationProperties.SetName(heading,identity);ToolTip.SetTip(heading,identity);
+                if(title=="ORIGINAL PDF"){_pdfSourceHeader=heading;heading.Name="StudioPdfSourceHeader";heading.Classes.Add("studio-read-only");heading.Classes.Set("studio-active-source",_pdfFocused);RegisterViewCleanup(()=>{if(ReferenceEquals(_pdfSourceHeader,heading))_pdfSourceHeader=null;});}
+            }
         }
         if(title.Contains("REVISION")||title.Contains("REVISED"))heading.Classes.Add("studio-revision-header");
         grid.Children.Add(heading);

@@ -29,6 +29,7 @@ public sealed partial class StudioWindow
             DocumentTabs.SelectedItem=DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(t=>t.Tag is DocumentLocation l&&l.Path==State.ActivePath);
         }
         finally{_rendering=rendering;}
+        UpdateDocumentTabStates();
     }
     private void QueueSelectedChange()
     {

@@ -98,12 +98,15 @@
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}"/>
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1">
+        <Grid>
+        <Border Name="TabSurface" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1">
           <Grid RowDefinitions="*,3">
             <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             <Border Name="SelectionLine" Grid.Row="1" Background="{DynamicResource Studio.Accent}" IsVisible="False"/>
           </Grid>
         </Border>
+        <Border Name="FocusOutline" BorderBrush="{DynamicResource Studio.Accent}" BorderThickness="2" CornerRadius="3" Margin="2" IsVisible="False" IsHitTestVisible="False"/>
+        </Grid>
       </ControlTemplate>
     </Setter>
     <Setter Property="Padding" Value="12,4"/>
@@ -113,11 +116,15 @@
   </Style>
   <Style Selector="Window.studio TabItem:selected"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{DynamicResource Studio.Accent}"/></Style>
   <Style Selector="Window.studio TabItem:selected /template/ Border#SelectionLine"><Setter Property="IsVisible" Value="True"/></Style>
+  <Style Selector="Window.studio TabItem:focus-visible /template/ Border#FocusOutline"><Setter Property="IsVisible" Value="True"/></Style>
+  <Style Selector="Window.studio Button:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="2"/></Style>
+  <Style Selector="Window.studio TabItem.studio-draft"><Setter Property="FontStyle" Value="Italic"/></Style>
   <Style Selector="Window.studio TabItem:pointerover"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
   <Style Selector="Window.studio TabControl.studio-ribbon TabItem"><Setter Property="Padding" Value="14,6"/><Setter Property="Height" Value="34"/></Style>
   <Style Selector="Window.studio TabControl.studio-documents TabItem"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="Padding" Value="14,2"/><Setter Property="MinWidth" Value="140"/></Style>
-  <Style Selector="Window.studio TabControl.studio-documents TabItem /template/ Border"><Setter Property="CornerRadius" Value="5,5,0,0"/><Setter Property="BorderThickness" Value="1"/></Style>
+  <Style Selector="Window.studio TabControl.studio-documents TabItem /template/ Border#TabSurface"><Setter Property="CornerRadius" Value="5,5,0,0"/><Setter Property="BorderThickness" Value="1"/></Style>
   <Style Selector="Window.studio Border.studio-revision-header"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="0,1,0,0"/></Style>
+  <Style Selector="Window.studio Border.studio-source.studio-active-source"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="0,0,0,2"/></Style>
   <Style Selector="Window.studio Border.studio-revision-header Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Accent}"/></Style>
   <Style Selector="Window.studio TabControl.studio-ribbon TabItem:selected, Window.studio TabControl.studio-documents TabItem:selected"><Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}"/></Style>
   <Style Selector="Window.studio Button.studio-accent-command Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Accent}"/></Style>

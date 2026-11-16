@@ -1,13 +1,13 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**118 completed · 73 remaining · 191 total**
+**119 completed · 72 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
 | Done | Area | Completed | Remaining |
 |:---:|---|---:|---:|
-| ☐ | Application shell | 11 | 1 |
+| ☑ | Application shell | 12 | 0 |
 | ☑ | Workspace state | 10 | 0 |
 | ☐ | Tabs and docking | 3 | 7 |
 | ☐ | WYSIWYG and rendering | 1 | 9 |
@@ -55,7 +55,6 @@ is verified. Continue the remaining backlog one verified feature/commit/push at 
 
 ## 1. Application shell, ribbon, and hierarchy — P1 — M08
 
-- [ ] UI-11 Distinguish active, hover, focus, dirty, and read-only states and expose them to keyboard users and screen readers.
 
 Acceptance: The default application uses M08 hierarchy, with no discarded switchboard rows. Document content starts directly beneath tabs/source headers, and controls remain reachable at the supported minimum window size.
 
@@ -234,7 +233,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**118 completed · 73 remaining · 191 total**
+**119 completed · 72 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -250,7 +249,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [UI-08](COMPLETED.md) | Application shell | The global status line shows validation, local processing, position, and zoom without duplicating editor switches. |
 | ☑ | [UI-09](COMPLETED.md) | Application shell | Give Save and Export EPUB a clear hierarchy; disabled, busy, and error states must reflect the actual project state. |
 | ☑ | [UI-10](COMPLETED.md) | Application shell | Provide command search with names, keyboard access, and navigation to the selected command or panel. |
-| ☐ | [UI-11](FEATURES.md) | Application shell | Distinguish active, hover, focus, dirty, and read-only states and expose them to keyboard users and screen readers. |
+| ☑ | [UI-11](COMPLETED.md) | Application shell | Distinguish active, hover, focus, dirty, and read-only states and expose them to keyboard users and screen readers. |
 | ☑ | [UI-12](COMPLETED.md) | Application shell | Keep the optional ruler hidden by default; expose it through View and remember the preference. |
 | ☑ | [MODE-01](COMPLETED.md) | Workspace state | Model Edit/Compare, Code/Split/Design, Pages/Continuous, and Current HTML/Entire EPUB as independent state axes. |
 | ☑ | [MODE-02](COMPLETED.md) | Workspace state | Allow editing a single revision book without requiring an original or displaying an empty comparison pane. |

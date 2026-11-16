@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**118 completed · 73 remaining · 191 total**
+**119 completed · 72 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -22,7 +22,7 @@ to check freshness without changing files.
 | ☑ | [UI-08](COMPLETED.md) | Application shell | The global status line shows validation, local processing, position, and zoom without duplicating editor switches. |
 | ☑ | [UI-09](COMPLETED.md) | Application shell | Give Save and Export EPUB a clear hierarchy; disabled, busy, and error states must reflect the actual project state. |
 | ☑ | [UI-10](COMPLETED.md) | Application shell | Provide command search with names, keyboard access, and navigation to the selected command or panel. |
-| ☐ | [UI-11](FEATURES.md) | Application shell | Distinguish active, hover, focus, dirty, and read-only states and expose them to keyboard users and screen readers. |
+| ☑ | [UI-11](COMPLETED.md) | Application shell | Distinguish active, hover, focus, dirty, and read-only states and expose them to keyboard users and screen readers. |
 | ☑ | [UI-12](COMPLETED.md) | Application shell | Keep the optional ruler hidden by default; expose it through View and remember the preference. |
 | ☑ | [MODE-01](COMPLETED.md) | Workspace state | Model Edit/Compare, Code/Split/Design, Pages/Continuous, and Current HTML/Entire EPUB as independent state axes. |
 | ☑ | [MODE-02](COMPLETED.md) | Workspace state | Allow editing a single revision book without requiring an original or displaying an empty comparison pane. |

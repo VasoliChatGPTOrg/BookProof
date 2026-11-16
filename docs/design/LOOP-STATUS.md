@@ -6,14 +6,14 @@ focused checks for each feature and run the complete local suite after at most
 
 | Item | Current state |
 |---|---|
-| Last complete local checkpoint | 115 completed features |
-| Application commit checked | WORK-07 implementation in this checkpoint commit |
+| Last complete local checkpoint | 119 completed features |
+| Application commit checked | UI-11 implementation in this checkpoint commit |
 | Core checks | 121 passed |
-| Native GUI checks | 184 passed |
+| Native GUI checks | 192 passed |
 | Packaging checks | 4 passed |
 | CI policy checks | 7 passed |
 | Runner tooling checks | Manifest/parser regression and actionlint passed |
-| Next mandatory full checkpoint | 130 completed features, or earlier if a check fails |
+| Next mandatory full checkpoint | 134 completed features, or earlier if a check fails |
 | GitHub availability | Latest runs stop before the first prepare step, with no runner allocated; no remote test confirmation for commits after `437b68e` |
 | Last remote test checkpoint | `437b68e`: tests, all publishing/packaging and Windows EXE verification passed; artifact uploads failed only on storage quota |
 
@@ -23,8 +23,11 @@ Continue independently of unavailable hosted runners; enable self-hosted mode
 only after the VM runners are confirmed ready. The user is preparing them using
 the [runner script repair](../RUNNER-MANIFEST-REPAIR.md).
 
-The saved workspace layout change received an early complete checkpoint. Native
-checks cover valid and invalid drafts, exact Code selections, PDF data/manual
-zoom, reset retention, project reopening and minimum-width pinned panels.
-GitHub run `43885461967` for `2c3ffaf` failed prepare with zero steps; test,
+The document-state change received an early complete checkpoint because it
+updates shared tab templates and focus styles. Native checks cover selected versus
+focused versus hovered tabs, active Original/Revision/PDF headers, unapplied and
+invalid drafts, exact selection, shared Undo and retained read-only inputs.
+The paper-ink assertion and complete headless repaint capture were rerun after
+the full suite; Light/Dark captures were visually inspected.
+GitHub run `43890895305` for `2cdf9eb` failed prepare with zero steps; test,
 desktop and release jobs were skipped, so no remote test result is claimed.
