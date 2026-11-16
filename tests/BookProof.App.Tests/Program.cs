@@ -44,6 +44,51 @@ Test("Application assembly no longer contains the legacy GUI", () =>
     Check(!Avalonia.Platform.AssetLoader.Exists(new Uri("avares://BookProof/MainWindow.axaml")));
     Check(BookProof.App.App.CreateMainWindow([]) is StudioWindow {Mockup:false});
 });
+Test("Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources", () =>
+{
+    var title=string.Join(" — ",Enumerable.Repeat("A very long editorial project title",60))+"\nA second metadata line";var name=new string('b',220)+".epub";var path=new string('d',100)+"/"+new string('f',190)+".xhtml";
+    var book=Task.Run(async()=>
+    {
+        var input=NavigationBook();var package=Book.ReadXml(input.Resources[input.PackagePath!]);var ns=package.Root!.Name.Namespace;package.Descendants().First(e=>e.Name.LocalName=="title").Value=title;
+        package.Descendants(ns+"manifest").Single().Add(new System.Xml.Linq.XElement(ns+"item",new System.Xml.Linq.XAttribute("id","long-chrome"),new System.Xml.Linq.XAttribute("href",path),new System.Xml.Linq.XAttribute("media-type","application/xhtml+xml")));
+        package.Descendants(ns+"spine").Single().Add(new System.Xml.Linq.XElement(ns+"itemref",new System.Xml.Linq.XAttribute("idref","long-chrome")));
+        input.Resources[input.PackagePath!]=System.Text.Encoding.UTF8.GetBytes(package.ToString());input.Resources[path]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>");
+        return await Book.LoadBytesAsync(name,await input.ExportBytesAsync());
+    }).GetAwaiter().GetResult();
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadBytesAsync("original-"+name,book.OriginalBytes)).GetAwaiter().GetResult()));Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("mode-edit"));
+    studio.ActivateBookSource(BookSide.Revision,path);Pump(studio.ExecuteAsync("view-code"));var buffer=studio.Session.Open(BookSide.Revision,path);studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- retained long-path draft -->");var draft=buffer.Draft;var baseline=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    Rect Bounds(Control control)=>new(control.TranslatePoint(default,studio)!.Value,control.Bounds.Size);
+    foreach(var theme in new[]{"theme-light","theme-dark"})foreach(var width in new[]{980,1480})
+    {
+        Pump(studio.ExecuteAsync(theme));studio.Width=width;studio.Height=800;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+        var search=studio.Commands["command-search"].OfType<Button>().Single();
+        Check(studio.ProjectLabel.Text==title&&studio.ProjectLabel.Bounds.Width>20&&studio.ProjectLabel.Bounds.Width<studio.Bounds.Width-450&&Bounds(studio.ProjectLabel).Right<=Bounds(studio.SaveLabel).X+.1&&Bounds(studio.SaveLabel).Right<=Bounds(search).X+.1&&Bounds(search).Right<=studio.Bounds.Width,$"Title/search overlap at {theme} {width}");
+        Check(ToolTip.GetTip(studio.ProjectLabel) as string==title&&Avalonia.Automation.AutomationProperties.GetName(studio.ProjectLabel)==title);
+        var tab=studio.DocumentTabs.Items.OfType<TabItem>().Single(item=>item.Tag is DocumentLocation location&&location.Path==path);Check(tab.Bounds.Width<=230.1&&tab.Header is TextBlock tabLabel&&tabLabel.TextTrimming==Avalonia.Media.TextTrimming.CharacterEllipsis&&ToolTip.GetTip(tab) as string=="Revision · "+path&&Avalonia.Automation.AutomationProperties.GetName(tab)=="Revision · "+path);
+        studio.GlobalStatus.Text=title+path;Check(ToolTip.GetTip(studio.GlobalStatus) as string==title+path&&Avalonia.Automation.AutomationProperties.GetName(studio.GlobalStatus)==title+path);
+        var tree=studio.FindControl<TreeView>("StudioBookTree")!;if(tree.IsEffectivelyVisible)
+        {
+            foreach(var branch in TreeNodes(tree).Where(item=>item.Tag is string key&&(key=="Revision:root"||key=="Revision:group:Text")))branch.IsExpanded=true;
+            studio.UpdateLayout();
+            var nodes=TreeNodes(tree).Where(item=>item.Tag is DocumentLocation location&&location.Side==BookSide.Revision&&location.Path==path).ToArray();Check(nodes.Length==1,"Long resource node missing from Book tree");var node=nodes[0];
+            node.BringIntoView();Dispatcher.UIThread.RunJobs();studio.UpdateLayout();var headerLabels=node.GetVisualDescendants().OfType<TextBlock>().Where(text=>text.Text==node.Header as string).ToArray();
+            Check(headerLabels.Length==1,"Long resource header not realized: "+string.Join(" | ",node.GetVisualDescendants().OfType<TextBlock>().Select(text=>text.Text)));var label=headerLabels[0];
+            Check(label.Bounds.Width<=tree.Bounds.Width&&label.TextTrimming==Avalonia.Media.TextTrimming.CharacterEllipsis&&ToolTip.GetTip(node)!.ToString()!.Contains(path));
+        }
+        Check(buffer.Draft==draft&&baseline.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));
+        if(width==1480&&Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
+        {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"long-chrome-"+theme+".png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    }
+    var pdfName=new string('s',220)+"-scan.pdf";studio.PdfRenderer=new PdfPageCache((_,_)=>PdfPng(80));Pump(studio.LoadLivePdfAsync(File.ReadAllBytes(Path.Combine(root,"samples/source.pdf")),pdfName));
+    studio.State.ActiveResources[BookSide.Original]=path;studio.State.ViewFor(BookSide.Original,path).Editor=EditorView.Code;
+    Pump(studio.ExecuteAsync("three-way"));studio.Width=980;studio.UpdateLayout();
+    var labels=studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where(text=>text.Classes.Contains("studio-source-filename")).ToArray();Check(labels.Length==3&&labels.Any(text=>text.Text==pdfName));
+    foreach(var label in labels)Check(label.TextTrimming==Avalonia.Media.TextTrimming.CharacterEllipsis&&ToolTip.GetTip(label) as string==label.Text&&Avalonia.Automation.AutomationProperties.GetName(label)==label.Text&&Bounds(label).Right<=Bounds(studio.EditorHost).Right+.1);
+    studio.CodeEditors["Original:"+path].TextArea.Focus();Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
+    var activeTab=studio.DocumentTabs.Items.OfType<TabItem>().Single(item=>item.Tag is DocumentLocation location&&location.Side==BookSide.Original&&location.Path==path);
+    Check(activeTab.Header is TextBlock activeLabel&&activeLabel.TextTrimming==Avalonia.Media.TextTrimming.CharacterEllipsis&&ToolTip.GetTip(activeTab) as string=="Original · "+path&&activeTab.Bounds.Width<=230.1);
+    Check(buffer.Draft==draft&&baseline.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));studio.CloseTestSession();
+});
 Test("Compact ribbon collapses and expands", () =>
 {
     Check(window.Ribbon.SelectedIndex==3,"Compare must be the initial ribbon tab");

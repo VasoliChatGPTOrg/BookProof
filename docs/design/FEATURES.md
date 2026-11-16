@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**103 completed · 88 remaining · 191 total**
+**104 completed · 87 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -23,7 +23,7 @@
 | ☐ | Validation | 5 | 4 |
 | ☐ | Projects and export | 4 | 6 |
 | ☐ | Themes and icons | 6 | 8 |
-| ☐ | Accessibility and performance | 1 | 10 |
+| ☐ | Accessibility and performance | 2 | 9 |
 <!-- checklist-summary:end -->
 
 Updated: 2026-11-16. Requirements come from the conversation and the
@@ -215,7 +215,6 @@ Acceptance: Check Light/Dark/System, shared icon paths, readable text/diff/caret
 - [ ] QUALITY-03 Selection, problem, and save announcements do not flood screen readers on every scroll or keystroke.
 - [ ] QUALITY-04 Support font/DPI scaling without clipping small status actions; discreet artwork still has usable hit targets.
 - [ ] QUALITY-05 Centralize UI strings for English/Serbian localization and respect Ctrl/Cmd conventions without changing the book language.
-- [ ] QUALITY-06 Long paths/titles truncate with full accessible labels and never stretch the ribbon or overlap document content.
 - [ ] QUALITY-07 Loading, pagination, PDF rendering, comparison, and validation support progress/cancellation; stale work never overwrites newer results.
 - [ ] QUALITY-08 Test large EPUBs/scans for responsive scrolling, memory use, and saving, with measured budgets before acceptance.
 - [ ] QUALITY-09 Provide equivalent core workflows, native file dialogs, and floating-window behavior on Windows, Linux, and macOS.
@@ -249,7 +248,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**103 completed · 88 remaining · 191 total**
+**104 completed · 87 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -440,7 +439,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [QUALITY-03](FEATURES.md) | Accessibility and performance | Selection, problem, and save announcements do not flood screen readers on every scroll or keystroke. |
 | ☐ | [QUALITY-04](FEATURES.md) | Accessibility and performance | Support font/DPI scaling without clipping small status actions; discreet artwork still has usable hit targets. |
 | ☐ | [QUALITY-05](FEATURES.md) | Accessibility and performance | Centralize UI strings for English/Serbian localization and respect Ctrl/Cmd conventions without changing the book language. |
-| ☐ | [QUALITY-06](FEATURES.md) | Accessibility and performance | Long paths/titles truncate with full accessible labels and never stretch the ribbon or overlap document content. |
+| ☑ | [QUALITY-06](COMPLETED.md) | Accessibility and performance | Long paths/titles truncate with full accessible labels and never stretch the ribbon or overlap document content. |
 | ☐ | [QUALITY-07](FEATURES.md) | Accessibility and performance | Loading, pagination, PDF rendering, comparison, and validation support progress/cancellation; stale work never overwrites newer results. |
 | ☐ | [QUALITY-08](FEATURES.md) | Accessibility and performance | Test large EPUBs/scans for responsive scrolling, memory use, and saving, with measured budgets before acceptance. |
 | ☐ | [QUALITY-09](FEATURES.md) | Accessibility and performance | Provide equivalent core workflows, native file dialogs, and floating-window behavior on Windows, Linux, and macOS. |

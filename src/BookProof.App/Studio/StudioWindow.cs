@@ -62,7 +62,7 @@ public sealed partial class StudioWindow : Window
         Place(Body, LeftHost, 0, 0); Place(Body, Splitter(), 0, 1); Place(Body, DocumentHost, 0, 2); Place(Body, Splitter(), 0, 3); Place(Body, InspectorHost, 0, 4);
         Place(Shell, Body, 2);
         var status = new Grid { ColumnDefinitions = new("*,Auto"), Classes = { "studio-status" }, Margin = new Thickness(8,0) };
-        GlobalStatus = Named("StudioStatus", Text("Design preview · no book actions · local processing", "muted"));GlobalStatus.TextTrimming=TextTrimming.CharacterEllipsis;
+        GlobalStatus = Named("StudioStatus", ChromeText("Design preview · no book actions · local processing", "muted"));
         _globalValidationText=Named("StudioValidationStatusText",Text("Validation pending","muted"));_globalValidationText.TextTrimming=TextTrimming.CharacterEllipsis;
         ValidationStatus=Named("StudioValidationStatus",new Button {Content=_globalValidationText,MaxWidth=220,Height=24,MinHeight=24,Padding=new Thickness(4,0),Classes={"studio-status-action"}});Track("validation",ValidationStatus);
         var messages=new Grid {ColumnDefinitions=new("Auto,*"),ColumnSpacing=12};messages.Children.Add(ValidationStatus);Place(messages,GlobalStatus,0,1);status.Children.Add(messages);
@@ -87,13 +87,13 @@ public sealed partial class StudioWindow : Window
 
     private Control BuildTitle()
     {
-        var header = new Grid { ColumnDefinitions = new("Auto,*,Auto"), Margin = new Thickness(12,4) };
+        var header = new Grid { ColumnDefinitions = new("Auto,*,Auto,Auto"),ColumnSpacing=8, Margin = new Thickness(12,4) };
         var logo=Named("StudioBrandMark",BrandMark.Create());
-        ProjectLabel = Named("StudioProjectTitle", Text(Preview.Title)); SaveLabel = Named("StudioSaveState", Text("Preview", "muted"));
-        header.Children.Add(Row(logo, Text("BookProof", "brand"), Text("│", "muted"), ProjectLabel, SaveLabel));
+        ProjectLabel = Named("StudioProjectTitle", ChromeText(Preview.Title)); SaveLabel = Named("StudioSaveState", Text("Preview", "muted"));
+        header.Children.Add(Row(logo, Text("BookProof", "brand"), Text("│", "muted")));Place(header,ProjectLabel,0,1);Place(header,SaveLabel,0,2);
         var search=OutlineCommand("command-search","Search commands…","search");search.Width=250;search.HorizontalContentAlignment=HorizontalAlignment.Left;
         ToolTip.SetTip(search,"Search commands (Ctrl+Q or Ctrl/Cmd+Shift+P)");
-        Place(header, Row(search, IconCommand("settings", "Settings", "settings")), 0, 2);
+        Place(header, Row(search, IconCommand("settings", "Settings", "settings")), 0, 3);
         return header;
     }
 
@@ -109,7 +109,7 @@ public sealed partial class StudioWindow : Window
             list.Items.Add(Row(Glyph(icon), new StackPanel { Spacing = 3, Children = { Text(title, "strong"), Text("Predgovor.xhtml · ¶3 · p. 7", "muted"), new TextBlock { Text = excerpt, TextWrapping = TextWrapping.Wrap, MaxWidth = 165 } } }));
         Place(changes, list, 3); Place(changes, new StackPanel { Margin = new Thickness(8), Spacing = 5, Children = { Named("StudioReviewProgressLabel",Text("8 of 24 reviewed", "muted")), Named("StudioReviewProgress",new ProgressBar { Value = 33, Height = 4 }) } }, 4);
         tabs.Items.Add(new TabItem { Header = "Changes", Content = changes });
-        var tree = Named("StudioBookTree", new TreeView { Margin = new Thickness(5) });
+        var tree = Named("StudioBookTree", new TreeView { Margin = new Thickness(5),ClipToBounds=true });
         var refresh=new MenuItem {Header="Refresh outline",InputGesture=new Avalonia.Input.KeyGesture(Avalonia.Input.Key.F5)};
         Track("refresh-outline",refresh);tree.ContextMenu=new ContextMenu {Items={refresh}};
         tree.Items.Add(new TreeViewItem { Header = Preview.Title+".epub", IsExpanded = true, Items = { new TreeViewItem { Header = "Text", IsExpanded = true, Items = { new TreeViewItem { Header = "Predgovor.xhtml" }, new TreeViewItem { Header = "Uvod.xhtml" } } }, new TreeViewItem { Header = "Styles", Items = { new TreeViewItem { Header = "book.css" } } }, new TreeViewItem { Header = "Images" }, new TreeViewItem { Header = "Fonts" }, new TreeViewItem { Header = "package.opf" } } });
@@ -215,7 +215,7 @@ public sealed partial class StudioWindow : Window
         var grid = new Grid { RowDefinitions = new("30,*") };
         var header=new Grid{ColumnDefinitions=new("Auto,*")};
         header.Children.Add(Row(Glyph(title.Contains("ORIGINAL")?"lock":title=="HTML SOURCE"?"code":"edit"),Text(title,"strong")));
-        var file=Text(filename,"muted");file.TextTrimming=TextTrimming.CharacterEllipsis;file.Margin=new Thickness(8,0,0,0);ToolTip.SetTip(file,filename);Place(header,file,0,1);
+        var file=ChromeText(filename,"muted");file.Classes.Add("studio-source-filename");file.Margin=new Thickness(8,0,0,0);Place(header,file,0,1);
         var heading=new Border { Classes={"studio-source"}, Padding=new Thickness(10,5), Child=header };
         if(title.Contains("REVISION")||title.Contains("REVISED"))heading.Classes.Add("studio-revision-header");
         grid.Children.Add(heading);

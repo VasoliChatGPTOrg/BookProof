@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
             if(existing.Length!=documents.Count||existing.Where((l,i)=>l.Side!=State.ActiveSide||l.Path!=documents[i]).Any())
             {
                 DocumentTabs.Items.Clear();
-                foreach(var path in documents)DocumentTabs.Items.Add(new TabItem {Header=System.IO.Path.GetFileName(path),Tag=new DocumentLocation(State.ActiveSide,path)});
+                foreach(var path in documents)DocumentTabs.Items.Add(DocumentTab(State.ActiveSide,path));
             }
             DocumentTabs.SelectedItem=DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(t=>t.Tag is DocumentLocation l&&l.Path==State.ActivePath);
         }

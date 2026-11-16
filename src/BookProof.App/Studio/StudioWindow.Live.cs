@@ -62,7 +62,7 @@ public sealed partial class StudioWindow
             ApplyResponsiveWorkspace();
             if(!triple){_livePdfImage=null;_livePdfPageInput=null;_livePdfViewport=null;_livePdfZoomLabel=null;}
             var after = Session.Project.After; var before = Session.Project.Before;
-            ProjectLabel.Text = after?.Title ?? before?.Title ?? "Open an EPUB to begin";
+            SetChromeText(ProjectLabel,after?.Title ?? before?.Title ?? "Open an EPUB to begin");
             var previousComparison=_liveComparison;var previousChange=_liveChange;
             _liveComparison=before!=null&&after!=null?(previousComparison==null?ComparisonEngine.Compare(before,after,Session.Project.Options):ComparisonEngine.Update(previousComparison,before,after,Session.Project.Options)):null;
             _liveBaselinePages=before==null?[]:TextProjection.Build(before,new CompareOptions()).Pages;
@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
             if(activeBook!=null)State.ActivePath=State.ResourceFor(State.ActiveSide,activeBook);
             State.Editor=State.ActivePath==null?EditorView.Design:State.ViewFor(State.ActiveSide,State.ActivePath).Editor??EditorView.Design;
             foreach (var doc in activeBook?.Documents ?? [])
-                DocumentTabs.Items.Add(new TabItem { Header = System.IO.Path.GetFileName(doc.Path), Tag = new DocumentLocation(State.ActiveSide, doc.Path) });
+                DocumentTabs.Items.Add(DocumentTab(State.ActiveSide,doc.Path));
             DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(t => ((DocumentLocation)t.Tag!).Path == State.ActivePath);
             var panes = new List<Control>();
             if(State.Mode==WorkMode.Compare&&State.ThreeWay)

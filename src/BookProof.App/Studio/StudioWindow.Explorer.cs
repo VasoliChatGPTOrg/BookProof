@@ -28,12 +28,15 @@ public sealed partial class StudioWindow
         if(selected is ExplorerResource&&_inspectedResource==null)selected=null;
         selected??=State.ActivePath==null?null:new DocumentLocation(State.ActiveSide,State.ActivePath);
         tree.Items.Clear();
-        TreeViewItem Branch(string text,string key,bool defaultExpanded=false)
-            =>new(){Header=text,Tag=key,IsExpanded=initial?defaultExpanded:expanded.Contains(key)};
+        TreeViewItem Branch(string text,string key,bool defaultExpanded=false,int depth=2)
+        {
+            var branch=new TreeViewItem {Header=text,HeaderTemplate=TreeChromeHeader(tree,depth),Tag=key,IsExpanded=initial?defaultExpanded:expanded.Contains(key)};
+            ToolTip.SetTip(branch,text);return branch;
+        }
         foreach(var (side,book) in new[]{(BookSide.Revision,Session.Project.After),(BookSide.Original,Session.Project.Before)})
         {
             if(book==null)continue;
-            var root=Branch(side+" · "+book.Name+(side==BookSide.Original?" · Read-only":""),side+":root",true);
+            var root=Branch(side+" · "+book.Name+(side==BookSide.Original?" · Read-only":""),side+":root",true,1);
             AutomationProperties.SetName(root,side+" book "+book.Name+(side==BookSide.Original?", read only":""));
             var catalog=book.GetResourceCatalog();
             foreach(var group in Enum.GetValues<ResourceGroup>())
@@ -47,7 +50,7 @@ public sealed partial class StudioWindow
                     var readOnly=side==BookSide.Original||!resource.IsContent;
                     var role=readOnly?"Read-only":"Editable revision";
                     var title=(resource.SpineIndex is {} index?$"{index:00} · ":resource.IsContent?"Auxiliary · ":"")+resource.Path;
-                    var file=new TreeViewItem {Header=title,Tag=resource.IsText?(object)location:new ExplorerResource(side,resource.Path),IsExpanded=expanded.Contains(location)};
+                    var file=new TreeViewItem {Header=title,HeaderTemplate=TreeChromeHeader(tree,3),Tag=resource.IsText?(object)location:new ExplorerResource(side,resource.Path),IsExpanded=expanded.Contains(location)};
                     var description=$"{side} · {resource.Path} · {role} · {resource.MediaType} · {resource.ByteLength:N0} committed bytes";
                     AutomationProperties.SetName(file,description);ToolTip.SetTip(file,description);
                     if(resource.IsContent)
@@ -55,7 +58,7 @@ public sealed partial class StudioWindow
                         var source=Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==resource.Path)?.ValidPreview??book.GetDocumentSource(resource.Path);
                         foreach(var mark in Book.GetSourceOutline(source))
                         {
-                            var heading=new TreeViewItem {Header=mark.Label,Tag=new ExplorerHeading(location with {ElementId=mark.Id,SourceOffset=mark.Offset},mark.Label,
+                            var heading=new TreeViewItem {Header=mark.Label,HeaderTemplate=TreeChromeHeader(tree,4),Tag=new ExplorerHeading(location with {ElementId=mark.Id,SourceOffset=mark.Offset},mark.Label,
                                 Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==resource.Path)?.Revision??0)};
                             AutomationProperties.SetName(heading,$"{side} · {resource.Path} · {mark.Label} · source line {mark.Line} · {role}");file.Items.Add(heading);
                             ToolTip.SetTip(heading,mark.Kind==SourceLandmarkKind.PrintedPage?$"Printed EPUB label: {mark.PrintedLabel}. This is not an editor sheet or physical PDF index.\n{resource.Path} · source line {mark.Line}":$"{mark.Label}\n{resource.Path} · source line {mark.Line}");

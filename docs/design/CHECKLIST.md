@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**103 completed · 88 remaining · 191 total**
+**104 completed · 87 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -197,7 +197,7 @@ to check freshness without changing files.
 | ☐ | [QUALITY-03](FEATURES.md) | Accessibility and performance | Selection, problem, and save announcements do not flood screen readers on every scroll or keystroke. |
 | ☐ | [QUALITY-04](FEATURES.md) | Accessibility and performance | Support font/DPI scaling without clipping small status actions; discreet artwork still has usable hit targets. |
 | ☐ | [QUALITY-05](FEATURES.md) | Accessibility and performance | Centralize UI strings for English/Serbian localization and respect Ctrl/Cmd conventions without changing the book language. |
-| ☐ | [QUALITY-06](FEATURES.md) | Accessibility and performance | Long paths/titles truncate with full accessible labels and never stretch the ribbon or overlap document content. |
+| ☑ | [QUALITY-06](COMPLETED.md) | Accessibility and performance | Long paths/titles truncate with full accessible labels and never stretch the ribbon or overlap document content. |
 | ☐ | [QUALITY-07](FEATURES.md) | Accessibility and performance | Loading, pagination, PDF rendering, comparison, and validation support progress/cancellation; stale work never overwrites newer results. |
 | ☐ | [QUALITY-08](FEATURES.md) | Accessibility and performance | Test large EPUBs/scans for responsive scrolling, memory use, and saving, with measured budgets before acceptance. |
 | ☐ | [QUALITY-09](FEATURES.md) | Accessibility and performance | Provide equivalent core workflows, native file dialogs, and floating-window behavior on Windows, Linux, and macOS. |
