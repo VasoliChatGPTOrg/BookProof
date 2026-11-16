@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**129 completed · 62 remaining · 191 total**
+**130 completed · 61 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -14,7 +14,7 @@
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
 | ☐ | Content editing | 3 | 14 |
-| ☐ | Comparison | 8 | 6 |
+| ☐ | Comparison | 9 | 5 |
 | ☑ | PDF reference | 14 | 0 |
 | ☑ | Synchronization | 2 | 0 |
 | ☐ | Review queue | 6 | 6 |
@@ -117,7 +117,6 @@ Acceptance: Formatting and structural edits are semantic, undoable, validated, a
 
 - [ ] DIFF-02 Keep semantic text comparison independent of file splits and markup; offer separate XHTML/CSS source comparison.
 - [ ] DIFF-03 Source comparison supports side-by-side and inline views with accurate line numbers for each side.
-- [ ] DIFF-05 Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast.
 - [ ] DIFF-08 Provide a change overview/minimap showing hunks and location with keyboard and mouse navigation.
 - [ ] DIFF-11 Distinguish text, punctuation, missing words, paragraph, style, and semantic changes without presenting uncertain automatic classification as fact.
 - [ ] DIFF-12 Source comparison groups results by file and supports Next file; differing names/spine splits must not break semantic comparison.
@@ -223,7 +222,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**129 completed · 62 remaining · 191 total**
+**130 completed · 61 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -320,7 +319,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [DIFF-02](FEATURES.md) | Comparison | Keep semantic text comparison independent of file splits and markup; offer separate XHTML/CSS source comparison. |
 | ☐ | [DIFF-03](FEATURES.md) | Comparison | Source comparison supports side-by-side and inline views with accurate line numbers for each side. |
 | ☑ | [DIFF-04](COMPLETED.md) | Comparison | Highlight changed words and paragraphs without tinting whole documents or source headers red/green. |
-| ☐ | [DIFF-05](FEATURES.md) | Comparison | Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast. |
+| ☑ | [DIFF-05](COMPLETED.md) | Comparison | Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast. |
 | ☑ | [DIFF-06](COMPLETED.md) | Comparison | Connect the selected change, both editors, Correction, and Inspector without stealing typing focus. |
 | ☑ | [DIFF-07](COMPLETED.md) | Comparison | Synchronize scrolling through semantic/structural anchors, with an independent off switch and support for different widths/wrapping. |
 | ☐ | [DIFF-08](FEATURES.md) | Comparison | Provide a change overview/minimap showing hunks and location with keyboard and mouse navigation. |

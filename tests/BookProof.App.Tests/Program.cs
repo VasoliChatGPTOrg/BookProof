@@ -2569,6 +2569,16 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Difference shape cues and accessible legend remain explicit across themes Code and edited Design without changing book markup", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/original.html"))).GetAwaiter().GetResult()));Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));var book=studio.Session.Project.After!;var bytes=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    foreach(var theme in new[]{"theme-light","theme-dark"})
+    {
+        Pump(studio.ExecuteAsync(theme));var runs=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany(block=>block.Inlines?.OfType<Run>()??[]).ToArray();Check(runs.Any(run=>run.TextDecorations==Avalonia.Media.TextDecorations.Strikethrough)&&runs.Any(run=>run.TextDecorations==Avalonia.Media.TextDecorations.Underline));var peer=Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(studio.DocumentStatus)!;Check(peer.GetHelpText().Contains("struck through")&&peer.GetHelpText().Contains("underlined")&&peer.GetHelpText().Contains("additional cue"));
+    }
+    Pump(studio.ExecuteAsync("view-code"));Check(Avalonia.Automation.AutomationProperties.GetHelpText(studio.DocumentStatus)!.Contains("Raw source view"));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- uncommitted difference test -->");Pump(studio.ExecuteAsync("view-design"));Check(Avalonia.Automation.AutomationProperties.GetHelpText(studio.DocumentStatus)!.Contains("without committed difference marks")&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value))&&buffer.Modified);studio.CloseTestSession();
+});
+
 Test("Input opening picker cancellation invalid candidates and stale confirmation preserve every current draft and source", () =>
 {
     var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-code"));var book=studio.Session.Project.After!;var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- preserve input draft -->");var other=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(other,"<invalid");var draft=buffer.Draft;var prompts=0;studio.ConfirmChoiceOverride=()=>{prompts++;return Task.FromResult("discard");};studio.OpenPathOverride=(_,_)=>Task.FromResult<string?>(null);Pump(studio.ExecuteAsync("open-revision"));Check(prompts==0&&buffer.Draft==draft&&other.Draft=="<invalid");

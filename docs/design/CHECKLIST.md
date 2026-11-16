@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**129 completed · 62 remaining · 191 total**
+**130 completed · 61 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -103,7 +103,7 @@ to check freshness without changing files.
 | ☐ | [DIFF-02](FEATURES.md) | Comparison | Keep semantic text comparison independent of file splits and markup; offer separate XHTML/CSS source comparison. |
 | ☐ | [DIFF-03](FEATURES.md) | Comparison | Source comparison supports side-by-side and inline views with accurate line numbers for each side. |
 | ☑ | [DIFF-04](COMPLETED.md) | Comparison | Highlight changed words and paragraphs without tinting whole documents or source headers red/green. |
-| ☐ | [DIFF-05](FEATURES.md) | Comparison | Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast. |
+| ☑ | [DIFF-05](COMPLETED.md) | Comparison | Distinguish deletions and insertions through text/shape decorations as well as color, with theme-appropriate contrast. |
 | ☑ | [DIFF-06](COMPLETED.md) | Comparison | Connect the selected change, both editors, Correction, and Inspector without stealing typing focus. |
 | ☑ | [DIFF-07](COMPLETED.md) | Comparison | Synchronize scrolling through semantic/structural anchors, with an independent off switch and support for different widths/wrapping. |
 | ☐ | [DIFF-08](FEATURES.md) | Comparison | Provide a change overview/minimap showing hunks and location with keyboard and mouse navigation. |

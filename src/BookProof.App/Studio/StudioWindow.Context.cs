@@ -28,6 +28,9 @@ public sealed partial class StudioWindow
         }
         else text="No document selected";
         DocumentStatus.Text=text;ToolTip.SetTip(DocumentStatus,text);AutomationProperties.SetName(DocumentStatus,text);
+        var draft=State.ActivePath is {} current?Session.Buffers.FirstOrDefault(buffer=>buffer.Side==State.ActiveSide&&buffer.Path==current):null;
+        var comparisonHelp=State.Mode!=WorkMode.Compare||_liveComparison==null||_pdfFocused?"":State.Editor==EditorView.Code?"Raw source view. Semantic changes are named in Changes; use Design or Split for visual difference marks.":draft?.Modified==true?"This edited pane shows its draft or last valid preview without committed difference marks. Comparison and Changes use committed sources.":"In Design, removed Original text is struck through and inserted Revision text is underlined. Color is an additional cue. Changes also names Added, Removed or Changed text.";
+        AutomationProperties.SetHelpText(DocumentStatus,comparisonHelp);
         SourcePositionStatus.IsVisible=false;
         if(!_pdfFocused&&(State.Editor is EditorView.Code or EditorView.Split)&&State.ActivePath is {} active&&
             CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor)&&Session.BookFor(State.ActiveSide) is {} book)

@@ -32,7 +32,7 @@ zero steps; test, desktop and release jobs were skipped.
 
 ## Current implementation batch
 
-**8 / 10 features since the verified checkpoint.**
+**9 / 10 features since the verified checkpoint.**
 
 | Feature | Implementation | Verification |
 |---|---|---|
@@ -44,6 +44,7 @@ zero steps; test, desktop and release jobs were skipped.
 | WORK-08 | Portable dock groups/presets and monitor/DPI-safe floating placement | Pending checkpoint 131 |
 | WORK-02 | Nested docking transactions preserving HTML/CSS reading and drafts | Pending checkpoint 131 |
 | SAVE-08 | Validate replacement candidates before guarded draft decisions | Pending checkpoint 131 |
+| DIFF-05 | Noncolor difference shapes and contextual accessible legend | Pending checkpoint 131 |
 Each next feature is implemented with tests, committed and pushed; its test
 execution is deferred until feature 131 completes this batch.
 
