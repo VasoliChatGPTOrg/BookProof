@@ -10,7 +10,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | View | Capture |
 |---|---|
 | Dark Home/Edit with semantic style selection and separate dark reading paper | [Dark Edit](dark-edit-design.png) |
-| Dark production Code/Design workspace, shared source and contextual switch | [Dark Split](dark-edit-split.png) |
+| Dark production Code/Design workspace, readable syntax, optional overview and contextual switch | [Dark Split](dark-edit-split.png) |
 | Dark comparison, original/revision diff, correction and Inspector | [Dark Compare](dark-compare-design.png) |
 | Three full sources with original PDF scan colors | [Dark three-way](dark-three-way.png) |
 | Same three-source workspace with independent display-only PDF night colors | [Dark three-way, night PDF](dark-three-way-night.png) |
@@ -51,8 +51,9 @@ limitations, and [verification](../../../VALIDATION.md) for test evidence.
 The five dark captures use the production UI and bundled demo data, not `--mockup`.
 The original is HTML and the revision is EPUB; the full third pane is the source
 PDF. They deliberately preserve actual counts, warnings, selections, enabled states
-and remaining limitations. Source XML syntax still has low-contrast dark colors;
-THEME-03 remains pending. These images do not certify all THEME-02/03/10/11 work.
+and remaining limitations. XML/CSS syntax, caret/selection and the optional source
+overview use the [editor theme palette](../../SOURCE-THEMES.md). These images do not
+certify all THEME-02/10/11 work.
 The capture routine verifies that book resources/PDF bytes stay unchanged and no
 draft is created. Night colors change only display preferences.
 

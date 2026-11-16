@@ -26,8 +26,9 @@ Dark production equivalents now cover [Edit](implementation/dark-edit-design.png
 [three-way PDF comparison](implementation/dark-three-way.png), including optional
 [display-only PDF night colors](implementation/dark-three-way-night.png).
 These show real controls, separate paper preferences and the current implementation;
-they do not certify every pending theme/contrast requirement. In particular,
-THEME-03 still tracks the source syntax palette's poor dark contrast.
+they do not certify every pending theme/contrast requirement. The source syntax
+palette and optional line overview now follow the application theme with verified
+editor-token contrast; see [source themes](../SOURCE-THEMES.md).
 
 ## Mockup list
 

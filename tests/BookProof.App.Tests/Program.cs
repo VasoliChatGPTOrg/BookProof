@@ -2569,6 +2569,82 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Source syntax selection caret and search colors switch live without changing drafts editor identity or shared grammars", () =>
+{
+    var fixture=new EditingSession(new ReviewProject {After=NavigationBook()});Pump(fixture.ModifyStyleAsync(BookStyles.Defaults[0] with {Properties=new() {["font-family"]="Georgia",["font-size"]="12pt"}}));var book=fixture.Project.After!;var cssPath=book.Resources.Keys.Single(path=>path.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,book));studio.State.ViewFor(BookSide.Original,"book.xhtml").Editor=EditorView.Code;Pump(studio.ExecuteAsync("view-split"));
+    Check(studio.CodeEditors.TryGetValue("Revision:book.xhtml",out var xml),studio.GlobalStatus.Text!);var original=studio.CodeEditors["Original:book.xhtml"];var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");xml!.Text+="<!-- pending invalid source";xml.Select(20,5);xml.CaretOffset=25;xml.TextArea.Focus();var draft=buffer.Draft;var revision=buffer.Revision;var bytes=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var global=AvaloniaEdit.Highlighting.HighlightingManager.Instance.GetDefinition("XML");var globalColor=global.GetNamedColor("AttributeValue").Foreground!.GetColor(null);AvaloniaEdit.Highlighting.IHighlightingDefinition? light=null;
+    foreach(var theme in new[]{"theme-light","theme-dark","theme-light"})
+    {
+        Pump(studio.ExecuteAsync(theme));studio.UpdateLayout();Check(ReferenceEquals(xml,studio.CodeEditors["Revision:book.xhtml"])&&buffer.Draft==draft&&buffer.Revision==revision&&xml.SelectionStart==20&&xml.SelectionLength==5&&xml.CaretOffset==25&&original.IsReadOnly&&buffer.CanUndo);
+        CheckPalette(xml);CheckPalette(original);Check(global.GetNamedColor("AttributeValue").Foreground!.GetColor(null)==globalColor,"Theme changed the shared library grammar");
+        if(theme=="theme-light"){if(light!=null)Check(ReferenceEquals(light,xml.SyntaxHighlighting));light=xml.SyntaxHighlighting;}else Check(!ReferenceEquals(light,xml.SyntaxHighlighting));
+    }
+    var retired=xml.SyntaxHighlighting;studio.ActivateBookSource(BookSide.Revision,cssPath);Pump(studio.ExecuteAsync("view-code"));var css=studio.CodeEditors["Revision:"+cssPath];Check(css.IsReadOnly&&css.SyntaxHighlighting.Name=="CSS");
+    foreach(var theme in new[]{"theme-dark","theme-light"}){Pump(studio.ExecuteAsync(theme));CheckPalette(css);Check(ReferenceEquals(retired,xml.SyntaxHighlighting),"Retired editor retained its theme handler");}
+    Check(buffer.Draft==draft&&bytes.All(item=>book.Resources[item.Key].SequenceEqual(item.Value)));studio.CloseTestSession();
+    void CheckPalette(AvaloniaEdit.TextEditor editor)
+    {
+        Avalonia.Media.Color Color(Avalonia.Media.IBrush? brush)=>((Avalonia.Media.ISolidColorBrush)brush!).Color;
+        var background=Color(editor.Background);Check(Color(editor.Foreground).A==255&&Contrast(Color(editor.Foreground),background)>=4.5);
+        foreach(var color in editor.SyntaxHighlighting.NamedHighlightingColors)Check(color.Foreground?.GetColor(null) is {} foreground&&foreground.A==255&&Contrast(foreground,background)>=4.5,$"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.ActualThemeVariant}");
+        Check(Contrast(Color(editor.TextArea.SelectionForeground),Color(editor.TextArea.SelectionBrush))>=4.5&&Contrast(Color(editor.TextArea.CaretBrush),background)>=3&&Contrast(Color(editor.LineNumbersForeground),background)>=4.5);
+        Check(Contrast(Color(editor.Foreground),Color(editor.SearchResultsBrush))>=4.5&&Color(editor.TextArea.Caret.CaretBrush)==Color(editor.TextArea.CaretBrush));
+        Check(Contrast(Color(editor.TextArea.TextView.LinkTextForegroundBrush),background)>=4.5,"Native hyperlink overlay bypassed the source palette");
+    }
+    double Contrast(Avalonia.Media.Color first,Avalonia.Media.Color second)
+    {
+        double Linear(byte value){var channel=value/255d;return channel<=.04045?channel/12.92:Math.Pow((channel+.055)/1.055,2.4);}
+        double Light(Avalonia.Media.Color color)=>.2126*Linear(color.R)+.7152*Linear(color.G)+.0722*Linear(color.B);
+        var a=Light(first);var b=Light(second);return (Math.Max(a,b)+.05)/(Math.Min(a,b)+.05);
+    }
+});
+Test("Optional themed source overview samples large files navigates lines and persists without source mutation", () =>
+{
+    var book=NavigationBook();var source="<html xmlns='http://www.w3.org/1999/xhtml'><head/><body>\n"+string.Join("\n",Enumerable.Range(1,1800).Select(index=>$"<p>Source overview paragraph {index}.</p>"))+"\n</body></html>";Pump(book.ReplaceDocumentSourceAsync("book.xhtml",source));
+    var studio=new StudioWindow("edit",false);studio.Show();studio.State.ViewFor(BookSide.Revision,"book.xhtml").Editor=EditorView.Code;studio.State.Scope=BookViewScope.CurrentHtml;Pump(studio.LoadBookAsync(BookSide.Revision,book));
+    var bytes=book.Resources.ToDictionary(item=>item.Key,item=>item.Value.ToArray());var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");Check(!studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Any());
+    studio.SourceViewDialogOverride=current=>Task.FromResult<SourceViewChoice?>(current with {Overview=true});Pump(studio.ExecuteAsync("source-view-preferences"));studio.UpdateLayout();
+    var map=studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Single();var editor=studio.CodeEditors["Revision:book.xhtml"];Check(map.Tag is DocumentLocation {Side:BookSide.Revision,Path:"book.xhtml"}&&map.Bounds.Width==16&&map.Bounds.Height<=320&&map.Bounds.Height>0);
+    var peer=Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(map);Check(peer!=null&&peer.GetName().Contains("book.xhtml")&&peer.GetHelpText().Contains("source line"),"Source overview must expose its descriptions through an automation peer");
+    foreach(var theme in new[]{"theme-dark","theme-light"})
+    {
+        Pump(studio.ExecuteAsync(theme));studio.UpdateLayout();using var frame=studio.CaptureRenderedFrame();Check(frame!=null&&map.SamplesDrawn>0&&map.SamplesDrawn<=512);
+        Check(map.Surface is Avalonia.Media.ISolidColorBrush&&map.Density is Avalonia.Media.ISolidColorBrush&&map.Accent is Avalonia.Media.ISolidColorBrush&&map.Error is Avalonia.Media.ISolidColorBrush);
+        map.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.End});Check(editor.TextArea.Caret.Line==editor.Document.LineCount&&editor.IsKeyboardFocusWithin);
+        map.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.Home});Check(editor.CaretOffset==0);
+        var point=map.TranslatePoint(new Point(8,map.Bounds.Height/2),studio)!.Value;studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);Dispatcher.UIThread.RunJobs();Check(Math.Abs(editor.TextArea.Caret.Line-editor.Document.LineCount/2)<=2);
+        var color=((Avalonia.Media.ISolidColorBrush)map.Density!).Color;studio.DocumentHost.IsEnabled=false;studio.UpdateLayout();Check(((Avalonia.Media.ISolidColorBrush)map.Density!).Color!=color&&editor.Opacity<1);var caret=editor.CaretOffset;map.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.End});Check(editor.CaretOffset==caret);studio.DocumentHost.IsEnabled=true;
+    }
+    editor.Text+="<broken>";Check(Avalonia.Automation.AutomationProperties.GetName(map)!.Contains("syntax error at line")&&buffer.Error!=null);editor.Text=source;Check(buffer.Error==null&&!buffer.Modified);
+    var projectPath=Path.Combine(temp,"source-overview.bookproof");Pump(studio.SaveProjectToAsync(projectPath));Pump(studio.LoadProjectLiveAsync(projectPath));
+    Check(studio.State.ViewFor(BookSide.Revision,"book.xhtml").ShowSourceOverview&&studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Count()==1&&bytes.All(item=>studio.Session.Project.After!.Resources[item.Key].SequenceEqual(item.Value)));
+    var current=studio.CodeEditors["Revision:book.xhtml"];var offset=current.CaretOffset;map.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.End});Check(current.CaretOffset==offset,"Retired overview navigated the reopened editor");
+    studio.SourceViewDialogOverride=choice=>Task.FromResult<SourceViewChoice?>(choice with {Overview=false});Pump(studio.ExecuteAsync("source-view-preferences"));Check(!studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Any()&&!studio.Session.HasDrafts);studio.CloseTestSession();
+});
+Test("Themed diff text validation icons and read-only source overview retain semantic roles across theme changes", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("sync-manual"));
+    Avalonia.Media.Color? previousBackground=null;
+    foreach(var theme in new[]{"theme-light","theme-dark"})
+    {
+        Pump(studio.ExecuteAsync(theme));studio.UpdateLayout();var runs=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany(text=>text.Inlines?.OfType<Run>()??[]).Where(run=>run.Background is Avalonia.Media.ISolidColorBrush).ToArray();
+        Check(runs.Length>0&&runs.Any(run=>run.TextDecorations==Avalonia.Media.TextDecorations.Strikethrough)&&runs.Any(run=>run.TextDecorations==Avalonia.Media.TextDecorations.Underline));
+        foreach(var run in runs)
+        {
+            Check(run.Foreground is Avalonia.Media.ISolidColorBrush&&run.Background is Avalonia.Media.ISolidColorBrush);
+            var ink=((Avalonia.Media.ISolidColorBrush)run.Foreground!).Color;var paper=((Avalonia.Media.ISolidColorBrush)run.Background!).Color;
+            double Linear(byte value){var channel=value/255d;return channel<=.04045?channel/12.92:Math.Pow((channel+.055)/1.055,2.4);}
+            double Light(Avalonia.Media.Color color)=>.2126*Linear(color.R)+.7152*Linear(color.G)+.0722*Linear(color.B);
+            var a=Light(ink);var b=Light(paper);Check((Math.Max(a,b)+.05)/(Math.Min(a,b)+.05)>=4.5,"Low rendered diff contrast");
+        }
+        var background=((Avalonia.Media.ISolidColorBrush)runs[0].Background!).Color;if(previousBackground is {} old)Check(old!=background,"Diff did not recolor live");previousBackground=background;
+        Check(studio.FindControl<ListBox>("StudioProblems")!.Items.OfType<InspectionRow>().Any(row=>row.Severity=="Warning")&&studio.GlobalStatus.Foreground is Avalonia.Media.ISolidColorBrush);
+    }
+    var original=studio.Session.Project.Before!;var bytes=original.Resources.ToDictionary(item=>item.Key,item=>item.Value.ToArray());studio.ActivateBookSource(BookSide.Original,"original.html");Pump(studio.ExecuteAsync("view-code"));studio.SourceViewDialogOverride=choice=>Task.FromResult<SourceViewChoice?>(choice with {Overview=true});Pump(studio.ExecuteAsync("source-view-preferences"));
+    var map=studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Single();map.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.End});Check(studio.CodeEditors["Original:original.html"].IsReadOnly&&Avalonia.Automation.AutomationProperties.GetName(map)!.Contains("read-only")&&bytes.All(item=>original.Resources[item.Key].SequenceEqual(item.Value))&&!studio.Session.HasDrafts);studio.CloseTestSession();
+});
 Test("Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact", () =>
 {
     var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("view-code"));

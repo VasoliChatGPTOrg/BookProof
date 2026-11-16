@@ -26,7 +26,8 @@ internal static class WorkspaceCapture
             if(studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Skip(1).FirstOrDefault() is {} paragraph)
             {var point=paragraph.TranslatePoint(new Point(8,8),studio)!.Value;studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);}
             Capture("dark-edit-design.png");
-            Command("view-split");var editor=studio.CodeEditors["Revision:book.xhtml"];editor.CaretOffset=Math.Max(0,editor.Text.IndexOf("judgement",StringComparison.Ordinal));editor.TextArea.Focus();
+            Command("view-split");studio.SourceViewDialogOverride=choice=>Task.FromResult<SourceViewChoice?>(choice with {Overview=true});Command("source-view-preferences");
+            var editor=studio.CodeEditors["Revision:book.xhtml"];editor.CaretOffset=Math.Max(0,editor.Text.IndexOf("judgement",StringComparison.Ordinal));editor.TextArea.Focus();
             Capture("dark-edit-split.png");
             Command("mode-compare");Command("two-way");studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Command("view-design");Capture("dark-compare-design.png");
             Command("three-way");Capture("dark-three-way.png");

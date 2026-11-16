@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**105 completed · 86 remaining · 191 total**
+**106 completed · 85 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -22,7 +22,7 @@
 | ☑ | Find and replace | 7 | 0 |
 | ☐ | Validation | 5 | 4 |
 | ☐ | Projects and export | 4 | 6 |
-| ☐ | Themes and icons | 7 | 7 |
+| ☐ | Themes and icons | 8 | 6 |
 | ☐ | Accessibility and performance | 2 | 9 |
 <!-- checklist-summary:end -->
 
@@ -198,7 +198,6 @@ Acceptance: Save/reopen retains project content and supported state; failures/ca
 ## 15. Light/Dark/System and icons — P1 — Additional user requirement
 
 - [ ] THEME-02 Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources.
-- [ ] THEME-03 Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states.
 - [ ] THEME-06 Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite.
 - [ ] THEME-08 External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them.
 - [ ] THEME-10 Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast.
@@ -247,7 +246,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**105 completed · 86 remaining · 191 total**
+**106 completed · 85 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -421,7 +420,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [SAVE-10](FEATURES.md) | Projects and export | Open older projects or explain incompatibility without silently losing state. |
 | ☑ | [THEME-01](COMPLETED.md) | Themes and icons | Offer Light, Dark, and System; System follows OS changes without restarting and remembers the local preference. |
 | ☐ | [THEME-02](FEATURES.md) | Themes and icons | Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources. |
-| ☐ | [THEME-03](FEATURES.md) | Themes and icons | Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states. |
+| ☑ | [THEME-03](COMPLETED.md) | Themes and icons | Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states. |
 | ☑ | [THEME-04](COMPLETED.md) | Themes and icons | Control document canvas/paper and text separately: allow dark documents or light paper in a dark app without changing EPUB content. |
 | ☑ | [THEME-05](COMPLETED.md) | Themes and icons | Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data. |
 | ☐ | [THEME-06](FEATURES.md) | Themes and icons | Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite. |

@@ -792,6 +792,21 @@ await Test("Semantic problem navigation distinguishes original removals revision
     var duplicate=await Html("<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>");
     Check(Inspector.CompareSemantics(await Html("<p>No pages</p>"),duplicate).Where(row=>row.Name=="Page marker added").All(row=>row.Source is {Offset:null}));
 });
+await Test("Source overview preferences persist by source and resource and default off in older workspace JSON", async () =>
+{
+    var before=await Html("<p>Original</p>");var after=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));var project=new ReviewProject {Before=before,After=after};
+    project.Workspace.ViewFor(BookSide.Original,before.Documents[0].Path).ShowSourceOverview=true;project.Workspace.ViewFor(BookSide.Revision,"book.xhtml").ShowSourceOverview=true;
+    var path=Path.Combine(Path.GetTempPath(),"bookproof-overview-"+Guid.NewGuid().ToString("N")+".bookproof");var bytes=after.Resources.ToDictionary(item=>item.Key,item=>item.Value.ToArray());
+    try
+    {
+        await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(loaded.Workspace.ViewFor(BookSide.Original,before.Documents[0].Path).ShowSourceOverview&&loaded.Workspace.ViewFor(BookSide.Revision,"book.xhtml").ShowSourceOverview);
+        Check(bytes.All(item=>loaded.After!.Resources[item.Key].SequenceEqual(item.Value))&&!loaded.Workspace.ViewFor(BookSide.Revision,"nav.xhtml").ShowSourceOverview);
+        var json=System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(loaded.Workspace,ValidationProfile.JsonOptions))!;
+        foreach(var entry in json["Documents"]!.AsObject())entry.Value!.AsObject().Remove("ShowSourceOverview");
+        var legacy=System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>(json.ToJsonString(),ValidationProfile.JsonOptions);var restored=WorkspaceState.Restore(legacy,before,after,false);Check(restored.Documents.Values.All(view=>!view.ShowSourceOverview));
+    }
+    finally{File.Delete(path);}
+});
 await Test("Incomplete validation profiles fail explicitly instead of producing successful counters", async () =>
 {
     var book=await Html("<p>Validate</p>");var profile=new ValidationProfile {AllowedElements=null!};

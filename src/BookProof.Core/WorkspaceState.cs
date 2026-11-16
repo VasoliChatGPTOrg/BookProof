@@ -50,6 +50,7 @@ public sealed class DocumentViewState
     public int SelectionEnd { get; set; }
     public double SourceZoom {get;set;}=1;
     public double SourceFontSize { get; set; } = 13;
+    public bool ShowSourceOverview {get;set;}
     public double Zoom { get; set; } = 1;
     public double SplitRatio {get;set;}=.5;
     public DocumentLocation? Position { get; set; }

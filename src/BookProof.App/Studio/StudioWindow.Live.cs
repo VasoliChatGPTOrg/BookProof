@@ -169,7 +169,8 @@ public sealed partial class StudioWindow
         var state = State.ViewFor(buffer.Side,buffer.Path);
         var resource=Session.BookFor(buffer.Side)!.GetResourceCatalog().First(r=>r.Path==buffer.Path);
         var syntax=resource.Group==ResourceGroup.Styles?"CSS":resource.IsContent||resource.MediaType.EndsWith("xml",StringComparison.OrdinalIgnoreCase)?"XML":null;
-        var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, SyntaxHighlighting=syntax==null?null:HighlightingManager.Instance.GetDefinition(syntax), FontFamily = Mono, FontSize = state.SourceFontSize*state.SourceZoom*state.Zoom, Padding = new Thickness(8), WordWrap=false };
+        var source = new NativeCodeEditor { Text = buffer.Draft, IsReadOnly = buffer.ReadOnly, ShowLineNumbers=true, FontFamily = Mono, FontSize = state.SourceFontSize*state.SourceZoom*state.Zoom, Padding = new Thickness(8), WordWrap=false };
+        ApplySourceTheme(source,syntax);
         source.Document.UndoStack.SizeLimit=0;AttachDraftHistory(source,buffer,EditorView.Code);
         source.AddHandler(PointerWheelChangedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         source.AddHandler(PointerPressedEvent,(_,_)=>ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
@@ -222,12 +223,12 @@ public sealed partial class StudioWindow
 
     private Control LiveCodeDocuments(SourceBuffer[] buffers)
     {
-        if(buffers.Length==1)return LiveCode(buffers[0]);
+        if(buffers.Length==1)return LiveCodeSurface(buffers[0]);
         var stack=new StackPanel{Spacing=10};
         foreach(var buffer in buffers)
         {
             stack.Children.Add(ResourceBoundary(buffer,Session.BookFor(buffer.Side)!.Documents.Any(d=>d.Path==buffer.Path)?" · Source document":" · Auxiliary HTML · outside the spine"));
-            stack.Children.Add(LiveCode(buffer));
+            stack.Children.Add(LiveCodeSurface(buffer));
         }
         var scroll=new ScrollViewer{Content=stack};_codeBookScrolls[buffers[0].Side]=scroll;
         void ActivateCode(){ActivateRenderedSubview(buffers[0].Side,State.ActiveResources.GetValueOrDefault(buffers[0].Side,buffers[0].Path),EditorView.Code);}
