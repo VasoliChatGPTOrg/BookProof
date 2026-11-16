@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**114 completed · 77 remaining · 191 total**
+**115 completed · 76 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -40,7 +40,7 @@ to check freshness without changing files.
 | ☑ | [WORK-04](COMPLETED.md) | Tabs and docking | Support multiple editor groups and resizable splitters for two or three simultaneous sources. |
 | ☐ | [WORK-05](FEATURES.md) | Tabs and docking | Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float. |
 | ☐ | [WORK-06](FEATURES.md) | Tabs and docking | Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats. |
-| ☐ | [WORK-07](FEATURES.md) | Tabs and docking | Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout. |
+| ☑ | [WORK-07](COMPLETED.md) | Tabs and docking | Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout. |
 | ☐ | [WORK-08](FEATURES.md) | Tabs and docking | Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes. |
 | ☐ | [WORK-09](FEATURES.md) | Tabs and docking | Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop. |
 | ☑ | [WORK-10](COMPLETED.md) | Tabs and docking | At narrower widths, collapse secondary panels while keeping the central text readable. |

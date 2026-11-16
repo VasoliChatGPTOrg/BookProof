@@ -11,8 +11,20 @@ public sealed partial class StudioWindow
     {
         var width=ClientSize.Width>0?ClientSize.Width:Width;
         var triple=State.Mode==WorkMode.Compare&&State.ThreeWay;
-        ApplyPanel(LeftHost,0,1,width<1080&&!State.NavigatorPinned,ref _navigatorPanelWidth);
-        ApplyPanel(InspectorHost,4,3,State.InspectorHidden||(width<1280||triple)&&!State.InspectorPinned,ref _inspectorPanelWidth);
+        var hideNavigator=width<1080&&!State.NavigatorPinned;var hideInspector=State.InspectorHidden||(width<1280||triple)&&!State.InspectorPinned;
+        ConstrainPanelWidths(width,hideNavigator,hideInspector);
+        ApplyPanel(LeftHost,0,1,hideNavigator,ref _navigatorPanelWidth);
+        ApplyPanel(InspectorHost,4,3,hideInspector,ref _inspectorPanelWidth);
+    }
+
+    private void ConstrainPanelWidths(double width,bool hideNavigator,bool hideInspector)
+    {
+        var left=hideNavigator?0:Body.ColumnDefinitions[0].Width.Value>0?Body.ColumnDefinitions[0].Width.Value:_navigatorPanelWidth.Value;
+        var right=hideInspector?0:Body.ColumnDefinitions[4].Width.Value>0?Body.ColumnDefinitions[4].Width.Value:_inspectorPanelWidth.Value;
+        var budget=Math.Max(340,width-502);if(left+right<=budget)return;var minimum=(left>0?160:0)+(right>0?180:0);var extra=Math.Max(0,budget-minimum);var requested=Math.Max(0,left-160)+Math.Max(0,right-180);
+        double Fit(double value,double min)=>min+(requested>0?extra*Math.Max(0,value-min)/requested:0);
+        if(left>0){_navigatorPanelWidth=new(Fit(left,160));Body.ColumnDefinitions[0].Width=_navigatorPanelWidth;}
+        if(right>0){_inspectorPanelWidth=new(Fit(right,180));Body.ColumnDefinitions[4].Width=_inspectorPanelWidth;}
     }
 
     private void ApplyPanel(Control panel,int column,int gutter,bool hide,ref GridLength remembered)

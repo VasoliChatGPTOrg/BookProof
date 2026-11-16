@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**114 completed · 77 remaining · 191 total**
+**115 completed · 76 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -9,7 +9,7 @@
 |:---:|---|---:|---:|
 | ☐ | Application shell | 11 | 1 |
 | ☑ | Workspace state | 10 | 0 |
-| ☐ | Tabs and docking | 2 | 8 |
+| ☐ | Tabs and docking | 3 | 7 |
 | ☐ | WYSIWYG and rendering | 1 | 9 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
@@ -71,7 +71,6 @@ Acceptance: Open the same edited paragraph in every supported editor/work mode w
 - [ ] WORK-03 Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts.
 - [ ] WORK-05 Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float.
 - [ ] WORK-06 Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats.
-- [ ] WORK-07 Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout.
 - [ ] WORK-08 Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes.
 - [ ] WORK-09 Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop.
 
@@ -238,7 +237,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**114 completed · 77 remaining · 191 total**
+**115 completed · 76 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -272,7 +271,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [WORK-04](COMPLETED.md) | Tabs and docking | Support multiple editor groups and resizable splitters for two or three simultaneous sources. |
 | ☐ | [WORK-05](FEATURES.md) | Tabs and docking | Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float. |
 | ☐ | [WORK-06](FEATURES.md) | Tabs and docking | Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats. |
-| ☐ | [WORK-07](FEATURES.md) | Tabs and docking | Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout. |
+| ☑ | [WORK-07](COMPLETED.md) | Tabs and docking | Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout. |
 | ☐ | [WORK-08](FEATURES.md) | Tabs and docking | Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes. |
 | ☐ | [WORK-09](FEATURES.md) | Tabs and docking | Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop. |
 | ☑ | [WORK-10](COMPLETED.md) | Tabs and docking | At narrower widths, collapse secondary panels while keeping the central text readable. |

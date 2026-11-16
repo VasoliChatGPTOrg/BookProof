@@ -127,6 +127,7 @@ public sealed partial class StudioWindow
             {
                 case "language":var languages=Commands["language"].OfType<Button>().Single();languages.ContextMenu!.Open(languages);break;
                 case "element-language":case "document-language":LanguageTask=EditLanguageAsync(id=="document-language");await LanguageTask;break;
+                case "layout-edit":case "layout-compare":case "layout-pdf":case "layout-save":case "layout-reset":await ChangeWorkspaceLayoutAsync(id);break;
                 case "licenses":await ShowLicensesAsync();break;
                 case "modify-style":case "new-style":await EditNamedStyleAsync(id=="new-style");break;
                 case "group-changes-file":State.GroupChangesByFile=!State.GroupChangesByFile;FilterLiveChanges();break;

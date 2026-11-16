@@ -18,6 +18,7 @@ public sealed partial class StudioWindow
         new("source-find","Find in current raw source","Source","Ctrl/Cmd+F"),
         new("source-replace","Replace in current raw source","Source","Ctrl/Cmd+H"),
         new("element-language","Set selected XHTML element language","Language"),new("document-language","Set current HTML document language","Language"),
+        new("layout-edit","Load saved Edit workspace layout","Workspace"),new("layout-compare","Load saved Compare workspace layout","Workspace"),new("layout-pdf","Load saved PDF 3-way workspace layout","Workspace"),new("layout-save","Save current workspace layout in this project","Workspace"),new("layout-reset","Reset current workspace layout to defaults","Workspace"),
         new("report","Export validation JSON report","Review"),
         new("show-blocking-error","Go to blocking Save or Export error","Validation"),
         new("pdf-night-colors","Toggle PDF night colors (display only)","PDF"),
@@ -69,6 +70,7 @@ public sealed partial class StudioWindow
         if(id is "source-toggle-fold" or "source-collapse-folds" or "source-expand-folds")return SourceFoldingUnavailable();
         if(id is "source-match-bracket" or "source-go-line" or "source-match-tag" or "source-open-reference" or "source-find" or "source-replace")return SourceNavigationUnavailable(id);
         if(id is "language" or "element-language" or "document-language")return LanguageUnavailable(id!="element-language");
+        if(id.StartsWith("layout-",StringComparison.Ordinal))return WorkspaceLayoutUnavailable(id);
         if(id=="show-blocking-error")return BlockingFileIssue()==null?"No blocking source or validation error is available.":null;
         if(id=="report")return ReportUnavailable();
         if(id=="verify-pdf")return PdfVerificationUnavailable();
@@ -138,7 +140,7 @@ public sealed partial class StudioWindow
         else
         {
             if(id=="focus-correction"&&State.Mode!=WorkMode.Compare){SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();}
-            BottomHost.IsVisible=true;tabs=this.FindControl<TabControl>("StudioToolTabs")!;
+            ShowBottomTools();tabs=this.FindControl<TabControl>("StudioToolTabs")!;
             tabs.SelectedIndex=id switch {"focus-correction"=>0,"focus-validation"=>1,"focus-find"=>2,_=>3};
         }
         (tabs.SelectedItem as Control)?.Focus();

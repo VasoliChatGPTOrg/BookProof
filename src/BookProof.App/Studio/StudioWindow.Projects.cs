@@ -17,19 +17,26 @@ public sealed partial class StudioWindow
         }
         if(confirmReplacement&&!await ConfirmLiveReplacementAsync())return;
         CleanupLiveViews();_bookRevealReads.Clear();ClearLivePdfData();StyleSelection=null;_livePdfSourcePath=null;
-        State=project.Workspace;Session=new EditingSession(project);_liveProjectPath=project.RequiresCompatibilityCopy?null:path;
-        ObserveFileSession();
-        _liveChange=null;_liveComparison=null;
-        var ribbon=State.RibbonTab;var collapsed=State.RibbonCollapsed;var pdfFocus=State.PdfFocused;var follow=State.FollowPdf;
-        State.FollowPdf=false;
-        SetWorkMode(State.Mode);
-        if(project.PdfBytes!=null)await LoadLivePdfAsync(project.PdfBytes,project.PdfName??"source.pdf",preserveMapping:true,markDirty:false);
-        else await RefreshLiveAsync();
-        State.FollowPdf=follow;UpdateLivePdfControls();State.PdfFocused=pdfFocus;
-        if(pdfFocus)ActivatePdfSource();
-        Ribbon.SelectedIndex=ribbon;SetRibbonCollapsed(collapsed);
-        if(!pdfFocus&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor))editor.TextArea.Focus();
-        Session.MarkSaved();UpdateFileCommands();
-        if(project.LoadWarnings.Count>0)GlobalStatus.Text=string.Join(" ",project.LoadWarnings);
+        var savedTools=project.Workspace.ToolLayout;
+        _restoringToolLayout=true;
+        try
+        {
+            State=project.Workspace;Session=new EditingSession(project);_liveProjectPath=project.RequiresCompatibilityCopy?null:path;
+            ObserveFileSession();
+            _liveChange=null;_liveComparison=null;
+            var ribbon=State.RibbonTab;var collapsed=State.RibbonCollapsed;var pdfFocus=State.PdfFocused;var follow=State.FollowPdf;
+            State.FollowPdf=false;
+            SetWorkMode(State.Mode);
+            if(project.PdfBytes!=null)await LoadLivePdfAsync(project.PdfBytes,project.PdfName??"source.pdf",preserveMapping:true,markDirty:false);
+            else await RefreshLiveAsync();
+            State.FollowPdf=follow;UpdateLivePdfControls();State.PdfFocused=pdfFocus;
+            if(pdfFocus)ActivatePdfSource();
+            Ribbon.SelectedIndex=ribbon;SetRibbonCollapsed(collapsed);
+            if(!pdfFocus&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor))editor.TextArea.Focus();
+            ApplyToolLayout(savedTools);
+            Session.MarkSaved();UpdateFileCommands();
+            if(project.LoadWarnings.Count>0)GlobalStatus.Text=string.Join(" ",project.LoadWarnings);
+        }
+        finally{_restoringToolLayout=false;}
     }
 }

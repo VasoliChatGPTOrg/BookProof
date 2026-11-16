@@ -16,6 +16,25 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Workspace layout slots normalize and isolate sizes tabs source renderers and defaults without touching document state", async () =>
+{
+    var state=new WorkspaceState {Mode=WorkMode.Compare,Flow=DocumentFlow.Continuous,Scope=BookViewScope.EntireEpub};var preset=WorkspaceLayouts.Default(WorkspaceLayoutKind.Compare);preset.NavigatorPinned=true;preset.Tools.NavigatorWidth=999;preset.Tools.InspectorWidth=double.NaN;preset.Tools.BottomHeight=-5;preset.Tools.ToolTab=99;preset.TwoWayWeights=[1,3];preset.Sources[BookSide.Revision]=new() {Editor=EditorView.Split,Stacked=true,SplitRatio=99};state.LayoutPresets[WorkspaceLayoutKind.Compare]=preset;
+    var normal=WorkspaceLayouts.NormalizePresets(state.LayoutPresets);var copy=normal[WorkspaceLayoutKind.Compare];Check(copy.Tools.NavigatorWidth==520&&copy.Tools.InspectorWidth==250&&copy.Tools.BottomHeight==90&&copy.Tools.ToolTab==3&&copy.TwoWayWeights.SequenceEqual(new[]{.25,.75})&&copy.Sources[BookSide.Revision].SplitRatio==.85);copy.Tools.NavigatorWidth=200;copy.Sources[BookSide.Revision].Editor=EditorView.Code;Check(preset.Tools.NavigatorWidth==999&&preset.Sources[BookSide.Revision].Editor==EditorView.Split);
+    Check(!WorkspaceLayouts.Default(WorkspaceLayoutKind.Edit).Tools.BottomVisible&&WorkspaceLayouts.Default(WorkspaceLayoutKind.Edit).Tools.NavigatorTab==1&&WorkspaceLayouts.Default(WorkspaceLayoutKind.PdfCompare).InspectorHidden&&WorkspaceLayouts.Current(state)==WorkspaceLayoutKind.Compare);state.ThreeWay=true;Check(WorkspaceLayouts.Current(state)==WorkspaceLayoutKind.PdfCompare);state.Mode=WorkMode.Edit;Check(WorkspaceLayouts.Current(state)==WorkspaceLayoutKind.Edit);
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var book=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));var original=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());state.ToolLayout=new() {NavigatorWidth=310,InspectorWidth=280,BottomHeight=230,NavigatorTab=1,InspectorTab=2,ToolTab=2};state.ViewFor(BookSide.Revision,"book.xhtml").Zoom=1.7;var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    // Serialize normalized values: nonfinite view inputs are never written into a project.
+    state.LayoutPresets=WorkspaceLayouts.NormalizePresets(state.LayoutPresets);try{await new ReviewProject {After=book,Workspace=state}.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(!loaded.RequiresCompatibilityCopy&&loaded.Workspace.ToolLayout!.NavigatorWidth==310&&loaded.Workspace.ToolLayout.ToolTab==2&&loaded.Workspace.LayoutPresets[WorkspaceLayoutKind.Compare].Sources[BookSide.Revision].Stacked&&loaded.Workspace.ViewFor(BookSide.Revision,"book.xhtml").Zoom==1.7&&original.All(r=>loaded.After!.Resources[r.Key].SequenceEqual(r.Value)));}finally{File.Delete(path);}
+});
+await Test("Future saved layout versions recover safely and protect the unmodified original project", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var project=new ReviewProject {After=await Book.LoadAsync(Path.Combine(samples,"revision.epub"))};project.Workspace.LayoutPresets[WorkspaceLayoutKind.Edit]=WorkspaceLayouts.Default(WorkspaceLayoutKind.Edit);var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+    try
+    {
+        await project.SaveAsync(path);using(var zip=ZipFile.Open(path,ZipArchiveMode.Update)){var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode json;using(var input=entry.Open())json=System.Text.Json.Nodes.JsonNode.Parse(input)!;json["Workspace"]!["LayoutPresets"]!["Edit"]!["Version"]=999;entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(Encoding.UTF8.GetBytes(json.ToJsonString()));}
+        var original=await File.ReadAllBytesAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(loaded.RequiresCompatibilityCopy&&loaded.LoadWarnings.Any(message=>message.Contains("saved workspace layout"))&&!loaded.Workspace.LayoutPresets[WorkspaceLayoutKind.Edit].Tools.BottomVisible);var rejected=false;try{await loaded.SaveAsync(path);}catch(InvalidOperationException){rejected=true;}Check(rejected&&(await File.ReadAllBytesAsync(path)).SequenceEqual(original));
+    }
+    finally{File.Delete(path);}
+});
 await Test("Language tags normalize BCP 47 scripts regions extensions and grandfathered forms without changing culture", () =>
 {
     var culture=System.Globalization.CultureInfo.CurrentCulture;var ui=System.Globalization.CultureInfo.CurrentUICulture;
