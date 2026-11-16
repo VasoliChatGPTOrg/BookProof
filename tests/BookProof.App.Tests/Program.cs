@@ -2456,6 +2456,33 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("PDF night display transforms a copy while original raster colors dimensions and cache input remain intact", () =>
+{
+    var png=PdfColorPng();var copy=png.ToArray();using var original=PdfDisplayBitmap.Create(png,false);using var night=PdfDisplayBitmap.Create(png,true);
+    Check(original.PixelSize==night.PixelSize&&night.PixelSize==new PixelSize(4,1)&&png.SequenceEqual(copy));Check(PdfPixel(original,0)==SkiaSharp.SKColors.Black&&PdfPixel(original,1)==SkiaSharp.SKColors.White);
+    var paper=PdfPixel(night,1);var ink=PdfPixel(night,0);Check(Math.Abs(paper.Red-27)<=1&&Math.Abs(paper.Green-36)<=1&&Math.Abs(paper.Blue-43)<=1,$"Night paper was {paper}");Check(Math.Abs(ink.Red-217)<=1&&Math.Abs(ink.Green-227)<=1&&Math.Abs(ink.Blue-234)<=1,$"Night ink was {ink}");
+    using var restored=PdfDisplayBitmap.Create(png,false);for(var x=0;x<4;x++)Check(PdfPixel(restored,x)==PdfPixel(original,x));
+});
+Test("PDF night colors stay independent of app and EPUB paper themes retain drafts and reopen with the project", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));var bytes=studio.Session.Project.PdfBytes!.ToArray();var book=studio.Session.Project.After!;var baseline=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var calls=0;var png=PdfColorPng();studio.PdfRenderer.Dispose();studio.PdfRenderer=new((_,_)=>{Interlocked.Increment(ref calls);return png;});studio.PdfRenderer.Bind(studio.Session.Project.PdfBytes);Pump(studio.ExecuteAsync("pdf-retry"));
+    var image=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();var original=image.Source;Pump(studio.ExecuteAsync("theme-dark"));Check(!studio.State.PdfView.NightColors&&ReferenceEquals(original,image.Source));Pump(studio.ExecuteAsync("paper-theme"));image=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();Check(!studio.State.PdfView.NightColors&&ReferenceEquals(original,image.Source));
+    var source=studio.CodeEditors["Revision:book.xhtml"];var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");source.Text+="<!-- retained during PDF appearance -->";var draft=buffer.Draft;source.TextArea.Focus();var page=studio.Session.Project.PdfPage;var cached=studio.PdfRenderer.CachedBytes;var zoom=studio.State.PdfView.Zoom;
+    var command=studio.ExecuteAsync("pdf-night-colors");Pump(command);Check(studio.State.PdfView.NightColors&&calls==1&&studio.PdfRenderer.CachedBytes==cached&&studio.Session.Project.PdfPage==page&&studio.State.PdfView.Zoom==zoom);Check(ReferenceEquals(source,studio.CodeEditors["Revision:book.xhtml"])&&source.IsKeyboardFocusWithin&&buffer.Draft==draft&&baseline.All(r=>book.Resources[r.Key].SequenceEqual(r.Value))&&studio.Session.Project.PdfBytes!.SequenceEqual(bytes));
+    Check(PdfPixel((Avalonia.Media.Imaging.Bitmap)image.Source!,1).Red<=28&&Avalonia.Automation.AutomationProperties.GetName(image)!.Contains("display only")&&studio.Commands["pdf-night-colors"].OfType<MenuItem>().Single().IsChecked==true);
+    var item=studio.Commands["pdf-night-colors"].OfType<MenuItem>().Single();item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Pump(studio.PdfRenderTask);Check(!studio.State.PdfView.NightColors,$"Menu did not disable night (enabled {item.IsEnabled}, effective {item.IsEffectivelyEnabled}): {studio.GlobalStatus.Text}");Check(PdfPixel((Avalonia.Media.Imaging.Bitmap)image.Source!,1)==SkiaSharp.SKColors.White,$"Menu left night pixel: {PdfPixel((Avalonia.Media.Imaging.Bitmap)image.Source!,1)}; {studio.GlobalStatus.Text}");Check(calls==1,$"Appearance requested {calls} native page renders");Check(buffer.Draft==draft,"Menu changed the source draft");
+    Pump(studio.ExecuteAsync("pdf-night-colors"));var path=Path.Combine(temp,"pdf-night.bookproof");Pump(studio.SaveProjectToAsync(path));Pump(studio.LoadProjectLiveAsync(path));Check(studio.State.PdfView.NightColors&&studio.Session.Project.PdfBytes!.SequenceEqual(bytes)&&studio.Session.Project.After!.GetDocumentSource("book.xhtml")==draft&&studio.Commands["pdf-night-colors"].OfType<MenuItem>().Single().IsChecked==true);
+    var regionDialogs=0;studio.PdfRegionDialogOverride=region=>{regionDialogs++;return Task.FromResult<PdfReferenceRegion?>(region);};studio.Commands["pdf-reference-region"].OfType<MenuItem>().Single().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Dispatcher.UIThread.RunJobs();Check(regionDialogs==1&&studio.Session.Project.PdfRegions.Count==1&&studio.State.PdfView.NightColors);image=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();Check(Avalonia.Automation.AutomationProperties.GetHelpText(image)!.Contains("Night colors")&&Avalonia.Automation.AutomationProperties.GetHelpText(image)!.Contains("Manual reference rectangle"));
+    Pump(studio.LoadLivePdfAsync(bytes.ToArray(),"replacement-scan.pdf"));Check(!studio.State.PdfView.NightColors&&studio.Session.Project.PdfBytes!.SequenceEqual(bytes));studio.CloseTestSession();
+});
+Test("PDF night display cannot be replaced by a late original-color page request", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));Pump(studio.ExecuteAsync("sync-manual"));
+    studio.Session.Project.PdfPage=1;using var gate=new ManualResetEventSlim();var entered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);studio.PdfRenderer.Dispose();studio.PdfRenderer=new((_,page)=>{if(page==2){entered.TrySetResult();gate.Wait();}return PdfColorPng();});studio.PdfRenderer.Bind(studio.Session.Project.PdfBytes);Pump(studio.ExecuteAsync("pdf-retry"));
+    var input=studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();input.Value=2;Dispatcher.UIThread.RunJobs();var old=studio.PdfRenderTask;Pump(entered.Task);var night=studio.ExecuteAsync("pdf-night-colors");input.Value=1;Dispatcher.UIThread.RunJobs();Pump(studio.PdfRenderTask);var image=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();Check(studio.State.PdfView.NightColors&&PdfPixel((Avalonia.Media.Imaging.Bitmap)image.Source!,1).Red<=28);gate.Set();Pump(old);Pump(night);Check(studio.Session.Project.PdfPage==1&&studio.State.PdfView.NightColors&&PdfPixel((Avalonia.Media.Imaging.Bitmap)image.Source!,1).Red<=28);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
@@ -2509,6 +2536,12 @@ byte[] PdfPng(int width)
     using var bitmap=new SkiaSharp.SKBitmap(width,40);using var canvas=new SkiaSharp.SKCanvas(bitmap);canvas.Clear(SkiaSharp.SKColors.White);
     using var encoded=bitmap.Encode(SkiaSharp.SKEncodedImageFormat.Png,100);return encoded.ToArray();
 }
+byte[] PdfColorPng()
+{
+    using var bitmap=new SkiaSharp.SKBitmap(4,1);bitmap.SetPixel(0,0,SkiaSharp.SKColors.Black);bitmap.SetPixel(1,0,SkiaSharp.SKColors.White);bitmap.SetPixel(2,0,SkiaSharp.SKColors.Red);bitmap.SetPixel(3,0,new SkiaSharp.SKColor(100,120,140));using var data=bitmap.Encode(SkiaSharp.SKEncodedImageFormat.Png,100);return data.ToArray();
+}
+SkiaSharp.SKColor PdfPixel(Avalonia.Media.Imaging.Bitmap bitmap,int x)
+{using var stream=new MemoryStream();bitmap.Save(stream,Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);using var decoded=SkiaSharp.SKBitmap.Decode(stream.ToArray());return decoded.GetPixel(x,0);}
 void RunFind(StudioWindow studio,string query,int scope)
 {
     Pump(studio.ExecuteAsync("find"));studio.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex=scope;

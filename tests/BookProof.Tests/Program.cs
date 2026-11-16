@@ -1332,6 +1332,13 @@ await Test("Validation JSON writes atomically protects known inputs and retains 
     }
     finally{Directory.Delete(directory,true);}
 });
+await Test("PDF night colors persist as view preferences without changing book or PDF data and default off for older projects", async () =>
+{
+    var book=await Book.LoadAsync(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/revision.epub")));var bytes=new byte[]{1,2,3};var project=new ReviewProject {After=book,PdfBytes=bytes};project.Workspace.PdfView.NightColors=true;var original=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var path=Path.Combine(Path.GetTempPath(),"pdf-night-"+Guid.NewGuid()+".bookproof");try{await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(loaded.Workspace.PdfView.NightColors&&loaded.PdfBytes!.SequenceEqual(bytes)&&original.All(r=>loaded.After!.Resources[r.Key].SequenceEqual(r.Value)));}finally{File.Delete(path);}
+    Check(!WorkspaceState.Restore(project.Workspace,null,book,false).PdfView.NightColors);
+    var legacy=System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>("{\"Version\":1,\"PdfView\":{\"Zoom\":1}}");Check(!WorkspaceState.Restore(legacy,null,book,true).PdfView.NightColors);
+});
 if(args.Length>0)await Test("Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",async()=>
 {
     var watch=System.Diagnostics.Stopwatch.StartNew();

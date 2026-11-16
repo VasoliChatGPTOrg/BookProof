@@ -72,8 +72,9 @@ public sealed partial class StudioWindow
         ((PdfReferenceImage)_livePdfImage).Bind(PdfReferenceImage.RegionBrushProperty,this.GetResourceObservable("Studio.Accent"));
         var regionMenu=new ContextMenu();
         foreach(var (id,label) in new[]{("pdf-reference-region","Set reference rectangle…"),("pdf-clear-region","Clear reference rectangle")})
-        {var item=new MenuItem {Header=label};Track(id,item);regionMenu.Items.Add(item);}
-        _livePdfImage.ContextMenu=regionMenu;UpdatePdfReferenceRegion();
+        {regionMenu.Items.Add(PdfMenuItem(id,label));}
+        regionMenu.Items.Add(new Separator());regionMenu.Items.Add(PdfMenuItem("pdf-night-colors","Night colors (display only)",true));
+        _livePdfImage.ContextMenu=regionMenu;UpdatePdfReferenceRegion();UpdatePdfAppearanceControls();
         var scroll=new ScrollViewer{Content=_livePdfImage,HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,VerticalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Auto};
         _livePdfViewport=scroll;
         Place(grid,scroll,1);scroll.SizeChanged+=(_,_)=>ApplyLivePdfZoom();scroll.ScrollChanged+=(_,_)=>CapturePdfReading();
@@ -114,7 +115,7 @@ public sealed partial class StudioWindow
     private async Task RenderLivePdfCoreAsync()
     {
         var bytes=Session.Project.PdfBytes;if(bytes==null||_livePdfCount==0)return;
-        var page=Math.Clamp(Session.Project.PdfPage,1,_livePdfCount);var generation=++_livePdfGeneration;
+        var page=Math.Clamp(Session.Project.PdfPage,1,_livePdfCount);var generation=++_livePdfGeneration;var night=State.PdfView.NightColors;
         if(State.PdfView.Page!=page)
         {State.PdfView.Page=page;State.PdfView.ViewportX=State.PdfView.ViewportY=0;if(_livePdfViewport!=null)_livePdfViewport.Offset=default;}
         _livePdfRendering=true;_livePdfRenderError=null;UpdatePdfRenderStatus();
@@ -122,7 +123,14 @@ public sealed partial class StudioWindow
         {
             var png=await PdfRenderer.GetAsync(page);
             if(generation!=_livePdfGeneration||_pdfRetired||!ReferenceEquals(bytes,Session.Project.PdfBytes))return;
-            var image=await Task.Run(()=>new Bitmap(new MemoryStream(png)));
+            Bitmap image;
+            await _pdfDisplayGate.WaitAsync();
+            try
+            {
+                if(generation!=_livePdfGeneration||_pdfRetired||!ReferenceEquals(bytes,Session.Project.PdfBytes))return;
+                image=await Task.Run(()=>PdfDisplayBitmap.Create(png,night));
+            }
+            finally{_pdfDisplayGate.Release();}
             if(generation!=_livePdfGeneration||_pdfRetired||!ReferenceEquals(bytes,Session.Project.PdfBytes)){image.Dispose();return;}
             var restoring=_restoringPdf;_restoringPdf=true;
             try
@@ -162,7 +170,7 @@ public sealed partial class StudioWindow
         _livePdfImage.Width=_livePdfBitmap.Size.Width*_livePdfZoom;
         _livePdfImage.Height=_livePdfBitmap.Size.Height*_livePdfZoom;
         State.PdfView.Zoom=_livePdfZoom;State.PdfView.FitWidth=_pdfFitWidth;State.PdfView.FitPage=_pdfFitPage;
-        if(_livePdfZoomLabel!=null)_livePdfZoomLabel.Text=_pdfFitPage?"Fit page":_pdfFitWidth?"Fit width":$"{_livePdfZoom:P0}";
+        UpdatePdfAppearanceControls();
         UpdateZoomStatus();
     }
     private async Task MoveLivePdfAsync(int delta)
@@ -210,7 +218,7 @@ public sealed partial class StudioWindow
             var follow=this.FindControl<CheckBox>("StudioPdfFollow")!;follow.IsChecked=State.FollowPdf;follow.IsEnabled=_livePdfCount>0;
         }
         finally{_settingPdfAlignment=false;}
-        RefreshPdfAnchorChoices();UpdatePdfVerificationControls();
+        RefreshPdfAnchorChoices();UpdatePdfVerificationControls();UpdatePdfAppearanceControls();
     }
     internal async Task FollowLivePdfAsync(bool allowNavigation=true)
     {

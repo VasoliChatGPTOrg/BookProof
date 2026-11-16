@@ -10,6 +10,7 @@ public sealed partial class StudioWindow
     private sealed record CommandDefinition(string Id,string Title,string Category,string? Shortcut=null);
     private static readonly CommandDefinition[] SearchCommands=[
         new("report","Export validation JSON report","Review"),
+        new("pdf-night-colors","Toggle PDF night colors (display only)","PDF"),
         new("licenses","Licenses and third-party notices","Help"),
         new("format-source","Format XHTML attributes without changing text","EPUB"),
         new("clean-html","Preview Clean HTML transformations","EPUB"),

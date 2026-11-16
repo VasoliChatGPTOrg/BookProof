@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         QueuePositionStatus();
         string text;
         if(_pdfFocused)
-            text=$"PDF · {Session.Project.PdfName??"No PDF"} · Read-only · PDF page {Session.Project.PdfPage} of {_livePdfCount}";
+            text=$"PDF · {Session.Project.PdfName??"No PDF"} · Read-only · PDF page {Session.Project.PdfPage} of {_livePdfCount} · {(State.PdfView.NightColors?"Night colors (display only)":"Original scan colors")}";
         else if(State.ActivePath is {} path)
         {
             var buffer=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==path);

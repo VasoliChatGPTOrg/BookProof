@@ -149,6 +149,7 @@ public sealed partial class StudioWindow
                 case "pdf-reference-region":await EditPdfRegionAsync(false);break;
                 case "pdf-clear-region":await EditPdfRegionAsync(true);break;
                 case "pdf-retry":await RenderLivePdfAsync();break;
+                case "pdf-night-colors":await TogglePdfNightColorsAsync();break;
                 case "pdf-fit":_pdfFitPage=false;_pdfFitWidth=true;ApplyLivePdfZoom();break;
                 case "pdf-fit-page":_pdfFitPage=true;_pdfFitWidth=false;ApplyLivePdfZoom();break;
                 case "pdf-zoom-in":case "pdf-zoom-out":

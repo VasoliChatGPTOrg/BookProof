@@ -31,7 +31,7 @@ public sealed partial class WorkspaceState
         if(state.ActiveSide==BookSide.Original&&before==null)state.ActiveSide=BookSide.Revision;
         if(state.ActiveSide==BookSide.Revision&&after==null&&before!=null)state.ActiveSide=BookSide.Original;
         var pdf=saved?.PdfView;
-        state.PdfView=new() {Zoom=Finite(pdf?.Zoom??1,.1,4,1),FitWidth=pdf?.FitPage!=true&&(pdf?.FitWidth??true),FitPage=pdf?.FitPage??false,
+        state.PdfView=new() {NightColors=hasPdf&&(pdf?.NightColors??false),Zoom=Finite(pdf?.Zoom??1,.1,4,1),FitWidth=pdf?.FitPage!=true&&(pdf?.FitWidth??true),FitPage=pdf?.FitPage??false,
             ViewportX=Finite(pdf?.ViewportX??0,0,1,0),ViewportY=Finite(pdf?.ViewportY??0,0,1,0),Page=Math.Max(1,pdf?.Page??1)};
         foreach(var (side,book) in new[]{(BookSide.Original,before),(BookSide.Revision,after)})
         {

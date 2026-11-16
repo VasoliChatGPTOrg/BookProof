@@ -34,6 +34,7 @@ public sealed record DocumentSelection(DocumentLocation Anchor,DocumentLocation 
 public sealed record ReadingPosition(DocumentLocation Location,double Fraction=0);
 public sealed class PdfViewState
 {
+    public bool NightColors {get;set;}
     public double Zoom {get;set;}=1;
     public bool FitWidth {get;set;}=true;
     public bool FitPage {get;set;}

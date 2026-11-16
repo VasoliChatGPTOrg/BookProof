@@ -119,7 +119,7 @@ public sealed partial class StudioWindow
     private void CapturePdfReading()
     {
         if(_rendering||_restoringLocations||_restoringPdf||_livePdfRendering||_livePdfRenderError!=null||_livePdfViewport==null||_livePdfImage==null||!double.IsFinite(_livePdfImage.Width)||!double.IsFinite(_livePdfImage.Height)||_livePdfImage.Width<=0||_livePdfImage.Height<=0)return;
-        State.PdfView=new() {Zoom=_livePdfZoom,FitWidth=_pdfFitWidth,FitPage=_pdfFitPage,Page=Session.Project.PdfPage,
+        State.PdfView=new() {NightColors=State.PdfView.NightColors,Zoom=_livePdfZoom,FitWidth=_pdfFitWidth,FitPage=_pdfFitPage,Page=Session.Project.PdfPage,
             ViewportX=Math.Clamp(_livePdfViewport.Offset.X/_livePdfImage.Width,0,1),ViewportY=Math.Clamp(_livePdfViewport.Offset.Y/_livePdfImage.Height,0,1)};
     }
 

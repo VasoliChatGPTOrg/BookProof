@@ -15,7 +15,8 @@ public sealed partial class StudioWindow
         if(_livePdfImage is not PdfReferenceImage image)return;
         image.Region=Session.Project.PdfRegions.LastOrDefault(r=>r.IsValid(_livePdfCount)&&r.Page==Session.Project.PdfPage&&string.Equals(r.SourceHash,_livePdfIdentity,StringComparison.OrdinalIgnoreCase));
         var help=$"Read-only PDF page {Session.Project.PdfPage}. "+(image.Region==null?"No coordinate-backed reference region.":"Manual reference rectangle. This does not mark any change verified.");
-        AutomationProperties.SetName(image,help);AutomationProperties.SetHelpText(image,help);
+        help+=State.PdfView.NightColors?" Night colors (display only; turn off to inspect original scan colors).":" Original scan colors.";
+        AutomationProperties.SetName(image,help);AutomationProperties.SetHelpText(image,help);Avalonia.Controls.ToolTip.SetTip(image,help);
     }
     private async Task EditPdfRegionAsync(bool clear)
     {

@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**98 completed · 93 remaining · 191 total**
+**99 completed · 92 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -182,7 +182,7 @@ to check freshness without changing files.
 | ☐ | [THEME-02](FEATURES.md) | Themes and icons | Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources. |
 | ☐ | [THEME-03](FEATURES.md) | Themes and icons | Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states. |
 | ☑ | [THEME-04](COMPLETED.md) | Themes and icons | Control document canvas/paper and text separately: allow dark documents or light paper in a dark app without changing EPUB content. |
-| ☐ | [THEME-05](FEATURES.md) | Themes and icons | Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data. |
+| ☑ | [THEME-05](COMPLETED.md) | Themes and icons | Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data. |
 | ☐ | [THEME-06](FEATURES.md) | Themes and icons | Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite. |
 | ☑ | [THEME-07](COMPLETED.md) | Themes and icons | Use one SVG geometry with currentColor or a vector/alpha mask; Avalonia uses StreamGeometry and a dynamic stroke brush, without duplicate light/dark paths. |
 | ☐ | [THEME-08](FEATURES.md) | Themes and icons | External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them. |
