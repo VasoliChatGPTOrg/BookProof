@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**100 completed · 91 remaining · 191 total**
+**101 completed · 90 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -161,7 +161,7 @@ to check freshness without changing files.
 | ☑ | [FIND-07](COMPLETED.md) | Find and replace | Keep search in a compact bottom tool window instead of adding another permanent top toolbar. |
 | ☐ | [VALID-01](FEATURES.md) | Validation | Validate well-formed XHTML, archive paths, internal links, IDs, footnote/backlink integrity, and pagebreak markers before applying edits. |
 | ☐ | [VALID-02](FEATURES.md) | Validation | Apply the existing element/attribute/class/CSS/metadata profile to WYSIWYG, source, and batch changes. |
-| ☐ | [VALID-03](FEATURES.md) | Validation | Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation. |
+| ☑ | [VALID-03](COMPLETED.md) | Validation | Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation. |
 | ☑ | [VALID-04](COMPLETED.md) | Validation | No issues and counters identify the last validated version/scope; never retain a green success state for stale or failed validation. |
 | ☐ | [VALID-05](FEATURES.md) | Validation | Preview never executes scripts, event handlers, executable URLs, or external resources; preserve local processing. |
 | ☐ | [VALID-06](FEATURES.md) | Validation | Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them. |

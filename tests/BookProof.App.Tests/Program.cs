@@ -1127,12 +1127,49 @@ Test("Validation scope identifies the committed version and never treats pending
     Check(studio.FindControl<ListBox>("StudioProblems")!.Items.OfType<InspectionRow>().Any(r=>r.Name=="Duplicate ID")&&studio.Commands["export"].All(c=>!c.IsEnabled));
     studio.CloseTestSession();
 });
+Test("Validation problems filter severities and open exact duplicate source ranges while retaining other drafts", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();var source=book.GetDocumentSource("second.xhtml").Replace("</body>","<p id='duplicate-problem'>😀 One</p>\r\n<p id='duplicate-problem' data-check='x'>Two</p><p hidden='hidden'>Hidden</p></body>");
+    const string cssPath="problem.css";book.Resources[cssPath]=System.Text.Encoding.UTF8.GetBytes("p.unused-problem{display:none}");source=source.Replace("</head>","<link rel='stylesheet' href='problem.css'/></head>");
+    var package=Book.ReadXml(book.Resources[book.PackagePath!]);var ns=package.Root!.Name.Namespace;package.Descendants(ns+"manifest").Single().Add(new System.Xml.Linq.XElement(ns+"item",new System.Xml.Linq.XAttribute("id","problem-css"),new System.Xml.Linq.XAttribute("href",cssPath),new System.Xml.Linq.XAttribute("media-type","text/css")));book.Resources[book.PackagePath!]=System.Text.Encoding.UTF8.GetBytes(package.ToString());
+    Pump(book.ReplaceDocumentSourceAsync("second.xhtml",source));Pump(studio.LoadBookAsync(BookSide.Revision,book));var baseline=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
+    var other=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(other,other.Draft+"<!-- unrelated pending draft -->");var draft=other.Draft;
+    Pump(studio.ExecuteAsync("validation"));var list=studio.FindControl<ListBox>("StudioProblems")!;var filter=studio.FindControl<ComboBox>("StudioProblemFilter")!;
+    Check(studio.FindControl<TextBlock>("StudioProblemCounts")!.Text!.Contains("suggestions"));filter.SelectedIndex=1;Check(list.Items.OfType<InspectionRow>().All(row=>row.Severity=="Error"));
+    var duplicate=list.Items.OfType<InspectionRow>().Single(row=>row.Name=="Duplicate ID");list.SelectedItem=duplicate;Check(studio.State.ActivePath=="book.xhtml","Browsing problems must not steal editor focus");
+    list.RaiseEvent(new KeyEventArgs {RoutedEvent=InputElement.KeyDownEvent,Key=Key.Enter});Pump(studio.ProblemNavigationTask);
+    var editor=studio.CodeEditors["Revision:second.xhtml"];Check(editor.SelectedText=="<p id='duplicate-problem' data-check='x'>"&&editor.CaretOffset==source.IndexOf("<p id='duplicate-problem' data-check",StringComparison.Ordinal)+editor.SelectionLength&&editor.IsKeyboardFocusWithin);
+    Check(other.Draft==draft&&other.Modified&&baseline.All(r=>book.Resources[r.Key].SequenceEqual(r.Value))&&list.SelectedItem is InspectionRow {Name:"Duplicate ID"});
+    Check(ReferenceEquals(list.SelectedItem,list.Items.OfType<InspectionRow>().Single(row=>row.Name=="Duplicate ID")),"The retained selection must belong to the current validation snapshot");
+    filter.SelectedIndex=2;Check(list.ItemCount>0&&list.Items.OfType<InspectionRow>().All(row=>row.Severity=="Warning"));
+    var css=list.Items.OfType<InspectionRow>().First(row=>row.Name=="CSS hides content"&&row.Source?.Path==cssPath);list.SelectedItem=css;studio.FindControl<Button>("StudioProblemOpenSource")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump(studio.ProblemNavigationTask);
+    Check(studio.State.ActivePath==cssPath&&studio.CodeEditors["Revision:"+cssPath].IsReadOnly&&studio.GlobalStatus.Text!.Contains("no exact range")&&other.Draft==draft);
+    filter.SelectedIndex=3;Check(list.ItemCount==0&&!studio.FindControl<Button>("StudioProblemOpenSource")!.IsEnabled);
+    var suggestion=new InspectionRow("Issues","Manual inspection","Inspect the unusual layout","Whole book","Info","Keep the source unchanged until reviewed.");
+    typeof(StudioWindow).GetField("_validationIssues",BindingFlags.Instance|BindingFlags.NonPublic)!.SetValue(studio,new[]{suggestion});filter.SelectedIndex=0;studio.UpdateLayout();
+    Check(list.ItemCount==1&&list.GetVisualDescendants().OfType<TextBlock>().Any(text=>text.Text=="Suggestion"));list.SelectedItem=suggestion;Pump(studio.NavigateProblemAsync(suggestion));Check(studio.GlobalStatus.Text!.Contains("book-wide")&&other.Draft==draft);
+    Pump(studio.ExecuteAsync("validation"));Check(!list.Items.OfType<InspectionRow>().Contains(suggestion));studio.CloseTestSession();
+});
+Test("Validation source navigation refuses changed drafts stale profiles and replaced snapshots and opens removed original markers read only", () =>
+{
+    var original=NavigationBook();var revision=NavigationBook();var originalSource=original.GetDocumentSource("book.xhtml");
+    Pump(original.ReplaceDocumentSourceAsync("book.xhtml",originalSource.Replace("</body>","<span id='removed-problem-page' role='doc-pagebreak' aria-label='ProblemPage'></span></body>")));
+    var source=revision.GetDocumentSource("second.xhtml").Replace("</body>","<p id='problem-id'>One</p><p id='problem-id'>Two</p></body>");Pump(revision.ReplaceDocumentSourceAsync("second.xhtml",source));
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,revision));var list=studio.FindControl<ListBox>("StudioProblems")!;
+    var duplicate=list.Items.OfType<InspectionRow>().Single(row=>row.Name=="Duplicate ID");var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,"<html>invalid pending problem draft");var active=studio.State.ActivePath;
+    Pump(studio.NavigateProblemAsync(duplicate));Check(studio.State.ActivePath==active&&buffer.Draft=="<html>invalid pending problem draft"&&studio.GlobalStatus.Text!.Contains("pending draft"));
+    studio.Session.UpdateDraft(buffer,source);studio.Session.Project.Profile.AllowedElements.Remove("p");studio.Session.Touch();Pump(studio.NavigateProblemAsync(duplicate));Check(studio.GlobalStatus.Text!.Contains("stale"));
+    Pump(studio.ExecuteAsync("validation"));Pump(studio.NavigateProblemAsync(duplicate));Check(studio.GlobalStatus.Text!.Contains("stale"));
+    var removed=list.Items.OfType<InspectionRow>().Single(row=>row.Name=="Page marker removed"&&row.Value=="ProblemPage");var bytes=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.NavigateProblemAsync(removed));
+    var editor=studio.CodeEditors["Original:book.xhtml"];Check(studio.State.ActiveSide==BookSide.Original&&editor.IsReadOnly&&editor.SelectedText.Contains("id='removed-problem-page'")&&bytes.All(r=>original.Resources[r.Key].SequenceEqual(r.Value))&&buffer.Draft==source);
+    studio.CloseTestSession();
+});
 Test("Validation failure clears result counters and a successful retry restores the real result", () =>
 {
     var studio=new StudioWindow("edit",false);studio.Show();studio.Session.Project.Profile.AllowedElements=null!;
     Pump(studio.LoadBookAsync(BookSide.Revision,Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples/revision.epub"))).GetAwaiter().GetResult()));
     var scope=studio.FindControl<TextBlock>("StudioValidationScope")!;var summary=studio.FindControl<TextBlock>("StudioInspectorValidation")!;
-    Check(scope.Text!.StartsWith("Validation failed")&&scope.Text.Contains("AllowedElements")&&!scope.Text.Contains("0 errors")&&summary.Text=="Validation failed · results unavailable");
+    Check(scope.Text!.StartsWith("Validation failed")&&scope.Text.Contains("AllowedElements")&&!scope.Text.Contains("0 errors")&&summary.Text=="Validation failed · results unavailable"&&studio.FindControl<TextBlock>("StudioProblemCounts")!.Text=="Validation failed · results unavailable");
     Check(studio.FindControl<ListBox>("StudioProblems")!.ItemCount==0&&studio.Commands["export"].All(c=>!c.IsEnabled)&&studio.SearchCommandsFor("export").Single(c=>c.Id=="export").DisabledReason!.Contains("Validation failed"));
     studio.Session.Project.Profile=new ValidationProfile();studio.Session.Touch();Pump(studio.ExecuteAsync("validation"));
     Check(scope.Text!.Contains("Committed revision")&&!scope.Text.Contains("failed")&&!scope.Classes.Contains("studio-validation-stale")&&studio.Commands["export"].All(c=>c.IsEnabled));

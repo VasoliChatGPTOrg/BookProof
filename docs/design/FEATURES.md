@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**100 completed · 91 remaining · 191 total**
+**101 completed · 90 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -20,7 +20,7 @@
 | ☐ | Review queue | 6 | 6 |
 | ☐ | Book structure and resources | 2 | 9 |
 | ☑ | Find and replace | 7 | 0 |
-| ☐ | Validation | 3 | 6 |
+| ☐ | Validation | 4 | 5 |
 | ☐ | Projects and export | 4 | 6 |
 | ☐ | Themes and icons | 6 | 8 |
 | ☐ | Accessibility and performance | 1 | 10 |
@@ -50,7 +50,7 @@ is verified. Continue the remaining backlog one verified feature/commit/push at 
 | EPUB source | Resource/heading inspection, strict XHTML application, portable projects, and unchanged-resource preservation. | Advanced source editing, editable CSS/resources, structural commands, and complete linked editing. |
 | Text comparison | Spine-wide projection, Unicode-aware comparison, footnotes/page markers, correction, review status, and Undo. | Separate source comparison, advanced merging, and remaining comparison presentation. |
 | PDF | Bounded background rendering, a full source column, semantic page links and a calibration manager with mapping provenance. | Remaining general editor/review integration; coordinate regions and context-bound manual verification are implemented. |
-| Validation | Structure/CSS/footnote/page/metadata inspection and configurable export gating. | Contextual problem navigation and unified editor feedback. |
+| Validation | Structure/CSS/footnote/page/metadata inspection, scoped reports, and guarded source navigation from problems. | Complete pre-apply profile checks and unified editor/export feedback. |
 | Assets | Eight mockups and 92 themeable SVG/Avalonia geometries with light/dark contact sheets. | Remaining command integration and complete runtime appearance coverage. |
 
 ## 1. Application shell, ribbon, and hierarchy — P1 — M08
@@ -180,7 +180,6 @@ Acceptance: Search scope is explicit; replacement preserves markup, respects res
 
 - [ ] VALID-01 Validate well-formed XHTML, archive paths, internal links, IDs, footnote/backlink integrity, and pagebreak markers before applying edits.
 - [ ] VALID-02 Apply the existing element/attribute/class/CSS/metadata profile to WYSIWYG, source, and batch changes.
-- [ ] VALID-03 Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation.
 - [ ] VALID-05 Preview never executes scripts, event handlers, executable URLs, or external resources; preserve local processing.
 - [ ] VALID-06 Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them.
 - [ ] VALID-07 Export uses the active profile and semantic errors; profile changes are explicit and persisted.
@@ -252,7 +251,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**100 completed · 91 remaining · 191 total**
+**101 completed · 90 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -407,7 +406,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [FIND-07](COMPLETED.md) | Find and replace | Keep search in a compact bottom tool window instead of adding another permanent top toolbar. |
 | ☐ | [VALID-01](FEATURES.md) | Validation | Validate well-formed XHTML, archive paths, internal links, IDs, footnote/backlink integrity, and pagebreak markers before applying edits. |
 | ☐ | [VALID-02](FEATURES.md) | Validation | Apply the existing element/attribute/class/CSS/metadata profile to WYSIWYG, source, and batch changes. |
-| ☐ | [VALID-03](FEATURES.md) | Validation | Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation. |
+| ☑ | [VALID-03](COMPLETED.md) | Validation | Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation. |
 | ☑ | [VALID-04](COMPLETED.md) | Validation | No issues and counters identify the last validated version/scope; never retain a green success state for stale or failed validation. |
 | ☐ | [VALID-05](FEATURES.md) | Validation | Preview never executes scripts, event handlers, executable URLs, or external resources; preserve local processing. |
 | ☐ | [VALID-06](FEATURES.md) | Validation | Invalid drafts never overwrite the valid book; Save/Export explains blocking errors and navigates to them. |

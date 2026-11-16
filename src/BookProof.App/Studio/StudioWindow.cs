@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Documents;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
@@ -179,11 +180,9 @@ public sealed partial class StudioWindow : Window
         Place(correction, Labeled("Revision", Named("StudioAfterChange", new TextBox { Text = Preview.RevisionSnippet })), 1, 1);
         Place(correction, Row(Cmd("restore", "Restore", "restore"), Cmd("apply-next", "Apply & next", "apply-next", true), Cmd("reviewed", "Mark reviewed", "reviewed")), 1, 2);
         tabs.Items.Add(Named("StudioCorrectionTab",new TabItem { Header = "Correction", Content = correction, IsVisible=State.Mode==WorkMode.Compare }));
-        var problems=Named("StudioProblems",new ListBox { ItemTemplate=new FuncDataTemplate<InspectionRow>((problem,_)=>problem==null?new TextBlock():new StackPanel { Spacing=4, Margin=new Thickness(8), Children={
-            Row(Glyph(problem.Severity=="Error"?"error":"warning",problem.Severity=="Error"?"danger":"warning"),Text(problem.Severity+" · "+problem.Name,"strong")),
-            new TextBlock { Text=problem.Value, TextWrapping=TextWrapping.Wrap },Text(problem.Location,"muted") } }) });
-        tabs.Items.Add(new TabItem { Header="Validation", Content=new Grid { RowDefinitions=new("Auto,Auto,*"), Children={
-            Named("StudioValidationScope",new TextBlock { Text="No revision validated.", TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8), Classes={"studio-muted"} }),At(BuildSourceDiagnostics(),1),At(problems,2) } } });
+        var problems=BuildProblems();
+        tabs.Items.Add(new TabItem { Header="Validation", Content=Named("StudioValidationScroll",new ScrollViewer {HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=new StackPanel {Children={
+            Named("StudioValidationScope",new TextBlock { Text="No revision validated.", TextWrapping=TextWrapping.Wrap,Margin=new Thickness(8), Classes={"studio-muted"} }),BuildSourceDiagnostics(),problems } } }) });
         tabs.Items.Add(new TabItem {Header="Find in EPUB",Content=BuildFindPanel()});
         tabs.Items.Add(new TabItem {Header="PDF alignment",Content=BuildPdfAlignmentPanel()});
         tabs.SelectedIndex=State.Mode==WorkMode.Edit?1:0;

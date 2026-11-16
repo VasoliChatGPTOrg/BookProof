@@ -768,6 +768,30 @@ await Test("Design anchors resolve exact duplicate headings, inline IDs and cont
     Check(model.BlockAtAnchor("hidden",null)==null&&model.BlockAtAnchor("missing",null)==null);
     return Task.CompletedTask;
 });
+await Test("Validation source ranges identify duplicate IDs and anonymous elements in exact serialized Unicode source", async () =>
+{
+    var book=await Html("<p id='same'>😀 First</p>\r\n<p id='same' data-special='x>y'>Second</p><p hidden='hidden'>Hidden</p>","<link rel='stylesheet' href='rules.css'/>");
+    book.Resources["rules.css"]=Encoding.UTF8.GetBytes("p{display:none;position:absolute}");await book.AttachStylesAsync();
+    var source=book.Documents[0].Serialize();var rows=Inspector.Inspect(book,new ValidationProfile());
+    var duplicate=rows.Single(row=>row.Name=="Duplicate ID").Source!;var expected=source.IndexOf("<p id='same' data-special",StringComparison.Ordinal);
+    Check(duplicate.Offset==expected&&duplicate.Text==source&&duplicate.Side==BookSide.Revision&&duplicate.Line==2&&source.Substring(expected,duplicate.Length)=="<p id='same' data-special='x>y'>");
+    Check(rows.Single(row=>row.Name=="Hidden content").Source!.Offset==source.IndexOf("<p hidden",StringComparison.Ordinal));
+    var css=rows.Single(row=>row.Name=="CSS hides content").Source!;Check(css.Path=="rules.css"&&css.Offset==null&&css.Text=="p{display:none;position:absolute}");
+    Check(Inspector.Inspect(book,new ValidationProfile(),BookSide.Original).Single(row=>row.Name=="Duplicate ID").Source!.Side==BookSide.Original);
+    var doc=book.Documents[0];doc.Dom.QuerySelector("p")!.SetAttribute("data-dirty","yes");doc.Dirty=true;
+    duplicate=Inspector.Inspect(book,new ValidationProfile()).Single(row=>row.Name=="Duplicate ID").Source!;source=doc.Serialize();
+    Check(duplicate.Text==source&&duplicate.Offset==source.IndexOf("<p id=\"same\" data-special",StringComparison.Ordinal)&&!source.Contains("data-bookproof-injected"));
+});
+await Test("Semantic problem navigation distinguishes original removals revision additions and ambiguous markers", async () =>
+{
+    var before=await Html("<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Text</p>");
+    var after=await Html("<span id='new' role='doc-pagebreak' aria-label='2'></span><p>Text</p>");
+    var rows=Inspector.CompareSemantics(before,after);var removed=rows.Single(row=>row.Name=="Page marker removed").Source!;var added=rows.Single(row=>row.Name=="Page marker added").Source!;
+    Check(removed.Side==BookSide.Original&&removed.Text.Substring(removed.Offset!.Value,removed.Length).Contains("id='old'"));
+    Check(added.Side==BookSide.Revision&&added.Text.Substring(added.Offset!.Value,added.Length).Contains("id='new'"));
+    var duplicate=await Html("<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>");
+    Check(Inspector.CompareSemantics(await Html("<p>No pages</p>"),duplicate).Where(row=>row.Name=="Page marker added").All(row=>row.Source is {Offset:null}));
+});
 await Test("Incomplete validation profiles fail explicitly instead of producing successful counters", async () =>
 {
     var book=await Html("<p>Validate</p>");var profile=new ValidationProfile {AllowedElements=null!};

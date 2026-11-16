@@ -31,8 +31,7 @@ public sealed partial class StudioWindow
             catch(Exception ex){_validationFailure=ex.Message;}
             _validationReport=ValidationReportSnapshot.Capture(_validatedRevision,_validatedOriginal,Session.Project.Profile,capturedVersion,_validationIssues,_validationFailure,validatedAt);
         }
-        var problems=this.FindControl<ListBox>("StudioProblems")!;
-        problems.ItemsSource=null;problems.Items.Clear();problems.ItemsSource=_validationIssues;
+        UpdateProblems();
         _exportValidationBlocked=_validationFailure!=null||_validationIssues.Any(i=>i.Severity=="Error");
         UpdateValidationStatus();
     }

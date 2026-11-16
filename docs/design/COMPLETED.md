@@ -303,3 +303,6 @@ Items move out of the [active TODO list](FEATURES.md) only after verification.
 - [x] THEME-13 Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding.
   - Evidence: Separate canonical SVG brand asset loaded into native geometry; independent dynamic Light/Dark palettes with mark contrast 6.49:1/8.13:1 and badge contrast above 3:1. Release build passes with zero warnings/errors; native theme-switch, accessibility, geometry and 16/20/24/26-pixel checks pass; 92-action-icon generator check passes. See docs/BRANDING.md.
 
+- [x] VALID-03 Problems distinguishes errors, warnings, and suggestions with description, rule, location, and source navigation.
+  - Evidence: Problems exposes severity filters/counts, rule/description/details and explicit keyboard/button/double-click Code navigation. Exact serialized Unicode ranges distinguish duplicate IDs; semantic removals navigate read-only originals; CSS/package resources use honest resource fallback. Stale snapshots/profiles/source and target drafts block guessed navigation, while unrelated drafts and bytes remain intact. Release build: zero warnings/errors; all 105 core checks, 9 Validation GUI checks and the source-diagnostic navigation GUI check pass. See docs/VALIDATION-PROBLEMS.md.
+
