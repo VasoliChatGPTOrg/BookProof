@@ -32,6 +32,7 @@ public sealed class WorkspaceLayoutPreset
     public int RibbonTab {get;set;}=3;
     public List<double> TwoWayWeights {get;set;}=[.5,.5];
     public List<double> ThreeWayWeights {get;set;}=[1d/3,1d/3,1d/3];
+    public WorkspaceDockingState? Docking {get;set;}
     public WorkspaceToolLayout Tools {get;set;}=new();
     public Dictionary<BookSide,WorkspaceSourceLayout> Sources {get;set;}=[];
 }
@@ -46,7 +47,7 @@ public static class WorkspaceLayouts
     {
         if(value?.Version!=WorkspaceLayoutPreset.CurrentVersion)return Default(kind);
         var weights=new WorkspaceState {TwoWayPaneWeights=value.TwoWayWeights,ThreeWayPaneWeights=value.ThreeWayWeights};
-        var result=new WorkspaceLayoutPreset {NavigatorPinned=value.NavigatorPinned,InspectorPinned=value.InspectorPinned,InspectorHidden=value.InspectorHidden,RibbonCollapsed=value.RibbonCollapsed,RibbonTab=Math.Clamp(value.RibbonTab,0,6),Tools=WorkspaceToolLayout.Normalize(value.Tools),TwoWayWeights=weights.SourcePaneWeights(2).ToList(),ThreeWayWeights=weights.SourcePaneWeights(3).ToList()};
+        var result=new WorkspaceLayoutPreset {Docking=value.Docking==null?null:WorkspaceDockingState.Normalize(value.Docking),NavigatorPinned=value.NavigatorPinned,InspectorPinned=value.InspectorPinned,InspectorHidden=value.InspectorHidden,RibbonCollapsed=value.RibbonCollapsed,RibbonTab=Math.Clamp(value.RibbonTab,0,6),Tools=WorkspaceToolLayout.Normalize(value.Tools),TwoWayWeights=weights.SourcePaneWeights(2).ToList(),ThreeWayWeights=weights.SourcePaneWeights(3).ToList()};
         foreach(var side in Enum.GetValues<BookSide>())
         {
             var source=value.Sources?.GetValueOrDefault(side);result.Sources[side]=new() {Editor=source!=null&&Enum.IsDefined(source.Editor)?source.Editor:EditorView.Design,Stacked=source?.Stacked??false,SplitRatio=source!=null&&double.IsFinite(source.SplitRatio)?Math.Clamp(source.SplitRatio,.15,.85):.5};

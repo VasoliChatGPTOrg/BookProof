@@ -32,7 +32,7 @@ zero steps; test, desktop and release jobs were skipped.
 
 ## Current implementation batch
 
-**5 / 10 features since the verified checkpoint.**
+**6 / 10 features since the verified checkpoint.**
 
 | Feature | Implementation | Verification |
 |---|---|---|
@@ -41,5 +41,10 @@ zero steps; test, desktop and release jobs were skipped.
 | WORK-05 | Production docking, floating, hiding and pinning of live tools | Pending checkpoint 131 |
 | WORK-06 | Floating command/input locks and live hidden/docked tool updates | Pending checkpoint 131 |
 | WORK-09 | Original-slot redocking and per-pane keyboard/Search actions | Pending checkpoint 131 |
+| WORK-08 | Portable dock groups/presets and monitor/DPI-safe floating placement | Pending checkpoint 131 |
 Each next feature is implemented with tests, committed and pushed; its test
 execution is deferred until feature 131 completes this batch.
+
+After this batch and all fixes, pause feature work for the requested application
+refactor and documentation reduction, then refactor tests without changing the
+application. See [RUNNER-HANDOFF.md](../RUNNER-HANDOFF.md).

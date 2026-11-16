@@ -18,6 +18,7 @@ public sealed partial class WorkspaceState
             SyncMode=saved?.SyncMode is {} syncMode&&Enum.IsDefined(syncMode)?syncMode:null,
             ShowRuler=saved?.ShowRuler??false,DarkPaper=saved?.DarkPaper??false,RibbonCollapsed=saved?.RibbonCollapsed??false,InspectorPinned=saved?.InspectorPinned??false,NavigatorPinned=saved?.NavigatorPinned??false,
             InspectorHidden=saved?.InspectorHidden??false,TwoWayPaneWeights=NormalizePaneWeights(saved?.TwoWayPaneWeights,2),ThreeWayPaneWeights=NormalizePaneWeights(saved?.ThreeWayPaneWeights,3),
+            Docking=saved?.Docking==null?null:WorkspaceDockingState.Normalize(saved.Docking),
             ToolLayout=saved?.ToolLayout==null?null:WorkspaceToolLayout.Normalize(saved.ToolLayout),LayoutPresets=WorkspaceLayouts.NormalizePresets(saved?.LayoutPresets),
             RibbonTab=saved?.RibbonTab is >=0 and <=6?saved.RibbonTab:fallbackMode==WorkMode.Edit?1:3
         };

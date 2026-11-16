@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         panes.Add(("inspector","Inspector",inspector,DockRegion.Right));
         for(var index=0;index<bottomTabs.Length;index++)panes.Add((BottomToolIds[index],bottomTabs[index].Header!.ToString()!,bottomTabs[index],DockRegion.Bottom));
         ToolDock=new DockWorkspace(this,Body,new Dictionary<DockRegion,TabControl> {{DockRegion.Left,navigation},{DockRegion.Right,right},{DockRegion.Bottom,bottom}},panes.ToArray());
-        ToolDock.CanModifyLayout=()=>!FileWriteInProgress&&!_closingDocument;
+        ToolDock.CanModifyLayout=()=>!_closed&&!FileWriteInProgress&&!_closingDocument;
         _lastNavigatorTool=State.Mode==WorkMode.Edit?1:0;_lastBottomTool=State.Mode==WorkMode.Edit?1:0;
         ToolDock.Show(NavigatorToolIds[_lastNavigatorTool],false);ToolDock.Show("inspector",false);ToolDock.Show(BottomToolIds[_lastBottomTool],false);
         ToolDock.LayoutChanged+=UpdateDockRegions;
@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
             var id=e.Key==Key.P&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)?"command-search":e.Key switch {Key.S=>"save",Key.Q=>"command-search",Key.F=>"find",Key.Enter=>"apply-drafts",Key.Z=>e.KeyModifiers.HasFlag(KeyModifiers.Shift)?"redo":"undo",Key.Y=>"redo",_=>null};
             if(id==null)return;e.Handled=true;FloatingToolCommandTask=ExecuteAsync(id);await FloatingToolCommandTask;
         };
-        UpdateDockRegions();
+        UpdateDockRegions();StartDockScreenTracking();
     }
     private bool ToolPaneSelected(string id)=>ToolDock?.IsSelected(id)??(id=="find"&&this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex==2);
     private void SelectNavigatorTool(int index)=>SelectToolPane(NavigatorToolIds[Math.Clamp(index,0,1)],false);
@@ -64,14 +64,14 @@ public sealed partial class StudioWindow
     }
     private void UpdateDockRegions()
     {
-        if(ToolDock==null)return;
+        if(ToolDock==null||_restoringDockLayout)return;
         var selected=ToolDock.LastSelectedId;var nav=Array.IndexOf(NavigatorToolIds,selected);var tool=Array.IndexOf(BottomToolIds,selected);if(nav>=0)_lastNavigatorTool=nav;if(tool>=0)_lastBottomTool=tool;
         _rightDockTabs?.Classes.Set("studio-inspector-only-dock",ToolDock.Count(DockRegion.Right)==1&&ToolDock.RegionFor("inspector")==DockRegion.Right&&!ToolDock.IsHidden("inspector")&&!ToolDock.IsFloating("inspector"));
         var document=(Grid)DocumentHost.Content!;var hasBottom=ToolDock.Count(DockRegion.Bottom)>0;
         if(!hasBottom&&BottomHost.IsVisible){_dockBottomCollapsed=true;BottomHost.IsVisible=false;document.RowDefinitions[4].Height=new(0);document.RowDefinitions[3].Height=new(0);}
         else if(hasBottom&&_dockBottomCollapsed){_dockBottomCollapsed=false;ShowBottomTools();}
         foreach(var id in ToolDock.PaneIds)if(ToolDock.FloatingWindow(id) is {} window)window.IsEnabled=!FileWriteInProgress;
-        ApplyResponsiveWorkspace();
+        ApplyResponsiveWorkspace();CaptureToolDockState();
         if(!_rendering&&!_closed&&ToolPaneSelected("find"))QueueFind();
     }
     internal async Task ChangeToolDockAsync(string action,string id)

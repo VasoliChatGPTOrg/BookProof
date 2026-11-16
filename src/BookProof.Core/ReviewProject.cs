@@ -123,7 +123,8 @@ public sealed class ReviewProject
             {
                 saved=settings.Deserialize<WorkspaceState>(ProjectReadOptions);
                 if(saved?.Version!=WorkspaceState.CurrentVersion)project.LoadWarnings.Add("Unsupported workspace settings version; default views were restored.");
-                else if(saved.LayoutPresets?.Any(item=>!Enum.IsDefined(item.Key)||item.Value==null||item.Value.Version!=WorkspaceLayoutPreset.CurrentVersion)==true)project.LoadWarnings.Add("Unsupported saved workspace layout; safe defaults were restored for that layout.");
+                else if(saved.Docking is {} docking&&(docking.Version!=WorkspaceDockingState.CurrentVersion||docking.Panes?.Any(pane=>!WorkspaceDockingState.KnownPane(pane.Key))==true))project.LoadWarnings.Add("Unsupported docking settings; safe tool defaults were restored. Save a compatibility copy.");
+                else if(saved.LayoutPresets?.Any(item=>!Enum.IsDefined(item.Key)||item.Value==null||item.Value.Version!=WorkspaceLayoutPreset.CurrentVersion||item.Value.Docking is {} layoutDocking&&layoutDocking.Version!=WorkspaceDockingState.CurrentVersion)==true)project.LoadWarnings.Add("Unsupported saved workspace layout; safe defaults were restored for that layout.");
             }
             catch(JsonException) { project.LoadWarnings.Add("Invalid workspace settings; default views were restored."); }
         }

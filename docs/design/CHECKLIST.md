@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**126 completed · 65 remaining · 191 total**
+**127 completed · 64 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -41,7 +41,7 @@ to check freshness without changing files.
 | ☑ | [WORK-05](COMPLETED.md) | Tabs and docking | Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float. |
 | ☑ | [WORK-06](COMPLETED.md) | Tabs and docking | Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats. |
 | ☑ | [WORK-07](COMPLETED.md) | Tabs and docking | Provide saved Edit, Compare, and PDF three-way layouts plus Reset layout. |
-| ☐ | [WORK-08](FEATURES.md) | Tabs and docking | Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes. |
+| ☑ | [WORK-08](COMPLETED.md) | Tabs and docking | Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes. |
 | ☑ | [WORK-09](COMPLETED.md) | Tabs and docking | Closing a floating window redocks its panel; menus and keyboard commands provide alternatives to drag and drop. |
 | ☑ | [WORK-10](COMPLETED.md) | Tabs and docking | At narrower widths, collapse secondary panels while keeping the central text readable. |
 | ☐ | [DESIGN-01](FEATURES.md) | WYSIWYG and rendering | Implement an editable rich-text revision view rather than only a read-only text projection. |

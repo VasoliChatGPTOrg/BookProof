@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
     private void CaptureWorkspaceReading()
     {
         if(_restoringLocations||Mockup)return;
-        if(!_restoringToolLayout)CaptureToolLayout();
+        if(!_restoringToolLayout)CaptureToolLayout();CaptureToolDockState();
         _pendingViewportReads.Clear();
         _capturingWorkspaceReading=true;
         try

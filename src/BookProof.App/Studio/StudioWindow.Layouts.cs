@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
     }
     private WorkspaceLayoutPreset CaptureLayoutPreset()
     {
-        var preset=new WorkspaceLayoutPreset {NavigatorPinned=State.NavigatorPinned,InspectorPinned=State.InspectorPinned,InspectorHidden=State.InspectorHidden,RibbonCollapsed=State.RibbonCollapsed,RibbonTab=Ribbon.SelectedIndex,TwoWayWeights=State.SourcePaneWeights(2).ToList(),ThreeWayWeights=State.SourcePaneWeights(3).ToList(),Tools=CaptureToolLayout()};
+        var preset=new WorkspaceLayoutPreset {Docking=ToolDock?.CaptureProjectState(),NavigatorPinned=State.NavigatorPinned,InspectorPinned=State.InspectorPinned,InspectorHidden=State.InspectorHidden,RibbonCollapsed=State.RibbonCollapsed,RibbonTab=Ribbon.SelectedIndex,TwoWayWeights=State.SourcePaneWeights(2).ToList(),ThreeWayWeights=State.SourcePaneWeights(3).ToList(),Tools=CaptureToolLayout()};
         foreach(var side in Enum.GetValues<BookSide>())if(Session.BookFor(side) is {} book&&State.ResourceFor(side,book) is {} path)
         {var view=State.ViewFor(side,path);preset.Sources[side]=new() {Editor=view.Editor??EditorView.Design,Stacked=State.StackedSplits.GetValueOrDefault(side),SplitRatio=view.SplitRatio};}
         return WorkspaceLayouts.Normalize(preset,WorkspaceLayouts.Current(State));
@@ -55,11 +55,11 @@ public sealed partial class StudioWindow
         try
         {
             _pdfFocused=false;State.ThreeWay=kind==WorkspaceLayoutKind.PdfCompare;SetWorkMode(kind==WorkspaceLayoutKind.Edit?WorkMode.Edit:WorkMode.Compare);
-            State.NavigatorPinned=preset.NavigatorPinned;State.InspectorPinned=preset.InspectorPinned;State.InspectorHidden=preset.InspectorHidden;State.TwoWayPaneWeights=[..preset.TwoWayWeights];State.ThreeWayPaneWeights=[..preset.ThreeWayWeights];
+            State.NavigatorPinned=preset.NavigatorPinned;State.InspectorPinned=preset.InspectorPinned;State.InspectorHidden=preset.InspectorHidden;State.TwoWayPaneWeights=[..preset.TwoWayWeights];State.ThreeWayPaneWeights=[..preset.ThreeWayWeights];RestoreToolDockState(preset.Docking);
             foreach(var (side,source) in preset.Sources)if(Session.BookFor(side) is {} book&&State.ResourceFor(side,book) is {} path)
             {var view=State.ViewFor(side,path);view.Editor=book.AllDocuments.Any(item=>item.Path==path)?source.Editor:EditorView.Code;view.SplitRatio=source.SplitRatio;State.StackedSplits[side]=source.Stacked;}
             if(State.ActivePath is {} active)State.Editor=State.ViewFor(State.ActiveSide,active).Editor??EditorView.Design;
-            _focusRestoredDocument=true;await RefreshLiveAsync(false);ApplyToolLayout(preset.Tools);Ribbon.SelectedIndex=preset.RibbonTab;SetRibbonCollapsed(preset.RibbonCollapsed);
+            _focusRestoredDocument=true;await RefreshLiveAsync(false);ApplyToolLayout(preset.Tools);ToolDock?.RestoreProjectSelections(preset.Docking);RestoreDockReading();Ribbon.SelectedIndex=preset.RibbonTab;SetRibbonCollapsed(preset.RibbonCollapsed);
         }
         finally{_restoringToolLayout=false;}
         GlobalStatus.Text=command=="layout-reset"?LayoutTitle(kind)+" default layout restored · saved slots retained":LayoutTitle(kind)+(custom?" saved":" default")+" layout loaded · drafts and reading positions retained";

@@ -16,6 +16,25 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Docking state normalizes clones and preserves logical groups hidden floating pins and selected identities", () =>
+{
+    var state=WorkspaceDockingState.Normalize(null);state.Panes["find"]=new() {Region=ToolDockRegion.Right,Order=999,Floating=true,Pinned=true,Bounds=new() {HasPosition=true,X=double.NaN,Y=-99999999,Width=double.PositiveInfinity,Height=-1,Scale=99}};state.Panes["future-tool"]=new();state.Selected[ToolDockRegion.Right]="find";state.Selected[ToolDockRegion.Left]="book";var restored=WorkspaceDockingState.Normalize(state);
+    Check(restored.Panes.Count==7&&restored.Panes["find"].Region==ToolDockRegion.Right&&restored.Panes["find"].Order==100&&restored.Panes["find"].Floating&&restored.Panes["find"].Pinned&&restored.Panes["find"].Bounds.X==0&&restored.Panes["find"].Bounds.Width==850&&restored.Panes["find"].Bounds.Height==250&&restored.Panes["find"].Bounds.Scale==8&&!restored.Selected.ContainsKey(ToolDockRegion.Right)&&restored.Selected[ToolDockRegion.Left]=="book");restored.Panes["find"].Bounds.X=40;Check(double.IsNaN(state.Panes["find"].Bounds.X));Check(WorkspaceDockingState.Normalize(new() {Version=999}).Panes["find"].Region==ToolDockRegion.Bottom);return Task.CompletedTask;
+});
+await Test("Floating tool bounds remain reachable after monitor removal negative origins and DPI changes without mutating saved coordinates", () =>
+{
+    var saved=new FloatingToolBounds {HasPosition=true,X=6000,Y=-4000,Width=1800,Height=1400,Scale=1};var fitted=WorkspaceDockingState.KeepReachable(saved,[new(0,40,1600,860,2)]);Check(fitted.X==0&&fitted.Y==40&&fitted.Width==800&&fitted.Height==430&&fitted.Scale==2&&saved.X==6000&&saved.Width==1800);
+    var left=WorkspaceDockingState.KeepReachable(new() {HasPosition=true,X=-1200,Y=20,Width=600,Height=400},[new(0,0,1920,1080),new(-1280,0,1280,1024)]);Check(left.X==-1200&&left.Y==20);var fallback=WorkspaceDockingState.KeepReachable(new() {X=double.NaN,Y=double.PositiveInfinity},[]);Check(double.IsFinite(fallback.X)&&double.IsFinite(fallback.Y)&&fallback.Width<=1920&&fallback.Height<=1080);return Task.CompletedTask;
+});
+await Test("Future docking versions retain protected original project bytes and restore safe tool defaults", async () =>
+{
+    var project=new ReviewProject();project.Workspace.Docking=WorkspaceDockingState.Normalize(null);var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");try
+    {
+        await project.SaveAsync(path);using(var zip=ZipFile.Open(path,ZipArchiveMode.Update)){var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode node;using(var input=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(input)!;node["Workspace"]!["Docking"]!["Version"]=999;entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(Encoding.UTF8.GetBytes(node.ToJsonString()));}var bytes=await File.ReadAllBytesAsync(path);var loaded=await ReviewProject.LoadAsync(path);Check(loaded.RequiresCompatibilityCopy&&loaded.LoadWarnings.Any(warning=>warning.Contains("docking"))&&loaded.Workspace.Docking!.Version==WorkspaceDockingState.CurrentVersion);var rejected=false;try{await loaded.SaveAsync(path);}catch(InvalidOperationException){rejected=true;}Check(rejected&&(await File.ReadAllBytesAsync(path)).SequenceEqual(bytes));
+    }
+    finally{File.Delete(path);}
+});
+
 await Test("Explicit empty document lists preserve closed views while retaining resources and inactive editor context", async () =>
 {
     var book=await Html("<p>Retained book.</p>",name:"closed.html");var state=new WorkspaceState {Mode=WorkMode.Compare,ActiveSide=BookSide.Original,ActivePath=null};state.OpenDocuments[BookSide.Original]=[];state.ViewFor(BookSide.Original,"closed.html").SelectionStart=4;state.ViewFor(BookSide.Original,"closed.html").SelectionEnd=10;var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");

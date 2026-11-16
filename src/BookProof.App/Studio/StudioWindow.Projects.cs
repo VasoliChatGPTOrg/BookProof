@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
         }
         if(confirmReplacement&&!await ConfirmLiveReplacementAsync())return;
         CleanupLiveViews();_bookRevealReads.Clear();ClearLivePdfData();StyleSelection=null;_livePdfSourcePath=null;
-        var savedTools=project.Workspace.ToolLayout;
+        var savedTools=project.Workspace.ToolLayout;var savedDocking=project.Workspace.Docking;
         _restoringToolLayout=true;
         try
         {
@@ -26,14 +26,14 @@ public sealed partial class StudioWindow
             _liveChange=null;_liveComparison=null;
             var ribbon=State.RibbonTab;var collapsed=State.RibbonCollapsed;var pdfFocus=State.PdfFocused;var follow=State.FollowPdf;
             State.FollowPdf=false;
-            SetWorkMode(State.Mode);
+            SetWorkMode(State.Mode);RestoreToolDockState(savedDocking);
             if(project.PdfBytes!=null)await LoadLivePdfAsync(project.PdfBytes,project.PdfName??"source.pdf",preserveMapping:true,markDirty:false);
             else await RefreshLiveAsync();
             State.FollowPdf=follow;UpdateLivePdfControls();State.PdfFocused=pdfFocus;
             if(pdfFocus)ActivatePdfSource();
             Ribbon.SelectedIndex=ribbon;SetRibbonCollapsed(collapsed);
-            if(!pdfFocus&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor))editor.TextArea.Focus();
-            ApplyToolLayout(savedTools);
+            ApplyToolLayout(savedTools);ToolDock?.RestoreProjectSelections(savedDocking);RestoreDockReading();
+            if(!pdfFocus&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor)){Activate();editor.TextArea.Focus();}
             Session.MarkSaved();UpdateFileCommands();
             if(project.LoadWarnings.Count>0)GlobalStatus.Text=string.Join(" ",project.LoadWarnings);
         }
