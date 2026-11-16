@@ -44,7 +44,7 @@ internal sealed class StyleEditorDialog : Window
         _css=Register("StyleCssPreview",new TextBox { IsReadOnly=true, AcceptsReturn=true, FontFamily=StudioWindow.Mono, FontSize=12, MinHeight=150, TextWrapping=TextWrapping.NoWrap });
         var details=new StackPanel { Spacing=12, Children={
             new TextBlock { Text="Style preview", FontWeight=FontWeight.SemiBold },
-            new Border { Background=Brushes.White, BorderBrush=Brushes.LightGray, BorderThickness=new Thickness(1), CornerRadius=new CornerRadius(4), Padding=new Thickness(18), MinHeight=190, Child=_preview },
+            Register("StylePreviewPaper",new Border {Classes={"studio-style-paper"},BorderThickness=new Thickness(1), CornerRadius=new CornerRadius(4), Padding=new Thickness(18), MinHeight=190, Child=_preview }),
             new TextBlock { Text="Generated CSS", FontWeight=FontWeight.SemiBold },_css,
             new TextBlock { Text="Blank fields inherit from the book. Existing inline declarations and !important rules can override a named style.", TextWrapping=TextWrapping.Wrap, Classes={"studio-muted"} } } };
         _css.Height=240;
@@ -52,7 +52,7 @@ internal sealed class StyleEditorDialog : Window
         content.Children.Add(new ScrollViewer { Content=form, HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled });
         StudioWindow.Place(content,new ScrollViewer { Content=details, HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled },0,2);
         StudioWindow.Place(root,content,1);
-        _error=Register("StyleError",new TextBlock { TextWrapping=TextWrapping.Wrap, Foreground=Brushes.IndianRed });
+        _error=Register("StyleError",new TextBlock { TextWrapping=TextWrapping.Wrap, Classes={"studio-file-error"} });
         _apply=Register("StyleApply",new Button { Content=create?"Create style":"Save style", Classes={"studio-primary"}, IsDefault=true, Padding=new Thickness(16,8) });
         var cancel=new Button { Content="Cancel", IsCancel=true, Padding=new Thickness(16,8) };
         cancel.Click+=(_,_)=>Close(); _apply.Click+=(_,_)=>{if(Candidate!=null)Close(Candidate);};
@@ -97,7 +97,7 @@ internal sealed class StyleEditorDialog : Window
             _preview.FontSize=StylePresentation.Length(p.GetValueOrDefault("font-size"),16);
             _preview.FontWeight=p.GetValueOrDefault("font-weight") is "bold" or "600" or "700" or "800" or "900"?FontWeight.Bold:FontWeight.Normal;
             _preview.FontStyle=p.GetValueOrDefault("font-style") is "italic" or "oblique"?FontStyle.Italic:FontStyle.Normal;
-            _preview.Foreground=StylePresentation.Brush(p.GetValueOrDefault("color"))??Brushes.Black;
+            _preview.Foreground=StylePresentation.Brush(p.GetValueOrDefault("color"))??(IBrush)this.FindResource("Studio.Document.LightInk")!;
             _preview.Background=StylePresentation.Brush(p.GetValueOrDefault("background-color"));
             _preview.TextAlignment=StylePresentation.Alignment(p.GetValueOrDefault("text-align"));
             _preview.LineHeight=StylePresentation.LineHeight(p.GetValueOrDefault("line-height"),_preview.FontSize);

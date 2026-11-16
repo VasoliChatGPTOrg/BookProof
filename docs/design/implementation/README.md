@@ -9,6 +9,7 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 
 | View | Capture |
 |---|---|
+| Shared themed style-dialog chrome/error with independent author-color paper and CSS | [Light palette](shared-style-palette-light.png) · [Dark palette](shared-style-palette-dark.png) |
 | Explicit element/file language, inheritance, BCP 47 validation and Serbian script presets | [Element language](element-language.png) |
 | Resource-local wrap, indentation, folding, guides and matching with reachable Apply/Cancel | [Source preferences](source-preferences.png) |
 | Native folding, wrapped source, indentation guides and matching tag outlines | [Light source options](source-options-theme-light.png) · [Dark source options](source-options-theme-dark.png) |

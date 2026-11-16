@@ -2569,6 +2569,33 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Shared UI palette themes primary actions and style errors while preserving author colors preview paper and CSS", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();Pump(studio.LoadBookAsync(BookSide.Revision,book));var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- keep draft -->");var draft=buffer.Draft;var bytes=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var style=BookStyles.Defaults[0] with {Properties=new() {["font-size"]="12pt",["color"]="#203040",["background-color"]="#f4ecd8"}};var dialog=new StyleEditorDialog(style);dialog.Show(studio);var expected=dialog.Candidate!.Css;
+    var preview=dialog.FindControl<TextBlock>("StyleVisualPreview")!;var paper=dialog.FindControl<Border>("StylePreviewPaper")!;var error=dialog.FindControl<TextBlock>("StyleError")!;var apply=dialog.FindControl<Button>("StyleApply")!;var color=dialog.FindControl<TextBox>("Style-color")!;
+    Avalonia.Media.Color Brush(Avalonia.Media.IBrush? brush)=>((Avalonia.Media.ISolidColorBrush)brush!).Color;
+    foreach(var (preference,name) in new[]{(AppearancePreference.Light,"light"),(AppearancePreference.Dark,"dark")})
+    {
+        StudioAppearance.Apply(preference,false);Dispatcher.UIThread.RunJobs();dialog.UpdateLayout();color.Text="#203040";Dispatcher.UIThread.RunJobs();Check(dialog.Candidate!.Css==expected&&Brush(preview.Foreground)==Avalonia.Media.Color.Parse("#203040")&&Brush(preview.Background)==Avalonia.Media.Color.Parse("#f4ecd8"));
+        Check(Brush(paper.Background)==Brush((Avalonia.Media.IBrush)studio.FindResource("Studio.Document.LightPaper")!)&&Brush(paper.BorderBrush)==Brush((Avalonia.Media.IBrush)studio.FindResource("Studio.Document.LightEdge")!));Check(Brush(apply.Background)==Brush((Avalonia.Media.IBrush)studio.FindResource(studio.ActualThemeVariant,"Studio.PrimaryBackground")!)&&Brush(apply.Foreground)==Brush((Avalonia.Media.IBrush)studio.FindResource(studio.ActualThemeVariant,"Studio.OnPrimary")!));
+        color.Text="not-a-color";Dispatcher.UIThread.RunJobs();Check(dialog.Candidate==null&&!apply.IsEnabled&&!string.IsNullOrWhiteSpace(error.Text)&&Brush(error.Foreground)==Brush((Avalonia.Media.IBrush)studio.FindResource(studio.ActualThemeVariant,"Studio.Danger")!));
+        if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures){Directory.CreateDirectory(captures);dialog.UpdateLayout();using var frame=dialog.CaptureRenderedFrame();frame?.Save(Path.Combine(captures,"shared-style-palette-"+name+".png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    }
+    color.Text="";Dispatcher.UIThread.RunJobs();Check(Brush(preview.Foreground)==Brush((Avalonia.Media.IBrush)studio.FindResource("Studio.Document.LightInk")!)&&!dialog.Candidate!.Properties.ContainsKey("color"));Check(buffer.Draft==draft&&bytes.All(r=>book.Resources[r.Key].SequenceEqual(r.Value)));dialog.Close();StudioAppearance.Apply(AppearancePreference.Light,false);studio.CloseTestSession();
+});
+Test("Shared UI palette reaches detached docking headers and real unsaved-project dialogs through live theme changes", () =>
+{
+    var host=new Window {Width=900,Height=650,Classes={"studio"}};var container=new Grid();host.Content=container;var content=new TextBox {Text="Retained floating content"};var workspace=new DockWorkspace(host,container,("theme-pane","Theme panel",content,DockRegion.Center));host.Show();
+    var panes=(System.Collections.IDictionary)typeof(DockWorkspace).GetField("_panes",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(workspace)!;var pane=panes["theme-pane"]!;typeof(DockWorkspace).GetMethod("Float",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(workspace,[pane]);var floating=(Window)pane.GetType().GetProperty("Floating")!.GetValue(pane)!;var header=((DockPanel)floating.Content!).Children.OfType<Border>().Single();
+    var studio=new StudioWindow("edit",false);studio.Show();var task=(Task<string>)typeof(StudioWindow).GetMethod("ShowUnsavedDialogAsync",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(studio,null)!;var unsaved=studio.OwnedWindows.Single(window=>window.Name=="StudioUnsavedDialog");
+    Avalonia.Media.Color Brush(Avalonia.Media.IBrush? brush)=>((Avalonia.Media.ISolidColorBrush)brush!).Color;
+    foreach(var preference in new[]{AppearancePreference.Light,AppearancePreference.Dark})
+    {
+        StudioAppearance.Apply(preference,false);Dispatcher.UIThread.RunJobs();Check(floating.Classes.Contains("studio")&&unsaved.Classes.Contains("studio")&&Brush(header.Background)==Brush((Avalonia.Media.IBrush)studio.FindResource(studio.ActualThemeVariant,"Studio.Source")!));Check(Brush(floating.Background)==Brush(unsaved.Background)&&Brush(unsaved.Background)==Brush((Avalonia.Media.IBrush)studio.FindResource(studio.ActualThemeVariant,"Studio.Canvas")!)&&Brush(floating.Foreground)==Brush(unsaved.Foreground)&&content.Text=="Retained floating content");
+    }
+    unsaved.GetVisualDescendants().OfType<Button>().Single(button=>button.Content?.ToString()=="Cancel").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump(task);Check(task.GetAwaiter().GetResult()=="cancel");floating.Close();Check(content.Parent is TabItem);host.Close();StudioAppearance.Apply(AppearancePreference.Light,false);studio.CloseTestSession();
+});
+
 Test("Language editing targets a Code element preserves reverse Unicode selection and unrelated invalid drafts with shared Undo", () =>
 {
     var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();var book=NavigationBook();var bytes=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());var package=book.Resources[book.PackagePath!].ToArray();Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("view-code"));var editor=studio.CodeEditors["Revision:book.xhtml"];var source="<html xmlns='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'><head/><body><p id='p'><span id='s'>word 😀 text</span><a href='#s'>back</a></p></body></html>";editor.Text=source;

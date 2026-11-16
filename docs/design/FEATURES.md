@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**113 completed · 78 remaining · 191 total**
+**114 completed · 77 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -22,7 +22,7 @@
 | ☑ | Find and replace | 7 | 0 |
 | ☐ | Validation | 5 | 4 |
 | ☐ | Projects and export | 6 | 4 |
-| ☐ | Themes and icons | 9 | 5 |
+| ☐ | Themes and icons | 10 | 4 |
 | ☐ | Accessibility and performance | 3 | 8 |
 <!-- checklist-summary:end -->
 
@@ -192,7 +192,6 @@ Acceptance: Save/reopen retains project content and supported state; failures/ca
 
 ## 15. Light/Dark/System and icons — P1 — Additional user requirement
 
-- [ ] THEME-02 Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources.
 - [ ] THEME-06 Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite.
 - [ ] THEME-10 Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast.
 - [ ] THEME-11 Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately.
@@ -239,7 +238,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**113 completed · 78 remaining · 191 total**
+**114 completed · 77 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -412,7 +411,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [SAVE-09](FEATURES.md) | Projects and export | Provide crash recovery with explicit version selection; recovery is not the same as a user Save. |
 | ☑ | [SAVE-10](COMPLETED.md) | Projects and export | Open older projects or explain incompatibility without silently losing state. |
 | ☑ | [THEME-01](COMPLETED.md) | Themes and icons | Offer Light, Dark, and System; System follows OS changes without restarting and remembers the local preference. |
-| ☐ | [THEME-02](FEATURES.md) | Themes and icons | Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources. |
+| ☑ | [THEME-02](COMPLETED.md) | Themes and icons | Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources. |
 | ☑ | [THEME-03](COMPLETED.md) | Themes and icons | Theme syntax highlighting, selection, caret, diff text/backgrounds, minimap, validation, and hover/focus/disabled states. |
 | ☑ | [THEME-04](COMPLETED.md) | Themes and icons | Control document canvas/paper and text separately: allow dark documents or light paper in a dark app without changing EPUB content. |
 | ☑ | [THEME-05](COMPLETED.md) | Themes and icons | Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data. |

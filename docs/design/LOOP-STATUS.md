@@ -6,14 +6,14 @@ focused checks for each feature and run the complete local suite after at most
 
 | Item | Current state |
 |---|---|
-| Last complete local checkpoint | 113 completed features |
-| Application commit checked | EDIT-14 implementation in this checkpoint commit |
+| Last complete local checkpoint | 114 completed features |
+| Application commit checked | THEME-02 implementation in this checkpoint commit |
 | Core checks | 119 passed |
-| Native GUI checks | 179 passed |
+| Native GUI checks | 181 passed |
 | Packaging checks | 4 passed |
 | CI policy checks | 7 passed |
 | Runner tooling checks | Manifest/parser regression and actionlint passed |
-| Next mandatory full checkpoint | 128 completed features, or earlier if a check fails |
+| Next mandatory full checkpoint | 129 completed features, or earlier if a check fails |
 | GitHub availability | Latest runs stop before the first prepare step, with no runner allocated; no remote test confirmation for commits after `437b68e` |
 | Last remote test checkpoint | `437b68e`: tests, all publishing/packaging and Windows EXE verification passed; artifact uploads failed only on storage quota |
 
@@ -23,8 +23,8 @@ Continue independently of unavailable hosted runners; enable self-hosted mode
 only after the VM runners are confirmed ready. The user is preparing them using
 the [runner script repair](../RUNNER-MANIFEST-REPAIR.md).
 
-The language feature received an early full checkpoint because it adds a
-shared Code/Design draft operation and a ribbon/menu entry. All source, culture,
-selection, profile, original-protection and unrelated-draft regressions pass.
-The native language dialog was captured and visually inspected; all 92 icons
-and 96 generated assets also pass their generator check.
+The shared UI palette change received an early complete checkpoint because it
+affects primary controls, dialogs and detached component windows. Live Light/Dark
+checks retain author colors, inherited CSS fields, candidate CSS and source
+drafts; both style-dialog captures were visually inspected. The real
+unsaved-project dialog and floating/redocking component also pass theme checks.

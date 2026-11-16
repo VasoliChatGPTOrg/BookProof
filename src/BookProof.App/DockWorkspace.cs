@@ -194,9 +194,9 @@ public sealed class DockWorkspace
     private void Float(Pane pane)
     {
         Detach(pane);
-        var window = new Window { Title = pane.Title + " · BookProof", Width = 850, Height = 650, MinWidth = 340, MinHeight = 250, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        var window = new Window { Title = pane.Title + " · BookProof", Width = 850, Height = 650, MinWidth = 340, MinHeight = 250, WindowStartupLocation = WindowStartupLocation.CenterOwner, Classes={"studio"} };
         var panel = new DockPanel();
-        var header = new Border { Child = Header(pane, true), Padding = new Thickness(10, 6), Background = Brush.Parse("#EDF2F0") };
+        var header = new Border { Child = Header(pane, true), Padding = new Thickness(10, 6), Classes={"studio-source"} };
         DockPanel.SetDock(header, Avalonia.Controls.Dock.Top);
         panel.Children.Add(header); panel.Children.Add(pane.Content);
         window.Content = panel; pane.Floating = window;

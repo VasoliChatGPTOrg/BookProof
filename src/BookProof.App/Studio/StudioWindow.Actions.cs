@@ -308,7 +308,7 @@ public sealed partial class StudioWindow
     }
     private async Task<string?> ShowUnsavedDialogAsync()
     {
-        var dialog=new Window{Title="Unsaved project",Width=460,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+        var dialog=new Window{Name="StudioUnsavedDialog",Classes={"studio"},Title="Unsaved project",Width=460,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner};
         var panel=new StackPanel{Margin=new Thickness(20),Spacing=16,Children={Text("Save the current project before continuing?")}};
         var choices=Row();
         foreach(var (label,value) in new[]{("Save","save"),("Discard","discard"),("Cancel","cancel")}){var b=new Button{Content=label};b.Click+=(_,_)=>dialog.Close(value);choices.Children.Add(b);}
