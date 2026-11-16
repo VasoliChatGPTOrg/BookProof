@@ -109,4 +109,21 @@ enabled. Roles change brushes, never the cached path.
 Native regression compares every role with the manifest in both themes and checks
 that a disabled Accept command changes from disabled to success and back. Disabled
 colors are separate from ordinary text contrast requirements. Complete runtime
-contrast and interaction-state coverage remain THEME-03/THEME-10/THEME-11 work.
+contrast, DPI and OS high-contrast coverage remain THEME-10/THEME-11 work.
+Source-editor theme integration is covered by completed THEME-03.
+
+
+## Rendering contract acceptance (THEME-08)
+
+The production [Glyph factory](../../Studio/StudioWindow.cs) constructs native
+paths from cached geometry. [Studio styles](../../Studio/StudioStyles.axaml)
+explicitly set dynamic `Path.Stroke` brushes; a parent's `Foreground` is not
+assumed to tint an external SVG/Image. No separate SVG renderer, bitmap mask,
+font-icon fallback or raster contact-sheet sprite is required by this path.
+
+The complete 174-check native checkpoint includes all 92 icons at 16/20/24
+pixels, shared geometry identity across theme changes, every semantic brush
+role, and disabled-to-enabled command transitions. The 92-icon generator check
+also passes. This accepts the renderer mechanism already implemented for
+THEME-07. Command coverage, DPI/OS high contrast and the complete UI contrast
+review retain their own checklist items.

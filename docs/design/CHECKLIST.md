@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**110 completed · 81 remaining · 191 total**
+**111 completed · 80 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -185,7 +185,7 @@ to check freshness without changing files.
 | ☑ | [THEME-05](COMPLETED.md) | Themes and icons | Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data. |
 | ☐ | [THEME-06](FEATURES.md) | Themes and icons | Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite. |
 | ☑ | [THEME-07](COMPLETED.md) | Themes and icons | Use one SVG geometry with currentColor or a vector/alpha mask; Avalonia uses StreamGeometry and a dynamic stroke brush, without duplicate light/dark paths. |
-| ☐ | [THEME-08](FEATURES.md) | Themes and icons | External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them. |
+| ☑ | [THEME-08](COMPLETED.md) | Themes and icons | External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them. |
 | ☑ | [THEME-09](COMPLETED.md) | Themes and icons | Define normal/muted/selected/success/danger/warning/disabled brushes for both themes, using themes.json as the initial specification. |
 | ☐ | [THEME-10](FEATURES.md) | Themes and icons | Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast. |
 | ☐ | [THEME-11](FEATURES.md) | Themes and icons | Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately. |

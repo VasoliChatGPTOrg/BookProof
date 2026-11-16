@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**110 completed · 81 remaining · 191 total**
+**111 completed · 80 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -22,7 +22,7 @@
 | ☑ | Find and replace | 7 | 0 |
 | ☐ | Validation | 5 | 4 |
 | ☐ | Projects and export | 6 | 4 |
-| ☐ | Themes and icons | 8 | 6 |
+| ☐ | Themes and icons | 9 | 5 |
 | ☐ | Accessibility and performance | 2 | 9 |
 <!-- checklist-summary:end -->
 
@@ -195,7 +195,6 @@ Acceptance: Save/reopen retains project content and supported state; failures/ca
 
 - [ ] THEME-02 Replace hardcoded UI colors in shell, panels, menus, editor status, popups, and floating windows with shared theme resources.
 - [ ] THEME-06 Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite.
-- [ ] THEME-08 External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them.
 - [ ] THEME-10 Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast.
 - [ ] THEME-11 Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately.
 - [ ] THEME-12 Every status uses shape/text as well as color; themes must preserve Accept/Reject/Reviewed/Warning meanings.
@@ -242,7 +241,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**110 completed · 81 remaining · 191 total**
+**111 completed · 80 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -421,7 +420,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [THEME-05](COMPLETED.md) | Themes and icons | Keep original PDF faithful to the scan; optional night rendering is display-only and clearly identified without altering PDF data. |
 | ☐ | [THEME-06](FEATURES.md) | Themes and icons | Connect the 92 supplied geometries to actual commands; never use the generated PNG reference sheet as a production sprite. |
 | ☑ | [THEME-07](COMPLETED.md) | Themes and icons | Use one SVG geometry with currentColor or a vector/alpha mask; Avalonia uses StreamGeometry and a dynamic stroke brush, without duplicate light/dark paths. |
-| ☐ | [THEME-08](FEATURES.md) | Themes and icons | External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them. |
+| ☑ | [THEME-08](COMPLETED.md) | Themes and icons | External SVG/Image controls need a renderer/mask or native geometry; never assume parent foreground automatically recolors them. |
 | ☑ | [THEME-09](COMPLETED.md) | Themes and icons | Define normal/muted/selected/success/danger/warning/disabled brushes for both themes, using themes.json as the initial specification. |
 | ☐ | [THEME-10](FEATURES.md) | Themes and icons | Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast. |
 | ☐ | [THEME-11](FEATURES.md) | Themes and icons | Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately. |
