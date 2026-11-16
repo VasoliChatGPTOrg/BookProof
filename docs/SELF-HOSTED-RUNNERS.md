@@ -28,6 +28,7 @@ also receive Windows signature checks. No GitHub PAT or runner registration toke
 is embedded in either setup ISO.
 
 If an older script stops with `Ubuntu did not publish the expected VMDK checksum`,
+use the [in-place PowerShell repair](RUNNER-MANIFEST-REPAIR.md), or
 update the script and rerun with the **same Root**. The failure occurs before VM
 directories are created. Keep `Downloads` and the Windows ISO: existing downloads
 are reused. The updated script saves `Downloads/Ubuntu-SHA256SUMS` and reads UTF-8
