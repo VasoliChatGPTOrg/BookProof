@@ -25,6 +25,7 @@ public sealed class DockWorkspace
     public event Action? LayoutChanged;
     public event Action<string,bool>? PinChanged;
     public Func<bool>? CanModifyLayout {get;set;}
+    public Control ContentFor(string id)=>_panes[id].Content;
     public string? LastSelectedId {get;private set;}
     public IEnumerable<string> PaneIds=>_panes.Keys;
     public DockRegion RegionFor(string id)=>_panes[id].Region;
@@ -71,7 +72,7 @@ public sealed class DockWorkspace
     public DockWorkspace(Window owner,Grid coordinateRoot,IReadOnlyDictionary<DockRegion,TabControl> regions,params (string Id,string Title,TabItem Tab,DockRegion Region)[] panes)
     {
         _owner=owner;_grid=coordinateRoot;_externalRegions=true;
-        foreach(var (region,tabs) in regions){_regions[region]=tabs;_defaults[region]=panes.Where(pane=>pane.Region==region).Select(pane=>pane.Id).ToArray();tabs.SelectionChanged+=(_,_)=>{LastSelectedId=(tabs.SelectedItem as TabItem)?.Tag as string;LayoutChanged?.Invoke();};}
+        foreach(var (region,tabs) in regions){_regions[region]=tabs;_defaults[region]=panes.Where(pane=>pane.Region==region).Select(pane=>pane.Id).ToArray();tabs.SelectionChanged+=(_,args)=>{if(!ReferenceEquals(args.Source,tabs))return;LastSelectedId=(tabs.SelectedItem as TabItem)?.Tag as string;LayoutChanged?.Invoke();};}
         foreach(var (id,title,tab,region) in panes)
         {
             if(tab.Content is not Control content)throw new ArgumentException("Docked tools require control content.");tab.Content=null;_regions[region].Items.Remove(tab);
@@ -248,6 +249,7 @@ public sealed class DockWorkspace
         DockPanel.SetDock(header, Avalonia.Controls.Dock.Top);
         panel.Children.Add(header); panel.Children.Add(pane.Content);
         window.Content = panel; pane.Floating = window;
+        window.Activated+=(_,_)=>{LastSelectedId=pane.Id;LayoutChanged?.Invoke();};
         window.KeyDown += (sender, e) => FloatingKeyDown?.Invoke(sender, e);
         window.Closing += (_, args) =>
         {

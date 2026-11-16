@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.VisualTree;
 using BookProof.Core;
 
 namespace BookProof.App;
@@ -8,6 +9,7 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     internal DockWorkspace? ToolDock {get;private set;}
+    internal Task FloatingToolCommandTask {get;private set;}=Task.CompletedTask;
     private TabControl? _rightDockTabs;
     private bool _dockBottomCollapsed;
     private int _lastNavigatorTool,_lastBottomTool;
@@ -35,8 +37,9 @@ public sealed partial class StudioWindow
         };
         ToolDock.FloatingKeyDown+=async(_,e)=>
         {
-            if(!(e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta)))return;
-            var id=e.Key switch {Key.S=>"save",Key.Q=>"command-search",Key.F=>"find",_=>null};if(id==null)return;e.Handled=true;await ExecuteAsync(id);
+            if(e.Handled||e.KeyModifiers.HasFlag(KeyModifiers.Alt)||!(e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta)))return;
+            var id=e.Key==Key.P&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)?"command-search":e.Key switch {Key.S=>"save",Key.Q=>"command-search",Key.F=>"find",Key.Enter=>"apply-drafts",Key.Z=>e.KeyModifiers.HasFlag(KeyModifiers.Shift)?"redo":"undo",Key.Y=>"redo",_=>null};
+            if(id==null)return;e.Handled=true;FloatingToolCommandTask=ExecuteAsync(id);await FloatingToolCommandTask;
         };
         UpdateDockRegions();
     }
@@ -69,9 +72,9 @@ public sealed partial class StudioWindow
         else if(hasBottom&&_dockBottomCollapsed){_dockBottomCollapsed=false;ShowBottomTools();}
         foreach(var id in ToolDock.PaneIds)if(ToolDock.FloatingWindow(id) is {} window)window.IsEnabled=!FileWriteInProgress;
         ApplyResponsiveWorkspace();
-        if(ToolPaneSelected("find"))QueueFind();
+        if(!_rendering&&!_closed&&ToolPaneSelected("find"))QueueFind();
     }
-    internal async Task ChangeToolDockAsync(string action,string id,DockRegion region=DockRegion.Bottom)
+    internal async Task ChangeToolDockAsync(string action,string id)
     {
         if(ToolDock==null||FileWriteInProgress)return;
         if(id=="correction"&&action!="hide"&&State.Mode!=WorkMode.Compare){SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();}
@@ -88,6 +91,6 @@ public sealed partial class StudioWindow
             foreach(var action in new[]{"show","left","right","bottom","float","pin","hide"})
             {var item=new MenuItem {Header=action=="pin"?ToolDock.IsPinned(id)?"Unpin":"Pin":char.ToUpperInvariant(action[0])+action[1..]};item.Click+=async(_,_)=>await ChangeToolDockAsync(action,id);parent.Items.Add(item);}menu.Items.Add(parent);
         }
-        var anchor=Commands["tool-docking"].OfType<Button>().First();anchor.ContextMenu=menu;menu.Open(anchor);
+        Control anchor=Commands["tool-docking"].OfType<Button>().First();if(anchor.GetVisualRoot()==null)anchor=GlobalStatus;anchor.ContextMenu=menu;menu.Open(anchor);
     }
 }
