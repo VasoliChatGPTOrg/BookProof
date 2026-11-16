@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
     {
         var width=ClientSize.Width>0?ClientSize.Width:Width;
         var triple=State.Mode==WorkMode.Compare&&State.ThreeWay;
-        var hideNavigator=width<1080&&!State.NavigatorPinned;var hideInspector=State.InspectorHidden||(width<1280||triple)&&!State.InspectorPinned;
+        var hideNavigator=ToolDock?.Count(DockRegion.Left)==0||width<1080&&!State.NavigatorPinned;var hideInspector=ToolDock?.Count(DockRegion.Right)==0||State.InspectorHidden||(width<1280||triple)&&!State.InspectorPinned;
         ConstrainPanelWidths(width,hideNavigator,hideInspector);
         ApplyPanel(LeftHost,0,1,hideNavigator,ref _navigatorPanelWidth);
         ApplyPanel(InspectorHost,4,3,hideInspector,ref _inspectorPanelWidth);

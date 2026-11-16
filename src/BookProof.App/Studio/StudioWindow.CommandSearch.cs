@@ -21,6 +21,7 @@ public sealed partial class StudioWindow
         new("layout-edit","Load saved Edit workspace layout","Workspace"),new("layout-compare","Load saved Compare workspace layout","Workspace"),new("layout-pdf","Load saved PDF 3-way workspace layout","Workspace"),new("layout-save","Save current workspace layout in this project","Workspace"),new("layout-reset","Reset current workspace layout to defaults","Workspace"),
         new("move-tab-left","Move current document tab left","Documents","Ctrl/Cmd+Shift+PageUp"),new("move-tab-right","Move current document tab right","Documents","Ctrl/Cmd+Shift+PageDown"),
         new("close-document","Close current document tab","Documents","Ctrl/Cmd+W"),
+        new("tool-docking","Dock float pin or hide workspace tools","Panels"),
         new("report","Export validation JSON report","Review"),
         new("show-blocking-error","Go to blocking Save or Export error","Validation"),
         new("pdf-night-colors","Toggle PDF night colors (display only)","PDF"),
@@ -137,6 +138,11 @@ public sealed partial class StudioWindow
 
     private async Task FocusToolAsync(string id)
     {
+        if(ToolDock!=null)
+        {
+            if(id=="focus-correction"&&State.Mode!=WorkMode.Compare){SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();}
+            var pane=id["focus-".Length..];SelectToolPane(pane);if(pane=="find"){EnsureFindPaneSpace();this.FindControl<TextBox>("StudioFind")!.Focus();}if(pane=="pdf-alignment")EnsurePdfAlignmentSpace();GlobalStatus.Text="Opened "+pane;return;
+        }
         TabControl tabs;
         if(id is "focus-changes" or "focus-book")
         {State.NavigatorPinned=true;ApplyResponsiveWorkspace();tabs=this.FindControl<TabControl>("StudioNavigator")!;tabs.SelectedIndex=id=="focus-book"?1:0;}

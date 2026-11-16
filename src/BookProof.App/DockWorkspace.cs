@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -20,6 +21,20 @@ public sealed class DockWorkspace
     private readonly Dictionary<DockRegion, string[]> _defaults = [];
     private readonly string _layoutPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "BookProof", "workspace.json");
     private bool _shuttingDown;
+    private readonly bool _externalRegions;
+    public event Action? LayoutChanged;
+    public event Action<string,bool>? PinChanged;
+    public Func<bool>? CanModifyLayout {get;set;}
+    public string? LastSelectedId {get;private set;}
+    public IEnumerable<string> PaneIds=>_panes.Keys;
+    public DockRegion RegionFor(string id)=>_panes[id].Region;
+    public bool IsPinned(string id)=>_panes[id].Pinned;
+    public bool IsFloating(string id)=>_panes[id].Floating!=null;
+    public bool IsHidden(string id)=>_panes[id].Tab==null&&_panes[id].Floating==null;
+    public Window? FloatingWindow(string id)=>_panes[id].Floating;
+    public bool IsSelected(string id)=>_panes[id].Floating?.IsVisible==true||_panes[id].Tab!=null&&_regions[_panes[id].Region].SelectedItem==_panes[id].Tab;
+    public string? SelectedId(DockRegion region)=>_regions.GetValueOrDefault(region)?.SelectedItem is TabItem tab?tab.Tag as string:null;
+    public int Count(DockRegion region)=>_regions.GetValueOrDefault(region)?.Items.OfType<TabItem>().Count(tab=>tab.IsVisible)??0;
     public event EventHandler<KeyEventArgs>? FloatingKeyDown;
 
     public DockWorkspace(Window owner, Grid container, params (string Id, string Title, Control Content, DockRegion Region)[] panes)
@@ -53,6 +68,33 @@ public sealed class DockWorkspace
         };
     }
 
+    public DockWorkspace(Window owner,Grid coordinateRoot,IReadOnlyDictionary<DockRegion,TabControl> regions,params (string Id,string Title,TabItem Tab,DockRegion Region)[] panes)
+    {
+        _owner=owner;_grid=coordinateRoot;_externalRegions=true;
+        foreach(var (region,tabs) in regions){_regions[region]=tabs;_defaults[region]=panes.Where(pane=>pane.Region==region).Select(pane=>pane.Id).ToArray();tabs.SelectionChanged+=(_,_)=>{LastSelectedId=(tabs.SelectedItem as TabItem)?.Tag as string;LayoutChanged?.Invoke();};}
+        foreach(var (id,title,tab,region) in panes)
+        {
+            if(tab.Content is not Control content)throw new ArgumentException("Docked tools require control content.");tab.Content=null;_regions[region].Items.Remove(tab);
+            var pane=new Pane(id,title,content,region) {OriginalTab=tab};_panes.Add(id,pane);
+            tab.ContextMenu=PaneContextMenu(pane);tab.TemplateApplied+=(_,args)=>{if(args.NameScope.Find("PART_ContentPresenter") is Control handle)EnableDrag(handle,pane);};
+            Dock(pane,region);
+        }
+        owner.Closed+=(_,_)=>{_shuttingDown=true;foreach(var pane in _panes.Values)pane.Floating?.Close();};
+    }
+    public void Dock(string id,DockRegion region){if(_regions.ContainsKey(region))Dock(_panes[id],region);}
+    public void Float(string id)=>Float(_panes[id]);
+    public void Hide(string id){if(CanModifyLayout?.Invoke()==false)return;Detach(_panes[id]);UpdateRegions();}
+    public void Pin(string id,bool pinned){if(CanModifyLayout?.Invoke()==false)return;_panes[id].Pinned=pinned;PinChanged?.Invoke(id,pinned);UpdateRegions();}
+    private ContextMenu PaneContextMenu(Pane pane)
+    {
+        var menu=new ContextMenu();
+        foreach(var region in _regions.Keys){var item=new MenuItem {Header="Dock "+region.ToString().ToLowerInvariant()};item.Click+=(_,_)=>Dock(pane,region);menu.Items.Add(item);}
+        var floating=new MenuItem {Header="Float in separate window"};floating.Click+=(_,_)=>Float(pane);menu.Items.Add(floating);
+        var pin=new MenuItem {Header="Pin panel",ToggleType=MenuItemToggleType.CheckBox};pin.Click+=(_,_)=>Pin(pane.Id,!pane.Pinned);menu.Items.Add(pin);
+        var hide=new MenuItem {Header="Hide panel"};hide.Click+=(_,_)=>Hide(pane.Id);menu.Items.Add(hide);
+        menu.Opening+=(_,_)=>{pin.IsChecked=pane.Pinned;foreach(var item in menu.Items.OfType<MenuItem>())item.IsEnabled=CanModifyLayout?.Invoke()!=false;};return menu;
+    }
+
     private void AddSplitter(int column, int row, bool horizontal)
     {
         var splitter = new GridSplitter { Background = Brushes.Transparent, ResizeDirection = horizontal ? GridResizeDirection.Rows : GridResizeDirection.Columns };
@@ -61,16 +103,18 @@ public sealed class DockWorkspace
         _grid.Children.Add(splitter);
     }
 
-    public void Show(string id)
+    public void Show(string id,bool activate=true)
     {
-        var pane = _panes[id];
-        if (pane.Floating != null) { pane.Floating.Activate(); return; }
+        if(CanModifyLayout?.Invoke()==false)return;
+        var pane = _panes[id];LastSelectedId=id;
+        if (pane.Floating != null) { if(activate)pane.Floating.Activate(); return; }
         if (pane.Tab == null) Dock(pane, pane.Region);
         _regions[pane.Region].SelectedItem = pane.Tab;
     }
 
     public void Reset()
     {
+        if(_externalRegions){foreach(var (region,ids) in _defaults)foreach(var id in ids)Dock(_panes[id],region);return;}
         _grid.ColumnDefinitions[0].Width = new GridLength(240);
         _grid.ColumnDefinitions[2].Width = new GridLength(1, GridUnitType.Star);
         _grid.ColumnDefinitions[4].Width = new GridLength(1, GridUnitType.Star);
@@ -88,7 +132,8 @@ public sealed class DockWorkspace
         var menuButton = new Button { Content = "⋯", FontSize = 14, Padding = new Thickness(5, 0), MinHeight = 20, Background = Brushes.Transparent };
         ToolTip.SetTip(menuButton, "Move, float or hide panel");
         var menu = new MenuFlyout();
-        foreach (var region in Enum.GetValues<DockRegion>())
+        AutomationProperties.SetName(menuButton,"Panel options for "+pane.Title);
+        foreach (var region in _regions.Keys)
         {
             var item = new MenuItem { Header = "Dock " + region.ToString().ToLowerInvariant() };
             item.Click += (_, _) => Dock(pane, region);
@@ -101,7 +146,7 @@ public sealed class DockWorkspace
             menu.Items.Add(item);
         }
         var hide = new MenuItem { Header = "Hide panel (reopen from View)" };
-        hide.Click += (_, _) => { Detach(pane); UpdateRegions(); };
+        hide.Click += (_, _) => Hide(pane.Id);
         menu.Items.Add(hide);
         menuButton.Flyout = menu;
         var header = new StackPanel { Orientation = Orientation.Horizontal, Children = { label, menuButton } };
@@ -159,7 +204,7 @@ public sealed class DockWorkspace
         if (point.Y > _grid.Bounds.Height * .8) return DockRegion.Bottom;
         if (point.X < _grid.Bounds.Width * .2) return DockRegion.Left;
         if (point.X > _grid.Bounds.Width * .7) return DockRegion.Right;
-        return DockRegion.Center;
+        return _regions.ContainsKey(DockRegion.Center)?DockRegion.Center:DockRegion.Bottom;
     }
 
     private void Detach(Pane pane)
@@ -181,10 +226,12 @@ public sealed class DockWorkspace
 
     private void Dock(Pane pane, DockRegion region, int? index = null)
     {
+        if(CanModifyLayout?.Invoke()==false||!_regions.ContainsKey(region))return;
         if (index.HasValue && pane.Region == region && pane.Tab != null && _regions[region].Items.IndexOf(pane.Tab) < index.Value) index--;
         Detach(pane);
         pane.Region = region;
-        pane.Tab = new TabItem { Header = Header(pane), Content = pane.Content, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
+        pane.Tab = pane.OriginalTab??new TabItem { Header = Header(pane), HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
+        pane.Tab.Content=pane.Content;pane.Tab.Tag=pane.Id;
         var tabs = _regions[region];
         tabs.Items.Insert(Math.Clamp(index ?? tabs.ItemCount, 0, tabs.ItemCount), pane.Tab);
         tabs.SelectedItem = pane.Tab;
@@ -193,6 +240,7 @@ public sealed class DockWorkspace
 
     private void Float(Pane pane)
     {
+        if(CanModifyLayout?.Invoke()==false)return;
         Detach(pane);
         var window = new Window { Title = pane.Title + " · BookProof", Width = 850, Height = 650, MinWidth = 340, MinHeight = 250, WindowStartupLocation = WindowStartupLocation.CenterOwner, Classes={"studio"} };
         var panel = new DockPanel();
@@ -201,9 +249,10 @@ public sealed class DockWorkspace
         panel.Children.Add(header); panel.Children.Add(pane.Content);
         window.Content = panel; pane.Floating = window;
         window.KeyDown += (sender, e) => FloatingKeyDown?.Invoke(sender, e);
-        window.Closing += (_, _) =>
+        window.Closing += (_, args) =>
         {
             if (_shuttingDown || pane.Floating != window) return;
+            if(CanModifyLayout?.Invoke()==false){args.Cancel=true;return;}
             pane.Floating = null;
             panel.Children.Remove(pane.Content); window.Content = null;
             Dock(pane, pane.Region);
@@ -215,6 +264,7 @@ public sealed class DockWorkspace
     private void UpdateRegions()
     {
         foreach (var (region, tabs) in _regions) tabs.IsVisible = tabs.ItemCount > 0;
+        if(_externalRegions){LayoutChanged?.Invoke();return;}
         SetColumn(0, DockRegion.Left, new GridLength(240));
         SetColumn(4, DockRegion.Right, new GridLength(1, GridUnitType.Star));
         SetColumn(2, DockRegion.Center, new GridLength(1, GridUnitType.Star));
@@ -270,6 +320,8 @@ public sealed class DockWorkspace
         public string Title { get; } = title;
         public Control Content { get; } = content;
         public DockRegion Region { get; set; } = region;
+        public bool Pinned {get;set;}
+        public TabItem? OriginalTab {get;init;}
         public TabItem? Tab { get; set; }
         public Window? Floating { get; set; }
     }

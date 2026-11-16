@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
     private void AttachPdfAlignmentActions()
     {
         var tabs=this.FindControl<TabControl>("StudioToolTabs")!;
-        tabs.SelectionChanged+=(_,e)=>{if(ReferenceEquals(e.Source,tabs)&&tabs.SelectedIndex==3)EnsurePdfAlignmentSpace();};
+        tabs.SelectionChanged+=(_,e)=>{if(ReferenceEquals(e.Source,tabs)&&ToolPaneSelected("pdf-alignment"))EnsurePdfAlignmentSpace();};
         AutomationProperties.SetName(this.FindControl<NumericUpDown>("StudioPdfAlignmentPage")!,"Physical PDF page for calibration");
         AutomationProperties.SetName(this.FindControl<NumericUpDown>("StudioPdfOffset")!,"Fallback offset for numeric EPUB labels");
         this.FindControl<ComboBox>("StudioPdfMarkers")!.SelectionChanged+=async(_,_)=>
@@ -59,6 +59,7 @@ public sealed partial class StudioWindow
     }
     private void EnsurePdfAlignmentSpace()
     {
+        if(ToolDock!=null&&(ToolDock.IsFloating("pdf-alignment")||ToolDock.RegionFor("pdf-alignment")!=DockRegion.Bottom))return;
         if(DocumentHost.Content is Grid document&&document.RowDefinitions[4].Height.Value<240)
             document.RowDefinitions[4].Height=new GridLength(240);
     }

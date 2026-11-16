@@ -12,14 +12,14 @@ public sealed partial class StudioWindow
         var editor=(Grid)DocumentHost.Content!;
         double Width(int column,GridLength remembered,double fallback)=>Body.ColumnDefinitions[column].Width.Value>0?Body.ColumnDefinitions[column].Width.Value:remembered.IsAbsolute?remembered.Value:fallback;
         var result=WorkspaceToolLayout.Normalize(new() {NavigatorWidth=Width(0,_navigatorPanelWidth,260),InspectorWidth=Width(4,_inspectorPanelWidth,250),BottomHeight=editor.RowDefinitions[4].Height.Value>0?editor.RowDefinitions[4].Height.Value:State.ToolLayout?.BottomHeight??150,BottomVisible=BottomHost.IsVisible,
-            NavigatorTab=this.FindControl<TabControl>("StudioNavigator")!.SelectedIndex,InspectorTab=this.FindControl<TabControl>("StudioInspectorTabs")!.SelectedIndex,ToolTab=this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex});
+            NavigatorTab=ToolDock==null?this.FindControl<TabControl>("StudioNavigator")!.SelectedIndex:_lastNavigatorTool,InspectorTab=this.FindControl<TabControl>("StudioInspectorTabs")!.SelectedIndex,ToolTab=ToolDock==null?this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex:_lastBottomTool});
         if(!_restoringToolLayout)State.ToolLayout=result;return result;
     }
     private void ApplyToolLayout(WorkspaceToolLayout? saved)
     {
         var tools=WorkspaceToolLayout.Normalize(saved??new() {NavigatorTab=State.Mode==WorkMode.Edit?1:0,ToolTab=State.Mode==WorkMode.Edit?1:0});State.ToolLayout=tools;
         _navigatorPanelWidth=new(tools.NavigatorWidth);_inspectorPanelWidth=new(tools.InspectorWidth);Body.ColumnDefinitions[0].Width=_navigatorPanelWidth;Body.ColumnDefinitions[4].Width=_inspectorPanelWidth;
-        this.FindControl<TabControl>("StudioNavigator")!.SelectedIndex=tools.NavigatorTab;this.FindControl<TabControl>("StudioInspectorTabs")!.SelectedIndex=tools.InspectorTab;this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=State.Mode==WorkMode.Edit&&tools.ToolTab==0?1:tools.ToolTab;
+        SelectNavigatorTool(tools.NavigatorTab);this.FindControl<TabControl>("StudioInspectorTabs")!.SelectedIndex=tools.InspectorTab;SelectBottomTool(State.Mode==WorkMode.Edit&&tools.ToolTab==0?1:tools.ToolTab);
         var editor=(Grid)DocumentHost.Content!;BottomHost.IsVisible=tools.BottomVisible;editor.RowDefinitions[4].Height=new(tools.BottomVisible?tools.BottomHeight:0);editor.RowDefinitions[3].Height=new(tools.BottomVisible?5:0);foreach(var splitter in editor.Children.OfType<GridSplitter>().Where(splitter=>Grid.GetRow(splitter)==3))splitter.IsVisible=tools.BottomVisible;
         ApplyResponsiveWorkspace();UpdateLayout();
     }

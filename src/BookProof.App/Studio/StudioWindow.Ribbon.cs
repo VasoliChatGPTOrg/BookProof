@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
             Group("Book", Cmd("toc", "Contents", "outline"), Cmd("metadata", "Metadata", "metadata"), Cmd("stylesheet", "Stylesheet", "stylesheet"))));
         Ribbon.Items.Add(RibbonTab("View",
             Group("Document", Menu("Presentation", ("Pages", "pages"), ("Continuous", "continuous"), ("Current HTML", "current-html"), ("Entire EPUB", "entire-epub"), ("Ruler", "ruler"), ("Document view preferences…", "document-view-preferences"), ("Code and Split preferences…", "source-view-preferences"), ("Reset paper and zoom", "reset-document-view")), Menu("Mode", ("Edit", "mode-edit"), ("Compare", "mode-compare")), Cmd("sync", "Sync scrolling", "sync")),
-            Group("Workspace", PanelMenu(), Menu("Layouts", ("Edit", "layout-edit"), ("Compare", "layout-compare"), ("PDF 3-way", "layout-pdf"), ("Save current layout", "layout-save"), ("Reset current layout", "layout-reset")), Cmd("collapse-ribbon", "Collapse ribbon", "chevron-down")),
+            Group("Workspace", PanelMenu(), Cmd("tool-docking","Dock tools…","dock"), Menu("Layouts", ("Edit", "layout-edit"), ("Compare", "layout-compare"), ("PDF 3-way", "layout-pdf"), ("Save current layout", "layout-save"), ("Reset current layout", "layout-reset")), Cmd("collapse-ribbon", "Collapse ribbon", "chevron-down")),
             Group("Appearance", Menu("Theme", ("Light", "theme-light"), ("Dark", "theme-dark"), ("System", "theme-system"), ("Dark document paper", "paper-theme")))));
         var host = new Grid();
         host.Children.Add(Ribbon);

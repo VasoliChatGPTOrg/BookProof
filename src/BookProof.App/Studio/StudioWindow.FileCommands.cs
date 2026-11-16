@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
     private void OnFileSessionChanged(object? sender,EventArgs args)
     {
         if(_closed)return;
-        void Update(){CancelSynchronization();UpdateSelectedChangeDetails();UpdateComparisonFreshness();UpdateValidationStatus();UpdateFileCommands();QueuePositionStatus();if(this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex==2)QueueFind(true);}
+        void Update(){CancelSynchronization();UpdateSelectedChangeDetails();UpdateComparisonFreshness();UpdateValidationStatus();UpdateFileCommands();QueuePositionStatus();if(ToolPaneSelected("find"))QueueFind(true);}
         if(Avalonia.Threading.Dispatcher.UIThread.CheckAccess())Update();
         else Avalonia.Threading.Dispatcher.UIThread.Post(()=>{if(!_closed)Update();});
     }
@@ -48,6 +48,7 @@ public sealed partial class StudioWindow
     private void UpdateFileCommands()
     {
         if(Mockup||Session==null)return;
+        if(ToolDock!=null)foreach(var id in ToolDock.PaneIds)if(ToolDock.FloatingWindow(id) is {} window)window.IsEnabled=!FileWriteInProgress;
         UpdateBookSourceHeaders();UpdateDocumentTabStates();UpdateZoomStatus();UpdateHistoryCommands();UpdateReportCommand();
         SaveLabel.Text=_savingProject?"Saving…":_saveFailure!=null?"Save failed":Session.Dirty||Session.HasDrafts?"● Unsaved":Session.Project.RequiresCompatibilityCopy&&_liveProjectPath==null?"Compatibility copy":"✓ Saved";
         SaveLabel.Classes.Set("studio-file-error",_saveFailure!=null);

@@ -106,6 +106,7 @@ public sealed partial class StudioWindow
             finally{_confirmingClose=false;}
         };
         Closed+=(_,_)=>{_closed=true;CancelSourceNavigation();CancelFind();DisposeSynchronization();if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
+        InitializeToolDocking();
         _ = RefreshLiveAsync();
     }
 
@@ -248,7 +249,8 @@ public sealed partial class StudioWindow
                 case "split-scroll-link":ToggleSplitScrolling();break;
                 case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
                 case "auto-panels":RestoreAutomaticPanels();break;
-                case "hide-inspector":HideInspector();break;
+                case "tool-docking":OpenToolDockOptions();break;
+                case "hide-inspector":if(ToolDock!=null)await ChangeToolDockAsync("hide","inspector");else HideInspector();break;
                 case "balance-source-columns":BalanceSourceColumns();break;
                 case "focus-source-divider":FocusSourceDivider();break;
                 case "refresh-outline":RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";break;

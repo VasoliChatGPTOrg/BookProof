@@ -32,11 +32,12 @@ zero steps; test, desktop and release jobs were skipped.
 
 ## Current implementation batch
 
-**2 / 10 features since the verified checkpoint.**
+**3 / 10 features since the verified checkpoint.**
 
 | Feature | Implementation | Verification |
 |---|---|---|
 | WORK-01 | Document tab closing, scoped draft prompts and empty view persistence | Pending checkpoint 131 |
 | WORK-03 | Title drag, context and keyboard tab ordering; cached resource opening | Pending checkpoint 131 |
+| WORK-05 | Production docking, floating, hiding and pinning of live tools | Pending checkpoint 131 |
 Each next feature is implemented with tests, committed and pushed; its test
 execution is deferred until feature 131 completes this batch.

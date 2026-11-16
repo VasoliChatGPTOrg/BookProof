@@ -27,6 +27,7 @@ public sealed partial class StudioWindow
 
     private void EnsureFindPaneSpace()
     {
+        if(ToolDock!=null&&(ToolDock.IsFloating("find")||ToolDock.RegionFor("find")!=DockRegion.Bottom))return;
         if(DocumentHost.Content is Grid document&&document.RowDefinitions[4].Height.Value<240)
             document.RowDefinitions[4].Height=new GridLength(240);
     }
@@ -74,7 +75,7 @@ public sealed partial class StudioWindow
         this.FindControl<ComboBox>("StudioFindScope")!.SelectionChanged+=(_,_)=>QueueFind(true);
         this.FindControl<ComboBox>("StudioFindRepresentation")!.SelectionChanged+=(_,_)=>QueueFind(true);
         var tabs=this.FindControl<TabControl>("StudioToolTabs")!;
-        tabs.SelectionChanged+=(_,e)=>{if(ReferenceEquals(e.Source,tabs)&&tabs.SelectedIndex==2){EnsureFindPaneSpace();QueueFind(true);}};
+        tabs.SelectionChanged+=(_,e)=>{if(ReferenceEquals(e.Source,tabs)&&ToolPaneSelected("find")){EnsureFindPaneSpace();QueueFind(true);}};
         this.FindControl<ComboBox>("StudioReviewFilter")!.SelectionChanged+=(_,_)=>{if(FindScope==2)QueueFind(true);};
         this.FindControl<TextBox>("StudioChangeSearch")!.TextChanged+=(_,_)=>
         {
@@ -100,7 +101,7 @@ public sealed partial class StudioWindow
     private void QueueFind(bool force=false)
     {
         if(Mockup||Session==null||_closed||_navigatingFind)return;
-        if(!force&&(_findContext==FindContext||this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex!=2))return;
+        if(!force&&(_findContext==FindContext||!ToolPaneSelected("find")))return;
         this.FindControl<ComboBox>("StudioFindRepresentation")!.IsEnabled=FindScope!=2;
         this.FindControl<Button>("StudioFindOptions")!.IsEnabled=FindScope!=2;
         _findContext=FindContext;CancelFind();

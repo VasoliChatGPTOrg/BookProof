@@ -2569,6 +2569,20 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Production tool docking moves real panes keeps content instances and supports hiding pinning and floating without changing drafts", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Pump(studio.ExecuteAsync("current-html"));Pump(studio.ExecuteAsync("view-code"));var source=studio.CodeEditors["Revision:book.xhtml"];source.Text+="<!-- retained during docking -->";source.Select(16,4);var draft=source.Text;var find=studio.FindControl<TextBox>("StudioFind")!;var tree=studio.FindControl<TreeView>("StudioBookTree")!;var correction=studio.FindControl<TextBox>("StudioAfterChange")!;
+    Pump(studio.ChangeToolDockAsync("left","find"));Pump(studio.ExecuteAsync("focus-find"));Check(studio.ToolDock!.RegionFor("find")==DockRegion.Left&&ReferenceEquals(find,studio.FindControl<TextBox>("StudioFind"))&&find.IsFocused&&ReferenceEquals(source,studio.CodeEditors["Revision:book.xhtml"]));
+    Pump(studio.ChangeToolDockAsync("right","book"));Pump(studio.ChangeToolDockAsync("pin","book"));Check(studio.ToolDock.IsPinned("book")&&studio.State.InspectorPinned&&ReferenceEquals(tree,studio.FindControl<TreeView>("StudioBookTree")));
+    Pump(studio.ChangeToolDockAsync("float","correction"));var floating=studio.ToolDock.FloatingWindow("correction")!;Check(floating.IsVisible&&floating.Classes.Contains("studio")&&floating.GetVisualDescendants().Contains(correction));Pump(studio.ChangeToolDockAsync("hide","correction"));Check(studio.ToolDock.IsHidden("correction"));Pump(studio.ExecuteAsync("focus-correction"));Check(!studio.ToolDock.IsHidden("correction")&&ReferenceEquals(correction,studio.FindControl<TextBox>("StudioAfterChange"))&&studio.Session.Open(BookSide.Revision,"book.xhtml").Draft==draft&&studio.CodeEditors["Revision:book.xhtml"].SelectionStart==16&&studio.CodeEditors["Revision:book.xhtml"].SelectionLength==4);studio.CloseTestSession();
+});
+Test("Production tool docking preserves default hierarchy and reveals hidden panes by their stable identities after region changes", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Check(studio.ToolDock!=null&&studio.ToolDock.Count(DockRegion.Left)==2&&studio.ToolDock.RegionFor("inspector")==DockRegion.Right);var inspector=studio.FindControl<TabControl>("StudioInspectorTabs")!;
+    foreach(var id in new[]{"changes","book","inspector","validation","find","pdf-alignment"}){Pump(studio.ChangeToolDockAsync("hide",id));Check(studio.ToolDock.IsHidden(id));Pump(studio.ExecuteAsync("focus-"+id));Check(!studio.ToolDock.IsHidden(id));}
+    Pump(studio.ChangeToolDockAsync("bottom","inspector"));Pump(studio.ExecuteAsync("focus-inspector"));Check(ReferenceEquals(inspector,studio.FindControl<TabControl>("StudioInspectorTabs"))&&studio.ToolDock.IsSelected("inspector"));studio.CloseTestSession();
+});
+
 Test("Document tab reordering retains source editor identity selection focus and all valid or invalid drafts", () =>
 {
     var studio=new StudioWindow("edit",false);studio.Show();var book=NavigationBook();var bytes=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.LoadBookAsync(BookSide.Revision,book));Pump(studio.ExecuteAsync("current-html"));Pump(studio.ExecuteAsync("view-code"));var source=studio.CodeEditors["Revision:book.xhtml"];source.Text+="<!-- reorder draft -->";source.Select(18,4);source.TextArea.Focus();var sibling=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(sibling,"<invalid");var draft=source.Text;var prompts=0;studio.CloseDocumentChoiceOverride=_=>{prompts++;return Task.FromResult("cancel");};

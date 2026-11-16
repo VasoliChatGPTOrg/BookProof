@@ -14,15 +14,15 @@ public sealed partial class StudioWindow
         State.Mode=mode;Ribbon.SelectedIndex=mode==WorkMode.Edit?1:3;
         if(mode==WorkMode.Edit&&Session.Project.After is {} revision)
         {State.ActiveSide=BookSide.Revision;State.PdfFocused=false;State.ActivePath=State.ActiveResources.GetValueOrDefault(BookSide.Revision);State.ActivePath=State.ResourceFor(BookSide.Revision,revision);}
-        this.FindControl<TabControl>("StudioNavigator")!.SelectedIndex=mode==WorkMode.Edit?1:0;
-        this.FindControl<TabControl>("StudioToolTabs")!.SelectedIndex=mode==WorkMode.Edit?1:0;
+        SelectNavigatorTool(mode==WorkMode.Edit?1:0);
+        SelectBottomTool(mode==WorkMode.Edit?1:0);
         UpdateWorkModeControls();
     }
     private void UpdateWorkModeControls()
     {
         this.FindControl<TabItem>("StudioCorrectionTab")!.IsVisible=State.Mode==WorkMode.Compare;
         var tools=this.FindControl<TabControl>("StudioToolTabs")!;
-        if(State.Mode==WorkMode.Edit&&tools.SelectedIndex==0)tools.SelectedIndex=1;
+        if(State.Mode==WorkMode.Edit&&(ToolDock?.IsSelected("correction")??tools.SelectedIndex==0))SelectBottomTool(1);
     }
     private readonly Dictionary<TextChange,string> _changeGroupHeaders=[];
     private string ChangeFile(TextChange change)
