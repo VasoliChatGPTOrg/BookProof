@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**111 completed · 80 remaining · 191 total**
+**112 completed · 79 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -23,7 +23,7 @@
 | ☐ | Validation | 5 | 4 |
 | ☐ | Projects and export | 6 | 4 |
 | ☐ | Themes and icons | 9 | 5 |
-| ☐ | Accessibility and performance | 2 | 9 |
+| ☐ | Accessibility and performance | 3 | 8 |
 <!-- checklist-summary:end -->
 
 Updated: 2026-11-16. Requirements come from the conversation and the
@@ -211,7 +211,6 @@ Acceptance: Check Light/Dark/System, shared icon paths, readable text/diff/caret
 - [ ] QUALITY-07 Loading, pagination, PDF rendering, comparison, and validation support progress/cancellation; stale work never overwrites newer results.
 - [ ] QUALITY-08 Test large EPUBs/scans for responsive scrolling, memory use, and saving, with measured budgets before acceptance.
 - [ ] QUALITY-09 Provide equivalent core workflows, native file dialogs, and floating-window behavior on Windows, Linux, and macOS.
-- [ ] QUALITY-10 Keep basic book operations local; command search, icons, preview, and validation must not require network access.
 
 Acceptance: Exercise core workflows with keyboard, scaling, supported platforms, and representative large local documents.
 
@@ -241,7 +240,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**111 completed · 80 remaining · 191 total**
+**112 completed · 79 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -436,6 +435,6 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [QUALITY-07](FEATURES.md) | Accessibility and performance | Loading, pagination, PDF rendering, comparison, and validation support progress/cancellation; stale work never overwrites newer results. |
 | ☐ | [QUALITY-08](FEATURES.md) | Accessibility and performance | Test large EPUBs/scans for responsive scrolling, memory use, and saving, with measured budgets before acceptance. |
 | ☐ | [QUALITY-09](FEATURES.md) | Accessibility and performance | Provide equivalent core workflows, native file dialogs, and floating-window behavior on Windows, Linux, and macOS. |
-| ☐ | [QUALITY-10](FEATURES.md) | Accessibility and performance | Keep basic book operations local; command search, icons, preview, and validation must not require network access. |
+| ☑ | [QUALITY-10](COMPLETED.md) | Accessibility and performance | Keep basic book operations local; command search, icons, preview, and validation must not require network access. |
 | ☑ | [QUALITY-11](COMPLETED.md) | Accessibility and performance | Capture startup, UI dispatcher, and managed background failures in a local crash report beside the application, with complete exception details and a writable fallback. |
 <!-- full-checklist:end -->

@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**111 completed · 80 remaining · 191 total**
+**112 completed · 79 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -201,5 +201,5 @@ to check freshness without changing files.
 | ☐ | [QUALITY-07](FEATURES.md) | Accessibility and performance | Loading, pagination, PDF rendering, comparison, and validation support progress/cancellation; stale work never overwrites newer results. |
 | ☐ | [QUALITY-08](FEATURES.md) | Accessibility and performance | Test large EPUBs/scans for responsive scrolling, memory use, and saving, with measured budgets before acceptance. |
 | ☐ | [QUALITY-09](FEATURES.md) | Accessibility and performance | Provide equivalent core workflows, native file dialogs, and floating-window behavior on Windows, Linux, and macOS. |
-| ☐ | [QUALITY-10](FEATURES.md) | Accessibility and performance | Keep basic book operations local; command search, icons, preview, and validation must not require network access. |
+| ☑ | [QUALITY-10](COMPLETED.md) | Accessibility and performance | Keep basic book operations local; command search, icons, preview, and validation must not require network access. |
 | ☑ | [QUALITY-11](COMPLETED.md) | Accessibility and performance | Capture startup, UI dispatcher, and managed background failures in a local crash report beside the application, with complete exception details and a writable fallback. |
