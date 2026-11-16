@@ -17,7 +17,10 @@ public sealed partial class StudioWindow
     {
         AddHandler(KeyDownEvent,async(_,e)=>
         {
-            if(e.Key!=Key.W||e.KeyModifiers.HasFlag(KeyModifiers.Alt)||e.KeyModifiers.HasFlag(KeyModifiers.Shift)||!(e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta)))return;
+            var command=e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta);
+            if(command&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&!e.KeyModifiers.HasFlag(KeyModifiers.Alt)&&e.Key is Key.PageUp or Key.PageDown)
+            {e.Handled=true;DocumentTabActionTask=ExecuteAsync(e.Key==Key.PageUp?"move-tab-left":"move-tab-right");await DocumentTabActionTask;return;}
+            if(e.Key!=Key.W||e.KeyModifiers.HasFlag(KeyModifiers.Alt)||e.KeyModifiers.HasFlag(KeyModifiers.Shift)||!command)return;
             e.Handled=true;DocumentTabActionTask=ExecuteAsync("close-document");await DocumentTabActionTask;
         },RoutingStrategies.Tunnel,true);
     }
@@ -27,6 +30,7 @@ public sealed partial class StudioWindow
         close.Click+=async(_,e)=>{e.Handled=true;DocumentTabActionTask=CloseDocumentTabAsync(location);await DocumentTabActionTask;};
         tab.ContextMenu=new ContextMenu {Items={close}};
         tab.ContextMenu.Opening+=(_,_)=>close.IsEnabled=!FileWriteInProgress&&!_closingDocument;
+        AttachDocumentTabOrdering(tab,location);
         tab.TemplateApplied+=(_,e)=>
         {
             if(e.NameScope.Find("CloseDocumentButton") is not Button button)return;

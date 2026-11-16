@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**122 completed · 69 remaining · 191 total**
+**123 completed · 68 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -9,7 +9,7 @@
 |:---:|---|---:|---:|
 | ☑ | Application shell | 12 | 0 |
 | ☑ | Workspace state | 10 | 0 |
-| ☐ | Tabs and docking | 4 | 6 |
+| ☐ | Tabs and docking | 5 | 5 |
 | ☐ | WYSIWYG and rendering | 1 | 9 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
@@ -66,7 +66,6 @@ Acceptance: Open the same edited paragraph in every supported editor/work mode w
 ## 3. Document tabs and dockable workspace — P1 — M03/M04/M06/M08
 
 - [ ] WORK-02 Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions.
-- [ ] WORK-03 Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts.
 - [ ] WORK-05 Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float.
 - [ ] WORK-06 Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats.
 - [ ] WORK-08 Remember groups, sizes, and visibility; floating windows must remain reachable after monitor configuration changes.
@@ -230,7 +229,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**122 completed · 69 remaining · 191 total**
+**123 completed · 68 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -260,7 +259,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [MODE-10](COMPLETED.md) | Workspace state | Persist modes and focus in the project or local session with versioning and a safe fallback for older projects. |
 | ☑ | [WORK-01](COMPLETED.md) | Tabs and docking | Separate document tabs from tool-window tabs; show file name, dirty marker, close action, and an accessible full-path/source tooltip. |
 | ☐ | [WORK-02](FEATURES.md) | Tabs and docking | Keep drafts, selections, scroll positions, and context for multiple open HTML/CSS documents when panels move between docking regions. |
-| ☐ | [WORK-03](FEATURES.md) | Tabs and docking | Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts. |
+| ☑ | [WORK-03](COMPLETED.md) | Tabs and docking | Tab reordering, opening, and closing respect save/discard/cancel behavior for pending drafts. |
 | ☑ | [WORK-04](COMPLETED.md) | Tabs and docking | Support multiple editor groups and resizable splitters for two or three simultaneous sources. |
 | ☐ | [WORK-05](FEATURES.md) | Tabs and docking | Allow Changes/Book, Inspector/Structure, Correction, Validation, and Find in EPUB to dock, hide, pin, and float. |
 | ☐ | [WORK-06](FEATURES.md) | Tabs and docking | Extend docking without disconnecting commands, selections, or document updates when a panel hides or floats. |

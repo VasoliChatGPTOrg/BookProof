@@ -19,6 +19,7 @@ public sealed partial class StudioWindow
         new("source-replace","Replace in current raw source","Source","Ctrl/Cmd+H"),
         new("element-language","Set selected XHTML element language","Language"),new("document-language","Set current HTML document language","Language"),
         new("layout-edit","Load saved Edit workspace layout","Workspace"),new("layout-compare","Load saved Compare workspace layout","Workspace"),new("layout-pdf","Load saved PDF 3-way workspace layout","Workspace"),new("layout-save","Save current workspace layout in this project","Workspace"),new("layout-reset","Reset current workspace layout to defaults","Workspace"),
+        new("move-tab-left","Move current document tab left","Documents","Ctrl/Cmd+Shift+PageUp"),new("move-tab-right","Move current document tab right","Documents","Ctrl/Cmd+Shift+PageDown"),
         new("close-document","Close current document tab","Documents","Ctrl/Cmd+W"),
         new("report","Export validation JSON report","Review"),
         new("show-blocking-error","Go to blocking Save or Export error","Validation"),
@@ -74,6 +75,7 @@ public sealed partial class StudioWindow
         if(id is "language" or "element-language" or "document-language")return LanguageUnavailable(id!="element-language");
         if(id.StartsWith("layout-",StringComparison.Ordinal))return WorkspaceLayoutUnavailable(id);
         if(id=="show-blocking-error")return BlockingFileIssue()==null?"No blocking source or validation error is available.":null;
+        if(id is "move-tab-left" or "move-tab-right")return _pdfFocused||State.ActivePath==null?"Select an open book document to reorder.":null;
         if(id=="close-document")return _pdfFocused||State.ActivePath==null?"Select an open book document to close.":null;
         if(id=="report")return ReportUnavailable();
         if(id=="verify-pdf")return PdfVerificationUnavailable();

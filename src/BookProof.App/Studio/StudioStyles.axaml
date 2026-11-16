@@ -122,6 +122,7 @@
   <Style Selector="Window.studio TabItem.studio-document-tab /template/ Button#CloseDocumentButton"><Setter Property="IsVisible" Value="True"/></Style>
   <Style Selector="Window.studio TabItem:focus-visible /template/ Border#FocusOutline"><Setter Property="IsVisible" Value="True"/></Style>
   <Style Selector="Window.studio Button:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="2"/></Style>
+  <Style Selector="Window.studio TabItem.studio-tab-dragging"><Setter Property="Opacity" Value="0.65"/></Style>
   <Style Selector="Window.studio TabItem.studio-draft"><Setter Property="FontStyle" Value="Italic"/></Style>
   <Style Selector="Window.studio TabItem:pointerover"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
   <Style Selector="Window.studio TabControl.studio-ribbon TabItem"><Setter Property="Padding" Value="14,6"/><Setter Property="Height" Value="34"/></Style>
