@@ -6,14 +6,14 @@ focused checks for each feature and run the complete local suite after at most
 
 | Item | Current state |
 |---|---|
-| Last complete local checkpoint | 110 completed features |
-| Application commit checked | CODE-02 implementation in this checkpoint commit |
-| Core checks | 116 passed |
-| Native GUI checks | 174 passed; 4 layout checks repeated after final linear collapsed-anchor lookup |
+| Last complete local checkpoint | 113 completed features |
+| Application commit checked | EDIT-14 implementation in this checkpoint commit |
+| Core checks | 119 passed |
+| Native GUI checks | 179 passed |
 | Packaging checks | 4 passed |
 | CI policy checks | 7 passed |
 | Runner tooling checks | Manifest/parser regression and actionlint passed |
-| Next mandatory full checkpoint | 125 completed features, or earlier if a check fails |
+| Next mandatory full checkpoint | 128 completed features, or earlier if a check fails |
 | GitHub availability | Latest runs stop before the first prepare step, with no runner allocated; no remote test confirmation for commits after `437b68e` |
 | Last remote test checkpoint | `437b68e`: tests, all publishing/packaging and Windows EXE verification passed; artifact uploads failed only on storage quota |
 
@@ -23,8 +23,8 @@ Continue independently of unavailable hosted runners; enable self-hosted mode
 only after the VM runners are confirmed ready. The user is preparing them using
 the [runner script repair](../RUNNER-MANIFEST-REPAIR.md).
 
-The Code/Split layout feature received an early full checkpoint because it
-affects every native source editor. Four focused native checks repeated after
-the final collapsed-anchor lookup optimization. Three Light/Dark/editor-options
-captures were visually inspected; source data and histories remain separate
-from folding, guides, wrapping and matching decorations.
+The language feature received an early full checkpoint because it adds a
+shared Code/Design draft operation and a ribbon/menu entry. All source, culture,
+selection, profile, original-protection and unrelated-draft regressions pass.
+The native language dialog was captured and visually inspected; all 92 icons
+and 96 generated assets also pass their generator check.

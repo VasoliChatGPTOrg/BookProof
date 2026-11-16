@@ -17,6 +17,7 @@ public sealed partial class StudioWindow
         new("source-open-reference","Open local source reference","Source","F12"),
         new("source-find","Find in current raw source","Source","Ctrl/Cmd+F"),
         new("source-replace","Replace in current raw source","Source","Ctrl/Cmd+H"),
+        new("element-language","Set selected XHTML element language","Language"),new("document-language","Set current HTML document language","Language"),
         new("report","Export validation JSON report","Review"),
         new("show-blocking-error","Go to blocking Save or Export error","Validation"),
         new("pdf-night-colors","Toggle PDF night colors (display only)","PDF"),
@@ -67,6 +68,7 @@ public sealed partial class StudioWindow
         if(FileWriteInProgress)return "Wait for the current file write to finish.";
         if(id is "source-toggle-fold" or "source-collapse-folds" or "source-expand-folds")return SourceFoldingUnavailable();
         if(id is "source-match-bracket" or "source-go-line" or "source-match-tag" or "source-open-reference" or "source-find" or "source-replace")return SourceNavigationUnavailable(id);
+        if(id is "language" or "element-language" or "document-language")return LanguageUnavailable(id!="element-language");
         if(id=="show-blocking-error")return BlockingFileIssue()==null?"No blocking source or validation error is available.":null;
         if(id=="report")return ReportUnavailable();
         if(id=="verify-pdf")return PdfVerificationUnavailable();

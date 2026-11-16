@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
             item.ToggleType=MenuItemToggleType.CheckBox;item.IsChecked=State.DarkPaper;
             ToolTip.SetTip(item,"Display dark document paper without changing book colors or the PDF scan.");
         }
-        foreach(var id in new[]{"format-source","clean-html","source-view-preferences","document-view-preferences","reset-document-view"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=CommandUnavailable(id)==null;
+        foreach(var id in new[]{"language","element-language","document-language","format-source","clean-html","source-view-preferences","document-view-preferences","reset-document-view"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=CommandUnavailable(id)==null;
         var code=State.Editor==EditorView.Code;
         foreach(var item in (Commands.GetValueOrDefault("ruler")??[]).OfType<MenuItem>()){item.ToggleType=MenuItemToggleType.CheckBox;item.IsChecked=State.ShowRuler;}
         var content=Session.BookFor(State.ActiveSide)?.AllDocuments.Any(d=>d.Path==State.ActivePath)==true;

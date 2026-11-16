@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**112 completed · 79 remaining · 191 total**
+**113 completed · 78 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -13,7 +13,7 @@
 | ☐ | WYSIWYG and rendering | 1 | 9 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
-| ☐ | Content editing | 2 | 15 |
+| ☐ | Content editing | 3 | 14 |
 | ☐ | Comparison | 5 | 9 |
 | ☑ | PDF reference | 14 | 0 |
 | ☑ | Synchronization | 2 | 0 |
@@ -116,7 +116,6 @@ Acceptance: Source and Design share one draft; malformed source remains intact a
 - [ ] EDIT-11 Paste offers plain text, supported formatting, or matching the target style; sanitize unsupported clipboard content without executing scripts.
 - [ ] EDIT-12 Clear formatting and format painter affect the selection without unintentionally removing links, footnotes, or semantic IDs.
 - [ ] EDIT-13 Smart quotes, nonbreaking spaces, soft hyphens, and diacritic/OCR substitutions are explicit, language-aware, configurable, and undoable.
-- [ ] EDIT-14 Document/element language supports sr-Latn, sr-Cyrl, and other BCP 47 tags without silently changing the entire book language.
 - [ ] EDIT-15 Optional formatting marks, rulers, and whitespace display assist editing without changing exported content.
 - [ ] EDIT-16 Provide transactional Undo/Redo shared by source, Design, corrections, replacement, and structural commands.
 - [ ] EDIT-17 Dirty state, history, and Apply draft behavior have consistent meanings across editors and tabs.
@@ -240,7 +239,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**112 completed · 79 remaining · 191 total**
+**113 completed · 78 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -329,7 +328,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [EDIT-11](FEATURES.md) | Content editing | Paste offers plain text, supported formatting, or matching the target style; sanitize unsupported clipboard content without executing scripts. |
 | ☐ | [EDIT-12](FEATURES.md) | Content editing | Clear formatting and format painter affect the selection without unintentionally removing links, footnotes, or semantic IDs. |
 | ☐ | [EDIT-13](FEATURES.md) | Content editing | Smart quotes, nonbreaking spaces, soft hyphens, and diacritic/OCR substitutions are explicit, language-aware, configurable, and undoable. |
-| ☐ | [EDIT-14](FEATURES.md) | Content editing | Document/element language supports sr-Latn, sr-Cyrl, and other BCP 47 tags without silently changing the entire book language. |
+| ☑ | [EDIT-14](COMPLETED.md) | Content editing | Document/element language supports sr-Latn, sr-Cyrl, and other BCP 47 tags without silently changing the entire book language. |
 | ☐ | [EDIT-15](FEATURES.md) | Content editing | Optional formatting marks, rulers, and whitespace display assist editing without changing exported content. |
 | ☐ | [EDIT-16](FEATURES.md) | Content editing | Provide transactional Undo/Redo shared by source, Design, corrections, replacement, and structural commands. |
 | ☐ | [EDIT-17](FEATURES.md) | Content editing | Dirty state, history, and Apply draft behavior have consistent meanings across editors and tabs. |

@@ -125,6 +125,8 @@ public sealed partial class StudioWindow
             {GlobalStatus.Text="Select an EPUB source to change its editor or document presentation. PDF has its own page controls.";return;}
             switch(id)
             {
+                case "language":var languages=Commands["language"].OfType<Button>().Single();languages.ContextMenu!.Open(languages);break;
+                case "element-language":case "document-language":LanguageTask=EditLanguageAsync(id=="document-language");await LanguageTask;break;
                 case "licenses":await ShowLicensesAsync();break;
                 case "modify-style":case "new-style":await EditNamedStyleAsync(id=="new-style");break;
                 case "group-changes-file":State.GroupChangesByFile=!State.GroupChangesByFile;FilterLiveChanges();break;

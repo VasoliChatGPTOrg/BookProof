@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         var folding=new MenuItem {Header="Folding"};menu.Items.Add(folding);
         foreach(var (title,id) in new[]{("Toggle current fold","source-toggle-fold"),("Collapse source folds","source-collapse-folds"),("Expand source folds","source-expand-folds")})Add(folding,title,id);
         menu.Items.Add(new Separator());
-        foreach(var (title,id) in new[]{("Complete XHTML…","source-complete"),("Format source attributes","format-source"),("Preview Clean HTML…","clean-html"),("Wrap selection…","source-wrap"),("Unwrap containing inline element","source-unwrap"),("Rename containing element…","source-rename")})Add(menu,title,id);
+        foreach(var (title,id) in new[]{("Complete XHTML…","source-complete"),("Format source attributes","format-source"),("Preview Clean HTML…","clean-html"),("Element language…","element-language"),("Current HTML document language…","document-language"),("Wrap selection…","source-wrap"),("Unwrap containing inline element","source-unwrap"),("Rename containing element…","source-rename")})Add(menu,title,id);
         void Add(ItemsControl parent,string title,string id)
         {
             var item=new MenuItem {Header=title};item.Click+=async(_,_)=>{ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);await ExecuteAsync(id);};
