@@ -91,6 +91,8 @@ public sealed partial class WorkspaceState
             if(saved?.CodeReadingResources?.TryGetValue(side,out var codePath)==true&&IsTextResource(book,codePath)&&state.ViewFor(side,codePath).CodeReading!=null)state.CodeReadingResources[side]=codePath;
             if(saved?.DesignReadingResources?.TryGetValue(side,out var designPath)==true&&book.AllDocuments.Any(d=>d.Path==designPath)&&state.ViewFor(side,designPath).DesignReading!=null)state.DesignReadingResources[side]=designPath;
             state.ResourceFor(side,book);
+            state.OpenDocuments[side]=saved?.OpenDocuments?.GetValueOrDefault(side)?.ToList()??book.Documents.Select(document=>document.Path).ToList();
+            state.OpenDocumentPathsFor(side,book);
         }
         if(state.ActivePath is {} selected)
         {
@@ -100,6 +102,17 @@ public sealed partial class WorkspaceState
         }
         state.PdfFocused=saved?.PdfFocused==true&&hasPdf&&state.ThreeWay&&state.Mode==WorkMode.Compare;
         return state;
+    }
+
+    public IReadOnlyList<string> OpenDocumentPathsFor(BookSide side,Book book)
+    {
+        var html=book.AllDocuments.Select(document=>document.Path).ToHashSet(StringComparer.Ordinal);
+        bool Available(string? path)=>path!=null&&book.Resources.ContainsKey(path)&&(html.Contains(path)||IsTextResource(book,path));
+        var paths=(OpenDocuments.GetValueOrDefault(side)??book.Documents.Select(document=>document.Path).ToList()).Where(Available).Distinct(StringComparer.Ordinal).ToList();
+        var active=side==ActiveSide?ActivePath:ActiveResources.GetValueOrDefault(side);
+        if(Available(active)&&!paths.Contains(active!,StringComparer.Ordinal))paths.Add(active!);
+        if(paths.Count==0&&book.Documents.FirstOrDefault() is {} first)paths.Add(first.Path);
+        OpenDocuments[side]=paths;return paths;
     }
 
     public string? ResourceFor(BookSide side,Book book)

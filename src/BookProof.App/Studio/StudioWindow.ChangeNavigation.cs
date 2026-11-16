@@ -18,8 +18,7 @@ public sealed partial class StudioWindow
         var rendering=_rendering;_rendering=true;
         try
         {
-            var documents=book.Documents.Select(d=>d.Path).ToList();
-            if(State.ActivePath is {} auxiliary&&!documents.Contains(auxiliary))documents.Add(auxiliary);
+            var documents=State.OpenDocumentPathsFor(State.ActiveSide,book);
             var existing=DocumentTabs.Items.OfType<TabItem>().Select(t=>t.Tag).OfType<DocumentLocation>().ToArray();
             if(existing.Length!=documents.Count||existing.Where((l,i)=>l.Side!=State.ActiveSide||l.Path!=documents[i]).Any())
             {

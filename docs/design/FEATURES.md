@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**120 completed · 71 remaining · 191 total**
+**121 completed · 70 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -21,7 +21,7 @@
 | ☐ | Book structure and resources | 3 | 8 |
 | ☑ | Find and replace | 7 | 0 |
 | ☐ | Validation | 5 | 4 |
-| ☐ | Projects and export | 6 | 4 |
+| ☐ | Projects and export | 7 | 3 |
 | ☐ | Themes and icons | 10 | 4 |
 | ☐ | Accessibility and performance | 4 | 7 |
 <!-- checklist-summary:end -->
@@ -178,7 +178,6 @@ Acceptance: Validation identifies its source version/scope and blocks unsafe app
 
 ## 14. Projects, saving, and export — P0 — All screens
 
-- [ ] SAVE-02 Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations.
 - [ ] SAVE-03 Apply/Save/Export treat all open drafts consistently, including CSS and inactive document tabs.
 - [ ] SAVE-08 Opening another project, replacing inputs, closing tabs/windows, and exiting honor save/discard/cancel for every pending draft.
 - [ ] SAVE-09 Provide crash recovery with explicit version selection; recovery is not the same as a user Save.
@@ -232,7 +231,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**120 completed · 71 remaining · 191 total**
+**121 completed · 70 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -395,7 +394,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [VALID-08](COMPLETED.md) | Validation | Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence. |
 | ☑ | [VALID-09](COMPLETED.md) | Validation | JSON report export includes scope, version, and locations and excludes view-only comparison decorations. |
 | ☑ | [SAVE-01](COMPLETED.md) | Projects and export | Portable projects support original, revision, optional PDF, and a single-book Edit-only session. |
-| ☐ | [SAVE-02](FEATURES.md) | Projects and export | Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations. |
+| ☑ | [SAVE-02](COMPLETED.md) | Projects and export | Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations. |
 | ☐ | [SAVE-03](FEATURES.md) | Projects and export | Apply/Save/Export treat all open drafts consistently, including CSS and inactive document tabs. |
 | ☑ | [SAVE-04](COMPLETED.md) | Projects and export | Save atomically with clear errors and correct dirty state; failed writes must never display Saved. |
 | ☑ | [SAVE-05](COMPLETED.md) | Projects and export | Export a new revision copy, never modify original/PDF, and maintain EPUB mimetype, manifest, spine, and encoding requirements. |

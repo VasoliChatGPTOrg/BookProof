@@ -84,6 +84,7 @@ public sealed partial class EditingSession
         }
         if (side == BookSide.Original) { Project.Before = book; Project.PageMapping = new(); }
         else { Project.After = book; _undo.Clear(); _redo.Clear(); }
+        Workspace.OpenDocuments.Remove(side);
         Buffers.RemoveAll(b => b.Side == side);
         Project.Reviewed.Clear(); Workspace.Mode = Project.Before == null ? WorkMode.Edit : WorkMode.Compare;
         Workspace.ActiveSide = side;

@@ -97,6 +97,10 @@ public sealed class ReviewProject
         catch(JsonException ex){throw new InvalidDataException("Project manifest is incompatible or malformed at "+(ex.Path??"$")+". The project has not been opened or changed.",ex);}
         if(manifest.Options==null||manifest.Profile==null||manifest.Mapping?.Anchors==null||manifest.Reviewed==null||manifest.Reviewed.Any(item=>item==null))
             throw new InvalidDataException("Project review state is missing or invalid (Options, Profile, Mapping or Reviewed). The project has not been opened or changed.");
+        if(!Enum.IsDefined(manifest.Options.Scope))throw new InvalidDataException("Project comparison scope is unsupported. The project has not been opened or changed.");
+        if(manifest.Mapping.Anchors.Any(anchor=>anchor==null))throw new InvalidDataException("Project page mapping contains a null calibration anchor. The project has not been opened or changed.");
+        try{manifest.Profile.ValidateConfiguration();}
+        catch(InvalidDataException ex){throw new InvalidDataException("Project validation profile is invalid: "+ex.Message+" The project has not been opened or changed.",ex);}
         var project = new ReviewProject { Options = manifest.Options, Profile = manifest.Profile, PdfVerifications=manifest.PdfVerifications?.Where(v=>v!=null).ToList()??[], PdfRegions=manifest.PdfRegions?.Where(r=>r!=null).ToList()??[], PageMapping = manifest.Mapping, Reviewed = manifest.Reviewed, PdfName = manifest.PdfName, PdfPage = manifest.PdfPage };
         project._additionalSettings=manifest.AdditionalSettings;
         if (manifest.BeforeName != null) project.Before = await LoadBook(manifest.BeforeName,"before.bin","before-assets/");

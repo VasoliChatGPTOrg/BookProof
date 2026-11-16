@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**120 completed · 71 remaining · 191 total**
+**121 completed · 70 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -169,7 +169,7 @@ to check freshness without changing files.
 | ☑ | [VALID-08](COMPLETED.md) | Validation | Distinguish internal validation from EPUBCheck; provide integration or a documented external step without claiming full equivalence. |
 | ☑ | [VALID-09](COMPLETED.md) | Validation | JSON report export includes scope, version, and locations and excludes view-only comparison decorations. |
 | ☑ | [SAVE-01](COMPLETED.md) | Projects and export | Portable projects support original, revision, optional PDF, and a single-book Edit-only session. |
-| ☐ | [SAVE-02](FEATURES.md) | Projects and export | Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations. |
+| ☑ | [SAVE-02](COMPLETED.md) | Projects and export | Version persisted review decisions, PDF anchors/verification, validation profile, open documents, and editor locations. |
 | ☐ | [SAVE-03](FEATURES.md) | Projects and export | Apply/Save/Export treat all open drafts consistently, including CSS and inactive document tabs. |
 | ☑ | [SAVE-04](COMPLETED.md) | Projects and export | Save atomically with clear errors and correct dirty state; failed writes must never display Saved. |
 | ☑ | [SAVE-05](COMPLETED.md) | Projects and export | Export a new revision copy, never modify original/PDF, and maintain EPUB mimetype, manifest, spine, and encoding requirements. |

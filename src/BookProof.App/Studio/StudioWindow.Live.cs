@@ -79,8 +79,8 @@ public sealed partial class StudioWindow
             if (activeBook == before) State.ActiveSide = BookSide.Original;
             if(activeBook!=null)State.ActivePath=State.ResourceFor(State.ActiveSide,activeBook);
             State.Editor=State.ActivePath==null?EditorView.Design:State.ViewFor(State.ActiveSide,State.ActivePath).Editor??EditorView.Design;
-            foreach (var doc in activeBook?.Documents ?? [])
-                DocumentTabs.Items.Add(DocumentTab(State.ActiveSide,doc.Path));
+            foreach (var path in activeBook==null?[]:State.OpenDocumentPathsFor(State.ActiveSide,activeBook))
+                DocumentTabs.Items.Add(DocumentTab(State.ActiveSide,path));
             DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(t => ((DocumentLocation)t.Tag!).Path == State.ActivePath);
             var panes = new List<Control>();
             if(State.Mode==WorkMode.Compare&&State.ThreeWay)

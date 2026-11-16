@@ -16,6 +16,34 @@ Comparison Compare(Book a, Book b, TextScope scope = TextScope.MainText) => Comp
 var note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
 var reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
+await Test("Versioned project manifests retain review proof calibration profile and independent editor locations together", async () =>
+{
+    var samples=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples"));var before=await Book.LoadAsync(Path.Combine(samples,"original.html"));var after=await Book.LoadAsync(Path.Combine(samples,"revision.epub"));var pdf=await File.ReadAllBytesAsync(Path.Combine(samples,"source.pdf"));var options=new CompareOptions(false,false,true,TextScope.All);var comparison=ComparisonEngine.Compare(before,after,options);var change=comparison.Changes.First();var marker=comparison.Before.Pages.First();var region=new PdfReferenceRegion(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(pdf)),2,.1,.2,.3,.4);var proof=new PdfVerification(change.Fingerprint,region.SourceHash,2,change.BeforeStart,change.BeforeLength,change.AfterStart,change.AfterLength,"original.html","book.xhtml","versioned-calibration",region,DateTimeOffset.Parse("2026-11-16T12:00:00Z"),TextScope.All);
+    var project=new ReviewProject {Before=before,After=after,PdfBytes=pdf,PdfName="versioned-scan.pdf",PdfPage=2,Options=options,Reviewed=[change.Fingerprint],PdfRegions=[region],PdfVerifications=[proof],PageMapping=new() {Offset=3,Anchors=[new(marker.Key,2)]}};project.Profile.AllowedClasses.Add("editorial-note");project.Profile.AllowedCssProperties.Remove("letter-spacing");project.Profile.AllowInlineStyles=true;
+    var state=project.Workspace;state.Mode=WorkMode.Compare;state.ThreeWay=true;state.ActiveSide=BookSide.Revision;state.ActivePath="book.xhtml";state.Editor=EditorView.Split;state.ViewFor(BookSide.Original,"original.html").Editor=EditorView.Code;
+    var view=state.ViewFor(BookSide.Revision,"book.xhtml");view.Editor=EditorView.Split;view.ActiveSubview=EditorView.Code;view.Selection=new(new(BookSide.Revision,"book.xhtml"){SourceOffset=20},new(BookSide.Revision,"book.xhtml"){SourceOffset=8});view.CodeReading=new(new(BookSide.Revision,"book.xhtml"){SourceOffset=8},.25);view.DesignReading=new(new(BookSide.Revision,"book.xhtml","page1",0),.5);state.ViewFor(BookSide.Revision,"nav.xhtml").Editor=EditorView.Code;state.OpenDocuments[BookSide.Revision]=["nav.xhtml","book.xhtml","nav.xhtml","missing.xhtml"];state.PdfView=new() {Page=2,Zoom=1.3,FitWidth=false,ViewportX=.2,ViewportY=.4};
+    var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");try
+    {
+        await project.SaveAsync(path);using(var zip=ZipFile.OpenRead(path))using(var json=System.Text.Json.JsonDocument.Parse(zip.GetEntry("project.json")!.Open()))Check(json.RootElement.GetProperty("Version").GetInt32()==ReviewProject.CurrentVersion&&json.RootElement.GetProperty("Workspace").GetProperty("Version").GetInt32()==WorkspaceState.CurrentVersion);
+        var loaded=await ReviewProject.LoadAsync(path);Check(!loaded.RequiresCompatibilityCopy&&loaded.LoadWarnings.Count==0&&loaded.Reviewed.SetEquals(project.Reviewed)&&loaded.PdfVerifications.Single()==proof&&loaded.PdfRegions.Single()==region&&loaded.PageMapping.Offset==3&&loaded.PageMapping.Anchors.SequenceEqual(project.PageMapping.Anchors)&&loaded.Profile.AllowedClasses.SetEquals(project.Profile.AllowedClasses)&&loaded.Profile.AllowedCssProperties.SetEquals(project.Profile.AllowedCssProperties)&&loaded.Profile.AllowInlineStyles&&loaded.Options==options);
+        var restored=loaded.Workspace.ViewFor(BookSide.Revision,"book.xhtml");Check(restored.Editor==EditorView.Split&&restored.ActiveSubview==EditorView.Code&&restored.Selection!.Anchor.SourceOffset==20&&restored.Selection.Active.SourceOffset==8&&restored.CodeReading?.Fraction==.25&&restored.DesignReading?.Fraction==.5&&loaded.Workspace.Documents.ContainsKey("Revision:nav.xhtml")&&loaded.Workspace.OpenDocuments[BookSide.Revision].SequenceEqual(new[]{"nav.xhtml","book.xhtml"})&&loaded.Workspace.PdfView.ViewportY==.4&&loaded.Workspace.PdfView.Zoom==1.3);
+        Check(loaded.PdfBytes!.SequenceEqual(pdf)&&before.Resources.All(r=>loaded.Before!.Resources[r.Key].SequenceEqual(r.Value))&&after.Resources.All(r=>loaded.After!.Resources[r.Key].SequenceEqual(r.Value))&&ComparisonEngine.Compare(loaded.Before!,loaded.After!,loaded.Options).Changes.Select(item=>item.Fingerprint).SequenceEqual(comparison.Changes.Select(item=>item.Fingerprint)));
+    }
+    finally{File.Delete(path);}
+});
+await Test("Versioned review state rejects invalid profile collections calibration entries and comparison scope before changing files", async () =>
+{
+    foreach(var field in new[]{"AllowedElements","AllowedAttributes","AllowedClasses","AllowedCssProperties","AllowedMetadata","AllowedMetadataProperties","null-anchor","unknown-scope"})
+    {
+        var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");try
+        {
+            await new ReviewProject().SaveAsync(path);using(var zip=ZipFile.Open(path,ZipArchiveMode.Update)){var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode json;using(var stream=entry.Open())json=System.Text.Json.Nodes.JsonNode.Parse(stream)!;if(field=="null-anchor")json["Mapping"]!["Anchors"]=new System.Text.Json.Nodes.JsonArray((System.Text.Json.Nodes.JsonNode?)null);else if(field=="unknown-scope")json["Options"]!["Scope"]=999;else json["Profile"]![field]=null;entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(Encoding.UTF8.GetBytes(json.ToJsonString()));}
+            var bytes=await File.ReadAllBytesAsync(path);var rejected=false;try{await ReviewProject.LoadAsync(path);}catch(InvalidDataException ex){rejected=ex.Message.Contains(field=="null-anchor"?"calibration anchor":field=="unknown-scope"?"comparison scope":field)&&ex.Message.Contains("not been opened or changed");}Check(rejected&&(await File.ReadAllBytesAsync(path)).SequenceEqual(bytes),field);
+        }
+        finally{File.Delete(path);}
+    }
+});
+
 await Test("Workspace layout slots normalize and isolate sizes tabs source renderers and defaults without touching document state", async () =>
 {
     var state=new WorkspaceState {Mode=WorkMode.Compare,Flow=DocumentFlow.Continuous,Scope=BookViewScope.EntireEpub};var preset=WorkspaceLayouts.Default(WorkspaceLayoutKind.Compare);preset.NavigatorPinned=true;preset.Tools.NavigatorWidth=999;preset.Tools.InspectorWidth=double.NaN;preset.Tools.BottomHeight=-5;preset.Tools.ToolTab=99;preset.TwoWayWeights=[1,3];preset.Sources[BookSide.Revision]=new() {Editor=EditorView.Split,Stacked=true,SplitRatio=99};state.LayoutPresets[WorkspaceLayoutKind.Compare]=preset;

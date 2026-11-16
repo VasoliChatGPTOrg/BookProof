@@ -106,6 +106,7 @@ public sealed partial class WorkspaceState
     public Dictionary<BookSide,DocumentPresentation> Presentations {get;set;}=[];
     public DocumentPresentation PresentationFor(BookSide side)
     {if(!Presentations.TryGetValue(side,out var value))Presentations[side]=value=new();return value;}
+    public Dictionary<BookSide,List<string>> OpenDocuments {get;set;}=[];
     public Dictionary<BookSide,string> ActiveResources { get; set; }=[];
     public Dictionary<BookSide,string> ReadingResources {get;set;}=[];
     public Dictionary<BookSide,string> CodeReadingResources {get;set;}=[];

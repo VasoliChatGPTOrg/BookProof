@@ -15,22 +15,21 @@
 ## Feature workflow
 
 - Implement requirements from `docs/design/FEATURES.md` one feature at a time.
-- Verify the behavior before removing an item from the active list. Preserve its ID and verification evidence in `docs/design/COMPLETED.md`.
+- Implement one feature and write its tests before moving to the next. Preserve its ID in `docs/design/COMPLETED.md`; explicitly mark verification pending until the batch checkpoint passes.
 - Commit completed work and push after every commit. The active delivery branch is `main`.
 - Preserve book content, read-only originals, valid drafts, and unrelated edits while changing views or adding features.
 
 ## CI pipeline
 
-- After a feature's focused checks pass, commit and push it, then work on the next feature while GitHub Actions runs.
-- While no GitHub runner is available, continue the feature loop with local verification. Run the complete local test suite after at most fifteen completed features and fix its failures before continuing. Keep the last full-suite checkpoint and remote CI unavailability explicit; do not claim remote verification.
+- Per the user's latest instruction, commit and push each implemented feature without running per-feature builds, tests, or verification. Add meaningful tests with the implementation.
+- After every ten implemented features, run the complete local build/test/check suite and fix all failures before beginning the next batch. Continue independently of unavailable GitHub runners; do not claim remote verification.
 - Record the last complete local checkpoint and the next mandatory threshold in `docs/design/LOOP-STATUS.md`.
 - Track remote CI results by commit SHA. Inspect failed job logs, fix the cause, and push the fix; do not assume the newest push proves earlier checks passed.
-- Keep local checks proportional to the change. If remote CI cannot be read, report the concrete access blocker and run relevant local checks without claiming GitHub verification.
+- Record each batch's feature IDs and pending verification in `docs/design/LOOP-STATUS.md`. Update their evidence after the ten-feature checkpoint. If remote CI cannot be read, report the concrete access blocker.
 
 ## Build checkpoints
 
-- After at most ten completed features, pause feature implementation until the pushed GitHub Actions test job passes; inspect platform publishing/packaging and fix code or packaging failures.
-- The user's fifteen-feature local checkpoint rule above replaces the remote checkpoint requirement while runners are unavailable. Resume remote checkpoints when runners become available.
+- The user's latest ten-feature local batch rule replaces the earlier per-feature checks and fifteen-feature fallback. Do not stop between features for a build or test run.
 - Pause for code/build/test/packaging failures and fix them before proceeding. The user explicitly permits continuing features while GitHub artifact storage quota alone blocks upload; keep that delivery failure visible, require passing tests, and never treat unrelated upload failures as a quota exception.
 - Use the GitHub connector's GET fetch for workflow runs and job logs when direct `gh` API access is blocked. The generic fetch supports push-run collections; the commit-workflow wrapper only lists pull-request runs.
 - Maintain the generated full checkbox table, including every completed and remaining feature, in the active TODO document as well as CHECKLIST.md.
