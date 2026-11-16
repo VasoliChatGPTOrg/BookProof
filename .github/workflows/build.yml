@@ -94,6 +94,10 @@ jobs:
         if: vars.BOOKPROOF_SELF_HOSTED != 'true'
         with:
           python-version: '3.x'
+      - name: Verify runner image checksums with Windows PowerShell
+        if: matrix.rid == 'win-x64'
+        shell: powershell
+        run: .\tests\runners\Test-ImageManifest.ps1
       - name: Publish self-contained app
         run: dotnet publish src/BookProof.App -c Release -r ${{ matrix.rid }} --self-contained true -p:BuildVersion=${{ needs.prepare.outputs.version }} -o artifacts/publish/${{ matrix.rid }}
       - name: Package versioned download

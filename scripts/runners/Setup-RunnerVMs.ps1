@@ -45,6 +45,16 @@ function Get-Download([uri]$Url,[string]$Path) {
     Invoke-WebRequest $Url -UseBasicParsing -OutFile ($Path + '.partial')
     Move-Item ($Path + '.partial') $Path
 }
+function Get-Sha256FromManifest([string]$Path,[string]$Name) {
+    # Windows PowerShell may expose Invoke-WebRequest.Content as bytes. Always parse the downloaded file as text.
+    $hashes = @()
+    foreach ($line in [IO.File]::ReadAllLines([IO.Path]::GetFullPath($Path),[Text.Encoding]::UTF8)) {
+        $entry = [regex]::Match($line,'^([a-fA-F0-9]{64})[ \t]+\*?(?:\./)?([^ \t\r\n]+)[ \t]*$')
+        if ($entry.Success -and $entry.Groups[2].Value -ceq $Name) { $hashes += $entry.Groups[1].Value.ToLowerInvariant() }
+    }
+    if ($hashes.Count -ne 1) { throw "Expected exactly one SHA-256 entry for '$Name' in '$Path'; found $($hashes.Count). Inspect the saved manifest; checksum validation was not bypassed." }
+    return $hashes[0]
+}
 function Invoke-VMware([string]$Tool,[string[]]$Arguments) {
     & $Tool @Arguments
     if ($LASTEXITCODE -ne 0) { throw "VMware command failed: $Tool (exit $LASTEXITCODE)" }
@@ -315,11 +325,12 @@ Write-Host "Windows ISO SHA-256: $((Get-FileHash $windowsIso -Algorithm SHA256).
 $ubuntuBase = 'https://cloud-images.ubuntu.com/noble/current'
 $ubuntuName = 'noble-server-cloudimg-amd64.vmdk'
 $ubuntuDisk = Join-Path $cache $ubuntuName
-$sums = (Invoke-WebRequest "$ubuntuBase/SHA256SUMS" -UseBasicParsing).Content
-$expected = [regex]::Match($sums,'(?im)^([a-f0-9]{64})\s+\*?' + [regex]::Escape($ubuntuName) + '\s*$')
-if (-not $expected.Success) { throw 'Ubuntu did not publish the expected VMDK checksum.' }
+$ubuntuSums = Join-Path $cache 'Ubuntu-SHA256SUMS'
+Invoke-WebRequest "$ubuntuBase/SHA256SUMS" -UseBasicParsing -OutFile ($ubuntuSums + '.partial')
+Move-Item ($ubuntuSums + '.partial') $ubuntuSums -Force
+$expected = Get-Sha256FromManifest $ubuntuSums $ubuntuName
 Get-Download "$ubuntuBase/$ubuntuName" $ubuntuDisk
-if ((Get-FileHash $ubuntuDisk -Algorithm SHA256).Hash -ne $expected.Groups[1].Value) { throw 'Ubuntu VMDK checksum mismatch.' }
+if ((Get-FileHash $ubuntuDisk -Algorithm SHA256).Hash -ne $expected) { throw "Ubuntu VMDK checksum mismatch. Remove only the cached '$ubuntuDisk' and rerun with the same -Root to download it again. Keep the Windows ISO." }
 New-Item -ItemType Directory $vmWindows,$vmLinux | Out-Null
 Invoke-VMware $diskManager @('-c','-s',"${DiskGB}GB",'-a','lsilogic','-t','0',(Join-Path $vmWindows 'system.vmdk'))
 Invoke-VMware $diskManager @('-r',$ubuntuDisk,'-t','0',(Join-Path $vmLinux 'system.vmdk'))

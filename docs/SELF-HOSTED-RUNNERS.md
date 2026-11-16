@@ -27,6 +27,22 @@ archives require their published SHA-256 digest; Python and Visual C++ installer
 also receive Windows signature checks. No GitHub PAT or runner registration token
 is embedded in either setup ISO.
 
+If an older script stops with `Ubuntu did not publish the expected VMDK checksum`,
+update the script and rerun with the **same Root**. The failure occurs before VM
+directories are created. Keep `Downloads` and the Windows ISO: existing downloads
+are reused. The updated script saves `Downloads/Ubuntu-SHA256SUMS` and reads UTF-8
+text explicitly, avoiding PowerShell byte-array `.Content` responses. It requires
+exactly one checksum for the requested filename and never skips hash validation.
+If the moving Ubuntu `current` image changed since a cached VMDK was downloaded,
+remove only that cached VMDK and rerun; retain the Windows ISO. Do not remove or
+overwrite already-created VM directories.
+
+Run the portable parser/manifest regression check without provisioning:
+
+```powershell
+powershell.exe -NoProfile -File .\tests\runners\Test-ImageManifest.ps1
+```
+
 ## Guest preparation and registration
 
 A temporary guest password is requested securely, then necessarily written into
