@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**99 completed · 92 remaining · 191 total**
+**100 completed · 91 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -22,7 +22,7 @@
 | ☑ | Find and replace | 7 | 0 |
 | ☐ | Validation | 3 | 6 |
 | ☐ | Projects and export | 4 | 6 |
-| ☐ | Themes and icons | 5 | 9 |
+| ☐ | Themes and icons | 6 | 8 |
 | ☐ | Accessibility and performance | 1 | 10 |
 <!-- checklist-summary:end -->
 
@@ -207,7 +207,6 @@ Acceptance: Save/reopen retains project content and supported state; failures/ca
 - [ ] THEME-10 Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast.
 - [ ] THEME-11 Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately.
 - [ ] THEME-12 Every status uses shape/text as well as color; themes must preserve Accept/Reject/Reviewed/Warning meanings.
-- [ ] THEME-13 Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding.
 - [ ] THEME-14 Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI.
 
 Acceptance: Check Light/Dark/System, shared icon paths, readable text/diff/caret, floating windows, and unchanged exported content.
@@ -253,7 +252,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**99 completed · 92 remaining · 191 total**
+**100 completed · 91 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -437,7 +436,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [THEME-10](FEATURES.md) | Themes and icons | Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast. |
 | ☐ | [THEME-11](FEATURES.md) | Themes and icons | Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately. |
 | ☐ | [THEME-12](FEATURES.md) | Themes and icons | Every status uses shape/text as well as color; themes must preserve Accept/Reject/Reviewed/Warning meanings. |
-| ☐ | [THEME-13](FEATURES.md) | Themes and icons | Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding. |
+| ☑ | [THEME-13](COMPLETED.md) | Themes and icons | Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding. |
 | ☐ | [THEME-14](FEATURES.md) | Themes and icons | Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI. |
 | ☐ | [QUALITY-01](FEATURES.md) | Accessibility and performance | Ribbon, menus, document tabs, status actions, and panels support keyboard navigation with visible focus and logical ordering. |
 | ☐ | [QUALITY-02](FEATURES.md) | Accessibility and performance | Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view. |

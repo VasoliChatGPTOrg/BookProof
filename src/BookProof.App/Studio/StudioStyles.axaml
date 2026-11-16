@@ -3,11 +3,13 @@
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Studio.Brand.Background">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.Brand.Ink">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#8A5800</SolidColorBrush><SolidColorBrush x:Key="Studio.Disabled">#9CA5B2</SolidColorBrush><SolidColorBrush x:Key="Studio.SelectedForeground">#0057CC</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Selection">#E3F0FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Success">#16763B</SolidColorBrush><SolidColorBrush x:Key="Studio.Danger">#B42332</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#FCE4E6</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.DeleteText">#7F1D2D</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertBackground">#E0F1E4</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertText">#13512A</SolidColorBrush><SolidColorBrush x:Key="Studio.Canvas">#F0F2F6</SolidColorBrush><SolidColorBrush x:Key="Studio.Surface">#FFFFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Foreground">#263244</SolidColorBrush><SolidColorBrush x:Key="Studio.Muted">#5C6675</SolidColorBrush><SolidColorBrush x:Key="Studio.Border">#D7DDE6</SolidColorBrush><SolidColorBrush x:Key="Studio.Accent">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.Source">#F5F7FA</SolidColorBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Studio.Brand.Background">#80B4FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Brand.Ink">#171B22</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#F3C06B</SolidColorBrush><SolidColorBrush x:Key="Studio.Disabled">#596272</SolidColorBrush><SolidColorBrush x:Key="Studio.SelectedForeground">#80B4FF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Selection">#243C5A</SolidColorBrush><SolidColorBrush x:Key="Studio.Success">#78D99E</SolidColorBrush><SolidColorBrush x:Key="Studio.Danger">#FF949E</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#542B34</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.DeleteText">#FFCED3</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertBackground">#213F32</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertText">#AAE5BB</SolidColorBrush><SolidColorBrush x:Key="Studio.Canvas">#171B22</SolidColorBrush><SolidColorBrush x:Key="Studio.Surface">#222730</SolidColorBrush><SolidColorBrush x:Key="Studio.Foreground">#E4E8EF</SolidColorBrush><SolidColorBrush x:Key="Studio.Muted">#B0BAC9</SolidColorBrush><SolidColorBrush x:Key="Studio.Border">#414A58</SolidColorBrush><SolidColorBrush x:Key="Studio.Accent">#80B4FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Source">#292F39</SolidColorBrush>
@@ -28,7 +30,8 @@
   <Style Selector="Window.studio Border.studio-surface"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/></Style>
   <Style Selector="Window.studio Border.studio-source"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
   <Style Selector="Window.studio Border.studio-group"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/></Style>
-  <Style Selector="Window.studio Border.studio-logo"><Setter Property="Background" Value="#0057CC"/></Style>
+  <Style Selector="Window.studio Border.studio-logo"><Setter Property="Background" Value="{DynamicResource Studio.Brand.Background}"/></Style>
+  <Style Selector="Window.studio Path.studio-brand-mark"><Setter Property="Fill" Value="{DynamicResource Studio.Brand.Ink}"/></Style>
   <Style Selector="Window.studio Border.studio-paper"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/></Style>
   <Style Selector="Window.studio Border.studio-scan"><Setter Property="Background" Value="#E9E4DA"/></Style>
   <Style Selector="Window.studio Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Foreground}"/></Style>

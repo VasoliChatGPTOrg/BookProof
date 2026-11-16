@@ -87,7 +87,7 @@ public sealed partial class StudioWindow : Window
     private Control BuildTitle()
     {
         var header = new Grid { ColumnDefinitions = new("Auto,*,Auto"), Margin = new Thickness(12,4) };
-        var logo = new Border { Classes = { "studio-logo" }, CornerRadius = new CornerRadius(4), Padding = new Thickness(6,0), Child = new TextBlock { Text = "B", FontSize = 21, FontWeight = FontWeight.Bold, Foreground = Brushes.White } };
+        var logo=Named("StudioBrandMark",BrandMark.Create());
         ProjectLabel = Named("StudioProjectTitle", Text(Preview.Title)); SaveLabel = Named("StudioSaveState", Text("Preview", "muted"));
         header.Children.Add(Row(logo, Text("BookProof", "brand"), Text("│", "muted"), ProjectLabel, SaveLabel));
         var search=OutlineCommand("command-search","Search commands…","search");search.Width=250;search.HorizontalContentAlignment=HorizontalAlignment.Left;

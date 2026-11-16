@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">BookProof application mark</title>
+  <rect width="24" height="24" rx="4" fill="#0057CC"/>
+  <path id="mark" fill="#FFFFFF" fill-rule="evenodd" d="M6 4H12.4C16.1 4 18 5.7 18 8.2C18 9.8 17.2 11.1 15.8 11.7C17.6 12.2 18.7 13.5 18.7 15.4C18.7 18.2 16.5 20 12.5 20H6Z M9.2 6.8V10.5H12C13.9 10.5 14.8 9.9 14.8 8.6C14.8 7.4 13.9 6.8 12.1 6.8Z M9.2 13.1V17.2H12.3C14.4 17.2 15.4 16.5 15.4 15.1C15.4 13.8 14.4 13.1 12.3 13.1Z"/>
+</svg>

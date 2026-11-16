@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**99 completed · 92 remaining · 191 total**
+**100 completed · 91 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -190,7 +190,7 @@ to check freshness without changing files.
 | ☐ | [THEME-10](FEATURES.md) | Themes and icons | Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast. |
 | ☐ | [THEME-11](FEATURES.md) | Themes and icons | Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately. |
 | ☐ | [THEME-12](FEATURES.md) | Themes and icons | Every status uses shape/text as well as color; themes must preserve Accept/Reject/Reviewed/Warning meanings. |
-| ☐ | [THEME-13](FEATURES.md) | Themes and icons | Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding. |
+| ☑ | [THEME-13](COMPLETED.md) | Themes and icons | Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding. |
 | ☐ | [THEME-14](FEATURES.md) | Themes and icons | Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI. |
 | ☐ | [QUALITY-01](FEATURES.md) | Accessibility and performance | Ribbon, menus, document tabs, status actions, and panels support keyboard navigation with visible focus and logical ordering. |
 | ☐ | [QUALITY-02](FEATURES.md) | Accessibility and performance | Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view. |

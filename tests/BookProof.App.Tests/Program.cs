@@ -2483,6 +2483,22 @@ Test("PDF night display cannot be replaced by a late original-color page request
     var input=studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();input.Value=2;Dispatcher.UIThread.RunJobs();var old=studio.PdfRenderTask;Pump(entered.Task);var night=studio.ExecuteAsync("pdf-night-colors");input.Value=1;Dispatcher.UIThread.RunJobs();Pump(studio.PdfRenderTask);var image=studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();Check(studio.State.PdfView.NightColors&&PdfPixel((Avalonia.Media.Imaging.Bitmap)image.Source!,1).Red<=28);gate.Set();Pump(old);Pump(night);Check(studio.Session.Project.PdfPage==1&&studio.State.PdfView.NightColors&&PdfPixel((Avalonia.Media.Imaging.Bitmap)image.Source!,1).Red<=28);studio.CloseTestSession();
 });
 
+Test("Brand logo uses an independent vector asset with live themed contrast at compact sizes", () =>
+{
+    var studio=new StudioWindow("edit",false);studio.Show();var logo=studio.FindControl<Border>("StudioBrandMark")!;var mark=logo.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();var geometry=mark.Data;var light=default(Avalonia.Media.Color);var dark=default(Avalonia.Media.Color);
+    double Luminance(Avalonia.Media.Color color){double Linear(byte value){var x=value/255d;return x<=.04045?x/12.92:Math.Pow((x+.055)/1.055,2.4);}return .2126*Linear(color.R)+.7152*Linear(color.G)+.0722*Linear(color.B);}
+    double Contrast(Avalonia.Media.Color a,Avalonia.Media.Color b){var x=Luminance(a);var y=Luminance(b);return (Math.Max(x,y)+.05)/(Math.Min(x,y)+.05);}
+    foreach(var theme in new[]{"light","dark","light"})
+    {
+        Pump(studio.ExecuteAsync("theme-"+theme));Dispatcher.UIThread.RunJobs();studio.UpdateLayout();var ink=(Avalonia.Media.ISolidColorBrush)mark.Fill!;var background=(Avalonia.Media.ISolidColorBrush)logo.Background!;var canvas=(Avalonia.Media.ISolidColorBrush)studio.Background!;
+        Check(ink.Opacity==1&&background.Opacity==1&&ink.Color.A==255&&background.Color.A==255&&Contrast(ink.Color,background.Color)>=4.5&&Contrast(background.Color,canvas.Color)>=3,$"Brand contrast failed in {theme}");Check(ReferenceEquals(geometry,mark.Data)&&!mark.Classes.Contains("studio-icon")&&mark.Stroke==null&&Avalonia.Automation.AutomationProperties.GetAccessibilityView(logo)==Avalonia.Automation.AccessibilityView.Raw&&!logo.GetVisualDescendants().OfType<TextBlock>().Any());
+        if(theme=="light")light=ink.Color;else dark=ink.Color;
+        foreach(var size in new[]{16,20,24,26}){logo.Width=logo.Height=size;studio.UpdateLayout();Check(logo.Bounds.Width==size&&logo.Bounds.Height==size&&mark.Bounds.Width>0&&mark.Bounds.Height>0);}
+        if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures){Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"brand-"+theme+".png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+    }
+    Check(light!=dark);studio.CloseTestSession();
+});
+
 Test("Appearance persists and native System restores OS tracking", () =>
 {
     StudioAppearance.SettingsPath = Path.Combine(temp, "appearance.json");
