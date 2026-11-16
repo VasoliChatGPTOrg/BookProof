@@ -128,7 +128,13 @@ public sealed partial class StudioWindow
         foreach(var id in new[]{"current-html","entire-epub","continuous"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsEnabled=!_pdfFocused;
         foreach(var id in new[]{"view-code","view-split","view-design"})foreach(var control in Commands.GetValueOrDefault(id)??[])control.IsVisible=!_pdfFocused;
         foreach(var (id,view) in new[]{("view-code",EditorView.Code),("view-split",EditorView.Split),("view-design",EditorView.Design)})
-            foreach(var control in Commands.GetValueOrDefault(id)??[])control.Classes.Set("studio-editor-active",State.Editor==view);
+            foreach(var control in Commands.GetValueOrDefault(id)??[])
+            {
+                var active=!_pdfFocused&&State.ActivePath is {} path&&Session.BookFor(State.ActiveSide)?.Resources.ContainsKey(path)==true&&State.Editor==view;control.Classes.Set("studio-editor-active",active);
+                AutomationProperties.SetName(control,view+" view"+(active?" (active)":""));
+                var description=view switch {EditorView.Code=>"Show the current resource as source code.",EditorView.Split=>"Show linked Code and Design for the current HTML.",_=>"Show the current HTML in Design."};
+                AutomationProperties.SetHelpText(control,(active?"Active view. ":"")+description+" View changes preserve drafts."+(control.IsEnabled?"":" Select an HTML resource first."));
+            }
     }
     private async Task MoveLiveChangeAsync(int delta)
     {

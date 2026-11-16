@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**119 completed · 72 remaining · 191 total**
+**120 completed · 71 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -193,7 +193,7 @@ to check freshness without changing files.
 | ☑ | [THEME-13](COMPLETED.md) | Themes and icons | Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding. |
 | ☑ | [THEME-14](COMPLETED.md) | Themes and icons | Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI. |
 | ☐ | [QUALITY-01](FEATURES.md) | Accessibility and performance | Ribbon, menus, document tabs, status actions, and panels support keyboard navigation with visible focus and logical ordering. |
-| ☐ | [QUALITY-02](FEATURES.md) | Accessibility and performance | Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view. |
+| ☑ | [QUALITY-02](COMPLETED.md) | Accessibility and performance | Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view. |
 | ☐ | [QUALITY-03](FEATURES.md) | Accessibility and performance | Selection, problem, and save announcements do not flood screen readers on every scroll or keystroke. |
 | ☐ | [QUALITY-04](FEATURES.md) | Accessibility and performance | Support font/DPI scaling without clipping small status actions; discreet artwork still has usable hit targets. |
 | ☐ | [QUALITY-05](FEATURES.md) | Accessibility and performance | Centralize UI strings for English/Serbian localization and respect Ctrl/Cmd conventions without changing the book language. |

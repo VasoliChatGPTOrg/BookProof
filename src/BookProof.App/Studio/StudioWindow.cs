@@ -159,7 +159,7 @@ public sealed partial class StudioWindow : Window
         fields.Children.Add(InspectorField("Tag",Named("StudioParagraphTag",Text("—"))));
         fields.Children.Add(Cmd("modify-style","Modify style…","stylesheet"));
         fields.Children.Add(Row(IconCommand("bold", "Bold", "bold"), IconCommand("italic", "Italic", "italic"), IconCommand("underline", "Underline", "underline")));
-        fields.Children.Add(Row(IconCommand("align-left", "Left", "align-left"), IconCommand("align-center", "Center", "align-center"), IconCommand("justify", "Justify", "justify")));
+        fields.Children.Add(Row(IconCommand("align-left", "Align left", "align-left"), IconCommand("align-center", "Align center", "align-center"), IconCommand("justify", "Justify", "justify")));
         tabs.Items.Add(new TabItem { Header = "Text", Content = fields });
         tabs.Items.Add(new TabItem { Header = "Structure", Content = new Grid {Margin=new Thickness(0,10),Children={
             Named("StudioParagraphStructure",new TextBlock { Text="Select a paragraph to inspect its structure.", TextWrapping=TextWrapping.Wrap }),

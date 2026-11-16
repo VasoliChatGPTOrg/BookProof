@@ -2569,6 +2569,40 @@ Test("Validation JSON report write failures restore controls and concurrent edit
     studio.ReportWriteOverride=null;Pump(studio.ExecuteAsync("report"));Check(File.Exists(path)&&studio.Commands["report"].All(control=>!control.Classes.Contains("studio-file-error"))&&buffer.Modified);studio.CloseTestSession();
 });
 
+Test("Accessible command names identify active Code Design and Split independently of tooltips and name focused source owners", () =>
+{
+    var studio=new StudioWindow("compare",false);studio.Show();Check(new[]{"view-code","view-design","view-split"}.SelectMany(id=>studio.Commands[id]).All(control=>!Avalonia.Automation.AutomationProperties.GetName(control)!.Contains("(active)")));Pump(studio.LoadBookAsync(BookSide.Original,NavigationBook()));Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));
+    foreach(var view in new[]{EditorView.Code,EditorView.Split,EditorView.Design})
+    {
+        Pump(studio.ExecuteAsync("view-"+view.ToString().ToLowerInvariant()));
+        foreach(var candidate in new[]{EditorView.Code,EditorView.Split,EditorView.Design})
+        {
+            var control=studio.Commands["view-"+candidate.ToString().ToLowerInvariant()].OfType<Button>().Single();ToolTip.SetTip(control,null);var peer=Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(control)!;
+            Check(peer.GetName()==candidate+" view"+(candidate==view?" (active)":"")&&peer.GetHelpText().Contains("preserve drafts")&&peer.GetHelpText().Contains("Active view.")==(candidate==view));
+        }
+        if(view!=EditorView.Design)
+        {
+            var editor=studio.CodeEditors["Revision:book.xhtml"];var peer=Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(editor)!;var area=Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(editor.TextArea)!;Check(peer.GetName()=="Revision source code · book.xhtml · Editable draft"&&area.GetName()==peer.GetName());
+        }
+    }
+    studio.ActivateBookSource(BookSide.Original,"book.xhtml");Pump(studio.ExecuteAsync("view-code"));Check(Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(studio.CodeEditors["Original:book.xhtml"])!.GetName().Contains("Read-only"));
+    studio.PdfRenderer=new PdfPageCache((_,page)=>PdfPng(80+page));Pump(studio.LoadLivePdfAsync(File.ReadAllBytes(Path.Combine(root,"samples/source.pdf")),"accessible-scan.pdf"));Pump(studio.ExecuteAsync("three-way"));studio.ActivatePdfSource();Check(new[]{"view-code","view-design","view-split"}.SelectMany(id=>studio.Commands[id]).All(control=>!control.IsVisible&&!Avalonia.Automation.AutomationProperties.GetName(control)!.Contains("(active)")));studio.CloseTestSession();
+});
+Test("Accessible icon commands retain meaningful automation peer names with tooltips removed across ribbon panels and live PDF controls", () =>
+{
+    var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);Pump(studio.ExecuteAsync("three-way"));var count=0;
+    foreach(var theme in new[]{"theme-light","theme-dark"})foreach(var index in Enumerable.Range(1,studio.Ribbon.Items.Count-1))
+    {
+        Pump(studio.ExecuteAsync(theme));studio.Ribbon.SelectedIndex=index;studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
+        var commands=studio.Commands.Values.SelectMany(controls=>controls).OfType<Button>().ToHashSet();
+        foreach(var button in studio.GetVisualDescendants().OfType<Button>().Where(button=>commands.Contains(button)&&button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Any()))
+        {
+            ToolTip.SetTip(button,null);var peer=Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(button);var name=peer?.GetName();Check(!string.IsNullOrWhiteSpace(name)&&name.Length>=3,$"Unnamed icon command {button.Tag??button.Name??button.GetType().Name}");count++;
+        }
+    }
+    Check(count>=40,"Too few live icon controls were audited");studio.CloseTestSession();
+});
+
 Test("Document states expose active sources read-only roles and dirty invalid drafts without changing inputs or losing selection", () =>
 {
     var studio=new StudioWindow("compare",false);studio.Show();var original=NavigationBook();var revision=NavigationBook();var bytes=original.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());Pump(studio.LoadBookAsync(BookSide.Original,original));Pump(studio.LoadBookAsync(BookSide.Revision,revision));studio.State.ViewFor(BookSide.Original,"book.xhtml").Editor=EditorView.Code;Pump(studio.ExecuteAsync("view-code"));

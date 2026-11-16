@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**119 completed · 72 remaining · 191 total**
+**120 completed · 71 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -23,7 +23,7 @@
 | ☐ | Validation | 5 | 4 |
 | ☐ | Projects and export | 6 | 4 |
 | ☐ | Themes and icons | 10 | 4 |
-| ☐ | Accessibility and performance | 3 | 8 |
+| ☐ | Accessibility and performance | 4 | 7 |
 <!-- checklist-summary:end -->
 
 Updated: 2026-11-16. Requirements come from the conversation and the
@@ -197,7 +197,6 @@ Acceptance: Check Light/Dark/System, shared icon paths, readable text/diff/caret
 ## 16. Accessibility, localization, and performance — P1/P2 — All screens
 
 - [ ] QUALITY-01 Ribbon, menus, document tabs, status actions, and panels support keyboard navigation with visible focus and logical ordering.
-- [ ] QUALITY-02 Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view.
 - [ ] QUALITY-03 Selection, problem, and save announcements do not flood screen readers on every scroll or keystroke.
 - [ ] QUALITY-04 Support font/DPI scaling without clipping small status actions; discreet artwork still has usable hit targets.
 - [ ] QUALITY-05 Centralize UI strings for English/Serbian localization and respect Ctrl/Cmd conventions without changing the book language.
@@ -233,7 +232,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**119 completed · 72 remaining · 191 total**
+**120 completed · 71 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -420,7 +419,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☑ | [THEME-13](COMPLETED.md) | Themes and icons | Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding. |
 | ☑ | [THEME-14](COMPLETED.md) | Themes and icons | Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI. |
 | ☐ | [QUALITY-01](FEATURES.md) | Accessibility and performance | Ribbon, menus, document tabs, status actions, and panels support keyboard navigation with visible focus and logical ordering. |
-| ☐ | [QUALITY-02](FEATURES.md) | Accessibility and performance | Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view. |
+| ☑ | [QUALITY-02](COMPLETED.md) | Accessibility and performance | Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view. |
 | ☐ | [QUALITY-03](FEATURES.md) | Accessibility and performance | Selection, problem, and save announcements do not flood screen readers on every scroll or keystroke. |
 | ☐ | [QUALITY-04](FEATURES.md) | Accessibility and performance | Support font/DPI scaling without clipping small status actions; discreet artwork still has usable hit targets. |
 | ☐ | [QUALITY-05](FEATURES.md) | Accessibility and performance | Centralize UI strings for English/Serbian localization and respect Ctrl/Cmd conventions without changing the book language. |
