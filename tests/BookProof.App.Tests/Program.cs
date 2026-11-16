@@ -24,6 +24,11 @@ Directory.CreateDirectory(temp);
 Environment.SetEnvironmentVariable("XDG_DATA_HOME", temp);
 BookProof.App.App.ConfigureFonts(AppBuilder.Configure<BookProof.App.App>().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).UseSkia()).SetupWithoutStarting();
 var root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../"));
+if(args.Length==2&&args[0]=="--capture-dark-workspaces")
+{
+    try{WorkspaceCapture.Run(args[1]);return 0;}
+    finally{Directory.Delete(temp,true);}
+}
 var project = new ReviewProject
 {
     Before = Task.Run(() => Book.LoadAsync(Path.Combine(root, "samples/original.html"))).GetAwaiter().GetResult(),

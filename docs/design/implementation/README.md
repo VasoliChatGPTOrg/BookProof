@@ -1,13 +1,19 @@
 # Native application captures
 
-These images were rendered from the actual Avalonia workspace on 14 November
-2026 using Avalonia Headless with Skia and the repository's sample book. They
+These images were rendered from the actual Avalonia workspace using Avalonia
+Headless with Skia and the repository's sample book. Original captures date from
+14 November 2026; the dark workspace set was refreshed on 16 November 2026. They
 document the implementation and do not replace [M08](../mockups/08-compare-contextual-status.png)
 as the design reference. Native OS window decorations are not part of these
 captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md).
 
 | View | Capture |
 |---|---|
+| Dark Home/Edit with semantic style selection and separate dark reading paper | [Dark Edit](dark-edit-design.png) |
+| Dark production Code/Design workspace, shared source and contextual switch | [Dark Split](dark-edit-split.png) |
+| Dark comparison, original/revision diff, correction and Inspector | [Dark Compare](dark-compare-design.png) |
+| Three full sources with original PDF scan colors | [Dark three-way](dark-three-way.png) |
+| Same three-source workspace with independent display-only PDF night colors | [Dark three-way, night PDF](dark-three-way-night.png) |
 | View-only paper size, margins, reflow and zoom with reset | [Document view preferences](document-view-preferences.png) |
 | Original/revision comparison and compact task ribbon | [Compare](compare.png) |
 | Home ribbon, semantic style gallery, selected paragraph, and Inspector | [Home and styles](home-styles.png) |
@@ -41,6 +47,26 @@ Changes and Correction without discarding drafts.
 
 See [the style policy](../STYLES.md) for CSS generation and current renderer
 limitations, and [verification](../../../VALIDATION.md) for test evidence.
+
+The five dark captures use the production UI and bundled demo data, not `--mockup`.
+The original is HTML and the revision is EPUB; the full third pane is the source
+PDF. They deliberately preserve actual counts, warnings, selections, enabled states
+and remaining limitations. Source XML syntax still has low-contrast dark colors;
+THEME-03 remains pending. These images do not certify all THEME-02/03/10/11 work.
+The capture routine verifies that book resources/PDF bytes stay unchanged and no
+draft is created. Night colors change only display preferences.
+
+Regenerate the set from the repository root on a supported native test host:
+
+```bash
+dotnet build BookProof.slnx -c Release -m:1
+dotnet run --project tests/BookProof.App.Tests -c Release --no-build -- --capture-dark-workspaces docs/design/implementation
+```
+
+The command waits for navigation, position and PDF tasks to settle, requires the
+actual dark production window, and saves five full-window PNGs without OS chrome.
+It writes only the documented capture filenames; ordinary test runs do not create
+these images.
 
 View → Theme → Dark document paper changes the reading surface independently of
 Light/Dark/System application appearance. Light paper retains book colors; dark

@@ -1,6 +1,6 @@
 # BookProof mockup catalog and design direction
 
-Updated: 2026-11-14. This is the design specification, not a claim that every
+Updated: 2026-11-16. This is the design specification, not a claim that every
 illustrated feature is implemented. Contemporary Word is the primary UX reference;
 comparison draws on WinMerge, the workspace on Visual Studio/JetBrains, EPUB tools
 on Calibre, and the discreet editor switch on Dreamweaver.
@@ -19,6 +19,15 @@ implement their upper chrome using M08 rather than the rejected switchboard.
 comparison workspace, named styles, and three-way PDF view alongside this design
 specification. They are verification captures rather than additional generated
 concepts.
+
+Dark production equivalents now cover [Edit](implementation/dark-edit-design.png),
+[Code/Design Split](implementation/dark-edit-split.png),
+[Compare](implementation/dark-compare-design.png), and
+[three-way PDF comparison](implementation/dark-three-way.png), including optional
+[display-only PDF night colors](implementation/dark-three-way-night.png).
+These show real controls, separate paper preferences and the current implementation;
+they do not certify every pending theme/contrast requirement. In particular,
+THEME-03 still tracks the source syntax palette's poor dark contrast.
 
 ## Mockup list
 
@@ -54,8 +63,8 @@ requires an explicit user decision, never an automatic assumption.
    Inspector can collapse in three-way mode to retain readable columns.
 7. PDF is the read-only printed source. Original and revision have distinct roles;
    three-way comparison shows three full panes, not a PDF thumbnail or hidden tab.
-8. **Light/Dark/System is required**, although application mockup images are
-   currently light. Theme floating windows and document surfaces; paper color may
+8. **Light/Dark/System is required**; dark production equivalents are linked
+   above. Theme floating windows and document surfaces; paper color may
    be a separate reading preference without changing exported EPUB CSS.
 9. Icons share geometry and receive theme color through currentColor, native
    Avalonia stroke brushes, or masks. Do not maintain duplicate light/dark paths.

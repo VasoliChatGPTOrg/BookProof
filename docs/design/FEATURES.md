@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**104 completed · 87 remaining · 191 total**
+**105 completed · 86 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -22,7 +22,7 @@
 | ☑ | Find and replace | 7 | 0 |
 | ☐ | Validation | 5 | 4 |
 | ☐ | Projects and export | 4 | 6 |
-| ☐ | Themes and icons | 6 | 8 |
+| ☐ | Themes and icons | 7 | 7 |
 | ☐ | Accessibility and performance | 2 | 9 |
 <!-- checklist-summary:end -->
 
@@ -204,7 +204,6 @@ Acceptance: Save/reopen retains project content and supported state; failures/ca
 - [ ] THEME-10 Check both contact sheets and actual controls at 16/20/24 pixels, different DPI settings, and OS high contrast.
 - [ ] THEME-11 Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately.
 - [ ] THEME-12 Every status uses shape/text as well as color; themes must preserve Accept/Reject/Reviewed/Warning meanings.
-- [ ] THEME-14 Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI.
 
 Acceptance: Check Light/Dark/System, shared icon paths, readable text/diff/caret, floating windows, and unchanged exported content.
 
@@ -248,7 +247,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**104 completed · 87 remaining · 191 total**
+**105 completed · 86 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -433,7 +432,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [THEME-11](FEATURES.md) | Themes and icons | Provide at least 4.5:1 for ordinary UI text and 3:1 for relevant icons/focus against actual backgrounds; treat disabled states separately. |
 | ☐ | [THEME-12](FEATURES.md) | Themes and icons | Every status uses shape/text as well as color; themes must preserve Accept/Reject/Reviewed/Warning meanings. |
 | ☑ | [THEME-13](COMPLETED.md) | Themes and icons | Keep the brand logo as a separate asset with verified contrast rather than masking action icons with branding. |
-| ☐ | [THEME-14](FEATURES.md) | Themes and icons | Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI. |
+| ☑ | [THEME-14](COMPLETED.md) | Themes and icons | Add dark equivalents of key application mockups after theme integration; existing dark icon sheets are not proof of a dark runtime UI. |
 | ☐ | [QUALITY-01](FEATURES.md) | Accessibility and performance | Ribbon, menus, document tabs, status actions, and panels support keyboard navigation with visible focus and logical ordering. |
 | ☐ | [QUALITY-02](FEATURES.md) | Accessibility and performance | Icons have meaningful accessible names; tooltips are not the only explanation. Code/Split/Design announces the active view. |
 | ☐ | [QUALITY-03](FEATURES.md) | Accessibility and performance | Selection, problem, and save announcements do not flood screen readers on every scroll or keystroke. |
