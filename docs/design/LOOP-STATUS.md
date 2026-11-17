@@ -32,7 +32,7 @@ zero steps; test, desktop and release jobs were skipped.
 
 ## Current implementation batch
 
-**9 / 10 features since the verified checkpoint.**
+**10 / 10 features since the verified checkpoint.**
 
 | Feature | Implementation | Verification |
 |---|---|---|
@@ -45,8 +45,10 @@ zero steps; test, desktop and release jobs were skipped.
 | WORK-02 | Nested docking transactions preserving HTML/CSS reading and drafts | Pending checkpoint 131 |
 | SAVE-08 | Validate replacement candidates before guarded draft decisions | Pending checkpoint 131 |
 | DIFF-05 | Noncolor difference shapes and contextual accessible legend | Pending checkpoint 131 |
-Each next feature is implemented with tests, committed and pushed; its test
-execution is deferred until feature 131 completes this batch.
+| DESIGN-08 | Clipboard, invalid-preview and export review-mark isolation | Pending checkpoint 131 |
+The batch is implemented and pushed. Run the complete checkpoint now and fix all
+failures before beginning the requested cleanup phases. No more features should
+be taken from the backlog until that cleanup is complete.
 
 After this batch and all fixes, pause feature work for the requested application
 refactor and documentation reduction, then refactor tests without changing the

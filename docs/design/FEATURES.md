@@ -1,7 +1,7 @@
 # BookProof feature implementation backlog
 
 <!-- checklist-summary:start -->
-**130 completed · 61 remaining · 191 total**
+**131 completed · 60 remaining · 191 total**
 
 [All completed and remaining features](#all-features-completed-and-remaining) · [Standalone table](CHECKLIST.md) · ☑ completed · ☐ remaining
 
@@ -10,7 +10,7 @@
 | ☑ | Application shell | 12 | 0 |
 | ☑ | Workspace state | 10 | 0 |
 | ☑ | Tabs and docking | 10 | 0 |
-| ☐ | WYSIWYG and rendering | 1 | 9 |
+| ☐ | WYSIWYG and rendering | 2 | 8 |
 | ☐ | Pages and EPUB flow | 11 | 1 |
 | ☐ | Source editor | 15 | 1 |
 | ☐ | Content editing | 3 | 14 |
@@ -76,7 +76,6 @@ Acceptance: Moving, floating, hiding, or restoring a panel retains document cont
 - [ ] DESIGN-04 Define the supported CSS subset and a clear fallback; do not present the renderer as an unrestricted browser with complete CSS/JavaScript execution.
 - [ ] DESIGN-05 Support caret placement, selection across inline elements, copy/cut/paste, IME, and Unicode input including Serbian Latin and Cyrillic.
 - [ ] DESIGN-06 Separate neutral proofing typography, EPUB styles, and reading preferences; zoom, dark paper, and reading fonts must not alter exports.
-- [ ] DESIGN-08 Diff and reviewed decorations are view-only and must never become strike/underline tags, classes, or styles in serialized EPUB content.
 - [ ] DESIGN-09 WYSIWYG changes update the shared source model, validation, and comparison with debouncing and reliable transactions.
 - [ ] DESIGN-10 Keep unsupported elements intact, visibly identifiable, and accessible through Code/Structure editing.
 
@@ -222,7 +221,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 <!-- full-checklist:start -->
 ## All features: completed and remaining
 
-**130 completed · 61 remaining · 191 total**
+**131 completed · 60 remaining · 191 total**
 
 ☑ completed · ☐ remaining
 
@@ -267,7 +266,7 @@ against M08 rather than tests that merely repeat the control hierarchy.
 | ☐ | [DESIGN-05](FEATURES.md) | WYSIWYG and rendering | Support caret placement, selection across inline elements, copy/cut/paste, IME, and Unicode input including Serbian Latin and Cyrillic. |
 | ☐ | [DESIGN-06](FEATURES.md) | WYSIWYG and rendering | Separate neutral proofing typography, EPUB styles, and reading preferences; zoom, dark paper, and reading fonts must not alter exports. |
 | ☑ | [DESIGN-07](COMPLETED.md) | WYSIWYG and rendering | Originals allow reading, selection, and copying without any write path to the original book. |
-| ☐ | [DESIGN-08](FEATURES.md) | WYSIWYG and rendering | Diff and reviewed decorations are view-only and must never become strike/underline tags, classes, or styles in serialized EPUB content. |
+| ☑ | [DESIGN-08](COMPLETED.md) | WYSIWYG and rendering | Diff and reviewed decorations are view-only and must never become strike/underline tags, classes, or styles in serialized EPUB content. |
 | ☐ | [DESIGN-09](FEATURES.md) | WYSIWYG and rendering | WYSIWYG changes update the shared source model, validation, and comparison with debouncing and reliable transactions. |
 | ☐ | [DESIGN-10](FEATURES.md) | WYSIWYG and rendering | Keep unsupported elements intact, visibly identifiable, and accessible through Code/Structure editing. |
 | ☑ | [FLOW-01](COMPLETED.md) | Pages and EPUB flow | Display a single HTML/XHTML file as paginated sheets or as a continuous document. |

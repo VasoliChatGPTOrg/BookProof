@@ -1,6 +1,6 @@
 # Feature checkbox table
 
-**130 completed · 61 remaining · 191 total**
+**131 completed · 60 remaining · 191 total**
 
 ☑ completed · ☐ remaining. Each feature appears once. Status is generated from
 [the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).
@@ -51,7 +51,7 @@ to check freshness without changing files.
 | ☐ | [DESIGN-05](FEATURES.md) | WYSIWYG and rendering | Support caret placement, selection across inline elements, copy/cut/paste, IME, and Unicode input including Serbian Latin and Cyrillic. |
 | ☐ | [DESIGN-06](FEATURES.md) | WYSIWYG and rendering | Separate neutral proofing typography, EPUB styles, and reading preferences; zoom, dark paper, and reading fonts must not alter exports. |
 | ☑ | [DESIGN-07](COMPLETED.md) | WYSIWYG and rendering | Originals allow reading, selection, and copying without any write path to the original book. |
-| ☐ | [DESIGN-08](FEATURES.md) | WYSIWYG and rendering | Diff and reviewed decorations are view-only and must never become strike/underline tags, classes, or styles in serialized EPUB content. |
+| ☑ | [DESIGN-08](COMPLETED.md) | WYSIWYG and rendering | Diff and reviewed decorations are view-only and must never become strike/underline tags, classes, or styles in serialized EPUB content. |
 | ☐ | [DESIGN-09](FEATURES.md) | WYSIWYG and rendering | WYSIWYG changes update the shared source model, validation, and comparison with debouncing and reliable transactions. |
 | ☐ | [DESIGN-10](FEATURES.md) | WYSIWYG and rendering | Keep unsupported elements intact, visibly identifiable, and accessible through Code/Structure editing. |
 | ☑ | [FLOW-01](COMPLETED.md) | Pages and EPUB flow | Display a single HTML/XHTML file as paginated sheets or as a continuous document. |

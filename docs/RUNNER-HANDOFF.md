@@ -42,11 +42,11 @@ The authoritative current batch and verification checkpoint are in
 include all completed and remaining IDs. Implemented items may be marked pending
 verification until the ten-feature checkpoint.
 
-Current batch: nine implemented/pushed items (WORK-01, WORK-03, WORK-05, WORK-06,
-WORK-09, WORK-08, WORK-02, SAVE-08, DIFF-05). One more item remains before the mandatory checkpoint at
-131 completed features. Docking persistence and floating-screen geometry have
-been implemented with tests but not built or run yet. Check the live status file
-and working tree rather than assuming this paragraph is still the latest state.
+Current batch: all ten items are implemented/pushed (WORK-01, WORK-03, WORK-05,
+WORK-06, WORK-09, WORK-08, WORK-02, SAVE-08, DIFF-05, DESIGN-08). There are now 131
+implemented features. The mandatory checkpoint and fixes are next; no batch code
+has been built/run yet. After all checks pass, begin the requested cleanup phases
+instead of taking another TODO. See LOOP-STATUS.md and the live working tree.
 
 The verified baseline is SAVE-02 commit `51f56cb`: 123 core, 195 native GUI,
 4 packaging and 7 CI checks, manifest/parser, actionlint and icon generation passed.
