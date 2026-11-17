@@ -3,7 +3,7 @@
 | Item | Current state |
 |---|---|
 | Completed features | 131 of 191; 60 remain |
-| Verified application source | Debt round 2, in the commit containing this checkpoint |
+| Verified application source | `c55e95b`; later verification notes change documentation only |
 | Release build | Zero warnings/errors |
 | Tests | 132 core, 222 native GUI, 4 packaging, 8 CI policy passed |
 | Other checks | Runner manifest/parser, actionlint, icons, generated checklist and 487 local Markdown links passed |
@@ -26,9 +26,9 @@ compatibility APIs still need further decomposition. Do not mark those goals don
 Final logs: `/workspace/work/bookproof-implementation/debt2-build-final.log` and
 `debt2-{core,gui}-final-verified.log`. Next mandatory feature checkpoint:
 **141 completed**. No new features were taken; all previous regression cases remain.
-GitHub run `43994811585` for `949257d` failed prepare before any test job;
-downstream jobs skipped. Inspect the new SHA after push. Local results do not
-establish remote verification.
+GitHub run `44049144527` for `c55e95b` failed prepare with zero steps;
+test, desktop and release jobs skipped. Local results do not establish remote
+verification. This blockage persists from the previous baseline run.
 Preserve all completed/remaining checkbox IDs. When feature work resumes, write
 tests with each feature and commit/push without per-feature execution; run the
 complete suite after ten features. Enable self-hosted mode only when the user's

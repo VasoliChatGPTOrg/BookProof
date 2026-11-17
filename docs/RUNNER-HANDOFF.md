@@ -11,7 +11,7 @@ Checkpoint 131 is complete: 131 implemented, 60 remaining, all 191 IDs retained
 in FEATURES.md/CHECKLIST.md. The earlier cleanup and separate test-only refactor
 are recorded in [cleanup measurements](CLEANUP.md).
 
-The second architecture-debt round against `949257d` passes a clean Release build,
+The second architecture-debt round (`c55e95b`, against `949257d`) passes a clean Release build,
 132 Core, 222 GUI, 4 packaging and 8 CI policy checks plus the supporting checks. Read
 [its report](ARCHITECTURE-REVIEW.md) and [checkpoint](design/LOOP-STATUS.md) for verified
 results and remaining work. It adds cached background analysis over private inputs,
@@ -49,8 +49,8 @@ BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implement
 
 ## GitHub and VMware runners
 
-Hosted runs have failed prepare before its first step; do not infer remote test
-success from a push. Last confirmed remote test commit: 437b68e, with passing
+Hosted run `44049144527` for `c55e95b` failed prepare with zero steps; downstream
+jobs skipped. Do not infer remote test success from a push. Last confirmed remote test commit: 437b68e, with passing
 publishing/EXE checks and quota-only artifact upload failure. Inspect current runs
 by SHA through connector GET fetch when gh is blocked.
 
