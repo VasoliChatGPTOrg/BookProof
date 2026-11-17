@@ -27,7 +27,7 @@ def measure(baseline=None):
         paths = [Path(name) for name in names if name]
     else:
         paths = [path.relative_to(ROOT) for folder in ('src', 'docs', 'tests') for path in (ROOT / folder).rglob('*') if path.is_file()]
-    result = {name: dict(files=0, bytes=0, nonblank_lines=0) for name in ('application', 'documentation', 'tests')}
+    result = {name: dict(files=0, bytes=0, nonblank_lines=0, nonwhitespace_characters=0) for name in ('application', 'documentation', 'tests')}
     for path in paths:
         group = scope(path)
         if not group:
@@ -36,7 +36,9 @@ def measure(baseline=None):
         values = result[group]
         values['files'] += 1
         values['bytes'] += len(data)
-        values['nonblank_lines'] += sum(bool(line.strip()) for line in data.decode('utf-8').splitlines())
+        text = data.decode('utf-8')
+        values['nonblank_lines'] += sum(bool(line.strip()) for line in text.splitlines())
+        values['nonwhitespace_characters'] += sum(not char.isspace() for char in text)
     return result
 
 

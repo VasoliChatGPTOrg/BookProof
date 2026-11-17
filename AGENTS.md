@@ -8,8 +8,8 @@
 - Preserve originals/PDF bytes, valid and invalid drafts, unrelated edits,
   selections and reading positions while changing features or views.
 - Read docs/RUNNER-HANDOFF.md and docs/design/LOOP-STATUS.md on continuation.
-  Finish the requested application/docs cleanup and separate test-only refactor
-  before taking another feature. Measure actual reduction without minification.
+  During test-only refactors leave src unchanged. Measure actual reduction without
+  minification, and preserve regression coverage.
 
 ## Feature delivery
 

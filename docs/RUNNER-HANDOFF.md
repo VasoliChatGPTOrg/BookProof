@@ -13,12 +13,17 @@ passes a clean Release build, 127 core, 218 GUI, 4 packaging, 7 CI checks plus
 runner, actionlint, icons, checklist and local Markdown link checks.
 See [cleanup measurements](CLEANUP.md) and [checkpoint](design/LOOP-STATUS.md).
 
-Next is the **separate test-only refactor**: capture the current src tree hash,
-reduce fixture duplication/split monolithic suites, preserve assertions/case order,
-run the full suite and commit/push. Do not modify src during that phase. No new
-feature batch until cleanup finishes. Then implement one TODO and write tests at
-a time, commit/push without per-feature execution, and run/fix the complete suite
-after ten features; record pending verification and threshold in LOOP-STATUS.md.
+The separate test refactor is also complete: the same 127 core/218 GUI cases pass
+in identical order, with all prior assertions retained. Application boundary:
+`671cc85`, src tree `3cd42c597060ea358f727245e17da687375c443a`; the test phase
+changes no application files. Both phases pass the complete local suite. The
+measurement report records actual reductions and the missed 30% application target.
+
+No feature was taken during cleanup. Next feature checkpoint is 141 completed:
+implement one TODO and write tests at a time, commit/push without per-feature
+execution, then run/fix the full suite after ten features. Record pending evidence
+and the threshold in LOOP-STATUS.md. Resume the backlog when requested; do not redo
+completed cleanup or features.
 
 ## Verification
 
@@ -55,4 +60,4 @@ The earlier workspace startup failure is resolved; inspect recovered edits norma
 
 New-chat prompt: "Read AGENTS.md and docs/RUNNER-HANDOFF.md, inspect the working
 tree and LOOP-STATUS.md, and continue from the recorded phase without redoing
-completed features. Keep the application frozen during the test-only refactor."
+completed features. Cleanup and the separate test refactor are complete; continue the requested TODO work."

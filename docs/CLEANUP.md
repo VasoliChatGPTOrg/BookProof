@@ -43,6 +43,29 @@ Logs: `/workspace/work/bookproof-implementation/refactor-app-{build-final,core-f
 
 ## Separate test phase
 
-Next: refactor fixtures and split monolithic test programs by concern without
-changing src. Record the application boundary commit/tree, retain case order and
-assertions, then compare complete passing case lists and rerun the suite.
+Application boundary: commit `671cc85`, src tree
+`3cd42c597060ea358f727245e17da687375c443a`. The test phase changes no src files.
+
+CoreSuite and GuiSuite replace the monolithic programs with concern-based partials
+and small entry points. Shared fixtures cover sample loading, window startup,
+sequential command pumping, named control lookup, byte snapshots and key strokes.
+No assertions/cases were removed. Both complete PASS lists match the pre-test-refactor
+lists in name and order: 127 core and 218 GUI. Original Check call counts also match.
+
+| Test source metric | Before | After |
+|---|---:|---:|
+| Nonwhitespace characters | 593,235 | 564,573 |
+| Nonblank lines | 5,180 | 5,344 |
+| UTF-8 bytes | 633,894 | 643,715 |
+
+Test source has 4.83% fewer nonwhitespace characters from removing repeated plumbing.
+Readable class/method indentation and module boundaries increase physical bytes by
+1.55%; this is reported rather than hidden through minification. All measurements
+use the same file scope, including C#, Python and PowerShell tests.
+
+After the separate test refactor: zero-warning Release build; 127 core, 218 GUI,
+4 packaging, 7 CI policy checks, runner manifest/parser, actionlint, icons and
+checklist checks pass. Logs: `refactor-tests-{build,core,gui}.log` in the same log
+folder. Local Markdown links resolve. GitHub run `43991835122` for the application
+boundary failed prepare with zero steps; downstream jobs were skipped. Local test
+results are not presented as remote CI success.
