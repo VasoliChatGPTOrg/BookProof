@@ -40,8 +40,8 @@ run and fix the full suite after ten features. Next feature checkpoint: **141**.
 
 ## Verification
 
-Verified locally: Release build with zero warnings/errors, 135 Core, 227 GUI,
-4 packaging and 17 CI policy/measurement/style checks. Supporting evidence and
+Verified source: `d76ec3f`. The local Release build passes with zero warnings/errors;
+135 Core, 227 GUI, 4 packaging and 17 CI policy/measurement/style checks pass. Supporting evidence and
 remote status are in the checkpoint. Workspace interruption did not lose the edits.
 Projection compatibility: 624 comparisons against `ae92b36` preserve text, offsets,
 styles, blocks, pages, references and annotations. The committed regression covers
@@ -71,8 +71,9 @@ BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implement
 
 Track CI by source SHA; a push is not remote test evidence. Last confirmed remote
 test source: `437b68e`, with passing publishing/EXE checks and quota-only upload failure.
-Subsequent hosted runs fail prepare before their first step; inspect current runs
-through connector GET fetch when gh is blocked.
+Source `d76ec3f`, run `44147893220`, failed prepare with zero steps; test, desktop
+and release jobs were skipped. Inspect current runs through connector GET fetch
+when gh is blocked.
 
 Both runners must be VMware Pro guests, never host services. Enable
 BOOKPROOF_SELF_HOSTED only after both are ready/Idle. See

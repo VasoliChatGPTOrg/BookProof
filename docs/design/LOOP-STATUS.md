@@ -3,7 +3,7 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed; 60 remain; next mandatory checkpoint 141 |
-| Verified source | Immutable resources and focused text projection, in this checkpoint's source commit |
+| Verified source | `d76ec3f`: immutable resources and focused text projection |
 | Compiler | SDK 11.0.100/C# 15; app/test runtime net10.0; nullable enabled; warnings are errors |
 | Release build | Zero warnings/errors |
 | Tests | 135 Core, 227 native GUI, 4 packaging, 17 CI policy/measurement/style checks passed |
@@ -53,7 +53,7 @@ covers all 24 option/scope combinations; resource tests cover frozen read paths,
 version invalidation and shared retention through text/style edits and Undo.
 Supporting checks retain 92 icons and all 191 feature IDs; cleanup completes no feature ID.
 
-Hosted source `87151af`, run `44108614128`: prepare failed
+Hosted source `d76ec3f`, [run `44147893220`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44147893220): prepare failed
 with zero steps and test/desktop/release jobs skipped. Local results do not establish
 remote verification. Enable self-hosted mode only when both VMware guest runners
 are ready. Never install a runner on the host.
