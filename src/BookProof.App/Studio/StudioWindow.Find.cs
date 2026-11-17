@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
     private int FindScope=>this.FindControl<ComboBox>("StudioFindScope")!.SelectedIndex;
     private SourceSearchOptions FindSettings=>new(this.FindControl<MenuItem>("StudioFindMatchCase")!.IsChecked==true,this.FindControl<MenuItem>("StudioFindWholeWord")!.IsChecked==true,this.FindControl<MenuItem>("StudioFindRegex")!.IsChecked==true);
     private bool FindRendered=>this.FindControl<ComboBox>("StudioFindRepresentation")!.SelectedIndex==1;
-    private string FindContext=>State.ActiveSide+":"+State.ActivePath+":"+State.PdfFocused+":"+FindScope+":"+FindRendered+":"+FindSettings;
+    private string FindContext=>Session.ChangeVersion+":"+State.ActiveSide+":"+State.ActivePath+":"+State.PdfFocused+":"+FindScope+":"+FindRendered+":"+FindSettings;
     private void CancelFind()
     {_findGeneration++;_findCancellation?.Cancel();_findCancellation?.Dispose();_findCancellation=null;}
 
