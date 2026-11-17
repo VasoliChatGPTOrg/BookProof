@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
     {
         var location=reading.Location;var side=location.Side;
         if(_rendering||_restoringLocations||_capturingWorkspaceReading||_closed||FileWriteInProgress||_pdfFocused||State.ActiveSide!=side||!State.IsSplitScrollLinked(side)||!HasSplit(side,location.Path))return;
-        if(!SelectedChangeTask.IsCompleted&&_changeNavigationCancellation is {IsCancellationRequested:false})return;
+        if(!SelectedChangeTask.IsCompleted&&_changeWork.IsRunning)return;
         if(Session.Buffers.Any(b=>b.Side==side&&b.Path==State.ActiveResources.GetValueOrDefault(side)&&b.Error!=null))return;
         var buffer=Session.Open(side,location.Path);
         if(!CanLinkSelection(buffer)||location.BlockIndex is not {} block||!_designAnchors.TryGetValue((side,location.Path,block),out var target))return;

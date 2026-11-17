@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
     {
         var label=this.FindControl<TextBlock>("StudioChangeCount")!;var count=this.FindControl<ListBox>("StudioChanges")!.ItemCount;var total=_liveComparison?.Changes.Count??0;
         var draft=Session.Buffers.Any(b=>b.Side==BookSide.Revision&&b.Modified);
-        var stale=_liveComparison!=null&&(!ReferenceEquals(_liveComparison.After.Book,Session.Project.After)||!ReferenceEquals(_liveComparison.Before.Book,Session.Project.Before)||_liveComparison.Options!=Session.Project.Options);
+        var stale=_liveComparison!=null&&!_analysis.IsComparisonCurrent(Session.Project);
         label.Text=$"{count} of {total} changes"+(draft?" · committed / drafts pending":stale?" · stale":"");
         var help=draft?"Comparison describes committed sources; revision drafts are pending and have not been compared.":stale?"The committed source changed. Comparison will update on refresh.":"Comparison describes the current committed sources.";
         ToolTip.SetTip(label,help);AutomationProperties.SetName(label,label.Text);AutomationProperties.SetHelpText(label,help);

@@ -15,7 +15,7 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     internal EditingSession Session = null!;
-    private Comparison? _liveComparison;
+    private Comparison? _liveComparison=>_analysis.Comparison;
     private TextChange? _liveChange;
     private List<PageMarker> _liveBaselinePages=[];
     private bool _rendering;
@@ -32,13 +32,14 @@ public sealed partial class StudioWindow
     }
     private SourceBuffer? _designChanging;
     private readonly Dictionary<string, ScrollViewer> _scrolls = [];
+    internal Task PreviewUpdateTask {get;private set;}=Task.CompletedTask;
     private TextBox? _activeText;
     internal readonly Dictionary<string,NativeCodeEditor> CodeEditors=[];
 
     internal async Task LoadBookAsync(BookSide side, Book book)
     {
         if(FileWriteInProgress)throw new InvalidOperationException("Wait for the file write before replacing a book.");
-        CaptureWorkspaceReading();
+        CaptureWorkspaceReading();using var input=_inputGate.Lock(DocumentHost,LeftHost,InspectorHost);
         _saveFailure=_exportFailure=null;
         Session.SetBook(side, book);_bookRevealReads.Remove(side);_pdfFocused=false;
         if (side == BookSide.Revision) State.ActiveSide = BookSide.Revision;
@@ -46,10 +47,12 @@ public sealed partial class StudioWindow
         await RefreshLiveAsync();
     }
 
-    internal Task RefreshLiveAsync(bool captureLocations=true)
+    internal async Task RefreshLiveAsync(bool captureLocations=true)
     {
         CancelPositionStatus();
         CancelSynchronization();
+        var session=Session;var previousComparison=_liveComparison;var previousChange=_liveChange;var previousOriginal=_analysis.ComparedOriginal;
+        if(!await _analysis.PrepareAsync(session.Project,session.ChangeVersion)||_closed||!ReferenceEquals(session,Session))return;
         if(captureLocations)CaptureWorkspaceReading();
         _restoringLocations=true;var built=false;
         _rendering = true;
@@ -63,13 +66,11 @@ public sealed partial class StudioWindow
             if(!triple){_livePdfImage=null;_livePdfPageInput=null;_livePdfViewport=null;_livePdfZoomLabel=null;}
             var after = Session.Project.After; var before = Session.Project.Before;
             SetChromeText(ProjectLabel,after?.Title ?? before?.Title ?? "Open an EPUB to begin");
-            var previousComparison=_liveComparison;var previousChange=_liveChange;
-            _liveComparison=before!=null&&after!=null?(previousComparison==null?ComparisonEngine.Compare(before,after,Session.Project.Options):ComparisonEngine.Update(previousComparison,before,after,Session.Project.Options)):null;
-            _liveBaselinePages=before==null?[]:TextProjection.Build(before,new CompareOptions()).Pages;
+            _liveBaselinePages=_analysis.OriginalPages;
             _liveChange=_liveComparison==null?null:previousComparison==null?_liveComparison.Changes.FirstOrDefault():ComparisonEngine.RetainSelection(previousComparison,previousChange,_liveComparison);
-            var selectionLost=previousChange!=null&&_liveChange==null&&previousComparison?.Options==Session.Project.Options&&ReferenceEquals(previousComparison.Before.Book,before);
+            var selectionLost=previousChange!=null&&_liveChange==null&&previousComparison?.Options==Session.Project.Options&&ReferenceEquals(previousOriginal,before);
             FilterLiveChanges(!selectionLost);UpdateCompareScopeControls();
-            CaptureValidation();
+            RenderValidationState();
             RefreshBookExplorer();
             DocumentTabs.Items.Clear();
             var activeBook = Session.BookFor(State.ActiveSide) ?? after ?? before;
@@ -107,7 +108,7 @@ public sealed partial class StudioWindow
         try{RestoreWorkspaceReading();}finally{_restoringLocations=false;_focusRestoredDocument=false;}
         foreach(var buffer in Session.Buffers)RestoreLinkedSelection(buffer);
         QueuePositionStatus();
-        return FollowLivePdfAsync();
+        await FollowLivePdfAsync();
     }
 
     private Control LivePane(BookSide side,string? title=null)
@@ -332,18 +333,26 @@ public sealed partial class StudioWindow
             Avalonia.Automation.AutomationProperties.SetHelpText(validity,help);ToolTip.SetTip(validity,help);
         }
         UpdatePreviewStatus();
-        var generation=0;var retired=false;
-        async void RefreshPreview(object? sender,EventArgs args)
+        var work=new LatestOperation();
+        async Task RefreshPreviewAsync()
+        {
+            using var operation=work.Begin();
+            try
+            {
+                await Task.Delay(250,operation.Token);
+                if(!operation.IsCurrent)return;
+                preview.Content=LiveDesignDocuments(buffers,split:true);UpdatePreviewStatus();UpdateLayout();
+                foreach(var buffer in buffers)RestoreLinkedSelection(buffer,true);
+            }
+            catch(OperationCanceledException){ }
+        }
+        void RefreshPreview(object? sender,EventArgs args)
         {
             if(ReferenceEquals(sender,_designChanging))return;
-            UpdatePreviewStatus();
-            var current=++generation;
-            await Task.Delay(250);
-            if(retired||current!=generation)return;
-            await Dispatcher.UIThread.InvokeAsync(()=>{if(!retired&&current==generation){preview.Content=LiveDesignDocuments(buffers,split:true);UpdatePreviewStatus();UpdateLayout();foreach(var buffer in buffers)RestoreLinkedSelection(buffer,true);}});
+            UpdatePreviewStatus();PreviewUpdateTask=RefreshPreviewAsync();
         }
         foreach(var buffer in buffers)buffer.Changed+=RefreshPreview;
-        RegisterViewCleanup(()=>{retired=true;generation++;foreach(var buffer in buffers)buffer.Changed-=RefreshPreview;});
+        RegisterViewCleanup(()=>{work.Dispose();foreach(var buffer in buffers)buffer.Changed-=RefreshPreview;});
         return LinkedSplitLayout(buffers,code,design);
     }
     private void CleanupLiveViews()
@@ -364,7 +373,7 @@ public sealed partial class StudioWindow
         if(State.Mode!=WorkMode.Compare||buffer.Modified||_liveComparison==null)return result;
         var projection=buffer.Side==BookSide.Original?_liveComparison.Before:_liveComparison.After;
         var segments=projection.Segments.Where(s=>s.Document.Path==buffer.Path).ToDictionary(s=>s.Node,s=>s.Start);
-        var original=Session.BookFor(buffer.Side)?.AllDocuments.FirstOrDefault(d=>d.Path==buffer.Path)?.Dom.Body;
+        var original=projection.Book.AllDocuments.FirstOrDefault(document=>document.Path==buffer.Path)?.Dom.Body;
         var copy=model.Blocks.FirstOrDefault()?.Owner?.Body;
         if(original==null||copy==null)return result;
         void Map(INode left,INode right)

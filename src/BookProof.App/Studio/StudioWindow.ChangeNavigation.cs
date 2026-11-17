@@ -7,11 +7,11 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private CancellationTokenSource? _changeNavigationCancellation;
+    private readonly LatestOperation _changeWork=new();
     private bool _applyingChangeNavigation;
     internal Task SelectedChangeTask=Task.CompletedTask;
     internal Task ChangeShortcutTask {get;private set;}=Task.CompletedTask;
-    private void CancelChangeNavigation(){_changeNavigationCancellation?.Cancel();_changeNavigationCancellation?.Dispose();_changeNavigationCancellation=null;}
+    private void CancelChangeNavigation()=>_changeWork.Cancel();
     private void UpdateActiveDocumentTabs()
     {
         var book=Session.BookFor(State.ActiveSide);if(book==null)return;
@@ -36,8 +36,7 @@ public sealed partial class StudioWindow
         if(_liveChange==null||_liveComparison==null||FileWriteInProgress)return;
         // A queued layout/caret reveal must not replace explicit review navigation.
         if(!_pdfFocused)SuppressBookRevealReads(State.ActiveSide);
-        _changeNavigationCancellation=new();
-        SelectedChangeTask=NavigateSelectedChangeAsync(_liveComparison,_liveChange,_changeNavigationCancellation.Token);
+        SelectedChangeTask=NavigateSelectedChangeAsync(_liveComparison,_liveChange,_changeWork.Begin());
     }
     private void UpdateSelectedChangeDetails(string? navigation=null)
     {
@@ -57,8 +56,10 @@ public sealed partial class StudioWindow
         if(navigation!=null)text+="\n"+navigation;
         label.Text=text;AutomationProperties.SetName(label,text);ToolTip.SetTip(label,text);
     }
-    private async Task NavigateSelectedChangeAsync(Comparison comparison,TextChange change,CancellationToken ct)
+    private async Task NavigateSelectedChangeAsync(Comparison comparison,TextChange change,LatestOperation.Ticket operation)
     {
+        using var lifetime=operation;
+        var ct=operation.Token;
         try
         {
             await Task.Delay(35,ct);

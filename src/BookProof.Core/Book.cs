@@ -19,7 +19,9 @@ public sealed class ContentDocument
     public required string Path { get; init; }
     public required string OriginalHtml { get; init; }
     public required IDocument Dom { get; init; }
-    public bool Dirty { get; set; }
+    private bool _dirty;
+    public long Revision {get;private set;}
+    public bool Dirty {get=>_dirty;set{_dirty=value;Revision++;}}
     public string Title => Dom.QuerySelector("h1,h2,title")?.TextContent.Trim() ?? Path;
     public string Serialize()
     {
@@ -40,7 +42,7 @@ public sealed partial class Book
     public string? SourcePath { get; init; }
     public bool IsEpub { get; init; }
     public required byte[] OriginalBytes { get; init; }
-    public Dictionary<string, byte[]> Resources { get; } = new(StringComparer.Ordinal);
+    public ResourceMap Resources {get;}=new();
     public List<ContentDocument> Documents { get; } = [];
     public List<ContentDocument> AuxiliaryDocuments { get; } = [];
     public IEnumerable<ContentDocument> AllDocuments => Documents.Concat(AuxiliaryDocuments);
@@ -54,7 +56,10 @@ public sealed partial class Book
     public static async Task<Book> LoadAsync(string path, CancellationToken ct = default)
         => await LoadBytesAsync(System.IO.Path.GetFileName(path), await File.ReadAllBytesAsync(path, ct), path, ct);
 
-    public static async Task<Book> LoadBytesAsync(string name, byte[] bytes, string? sourcePath = null, CancellationToken ct = default)
+    public static Task<Book> LoadBytesAsync(string name, byte[] bytes, string? sourcePath = null, CancellationToken ct = default)
+        => LoadBytesAsync(name,bytes,sourcePath,true,ct);
+
+    internal static async Task<Book> LoadBytesAsync(string name,byte[] bytes,string? sourcePath,bool loadLocalAssets,CancellationToken ct)
     {
         if (bytes.LongLength > MaxTotalSize) throw new InvalidDataException("File exceeds the 512 MiB input limit.");
         var book = new Book { Name = name, SourcePath = sourcePath, IsEpub = name.EndsWith(".epub", StringComparison.OrdinalIgnoreCase), OriginalBytes = bytes };
@@ -109,8 +114,7 @@ public sealed partial class Book
                 throw new InvalidDataException("Choose an EPUB, HTML or XHTML file.");
             book.Resources[name] = bytes;
             await book.AddDocumentAsync(name, Decode(bytes), ct);
-            if (sourcePath != null) await book.LoadHtmlAssetsAsync(sourcePath, ct);
-            await book.AttachStylesAsync(ct);
+            if (loadLocalAssets && sourcePath != null) await book.LoadHtmlAssetsAsync(sourcePath, ct);
             var title = book.Documents[0].Dom.Title;
             if (!string.IsNullOrWhiteSpace(title)) book.Metadata.Add(new MetadataItem("title", title, "HTML title"));
             foreach (var meta in book.Documents[0].Dom.QuerySelectorAll("meta[name]"))
@@ -162,30 +166,7 @@ public sealed partial class Book
         }
     }
 
-    public async Task<byte[]> ExportBytesAsync(CancellationToken ct = default)
-    {
-        if (!IsEpub)
-        {
-            var document=Documents[0];
-            return !document.Dirty&&Resources.TryGetValue(document.Path,out var source)?source.ToArray():Encoding.UTF8.GetBytes(document.Serialize());
-        }
-        using var memory = new MemoryStream();
-        using (var archive = new ZipArchive(memory, ZipArchiveMode.Create, true))
-        {
-            var mime = archive.CreateEntry("mimetype", CompressionLevel.NoCompression);
-            await using (var stream = mime.Open()) await stream.WriteAsync(Encoding.ASCII.GetBytes("application/epub+zip"), ct);
-            var documents = AllDocuments.ToDictionary(x => x.Path);
-            foreach (var (path, bytes) in Resources)
-            {
-                if (path == "mimetype") continue;
-                var entry = archive.CreateEntry(path, CompressionLevel.Optimal);
-                await using var stream = entry.Open();
-                var data = documents.TryGetValue(path, out var document) && document.Dirty ? Encoding.UTF8.GetBytes(document.Serialize()) : bytes;
-                await stream.WriteAsync(data, ct);
-            }
-        }
-        return memory.ToArray();
-    }
+    public Task<byte[]> ExportBytesAsync(CancellationToken ct=default)=>BookSnapshot.Capture(this,ct:ct).ExportAsync(ct);
 
     public static XDocument ReadXml(byte[] bytes)
     {

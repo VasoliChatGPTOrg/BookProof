@@ -8,7 +8,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private CancellationTokenSource? _sourceNavigationCancellation;
+    private readonly LatestOperation _sourceWork=new();
     internal Task SourceNavigationTask {get;private set;}=Task.CompletedTask;
     internal Func<SourceLineChoice,Task<SourceLineChoice?>>? SourceLineDialogOverride;
     private sealed record SourceContext(EditingSession Session,Book Book,SourceBuffer Buffer,NativeCodeEditor Editor,string Text,int Revision,int Caret,int Start,int Length)
@@ -34,11 +34,11 @@ public sealed partial class StudioWindow
         State.ActiveSide==context.Buffer.Side&&State.ActivePath==context.Buffer.Path&&CodeEditors.TryGetValue(context.Buffer.Side+":"+context.Buffer.Path,out var editor)&&ReferenceEquals(editor,context.Editor);
     private bool CurrentSourceContext(SourceContext context)=>CurrentSourceOwner(context)&&context.Buffer.Revision==context.Revision&&context.Buffer.Draft==context.Text&&
         context.Editor.CaretOffset==context.Caret&&context.Editor.SelectionStart==context.Start&&context.Editor.SelectionLength==context.Length;
-    private void CancelSourceNavigation(){_sourceNavigationCancellation?.Cancel();_sourceNavigationCancellation?.Dispose();_sourceNavigationCancellation=null;}
+    private void CancelSourceNavigation()=>_sourceWork.Cancel();
     private async Task NavigateSourceAsync(string command)
     {
         if(SourceNavigationUnavailable(command) is {} reason){GlobalStatus.Text=reason;return;}
-        var context=CaptureSourceContext();CancelSourceNavigation();_sourceNavigationCancellation=new();var token=_sourceNavigationCancellation.Token;
+        var context=CaptureSourceContext();using var operation=_sourceWork.Begin();var token=operation.Token;
         try
         {
             if(command=="source-go-line")
@@ -83,9 +83,8 @@ public sealed partial class StudioWindow
             if(_closed||!ReferenceEquals(Session,context.Session)||!ReferenceEquals(Session.BookFor(context.Buffer.Side),context.Book)||targetBuffer.Revision!=targetRevision||targetBuffer.Draft!=targetText||State.ActiveSide!=context.Buffer.Side||State.ActivePath!=destination.Path||!CodeEditors.TryGetValue(context.Buffer.Side+":"+destination.Path,out var targetEditor))return;
             SelectSourceRange(targetEditor,targetBuffer,range);GlobalStatus.Text=$"{context.Buffer.Side} · {destination.Path}"+(destination.Fragment==null?"":" #"+destination.Fragment)+" · local reference opened";
         }
-        catch(OperationCanceledException){if(!_closed)GlobalStatus.Text="Source navigation canceled.";}
-        catch(Exception ex){if(!_closed)GlobalStatus.Text="Source navigation unavailable: "+ex.Message;}
-        finally{CancelSourceNavigation();}
+        catch(OperationCanceledException){}
+        catch(Exception ex){if(!_closed&&operation.IsCurrent)GlobalStatus.Text="Source navigation unavailable: "+ex.Message;}
     }
     private void SelectSourceRange(NativeCodeEditor editor,SourceBuffer buffer,SourceSpan range)
     {SourceFeatures.GetValueOrDefault(editor)?.Reveal(range.Offset,range.Length);editor.Select(range.Offset,range.Length);editor.CaretOffset=range.Offset;editor.TextArea.Focus();RevealCodeCaret(buffer.Side,editor);}
@@ -93,9 +92,7 @@ public sealed partial class StudioWindow
     {
         EventHandler<KeyEventArgs> handler=async(_,e)=>
         {
-            var command=(e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta))&&!e.KeyModifiers.HasFlag(KeyModifiers.Alt);
-            var id=command&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.F?"source-toggle-fold":command&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.B?"source-match-bracket":command&&e.Key==Key.G?"source-go-line":command&&e.Key==Key.F?"source-find":command&&e.Key==Key.H?"source-replace":
-                command&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.M?"source-match-tag":e.Key==Key.F12&&e.KeyModifiers==KeyModifiers.None?"source-open-reference":null;
+            var id=CommandRouter.Shortcut(e,true);
             if(id==null)return;e.Handled=true;ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);SourceNavigationTask=ExecuteAsync(id);await SourceNavigationTask;
         };
         editor.AddHandler(KeyDownEvent,handler,RoutingStrategies.Tunnel);RegisterViewCleanup(()=>editor.RemoveHandler(KeyDownEvent,handler));

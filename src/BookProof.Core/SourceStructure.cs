@@ -12,7 +12,7 @@ public static class SourceStructure
     private static readonly HashSet<string> Phrasing=new(InlineTags.Concat(new[]{"a","img","br","wbr","ruby","rt","rp","bdi","bdo"}),StringComparer.Ordinal);
     private static readonly HashSet<string> PhrasingParents=new(Phrasing.Concat(ParagraphTags).Concat(new[]{"body","div","section","article","header","footer","main","aside","nav","blockquote","li","td","th","dt","dd","figcaption","figure"}),StringComparer.Ordinal);
     private const string Xhtml="http://www.w3.org/1999/xhtml";
-    private sealed record Element(int Start,int NameStart,string Name,string Local,string Namespace,int OpenEnd,int CloseStart,int End,bool Empty,bool InBody,int Attributes);
+
 
     public static SourceStructureResult Wrap(string source,int anchor,int active,string tag)
     {
@@ -26,20 +26,19 @@ public static class SourceStructure
     }
     public static SourceStructureResult Unwrap(string source,int anchor,int active)
     {
-        CheckRange(source,anchor,active);var element=At(source,anchor,active);
+        CheckRange(source,anchor,active);var elements=Elements(source);var element=At(elements,anchor,active);
         if(!element.InBody||element.Namespace!=Xhtml||!InlineTags.Contains(element.Local)||element.Empty)throw new InvalidDataException("Choose a nonempty supported inline element to unwrap.");
-        var elements=Elements(source);
         if(!AllowsPhrasingParent(elements,element)||elements.Any(e=>e.Start>element.Start&&e.End<element.End&&(e.Namespace!=Xhtml||!Phrasing.Contains(e.Local))))throw new InvalidDataException("Unwrap only supported phrasing content in a compatible parent.");
-        if(element.Attributes!=0)throw new InvalidDataException("Unwrap would remove attributes such as IDs, language, classes or references. Edit these explicitly in source first.");
+        if(element.AttributeCount!=0)throw new InvalidDataException("Unwrap would remove attributes such as IDs, language, classes or references. Edit these explicitly in source first.");
         var changes=new[]{new SourceCleanupChange(element.Start,element.OpenEnd-element.Start,source[element.Start..element.OpenEnd],"","Remove opening tag"),new SourceCleanupChange(element.CloseStart,element.End-element.CloseStart,source[element.CloseStart..element.End],"","Remove closing tag")};
         return Apply(source,anchor,active,changes);
     }
     public static SourceStructureResult Rename(string source,int anchor,int active,string tag)
     {
-        CheckRange(source,anchor,active);var element=At(source,anchor,active);
+        CheckRange(source,anchor,active);var elements=Elements(source);var element=At(elements,anchor,active);
         var inline=InlineTags.Contains(element.Local)&&InlineTags.Contains(tag);var paragraph=ParagraphTags.Contains(element.Local)&&ParagraphTags.Contains(tag);
         if(!element.InBody||element.Namespace!=Xhtml||(!inline&&!paragraph))throw new InvalidDataException("Rename within supported inline tags or within paragraph/heading tags. Structural containers and foreign elements require explicit source editing.");
-        if(Elements(source).Any(e=>e.Start>element.Start&&e.End<element.End&&(e.Namespace!=Xhtml||!Phrasing.Contains(e.Local))))throw new InvalidDataException("This element contains block or unsupported content; rename it explicitly in source.");
+        if(elements.Any(e=>e.Start>element.Start&&e.End<element.End&&(e.Namespace!=Xhtml||!Phrasing.Contains(e.Local))))throw new InvalidDataException("This element contains block or unsupported content; rename it explicitly in source.");
         var prefix=element.Name.Contains(':')?element.Name[..(element.Name.IndexOf(':')+1)]:"";var name=prefix+tag;
         var changes=new List<SourceCleanupChange>{new(element.NameStart,element.Name.Length,element.Name,name,"Rename opening tag")};
         if(!element.Empty)changes.Add(new(element.CloseStart+2,element.Name.Length,element.Name,name,"Rename closing tag"));
@@ -50,7 +49,7 @@ public static class SourceStructure
         var result=source;foreach(var change in changes.Reverse())result=result.Remove(change.Start,change.Length).Insert(change.Start,change.After);
         SourceBuffer.ValidateXhtml(result);var map=new SourceCleanupPreview(source,result,changes);return new(result,map.MapOffset(anchor),map.MapOffset(active));
     }
-    private static bool AllowsPhrasingParent(List<Element> elements,Element element)
+    private static bool AllowsPhrasingParent(List<SourceElement> elements,SourceElement element)
     {
         var parent=elements.Where(e=>e.Start<element.Start&&e.End>element.End).OrderBy(e=>e.End-e.Start).FirstOrDefault();
         return parent!=null&&parent.Namespace==Xhtml&&PhrasingParents.Contains(parent.Local);
@@ -60,22 +59,7 @@ public static class SourceStructure
         SourceBuffer.ValidateXhtml(source);if(anchor<0||active<0||anchor>source.Length||active>source.Length)throw new InvalidDataException("The source selection is out of date.");
         foreach(var offset in new[]{anchor,active})if(offset>0&&offset<source.Length&&char.IsHighSurrogate(source[offset-1])&&char.IsLowSurrogate(source[offset]))throw new InvalidDataException("The selection splits a Unicode character.");
     }
-    private static Element At(string source,int anchor,int active)=>Elements(source).Where(e=>e.Start<=Math.Min(anchor,active)&&e.End>=Math.Max(anchor,active)&&e.Start<=active&&(active<e.End||anchor!=active)).OrderBy(e=>e.End-e.Start).FirstOrDefault()??throw new InvalidDataException("Place the caret inside an XHTML element or select its content.");
-    private static List<Element> Elements(string source)
-    {
-        var lines=SourceText.LineStarts(source);
-        using var reader=SourceText.ReadXml(source);var stack=new Stack<Element>();var result=new List<Element>();
-        while(reader.Read())
-        {
-            if(reader.NodeType is not (XmlNodeType.Element or XmlNodeType.EndElement))continue;
-            var info=(IXmlLineInfo)reader;var name=lines[info.LineNumber-1]+info.LinePosition-1;var start=name-(reader.NodeType==XmlNodeType.Element?1:2);var end=SourceFormatting.TagEnd(source,start);
-            if(reader.NodeType==XmlNodeType.Element)
-            {
-                var element=new Element(start,name,reader.Name,reader.LocalName,reader.NamespaceURI,end,end,end,reader.IsEmptyElement,stack.Any(e=>e.Local=="body"&&e.Namespace==Xhtml),reader.AttributeCount);
-                if(reader.IsEmptyElement)result.Add(element);else stack.Push(element);
-            }
-            else {var element=stack.Pop();result.Add(element with {CloseStart=start,End=end});}
-        }
-        return result;
-    }
+    private static SourceElement At(List<SourceElement> elements,int anchor,int active)=>SourceXml.At(elements,anchor,active)
+        ??throw new InvalidDataException("Place the caret inside an XHTML element or select its content.");
+    private static List<SourceElement> Elements(string source)=>SourceXml.Read(source).ToList();
 }

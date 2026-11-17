@@ -13,14 +13,12 @@ public sealed record SourceLanguageTarget([property:JsonIgnore]string Source,int
 /// <summary>Patch only the chosen XHTML element's language attributes, retaining all other source bytes.</summary>
 public static class SourceLanguage
 {
-    private const string Xhtml="http://www.w3.org/1999/xhtml",Xml="http://www.w3.org/XML/1998/namespace";
-    private sealed record Attribute(string Name,int Start,int End,int ValueStart,int ValueLength);
-    private sealed record Element(int Start,int OpenEnd,int End,string Name,string Local,string Namespace,string? Language,string? XmlLanguage,string? Inherited,Attribute[] Attributes,int Line,int Column,string? Id)
-    {internal string? Effective=>Language??XmlLanguage??Inherited;}
+    private const string Xhtml="http://www.w3.org/1999/xhtml";
     public static SourceLanguageTarget Describe(string source,int anchor,int active,bool document=false,CancellationToken ct=default)
     {
         if(anchor<0||active<0||anchor>source.Length||active>source.Length)throw new InvalidDataException("The source selection is out of date.");
-        var elements=Read(source,ct);var target=document?elements.Where(element=>element.Local=="html"&&element.Namespace==Xhtml).OrderByDescending(element=>element.End-element.Start).First():elements.Where(element=>element.Start<=Math.Min(anchor,active)&&element.End>=Math.Max(anchor,active)&&(active<element.End||active!=anchor)).OrderBy(element=>element.End-element.Start).FirstOrDefault();
+        var elements=Read(source,ct);
+        var target=document?elements.Single(element=>element.Depth==0):SourceXml.At(elements,anchor,active);
         if(target==null||target.Namespace!=Xhtml)throw new InvalidDataException("Choose an XHTML element or the current XHTML document.");
         return new(source,target.Start,target.End,target.Name,target.Local,target.Language,target.XmlLanguage,target.Inherited,document,target.Line,target.Column,target.Id);
     }
@@ -47,26 +45,11 @@ public static class SourceLanguage
         changes=changes.OrderBy(change=>change.Start).ToList();var result=source;foreach(var change in changes.AsEnumerable().Reverse()){ct.ThrowIfCancellationRequested();result=result.Remove(change.Start,change.Length).Insert(change.Start,change.After);}
         SourceBuffer.ValidateXhtml(result);return new(source,result,changes);
     }
-    private static List<Element> Read(string source,CancellationToken ct)
+    private static List<SourceElement> Read(string source,CancellationToken ct)
     {
-        ct.ThrowIfCancellationRequested();var lines=SourceText.LineStarts(source);
-        using var reader=SourceText.ReadXml(source);var stack=new Stack<Element>();var elements=new List<Element>();var roots=0;
-        int Offset(){var info=(IXmlLineInfo)reader;return lines[info.LineNumber-1]+info.LinePosition-1;}
-        while(reader.Read())
-        {
-            ct.ThrowIfCancellationRequested();if(reader.NodeType==XmlNodeType.Element)
-            {
-                if(reader.Depth==0){roots++;if(reader.LocalName!="html"||reader.NamespaceURI!=Xhtml)throw new InvalidDataException("Language editing requires an XHTML html root.");}
-                var line=((IXmlLineInfo)reader).LineNumber;var column=((IXmlLineInfo)reader).LinePosition-1;var id=reader.GetAttribute("id");var start=Offset()-1;var end=SourceFormatting.TagEnd(source,start);var language=reader.GetAttribute("lang","");var xmlLanguage=reader.GetAttribute("lang",Xml);var attributes=new List<Attribute>();var inherited=stack.TryPeek(out var parent)?parent.Effective:null;
-                for(var index=0;index<reader.AttributeCount;index++)
-                {
-                    reader.MoveToAttribute(index);if(reader.Name!="lang"&&!(reader.LocalName=="lang"&&reader.NamespaceURI==Xml))continue;
-                    var attributeStart=Offset();var value=attributeStart+reader.Name.Length;while(char.IsWhiteSpace(source[value]))value++;value++;while(char.IsWhiteSpace(source[value]))value++;var quote=source[value++];var finish=source.IndexOf(quote,value);attributes.Add(new(reader.Name,attributeStart,finish+1,value,finish-value));
-                }
-                reader.MoveToElement();var element=new Element(start,end,end,reader.Name,reader.LocalName,reader.NamespaceURI,language,xmlLanguage,inherited,attributes.ToArray(),line,column,id);if(reader.IsEmptyElement)elements.Add(element);else stack.Push(element);
-            }
-            else if(reader.NodeType==XmlNodeType.EndElement){var element=stack.Pop();elements.Add(element with {End=SourceFormatting.TagEnd(source,Offset()-2)});}
-        }
-        if(roots!=1)throw new InvalidDataException("Language editing requires one XHTML document root.");return elements;
+        var elements=SourceXml.Read(source,ct).ToList();
+        if(elements.Count(element=>element.Depth==0&&element.Local=="html"&&element.Namespace==Xhtml)!=1)
+            throw new InvalidDataException("Language editing requires one XHTML document root.");
+        return elements;
     }
 }

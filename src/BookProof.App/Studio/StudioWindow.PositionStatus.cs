@@ -8,9 +8,9 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private CancellationTokenSource? _positionCancellation;
+    private readonly LatestOperation _positionWork=new();
     internal Task PositionStatusTask=Task.CompletedTask;
-    private void CancelPositionStatus(){_positionCancellation?.Cancel();_positionCancellation?.Dispose();_positionCancellation=null;}
+    private void CancelPositionStatus()=>_positionWork.Cancel();
     private void QueuePositionStatus()
     {
         if(Mockup||_closed||_rendering||_restoringLocations||_capturingWorkspaceReading)return;
@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
         }
         else if(State.ActivePath==null||Session.BookFor(State.ActiveSide)==null)
         {SetPositionText("","No book position.");PositionStatusTask=Task.CompletedTask;return;}
-        _positionCancellation=new();PositionStatusTask=ResolvePositionStatusAsync(_positionCancellation.Token);
+        PositionStatusTask=ResolvePositionStatusAsync(_positionWork.Begin());
     }
     private string PdfIndex()=>Session.Project.PdfBytes==null?"PDF not loaded":$"PDF page {Session.Project.PdfPage}/{_livePdfCount}";
     private void SetPositionText(string text,string detail)
@@ -32,8 +32,10 @@ public sealed partial class StudioWindow
         PositionStatus.MaxWidth=Bounds.Width<1100?240:570;PositionStatus.Text=text;PositionStatus.IsVisible=text.Length>0;
         AutomationProperties.SetName(PositionStatus,text);AutomationProperties.SetHelpText(PositionStatus,detail);ToolTip.SetTip(PositionStatus,detail);
     }
-    private async Task ResolvePositionStatusAsync(CancellationToken ct)
+    private async Task ResolvePositionStatusAsync(LatestOperation.Ticket operation)
     {
+        using var lifetime=operation;
+        var ct=operation.Token;
         try
         {
             await Task.Delay(65,ct);

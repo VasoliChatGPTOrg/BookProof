@@ -40,28 +40,39 @@ public static class Inspector
     public static List<InspectionRow> Inspect(Book book, ValidationProfile profile,BookSide side=BookSide.Revision)
     {
         ArgumentNullException.ThrowIfNull(profile);profile.ValidateConfiguration();
-        var rows = new List<InspectionRow>();
-        var sourceIndex=new InspectionSourceIndex(book,side);InspectionSource? issueSource=null;ContentDocument? issueDocument=null;IElement? issueElement=null;
-        void Issue(string name, string message, string location, string severity = "Warning",InspectionSource? source=null) => rows.Add(new InspectionRow("Issues", name, message, location, severity)
+        return new BookInspection(book,profile,side).Run();
+    }
+    private sealed class BookInspection(Book book,ValidationProfile profile,BookSide side)
+    {
+        private readonly List<InspectionRow> rows=[];
+        private readonly InspectionSourceIndex sourceIndex=new(book,side);
+        private InspectionSource? issueSource;
+        private ContentDocument? issueDocument;
+        private IElement? issueElement;
+        private readonly Dictionary<string,int> elements=[],classes=[],attributes=[],pageLabels=[];
+        private readonly Dictionary<string,(string Css,InspectionSource? Source)> cssSources=[];
+        private readonly HashSet<IElement> referenceTargets=[];
+        private readonly List<(ContentDocument Doc,IElement Note)> allNotes=[];
+        private int noteNumber,pageNumber;
+        private void Issue(string name, string message, string location, string severity = "Warning",InspectionSource? source=null) => rows.Add(new InspectionRow("Issues", name, message, location, severity)
             {Source=source??issueSource??(issueDocument!=null&&issueElement!=null?sourceIndex.Element(issueDocument,issueElement):null)});
-        foreach (var warning in book.ImportWarnings) Issue("Import", warning, book.Name, "Error");
-        var elements = new Dictionary<string, int>();
-        var classes = new Dictionary<string, int>();
-        var attributes = new Dictionary<string, int>();
-        var cssSources = new Dictionary<string, (string Css,InspectionSource? Source)>();
-        var pageLabels = new Dictionary<string, int>();
-        var referenceTargets = new HashSet<IElement>();
-        var allNotes = new List<(ContentDocument Doc, IElement Note)>();
-        var noteNumber = 0;
-        var pageNumber = 0;
-        foreach (var doc in book.AllDocuments)
+        internal List<InspectionRow> Run()
+        {
+            foreach (var warning in book.ImportWarnings) Issue("Import", warning, book.Name, "Error");
+            foreach(var document in book.AllDocuments)InspectDocument(document);
+            InspectCrossReferences();ReportUsage();InspectMetadata();InspectStyles();return rows;
+        }
+        private void InspectDocument(ContentDocument doc)
         {
             issueDocument=doc;
             var ids = new HashSet<string>();
             rows.Add(new InspectionRow("Structure", book.Documents.Contains(doc) ? "Spine document" : "Auxiliary document", doc.Title, doc.Path, Detail: $"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters"));
-            foreach (var e in doc.Dom.All)
-            {
-                if (e.HasAttribute("data-bookproof-injected")) continue;
+            foreach(var element in doc.Dom.All)InspectElement(doc,element,ids);
+            issueDocument=null;issueElement=null;
+        }
+        private void InspectElement(ContentDocument doc,IElement e,HashSet<string> ids)
+        {
+            if (e.HasAttribute("data-bookproof-injected")) return;
                 issueElement=e;
                 var location = doc.Path + (!string.IsNullOrEmpty(e.Id) ? "#" + e.Id : " · " + e.LocalName);
                 elements[e.LocalName] = elements.GetValueOrDefault(e.LocalName) + 1;
@@ -122,22 +133,31 @@ public static class Inspector
                         target == null ? "Error" : "Info", $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}"));
                 }
                 if (e.HasAttribute("hidden")) Issue("Hidden content", Clip(e.TextContent), location);
-            }
-            issueDocument=null;issueElement=null;
         }
+        private void InspectCrossReferences()
+        {
         foreach (var (doc, note) in allNotes)
             if (!referenceTargets.Contains(note)) Issue("Unreferenced footnote", note.Id ?? "(no ID)", doc.Path + "#" + note.Id,source:sourceIndex.Element(doc,note));
         foreach (var (label, count) in pageLabels.Where(x => x.Value > 1)) Issue("Repeated page label", $"{label}: {count} markers. Disambiguated by document and ID.", book.Name);
+        }
+        private void ReportUsage()
+        {
         foreach (var (tag, count) in elements.OrderBy(x => x.Key)) rows.Add(new InspectionRow("Elements", "<" + tag + ">", count.ToString(), book.Name));
         foreach (var (name, count) in classes.OrderBy(x => x.Key)) rows.Add(new InspectionRow("Classes", "." + name, count.ToString(), book.Name, profile.AllowedClasses.Contains(name) ? "Info" : "Warning", profile.AllowedClasses.Contains(name) ? "Allowed by the active profile." : "Not present in AllowedClasses."));
         foreach (var name in classes.Keys.Where(x => !profile.AllowedClasses.Contains(x))) Issue("Unapproved class", "." + name, book.Name);
         foreach (var (name, count) in attributes.OrderBy(x => x.Key)) rows.Add(new InspectionRow("Attributes", name, count.ToString(), book.Name));
+        }
+        private void InspectMetadata()
+        {
         foreach (var m in book.Metadata)
         {
             var approved = profile.AllowedMetadata.Contains(m.Name) && (m.Property == null || profile.AllowedMetadataProperties.Contains(m.Property));
             rows.Add(new InspectionRow("Metadata", m.Key, Clip(m.Value), book.PackagePath ?? book.Name, approved ? "Info" : "Warning", m.Value + "\n\n" + m.Attributes));
             if (!approved) Issue("Unapproved metadata", m.Key, book.PackagePath ?? book.Name,source:book.PackagePath is {} package?sourceIndex.Resource(package):null);
         }
+        }
+        private void InspectStyles()
+        {
         var parser = new CssParser();
         foreach (var (source, entry) in cssSources)
         {
@@ -147,7 +167,8 @@ public static class Inspector
             try { WalkRules(parser.ParseStyleSheet(css).Rules, source); }
             catch (Exception e) { Issue("CSS parse", e.Message, source, "Error"); }
         }
-        void WalkRules(IEnumerable ruleList, string source)
+        }
+        private void WalkRules(IEnumerable ruleList, string source)
         {
             foreach (var item in ruleList)
             {
@@ -164,7 +185,6 @@ public static class Inspector
                 if (nested != null) WalkRules(nested, source);
             }
         }
-        return rows;
     }
 
     public static List<InspectionRow> CompareSemantics(Book before, Book after)

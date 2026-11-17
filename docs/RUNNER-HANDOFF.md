@@ -8,24 +8,23 @@ drafts, ownership, selection and reading positions. Push after every commit.
 ## Current task
 
 Checkpoint 131 is complete: 131 implemented, 60 remaining, all 191 IDs retained
-in FEATURES.md/CHECKLIST.md. Application/documentation cleanup is complete and
-passes a clean Release build, 127 core, 218 GUI, 4 packaging, 7 CI checks plus
-runner, actionlint, icons, checklist and local Markdown link checks.
-See [cleanup measurements](CLEANUP.md) and [checkpoint](design/LOOP-STATUS.md).
-[Architecture review](ARCHITECTURE-REVIEW.md) records the remaining ownership,
-state and scaling debt; its recommendations have not been implemented.
+in FEATURES.md/CHECKLIST.md. The earlier cleanup and separate test-only refactor
+are recorded in [cleanup measurements](CLEANUP.md).
 
-The separate test refactor is also complete: the same 127 core/218 GUI cases pass
-in identical order, with all prior assertions retained. Application boundary:
-`671cc85`, src tree `3cd42c597060ea358f727245e17da687375c443a`; the test phase
-changes no application files. Both phases pass the complete local suite. The
-measurement report records actual reductions and the missed 30% application target.
+The second architecture-debt round against `949257d` passes a clean Release build,
+132 Core, 222 GUI, 4 packaging and 8 CI policy checks plus the supporting checks. Read
+[its report](ARCHITECTURE-REVIEW.md) and [checkpoint](design/LOOP-STATUS.md) for verified
+results and remaining work. It adds cached background analysis over private inputs,
+bounded/shared committed history, session notifications, common command/operation
+owners, shared exact XML indexing and isolated native fixtures. The requested 20%
+code reduction and complete workspace/mutation-boundary redesign remain unmet;
+do not describe the round as satisfying those goals or restart completed changes.
 
 No feature was taken during cleanup. Next feature checkpoint is 141 completed:
 implement one TODO and write tests at a time, commit/push without per-feature
 execution, then run/fix the full suite after ten features. Record pending evidence
 and the threshold in LOOP-STATUS.md. Resume the backlog when requested; do not redo
-completed cleanup or features.
+completed cleanup or features. No feature ID is completed by architecture work.
 
 ## Verification
 
@@ -60,6 +59,7 @@ Enable BOOKPROOF_SELF_HOSTED only after both are ready/Idle. See
 [guest setup](SELF-HOSTED-RUNNERS.md) and [checksum repair](RUNNER-MANIFEST-REPAIR.md).
 The earlier workspace startup failure is resolved; inspect recovered edits normally.
 
-New-chat prompt: "Read AGENTS.md and docs/RUNNER-HANDOFF.md, inspect the working
-tree and LOOP-STATUS.md, and continue from the recorded phase without redoing
-completed features. Cleanup and the separate test refactor are complete; continue the requested TODO work."
+New-chat prompt: "Read AGENTS.md, docs/RUNNER-HANDOFF.md, docs/ARCHITECTURE-REVIEW.md and
+LOOP-STATUS.md. Inspect the working tree and continue the requested phase without
+redoing completed work. Keep the unmet size goal and remaining ownership/mutation
+debt explicit; preserve all feature IDs and push after every commit."

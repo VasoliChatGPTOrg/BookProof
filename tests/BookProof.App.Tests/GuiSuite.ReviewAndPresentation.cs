@@ -84,12 +84,12 @@ internal sealed partial class GuiSuite
             source.CaretOffset=7;
             var offset=source.Text.IndexOf("OCR error",StringComparison.Ordinal);
             source.Document.Replace(offset,"OCR error".Length,"linked preview");
-            Pump(Task.Delay(400));studio.UpdateLayout();
+            Pump(studio.PreviewUpdateTask);studio.UpdateLayout();
             Check(ReferenceEquals(source,studio.CodeEditors["Revision:book.xhtml"])&&source.CaretOffset==7);
             var visible=string.Concat(studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany(t=>t.Inlines!.OfType<Run>()).Select(r=>r.Text));
             Check(visible.Contains("linked preview"));
             var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var lastValid=buffer.ValidPreview;
-            source.Text="<html><broken>";Pump(Task.Delay(400));studio.UpdateLayout();
+            source.Text="<html><broken>";Pump(studio.PreviewUpdateTask);studio.UpdateLayout();
             Check(buffer.Draft=="<html><broken>"&&buffer.Error!=null&&buffer.ValidPreview==lastValid);
             Check(studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.Text?.Contains("last valid XHTML")==true));
             Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
@@ -130,7 +130,7 @@ internal sealed partial class GuiSuite
             Check(designEdit.IsVisible&&designEdit.IsKeyboardFocusWithin,"Double-click did not activate the Split Design editor");
             designEdit.Text=designEdit.Text!.Replace("OCR error","Design in Split");Dispatcher.UIThread.RunJobs();
             Check(buffer.Modified&&source.Text==buffer.Draft&&source.Text.Contains("Design in Split")&&studio.Session.Buffers.Count(b=>b.Side==BookSide.Revision&&b.Path=="book.xhtml")==1);
-            source.Text=source.Text.Replace("Design in Split","Source in Split");Pump(Task.Delay(400));studio.UpdateLayout();
+            source.Text=source.Text.Replace("Design in Split","Source in Split");Pump(studio.PreviewUpdateTask);studio.UpdateLayout();
             Check(split.GetVisualDescendants().OfType<TextBox>().Any(t=>t.Text?.Contains("Source in Split")==true)&&buffer.Draft==source.Text);
             var path=Path.Combine(temp,"linked-split.bookproof");Pump(studio.SaveProjectToAsync(path));
             Execute(studio,"undo");Check(buffer.Draft==original&&!buffer.Modified);Execute(studio,"redo");Check(buffer.Draft.Contains("Source in Split"));
@@ -199,7 +199,7 @@ internal sealed partial class GuiSuite
 
         Test("Normal startup selects the new workspace and demo populates that same UI", () =>
         {
-            var normal=BookProof.App.App.CreateMainWindow([]);
+            var normal=Track(BookProof.App.App.CreateMainWindow([]));
             Check(normal is StudioWindow {Mockup:false});
             ((StudioWindow)normal).CloseTestSession();
             var demo=StartupDemo();
@@ -342,7 +342,7 @@ internal sealed partial class GuiSuite
             studio.StyleDialogOverride=_=>Task.FromResult(chosen);
             studio.Ribbon.SelectedIndex=1;
             studio.Commands["modify-style"].OfType<Button>().Last().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();
-            Pump(Task.Run(async()=>{while(!studio.Session.CanUndo)await Task.Delay(5);}));
+            Pump(studio.CommandTask);
             Check(BookStyles.Catalog(studio.Session.Project.After!).Single(s=>s.Id=="body").Properties["font-size"]=="18pt");
             studio.UpdateLayout();
             if(Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} homeCaptures)
@@ -361,7 +361,7 @@ internal sealed partial class GuiSuite
             Check(studio.StyleSelection is { Side:BookSide.Revision,Index:1 },"Design click did not select its paragraph: "+studio.StyleSelection+" at "+point+" bounds "+paragraph.Bounds);
             var gallery=(ComboBox)studio.Commands["apply-style-choice"].Last();Check(gallery.IsEnabled);
             gallery.SelectedItem=gallery.Items.OfType<NamedStyle>().Single(s=>s.Id=="heading-2");
-            Pump(Task.Run(async()=>{while(!studio.Session.CanUndo)await Task.Delay(5);}));
+            Pump(studio.CommandTask);
             var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");
             Check(buffer.Draft.Contains("bp-heading-2"));
             Check(Find<TextBlock>(studio,"StudioParagraphTag").Text=="h2");

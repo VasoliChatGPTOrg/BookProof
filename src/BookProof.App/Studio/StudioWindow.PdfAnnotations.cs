@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
     private PdfVerification? VerificationContext(int page)
     {
         var change=_liveChange;var comparison=_liveComparison;
-        if(change==null||comparison==null||_livePdfIdentity==null||page<1||page>_livePdfCount||!ReferenceEquals(comparison.Before.Book,Session.Project.Before)||!ReferenceEquals(comparison.After.Book,Session.Project.After)||comparison.Options!=Session.Project.Options)return null;
+        if(change==null||comparison==null||_livePdfIdentity==null||page<1||page>_livePdfCount||!_analysis.IsComparisonCurrent(Session.Project))return null;
         var marker=comparison.Before.PageAt(change.BeforeStart);var mapping=marker==null?null:Session.Project.PageMapping.Describe(marker,_liveBaselinePages);
         if(mapping?.PdfPage is {} resolved&&resolved!=page)return null;
         var signature=JsonSerializer.Serialize(new {marker?.Key,marker?.Label,marker?.Order,mapping?.Basis,Anchor=mapping?.Anchor,Session.Project.PageMapping.Offset},ValidationProfile.JsonOptions);

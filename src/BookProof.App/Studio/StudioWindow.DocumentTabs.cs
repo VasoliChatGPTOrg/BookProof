@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
                     await SaveLiveAsync();
                     if(_closed||!ReferenceEquals(session,Session)||session.Dirty||session.HasDrafts){GlobalStatus.Text="The project was not fully saved. The document remains open.";return;}
                 }
-                else if(choice=="discard"){buffer.Discard();session.Touch();}
+                else if(choice=="discard"){buffer.Discard();}
                 else {GlobalStatus.Text="Close document canceled.";return;}
             }
             var paths=State.OpenDocumentPathsFor(location.Side,book).ToList();var index=paths.IndexOf(location.Path);if(index<0)return;paths.RemoveAt(index);State.OpenDocuments[location.Side]=paths;

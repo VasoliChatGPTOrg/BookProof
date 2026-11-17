@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
         ToolDock.FloatingKeyDown+=async(_,e)=>
         {
             if(e.Handled||e.KeyModifiers.HasFlag(KeyModifiers.Alt)||!(e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta)))return;
-            var id=e.Key==Key.P&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)?"command-search":e.Key switch {Key.S=>"save",Key.Q=>"command-search",Key.F=>"find",Key.Enter=>"apply-drafts",Key.Z=>e.KeyModifiers.HasFlag(KeyModifiers.Shift)?"redo":"undo",Key.Y=>"redo",_=>null};
+            var id=CommandRouter.Shortcut(e);
             if(id==null)return;e.Handled=true;FloatingToolCommandTask=ExecuteAsync(id);await FloatingToolCommandTask;
         };
         UpdateDockRegions();StartDockScreenTracking();

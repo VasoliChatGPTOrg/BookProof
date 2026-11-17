@@ -46,12 +46,12 @@ public sealed partial class StudioWindow
         _settingProblems=true;
         try
         {
-            var rows=_validationIssues.Where(row=>severity==null||ProblemSeverity(row)==severity).OrderBy(row=>ProblemSeverity(row) switch {"Error"=>0,"Warning"=>1,_=>2}).ToArray();
+            var rows=_analysis.Validation.Issues.Where(row=>severity==null||ProblemSeverity(row)==severity).OrderBy(row=>ProblemSeverity(row) switch {"Error"=>0,"Warning"=>1,_=>2}).ToArray();
             list.SelectedItem=null;list.ItemsSource=rows;list.SelectedItem=rows.FirstOrDefault(row=>row==selected);
             this.FindControl<Button>("StudioProblemOpenSource")!.IsEnabled=list.SelectedItem is InspectionRow {Source:not null};
             var counts=this.FindControl<TextBlock>("StudioProblemCounts")!;
-            counts.Text=_validationFailure!=null?"Validation failed · results unavailable":Session.Project.After==null?"No revision validated":_validatedVersion<0?"Validation pending":
-                $"{_validationIssues.Count(row=>ProblemSeverity(row)=="Error")} errors · {_validationIssues.Count(row=>ProblemSeverity(row)=="Warning")} warnings · {_validationIssues.Count(row=>ProblemSeverity(row)=="Suggestion")} suggestions";
+            counts.Text=_analysis.Validation.Failure!=null?"Validation failed · results unavailable":Session.Project.After==null?"No revision validated":_analysis.Validation.Version<0?"Validation pending":
+                $"{_analysis.Validation.Issues.Count(row=>ProblemSeverity(row)=="Error")} errors · {_analysis.Validation.Issues.Count(row=>ProblemSeverity(row)=="Warning")} warnings · {_analysis.Validation.Issues.Count(row=>ProblemSeverity(row)=="Suggestion")} suggestions";
             AutomationProperties.SetName(counts,counts.Text);
         }
         finally{_settingProblems=false;}
@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         if(FileWriteInProgress||_closed)return;var session=Session;
         try
         {
-            if(!_validationIssues.Any(current=>ReferenceEquals(current,row))||!ReferenceEquals(_validatedRevision,Session.Project.After)||!ReferenceEquals(_validatedOriginal,Session.Project.Before)||_validatedProfile!=ValidationProfileKey())
+            if(!_analysis.Validation.Issues.Any(current=>ReferenceEquals(current,row))||!ReferenceEquals(_analysis.Validation.Revision,Session.Project.After)||!ReferenceEquals(_analysis.Validation.Original,Session.Project.Before)||_analysis.Validation.Profile!=ValidationProfileKey())
             {GlobalStatus.Text="Validation problem is stale; run Validation and select the current finding.";return;}
             if(row.Source is not {} source){GlobalStatus.Text="This is a book-wide finding without one source location. Review its rule and details.";return;}
             var book=Session.BookFor(source.Side);var document=book?.AllDocuments.FirstOrDefault(d=>d.Path==source.Path);

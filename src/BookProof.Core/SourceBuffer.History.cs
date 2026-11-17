@@ -57,6 +57,6 @@ public sealed partial class EditingSession
     {
         if(!Buffers.Contains(buffer))throw new InvalidOperationException("Buffer belongs to another session.");
         if(!buffer.RestoreDraftHistory(redo))return false;
-        Touch();return true;
+        return true;
     }
 }

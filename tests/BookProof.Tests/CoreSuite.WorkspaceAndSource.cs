@@ -2,6 +2,61 @@ internal sealed partial class CoreSuite
 {
     private async Task WorkspaceAndSource()
     {
+        await Test("Analysis snapshots stay immutable and superseded results cannot publish",async()=>
+        {
+            using var entered=new ManualResetEventSlim();using var release=new ManualResetEventSlim();var firstSource="";var calls=0;
+            var project=new ReviewProject {After=await Sample("revision.epub")};var source=project.After.GetDocumentSource("book.xhtml");
+            var analysis=new ReviewAnalysis(snapshot=>{if(Interlocked.Increment(ref calls)==1){firstSource=snapshot.After!.GetDocumentSource("book.xhtml");entered.Set();if(!release.Wait(TimeSpan.FromSeconds(20)))throw new TimeoutException();}return ReviewAnalysis.Inspect(snapshot);});
+            var old=analysis.PrepareAsync(project,1);Check(await Task.Run(()=>entered.Wait(TimeSpan.FromSeconds(20))));
+            await project.After.ReplaceDocumentSourceAsync("book.xhtml",source.Replace("</body>","<p>new content</p></body>"));
+            var current=analysis.PrepareAsync(project,2);release.Set();Check(!await old&&await current&&firstSource==source&&analysis.Validation.Version==2);
+        });
+        await Test("Committed snapshots share unchanged assets and retain independent bytes after caller mutation",async()=>
+        {
+            var book=await Sample("revision.epub");var asset=new byte[1024*1024];new Random(47).NextBytes(asset);book.Resources["large.bin"]=asset;
+            var session=new EditingSession();session.SetBook(BookSide.Revision,book);var buffer=session.Open(BookSide.Revision,"book.xhtml");
+            for(var round=0;round<3;round++){session.UpdateDraft(buffer,buffer.Draft.Replace("</body>",$"<p>asset{round}</p></body>"));await session.ApplyDraftsAsync();}
+            Check(session.HistoryCount==3&&session.HistoryBytes<2L*asset.Length);asset[0]^=255;
+            await session.UndoAsync();Check(session.Project.After!.Resources["large.bin"][0]!=asset[0]&&!buffer.Draft.Contains("asset2"));
+        });
+        await Test("Review analysis caches content work across view changes and invalidates tracked resources documents and profiles",async()=>
+        {
+            var project=new ReviewProject {Before=await Sample("original.html"),After=await Sample("revision.epub")};var analysis=new ReviewAnalysis();
+            await analysis.PrepareAsync(project,1);var comparison=analysis.Comparison;var validation=analysis.Validation;project.Workspace.ThreeWay=true;project.PdfPage=2;
+            await analysis.PrepareAsync(project,2);Check(ReferenceEquals(comparison,analysis.Comparison)&&ReferenceEquals(validation,analysis.Validation)&&analysis.ComparisonRuns==1&&analysis.ValidationRuns==1);
+            project.After.Resources["unused.bin"]=[1,2,3];await analysis.PrepareAsync(project,3);Check(analysis.ComparisonRuns==2&&analysis.ValidationRuns==2);
+            var paragraph=project.After.Documents[0].Dom.QuerySelector("p")!;paragraph.TextContent+=" changed";project.After.Documents[0].Dirty=true;
+            await analysis.PrepareAsync(project,4);Check(analysis.ComparisonRuns==3&&analysis.ValidationRuns==3);
+            project.Profile.AllowInlineStyles=!project.Profile.AllowInlineStyles;await analysis.PrepareAsync(project,5);Check(analysis.ValidationRuns==4);
+            await analysis.PrepareAsync(project,6,true);Check(analysis.ValidationRuns==5&&analysis.Validation.Version==6);analysis.Clear();Check(analysis.Comparison==null&&analysis.Validation.Report==null);
+        });
+        await Test("Committed history enforces shared entry and byte budgets while retaining the nearest snapshot",async()=>
+        {
+            var session=new EditingSession(historyLimit:2);session.SetBook(BookSide.Revision,await Sample("revision.epub"));
+            var buffer=session.Open(BookSide.Revision,"book.xhtml");
+            for(var round=0;round<3;round++){session.UpdateDraft(buffer,buffer.Draft.Replace("</body>",$"<p>round{round}</p></body>"));await session.ApplyDraftsAsync();}
+            Check(session.HistoryCount==2&&session.TrimmedHistoryCount==1&&session.HistoryBytes>0);
+            await session.UndoAsync();await session.UndoAsync();Check(!session.CanUndo&&session.CanRedo&&buffer.Draft.Contains("round0")&&!buffer.Draft.Contains("round1"));
+            await session.RedoAsync();Check(buffer.Draft.Contains("round1")&&!buffer.Draft.Contains("round2")&&session.HistoryCount==2);
+            var bounded=new EditingSession(historyByteLimit:1);bounded.SetBook(BookSide.Revision,await Sample("revision.epub"));var draft=bounded.Open(BookSide.Revision,"book.xhtml");
+            for(var round=0;round<3;round++){bounded.UpdateDraft(draft,draft.Draft.Replace("</body>",$"<p>budget{round}</p></body>"));await bounded.ApplyDraftsAsync();}
+            Check(bounded.HistoryCount==1&&bounded.TrimmedHistoryCount==2);await bounded.UndoAsync();Check(!bounded.CanUndo&&bounded.CanRedo&&!draft.Draft.Contains("budget2"));
+            var growing=new EditingSession(historyByteLimit:50_000);growing.SetBook(BookSide.Revision,await Sample("revision.epub"));var current=growing.Open(BookSide.Revision,"book.xhtml");
+            for(var round=0;round<2;round++){growing.UpdateDraft(current,current.Draft.Replace("</body>",$"<p>growth{round}</p></body>"));await growing.ApplyDraftsAsync();}
+            Check(growing.HistoryCount==2);growing.Project.After!.Resources["oversize.bin"]=new byte[100_000];await growing.UndoAsync();
+            Check(growing.CanRedo&&!growing.CanUndo&&growing.HistoryCount==1&&growing.HistoryBytes>50_000,"Oversize Undo must preserve its immediate Redo instead of a more distant Undo.");
+            await growing.RedoAsync();Check(current.Draft.Contains("growth1")&&growing.Project.After!.Resources["oversize.bin"].Length==100_000);
+            var invalid=false;try{_ = new EditingSession(historyByteLimit:0);}catch(ArgumentOutOfRangeException error){invalid=error.ParamName=="historyByteLimit";}Check(invalid);
+        });
+        await Test("Session tracks direct buffer discard and exposes a read-only buffer collection",async()=>
+        {
+            var session=new EditingSession();session.SetBook(BookSide.Revision,await Sample("revision.epub"));var buffer=session.Open(BookSide.Revision,"book.xhtml");session.MarkSaved();
+            var original=buffer.Draft;buffer.Update(original+"<!-- direct -->");Check(session.Dirty&&session.HasDrafts);var version=session.ChangeVersion;buffer.Discard();
+            Check(session.ChangeVersion==version+1&&!session.HasDrafts&&buffer.Draft==original);
+            Check(session.Buffers is ICollection<SourceBuffer> {IsReadOnly:true});
+            session.SetBook(BookSide.Revision,await Sample("revision.epub"));var detachedVersion=session.ChangeVersion;
+            buffer.Update(original+"<!-- detached -->");Check(session.ChangeVersion==detachedVersion&&!session.HasDrafts);
+        });
         await Test("Docking state normalizes clones and preserves logical groups hidden floating pins and selected identities", () =>
         {
             var state=WorkspaceDockingState.Normalize(null);state.Panes["find"]=new() {Region=ToolDockRegion.Right,Order=999,Floating=true,Pinned=true,Bounds=new() {HasPosition=true,X=double.NaN,Y=-99999999,Width=double.PositiveInfinity,Height=-1,Scale=99}};state.Panes["future-tool"]=new();state.Selected[ToolDockRegion.Right]="find";state.Selected[ToolDockRegion.Left]="book";var restored=WorkspaceDockingState.Normalize(state);

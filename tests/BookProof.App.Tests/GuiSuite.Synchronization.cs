@@ -274,11 +274,11 @@ internal sealed partial class GuiSuite
         Test("Linked element selection refreshes valid previews and never maps an invalid draft to source", () =>
         {
             var studio=OpenStudio("edit");Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Execute(studio,"view-split");
-            var code=studio.CodeEditors["Revision:second.xhtml"];var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");code.TextArea.Focus();code.Text=code.Text.Replace("Target <span","Draft target <span");code.CaretOffset=code.Text.IndexOf("Draft target",StringComparison.Ordinal)+2;Pump(Task.Delay(350));
+            var code=studio.CodeEditors["Revision:second.xhtml"];var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");code.TextArea.Focus();code.Text=code.Text.Replace("Target <span","Draft target <span");code.CaretOffset=code.Text.IndexOf("Draft target",StringComparison.Ordinal)+2;Settle(studio);
             var target=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {Side:BookSide.Revision,ElementId:"target-paragraph"});
             Check(target.GetVisualAncestors().OfType<DocumentFlowPanel>().First().SelectedElementBlock==target&&code.IsKeyboardFocusWithin&&buffer.Modified&&buffer.Error==null);
             Check(!studio.Session.Project.After!.GetDocumentSource("second.xhtml").Contains("Draft target"));
-            code.Text="<html";code.CaretOffset=2;Pump(Task.Delay(350));var caret=code.CaretOffset;
+            code.Text="<html";code.CaretOffset=2;Settle(studio);var caret=code.CaretOffset;
             var preview=studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Single(c=>c.Tag is DocumentLocation {Side:BookSide.Revision,ElementId:"target-paragraph"});preview.SelectionStart=0;preview.SelectionEnd=4;Dispatcher.UIThread.RunJobs();
             Check(buffer.Draft=="<html"&&buffer.Error!=null&&code.Text=="<html"&&code.CaretOffset==caret);
             studio.CloseTestSession();
@@ -301,7 +301,7 @@ internal sealed partial class GuiSuite
             var code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();code.CaretOffset=code.Text.IndexOf("Paragraph 1:",StringComparison.Ordinal);var caret=code.CaretOffset;var selection=code.SelectionLength;
             foreach(var flowName in new[]{"pages","continuous"})
             {
-                Pump(studio.ExecuteAsync(flowName));code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();Pump(Task.Delay(30));
+                Pump(studio.ExecuteAsync(flowName));code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();Settle(studio);
                 var block=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {ElementId:"target-paragraph"});var scroll=block.GetVisualAncestors().OfType<ScrollViewer>().First();
                 var line=code.Document.GetLineByOffset(code.Text.IndexOf("Paragraph 15:",StringComparison.Ordinal)).LineNumber;
                 ScrollSource(code,(line-1)*code.TextArea.TextView.DefaultLineHeight);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
@@ -321,7 +321,7 @@ internal sealed partial class GuiSuite
         Test("Split scrolling can stay independent across view rebuild and project reopen without losing a draft", () =>
         {
             var studio=OpenStudio("edit");Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Execute(studio,"current-html");studio.ActivateBookSource(BookSide.Revision,"second.xhtml");Execute(studio,"view-split","split-scroll-link");Check(!studio.State.IsSplitScrollLinked(BookSide.Revision)&&!studio.Commands["split-scroll-link"].OfType<MenuItem>().Single().IsChecked);
-            var code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Paragraph 1:","Pending paragraph 1:"));Pump(Task.Delay(350));
+            var code=studio.CodeEditors["Revision:second.xhtml"];code.TextArea.Focus();var buffer=studio.Session.Open(BookSide.Revision,"second.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("Paragraph 1:","Pending paragraph 1:"));Settle(studio);
             var block=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {ElementId:"target-paragraph"});var scroll=block.GetVisualAncestors().OfType<ScrollViewer>().First();var initial=scroll.Offset.Y;
             ScrollSource(code,code.TextArea.TextView.DefaultLineHeight*15);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();Check(Math.Abs(scroll.Offset.Y-initial)<1);
             studio.State.ViewFor(BookSide.Revision,"second.xhtml").ActiveSubview=EditorView.Design;
@@ -342,7 +342,7 @@ internal sealed partial class GuiSuite
             var outer=code.GetVisualAncestors().OfType<ScrollViewer>().First(s=>s.Content is StackPanel);var block=studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single(c=>c.Tag is DocumentLocation {ElementId:"target-paragraph"});var scroll=block.GetVisualAncestors().OfType<ScrollViewer>().First();
             outer.Offset=new(0,code.TranslatePoint(default,(Control)outer.Content!)!.Value.Y+code.TextArea.TextView.DefaultLineHeight*22);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
             Check(studio.State.DesignReadingResources[BookSide.Revision]=="second.xhtml"&&scroll.Offset.Y>0&&code.IsKeyboardFocusWithin);
-            code.Text="<html";Pump(Task.Delay(350));scroll=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().GetVisualAncestors().OfType<ScrollViewer>().First();var before=scroll.Offset.Y;
+            code.Text="<html";Settle(studio);scroll=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().GetVisualAncestors().OfType<ScrollViewer>().First();var before=scroll.Offset.Y;
             outer.Offset=default;studio.UpdateLayout();Dispatcher.UIThread.RunJobs();Check(code.Text=="<html"&&studio.Session.Open(BookSide.Revision,"second.xhtml").Error!=null&&Math.Abs(scroll.Offset.Y-before)<1);
             studio.CloseTestSession();
         });
@@ -355,7 +355,7 @@ internal sealed partial class GuiSuite
             var originalFlow=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single(f=>f.Children.Any(c=>c.Tag is DocumentLocation {Side:BookSide.Original}));var originalScroll=originalFlow.GetVisualAncestors().OfType<ScrollViewer>().First();
             original.TextArea.Focus();Execute(studio,"split-scroll-link");var start=originalScroll.Offset.Y;ScrollSource(original,original.TextArea.TextView.DefaultLineHeight*15);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
             Check(original.IsReadOnly&&original.VerticalOffset>0&&Math.Abs(originalScroll.Offset.Y-start)<1&&!studio.State.IsSplitScrollLinked(BookSide.Original));
-            var originalY=original.VerticalOffset;revision.TextArea.Focus();Pump(Task.Delay(30));
+            var originalY=original.VerticalOffset;revision.TextArea.Focus();Settle(studio);
             Check(studio.State.IsSplitScrollLinked(BookSide.Revision)&&studio.Commands["split-scroll-link"].OfType<MenuItem>().Single().IsChecked);
             ScrollSource(revision,revision.TextArea.TextView.DefaultLineHeight*15);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
             var revised=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single(f=>f.Children.Any(c=>c.Tag is DocumentLocation {Side:BookSide.Revision}));

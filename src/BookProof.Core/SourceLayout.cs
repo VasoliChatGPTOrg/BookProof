@@ -43,15 +43,10 @@ public static class SourceLayout
         }
         void Xml()
         {
-            var lines=SourceText.LineStarts(source);
-            using var reader=SourceText.ReadXml(source);var stack=new Stack<(int Start,int End,string Name)>();
-            while(reader.Read())
+            foreach(var element in SourceXml.Read(source,ct).Where(element=>!element.Empty))
             {
-                ct.ThrowIfCancellationRequested();var info=(IXmlLineInfo)reader;
-                if(reader.NodeType==XmlNodeType.Element&&!reader.IsEmptyElement)
-                {var start=lines[info.LineNumber-1]+info.LinePosition-2;stack.Push((start,SourceFormatting.TagEnd(source,start),reader.Name));}
-                else if(reader.NodeType==XmlNodeType.EndElement)
-                {var opening=stack.Pop();var closing=lines[info.LineNumber-1]+info.LinePosition-3;Pair(opening.Start+1,opening.Name.Length,closing+2,reader.Name.Length,"XML tag");Fold(opening.End,closing,opening.Name,opening.Start);}
+                Pair(element.NameStart,element.Name.Length,element.CloseStart+2,element.Name.Length,"XML tag");
+                Fold(element.OpenEnd,element.CloseStart,element.Name,element.Start);
             }
         }
         void Css()

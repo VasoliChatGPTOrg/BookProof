@@ -43,43 +43,7 @@ public sealed partial class WorkspaceState
                 var prefix=side+":";
                 if(!pair.Key.StartsWith(prefix,StringComparison.Ordinal)||pair.Value==null)continue;
                 var path=pair.Key[prefix.Length..];if(!IsTextResource(book,path))continue;
-                var document=book.AllDocuments.FirstOrDefault(d=>d.Path==path);
-                var source=document?.Serialize()??Book.Decode(book.Resources[path]);var view=pair.Value;
-                var blocks=document==null?[]:DesignDocument.GetBlocks(document.Dom);
-                DocumentLocation? NormalizeLocation(DocumentLocation? value)
-                {
-                    if(value==null)return null;
-                    var id=value.ElementId;
-                    var target=string.IsNullOrEmpty(id)?null:document?.Dom.GetElementById(id);
-                    int? index=value.BlockIndex is {} candidate&&candidate>=0&&candidate<blocks.Count&&(id==null||target!=null)?candidate:null;
-                    if(index==null&&target!=null)
-                        for(var i=0;i<blocks.Count;i++)if(blocks[i]==target||target.Ancestors<IElement>().Contains(blocks[i])||blocks[i].Ancestors<IElement>().Contains(target)){index=i;break;}
-                    var length=target?.TextContent.Length??(index is {} block?blocks[block].TextContent.Length:document?.Dom.Body?.TextContent.Length??source.Length);
-                    return new(side,path,target?.Id,Math.Clamp(value.TextOffset,0,length)) {
-                        SourceOffset=value.SourceOffset is {} offset?Math.Clamp(offset,0,source.Length):null,BlockIndex=index };
-                }
-                var position=NormalizeLocation(view.Position);
-                DocumentSelection? selection=null;
-                if(view.Selection is {Anchor:{} savedAnchor,Active:{} savedActive}&&savedAnchor.Side==side&&savedActive.Side==side&&savedAnchor.Path==path&&savedActive.Path==path)
-                    selection=new(NormalizeLocation(savedAnchor)!,NormalizeLocation(savedActive)!);
-                var selectionStart=Math.Clamp(view.SelectionStart,0,source.Length);var selectionEnd=Math.Clamp(view.SelectionEnd,0,source.Length);
-                if(selection==null)
-                {
-                    var start=Math.Min(selectionStart,selectionEnd);var end=Math.Max(selectionStart,selectionEnd);
-                    var backward=position?.SourceOffset==start&&start<end;
-                    selection=new(new(side,path){SourceOffset=backward?end:start},new(side,path){SourceOffset=backward?start:end});
-                }
-                if(selection.Anchor.SourceOffset is {} anchor&&selection.Active.SourceOffset is {} activeOffset)
-                {selectionStart=Math.Min(anchor,activeOffset);selectionEnd=Math.Max(anchor,activeOffset);}
-                state.Documents[pair.Key]=new() {
-                    Editor=view.Editor is {} editor&&Enum.IsDefined(editor)?editor:null,
-                    SelectionStart=selectionStart,SelectionEnd=selectionEnd,Selection=selection,
-                    Reading=view.Reading?.Location is {} reading?new(NormalizeLocation(reading)!,Finite(view.Reading.Fraction,0,1,0)):null,
-                    CodeReading=view.CodeReading?.Location is {} codeReading?new(NormalizeLocation(codeReading)!,Finite(view.CodeReading.Fraction,0,1,0)):null,
-                    DesignReading=view.DesignReading?.Location is {} designReading?new(NormalizeLocation(designReading)!,Finite(view.DesignReading.Fraction,0,1,0)):null,
-                    SourceHorizontalOffset=Finite(view.SourceHorizontalOffset,0,1e9,0),ActiveSubview=view.ActiveSubview==EditorView.Code?EditorView.Code:EditorView.Design,
-                    SourceZoom=Finite(view.SourceZoom,.1,5,1),SourceFontSize=Finite(view.SourceFontSize,8,72,13),ShowSourceOverview=view.ShowSourceOverview,SourceWordWrap=view.SourceWordWrap,SourceIndentationSize=Math.Clamp(view.SourceIndentationSize,2,8),SourceTabsToSpaces=view.SourceTabsToSpaces,SourceFolding=view.SourceFolding,SourceIndentationGuides=view.SourceIndentationGuides,SourceMatchBrackets=view.SourceMatchBrackets,Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
-                };
+                state.Documents[pair.Key]=RestoreDocumentView(pair.Value,side,book,path);
             }
         }
         var active=state.ActiveSide==BookSide.Original?before:after;
@@ -103,6 +67,47 @@ public sealed partial class WorkspaceState
         }
         state.PdfFocused=saved?.PdfFocused==true&&hasPdf&&state.ThreeWay&&state.Mode==WorkMode.Compare;
         return state;
+    }
+
+    private static DocumentViewState RestoreDocumentView(DocumentViewState view,BookSide side,Book book,string path)
+    {
+        var document=book.AllDocuments.FirstOrDefault(d=>d.Path==path);
+        var source=document?.Serialize()??Book.Decode(book.Resources[path]);
+        var blocks=document==null?[]:DesignDocument.GetBlocks(document.Dom);
+        DocumentLocation? NormalizeLocation(DocumentLocation? value)
+        {
+            if(value==null)return null;
+            var id=value.ElementId;
+            var target=string.IsNullOrEmpty(id)?null:document?.Dom.GetElementById(id);
+            int? index=value.BlockIndex is {} candidate&&candidate>=0&&candidate<blocks.Count&&(id==null||target!=null)?candidate:null;
+            if(index==null&&target!=null)
+                for(var i=0;i<blocks.Count;i++)if(blocks[i]==target||target.Ancestors<IElement>().Contains(blocks[i])||blocks[i].Ancestors<IElement>().Contains(target)){index=i;break;}
+            var length=target?.TextContent.Length??(index is {} block?blocks[block].TextContent.Length:document?.Dom.Body?.TextContent.Length??source.Length);
+            return new(side,path,target?.Id,Math.Clamp(value.TextOffset,0,length)) {
+                SourceOffset=value.SourceOffset is {} offset?Math.Clamp(offset,0,source.Length):null,BlockIndex=index };
+        }
+        var position=NormalizeLocation(view.Position);
+        DocumentSelection? selection=null;
+        if(view.Selection is {Anchor:{} savedAnchor,Active:{} savedActive}&&savedAnchor.Side==side&&savedActive.Side==side&&savedAnchor.Path==path&&savedActive.Path==path)
+            selection=new(NormalizeLocation(savedAnchor)!,NormalizeLocation(savedActive)!);
+        var selectionStart=Math.Clamp(view.SelectionStart,0,source.Length);var selectionEnd=Math.Clamp(view.SelectionEnd,0,source.Length);
+        if(selection==null)
+        {
+            var start=Math.Min(selectionStart,selectionEnd);var end=Math.Max(selectionStart,selectionEnd);
+            var backward=position?.SourceOffset==start&&start<end;
+            selection=new(new(side,path){SourceOffset=backward?end:start},new(side,path){SourceOffset=backward?start:end});
+        }
+        if(selection.Anchor.SourceOffset is {} anchor&&selection.Active.SourceOffset is {} activeOffset)
+        {selectionStart=Math.Min(anchor,activeOffset);selectionEnd=Math.Max(anchor,activeOffset);}
+        return new() {
+            Editor=view.Editor is {} editor&&Enum.IsDefined(editor)?editor:null,
+            SelectionStart=selectionStart,SelectionEnd=selectionEnd,Selection=selection,
+            Reading=view.Reading?.Location is {} reading?new(NormalizeLocation(reading)!,Finite(view.Reading.Fraction,0,1,0)):null,
+            CodeReading=view.CodeReading?.Location is {} codeReading?new(NormalizeLocation(codeReading)!,Finite(view.CodeReading.Fraction,0,1,0)):null,
+            DesignReading=view.DesignReading?.Location is {} designReading?new(NormalizeLocation(designReading)!,Finite(view.DesignReading.Fraction,0,1,0)):null,
+            SourceHorizontalOffset=Finite(view.SourceHorizontalOffset,0,1e9,0),ActiveSubview=view.ActiveSubview==EditorView.Code?EditorView.Code:EditorView.Design,
+            SourceZoom=Finite(view.SourceZoom,.1,5,1),SourceFontSize=Finite(view.SourceFontSize,8,72,13),ShowSourceOverview=view.ShowSourceOverview,SourceWordWrap=view.SourceWordWrap,SourceIndentationSize=Math.Clamp(view.SourceIndentationSize,2,8),SourceTabsToSpaces=view.SourceTabsToSpaces,SourceFolding=view.SourceFolding,SourceIndentationGuides=view.SourceIndentationGuides,SourceMatchBrackets=view.SourceMatchBrackets,Zoom=Finite(view.Zoom,.1,5,1),SplitRatio=Finite(view.SplitRatio,.15,.85,.5),Position=position
+        };
     }
 
     public IReadOnlyList<string> OpenDocumentPathsFor(BookSide side,Book book)

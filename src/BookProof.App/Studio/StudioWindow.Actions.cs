@@ -9,7 +9,9 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private bool _executing;
+    private readonly CommandRouter _commandRouter;
+    private bool _executing=>_commandRouter.IsExecuting;
+    internal Task CommandTask=>_commandRouter.LastExecution;
     private bool _liveClosingApproved,_confirmingClose;
     internal Func<Task<string>>? ConfirmChoiceOverride;
     internal Task StartupTask=Task.CompletedTask;
@@ -19,7 +21,7 @@ public sealed partial class StudioWindow
     private void AttachActions()
     {
         Session = new EditingSession(workspace:State);
-        ObserveFileSession();
+        ObserveFileSession();_inputGate.Changed+=UpdateFileCommands;
         StudioAppearance.Load();UpdateAppearanceStatus();
         foreach (var (id, controls) in Commands)
             foreach (var control in controls)
@@ -27,6 +29,7 @@ public sealed partial class StudioWindow
                 if (control is Button button) button.Click += async (_, _) => await ExecuteAsync(id);
                 else if (control is MenuItem menu) menu.Click += async (_, _) => await ExecuteAsync(id);
             }
+        RegisterCommands();
         _actionsAttached=true;
         AttachStyleActions();
         AttachFindActions();
@@ -88,9 +91,8 @@ public sealed partial class StudioWindow
         KeyDown += async (_, e) =>
         {
             if(e.Key==Key.F5&&this.FindControl<TreeView>("StudioBookTree")!.IsKeyboardFocusWithin){e.Handled=true;await ExecuteAsync("refresh-outline");return;}
-            if((e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta))&&e.KeyModifiers.HasFlag(KeyModifiers.Shift)&&e.Key==Key.J){e.Handled=true;await ExecuteAsync("sync-now");return;}
-            var command = !e.KeyModifiers.HasFlag(KeyModifiers.Alt)&&(e.KeyModifiers.HasFlag(KeyModifiers.Control)||e.KeyModifiers.HasFlag(KeyModifiers.Meta));
-            string? id=command?e.Key switch {Key.S=>"save",Key.Enter=>"apply-drafts",Key.Z=>e.KeyModifiers.HasFlag(KeyModifiers.Shift)?"redo":"undo",Key.Y=>"redo",Key.F=>"find",_=>null}:null;
+            if(e.KeyModifiers.HasFlag(KeyModifiers.Alt))return;
+            var id=CommandRouter.Shortcut(e);
             if(id!=null){e.Handled=true;await ExecuteAsync(id);}
         };
         Closing+=async(_,e)=>
@@ -105,167 +107,271 @@ public sealed partial class StudioWindow
             catch(Exception ex){GlobalStatus.Text=ex.Message;}
             finally{_confirmingClose=false;}
         };
-        Closed+=(_,_)=>{_closed=true;CancelSourceNavigation();CancelFind();DisposeSynchronization();if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
+        Closed+=(_,_)=>{_closed=true;_analysis.Clear();CancelSourceNavigation();CancelFind();DisposeSynchronization();if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;CleanupLiveViews();DisposeLivePdf();};
         InitializeToolDocking();
         _ = RefreshLiveAsync();
     }
 
     internal async Task ExecuteAsync(string id)
     {
-        if(FileWriteInProgress){GlobalStatus.Text="A file write is in progress. New edits remain unsaved.";return;}
+        if(FileWriteInProgress||_inputGate.IsLocked){GlobalStatus.Text=FileWriteInProgress?"A file write is in progress. New edits remain unsaved.":"Wait for the document change to finish.";return;}
         if(id=="command-search"){await ShowCommandSearchAsync();return;}
         if((id is "save" or "export")&&FileCommandUnavailable(id) is {} unavailable)
         {if(BlockingFileIssue()!=null)await ShowFileBlockAsync(unavailable);else GlobalStatus.Text=unavailable;return;}
-        if(id=="show-blocking-error")
-        {if(BlockingFileIssue() is {} block)await ShowFileBlockAsync(block);else GlobalStatus.Text="No blocking source or validation error is available.";return;}
         if(_executing)return;
-        _executing=true;
         try
         {
             if(_pdfFocused&&id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler")
             {GlobalStatus.Text="Select an EPUB source to change its editor or document presentation. PDF has its own page controls.";return;}
-            if(id.StartsWith("tool:",StringComparison.Ordinal))
-            {
-                var parts=id.Split(':',3);if(parts.Length==3&&ToolDock?.PaneIds.Contains(parts[2])==true)await ChangeToolDockAsync(parts[1],parts[2]);return;
-            }
-            switch(id)
-            {
-                case "language":var languages=Commands["language"].OfType<Button>().Single();languages.ContextMenu!.Open(languages);break;
-                case "element-language":case "document-language":LanguageTask=EditLanguageAsync(id=="document-language");await LanguageTask;break;
-                case "layout-edit":case "layout-compare":case "layout-pdf":case "layout-save":case "layout-reset":await ChangeWorkspaceLayoutAsync(id);break;
-                case "licenses":await ShowLicensesAsync();break;
-                case "modify-style":case "new-style":await EditNamedStyleAsync(id=="new-style");break;
-                case "group-changes-file":State.GroupChangesByFile=!State.GroupChangesByFile;FilterLiveChanges();break;
-                case "ignore-whitespace":case "ignore-soft-hyphens":case "include-hidden":await ToggleComparisonOptionAsync(id);break;
-                case "compare-main":await SetComparisonContentAsync(TextScope.MainText);break;
-                case "compare-notes":await SetComparisonContentAsync(TextScope.Footnotes);break;
-                case "compare-all":await SetComparisonContentAsync(TextScope.All);break;
-                case "theme-light":case "theme-dark":case "theme-system":
-                    var theme=id=="theme-light"?AppearancePreference.Light:id=="theme-dark"?AppearancePreference.Dark:AppearancePreference.System;
-                    StudioAppearance.Apply(theme);UpdateAppearanceStatus();GlobalStatus.Text=$"Appearance: {theme} · local processing";return;
-                case "paper-theme":State.DarkPaper=!State.DarkPaper;await RefreshLiveAsync();GlobalStatus.Text=State.DarkPaper?"Dark document paper":"Light document paper";break;
-                case "open-original":case "open-revision":
-                    var side=id=="open-original"?BookSide.Original:BookSide.Revision;
-                    var input=await PickLiveAsync(side+" book",side==BookSide.Original?["*.epub","*.html","*.xhtml"]:["*.epub"]);
-                    if(input!=null)await OpenBookFromPathAsync(side,input);break;
-                case "open-pdf":
-                    var pdfPath=await PickLiveAsync("Original PDF",["*.pdf"]);if(pdfPath==null)return;
-                    await OpenPdfFromPathAsync(pdfPath);break;
-                case "three-way":State.ThreeWay=true;SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();break;
-                case "two-way":State.ThreeWay=false;await RefreshLiveAsync();break;
-                case "pdf-previous":await MoveLivePdfAsync(-1);break;
-                case "pdf-next":await MoveLivePdfAsync(1);break;
-                case "verify-pdf":TogglePdfVerification();UpdateSelectedChangeDetails();break;
-                case "pdf-reference-region":await EditPdfRegionAsync(false);break;
-                case "pdf-clear-region":await EditPdfRegionAsync(true);break;
-                case "pdf-retry":await RenderLivePdfAsync();break;
-                case "pdf-night-colors":await TogglePdfNightColorsAsync();break;
-                case "pdf-fit":_pdfFitPage=false;_pdfFitWidth=true;ApplyLivePdfZoom();break;
-                case "pdf-fit-page":_pdfFitPage=true;_pdfFitWidth=false;ApplyLivePdfZoom();break;
-                case "pdf-zoom-in":case "pdf-zoom-out":
-                    _pdfFitPage=false;_pdfFitWidth=false;_livePdfZoom=Math.Clamp(_livePdfZoom+(id=="pdf-zoom-in" ? .25 : -.25),.1,4);ApplyLivePdfZoom();break;
-                case "set-anchor":case "remove-anchor":
-                    if(PdfAnchorUnavailable(id) is {} anchorReason){GlobalStatus.Text=anchorReason;return;}
-                    CancelSynchronization();
-                    var marker=SelectedLiveSourceMarker();
-                    if(id=="remove-anchor"&&_pdfSelectedAnchor is {} selectedAnchor)
-                    {Session.Project.PageMapping.Anchors.Remove(selectedAnchor);_pdfSelectedAnchor=null;Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;}
-                    if(marker==null||Session.Project.PdfBytes==null){GlobalStatus.Text="Select an original page marker or a change with a known source page first.";return;}
-                    if(id=="set-anchor")Session.Project.PageMapping.Calibrate(marker,Session.Project.PdfPage);
-                    else Session.Project.PageMapping.Anchors.RemoveAll(a=>a.MarkerKey==marker.Key);
-                    Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
-                case "reset-anchors":CancelSynchronization();Session.Project.PageMapping.Anchors.Clear();Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();break;
-                case "mode-edit": SetWorkMode(WorkMode.Edit);await RefreshLiveAsync();break;
-                case "mode-compare": SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();break;
-                case "view-code": await SetActiveEditorAsync(EditorView.Code);break;
-                case "view-split": await SetActiveEditorAsync(EditorView.Split);break;
-                case "view-design": await SetActiveEditorAsync(EditorView.Design);break;
-                case "format-source":await FormatSourceAsync();break;
-                case "clean-html":await CleanSourceAsync();break;
-                case "source-toggle-fold":case "source-collapse-folds":case "source-expand-folds":ChangeSourceFolding(id);break;
-                case "source-go-line":case "source-match-bracket":case "source-match-tag":case "source-open-reference":SourceNavigationTask=NavigateSourceAsync(id);await SourceNavigationTask;break;
-                case "source-find":await FindSourceAsync(false);break;
-                case "source-replace":await FindSourceAsync(true);break;
-                case "source-complete":await CompleteSourceAsync();break;
-                case "source-wrap":case "source-unwrap":case "source-rename":await EditSourceStructureAsync(id);break;
-                case "source-view-preferences":await EditSourceViewAsync();break;
-                case "document-view-preferences":await EditPresentationAsync(false);break;
-                case "reset-document-view":await EditPresentationAsync(true);break;
-                case "pages":
-                    if(State.Editor==EditorView.Code){GlobalStatus.Text="Pages are available in Design or Split view. Code uses continuous source lines.";return;}
-                    State.Flow=DocumentFlow.Pages;await RefreshLiveAsync();break;
-                case "continuous":State.Flow=DocumentFlow.Continuous;await RefreshLiveAsync();break;
-                case "ruler":
-                    if(State.Editor==EditorView.Code){GlobalStatus.Text="The ruler is available in Design or Split.";return;}
-                    State.ShowRuler=!State.ShowRuler;await RefreshLiveAsync();break;
-                case "current-html":await SetBookScopeAsync(BookViewScope.CurrentHtml);break;
-                case "entire-epub":await SetBookScopeAsync(BookViewScope.EntireEpub);break;
-                case "apply-drafts":await Session.ApplyDraftsAsync();await RefreshLiveAsync();break;
-                case "discard-draft":
-                    var current=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);current?.Discard();await RefreshLiveAsync();break;
-                case "undo":await UndoOrRedoAsync(false);break;
-                case "redo":await UndoOrRedoAsync(true);break;
-                case "move-tab-left":case "move-tab-right":if(!_pdfFocused&&State.ActivePath is {} moving)await MoveDocumentTabAsync(new(State.ActiveSide,moving),id=="move-tab-left"?-1:1);break;
-                case "close-document":if(!_pdfFocused&&State.ActivePath is {} closing)await CloseDocumentTabAsync(new(State.ActiveSide,closing));else GlobalStatus.Text="Select an open book document to close.";break;
-                case "save":await SaveLiveAsync();break;
-                case "export":await ExportLiveAsync();break;
-                case "open-project":
-                    var path=await PickLiveAsync("Open project",["*.bookproof"]);if(path==null)return;
-                    await LoadProjectLiveAsync(path,confirmReplacement:true);break;
-                case "stylesheet":
-                    var css=Session.Project.After?.Resources.Keys.FirstOrDefault(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
-                    if(css!=null){State.ActiveSide=BookSide.Revision;State.ActivePath=css;State.Scope=BookViewScope.CurrentHtml;State.ViewFor(BookSide.Revision,css).Editor=EditorView.Code;State.Editor=EditorView.Code;await RefreshLiveAsync();}
-                    break;
-                case "previous":await MoveLiveChangeAsync(-1);break;
-                case "next":await MoveLiveChangeAsync(1);break;
-                case "accept":case "reviewed":
-                    if(_liveChange!=null){Session.MarkReviewed(_liveChange,id=="accept"||!Session.Project.Reviewed.Contains(_liveChange.Fingerprint));FilterLiveChanges();UpdateLiveCorrection();SaveLabel.Text="● Unsaved";}
-                    break;
-                case "restore":case "apply-next":
-                    if(_liveChange==null||_liveComparison==null)return;
-                    var replacement=id=="restore"?_liveChange.BeforeText:this.FindControl<TextBox>("StudioAfterChange")!.Text??"";
-                    var originalAnchor=_liveChange.BeforeStart;
-                    await Session.ReplaceChangeAsync(_liveComparison,_liveChange,replacement);await RefreshLiveAsync();
-                    if(_liveChange==null)
-                    {
-                        var queue=this.FindControl<ListBox>("StudioChanges")!;var items=queue.Items.OfType<TextChange>().ToArray();
-                        queue.SelectedItem=items.Where(c=>c.BeforeStart>=originalAnchor).OrderBy(c=>c.BeforeStart).FirstOrDefault()??items.LastOrDefault();
-                        await SelectedChangeTask;
-                    }
-                    break;
-                case "find":await FocusToolAsync("focus-find");break;
-                case "find-run":QueueFind(true);await FindTask;break;
-                case "find-next":await MoveFindAsync(1);break;
-                case "find-previous":await MoveFindAsync(-1);break;
-                case "find-selected":await NavigateFindResultAsync();break;
-                case "replace":await PreviewFindReplacementAsync(false);break;
-                case "replace-all":await PreviewFindReplacementAsync(true);break;
-                case "undo-replacement":await UndoFindReplacementAsync();break;
-                case "report":await ExportValidationReportAsync();break;
-                case "validation":CaptureValidation();UpdateFileCommands();await FocusToolAsync("focus-validation");break;
-                case "sync":var sync=Commands["sync"].OfType<Button>().Single(b=>b.ContextMenu!=null);sync.ContextMenu!.Open(sync);break;
-                case "sync-books":case "sync-pdf-original":case "sync-pdf-revision":case "sync-all":SelectSyncGroup(SyncGroups.Single(g=>g.Id==id).Group);break;
-                case "sync-locked":SetSyncMode(SynchronizationMode.Locked);break;
-                case "sync-manual":SetSyncMode(SynchronizationMode.Manual);break;
-                case "sync-now":await StartSynchronization(true);break;
-                case "split-scroll-link":ToggleSplitScrolling();break;
-                case "collapse-ribbon":SetRibbonCollapsed(!State.RibbonCollapsed);break;
-                case "auto-panels":RestoreAutomaticPanels();break;
-                case "tool-docking":OpenToolDockOptions();break;
-                case "hide-inspector":if(ToolDock!=null)await ChangeToolDockAsync("hide","inspector");else HideInspector();break;
-                case "balance-source-columns":BalanceSourceColumns();break;
-                case "focus-source-divider":FocusSourceDivider();break;
-                case "refresh-outline":RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";break;
-                case "zoom-active":await SetActiveZoomAsync(ZoomSlider.Value/100);break;
-                case "zoom-reset":await SetActiveZoomAsync(1);break;
-                default:
-                    if(id.StartsWith("select-style:",StringComparison.Ordinal))await ApplySelectedStyleAsync(id[13..]);
-                    else if(id.StartsWith("focus-",StringComparison.Ordinal))await FocusToolAsync(id);
-                    break;
-            }
+            if(await _commandRouter.ExecuteAsync(id) is {} reason)GlobalStatus.Text=reason;
         }
-        catch(Exception ex){GlobalStatus.Text=ex.Message;}
-        finally{_executing=false;}
+        catch(Exception error){GlobalStatus.Text=error.Message;}
+    }
+
+    private void RegisterCommands()
+    {
+        _commandRouter.Register(["show-blocking-error"],async id=>
+        {
+            if(BlockingFileIssue() is {} block)await ShowFileBlockAsync(block);
+            else GlobalStatus.Text="No blocking source or validation error is available.";
+        });
+        _commandRouter.Register(["language"],id=>
+        {
+            var languages=Commands["language"].OfType<Button>().Single();languages.ContextMenu!.Open(languages);
+        });
+        _commandRouter.Register(["element-language","document-language"],async id=>
+        {
+            LanguageTask=EditLanguageAsync(id=="document-language");await LanguageTask;
+        });
+        _commandRouter.Register(["layout-edit","layout-compare","layout-pdf","layout-save","layout-reset"],async id=>
+        {
+            await ChangeWorkspaceLayoutAsync(id);
+        });
+        _commandRouter.Register("licenses",()=>ShowLicensesAsync());
+        _commandRouter.Register(["modify-style","new-style"],async id=>
+        {
+            await EditNamedStyleAsync(id=="new-style");
+        });
+        _commandRouter.Register(["group-changes-file"],id=>
+        {
+            State.GroupChangesByFile=!State.GroupChangesByFile;FilterLiveChanges();
+        });
+        _commandRouter.Register(["ignore-whitespace","ignore-soft-hyphens","include-hidden"],async id=>
+        {
+            await ToggleComparisonOptionAsync(id);
+        });
+        _commandRouter.Register("compare-main",()=>SetComparisonContentAsync(TextScope.MainText));
+        _commandRouter.Register("compare-notes",()=>SetComparisonContentAsync(TextScope.Footnotes));
+        _commandRouter.Register("compare-all",()=>SetComparisonContentAsync(TextScope.All));
+        _commandRouter.Register(["theme-light","theme-dark","theme-system"],id=>
+        {
+            var theme=id=="theme-light"?AppearancePreference.Light:id=="theme-dark"?AppearancePreference.Dark:AppearancePreference.System;
+                StudioAppearance.Apply(theme);UpdateAppearanceStatus();GlobalStatus.Text=$"Appearance: {theme} · local processing";return;
+        });
+        _commandRouter.Register(["paper-theme"],async id=>
+        {
+            State.DarkPaper=!State.DarkPaper;await RefreshLiveAsync();GlobalStatus.Text=State.DarkPaper?"Dark document paper":"Light document paper";
+        });
+        _commandRouter.Register(["open-original","open-revision"],async id=>
+        {
+            var side=id=="open-original"?BookSide.Original:BookSide.Revision;
+                var input=await PickLiveAsync(side+" book",side==BookSide.Original?["*.epub","*.html","*.xhtml"]:["*.epub"]);
+                if(input!=null)await OpenBookFromPathAsync(side,input);
+        });
+        _commandRouter.Register(["open-pdf"],async id=>
+        {
+            var pdfPath=await PickLiveAsync("Original PDF",["*.pdf"]);if(pdfPath==null)return;
+                await OpenPdfFromPathAsync(pdfPath);
+        });
+        _commandRouter.Register(["three-way"],async id=>
+        {
+            State.ThreeWay=true;SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();
+        });
+        _commandRouter.Register(["two-way"],async id=>
+        {
+            State.ThreeWay=false;await RefreshLiveAsync();
+        });
+        _commandRouter.Register("pdf-previous",()=>MoveLivePdfAsync(-1));
+        _commandRouter.Register("pdf-next",()=>MoveLivePdfAsync(1));
+        _commandRouter.Register(["verify-pdf"],id=>
+        {
+            TogglePdfVerification();UpdateSelectedChangeDetails();
+        });
+        _commandRouter.Register("pdf-reference-region",()=>EditPdfRegionAsync(false));
+        _commandRouter.Register("pdf-clear-region",()=>EditPdfRegionAsync(true));
+        _commandRouter.Register("pdf-retry",()=>RenderLivePdfAsync());
+        _commandRouter.Register("pdf-night-colors",()=>TogglePdfNightColorsAsync());
+        _commandRouter.Register(["pdf-fit"],id=>
+        {
+            _pdfFitPage=false;_pdfFitWidth=true;ApplyLivePdfZoom();
+        });
+        _commandRouter.Register(["pdf-fit-page"],id=>
+        {
+            _pdfFitPage=true;_pdfFitWidth=false;ApplyLivePdfZoom();
+        });
+        _commandRouter.Register(["pdf-zoom-in","pdf-zoom-out"],id=>
+        {
+            _pdfFitPage=false;_pdfFitWidth=false;_livePdfZoom=Math.Clamp(_livePdfZoom+(id=="pdf-zoom-in" ? .25 : -.25),.1,4);ApplyLivePdfZoom();
+        });
+        _commandRouter.Register(["set-anchor","remove-anchor"],async id=>
+        {
+            if(PdfAnchorUnavailable(id) is {} anchorReason){GlobalStatus.Text=anchorReason;return;}
+                CancelSynchronization();
+                var marker=SelectedLiveSourceMarker();
+                if(id=="remove-anchor"&&_pdfSelectedAnchor is {} selectedAnchor)
+                {Session.Project.PageMapping.Anchors.Remove(selectedAnchor);_pdfSelectedAnchor=null;Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();return;}
+                if(marker==null||Session.Project.PdfBytes==null){GlobalStatus.Text="Select an original page marker or a change with a known source page first.";return;}
+                if(id=="set-anchor")Session.Project.PageMapping.Calibrate(marker,Session.Project.PdfPage);
+                else Session.Project.PageMapping.Anchors.RemoveAll(a=>a.MarkerKey==marker.Key);
+                Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();
+        });
+        _commandRouter.Register(["reset-anchors"],async id=>
+        {
+            CancelSynchronization();Session.Project.PageMapping.Anchors.Clear();Session.Touch();SaveLabel.Text="● Unsaved";await FollowLivePdfAsync();
+        });
+        _commandRouter.Register(["mode-edit"],async id=>
+        {
+            SetWorkMode(WorkMode.Edit);await RefreshLiveAsync();
+        });
+        _commandRouter.Register(["mode-compare"],async id=>
+        {
+            SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();
+        });
+        _commandRouter.Register("view-code",()=>SetActiveEditorAsync(EditorView.Code));
+        _commandRouter.Register("view-split",()=>SetActiveEditorAsync(EditorView.Split));
+        _commandRouter.Register("view-design",()=>SetActiveEditorAsync(EditorView.Design));
+        _commandRouter.Register("format-source",()=>FormatSourceAsync());
+        _commandRouter.Register("clean-html",()=>CleanSourceAsync());
+        _commandRouter.Register(["source-toggle-fold","source-collapse-folds","source-expand-folds"],id=>
+        {
+            ChangeSourceFolding(id);
+        });
+        _commandRouter.Register(["source-go-line","source-match-bracket","source-match-tag","source-open-reference"],async id=>
+        {
+            SourceNavigationTask=NavigateSourceAsync(id);await SourceNavigationTask;
+        });
+        _commandRouter.Register("source-find",()=>FindSourceAsync(false));
+        _commandRouter.Register("source-replace",()=>FindSourceAsync(true));
+        _commandRouter.Register("source-complete",()=>CompleteSourceAsync());
+        _commandRouter.Register(["source-wrap","source-unwrap","source-rename"],async id=>
+        {
+            await EditSourceStructureAsync(id);
+        });
+        _commandRouter.Register("source-view-preferences",()=>EditSourceViewAsync());
+        _commandRouter.Register("document-view-preferences",()=>EditPresentationAsync(false));
+        _commandRouter.Register("reset-document-view",()=>EditPresentationAsync(true));
+        _commandRouter.Register(["pages"],async id=>
+        {
+
+                State.Flow=DocumentFlow.Pages;await RefreshLiveAsync();
+        });
+        _commandRouter.Register(["continuous"],async id=>
+        {
+            State.Flow=DocumentFlow.Continuous;await RefreshLiveAsync();
+        });
+        _commandRouter.Register(["ruler"],async id=>
+        {
+            if(State.Editor==EditorView.Code){GlobalStatus.Text="The ruler is available in Design or Split.";return;}
+                State.ShowRuler=!State.ShowRuler;await RefreshLiveAsync();
+        });
+        _commandRouter.Register("current-html",()=>SetBookScopeAsync(BookViewScope.CurrentHtml));
+        _commandRouter.Register("entire-epub",()=>SetBookScopeAsync(BookViewScope.EntireEpub));
+        _commandRouter.Register(["apply-drafts"],async id=>
+        {
+            await Session.ApplyDraftsAsync();await RefreshLiveAsync();
+        });
+        _commandRouter.Register(["discard-draft"],async id=>
+        {
+            var current=Session.Buffers.FirstOrDefault(b=>b.Side==State.ActiveSide&&b.Path==State.ActivePath);current?.Discard();await RefreshLiveAsync();
+        });
+        _commandRouter.Register("undo",()=>UndoOrRedoAsync(false));
+        _commandRouter.Register("redo",()=>UndoOrRedoAsync(true));
+        _commandRouter.Register(["move-tab-left","move-tab-right"],async id=>
+        {
+            if(!_pdfFocused&&State.ActivePath is {} moving)await MoveDocumentTabAsync(new(State.ActiveSide,moving),id=="move-tab-left"?-1:1);
+        });
+        _commandRouter.Register(["close-document"],async id=>
+        {
+            if(!_pdfFocused&&State.ActivePath is {} closing)await CloseDocumentTabAsync(new(State.ActiveSide,closing));else GlobalStatus.Text="Select an open book document to close.";
+        });
+        _commandRouter.Register("save",()=>SaveLiveAsync());
+        _commandRouter.Register("export",()=>ExportLiveAsync());
+        _commandRouter.Register(["open-project"],async id=>
+        {
+            var path=await PickLiveAsync("Open project",["*.bookproof"]);if(path==null)return;
+                await LoadProjectLiveAsync(path,confirmReplacement:true);
+        });
+        _commandRouter.Register(["stylesheet"],async id=>
+        {
+            var css=Session.Project.After?.Resources.Keys.FirstOrDefault(p=>p.EndsWith(".css",StringComparison.OrdinalIgnoreCase));
+                if(css!=null){State.ActiveSide=BookSide.Revision;State.ActivePath=css;State.Scope=BookViewScope.CurrentHtml;State.ViewFor(BookSide.Revision,css).Editor=EditorView.Code;State.Editor=EditorView.Code;await RefreshLiveAsync();}
+        });
+        _commandRouter.Register("previous",()=>MoveLiveChangeAsync(-1));
+        _commandRouter.Register("next",()=>MoveLiveChangeAsync(1));
+        _commandRouter.Register(["accept","reviewed"],id=>
+        {
+            if(_liveChange!=null){Session.MarkReviewed(_liveChange,id=="accept"||!Session.Project.Reviewed.Contains(_liveChange.Fingerprint));FilterLiveChanges();UpdateLiveCorrection();SaveLabel.Text="● Unsaved";}
+        });
+        _commandRouter.Register(["restore","apply-next"],async id=>
+        {
+            if(_liveChange==null||_liveComparison==null)return;
+                var replacement=id=="restore"?_liveChange.BeforeText:this.FindControl<TextBox>("StudioAfterChange")!.Text??"";
+                var originalAnchor=_liveChange.BeforeStart;
+                await Session.ReplaceChangeAsync(_liveComparison,_liveChange,replacement);await RefreshLiveAsync();
+                if(_liveChange==null)
+                {
+                    var queue=this.FindControl<ListBox>("StudioChanges")!;var items=queue.Items.OfType<TextChange>().ToArray();
+                    queue.SelectedItem=items.Where(c=>c.BeforeStart>=originalAnchor).OrderBy(c=>c.BeforeStart).FirstOrDefault()??items.LastOrDefault();
+                    await SelectedChangeTask;
+                }
+        });
+        _commandRouter.Register("find",()=>FocusToolAsync("focus-find"));
+        _commandRouter.Register(["find-run"],async id=>
+        {
+            QueueFind(true);await FindTask;
+        });
+        _commandRouter.Register("find-next",()=>MoveFindAsync(1));
+        _commandRouter.Register("find-previous",()=>MoveFindAsync(-1));
+        _commandRouter.Register("find-selected",()=>NavigateFindResultAsync());
+        _commandRouter.Register("replace",()=>PreviewFindReplacementAsync(false));
+        _commandRouter.Register("replace-all",()=>PreviewFindReplacementAsync(true));
+        _commandRouter.Register("undo-replacement",()=>UndoFindReplacementAsync());
+        _commandRouter.Register("report",()=>ExportValidationReportAsync());
+        _commandRouter.Register(["validation"],async id=>
+        {
+            await _analysis.PrepareAsync(Session.Project,Session.ChangeVersion,true);RenderValidationState();UpdateFileCommands();await FocusToolAsync("focus-validation");
+        });
+        _commandRouter.Register(["sync"],id=>
+        {
+            var sync=Commands["sync"].OfType<Button>().Single(b=>b.ContextMenu!=null);sync.ContextMenu!.Open(sync);
+        });
+        _commandRouter.Register(["sync-books","sync-pdf-original","sync-pdf-revision","sync-all"],id=>
+        {
+            SelectSyncGroup(SyncGroups.Single(g=>g.Id==id).Group);
+        });
+        _commandRouter.Register("sync-locked",()=>SetSyncMode(SynchronizationMode.Locked));
+        _commandRouter.Register("sync-manual",()=>SetSyncMode(SynchronizationMode.Manual));
+        _commandRouter.Register("sync-now",()=>StartSynchronization(true));
+        _commandRouter.Register("split-scroll-link",()=>ToggleSplitScrolling());
+        _commandRouter.Register("collapse-ribbon",()=>SetRibbonCollapsed(!State.RibbonCollapsed));
+        _commandRouter.Register("auto-panels",()=>RestoreAutomaticPanels());
+        _commandRouter.Register("tool-docking",()=>OpenToolDockOptions());
+        _commandRouter.Register(["hide-inspector"],async id=>
+        {
+            if(ToolDock!=null)await ChangeToolDockAsync("hide","inspector");else HideInspector();
+        });
+        _commandRouter.Register("balance-source-columns",()=>BalanceSourceColumns());
+        _commandRouter.Register("focus-source-divider",()=>FocusSourceDivider());
+        _commandRouter.Register(["refresh-outline"],id=>
+        {
+            RefreshBookOutline();GlobalStatus.Text="Book outline refreshed from current drafts";
+        });
+        _commandRouter.Register("zoom-active",()=>SetActiveZoomAsync(ZoomSlider.Value/100));
+        _commandRouter.Register("zoom-reset",()=>SetActiveZoomAsync(1));
+        _commandRouter.RegisterPrefix("tool:",async id=>{var parts=id.Split(':',3);if(parts.Length==3&&ToolDock?.PaneIds.Contains(parts[2])==true)await ChangeToolDockAsync(parts[1],parts[2]);});
+        _commandRouter.RegisterPrefix("select-style:",id=>ApplySelectedStyleAsync(id[13..]));
+        _commandRouter.RegisterPrefix("focus-",FocusToolAsync);
+        _commandRouter.VerifyCatalog();
     }
 
     private async Task SetActiveEditorAsync(EditorView editor)

@@ -46,8 +46,9 @@ public sealed partial class StudioWindow : Window
 
 
 
-    public StudioWindow(string screen = "compare", bool mockup = true)
+    public StudioWindow(string screen = "compare", bool mockup = true,ReviewAnalysis? analysis=null)
     {
+        _analysis=analysis??new();_commandRouter=new(GetCommandUnavailable);
         Screen = screen; State = WorkspaceState.ForPreview(screen); Mockup = mockup;
         NameScope.SetNameScope(this, _names);
         Title = mockup ? "BookProof · Design preview" : "BookProof"; Width = 1480; Height = 960; MinWidth = 980; MinHeight = 680;

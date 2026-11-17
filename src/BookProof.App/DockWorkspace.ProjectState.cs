@@ -43,18 +43,18 @@ public sealed partial class DockWorkspace
             var region=pane.Region switch {DockRegion.Left=>ToolDockRegion.Left,DockRegion.Right=>ToolDockRegion.Right,_=>ToolDockRegion.Bottom};
             state.Panes[pane.Id]=new() {Region=region,Order=Math.Max(0,LogicalOrderFor(pane.Region).IndexOf(pane.Id)),Hidden=pane.Tab==null&&pane.Floating==null,Floating=pane.Floating!=null,Pinned=pane.Pinned,Bounds=pane.Floating is {} window?CaptureBounds(window):WorkspaceDockingState.NormalizeBounds(pane.Bounds)};
         }
-        foreach(var region in _regions.Keys)if(region!=DockRegion.Center&&SelectedId(region) is {} id)state.Selected[region switch {DockRegion.Left=>ToolDockRegion.Left,DockRegion.Right=>ToolDockRegion.Right,_=>ToolDockRegion.Bottom}]=id;
+        foreach(var region in _regions.Keys)if(SelectedId(region) is {} id)state.Selected[region switch {DockRegion.Left=>ToolDockRegion.Left,DockRegion.Right=>ToolDockRegion.Right,_=>ToolDockRegion.Bottom}]=id;
         return WorkspaceDockingState.Normalize(state);
     }
     public void RestoreProjectState(WorkspaceDockingState? saved)
     {
-        if(!_externalRegions||CanModifyLayout?.Invoke()==false)return;var state=WorkspaceDockingState.Normalize(saved);_restoringProjectLayout=true;
+        if(CanModifyLayout?.Invoke()==false)return;var state=WorkspaceDockingState.Normalize(saved);_restoringProjectLayout=true;
         try
         {
             foreach(var pane in _panes.Values)Detach(pane);foreach(var order in _logicalOrder.Values)order.Clear();
             foreach(var (id,value) in state.Panes.OrderBy(pair=>pair.Value.Region).ThenBy(pair=>pair.Value.Order).ThenBy(pair=>pair.Key,StringComparer.Ordinal))
             {
-                if(!_panes.TryGetValue(id,out var pane))continue;pane.Region=value.Region switch {ToolDockRegion.Left=>DockRegion.Left,ToolDockRegion.Right=>DockRegion.Right,_=>DockRegion.Bottom};LogicalOrderFor(pane.Region).Add(id);pane.Pinned=value.Pinned;pane.Bounds=WorkspaceDockingState.NormalizeBounds(value.Bounds);pane.ReturnIndex=value.Order;
+                if(!_panes.TryGetValue(id,out var pane))continue;pane.Region=value.Region switch {ToolDockRegion.Left=>DockRegion.Left,ToolDockRegion.Right=>DockRegion.Right,_=>DockRegion.Bottom};LogicalOrderFor(pane.Region).Add(id);pane.Pinned=value.Pinned;pane.Bounds=WorkspaceDockingState.NormalizeBounds(value.Bounds);
             }
             foreach(var (region,order) in _logicalOrder)foreach(var id in order.ToArray())if(!state.Panes[id].Hidden)Dock(_panes[id],region);
             foreach(var (id,value) in state.Panes)if(value.Floating&&_panes.TryGetValue(id,out var pane))Float(pane);

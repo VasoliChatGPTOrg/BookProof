@@ -12,7 +12,6 @@ public sealed record LocalSourceTarget(string Path,string? Fragment);
 /// <summary>Read-only navigation against exact UTF-16 source. References never become filesystem or network requests.</summary>
 public static class SourceNavigation
 {
-    private sealed record Opening(string Name,int Start,int End,bool Empty);
     public static SourceLinePosition AtLine(string source,int line,int column=1)
     {
         var lines=SourceText.LineStarts(source);if(line<1||line>lines.Length)throw new InvalidDataException("Choose a line within the current source.");
@@ -23,24 +22,15 @@ public static class SourceNavigation
     }
     public static SourceTagTarget MatchingTag(string source,int caret,CancellationToken ct=default)
     {
-        CheckCaret(source,caret);var lines=SourceText.LineStarts(source);var stack=new Stack<Opening>();SourceTagTarget? result=null;var priority=int.MaxValue;var size=int.MaxValue;
-        using var reader=SourceText.ReadXml(source);
-        while(Read(reader,ct))
+        CheckCaret(source,caret);SourceTagTarget? result=null;var priority=int.MaxValue;var size=int.MaxValue;
+        foreach(var element in SourceXml.Read(source,ct))
         {
-            if(reader.NodeType==XmlNodeType.Element)
-            {
-                var start=Offset(reader,lines)-1;var end=SourceFormatting.TagEnd(source,start);var open=new Opening(reader.Name,start,end,reader.IsEmptyElement);
-                if(open.Empty){if(caret>=start&&caret<end)Choose(new(new(start,end-start),open.Name,true),0,end-start);}else stack.Push(open);
-            }
-            else if(reader.NodeType==XmlNodeType.EndElement)
-            {
-                var open=stack.Pop();var start=Offset(reader,lines)-2;var end=SourceFormatting.TagEnd(source,start);
-                if(caret>=open.Start&&caret<=end)
-                {
-                    var closing=caret>=start&&caret<end;var tag=closing||caret>=open.Start&&caret<open.End;
-                    Choose(new(closing?new(open.Start,open.End-open.Start):new(start,end-start),open.Name,false),tag?0:1,end-open.Start);
-                }
-            }
+            if(element.Empty)
+            {if(caret>=element.Start&&caret<element.End)Choose(new(new(element.Start,element.End-element.Start),element.Name,true),0,element.End-element.Start);continue;}
+            if(caret<element.Start||caret>element.End)continue;
+            var closing=caret>=element.CloseStart&&caret<element.End;
+            var tag=closing||caret>=element.Start&&caret<element.OpenEnd;
+            Choose(new(closing?new(element.Start,element.OpenEnd-element.Start):new(element.CloseStart,element.End-element.CloseStart),element.Name,false),tag?0:1,element.End-element.Start);
         }
         return result??throw new InvalidDataException("Place the caret inside an XML element or tag.");
         void Choose(SourceTagTarget target,int candidatePriority,int candidateSize)
@@ -49,21 +39,13 @@ public static class SourceNavigation
     public static SourceReference ReferenceAt(string source,int caret,bool css=false,bool html=false,CancellationToken ct=default)
     {
         CheckCaret(source,caret);if(css)return CssReference(source,caret,ct);if(html)return HtmlReference(source,caret,ct);
-        var lines=SourceText.LineStarts(source);SourceReference? found=null;var hasBase=false;
-        using var reader=SourceText.ReadXml(source);
-        while(Read(reader,ct))
+        SourceReference? found=null;var hasBase=false;
+        foreach(var element in SourceXml.Read(source,ct))
         {
-            if(reader.NodeType!=XmlNodeType.Element)continue;
-            hasBase|=reader.GetAttribute("base","http://www.w3.org/XML/1998/namespace")!=null||reader.LocalName=="base"&&reader.GetAttribute("href")!=null;
-            for(var index=0;index<reader.AttributeCount;index++)
-            {
-                reader.MoveToAttribute(index);if(reader.LocalName is not ("href" or "src" or "poster" or "data"))continue;
-                var start=Offset(reader,lines)+reader.Name.Length;while(start<source.Length&&char.IsWhiteSpace(source[start]))start++;
-                if(start>=source.Length||source[start++]!='=')continue;while(start<source.Length&&char.IsWhiteSpace(source[start]))start++;
-                if(start>=source.Length||source[start] is not ('\'' or '"'))continue;var quote=source[start++];var end=source.IndexOf(quote,start);if(end<0)continue;
-                if(caret>=start&&caret<=end)found=new(reader.Value,new(start,end-start),reader.Name);
-            }
-            reader.MoveToElement();
+            hasBase|=element.Attribute("base",SourceXml.Xml)!=null||element.Local=="base"&&element.Attributes.Any(attribute=>attribute.Name=="href");
+            foreach(var attribute in element.Attributes.Where(attribute=>attribute.Local is "href" or "src" or "poster" or "data"))
+                if(caret>=attribute.ValueStart&&caret<=attribute.ValueStart+attribute.ValueLength)
+                    found=new(attribute.Value,new(attribute.ValueStart,attribute.ValueLength),attribute.Name);
         }
         if(found==null)throw new InvalidDataException("Place the caret inside a complete href, src, poster or data attribute value.");
         if(hasBase)throw new InvalidDataException("This source declares a base URI. Use Book to navigate its resources; relative resolution is not assumed.");
@@ -87,8 +69,7 @@ public static class SourceNavigation
         }
         else
         {
-            var lines=SourceText.LineStarts(source);using var reader=SourceText.ReadXml(source);
-            while(Read(reader,ct))if(reader.NodeType==XmlNodeType.Element&&reader.GetAttribute("id")==id)matches.Add(Offset(reader,lines)-1);
+            matches.AddRange(SourceXml.Read(source,ct).Where(element=>element.Id==id).Select(element=>element.Start));
         }
         ct.ThrowIfCancellationRequested();if(matches.Count!=1)throw new InvalidDataException(matches.Count==0?"The fragment ID is missing in the current target source: "+id:"The fragment ID is ambiguous in the current target source: "+id);
         var start=matches[0];return new(start,SourceFormatting.TagEnd(source,start)-start);
@@ -147,8 +128,6 @@ public static class SourceNavigation
     private static void SkipString(string source,ref int index)
     {var quote=source[index++];while(index<source.Length){var value=source[index++];if(value=='\\')index=Math.Min(source.Length,index+1);else if(value==quote)break;}}
     private static bool NameChar(char value)=>char.IsLetterOrDigit(value)||value is '_' or '-' or '\\';
-    private static bool Read(XmlReader reader,CancellationToken ct){ct.ThrowIfCancellationRequested();return reader.Read();}
-    private static int Offset(XmlReader reader,int[] lines){var info=(IXmlLineInfo)reader;return lines[info.LineNumber-1]+info.LinePosition-1;}
     private static void CheckCaret(string source,int caret)
     {if(caret<0||caret>source.Length)throw new ArgumentOutOfRangeException(nameof(caret));}
 }

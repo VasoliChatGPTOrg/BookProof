@@ -2,6 +2,38 @@ internal sealed partial class GuiSuite
 {
     private void ValidationAndFind()
     {
+        Test("Background analysis protects replacement and leaves validation and draft editing responsive",()=>
+        {
+            using var entered=new ManualResetEventSlim();using var release=new ManualResetEventSlim();var block=0;
+            var analysis=new ReviewAnalysis(project=>
+            {
+                if(Volatile.Read(ref block)==1)
+                {entered.Set();if(!release.Wait(TimeSpan.FromSeconds(20)))throw new TimeoutException("Validation was not released.");}
+                return ReviewAnalysis.Inspect(project);
+            });
+            var studio=Track(new StudioWindow("edit",false,analysis));studio.Show();
+            Pump(studio.LoadBookAsync(BookSide.Revision,Sample("revision.epub")));Execute(studio,"view-code");
+            Volatile.Write(ref block,1);var replacement=studio.LoadBookAsync(BookSide.Revision,Sample("revision.epub"));
+            try
+            {
+                WaitForUi(()=>entered.IsSet);
+                Check(!studio.DocumentHost.IsEffectivelyEnabled&&!studio.LeftHost.IsEffectivelyEnabled&&!studio.InspectorHost.IsEffectivelyEnabled);
+            }
+            finally{release.Set();}
+            Pump(replacement);Check(studio.DocumentHost.IsEffectivelyEnabled&&studio.LeftHost.IsEffectivelyEnabled&&studio.InspectorHost.IsEffectivelyEnabled);
+            entered.Reset();release.Reset();Execute(studio,"view-code");
+            var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var original=Snapshot(studio.Session.Project.After!);
+            var before=analysis.ValidationRuns;Volatile.Write(ref block,1);var validation=studio.ExecuteAsync("validation");
+            try
+            {
+                WaitForUi(()=>entered.IsSet);var queued=false;Dispatcher.UIThread.Post(()=>queued=true);WaitForUi(()=>queued);
+                Check(!validation.IsCompleted&&studio.CodeEditors["Revision:book.xhtml"].IsEffectivelyEnabled);
+                studio.CodeEditors["Revision:book.xhtml"].Text=buffer.Draft+"<!-- typed during validation -->";
+                Check(buffer.Modified&&buffer.Draft.EndsWith("<!-- typed during validation -->")&&analysis.ValidationRuns==before);
+            }
+            finally{release.Set();}
+            Pump(validation);Check(analysis.ValidationRuns==before+1&&buffer.Modified&&Preserved(studio.Session.Project.After!,original));
+        });
         Test("Validation scope identifies the committed version and never treats pending drafts as validated", () =>
         {
             var studio=OpenStudio("edit");
@@ -22,7 +54,8 @@ internal sealed partial class GuiSuite
         });
         Test("Validation problems filter severities and open exact duplicate source ranges while retaining other drafts", () =>
         {
-            var studio=OpenStudio("edit");var book=NavigationBook();var source=book.GetDocumentSource("second.xhtml").Replace("</body>","<p id='duplicate-problem'>😀 One</p>\r\n<p id='duplicate-problem' data-check='x'>Two</p><p hidden='hidden'>Hidden</p></body>");
+            InspectionRow[]? injected=null;var analysis=new ReviewAnalysis(project=>injected??ReviewAnalysis.Inspect(project));
+            var studio=Track(new StudioWindow("edit",false,analysis));studio.Show();var book=NavigationBook();var source=book.GetDocumentSource("second.xhtml").Replace("</body>","<p id='duplicate-problem'>😀 One</p>\r\n<p id='duplicate-problem' data-check='x'>Two</p><p hidden='hidden'>Hidden</p></body>");
             const string cssPath="problem.css";book.Resources[cssPath]=System.Text.Encoding.UTF8.GetBytes("p.unused-problem{display:none}");source=source.Replace("</head>","<link rel='stylesheet' href='problem.css'/></head>");
             var package=Book.ReadXml(book.Resources[book.PackagePath!]);var ns=package.Root!.Name.Namespace;package.Descendants(ns+"manifest").Single().Add(new System.Xml.Linq.XElement(ns+"item",new System.Xml.Linq.XAttribute("id","problem-css"),new System.Xml.Linq.XAttribute("href",cssPath),new System.Xml.Linq.XAttribute("media-type","text/css")));book.Resources[book.PackagePath!]=System.Text.Encoding.UTF8.GetBytes(package.ToString());
             Pump(book.ReplaceDocumentSourceAsync("second.xhtml",source));Pump(studio.LoadBookAsync(BookSide.Revision,book));var baseline=Snapshot(book);
@@ -39,9 +72,9 @@ internal sealed partial class GuiSuite
             Check(studio.State.ActivePath==cssPath&&studio.CodeEditors["Revision:"+cssPath].IsReadOnly&&studio.GlobalStatus.Text!.Contains("no exact range")&&other.Draft==draft);
             filter.SelectedIndex=3;Check(list.ItemCount==0&&!Find<Button>(studio,"StudioProblemOpenSource").IsEnabled);
             var suggestion=new InspectionRow("Issues","Manual inspection","Inspect the unusual layout","Whole book","Info","Keep the source unchanged until reviewed.");
-            typeof(StudioWindow).GetField("_validationIssues",BindingFlags.Instance|BindingFlags.NonPublic)!.SetValue(studio,new[]{suggestion});filter.SelectedIndex=0;studio.UpdateLayout();
+            injected=[suggestion];Execute(studio,"validation");filter.SelectedIndex=0;studio.UpdateLayout();
             Check(list.ItemCount==1&&list.GetVisualDescendants().OfType<TextBlock>().Any(text=>text.Text=="Suggestion"));list.SelectedItem=suggestion;Pump(studio.NavigateProblemAsync(suggestion));Check(studio.GlobalStatus.Text!.Contains("book-wide")&&other.Draft==draft);
-            Execute(studio,"validation");Check(!list.Items.OfType<InspectionRow>().Contains(suggestion));studio.CloseTestSession();
+            injected=null;Execute(studio,"validation");Check(!list.Items.OfType<InspectionRow>().Contains(suggestion));studio.CloseTestSession();
         });
         Test("Validation source navigation refuses changed drafts stale profiles and replaced snapshots and opens removed original markers read only", () =>
         {

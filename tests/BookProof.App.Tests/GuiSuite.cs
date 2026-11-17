@@ -1,23 +1,24 @@
 internal sealed partial class GuiSuite : IDisposable
 {
     private int passed,failed;
-    private readonly string root,temp;
-    private readonly ReviewProject project;
-    private readonly StudioWindow window;
-
-    internal GuiSuite(string root,string temp)
+    private readonly string root,_tempRoot;
+    private GuiCase? _case;
+    private string temp=>_case?.DirectoryPath??_tempRoot;
+    private ReviewProject? _fixtureProject;
+    private StudioWindow? _fixtureWindow;
+    private ReviewProject project=>_fixtureProject??=new() {Before=Sample("original.html"),After=Sample("revision.epub")};
+    private StudioWindow window
     {
-        this.root=root;this.temp=temp;
-        project = new ReviewProject
+        get
         {
-            Before = Sample("original.html"),
-            After = Sample("revision.epub"),
-        };
-        window = (StudioWindow)BookProof.App.App.CreateMainWindow([]);
-        window.Show();
-        Pump(window.LoadBookAsync(BookSide.Original,project.Before!));
-        Pump(window.LoadBookAsync(BookSide.Revision,project.After!));
+            if(_fixtureWindow!=null)return _fixtureWindow;
+            var studio=Track((StudioWindow)BookProof.App.App.CreateMainWindow([]));studio.Show();
+            Pump(studio.LoadBookAsync(BookSide.Original,project.Before!));Pump(studio.LoadBookAsync(BookSide.Revision,project.After!));
+            return _fixtureWindow=studio;
+        }
     }
+    internal GuiSuite(string root,string temp){this.root=root;_tempRoot=temp;}
+    private T Track<T>(T window) where T:Window=>_case?.Track(window)??window;
 
     internal int Run()
     {
@@ -39,13 +40,21 @@ internal sealed partial class GuiSuite : IDisposable
         return failed==0?0:1;
     }
 
-    public void Dispose()=>window.CloseTestSession();
+    public void Dispose()=>_case?.Dispose();
 
+    private static DockWorkspace DockTools(Window owner,Grid root,params (string Id,string Title,Control Content)[] tools)
+    {
+        root.ColumnDefinitions=new("*,*");root.RowDefinitions=new("*,Auto");
+        var left=new TabControl();var right=new TabControl();var bottom=new TabControl();root.Children.Add(left);Grid.SetColumn(right,1);root.Children.Add(right);Grid.SetRow(bottom,1);root.Children.Add(bottom);
+        var panes=tools.Select(tool=>(tool.Id,tool.Title,Tab:new TabItem {Header=tool.Title,Content=tool.Content},Region:DockRegion.Left)).ToArray();
+        foreach(var pane in panes)left.Items.Add(pane.Tab);
+        return new(owner,root,new Dictionary<DockRegion,TabControl> {{DockRegion.Left,left},{DockRegion.Right,right},{DockRegion.Bottom,bottom}},panes);
+    }
     private Book Sample(string name)=>Task.Run(()=>Book.LoadAsync(Path.Combine(root,"samples",name))).GetAwaiter().GetResult();
     private byte[] SampleBytes(string name)=>File.ReadAllBytes(Path.Combine(root,"samples",name));
-    private static StudioWindow OpenStudio(string screen="compare")
+    private StudioWindow OpenStudio(string screen="compare")
     {
-        var studio=new StudioWindow(screen,false);
+        var studio=Track(new StudioWindow(screen,false));
         studio.Show();
         return studio;
     }
@@ -63,9 +72,9 @@ internal sealed partial class GuiSuite : IDisposable
         owner.KeyRelease(key,modifiers,physical,text);
         Dispatcher.UIThread.RunJobs();
     }
-    private static StudioWindow StartupDemo()
+    private StudioWindow StartupDemo()
     {
-        var studio=(StudioWindow)BookProof.App.App.CreateMainWindow(["--demo"]);
+        var studio=(StudioWindow)Track(BookProof.App.App.CreateMainWindow(["--demo"]));
         studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
         return studio;
     }
@@ -116,8 +125,13 @@ internal sealed partial class GuiSuite : IDisposable
     {
         var filter=Environment.GetEnvironmentVariable("BOOKPROOF_TEST_FILTER");
         if(!string.IsNullOrWhiteSpace(filter)&&!name.Contains(filter,StringComparison.OrdinalIgnoreCase))return;
-        try { body(); passed++; Console.WriteLine("PASS " + name); }
-        catch (Exception ex) { failed++; Console.WriteLine("FAIL " + name + ": " + ex); }
+        try
+        {
+            using(var scope=new GuiCase(_tempRoot)){_case=scope;body();}
+            passed++;Console.WriteLine("PASS "+name);
+        }
+        catch(Exception error){failed++;Console.WriteLine("FAIL "+name+": "+error);}
+        finally{_fixtureWindow=null;_fixtureProject=null;_case=null;}
     }
     static void Pump(Task task)
     {
@@ -127,6 +141,11 @@ internal sealed partial class GuiSuite : IDisposable
         task.GetAwaiter().GetResult(); Dispatcher.UIThread.RunJobs();
     }
 
+    void Settle(StudioWindow studio)
+    {
+        Dispatcher.UIThread.RunJobs();Pump(studio.CommandTask);Pump(studio.PreviewUpdateTask);
+        Pump(studio.SynchronizationTask);PumpPosition(studio);Dispatcher.UIThread.RunJobs();
+    }
     void WaitForUi(Func<bool> ready)
     {
         var watch=System.Diagnostics.Stopwatch.StartNew();

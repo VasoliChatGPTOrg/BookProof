@@ -23,9 +23,10 @@ public sealed partial class EditingSession
     private async Task StyleTransactionAsync(Action<Book> edit, CancellationToken ct)
     {
         var after = Project.After ?? throw new InvalidOperationException("Open a revision EPUB first.");
+        var version=ChangeVersion;
         var buffered=Buffers.Select(b=>(Buffer:b,Revision:b.Revision,Draft:b.Draft,Baseline:b.Baseline,Modified:b.Modified)).ToArray();
-        var before = await CaptureAsync(ct);
-        var staged = await Book.LoadBytesAsync(after.Name, before.Bytes, after.SourcePath, ct);
+        var before = Capture(after,ct);
+        var staged = await before.Book.RestoreAsync(ct);
         var modified = buffered.Where(b => b.Modified).ToArray();
         foreach(var buffer in modified)
         {
@@ -33,17 +34,17 @@ public sealed partial class EditingSession
             await staged.ReplaceDocumentSourceAsync(buffer.Buffer.Path, buffer.Draft, ct);
         }
         // Valid drafts form a separate checkpoint: undoing a style must retain preceding text edits.
-        var checkpoint = modified.Length == 0 ? before : new Snapshot(await staged.ExportBytesAsync(ct), [.. Project.Reviewed]);
+        var checkpoint = modified.Length == 0 ? before : Capture(staged,ct);
         edit(staged);
         foreach(var document in staged.AllDocuments.Where(d => d.Dirty)) SourceBuffer.ValidateXhtml(document.Serialize());
         var committed = await Book.LoadBytesAsync(after.Name, await staged.ExportBytesAsync(ct), after.SourcePath, ct);
         ct.ThrowIfCancellationRequested();
-        if(!ReferenceEquals(Project.After,after)||Buffers.Count!=buffered.Length||buffered.Any(b=>b.Buffer.Revision!=b.Revision))
+        if(!ReferenceEquals(Project.After,after)||version!=ChangeVersion||Buffers.Count!=buffered.Length||buffered.Any(b=>b.Buffer.Revision!=b.Revision))
             throw new InvalidOperationException("The document changed while applying the style. Your drafts are retained; select the paragraph and retry.");
-        if(modified.Length > 0) _undo.Push(before);
-        _undo.Push(checkpoint); _redo.Clear(); Project.After=committed; Touch();
+        if(modified.Length > 0) _history.Push(before);
+        _history.Push(checkpoint); Project.After=committed; Touch();
         if(modified.Length > 0) Project.Reviewed.Clear();
-        foreach(var buffer in modified) buffer.Buffer.Accept(committed.GetDocumentSource(buffer.Buffer.Path));
+        AcceptBuffers(()=>{foreach(var buffer in modified)buffer.Buffer.Accept(committed.GetDocumentSource(buffer.Buffer.Path));});
         RefreshCleanBuffers();
     }
 }

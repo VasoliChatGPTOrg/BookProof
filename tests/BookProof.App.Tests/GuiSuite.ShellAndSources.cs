@@ -2,13 +2,37 @@ internal sealed partial class GuiSuite
 {
     private void ShellAndSources()
     {
+        Test("Input leases preserve originally disabled controls and overlapping load or write locks",()=>
+        {
+            var gate=new InputGate();var enabled=new TextBox();var disabled=new TextBox {IsEnabled=false};
+            var first=gate.Lock(enabled,disabled);var second=gate.Lock(enabled);Check(gate.IsLocked&&!enabled.IsEnabled&&!disabled.IsEnabled);
+            first.Dispose();Check(!enabled.IsEnabled&&!disabled.IsEnabled);second.Dispose();Check(enabled.IsEnabled&&!disabled.IsEnabled&&!gate.IsLocked);second.Dispose();
+        });
+        Test("Command registry shares execution availability keyboard aliases and rejects duplicate wiring",()=>
+        {
+            var blocked=false;var calls=0;var router=new CommandRouter(_=>blocked?"Blocked":null);
+            router.Register(["action"],_=>{calls++;});Pump(router.ExecuteAsync("action"));Check(calls==1);
+            blocked=true;var task=router.ExecuteAsync("action");Pump(task);Check(task.Result=="Blocked"&&calls==1);
+            var duplicate=false;try{router.Register(["action"],_=>{});}catch(InvalidOperationException){duplicate=true;}Check(duplicate);
+            blocked=false;var release=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);router.Register("pending",()=>release.Task);
+            var pending=router.ExecuteAsync("pending");Check(router.IsExecuting&&router.CurrentId=="pending"&&ReferenceEquals(router.LastExecution,pending));
+            Pump(router.ExecuteAsync("action"));Check(calls==1);release.SetResult();Pump(pending);Check(!router.IsExecuting&&router.CurrentId==null);
+            foreach(var (key,modifiers,source,expected) in new[]{(Key.S,KeyModifiers.Control,false,"save"),(Key.F,KeyModifiers.Control,false,"focus-find"),(Key.F,KeyModifiers.Control,true,"source-find"),(Key.B,KeyModifiers.Control|KeyModifiers.Shift,true,"source-match-bracket"),(Key.Y,KeyModifiers.Meta,false,"redo")})
+                Check(CommandRouter.Shortcut(new KeyEventArgs {Key=key,KeyModifiers=modifiers},source)==expected);
+        });
+        Test("Operation tickets reject late publication and old cleanup cannot cancel a newer request",()=>
+        {
+            using var owner=new LatestOperation();var first=owner.Begin();var second=owner.Begin();
+            Check(first.Token.IsCancellationRequested&&!first.IsCurrent&&second.IsCurrent);first.Dispose();Check(second.IsCurrent&&owner.IsRunning);
+            second.Dispose();Check(!second.IsCurrent&&!owner.IsRunning);var third=owner.Begin();owner.Cancel();Check(!third.IsCurrent&&third.Token.IsCancellationRequested);
+        });
         Test("Crash report falls back when the application folder is not writable",()=>CrashReportChecks.Check("startup",temp,true));
 
         Test("Application assembly no longer contains the legacy GUI", () =>
         {
             Check(typeof(StudioWindow).Assembly.GetType("BookProof.App.MainWindow")==null);
             Check(!Avalonia.Platform.AssetLoader.Exists(new Uri("avares://BookProof/MainWindow.axaml")));
-            Check(BookProof.App.App.CreateMainWindow([]) is StudioWindow {Mockup:false});
+            Check(Track(BookProof.App.App.CreateMainWindow([])) is StudioWindow {Mockup:false});
         });
         Test("Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources", () =>
         {
@@ -113,6 +137,7 @@ internal sealed partial class GuiSuite
         });
         Test("Source buffers keep drafts while navigating and apply with Undo", () =>
         {
+            Execute(window,"view-code");
             var buffer=window.Session.Open(BookSide.Revision,"book.xhtml");
             window.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","OCR correction"));
             var nav=window.Session.Open(BookSide.Revision,"nav.xhtml");
@@ -144,22 +169,17 @@ internal sealed partial class GuiSuite
         });
         Test("Docking component preserves editor content and forwards shortcuts", () =>
         {
-            var host=new Window{Width=800,Height=600};var container=new Grid();host.Content=container;
+            var host=Track(new Window{Width=800,Height=600});var container=new Grid();host.Content=container;
             var source=new TextBox{Text="Pending source",AcceptsReturn=true};var panel=new Border{Child=source};
-            var workspace=new DockWorkspace(host,container,("html","HTML editor",panel,DockRegion.Center));
+            var workspace=DockTools(host,container,("html","HTML editor",panel));
             var shortcut=false;workspace.FloatingKeyDown+=(_,e)=>shortcut=e.Key==Key.F1;
             host.Show();Dispatcher.UIThread.RunJobs();
-            var panes=(System.Collections.IDictionary)typeof(DockWorkspace).GetField("_panes",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(workspace)!;
-            var pane=panes["html"]!;
-            typeof(DockWorkspace).GetMethod("Dock",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(workspace,[pane,DockRegion.Right,null]);
-            Check(panel.Parent is TabItem&&source.Text=="Pending source");
-            typeof(DockWorkspace).GetMethod("Float",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(workspace,[pane]);
-            Dispatcher.UIThread.RunJobs();
-            var floating=(Window)pane.GetType().GetProperty("Floating")!.GetValue(pane)!;
+            workspace.Dock("html",DockRegion.Right);Check(panel.Parent is TabItem&&source.Text=="Pending source");
+            workspace.Float("html");Dispatcher.UIThread.RunJobs();var floating=workspace.FloatingWindow("html")!;
             Check(floating.IsVisible&&source.Text=="Pending source");
             floating.RaiseEvent(new KeyEventArgs{RoutedEvent=InputElement.KeyDownEvent,Key=Key.F1,KeyModifiers=KeyModifiers.Control});Check(shortcut);
             floating.Close();Dispatcher.UIThread.RunJobs();
-            Check(pane.GetType().GetProperty("Floating")!.GetValue(pane)==null&&panel.Parent is TabItem);
+            Check(!workspace.IsFloating("html")&&panel.Parent is TabItem);
             host.Close();
         });
 
@@ -167,7 +187,7 @@ internal sealed partial class GuiSuite
         {
             Test("Native mockup route constructs without book actions: " + screen, () =>
             {
-                var preview = new StudioWindow(screen);
+                var preview = Track(new StudioWindow(screen));
                 preview.Show();
                 Dispatcher.UIThread.RunJobs();
                 Check(preview.FindControl<Control>("StudioEditorContent") != null);

@@ -75,15 +75,14 @@ public sealed partial class StudioWindow
         var count=Enum.GetValues<SyncPanes>().Where(v=>v is SyncPanes.Original or SyncPanes.Revision or SyncPanes.Pdf).Count(v=>available.HasFlag(v));
         return count<2?"Show and load at least two selected sources to synchronize.":null;
     }
-    private CancellationTokenSource? _syncCancellation;
-    private int _syncGeneration;
+    private readonly LatestOperation _syncWork=new();
     private bool _synchronizing;
     private string? _syncDetail;
     private readonly Dictionary<BookSide,bool> _syncReading=[];
     private NavigationMap? _navigationMap;
     private NavigationInput? _navigationBefore,_navigationAfter;
     internal Task SynchronizationTask=Task.CompletedTask;
-    private void CancelSynchronization(){_syncGeneration++;_syncCancellation?.Cancel();_syncCancellation?.Dispose();_syncCancellation=null;CancelChangeNavigation();}
+    private void CancelSynchronization(){_syncWork.Cancel();CancelChangeNavigation();}
     private void DisposeSynchronization(){CancelSynchronization();CancelPositionStatus();_navigationMap?.Dispose();_navigationMap=null;_navigationBefore=_navigationAfter=null;_syncReading.Clear();_bookRevealReads.Clear();_syncDetail=null;}
     private void NavigationChanged(BookSide side,bool reading,bool explicitReveal=false)
     {
@@ -92,7 +91,7 @@ public sealed partial class StudioWindow
         if(reading&&_bookRevealReads.Contains(side))return;
         // Reflow/caret visibility can emit scroll events while an explicit change is loading.
         // Actual pointer input cancels that navigation at the source pane boundary instead.
-        if(reading&&!SelectedChangeTask.IsCompleted&&_changeNavigationCancellation is {IsCancellationRequested:false})return;
+        if(reading&&!SelectedChangeTask.IsCompleted&&_changeWork.IsRunning)return;
         CancelChangeNavigation();
         _syncReading[side]=reading;
         if(State.EffectiveSyncMode==SynchronizationMode.Locked&&State.SyncScrolling&&SyncUnavailable()==null)StartSynchronization(false);
@@ -106,8 +105,8 @@ public sealed partial class StudioWindow
     }
     private Task StartSynchronization(bool manual)
     {
-        CancelSynchronization();_syncCancellation=new();
-        SynchronizationTask=SynchronizeAsync(manual,_syncGeneration,_syncCancellation.Token);return SynchronizationTask;
+        CancelSynchronization();
+        SynchronizationTask=SynchronizeAsync(manual,_syncWork.Begin());return SynchronizationTask;
     }
     private static bool SameNavigationInput(NavigationInput? a,NavigationInput? b)=>a==null||b==null?a==b:
         a.Name==b.Name&&a.Documents.SequenceEqual(b.Documents)&&a.Resources.Count==b.Resources.Count&&a.Resources.All(p=>b.Resources.TryGetValue(p.Key,out var value)&&ReferenceEquals(p.Value,value));
@@ -120,8 +119,10 @@ public sealed partial class StudioWindow
         if(ct.IsCancellationRequested){map.Dispose();ct.ThrowIfCancellationRequested();}
         _navigationMap?.Dispose();_navigationMap=map;_navigationBefore=before;_navigationAfter=after;return map;
     }
-    private async Task SynchronizeAsync(bool manual,int generation,CancellationToken ct)
+    private async Task SynchronizeAsync(bool manual,LatestOperation.Ticket operation)
     {
+        using var lifetime=operation;
+        var ct=operation.Token;
         try
         {
             if(!manual)await Task.Delay(90,ct);
@@ -136,7 +137,7 @@ public sealed partial class StudioWindow
             if(leader!=SyncPanes.Pdf&&Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==location!.Path) is {Error:not null}&&(!reading||view?.ActiveSubview==EditorView.Code))
             {SetSyncResult("Active source draft is invalid; fix it before aligning from Code.");return;}
             var map=await GetNavigationMapAsync(ct);ct.ThrowIfCancellationRequested();
-            if(generation!=_syncGeneration||ActiveSyncPane!=leader||group!=(State.EffectiveSyncGroup&VisibleSyncPanes))return;
+            if(!operation.IsCurrent||ActiveSyncPane!=leader||group!=(State.EffectiveSyncGroup&VisibleSyncPanes))return;
             var targets=new List<NavigationTarget>();var messages=new List<string>();int? pdfPage=null;
             foreach(var targetSide in Enum.GetValues<BookSide>())
             {
@@ -168,7 +169,7 @@ public sealed partial class StudioWindow
             finally{_restoringLocations=false;_synchronizing=false;}
             if(pdfPage is {} page&&page!=Session.Project.PdfPage)
             {Session.Project.PdfPage=page;await RenderLivePdfAsync();}
-            if(ct.IsCancellationRequested||generation!=_syncGeneration)return;
+            if(ct.IsCancellationRequested||!operation.IsCurrent)return;
             SetSyncResult(messages.Count==0?"Selected sources aligned · PDF linkage uses page anchors":string.Join(" · ",messages));
         }
         catch(OperationCanceledException){}

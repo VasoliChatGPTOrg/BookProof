@@ -61,6 +61,7 @@ public sealed partial class StudioWindow
         {
             var reason=CommandUnavailable(id);var draft=ActiveDraftBuffer is {} buffer&&(id=="undo"?buffer.CanUndo:buffer.CanRedo);
             var help=reason??(draft?$"{id} the active resource draft edit · one history shared by Code and Design.":$"{id} the latest committed book transaction.");
+            if(!draft)help+=$" Retained committed history: {Session.HistoryCount} snapshots, {Session.HistoryBytes/1024/1024} MiB; {Session.TrimmedHistoryCount} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.";
             foreach(var control in Commands.GetValueOrDefault(id)??[])
             {control.IsEnabled=reason==null;ToolTip.SetTip(control,help);AutomationProperties.SetHelpText(control,help);}
         }

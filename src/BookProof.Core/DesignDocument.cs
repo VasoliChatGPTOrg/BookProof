@@ -145,31 +145,8 @@ public sealed class DesignDocument : IDisposable
     }
     private static Dictionary<int,int> ReadSourceEnds(string source)
     {
-        var result=new Dictionary<int,int>();var lines=SourceText.LineStarts(source);
-        var stack=new Stack<int>();
-        try
-        {
-            using var reader=SourceText.ReadXml(source);
-            while(reader.Read())
-            {
-                if(reader.NodeType is not (XmlNodeType.Element or XmlNodeType.EndElement))continue;
-                var info=(IXmlLineInfo)reader;var name=lines[info.LineNumber-1]+info.LinePosition-1;
-                var start=source.LastIndexOf('<',Math.Min(name,source.Length-1));
-                if(reader.NodeType==XmlNodeType.Element&&!reader.IsEmptyElement){stack.Push(start);continue;}
-                var opening=reader.NodeType==XmlNodeType.Element?start:stack.Pop();
-                var quote='\0';var end=start;
-                for(;end<source.Length;end++)
-                {
-                    var c=source[end];
-                    if(quote!='\0'){if(c==quote)quote='\0';}
-                    else if(c is '\'' or '"')quote=c;
-                    else if(c=='>')break;
-                }
-                result[opening]=end+1;
-            }
-        }
-        catch(XmlException){result.Clear();}
-        return result;
+        try{return SourceXml.Read(source).ToDictionary(element=>element.Start,element=>element.End);}
+        catch(XmlException){return [];}
     }
     public static IEnumerable<IText> TextNodes(INode node)
     {

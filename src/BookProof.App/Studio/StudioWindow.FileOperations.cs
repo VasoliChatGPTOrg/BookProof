@@ -9,6 +9,7 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private EditingSession? _observedSession;
+    private readonly InputGate _inputGate=new();
     private string? _saveFailure,_exportFailure;
     private bool _exportingRevision,_exportValidationBlocked;
     private bool FileWriteInProgress=>_savingProject||_exportingRevision||_exportingReport;
@@ -19,9 +20,8 @@ public sealed partial class StudioWindow
         if(_observedSession!=null)_observedSession.Changed-=OnFileSessionChanged;
         _observedSession=Session;Session.Changed+=OnFileSessionChanged;
         _saveFailure=_exportFailure=null;_exportValidationBlocked=false;
-        _validationReport=null;_reportFailure=null;
-        _validatedRevision=_validatedOriginal=null;_validatedProfile=_validationFailure=null;_validatedVersion=-1;_validationIssues=[];
-        CancelSourceNavigation();CancelFind();_findContext=null;_findSession=null;
+        _analysis.Clear();_reportFailure=null;
+        CancelSourceNavigation();CancelFind();_findContext=null;_search.Current=null;
         DisposeSynchronization();
         SetFindResults([],"Select a search target and enter text.");FindTask=Task.CompletedTask;
     }
@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
             return "Open a book or source PDF before saving a project.";
         if(Session.Buffers.FirstOrDefault(b=>b.Modified&&b.Error!=null) is {} invalid)
             return "Fix or discard the invalid draft in "+invalid.Path+" before "+(id=="save"?"saving.":"exporting.");
-        if(id=="export"&&!Session.HasDrafts&&_validationFailure!=null)return "Validation failed. Run Validation after correcting the profile/input: "+_validationFailure;
+        if(id=="export"&&!Session.HasDrafts&&_analysis.Validation.Failure!=null)return "Validation failed. Run Validation after correcting the profile/input: "+_analysis.Validation.Failure;
         if(id=="export"&&!Session.HasDrafts&&_exportValidationBlocked&&Session.Project.Profile.BlockExportOnErrors)
             return "Export blocked by validation errors. Open Validation to review the committed revision.";
         return null;
@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
     private void UpdateFileCommands()
     {
         if(Mockup||Session==null)return;
-        if(ToolDock!=null)foreach(var id in ToolDock.PaneIds)if(ToolDock.FloatingWindow(id) is {} window)window.IsEnabled=!FileWriteInProgress;
+        if(ToolDock!=null)foreach(var id in ToolDock.PaneIds)if(ToolDock.FloatingWindow(id) is {} window)window.IsEnabled=!FileWriteInProgress&&!_inputGate.IsLocked;
         UpdateBookSourceHeaders();UpdateDocumentTabStates();UpdateZoomStatus();UpdateHistoryCommands();UpdateReportCommand();
         SaveLabel.Text=_savingProject?"Saving…":_saveFailure!=null?"Save failed":Session.Dirty||Session.HasDrafts?"● Unsaved":Session.Project.RequiresCompatibilityCopy&&_liveProjectPath==null?"Compatibility copy":"✓ Saved";
         SaveLabel.Classes.Set("studio-file-error",_saveFailure!=null);
@@ -75,16 +75,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    private (Control Control,bool Enabled)[] LockFileInputs()
+    private IDisposable LockFileInputs()
     {
-        CancelSynchronization();
-        var inputs=new[]{DocumentHost,LeftHost,InspectorHost}.Select(c=>(Control:(Control)c,Enabled:c.IsEnabled)).ToArray();
-        foreach(var input in inputs)input.Control.IsEnabled=false;
-        UpdateFileCommands();return inputs;
+        CancelSynchronization();var lease=_inputGate.Lock(DocumentHost,LeftHost,InspectorHost);
+        UpdateFileCommands();return lease;
     }
-    private void RestoreFileInputs((Control Control,bool Enabled)[] inputs)
+    private void RestoreFileInputs(IDisposable inputs)
     {
-        foreach(var input in inputs)input.Control.IsEnabled=input.Enabled;
+        inputs.Dispose();
         UpdateFileCommands();
         if(!_closed&&!State.PdfFocused&&(State.Editor is EditorView.Code or EditorView.Split)&&State.ActivePath is {} path&&CodeEditors.TryGetValue(State.ActiveSide+":"+path,out var editor))editor.TextArea.Focus();
         if(_closeAfterWrite&&!_closed){_closeAfterWrite=false;Avalonia.Threading.Dispatcher.UIThread.Post(Close);}
@@ -100,9 +98,9 @@ public sealed partial class StudioWindow
             var protectedPaths=new[]{Session.Project.Before?.SourcePath,book.SourcePath,_livePdfSourcePath,_liveProjectPath,Session.Project.CompatibilitySourcePath};
             EpubExport.ValidateDestination(book,path,protectedPaths);
             await Session.ApplyDraftsAsync();book=Session.Project.After!;await RefreshLiveAsync();
-            var issues=Inspector.Inspect(book,Session.Project.Profile);
-            if(Session.Project.Before!=null)issues.AddRange(Inspector.CompareSemantics(Session.Project.Before,book));
-            if(Session.Project.Profile.BlockExportOnErrors&&issues.Any(i=>i.Severity=="Error"))
+            var check=_analysis.Validation;
+            if(check.Failure!=null)throw new InvalidOperationException("Validation failed: "+check.Failure);
+            if(Session.Project.Profile.BlockExportOnErrors&&check.Issues.Any(issue=>issue.Severity=="Error"))
                 throw new InvalidOperationException("Export blocked: resolve validation errors or explicitly change the profile.");
             var version=Session.ChangeVersion;
             if(RevisionExportOverride!=null)await RevisionExportOverride(book,path,protectedPaths);
@@ -170,6 +168,7 @@ public sealed partial class StudioWindow
             if(count<1)throw new InvalidDataException("PDF has no readable pages.");
         }
         if(!ReplacementSessionCurrent(currentSession)||confirmReplacement&&!await ConfirmLiveReplacementAsync()||!ReplacementSessionCurrent(currentSession))return;
+        using var inputs=_inputGate.Lock(DocumentHost,LeftHost,InspectorHost);
         CleanupLiveViews();_bookRevealReads.Clear();ClearLivePdfData();StyleSelection=null;_livePdfSourcePath=null;
         var savedTools=project.Workspace.ToolLayout;var savedDocking=project.Workspace.Docking;
         _restoringToolLayout=true;
@@ -177,7 +176,7 @@ public sealed partial class StudioWindow
         {
             State=project.Workspace;Session=new EditingSession(project);_liveProjectPath=project.RequiresCompatibilityCopy?null:path;
             ObserveFileSession();
-            _liveChange=null;_liveComparison=null;
+            _liveChange=null;_analysis.Clear();
             var ribbon=State.RibbonTab;var collapsed=State.RibbonCollapsed;var pdfFocus=State.PdfFocused;var follow=State.FollowPdf;
             State.FollowPdf=false;
             SetWorkMode(State.Mode);RestoreToolDockState(savedDocking);
@@ -186,7 +185,7 @@ public sealed partial class StudioWindow
             State.FollowPdf=follow;UpdateLivePdfControls();State.PdfFocused=pdfFocus;
             if(pdfFocus)ActivatePdfSource();
             Ribbon.SelectedIndex=ribbon;SetRibbonCollapsed(collapsed);
-            ApplyToolLayout(savedTools);ToolDock?.RestoreProjectSelections(savedDocking);RestoreDockReading();
+            ApplyToolLayout(savedTools);ToolDock?.RestoreProjectSelections(savedDocking);RestoreDockReading();inputs.Dispose();
             if(!pdfFocus&&State.ActivePath is {} active&&CodeEditors.TryGetValue(State.ActiveSide+":"+active,out var editor)){Activate();editor.TextArea.Focus();}
             Session.MarkSaved();UpdateFileCommands();
             if(project.LoadWarnings.Count>0)GlobalStatus.Text=string.Join(" ",project.LoadWarnings);
@@ -239,12 +238,12 @@ public sealed partial class StudioWindow
     private bool _openingFileBlock;
     internal Task FileBlockNavigationTask {get;private set;}=Task.CompletedTask;
     private string? BlockingFileIssue()=>Session.Buffers.Any(buffer=>buffer.Modified&&buffer.Diagnostic!=null)?FileCommandUnavailable("save"):
-        Session.Project.After!=null&&!Session.HasDrafts&&(_validationFailure!=null||_exportValidationBlocked&&Session.Project.Profile.BlockExportOnErrors)?FileCommandUnavailable("export"):null;
+        Session.Project.After!=null&&!Session.HasDrafts&&(_analysis.Validation.Failure!=null||_exportValidationBlocked&&Session.Project.Profile.BlockExportOnErrors)?FileCommandUnavailable("export"):null;
     private Task ShowFileBlockAsync(string reason)=>FileBlockNavigationTask=ShowFileBlockCoreAsync(reason);
     private async Task ShowFileBlockCoreAsync(string reason)
     {
         GlobalStatus.Text=reason;
-        if(_openingFileBlock||_executing||_closed||FileWriteInProgress)return;
+        if(_openingFileBlock||_executing&&_commandRouter.CurrentId!="show-blocking-error"||_closed||FileWriteInProgress)return;
         _openingFileBlock=true;var session=Session;
         try
         {
@@ -258,7 +257,7 @@ public sealed partial class StudioWindow
                     GlobalStatus.Text=reason+" "+GlobalStatus.Text+". No files were written; all drafts remain pending.";
                 else GlobalStatus.Text="The draft changed while opening its error. Retry Save or Export with the current source.";
             }
-            else if((_validationIssues.FirstOrDefault(row=>row.Severity=="Error"&&row.Source!=null)??_validationIssues.FirstOrDefault(row=>row.Severity=="Error")) is {} problem)
+            else if((_analysis.Validation.Issues.FirstOrDefault(row=>row.Severity=="Error"&&row.Source!=null)??_analysis.Validation.Issues.FirstOrDefault(row=>row.Severity=="Error")) is {} problem)
             {
                 this.FindControl<ComboBox>("StudioProblemFilter")!.SelectedIndex=1;
                 this.FindControl<ListBox>("StudioProblems")!.SelectedItem=problem;
@@ -276,12 +275,12 @@ public sealed partial class StudioWindow
     private string? _reportFailure;
     internal Func<Task<string?>>? ReportPathOverride;
     internal Func<ValidationReportDocument,string,IEnumerable<string?>,Task>? ReportWriteOverride;
-    private string? ReportUnavailable()=>FileWriteInProgress?"Wait for the current file write to finish.":_validationReport==null?"Open a revision and run Validation before exporting its report.":null;
+    private string? ReportUnavailable()=>FileWriteInProgress?"Wait for the current file write to finish.":_analysis.Validation.Report==null?"Open a revision and run Validation before exporting its report.":null;
     internal ValidationReportDocument CreateValidationReport()
     {
-        if(_validationReport==null)throw new InvalidOperationException("No validation snapshot is available. Run Validation first.");
+        if(_analysis.Validation.Report==null)throw new InvalidOperationException("No validation snapshot is available. Run Validation first.");
         var version=typeof(App).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion??typeof(App).Assembly.GetName().Version?.ToString()??"unknown";
-        return _validationReport.Export(version,Session.ChangeVersion,!ReferenceEquals(_validatedRevision,Session.Project.After)||!ReferenceEquals(_validatedOriginal,Session.Project.Before),_validatedProfile!=ValidationProfileKey(),Session.Buffers);
+        return _analysis.Validation.Report.Export(version,Session.ChangeVersion,!ReferenceEquals(_analysis.Validation.Revision,Session.Project.After)||!ReferenceEquals(_analysis.Validation.Original,Session.Project.Before),_analysis.Validation.Profile!=ValidationProfileKey(),Session.Buffers);
     }
     private async Task ExportValidationReportAsync()
     {

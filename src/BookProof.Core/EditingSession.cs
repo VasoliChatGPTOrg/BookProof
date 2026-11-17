@@ -60,16 +60,25 @@ public sealed partial class EditingSession
 {
     public ReviewProject Project { get; private set; }
     public WorkspaceState Workspace { get; }
-    public List<SourceBuffer> Buffers { get; } = [];
+    private readonly List<SourceBuffer> _buffers=[];
+    public IReadOnlyList<SourceBuffer> Buffers {get;}
     public bool Dirty { get; private set; }
     public event EventHandler? Changed;
     public long ChangeVersion {get;private set;}
     public bool HasDrafts => Buffers.Any(b => b.Modified);
-    private readonly Stack<Snapshot> _undo = new(), _redo = new();
-    public bool CanUndo => _undo.Count > 0;
-    public bool CanRedo => _redo.Count > 0;
-    public EditingSession(ReviewProject? project = null, WorkspaceState? workspace = null)
+    private readonly TransactionHistory<Snapshot> _history;
+    private readonly SnapshotAssets _snapshotAssets=new();
+    private bool _acceptingBuffers;
+    public bool CanUndo=>_history.CanUndo;
+    public bool CanRedo=>_history.CanRedo;
+    public long HistoryBytes=>_history.Bytes;
+    public int HistoryCount=>_history.Count;
+    public int TrimmedHistoryCount=>_history.Dropped;
+    public EditingSession(ReviewProject? project = null, WorkspaceState? workspace = null,int historyLimit=64,long historyByteLimit=128L*1024*1024)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(historyLimit);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(historyByteLimit);
+        _history=new(snapshot=>snapshot.Book.Assets,historyLimit,historyByteLimit);Buffers=_buffers.AsReadOnly();
         Project = project ?? new(); Workspace = workspace ?? Project.Workspace;Project.Workspace=Workspace;
     }
     public Book? BookFor(BookSide side) => side == BookSide.Original ? Project.Before : Project.After;
@@ -83,9 +92,10 @@ public sealed partial class EditingSession
             Workspace.ActiveResources.Remove(side);Workspace.ReadingResources.Remove(side);Workspace.CodeReadingResources.Remove(side);Workspace.DesignReadingResources.Remove(side);
         }
         if (side == BookSide.Original) { Project.Before = book; Project.PageMapping = new(); }
-        else { Project.After = book; _undo.Clear(); _redo.Clear(); }
+        else { Project.After = book; _history.Clear();_snapshotAssets.Clear(); }
         Workspace.OpenDocuments.Remove(side);
-        Buffers.RemoveAll(b => b.Side == side);
+        foreach(var buffer in _buffers.Where(buffer=>buffer.Side==side))buffer.Changed-=OnBufferChanged;
+        _buffers.RemoveAll(b => b.Side == side);
         Project.Reviewed.Clear(); Workspace.Mode = Project.Before == null ? WorkMode.Edit : WorkMode.Compare;
         Workspace.ActiveSide = side;
         Workspace.ActivePath = book.Documents.FirstOrDefault()?.Path;
@@ -100,20 +110,25 @@ public sealed partial class EditingSession
         var document = book.AllDocuments.FirstOrDefault(d => d.Path == path);
         var editable = side == BookSide.Revision && document != null;
         var buffer = new SourceBuffer(side, path, document?.Serialize() ?? Book.Decode(bytes), !editable);
-        buffer.Inspect(book.IsEpub&&document!=null);Buffers.Add(buffer); return buffer;
+        buffer.Inspect(book.IsEpub&&document!=null);_buffers.Add(buffer);
+        buffer.Changed+=OnBufferChanged;return buffer;
+    }
+    private void OnBufferChanged(object? sender,EventArgs args)
+    {
+        if(sender is SourceBuffer buffer&&(!_acceptingBuffers||buffer.Modified))Touch();
     }
     public void UpdateDraft(SourceBuffer buffer, string source)
     {
         if (!Buffers.Contains(buffer)) throw new InvalidOperationException("Buffer belongs to another session.");
-        var revision=buffer.Revision;buffer.Update(source, BookFor(buffer.Side)?.IsEpub == true);if(buffer.Revision!=revision)Touch();
+        buffer.Update(source, BookFor(buffer.Side)?.IsEpub == true);
     }
     public async Task ApplyDraftsAsync(CancellationToken ct = default)
     {
         var modified = Buffers.Where(b => b.Modified).Select(b=>(Buffer:b,Revision:b.Revision,Draft:b.Draft,Baseline:b.Baseline)).ToArray();
         if (modified.Length == 0) return;
         var after = Project.After ?? throw new InvalidOperationException("Open a revision first.");
-        var snapshot = await CaptureAsync(ct);
-        var staged = await Book.LoadBytesAsync(after.Name, snapshot.Bytes, after.SourcePath, ct);
+        var snapshot = Capture(after,ct);
+        var staged = await snapshot.Book.RestoreAsync(ct);
         foreach (var buffer in modified)
         {
             if (after.GetDocumentSource(buffer.Buffer.Path) != buffer.Baseline)
@@ -124,23 +139,27 @@ public sealed partial class EditingSession
         }
         ct.ThrowIfCancellationRequested();
         if(!ReferenceEquals(Project.After,after))throw new InvalidOperationException("The revision changed while applying drafts; retry with the current book.");
-        _undo.Push(snapshot); _redo.Clear(); Project.After = staged; Project.Reviewed.Clear(); Touch();
-        foreach (var buffer in modified) buffer.Buffer.CommitBaseline(staged.GetDocumentSource(buffer.Buffer.Path),buffer.Revision);
+        _history.Push(snapshot); Project.After = staged; Project.Reviewed.Clear(); Touch();
+        AcceptBuffers(()=>{foreach(var buffer in modified)buffer.Buffer.CommitBaseline(staged.GetDocumentSource(buffer.Buffer.Path),buffer.Revision);});
         RefreshCleanBuffers();
     }
     public async Task ReplaceChangeAsync(Comparison comparison, TextChange change, string replacement, CancellationToken ct = default)
     {
         if (HasDrafts) throw new InvalidOperationException("Apply or discard source drafts before correcting differences.");
         var after = Project.After ?? throw new InvalidOperationException("Open a revision first.");
-        var snapshot = await CaptureAsync(ct);
-        var staged = await Book.LoadBytesAsync(after.Name, snapshot.Bytes, after.SourcePath, ct);
+        var version=ChangeVersion;
+        var snapshot = Capture(after,ct);
+        var staged = await snapshot.Book.RestoreAsync(ct);
         var fresh = ComparisonEngine.Compare(Project.Before!, staged, Project.Options, ct);
         var selected = fresh.Changes.FirstOrDefault(c => c.Fingerprint == change.Fingerprint)
             ?? throw new InvalidOperationException("This change is stale; compare again.");
         TextEditor.Replace(fresh.After, selected.AfterStart, selected.AfterLength, replacement);
         if(staged.IsEpub)
             foreach(var document in staged.AllDocuments.Where(d=>d.Dirty))SourceBuffer.ValidateXhtml(document.Serialize());
-        ct.ThrowIfCancellationRequested(); _undo.Push(snapshot); _redo.Clear(); Project.After = staged;
+        ct.ThrowIfCancellationRequested();
+        if(!ReferenceEquals(Project.After,after)||version!=ChangeVersion||HasDrafts)
+            throw new InvalidOperationException("The session changed while correcting the difference. Your current work is retained; compare again.");
+        _history.Push(snapshot); Project.After = staged;
         Project.Reviewed.Clear(); Touch(); RefreshCleanBuffers();
     }
     public void MarkReviewed(TextChange change, bool reviewed)
@@ -155,23 +174,31 @@ public sealed partial class EditingSession
         if(expectedVersion!=ChangeVersion||HasDrafts)return false;
         MarkSaved();return true;
     }
-    public async Task UndoAsync(CancellationToken ct = default) => await RestoreAsync(_undo, _redo, ct);
-    public async Task RedoAsync(CancellationToken ct = default) => await RestoreAsync(_redo, _undo, ct);
-    private async Task RestoreAsync(Stack<Snapshot> from, Stack<Snapshot> to, CancellationToken ct)
+    public async Task UndoAsync(CancellationToken ct = default) => await RestoreAsync(false,ct);
+    public async Task RedoAsync(CancellationToken ct = default) => await RestoreAsync(true,ct);
+    private async Task RestoreAsync(bool redo,CancellationToken ct)
     {
         if (HasDrafts) throw new InvalidOperationException("Apply or discard drafts before Undo/Redo.");
-        if (from.Count == 0 || Project.After == null) return;
-        var previous = from.Peek();
-        var staged = await Book.LoadBytesAsync(Project.After.Name, previous.Bytes, Project.After.SourcePath, ct);
-        var current = await CaptureAsync(ct); ct.ThrowIfCancellationRequested();
-        from.Pop(); to.Push(current); Project.After = staged; Project.Reviewed = new(previous.Reviewed); Touch(); RefreshCleanBuffers();
+        if (!(redo?CanRedo:CanUndo)||Project.After==null)return;
+        var previous=_history.Peek(redo);var after=Project.After;var version=ChangeVersion;
+        var staged = await previous.Book.RestoreAsync(ct);
+        var current=Capture(after,ct);ct.ThrowIfCancellationRequested();
+        if(!ReferenceEquals(after,Project.After)||version!=ChangeVersion||HasDrafts)throw new InvalidOperationException("The session changed while restoring history. Your current work is retained.");
+        _history.Move(current,redo); Project.After = staged; Project.Reviewed = new(previous.Reviewed); Touch(); RefreshCleanBuffers();
     }
-    private async Task<Snapshot> CaptureAsync(CancellationToken ct) => new(await Project.After!.ExportBytesAsync(ct), [.. Project.Reviewed]);
+    private Snapshot Capture(Book book,CancellationToken ct)=>new(BookSnapshot.Capture(book,_snapshotAssets,ct),[.. Project.Reviewed]);
     private void RefreshCleanBuffers()
     {
-        foreach (var buffer in Buffers.Where(b => !b.Modified && b.Side == BookSide.Revision))
-            if (Project.After?.Resources.TryGetValue(buffer.Path,out var bytes)==true)
-                buffer.Accept(Project.After.AllDocuments.Any(d=>d.Path==buffer.Path)?Project.After.GetDocumentSource(buffer.Path):Book.Decode(bytes));
+        AcceptBuffers(()=>{
+            foreach(var buffer in Buffers.Where(b=>!b.Modified&&b.Side==BookSide.Revision))
+                if(Project.After?.Resources.TryGetValue(buffer.Path,out var bytes)==true)
+                    buffer.Accept(Project.After.AllDocuments.Any(d=>d.Path==buffer.Path)?Project.After.GetDocumentSource(buffer.Path):Book.Decode(bytes));
+        });
     }
-    private sealed record Snapshot(byte[] Bytes, string[] Reviewed);
+    private void AcceptBuffers(Action action)
+    {
+        _acceptingBuffers=true;
+        try{action();}finally{_acceptingBuffers=false;}
+    }
+    private sealed record Snapshot(BookSnapshot Book,string[] Reviewed);
 }

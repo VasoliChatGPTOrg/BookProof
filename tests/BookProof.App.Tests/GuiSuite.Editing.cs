@@ -190,7 +190,7 @@ internal sealed partial class GuiSuite
             Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Execute(studio,"view-code");PumpPosition(studio);Check(label.Text!.Contains("errors")&&label.Text.Contains("warnings"));
             var result=label.Text;studio.GlobalStatus.Text="A transient editing message";Check(label.Text==result&&Find<TextBlock>(studio,"StudioLocalProcessing").Text=="Local processing");
             var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");var source=buffer.Draft;studio.Session.UpdateDraft(buffer,"<html");Check(label.Text=="Drafts unvalidated"&&Avalonia.Automation.AutomationProperties.GetHelpText(studio.ValidationStatus)!.Contains("1 invalid"));
-            studio.ValidationStatus.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();Check(Find<TabControl>(studio,"StudioToolTabs").SelectedIndex==1&&buffer.Draft=="<html"&&label.Text=="Drafts unvalidated");
+            studio.ValidationStatus.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump(studio.CommandTask);Check(Find<TabControl>(studio,"StudioToolTabs").SelectedIndex==1&&buffer.Draft=="<html"&&label.Text=="Drafts unvalidated");
             studio.Session.UpdateDraft(buffer,source);studio.Session.Project.Profile.AllowedElements.Remove("p");studio.Session.Touch();Check(label.Text=="Validation stale");
             Execute(studio,"validation");Check(label.Text!.Contains("errors")&&label.Text.Contains("warnings"));
             studio.Width=980;studio.Height=680;PumpPosition(studio);studio.UpdateLayout();
@@ -204,13 +204,13 @@ internal sealed partial class GuiSuite
         {
             using var manifest=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"src/BookProof.App/Assets/Icons/icons.json")));
             var ids=manifest.RootElement.GetProperty("icons").EnumerateArray().Select(i=>i.GetProperty("id").GetString()!).ToArray();Check(ids.Length==92);
-            var studio=new StudioWindow("edit",true);var panel=new WrapPanel();var paths=new List<Avalonia.Controls.Shapes.Path>();
+            var studio=Track(new StudioWindow("edit",true));var panel=new WrapPanel();var paths=new List<Avalonia.Controls.Shapes.Path>();
             foreach(var id in ids)foreach(var size in new[]{16d,20d,24d})
             {
                 var icon=(Viewbox)studio.Glyph(id);icon.Width=icon.Height=size;var path=(Avalonia.Controls.Shapes.Path)icon.Child!;var second=(Avalonia.Controls.Shapes.Path)((Viewbox)studio.Glyph(id)).Child!;
                 Check(path.Data is Avalonia.Media.StreamGeometry&&ReferenceEquals(path.Data,second.Data)&&path.Fill==null&&path.StrokeThickness==1.75);paths.Add(path);panel.Children.Add(icon);
             }
-            var gallery=new Window {Width=640,Height=480,Content=panel,Classes={"studio"}};StudioAppearance.Apply(AppearancePreference.Light,false);gallery.Show();gallery.UpdateLayout();Dispatcher.UIThread.RunJobs();
+            var gallery=Track(new Window {Width=640,Height=480,Content=panel,Classes={"studio"}});StudioAppearance.Apply(AppearancePreference.Light,false);gallery.Show();gallery.UpdateLayout();Dispatcher.UIThread.RunJobs();
             var data=paths.Select(p=>p.Data).ToArray();var light=paths.Select(p=>((Avalonia.Media.ISolidColorBrush)p.Stroke!).Color).ToArray();Check(light.All(c=>c==Avalonia.Media.Color.Parse("#263244")));
             StudioAppearance.Apply(AppearancePreference.Dark,false);Dispatcher.UIThread.RunJobs();gallery.UpdateLayout();Check(paths.Select((p,i)=>ReferenceEquals(p.Data,data[i])&&((Avalonia.Media.ISolidColorBrush)p.Stroke!).Color==Avalonia.Media.Color.Parse("#E4E8EF")).All(v=>v));
             Check(ReferenceEquals(((Avalonia.Controls.Shapes.Path)((Viewbox)studio.Glyph("unknown-icon")).Child!).Data,((Avalonia.Controls.Shapes.Path)((Viewbox)studio.Glyph("document")).Child!).Data));
@@ -220,10 +220,10 @@ internal sealed partial class GuiSuite
         Test("Semantic icon brushes match the shared light dark tokens and disabled command state", () =>
         {
             using var tokens=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"src/BookProof.App/Assets/Icons/themes.json")));
-            var studio=new StudioWindow("edit",true);var panel=new StackPanel();var paths=new Dictionary<string,Avalonia.Controls.Shapes.Path>();
+            var studio=Track(new StudioWindow("edit",true));var panel=new StackPanel();var paths=new Dictionary<string,Avalonia.Controls.Shapes.Path>();
             foreach(var role in new[]{"normal","muted","selected","success","danger","warning","disabled"})
             {var icon=(Viewbox)studio.Glyph("document",role=="normal"?null:role);paths[role]=(Avalonia.Controls.Shapes.Path)icon.Child!;panel.Children.Add(icon);}
-            var button=studio.Cmd("accept","Accept","accept");button.IsEnabled=false;panel.Children.Add(button);var gallery=new Window {Width=300,Height=360,Content=panel,Classes={"studio"}};gallery.Show();
+            var button=studio.Cmd("accept","Accept","accept");button.IsEnabled=false;panel.Children.Add(button);var gallery=Track(new Window {Width=300,Height=360,Content=panel,Classes={"studio"}});gallery.Show();
             foreach(var (preference,key) in new[]{(AppearancePreference.Light,"light"),(AppearancePreference.Dark,"dark")})
             {
                 StudioAppearance.Apply(preference,false);Dispatcher.UIThread.RunJobs();gallery.UpdateLayout();var theme=tokens.RootElement.GetProperty(key);
