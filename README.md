@@ -75,6 +75,8 @@ checks; ARM64 is cross-published without claiming native execution coverage.
 
 ## Development
 
+[Architecture assessment](docs/ARCHITECTURE-REVIEW.md) documents remaining design debt and priorities.
+
 Core owns parsing, DOM-linked projections, comparison, edits, validation, navigation
 and project storage. App owns native controls, AvaloniaEdit and PDFium/Skia rendering.
 There is no web-server/Electron wrapper. Dependencies and bundled font licenses are

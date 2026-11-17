@@ -12,6 +12,8 @@ in FEATURES.md/CHECKLIST.md. Application/documentation cleanup is complete and
 passes a clean Release build, 127 core, 218 GUI, 4 packaging, 7 CI checks plus
 runner, actionlint, icons, checklist and local Markdown link checks.
 See [cleanup measurements](CLEANUP.md) and [checkpoint](design/LOOP-STATUS.md).
+[Architecture review](ARCHITECTURE-REVIEW.md) records the remaining ownership,
+state and scaling debt; its recommendations have not been implemented.
 
 The separate test refactor is also complete: the same 127 core/218 GUI cases pass
 in identical order, with all prior assertions retained. Application boundary:
