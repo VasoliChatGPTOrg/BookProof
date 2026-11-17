@@ -64,7 +64,7 @@ def generate(root, check=False):
              '☑ completed · ☐ remaining. Each feature appears once. Status is generated from',
              '[the active backlog](FEATURES.md) and [verified completion history](COMPLETED.md).',
              'Area checkboxes in the backlog are checked when the entire area is complete.', '',
-             'Update through the normal verified feature workflow; `complete_feature.py` refreshes',
+             'Update through the feature workflow; batch checkpoints record verification. `complete_feature.py` refreshes',
              'both tables automatically. Run `python3 scripts/build_feature_checklist.py --check`',
              'to check freshness without changing files.', '',
              '| Done | ID | Area | Feature |', '|:---:|---|---|---|']

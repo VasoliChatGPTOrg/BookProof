@@ -8,7 +8,7 @@ public sealed record SourceDiagnostic(int Offset,int Length,int Line,int Column,
     public static SourceDiagnostic Syntax(string source,XmlException error)=>At(source,error.LineNumber,error.LinePosition,"XHTML syntax",error.Message);
     public static SourceDiagnostic Root(string source,string message)
     {
-        using var reader=XmlReader.Create(new StringReader(source),new XmlReaderSettings {DtdProcessing=DtdProcessing.Ignore,XmlResolver=null});reader.MoveToContent();var info=(IXmlLineInfo)reader;
+        using var reader=SourceText.ReadXml(source);reader.MoveToContent();var info=(IXmlLineInfo)reader;
         var diagnostic=At(source,info.LineNumber,Math.Max(1,info.LinePosition-1),"XHTML root",message);
         return diagnostic with {Length=SourceFormatting.TagEnd(source,diagnostic.Offset)-diagnostic.Offset};
     }

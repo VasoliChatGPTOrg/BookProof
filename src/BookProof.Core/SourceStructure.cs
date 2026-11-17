@@ -63,8 +63,8 @@ public static class SourceStructure
     private static Element At(string source,int anchor,int active)=>Elements(source).Where(e=>e.Start<=Math.Min(anchor,active)&&e.End>=Math.Max(anchor,active)&&e.Start<=active&&(active<e.End||anchor!=active)).OrderBy(e=>e.End-e.Start).FirstOrDefault()??throw new InvalidDataException("Place the caret inside an XHTML element or select its content.");
     private static List<Element> Elements(string source)
     {
-        var lines=new List<int>{0};for(var i=0;i<source.Length;i++)if(source[i]=='\r'){if(i+1<source.Length&&source[i+1]=='\n')i++;lines.Add(i+1);}else if(source[i]=='\n')lines.Add(i+1);
-        using var reader=XmlReader.Create(new StringReader(source),new XmlReaderSettings {DtdProcessing=DtdProcessing.Ignore,XmlResolver=null});var stack=new Stack<Element>();var result=new List<Element>();
+        var lines=SourceText.LineStarts(source);
+        using var reader=SourceText.ReadXml(source);var stack=new Stack<Element>();var result=new List<Element>();
         while(reader.Read())
         {
             if(reader.NodeType is not (XmlNodeType.Element or XmlNodeType.EndElement))continue;

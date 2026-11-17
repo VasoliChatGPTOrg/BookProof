@@ -182,31 +182,24 @@ public sealed partial class StudioWindow
         var syncing=false;
         source.TextArea.GotFocus += (_, _) =>{if(_rendering)return;ActivateRenderedSubview(buffer.Side,buffer.Path,EditorView.Code);SelectCodeParagraph(buffer,source.CaretOffset);};
         source.TextArea.TextView.ScrollOffsetChanged+=(_,_)=>QueueViewportReading(buffer.Side,EditorView.Code);
-        source.TextArea.SelectionChanged += (_, _) =>
+        void SelectionChanged(object? sender,EventArgs args)
         {
             if(syncing||_rendering||_restoringLocations||source.Text!=buffer.Draft)return;
             CaptureCodeSelection(buffer,source,state);
             if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
             if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
-        };
-        source.TextArea.Caret.PositionChanged+=(_,_)=>
-        {
-            if(syncing||_rendering||_restoringLocations||source.Text!=buffer.Draft)return;
-            CaptureCodeSelection(buffer,source,state);
-            if(source.IsKeyboardFocusWithin)SelectCodeParagraph(buffer,source.CaretOffset);
-            if(State.ActiveSide==buffer.Side&&State.ActivePath==buffer.Path)UpdateDocumentStatus();
-        };
+        }
+        source.TextArea.SelectionChanged+=SelectionChanged;
+        source.TextArea.Caret.PositionChanged+=SelectionChanged;
         void SyncSource(object? sender,EventArgs args)
         {
             if(source.Text==buffer.Draft)return;
-            var start=source.SelectionStart;var length=source.SelectionLength;var caret=source.CaretOffset;
-            var anchor=length==0?caret:caret<=start?start+length:start;
+            var selection=SourceSelection.Capture(source);var anchor=selection.Anchor;var caret=selection.Active;
             syncing=true;
             try
             {
                 source.Text=buffer.Draft;
-                source.TextArea.Selection=AvaloniaEdit.Editing.Selection.Create(source.TextArea,Math.Min(anchor,source.Text.Length),Math.Min(caret,source.Text.Length));
-                source.CaretOffset=Math.Min(caret,source.Text.Length);
+                new SourceSelection(Math.Min(anchor,source.Text.Length),Math.Min(caret,source.Text.Length)).Restore(source);
             }
             finally { syncing=false; }
         }

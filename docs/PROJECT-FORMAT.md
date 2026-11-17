@@ -1,134 +1,80 @@
-# Project and workspace persistence
+# Project format and preservation
 
-New `.bookproof` projects use manifest version 2. The portable archive still
-contains the original/revision books, optional source PDF, comparison options,
-validation profile, review state, and page mapping. Manifest version 1 projects
-remain readable.
+A `.bookproof` file is a portable ZIP with `project.json`, optional before/after
+book payloads, loaded standalone assets and source PDF. It retains comparison
+options, validation profile, review fingerprints, PDF mapping/regions/verification
+and workspace state. Either book or PDF can be absent; a single revision restores
+Edit. Projects can move after input files are removed. Remote/unimported assets
+are not automatically embedded. Exported EPUB is a separate output.
 
-The manifest now includes a separate version 1 workspace object. An explicit
-project save records:
+## Versions and recovery
 
-- Edit/Compare mode, two/three-way layout, active book source/resource, and PDF
-  focus. Each book source retains its own current resource.
-- Each document's Code/Split/Design view, directional anchor/active selection,
-  semantic/source location, reading anchor, active subview, source horizontal
-  offset, source font size, zoom preference, and split ratio.
-- Each source's reading resource and PDF zoom/fit/panning preferences.
-- Pages/Continuous and Current HTML/Entire EPUB axes independently.
-- PDF-follow and linked-scrolling preferences, optional ruler, document paper,
-  selected ribbon task, collapsed ribbon state, and explicit navigator/Inspector
-  visibility overrides for narrower windows or three-way comparison.
+The reader supports manifest 1/2; writers use 2. Workspace, layout presets and
+docking have independent version 1 schemas. Core JSON uses strict field/duplicate
+validation; unsupported manifest versions, missing review state, malformed JSON,
+unsafe/duplicate archive entries and unknown core/profile fields fail explicitly.
+The candidate archive/books/PDF are validated before the current session's
+Save/Discard/Cancel prompt. Failure or Cancel preserves live controls and all drafts.
+PDF replacement also validates before its scoped prompt and preserves unrelated
+book drafts when replacing without Save. Tab Discard affects only that tab.
 
-Opening a project reconnects the UI and editing session to the same workspace
-object. A saved PDF page is restored before automatic following resumes, so the
-initial load does not jump to an unrelated default change. The restored active
-source determines which local editor commands are available.
+Missing legacy views use defaults. Invalid/future workspace or docking settings
+recover readable books/review data with warnings and require a compatibility copy.
+Save suggests a different filename; the original remains protected against Save,
+EPUB export and report output, including aliases and after saving a copy. Core
+checks destination protection before staging and again before replacement; UI
+checks before applying drafts. Unknown top-level optional JSON and canonical
+unconsumed attachments are retained, not interpreted/executed. Attachment conflicts
+block Save. Unknown core review/profile data is rejected rather than reset.
 
-Legacy projects use sensible defaults derived from their books. Unknown or
-malformed workspace versions fall back to default views with a load message;
-books and review data remain available. Missing resources/IDs are discarded from
-view locations, offsets are bounded, invalid enums use supported defaults, and
-non-finite font sizes/zoom values cannot enter controls. Restoring/saving copies
-preferences rather than mutating the live selection while saving.
+## Workspace state
 
-Structured selection/location fields are optional for existing schema 1 projects.
-See [document locations](DOCUMENT-LOCATIONS.md) for UTF-16 offsets, block/ID
-anchors, legacy direction recovery and malformed-location handling.
+Explicit Save stores:
 
-The optional split ratio defaults to equal widths for existing projects. Invalid
-or non-finite ratios use a safe default/range; both halves retain a minimum width.
-Resizing changes only the layout, not the shared draft, caret, selection or Undo
-history. Home/double-click on the focused divider restores a balanced split.
+- Mode, two-/three-way, focused source/PDF, independent current resources and
+  ordered open HTML/CSS tabs. An explicit empty tab list restores an empty view.
+- Per-resource Code/Design/Split, active subview, directional semantic/source
+  selection, reading anchors, source horizontal offset, document zoom, Code font/
+  scale/wrap/indentation/folding/guides/matching/overview and nested Split ratio.
+- Pages/Continuous and Current HTML/Entire EPUB; per-source paper/reflow/margins;
+  independent Code/Design reading anchors and linked-scrolling preference.
+- Sync group/mode, legacy follow flags, PDF page/zoom/fit/viewport/night colors,
+  optional ruler, document dark paper and Changes file grouping.
+- Ribbon task/collapse, responsive panel overrides, separate two-/three-way source
+  weights, live tool placement/order/visibility/pins/selections/floating geometry,
+  and saved Edit/Compare/PDF workspace slots.
 
-Workspace restoration does not modify book resources, CSS, or the PDF. Global
-Light/Dark/System appearance remains a local machine preference. Floating panel
-geometry, complete open-tab state and recovery/autosave remain tracked separately
-in the feature backlog. See [view continuity](VIEW-CONTINUITY.md) for reading-anchor
-restoration, source zoom and PDF viewport persistence.
+Restoration reconnects session/UI to the same normalized workspace. Missing paths/
+IDs are removed, offsets bounded, invalid enums/nonfinite geometry defaulted and
+monitor/DPI bounds fitted. Legacy directions and shared reading anchors remain
+readable. PDF restores its saved page/viewport before automatic following. Saving
+copies/sanitizes views instead of moving the live selection. Transient queries and
+review filters are not comparison identities. Global app appearance stays local.
+These are explicit-save views, not autosave/crash recovery.
 
-Window resizing reflows the current editors without replacing them. Below 1280
-client pixels Inspector auto-hides; below 1080 the navigator also auto-hides.
-Panels/command-search navigation reveals either tool and records an explicit
-visibility override. Automatic panel layout clears these overrides. Wider windows
-restore the prior visible pane widths within the running session; full persisted
-docking geometry remains separate work. Three-way comparison continues to hide
-Inspector automatically unless explicitly revealed.
+## Writes and byte boundaries
 
-Comparison content and document-view scope are separate settings. Compare →
-Options → Text content chooses Main text, Footnotes/endnotes, or Main text +
-footnotes. View → Presentation chooses Current HTML or Entire EPUB. Changing
-comparison content recalculates the queue from committed sources without applying
-pending drafts or changing the visible editor/book scope. The chosen comparison
-content is also stored in the project; reviewed fingerprints remain scope-specific.
+Save applies valid captured drafts as a transaction, stages an archive beside the
+destination and replaces it atomically. EPUB/report writers share the same staging,
+flush, revalidation and cleanup path. Busy commands serialize writes and lock input;
+close waits. Failures retain previous output, restore input and show Retry with the
+actual error. A successful matching-version Save acknowledges that snapshot only;
+newer drafts remain unsaved. Export never acknowledges project Save.
 
-Code/Split status includes source type, the actual declared/BOM-detected encoding,
-and the source caret line/column. Modified drafts explicitly say UTF-8 on Apply;
-unmodified read-only originals keep their original encoding label.
+Known original/revision/PDF/project paths, normalized and symlink-resolved, are
+protected from export/report overwrite. Portable archives do not retain external
+source paths, so this protection covers identities known in the current session.
+Choosing/canceling the destination precedes draft application.
 
-Save chooses its destination before applying drafts, then temporarily disables
-document/navigation input and serializes project-changing commands. The archive
-is written to a unique temporary file beside the destination and replaces the
-previous project only after writing finishes. Failed writes retain the previous
-file, clean staging files, restore input, and display Save failed.
+Unedited EPUB resources retain their bytes; ZIP compression/timestamps/layout may
+change. EPUB mimetype stays first and uncompressed. Unedited standalone HTML retains
+its original encoding/BOM/declaration/line endings. Edited documents use UTF-8 with
+normalized declarations; DOM edits can change quoting/markup whitespace/empty-tag
+spelling. Empty non-void elements have explicit closing tags. Unrelated resources
+remain untouched. Exact lexical commands preserve bytes outside their listed edits.
 
-The editor tracks a change version. A successful write only clears the matching
-version when no newer draft remains. Late updates stay open and the status says
-that a snapshot was saved while newer changes remain unsaved. Applying a captured
-draft also preserves a newer draft delivered by another buffer notification.
-Closing during Save waits for completion before normal close/unsaved handling.
-This is explicit Save behavior, not crash recovery or automatic background saving.
-
-Save and Export have separate completion/error states. Their persistent ribbon
-buttons reflect missing inputs, invalid drafts, and active writes, and provide
-accessible names/help. A known validation error blocks committed-revision export;
-valid pending drafts enable an attempt that applies and validates those drafts.
-Saving a project is still available for inspecting a well-formed revision with
-profile errors. Exporting a copy never acknowledges a project Save.
-
-Both writes temporarily disable editing/navigation input and serialize commands.
-Closing waits for export as well as Save, then performs the usual unsaved check.
-Failed operations retain the previous output, restore input and show a Retry
-action with the actual error across view changes. A successful retry clears that
-operation's error. Late drafts remain unsaved after an exported snapshot.
-
-The optional workspace `SyncGroup` stores one of the four supported two/three-source
-groups. Hidden or missing inputs retain membership; older `FollowPdf=false` projects
-default to Original + Revision. Invalid group flags fall back to legacy preferences.
-
-The optional `SyncMode` is `Locked` or `Manual`. Older `SyncScrolling=false`
-workspaces restore Manual. Mode/group changes preserve current positions; manual
-alignment is an explicit command, and hidden group members retain their preference.
-
-Split optionally retains independent `CodeReading`/`DesignReading` anchors and
-resource dictionaries. `SplitScrollLinks` stores a preference for each source role;
-older projects default to linked viewports and their shared reading anchor.
-All new locations/fractions/resources are sanitized during restore.
-
-
-`TwoWayPaneWeights` and `ThreeWayPaneWeights` optionally store separate relative
-source-column widths. Positive finite lists of the expected size are normalized;
-missing or malformed lists restore equal columns. `InspectorHidden` records an
-explicit collapsed Inspector independently of automatic responsive pinning. Older
-projects restore the existing automatic behavior and equal source columns.
-
-`Presentations` optionally stores per-book-source paper width/height, four margins
-and reflow/fixed-width preference in view pixels. Nonfinite or out-of-range values
-are normalized. Missing values retain the legacy responsive reading geometry.
-
-`StackedSplits` optionally stores a per-source Code-above-Design preference.
-`DocumentViewState.SourceZoom` is a bounded Code scale factor, separate from
-SourceFontSize and document Zoom. Missing settings restore side-by-side and 1x.
-
-`GroupChangesByFile` optionally persists the review queue's role/resource grouping.
-The default is false; transient queries and review filters still affect visible
-results without changing comparison identities or book content.
-
-Optional `PdfRegions` metadata records explicit normalized reference rectangles,
-physical page indices and the exact PDF content hash. It is independent of EPUB
-content, page calibration and review flags. Regions are validated against the
-loaded scan before display; older projects have no regions.
-
-Optional `PdfVerifications` records explicit user statements with exact change
-ranges/paths/fingerprint, PDF hash/page, mapping signature, optional reference
-rectangle and UTC timestamp. Display compares the current context; it does not
-infer validity from a matching filename or Reviewed flag. Older projects have none.
+Version 2 stores standalone main content only in its book payload and linked assets
+separately, preventing stale asset copies from overriding edits. Version 1 recovery
+restores an original main asset only when the payload is demonstrably its UTF-8
+re-encoding; edited payloads remain authoritative. PDF data remains unchanged by
+rendering, appearance, calibration, regions or manual verification metadata.

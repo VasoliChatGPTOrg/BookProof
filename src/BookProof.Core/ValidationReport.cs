@@ -47,21 +47,15 @@ public static class ValidationReportExport
     {
         var path=Path.GetFullPath(destination);
         if(!Path.GetExtension(path).Equals(".json",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Choose a .json destination for the validation report.");
-        var comparison=OperatingSystem.IsWindows()||OperatingSystem.IsMacOS()?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
-        var resolved=EpubExport.ResolveLinks(path);
-        foreach(var input in protectedPaths.Where(input=>!string.IsNullOrWhiteSpace(input)))
-            if(resolved.Equals(EpubExport.ResolveLinks(Path.GetFullPath(input!)),comparison))throw new InvalidOperationException("The report must use a different path from the original, revision, PDF, or project input.");
+        OutputFile.ProtectInputs(path,protectedPaths,
+            "The report must use a different path from the original, revision, PDF, or project input.");
         return path;
     }
     public static async Task WriteAsync(ValidationReportDocument report,string destination,IEnumerable<string?> protectedPaths,CancellationToken ct=default)
     {
-        var inputs=protectedPaths.ToArray();var path=ValidateDestination(destination,inputs);var bytes=JsonSerializer.SerializeToUtf8Bytes(report,JsonOptions);var temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";
-        try
-        {
-            await using(var output=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None,81920,true))
-            {await output.WriteAsync(bytes,ct);await output.FlushAsync(ct);}
-            ct.ThrowIfCancellationRequested();ValidateDestination(path,inputs);File.Move(temporary,path,true);
-        }
-        finally {if(File.Exists(temporary))File.Delete(temporary);}
+        var inputs=protectedPaths.ToArray();var path=ValidateDestination(destination,inputs);
+        var bytes=JsonSerializer.SerializeToUtf8Bytes(report,JsonOptions);
+        await OutputFile.WriteAsync(path,stream=>stream.WriteAsync(bytes,ct).AsTask(),
+            ()=>ValidateDestination(path,inputs),ct);
     }
 }

@@ -145,12 +145,11 @@ public sealed class DesignDocument : IDisposable
     }
     private static Dictionary<int,int> ReadSourceEnds(string source)
     {
-        var result=new Dictionary<int,int>();var lines=new List<int>{0};
-        for(var i=0;i<source.Length;i++)if(source[i]=='\r'){if(i+1<source.Length&&source[i+1]=='\n')i++;lines.Add(i+1);}else if(source[i]=='\n')lines.Add(i+1);
+        var result=new Dictionary<int,int>();var lines=SourceText.LineStarts(source);
         var stack=new Stack<int>();
         try
         {
-            using var reader=XmlReader.Create(new StringReader(source),new XmlReaderSettings { DtdProcessing=DtdProcessing.Ignore, XmlResolver=null });
+            using var reader=SourceText.ReadXml(source);
             while(reader.Read())
             {
                 if(reader.NodeType is not (XmlNodeType.Element or XmlNodeType.EndElement))continue;

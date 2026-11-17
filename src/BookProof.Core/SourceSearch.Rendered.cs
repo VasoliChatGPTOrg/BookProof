@@ -13,7 +13,7 @@ public static partial class SourceSearch
                 ct.ThrowIfCancellationRequested();try{if(document.RequireXhtml)SourceBuffer.ValidateXhtml(document.Source);valid.Add(document);}
                 catch(Exception ex) when(ex is System.Xml.XmlException or InvalidDataException){skipped.Add(document.Path+": "+ex.Message);}
             }
-            var byPath=valid.ToDictionary(d=>d.Path,StringComparer.Ordinal);var lines=valid.ToDictionary(d=>d.Path,d=>SearchLineStarts(d.Source,ct),StringComparer.Ordinal);var input=new NavigationInput("Rendered search",valid.Select(d=>new NavigationDocument(d.Path,d.Source,true)).ToArray(),resources.GetValueOrDefault(group.Key)??new Dictionary<string,byte[]>());
+            var byPath=valid.ToDictionary(d=>d.Path,StringComparer.Ordinal);var lines=valid.ToDictionary(d=>d.Path,d=>SourceText.LineStarts(d.Source,ct),StringComparer.Ordinal);var input=new NavigationInput("Rendered search",valid.Select(d=>new NavigationDocument(d.Path,d.Source,true)).ToArray(),resources.GetValueOrDefault(group.Key)??new Dictionary<string,byte[]>());
             using var map=new NavigationMap(group.Key==BookSide.Original?input:null,group.Key==BookSide.Revision?input:null,ct);var text=map.ProjectionText(group.Key)??"";
             foreach(var (offset,length) in SearchMatches(text,query,settings,pattern,ct))
             {

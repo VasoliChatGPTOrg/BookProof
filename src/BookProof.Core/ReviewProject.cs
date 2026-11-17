@@ -16,9 +16,8 @@ public sealed class ReviewProject
     public string ValidateSaveDestination(string path)
     {
         var full=Path.GetFullPath(path);
-        var comparison=OperatingSystem.IsWindows()||OperatingSystem.IsMacOS()?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
-        if(CompatibilitySourcePath!=null&&EpubExport.ResolveLinks(full).Equals(EpubExport.ResolveLinks(CompatibilitySourcePath),comparison))
-            throw new InvalidOperationException("Workspace settings could not be fully restored. Save a compatibility copy with a different filename; the original project must remain unchanged.");
+        if(CompatibilitySourcePath!=null)OutputFile.ProtectInputs(full,[CompatibilitySourcePath],
+            "Workspace settings could not be fully restored. Save a compatibility copy with a different filename; the original project must remain unchanged.");
         return full;
     }
     public Book? Before { get; set; }
@@ -38,33 +37,26 @@ public sealed class ReviewProject
     public async Task SaveAsync(string path)
     {
         path=ValidateSaveDestination(path);
-        var temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try
+        await OutputFile.WriteAsync(path,async output=>
         {
-            await using (var output = File.Create(temp))
-            using (var zip = new ZipArchive(output, ZipArchiveMode.Create))
+            using var zip=new ZipArchive(output,ZipArchiveMode.Create,leaveOpen:true);
+            var workspace=WorkspaceState.Restore(Workspace,Before,After,PdfBytes!=null);
+            var written=new HashSet<string>(StringComparer.Ordinal);
+            var manifest = new ProjectManifest(CurrentVersion, Before?.Name, After?.Name, PdfName, PdfPage, Options, Profile, PageMapping, Reviewed,JsonSerializer.SerializeToElement(workspace,ValidationProfile.JsonOptions),PdfRegions,PdfVerifications) {AdditionalSettings=_additionalSettings};
+            await Write("project.json", JsonSerializer.SerializeToUtf8Bytes(manifest, ValidationProfile.JsonOptions));
+            if (Before != null) await Write("before.bin", await Before.ExportBytesAsync());
+            if (After != null) await Write("after.bin", await After.ExportBytesAsync());
+            if (Before is { IsEpub: false }) foreach (var (name, data) in Before.Resources.Where(r=>r.Key!=Before.Documents[0].Path)) await Write("before-assets/" + name, data);
+            if (After is { IsEpub: false }) foreach (var (name, data) in After.Resources.Where(r=>r.Key!=After.Documents[0].Path)) await Write("after-assets/" + name, data);
+            if (PdfBytes != null) await Write("source.pdf", PdfBytes);
+            foreach(var (name,data) in _additionalEntries)await Write(name,data);
+            async Task Write(string name, byte[] data)
             {
-                var workspace=WorkspaceState.Restore(Workspace,Before,After,PdfBytes!=null);
-                var written=new HashSet<string>(StringComparer.Ordinal);
-                var manifest = new ProjectManifest(CurrentVersion, Before?.Name, After?.Name, PdfName, PdfPage, Options, Profile, PageMapping, Reviewed,JsonSerializer.SerializeToElement(workspace,ValidationProfile.JsonOptions),PdfRegions,PdfVerifications) {AdditionalSettings=_additionalSettings};
-                await Write("project.json", JsonSerializer.SerializeToUtf8Bytes(manifest, ValidationProfile.JsonOptions));
-                if (Before != null) await Write("before.bin", await Before.ExportBytesAsync());
-                if (After != null) await Write("after.bin", await After.ExportBytesAsync());
-                if (Before is { IsEpub: false }) foreach (var (name, data) in Before.Resources.Where(r=>r.Key!=Before.Documents[0].Path)) await Write("before-assets/" + name, data);
-                if (After is { IsEpub: false }) foreach (var (name, data) in After.Resources.Where(r=>r.Key!=After.Documents[0].Path)) await Write("after-assets/" + name, data);
-                if (PdfBytes != null) await Write("source.pdf", PdfBytes);
-                foreach(var (name,data) in _additionalEntries)await Write(name,data);
-                async Task Write(string name, byte[] data)
-                {
-                    if(!written.Add(name))throw new InvalidDataException("A retained project attachment conflicts with a current entry: "+name);
-                    var entry = zip.CreateEntry(name, name == "project.json" ? CompressionLevel.Optimal : CompressionLevel.NoCompression);
-                    await using var stream = entry.Open(); await stream.WriteAsync(data);
-                }
+                if(!written.Add(name))throw new InvalidDataException("A retained project attachment conflicts with a current entry: "+name);
+                var entry = zip.CreateEntry(name, name == "project.json" ? CompressionLevel.Optimal : CompressionLevel.NoCompression);
+                await using var stream = entry.Open(); await stream.WriteAsync(data);
             }
-            ValidateSaveDestination(path);
-            File.Move(temp, path, true);
-        }
-        finally { if (File.Exists(temp)) File.Delete(temp); }
+        },()=>ValidateSaveDestination(path));
     }
 
     public static async Task<ReviewProject> LoadAsync(string path)
@@ -132,7 +124,7 @@ public sealed class ReviewProject
         project.Workspace=WorkspaceState.Restore(saved,project.Before,project.After,project.PdfBytes!=null);
         if(project.LoadWarnings.Count>0)
         {
-            project.CompatibilitySourcePath=EpubExport.ResolveLinks(Path.GetFullPath(path));
+            project.CompatibilitySourcePath=OutputFile.ResolveLinks(Path.GetFullPath(path));
             project.LoadWarnings.Add("Save a compatibility copy with a different filename. The original project is protected from overwrite.");
         }
         foreach(var entry in zip.Entries.Where(entry=>!entry.FullName.EndsWith('/')&&!consumed.Contains(entry.FullName)))

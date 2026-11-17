@@ -15,16 +15,16 @@ public static class SourceNavigation
     private sealed record Opening(string Name,int Start,int End,bool Empty);
     public static SourceLinePosition AtLine(string source,int line,int column=1)
     {
-        var lines=Lines(source);if(line<1||line>lines.Count)throw new InvalidDataException("Choose a line within the current source.");
-        var start=lines[line-1];var end=line<lines.Count?lines[line]:source.Length;while(end>start&&source[end-1] is '\r' or '\n')end--;
+        var lines=SourceText.LineStarts(source);if(line<1||line>lines.Length)throw new InvalidDataException("Choose a line within the current source.");
+        var start=lines[line-1];var end=line<lines.Length?lines[line]:source.Length;while(end>start&&source[end-1] is '\r' or '\n')end--;
         if(column<1||column>end-start+1)throw new InvalidDataException("Choose a column within the selected source line.");
         var offset=start+column-1;if(offset>start&&offset<source.Length&&char.IsHighSurrogate(source[offset-1])&&char.IsLowSurrogate(source[offset]))offset--;
         return new(offset,line,offset-start+1);
     }
     public static SourceTagTarget MatchingTag(string source,int caret,CancellationToken ct=default)
     {
-        CheckCaret(source,caret);var lines=Lines(source);var stack=new Stack<Opening>();SourceTagTarget? result=null;var priority=int.MaxValue;var size=int.MaxValue;
-        using var reader=Reader(source);
+        CheckCaret(source,caret);var lines=SourceText.LineStarts(source);var stack=new Stack<Opening>();SourceTagTarget? result=null;var priority=int.MaxValue;var size=int.MaxValue;
+        using var reader=SourceText.ReadXml(source);
         while(Read(reader,ct))
         {
             if(reader.NodeType==XmlNodeType.Element)
@@ -49,8 +49,8 @@ public static class SourceNavigation
     public static SourceReference ReferenceAt(string source,int caret,bool css=false,bool html=false,CancellationToken ct=default)
     {
         CheckCaret(source,caret);if(css)return CssReference(source,caret,ct);if(html)return HtmlReference(source,caret,ct);
-        var lines=Lines(source);SourceReference? found=null;var hasBase=false;
-        using var reader=Reader(source);
+        var lines=SourceText.LineStarts(source);SourceReference? found=null;var hasBase=false;
+        using var reader=SourceText.ReadXml(source);
         while(Read(reader,ct))
         {
             if(reader.NodeType!=XmlNodeType.Element)continue;
@@ -87,7 +87,7 @@ public static class SourceNavigation
         }
         else
         {
-            var lines=Lines(source);using var reader=Reader(source);
+            var lines=SourceText.LineStarts(source);using var reader=SourceText.ReadXml(source);
             while(Read(reader,ct))if(reader.NodeType==XmlNodeType.Element&&reader.GetAttribute("id")==id)matches.Add(Offset(reader,lines)-1);
         }
         ct.ThrowIfCancellationRequested();if(matches.Count!=1)throw new InvalidDataException(matches.Count==0?"The fragment ID is missing in the current target source: "+id:"The fragment ID is ambiguous in the current target source: "+id);
@@ -147,11 +147,8 @@ public static class SourceNavigation
     private static void SkipString(string source,ref int index)
     {var quote=source[index++];while(index<source.Length){var value=source[index++];if(value=='\\')index=Math.Min(source.Length,index+1);else if(value==quote)break;}}
     private static bool NameChar(char value)=>char.IsLetterOrDigit(value)||value is '_' or '-' or '\\';
-    private static XmlReader Reader(string source)=>XmlReader.Create(new StringReader(source),new XmlReaderSettings {DtdProcessing=DtdProcessing.Ignore,XmlResolver=null});
     private static bool Read(XmlReader reader,CancellationToken ct){ct.ThrowIfCancellationRequested();return reader.Read();}
-    private static int Offset(XmlReader reader,List<int> lines){var info=(IXmlLineInfo)reader;return lines[info.LineNumber-1]+info.LinePosition-1;}
-    private static List<int> Lines(string source)
-    {var lines=new List<int>{0};for(var index=0;index<source.Length;index++)if(source[index]=='\r'){if(index+1<source.Length&&source[index+1]=='\n')index++;lines.Add(index+1);}else if(source[index]=='\n')lines.Add(index+1);return lines;}
+    private static int Offset(XmlReader reader,int[] lines){var info=(IXmlLineInfo)reader;return lines[info.LineNumber-1]+info.LinePosition-1;}
     private static void CheckCaret(string source,int caret)
     {if(caret<0||caret>source.Length)throw new ArgumentOutOfRangeException(nameof(caret));}
 }

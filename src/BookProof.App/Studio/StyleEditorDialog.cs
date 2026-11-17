@@ -8,9 +8,8 @@ using BookProof.Core;
 namespace BookProof.App;
 
 /// <summary>Edits one reusable named style; the owner commits the result as a book transaction.</summary>
-internal sealed class StyleEditorDialog : Window
+internal sealed class StyleEditorDialog : StudioDialog
 {
-    private readonly NameScope _names = new();
     private readonly NamedStyle _original;
     private readonly Dictionary<string, TextBox> _values = [];
     private readonly TextBox _name, _css;
@@ -22,9 +21,8 @@ internal sealed class StyleEditorDialog : Window
     internal StyleEditorDialog(NamedStyle style, bool create = false)
     {
         _original=BookStyles.Copy(style);
-        NameScope.SetNameScope(this, _names);
-        Classes.Add("studio"); Title=create?"Create style":"Modify style"; Width=960; Height=740; MinWidth=800; MinHeight=640;
-        WindowStartupLocation=WindowStartupLocation.CenterOwner; CanResize=true;
+         Title=create?"Create style":"Modify style"; Width=960; Height=740; MinWidth=800; MinHeight=640;
+         CanResize=true;
         var root=new Grid { RowDefinitions=new("Auto,*,Auto"), Margin=new Thickness(24), RowSpacing=16 };
         root.Children.Add(new StackPanel { Spacing=6, Children={
             new TextBlock { Text=Title, FontSize=22, FontWeight=FontWeight.SemiBold },
@@ -54,8 +52,8 @@ internal sealed class StyleEditorDialog : Window
         StudioWindow.Place(root,content,1);
         _error=Register("StyleError",new TextBlock { TextWrapping=TextWrapping.Wrap, Classes={"studio-file-error"} });
         _apply=Register("StyleApply",new Button { Content=create?"Create style":"Save style", Classes={"studio-primary"}, IsDefault=true, Padding=new Thickness(16,8) });
-        var cancel=new Button { Content="Cancel", IsCancel=true, Padding=new Thickness(16,8) };
-        cancel.Click+=(_,_)=>Close(); _apply.Click+=(_,_)=>{if(Candidate!=null)Close(Candidate);};
+        var cancel=CancelButton(); cancel.Padding=new Thickness(16,8);
+        _apply.Click+=(_,_)=>{if(Candidate!=null)Close(Candidate);};
         var footer=new Grid { ColumnDefinitions=new("*,Auto") }; footer.Children.Add(_error); StudioWindow.Place(footer,StudioWindow.Row(cancel,_apply),0,1); StudioWindow.Place(root,footer,2);
         Content=root;
         _name.TextChanged+=(_,_)=>Refresh(); _tag.SelectionChanged+=(_,_)=>Refresh();
@@ -77,13 +75,7 @@ internal sealed class StyleEditorDialog : Window
         return choices;
     }
 
-    private T Register<T>(string name,T control) where T:Control { control.Name=name;_names.Register(name,control);return control; }
-    private static Control Pair(string left,Control leftControl,string right,Control rightControl)
-    {
-        var row=new Grid { ColumnDefinitions=new("*,*"), ColumnSpacing=18 };
-        row.Children.Add(Label(left,leftControl)); StudioWindow.Place(row,Label(right,rightControl),0,1);return row;
-    }
-    private static Control Label(string label,Control control)=>new StackPanel { Spacing=5, Children={new TextBlock { Text=label },control} };
+
 
     private void Refresh()
     {

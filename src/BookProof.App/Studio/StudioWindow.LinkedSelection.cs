@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
         {
             view.Selection=new(selection.Anchor with {SourceOffset=anchor},selection.Active with {SourceOffset=active});view.Position=view.Selection.Active;
             view.SelectionStart=Math.Min(anchor.Value,active.Value);view.SelectionEnd=Math.Max(anchor.Value,active.Value);
-            code.TextArea.Selection=Selection.Create(code.TextArea,anchor.Value,active.Value);code.CaretOffset=active.Value;
+            new SourceSelection(anchor.Value,active.Value).Restore(code);
             if(navigate)
             {
                 RevealCodeCaret(buffer.Side,code);

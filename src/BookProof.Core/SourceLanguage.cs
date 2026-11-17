@@ -49,8 +49,8 @@ public static class SourceLanguage
     }
     private static List<Element> Read(string source,CancellationToken ct)
     {
-        ct.ThrowIfCancellationRequested();var lines=new List<int>{0};for(var index=0;index<source.Length;index++)if(source[index]=='\r'){if(index+1<source.Length&&source[index+1]=='\n')index++;lines.Add(index+1);}else if(source[index]=='\n')lines.Add(index+1);
-        using var reader=XmlReader.Create(new StringReader(source),new XmlReaderSettings {DtdProcessing=DtdProcessing.Ignore,XmlResolver=null});var stack=new Stack<Element>();var elements=new List<Element>();var roots=0;
+        ct.ThrowIfCancellationRequested();var lines=SourceText.LineStarts(source);
+        using var reader=SourceText.ReadXml(source);var stack=new Stack<Element>();var elements=new List<Element>();var roots=0;
         int Offset(){var info=(IXmlLineInfo)reader;return lines[info.LineNumber-1]+info.LinePosition-1;}
         while(reader.Read())
         {

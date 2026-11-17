@@ -21,8 +21,7 @@ public sealed partial class StudioWindow
 
     private void CaptureCodeSelection(SourceBuffer buffer,NativeCodeEditor editor,DocumentViewState state)
     {
-        var active=Math.Clamp(editor.CaretOffset,0,buffer.Draft.Length);var start=editor.SelectionStart;var end=start+editor.SelectionLength;
-        var anchor=editor.SelectionLength==0?active:active<=start?end:start;
+        var selection=SourceSelection.Capture(editor);var active=Math.Clamp(selection.Active,0,buffer.Draft.Length);var anchor=selection.Anchor;var start=editor.SelectionStart;var end=start+editor.SelectionLength;
         state.SelectionStart=start;state.SelectionEnd=end;
         state.Selection=new(SourceLocation(buffer,anchor),SourceLocation(buffer,active));state.Position=state.Selection.Active;
         if(editor.IsKeyboardFocusWithin){LinkCodeSelection(buffer);NavigationChanged(buffer.Side,false);}
@@ -38,7 +37,7 @@ public sealed partial class StudioWindow
     {
         var anchor=ResolveSourceOffset(buffer,state.Selection?.Anchor,state.SelectionStart);
         var active=ResolveSourceOffset(buffer,state.Selection?.Active,state.SelectionEnd);
-        editor.TextArea.Selection=AvaloniaEdit.Editing.Selection.Create(editor.TextArea,anchor,active);editor.CaretOffset=active;
+        new SourceSelection(anchor,active).Restore(editor);
     }
 
     private void CaptureDesignSelection(SourceBuffer buffer,int index,string? id,int anchor,int active,int textLength)

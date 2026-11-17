@@ -48,7 +48,7 @@ public sealed partial class SourceBuffer(BookSide side, string path, string sour
     }
     public static void ValidateXhtml(string source)
     {
-        using var reader = XmlReader.Create(new StringReader(source), new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null });
+        using var reader = SourceText.ReadXml(source);
         var document = XDocument.Load(reader);
         if (document.Root?.Name != XName.Get("html", "http://www.w3.org/1999/xhtml"))
             throw new InvalidDataException("EPUB source requires an html root in the XHTML namespace.");

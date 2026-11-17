@@ -11,7 +11,10 @@ public sealed partial class StudioWindow
     private CancellationTokenSource? _sourceNavigationCancellation;
     internal Task SourceNavigationTask {get;private set;}=Task.CompletedTask;
     internal Func<SourceLineChoice,Task<SourceLineChoice?>>? SourceLineDialogOverride;
-    private sealed record SourceContext(EditingSession Session,Book Book,SourceBuffer Buffer,NativeCodeEditor Editor,string Text,int Revision,int Caret,int Start,int Length);
+    private sealed record SourceContext(EditingSession Session,Book Book,SourceBuffer Buffer,NativeCodeEditor Editor,string Text,int Revision,int Caret,int Start,int Length)
+    {
+        internal int Anchor=>Length==0?Caret:Caret<=Start?Start+Length:Start;
+    }
     private string? SourceNavigationUnavailable(string command)
     {
         var book=Session.BookFor(State.ActiveSide);var key=State.ActiveSide+":"+State.ActivePath;
@@ -27,9 +30,10 @@ public sealed partial class StudioWindow
         var book=Session.BookFor(State.ActiveSide)!;var buffer=Session.Open(State.ActiveSide,State.ActivePath!);var editor=CodeEditors[buffer.Side+":"+buffer.Path];
         return new(Session,book,buffer,editor,buffer.Draft,buffer.Revision,editor.CaretOffset,editor.SelectionStart,editor.SelectionLength);
     }
-    private bool CurrentSourceContext(SourceContext context)=>!_closed&&!FileWriteInProgress&&!_pdfFocused&&ReferenceEquals(Session,context.Session)&&ReferenceEquals(Session.BookFor(context.Buffer.Side),context.Book)&&
-        State.ActiveSide==context.Buffer.Side&&State.ActivePath==context.Buffer.Path&&context.Buffer.Revision==context.Revision&&context.Buffer.Draft==context.Text&&
-        CodeEditors.TryGetValue(context.Buffer.Side+":"+context.Buffer.Path,out var editor)&&ReferenceEquals(editor,context.Editor)&&editor.CaretOffset==context.Caret&&editor.SelectionStart==context.Start&&editor.SelectionLength==context.Length;
+    private bool CurrentSourceOwner(SourceContext context)=>!_closed&&!FileWriteInProgress&&!_pdfFocused&&ReferenceEquals(Session,context.Session)&&ReferenceEquals(Session.BookFor(context.Buffer.Side),context.Book)&&
+        State.ActiveSide==context.Buffer.Side&&State.ActivePath==context.Buffer.Path&&CodeEditors.TryGetValue(context.Buffer.Side+":"+context.Buffer.Path,out var editor)&&ReferenceEquals(editor,context.Editor);
+    private bool CurrentSourceContext(SourceContext context)=>CurrentSourceOwner(context)&&context.Buffer.Revision==context.Revision&&context.Buffer.Draft==context.Text&&
+        context.Editor.CaretOffset==context.Caret&&context.Editor.SelectionStart==context.Start&&context.Editor.SelectionLength==context.Length;
     private void CancelSourceNavigation(){_sourceNavigationCancellation?.Cancel();_sourceNavigationCancellation?.Dispose();_sourceNavigationCancellation=null;}
     private async Task NavigateSourceAsync(string command)
     {

@@ -1,7 +1,12 @@
-using Avalonia;
-using Avalonia.Controls;
+using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+using Avalonia;
 using BookProof.Core;
 
 namespace BookProof.App;
@@ -80,5 +85,35 @@ public sealed partial class StudioWindow
         content.Children.Add(new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = Row(groups) });
         Place(content, PanelMenu(), 0, 1);
         return new TabItem { Header = name, Content = content };
+    }
+
+    private void AttachRibbonActions()
+    {
+        Ribbon.SelectionChanged+=(_,_)=>{State.RibbonTab=Ribbon.SelectedIndex;SetRibbonCollapsed(false);};
+        Ribbon.AddHandler(PointerPressedEvent,(_,e)=>
+        {
+            var header=(e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<TabItem>().FirstOrDefault(t=>Ribbon.Items.Contains(t));
+            if(header==null)return;
+            SetRibbonCollapsed(e.ClickCount==2?!State.RibbonCollapsed:false);
+            if(e.ClickCount==2)e.Handled=true;
+        },RoutingStrategies.Tunnel,true);
+        AddHandler(KeyDownEvent,(_,e)=>
+        {
+            if(e.Key!=Key.F1||!e.KeyModifiers.HasFlag(KeyModifiers.Control)&&!e.KeyModifiers.HasFlag(KeyModifiers.Meta))return;
+            e.Handled=true;SetRibbonCollapsed(!State.RibbonCollapsed);
+        },RoutingStrategies.Tunnel,true);
+        SetRibbonCollapsed(State.RibbonCollapsed);
+    }
+
+    private void SetRibbonCollapsed(bool collapsed)
+    {
+        State.RibbonCollapsed=collapsed;Ribbon.Classes.Set("collapsed",collapsed);
+        var label=collapsed?"Expand ribbon":"Collapse ribbon";
+        foreach(var button in (Commands.GetValueOrDefault("collapse-ribbon")??[]).OfType<Button>())
+        {
+            var icon=Glyph("chevron-down");if(!collapsed)icon.RenderTransform=new RotateTransform(180);
+            button.Content=button.Classes.Contains("studio-ribbon-toggle")?icon:Row(icon,Text(label));
+            AutomationProperties.SetName(button,label);ToolTip.SetTip(button,label+" (Ctrl+F1)");
+        }
     }
 }

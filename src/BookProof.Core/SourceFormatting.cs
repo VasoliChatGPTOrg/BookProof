@@ -77,8 +77,7 @@ public static class SourceFormatting
     }
     private static bool Equivalent(string before,string after)
     {
-        XmlReader Reader(string text)=>XmlReader.Create(new StringReader(text),new XmlReaderSettings {DtdProcessing=DtdProcessing.Ignore,XmlResolver=null});
-        using var left=Reader(before);using var right=Reader(after);
+        using var left=SourceText.ReadXml(before);using var right=SourceText.ReadXml(after);
         while(left.Read())
         {
             if(!right.Read()||left.NodeType!=right.NodeType||left.Name!=right.Name||left.NamespaceURI!=right.NamespaceURI||left.Value!=right.Value||left.AttributeCount!=right.AttributeCount||left.IsEmptyElement!=right.IsEmptyElement)return false;

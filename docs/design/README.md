@@ -28,7 +28,7 @@ Dark production equivalents now cover [Edit](implementation/dark-edit-design.png
 These show real controls, separate paper preferences and the current implementation;
 they do not certify every pending theme/contrast requirement. The source syntax
 palette and optional line overview now follow the application theme with verified
-editor-token contrast; see [source themes](../SOURCE-THEMES.md).
+editor-token contrast; see [source themes](../EDITING.md).
 
 ## Mockup list
 
@@ -78,7 +78,7 @@ requires an explicit user decision, never an automatic assumption.
 - [Exact light contact sheet](icons/contact-sheet-light.svg)
 - [Exact dark contact sheet](icons/contact-sheet-dark.svg)
 - [Generated icon style reference](icons/icon-style-reference.png)
-- [Named style editing and CSS policy](STYLES.md)
+- [Named style editing and CSS policy](../EDITING.md)
 - [Active feature backlog](FEATURES.md)
 - [Completed features and evidence](COMPLETED.md)
 

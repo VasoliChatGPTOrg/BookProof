@@ -1,0 +1,50 @@
+# Document navigation and synchronization
+
+Locations identify source role, resource path, optional element ID/block and UTF-16
+text/source offset. Selections retain anchor and active direction. Code and Design
+share semantic selection where mapping is exact; inline context appears in Structure
+and CSS. Unsupported/invalid or ambiguous locations explain the limitation rather
+than guessing a caret. Book lists text, styles, images, fonts, package/navigation
+and other resources; binary selection shows metadata without replacing a draft.
+F5/context/Search refreshes its draft-aware heading/ID outline.
+
+View changes retain selections, source ownership, active subview, reading anchors,
+font/zoom and source horizontal offset. Reading restoration is approximate after
+layout reflow. Entire EPUB retains resource-specific context; auxiliary HTML/CSS
+views remain independent. Docking captures context before the outermost layout
+mutation and restores after nested moves finish. No layout operation commits text.
+
+## Linking sources
+
+Sync supports Original + Revision, PDF + Original, PDF + Revision, or all three.
+Locked follows navigation; Manual retains independent positions until Sync now
+(Ctrl/Cmd+Shift+J). Changing mode/group itself does not align sources. Missing or
+hidden members retain their preference. The active source supplies the request;
+selection ownership and typing focus remain local. Late requests cannot overwrite
+newer navigation, edits, source replacement or a changed synchronization context.
+
+Book-to-book alignment uses unique semantic IDs/text context and conservative
+range mapping. Code/Design use source-linked blocks and text, not proportional
+scroll guesses. Optional per-source Split scrolling links semantic reading anchors;
+disabling it retains independent Code and Design viewports. Unresolved positions
+stay unresolved. Original, Revision and PDF keep their own zoom and layout.
+
+The selected Changes item links Code/Design ranges, Correction, Inspector and the
+calibrated PDF page, honoring Manual/Locked groups. Queries, file grouping and
+review filters define the visible queue; Alt+Up/Down moves within it. Unapplied
+drafts keep committed comparisons visibly stale, without guessed range selection.
+Comparison updates reuse unchanged hunks or recompute uniquely bounded regions,
+falling back to a full diff when repeats/options/baselines make reuse ambiguous.
+
+## Page identity and PDF alignment
+
+EPUB printed page labels, native editor sheets and physical PDF page indices are
+different coordinate systems. Markers identify book/source locations; mapping
+uses explicit calibrated anchors and a fallback offset, with bounds/ambiguity
+reported. Calibrate/remove/reset and anchor management operate on project metadata.
+A page anchor does not imply a word rectangle, review decision or PDF verification.
+
+Status distinguishes physical PDF page, printed source label, editor sheet and
+paragraph/source coordinates. Manual positions remain independent; unresolved
+calibration never displays an invented match. See [PDF workspace](PDF-WORKSPACE.md)
+for regions, explicit verification and background rendering.

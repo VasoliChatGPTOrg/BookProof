@@ -10,16 +10,15 @@ namespace BookProof.App;
 
 internal sealed record CommandMatch(string Id,string Title,string Category,string? Shortcut,string? DisabledReason);
 
-internal sealed class CommandPaletteWindow : Window
+internal sealed class CommandPaletteWindow : StudioDialog
 {
-    private readonly NameScope _names=new();
     internal TextBox Query {get;}
     internal ListBox Results {get;}
     private readonly TextBlock _hint;
     internal CommandPaletteWindow(Func<string,IReadOnlyList<CommandMatch>> search)
     {
-        NameScope.SetNameScope(this,_names);Classes.Add("studio");Title="Search commands";Width=640;Height=480;MinWidth=420;MinHeight=300;
-        WindowStartupLocation=WindowStartupLocation.CenterOwner;
+        Title="Search commands";Width=640;Height=480;MinWidth=420;MinHeight=300;
+
         Query=Register("CommandQuery",new TextBox { PlaceholderText="Search by command, panel or style…", MinHeight=36 });
         AutomationProperties.SetName(Query,"Search commands");
         Results=Register("CommandResults",new ListBox { ItemTemplate=new FuncDataTemplate<CommandMatch>((command,_)=>
@@ -44,7 +43,6 @@ internal sealed class CommandPaletteWindow : Window
         };
         Results.DoubleTapped+=(_,_)=>Choose();Opened+=(_,_)=>{Query.Focus();Query.SelectAll();};Refresh();
     }
-    private T Register<T>(string name,T control) where T:Control {control.Name=name;_names.Register(name,control);return control;}
     private void Choose()
     {
         if(Results.SelectedItem is not CommandMatch command)return;

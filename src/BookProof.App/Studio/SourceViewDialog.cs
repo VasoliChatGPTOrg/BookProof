@@ -6,13 +6,12 @@ using Avalonia.Layout;
 namespace BookProof.App;
 
 internal sealed record SourceViewChoice(double FontSize,double Zoom,bool Stacked,bool Overview=false,bool WordWrap=false,int IndentationSize=4,bool TabsToSpaces=true,bool Folding=false,bool Guides=false,bool MatchBrackets=true);
-internal sealed class SourceViewDialog : Window
+internal sealed class SourceViewDialog : StudioDialog
 {
     internal SourceViewDialog(SourceViewChoice current)
     {
-        Classes.Add("studio");Title="Code and Split preferences";Width=500;Height=650;MinHeight=420;MinWidth=420;WindowStartupLocation=WindowStartupLocation.CenterOwner;
-        var names=new NameScope();NameScope.SetNameScope(this,names);
-        T Field<T>(string name,T field) where T:Control {field.Name=name;names.Register(name,field);AutomationProperties.SetName(field,field is ContentControl {Content:string label}?label:name switch {"SourceFontSize"=>"Code font size","SourceZoom"=>"Code scale percent","SourceLayout"=>"Split layout","SourceIndentationSize"=>"Indentation size in columns",_=>name});return field;}
+        Title="Code and Split preferences";Width=500;Height=650;MinHeight=420;MinWidth=420;
+        T Field<T>(string name,T field) where T:Control {Register(name,field);AutomationProperties.SetName(field,field is ContentControl {Content:string label}?label:name switch {"SourceFontSize"=>"Code font size","SourceZoom"=>"Code scale percent","SourceLayout"=>"Split layout","SourceIndentationSize"=>"Indentation size in columns",_=>name});return field;}
         var font=Field("SourceFontSize",new NumericUpDown {Minimum=8,Maximum=72,Value=(decimal)current.FontSize});
         var zoom=Field("SourceZoom",new NumericUpDown {Minimum=10,Maximum=500,Value=(decimal)(current.Zoom*100)});
         var layout=Field("SourceLayout",new ComboBox {ItemsSource=new[]{"Code beside Design","Code above Design"},SelectedIndex=current.Stacked?1:0,HorizontalAlignment=HorizontalAlignment.Stretch});
@@ -24,8 +23,8 @@ internal sealed class SourceViewDialog : Window
         var folding=Field("SourceFolding",new CheckBox {Content="Enable XML/CSS folding",IsChecked=current.Folding});
         var guides=Field("SourceIndentationGuides",new CheckBox {Content="Show indentation guides",IsChecked=current.Guides});
         var matching=Field("SourceMatchBrackets",new CheckBox {Content="Highlight matching XML tags / CSS brackets",IsChecked=current.MatchBrackets});
-        var apply=Field("SourceViewApply",new Button {Content="Apply view",IsDefault=true,Classes={"studio-primary"}});var cancel=new Button {Content="Cancel",IsCancel=true};
-        cancel.Click+=(_,_)=>Close();apply.Click+=(_,_)=>{if(font.Value!=null&&zoom.Value!=null)Close(new SourceViewChoice((double)font.Value.Value,(double)zoom.Value.Value/100,layout.SelectedIndex==1,overview.IsChecked==true,wrap.IsChecked==true,indent.SelectedItem is int size?size:4,spaces.IsChecked==true,folding.IsChecked==true,guides.IsChecked==true,matching.IsChecked==true));};
+        var apply=Field("SourceViewApply",new Button {Content="Apply view",IsDefault=true,Classes={"studio-primary"}});var cancel=CancelButton();
+        apply.Click+=(_,_)=>{if(font.Value!=null&&zoom.Value!=null)Close(new SourceViewChoice((double)font.Value.Value,(double)zoom.Value.Value/100,layout.SelectedIndex==1,overview.IsChecked==true,wrap.IsChecked==true,indent.SelectedItem is int size?size:4,spaces.IsChecked==true,folding.IsChecked==true,guides.IsChecked==true,matching.IsChecked==true));};
         var fields=new ScrollViewer {Content=new StackPanel {Margin=new Thickness(24,20),Spacing=8,Children={new TextBlock {Text="Code font size · active resource"},font,new TextBlock {Text="Code scale (%) · multiplies document zoom"},zoom,new TextBlock {Text="Split layout · active book source"},layout,wrap,new TextBlock {Text="Indentation columns · Tab / Shift+Tab edit the draft"},indent,spaces,folding,guides,matching,overview}}};
         var actions=StudioWindow.Row(cancel,apply);actions.Margin=new Thickness(24,8,24,20);actions.HorizontalAlignment=HorizontalAlignment.Right;Grid.SetRow(actions,1);
         Content=new Grid {RowDefinitions=new("*,Auto"),Children={fields,actions}};

@@ -25,7 +25,7 @@ public static partial class SourceSearch
         var matches=new List<SourceSearchMatch>();if(query.Length==0)return new(matches,false);var settings=options??new();var pattern=SearchPattern(query,settings);
         foreach(var document in documents)
         {
-            ct.ThrowIfCancellationRequested();var source=document.Source;var starts=SearchLineStarts(source,ct);
+            ct.ThrowIfCancellationRequested();var source=document.Source;var starts=SourceText.LineStarts(source,ct);
             foreach(var (offset,length) in SearchMatches(source,query,settings,pattern,ct))
             {
                 if(matches.Count==limit)return new(matches,true);
@@ -37,14 +37,4 @@ public static partial class SourceSearch
         }
         return new(matches,false);
     }
-    private static int[] SearchLineStarts(string source,CancellationToken ct)
-    {
-        var lines=new List<int>{0};for(var i=0;i<source.Length;i++)
-        {
-            if((i&4095)==0)ct.ThrowIfCancellationRequested();
-            if(source[i]=='\r'){if(i+1<source.Length&&source[i+1]=='\n')i++;lines.Add(i+1);}else if(source[i]=='\n')lines.Add(i+1);
-        }
-        return lines.ToArray();
-    }
-
 }

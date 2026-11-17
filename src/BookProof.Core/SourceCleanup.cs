@@ -26,8 +26,8 @@ public static class SourceCleanup
     public static SourceCleanupPreview Preview(string source,SourceCleanupOptions options)
     {
         SourceBuffer.ValidateXhtml(source);var changes=new List<SourceCleanupChange>();
-        var lines=new List<int>{0};for(var i=0;i<source.Length;i++)if(source[i]=='\r'){if(i+1<source.Length&&source[i+1]=='\n')i++;lines.Add(i+1);}else if(source[i]=='\n')lines.Add(i+1);
-        using var reader=XmlReader.Create(new StringReader(source),new XmlReaderSettings {DtdProcessing=DtdProcessing.Ignore,XmlResolver=null});
+        var lines=SourceText.LineStarts(source);
+        using var reader=SourceText.ReadXml(source);
         int Offset(){var info=(IXmlLineInfo)reader;return lines[info.LineNumber-1]+info.LinePosition-1;}
         while(reader.Read())
         {
@@ -58,7 +58,7 @@ public static class SourceCleanup
     }
     private static IEnumerable<(XmlNodeType,string)> TextEvents(string source)
     {
-        using var reader=XmlReader.Create(new StringReader(source),new XmlReaderSettings {DtdProcessing=DtdProcessing.Ignore,XmlResolver=null});
+        using var reader=SourceText.ReadXml(source);
         while(reader.Read())if(reader.NodeType is XmlNodeType.Text or XmlNodeType.Whitespace or XmlNodeType.SignificantWhitespace or XmlNodeType.CDATA)yield return (reader.NodeType,reader.Value);
     }
 }

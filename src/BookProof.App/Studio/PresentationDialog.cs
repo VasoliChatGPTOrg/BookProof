@@ -8,48 +8,41 @@ using BookProof.Core;
 namespace BookProof.App;
 
 internal sealed record PresentationChoice(DocumentPresentation Paper,double Zoom);
-internal sealed class PresentationDialog : Window
+internal sealed class PresentationDialog : StudioDialog
 {
-    private readonly NameScope _names=new();
     private readonly Dictionary<string,NumericUpDown> _fields=[];
     private readonly CheckBox _fit;
     private readonly TextBlock _error;
     private readonly Button _apply;
     internal PresentationDialog(DocumentPresentation paper,double zoom)
     {
-        NameScope.SetNameScope(this,_names);Classes.Add("studio");Title="Document view preferences";
-        Width=560;Height=640;MinHeight=480;CanResize=true;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+        Title="Document view preferences";
+        Width=560;Height=640;MinHeight=480;CanResize=true;
         var form=new StackPanel {Margin=new Thickness(24),Spacing=12};
         form.Children.Add(new TextBlock {Text="Document view preferences",FontSize=22});
         form.Children.Add(new TextBlock {Text="Active book source only. View pixels control reading geometry, not printed page labels or exported CSS.",TextWrapping=TextWrapping.Wrap});
-        form.Children.Add(Pair("Paper width",Number("Width",240,2400),"Paper height",Number("Height",240,3600)));
-        form.Children.Add(Pair("Top margin",Number("Top",0,1080),"Bottom margin",Number("Bottom",0,1080)));
-        form.Children.Add(Pair("Left margin",Number("Left",0,720),"Right margin",Number("Right",0,720)));
-        form.Children.Add(Pair("Reading zoom (%)",Number("Zoom",10,500),"Units",new TextBlock {Text="View pixels"}));
+        form.Children.Add(Pair("Paper width",Number("Width",240,2400),"Paper height",Number("Height",240,3600),16,4));
+        form.Children.Add(Pair("Top margin",Number("Top",0,1080),"Bottom margin",Number("Bottom",0,1080),16,4));
+        form.Children.Add(Pair("Left margin",Number("Left",0,720),"Right margin",Number("Right",0,720),16,4));
+        form.Children.Add(Pair("Reading zoom (%)",Number("Zoom",10,500),"Units",new TextBlock {Text="View pixels"},16,4));
         _fit=Register("PresentationFit",new CheckBox {Content="Reflow paper to pane width"});form.Children.Add(_fit);
         form.Children.Add(new TextBlock {Text="Reflow wraps text within the pane. Fixed paper width allows horizontal scrolling. Code and PDF retain their own layouts.",TextWrapping=TextWrapping.Wrap});
         _error=Register("PresentationError",new TextBlock {TextWrapping=TextWrapping.Wrap});form.Children.Add(_error);
         _apply=Register("PresentationApply",new Button {Content="Apply view",IsDefault=true,Classes={"studio-primary"}});
-        var reset=Register("PresentationReset",new Button {Content="Reset paper and zoom"});var cancel=new Button {Content="Cancel",IsCancel=true};
-        reset.Click+=(_,_)=>Load(new(),1);cancel.Click+=(_,_)=>Close();_apply.Click+=(_,_)=>Close(Choice());
+        var reset=Register("PresentationReset",new Button {Content="Reset paper and zoom"});var cancel=CancelButton();
+        reset.Click+=(_,_)=>Load(new(),1);_apply.Click+=(_,_)=>Close(Choice());
         var root=new Grid {RowDefinitions=new("*,Auto"),Margin=new Thickness(24),RowSpacing=12};form.Margin=new Thickness(0);
         root.Children.Add(new ScrollViewer {Content=form,HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled});
         StudioWindow.Place(root,StudioWindow.Row(reset,cancel,_apply),1);Content=root;
         foreach(var field in _fields.Values)field.ValueChanged+=(_,_)=>Validate();
         Load(paper,zoom);
     }
-    private T Register<T>(string name,T control) where T:Control {control.Name=name;_names.Register(name,control);return control;}
     private NumericUpDown Number(string name,decimal min,decimal max)
     {
         var field=Register("Presentation"+name,new NumericUpDown {Minimum=min,Maximum=max,Increment=1,ShowButtonSpinner=true,HorizontalAlignment=HorizontalAlignment.Stretch});
         AutomationProperties.SetName(field,name+" view preference");_fields[name]=field;return field;
     }
-    private static Control Pair(string a,Control av,string b,Control bv)
-    {
-        var row=new Grid {ColumnDefinitions=new("*,*"),ColumnSpacing=16};
-        row.Children.Add(new StackPanel {Spacing=4,Children={new TextBlock {Text=a},av}});
-        StudioWindow.Place(row,new StackPanel {Spacing=4,Children={new TextBlock {Text=b},bv}},0,1);return row;
-    }
+
     private double Value(string key)=>(double)(_fields[key].Value??0);
     private PresentationChoice Choice()=>new(new() {Width=Value("Width"),Height=Value("Height"),Top=Value("Top"),Bottom=Value("Bottom"),Left=Value("Left"),Right=Value("Right"),FitToPane=_fit.IsChecked==true},Value("Zoom")/100);
     private void Load(DocumentPresentation paper,double zoom)

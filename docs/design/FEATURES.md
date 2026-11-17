@@ -39,7 +39,7 @@ Priority: **P0** = data/state/safe persistence; **P1** = primary workflows and
 accessibility/themes; **P2** = advanced shown or implied capabilities. IDs remain
 stable for issues, commits, and dependency tracking.
 
-The [navigation and three-source synchronization priority group](NAVIGATION-SYNC-PLAN.md)
+The [navigation and three-source synchronization priority group](../NAVIGATION.md)
 is verified. Continue the remaining backlog one verified feature/commit/push at a time.
 
 ## Existing foundations to preserve

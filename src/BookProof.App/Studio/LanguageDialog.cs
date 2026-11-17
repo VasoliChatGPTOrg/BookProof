@@ -7,17 +7,15 @@ using BookProof.Core;
 
 namespace BookProof.App;
 
-internal sealed class LanguageDialog : Window
+internal sealed class LanguageDialog : StudioDialog
 {
     internal LanguageDialog(string path,SourceLanguageTarget target,bool canSet)
     {
-        Name="StudioLanguageDialog";Classes.Add("studio");Title=target.Document?"Current HTML document language":"Element language";Width=540;Height=460;MinWidth=440;MinHeight=380;WindowStartupLocation=WindowStartupLocation.CenterOwner;
-        var names=new NameScope();NameScope.SetNameScope(this,names);
-        T Named<T>(string name,T control,string label) where T:Control {control.Name=name;names.Register(name,control);AutomationProperties.SetName(control,label);return control;}
+        Name="StudioLanguageDialog";Title=target.Document?"Current HTML document language":"Element language";Width=540;Height=460;MinWidth=440;MinHeight=380;
         var current=target.Language??target.XmlLanguage;var initial=current==null?LanguageMode.Inherit:current.Length==0?LanguageMode.Unknown:LanguageMode.Tag;
-        var setting=Named("LanguageMode",new ComboBox {ItemsSource=new[]{"Language tag","Inherit from parent","Unknown language (empty attributes)"},SelectedIndex=(int)initial,HorizontalAlignment=HorizontalAlignment.Stretch},"Language setting");
-        var tag=Named("LanguageTag",new TextBox {Text=current??"",PlaceholderText="sr-Latn, sr-Cyrl, en-GB, …"},"BCP 47 language tag");
-        var summary=new TextBlock {TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}};var error=Named("LanguageError",new TextBlock {TextWrapping=TextWrapping.Wrap,IsVisible=false,Classes={"studio-file-error"}},"Language validation error");
+        var setting=Register("LanguageMode",new ComboBox {ItemsSource=new[]{"Language tag","Inherit from parent","Unknown language (empty attributes)"},SelectedIndex=(int)initial,HorizontalAlignment=HorizontalAlignment.Stretch},"Language setting");
+        var tag=Register("LanguageTag",new TextBox {Text=current??"",PlaceholderText="sr-Latn, sr-Cyrl, en-GB, …"},"BCP 47 language tag");
+        var summary=new TextBlock {TextWrapping=TextWrapping.Wrap,Classes={"studio-muted"}};var error=Register("LanguageError",new TextBlock {TextWrapping=TextWrapping.Wrap,IsVisible=false,Classes={"studio-file-error"}},"Language validation error");
         var shortcuts=StudioWindow.Row();foreach(var (label,value) in new[]{("Serbian (Latin)","sr-Latn"),("Serbian (Cyrillic)","sr-Cyrl")}){var button=new Button {Content=label};button.Click+=(_,_)=>{setting.SelectedIndex=0;tag.Text=value;};shortcuts.Children.Add(button);}
         void Refresh()
         {
@@ -25,8 +23,7 @@ internal sealed class LanguageDialog : Window
             summary.Text=mode==LanguageMode.Inherit?"Remove this target's language attributes and use its inherited language.":mode==LanguageMode.Unknown?"Set both language attributes to empty, explicitly marking this target's language as unknown.":"Set both lang and xml:lang on this target. Language tag casing is normalized.";
         }
         setting.SelectionChanged+=(_,_)=>Refresh();tag.PropertyChanged+=(_,args)=>{if(args.Property==TextBox.TextProperty)error.IsVisible=false;};Refresh();
-        var apply=Named("LanguageApply",new Button {Content="Apply to target",IsDefault=true,Classes={"studio-primary"}},"Apply language to target");var cancel=new Button {Content="Cancel",IsCancel=true};cancel.Click+=(_,_)=>Close();
-        apply.Click+=(_,_)=>
+        var apply=Register("LanguageApply",new Button {Content="Apply to target",IsDefault=true,Classes={"studio-primary"}},"Apply language to target");var cancel=CancelButton();apply.Click+=(_,_)=>
         {
             try
             {

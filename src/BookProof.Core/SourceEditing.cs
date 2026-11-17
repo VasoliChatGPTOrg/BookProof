@@ -30,7 +30,7 @@ public sealed partial class Book
         if (IsEpub)
         {
             // Ignore external DTDs without fetching them, but require well-formed XHTML.
-            using var reader = XmlReader.Create(new StringReader(source), new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null });
+            using var reader = SourceText.ReadXml(source);
             var xml = XDocument.Load(reader);
             if (xml.Root?.Name != XName.Get("html", "http://www.w3.org/1999/xhtml"))
                 throw new InvalidDataException("An EPUB content document must have an html root in the XHTML namespace.");
