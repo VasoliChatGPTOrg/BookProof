@@ -1,88 +1,97 @@
-# BookProof runner handoff for a new chat
+# Runner and new-chat handoff
 
-Read this file and AGENTS.md, then continue the existing task. This is an agent
-handoff, not an instruction to restart the project or install a runner on the host.
+Read this file and AGENTS.md before continuing. Repository: `VasoliChatGPTOrg/BookProof`,
+branch `main`; previous checkout: `/workspace/BookProof`.
 
-## User requirements
+## Current state
 
-- Speak Serbian to the user. All code, comments and Markdown are English. Preserve
-  book/localized data in its original language.
-- StudioWindow is the only production UI. Preserve source/PDF bytes, read-only
-  originals, valid and invalid drafts, selections and reading positions.
-- Implement one TODO at a time; add meaningful tests, commit and push main after
-  each implementation. Do not run per-feature builds/tests/checks. After every ten
-  features, run the complete suite and fix failures before another batch.
-- Finish the current ten-feature batch and its fixes first. Then stop feature
-  implementation for the requested technical-debt work below.
+The ten-feature checkpoint is complete. Application commit `1472660` passed:
+zero-warning Release build, 127 core, 218 native GUI, 4 packaging and 7 CI policy
+checks; runner manifest/parser, actionlint, icon and checklist checks also passed.
+Checkpoint evidence was pushed in `9c505b3`. There are 131 completed features and
+60 remaining. FEATURES.md and CHECKLIST.md retain all 191 checkbox IDs.
 
-## Next phases after the current batch
+Batch: WORK-01, WORK-03, WORK-05, WORK-06, WORK-09, WORK-08, WORK-02, SAVE-08,
+DIFF-05, DESIGN-08. Repairs covered Inspector visibility and stale hidden Find
+results after edits or same-path project replacement.
 
-1. Refactor application code and reduce duplication, dead code and redundant
-   comments. Prefer clearer organization with genuinely less code, not minification
-   or moving code out of the measured tree. Aim for at least 30% less handwritten
-   application code if feasible without removing behavior. Record an honest baseline
-   after the feature batch, scope exclusions and the final reduction. Tests must pass.
-2. Consolidate and shorten documentation; remove repeated narratives and obsolete
-   detail while retaining necessary setup, current requirements and evidence. Keep
-   this handoff concise and current. Preserve the complete TODO checkbox history.
-3. Validate the application refactor and commit/push it. Record the application-tree
-   commit/hash as the boundary before the next phase.
-4. Refactor tests separately, reducing repeated fixtures and test plumbing while
-   retaining meaningful behavior and regression coverage. Do not change application
-   files during this phase. Run all tests and push the separate changes.
+**Cleanup is unfinished.** The execution environment failed to start with
+`failed to read executor configuration`. Shell access is unavailable despite the
+provider status saying running; no retained diagnostic capture was available.
+Before failure, only two unused helper prototypes were added locally:
+`src/BookProof.Core/SourceText.cs` and `OutputFile.cs`. They were not integrated,
+built, committed or pushed. Inspect any recovered working tree before editing;
+these prototypes do not represent a completed refactor.
 
-Do not begin these cleanup phases before the current batch's ten items and fixes
-are complete. Do not claim a 30% reduction unless measurements demonstrate it.
+## Next work, in order
 
-## Current execution state
+1. Refactor application code and consolidate documentation before taking another
+   feature. Remove actual duplication, dead code and redundant comments. Aim for
+   at least 30% less application code if feasible; do not minify or move code
+   outside the measured scope to manufacture a reduction.
+2. Baseline at `9c505b3`: 133 handwritten `.cs`/`.axaml` files under `src`,
+   excluding Assets/bin/obj; 10,537 nonblank lines, 789,923 bytes. Recheck this
+   baseline and measure the same scope afterward. Shared XML line mapping/readers,
+   atomic output handling, source-selection operations and dialog plumbing are
+   candidates, not completed changes. Retain necessary setup, requirements and
+   verification evidence while shortening docs; preserve full checkbox history.
+3. Run the complete suite, fix failures, then commit and push application/docs
+   cleanup. Record the application commit/tree as the phase boundary.
+4. Refactor tests separately, preserving behavior/regression coverage and changing
+   **no application files** in that phase. Run the complete suite and push.
 
-Repository: `/workspace/BookProof`, branch `main`.
-The authoritative current batch and verification checkpoint are in
-`docs/design/LOOP-STATUS.md`; the generated tables in FEATURES.md and CHECKLIST.md
-include all completed and remaining IDs. Implemented items may be marked pending
-verification until the ten-feature checkpoint.
+## Persistent instructions
 
-Checkpoint 131 is complete at application commit `1472660`: zero-warning Release
-build, 127 core, 218 GUI, 4 packaging and 7 CI checks passed, along with runner,
-actionlint, icons and checklist checks. All ten batch features and repairs are
-pushed. The active phase is application/documentation cleanup, followed by a
-separate test-only refactor. Do not take another TODO before these phases finish.
+- Speak Serbian; code, comments, commit messages and Markdown are English.
+  Preserve book/localized data in its original language.
+- StudioWindow is the only production UI. Preserve original/PDF bytes, valid and
+  invalid drafts, source ownership, selections and reading positions.
+- Commit and push every completed change to main.
+- When feature work resumes: implement one TODO and write its tests at a time,
+  without per-feature builds/tests/checks. After ten features run the complete
+  suite and fix all failures. Record pending verification and the next threshold
+  in `docs/design/LOOP-STATUS.md`.
 
-## Tools and verification
+## Local verification
 
-SDK: `/workspace/work/dotnet/dotnet`.
-PowerShell: `/workspace/work/powershell-check/pwsh`.
-Actionlint: `/workspace/work/actionlint/actionlint`.
+Previously installed tools:
 
-At the batch checkpoint, build sequentially before running the current binaries:
+- SDK: `/workspace/work/dotnet/dotnet`
+- PowerShell: `/workspace/work/powershell-check/pwsh`
+- Actionlint: `/workspace/work/actionlint/actionlint`
+
+Restore dependencies if needed, then build once before running current binaries:
 
 ```bash
-/workspace/work/dotnet/dotnet build BookProof.slnx -c Release -m:1 --no-restore --nologo
-/workspace/work/dotnet/dotnet run --project tests/BookProof.Tests -c Release --no-build --no-restore
-/workspace/work/dotnet/dotnet run --project tests/BookProof.App.Tests -c Release --no-build --no-restore
+dotnet build BookProof.slnx -c Release -m:1 --no-restore --nologo
+dotnet run --project tests/BookProof.Tests -c Release --no-build --no-restore
+dotnet run --project tests/BookProof.App.Tests -c Release --no-build --no-restore
 python3 -m unittest discover -s tests/packaging -v
 python3 -m unittest discover -s tests/ci -v
 python3 scripts/build_feature_checklist.py --check
-/workspace/work/powershell-check/pwsh -NoProfile -File tests/runners/Test-ImageManifest.ps1
-/workspace/work/actionlint/actionlint -shellcheck= .github/workflows/build.yml
+pwsh -NoProfile -File tests/runners/Test-ImageManifest.ps1
+actionlint -shellcheck= .github/workflows/build.yml
 python3 scripts/generate_icons.py --check
 ```
 
-Restore dependencies if the environment changed or the recorded NuGet cache path
-is unavailable. Do not build concurrently or run stale binaries after a failed
-build. Native tests support BOOKPROOF_TEST_FILTER for targeted repair. Complete the
-full suite after fixes. Logs/captures are under `/workspace/work/bookproof-implementation`.
+Use the recorded absolute tool paths if they are not on PATH. Never build
+concurrently or test stale binaries after a failed build. GUI filtering:
+`BOOKPROOF_TEST_FILTER` (one substring). Previous logs:
+`/workspace/work/bookproof-implementation/batch-131-verified-{core,gui}.log`.
 
 ## GitHub and VM runners
 
-Push after every commit. Latest GitHub runs fail prepare before the first step;
-subsequent test/publish jobs are skipped. No remote verification after `437b68e` is
-confirmed. Use the GitHub connector GET fetch for run/job details when gh is blocked.
-Do not enable BOOKPROOF_SELF_HOSTED until the user's VMware guest runners are ready.
-Both Windows and Linux runners belong in VMware Pro guests, not on the host.
-The Ubuntu checksum repair is documented in `docs/RUNNER-MANIFEST-REPAIR.md`.
+Hosted runs fail prepare before its first step; later jobs are skipped. No remote
+verification after `437b68e` is confirmed. That commit passed tests/publishing/EXE
+verification; artifact uploads alone failed on storage quota. Use the GitHub
+connector GET fetch for Actions details when direct gh access is blocked.
 
-Suggested first message in the new chat: “Read AGENTS.md and
-`docs/RUNNER-HANDOFF.md`, inspect LOOP-STATUS.md and the working tree, then continue
-from the recorded step. Finish the current batch and fixes before the application,
-documentation and test cleanup phases. Do not redo completed work.”
+Both Windows and Linux runners must run inside VMware Pro guests, never on the
+host. Do not enable BOOKPROOF_SELF_HOSTED until those guests are confirmed ready.
+See [runner setup](SELF-HOSTED-RUNNERS.md) and
+[Ubuntu checksum repair](RUNNER-MANIFEST-REPAIR.md).
+
+New-chat prompt: “Read AGENTS.md and docs/RUNNER-HANDOFF.md, inspect the working
+tree and LOOP-STATUS.md, then continue the application/documentation cleanup.
+The ten-feature checkpoint is already green. Validate and push cleanup before
+the separate test-only refactor. Do not redo completed features.”
