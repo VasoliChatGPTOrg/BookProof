@@ -9,6 +9,12 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class CodeStyle
 {
+    private const int MaximumFormattingPasses = 8;
+    private const int MaximumListTokens = 40;
+    private const int MaximumInlineInitializerItems = 4;
+    private const int MaximumInlineInitializerTokens = 16;
+    private const int MaximumInlineInitializerWidth = 80;
+    private const int IndentationSize = 4;
     internal static async Task<int> RunAsync( string[] args )
     {
         var root = Path.GetFullPath( args[ Array.IndexOf( args, "--root" ) + 1 ] );
@@ -19,12 +25,7 @@ internal static class CodeStyle
             .WithParseOptions( new CSharpParseOptions( LanguageVersion.CSharp15 ) )
             .AddAnalyzerConfigDocument( ".editorconfig", SourceText.From( File.ReadAllText( Path.Combine( root, ".editorconfig" ) ) ), filePath:Path.Combine( root, ".editorconfig" ) ).Project;
         var changed = 0;
-        foreach ( var directory in new[]
-        {
-            "src",
-            "tests",
-            "tools"
-        }.Select( folder => Path.Combine( root, folder ) ).Where( Directory.Exists ) )
+        foreach ( var directory in new[] { "src", "tests", "tools" }.Select( folder => Path.Combine( root, folder ) ).Where( Directory.Exists ) )
         {
             foreach ( var path in Directory.GetFiles( directory, "*.cs", SearchOption.AllDirectories )
             .Where( path => !path.Split( Path.DirectorySeparatorChar ).Any( part => part is "bin" or "obj" or "Assets" ) ) )
@@ -34,7 +35,7 @@ internal static class CodeStyle
                 var syntax = await document.GetSyntaxRootAsync() ?? throw new InvalidDataException( path );
                 var output = original;
                 var stable = false;
-                for ( var pass = 0; pass < 8; pass ++ )
+                for ( var pass = 0; pass < MaximumFormattingPasses; pass ++ )
                 {
                     var current = CSharpSyntaxTree.ParseText( output, new CSharpParseOptions( LanguageVersion.CSharp15 ) ).GetRoot();
                     var braced = new LayoutDelimiters().Visit( new RequiredBraces().Visit( current )! )!;
@@ -116,7 +117,7 @@ internal static class CodeStyle
             var between = text.Substring( start, length );
             if ( between.Any( character => !char.IsWhiteSpace( character ) ) )
                 continue;
-            var gap = EmptyPair( left, right ) ? "":AutoPropertyGap( left, right ) ?? BraceGap( left, right, source );
+            var gap = EmptyPair( left, right ) ? "":InlineGap( left, right, between ) ?? BraceGap( left, right, source );
             if ( gap == null && !between.Contains( '\n' ) && !between.Contains( '\r' ) )
             {
                 gap = Gap( left, right );
@@ -137,18 +138,32 @@ internal static class CodeStyle
     private static bool LayoutBrace( SyntaxToken token ) =>
         ( token.Kind() is SyntaxKind.OpenBraceToken or SyntaxKind.CloseBraceToken ) &&
         token.Parent is not ( InterpolationSyntax or PropertyPatternClauseSyntax ) &&
-        ( token.Parent is not AccessorListSyntax list || !Automatic( list ) );
+        ( token.Parent is not AccessorListSyntax list || !Automatic( list ) ) &&
+        ( token.Parent is not InitializerExpressionSyntax initializer || !ShortInitializer( initializer ) );
 
     private static bool Automatic( AccessorListSyntax accessors ) => accessors.Parent is PropertyDeclarationSyntax &&
         accessors.Accessors.All( accessor => accessor.Body == null && accessor.ExpressionBody == null && accessor.AttributeLists.Count == 0 ) &&
         accessors.DescendantTrivia().All( trivia => trivia.IsKind( SyntaxKind.WhitespaceTrivia ) || trivia.IsKind( SyntaxKind.EndOfLineTrivia ) );
 
-    private static string? AutoPropertyGap( SyntaxToken left, SyntaxToken right )
+    private static bool ShortInitializer( InitializerExpressionSyntax initializer ) =>
+        ( initializer.Kind() is SyntaxKind.ArrayInitializerExpression or SyntaxKind.CollectionInitializerExpression ) &&
+        initializer.Expressions.Count <= MaximumInlineInitializerItems &&
+        !initializer.DescendantNodes().Any( node => node is InitializerExpressionSyntax or AnonymousFunctionExpressionSyntax ) &&
+        initializer.DescendantTrivia().All( trivia => trivia.IsKind( SyntaxKind.WhitespaceTrivia ) || trivia.IsKind( SyntaxKind.EndOfLineTrivia ) ) &&
+        initializer.DescendantTokens().Count() <= MaximumInlineInitializerTokens &&
+        initializer.DescendantTokens().Sum( token => token.Text.Length ) <= MaximumInlineInitializerWidth;
+
+    private static string? InlineGap( SyntaxToken left, SyntaxToken right, string between )
     {
-        var accessors = right.Parent?.AncestorsAndSelf().OfType<AccessorListSyntax>().FirstOrDefault();
-        if ( accessors == null || !Automatic( accessors ) || !( accessors.Span.Contains( left.Span ) || right.IsKind( SyntaxKind.OpenBraceToken ) ) )
+        var container = right.Parent?.AncestorsAndSelf().FirstOrDefault( node => node is AccessorListSyntax accessors && Automatic( accessors ) ||
+            node is InitializerExpressionSyntax initializer && ShortInitializer( initializer ) );
+        if ( container == null || !( container.Span.Contains( left.Span ) || right.IsKind( SyntaxKind.OpenBraceToken ) ) )
             return null;
-        return right.IsKind( SyntaxKind.SemicolonToken ) ? "":" ";
+        if ( container is AccessorListSyntax )
+            return right.IsKind( SyntaxKind.SemicolonToken ) ? "":" ";
+        if ( left.IsKind( SyntaxKind.OpenBraceToken ) || right.IsKind( SyntaxKind.OpenBraceToken ) || right.IsKind( SyntaxKind.CloseBraceToken ) )
+            return " ";
+        return between.Contains( '\n' ) ? Gap( left, right ) ?? ( right.IsKind( SyntaxKind.CommaToken ) ? "":" " ):null;
     }
 
     private static bool EmptyPair( SyntaxToken left, SyntaxToken right ) =>
@@ -181,7 +196,7 @@ internal static class CodeStyle
         if ( LayoutBrace( right ) )
             return "\n" + new string( ' ', BraceIndent( right, text ) );
         if ( left.IsKind( SyntaxKind.OpenBraceToken ) && LayoutBrace( left ) )
-            return "\n" + new string( ' ', BraceIndent( left, text ) + 4 );
+            return "\n" + new string( ' ', BraceIndent( left, text ) + IndentationSize );
         return null;
     }
 
@@ -228,7 +243,7 @@ internal static class CodeStyle
 
         private static SeparatedSyntaxList<T> Wrap<T>( SeparatedSyntaxList<T> items ) where T:SyntaxNode
         {
-            if ( items.Sum( item => item.DescendantTokens().Count( token => token.Span.Length > 0 ) ) + items.SeparatorCount <= 40 )
+            if ( items.Sum( item => item.DescendantTokens().Count( token => token.Span.Length > 0 ) ) + items.SeparatorCount <= MaximumListTokens )
                 return items;
             return SyntaxFactory.SeparatedList<T>( items.GetWithSeparators().Select( item => item.IsToken
                 ? ( SyntaxNodeOrToken ) item.AsToken().WithTrailingTrivia( NewLine( item.AsToken().TrailingTrivia ) ):item ) );

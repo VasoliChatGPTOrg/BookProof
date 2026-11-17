@@ -60,13 +60,7 @@ public static class SourceCleanup
                 reader.MoveToAttribute( a );
                 if ( reader.Name != "class" || reader.NamespaceURI.Length > 0 )
                     continue;
-                var parts = reader.Value.Split( new[]
-                {
-                    ' ',
-                    '\t',
-                    '\r',
-                    '\n'
-                }, StringSplitOptions.RemoveEmptyEntries );
+                var parts = reader.Value.Split( new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries );
                 var unique = parts.Distinct( StringComparer.Ordinal ).ToArray();
                 var empty = options.RemoveEmptyClasses && parts.Length == 0;
                 var duplicate = options.DeduplicateClasses && unique.Length < parts.Length;

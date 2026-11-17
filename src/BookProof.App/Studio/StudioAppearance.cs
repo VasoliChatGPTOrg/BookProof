@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Avalonia;
 using Avalonia.Styling;
 
 namespace BookProof.App;

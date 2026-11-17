@@ -3,36 +3,16 @@ using System.Text;
 
 namespace BookProof.Core;
 
-internal sealed class SnapshotAssets
-{
-    private readonly Dictionary<string, byte[]> _last = new( StringComparer.Ordinal );
-    internal byte[] Capture( string path, byte[] bytes )
-    {
-        if ( _last.TryGetValue( path, out var prior ) && prior.AsSpan().SequenceEqual( bytes ) )
-            return prior;
-        return _last[ path ] = bytes.ToArray();
-    }
-    internal void Clear() => _last.Clear();
-    internal void Retain( IEnumerable<string> paths )
-    {
-        var keep = paths.ToHashSet( StringComparer.Ordinal );
-        foreach ( var path in _last.Keys.Where( path => !keep.Contains( path ) ).ToArray() )
-        {
-            _last.Remove( path );
-        }
-    }
-}
-
 internal sealed class BookSnapshot
 {
     private readonly string _name, _main;
     private readonly string? _sourcePath;
     private readonly bool _epub;
-    private readonly Dictionary<string, byte[]> _resources;
+    private readonly ImmutableDictionary<string, ImmutableArray<byte>> _resources;
     private readonly MetadataItem[] _metadata;
     private readonly string[] _warnings;
-    internal IEnumerable<byte[]> Assets => _resources.Values;
-    private BookSnapshot( Book book, Dictionary<string, byte[]> resources )
+    internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
+    private BookSnapshot( Book book, ImmutableDictionary<string, ImmutableArray<byte>> resources )
     {
         _name = book.Name;
         _sourcePath = book.SourcePath;
@@ -42,17 +22,18 @@ internal sealed class BookSnapshot
         _metadata = book.Metadata.ToArray();
         _warnings = book.ImportWarnings.ToArray();
     }
-    internal static BookSnapshot Capture( Book book, SnapshotAssets? assets = null, CancellationToken ct = default )
+    internal static BookSnapshot Capture( Book book, CancellationToken ct = default )
     {
-        var documents = book.AllDocuments.ToDictionary( document => document.Path );
-        var resources = new Dictionary<string, byte[]>( StringComparer.Ordinal );
-        foreach ( var ( path, bytes ) in book.Resources )
+        ct.ThrowIfCancellationRequested();
+        var resources = book.Resources.Snapshot();
+        foreach ( var document in book.AllDocuments.Where( document => document.Dirty ) )
         {
             ct.ThrowIfCancellationRequested();
-            var data = documents.TryGetValue( path, out var document ) && document.Dirty ? Encoding.UTF8.GetBytes( document.Serialize() ):bytes;
-            resources[ path ] = assets?.Capture( path, data ) ?? data.ToArray();
+            if ( resources.ContainsKey( document.Path ) )
+            {
+                resources = resources.SetItem( document.Path, [ .. Encoding.UTF8.GetBytes( document.Serialize() ) ] );
+            }
         }
-        assets?.Retain( resources.Keys );
         return new( book, resources );
     }
     internal Task<byte[]> ExportAsync( CancellationToken ct = default ) => Task.Run( async () =>
@@ -75,7 +56,7 @@ internal sealed class BookSnapshot
                     continue;
                 var entry = archive.CreateEntry( path, CompressionLevel.Optimal );
                 await using var stream = entry.Open();
-                await stream.WriteAsync( bytes, ct );
+                await stream.WriteAsync( bytes.AsMemory(), ct );
             }
         }
         return memory.ToArray();
@@ -91,12 +72,13 @@ ct );
             {
                 if ( path != _main )
                 {
-                    book.Resources[ path ] = data.ToArray();
+                    book.Resources[ path ] = data;
                 }
             }
 
-            await book.AttachStylesAsync( ct ).ConfigureAwait( false );
+            book.AttachStyles( ct );
         }
+        book.Resources.ShareUnchanged( _resources );
         book.Metadata.Clear();
         book.Metadata.AddRange( _metadata );
         book.ImportWarnings.Clear();

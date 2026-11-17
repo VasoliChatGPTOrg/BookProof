@@ -1,5 +1,3 @@
-using Avalonia.Controls;
-using BookProof.Core;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App;

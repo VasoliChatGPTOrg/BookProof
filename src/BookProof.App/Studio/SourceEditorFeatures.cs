@@ -1,13 +1,9 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Folding;
 using AvaloniaEdit.Rendering;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -261,11 +257,7 @@ internal sealed class SourceEditorFeatures:IBackgroundRenderer, IDisposable
         }
         if ( _view.SourceMatchBrackets && HasCurrentAnalysis && _analysis!.PairAt( _editor.CaretOffset ) is { } pair && Brush( "Studio.Accent" ) is { } accent )
         {
-            foreach ( var span in new[]
-            {
-                pair.Opening,
-                pair.Closing
-            } )
+            foreach ( var span in new[] { pair.Opening, pair.Closing } )
             {
                 foreach ( var rect in BackgroundGeometryBuilder.GetRectsForSegment( textView, new SimpleSegment( span.Offset, span.Length ) ) )
                 {

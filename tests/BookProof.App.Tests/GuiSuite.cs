@@ -33,13 +33,7 @@ internal sealed partial class GuiSuite:IDisposable
 
     internal int Run()
     {
-        foreach ( var scenario in new[]
-        {
-            "startup",
-            "ui",
-            "thread",
-            "task"
-        } )
+        foreach ( var scenario in new[] { "startup", "ui", "thread", "task" } )
         {
             Test( "Crash report captures " + scenario + " failures in a child process", () => CrashReportChecks.Check( scenario, temp ) );
         }
@@ -163,10 +157,10 @@ new System.Xml.Linq.XAttribute( "id", "second" ),
 new System.Xml.Linq.XAttribute( "href", "second.xhtml" ),
 new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "second" ) ) );
-        book.Resources[ book.PackagePath! ] = System.Text.Encoding.UTF8.GetBytes( package.ToString() );
+        book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
         var paragraphs = string.Join( "\n", Enumerable.Range( 0, 45 ).Select( i => $"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>" ) );
-        book.Resources[ "second.xhtml" ] = System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n" + paragraphs + "\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>" );
-        book.Resources[ "nav.xhtml" ] = System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" );
+        book.Resources[ "second.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n" + paragraphs + "\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>" ) ];
+        book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" ) ];
         return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
     } ).GetAwaiter().GetResult();
     void PumpPosition( StudioWindow studio )

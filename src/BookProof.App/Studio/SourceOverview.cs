@@ -1,12 +1,8 @@
-using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Media;
 using Avalonia.Threading;
 using TextEditor = AvaloniaEdit.TextEditor;
-using BookProof.Core;
 
 namespace BookProof.App;
 

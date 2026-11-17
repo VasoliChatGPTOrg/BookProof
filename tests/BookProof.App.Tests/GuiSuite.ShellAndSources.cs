@@ -115,8 +115,8 @@ internal sealed partial class GuiSuite
         new System.Xml.Linq.XAttribute( "href", path ),
         new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
                         package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "long-chrome" ) ) );
-                        input.Resources[ input.PackagePath! ] = System.Text.Encoding.UTF8.GetBytes( package.ToString() );
-                        input.Resources[ path ] = System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" );
+                        input.Resources[ input.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
+                        input.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" ) ];
                         return await Book.LoadBytesAsync( name, await input.ExportBytesAsync() );
                     } ).GetAwaiter().GetResult();
             var studio = OpenStudio( "edit" );
@@ -130,17 +130,9 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             var baseline = Snapshot( book );
             Rect Bounds( Control control ) => new( control.TranslatePoint( default, studio )!.Value, control.Bounds.Size );
-            foreach ( var theme in new[]
+            foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
-                "theme-light",
-        "theme-dark"
-            } )
-            {
-                foreach ( var width in new[]
-                {
-                    980,
-            1480
-                } )
+                foreach ( var width in new[] { 980, 1480 } )
                 {
                     Pump( studio.ExecuteAsync( theme ) );
                     studio.Width = width;
@@ -219,11 +211,7 @@ internal sealed partial class GuiSuite
             Check( window.Ribbon.Bounds.Height < expanded - 40 );
             Execute( window, "collapse-ribbon" );
             Check( !window.Ribbon.Classes.Contains( "collapsed" ) );
-            foreach ( var id in new[]
-            {
-                "save",
-        "export"
-            } )
+            foreach ( var id in new[] { "save", "export" } )
             {
                 Check( window.Commands[ id ].OfType<Button>().Any( b => b.IsEffectivelyVisible && b.TranslatePoint( default, window )?.Y < 80 ), id + " is missing from the permanent command row" );
             }
@@ -487,12 +475,7 @@ internal sealed partial class GuiSuite
         "Compare decoration leaked into Edit mode" );
             var contentBottom = studio.EditorHost.TranslatePoint( default, studio )!.Value.Y + studio.EditorHost.Bounds.Height;
             var toolsTop = studio.BottomHost.TranslatePoint( default, studio )!.Value.Y;
-            foreach ( var id in new[]
-            {
-                "view-code",
-        "view-split",
-        "view-design"
-            } )
+            foreach ( var id in new[] { "view-code", "view-split", "view-design" } )
             {
                 var button = studio.Commands[ id ].OfType<Button>().Single();
                 var y = button.TranslatePoint( default, studio )!.Value.Y;
@@ -582,8 +565,8 @@ internal sealed partial class GuiSuite
         new System.Xml.Linq.XAttribute( "href", "second.xhtml" ),
         new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
             package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "second" ) ) );
-            book.Resources[ book.PackagePath! ] = System.Text.Encoding.UTF8.GetBytes( package.ToString() );
-            book.Resources[ "second.xhtml" ] = System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" );
+            book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
+            book.Resources[ "second.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" ) ];
             book = Task.Run( async () => await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() ) ).GetAwaiter().GetResult();
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
@@ -597,11 +580,7 @@ internal sealed partial class GuiSuite
             var paper = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single();
             Check( paper.PageCount > 0 );
             var boundaries = paper.Children.OfType<TextBlock>().Where( t => t.Tag is DocumentLocation ).Select( t => ( ( DocumentLocation ) t.Tag! ).Path ).ToArray();
-            Check( boundaries.SequenceEqual( new[]
-            {
-                "book.xhtml",
-        "second.xhtml"
-            } ) );
+            Check( boundaries.SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) );
             Execute( studio, "view-code" );
             Check( studio.Views.Editors.Count() == 2 );
             Check( !ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Document, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].Document ) );
@@ -630,7 +609,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft.Contains( "Native editor draft" ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
-            studio.Session.Project.After.Resources[ "test.css" ] = System.Text.Encoding.UTF8.GetBytes( "p { font-weight: bold; }" );
+            studio.Session.Project.After.Resources[ "test.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { font-weight: bold; }" ) ];
             studio.State.ActiveSide = BookSide.Revision;
             studio.State.ActivePath = "test.css";
             studio.State.Scope = BookViewScope.CurrentHtml;

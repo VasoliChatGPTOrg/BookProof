@@ -1,8 +1,5 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Input;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -19,10 +16,7 @@ public sealed partial class StudioWindow
         var grid = new Grid
         {
             Tag = new DocumentLocation( side, path ),
-            Classes =
-            {
-                "studio-linked-split"
-            }
+            Classes = { "studio-linked-split" }
         };
         AvaloniaObject source, design;
         if ( stacked )
@@ -78,10 +72,7 @@ public sealed partial class StudioWindow
             Focusable = true,
             KeyboardIncrement = 16,
             DragIncrement = 1,
-            Classes =
-            {
-                "studio-linked-divider"
-            }
+            Classes = { "studio-linked-divider" }
         };
         AutomationProperties.SetName( divider, "Resize Code and Design panes" );
         var help = stacked ? "Drag or use Up/Down arrow keys to resize. Home or double-click balances the panes.":"Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.";

@@ -1,10 +1,6 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -167,10 +163,7 @@ new ListBox
             }
 
             var markers = this.FindControl<ComboBox>( "StudioPdfMarkers" )!;
-            var choices = new List<PdfMarkerChoice>
-            {
-                new( null, "From current original location / selected change" )
-            };
+            var choices = new List<PdfMarkerChoice> { new( null, "From current original location / selected change" ) };
             choices.AddRange( _liveBaselinePages.Select( p => new PdfMarkerChoice( p, $"EPUB p. {p.Label} · {p.Key}" ) ) );
             if ( _pdfCalibrationKey != null && choices.All( c => c.Marker?.Key != _pdfCalibrationKey ) )
             {
@@ -190,12 +183,7 @@ new ListBox
             anchors.ItemsSource = rows;
             anchors.SelectedItem = rows.FirstOrDefault( r => r.Anchor == _pdfSelectedAnchor );
             AutomationProperties.SetHelpText( anchors, rows.Length == 0 ? "No explicit anchors. Numeric labels use the fallback offset.":$"{rows.Length} explicit anchors. Select a row to adjust or remove it." );
-            foreach ( var id in new[]
-            {
-                "set-anchor",
-                "remove-anchor",
-                "reset-anchors"
-            } )
+            foreach ( var id in new[] { "set-anchor", "remove-anchor", "reset-anchors" } )
             {
                 foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
                 {

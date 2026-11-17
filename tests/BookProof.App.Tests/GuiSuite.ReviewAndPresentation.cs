@@ -270,12 +270,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var sources = ( Grid ) studio.EditorHost.Content!;
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && sources.ColumnDefinitions.Count == 5 );
-            Check( new[]
-            {
-                0,
-        2,
-        4
-            }.All( i => sources.ColumnDefinitions[ i ].ActualWidth > 300 ) );
+            Check( new[] { 0, 2, 4 }.All( i => sources.ColumnDefinitions[ i ].ActualWidth > 300 ) );
             Check( studio.Session.Project.PdfBytes.SequenceEqual( pdf ) && !studio.Session.HasDrafts );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
             {

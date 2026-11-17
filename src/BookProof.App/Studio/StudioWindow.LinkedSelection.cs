@@ -1,7 +1,4 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.VisualTree;
-using BookProof.Core;
 using AngleSharp.Dom;
 using AvaloniaEdit.Rendering;
 

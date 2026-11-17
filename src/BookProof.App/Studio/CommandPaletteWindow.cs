@@ -1,10 +1,7 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Layout;
-using Avalonia.Media;
 
 namespace BookProof.App;
 
@@ -37,10 +34,7 @@ internal sealed class CommandPaletteWindow:StudioDialog
         _hint = Register( "CommandHint", new TextBlock
         {
             Text = "Enter runs the selected command · Esc closes",
-            Classes =
-            {
-                "studio-muted"
-            },
+            Classes = { "studio-muted" },
             TextWrapping = TextWrapping.Wrap
         } );
         var root = new Grid
@@ -116,27 +110,18 @@ internal sealed class CommandPaletteWindow:StudioDialog
         var description = new TextBlock
         {
             Text = command.DisabledReason ?? command.Category,
-            Classes =
-            {
-                "studio-muted"
-            },
+            Classes = { "studio-muted" },
             TextWrapping = TextWrapping.Wrap
         };
         row.Children.Add( new StackPanel
         {
             Spacing = 3,
-            Children =
-            {
-                title, description
-            }
+            Children = { title, description }
         } );
         var shortcut = new TextBlock
         {
             Text = command.Shortcut ?? "",
-            Classes =
-            {
-                "studio-muted"
-            },
+            Classes = { "studio-muted" },
             Margin = new Thickness( 12, 0, 0, 0 ),
             VerticalAlignment = VerticalAlignment.Center
         };

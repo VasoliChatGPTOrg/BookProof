@@ -174,11 +174,7 @@ async () =>
         {
             var first = new PageMarker( "a#one", "1", "a", 0, 0 );
             var second = new PageMarker( "a#two", "2", "a", 10, 1 );
-            var pages = new[]
-            {
-                first,
-        second
-            };
+            var pages = new[] { first, second };
             var map = new PageMapping
             {
                 Offset = - 4
@@ -228,7 +224,7 @@ async () =>
             Check( imported.SequenceEqual( reloaded.Resources[ "OPS/Styles/bookproof.css" ] ) );
             var path = "OPS/Styles/bookproof-1.css";
             Check( reloaded.Resources.ContainsKey( path ) );
-            var css = Encoding.UTF8.GetString( reloaded.Resources[ path ] );
+            var css = Encoding.UTF8.GetString( reloaded.Resources[ path ].AsSpan() );
             var parsed = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( css );
             Check( parsed.Rules.Count() == 1 && css.Contains( "font-size: 1.1em;" ) && css.Contains( "background-color: #fff3cc;" ) );
             Check( BookStyles.Catalog( reloaded ).Single( s => s.Id == "body" ).Properties[ "color" ] == "#334455" );
@@ -307,8 +303,8 @@ async () =>
             Check( BookStyles.Catalog( session.Project.After! ).Single( s => s.Id == "body" ).Name == style.Name );
             var book = session.Project.After!;
             var path = book.Resources.Keys.Single( k => k.Contains( "bookproof" ) );
-            var modified = Encoding.UTF8.GetBytes( Encoding.UTF8.GetString( book.Resources[ path ] ) + ".external { color: black; }" );
-            book.Resources[ path ] = modified;
+            var modified = Encoding.UTF8.GetBytes( Encoding.UTF8.GetString( book.Resources[ path ].AsSpan() ) + ".external { color: black; }" );
+            book.Resources[ path ] = [ .. modified ];
             var rejected = false;
             try
             {
@@ -345,7 +341,7 @@ async () =>
         style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text ) );
             }
             var cssPath = session.Project.After!.Resources.Keys.Single( k => k.Contains( "bookproof" ) );
-            var sheet = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( Encoding.UTF8.GetString( session.Project.After.Resources[ cssPath ] ) );
+            var sheet = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( Encoding.UTF8.GetString( session.Project.After.Resources[ cssPath ].AsSpan() ) );
             Check( sheet.Rules.Count() == 9 );
             await session.ApplyStyleAsync( new( BookSide.Revision, buffer.Path, 0, buffer.Revision ), "class:keep" );
             Check( XDocument.Parse( buffer.Draft ).Descendants().Single( e => ( string? ) e.Attribute( "id" ) == "target" ).Name.LocalName == "p" );
@@ -422,11 +418,11 @@ async () =>
             await session.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults[ 0 ] ) );
             book = session.Project.After!;
             var path = book.Resources.Keys.Single( k => k.Contains( "bookproof" ) );
-            var legacy = Encoding.UTF8.GetString( book.Resources[ path ] ).Replace( "named styles v2", "named styles v1" ).Replace( "p.bp-body {", ".bp-body {" ).Replace( "p.prose {", ".prose {" );
-            book.Resources[ path ] = Encoding.UTF8.GetBytes( legacy );
+            var legacy = Encoding.UTF8.GetString( book.Resources[ path ].AsSpan() ).Replace( "named styles v2", "named styles v1" ).Replace( "p.bp-body {", ".bp-body {" ).Replace( "p.prose {", ".prose {" );
+            book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( legacy ) ];
             Check( BookStyles.Catalog( book ).Single( s => s.Id == "class:prose" ).Properties[ "font-size" ] == "18pt" );
             await session.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults[ 0 ] ) );
-            var updated = Encoding.UTF8.GetString( session.Project.After!.Resources[ path ] );
+            var updated = Encoding.UTF8.GetString( session.Project.After!.Resources[ path ].AsSpan() );
             Check( updated.StartsWith( "/* BookProof named styles v2" ) && updated.Contains( "p.prose {" ) && updated.Contains( "p.bp-body {" ) );
         } );
     }

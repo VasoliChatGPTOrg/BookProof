@@ -1,5 +1,3 @@
-using Avalonia;
-
 namespace BookProof.App;
 
 internal static class Program

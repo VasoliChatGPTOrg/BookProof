@@ -1,8 +1,4 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -65,10 +61,7 @@ internal sealed class SourceCleanupDialog:StudioDialog
         {
             Content = "Use preview as draft",
             IsDefault = true,
-            Classes =
-            {
-                "studio-primary"
-            }
+            Classes = { "studio-primary" }
         };
         var cancel = CancelButton();
         SourceCleanupPreview? preview = null;
@@ -102,12 +95,7 @@ internal sealed class SourceCleanupDialog:StudioDialog
         }
         Add( new WrapPanel
         {
-            Children =
-            {
-                empty,
-                duplicate,
-                emphasis
-            }
+            Children = { empty, duplicate, emphasis }
         }, 1 );
         Add( summary, 2 );
         Add( changes, 3 );

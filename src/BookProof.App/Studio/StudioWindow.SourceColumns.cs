@@ -1,6 +1,4 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Input;
 
 namespace BookProof.App;
@@ -15,22 +13,10 @@ public sealed partial class StudioWindow
         var balancing = false;
         var grid = new Grid
         {
-            Classes =
-            {
-                "studio-source-columns"
-            }
+            Classes = { "studio-source-columns" }
         };
         var columns = new List<ColumnDefinition>();
-        var names = count == 3 ? new[]
-        {
-            "PDF",
-            "Original",
-            "Revision"
-        }:new[]
-        {
-            "Original",
-            "Revision"
-        };
+        var names = count == 3 ? new[] { "PDF", "Original", "Revision" }:new[] { "Original", "Revision" };
         for ( var i = 0; i < count; i ++ )
         {
             if ( i > 0 )
@@ -107,10 +93,7 @@ public sealed partial class StudioWindow
                 Focusable = true,
                 KeyboardIncrement = 24,
                 DragIncrement = 1,
-                Classes =
-                {
-                    "studio-linked-divider"
-                }
+                Classes = { "studio-linked-divider" }
             };
             AutomationProperties.SetName( divider, $"Resize {names[ i - 1 ]} and {names[ i ]} source columns" );
             const string help = "Drag or use Left/Right arrow keys to resize. Home or double-click balances all source columns.";
@@ -144,11 +127,7 @@ public sealed partial class StudioWindow
     private Grid? ActiveSourceColumns => EditorHost.Content is Grid grid && grid.Classes.Contains( "studio-source-columns" ) && grid.ColumnDefinitions.Count > 1 ? grid:null;
     private void UpdateSourceColumnCommands()
     {
-        foreach ( var id in new[]
-        {
-            "balance-source-columns",
-            "focus-source-divider"
-        } )
+        foreach ( var id in new[] { "balance-source-columns", "focus-source-divider" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {

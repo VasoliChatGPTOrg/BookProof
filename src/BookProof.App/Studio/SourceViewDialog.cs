@@ -1,6 +1,4 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Layout;
 
 namespace BookProof.App;
@@ -51,11 +49,7 @@ internal sealed class SourceViewDialog:StudioDialog
         } );
         var layout = Field( "SourceLayout", new ComboBox
         {
-            ItemsSource = new[]
-            {
-                "Code beside Design",
-                "Code above Design"
-            },
+            ItemsSource = new[] { "Code beside Design", "Code above Design" },
             SelectedIndex = current.Stacked ? 1:0,
             HorizontalAlignment = HorizontalAlignment.Stretch
         } );
@@ -103,10 +97,7 @@ new ComboBox
         {
             Content = "Apply view",
             IsDefault = true,
-            Classes =
-            {
-                "studio-primary"
-            }
+            Classes = { "studio-primary" }
         } );
         var cancel = CancelButton();
         apply.Click += ( _, _ ) =>
@@ -169,11 +160,7 @@ new ComboBox
         Content = new Grid
         {
             RowDefinitions = new( "*,Auto" ),
-            Children =
-            {
-                fields,
-                actions
-            }
+            Children = { fields, actions }
         };
     }
 }

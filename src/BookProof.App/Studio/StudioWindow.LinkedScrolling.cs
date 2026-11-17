@@ -1,9 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.VisualTree;
 using AvaloniaEdit;
 using AvaloniaEdit.Rendering;
-using BookProof.Core;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App;

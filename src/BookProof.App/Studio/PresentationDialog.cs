@@ -1,9 +1,5 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Layout;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -62,10 +58,7 @@ internal sealed class PresentationDialog:StudioDialog
         {
             Content = "Apply view",
             IsDefault = true,
-            Classes =
-            {
-                "studio-primary"
-            }
+            Classes = { "studio-primary" }
         } );
         var reset = Register( "PresentationReset", new Button
         {

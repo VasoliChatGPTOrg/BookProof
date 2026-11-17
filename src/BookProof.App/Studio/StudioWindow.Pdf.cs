@@ -1,9 +1,5 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -211,11 +207,7 @@ new StackPanel
             Margin = new Thickness( 16 ),
             Spacing = 8,
             VerticalAlignment = VerticalAlignment.Top,
-            Children =
-            {
-                _livePdfRenderStatus,
-                _livePdfRetry
-            }
+            Children = { _livePdfRenderStatus, _livePdfRetry }
         }, 1 );
         UpdatePdfRenderStatus();
         var pane = SourcePane( "ORIGINAL PDF", Session.Project.PdfName ?? "PDF", grid, role:"Read-only" );

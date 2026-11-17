@@ -1,8 +1,4 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Layout;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -47,10 +43,7 @@ internal sealed class StyleEditorDialog:StudioDialog
                 {
                     Text = "Update every paragraph using this style. Export uses a reusable CSS class.",
                     TextWrapping = TextWrapping.Wrap,
-                    Classes =
-                    {
-                        "studio-muted"
-                    }
+                    Classes = { "studio-muted" }
                 }
             }
         } );
@@ -117,10 +110,7 @@ new ComboBox
                 Register( "StylePreviewPaper",
 new Border
                 {
-                    Classes =
-                    {
-                        "studio-style-paper"
-                    },
+                    Classes = { "studio-style-paper" },
     BorderThickness = new Thickness( 1 ),
     CornerRadius = new CornerRadius( 4 ),
     Padding = new Thickness( 18 ),
@@ -137,10 +127,7 @@ new Border
                 {
                     Text = "Blank fields inherit from the book. Existing inline declarations and !important rules can override a named style.",
                     TextWrapping = TextWrapping.Wrap,
-                    Classes =
-                    {
-                        "studio-muted"
-                    }
+                    Classes = { "studio-muted" }
                 }
             }
         };
@@ -163,18 +150,12 @@ new Border
         _error = Register( "StyleError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes =
-            {
-                "studio-file-error"
-            }
+            Classes = { "studio-file-error" }
         } );
         _apply = Register( "StyleApply", new Button
         {
             Content = create ? "Create style":"Save style",
-            Classes =
-            {
-                "studio-primary"
-            },
+            Classes = { "studio-primary" },
             IsDefault = true,
             Padding = new Thickness( 16, 8 )
         } );
@@ -221,10 +202,7 @@ new Border
         var field = Value( property, options[ 0 ] );
         var choices = new ComboBox
         {
-            ItemsSource = new[]
-            {
-                "Inherit"
-            }.Concat( options ).ToArray(),
+            ItemsSource = new[] { "Inherit" }.Concat( options ).ToArray(),
             SelectedItem = options.Contains( field.Text ) ? field.Text:"Inherit",
             MinWidth = 32,
             HorizontalAlignment = HorizontalAlignment.Stretch

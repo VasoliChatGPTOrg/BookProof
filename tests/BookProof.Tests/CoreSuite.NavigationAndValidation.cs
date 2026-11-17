@@ -16,8 +16,8 @@ internal sealed partial class CoreSuite
 async () =>
         {
             var book = await Html( "<p id='same'>😀 First</p>\r\n<p id='same' data-special='x>y'>Second</p><p hidden='hidden'>Hidden</p>", "<link rel='stylesheet' href='rules.css'/>" );
-            book.Resources[ "rules.css" ] = Encoding.UTF8.GetBytes( "p{display:none;position:absolute}" );
-            await book.AttachStylesAsync();
+            book.Resources[ "rules.css" ] = [ .. Encoding.UTF8.GetBytes( "p{display:none;position:absolute}" ) ];
+            book.AttachStyles();
             var source = book.Documents[ 0 ].Serialize();
             var rows = Inspector.Inspect( book, new ValidationProfile() );
             var duplicate = rows.Single( row => row.Name == "Duplicate ID" ).Source!;
@@ -202,13 +202,7 @@ async () =>
         {
             var source = "<html><head><title>Positions</title></head><body><p id='p'>A &amp; <em data-x='a>b'>😀 Ж</em> tail.<br>End.</p></body></html>";
             using var model = new DesignDocument( source );
-            foreach ( var textOffset in new[]
-            {
-                0,
-        4,
-        6,
-        8
-            } )
+            foreach ( var textOffset in new[] { 0, 4, 6, 8 } )
             {
                 var location = new DocumentLocation( BookSide.Original, "original.html", "p", textOffset )
                 {
@@ -299,7 +293,7 @@ async () =>
             var revision = await Html( "<h1>Title</h1>", name:"one.html" );
             var second = await Html( "<p id='different'>Alpha&nbsp;  \n<strong>unchanged</strong> text with new ending.</p><p>Gamma end.</p>", name:"two.html" );
             revision.Documents.Add( second.Documents[ 0 ] );
-            revision.Resources[ "two.html" ] = second.OriginalBytes;
+            revision.Resources[ "two.html" ] = [ .. second.OriginalBytes ];
             using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
             var target = map.Map( new( BookSide.Original, "original.html", "first", 8 ), BookSide.Revision );
             Check( target is { Location:{ Path:"two.html", ElementId:"different" }, Approximate:false } );
@@ -387,7 +381,7 @@ async () =>
             var revision = await Html( "<p>First new text</p>", name:"first.html" );
             var second = await Html( "<p>Second new text</p>", name:"second.html" );
             revision.Documents.Add( second.Documents[ 0 ] );
-            revision.Resources[ "second.html" ] = second.OriginalBytes;
+            revision.Resources[ "second.html" ] = [ .. second.OriginalBytes ];
             using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
             var range = map.RangeAt( BookSide.Revision, 0, map.Comparison!.After.Text.Length )!;
             Check( range is { Start:{ Path:"first.html" }, End:{ Path:"first.html" }, Truncated:true } && range.End.SourceOffset > range.Start.SourceOffset );
@@ -556,11 +550,7 @@ async () =>
                 saved.TwoWayPaneWeights = [ double.NaN, 1 ];
                 saved.ThreeWayPaneWeights = [ 0, - 1, 2 ];
                 clean = WorkspaceState.Restore( saved, null, book, false );
-                Check( clean.TwoWayPaneWeights.SequenceEqual( new[]
-                {
-                    .5,
-            .5
-                } ) && clean.ThreeWayPaneWeights.All( v => Math.Abs( v - 1d / 3 ) < 1e-9 ) );
+                Check( clean.TwoWayPaneWeights.SequenceEqual( new[] { .5, .5 } ) && clean.ThreeWayPaneWeights.All( v => Math.Abs( v - 1d / 3 ) < 1e-9 ) );
                 saved.TwoWayPaneWeights = null!;
                 saved.ThreeWayPaneWeights = [ 1 ];
                 clean = WorkspaceState.Restore( saved, null, book, false );
@@ -575,7 +565,7 @@ async () =>
 () =>
         {
             var auxiliary = "<html><head><title>Auxiliary</title></head><body><h1 id='heading'>Appendix</h1><p id='text'><span role='doc-pagebreak' aria-label='iv'></span>First text. <span role='doc-pagebreak' aria-label='ix'></span>Later text.</p></body></html>";
-            var input = new NavigationInput( "auxiliary", [ new( "main.xhtml", "<html><head><title>Main</title></head><body><p>Main spine.</p></body></html>", true ), new( "aux.xhtml", auxiliary, false ) ], new Dictionary<string, byte[]>() );
+            var input = new NavigationInput( "auxiliary", [ new( "main.xhtml", "<html><head><title>Main</title></head><body><p>Main spine.</p></body></html>", true ), new( "aux.xhtml", auxiliary, false ) ], new Dictionary<string, ImmutableArray<byte>>() );
             using var map = new NavigationMap( null, input );
             var offset = auxiliary.LastIndexOf( "<span", StringComparison.Ordinal );
             var location = new DocumentLocation( BookSide.Revision, "aux.xhtml" )

@@ -1,7 +1,4 @@
-using Avalonia.Controls;
-using Avalonia;
 using Avalonia.VisualTree;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -210,7 +207,7 @@ public sealed partial class StudioWindow
         return SynchronizationTask;
     }
     private static bool SameNavigationInput( NavigationInput? a, NavigationInput? b ) => a == null || b == null ? a == b:
-        a.Name == b.Name && a.Documents.SequenceEqual( b.Documents ) && a.Resources.Count == b.Resources.Count && a.Resources.All( p => b.Resources.TryGetValue( p.Key, out var value ) && ReferenceEquals( p.Value, value ) );
+        a.Name == b.Name && a.Documents.SequenceEqual( b.Documents ) && ReferenceEquals( a.Resources, b.Resources );
     private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct )
     {
         var before = Session.Project.Before is { } original ? NavigationInput.Capture( original, Session.Buffers.Where( b => b.Side == BookSide.Original ) ):null;

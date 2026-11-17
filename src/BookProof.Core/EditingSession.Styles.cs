@@ -58,6 +58,7 @@ public sealed partial class EditingSession
         }
 
         var committed = await Book.LoadBytesAsync( after.Name, await staged.ExportBytesAsync( ct ), after.SourcePath, ct );
+        committed.Resources.ShareUnchanged( staged.Resources.Snapshot() );
         ct.ThrowIfCancellationRequested();
         if ( !ReferenceEquals( Project.After, after ) || version != ChangeVersion || Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
         {

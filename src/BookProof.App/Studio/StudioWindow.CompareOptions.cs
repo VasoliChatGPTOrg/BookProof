@@ -1,6 +1,4 @@
-using Avalonia.Controls;
 using Avalonia.Layout;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -41,11 +39,7 @@ public sealed partial class StudioWindow
         };
         Track( "group-changes-file", grouping );
         root.Items.Add( grouping );
-        foreach ( var ( label, id ) in new[]
-        {
-            ( "Semantic text", "semantic" ),
-            ( "Source diff", "source-diff" )
-        } )
+        foreach ( var ( label, id ) in new[] { ( "Semantic text", "semantic" ), ( "Source diff", "source-diff" ) } )
         {
             var item = new MenuItem
             {
@@ -75,10 +69,7 @@ public sealed partial class StudioWindow
         }
         return new Menu
         {
-            Items =
-            {
-                root
-            },
+            Items = { root },
             VerticalAlignment = VerticalAlignment.Center
         };
     }

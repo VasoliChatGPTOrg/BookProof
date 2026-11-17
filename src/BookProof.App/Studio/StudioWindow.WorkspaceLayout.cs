@@ -1,7 +1,5 @@
-using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Threading;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -29,10 +27,7 @@ public sealed partial class StudioWindow
         };
         var right = _rightDockTabs = new TabControl
         {
-            Classes =
-            {
-                "studio-tool-tabs"
-            }
+            Classes = { "studio-tool-tabs" }
         };
         InspectorHost.Content = Surface( right );
         right.Items.Add( inspector );

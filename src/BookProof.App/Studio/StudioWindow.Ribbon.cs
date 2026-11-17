@@ -1,13 +1,9 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.VisualTree;
-using Avalonia;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -18,10 +14,7 @@ public sealed partial class StudioWindow
         Ribbon = Named( "StudioRibbon", new TabControl
         {
             SelectedIndex = 3,
-            Classes =
-            {
-                "studio-ribbon"
-            }
+            Classes = { "studio-ribbon" }
         } );
         Ribbon.Items.Add( RibbonTab( "File",
             Group( "Sources", Cmd( "open-original", "Original", "open" ), Cmd( "open-revision", "Revision", "document" ), Cmd( "open-pdf", "PDF source", "pdf-source" ) ),
@@ -161,17 +154,11 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
             Text = label,
             FontSize = 10,
             HorizontalAlignment = HorizontalAlignment.Center,
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         }, 1 );
         return new Border
         {
-            Classes =
-            {
-                "studio-group"
-            },
+            Classes = { "studio-group" },
             BorderThickness = new Thickness( 0, 0, 1, 0 ),
             Padding = new Thickness( 12, 0 ),
             Child = grid

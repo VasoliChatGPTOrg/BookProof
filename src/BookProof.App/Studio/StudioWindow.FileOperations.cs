@@ -1,6 +1,3 @@
-using Avalonia.Controls;
-using Avalonia;
-using BookProof.Core;
 using System.Reflection;
 
 namespace BookProof.App;
@@ -116,11 +113,7 @@ public sealed partial class StudioWindow
         SaveLabel.Text = _savingProject ? "Saving…":_saveFailure != null ? "Save failed":Session.Dirty || Session.HasDrafts ? "● Unsaved":Session.Project.RequiresCompatibilityCopy && _liveProjectPath == null ? "Compatibility copy":"✓ Saved";
         SaveLabel.Classes.Set( "studio-file-error", _saveFailure != null );
         ToolTip.SetTip( SaveLabel, _saveFailure ?? ( Session.Project.RequiresCompatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings ):Session.Dirty || Session.HasDrafts ? "The project has unsaved changes.":"The project has no pending content changes." ) );
-        foreach ( var id in new[]
-        {
-            "save",
-            "export"
-        } )
+        foreach ( var id in new[] { "save", "export" } )
         {
             var reason = FileCommandUnavailable( id );
             var error = id == "save" ? _saveFailure:_exportFailure;
@@ -476,10 +469,7 @@ public sealed partial class StudioWindow
         var dialog = new Window
         {
             Name = "StudioReplacePdfDialog",
-            Classes =
-            {
-                "studio"
-            },
+            Classes = { "studio" },
             Title = "Replace source PDF",
             Width = 540,
             SizeToContent = SizeToContent.Height,

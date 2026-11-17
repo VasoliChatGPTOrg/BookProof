@@ -1,6 +1,4 @@
-using Avalonia.Controls;
 using Avalonia.Input;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -28,11 +26,7 @@ true );
     }
     private void AddDraftHistoryMenu( ContextMenu menu, SourceBuffer buffer, EditorView renderer )
     {
-        foreach ( var id in new[]
-        {
-            "undo",
-            "redo"
-        } )
+        foreach ( var id in new[] { "undo", "redo" } )
         {
             var item = new MenuItem
             {
@@ -81,13 +75,7 @@ true );
             copy.IsEnabled = edit.SelectionStart != edit.SelectionEnd;
             paste.IsEnabled = !edit.IsReadOnly;
         };
-        foreach ( var item in new[]
-        {
-            cut,
-            copy,
-            paste,
-            all
-        } )
+        foreach ( var item in new[] { cut, copy, paste, all } )
         {
             menu.Items.Add( item );
         }
@@ -149,11 +137,7 @@ true );
     {
         if ( Mockup || Session == null )
             return;
-        foreach ( var id in new[]
-        {
-            "undo",
-            "redo"
-        } )
+        foreach ( var id in new[] { "undo", "redo" } )
         {
             var reason = CommandUnavailable( id );
             var draft = ActiveDraftBuffer is { } buffer && ( id == "undo" ? buffer.CanUndo:buffer.CanRedo );

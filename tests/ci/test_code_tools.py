@@ -142,6 +142,33 @@ get; set;
             if line.strip() in ('Children =', 'Classes ='):
                 self.assertEqual(len(line) - len(line.lstrip()), len(lines[index + 1]) - len(lines[index + 1].lstrip()))
 
+    def test_short_collections_stay_inline_without_flattening_comments_or_control_bodies(self):
+        path = self.baseline('''class Sample {
+List<int> Lines = new List<int>
+{
+0
+};
+int[] Values = new int[] {0,1,2,3};
+List<int> Larger = new() {0,1,2,3,4};
+List<int> Explained = new() {
+// Preserve this element comment.
+0
+};
+void Work(){if(true){Call();}}
+}''')
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = path.read_text()
+        self.assertIn('new List<int> { 0 };', text)
+        self.assertIn('new int[] { 0, 1, 2, 3 };', text)
+        self.assertRegex(text, r'Larger = new\(\)\s*\n\s*\{')
+        self.assertRegex(text, r'if \( true \)\s*\n\s*\{\s*Call\(\);')
+        self.assertIn('// Preserve this element comment.', text)
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        result = self.style()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

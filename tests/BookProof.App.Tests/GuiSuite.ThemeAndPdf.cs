@@ -37,12 +37,7 @@ internal sealed partial class GuiSuite
             var global = AvaloniaEdit.Highlighting.HighlightingManager.Instance.GetDefinition( "XML" );
             var globalColor = global.GetNamedColor( "AttributeValue" ).Foreground!.GetColor( null );
             AvaloniaEdit.Highlighting.IHighlightingDefinition? light = null;
-            foreach ( var theme in new[]
-            {
-                "theme-light",
-        "theme-dark",
-        "theme-light"
-            } )
+            foreach ( var theme in new[] { "theme-light", "theme-dark", "theme-light" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
@@ -69,11 +64,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var css = studio.Views[ BookSide.Revision ].Editors[ cssPath ];
             Check( css.IsReadOnly && css.SyntaxHighlighting.Name == "CSS" );
-            foreach ( var theme in new[]
-            {
-                "theme-dark",
-        "theme-light"
-            } )
+            foreach ( var theme in new[] { "theme-dark", "theme-light" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 CheckPalette( css );
@@ -133,11 +124,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             Check( map.Tag is DocumentLocation { Side:BookSide.Revision, Path:"book.xhtml" } && map.Bounds.Width == 16 && map.Bounds.Height <= 320 && map.Bounds.Height > 0 );
             var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( map );
             Check( peer != null && peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
-            foreach ( var theme in new[]
-            {
-                "theme-dark",
-        "theme-light"
-            } )
+            foreach ( var theme in new[] { "theme-dark", "theme-light" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
@@ -204,11 +191,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             var studio = StartupDemo();
             Execute( studio, "sync-manual" );
             Avalonia.Media.Color? previousBackground = null;
-            foreach ( var theme in new[]
-            {
-                "theme-light",
-        "theme-dark"
-            } )
+            foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
@@ -510,12 +493,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                 var y = Luminance( b );
                 return ( Math.Max( x, y ) + .05 ) / ( Math.Min( x, y ) + .05 );
             }
-            foreach ( var theme in new[]
-            {
-                "light",
-        "dark",
-        "light"
-            } )
+            foreach ( var theme in new[] { "light", "dark", "light" } )
             {
                 Pump( studio.ExecuteAsync( "theme-" + theme ) );
                 Dispatcher.UIThread.RunJobs();
@@ -535,13 +513,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                     dark = ink.Color;
                 }
 
-                foreach ( var size in new[]
-                {
-                    16,
-            20,
-            24,
-            26
-                } )
+                foreach ( var size in new[] { 16, 20, 24, 26 } )
                 {
                     logo.Width = logo.Height = size;
                     studio.UpdateLayout();

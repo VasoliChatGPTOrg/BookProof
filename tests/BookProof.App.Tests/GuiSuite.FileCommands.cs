@@ -177,13 +177,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadLivePdfAsync( File.ReadAllBytes( pdf ), "scan.pdf", sourcePath:pdf ) );
             var projectPath = Path.Combine( directory, "project.epub" );
             Pump( studio.SaveProjectToAsync( projectPath ) );
-            var paths = new[]
-            {
-                original,
-        revision,
-        pdf,
-        projectPath
-            };
+            var paths = new[] { original, revision, pdf, projectPath };
             var before = paths.Select( File.ReadAllBytes ).ToArray();
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Protected draft" ) );
@@ -426,11 +420,7 @@ internal sealed partial class GuiSuite
             studio.RevisionExportOverride = null;
             Pump( studio.ExportRevisionToAsync( path ) );
             Check( studio.Commands[ "export" ].All( c => !c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Export EPUB" ) );
-            Check( !studio.Session.Dirty && File.ReadAllBytes( path ).Take( 2 ).SequenceEqual( new byte[]
-            {
-                0x50,
-        0x4b
-            } ) );
+            Check( !studio.Session.Dirty && File.ReadAllBytes( path ).Take( 2 ).SequenceEqual( new byte[] { 0x50, 0x4b } ) );
             studio.CloseTestSession();
         } );
 
@@ -440,7 +430,7 @@ internal sealed partial class GuiSuite
             var book = Sample( "revision.epub" );
             book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
             book.Resources[ "body.woff2" ] = [ 0xff, 0x80 ];
-            book.Resources[ "reader.css" ] = System.Text.Encoding.UTF8.GetBytes( "p { color: blue; }" );
+            book.Resources[ "reader.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { color: blue; }" ) ];
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "baseline.epub", book.ExportBytesAsync().GetAwaiter().GetResult() ) ).GetAwaiter().GetResult() ) );

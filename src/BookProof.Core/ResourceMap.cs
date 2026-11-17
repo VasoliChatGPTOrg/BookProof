@@ -1,34 +1,45 @@
+global using System.Collections.Immutable;
 using System.Collections;
 
 namespace BookProof.Core;
 
-public sealed class ResourceMap:IDictionary<string, byte[]>, IReadOnlyDictionary<string, byte[]>
+/// <summary>Versioned resources expose immutable bytes; replacing content is the mutation boundary.</summary>
+public sealed class ResourceMap:IReadOnlyDictionary<string, ImmutableArray<byte>>
 {
-    private readonly Dictionary<string, byte[]> _items = new( StringComparer.Ordinal );
+    private ImmutableDictionary<string, ImmutableArray<byte>> _items = ImmutableDictionary.Create<string, ImmutableArray<byte>>( StringComparer.Ordinal );
     public long Revision { get; private set; }
-    public byte[] this[ string key ]
+    public ImmutableArray<byte> this[ string key ]
     {
-        get => _items[ key ]; set
+        get => _items[ key ];
+        set
         {
-            _items[ key ] = value;
+            if ( value.IsDefault )
+            {
+                throw new ArgumentException( "Resource content must be initialized.", nameof( value ) );
+            }
+            if ( _items.TryGetValue( key, out var current ) && current.AsSpan().SequenceEqual( value.AsSpan() ) )
+                return;
+            _items = _items.SetItem( key, value );
             Revision ++;
         }
     }
-    public ICollection<string> Keys => _items.Keys;
-    public ICollection<byte[]> Values => _items.Values;
-    IEnumerable<string> IReadOnlyDictionary<string, byte[]>.Keys => Keys;
-    IEnumerable<byte[]> IReadOnlyDictionary<string, byte[]>.Values => Values;
+    public IEnumerable<string> Keys => _items.Keys;
+    public IEnumerable<ImmutableArray<byte>> Values => _items.Values;
     public int Count => _items.Count;
-    public bool IsReadOnly => false;
-    public void Add( string key, byte[] value )
+    public ImmutableDictionary<string, ImmutableArray<byte>> Snapshot() => _items;
+    public void Add( string key, ImmutableArray<byte> value )
     {
-        _items.Add( key, value );
-        Revision ++;
+        if ( _items.ContainsKey( key ) )
+        {
+            throw new ArgumentException( "Duplicate resource: " + key, nameof( key ) );
+        }
+        this[ key ] = value;
     }
     public bool Remove( string key )
     {
-        if ( !_items.Remove( key ) )
+        if ( !_items.ContainsKey( key ) )
             return false;
+        _items = _items.Remove( key );
         Revision ++;
         return true;
     }
@@ -36,15 +47,27 @@ public sealed class ResourceMap:IDictionary<string, byte[]>, IReadOnlyDictionary
     {
         if ( Count == 0 )
             return;
-        _items.Clear();
+        _items = _items.Clear();
         Revision ++;
     }
+    internal void ShareUnchanged( ImmutableDictionary<string, ImmutableArray<byte>> source )
+    {
+        var shared = source.ToBuilder();
+        foreach ( var ( path, bytes ) in _items )
+        {
+            if ( !source.TryGetValue( path, out var original ) || !original.AsSpan().SequenceEqual( bytes.AsSpan() ) )
+            {
+                shared[ path ] = bytes;
+            }
+        }
+        foreach ( var path in source.Keys.Where( path => !_items.ContainsKey( path ) ) )
+        {
+            shared.Remove( path );
+        }
+        _items = shared.ToImmutable();
+    }
     public bool ContainsKey( string key ) => _items.ContainsKey( key );
-    public bool TryGetValue( string key, out byte[] value ) => _items.TryGetValue( key, out value! );
-    public void Add( KeyValuePair<string, byte[]> item ) => Add( item.Key, item.Value );
-    public bool Contains( KeyValuePair<string, byte[]> item ) => ( ( ICollection<KeyValuePair<string, byte[]>> ) _items ).Contains( item );
-    public bool Remove( KeyValuePair<string, byte[]> item ) => Contains( item ) && Remove( item.Key );
-    public void CopyTo( KeyValuePair<string, byte[]>[] array, int index ) => ( ( ICollection<KeyValuePair<string, byte[]>> ) _items ).CopyTo( array, index );
-    public IEnumerator<KeyValuePair<string, byte[]>> GetEnumerator() => _items.GetEnumerator();
+    public bool TryGetValue( string key, out ImmutableArray<byte> value ) => _items.TryGetValue( key, out value );
+    public IEnumerator<KeyValuePair<string, ImmutableArray<byte>>> GetEnumerator() => _items.GetEnumerator();
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }

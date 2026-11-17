@@ -1,8 +1,4 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Layout;
-using Avalonia.Media;
-using BookProof.Core;
 using AngleSharp.Dom;
 
 namespace BookProof.App;
@@ -21,12 +17,7 @@ public sealed partial class StudioWindow
             Orientation = Orientation.Horizontal,
             Spacing = 4
         };
-        foreach ( var id in new[]
-        {
-            "body",
-            "heading-1",
-            "quote"
-        } )
+        foreach ( var id in new[] { "body", "heading-1", "quote" } )
         {
             var style = styles.First( s => s.Id == id );
             var button = Cmd( "select-style:" + style.Id, style.Name );
@@ -81,11 +72,7 @@ public sealed partial class StudioWindow
         };
         var modify = Cmd( "modify-style", "Modify…", "stylesheet" );
         var create = Cmd( "new-style", "New…", "plus" );
-        foreach ( var button in new[]
-        {
-            modify,
-            create
-        } )
+        foreach ( var button in new[] { modify, create } )
         {
             button.MinHeight = 24;
             button.Padding = new Thickness( 6, 1 );
@@ -93,11 +80,7 @@ public sealed partial class StudioWindow
         cards.Children.Add( new StackPanel
         {
             Spacing = 2,
-            Children =
-            {
-                choices,
-                Row( modify, create )
-            }
+            Children = { choices, Row( modify, create ) }
         } );
         return cards;
     }

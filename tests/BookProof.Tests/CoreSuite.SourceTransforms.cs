@@ -235,7 +235,7 @@ async () =>
         {
             var profile = new ValidationProfile();
             var book = await Html( "<p class='book-class' id='other'>Book</p>" );
-            book.Resources[ "styles/site.css" ] = Encoding.UTF8.GetBytes( ".style-only { color: red; background: url('image.svg'); } /* .ghost {} */ @media screen { [title='.fake'] .nested { color: blue; } }" );
+            book.Resources[ "styles/site.css" ] = [ .. Encoding.UTF8.GetBytes( ".style-only { color: red; background: url('image.svg'); } /* .ghost {} */ @media screen { [title='.fake'] .nested { color: blue; } }" ) ];
             var catalog = SourceCompletionCatalog.Capture( book, profile, "Text/chapter.xhtml" ) with
             {
                 Paths = [ "Text/chapter.xhtml", "Images/cover & page.png", "Text/notes.xhtml" ],
@@ -248,10 +248,7 @@ async () =>
                 var source = header + fragment.Replace( "|", "" );
                 return SourceCompletion.Suggest( catalog, source, "Text/chapter.xhtml", header.Length + mark );
             }
-            Check( At( "<ul><|>" )!.Entries.Select( e => e.Text ).SequenceEqual( new[]
-            {
-                "li"
-            } ) );
+            Check( At( "<ul><|>" )!.Entries.Select( e => e.Text ).SequenceEqual( new[] { "li" } ) );
             Check( At( "<p><st|rong>" )!.Entries.Single().Text == "strong" );
             var range = At( "<p><st|rong>" )!;
             Check( range.End - range.Start == 6 );
@@ -296,7 +293,7 @@ async () =>
             buffer.Discard();
             Check( buffer.Draft == valid && buffer.Error == null && buffer.Diagnostic == null );
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-            book.Resources[ "book.xhtml" ] = Encoding.UTF8.GetBytes( bad );
+            book.Resources[ "book.xhtml" ] = [ .. Encoding.UTF8.GetBytes( bad ) ];
             var imported = await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, imported );

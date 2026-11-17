@@ -21,7 +21,6 @@ book?.Resources.Revision ?? 0,
 book?.Metadata.ToArray() ?? [] );
         internal bool Matches( BookStamp? other ) => other != null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
     }
-    private readonly SnapshotAssets _originalAssets = new(), _revisionAssets = new();
     private BookStamp? _original, _revision;
     private CompareOptions? _options;
     private string? _profile;
@@ -41,8 +40,6 @@ book?.Metadata.ToArray() ?? [] );
         Validation = new();
         OriginalPages = [];
         _original = _revision = null;
-        _originalAssets.Clear();
-        _revisionAssets.Clear();
         _options = null;
         _profile = null;
     }
@@ -58,8 +55,8 @@ book?.Metadata.ToArray() ?? [] );
         var validate = booksChanged || profile != _profile || forceValidation;
         if ( !compare && !validate )
             return true;
-        var original = project.Before is { } left ? BookSnapshot.Capture( left, _originalAssets, ct ):null;
-        var revision = project.After is { } right ? BookSnapshot.Capture( right, _revisionAssets, ct ):null;
+        var original = project.Before is { } left ? BookSnapshot.Capture( left, ct ):null;
+        var revision = project.After is { } right ? BookSnapshot.Capture( right, ct ):null;
         if ( original == null && revision == null )
         {
             Comparison = null;

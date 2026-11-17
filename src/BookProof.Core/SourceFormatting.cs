@@ -72,10 +72,7 @@ public static class SourceFormatting
                 var empty = raw.EndsWith( "/>", StringComparison.Ordinal );
                 var tail = empty ? "/>":">";
                 var formatted = new StringBuilder( raw[ .. nameEnd ] );
-                var tokens = new List<SourceFormatToken>
-                {
-                    new( 0, 0, nameEnd )
-                };
+                var tokens = new List<SourceFormatToken> { new( 0, 0, nameEnd ) };
                 var attributes = Attributes.Matches( raw[ nameEnd .. ] ).Cast<Match>().ToArray();
                 foreach ( var attribute in attributes )
                 {

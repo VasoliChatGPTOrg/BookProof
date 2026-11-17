@@ -19,10 +19,7 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
     }
     private static SourceDiagnostic At( string source, int line, int column, string rule, string message )
     {
-        var starts = new List<int>
-        {
-            0
-        };
+        List<int> starts = [ 0 ];
         for ( var i = 0; i < source.Length; i ++ )
         {
             if ( source[ i ] == '\r' )

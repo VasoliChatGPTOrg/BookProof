@@ -1,9 +1,9 @@
 namespace BookProof.Core;
 
-internal sealed class TransactionHistory<T>( Func<T, IEnumerable<byte[]>> assets, int limit, long byteLimit )
+internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<byte>>> assets, int limit, long byteLimit )
 {
     private readonly LinkedList<T> _undo = [], _redo = [];
-    private readonly Dictionary<byte[], int> _references = new( ReferenceEqualityComparer.Instance );
+    private readonly Dictionary<ImmutableArray<byte>, int> _references = [];
     public int Count => _undo.Count + _redo.Count;
     public long Bytes { get; private set; }
     public int Dropped { get; private set; }
@@ -59,13 +59,13 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<byte[]>> assets
             var count = _references.GetValueOrDefault( bytes ) + ( add ? 1:- 1 );
             if ( add && count == 1 )
             {
-                Bytes += bytes.LongLength;
+                Bytes += bytes.Length;
             }
 
             if ( count == 0 )
             {
                 _references.Remove( bytes );
-                Bytes -= bytes.LongLength;
+                Bytes -= bytes.Length;
             }
             else
             {

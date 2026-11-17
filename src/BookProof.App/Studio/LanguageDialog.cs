@@ -1,8 +1,4 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Layout;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -20,12 +16,7 @@ internal sealed class LanguageDialog:StudioDialog
         var initial = current == null ? LanguageMode.Inherit:current.Length == 0 ? LanguageMode.Unknown:LanguageMode.Tag;
         var setting = Register( "LanguageMode", new ComboBox
         {
-            ItemsSource = new[]
-            {
-                "Language tag",
-                "Inherit from parent",
-                "Unknown language (empty attributes)"
-            },
+            ItemsSource = new[] { "Language tag", "Inherit from parent", "Unknown language (empty attributes)" },
             SelectedIndex = ( int ) initial,
             HorizontalAlignment = HorizontalAlignment.Stretch
         }, "Language setting" );
@@ -37,26 +28,16 @@ internal sealed class LanguageDialog:StudioDialog
         var summary = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         };
         var error = Register( "LanguageError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             IsVisible = false,
-            Classes =
-            {
-                "studio-file-error"
-            }
+            Classes = { "studio-file-error" }
         }, "Language validation error" );
         var shortcuts = StudioControls.Row();
-        foreach ( var ( label, value ) in new[]
-        {
-            ( "Serbian (Latin)", "sr-Latn" ),
-            ( "Serbian (Cyrillic)", "sr-Cyrl" )
-        } )
+        foreach ( var ( label, value ) in new[] { ( "Serbian (Latin)", "sr-Latn" ), ( "Serbian (Cyrillic)", "sr-Cyrl" ) } )
         {
             var button = new Button
             {
@@ -89,10 +70,7 @@ internal sealed class LanguageDialog:StudioDialog
         {
             Content = "Apply to target",
             IsDefault = true,
-            Classes =
-            {
-                "studio-primary"
-            }
+            Classes = { "studio-primary" }
         }, "Apply language to target" );
         var cancel = CancelButton();
         apply.Click += ( _, _ ) =>
@@ -131,20 +109,14 @@ internal sealed class LanguageDialog:StudioDialog
         {
             Text = path,
             TextTrimming = TextTrimming.CharacterEllipsis,
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         };
         Describe( file, path );
         var inherited = new TextBlock
         {
             Text = "Inherited XHTML language: " + ( target.InheritedLanguage == null ? "none declared":target.InheritedLanguage.Length == 0 ? "unknown":target.InheritedLanguage ),
             TextWrapping = TextWrapping.Wrap,
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         };
         var fields = new StackPanel
         {
@@ -173,10 +145,7 @@ internal sealed class LanguageDialog:StudioDialog
             {
                 Text = "Existing lang and xml:lang disagree; applying a tag sets both to the chosen value.",
                 TextWrapping = TextWrapping.Wrap,
-                Classes =
-                {
-                    "studio-file-error"
-                }
+                Classes = { "studio-file-error" }
             } );
         }
 

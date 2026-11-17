@@ -136,12 +136,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "find-next" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( editor.SelectedText == "Find <em>across</em> markup &amp; text" && buffer.Draft == draft && book.GetDocumentSource( "second.xhtml" ) != draft );
-            foreach ( var query in new[]
-            {
-                "AttributeUnique",
-        "HiddenUnique",
-        "CommentUnique"
-            } )
+            foreach ( var query in new[] { "AttributeUnique", "HiddenUnique", "CommentUnique" } )
             {
                 RunFind( studio, query, 0 );
                 Check( list.ItemCount == 0 );
@@ -233,30 +228,13 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
             var preserved = other.Draft;
             Find<ComboBox>( studio, "StudioFindRepresentation" ).SelectedIndex = 1;
-            foreach ( var side in new[]
+            foreach ( var side in new[] { BookSide.Original, BookSide.Revision } )
             {
-                BookSide.Original,
-        BookSide.Revision
-            } )
-            {
-                foreach ( var scope in new[]
+                foreach ( var scope in new[] { BookViewScope.CurrentHtml, BookViewScope.EntireEpub } )
                 {
-                    BookViewScope.CurrentHtml,
-            BookViewScope.EntireEpub
-                } )
-                {
-                    foreach ( var flow in new[]
+                    foreach ( var flow in new[] { DocumentFlow.Pages, DocumentFlow.Continuous } )
                     {
-                        DocumentFlow.Pages,
-                DocumentFlow.Continuous
-                    } )
-                    {
-                        foreach ( var editorView in new[]
-                        {
-                            EditorView.Code,
-                    EditorView.Design,
-                    EditorView.Split
-                        } )
+                        foreach ( var editorView in new[] { EditorView.Code, EditorView.Design, EditorView.Split } )
                         {
                             var context = $"{side}/{scope}/{flow}/{editorView}";
                             var path = side == BookSide.Revision ? "book.xhtml":"second.xhtml";
@@ -367,12 +345,7 @@ internal sealed partial class GuiSuite
             var unrelated = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
             studio.Session.UpdateDraft( unrelated, "<html" );
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p id='keep'>Target <span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text</p></body></html>";
-            foreach ( var editor in new[]
-            {
-                "code",
-        "design",
-        "split"
-            } )
+            foreach ( var editor in new[] { "code", "design", "split" } )
             {
                 studio.Session.UpdateDraft( buffer, source );
                 studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -616,11 +589,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             var book = studio.Session.Project.After!;
             var bytes = Snapshot( book );
-            foreach ( var theme in new[]
-            {
-                "theme-light",
-        "theme-dark"
-            } )
+            foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).ToArray();

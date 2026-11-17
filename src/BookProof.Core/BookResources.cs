@@ -62,7 +62,7 @@ public sealed partial class Book
                 media.StartsWith( "image/", StringComparison.OrdinalIgnoreCase ) ? ResourceGroup.Images:
                 media.StartsWith( "font/", StringComparison.OrdinalIgnoreCase ) || media.Contains( "font", StringComparison.OrdinalIgnoreCase ) ? ResourceGroup.Fonts:
                 path == PackagePath || path == "mimetype" || path.StartsWith( "META-INF/", StringComparison.Ordinal ) || extension is ".opf" or ".ncx" or ".xml" ? ResourceGroup.Package:ResourceGroup.Other;
-            var length = document?.Dirty == true ? Encoding.UTF8.GetByteCount( document.Serialize() ):resource.Value.LongLength;
+            var length = document?.Dirty == true ? Encoding.UTF8.GetByteCount( document.Serialize() ):resource.Value.Length;
             var isText = isContent || media.StartsWith( "text/", StringComparison.OrdinalIgnoreCase ) || media.EndsWith( "+xml", StringComparison.OrdinalIgnoreCase ) || media == "application/xml";
             return new BookResource( path, group, media, length, order.TryGetValue( path, out var index ) ? index:null, isText, isContent );
         } ).OrderBy( r => r.Group ).ThenBy( r => r.SpineIndex ?? int.MaxValue ).ThenBy( r => r.Path, StringComparer.Ordinal ).ToArray();

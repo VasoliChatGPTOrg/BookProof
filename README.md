@@ -18,6 +18,8 @@ dotnet run --project src/BookProof.App -- --demo
 ```
 
 Before committing C#, run `python3 scripts/format_code.py` (add `--write` to fix).
+Short array/collection initializers may stay inline; prefer `List<int> lines = [ 0 ];`
+when the target type is clear. Executable blocks retain the repository brace policy.
 Measure cleanup with `python3 scripts/measure_codebase.py --baseline 9c505b3`;
 syntax tokens and line density are primary, identifier length is not a size penalty.
 
@@ -89,6 +91,8 @@ checks; ARM64 is cross-published without claiming native execution coverage.
 
 Core owns parsing, DOM-linked projections, comparison, edits, validation, navigation
 and project storage. App owns native controls, AvaloniaEdit and PDFium/Skia rendering.
+Book resources expose immutable byte arrays; replace a resource explicitly instead
+of modifying returned bytes. Resource snapshots share a persistent immutable map.
 There is no web-server/Electron wrapper. Dependencies and bundled font licenses are
 listed in [third-party notices](THIRD-PARTY-NOTICES.md).
 

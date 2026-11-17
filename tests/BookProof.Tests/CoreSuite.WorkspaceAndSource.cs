@@ -34,13 +34,84 @@ async () =>
             release.Set();
             Check( !await old && await current && firstSource == source && analysis.Validation.Version == 2 );
         } );
+        await Test( "Resources expose immutable content and revisions track observable changes across every read path",
+() =>
+        {
+            var resources = new ResourceMap();
+            byte[] input = [ 1, 2, 3 ];
+            resources.Add( "asset.bin", [ .. input ] );
+            var original = resources[ "asset.bin" ];
+            var snapshot = resources.Snapshot();
+            input[ 0 ] = 99;
+            var copy = original.ToArray();
+            copy[ 1 ] = 99;
+            Check( original.SequenceEqual( new byte[] { 1, 2, 3 } ) && resources.Revision == 1 );
+            var reads = new[]
+            {
+                original, resources.Values.Single(), resources.Single().Value
+            };
+            Check( resources.TryGetValue( "asset.bin", out var found ) && found == original );
+            foreach ( var read in reads )
+            {
+                try
+                {
+                    ( ( IList<byte> ) read )[ 0 ] = 8;
+                    throw new Exception( "Resource storage was writable through a collection interface." );
+                }
+                catch ( NotSupportedException )
+                {
+                }
+            }
+            resources[ "asset.bin" ] = [ 1, 2, 3 ];
+            Check( resources.Revision == 1 && resources[ "asset.bin" ] == original && ReferenceEquals( snapshot, resources.Snapshot() ) );
+            resources[ "asset.bin" ] = original.SetItem( 1, 7 );
+            Check( resources.Revision == 2 && original[ 1 ] == 2 && snapshot[ "asset.bin" ][ 1 ] == 2 && resources[ "asset.bin" ][ 1 ] == 7 );
+            try
+            {
+                resources[ "asset.bin" ] = default;
+                throw new Exception( "Uninitialized immutable content was accepted." );
+            }
+            catch ( ArgumentException )
+            {
+            }
+            Check( resources.Revision == 2 && !resources.Remove( "missing" ) );
+            resources.Clear();
+            resources.Clear();
+            Check( resources.Revision == 3 && resources.Count == 0 );
+            return Task.CompletedTask;
+        } );
+        await Test( "Immutable resource versions freeze navigation inputs and invalidate comparison only on replacement",
+async () =>
+        {
+            var project = new ReviewProject
+            {
+                Before = await Sample( "original.html" ),
+                After = await Sample( "revision.epub" )
+            };
+            byte[] input = [ 1, 2, 3 ];
+            var book = project.After;
+            book.Resources[ "asset.bin" ] = [ .. input ];
+            var analysis = new ReviewAnalysis();
+            await analysis.PrepareAsync( project, 1 );
+            var captured = NavigationInput.Capture( book, [] );
+            var revision = book.Resources.Revision;
+            input[ 0 ] = 8;
+            book.Resources[ "asset.bin" ] = [ 1, 2, 3 ];
+            Check( book.Resources.Revision == revision && analysis.IsComparisonCurrent( project ) );
+            await analysis.PrepareAsync( project, 2 );
+            Check( analysis.ComparisonRuns == 1 && analysis.ValidationRuns == 1 );
+            book.Resources[ "asset.bin" ] = book.Resources[ "asset.bin" ].SetItem( 0, 9 );
+            Check( book.Resources.Revision == revision + 1 && !analysis.IsComparisonCurrent( project ) && captured.Resources[ "asset.bin" ][ 0 ] == 1 );
+            await analysis.PrepareAsync( project, 3 );
+            Check( analysis.IsComparisonCurrent( project ) && analysis.ComparisonRuns == 2 && analysis.ValidationRuns == 2 );
+        } );
         await Test( "Committed snapshots share unchanged assets and retain independent bytes after caller mutation",
 async () =>
         {
             var book = await Sample( "revision.epub" );
             var asset = new byte[ 1024 * 1024 ];
             new Random( 47 ).NextBytes( asset );
-            book.Resources[ "large.bin" ] = asset;
+            book.Resources[ "large.bin" ] = [ .. asset ];
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, book );
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
@@ -49,8 +120,12 @@ async () =>
                 session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>asset{round}</p></body>" ) );
                 await session.ApplyDraftsAsync();
             }
-            Check( session.HistoryCount == 3 && session.HistoryBytes < 2L * asset.Length );
+            var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
+            style.Properties[ "color" ] = "#334455";
+            await session.ModifyStyleAsync( style );
+            Check( session.HistoryCount == 4 && session.HistoryBytes < 2L * asset.Length );
             asset[ 0 ] ^= 255;
+            await session.UndoAsync();
             await session.UndoAsync();
             Check( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
         } );
@@ -123,7 +198,7 @@ async () =>
                 await growing.ApplyDraftsAsync();
             }
             Check( growing.HistoryCount == 2 );
-            growing.Project.After!.Resources[ "oversize.bin" ] = new byte[ 100_000 ];
+            growing.Project.After!.Resources[ "oversize.bin" ] = [ .. new byte[ 100_000 ] ];
             await growing.UndoAsync();
             Check( growing.CanRedo && !growing.CanUndo && growing.HistoryCount == 1 && growing.HistoryBytes > 50_000, "Oversize Undo must preserve its immediate Redo instead of a more distant Undo." );
             await growing.RedoAsync();
@@ -290,10 +365,7 @@ async () =>
                 var loaded = await ReviewProject.LoadAsync( path );
                 Check( loaded.Workspace.ActivePath == null && loaded.Workspace.OpenDocuments[ BookSide.Original ].Count == 0 && loaded.Workspace.ResourceFor( BookSide.Original, loaded.Before! ) == null && loaded.Workspace.ViewFor( BookSide.Original, "closed.html" ).SelectionStart == 4 && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
                 loaded.Workspace.ActivePath = "closed.html";
-                Check( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[]
-                {
-                    "closed.html"
-                } ) );
+                Check( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[] { "closed.html" } ) );
             }
             finally
             {
@@ -392,11 +464,7 @@ async () =>
                 var loaded = await ReviewProject.LoadAsync( path );
                 Check( !loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Count == 0 && loaded.Reviewed.SetEquals( project.Reviewed ) && loaded.PdfVerifications.Single() == proof && loaded.PdfRegions.Single() == region && loaded.PageMapping.Offset == 3 && loaded.PageMapping.Anchors.SequenceEqual( project.PageMapping.Anchors ) && loaded.Profile.AllowedClasses.SetEquals( project.Profile.AllowedClasses ) && loaded.Profile.AllowedCssProperties.SetEquals( project.Profile.AllowedCssProperties ) && loaded.Profile.AllowInlineStyles && loaded.Options == options );
                 var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
-                Check( restored.Editor == EditorView.Split && restored.ActiveSubview == EditorView.Code && restored.Selection!.Anchor.SourceOffset == 20 && restored.Selection.Active.SourceOffset == 8 && restored.CodeReading?.Fraction == .25 && restored.DesignReading?.Fraction == .5 && loaded.Workspace.Documents.ContainsKey( "Revision:nav.xhtml" ) && loaded.Workspace.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
-                {
-                    "nav.xhtml",
-            "book.xhtml"
-                } ) && loaded.Workspace.PdfView.ViewportY == .4 && loaded.Workspace.PdfView.Zoom == 1.3 );
+                Check( restored.Editor == EditorView.Split && restored.ActiveSubview == EditorView.Code && restored.Selection!.Anchor.SourceOffset == 20 && restored.Selection.Active.SourceOffset == 8 && restored.CodeReading?.Fraction == .25 && restored.DesignReading?.Fraction == .5 && loaded.Workspace.Documents.ContainsKey( "Revision:nav.xhtml" ) && loaded.Workspace.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "nav.xhtml", "book.xhtml" } ) && loaded.Workspace.PdfView.ViewportY == .4 && loaded.Workspace.PdfView.Zoom == 1.3 );
                 Check( loaded.PdfBytes!.SequenceEqual( pdf ) && before.Resources.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && after.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && ComparisonEngine.Compare( loaded.Before!, loaded.After!, loaded.Options ).Changes.Select( item => item.Fingerprint ).SequenceEqual( comparison.Changes.Select( item => item.Fingerprint ) ) );
             }
             finally
@@ -493,11 +561,7 @@ async () =>
             state.LayoutPresets[ WorkspaceLayoutKind.Compare ] = preset;
             var normal = WorkspaceLayouts.NormalizePresets( state.LayoutPresets );
             var copy = normal[ WorkspaceLayoutKind.Compare ];
-            Check( copy.Tools.NavigatorWidth == 520 && copy.Tools.InspectorWidth == 250 && copy.Tools.BottomHeight == 90 && copy.Tools.ToolTab == 3 && copy.TwoWayWeights.SequenceEqual( new[]
-            {
-                .25,
-        .75
-            } ) && copy.Sources[ BookSide.Revision ].SplitRatio == .85 );
+            Check( copy.Tools.NavigatorWidth == 520 && copy.Tools.InspectorWidth == 250 && copy.Tools.BottomHeight == 90 && copy.Tools.ToolTab == 3 && copy.TwoWayWeights.SequenceEqual( new[] { .25, .75 } ) && copy.Sources[ BookSide.Revision ].SplitRatio == .85 );
             copy.Tools.NavigatorWidth = 200;
             copy.Sources[ BookSide.Revision ].Editor = EditorView.Code;
             Check( preset.Tools.NavigatorWidth == 999 && preset.Sources[ BookSide.Revision ].Editor == EditorView.Split );
@@ -1012,13 +1076,7 @@ async () =>
             Directory.CreateDirectory( directory );
             var path = Path.Combine( directory, "input.bookproof" );
             var copy = Path.Combine( directory, "copy.bookproof" );
-            var attachment = new byte[]
-            {
-                0,
-        1,
-        255,
-        17
-            };
+            var attachment = new byte[] { 0, 1, 255, 17 };
             try
             {
                 await project.SaveAsync( path );
@@ -1222,7 +1280,7 @@ async () =>
         {
             var book = await Html( "<p id='a'>Text</p>" );
             var path = book.AllDocuments.Single().Path;
-            book.Resources[ "folder/other file.xhtml" ] = Encoding.UTF8.GetBytes( "<r id='a b'/>" );
+            book.Resources[ "folder/other file.xhtml" ] = [ .. Encoding.UTF8.GetBytes( "<r id='a b'/>" ) ];
             Check( SourceNavigation.Resolve( book, path, "#a" ) == new LocalSourceTarget( path, "a" ) );
             Check( SourceNavigation.Resolve( book, path, "folder/other%20file.xhtml#a%20b" ) == new LocalSourceTarget( "folder/other file.xhtml", "a b" ) );
             foreach ( var value in new[]
@@ -1254,11 +1312,7 @@ async () =>
             var range = SourceNavigation.FindId( text, "a b" );
             Check( text.Substring( range.Offset, range.Length ) == "<p id='a b' title='>'>" );
             Check( SourceNavigation.FindId( "<HTML><P ID=foo>hello", "foo", html:true ).Offset == 6 );
-            foreach ( var source in new[]
-            {
-                "<r/>",
-        "<r><p id='a'/><p id='a'/></r>"
-            } )
+            foreach ( var source in new[] { "<r/>", "<r><p id='a'/><p id='a'/></r>" } )
             {
                 var rejected = false;
                 try

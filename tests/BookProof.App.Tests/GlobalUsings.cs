@@ -1,3 +1,4 @@
+global using System.Collections.Immutable;
 global using System.Reflection;
 global using System.Runtime.Versioning;
 global using Avalonia;

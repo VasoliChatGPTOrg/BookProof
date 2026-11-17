@@ -120,7 +120,6 @@ public sealed partial class EditingSession
     public long ChangeVersion { get; private set; }
     public bool HasDrafts => Buffers.Any( b => b.Modified );
     private readonly TransactionHistory<Snapshot> _history;
-    private readonly SnapshotAssets _snapshotAssets = new();
     private bool _acceptingBuffers;
     public bool CanUndo => _history.CanUndo;
     public bool CanRedo => _history.CanRedo;
@@ -171,7 +170,6 @@ public sealed partial class EditingSession
         {
             Project.After = book;
             _history.Clear();
-            _snapshotAssets.Clear();
         }
         Workspace.OpenDocuments.Remove( side );
         foreach ( var buffer in _buffers.Where( buffer => buffer.Side == side ) )
@@ -358,7 +356,7 @@ public sealed partial class EditingSession
         Touch();
         RefreshCleanBuffers();
     }
-    private Snapshot Capture( Book book, CancellationToken ct ) => new( BookSnapshot.Capture( book, _snapshotAssets, ct ), [ .. Project.Reviewed ] );
+    private Snapshot Capture( Book book, CancellationToken ct ) => new( BookSnapshot.Capture( book, ct ), [ .. Project.Reviewed ] );
     private void RefreshCleanBuffers()
     {
         AcceptBuffers( () =>

@@ -31,11 +31,7 @@ return 0;
 Dictionary<string, Summary> Measure( string? revision )
 {
     var paths = revision == null
-        ? new[]
-        {
-            "src",
-            "tests"
-        }.Where( folder => Directory.Exists( Path.Combine( root, folder ) ) )
+        ? new[] { "src", "tests" }.Where( folder => Directory.Exists( Path.Combine( root, folder ) ) )
             .SelectMany( folder => Directory.GetFiles( Path.Combine( root, folder ), "*", SearchOption.AllDirectories ) )
             .Select( path => Path.GetRelativePath( root, path ).Replace( '\\', '/' ) )
         :Git( "ls-tree", "-rz", "--name-only", revision, "--", "src", "tests" ).Split( '\0', StringSplitOptions.RemoveEmptyEntries );

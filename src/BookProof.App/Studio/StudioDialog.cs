@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Controls;
 
 namespace BookProof.App;
 

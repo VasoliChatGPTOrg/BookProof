@@ -1,9 +1,6 @@
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -50,10 +47,7 @@ true );
         };
         tab.ContextMenu = new ContextMenu
         {
-            Items =
-            {
-                close
-            }
+            Items = { close }
         };
         tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = !FileWriteInProgress && !_closingDocument;
         AttachDocumentTabOrdering( tab, location );
@@ -131,12 +125,7 @@ true );
                 State.ActiveResources.Remove( location.Side );
             }
 
-            foreach ( var readings in new[]
-            {
-                State.ReadingResources,
-                State.CodeReadingResources,
-                State.DesignReadingResources
-            } )
+            foreach ( var readings in new[] { State.ReadingResources, State.CodeReadingResources, State.DesignReadingResources } )
             {
                 if ( readings.GetValueOrDefault( location.Side ) == location.Path )
                 {
@@ -179,10 +168,7 @@ true );
             MinHeight = 220,
             CanResize = true,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes =
-            {
-                "studio"
-            }
+            Classes = { "studio" }
         };
         var panel = new Grid
         {

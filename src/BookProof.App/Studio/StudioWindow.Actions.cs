@@ -1,9 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -761,10 +758,7 @@ async id =>
         var dialog = new Window
         {
             Name = "StudioUnsavedDialog",
-            Classes =
-            {
-                "studio"
-            },
+            Classes = { "studio" },
             Title = "Unsaved project",
             Width = 460,
             SizeToContent = SizeToContent.Height,

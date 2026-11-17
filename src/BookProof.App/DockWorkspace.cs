@@ -1,10 +1,6 @@
-using Avalonia;
 using Avalonia.Automation;
-using BookProof.Core;
-using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.VisualTree;
 
 namespace BookProof.App;
@@ -255,11 +251,7 @@ public sealed partial class DockWorkspace
         var header = new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Children =
-            {
-                label,
-                menuButton
-            }
+            Children = { label, menuButton }
         };
         return header;
     }
@@ -417,20 +409,14 @@ public sealed partial class DockWorkspace
             MinWidth = 340,
             MinHeight = 250,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes =
-            {
-                "studio"
-            }
+            Classes = { "studio" }
         };
         var panel = new DockPanel();
         var header = new Border
         {
             Child = Header( pane ),
             Padding = new Thickness( 10, 6 ),
-            Classes =
-            {
-                "studio-source"
-            }
+            Classes = { "studio-source" }
         };
         DockPanel.SetDock( header, Avalonia.Controls.Dock.Top );
         panel.Children.Add( header );

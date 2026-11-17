@@ -1,5 +1,3 @@
-using Avalonia.Controls;
-
 namespace BookProof.App;
 
 internal sealed class InputGate

@@ -1,8 +1,3 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-using BookProof.Core;
-
 namespace BookProof.App;
 
 internal sealed class PdfReferenceImage:Image

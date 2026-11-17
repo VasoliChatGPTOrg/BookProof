@@ -1,10 +1,7 @@
 global using static BookProof.App.StudioControls;
 
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Layout;
-using Avalonia.Media;
 
 namespace BookProof.App;
 
@@ -85,11 +82,7 @@ internal static class StudioControls
     internal static Control Labeled( string label, Control control ) => new StackPanel
     {
         Spacing = 4,
-        Children =
-        {
-            Text( label, "muted" ),
-            control
-        }
+        Children = { Text( label, "muted" ), control }
     };
     internal static WrapPanel Wrap( params Control[] controls )
     {
@@ -123,10 +116,7 @@ internal static class StudioControls
 
     internal static Border Surface( Control control ) => new()
     {
-        Classes =
-        {
-            "studio-surface"
-        },
+        Classes = { "studio-surface" },
         BorderThickness = new Thickness( 1 ),
         CornerRadius = new CornerRadius( 4 ),
         Child = control

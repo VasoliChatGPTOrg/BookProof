@@ -1,13 +1,9 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using System.Text.Json;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -92,10 +88,7 @@ public sealed partial class StudioWindow:Window
         var status = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
-            Classes =
-            {
-                "studio-status"
-            },
+            Classes = { "studio-status" },
             Margin = new Thickness( 8, 0 )
         };
         GlobalStatus = Named( "StudioStatus", ChromeText( "Design preview · no book actions · local processing", "muted" ) );
@@ -108,10 +101,7 @@ public sealed partial class StudioWindow:Window
             Height = 24,
             MinHeight = 24,
             Padding = new Thickness( 4, 0 ),
-            Classes =
-            {
-                "studio-status-action"
-            }
+            Classes = { "studio-status-action" }
         } );
         Track( "validation", ValidationStatus );
         var messages = new Grid
@@ -138,10 +128,7 @@ public sealed partial class StudioWindow:Window
         Track( "zoom-reset", resetZoom );
         ZoomSlider.ContextMenu = new ContextMenu
         {
-            Items =
-            {
-                resetZoom
-            }
+            Items = { resetZoom }
         };
         PositionStatus = Named( "StudioPositionStatus", Text( "", "muted" ) );
         PositionStatus.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -196,10 +183,7 @@ Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus =
     {
         var tabs = Named( "StudioNavigator", new TabControl
         {
-            Classes =
-            {
-                "studio-tool-tabs"
-            }
+            Classes = { "studio-tool-tabs" }
         } );
         var changes = new Grid
         {
@@ -211,10 +195,7 @@ Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus =
         var list = Named( "StudioChanges", new ListBox
         {
             SelectedIndex = 0,
-            Classes =
-            {
-                "studio-changes"
-            }
+            Classes = { "studio-changes" }
         } );
         var entries = new[]
         {
@@ -279,10 +260,7 @@ new StackPanel
         Track( "refresh-outline", refresh );
         tree.ContextMenu = new ContextMenu
         {
-            Items =
-            {
-                refresh
-            }
+            Items = { refresh }
         };
         tree.Items.Add( new TreeViewItem
         {
@@ -349,10 +327,7 @@ new StackPanel
         var documents = DocumentTabs = Named( "StudioDocumentTabs", new TabControl
         {
             SelectedIndex = 0,
-            Classes =
-            {
-                "studio-documents"
-            }
+            Classes = { "studio-documents" }
         } );
         documents.Items.Add( new TabItem
         {
@@ -416,17 +391,11 @@ new StackPanel
         {
             Text = "No selected change.",
             TextWrapping = TextWrapping.Wrap,
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         } ) );
         var tabs = Named( "StudioInspectorTabs", new TabControl
         {
-            Classes =
-            {
-                "studio-tool-tabs"
-            }
+            Classes = { "studio-tool-tabs" }
         } );
         var fields = new StackPanel
         {
@@ -437,10 +406,7 @@ new StackPanel
         {
             Text = "Select a paragraph to inspect or style it.",
             TextWrapping = TextWrapping.Wrap,
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         } ) );
         fields.Children.Add( InspectorField( "Style", Named( "StudioInspectorStyle", new ComboBox
         {
@@ -513,10 +479,7 @@ new StackPanel
             {
                 Text = "Open a revision to validate it.",
                 TextWrapping = TextWrapping.Wrap,
-                Classes =
-                {
-                    "studio-muted"
-                }
+                Classes = { "studio-muted" }
             } )
         } );
         stack.Children.Add( BuildPdfInspector() );
@@ -530,10 +493,7 @@ new StackPanel
     {
         var tabs = Named( "StudioToolTabs", new TabControl
         {
-            Classes =
-            {
-                "studio-tool-tabs"
-            }
+            Classes = { "studio-tool-tabs" }
         } );
         var correction = new Grid
         {
@@ -579,10 +539,7 @@ new ScrollViewer
                             Text = "No revision validated.",
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness( 8 ),
-                Classes =
-                {
-                    "studio-muted"
-                }
+                Classes = { "studio-muted" }
                         } ),
             BuildSourceDiagnostics(),
             problems
@@ -672,10 +629,7 @@ new ScrollViewer
         {
             Content = new Border
             {
-                Classes =
-                {
-                    "studio-paper"
-                },
+                Classes = { "studio-paper" },
                 Child = text,
                 Margin = new Thickness( 7 ),
                 MinHeight = 560
@@ -702,10 +656,7 @@ new ScrollViewer
             Row( Cmd( "pdf-previous", "Previous PDF page", "previous" ), Text( "7 / 286" ), Cmd( "pdf-next", "Next PDF page", "next" ), Choice( "PDF zoom", "Fit width", "100%", "150%" ) ),
             At( new Border
             {
-                Classes =
-                {
-                    "studio-scan"
-                },
+                Classes = { "studio-scan" },
                 Margin = new Thickness( 7 ),
                 Child = Paper( false, false )
             }, 1 )
@@ -729,10 +680,7 @@ new ScrollViewer
         Place( header, file, 0, 1 );
         var heading = new Border
         {
-            Classes =
-            {
-                "studio-source"
-            },
+            Classes = { "studio-source" },
             Padding = new Thickness( 10, 5 ),
             Child = header
         };
@@ -797,10 +745,7 @@ new ScrollViewer
             Padding = new Thickness( 8, 5 ),
             MinHeight = 30,
             VerticalAlignment = VerticalAlignment.Center,
-            Classes =
-            {
-                primary ? "studio-primary":"studio-command"
-            }
+            Classes = { primary ? "studio-primary":"studio-command" }
         };
         if ( id is "open-revision" or "previous" or "next" or "reviewed" )
         {
@@ -845,10 +790,7 @@ new ScrollViewer
         }
         return new Menu
         {
-            Items =
-            {
-                parent
-            },
+            Items = { parent },
             VerticalAlignment = VerticalAlignment.Center
         };
     }
@@ -876,10 +818,7 @@ new ScrollViewer
             StrokeThickness = 1.75,
             StrokeLineCap = PenLineCap.Round,
             StrokeJoin = PenLineJoin.Round,
-            Classes =
-            {
-                "studio-icon"
-            }
+            Classes = { "studio-icon" }
         };
         if ( role != null )
         {

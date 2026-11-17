@@ -2,7 +2,7 @@ namespace BookProof.Core;
 
 public static partial class SourceSearch
 {
-    public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, byte[]>> resources, int limit = 1000, CancellationToken ct = default, SourceSearchOptions? options = null )
+    public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = 1000, CancellationToken ct = default, SourceSearchOptions? options = null )
     {
         if ( limit < 1 )
         {
@@ -41,7 +41,7 @@ public static partial class SourceSearch
             var lines = valid.ToDictionary( d => d.Path, d => SourceText.LineStarts( d.Source, ct ), StringComparer.Ordinal );
             var input = new NavigationInput( "Rendered search",
 valid.Select( d => new NavigationDocument( d.Path, d.Source, true ) ).ToArray(),
-resources.GetValueOrDefault( group.Key ) ?? new Dictionary<string, byte[]>() );
+resources.GetValueOrDefault( group.Key ) ?? new Dictionary<string, ImmutableArray<byte>>() );
             using var map = new NavigationMap( group.Key == BookSide.Original ? input:null, group.Key == BookSide.Revision ? input:null, ct );
             var text = map.ProjectionText( group.Key ) ?? "";
             foreach ( var ( offset, length ) in SearchMatches( text, query, settings, pattern, ct ) )

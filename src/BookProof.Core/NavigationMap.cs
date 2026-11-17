@@ -3,14 +3,14 @@ using AngleSharp.Dom;
 namespace BookProof.Core;
 
 public sealed record NavigationDocument( string Path, string Source, bool InSpine );
-public sealed record NavigationInput( string Name, IReadOnlyList<NavigationDocument> Documents, IReadOnlyDictionary<string, byte[]> Resources )
+public sealed record NavigationInput( string Name, IReadOnlyList<NavigationDocument> Documents, IReadOnlyDictionary<string, ImmutableArray<byte>> Resources )
 {
     public static NavigationInput Capture( Book book, IEnumerable<SourceBuffer> buffers )
     {
         var drafts = buffers.ToDictionary( b => b.Path, b => b.ValidPreview, StringComparer.Ordinal );
         return new( book.Name,
 book.AllDocuments.Select( d => new NavigationDocument( d.Path, drafts.GetValueOrDefault( d.Path ) ?? d.Serialize(), book.Documents.Contains( d ) ) ).ToArray(),
-            new Dictionary<string, byte[]>( book.Resources, StringComparer.Ordinal ) );
+            book.Resources.Snapshot() );
     }
 }
 public sealed record NavigationTarget( DocumentLocation Location, bool Approximate, string Detail );

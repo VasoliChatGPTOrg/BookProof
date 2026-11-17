@@ -1,10 +1,6 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -39,23 +35,14 @@ internal sealed class FindPanel:ToolPanel
         Margin = new Thickness( 8 );
         _scope = Named( "StudioFindScope", new ComboBox
         {
-            ItemsSource = new[]
-            {
-                "Current document",
-                "Revision EPUB",
-                "Changes"
-            },
+            ItemsSource = new[] { "Current document", "Revision EPUB", "Changes" },
             SelectedIndex = 0,
             Width = 155
         } );
         AutomationProperties.SetName( _scope, "Search target" );
         _representation = Named( "StudioFindRepresentation", new ComboBox
         {
-            ItemsSource = new[]
-            {
-                "Raw source",
-                "Rendered text"
-            },
+            ItemsSource = new[] { "Raw source", "Rendered text" },
             SelectedIndex = 0,
             Width = 140
         } );
@@ -104,10 +91,7 @@ internal sealed class FindPanel:ToolPanel
         {
             Text = "Select a search target and enter text.",
             TextWrapping = TextWrapping.Wrap,
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         } );
         Place( this, _status, 1 );
         Results = Named( "StudioFindResults", new ListBox

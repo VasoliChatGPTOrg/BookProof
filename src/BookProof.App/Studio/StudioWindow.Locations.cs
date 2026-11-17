@@ -1,4 +1,3 @@
-using BookProof.Core;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App;

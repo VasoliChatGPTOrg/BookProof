@@ -27,10 +27,7 @@ internal sealed partial class GuiSuite
             Check( commands.Count == 0 && find.Selected == null );
             Check( find.MoveSelection( - 1 ) && find.Selected == second && commands.Count == 0 );
             find.Results.SelectedItem = first;
-            Check( commands.SequenceEqual( new[]
-            {
-                "find-selected"
-            } ) );
+            Check( commands.SequenceEqual( new[] { "find-selected" } ) );
             find.ShowResults( [], "No matches" );
             Check( find.Selected == null && commands.Count == 1 && !find.MoveSelection( 1 ) );
             ( ( ComboBox ) names.Find( "StudioFindScope" )! ).SelectedIndex = 2;
@@ -161,7 +158,7 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", "<p id='duplicate-problem'>😀 One</p>\r\n<p id='duplicate-problem' data-check='x'>Two</p><p hidden='hidden'>Hidden</p></body>" );
             const string cssPath = "problem.css";
-            book.Resources[ cssPath ] = System.Text.Encoding.UTF8.GetBytes( "p.unused-problem{display:none}" );
+            book.Resources[ cssPath ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p.unused-problem{display:none}" ) ];
             source = source.Replace( "</head>", "<link rel='stylesheet' href='problem.css'/></head>" );
             var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
             var ns = package.Root!.Name.Namespace;
@@ -169,7 +166,7 @@ internal sealed partial class GuiSuite
         new System.Xml.Linq.XAttribute( "id", "problem-css" ),
         new System.Xml.Linq.XAttribute( "href", cssPath ),
         new System.Xml.Linq.XAttribute( "media-type", "text/css" ) ) );
-            book.Resources[ book.PackagePath! ] = System.Text.Encoding.UTF8.GetBytes( package.ToString() );
+            book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
             Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             var baseline = Snapshot( book );

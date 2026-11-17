@@ -1,10 +1,6 @@
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -59,10 +55,7 @@ new ListBox
                         {
                             Text = row.Source?.Location ?? row.Location + " · book-wide finding",
                     TextWrapping = TextWrapping.Wrap,
-                    Classes =
-                    {
-                        "studio-muted"
-                    }
+                    Classes = { "studio-muted" }
                         }
                     }
                 };
@@ -108,13 +101,7 @@ new ListBox
         };
         _filter = Named( "StudioProblemFilter", new ComboBox
         {
-            ItemsSource = new[]
-            {
-                "All severities",
-                "Errors",
-                "Warnings",
-                "Suggestions"
-            },
+            ItemsSource = new[] { "All severities", "Errors", "Warnings", "Suggestions" },
             SelectedIndex = 0,
             Width = 145
         } );
@@ -143,21 +130,13 @@ new ListBox
         _counts = Named( "StudioProblemCounts", new TextBlock
         {
             Margin = new Thickness( 8, 7, 0, 0 ),
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         } );
         Children.Add( new WrapPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,
             Margin = new Thickness( 8, 0, 8, 4 ),
-            Children =
-            {
-                _filter,
-                _open,
-                _counts
-            }
+            Children = { _filter, _open, _counts }
         } );
         Place( this, _list, 1 );
     }

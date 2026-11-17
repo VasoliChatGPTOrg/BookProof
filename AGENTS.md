@@ -24,6 +24,10 @@
 - Place braces on new lines. Control-flow bodies require braces except a single
   simple return, break or continue; keep else-if chains flat. Automatic properties
   stay on one line. Simple expression bodies and using declarations remain appropriate.
+- Short array/collection initializers may share one line. Prefer collection
+  expressions such as `List<int> positions = [ 0 ];` when the target type is clear.
+- Common UI framework imports live in BookProof.App/GlobalUsings.cs. Keep native
+  editor aliases explicit where they distinguish AvaloniaEdit from the Core editor.
 - Put spaces inside nonempty parentheses and square brackets; empty pairs are
   `()` and `[]`. Space binary/assignment/ternary operators and lambda/expression
   arrows. Logical negation and null-forgiving `!` attach to their operand.
@@ -32,6 +36,8 @@
   the component that owns the policy. Use shared constants for shared limits.
 - Prefer guard clauses and shallow nesting. Choose descriptive domain names;
   reasonable longer names are encouraged, not penalized by size metrics.
+- Keep methods focused on one responsibility. Separate traversal, ordering and
+  annotation policy; make shared mutable accumulation state an explicit small owner.
 - Apply .editorconfig and the repository style command before committing C#.
   IDE settings cover supported rules; the style command covers the remaining
   operator spacing and exact brace exceptions.

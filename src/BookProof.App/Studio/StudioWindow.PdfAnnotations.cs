@@ -1,8 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia;
-using BookProof.Core;
 using System.Text.Json;
 
 namespace BookProof.App;
@@ -177,10 +173,7 @@ comparison.Options.Scope );
             TextWrapping = TextWrapping.Wrap,
             TextTrimming = TextTrimming.CharacterEllipsis,
             MaxLines = 4,
-            Classes =
-            {
-                "studio-muted"
-            }
+            Classes = { "studio-muted" }
         } );
         _pdfInspectorPrevious = Named( "StudioInspectorPdfPrevious", PdfIconButton( "pdf-previous", "Previous PDF page", "previous" ) );
         _pdfInspectorNext = Named( "StudioInspectorPdfNext", PdfIconButton( "pdf-next", "Next PDF page", "next" ) );
@@ -213,13 +206,7 @@ comparison.Options.Scope );
         {
             Spacing = 8,
             Margin = new Thickness( 0, 8 ),
-            Children =
-            {
-                _pdfInspectorStatus,
-                _pdfInspectorPreview,
-                controls,
-                _pdfInspectorRetry
-            }
+            Children = { _pdfInspectorStatus, _pdfInspectorPreview, controls, _pdfInspectorRetry }
         };
         _pdfInspector = Named( "StudioInspectorPdf", new Expander
         {

@@ -1,5 +1,3 @@
-using Avalonia.Controls;
-
 namespace BookProof.App;
 
 internal abstract class ToolPanel( NameScope names ):Grid

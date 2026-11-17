@@ -1,6 +1,5 @@
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using BookProof.Core;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App;

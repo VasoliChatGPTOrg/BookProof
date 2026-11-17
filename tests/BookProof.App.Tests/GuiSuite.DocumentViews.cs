@@ -55,10 +55,7 @@ internal sealed partial class GuiSuite
             }
             revision.Update( "<html" );
             Check( failed && updates == 0 && revision.Error != null && revision.Draft == "<html" );
-            Check( revisionHost.Content == null && releases.SequenceEqual( new[]
-            {
-                BookSide.Revision, BookSide.Revision
-            } ) && workspaceReleases == 0 );
+            Check( revisionHost.Content == null && releases.SequenceEqual( new[] { BookSide.Revision, BookSide.Revision } ) && workspaceReleases == 0 );
             Check( views[ BookSide.Original ].Host == originalHost && views.IsCurrent( original, originalEditor ) && ReferenceEquals( originalModel, views[ original.Side ].SourceModel( original, null ) ) );
             Check( views[ BookSide.Revision ].Host == null && views[ BookSide.Revision ].CodeScroll == null && views[ BookSide.Revision ].Editors.Count == 0 && views[ BookSide.Revision ].DesignBlocks.Count == 0 && views[ BookSide.Revision ].DesignScrolls.Count == 0 && views[ BookSide.Revision ].DesignRevisions.Count == 0 );
             Check( !ReferenceEquals( revisionModel, views[ revision.Side ].SourceModel( revision, null ) ) );
@@ -75,10 +72,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            foreach ( var invalid in new[]
-            {
-                false, true
-            } )
+            foreach ( var invalid in new[] { false, true } )
             {
                 var retired = studio.Views[ buffer.Side ].Editors[ buffer.Path ];
                 var draft = invalid ? "<html":buffer.Draft + "<!-- active draft -->";

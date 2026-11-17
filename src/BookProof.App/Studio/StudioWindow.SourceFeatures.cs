@@ -1,11 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
-using BookProof.Core;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App;
@@ -89,11 +85,7 @@ line =>
         return new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
-            Children =
-            {
-                editor,
-                AtOverview( overview )
-            }
+            Children = { editor, AtOverview( overview ) }
         };
         static Control AtOverview( Control control )
         {

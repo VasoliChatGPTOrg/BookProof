@@ -19,10 +19,7 @@ public sealed partial class NavigationMap
             var actual = model.LocationAtSource( side, point.Path, raw );
             if ( actual.BlockIndex != point.BlockIndex || actual.TextOffset != point.TextOffset || ProjectionOffset( actual ) != offset )
                 return null;
-            return Array.AsReadOnly( new[]
-            {
-                new SourceTextRange( raw, 0 )
-            } );
+            return Array.AsReadOnly( new[] { new SourceTextRange( raw, 0 ) } );
         }
         var ranges = new List<SourceTextRange>();
         string? path = null;

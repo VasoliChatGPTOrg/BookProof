@@ -1,7 +1,6 @@
 using System.Xml.Linq;
 using System.Xml;
-using Avalonia.Media;
-using AvaloniaEdit;
+using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Highlighting;
 using AvaloniaEdit.Highlighting.Xshd;
 

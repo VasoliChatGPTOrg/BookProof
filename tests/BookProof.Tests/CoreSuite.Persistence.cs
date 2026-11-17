@@ -78,12 +78,7 @@ async () =>
                 After = await Sample( "revision.epub" ),
                 Reviewed = [ "retained" ]
             };
-            foreach ( var kind in new[]
-            {
-                "legacy",
-        "future",
-        "malformed"
-            } )
+            foreach ( var kind in new[] { "legacy", "future", "malformed" } )
             {
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
@@ -197,11 +192,7 @@ async () =>
 async () =>
         {
             Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
-            foreach ( var encoding in new[]
-            {
-                Encoding.GetEncoding( 1250 ),
-        Encoding.Unicode
-            } )
+            foreach ( var encoding in new[] { Encoding.GetEncoding( 1250 ), Encoding.Unicode } )
             {
                 var text = "<html><head><meta charset='" + encoding.WebName + "'/></head><body><p>č ć š ж</p></body></html>";
                 if ( encoding.CodePage == 1250 )
@@ -281,11 +272,7 @@ async () =>
 async () =>
         {
             Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
-            foreach ( var encoding in new[]
-            {
-                Encoding.GetEncoding( 1250 ),
-        Encoding.Unicode
-            } )
+            foreach ( var encoding in new[] { Encoding.GetEncoding( 1250 ), Encoding.Unicode } )
             {
                 var source = "<html><head><meta charset='" + encoding.WebName + "'/></head><body><p>č ć ž</p></body></html>";
                 var raw = encoding.GetPreamble().Concat( encoding.GetBytes( source ) ).ToArray();
@@ -474,11 +461,7 @@ async () =>
                     File.CreateSymbolicLink( alias, input );
                     var linkedDirectory = Path.Combine( directory, "linked" );
                     Directory.CreateSymbolicLink( linkedDirectory, directory );
-                    foreach ( var path in new[]
-                    {
-                        alias,
-                Path.Combine( linkedDirectory, "input.epub" )
-                    } )
+                    foreach ( var path in new[] { alias, Path.Combine( linkedDirectory, "input.epub" ) } )
                     {
                         var rejected = false;
                         try
@@ -581,11 +564,7 @@ async () =>
             var book = await Book.LoadBytesAsync( "catalog.epub", memory.ToArray() );
             var catalog = book.GetResourceCatalog();
             Check( catalog.Count == book.Resources.Count && catalog.Select( r => r.Path ).Distinct().Count() == catalog.Count );
-            Check( catalog.Where( r => r.SpineIndex != null ).Select( r => r.Path ).SequenceEqual( new[]
-            {
-                "OPS/b.xhtml",
-        "OPS/a.xhtml"
-            } ) );
+            Check( catalog.Where( r => r.SpineIndex != null ).Select( r => r.Path ).SequenceEqual( new[] { "OPS/b.xhtml", "OPS/a.xhtml" } ) );
             Check( catalog.Single( r => r.Path == "OPS/nav.xhtml" ) is { Group:ResourceGroup.Text, IsContent:true, SpineIndex:null } );
             Check( catalog.Single( r => r.Path == "OPS/strange-style" ) is { Group:ResourceGroup.Styles, IsText:true } );
             Check( catalog.Single( r => r.Path == "OPS/strange-image" ) is { Group:ResourceGroup.Images, IsText:false, ByteLength:3 } );
@@ -607,7 +586,7 @@ async () =>
             var book = await Html( "<p>Short</p>" );
             book.Resources[ "image.png" ] = [ 0xff, 0x80 ];
             book.Resources[ "font.woff2" ] = [ 0x80, 0xff ];
-            book.Resources[ "main.css" ] = Encoding.UTF8.GetBytes( "p { color: blue; }" );
+            book.Resources[ "main.css" ] = [ .. Encoding.UTF8.GetBytes( "p { color: blue; }" ) ];
             var projection = TextProjection.Build( book, new CompareOptions() );
             TextEditor.Replace( projection, 0, 5, "Longer committed text" );
             var catalog = book.GetResourceCatalog();

@@ -1,8 +1,5 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.VisualTree;
 using Avalonia.Threading;
-using BookProof.Core;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App;

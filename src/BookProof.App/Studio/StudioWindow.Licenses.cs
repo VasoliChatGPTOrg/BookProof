@@ -1,7 +1,3 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
@@ -33,10 +29,7 @@ public sealed partial class StudioWindow
             MinWidth = 480,
             MinHeight = 320,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes =
-            {
-                "studio"
-            },
+            Classes = { "studio" },
             Content = tabs
         };
         await dialog.ShowDialog( this );

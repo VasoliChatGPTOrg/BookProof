@@ -70,7 +70,7 @@ async output =>
             {
                 foreach ( var ( name, data ) in Before.Resources.Where( r => r.Key != Before.Documents[ 0 ].Path ) )
                 {
-                    await Write( "before-assets/" + name, data );
+                    await Write( "before-assets/" + name, data.AsMemory() );
                 }
             }
 
@@ -78,7 +78,7 @@ async output =>
             {
                 foreach ( var ( name, data ) in After.Resources.Where( r => r.Key != After.Documents[ 0 ].Path ) )
                 {
-                    await Write( "after-assets/" + name, data );
+                    await Write( "after-assets/" + name, data.AsMemory() );
                 }
             }
 
@@ -92,7 +92,7 @@ async output =>
                 await Write( name, data );
             }
 
-            async Task Write( string name, byte[] data )
+            async Task Write( string name, ReadOnlyMemory<byte> data )
             {
                 if ( !written.Add( name ) )
                 {
@@ -231,10 +231,10 @@ async output =>
                     var resource = Book.NormalizePath( entry.FullName[ prefix.Length .. ] );
                     if ( resource != book.Documents[ 0 ].Path )
                     {
-                        book.Resources[ resource ] = ( await Read( entry.FullName ) )!;
+                        book.Resources[ resource ] = [ .. ( await Read( entry.FullName ) )! ];
                     }
                 }
-                await book.AttachStylesAsync();
+                book.AttachStyles();
             }
         }
 

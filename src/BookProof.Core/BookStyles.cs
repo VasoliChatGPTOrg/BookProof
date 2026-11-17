@@ -61,11 +61,7 @@ public static class BookStyles
             var tags = group.Select( x => x.Tag ).Distinct( StringComparer.Ordinal ).ToArray();
             var tag = tags.Length == 1 && Tags.Contains( tags[ 0 ] ) ? tags[ 0 ]:null;
             var style = new NamedStyle( "class:" + token, token, tag, token, [] );
-            foreach ( var selector in new[]
-            {
-                "." + NamedStyle.CssIdentifier( token ),
-                style.Selector
-            }.Distinct() )
+            foreach ( var selector in new[] { "." + NamedStyle.CssIdentifier( token ), style.Selector }.Distinct() )
             {
                 if ( rules.TryGetValue( selector, out var properties ) )
                 {
@@ -189,7 +185,7 @@ public static class BookStyles
 
         var styles = managed.Styles.Where( s => s.Id != style.Id ).Append( style ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
         var path = managed.Path ?? NewPath( book );
-        book.Resources[ path ] = Encoding.UTF8.GetBytes( Serialize( styles ) );
+        book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( Serialize( styles ) ) ];
         var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
         var manifest = package.Descendants().First( e => e.Name.LocalName == "manifest" );
         if ( !manifest.Elements().Any( e => Book.ResolvePath( book.PackagePath!, ( string? ) e.Attribute( "href" ) ?? "" ) == path ) )
@@ -202,7 +198,7 @@ public static class BookStyles
             }
 
             manifest.Add( new XElement( manifest.Name.Namespace + "item", new XAttribute( "id", id ), new XAttribute( "href", Relative( book.PackagePath!, path ) ), new XAttribute( "media-type", "text/css" ) ) );
-            book.Resources[ book.PackagePath! ] = Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) );
+            book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) ) ];
         }
         foreach ( var document in book.AllDocuments )
         {
@@ -282,7 +278,7 @@ public static class BookStyles
     {
         foreach ( var ( path, bytes ) in book.Resources.Where( r => r.Key.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) ) )
         {
-            var css = Encoding.UTF8.GetString( bytes );
+            var css = Encoding.UTF8.GetString( bytes.AsSpan() );
             var legacy = css.StartsWith( LegacyHeader, StringComparison.Ordinal );
             var header = legacy ? LegacyHeader:Header;
             if ( !css.StartsWith( header, StringComparison.Ordinal ) )

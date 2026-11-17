@@ -10,23 +10,20 @@ internal sealed partial class CoreSuite
             {
                 RequireXhtml = true
             };
-            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, byte[]>>
+            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>
             {
                 {
                     BookSide.Revision,
-            new Dictionary<string, byte[]>
+            new Dictionary<string, ImmutableArray<byte>>
                     {
                         {
                             "styles/site.css",
-                    Encoding.UTF8.GetBytes( ".concealed { display: none; }" )
+                    [ .. Encoding.UTF8.GetBytes( ".concealed { display: none; }" ) ]
                         }
                     }
                 }
             };
-            var rendered = SourceSearch.FindRendered( new[]
-            {
-                input
-            }, "A bold & čĆ", resources );
+            var rendered = SourceSearch.FindRendered( new[] { input }, "A bold & čĆ", resources );
             var hit = rendered.Matches.Single();
             Check( hit.Line == 2 && source.Substring( hit.Offset, hit.Length ) == "A <em>bold</em> &amp; čĆ" && hit.Excerpt.Contains( "A bold & čĆ" ) );
             Check( hit.Selection is { Anchor.BlockIndex:{ }, Active.BlockIndex:{ } } selection && selection.Active.TextOffset - selection.Anchor.TextOffset == 11 && selection.Anchor.SourceOffset == hit.Offset && selection.Active.SourceOffset == hit.Offset + hit.Length );
@@ -41,44 +38,25 @@ internal sealed partial class CoreSuite
         "<em>"
             } )
             {
-                Check( SourceSearch.Find( new[]
-                {
-                    input
-                }, query ).Matches.Count == 1 && SourceSearch.FindRendered( new[]
-                {
-                    input
-                }, query, resources ).Matches.Count == 0,
+                Check( SourceSearch.Find( new[] { input }, query ).Matches.Count == 1 && SourceSearch.FindRendered( new[] { input }, query, resources ).Matches.Count == 0,
 query );
             }
 
-            Check( SourceSearch.FindRendered( new[]
-            {
-                input
-            }, "NoteNeedle", resources ).Matches.Count == 1 );
-            var limited = SourceSearch.FindRendered( new[]
-            {
-                input
-            }, "Needle", resources, limit:1 );
+            Check( SourceSearch.FindRendered( new[] { input }, "NoteNeedle", resources ).Matches.Count == 1 );
+            var limited = SourceSearch.FindRendered( new[] { input }, "Needle", resources, limit:1 );
             Check( limited.Truncated && limited.Matches.Count == 1 );
             var broken = input with
             {
                 Path = "broken.xhtml",
                 Source = "<html><broken>"
             };
-            var validAndBroken = SourceSearch.FindRendered( new[]
-            {
-                input,
-        broken
-            }, "A bold", resources );
+            var validAndBroken = SourceSearch.FindRendered( new[] { input, broken }, "A bold", resources );
             Check( validAndBroken.Matches.Count == 1 && validAndBroken.SkippedResources.Single().StartsWith( "broken.xhtml:" ) );
             var noBlock = input with
             {
                 Source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body>Unsupported direct text</body></html>"
             };
-            Check( SourceSearch.FindRendered( new[]
-            {
-                noBlock
-            }, "Unsupported", resources ).Unmapped == 1 );
+            Check( SourceSearch.FindRendered( new[] { noBlock }, "Unsupported", resources ).Unmapped == 1 );
             var first = input with
             {
                 Path = "first.xhtml",
@@ -89,40 +67,24 @@ query );
                 Path = "next.xhtml",
                 Source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>firstword</p></body></html>"
             };
-            var cross = SourceSearch.FindRendered( new[]
-            {
-                first,
-        next
-            }, "lastword\nfirstword", resources );
+            var cross = SourceSearch.FindRendered( new[] { first, next }, "lastword\nfirstword", resources );
             Check( cross.Matches.Count == 0 && cross.Unmapped == 1 );
             var original = input with
             {
                 Side = BookSide.Original,
                 ReadOnly = true
             };
-            Check( SourceSearch.FindRendered( new[]
-            {
-                original
-            }, "A bold", resources ).Matches.Single().Document.ReadOnly );
+            Check( SourceSearch.FindRendered( new[] { original }, "A bold", resources ).Matches.Single().Document.ReadOnly );
             var cr = input with
             {
                 Source = source.Replace( "\r\n", "\r" )
             };
-            Check( SourceSearch.FindRendered( new[]
-            {
-                cr
-            }, "A bold", resources ).Matches.Single().Line == 2 && SourceSearch.Find( new[]
-            {
-                cr
-            }, "AttributeNeedle" ).Matches.Single().Line == 2 );
+            Check( SourceSearch.FindRendered( new[] { cr }, "A bold", resources ).Matches.Single().Line == 2 && SourceSearch.Find( new[] { cr }, "AttributeNeedle" ).Matches.Single().Line == 2 );
             using var cancel = new CancellationTokenSource();
             cancel.Cancel();
             try
             {
-                SourceSearch.FindRendered( new[]
-                {
-                    input
-                }, "Needle", resources, ct:cancel.Token );
+                SourceSearch.FindRendered( new[] { input }, "Needle", resources, ct:cancel.Token );
                 throw new Exception( "Ignored search cancellation" );
             }
             catch ( OperationCanceledException )
@@ -135,17 +97,11 @@ query );
         {
             var text = "Čaj čaj čajnik čaj_2 čaj2 čaj-čaj ć c\u0301 Жж жж";
             var input = new SourceSearchInput( BookSide.Revision, "source.txt", text, false );
-            int Count( string query, SourceSearchOptions? options = null ) => SourceSearch.Find( new[]
-            {
-                input
-            }, query, options:options ).Matches.Count;
+            int Count( string query, SourceSearchOptions? options = null ) => SourceSearch.Find( new[] { input }, query, options:options ).Matches.Count;
             Check( Count( "čaj" ) == 7 && Count( "čaj", new( MatchCase:true ) ) == 6 && Count( "čaj", new( WholeWord:true ) ) == 4 && Count( "čaj", new( true, true ) ) == 3 );
             Check( Count( "ć" ) == 1 && Count( "c", new( WholeWord:true ) ) == 0 && Count( "жж" ) == 2 && Count( "жж", new( MatchCase:true ) ) == 1 );
             Check( Count( "čaj(?:nik|_2|2)", new( UseRegex:true ) ) == 3 && Count( "čaj", new( WholeWord:true, UseRegex:true ) ) == 4 );
-            var zero = SourceSearch.Find( new[]
-            {
-                input
-            }, "(?=čaj)", options:new( UseRegex:true ) );
+            var zero = SourceSearch.Find( new[] { input }, "(?=čaj)", options:new( UseRegex:true ) );
             Check( zero.Matches.Count == 7 && zero.Matches.All( m => m.Length == 0 ) );
             try
             {
@@ -161,10 +117,7 @@ query );
             };
             try
             {
-                SourceSearch.Find( new[]
-                {
-                    slow
-                }, "^(a+)+$", options:new( UseRegex:true ) );
+                SourceSearch.Find( new[] { slow }, "^(a+)+$", options:new( UseRegex:true ) );
                 throw new Exception( "Unbounded regex completed" );
             }
             catch ( System.Text.RegularExpressions.RegexMatchTimeoutException )
@@ -176,16 +129,10 @@ query );
                 Source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Č<em>aj</em> čajnik</p></body></html>",
                 RequireXhtml = true
             };
-            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, byte[]>>();
-            var rendered = SourceSearch.FindRendered( new[]
-            {
-                html
-            }, "čaj", resources, options:new( WholeWord:true ) );
+            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>();
+            var rendered = SourceSearch.FindRendered( new[] { html }, "čaj", resources, options:new( WholeWord:true ) );
             Check( rendered.Matches.Count == 1 && rendered.Matches[ 0 ].Length > 3 );
-            var caret = SourceSearch.FindRendered( new[]
-            {
-                html
-            }, "(?=Čaj)", resources, options:new( MatchCase:true, UseRegex:true ) );
+            var caret = SourceSearch.FindRendered( new[] { html }, "(?=Čaj)", resources, options:new( MatchCase:true, UseRegex:true ) );
             Check( caret.Matches.Count == 1 && caret.Matches[ 0 ].Length == 0 && html.Source[ caret.Matches[ 0 ].Offset ] == 'Č' );
             return Task.CompletedTask;
         } );
@@ -295,7 +242,7 @@ async () =>
             var source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>" + body + "<!-- keep comment --><aside id='note' epub:type='footnote'><p>Note <em>body</em> &amp; stuff<a href='#ref' epub:type='backlink'>Back</a></p></aside></body></html>";
             session.UpdateDraft( buffer, source );
             var committed = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, byte[]>>
+            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>
             {
                 {
                     BookSide.Revision,
@@ -343,7 +290,7 @@ async () =>
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Needle &amp; &#x1F600; 😀</p><p>Next</p></body></html>";
             session.UpdateDraft( buffer, source );
-            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, byte[]>>();
+            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>();
             SourceSearchInput Input() => new( BookSide.Revision, buffer.Path, buffer.Draft, false )
             {
                 RequireXhtml = true

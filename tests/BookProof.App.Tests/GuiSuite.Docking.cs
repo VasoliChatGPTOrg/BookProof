@@ -405,19 +405,11 @@ internal sealed partial class GuiSuite
                         return Task.FromResult( "cancel" );
                     };
             Pump( studio.MoveDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 1 ) );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
-            {
-                "second.xhtml",
-        "book.xhtml"
-            } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.SelectionStart == 18 && source.SelectionLength == 4 && source.IsKeyboardFocusWithin && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
+            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.SelectionStart == 18 && source.SelectionLength == 4 && source.IsKeyboardFocusWithin && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
             studio.KeyPress( Key.PageUp, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             studio.KeyRelease( Key.PageUp, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             Pump( studio.DocumentTabActionTask );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
-            {
-                "book.xhtml",
-        "second.xhtml"
-            } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && Preserved( book, bytes ) );
+            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && Preserved( book, bytes ) );
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().First();
             tab.ContextMenu!.Items.OfType<MenuItem>().Single( item => item.Header as string == "Move tab right" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.DocumentTabActionTask );
@@ -441,11 +433,7 @@ internal sealed partial class GuiSuite
             studio.MouseMove( to );
             studio.MouseUp( to, MouseButton.Left );
             Pump( studio.DocumentTabActionTask );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
-            {
-                "second.xhtml",
-        "book.xhtml"
-            } ) && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.HasDrafts );
+            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
         Test( "Document tab opening restores cached selection keeps unrelated drafts and persists independent reordered groups",
@@ -578,10 +566,7 @@ internal sealed partial class GuiSuite
             Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath == null );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Pump( studio.RefreshLiveAsync() );
-            Check( studio.DocumentTabs.Items.Count == 1 && studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
-            {
-                "book.xhtml"
-            } ) );
+            Check( studio.DocumentTabs.Items.Count == 1 && studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "book.xhtml" } ) );
             studio.CloseTestSession();
         } );
     }

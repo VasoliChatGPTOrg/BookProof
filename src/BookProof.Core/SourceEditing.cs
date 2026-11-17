@@ -52,24 +52,11 @@ public sealed partial class Book
             OriginalHtml = source,
             Dom = dom
         };
-        // Attach styles on a staging book, so cancellation or parse failure cannot partially change the book.
-        var staging = new Book
-        {
-            Name = Name,
-            IsEpub = IsEpub,
-            OriginalBytes = []
-        };
-        foreach ( var pair in Resources )
-        {
-            staging.Resources.Add( pair.Key, pair.Value );
-        }
-
-        staging.Documents.Add( replacement );
-        await staging.AttachStylesAsync( ct );
+        AttachStyles( replacement, ct );
         ct.ThrowIfCancellationRequested();
         var documents = Documents.Contains( previous ) ? Documents:AuxiliaryDocuments;
         documents[ documents.IndexOf( previous ) ] = replacement;
-        Resources[ path ] = Encoding.UTF8.GetBytes( source );
+        Resources[ path ] = [ .. Encoding.UTF8.GetBytes( source ) ];
     }
 
     /// <summary>Parse source references rather than searching for heading text or duplicate identifiers.</summary>

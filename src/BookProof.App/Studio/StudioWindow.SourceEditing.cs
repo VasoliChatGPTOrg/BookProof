@@ -1,10 +1,7 @@
-using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Media;
 using AvaloniaEdit.CodeCompletion;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Editing;
-using BookProof.Core;
 using NativeEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App;

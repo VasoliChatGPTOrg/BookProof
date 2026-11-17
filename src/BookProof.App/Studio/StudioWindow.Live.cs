@@ -1,9 +1,5 @@
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Controls.Documents;
-using Avalonia.Media;
 using Avalonia.VisualTree;
-using BookProof.Core;
 using AngleSharp.Dom;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
@@ -413,10 +409,7 @@ true );
                 {
                     Text = buffer.Path + " · Preview shows last valid XHTML. Fix source errors to resume Design editing.",
                     TextWrapping = TextWrapping.Wrap,
-                    Classes =
-                    {
-                        "studio-muted"
-                    }
+                    Classes = { "studio-muted" }
                 } );
             }
 
@@ -512,11 +505,7 @@ true );
                 var cell = new Grid
                 {
                     Tag = display.Tag,
-                    Children =
-                    {
-                        display,
-                        edit
-                    }
+                    Children = { display, edit }
                 };
                 paneViews.DesignBlocks[ ( buffer.Path, index ) ] = cell;
                 display.AddHandler( Avalonia.Input.InputElement.PointerPressedEvent,
@@ -652,10 +641,7 @@ true );
         {
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness( 8, 4 ),
-            Classes =
-            {
-                "studio-preview-state"
-            }
+            Classes = { "studio-preview-state" }
         };
         var design = new Grid
         {
@@ -765,11 +751,7 @@ true );
             var start = 0;
             var mapped = positions?.TryGetValue( text, out start ) == true;
             var changes = mapped ? _liveComparison!.Changes.Where( c => start < ( side == BookSide.Original ? c.BeforeStart + c.BeforeLength:c.AfterStart + c.AfterLength ) && start + text.Data.Length > ( side == BookSide.Original ? c.BeforeStart:c.AfterStart ) ).ToArray():[];
-            var cuts = new SortedSet<int>
-            {
-                0,
-                text.Data.Length
-            };
+            var cuts = new SortedSet<int> { 0, text.Data.Length };
             foreach ( var change in changes )
             {
                 var a = ( side == BookSide.Original ? change.BeforeStart:change.AfterStart ) - start;

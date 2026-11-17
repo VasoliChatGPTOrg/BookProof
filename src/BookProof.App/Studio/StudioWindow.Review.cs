@@ -1,9 +1,5 @@
-using Avalonia.Controls;
 using Avalonia.Automation;
-using Avalonia;
 using Avalonia.Controls.Templates;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -61,10 +57,7 @@ public sealed partial class StudioWindow
                     Text = heading,
                     FontWeight = FontWeight.SemiBold,
                     TextWrapping = TextWrapping.Wrap,
-                    Classes =
-                    {
-                        "studio-change-group"
-                    }
+                    Classes = { "studio-change-group" }
                 } );
             }
 
@@ -166,13 +159,7 @@ new StackPanel
             button.Content = Row( Glyph( "reviewed" ), Text( label ) );
             Describe( button, label );
         }
-        foreach ( var id in new[]
-        {
-            "accept",
-            "reviewed",
-            "restore",
-            "apply-next"
-        } )
+        foreach ( var id in new[] { "accept", "reviewed", "restore", "apply-next" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -181,11 +168,7 @@ new StackPanel
         }
 
         var list = this.FindControl<ListBox>( "StudioChanges" )!;
-        foreach ( var id in new[]
-        {
-            "previous",
-            "next"
-        } )
+        foreach ( var id in new[] { "previous", "next" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -232,11 +215,7 @@ new StackPanel
             control.IsEnabled = State.ActivePath != null && !_pdfFocused;
         }
 
-        foreach ( var id in new[]
-        {
-            "view-split",
-            "view-design"
-        } )
+        foreach ( var id in new[] { "view-split", "view-design" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -244,11 +223,7 @@ new StackPanel
             }
         }
 
-        foreach ( var id in new[]
-        {
-            "pages",
-            "ruler"
-        } )
+        foreach ( var id in new[] { "pages", "ruler" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -257,12 +232,7 @@ new StackPanel
             }
         }
 
-        foreach ( var id in new[]
-        {
-            "current-html",
-            "entire-epub",
-            "continuous"
-        } )
+        foreach ( var id in new[] { "current-html", "entire-epub", "continuous" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -270,12 +240,7 @@ new StackPanel
             }
         }
 
-        foreach ( var id in new[]
-        {
-            "view-code",
-            "view-split",
-            "view-design"
-        } )
+        foreach ( var id in new[] { "view-code", "view-split", "view-design" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {

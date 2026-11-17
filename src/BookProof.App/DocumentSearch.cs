@@ -1,4 +1,4 @@
-using BookProof.Core;
+using System.Collections.Immutable;
 
 namespace BookProof.App;
 
@@ -18,7 +18,7 @@ internal sealed class DocumentSearch
         var inputs = new List<SourceSearchInput>();
         var skipped = new List<string>();
         var books = new Dictionary<BookSide, Book>();
-        var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, byte[]>>();
+        var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>();
         void Add( BookSide side, Book book, string path )
         {
             try
@@ -33,7 +33,7 @@ internal sealed class DocumentSearch
                 }
                 if ( request.Rendered && !resources.ContainsKey( side ) )
                 {
-                    resources[ side ] = new Dictionary<string, byte[]>( book.Resources, StringComparer.Ordinal );
+                    resources[ side ] = book.Resources.Snapshot();
                 }
 
                 inputs.Add( new( side, path, buffer?.Draft ?? document?.Serialize() ?? Book.Decode( book.Resources[ path ] ), side == BookSide.Original || document == null )

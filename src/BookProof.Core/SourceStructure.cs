@@ -183,11 +183,7 @@ public static class SourceStructure
             throw new InvalidDataException( "The source selection is out of date." );
         }
 
-        foreach ( var offset in new[]
-        {
-            anchor,
-            active
-        } )
+        foreach ( var offset in new[] { anchor, active } )
         {
             if ( offset > 0 && offset < source.Length && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] ) )
             {

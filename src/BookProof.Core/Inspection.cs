@@ -333,13 +333,7 @@ Detail:$"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters"
                 Issue( "Event handler", a.Name, location, "Error" );
             }
 
-            foreach ( var name in new[]
-            {
-                "src",
-                "href",
-                "poster",
-                "data"
-            } )
+            foreach ( var name in new[] { "src", "href", "poster", "data" } )
             {
                 var value = e.GetAttribute( name );
                 if ( value == null )

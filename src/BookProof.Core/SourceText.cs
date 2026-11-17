@@ -13,10 +13,7 @@ internal static class SourceText
 
     internal static int[] LineStarts( string source, CancellationToken ct = default )
     {
-        var lines = new List<int>
-        {
-            0
-        };
+        List<int> lines = [ 0 ];
         for ( var index = 0; index < source.Length; index ++ )
         {
             if ( ( index & 4095 ) == 0 )

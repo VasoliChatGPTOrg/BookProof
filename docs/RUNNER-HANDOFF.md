@@ -8,21 +8,29 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current task
 
-Continue technical-debt cleanup. Find/Problems panels and book-pane view resources
-now have independent owners. Source folding/matching no longer depends on the Window
-and shares LatestOperation cancellation. Retired editors cannot replace current drafts.
-The report records remaining rendering/workflow coupling and mutable compatibility APIs;
-these goals and the requested 20% syntax-token reduction remain open.
+Continue technical-debt cleanup. ResourceMap now stores immutable bytes in a
+persistent immutable map. Snapshot capture, navigation and search share frozen
+versions; text/style history shares unchanged storage without a separate copy cache.
+TextProjection.Build delegates to focused traversal, ordering and annotation methods
+(maximum 30 physical lines). Notes-only projection skips main-text tokenization.
+CSS attachment is synchronous and decorates a replacement document directly.
 
-The original size baseline is `9c505b3`; this round starts from `89c96d9`.
-Identifier/literal length and formatting compression do not reduce syntax-token size.
-Report nonblank lines and token density too. Current size: 163,373 application tokens,
-71 fewer this round but 0.55% above the original baseline.
+Find/Problems panels and book-pane resources already have separate owners. Remaining
+work includes Window rendering/workflow coupling, long loading methods, mutable DOMs,
+OriginalBytes/PdfBytes and persistence DTOs. The report records these acceptance limits;
+the requested 20% application-token reduction is still open.
+
+Original size baseline: `9c505b3`; this round: `ae92b36`. Identifier/literal length
+and formatting compression do not reduce syntax-token size. Current application:
+162,598 tokens (775 fewer this round; +0.07% from the original), 22,043 nonblank lines.
+Four UI global imports replace 187 repeated directives; native editor aliases
+remain explicit. All extracted implementation files stay inside the measured scope.
 
 SDK 11.0.100/C# 15 are pinned; application/tests target net10.0, tooling net11.0.
 Nullable analysis and warnings as errors are global in Directory.Build.props.
 Follow the corrected style: inline auto properties, empty `()`/`[]`, spaced `=>`,
-attached `!`, Allman executable bodies and the control-flow exceptions in AGENTS.md.
+attached `!`, compact short array/collection initializers and Allman executable bodies.
+Follow the control-flow exceptions in AGENTS.md.
 The root .editorconfig supplies Visual Studio and Rider/ReSharper rules; the style
 command covers remaining exceptions. Use modern C# features where they simplify design.
 
@@ -32,11 +40,12 @@ run and fix the full suite after ten features. Next feature checkpoint: **141**.
 
 ## Verification
 
-Verified locally: Release build with zero warnings/errors, 132 Core, 227 GUI,
-4 packaging and 16 CI policy/measurement/style checks. Supporting evidence and
+Verified locally: Release build with zero warnings/errors, 135 Core, 227 GUI,
+4 packaging and 17 CI policy/measurement/style checks. Supporting evidence and
 remote status are in the checkpoint. Workspace interruption did not lose the edits.
-Verified source: `87151af`; hosted run `44108614128` failed prepare with zero steps,
-and all downstream jobs were skipped. Remote tests did not execute.
+Projection compatibility: 624 comparisons against `ae92b36` preserve text, offsets,
+styles, blocks, pages, references and annotations. The committed regression covers
+all 24 option/scope combinations. Source/CI references are in the checkpoint.
 
 ```bash
 dotnet build BookProof.slnx -c Release -m:1 --no-restore --nologo

@@ -539,12 +539,7 @@ internal sealed partial class GuiSuite
             var paths = new List<Avalonia.Controls.Shapes.Path>();
             foreach ( var id in ids )
             {
-                foreach ( var size in new[]
-                {
-                    16d,
-            20d,
-            24d
-                } )
+                foreach ( var size in new[] { 16d, 20d, 24d } )
                 {
                     var icon = ( Viewbox ) studio.Glyph( id );
                     icon.Width = icon.Height = size;
@@ -561,10 +556,7 @@ internal sealed partial class GuiSuite
                 Width = 640,
                 Height = 480,
                 Content = panel,
-                Classes =
-                {
-                    "studio"
-                }
+                Classes = { "studio" }
             } );
             StudioAppearance.Apply( AppearancePreference.Light, false );
             gallery.Show();
@@ -614,10 +606,7 @@ internal sealed partial class GuiSuite
                 Width = 300,
                 Height = 360,
                 Content = panel,
-                Classes =
-                {
-                    "studio"
-                }
+                Classes = { "studio" }
             } );
             gallery.Show();
             foreach ( var ( preference, key ) in new[]
@@ -665,24 +654,11 @@ internal sealed partial class GuiSuite
                 Pump( task );
                 return task.GetAwaiter().GetResult();
             }
-            foreach ( var scope in new[]
+            foreach ( var scope in new[] { BookViewScope.CurrentHtml, BookViewScope.EntireEpub } )
             {
-                BookViewScope.CurrentHtml,
-        BookViewScope.EntireEpub
-            } )
-            {
-                foreach ( var flow in new[]
+                foreach ( var flow in new[] { DocumentFlow.Pages, DocumentFlow.Continuous } )
                 {
-                    DocumentFlow.Pages,
-            DocumentFlow.Continuous
-                } )
-                {
-                    foreach ( var view in new[]
-                    {
-                        "view-code",
-                "view-split",
-                "view-design"
-                    } )
+                    foreach ( var view in new[] { "view-code", "view-split", "view-design" } )
                     {
                         studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
                         studio.State.Scope = scope;

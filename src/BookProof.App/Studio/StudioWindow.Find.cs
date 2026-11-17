@@ -1,9 +1,5 @@
 using Avalonia.Automation;
-using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Media;
-using Avalonia;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -339,10 +335,7 @@ m ) ).ToArray();
             MinWidth = 600,
             MinHeight = 400,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes =
-            {
-                "studio"
-            }
+            Classes = { "studio" }
         };
         var names = new NameScope();
         NameScope.SetNameScope( dialog, names );
@@ -425,11 +418,7 @@ m ) ).ToArray();
             Orientation = Avalonia.Layout.Orientation.Horizontal,
             Spacing = 8,
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
-            Children =
-            {
-                cancel,
-                apply
-            }
+            Children = { cancel, apply }
         };
         Grid.SetRow( buttons, 2 );
         layout.Children.Add( buttons );

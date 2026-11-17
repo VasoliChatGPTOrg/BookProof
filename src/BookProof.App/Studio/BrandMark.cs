@@ -1,8 +1,5 @@
 using System.Xml.Linq;
-using Avalonia;
 using Avalonia.Automation;
-using Avalonia.Controls;
-using Avalonia.Media;
 using Avalonia.Platform;
 
 namespace BookProof.App;
@@ -16,20 +13,14 @@ internal static class BrandMark
         var mark = new Avalonia.Controls.Shapes.Path
         {
             Data = Geometry,
-            Classes =
-            {
-                "studio-brand-mark"
-            }
+            Classes = { "studio-brand-mark" }
         };
         var logo = new Border
         {
             Width = 26,
             Height = 26,
             CornerRadius = new CornerRadius( 4 ),
-            Classes =
-            {
-                "studio-logo"
-            },
+            Classes = { "studio-logo" },
             Child = new Viewbox
             {
                 Stretch = Stretch.Uniform,
@@ -37,10 +28,7 @@ internal static class BrandMark
                 {
                     Width = 24,
                     Height = 24,
-                    Children =
-                    {
-                        mark
-                    }
+                    Children = { mark }
                 }
             }
         };

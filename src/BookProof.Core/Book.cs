@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Text;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
@@ -113,7 +114,7 @@ public sealed partial class Book
                 await using var input = entry.Open();
                 using var memory = new MemoryStream();
                 await input.CopyToAsync( memory, ct );
-                book.Resources[ key ] = memory.ToArray();
+                book.Resources[ key ] = ImmutableCollectionsMarshal.AsImmutableArray( memory.ToArray() );
             }
             if ( !book.Resources.TryGetValue( "META-INF/container.xml", out var container ) )
             {
@@ -172,17 +173,12 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
         }
         else
         {
-            if ( !new[]
-            {
-                ".html",
-                ".htm",
-                ".xhtml"
-            }.Contains( System.IO.Path.GetExtension( name ).ToLowerInvariant() ) )
+            if ( !new[] { ".html", ".htm", ".xhtml" }.Contains( System.IO.Path.GetExtension( name ).ToLowerInvariant() ) )
             {
                 throw new InvalidDataException( "Choose an EPUB, HTML or XHTML file." );
             }
 
-            book.Resources[ name ] = bytes;
+            book.Resources[ name ] = [ .. bytes ];
             await book.AddDocumentAsync( name, Decode( bytes ), ct );
             if ( loadLocalAssets && sourcePath != null )
             {
@@ -200,7 +196,7 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
                 book.Metadata.Add( new MetadataItem( meta.GetAttribute( "name" )!, meta.GetAttribute( "content" ) ?? "", "HTML meta" ) );
             }
         }
-        await book.AttachStylesAsync( ct );
+        book.AttachStyles( ct );
         return book;
     }
 
@@ -216,28 +212,34 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
         } );
     }
 
-    public async Task AttachStylesAsync( CancellationToken ct = default )
+    public void AttachStyles( CancellationToken ct = default )
     {
         foreach ( var document in AllDocuments )
         {
-            foreach ( var link in document.Dom.QuerySelectorAll( "link[rel~='stylesheet'][href]" ) )
-            {
-                var href = link.GetAttribute( "href" )!;
-                if ( IsRemote( href ) )
-                    continue;
-                var path = ResolvePath( document.Path, href );
-                if ( !Resources.TryGetValue( path, out var bytes ) )
-                    continue;
-                if ( document.Dom.QuerySelectorAll( "style[data-bookproof-injected]" ).Any( x => x.GetAttribute( "data-bookproof-injected" ) == path ) )
-                    continue;
-                var style = document.Dom.CreateElement( "style" );
-                style.SetAttribute( "data-bookproof-injected", path );
-                style.TextContent = Decode( bytes );
-                document.Dom.Head?.AppendChild( style );
-            }
+            AttachStyles( document, ct );
         }
-        await Task.CompletedTask;
         ct.ThrowIfCancellationRequested();
+    }
+
+    private void AttachStyles( ContentDocument document, CancellationToken ct )
+    {
+        var resources = Resources.Snapshot();
+        foreach ( var link in document.Dom.QuerySelectorAll( "link[rel~='stylesheet'][href]" ) )
+        {
+            ct.ThrowIfCancellationRequested();
+            var href = link.GetAttribute( "href" )!;
+            if ( IsRemote( href ) )
+                continue;
+            var path = ResolvePath( document.Path, href );
+            if ( !resources.TryGetValue( path, out var bytes ) )
+                continue;
+            if ( document.Dom.QuerySelectorAll( "style[data-bookproof-injected]" ).Any( element => element.GetAttribute( "data-bookproof-injected" ) == path ) )
+                continue;
+            var style = document.Dom.CreateElement( "style" );
+            style.SetAttribute( "data-bookproof-injected", path );
+            style.TextContent = Decode( bytes );
+            document.Dom.Head?.AppendChild( style );
+        }
     }
 
     private async Task LoadHtmlAssetsAsync( string sourcePath, CancellationToken ct )
@@ -254,12 +256,19 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
                 continue;
             if ( File.Exists( full ) && new FileInfo( full ).Length < MaxFileSize )
             {
-                Resources[ key ] = await File.ReadAllBytesAsync( full, ct );
+                Resources[ key ] = ImmutableCollectionsMarshal.AsImmutableArray( await File.ReadAllBytesAsync( full, ct ) );
             }
         }
     }
 
     public Task<byte[]> ExportBytesAsync( CancellationToken ct = default ) => BookSnapshot.Capture( this, ct:ct ).ExportAsync( ct );
+
+    // These readers never expose or mutate immutable backing storage.
+    private static byte[] Storage( ImmutableArray<byte> bytes ) => ImmutableCollectionsMarshal.AsArray( bytes )
+        ?? throw new ArgumentException( "Resource content must be initialized.", nameof( bytes ) );
+    public static XDocument ReadXml( ImmutableArray<byte> bytes ) => ReadXml( Storage( bytes ) );
+    public static string Decode( ImmutableArray<byte> bytes ) => Decode( Storage( bytes ) );
+    public static string SourceEncodingName( ImmutableArray<byte> bytes ) => SourceEncodingName( Storage( bytes ) );
 
     public static XDocument ReadXml( byte[] bytes )
     {

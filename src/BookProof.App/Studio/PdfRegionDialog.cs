@@ -1,8 +1,3 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-using BookProof.Core;
-
 namespace BookProof.App;
 
 internal sealed class PdfRegionDialog:StudioDialog
@@ -60,10 +55,7 @@ internal sealed class PdfRegionDialog:StudioDialog
         {
             Content = "Set reference rectangle",
             IsDefault = true,
-            Classes =
-            {
-                "studio-primary"
-            }
+            Classes = { "studio-primary" }
         };
         Register( "RegionApply", apply );
         PdfReferenceRegion Candidate() => current with

@@ -1,10 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
-using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using Avalonia.Data;
-using Avalonia.Media;
-using BookProof.Core;
 
 namespace BookProof.App;
 
@@ -134,10 +131,7 @@ public sealed partial class StudioWindow
     {
         var tab = new TabItem
         {
-            Classes =
-            {
-                "studio-document-tab"
-            },
+            Classes = { "studio-document-tab" },
             Header = ChromeText( System.IO.Path.GetFileName( path ), maxWidth:190 ),
             MaxWidth = 230,
             Tag = new DocumentLocation( side, path )
@@ -175,11 +169,7 @@ new Binding( "Bounds.Width" )
         all.Click += ( _, _ ) => display.SelectAll();
         var menu = new ContextMenu
         {
-            Items =
-            {
-                copy,
-                all
-            }
+            Items = { copy, all }
         };
         menu.Opening += ( _, _ ) => copy.IsEnabled = display.CanCopy;
         display.ContextMenu = menu;

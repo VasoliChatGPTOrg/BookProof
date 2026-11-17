@@ -101,12 +101,7 @@ async () =>
 async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-            var bytes = new byte[]
-            {
-                1,
-        2,
-        3
-            };
+            var bytes = new byte[] { 1, 2, 3 };
             var project = new ReviewProject
             {
                 After = book,

@@ -1,4 +1,4 @@
-using AvaloniaEdit;
+using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Editing;
 
 namespace BookProof.App;

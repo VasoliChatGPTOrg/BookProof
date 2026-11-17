@@ -102,13 +102,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p lang='de' xml:lang='de'>text</p></body></html>";
-            foreach ( var change in new[]
-            {
-                "caret",
-        "profile",
-        "source",
-        "resource"
-            } )
+            foreach ( var change in new[] { "caret", "profile", "source", "resource" } )
             {
                 studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
                 Execute( studio, "view-code" );
@@ -331,11 +325,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
             Execute( studio, "undo" );
             Check( buffer.Draft == text );
             Pump( features.UpdateNow() );
-            foreach ( var theme in new[]
-            {
-                "theme-light",
-        "theme-dark"
-            } )
+            foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 editor.CaretOffset = text.IndexOf( "section", StringComparison.Ordinal ) + 1;
@@ -379,7 +369,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
             var book = seed.Project.After!;
             var path = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
             var css = "@media print {\n  .a[data-x='('] {\n    content: \"{}\";\n    margin:calc((2px + 1px));\n  }\n}\n/* ignored {} */";
-            book.Resources[ path ] = System.Text.Encoding.UTF8.GetBytes( css );
+            book.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( css ) ];
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "stylesheet" );
@@ -473,11 +463,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
         Test( "Portable Edit-only projects retain applied text source selection and optional PDF after moving away from deleted inputs",
 () =>
         {
-            foreach ( var withPdf in new[]
-            {
-                false,
-        true
-            } )
+            foreach ( var withPdf in new[] { false, true } )
             {
                 var inputs = Path.Combine( temp, "portable-inputs-" + withPdf );
                 Directory.CreateDirectory( inputs );
@@ -573,12 +559,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
                 rejected = ex.Message.Contains( "versions 1 and 2" );
             }
             Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor.SelectionStart == 8 && editor.SelectionLength == 3 && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
-            foreach ( var field in new[]
-            {
-                "AllowedCssProperties",
-        "null-anchor",
-        "unknown-scope"
-            } )
+            foreach ( var field in new[] { "AllowedCssProperties", "null-anchor", "unknown-scope" } )
             {
                 Pump( candidate.SaveAsync( path ) );
                 using ( var zip = System.IO.Compression.ZipFile.Open( path, System.IO.Compression.ZipArchiveMode.Update ) )
@@ -619,12 +600,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
                 }
                 Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor.SelectionStart == 8 && editor.SelectionLength == 3 && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
             }
-            candidate.PdfBytes = new byte[]
-            {
-                1,
-        2,
-        3
-            };
+            candidate.PdfBytes = new byte[] { 1, 2, 3 };
             Pump( candidate.SaveAsync( path ) );
             rejected = false;
             try
@@ -705,11 +681,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
         Test( "Project compatibility retains recovered input protection for EPUB and JSON outputs after saving a copy",
 () =>
         {
-            foreach ( var extension in new[]
-            {
-                ".epub",
-        ".json"
-            } )
+            foreach ( var extension in new[] { ".epub", ".json" } )
             {
                 var path = Path.Combine( temp, "protected-recovery" + extension );
                 var project = new ReviewProject
@@ -859,11 +831,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
             studio.SourceLineDialogOverride = _ => Task.FromResult<SourceLineChoice?>( null );
             Execute( studio, "source-go-line" );
             Check( editor.SelectionStart == 3 && editor.SelectionLength == 2 && editor.Text == before );
-            var dialog = new SourceLineDialog( "book.xhtml", new[]
-            {
-                10,
-        3
-            }, new( 1, 8 ) );
+            var dialog = new SourceLineDialog( "book.xhtml", new[] { 10, 3 }, new( 1, 8 ) );
             dialog.Show( studio );
             var line = Find<NumericUpDown>( dialog, "SourceGoLine" );
             var column = Find<NumericUpDown>( dialog, "SourceGoColumn" );

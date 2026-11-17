@@ -1,7 +1,3 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-
 namespace BookProof.App;
 
 internal sealed record SourceLineChoice( int Line, int Column );
@@ -42,10 +38,7 @@ internal sealed class SourceLineDialog:StudioDialog
             Name = "SourceGoConfirm",
             Content = "Go to line",
             IsDefault = true,
-            Classes =
-            {
-                "studio-primary"
-            }
+            Classes = { "studio-primary" }
         };
         Register( go.Name!, go );
         var cancel = CancelButton();

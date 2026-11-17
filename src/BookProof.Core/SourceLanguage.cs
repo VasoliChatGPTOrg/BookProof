@@ -82,11 +82,7 @@ target.Id );
 
         var changes = new List<SourceCleanupChange>();
         var missing = new List<string>();
-        foreach ( var name in new[]
-        {
-            "lang",
-            "xml:lang"
-        } )
+        foreach ( var name in new[] { "lang", "xml:lang" } )
         {
             var attribute = element.Attributes.SingleOrDefault( attribute => attribute.Name == name );
             if ( attribute == null )

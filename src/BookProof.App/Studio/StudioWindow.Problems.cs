@@ -1,6 +1,3 @@
-using Avalonia.Controls;
-using BookProof.Core;
-
 namespace BookProof.App;
 
 public sealed partial class StudioWindow

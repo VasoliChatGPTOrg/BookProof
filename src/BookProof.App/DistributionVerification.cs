@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System.Reflection;
 using System.Text.Json;
-using BookProof.Core;
 using SkiaSharp;
 
 namespace BookProof.App;

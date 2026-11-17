@@ -84,11 +84,7 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio();
             var source = "<html><head><title>Printed</title></head><body><h1>Printed pages</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Printed text.</p></body></html>";
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "printed.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
-            foreach ( var flow in new[]
-            {
-                "pages",
-        "continuous"
-            } )
+            foreach ( var flow in new[] { "pages", "continuous" } )
             {
                 Pump( studio.ExecuteAsync( flow ) );
                 var tree = Find<TreeView>( studio, "StudioBookTree" );
@@ -122,17 +118,9 @@ internal sealed partial class GuiSuite
             studio.ZoomSlider.Value = 200;
             Dispatcher.UIThread.RunJobs();
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            foreach ( var flow in new[]
+            foreach ( var flow in new[] { "pages", "continuous" } )
             {
-                "pages",
-        "continuous"
-            } )
-            {
-                foreach ( var mode in new[]
-                {
-                    "sync-manual",
-            "sync-locked"
-                } )
+                foreach ( var mode in new[] { "sync-manual", "sync-locked" } )
                 {
                     Pump( studio.ExecuteAsync( mode ) );
                     Pump( studio.ExecuteAsync( flow ) );
@@ -281,13 +269,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var x = viewport.Offset.X;
             var y = viewport.Offset.Y;
-            foreach ( var mode in new[]
-            {
-                "two-way",
-        "mode-edit",
-        "mode-compare",
-        "three-way"
-            } )
+            foreach ( var mode in new[] { "two-way", "mode-edit", "mode-compare", "three-way" } )
             {
                 Pump( studio.ExecuteAsync( mode ) );
             }
@@ -672,24 +654,11 @@ internal sealed partial class GuiSuite
             var bytes = Snapshot( book );
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
-            foreach ( var editor in new[]
+            foreach ( var editor in new[] { "view-design", "view-code", "view-split" } )
             {
-                "view-design",
-        "view-code",
-        "view-split"
-            } )
-            {
-                foreach ( var scope in new[]
+                foreach ( var scope in new[] { "current-html", "entire-epub" } )
                 {
-                    "current-html",
-            "entire-epub"
-                } )
-                {
-                    foreach ( var flow in new[]
-                    {
-                        "pages",
-                "continuous"
-                    } )
+                    foreach ( var flow in new[] { "pages", "continuous" } )
                     {
                         foreach ( var document in book.AllDocuments )
                         {
@@ -704,13 +673,7 @@ internal sealed partial class GuiSuite
                             Pump( studio.ExecuteAsync( flow ) );
                         }
 
-                        foreach ( var target in new[]
-                        {
-                            "aux-heading",
-                    "aux-text",
-                    "page",
-                    "target-heading"
-                        } )
+                        foreach ( var target in new[] { "aux-heading", "aux-text", "page", "target-heading" } )
                         {
                             var tree = Find<TreeView>( studio, "StudioBookTree" );
                             tree.SelectedItem = null;

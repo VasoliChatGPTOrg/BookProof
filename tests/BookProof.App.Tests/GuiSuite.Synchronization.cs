@@ -179,11 +179,7 @@ internal sealed partial class GuiSuite
             }
 
             Pump( studio.RefreshLiveAsync() );
-            foreach ( var flow in new[]
-            {
-                "pages",
-        "continuous"
-            } )
+            foreach ( var flow in new[] { "pages", "continuous" } )
             {
                 Pump( studio.ExecuteAsync( flow ) );
                 studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
@@ -276,17 +272,9 @@ internal sealed partial class GuiSuite
                     } ).GetAwaiter().GetResult();
             Pump( studio.LoadBookAsync( BookSide.Revision, revised ) );
             Execute( studio, "sync-books" );
-            foreach ( var flow in new[]
+            foreach ( var flow in new[] { "pages", "continuous" } )
             {
-                "pages",
-        "continuous"
-            } )
-            {
-                foreach ( var scope in new[]
-                {
-                    "current-html",
-            "entire-epub"
-                } )
+                foreach ( var scope in new[] { "current-html", "entire-epub" } )
                 {
                     Pump( studio.ExecuteAsync( flow ) );
                     Pump( studio.ExecuteAsync( scope ) );
@@ -387,17 +375,9 @@ studio.GlobalStatus.Text! );
             var bytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             foreach ( var editor in Enum.GetValues<EditorView>() )
             {
-                foreach ( var flow in new[]
+                foreach ( var flow in new[] { "pages", "continuous" } )
                 {
-                    "pages",
-            "continuous"
-                } )
-                {
-                    foreach ( var scope in new[]
-                    {
-                        "entire-epub",
-                "current-html"
-                    } )
+                    foreach ( var scope in new[] { "entire-epub", "current-html" } )
                     {
                         foreach ( var side in Enum.GetValues<BookSide>() )
                         {
@@ -462,11 +442,7 @@ studio.GlobalStatus.Text! );
             Execute( studio, "view-code" );
             var list = Find<ListBox>( studio, "StudioChanges" );
             Check( list.ItemCount == 2 );
-            foreach ( var scope in new[]
-            {
-                "current-html",
-        "entire-epub"
-            } )
+            foreach ( var scope in new[] { "current-html", "entire-epub" } )
             {
                 Pump( studio.ExecuteAsync( scope ) );
                 list.SelectedIndex = - 1;
@@ -623,11 +599,7 @@ studio.GlobalStatus.Text! );
             code.CaretOffset = code.Text.IndexOf( "Paragraph 1:", StringComparison.Ordinal );
             var caret = code.CaretOffset;
             var selection = code.SelectionLength;
-            foreach ( var flowName in new[]
-            {
-                "pages",
-        "continuous"
-            } )
+            foreach ( var flowName in new[] { "pages", "continuous" } )
             {
                 Pump( studio.ExecuteAsync( flowName ) );
                 code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
