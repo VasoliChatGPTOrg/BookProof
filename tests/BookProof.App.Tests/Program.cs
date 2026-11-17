@@ -1,21 +1,28 @@
-[assembly: SupportedOSPlatform("linux")]
-[assembly: SupportedOSPlatform("windows")]
-[assembly: SupportedOSPlatform("macos")]
+[ assembly:SupportedOSPlatform( "linux" ) ]
+[ assembly:SupportedOSPlatform( "windows" ) ]
+[ assembly:SupportedOSPlatform( "macos" ) ]
 
-if(args.Length==4&&args[0]=="--crash-probe")return CrashReportChecks.Probe(args);
+if ( args.Length == 4 && args[ 0 ] == "--crash-probe" ) return CrashReportChecks.Probe( args );
 
-var temp = Path.Combine(Path.GetTempPath(), "bookproof-ui-" + Guid.NewGuid().ToString("N"));
-Directory.CreateDirectory(temp);
-Environment.SetEnvironmentVariable("XDG_DATA_HOME", temp);
+var temp = Path.Combine( Path.GetTempPath( ), "bookproof-ui-" + Guid.NewGuid( ).ToString( "N" ) );
+Directory.CreateDirectory( temp );
+Environment.SetEnvironmentVariable( "XDG_DATA_HOME", temp );
 try
 {
-    BookProof.App.App.ConfigureFonts(AppBuilder.Configure<BookProof.App.App>().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).UseSkia()).SetupWithoutStarting();
-    var root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../"));
-    if(args.Length==2&&args[0]=="--capture-dark-workspaces")
+    BookProof.App.App.ConfigureFonts( AppBuilder.Configure<BookProof.App.App>( ).UseHeadless( new AvaloniaHeadlessPlatformOptions
     {
-        WorkspaceCapture.Run(args[1]);return 0;
+        UseHeadlessDrawing = false
+    } ).UseSkia( ) ).SetupWithoutStarting( );
+    var root = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../" ) );
+    if ( args.Length == 2 && args[ 0 ] == "--capture-dark-workspaces" )
+    {
+        WorkspaceCapture.Run( args[ 1 ] );
+        return 0;
     }
-    using var suite=new GuiSuite(root,temp);
-    return suite.Run();
+    using var suite = new GuiSuite( root, temp );
+    return suite.Run( );
 }
-finally {Directory.Delete(temp,true);}
+finally
+{
+    Directory.Delete( temp, true );
+}

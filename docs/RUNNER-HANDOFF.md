@@ -11,14 +11,19 @@ Checkpoint 131 is complete: 131 implemented, 60 remaining, all 191 IDs retained
 in FEATURES.md/CHECKLIST.md. The earlier cleanup and separate test-only refactor
 are recorded in [cleanup measurements](CLEANUP.md).
 
-The second architecture-debt round (`c55e95b`, against `949257d`) passes a clean Release build,
-132 Core, 222 GUI, 4 packaging and 8 CI policy checks plus the supporting checks. Read
-[its report](ARCHITECTURE-REVIEW.md) and [checkpoint](design/LOOP-STATUS.md) for verified
-results and remaining work. It adds cached background analysis over private inputs,
-bounded/shared committed history, session notifications, common command/operation
-owners, shared exact XML indexing and isolated native fixtures. The requested 20%
-code reduction and complete workspace/mutation-boundary redesign remain unmet;
-do not describe the round as satisfying those goals or restart completed changes.
+The current cleanup continues from `d474f6f`: Find and Problems now own their
+presentation state outside StudioWindow; control builders and repeated accessibility
+metadata are shared, and 54 compiler-confirmed unused imports are removed. Read
+[the report](ARCHITECTURE-REVIEW.md) and [checkpoint](design/LOOP-STATUS.md) for
+verification and measurements: a clean Release build, 132 Core, 223 GUI, 4
+packaging, 15 CI policy/measurement/style checks and supporting checks pass. Earlier background analysis, bounded history,
+command/operation owners and exact XML indexing remain in place. The requested
+20% reduction and complete workspace/mutation-boundary redesign remain unmet;
+do not mark those goals done or restart completed changes. C# style is now applied
+repository-wide; SDK 11.0.100/C# 15 are pinned while the app targets net10.0.
+Primary size is syntax tokens: identifier/literal length and formatting compression
+do not reduce it. Compare from `9c505b3` as well as later phase boundaries; report
+nonblank lines and tokens/line. Follow AGENTS.md/.editorconfig and run the style tool.
 
 No feature was taken during cleanup. Next feature checkpoint is 141 completed:
 implement one TODO and write tests at a time, commit/push without per-feature
@@ -36,13 +41,19 @@ Use these absolute paths if not on PATH; restore dependencies when needed.
 dotnet build BookProof.slnx -c Release -m:1 --no-restore --nologo
 dotnet run --project tests/BookProof.Tests -c Release --no-build --no-restore
 dotnet run --project tests/BookProof.App.Tests -c Release --no-build --no-restore
+python3 scripts/format_code.py
 python3 -m unittest discover -s tests/packaging -v
 python3 -m unittest discover -s tests/ci -v
 python3 scripts/build_feature_checklist.py --check
 pwsh -NoProfile -File tests/runners/Test-ImageManifest.ps1
 actionlint -shellcheck= .github/workflows/build.yml
 python3 scripts/generate_icons.py --check
+python3 scripts/measure_codebase.py --baseline 9c505b3
 ```
+
+Set BOOKPROOF_DOTNET=/workspace/work/dotnet/dotnet for Python commands when dotnet
+is not on PATH. The SDK-only tool needs the pinned SDK and net11.0 tooling runtime;
+application/tests continue to use net10.0. No runner is installed on the host.
 
 Never build concurrently or run stale binaries after a failed build. GUI filtering:
 BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implementation.

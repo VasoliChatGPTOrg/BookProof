@@ -1,305 +1,618 @@
 internal sealed partial class CoreSuite
 {
-    private async Task Persistence()
+    private async Task Persistence( )
     {
-        await Test("Versioned projects restore independent workspace axes and source state", async () =>
+        await Test( "Versioned projects restore independent workspace axes and source state",
+async ( )=>
         {
-            var project=new ReviewProject { Before=await Sample("original.html"),After=await Sample("revision.epub"),PdfBytes=[1,2,3] };
-            var state=new WorkspaceState { Mode=WorkMode.Compare,Editor=EditorView.Code,Flow=DocumentFlow.Continuous,Scope=BookViewScope.EntireEpub,
-                ActiveSide=BookSide.Original,ActivePath="original.html",ThreeWay=true,PdfFocused=true,FollowPdf=false,SyncScrolling=false,ShowRuler=true,DarkPaper=true,RibbonCollapsed=true,RibbonTab=5,InspectorPinned=true,NavigatorPinned=true };
-            var original=state.ViewFor(BookSide.Original,"original.html");original.Editor=EditorView.Code;original.SelectionStart=10;original.SelectionEnd=15;original.SourceFontSize=21;original.Zoom=1.4;
-            original.Position=new(BookSide.Original,"original.html","page1",2){SourceOffset=12};
-            var revision=state.ViewFor(BookSide.Revision,"book.xhtml");revision.Editor=EditorView.Split;revision.SelectionStart=20;revision.SelectionEnd=24;revision.SplitRatio=.62;
-            state.ActiveResources[BookSide.Revision]="nav.xhtml";
-            var session=new EditingSession(project,state);Check(ReferenceEquals(project.Workspace,state)&&ReferenceEquals(session.Workspace,state));
-            var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+            var project = new ReviewProject
+            {
+                Before = await Sample( "original.html" ),
+                After = await Sample( "revision.epub" ),
+                PdfBytes = [ 1, 2, 3 ]
+            };
+            var state = new WorkspaceState
+            {
+                Mode = WorkMode.Compare,
+                Editor = EditorView.Code,
+                Flow = DocumentFlow.Continuous,
+                Scope = BookViewScope.EntireEpub,
+                ActiveSide = BookSide.Original,
+                ActivePath = "original.html",
+                ThreeWay = true,
+                PdfFocused = true,
+                FollowPdf = false,
+                SyncScrolling = false,
+                ShowRuler = true,
+                DarkPaper = true,
+                RibbonCollapsed = true,
+                RibbonTab = 5,
+                InspectorPinned = true,
+                NavigatorPinned = true
+            };
+            var original = state.ViewFor( BookSide.Original, "original.html" );
+            original.Editor = EditorView.Code;
+            original.SelectionStart = 10;
+            original.SelectionEnd = 15;
+            original.SourceFontSize = 21;
+            original.Zoom = 1.4;
+            original.Position = new( BookSide.Original, "original.html", "page1", 2 )
+            {
+                SourceOffset = 12
+            };
+            var revision = state.ViewFor( BookSide.Revision, "book.xhtml" );
+            revision.Editor = EditorView.Split;
+            revision.SelectionStart = 20;
+            revision.SelectionEnd = 24;
+            revision.SplitRatio = .62;
+            state.ActiveResources[ BookSide.Revision ] = "nav.xhtml";
+            var session = new EditingSession( project, state );
+            Check( ReferenceEquals( project.Workspace, state ) && ReferenceEquals( session.Workspace, state ) );
+            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
             try
             {
-                await project.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);var restored=loaded.Workspace;
-                Check(restored.Mode==WorkMode.Compare&&restored.Editor==EditorView.Code&&restored.Flow==DocumentFlow.Continuous&&restored.Scope==BookViewScope.EntireEpub);
-                Check(restored.ActiveSide==BookSide.Original&&restored.ActivePath=="original.html"&&restored.ThreeWay&&restored.PdfFocused);
-                Check(!restored.FollowPdf&&!restored.SyncScrolling&&restored.ShowRuler&&restored.DarkPaper&&restored.RibbonCollapsed&&restored.RibbonTab==5&&restored.InspectorPinned&&restored.NavigatorPinned);
-                var view=restored.ViewFor(BookSide.Original,"original.html");Check(view.SelectionStart==10&&view.SelectionEnd==15&&view.SourceFontSize==21&&view.Zoom==1.4&&view.Position?.SourceOffset==12);
-                Check(restored.ViewFor(BookSide.Revision,"book.xhtml").Editor==EditorView.Split&&restored.ViewFor(BookSide.Revision,"book.xhtml").SelectionStart==20&&restored.ViewFor(BookSide.Revision,"book.xhtml").SplitRatio==.62);
-                Check(project.After.Resources.All(p=>loaded.After!.Resources[p.Key].SequenceEqual(p.Value)),"View persistence changed EPUB resources");
-                using var zip=ZipFile.OpenRead(path);using var manifest=System.Text.Json.JsonDocument.Parse(zip.GetEntry("project.json")!.Open());
-                Check(manifest.RootElement.GetProperty("Version").GetInt32()==2&&manifest.RootElement.GetProperty("Workspace").GetProperty("Version").GetInt32()==1);
+                await project.SaveAsync( path );
+                var loaded = await ReviewProject.LoadAsync( path );
+                var restored = loaded.Workspace;
+                Check( restored.Mode == WorkMode.Compare && restored.Editor == EditorView.Code && restored.Flow == DocumentFlow.Continuous && restored.Scope == BookViewScope.EntireEpub );
+                Check( restored.ActiveSide == BookSide.Original && restored.ActivePath == "original.html" && restored.ThreeWay && restored.PdfFocused );
+                Check( ! restored.FollowPdf && ! restored.SyncScrolling && restored.ShowRuler && restored.DarkPaper && restored.RibbonCollapsed && restored.RibbonTab == 5 && restored.InspectorPinned && restored.NavigatorPinned );
+                var view = restored.ViewFor( BookSide.Original, "original.html" );
+                Check( view.SelectionStart == 10 && view.SelectionEnd == 15 && view.SourceFontSize == 21 && view.Zoom == 1.4 && view.Position?.SourceOffset == 12 );
+                Check( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SelectionStart == 20 && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .62 );
+                Check( project.After.Resources.All( p=>loaded.After !.Resources[ p.Key ].SequenceEqual( p.Value ) ), "View persistence changed EPUB resources" );
+                using var zip = ZipFile.OpenRead( path );
+                using var manifest = System.Text.Json.JsonDocument.Parse( zip.GetEntry( "project.json" ) !.Open( ) );
+                Check( manifest.RootElement.GetProperty( "Version" ).GetInt32( ) == 2 && manifest.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32( ) == 1 );
             }
-            finally { File.Delete(path); }
-        });
-        await Test("Legacy and malformed workspace settings retain books and use safe views", async () =>
-        {
-            var project=new ReviewProject { After=await Sample("revision.epub"),Reviewed=["retained"] };
-            foreach(var kind in new[]{"legacy","future","malformed"})
+            finally
             {
-                var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+                File.Delete( path );
+            }
+        } );
+        await Test( "Legacy and malformed workspace settings retain books and use safe views",
+async ( )=>
+        {
+            var project = new ReviewProject
+            {
+                After = await Sample( "revision.epub" ),
+                Reviewed = [ "retained" ]
+            };
+            foreach ( var kind in new[ ]
+            {
+                "legacy",
+        "future",
+        "malformed"
+            } )
+            {
+                var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync(path);
-                    using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
+                    await project.SaveAsync( path );
+                    using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
                     {
-                        var entry=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode node;
-                        using(var stream=entry.Open())node=System.Text.Json.Nodes.JsonNode.Parse(stream)!;
-                        if(kind=="legacy"){node["Version"]=1;node.AsObject().Remove("Workspace");}
-                        else if(kind=="future")node["Workspace"]!["Version"]=999;
-                        else node["Workspace"]!["Mode"]="unsupported-mode";
-                        entry.Delete();using var output=zip.CreateEntry("project.json").Open();output.Write(Encoding.UTF8.GetBytes(node.ToJsonString()));
+                        var entry = zip.GetEntry( "project.json" ) !;
+                        System.Text.Json.Nodes.JsonNode node;
+                        using ( var stream = entry.Open( ) )
+                        {
+                            node = System.Text.Json.Nodes.JsonNode.Parse( stream ) !;
+                        }
+
+                        if ( kind == "legacy" )
+                        {
+                            node[ "Version" ] = 1;
+                            node.AsObject( ).Remove( "Workspace" );
+                        }
+                        else if ( kind == "future" )
+                        {
+                            node[ "Workspace" ] ![ "Version" ] = 999;
+                        }
+                        else
+                        {
+                            node[ "Workspace" ] ![ "Mode" ] = "unsupported-mode";
+                        }
+
+                        entry.Delete( );
+                        using var output = zip.CreateEntry( "project.json" ).Open( );
+                        output.Write( Encoding.UTF8.GetBytes( node.ToJsonString( ) ) );
                     }
-                    var loaded=await ReviewProject.LoadAsync(path);
-                    Check(loaded.After!.GetDocumentSource("book.xhtml")==project.After.GetDocumentSource("book.xhtml")&&loaded.Reviewed.Contains("retained"));
-                    Check(loaded.Workspace.Mode==WorkMode.Edit&&loaded.Workspace.ActiveSide==BookSide.Revision&&loaded.Workspace.ActivePath=="book.xhtml");
-                    Check(loaded.LoadWarnings.Count==(kind=="legacy"?0:2)&&loaded.RequiresCompatibilityCopy==(kind!="legacy"));
+                    var loaded = await ReviewProject.LoadAsync( path );
+                    Check( loaded.After !.GetDocumentSource( "book.xhtml" ) == project.After.GetDocumentSource( "book.xhtml" ) && loaded.Reviewed.Contains( "retained" ) );
+                    Check( loaded.Workspace.Mode == WorkMode.Edit && loaded.Workspace.ActiveSide == BookSide.Revision && loaded.Workspace.ActivePath == "book.xhtml" );
+                    Check( loaded.LoadWarnings.Count == ( kind == "legacy" ? 0:2 ) && loaded.RequiresCompatibilityCopy == ( kind != "legacy" ) );
                 }
-                finally { File.Delete(path); }
+                finally
+                {
+                    File.Delete( path );
+                }
             }
-        });
-        await Test("Workspace restoration rejects stale resources and bounds invalid view values without mutating live state", async () =>
+        } );
+        await Test( "Workspace restoration rejects stale resources and bounds invalid view values without mutating live state",
+async ( )=>
         {
-            var after=await Sample("revision.epub");
-            var raw=new WorkspaceState { Mode=(WorkMode)99,Editor=(EditorView)99,Flow=(DocumentFlow)99,Scope=(BookViewScope)99,ActiveSide=BookSide.Original,ActivePath="missing.xhtml",PdfFocused=true,ThreeWay=true,RibbonTab=99 };
-            var view=raw.ViewFor(BookSide.Revision,"book.xhtml");view.Editor=(EditorView)99;view.SelectionStart=-5;view.SelectionEnd=int.MaxValue;view.SourceFontSize=double.NaN;view.Zoom=double.PositiveInfinity;view.SplitRatio=double.NaN;
-            view.Position=new(BookSide.Original,"missing.xhtml","absent",int.MaxValue){SourceOffset=int.MaxValue};
-            raw.ViewFor(BookSide.Revision,"missing.xhtml");
-            var restored=WorkspaceState.Restore(raw,null,after,false);var clean=restored.ViewFor(BookSide.Revision,"book.xhtml");
-            Check(restored.Mode==WorkMode.Edit&&restored.ActiveSide==BookSide.Revision&&restored.ActivePath=="book.xhtml"&&!restored.PdfFocused);
-            Check(clean.SelectionStart==0&&clean.SelectionEnd==after.GetDocumentSource("book.xhtml").Length&&clean.SourceFontSize==13&&clean.Zoom==1&&clean.SplitRatio==.5);
-            Check(clean.Position is {Side:BookSide.Revision,Path:"book.xhtml",ElementId:null}&&restored.Documents.Count==1);
-            Check(view.SelectionEnd==int.MaxValue&&double.IsNaN(view.SourceFontSize),"Restoration mutated live state");
+            var after = await Sample( "revision.epub" );
+            var raw = new WorkspaceState
+            {
+                Mode = ( WorkMode ) 99,
+                Editor = ( EditorView ) 99,
+                Flow = ( DocumentFlow ) 99,
+                Scope = ( BookViewScope ) 99,
+                ActiveSide = BookSide.Original,
+                ActivePath = "missing.xhtml",
+                PdfFocused = true,
+                ThreeWay = true,
+                RibbonTab = 99
+            };
+            var view = raw.ViewFor( BookSide.Revision, "book.xhtml" );
+            view.Editor = ( EditorView ) 99;
+            view.SelectionStart = - 5;
+            view.SelectionEnd = int.MaxValue;
+            view.SourceFontSize = double.NaN;
+            view.Zoom = double.PositiveInfinity;
+            view.SplitRatio = double.NaN;
+            view.Position = new( BookSide.Original, "missing.xhtml", "absent", int.MaxValue )
+            {
+                SourceOffset = int.MaxValue
+            };
+            raw.ViewFor( BookSide.Revision, "missing.xhtml" );
+            var restored = WorkspaceState.Restore( raw, null, after, false );
+            var clean = restored.ViewFor( BookSide.Revision, "book.xhtml" );
+            Check( restored.Mode == WorkMode.Edit && restored.ActiveSide == BookSide.Revision && restored.ActivePath == "book.xhtml" && ! restored.PdfFocused );
+            Check( clean.SelectionStart == 0 && clean.SelectionEnd == after.GetDocumentSource( "book.xhtml" ).Length && clean.SourceFontSize == 13 && clean.Zoom == 1 && clean.SplitRatio == .5 );
+            Check( clean.Position is { Side:BookSide.Revision, Path:"book.xhtml", ElementId:null } && restored.Documents.Count == 1 );
+            Check( view.SelectionEnd == int.MaxValue && double.IsNaN( view.SourceFontSize ), "Restoration mutated live state" );
             return;
-        });
-        await Test("Workspace retains a different current resource for each source", async () =>
+        } );
+        await Test( "Workspace retains a different current resource for each source",
+async ( )=>
         {
-            var before=await Sample("original.html");var after=await Sample("revision.epub");
-            var state=new WorkspaceState { ActiveSide=BookSide.Original,ActivePath="original.html",Scope=BookViewScope.CurrentHtml };
-            state.ActiveResources[BookSide.Revision]="nav.xhtml";
-            var restored=WorkspaceState.Restore(state,before,after,false);
-            Check(restored.ResourceFor(BookSide.Revision,after)=="nav.xhtml"&&restored.ActiveSide==BookSide.Original&&restored.ActivePath=="original.html");
-            restored.ActiveSide=BookSide.Revision;restored.ActivePath="missing.xhtml";
-            Check(restored.ResourceFor(BookSide.Revision,after)=="nav.xhtml"&&restored.ActivePath=="nav.xhtml");
-        });
-        await Test("Source encoding metadata agrees with decoding declarations and byte-order marks", () =>
+            var before = await Sample( "original.html" );
+            var after = await Sample( "revision.epub" );
+            var state = new WorkspaceState
+            {
+                ActiveSide = BookSide.Original,
+                ActivePath = "original.html",
+                Scope = BookViewScope.CurrentHtml
+            };
+            state.ActiveResources[ BookSide.Revision ] = "nav.xhtml";
+            var restored = WorkspaceState.Restore( state, before, after, false );
+            Check( restored.ResourceFor( BookSide.Revision, after ) == "nav.xhtml" && restored.ActiveSide == BookSide.Original && restored.ActivePath == "original.html" );
+            restored.ActiveSide = BookSide.Revision;
+            restored.ActivePath = "missing.xhtml";
+            Check( restored.ResourceFor( BookSide.Revision, after ) == "nav.xhtml" && restored.ActivePath == "nav.xhtml" );
+        } );
+        await Test( "Source encoding metadata agrees with decoding declarations and byte-order marks",
+( )=>
         {
-            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-            var legacy=Encoding.GetEncoding(1250).GetBytes("<html><head><meta charset='windows-1250'/></head><body>Encoding fixture</body></html>");
-            Check(Book.SourceEncodingName(legacy)=="windows-1250"&&Book.Decode(legacy).Contains("Encoding fixture"));
-            var utf16=Encoding.Unicode.GetPreamble().Concat(Encoding.Unicode.GetBytes("<html><body>UTF16 fixture</body></html>")).ToArray();
-            Check(Book.SourceEncodingName(utf16)=="utf-16"&&Book.Decode(utf16).Contains("UTF16 fixture"));
-            var utf8=Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes("<html><body>UTF8 fixture</body></html>")).ToArray();
-            Check(Book.SourceEncodingName(utf8)=="utf-8"&&Book.Decode(utf8).Contains("UTF8 fixture"));
+            Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
+            var legacy = Encoding.GetEncoding( 1250 ).GetBytes( "<html><head><meta charset='windows-1250'/></head><body>Encoding fixture</body></html>" );
+            Check( Book.SourceEncodingName( legacy ) == "windows-1250" && Book.Decode( legacy ).Contains( "Encoding fixture" ) );
+            var utf16 = Encoding.Unicode.GetPreamble( ).Concat( Encoding.Unicode.GetBytes( "<html><body>UTF16 fixture</body></html>" ) ).ToArray( );
+            Check( Book.SourceEncodingName( utf16 ) == "utf-16" && Book.Decode( utf16 ).Contains( "UTF16 fixture" ) );
+            var utf8 = Encoding.UTF8.GetPreamble( ).Concat( Encoding.UTF8.GetBytes( "<html><body>UTF8 fixture</body></html>" ) ).ToArray( );
+            Check( Book.SourceEncodingName( utf8 ) == "utf-8" && Book.Decode( utf8 ).Contains( "UTF8 fixture" ) );
             return Task.CompletedTask;
-        });
-        await Test("Untouched standalone encodings survive export and portable projects byte-for-byte", async () =>
+        } );
+        await Test( "Untouched standalone encodings survive export and portable projects byte-for-byte",
+async ( )=>
         {
-            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-            foreach(var encoding in new[]{Encoding.GetEncoding(1250),Encoding.Unicode})
+            Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
+            foreach ( var encoding in new[ ]
             {
-                var text="<html><head><meta charset='"+encoding.WebName+"'/></head><body><p>č ć š ж</p></body></html>";
-                if(encoding.CodePage==1250)text=text.Replace("ж","ž");
-                var bytes=encoding.GetPreamble().Concat(encoding.GetBytes(text)).ToArray();var book=await Book.LoadBytesAsync("legacy.html",bytes);
-                Check((await book.ExportBytesAsync()).SequenceEqual(bytes));
-                var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
+                Encoding.GetEncoding( 1250 ),
+        Encoding.Unicode
+            } )
+            {
+                var text = "<html><head><meta charset='" + encoding.WebName + "'/></head><body><p>č ć š ж</p></body></html>";
+                if ( encoding.CodePage == 1250 )
+                {
+                    text = text.Replace( "ж", "ž" );
+                }
+
+                var bytes = encoding.GetPreamble( ).Concat( encoding.GetBytes( text ) ).ToArray( );
+                var book = await Book.LoadBytesAsync( "legacy.html", bytes );
+                Check( ( await book.ExportBytesAsync( ) ).SequenceEqual( bytes ) );
+                var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
                 try
                 {
-                    await new ReviewProject { Before=book }.SaveAsync(path);var loaded=await ReviewProject.LoadAsync(path);
-                    Check(loaded.Before!.GetDocumentSource("legacy.html")==book.GetDocumentSource("legacy.html"));
-                    Check((await loaded.Before.ExportBytesAsync()).SequenceEqual(bytes)&&loaded.Before.Resources["legacy.html"].SequenceEqual(bytes));
-                }
-                finally { File.Delete(path); }
-            }
-        });
-        await Test("Edited standalone HTML exports UTF8 and old main assets cannot overwrite edits", async () =>
-        {
-            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-            var original="<html><head><meta charset='windows-1250'/></head><body><p>Old text.</p></body></html>";
-            var bytes=Encoding.GetEncoding(1250).GetBytes(original);var book=await Book.LoadBytesAsync("legacy.html",bytes);
-            var projection=TextProjection.Build(book,new CompareOptions());TextEditor.Replace(projection,0,3,"Edited");
-            var edited=await book.ExportBytesAsync();var reloaded=await Book.LoadBytesAsync("legacy.html",edited);
-            Check(reloaded.Documents[0].Dom.Body!.TextContent.Contains("Edited text.")&&Book.SourceEncodingName(edited)=="utf-8");
-            var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
-            try
-            {
-                await new ReviewProject { After=book }.SaveAsync(path);
-                using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
-                {
-                    var manifest=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode json;
-                    using(var input=manifest.Open())json=System.Text.Json.Nodes.JsonNode.Parse(input)!;
-                    json["Version"]=1;json.AsObject().Remove("Workspace");manifest.Delete();
-                    using(var output=zip.CreateEntry("project.json").Open())output.Write(Encoding.UTF8.GetBytes(json.ToJsonString()));
-                    using var asset=zip.CreateEntry("after-assets/legacy.html").Open();asset.Write(bytes);
-                }
-                var restored=await ReviewProject.LoadAsync(path);Check(restored.After!.Documents[0].Dom.Body!.TextContent.Contains("Edited text."));
-                Check((await restored.After.ExportBytesAsync()).SequenceEqual(edited));
-            }
-            finally { File.Delete(path); }
-        });
-        await Test("Version one projects recover re-encoded unchanged HTML from preserved assets", async () =>
-        {
-            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-            foreach(var encoding in new[]{Encoding.GetEncoding(1250),Encoding.Unicode})
-            {
-                var source="<html><head><meta charset='"+encoding.WebName+"'/></head><body><p>č ć ž</p></body></html>";
-                var raw=encoding.GetPreamble().Concat(encoding.GetBytes(source)).ToArray();
-                var project=new ReviewProject { Before=await Book.LoadBytesAsync("legacy.html",raw) };
-                var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
-                try
-                {
-                    await project.SaveAsync(path);
-                    using(var zip=ZipFile.Open(path,ZipArchiveMode.Update))
+                    await new ReviewProject
                     {
-                        var manifest=zip.GetEntry("project.json")!;System.Text.Json.Nodes.JsonNode json;
-                        using(var input=manifest.Open())json=System.Text.Json.Nodes.JsonNode.Parse(input)!;
-                        json["Version"]=1;json.AsObject().Remove("Workspace");manifest.Delete();
-                        using(var output=zip.CreateEntry("project.json").Open())output.Write(Encoding.UTF8.GetBytes(json.ToJsonString()));
-                        zip.GetEntry("before.bin")!.Delete();
-                        using(var payload=zip.CreateEntry("before.bin").Open())payload.Write(Encoding.UTF8.GetBytes(source));
-                        using var asset=zip.CreateEntry("before-assets/legacy.html").Open();asset.Write(raw);
+                        Before = book
+                    }.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
+                    Check( loaded.Before !.GetDocumentSource( "legacy.html" ) == book.GetDocumentSource( "legacy.html" ) );
+                    Check( ( await loaded.Before.ExportBytesAsync( ) ).SequenceEqual( bytes ) && loaded.Before.Resources[ "legacy.html" ].SequenceEqual( bytes ) );
+                }
+                finally
+                {
+                    File.Delete( path );
+                }
+            }
+        } );
+        await Test( "Edited standalone HTML exports UTF8 and old main assets cannot overwrite edits",
+async ( )=>
+        {
+            Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
+            var original = "<html><head><meta charset='windows-1250'/></head><body><p>Old text.</p></body></html>";
+            var bytes = Encoding.GetEncoding( 1250 ).GetBytes( original );
+            var book = await Book.LoadBytesAsync( "legacy.html", bytes );
+            var projection = TextProjection.Build( book, new CompareOptions( ) );
+            TextEditor.Replace( projection, 0, 3, "Edited" );
+            var edited = await book.ExportBytesAsync( );
+            var reloaded = await Book.LoadBytesAsync( "legacy.html", edited );
+            Check( reloaded.Documents[ 0 ].Dom.Body !.TextContent.Contains( "Edited text." ) && Book.SourceEncodingName( edited ) == "utf-8" );
+            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+            try
+            {
+                await new ReviewProject
+                {
+                    After = book
+                }.SaveAsync( path );
+                using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
+                {
+                    var manifest = zip.GetEntry( "project.json" ) !;
+                    System.Text.Json.Nodes.JsonNode json;
+                    using ( var input = manifest.Open( ) )
+                    {
+                        json = System.Text.Json.Nodes.JsonNode.Parse( input ) !;
                     }
-                    var loaded=await ReviewProject.LoadAsync(path);Check((await loaded.Before!.ExportBytesAsync()).SequenceEqual(raw));
-                    Check(loaded.Before.GetDocumentSource("legacy.html")==source);
+
+                    json[ "Version" ] = 1;
+                    json.AsObject( ).Remove( "Workspace" );
+                    manifest.Delete( );
+                    using ( var output = zip.CreateEntry( "project.json" ).Open( ) )
+                    {
+                        output.Write( Encoding.UTF8.GetBytes( json.ToJsonString( ) ) );
+                    }
+
+                    using var asset = zip.CreateEntry( "after-assets/legacy.html" ).Open( );
+                    asset.Write( bytes );
                 }
-                finally { File.Delete(path); }
+                var restored = await ReviewProject.LoadAsync( path );
+                Check( restored.After !.Documents[ 0 ].Dom.Body !.TextContent.Contains( "Edited text." ) );
+                Check( ( await restored.After.ExportBytesAsync( ) ).SequenceEqual( edited ) );
             }
-        });
-        await Test("Save acknowledgements only clear the captured version and cannot hide drafts", async () =>
-        {
-            var session=new EditingSession();session.SetBook(BookSide.Revision,await Sample("revision.epub"));
-            var version=session.ChangeVersion;session.Touch();Check(!session.MarkSaved(version)&&session.Dirty);
-            var buffer=session.Open(BookSide.Revision,"book.xhtml");session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Version draft"));
-            Check(!session.MarkSaved(session.ChangeVersion)&&session.HasDrafts);
-            await session.ApplyDraftsAsync();Check(session.MarkSaved(session.ChangeVersion)&&!session.Dirty&&!session.HasDrafts);
-        });
-        await Test("Applying captured drafts retains newer edits from buffer notifications", async () =>
-        {
-            var session=new EditingSession();session.SetBook(BookSide.Revision,await Sample("revision.epub"));
-            var main=session.Open(BookSide.Revision,"book.xhtml");var nav=session.Open(BookSide.Revision,"nav.xhtml");
-            session.UpdateDraft(main,main.Draft.Replace("OCR error","Captured main"));
-            session.UpdateDraft(nav,nav.Draft.Replace("</title>"," captured</title>"));var newer=nav.Draft.Replace(" captured</title>"," newer</title>");
-            var delivered=false;main.Changed+=(_,_)=>{if(!delivered&&main.Baseline.Contains("Captured main")){delivered=true;session.UpdateDraft(nav,newer);}};
-            await session.ApplyDraftsAsync();
-            Check(delivered&&nav.Draft==newer&&nav.Modified&&session.Dirty);
-            Check(session.Project.After!.GetDocumentSource("nav.xhtml").Contains(" captured</title>")&&!session.Project.After.GetDocumentSource("nav.xhtml").Contains(" newer</title>"));
-            Check(!session.MarkSaved(session.ChangeVersion));
-        });
-        await Test("Failed project serialization leaves the previous file and removes staging files", async () =>
-        {
-            var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".bookproof");
-            var project=new ReviewProject { Before=await Html("<p>Preserved project.</p>") };
-            try
+            finally
             {
-                await project.SaveAsync(path);var previous=await File.ReadAllBytesAsync(path);
-                project.After=new Book {Name="broken.html",OriginalBytes=[],IsEpub=false};var failed=false;
-                try{await project.SaveAsync(path);}catch(ArgumentOutOfRangeException){failed=true;}
-                Check(failed&&(await File.ReadAllBytesAsync(path)).SequenceEqual(previous));
-                Check(Directory.GetFiles(Path.GetDirectoryName(path)!,Path.GetFileName(path)+".*.tmp").Length==0);
+                File.Delete( path );
             }
-            finally { File.Delete(path); }
-        });
-        await Test("Reviewed EPUB copy retains package resources, spine and required ZIP layout", async () =>
+        } );
+        await Test( "Version one projects recover re-encoded unchanged HTML from preserved assets",
+async ( )=>
         {
-            var book=await Sample("revision.epub");
-            var resources=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());
-            await book.ReplaceDocumentSourceAsync("book.xhtml",book.GetDocumentSource("book.xhtml").Replace("OCR error","Č ć Ж — exported"));
-            var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".epub");
-            try
+            Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
+            foreach ( var encoding in new[ ]
             {
-                await EpubExport.WriteCopyAsync(book,path,[]);var bytes=await File.ReadAllBytesAsync(path);
-                Check(BitConverter.ToUInt32(bytes,0)==0x04034b50&&BitConverter.ToUInt16(bytes,8)==0&&BitConverter.ToUInt16(bytes,28)==0,"mimetype must be the first stored entry with no extra fields");
-                using(var zip=ZipFile.OpenRead(path))
-                {
-                    Check(zip.Entries[0].FullName=="mimetype");using var reader=new StreamReader(zip.Entries[0].Open());
-                    Check(reader.ReadToEnd()=="application/epub+zip");
-                }
-                var loaded=await Book.LoadAsync(path);
-                Check(loaded.PackagePath==book.PackagePath&&loaded.Documents.Select(d=>d.Path).SequenceEqual(book.Documents.Select(d=>d.Path)));
-                Check(loaded.GetDocumentSource("book.xhtml").Contains("Č ć Ж — exported")&&Book.SourceEncodingName(loaded.Resources["book.xhtml"])=="utf-8");
-                foreach(var (resource,original) in resources.Where(r=>r.Key!="book.xhtml"&&r.Key!="mimetype"))
-                    Check(loaded.Resources[resource].SequenceEqual(original),"Changed unrelated resource: "+resource);
-                Check((await File.ReadAllBytesAsync(book.SourcePath!)).SequenceEqual(book.OriginalBytes));
-            }
-            finally {File.Delete(path);}
-        });
-        await Test("EPUB export rejects input aliases and failed writes retain the destination", async () =>
-        {
-            var directory=Path.Combine(Path.GetTempPath(),"bookproof-export-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);
-            try
+                Encoding.GetEncoding( 1250 ),
+        Encoding.Unicode
+            } )
             {
-                var input=Path.Combine(directory,"input.epub");File.Copy(Path.Combine(samples,"revision.epub"),input);
-                var book=await Book.LoadAsync(input);var previous=await File.ReadAllBytesAsync(input);
-                foreach(var path in new[]{input,Path.Combine(directory,".","input.epub"),Path.Combine(directory,"output.pdf")})
+                var source = "<html><head><meta charset='" + encoding.WebName + "'/></head><body><p>č ć ž</p></body></html>";
+                var raw = encoding.GetPreamble( ).Concat( encoding.GetBytes( source ) ).ToArray( );
+                var project = new ReviewProject
                 {
-                    var rejected=false;try{await EpubExport.WriteCopyAsync(book,path,[]);}catch(Exception ex) when(ex is InvalidOperationException or InvalidDataException){rejected=true;}
-                    Check(rejected);
-                }
-                if(!OperatingSystem.IsWindows())
-                {
-                    var alias=Path.Combine(directory,"alias.epub");File.CreateSymbolicLink(alias,input);
-                    var linkedDirectory=Path.Combine(directory,"linked");Directory.CreateSymbolicLink(linkedDirectory,directory);
-                    foreach(var path in new[]{alias,Path.Combine(linkedDirectory,"input.epub")})
-                    {var rejected=false;try{await EpubExport.WriteCopyAsync(book,path,[]);}catch(InvalidOperationException){rejected=true;}Check(rejected);}
-                    Directory.Delete(linkedDirectory);File.Delete(alias);
-                }
-                var destination=Path.Combine(directory,"reviewed.epub");await File.WriteAllTextAsync(destination,"Existing reviewed output");
-                using(var cancelled=new CancellationTokenSource())
-                {
-                    cancelled.Cancel();var rejected=false;try{await EpubExport.WriteCopyAsync(book,destination,[],cancelled.Token);}catch(OperationCanceledException){rejected=true;}
-                    Check(rejected&&await File.ReadAllTextAsync(destination)=="Existing reviewed output");
-                }
-                var blocked=Path.Combine(directory,"blocked.epub");Directory.CreateDirectory(blocked);
-                var failed=false;try{await EpubExport.WriteCopyAsync(book,blocked,[]);}catch(IOException){failed=true;}
-                Check(failed&&Directory.Exists(blocked)&&Directory.GetFiles(directory,"*.tmp").Length==0);
-                Check((await File.ReadAllBytesAsync(input)).SequenceEqual(previous));
-            }
-            finally {Directory.Delete(directory,true);}
-        });
-        await Test("Revision input identity survives draft, style, correction and Undo transactions", async () =>
-        {
-            var path=Path.Combine(samples,"revision.epub");
-            var session=new EditingSession(new ReviewProject {Before=await Sample("original.html")});
-            session.SetBook(BookSide.Revision,await Book.LoadAsync(path));
-            var buffer=session.Open(BookSide.Revision,"book.xhtml");session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Identity edit"));
-            await session.ApplyDraftsAsync();Check(session.Project.After!.SourcePath==path);
-            await session.ModifyStyleAsync(BookStyles.Copy(BookStyles.Defaults[0]));Check(session.Project.After.SourcePath==path);
-            await session.UndoAsync();Check(session.Project.After.SourcePath==path);await session.RedoAsync();Check(session.Project.After.SourcePath==path);
-            var comparison=ComparisonEngine.Compare(session.Project.Before!,session.Project.After,new CompareOptions());var change=comparison.Changes.First();
-            await session.ReplaceChangeAsync(comparison,change,change.BeforeText);Check(session.Project.After.SourcePath==path);
-        });
-        await Test("Resource catalog uses manifest types and spine order without decoding binary assets", async () =>
-        {
-            using var memory=new MemoryStream();
-            using(var zip=new ZipArchive(memory,ZipArchiveMode.Create,true))
-            {
-                var entries=new Dictionary<string,byte[]> {
-                    ["mimetype"]=Encoding.ASCII.GetBytes("application/epub+zip"),
-                    ["META-INF/container.xml"]=Encoding.UTF8.GetBytes("<container><rootfiles><rootfile full-path='OPS/package.opf'/></rootfiles></container>"),
-                    ["OPS/package.opf"]=Encoding.UTF8.GetBytes("<package><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml'/><item id='style' href='strange-style' media-type='text/css'/><item id='image' href='strange-image' media-type='image/png'/><item id='font' href='strange-font' media-type='font/woff2'/></manifest><spine><itemref idref='b'/><itemref idref='a'/></spine></package>"),
-                    ["OPS/a.xhtml"]=Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>A</p></body></html>"),
-                    ["OPS/b.xhtml"]=Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><p>B</p></body></html>"),
-                    ["OPS/nav.xhtml"]=Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body><p>Contents</p></body></html>"),
-                    ["OPS/strange-style"]=Encoding.UTF8.GetBytes("p { color: #123456; }"),["OPS/strange-image"]=[0xff,0x89,0],
-                    ["OPS/strange-font"]=[0xff,0,1],["OPS/unknown.bin"]=[0xff,0xfe,0xff]
+                    Before = await Book.LoadBytesAsync( "legacy.html", raw )
                 };
-                foreach(var (path,bytes) in entries){using var output=zip.CreateEntry(path).Open();output.Write(bytes);}
+                var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+                try
+                {
+                    await project.SaveAsync( path );
+                    using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
+                    {
+                        var manifest = zip.GetEntry( "project.json" ) !;
+                        System.Text.Json.Nodes.JsonNode json;
+                        using ( var input = manifest.Open( ) )
+                        {
+                            json = System.Text.Json.Nodes.JsonNode.Parse( input ) !;
+                        }
+
+                        json[ "Version" ] = 1;
+                        json.AsObject( ).Remove( "Workspace" );
+                        manifest.Delete( );
+                        using ( var output = zip.CreateEntry( "project.json" ).Open( ) )
+                        {
+                            output.Write( Encoding.UTF8.GetBytes( json.ToJsonString( ) ) );
+                        }
+
+                        zip.GetEntry( "before.bin" ) !.Delete( );
+                        using ( var payload = zip.CreateEntry( "before.bin" ).Open( ) )
+                        {
+                            payload.Write( Encoding.UTF8.GetBytes( source ) );
+                        }
+
+                        using var asset = zip.CreateEntry( "before-assets/legacy.html" ).Open( );
+                        asset.Write( raw );
+                    }
+                    var loaded = await ReviewProject.LoadAsync( path );
+                    Check( ( await loaded.Before !.ExportBytesAsync( ) ).SequenceEqual( raw ) );
+                    Check( loaded.Before.GetDocumentSource( "legacy.html" ) == source );
+                }
+                finally
+                {
+                    File.Delete( path );
+                }
             }
-            var book=await Book.LoadBytesAsync("catalog.epub",memory.ToArray());var catalog=book.GetResourceCatalog();
-            Check(catalog.Count==book.Resources.Count&&catalog.Select(r=>r.Path).Distinct().Count()==catalog.Count);
-            Check(catalog.Where(r=>r.SpineIndex!=null).Select(r=>r.Path).SequenceEqual(new[]{"OPS/b.xhtml","OPS/a.xhtml"}));
-            Check(catalog.Single(r=>r.Path=="OPS/nav.xhtml") is {Group:ResourceGroup.Text,IsContent:true,SpineIndex:null});
-            Check(catalog.Single(r=>r.Path=="OPS/strange-style") is {Group:ResourceGroup.Styles,IsText:true});
-            Check(catalog.Single(r=>r.Path=="OPS/strange-image") is {Group:ResourceGroup.Images,IsText:false,ByteLength:3});
-            Check(catalog.Single(r=>r.Path=="OPS/strange-font") is {Group:ResourceGroup.Fonts,IsText:false});
-            Check(catalog.Single(r=>r.Path=="OPS/unknown.bin").Group==ResourceGroup.Other);
-            Check(WorkspaceState.IsTextResource(book,"OPS/strange-style")&&!WorkspaceState.IsTextResource(book,"OPS/strange-image"));
-            var session=new EditingSession(new ReviewProject {After=book});Check(session.Open(BookSide.Revision,"OPS/strange-style").ReadOnly);
-            var before=book.Resources.ToDictionary(r=>r.Key,r=>r.Value.ToArray());book.GetResourceCatalog();
-            Check(before.All(r=>r.Value.SequenceEqual(book.Resources[r.Key])));
-        });
-        await Test("Resource catalog reports committed edited sizes and preserves standalone assets", async () =>
+        } );
+        await Test( "Save acknowledgements only clear the captured version and cannot hide drafts",
+async ( )=>
         {
-            var book=await Html("<p>Short</p>");book.Resources["image.png"]=[0xff,0x80];book.Resources["font.woff2"]=[0x80,0xff];book.Resources["main.css"]=Encoding.UTF8.GetBytes("p { color: blue; }");
-            var projection=TextProjection.Build(book,new CompareOptions());TextEditor.Replace(projection,0,5,"Longer committed text");
-            var catalog=book.GetResourceCatalog();
-            Check(catalog.Single(r=>r.IsContent).ByteLength==Encoding.UTF8.GetByteCount(book.Documents[0].Serialize()));
-            Check(catalog.Single(r=>r.Path=="image.png").Group==ResourceGroup.Images&&catalog.Single(r=>r.Path=="font.woff2").Group==ResourceGroup.Fonts&&catalog.Single(r=>r.Path=="main.css").Group==ResourceGroup.Styles);
-        });
+            var session = new EditingSession( );
+            session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+            var version = session.ChangeVersion;
+            session.Touch( );
+            Check( ! session.MarkSaved( version ) && session.Dirty );
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Version draft" ) );
+            Check( ! session.MarkSaved( session.ChangeVersion ) && session.HasDrafts );
+            await session.ApplyDraftsAsync( );
+            Check( session.MarkSaved( session.ChangeVersion ) && ! session.Dirty && ! session.HasDrafts );
+        } );
+        await Test( "Applying captured drafts retains newer edits from buffer notifications",
+async ( )=>
+        {
+            var session = new EditingSession( );
+            session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+            var main = session.Open( BookSide.Revision, "book.xhtml" );
+            var nav = session.Open( BookSide.Revision, "nav.xhtml" );
+            session.UpdateDraft( main, main.Draft.Replace( "OCR error", "Captured main" ) );
+            session.UpdateDraft( nav, nav.Draft.Replace( "</title>", " captured</title>" ) );
+            var newer = nav.Draft.Replace( " captured</title>", " newer</title>" );
+            var delivered = false;
+            main.Changed += ( _, _ )=>
+                    {
+                        if ( ! delivered && main.Baseline.Contains( "Captured main" ) )
+                        {
+                            delivered = true;
+                            session.UpdateDraft( nav, newer );
+                        }
+                    };
+            await session.ApplyDraftsAsync( );
+            Check( delivered && nav.Draft == newer && nav.Modified && session.Dirty );
+            Check( session.Project.After !.GetDocumentSource( "nav.xhtml" ).Contains( " captured</title>" ) && ! session.Project.After.GetDocumentSource( "nav.xhtml" ).Contains( " newer</title>" ) );
+            Check( ! session.MarkSaved( session.ChangeVersion ) );
+        } );
+        await Test( "Failed project serialization leaves the previous file and removes staging files",
+async ( )=>
+        {
+            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+            var project = new ReviewProject
+            {
+                Before = await Html( "<p>Preserved project.</p>" )
+            };
+            try
+            {
+                await project.SaveAsync( path );
+                var previous = await File.ReadAllBytesAsync( path );
+                project.After = new Book
+                {
+                    Name = "broken.html",
+                    OriginalBytes = [ ],
+                    IsEpub = false
+                };
+                var failed = false;
+                try
+                {
+                    await project.SaveAsync( path );
+                }
+                catch ( ArgumentOutOfRangeException )
+                {
+                    failed = true;
+                }
+                Check( failed && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( previous ) );
+                Check( Directory.GetFiles( Path.GetDirectoryName( path ) !, Path.GetFileName( path ) + ".*.tmp" ).Length == 0 );
+            }
+            finally
+            {
+                File.Delete( path );
+            }
+        } );
+        await Test( "Reviewed EPUB copy retains package resources, spine and required ZIP layout",
+async ( )=>
+        {
+            var book = await Sample( "revision.epub" );
+            var resources = book.Resources.ToDictionary( r=>r.Key, r=>r.Value.ToArray( ) );
+            await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "Č ć Ж — exported" ) );
+            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".epub" );
+            try
+            {
+                await EpubExport.WriteCopyAsync( book, path, [ ] );
+                var bytes = await File.ReadAllBytesAsync( path );
+                Check( BitConverter.ToUInt32( bytes, 0 ) == 0x04034b50 && BitConverter.ToUInt16( bytes, 8 ) == 0 && BitConverter.ToUInt16( bytes, 28 ) == 0, "mimetype must be the first stored entry with no extra fields" );
+                using ( var zip = ZipFile.OpenRead( path ) )
+                {
+                    Check( zip.Entries[ 0 ].FullName == "mimetype" );
+                    using var reader = new StreamReader( zip.Entries[ 0 ].Open( ) );
+                    Check( reader.ReadToEnd( ) == "application/epub+zip" );
+                }
+                var loaded = await Book.LoadAsync( path );
+                Check( loaded.PackagePath == book.PackagePath && loaded.Documents.Select( d=>d.Path ).SequenceEqual( book.Documents.Select( d=>d.Path ) ) );
+                Check( loaded.GetDocumentSource( "book.xhtml" ).Contains( "Č ć Ж — exported" ) && Book.SourceEncodingName( loaded.Resources[ "book.xhtml" ] ) == "utf-8" );
+                foreach ( var ( resource, original ) in resources.Where( r=>r.Key != "book.xhtml" && r.Key != "mimetype" ) )
+                {
+                    Check( loaded.Resources[ resource ].SequenceEqual( original ), "Changed unrelated resource: " + resource );
+                }
+
+                Check( ( await File.ReadAllBytesAsync( book.SourcePath ! ) ).SequenceEqual( book.OriginalBytes ) );
+            }
+            finally
+            {
+                File.Delete( path );
+            }
+        } );
+        await Test( "EPUB export rejects input aliases and failed writes retain the destination",
+async ( )=>
+        {
+            var directory = Path.Combine( Path.GetTempPath( ), "bookproof-export-" + Guid.NewGuid( ).ToString( "N" ) );
+            Directory.CreateDirectory( directory );
+            try
+            {
+                var input = Path.Combine( directory, "input.epub" );
+                File.Copy( Path.Combine( samples, "revision.epub" ), input );
+                var book = await Book.LoadAsync( input );
+                var previous = await File.ReadAllBytesAsync( input );
+                foreach ( var path in new[ ]
+                {
+                    input,
+            Path.Combine( directory, ".", "input.epub" ),
+            Path.Combine( directory, "output.pdf" )
+                } )
+                {
+                    var rejected = false;
+                    try
+                    {
+                        await EpubExport.WriteCopyAsync( book, path, [ ] );
+                    }
+                    catch ( Exception ex ) when ( ex is InvalidOperationException or InvalidDataException )
+                    {
+                        rejected = true;
+                    }
+                    Check( rejected );
+                }
+                if ( ! OperatingSystem.IsWindows( ) )
+                {
+                    var alias = Path.Combine( directory, "alias.epub" );
+                    File.CreateSymbolicLink( alias, input );
+                    var linkedDirectory = Path.Combine( directory, "linked" );
+                    Directory.CreateSymbolicLink( linkedDirectory, directory );
+                    foreach ( var path in new[ ]
+                    {
+                        alias,
+                Path.Combine( linkedDirectory, "input.epub" )
+                    } )
+                    {
+                        var rejected = false;
+                        try
+                        {
+                            await EpubExport.WriteCopyAsync( book, path, [ ] );
+                        }
+                        catch ( InvalidOperationException )
+                        {
+                            rejected = true;
+                        }
+                        Check( rejected );
+                    }
+                    Directory.Delete( linkedDirectory );
+                    File.Delete( alias );
+                }
+                var destination = Path.Combine( directory, "reviewed.epub" );
+                await File.WriteAllTextAsync( destination, "Existing reviewed output" );
+                using ( var cancelled = new CancellationTokenSource( ) )
+                {
+                    cancelled.Cancel( );
+                    var rejected = false;
+                    try
+                    {
+                        await EpubExport.WriteCopyAsync( book, destination, [ ], cancelled.Token );
+                    }
+                    catch ( OperationCanceledException )
+                    {
+                        rejected = true;
+                    }
+                    Check( rejected && await File.ReadAllTextAsync( destination ) == "Existing reviewed output" );
+                }
+                var blocked = Path.Combine( directory, "blocked.epub" );
+                Directory.CreateDirectory( blocked );
+                var failed = false;
+                try
+                {
+                    await EpubExport.WriteCopyAsync( book, blocked, [ ] );
+                }
+                catch ( IOException )
+                {
+                    failed = true;
+                }
+                Check( failed && Directory.Exists( blocked ) && Directory.GetFiles( directory, "*.tmp" ).Length == 0 );
+                Check( ( await File.ReadAllBytesAsync( input ) ).SequenceEqual( previous ) );
+            }
+            finally
+            {
+                Directory.Delete( directory, true );
+            }
+        } );
+        await Test( "Revision input identity survives draft, style, correction and Undo transactions",
+async ( )=>
+        {
+            var path = Path.Combine( samples, "revision.epub" );
+            var session = new EditingSession( new ReviewProject
+            {
+                Before = await Sample( "original.html" )
+            } );
+            session.SetBook( BookSide.Revision, await Book.LoadAsync( path ) );
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Identity edit" ) );
+            await session.ApplyDraftsAsync( );
+            Check( session.Project.After !.SourcePath == path );
+            await session.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults[ 0 ] ) );
+            Check( session.Project.After.SourcePath == path );
+            await session.UndoAsync( );
+            Check( session.Project.After.SourcePath == path );
+            await session.RedoAsync( );
+            Check( session.Project.After.SourcePath == path );
+            var comparison = ComparisonEngine.Compare( session.Project.Before !, session.Project.After, new CompareOptions( ) );
+            var change = comparison.Changes.First( );
+            await session.ReplaceChangeAsync( comparison, change, change.BeforeText );
+            Check( session.Project.After.SourcePath == path );
+        } );
+        await Test( "Resource catalog uses manifest types and spine order without decoding binary assets",
+async ( )=>
+        {
+            using var memory = new MemoryStream( );
+            using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
+            {
+                var entries = new Dictionary<string, byte[ ]>
+                {
+                    [ "mimetype" ] = Encoding.ASCII.GetBytes( "application/epub+zip" ),
+                    [ "META-INF/container.xml" ] = Encoding.UTF8.GetBytes( "<container><rootfiles><rootfile full-path='OPS/package.opf'/></rootfiles></container>" ),
+                    [ "OPS/package.opf" ] = Encoding.UTF8.GetBytes( "<package><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml'/><item id='style' href='strange-style' media-type='text/css'/><item id='image' href='strange-image' media-type='image/png'/><item id='font' href='strange-font' media-type='font/woff2'/></manifest><spine><itemref idref='b'/><itemref idref='a'/></spine></package>" ),
+                    [ "OPS/a.xhtml" ] = Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>A</p></body></html>" ),
+                    [ "OPS/b.xhtml" ] = Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><p>B</p></body></html>" ),
+                    [ "OPS/nav.xhtml" ] = Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body><p>Contents</p></body></html>" ),
+                    [ "OPS/strange-style" ] = Encoding.UTF8.GetBytes( "p { color: #123456; }" ),
+                    [ "OPS/strange-image" ] = [ 0xff, 0x89, 0 ],
+                    [ "OPS/strange-font" ] = [ 0xff, 0, 1 ],
+                    [ "OPS/unknown.bin" ] = [ 0xff, 0xfe, 0xff ]
+                };
+                foreach ( var ( path, bytes ) in entries )
+                {
+                    using var output = zip.CreateEntry( path ).Open( );
+                    output.Write( bytes );
+                }
+            }
+            var book = await Book.LoadBytesAsync( "catalog.epub", memory.ToArray( ) );
+            var catalog = book.GetResourceCatalog( );
+            Check( catalog.Count == book.Resources.Count && catalog.Select( r=>r.Path ).Distinct( ).Count( ) == catalog.Count );
+            Check( catalog.Where( r=>r.SpineIndex != null ).Select( r=>r.Path ).SequenceEqual( new[ ]
+            {
+                "OPS/b.xhtml",
+        "OPS/a.xhtml"
+            } ) );
+            Check( catalog.Single( r=>r.Path == "OPS/nav.xhtml" ) is { Group:ResourceGroup.Text, IsContent:true, SpineIndex:null } );
+            Check( catalog.Single( r=>r.Path == "OPS/strange-style" ) is { Group:ResourceGroup.Styles, IsText:true } );
+            Check( catalog.Single( r=>r.Path == "OPS/strange-image" ) is { Group:ResourceGroup.Images, IsText:false, ByteLength:3 } );
+            Check( catalog.Single( r=>r.Path == "OPS/strange-font" ) is { Group:ResourceGroup.Fonts, IsText:false } );
+            Check( catalog.Single( r=>r.Path == "OPS/unknown.bin" ).Group == ResourceGroup.Other );
+            Check( WorkspaceState.IsTextResource( book, "OPS/strange-style" ) && ! WorkspaceState.IsTextResource( book, "OPS/strange-image" ) );
+            var session = new EditingSession( new ReviewProject
+            {
+                After = book
+            } );
+            Check( session.Open( BookSide.Revision, "OPS/strange-style" ).ReadOnly );
+            var before = book.Resources.ToDictionary( r=>r.Key, r=>r.Value.ToArray( ) );
+            book.GetResourceCatalog( );
+            Check( before.All( r=>r.Value.SequenceEqual( book.Resources[ r.Key ] ) ) );
+        } );
+        await Test( "Resource catalog reports committed edited sizes and preserves standalone assets",
+async ( )=>
+        {
+            var book = await Html( "<p>Short</p>" );
+            book.Resources[ "image.png" ] = [ 0xff, 0x80 ];
+            book.Resources[ "font.woff2" ] = [ 0x80, 0xff ];
+            book.Resources[ "main.css" ] = Encoding.UTF8.GetBytes( "p { color: blue; }" );
+            var projection = TextProjection.Build( book, new CompareOptions( ) );
+            TextEditor.Replace( projection, 0, 5, "Longer committed text" );
+            var catalog = book.GetResourceCatalog( );
+            Check( catalog.Single( r=>r.IsContent ).ByteLength == Encoding.UTF8.GetByteCount( book.Documents[ 0 ].Serialize( ) ) );
+            Check( catalog.Single( r=>r.Path == "image.png" ).Group == ResourceGroup.Images && catalog.Single( r=>r.Path == "font.woff2" ).Group == ResourceGroup.Fonts && catalog.Single( r=>r.Path == "main.css" ).Group == ResourceGroup.Styles );
+        } );
     }
 }

@@ -11,6 +11,24 @@
   During test-only refactors leave src unchanged. Measure actual reduction without
   minification, and preserve regression coverage.
 
+## C# conventions
+
+- Use the pinned .NET 11 SDK and C# 15, including earlier language features where
+  they improve the code. The application still targets the .NET 10 runtime.
+- Place braces on new lines. Control-flow bodies require braces except a single
+  simple return, break or continue; keep else-if chains flat. Simple expression
+  bodies and using declarations remain appropriate.
+- Put spaces inside parentheses and square brackets, including empty pairs.
+  Space binary/assignment/ternary operators and separate unary operators from
+  their operands. Member-access dots, arrows and colons remain unspaced.
+- Prefer guard clauses and shallow nesting. Choose descriptive domain names;
+  reasonable longer names are encouraged, not penalized by size metrics.
+- Apply .editorconfig and the repository style command before committing C#.
+  IDE settings cover supported rules; the style command covers the remaining
+  operator spacing and exact brace exceptions.
+- Measure reduction with language syntax tokens, not identifier length, byte
+  count or formatting compression. Report nonblank lines and token density too.
+
 ## Feature delivery
 
 Implement docs/design/FEATURES.md one item at a time and write meaningful tests.

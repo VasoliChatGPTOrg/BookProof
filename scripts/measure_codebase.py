@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Compare handwritten application, documentation and test size against a Git baseline."""
+"""Compare syntax tokens and line density; byte counts are secondary measurements."""
 import argparse
 import json
 from pathlib import Path
 import subprocess
+
+from code_tools import command
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,11 +44,24 @@ def measure(baseline=None):
     return result
 
 
+def reduction(before, after):
+    return round(100 * (1 - after / before), 2) if before else None
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--baseline', required=True, help='Commit before the refactor')
+    parser.add_argument('--dotnet', help='.NET SDK executable')
+    parser.add_argument('--line-limit', type=int, default=40, help='Soft syntax-token limit per code line')
     args = parser.parse_args()
+    tokens = json.loads(subprocess.check_output(command(args.dotnet) + ['--root', str(ROOT),
+        '--baseline', args.baseline, '--line-limit', str(args.line_limit)]))
     before, after = measure(args.baseline), measure()
+    for group in ('application', 'tests'):
+        before[group].update(tokens['before'][group])
+        after[group].update(tokens['after'][group])
     print(json.dumps({name: {'before': before[name], 'after': after[name],
-        'byte_reduction_percent': round(100 * (1 - after[name]['bytes'] / before[name]['bytes']), 2)}
+        **({'token_reduction_percent': reduction(before[name]['syntax_tokens'], after[name]['syntax_tokens'])}
+            if name != 'documentation' else {}),
+        'byte_reduction_percent': reduction(before[name]['bytes'], after[name]['bytes'])}
         for name in before}, indent=2))

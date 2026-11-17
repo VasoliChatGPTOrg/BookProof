@@ -1,0 +1,291 @@
+using System.Reflection;
+using System.Xml.Linq;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Formatting;
+using Microsoft.CodeAnalysis.Host.Mef;
+using Microsoft.CodeAnalysis.Text;
+
+internal static class CodeStyle
+{
+    internal static async Task<int> RunAsync( string[ ] args )
+    {
+        var root = Path.GetFullPath( args[ Array.IndexOf( args, "--root" ) + 1 ] );
+        var write = args.Contains( "--write" );
+        var assemblies = MefHostServices.DefaultAssemblies.Append( Assembly.Load( "Microsoft.CodeAnalysis.CSharp.Workspaces" ) ).Distinct( );
+        using var workspace = new AdhocWorkspace( MefHostServices.Create( assemblies ) );
+        var project = workspace.AddProject( "Repository style", LanguageNames.CSharp )
+            .WithParseOptions( new CSharpParseOptions( LanguageVersion.CSharp15 ) )
+            .AddAnalyzerConfigDocument( ".editorconfig", SourceText.From( File.ReadAllText( Path.Combine( root, ".editorconfig" ) ) ), filePath:Path.Combine( root, ".editorconfig" ) ).Project;
+        var changed = 0;
+        foreach ( var directory in new[ ]
+        {
+            "src",
+            "tests",
+            "tools"
+        }.Select( folder=>Path.Combine( root, folder ) ).Where( Directory.Exists ) )
+        {
+            foreach ( var path in Directory.GetFiles( directory, "*.cs", SearchOption.AllDirectories )
+            .Where( path=>! path.Split( Path.DirectorySeparatorChar ).Any( part=>part is "bin" or "obj" or "Assets" ) ) )
+            {
+                var original = File.ReadAllText( path );
+                var document = project.AddDocument( Path.GetFileName( path ), SourceText.From( original ), filePath:path );
+                var syntax = await document.GetSyntaxRootAsync( ) ?? throw new InvalidDataException( path );
+                var output = original;
+                var stable = false;
+                for ( var pass = 0; pass < 8; pass ++ )
+                {
+                    var current = CSharpSyntaxTree.ParseText( output, new CSharpParseOptions( LanguageVersion.CSharp15 ) ).GetRoot( );
+                    var braced = new LayoutDelimiters( ).Visit( new RequiredBraces( ).Visit( current ) ! ) !;
+                    var formatted = await Formatter.FormatAsync( document.WithText( SourceText.From( braced.ToFullString( ) ) ) );
+                    var formattedRoot = await formatted.GetSyntaxRootAsync( ) ?? throw new InvalidDataException( path );
+                    var next = Spacing( formattedRoot ).TrimEnd( ) + "\n";
+                    if ( next == output )
+                    {
+                        stable = true;
+                        break;
+                    }
+                    output = next;
+                }
+                if ( ! stable )
+                {
+                    throw new InvalidOperationException( "Formatting did not converge: " + path );
+                }
+                var final = CSharpSyntaxTree.ParseText( output, new CSharpParseOptions( LanguageVersion.CSharp15 ) ).GetRoot( );
+                if ( ! WithoutBraces( syntax ).SequenceEqual( WithoutBraces( final ) ) )
+                {
+                    throw new InvalidOperationException( "Formatting changed a non-brace token: " + path );
+                }
+
+                if ( final.GetDiagnostics( ).Any( diagnostic=>diagnostic.Severity == DiagnosticSeverity.Error ) )
+                {
+                    throw new InvalidOperationException( "Formatting produced invalid syntax: " + path );
+                }
+
+                if ( output == original )
+                    continue;
+                changed ++;
+                Console.WriteLine( Path.GetRelativePath( root, path ) );
+                if ( write )
+                {
+                    File.WriteAllText( path, output );
+                }
+            }
+        }
+
+        foreach ( var path in Directory.GetFiles( Path.Combine( root, "src" ), "*.axaml", SearchOption.AllDirectories ) )
+        {
+            var original = File.ReadAllText( path );
+            var markup = XDocument.Parse( original );
+            var output = markup.ToString( ) + "\n";
+            if ( ! XNode.DeepEquals( markup, XDocument.Parse( output ) ) )
+            {
+                throw new InvalidOperationException( "Markup formatting changed content: " + path );
+            }
+
+            if ( original == output )
+                continue;
+            changed ++;
+            Console.WriteLine( Path.GetRelativePath( root, path ) );
+            if ( write )
+            {
+                File.WriteAllText( path, output );
+            }
+        }
+        Console.WriteLine( $"{changed} source files {( write ? "formatted":"need formatting" )}." );
+        return write || changed == 0 ? 0:1;
+    }
+
+    private static IEnumerable<( int Kind, string Text )> WithoutBraces( SyntaxNode root )
+        =>root.DescendantTokens( ).Where( token=>! token.IsKind( SyntaxKind.OpenBraceToken ) && ! token.IsKind( SyntaxKind.CloseBraceToken ) )
+            .Select( token=>( token.RawKind, token.ValueText ) );
+
+    private static string Spacing( SyntaxNode root )
+    {
+        var text = root.ToFullString( );
+        var source = SourceText.From( text );
+        var edits = new List<( int Start, int Length, string Value )>( );
+        var tokens = root.DescendantTokens( ).Where( token=>token.Span.Length > 0 ).ToArray( );
+        for ( var index = 0; index + 1 < tokens.Length; index ++ )
+        {
+            var left = tokens[ index ];
+            var right = tokens[ index + 1 ];
+            var start = left.Span.End;
+            var length = right.SpanStart - start;
+            var between = text.Substring( start, length );
+            if ( between.Any( character=>! char.IsWhiteSpace( character ) ) )
+                continue;
+            var gap = BraceGap( left, right, source );
+            if ( gap == null && ! between.Contains( '\n' ) && ! between.Contains( '\r' ) )
+            {
+                gap = Gap( left, right );
+            }
+            if ( gap != null && gap != between )
+            {
+                edits.Add( ( start, length, gap ) );
+            }
+        }
+        foreach ( var edit in edits.OrderByDescending( edit=>edit.Start ) )
+        {
+            text = text.Remove( edit.Start, edit.Length ).Insert( edit.Start, edit.Value );
+        }
+
+        return text;
+    }
+
+    private static bool LayoutBrace( SyntaxToken token )=>
+        ( token.Kind( ) is SyntaxKind.OpenBraceToken or SyntaxKind.CloseBraceToken ) &&
+        token.Parent is not ( InterpolationSyntax or PropertyPatternClauseSyntax );
+
+    private static int BraceIndent( SyntaxToken token, SourceText text )
+    {
+        static int Leading( SyntaxToken target, SourceText source )
+        {
+            var line = source.Lines.GetLineFromPosition( target.SpanStart );
+            var prefix = source.ToString( Microsoft.CodeAnalysis.Text.TextSpan.FromBounds( line.Start, target.SpanStart ) );
+            return prefix.All( char.IsWhiteSpace ) ? prefix.Length:- 1;
+        }
+        if ( token.Parent is InitializerExpressionSyntax { Parent:AssignmentExpressionSyntax assignment } )
+        {
+            return text.Lines.GetLineFromPosition( assignment.Left.SpanStart ).ToString( ).TakeWhile( char.IsWhiteSpace ).Count( );
+        }
+        var own = Leading( token, text );
+        if ( own >= 0 )
+            return own;
+        var closing = token.Parent !.ChildTokens( ).LastOrDefault( item=>item.IsKind( SyntaxKind.CloseBraceToken ) );
+        if ( closing.RawKind != 0 && Leading( closing, text ) is >= 0 and var closingIndent )
+            return closingIndent;
+        return text.Lines.GetLineFromPosition( token.Parent.SpanStart ).ToString( ).TakeWhile( char.IsWhiteSpace ).Count( );
+    }
+
+    private static string? BraceGap( SyntaxToken left, SyntaxToken right, SourceText text )
+    {
+        if ( LayoutBrace( right ) )
+            return "\n" + new string( ' ', BraceIndent( right, text ) );
+        if ( left.IsKind( SyntaxKind.OpenBraceToken ) && LayoutBrace( left ) )
+            return "\n" + new string( ' ', BraceIndent( left, text ) + 4 );
+        return null;
+    }
+
+    private static string? Gap( SyntaxToken left, SyntaxToken right )
+    {
+        if ( Unspaced( left ) || Unspaced( right ) )
+            return "";
+        if ( left.IsKind( SyntaxKind.OpenParenToken ) || right.IsKind( SyntaxKind.CloseParenToken ) ||
+            left.IsKind( SyntaxKind.OpenBracketToken ) || right.IsKind( SyntaxKind.CloseBracketToken ) )
+            return " ";
+        if ( BinaryOperator( left ) || BinaryOperator( right ) )
+            return " ";
+        if ( left.Parent is PrefixUnaryExpressionSyntax prefix && prefix.OperatorToken == left )
+            return " ";
+        if ( right.Parent is PostfixUnaryExpressionSyntax postfix && postfix.OperatorToken == right )
+            return " ";
+        return null;
+    }
+
+    private static bool Unspaced( SyntaxToken token )=>token.Kind( ) is SyntaxKind.DotToken or SyntaxKind.ColonToken or
+        SyntaxKind.ColonColonToken or SyntaxKind.EqualsGreaterThanToken or SyntaxKind.MinusGreaterThanToken;
+
+    private static bool BinaryOperator( SyntaxToken token )=>token.Parent switch
+    {
+        BinaryExpressionSyntax expression=>expression.OperatorToken == token,
+        AssignmentExpressionSyntax expression=>expression.OperatorToken == token,
+        EqualsValueClauseSyntax expression=>expression.EqualsToken == token,
+        ConditionalExpressionSyntax expression=>expression.QuestionToken == token,
+        RangeExpressionSyntax expression=>expression.OperatorToken == token,
+        SpreadElementSyntax expression=>expression.OperatorToken == token,
+        OperatorDeclarationSyntax declaration=>declaration.OperatorToken == token,
+        _=>false
+    };
+
+    private sealed class LayoutDelimiters:CSharpSyntaxRewriter
+    {
+        private static SyntaxTriviaList NewLine( SyntaxTriviaList trivia )
+            =>trivia.Any( item=>item.IsKind( SyntaxKind.EndOfLineTrivia ) ) ? trivia:trivia.Add( SyntaxFactory.ElasticLineFeed );
+
+        private static SeparatedSyntaxList<T> Wrap<T>( SeparatedSyntaxList<T> items ) where T:SyntaxNode
+        {
+            if ( items.Sum( item=>item.DescendantTokens( ).Count( token=>token.Span.Length > 0 ) ) + items.SeparatorCount <= 40 )
+                return items;
+            return SyntaxFactory.SeparatedList<T>( items.GetWithSeparators( ).Select( item=>item.IsToken
+                ? ( SyntaxNodeOrToken ) item.AsToken( ).WithTrailingTrivia( NewLine( item.AsToken( ).TrailingTrivia ) ):item ) );
+        }
+        public override SyntaxNode? VisitArgumentList( ArgumentListSyntax node )
+        {
+            var visited = ( ArgumentListSyntax ) base.VisitArgumentList( node ) !;
+            return visited.WithArguments( Wrap( visited.Arguments ) );
+        }
+        public override SyntaxNode? VisitParameterList( ParameterListSyntax node )
+        {
+            var visited = ( ParameterListSyntax ) base.VisitParameterList( node ) !;
+            return visited.WithParameters( Wrap( visited.Parameters ) );
+        }
+        public override SyntaxNode? VisitInitializerExpression( InitializerExpressionSyntax node )
+        {
+            var visited = ( InitializerExpressionSyntax ) base.VisitInitializerExpression( node ) !;
+            return visited.WithExpressions( Wrap( visited.Expressions ) );
+        }
+        public override SyntaxNode? VisitCollectionExpression( CollectionExpressionSyntax node )
+        {
+            var visited = ( CollectionExpressionSyntax ) base.VisitCollectionExpression( node ) !;
+            return visited.WithElements( Wrap( visited.Elements ) );
+        }
+    }
+
+    private sealed class RequiredBraces:CSharpSyntaxRewriter
+    {
+        private static StatementSyntax Body( StatementSyntax statement )=>statement is BlockSyntax or ReturnStatementSyntax or BreakStatementSyntax or ContinueStatementSyntax
+            ? statement:SyntaxFactory.Block( statement.WithoutLeadingTrivia( ) ).WithLeadingTrivia( statement.GetLeadingTrivia( ) );
+        public override SyntaxNode? VisitIfStatement( IfStatementSyntax node )
+        {
+            var visited = ( IfStatementSyntax ) base.VisitIfStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitElseClause( ElseClauseSyntax node )
+        {
+            var visited = ( ElseClauseSyntax ) base.VisitElseClause( node ) !;
+            return visited.Statement is IfStatementSyntax ? visited:visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitForStatement( ForStatementSyntax node )
+        {
+            var visited = ( ForStatementSyntax ) base.VisitForStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitForEachStatement( ForEachStatementSyntax node )
+        {
+            var visited = ( ForEachStatementSyntax ) base.VisitForEachStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitForEachVariableStatement( ForEachVariableStatementSyntax node )
+        {
+            var visited = ( ForEachVariableStatementSyntax ) base.VisitForEachVariableStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitWhileStatement( WhileStatementSyntax node )
+        {
+            var visited = ( WhileStatementSyntax ) base.VisitWhileStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitDoStatement( DoStatementSyntax node )
+        {
+            var visited = ( DoStatementSyntax ) base.VisitDoStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitUsingStatement( UsingStatementSyntax node )
+        {
+            var visited = ( UsingStatementSyntax ) base.VisitUsingStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitLockStatement( LockStatementSyntax node )
+        {
+            var visited = ( LockStatementSyntax ) base.VisitLockStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+        public override SyntaxNode? VisitFixedStatement( FixedStatementSyntax node )
+        {
+            var visited = ( FixedStatementSyntax ) base.VisitFixedStatement( node ) !;
+            return visited.WithStatement( Body( visited.Statement ) );
+        }
+    }
+}

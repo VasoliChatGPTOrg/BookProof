@@ -50,8 +50,11 @@ jobs:
       - uses: actions/setup-dotnet@v4
         if: vars.BOOKPROOF_SELF_HOSTED != 'true'
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |
+            11.0.100
+            10.0.x
       - run: dotnet build BookProof.slnx -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - run: python3 scripts/format_code.py
       - run: dotnet run --project tests/BookProof.Tests -c Release --no-build
       - run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
       - run: python3 -m unittest discover -s tests/packaging -v
@@ -89,7 +92,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         if: vars.BOOKPROOF_SELF_HOSTED != 'true'
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |
+            11.0.100
+            10.0.x
       - uses: actions/setup-python@v5
         if: vars.BOOKPROOF_SELF_HOSTED != 'true'
         with:

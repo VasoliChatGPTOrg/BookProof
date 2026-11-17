@@ -1,366 +1,642 @@
 internal sealed partial class GuiSuite
 {
-    private void ShellAndSources()
+    private void ShellAndSources( )
     {
-        Test("Input leases preserve originally disabled controls and overlapping load or write locks",()=>
+        Test( "Input leases preserve originally disabled controls and overlapping load or write locks",
+( )=>
         {
-            var gate=new InputGate();var enabled=new TextBox();var disabled=new TextBox {IsEnabled=false};
-            var first=gate.Lock(enabled,disabled);var second=gate.Lock(enabled);Check(gate.IsLocked&&!enabled.IsEnabled&&!disabled.IsEnabled);
-            first.Dispose();Check(!enabled.IsEnabled&&!disabled.IsEnabled);second.Dispose();Check(enabled.IsEnabled&&!disabled.IsEnabled&&!gate.IsLocked);second.Dispose();
-        });
-        Test("Command registry shares execution availability keyboard aliases and rejects duplicate wiring",()=>
-        {
-            var blocked=false;var calls=0;var router=new CommandRouter(_=>blocked?"Blocked":null);
-            router.Register(["action"],_=>{calls++;});Pump(router.ExecuteAsync("action"));Check(calls==1);
-            blocked=true;var task=router.ExecuteAsync("action");Pump(task);Check(task.Result=="Blocked"&&calls==1);
-            var duplicate=false;try{router.Register(["action"],_=>{});}catch(InvalidOperationException){duplicate=true;}Check(duplicate);
-            blocked=false;var release=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);router.Register("pending",()=>release.Task);
-            var pending=router.ExecuteAsync("pending");Check(router.IsExecuting&&router.CurrentId=="pending"&&ReferenceEquals(router.LastExecution,pending));
-            Pump(router.ExecuteAsync("action"));Check(calls==1);release.SetResult();Pump(pending);Check(!router.IsExecuting&&router.CurrentId==null);
-            foreach(var (key,modifiers,source,expected) in new[]{(Key.S,KeyModifiers.Control,false,"save"),(Key.F,KeyModifiers.Control,false,"focus-find"),(Key.F,KeyModifiers.Control,true,"source-find"),(Key.B,KeyModifiers.Control|KeyModifiers.Shift,true,"source-match-bracket"),(Key.Y,KeyModifiers.Meta,false,"redo")})
-                Check(CommandRouter.Shortcut(new KeyEventArgs {Key=key,KeyModifiers=modifiers},source)==expected);
-        });
-        Test("Operation tickets reject late publication and old cleanup cannot cancel a newer request",()=>
-        {
-            using var owner=new LatestOperation();var first=owner.Begin();var second=owner.Begin();
-            Check(first.Token.IsCancellationRequested&&!first.IsCurrent&&second.IsCurrent);first.Dispose();Check(second.IsCurrent&&owner.IsRunning);
-            second.Dispose();Check(!second.IsCurrent&&!owner.IsRunning);var third=owner.Begin();owner.Cancel();Check(!third.IsCurrent&&third.Token.IsCancellationRequested);
-        });
-        Test("Crash report falls back when the application folder is not writable",()=>CrashReportChecks.Check("startup",temp,true));
-
-        Test("Application assembly no longer contains the legacy GUI", () =>
-        {
-            Check(typeof(StudioWindow).Assembly.GetType("BookProof.App.MainWindow")==null);
-            Check(!Avalonia.Platform.AssetLoader.Exists(new Uri("avares://BookProof/MainWindow.axaml")));
-            Check(Track(BookProof.App.App.CreateMainWindow([])) is StudioWindow {Mockup:false});
-        });
-        Test("Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources", () =>
-        {
-            var title=string.Join(" — ",Enumerable.Repeat("A very long editorial project title",60))+"\nA second metadata line";var name=new string('b',220)+".epub";var path=new string('d',100)+"/"+new string('f',190)+".xhtml";
-            var book=Task.Run(async()=>
+            var gate = new InputGate( );
+            var enabled = new TextBox( );
+            var disabled = new TextBox
             {
-                var input=NavigationBook();var package=Book.ReadXml(input.Resources[input.PackagePath!]);var ns=package.Root!.Name.Namespace;package.Descendants().First(e=>e.Name.LocalName=="title").Value=title;
-                package.Descendants(ns+"manifest").Single().Add(new System.Xml.Linq.XElement(ns+"item",new System.Xml.Linq.XAttribute("id","long-chrome"),new System.Xml.Linq.XAttribute("href",path),new System.Xml.Linq.XAttribute("media-type","application/xhtml+xml")));
-                package.Descendants(ns+"spine").Single().Add(new System.Xml.Linq.XElement(ns+"itemref",new System.Xml.Linq.XAttribute("idref","long-chrome")));
-                input.Resources[input.PackagePath!]=System.Text.Encoding.UTF8.GetBytes(package.ToString());input.Resources[path]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>");
-                return await Book.LoadBytesAsync(name,await input.ExportBytesAsync());
-            }).GetAwaiter().GetResult();
-            var studio=OpenStudio("edit");Pump(studio.LoadBookAsync(BookSide.Original,Task.Run(()=>Book.LoadBytesAsync("original-"+name,book.OriginalBytes)).GetAwaiter().GetResult()));Pump(studio.LoadBookAsync(BookSide.Revision,book));Execute(studio,"mode-edit");
-            studio.ActivateBookSource(BookSide.Revision,path);Execute(studio,"view-code");var buffer=studio.Session.Open(BookSide.Revision,path);studio.Session.UpdateDraft(buffer,buffer.Draft+"<!-- retained long-path draft -->");var draft=buffer.Draft;var baseline=Snapshot(book);
-            Rect Bounds(Control control)=>new(control.TranslatePoint(default,studio)!.Value,control.Bounds.Size);
-            foreach(var theme in new[]{"theme-light","theme-dark"})foreach(var width in new[]{980,1480})
+                IsEnabled = false
+            };
+            var first = gate.Lock( enabled, disabled );
+            var second = gate.Lock( enabled );
+            Check( gate.IsLocked && ! enabled.IsEnabled && ! disabled.IsEnabled );
+            first.Dispose( );
+            Check( ! enabled.IsEnabled && ! disabled.IsEnabled );
+            second.Dispose( );
+            Check( enabled.IsEnabled && ! disabled.IsEnabled && ! gate.IsLocked );
+            second.Dispose( );
+        } );
+        Test( "Command registry shares execution availability keyboard aliases and rejects duplicate wiring",
+( )=>
+        {
+            var blocked = false;
+            var calls = 0;
+            var router = new CommandRouter( _=>blocked ? "Blocked":null );
+            router.Register( [ "action" ], _=>
+                    {
+                        calls ++;
+                    } );
+            Pump( router.ExecuteAsync( "action" ) );
+            Check( calls == 1 );
+            blocked = true;
+            var task = router.ExecuteAsync( "action" );
+            Pump( task );
+            Check( task.Result == "Blocked" && calls == 1 );
+            var duplicate = false;
+            try
             {
-                Pump(studio.ExecuteAsync(theme));studio.Width=width;studio.Height=800;Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
-                var search=studio.Commands["command-search"].OfType<Button>().Single();
-                Check(studio.ProjectLabel.Text==title&&studio.ProjectLabel.Bounds.Width>20&&studio.ProjectLabel.Bounds.Width<studio.Bounds.Width-450&&Bounds(studio.ProjectLabel).Right<=Bounds(studio.SaveLabel).X+.1&&Bounds(studio.SaveLabel).Right<=Bounds(search).X+.1&&Bounds(search).Right<=studio.Bounds.Width,$"Title/search overlap at {theme} {width}");
-                Check(ToolTip.GetTip(studio.ProjectLabel) as string==title&&Avalonia.Automation.AutomationProperties.GetName(studio.ProjectLabel)==title);
-                var tab=studio.DocumentTabs.Items.OfType<TabItem>().Single(item=>item.Tag is DocumentLocation location&&location.Path==path);Check(tab.Bounds.Width<=230.1&&tab.Header is TextBlock tabLabel&&tabLabel.TextTrimming==Avalonia.Media.TextTrimming.CharacterEllipsis&&ToolTip.GetTip(tab) as string=="Revision · "+path&&Avalonia.Automation.AutomationProperties.GetName(tab)=="Revision · "+path);
-                studio.GlobalStatus.Text=title+path;Check(ToolTip.GetTip(studio.GlobalStatus) as string==title+path&&Avalonia.Automation.AutomationProperties.GetName(studio.GlobalStatus)==title+path);
-                var tree=Find<TreeView>(studio,"StudioBookTree");if(tree.IsEffectivelyVisible)
+                router.Register( [ "action" ], _=>
                 {
-                    foreach(var branch in TreeNodes(tree).Where(item=>item.Tag is string key&&(key=="Revision:root"||key=="Revision:group:Text")))branch.IsExpanded=true;
-                    studio.UpdateLayout();
-                    var nodes=TreeNodes(tree).Where(item=>item.Tag is DocumentLocation location&&location.Side==BookSide.Revision&&location.Path==path).ToArray();Check(nodes.Length==1,"Long resource node missing from Book tree");var node=nodes[0];
-                    node.BringIntoView();Dispatcher.UIThread.RunJobs();studio.UpdateLayout();var headerLabels=node.GetVisualDescendants().OfType<TextBlock>().Where(text=>text.Text==node.Header as string).ToArray();
-                    Check(headerLabels.Length==1,"Long resource header not realized: "+string.Join(" | ",node.GetVisualDescendants().OfType<TextBlock>().Select(text=>text.Text)));var label=headerLabels[0];
-                    Check(label.Bounds.Width<=tree.Bounds.Width&&label.TextTrimming==Avalonia.Media.TextTrimming.CharacterEllipsis&&ToolTip.GetTip(node)!.ToString()!.Contains(path));
-                }
-                Check(buffer.Draft==draft&&Preserved(book,baseline));
-                if(width==1480&&Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is {Length:>0} captures)
-                {Directory.CreateDirectory(captures);studio.CaptureRenderedFrame()?.Save(Path.Combine(captures,"long-chrome-"+theme+".png"),Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);}
+                } );
             }
-            var pdfName=new string('s',220)+"-scan.pdf";studio.PdfRenderer=new PdfPageCache((_,_)=>PdfPng(80));Pump(studio.LoadLivePdfAsync(SampleBytes("source.pdf"),pdfName));
-            studio.State.ActiveResources[BookSide.Original]=path;studio.State.ViewFor(BookSide.Original,path).Editor=EditorView.Code;
-            Execute(studio,"three-way");studio.Width=980;studio.UpdateLayout();
-            var labels=studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where(text=>text.Classes.Contains("studio-source-filename")).ToArray();Check(labels.Length==3&&labels.Any(text=>text.Text==pdfName));
-            foreach(var label in labels)Check(label.TextTrimming==Avalonia.Media.TextTrimming.CharacterEllipsis&&ToolTip.GetTip(label) as string==label.Text&&Avalonia.Automation.AutomationProperties.GetName(label)==label.Text&&Bounds(label).Right<=Bounds(studio.EditorHost).Right+.1);
-            studio.CodeEditors["Original:"+path].TextArea.Focus();Dispatcher.UIThread.RunJobs();studio.UpdateLayout();
-            var activeTab=studio.DocumentTabs.Items.OfType<TabItem>().Single(item=>item.Tag is DocumentLocation location&&location.Side==BookSide.Original&&location.Path==path);
-            Check(activeTab.Header is TextBlock activeLabel&&activeLabel.TextTrimming==Avalonia.Media.TextTrimming.CharacterEllipsis&&ToolTip.GetTip(activeTab) as string=="Original · "+path&&activeTab.Bounds.Width<=230.1);
-            Check(buffer.Draft==draft&&Preserved(book,baseline));studio.CloseTestSession();
-        });
-        Test("Compact ribbon collapses and expands", () =>
-        {
-            Check(window.Ribbon.SelectedIndex==3,"Compare must be the initial ribbon tab");
-            window.UpdateLayout();
-            var expanded=window.Ribbon.Bounds.Height;
-            Execute(window,"collapse-ribbon");Check(window.Ribbon.Classes.Contains("collapsed"));
-            window.UpdateLayout();Check(window.Ribbon.Bounds.Height<expanded-40);
-            Execute(window,"collapse-ribbon");Check(!window.Ribbon.Classes.Contains("collapsed"));
-            foreach(var id in new[]{"save","export"})
-                Check(window.Commands[id].OfType<Button>().Any(b=>b.IsEffectivelyVisible&&b.TranslatePoint(default,window)?.Y<80),id+" is missing from the permanent command row");
-        });
-        Test("Ribbon shortcut and header expansion retain the pending editor context", () =>
-        {
-            var studio=OpenStudio("edit");
-            Pump(studio.LoadBookAsync(BookSide.Revision,Sample("revision.epub")));
-            Execute(studio,"view-code");
-            var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Pending ribbon edit"));
-            var editor=studio.CodeEditors["Revision:book.xhtml"];editor.Select(10,5);editor.CaretOffset=15;editor.Focus();
-            var location=studio.State.ActivePath;var revision=buffer.Revision;var tab=studio.Ribbon.SelectedIndex;
-            KeyStroke(studio,Key.F1,RawInputModifiers.Control,PhysicalKey.F1,null);
-            Check(studio.State.RibbonCollapsed&&studio.Ribbon.Classes.Contains("collapsed"));
-            studio.UpdateLayout();var header=(TabItem)studio.Ribbon.SelectedItem!;var point=header.TranslatePoint(new Point(header.Bounds.Width/2,16),studio)!.Value;
-            studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);Dispatcher.UIThread.RunJobs();
-            Check(!studio.State.RibbonCollapsed,"Clicking the already selected header did not expand the ribbon");
-            Check(ReferenceEquals(editor,studio.CodeEditors["Revision:book.xhtml"])&&editor.SelectionLength==5&&editor.CaretOffset==15);
-            Check(buffer.Modified&&buffer.Draft.Contains("Pending ribbon edit")&&buffer.Revision==revision&&studio.State.ActivePath==location&&studio.Ribbon.SelectedIndex==tab);
-            Execute(studio,"collapse-ribbon");
-            studio.Commands["collapse-ribbon"].OfType<Button>().Single(b=>b.Classes.Contains("studio-ribbon-toggle")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Dispatcher.UIThread.RunJobs();
-            Check(!studio.State.RibbonCollapsed);
-            studio.CloseTestSession();
-        });
-        Test("Task ribbon exposes its selected tab and stable content geometry", () =>
-        {
-            window.Ribbon.SelectedIndex=3;window.UpdateLayout();
-            var selected=(TabItem)window.Ribbon.SelectedItem!;
-            var line=selected.GetVisualDescendants().OfType<Border>().Single(b=>b.Name=="SelectionLine");
-            Check(line.IsVisible&&line.Bounds.Width>40,"The selected ribbon tab has no visible underline");
-            Check(line.TranslatePoint(default,window)!.Value.Y<74,"The ribbon surface covers the selected tab underline");
-            var compareHeight=window.Ribbon.Bounds.Height;
-            foreach(var tab in new[]{0,1,2,4,5,6})
+            catch ( InvalidOperationException )
             {
-                window.Ribbon.SelectedIndex=tab;window.UpdateLayout();
-                Check(Math.Abs(window.Ribbon.Bounds.Height-compareHeight)<1,"Ribbon height changes between tasks");
+                duplicate = true;
             }
-            window.Ribbon.SelectedIndex=3;
-
-        });
-        Test("EPUB tree opens a heading at its source offset", () =>
-        {
-            Execute(window,"view-code");
-            var tree=Find<TreeView>("StudioBookTree");
-            var file=TreeNodes(tree).Single(n=>n.Tag is DocumentLocation {Side:BookSide.Revision,Path:"book.xhtml",SourceOffset:null});
-            var heading=(TreeViewItem)file.Items[0]!;tree.SelectedItem=heading;Dispatcher.UIThread.RunJobs();
-            var editor=window.CodeEditors["Revision:book.xhtml"];
-            Check(!editor.IsReadOnly&&editor.Text[editor.SelectionStart..].StartsWith("<h1"),"Heading navigation missed source tag");
-        });
-        Test("Source buffers keep drafts while navigating and apply with Undo", () =>
-        {
-            Execute(window,"view-code");
-            var buffer=window.Session.Open(BookSide.Revision,"book.xhtml");
-            window.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","OCR correction"));
-            var nav=window.Session.Open(BookSide.Revision,"nav.xhtml");
-            window.ActivateBookSource(BookSide.Revision,nav.Path);Execute(window,"view-code");
-            window.ActivateBookSource(BookSide.Revision,buffer.Path);Pump(window.RefreshLiveAsync());
-            Check(window.CodeEditors["Revision:book.xhtml"].Text.Contains("OCR correction"));
-            var previous=window.Session.Project.After;
-            Execute(window,"apply-drafts");
-            Check(!ReferenceEquals(previous,window.Session.Project.After)&&window.Session.CanUndo);
-            Check(window.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR correction"));
-            Execute(window,"undo");
-            Check(window.Session.Project.After.GetDocumentSource("book.xhtml").Contains("OCR error"));
-        });
-        Test("An invalid draft leaves every document unchanged and keeps drafts open", () =>
-        {
-            var before=window.Session.Project.After!;var source=before.GetDocumentSource("book.xhtml");
-            var main=window.Session.Open(BookSide.Revision,"book.xhtml");var nav=window.Session.Open(BookSide.Revision,"nav.xhtml");
-            window.Session.UpdateDraft(main,source.Replace("OCR error","Pending correction"));
-            window.Session.UpdateDraft(nav,"<html><broken>");
-            var rejected=false;try{Pump(window.Session.ApplyDraftsAsync());}catch(InvalidDataException){rejected=true;}
-            Check(rejected&&ReferenceEquals(before,window.Session.Project.After));
-            Check(before.GetDocumentSource("book.xhtml")==source&&main.Draft.Contains("Pending correction"));
-            nav.Discard();main.Discard();
-        });
-        Test("Original and non-content resources open read only", () =>
-        {
-            Check(window.Session.Open(BookSide.Original,"original.html").ReadOnly);
-            Check(window.Session.Open(BookSide.Revision,"book.opf").ReadOnly);
-        });
-        Test("Docking component preserves editor content and forwards shortcuts", () =>
-        {
-            var host=Track(new Window{Width=800,Height=600});var container=new Grid();host.Content=container;
-            var source=new TextBox{Text="Pending source",AcceptsReturn=true};var panel=new Border{Child=source};
-            var workspace=DockTools(host,container,("html","HTML editor",panel));
-            var shortcut=false;workspace.FloatingKeyDown+=(_,e)=>shortcut=e.Key==Key.F1;
-            host.Show();Dispatcher.UIThread.RunJobs();
-            workspace.Dock("html",DockRegion.Right);Check(panel.Parent is TabItem&&source.Text=="Pending source");
-            workspace.Float("html");Dispatcher.UIThread.RunJobs();var floating=workspace.FloatingWindow("html")!;
-            Check(floating.IsVisible&&source.Text=="Pending source");
-            floating.RaiseEvent(new KeyEventArgs{RoutedEvent=InputElement.KeyDownEvent,Key=Key.F1,KeyModifiers=KeyModifiers.Control});Check(shortcut);
-            floating.Close();Dispatcher.UIThread.RunJobs();
-            Check(!workspace.IsFloating("html")&&panel.Parent is TabItem);
-            host.Close();
-        });
-
-        foreach (var screen in new[] { "compare", "edit", "split", "code", "pdf" })
-        {
-            Test("Native mockup route constructs without book actions: " + screen, () =>
+            Check( duplicate );
+            blocked = false;
+            var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+            router.Register( "pending", ( )=>release.Task );
+            var pending = router.ExecuteAsync( "pending" );
+            Check( router.IsExecuting && router.CurrentId == "pending" && ReferenceEquals( router.LastExecution, pending ) );
+            Pump( router.ExecuteAsync( "action" ) );
+            Check( calls == 1 );
+            release.SetResult( );
+            Pump( pending );
+            Check( ! router.IsExecuting && router.CurrentId == null );
+            foreach ( var ( key, modifiers, source, expected ) in new[ ]
             {
-                var preview = Track(new StudioWindow(screen));
-                preview.Show();
-                Dispatcher.UIThread.RunJobs();
-                Check(preview.FindControl<Control>("StudioEditorContent") != null);
-                Check(preview.FindControl<TextBlock>("StudioDocumentStatus") != null);
-                Check(Find<TextBlock>(preview,"StudioStatus").Text!.Contains("no book actions"));
-                if (Environment.GetEnvironmentVariable("BOOKPROOF_CAPTURE_DIR") is { Length: > 0 } captures)
+                ( Key.S, KeyModifiers.Control, false, "save" ),
+        ( Key.F, KeyModifiers.Control, false, "focus-find" ),
+        ( Key.F, KeyModifiers.Control, true, "source-find" ),
+        ( Key.B, KeyModifiers.Control | KeyModifiers.Shift, true, "source-match-bracket" ),
+        ( Key.Y, KeyModifiers.Meta, false, "redo" )
+            } )
+            {
+                Check( CommandRouter.Shortcut( new KeyEventArgs
                 {
-                    Directory.CreateDirectory(captures);
-                    preview.CaptureRenderedFrame()?.Save(Path.Combine(captures, screen + ".png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+                    Key = key,
+                    KeyModifiers = modifiers
+                }, source ) == expected );
+            }
+        } );
+        Test( "Operation tickets reject late publication and old cleanup cannot cancel a newer request",
+( )=>
+        {
+            using var owner = new LatestOperation( );
+            var first = owner.Begin( );
+            var second = owner.Begin( );
+            Check( first.Token.IsCancellationRequested && ! first.IsCurrent && second.IsCurrent );
+            first.Dispose( );
+            Check( second.IsCurrent && owner.IsRunning );
+            second.Dispose( );
+            Check( ! second.IsCurrent && ! owner.IsRunning );
+            var third = owner.Begin( );
+            owner.Cancel( );
+            Check( ! third.IsCurrent && third.Token.IsCancellationRequested );
+        } );
+        Test( "Crash report falls back when the application folder is not writable", ( )=>CrashReportChecks.Check( "startup", temp, true ) );
+
+        Test( "Application assembly no longer contains the legacy GUI",
+( )=>
+        {
+            Check( typeof( StudioWindow ).Assembly.GetType( "BookProof.App.MainWindow" ) == null );
+            Check( ! Avalonia.Platform.AssetLoader.Exists( new Uri( "avares://BookProof/MainWindow.axaml" ) ) );
+            Check( Track( BookProof.App.App.CreateMainWindow( [ ] ) ) is StudioWindow { Mockup:false } );
+        } );
+        Test( "Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources",
+( )=>
+        {
+            var title = string.Join( " — ", Enumerable.Repeat( "A very long editorial project title", 60 ) ) + "\nA second metadata line";
+            var name = new string( 'b', 220 ) + ".epub";
+            var path = new string( 'd', 100 ) + "/" + new string( 'f', 190 ) + ".xhtml";
+            var book = Task.Run( async ( )=>
+                    {
+                        var input = NavigationBook( );
+                        var package = Book.ReadXml( input.Resources[ input.PackagePath ! ] );
+                        var ns = package.Root !.Name.Namespace;
+                        package.Descendants( ).First( e=>e.Name.LocalName == "title" ).Value = title;
+                        package.Descendants( ns + "manifest" ).Single( ).Add( new System.Xml.Linq.XElement( ns + "item",
+        new System.Xml.Linq.XAttribute( "id", "long-chrome" ),
+        new System.Xml.Linq.XAttribute( "href", path ),
+        new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
+                        package.Descendants( ns + "spine" ).Single( ).Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "long-chrome" ) ) );
+                        input.Resources[ input.PackagePath ! ] = System.Text.Encoding.UTF8.GetBytes( package.ToString( ) );
+                        input.Resources[ path ] = System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" );
+                        return await Book.LoadBytesAsync( name, await input.ExportBytesAsync( ) );
+                    } ).GetAwaiter( ).GetResult( );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( ( )=>Book.LoadBytesAsync( "original-" + name, book.OriginalBytes ) ).GetAwaiter( ).GetResult( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            Execute( studio, "mode-edit" );
+            studio.ActivateBookSource( BookSide.Revision, path );
+            Execute( studio, "view-code" );
+            var buffer = studio.Session.Open( BookSide.Revision, path );
+            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- retained long-path draft -->" );
+            var draft = buffer.Draft;
+            var baseline = Snapshot( book );
+            Rect Bounds( Control control )=>new( control.TranslatePoint( default, studio ) !.Value, control.Bounds.Size );
+            foreach ( var theme in new[ ]
+            {
+                "theme-light",
+        "theme-dark"
+            } )
+            {
+                foreach ( var width in new[ ]
+                {
+                    980,
+            1480
+                } )
+                {
+                    Pump( studio.ExecuteAsync( theme ) );
+                    studio.Width = width;
+                    studio.Height = 800;
+                    Dispatcher.UIThread.RunJobs( );
+                    studio.UpdateLayout( );
+                    var search = studio.Commands[ "command-search" ].OfType<Button>( ).Single( );
+                    Check( studio.ProjectLabel.Text == title && studio.ProjectLabel.Bounds.Width > 20 && studio.ProjectLabel.Bounds.Width < studio.Bounds.Width - 450 && Bounds( studio.ProjectLabel ).Right <= Bounds( studio.SaveLabel ).X + .1 && Bounds( studio.SaveLabel ).Right <= Bounds( search ).X + .1 && Bounds( search ).Right <= studio.Bounds.Width,
+        $"Title/search overlap at {theme} {width}" );
+                    Check( ToolTip.GetTip( studio.ProjectLabel ) as string == title && Avalonia.Automation.AutomationProperties.GetName( studio.ProjectLabel ) == title );
+                    var tab = studio.DocumentTabs.Items.OfType<TabItem>( ).Single( item=>item.Tag is DocumentLocation location && location.Path == path );
+                    Check( tab.Bounds.Width <= 230.1 && tab.Header is TextBlock tabLabel && tabLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( tab ) as string == "Revision · " + path && Avalonia.Automation.AutomationProperties.GetName( tab ) == "Revision · " + path );
+                    studio.GlobalStatus.Text = title + path;
+                    Check( ToolTip.GetTip( studio.GlobalStatus ) as string == title + path && Avalonia.Automation.AutomationProperties.GetName( studio.GlobalStatus ) == title + path );
+                    var tree = Find<TreeView>( studio, "StudioBookTree" );
+                    if ( tree.IsEffectivelyVisible )
+                    {
+                        foreach ( var branch in TreeNodes( tree ).Where( item=>item.Tag is string key && ( key == "Revision:root" || key == "Revision:group:Text" ) ) )
+                        {
+                            branch.IsExpanded = true;
+                        }
+
+                        studio.UpdateLayout( );
+                        var nodes = TreeNodes( tree ).Where( item=>item.Tag is DocumentLocation location && location.Side == BookSide.Revision && location.Path == path ).ToArray( );
+                        Check( nodes.Length == 1, "Long resource node missing from Book tree" );
+                        var node = nodes[ 0 ];
+                        node.BringIntoView( );
+                        Dispatcher.UIThread.RunJobs( );
+                        studio.UpdateLayout( );
+                        var headerLabels = node.GetVisualDescendants( ).OfType<TextBlock>( ).Where( text=>text.Text == node.Header as string ).ToArray( );
+                        Check( headerLabels.Length == 1, "Long resource header not realized: " + string.Join( " | ", node.GetVisualDescendants( ).OfType<TextBlock>( ).Select( text=>text.Text ) ) );
+                        var label = headerLabels[ 0 ];
+                        Check( label.Bounds.Width <= tree.Bounds.Width && label.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( node ) !.ToString( ) !.Contains( path ) );
+                    }
+                    Check( buffer.Draft == draft && Preserved( book, baseline ) );
+                    if ( width == 1480 && Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                    {
+                        Directory.CreateDirectory( captures );
+                        studio.CaptureRenderedFrame( )?.Save( Path.Combine( captures, "long-chrome-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                    }
                 }
-                preview.Close();
-            });
+            }
+
+            var pdfName = new string( 's', 220 ) + "-scan.pdf";
+            studio.PdfRenderer = new PdfPageCache( ( _, _ )=>PdfPng( 80 ) );
+            Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), pdfName ) );
+            studio.State.ActiveResources[ BookSide.Original ] = path;
+            studio.State.ViewFor( BookSide.Original, path ).Editor = EditorView.Code;
+            Execute( studio, "three-way" );
+            studio.Width = 980;
+            studio.UpdateLayout( );
+            var labels = studio.EditorHost.GetVisualDescendants( ).OfType<TextBlock>( ).Where( text=>text.Classes.Contains( "studio-source-filename" ) ).ToArray( );
+            Check( labels.Length == 3 && labels.Any( text=>text.Text == pdfName ) );
+            foreach ( var label in labels )
+            {
+                Check( label.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( label ) as string == label.Text && Avalonia.Automation.AutomationProperties.GetName( label ) == label.Text && Bounds( label ).Right <= Bounds( studio.EditorHost ).Right + .1 );
+            }
+
+            studio.CodeEditors[ "Original:" + path ].TextArea.Focus( );
+            Dispatcher.UIThread.RunJobs( );
+            studio.UpdateLayout( );
+            var activeTab = studio.DocumentTabs.Items.OfType<TabItem>( ).Single( item=>item.Tag is DocumentLocation location && location.Side == BookSide.Original && location.Path == path );
+            Check( activeTab.Header is TextBlock activeLabel && activeLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( activeTab ) as string == "Original · " + path && activeTab.Bounds.Width <= 230.1 );
+            Check( buffer.Draft == draft && Preserved( book, baseline ) );
+            studio.CloseTestSession( );
+        } );
+        Test( "Compact ribbon collapses and expands",
+( )=>
+        {
+            Check( window.Ribbon.SelectedIndex == 3, "Compare must be the initial ribbon tab" );
+            window.UpdateLayout( );
+            var expanded = window.Ribbon.Bounds.Height;
+            Execute( window, "collapse-ribbon" );
+            Check( window.Ribbon.Classes.Contains( "collapsed" ) );
+            window.UpdateLayout( );
+            Check( window.Ribbon.Bounds.Height < expanded - 40 );
+            Execute( window, "collapse-ribbon" );
+            Check( ! window.Ribbon.Classes.Contains( "collapsed" ) );
+            foreach ( var id in new[ ]
+            {
+                "save",
+        "export"
+            } )
+            {
+                Check( window.Commands[ id ].OfType<Button>( ).Any( b=>b.IsEffectivelyVisible && b.TranslatePoint( default, window )?.Y < 80 ), id + " is missing from the permanent command row" );
+            }
+        } );
+        Test( "Ribbon shortcut and header expansion retain the pending editor context",
+( )=>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            Execute( studio, "view-code" );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending ribbon edit" ) );
+            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
+            editor.Select( 10, 5 );
+            editor.CaretOffset = 15;
+            editor.Focus( );
+            var location = studio.State.ActivePath;
+            var revision = buffer.Revision;
+            var tab = studio.Ribbon.SelectedIndex;
+            KeyStroke( studio, Key.F1, RawInputModifiers.Control, PhysicalKey.F1, null );
+            Check( studio.State.RibbonCollapsed && studio.Ribbon.Classes.Contains( "collapsed" ) );
+            studio.UpdateLayout( );
+            var header = ( TabItem ) studio.Ribbon.SelectedItem !;
+            var point = header.TranslatePoint( new Point( header.Bounds.Width / 2, 16 ), studio ) !.Value;
+            studio.MouseDown( point, MouseButton.Left );
+            studio.MouseUp( point, MouseButton.Left );
+            Dispatcher.UIThread.RunJobs( );
+            Check( ! studio.State.RibbonCollapsed, "Clicking the already selected header did not expand the ribbon" );
+            Check( ReferenceEquals( editor, studio.CodeEditors[ "Revision:book.xhtml" ] ) && editor.SelectionLength == 5 && editor.CaretOffset == 15 );
+            Check( buffer.Modified && buffer.Draft.Contains( "Pending ribbon edit" ) && buffer.Revision == revision && studio.State.ActivePath == location && studio.Ribbon.SelectedIndex == tab );
+            Execute( studio, "collapse-ribbon" );
+            studio.Commands[ "collapse-ribbon" ].OfType<Button>( ).Single( b=>b.Classes.Contains( "studio-ribbon-toggle" ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs( );
+            Check( ! studio.State.RibbonCollapsed );
+            studio.CloseTestSession( );
+        } );
+        Test( "Task ribbon exposes its selected tab and stable content geometry",
+( )=>
+        {
+            window.Ribbon.SelectedIndex = 3;
+            window.UpdateLayout( );
+            var selected = ( TabItem ) window.Ribbon.SelectedItem !;
+            var line = selected.GetVisualDescendants( ).OfType<Border>( ).Single( b=>b.Name == "SelectionLine" );
+            Check( line.IsVisible && line.Bounds.Width > 40, "The selected ribbon tab has no visible underline" );
+            Check( line.TranslatePoint( default, window ) !.Value.Y < 74, "The ribbon surface covers the selected tab underline" );
+            var compareHeight = window.Ribbon.Bounds.Height;
+            foreach ( var tab in new[ ]
+            {
+                0,
+        1,
+        2,
+        4,
+        5,
+        6
+            } )
+            {
+                window.Ribbon.SelectedIndex = tab;
+                window.UpdateLayout( );
+                Check( Math.Abs( window.Ribbon.Bounds.Height - compareHeight ) < 1, "Ribbon height changes between tasks" );
+            }
+            window.Ribbon.SelectedIndex = 3;
+        } );
+        Test( "EPUB tree opens a heading at its source offset",
+( )=>
+        {
+            Execute( window, "view-code" );
+            var tree = Find<TreeView>( "StudioBookTree" );
+            var file = TreeNodes( tree ).Single( n=>n.Tag is DocumentLocation { Side:BookSide.Revision, Path:"book.xhtml", SourceOffset:null } );
+            var heading = ( TreeViewItem ) file.Items[ 0 ] !;
+            tree.SelectedItem = heading;
+            Dispatcher.UIThread.RunJobs( );
+            var editor = window.CodeEditors[ "Revision:book.xhtml" ];
+            Check( ! editor.IsReadOnly && editor.Text[ editor.SelectionStart .. ].StartsWith( "<h1" ), "Heading navigation missed source tag" );
+        } );
+        Test( "Source buffers keep drafts while navigating and apply with Undo",
+( )=>
+        {
+            Execute( window, "view-code" );
+            var buffer = window.Session.Open( BookSide.Revision, "book.xhtml" );
+            window.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "OCR correction" ) );
+            var nav = window.Session.Open( BookSide.Revision, "nav.xhtml" );
+            window.ActivateBookSource( BookSide.Revision, nav.Path );
+            Execute( window, "view-code" );
+            window.ActivateBookSource( BookSide.Revision, buffer.Path );
+            Pump( window.RefreshLiveAsync( ) );
+            Check( window.CodeEditors[ "Revision:book.xhtml" ].Text.Contains( "OCR correction" ) );
+            var previous = window.Session.Project.After;
+            Execute( window, "apply-drafts" );
+            Check( ! ReferenceEquals( previous, window.Session.Project.After ) && window.Session.CanUndo );
+            Check( window.Session.Project.After !.GetDocumentSource( "book.xhtml" ).Contains( "OCR correction" ) );
+            Execute( window, "undo" );
+            Check( window.Session.Project.After.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
+        } );
+        Test( "An invalid draft leaves every document unchanged and keeps drafts open",
+( )=>
+        {
+            var before = window.Session.Project.After !;
+            var source = before.GetDocumentSource( "book.xhtml" );
+            var main = window.Session.Open( BookSide.Revision, "book.xhtml" );
+            var nav = window.Session.Open( BookSide.Revision, "nav.xhtml" );
+            window.Session.UpdateDraft( main, source.Replace( "OCR error", "Pending correction" ) );
+            window.Session.UpdateDraft( nav, "<html><broken>" );
+            var rejected = false;
+            try
+            {
+                Pump( window.Session.ApplyDraftsAsync( ) );
+            }
+            catch ( InvalidDataException )
+            {
+                rejected = true;
+            }
+            Check( rejected && ReferenceEquals( before, window.Session.Project.After ) );
+            Check( before.GetDocumentSource( "book.xhtml" ) == source && main.Draft.Contains( "Pending correction" ) );
+            nav.Discard( );
+            main.Discard( );
+        } );
+        Test( "Original and non-content resources open read only",
+( )=>
+        {
+            Check( window.Session.Open( BookSide.Original, "original.html" ).ReadOnly );
+            Check( window.Session.Open( BookSide.Revision, "book.opf" ).ReadOnly );
+        } );
+        Test( "Docking component preserves editor content and forwards shortcuts",
+( )=>
+        {
+            var host = Track( new Window
+            {
+                Width = 800,
+                Height = 600
+            } );
+            var container = new Grid( );
+            host.Content = container;
+            var source = new TextBox
+            {
+                Text = "Pending source",
+                AcceptsReturn = true
+            };
+            var panel = new Border
+            {
+                Child = source
+            };
+            var workspace = DockTools( host, container, ( "html", "HTML editor", panel ) );
+            var shortcut = false;
+            workspace.FloatingKeyDown += ( _, e )=>shortcut = e.Key == Key.F1;
+            host.Show( );
+            Dispatcher.UIThread.RunJobs( );
+            workspace.Dock( "html", DockRegion.Right );
+            Check( panel.Parent is TabItem && source.Text == "Pending source" );
+            workspace.Float( "html" );
+            Dispatcher.UIThread.RunJobs( );
+            var floating = workspace.FloatingWindow( "html" ) !;
+            Check( floating.IsVisible && source.Text == "Pending source" );
+            floating.RaiseEvent( new KeyEventArgs
+            {
+                RoutedEvent = InputElement.KeyDownEvent,
+                Key = Key.F1,
+                KeyModifiers = KeyModifiers.Control
+            } );
+            Check( shortcut );
+            floating.Close( );
+            Dispatcher.UIThread.RunJobs( );
+            Check( ! workspace.IsFloating( "html" ) && panel.Parent is TabItem );
+            host.Close( );
+        } );
+
+        foreach ( var screen in new[ ]
+        {
+            "compare",
+            "edit",
+            "split",
+            "code",
+            "pdf"
+        } )
+        {
+            Test( "Native mockup route constructs without book actions: " + screen,
+( )=>
+            {
+                var preview = Track( new StudioWindow( screen ) );
+                preview.Show( );
+                Dispatcher.UIThread.RunJobs( );
+                Check( preview.FindControl<Control>( "StudioEditorContent" ) != null );
+                Check( preview.FindControl<TextBlock>( "StudioDocumentStatus" ) != null );
+                Check( Find<TextBlock>( preview, "StudioStatus" ).Text !.Contains( "no book actions" ) );
+                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                {
+                    Directory.CreateDirectory( captures );
+                    preview.CaptureRenderedFrame( )?.Save( Path.Combine( captures, screen + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                }
+                preview.Close( );
+            } );
         }
 
-        Test("Edit-only workspace opens a single revision without a baseline", () =>
+        Test( "Edit-only workspace opens a single revision without a baseline",
+( )=>
         {
-            var studio=OpenStudio("edit");
-            var book = Sample("revision.epub");
-            Pump(studio.LoadBookAsync(BookSide.Revision, book));
-            Check(studio.Session.Project.Before == null);
-            Check(studio.State.Mode == WorkMode.Edit);
-            Check(Find<TextBlock>(studio,"StudioProjectTitle").Text == book.Title);
-            Check(studio.Session.Buffers.Any(b => b.Side == BookSide.Revision && !b.ReadOnly));
-            studio.CloseTestSession();
-        });
+            var studio = OpenStudio( "edit" );
+            var book = Sample( "revision.epub" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            Check( studio.Session.Project.Before == null );
+            Check( studio.State.Mode == WorkMode.Edit );
+            Check( Find<TextBlock>( studio, "StudioProjectTitle" ).Text == book.Title );
+            Check( studio.Session.Buffers.Any( b=>b.Side == BookSide.Revision && ! b.ReadOnly ) );
+            studio.CloseTestSession( );
+        } );
 
-        Test("Edit and Compare switches retain the same pending revision draft", () =>
+        Test( "Edit and Compare switches retain the same pending revision draft",
+( )=>
         {
-            var studio=OpenStudio();
-            Pump(studio.LoadBookAsync(BookSide.Original, Sample("original.html")));
-            Pump(studio.LoadBookAsync(BookSide.Revision, Sample("revision.epub")));
-            var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");
-            studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Pending draft"));
-            Execute(studio,"mode-edit","mode-compare");
-            Check(studio.State.Mode==WorkMode.Compare);
-            Check(ReferenceEquals(buffer,studio.Session.Open(BookSide.Revision,"book.xhtml")));
-            Check(buffer.Modified && buffer.Draft.Contains("Pending draft"));
-            Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
-            Check(Find<ListBox>(studio,"StudioChanges").ItemCount>0);
-            studio.CloseTestSession();
-        });
+            var studio = OpenStudio( );
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending draft" ) );
+            Execute( studio, "mode-edit", "mode-compare" );
+            Check( studio.State.Mode == WorkMode.Compare );
+            Check( ReferenceEquals( buffer, studio.Session.Open( BookSide.Revision, "book.xhtml" ) ) );
+            Check( buffer.Modified && buffer.Draft.Contains( "Pending draft" ) );
+            Check( studio.Session.Project.After !.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
+            Check( Find<ListBox>( studio, "StudioChanges" ).ItemCount > 0 );
+            studio.CloseTestSession( );
+        } );
 
-        Test("Contextual editor switch changes one source and original stays read only", () =>
+        Test( "Contextual editor switch changes one source and original stays read only",
+( )=>
         {
-            var studio=OpenStudio();
-            Pump(studio.LoadBookAsync(BookSide.Original,Sample("original.html")));
-            Pump(studio.LoadBookAsync(BookSide.Revision,Sample("revision.epub")));
-            var before=studio.Session.Project.Before!;
-            studio.State.ActiveSide=BookSide.Original;studio.State.ActivePath=before.Documents[0].Path;
-            Execute(studio,"view-code");
-            Check(studio.State.ViewFor(BookSide.Original,before.Documents[0].Path).Editor==EditorView.Code);
-            Check(studio.State.ViewFor(BookSide.Revision,"book.xhtml").Editor==null);
-            var buffer=studio.Session.Open(BookSide.Original,before.Documents[0].Path);
-            var rejected=false;try{studio.Session.UpdateDraft(buffer,"altered");}catch(InvalidOperationException){rejected=true;}
-            Check(rejected&&buffer.ReadOnly);
-            studio.CloseTestSession();
-        });
-
-        Test("Edit chrome hides review tools and contextual editor actions remain below the document", () =>
-        {
-            var studio=StartupDemo();
-            var flow=studio.State.Flow;var scope=studio.State.Scope;var original=studio.Session.Project.Before!.GetDocumentSource("original.html");
-            Execute(studio,"mode-edit");studio.UpdateLayout();
-            Check(studio.Ribbon.SelectedIndex==1&&Find<TabControl>(studio,"StudioNavigator").SelectedIndex==1);
-            Check(!Find<TabItem>(studio,"StudioCorrectionTab").IsVisible&&Find<TabControl>(studio,"StudioToolTabs").SelectedIndex!=0);
-            Check(studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany(t=>t.Inlines??[]).OfType<Run>().All(r=>r.Background==null),"Compare decoration leaked into Edit mode");
-            var contentBottom=studio.EditorHost.TranslatePoint(default,studio)!.Value.Y+studio.EditorHost.Bounds.Height;
-            var toolsTop=studio.BottomHost.TranslatePoint(default,studio)!.Value.Y;
-            foreach(var id in new[]{"view-code","view-split","view-design"})
+            var studio = OpenStudio( );
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var before = studio.Session.Project.Before !;
+            studio.State.ActiveSide = BookSide.Original;
+            studio.State.ActivePath = before.Documents[ 0 ].Path;
+            Execute( studio, "view-code" );
+            Check( studio.State.ViewFor( BookSide.Original, before.Documents[ 0 ].Path ).Editor == EditorView.Code );
+            Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == null );
+            var buffer = studio.Session.Open( BookSide.Original, before.Documents[ 0 ].Path );
+            var rejected = false;
+            try
             {
-                var button=studio.Commands[id].OfType<Button>().Single();var y=button.TranslatePoint(default,studio)!.Value.Y;
-                Check(y>=contentBottom&&y<toolsTop&&button.Bounds.Height<=24,"Editor switch escaped the discreet document status line");
+                studio.Session.UpdateDraft( buffer, "altered" );
             }
-            var buffer=studio.Session.Open(BookSide.Revision,"book.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("OCR error","Pending edit"));
-            Execute(studio,"mode-compare");
-            Check(studio.Ribbon.SelectedIndex==3&&Find<TabControl>(studio,"StudioNavigator").SelectedIndex==0&&Find<TabItem>(studio,"StudioCorrectionTab").IsVisible);
-            Check(buffer.Modified&&buffer.Draft.Contains("Pending edit")&&studio.State.Flow==flow&&studio.State.Scope==scope);
-            Check(studio.Session.Project.Before.GetDocumentSource("original.html")==original);
-            studio.CloseTestSession();
-        });
+            catch ( InvalidOperationException )
+            {
+                rejected = true;
+            }
+            Check( rejected && buffer.ReadOnly );
+            studio.CloseTestSession( );
+        } );
 
-        Test("Source focus keeps independent files and background synchronization cannot steal context", () =>
+        Test( "Edit chrome hides review tools and contextual editor actions remain below the document",
+( )=>
         {
-            var studio=OpenStudio();
-            Pump(studio.LoadBookAsync(BookSide.Original,Sample("original.html")));
-            Pump(studio.LoadBookAsync(BookSide.Revision,Sample("revision.epub")));
-            studio.ActivateBookSource(BookSide.Revision,"nav.xhtml");Execute(studio,"view-code");
-            var buffer=studio.Session.Open(BookSide.Revision,"nav.xhtml");studio.Session.UpdateDraft(buffer,buffer.Draft.Replace("</title>"," pending</title>"));
-            studio.ActivateBookSource(BookSide.Original,"original.html");Execute(studio,"view-code");
-            Check(studio.CodeEditors.ContainsKey("Revision:nav.xhtml")&&studio.CodeEditors.ContainsKey("Original:original.html"),"Changing source replaced another pane's file");
-            var original=studio.CodeEditors["Original:original.html"];original.Focus();Dispatcher.UIThread.RunJobs();
-            studio.Session.UpdateDraft(buffer,buffer.Draft.Replace(" pending</title>"," background</title>"));Dispatcher.UIThread.RunJobs();
-            Check(studio.State.ActiveSide==BookSide.Original&&studio.State.ActivePath=="original.html");
-            Check(studio.DocumentStatus.Text!.Contains("Original · original.html · Read-only")&&ToolTip.GetTip(studio.DocumentStatus)?.ToString()==studio.DocumentStatus.Text);
-            Check(buffer.Modified&&studio.State.ActiveResources[BookSide.Revision]=="nav.xhtml");
-            studio.ActivateBookSource(BookSide.Revision,"nav.xhtml");Check(studio.DocumentStatus.Text!.Contains("Revision · nav.xhtml · Draft"));
-            studio.CodeEditors["Revision:nav.xhtml"].Focus();studio.CodeEditors["Revision:nav.xhtml"].Text="<html><broken>";Dispatcher.UIThread.RunJobs();
-            Check(studio.DocumentStatus.Text!.Contains("nav.xhtml")&&studio.DocumentStatus.Text.Contains("Invalid draft"));
-            studio.CloseTestSession();
-        });
-        Test("PDF toolbar focus identifies the read-only scan and scopes editor actions", () =>
-        {
-            var studio=StartupDemo();
-            Execute(studio,"three-way");studio.UpdateLayout();
-            var zoom=studio.Commands["pdf-zoom-in"].OfType<Button>().Single();var point=zoom.TranslatePoint(new Point(10,10),studio)!.Value;
-            studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);Dispatcher.UIThread.RunJobs();
-            Check(studio.State.PdfFocused&&studio.DocumentStatus.Text!.Contains("PDF · source.pdf · Read-only · PDF page"));
-            Check(studio.Commands["view-code"].All(c=>!c.IsVisible));
-            studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Check(studio.DocumentStatus.Text!.StartsWith("Revision · book.xhtml")&&studio.Commands["view-code"].All(c=>c.IsVisible));
-            studio.CloseTestSession();
-        });
+            var studio = StartupDemo( );
+            var flow = studio.State.Flow;
+            var scope = studio.State.Scope;
+            var original = studio.Session.Project.Before !.GetDocumentSource( "original.html" );
+            Execute( studio, "mode-edit" );
+            studio.UpdateLayout( );
+            Check( studio.Ribbon.SelectedIndex == 1 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
+            Check( ! Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex != 0 );
+            Check( studio.EditorHost.GetVisualDescendants( ).OfType<SelectableTextBlock>( ).SelectMany( t=>t.Inlines ?? [ ] ).OfType<Run>( ).All( r=>r.Background == null ),
+        "Compare decoration leaked into Edit mode" );
+            var contentBottom = studio.EditorHost.TranslatePoint( default, studio ) !.Value.Y + studio.EditorHost.Bounds.Height;
+            var toolsTop = studio.BottomHost.TranslatePoint( default, studio ) !.Value.Y;
+            foreach ( var id in new[ ]
+            {
+                "view-code",
+        "view-split",
+        "view-design"
+            } )
+            {
+                var button = studio.Commands[ id ].OfType<Button>( ).Single( );
+                var y = button.TranslatePoint( default, studio ) !.Value.Y;
+                Check( y >= contentBottom && y < toolsTop && button.Bounds.Height <= 24, "Editor switch escaped the discreet document status line" );
+            }
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending edit" ) );
+            Execute( studio, "mode-compare" );
+            Check( studio.Ribbon.SelectedIndex == 3 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 0 && Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible );
+            Check( buffer.Modified && buffer.Draft.Contains( "Pending edit" ) && studio.State.Flow == flow && studio.State.Scope == scope );
+            Check( studio.Session.Project.Before.GetDocumentSource( "original.html" ) == original );
+            studio.CloseTestSession( );
+        } );
 
-        Test("Pages and Continuous are view-only layouts of the same document", () =>
+        Test( "Source focus keeps independent files and background synchronization cannot steal context",
+( )=>
         {
-            var studio=OpenStudio("edit");
-            var book=Sample("revision.epub");
-            Pump(studio.LoadBookAsync(BookSide.Revision,book));
-            var before=book.GetDocumentSource("book.xhtml");
-            Execute(studio,"pages");Dispatcher.UIThread.RunJobs();
-            Check(studio.State.Flow==DocumentFlow.Pages);
-            Execute(studio,"continuous");Dispatcher.UIThread.RunJobs();
-            Check(studio.State.Flow==DocumentFlow.Continuous);
-            Check(book.GetDocumentSource("book.xhtml")==before && !studio.Session.HasDrafts);
-            studio.CloseTestSession();
-        });
+            var studio = OpenStudio( );
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
+            Execute( studio, "view-code" );
+            var buffer = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
+            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "</title>", " pending</title>" ) );
+            studio.ActivateBookSource( BookSide.Original, "original.html" );
+            Execute( studio, "view-code" );
+            Check( studio.CodeEditors.ContainsKey( "Revision:nav.xhtml" ) && studio.CodeEditors.ContainsKey( "Original:original.html" ), "Changing source replaced another pane's file" );
+            var original = studio.CodeEditors[ "Original:original.html" ];
+            original.Focus( );
+            Dispatcher.UIThread.RunJobs( );
+            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( " pending</title>", " background</title>" ) );
+            Dispatcher.UIThread.RunJobs( );
+            Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "original.html" );
+            Check( studio.DocumentStatus.Text !.Contains( "Original · original.html · Read-only" ) && ToolTip.GetTip( studio.DocumentStatus )?.ToString( ) == studio.DocumentStatus.Text );
+            Check( buffer.Modified && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml" );
+            studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
+            Check( studio.DocumentStatus.Text !.Contains( "Revision · nav.xhtml · Draft" ) );
+            studio.CodeEditors[ "Revision:nav.xhtml" ].Focus( );
+            studio.CodeEditors[ "Revision:nav.xhtml" ].Text = "<html><broken>";
+            Dispatcher.UIThread.RunJobs( );
+            Check( studio.DocumentStatus.Text !.Contains( "nav.xhtml" ) && studio.DocumentStatus.Text.Contains( "Invalid draft" ) );
+            studio.CloseTestSession( );
+        } );
+        Test( "PDF toolbar focus identifies the read-only scan and scopes editor actions",
+( )=>
+        {
+            var studio = StartupDemo( );
+            Execute( studio, "three-way" );
+            studio.UpdateLayout( );
+            var zoom = studio.Commands[ "pdf-zoom-in" ].OfType<Button>( ).Single( );
+            var point = zoom.TranslatePoint( new Point( 10, 10 ), studio ) !.Value;
+            studio.MouseDown( point, MouseButton.Left );
+            studio.MouseUp( point, MouseButton.Left );
+            Dispatcher.UIThread.RunJobs( );
+            Check( studio.State.PdfFocused && studio.DocumentStatus.Text !.Contains( "PDF · source.pdf · Read-only · PDF page" ) );
+            Check( studio.Commands[ "view-code" ].All( c=>! c.IsVisible ) );
+            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+            Check( studio.DocumentStatus.Text !.StartsWith( "Revision · book.xhtml" ) && studio.Commands[ "view-code" ].All( c=>c.IsVisible ) );
+            studio.CloseTestSession( );
+        } );
 
-        Test("Entire EPUB renders two spine documents and retains separate source buffers", () =>
+        Test( "Pages and Continuous are view-only layouts of the same document",
+( )=>
         {
-            var book=Sample("revision.epub");
-            var package=Book.ReadXml(book.Resources[book.PackagePath!]);
-            var ns=package.Root!.Name.Namespace;
-            package.Descendants(ns+"manifest").Single().Add(new System.Xml.Linq.XElement(ns+"item",new System.Xml.Linq.XAttribute("id","second"),new System.Xml.Linq.XAttribute("href","second.xhtml"),new System.Xml.Linq.XAttribute("media-type","application/xhtml+xml")));
-            package.Descendants(ns+"spine").Single().Add(new System.Xml.Linq.XElement(ns+"itemref",new System.Xml.Linq.XAttribute("idref","second")));
-            book.Resources[book.PackagePath!]=System.Text.Encoding.UTF8.GetBytes(package.ToString());
-            book.Resources["second.xhtml"]=System.Text.Encoding.UTF8.GetBytes("<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>");
-            book=Task.Run(async()=>await Book.LoadBytesAsync(book.Name,await book.ExportBytesAsync())).GetAwaiter().GetResult();
-            var studio=OpenStudio("edit");Pump(studio.LoadBookAsync(BookSide.Revision,book));
-            Execute(studio,"continuous","entire-epub");
-            Check(studio.Session.Buffers.Any(b=>b.Path=="book.xhtml")&&studio.Session.Buffers.Any(b=>b.Path=="second.xhtml"));
-            var second=studio.Session.Open(BookSide.Revision,"second.xhtml");
-            Check(second.Draft.Contains("Second chapter")&&!second.Draft.Contains("OCR error"));
-            Execute(studio,"pages");studio.UpdateLayout();Check(!studio.Session.HasDrafts);
-            var paper=studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single();
-            Check(paper.PageCount>0);
-            var boundaries=paper.Children.OfType<TextBlock>().Where(t=>t.Tag is DocumentLocation).Select(t=>((DocumentLocation)t.Tag!).Path).ToArray();
-            Check(boundaries.SequenceEqual(new[]{"book.xhtml","second.xhtml"}));
-            Execute(studio,"view-code");
-            Check(studio.CodeEditors.Count==2);
-            Check(!ReferenceEquals(studio.CodeEditors["Revision:book.xhtml"].Document,studio.CodeEditors["Revision:second.xhtml"].Document));
-            foreach(var editor in studio.CodeEditors.Values)System.Xml.Linq.XDocument.Parse(editor.Text);
-            Check(!studio.CodeEditors["Revision:second.xhtml"].Text.Contains("Chapter boundary"));
-            Check(!studio.CodeEditors["Revision:second.xhtml"].Text.Contains("OCR error"));
-            Execute(studio,"current-html");Check(studio.State.Scope==BookViewScope.CurrentHtml);
-            Check(book.GetDocumentSource("second.xhtml")==second.Baseline);
-            studio.CloseTestSession();
-        });
+            var studio = OpenStudio( "edit" );
+            var book = Sample( "revision.epub" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var before = book.GetDocumentSource( "book.xhtml" );
+            Execute( studio, "pages" );
+            Dispatcher.UIThread.RunJobs( );
+            Check( studio.State.Flow == DocumentFlow.Pages );
+            Execute( studio, "continuous" );
+            Dispatcher.UIThread.RunJobs( );
+            Check( studio.State.Flow == DocumentFlow.Continuous );
+            Check( book.GetDocumentSource( "book.xhtml" ) == before && ! studio.Session.HasDrafts );
+            studio.CloseTestSession( );
+        } );
 
-        Test("Native code editor highlights XHTML, numbers lines and updates the shared draft", () =>
+        Test( "Entire EPUB renders two spine documents and retains separate source buffers",
+( )=>
         {
-            var studio=OpenStudio("edit");
-            Pump(studio.LoadBookAsync(BookSide.Revision,Sample("revision.epub")));
-            Execute(studio,"view-code");
-            var editor=studio.CodeEditors["Revision:book.xhtml"];
-            Check(editor.ShowLineNumbers&&editor.SyntaxHighlighting!=null&&!editor.IsReadOnly);
-            editor.Text=editor.Text.Replace("OCR error","Native editor draft");
-            Dispatcher.UIThread.RunJobs();
-            Check(studio.Session.Open(BookSide.Revision,"book.xhtml").Draft.Contains("Native editor draft"));
-            Check(studio.Session.Project.After!.GetDocumentSource("book.xhtml").Contains("OCR error"));
-            studio.Session.Project.After.Resources["test.css"]=System.Text.Encoding.UTF8.GetBytes("p { font-weight: bold; }");
-            studio.State.ActiveSide=BookSide.Revision;studio.State.ActivePath="test.css";studio.State.Scope=BookViewScope.CurrentHtml;
-            Execute(studio,"view-code");
-            Check(studio.CodeEditors["Revision:test.css"].SyntaxHighlighting.Name=="CSS");
-            studio.CloseTestSession();
-        });
+            var book = Sample( "revision.epub" );
+            var package = Book.ReadXml( book.Resources[ book.PackagePath ! ] );
+            var ns = package.Root !.Name.Namespace;
+            package.Descendants( ns + "manifest" ).Single( ).Add( new System.Xml.Linq.XElement( ns + "item",
+        new System.Xml.Linq.XAttribute( "id", "second" ),
+        new System.Xml.Linq.XAttribute( "href", "second.xhtml" ),
+        new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
+            package.Descendants( ns + "spine" ).Single( ).Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "second" ) ) );
+            book.Resources[ book.PackagePath ! ] = System.Text.Encoding.UTF8.GetBytes( package.ToString( ) );
+            book.Resources[ "second.xhtml" ] = System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" );
+            book = Task.Run( async ( )=>await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync( ) ) ).GetAwaiter( ).GetResult( );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            Execute( studio, "continuous", "entire-epub" );
+            Check( studio.Session.Buffers.Any( b=>b.Path == "book.xhtml" ) && studio.Session.Buffers.Any( b=>b.Path == "second.xhtml" ) );
+            var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+            Check( second.Draft.Contains( "Second chapter" ) && ! second.Draft.Contains( "OCR error" ) );
+            Execute( studio, "pages" );
+            studio.UpdateLayout( );
+            Check( ! studio.Session.HasDrafts );
+            var paper = studio.EditorHost.GetVisualDescendants( ).OfType<DocumentFlowPanel>( ).Single( );
+            Check( paper.PageCount > 0 );
+            var boundaries = paper.Children.OfType<TextBlock>( ).Where( t=>t.Tag is DocumentLocation ).Select( t=>( ( DocumentLocation ) t.Tag ! ).Path ).ToArray( );
+            Check( boundaries.SequenceEqual( new[ ]
+            {
+                "book.xhtml",
+        "second.xhtml"
+            } ) );
+            Execute( studio, "view-code" );
+            Check( studio.CodeEditors.Count == 2 );
+            Check( ! ReferenceEquals( studio.CodeEditors[ "Revision:book.xhtml" ].Document, studio.CodeEditors[ "Revision:second.xhtml" ].Document ) );
+            foreach ( var editor in studio.CodeEditors.Values )
+            {
+                System.Xml.Linq.XDocument.Parse( editor.Text );
+            }
+
+            Check( ! studio.CodeEditors[ "Revision:second.xhtml" ].Text.Contains( "Chapter boundary" ) );
+            Check( ! studio.CodeEditors[ "Revision:second.xhtml" ].Text.Contains( "OCR error" ) );
+            Execute( studio, "current-html" );
+            Check( studio.State.Scope == BookViewScope.CurrentHtml );
+            Check( book.GetDocumentSource( "second.xhtml" ) == second.Baseline );
+            studio.CloseTestSession( );
+        } );
+
+        Test( "Native code editor highlights XHTML, numbers lines and updates the shared draft",
+( )=>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            Execute( studio, "view-code" );
+            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
+            Check( editor.ShowLineNumbers && editor.SyntaxHighlighting != null && ! editor.IsReadOnly );
+            editor.Text = editor.Text.Replace( "OCR error", "Native editor draft" );
+            Dispatcher.UIThread.RunJobs( );
+            Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft.Contains( "Native editor draft" ) );
+            Check( studio.Session.Project.After !.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
+            studio.Session.Project.After.Resources[ "test.css" ] = System.Text.Encoding.UTF8.GetBytes( "p { font-weight: bold; }" );
+            studio.State.ActiveSide = BookSide.Revision;
+            studio.State.ActivePath = "test.css";
+            studio.State.Scope = BookViewScope.CurrentHtml;
+            Execute( studio, "view-code" );
+            Check( studio.CodeEditors[ "Revision:test.css" ].SyntaxHighlighting.Name == "CSS" );
+            studio.CloseTestSession( );
+        } );
     }
 }

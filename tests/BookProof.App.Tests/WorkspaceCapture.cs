@@ -12,56 +12,120 @@ using BookProof.Core;
 /// <summary>Render reproducible documentation from the production workspace and bundled sample data.</summary>
 internal static class WorkspaceCapture
 {
-    internal static void Run(string destination)
+    internal static void Run( string destination )
     {
-        var directory=Path.GetFullPath(destination);Directory.CreateDirectory(directory);
-        var studio=(StudioWindow)App.CreateMainWindow(["--demo"]);studio.Show();Dispatcher.UIThread.RunJobs();Pump(studio.StartupTask);
+        var directory = Path.GetFullPath( destination );
+        Directory.CreateDirectory( directory );
+        var studio = ( StudioWindow ) App.CreateMainWindow( [ "--demo" ] );
+        studio.Show( );
+        Dispatcher.UIThread.RunJobs( );
+        Pump( studio.StartupTask );
         try
         {
-            var original=studio.Session.Project.Before!.OriginalBytes.ToArray();var pdf=studio.Session.Project.PdfBytes!.ToArray();
-            var resources=studio.Session.Project.After!.Resources.ToDictionary(item=>item.Key,item=>item.Value.ToArray());
-            Command("theme-dark");Command("sync-manual");studio.State.FollowPdf=false;
-            Command("mode-edit");Command("view-design");if(!studio.State.DarkPaper)Command("paper-theme");
-            Settle();
-            if(studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Skip(1).FirstOrDefault() is {} paragraph)
-            {var point=paragraph.TranslatePoint(new Point(8,8),studio)!.Value;studio.MouseDown(point,MouseButton.Left);studio.MouseUp(point,MouseButton.Left);}
-            Capture("dark-edit-design.png");
-            Command("view-split");studio.SourceViewDialogOverride=choice=>Task.FromResult<SourceViewChoice?>(choice with {Overview=true});Command("source-view-preferences");
-            var editor=studio.CodeEditors["Revision:book.xhtml"];editor.CaretOffset=Math.Max(0,editor.Text.IndexOf("judgement",StringComparison.Ordinal));editor.TextArea.Focus();
-            Capture("dark-edit-split.png");
-            Command("mode-compare");Command("two-way");studio.ActivateBookSource(BookSide.Revision,"book.xhtml");Command("view-design");Capture("dark-compare-design.png");
-            Command("three-way");Capture("dark-three-way.png");
-            Command("pdf-night-colors");Capture("dark-three-way-night.png");
-            if(studio.Session.HasDrafts||!studio.Session.Project.Before.OriginalBytes.SequenceEqual(original)||!studio.Session.Project.PdfBytes.SequenceEqual(pdf)||
-                resources.Count!=studio.Session.Project.After.Resources.Count||resources.Any(item=>!studio.Session.Project.After.Resources[item.Key].SequenceEqual(item.Value)))
-                throw new InvalidOperationException("Capturing workspace views changed the sample content.");
-            Console.WriteLine("Rendered five dark production workspace captures; sample book/PDF bytes unchanged.");
-        }
-        finally{studio.CloseTestSession();}
-
-        void Command(string id){Pump(studio.ExecuteAsync(id));Settle();}
-        void Capture(string name)
-        {
-            Settle();if(studio.Mockup||studio.ActualThemeVariant!=ThemeVariant.Dark)throw new InvalidOperationException("Capture must use the dark production UI.");
-            using var frame=studio.CaptureRenderedFrame()??throw new InvalidOperationException("The workspace did not produce a frame.");
-            frame.Save(Path.Combine(directory,name),PngBitmapEncoderOptions.Default);Console.WriteLine(name);
-        }
-        void Settle()
-        {
-            for(var attempt=0;attempt<20;attempt++)
+            var original = studio.Session.Project.Before !.OriginalBytes.ToArray( );
+            var pdf = studio.Session.Project.PdfBytes !.ToArray( );
+            var resources = studio.Session.Project.After !.Resources.ToDictionary( item=>item.Key, item=>item.Value.ToArray( ) );
+            Command( "theme-dark" );
+            Command( "sync-manual" );
+            studio.State.FollowPdf = false;
+            Command( "mode-edit" );
+            Command( "view-design" );
+            if ( ! studio.State.DarkPaper )
             {
-                var change=studio.SelectedChangeTask;var position=studio.PositionStatusTask;var render=studio.PdfRenderTask;var sync=studio.SynchronizationTask;
-                Pump(change);Pump(position);Pump(render);Pump(sync);studio.UpdateLayout();Dispatcher.UIThread.RunJobs();
-                if(ReferenceEquals(change,studio.SelectedChangeTask)&&ReferenceEquals(position,studio.PositionStatusTask)&&ReferenceEquals(render,studio.PdfRenderTask)&&ReferenceEquals(sync,studio.SynchronizationTask))return;
+                Command( "paper-theme" );
             }
-            throw new TimeoutException("The workspace did not settle before capture.");
+
+            Settle( );
+            if ( studio.EditorHost.GetVisualDescendants( ).OfType<SelectableTextBlock>( ).Skip( 1 ).FirstOrDefault( ) is { } paragraph )
+            {
+                var point = paragraph.TranslatePoint( new Point( 8, 8 ), studio ) !.Value;
+                studio.MouseDown( point, MouseButton.Left );
+                studio.MouseUp( point, MouseButton.Left );
+            }
+            Capture( "dark-edit-design.png" );
+            Command( "view-split" );
+            studio.SourceViewDialogOverride = choice=>Task.FromResult<SourceViewChoice?>( choice with
+            {
+                Overview = true
+            } );
+            Command( "source-view-preferences" );
+            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
+            editor.CaretOffset = Math.Max( 0, editor.Text.IndexOf( "judgement", StringComparison.Ordinal ) );
+            editor.TextArea.Focus( );
+            Capture( "dark-edit-split.png" );
+            Command( "mode-compare" );
+            Command( "two-way" );
+            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+            Command( "view-design" );
+            Capture( "dark-compare-design.png" );
+            Command( "three-way" );
+            Capture( "dark-three-way.png" );
+            Command( "pdf-night-colors" );
+            Capture( "dark-three-way-night.png" );
+            if ( studio.Session.HasDrafts || ! studio.Session.Project.Before.OriginalBytes.SequenceEqual( original ) || ! studio.Session.Project.PdfBytes.SequenceEqual( pdf ) ||
+                resources.Count != studio.Session.Project.After.Resources.Count || resources.Any( item=>! studio.Session.Project.After.Resources[ item.Key ].SequenceEqual( item.Value ) ) )
+            {
+                throw new InvalidOperationException( "Capturing workspace views changed the sample content." );
+            }
+
+            Console.WriteLine( "Rendered five dark production workspace captures; sample book/PDF bytes unchanged." );
+        }
+        finally
+        {
+            studio.CloseTestSession( );
+        }
+
+        void Command( string id )
+        {
+            Pump( studio.ExecuteAsync( id ) );
+            Settle( );
+        }
+        void Capture( string name )
+        {
+            Settle( );
+            if ( studio.Mockup || studio.ActualThemeVariant != ThemeVariant.Dark )
+            {
+                throw new InvalidOperationException( "Capture must use the dark production UI." );
+            }
+
+            using var frame = studio.CaptureRenderedFrame( ) ?? throw new InvalidOperationException( "The workspace did not produce a frame." );
+            frame.Save( Path.Combine( directory, name ), PngBitmapEncoderOptions.Default );
+            Console.WriteLine( name );
+        }
+        void Settle( )
+        {
+            for ( var attempt = 0; attempt < 20; attempt ++ )
+            {
+                var change = studio.SelectedChangeTask;
+                var position = studio.PositionStatusTask;
+                var render = studio.PdfRenderTask;
+                var sync = studio.SynchronizationTask;
+                Pump( change );
+                Pump( position );
+                Pump( render );
+                Pump( sync );
+                studio.UpdateLayout( );
+                Dispatcher.UIThread.RunJobs( );
+                if ( ReferenceEquals( change, studio.SelectedChangeTask ) && ReferenceEquals( position, studio.PositionStatusTask ) && ReferenceEquals( render, studio.PdfRenderTask ) && ReferenceEquals( sync, studio.SynchronizationTask ) )
+                    return;
+            }
+            throw new TimeoutException( "The workspace did not settle before capture." );
         }
     }
-    private static void Pump(Task task)
+    private static void Pump( Task task )
     {
-        var watch=System.Diagnostics.Stopwatch.StartNew();
-        while(!task.IsCompleted&&watch.Elapsed<TimeSpan.FromSeconds(30)){Dispatcher.UIThread.RunJobs();Thread.Sleep(1);}
-        if(!task.IsCompleted)throw new TimeoutException("Workspace capture operation did not finish.");
-        task.GetAwaiter().GetResult();Dispatcher.UIThread.RunJobs();
+        var watch = System.Diagnostics.Stopwatch.StartNew( );
+        while ( ! task.IsCompleted && watch.Elapsed < TimeSpan.FromSeconds( 30 ) )
+        {
+            Dispatcher.UIThread.RunJobs( );
+            Thread.Sleep( 1 );
+        }
+        if ( ! task.IsCompleted )
+        {
+            throw new TimeoutException( "Workspace capture operation did not finish." );
+        }
+
+        task.GetAwaiter( ).GetResult( );
+        Dispatcher.UIThread.RunJobs( );
     }
 }

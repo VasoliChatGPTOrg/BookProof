@@ -1,5 +1,8 @@
 # Refactor evidence
 
+This is the historical byte-based report. The current primary syntax-token method,
+original-start comparison and style policy are in the [architecture review](ARCHITECTURE-REVIEW.md).
+
 Baseline: `9c505b3`, after checkpoint 131. Reproduce measurements with
 `python3 scripts/measure_codebase.py --baseline 9c505b3`.
 

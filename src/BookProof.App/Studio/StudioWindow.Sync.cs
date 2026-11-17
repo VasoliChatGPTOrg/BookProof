@@ -1,215 +1,437 @@
-using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia;
 using Avalonia.VisualTree;
-using Avalonia.Threading;
 using BookProof.Core;
 
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly (string Id,string Label,SyncPanes Group)[] SyncGroups=[
-        ("sync-books","Original + Revision",SyncPanes.Books),
-        ("sync-pdf-original","PDF + Original",SyncPanes.Pdf|SyncPanes.Original),
-        ("sync-pdf-revision","PDF + Revision",SyncPanes.Pdf|SyncPanes.Revision),
-        ("sync-all","PDF + Original + Revision",SyncPanes.All)];
+    private static readonly ( string Id, string Label, SyncPanes Group )[ ] SyncGroups = [
+        ( "sync-books","Original + Revision",SyncPanes.Books ),
+        ( "sync-pdf-original","PDF + Original",SyncPanes.Pdf | SyncPanes.Original ),
+        ( "sync-pdf-revision","PDF + Revision",SyncPanes.Pdf | SyncPanes.Revision ),
+        ( "sync-all","PDF + Original + Revision",SyncPanes.All ) ];
 
-    private Control SyncControl()
+    private Control SyncControl( )
     {
-        var button=EditorModeButton("sync","Sync");
-        var menu=new ContextMenu {Placement=PlacementMode.TopEdgeAlignedRight};
-        foreach(var (id,label) in new[]{("sync-locked","Locked — follow navigation"),("sync-manual","Manual — align on demand")})
-        {var item=new MenuItem {Header=label,Tag=id,ToggleType=MenuItemToggleType.Radio};Track(id,item);menu.Items.Add(item);}
-        menu.Items.Add(new Separator());
-        foreach(var (id,label,_) in SyncGroups)
+        var button = EditorModeButton( "sync", "Sync" );
+        var menu = new ContextMenu
         {
-            var item=new MenuItem {Header=label,Tag=id,ToggleType=MenuItemToggleType.Radio};
-            Track(id,item);menu.Items.Add(item);
+            Placement = PlacementMode.TopEdgeAlignedRight
+        };
+        foreach ( var ( id, label ) in new[ ]
+        {
+            ( "sync-locked", "Locked — follow navigation" ),
+            ( "sync-manual", "Manual — align on demand" )
+        } )
+        {
+            var item = new MenuItem
+            {
+                Header = label,
+                Tag = id,
+                ToggleType = MenuItemToggleType.Radio
+            };
+            Track( id, item );
+            menu.Items.Add( item );
         }
-        menu.Items.Add(new Separator());
-        var now=new MenuItem {Header="Sync now",InputGesture=new Avalonia.Input.KeyGesture(Avalonia.Input.Key.J,Avalonia.Input.KeyModifiers.Control|Avalonia.Input.KeyModifiers.Shift)};
-        Track("sync-now",now);menu.Items.Add(now);
-        var split=new MenuItem {Header="Link Code and Design scrolling",ToggleType=MenuItemToggleType.CheckBox};Track("split-scroll-link",split);menu.Items.Add(split);
-        button.ContextMenu=menu;return button;
+        menu.Items.Add( new Separator( ) );
+        foreach ( var ( id, label, _ ) in SyncGroups )
+        {
+            var item = new MenuItem
+            {
+                Header = label,
+                Tag = id,
+                ToggleType = MenuItemToggleType.Radio
+            };
+            Track( id, item );
+            menu.Items.Add( item );
+        }
+        menu.Items.Add( new Separator( ) );
+        var now = new MenuItem
+        {
+            Header = "Sync now",
+            InputGesture = new Avalonia.Input.KeyGesture( Avalonia.Input.Key.J, Avalonia.Input.KeyModifiers.Control | Avalonia.Input.KeyModifiers.Shift )
+        };
+        Track( "sync-now", now );
+        menu.Items.Add( now );
+        var split = new MenuItem
+        {
+            Header = "Link Code and Design scrolling",
+            ToggleType = MenuItemToggleType.CheckBox
+        };
+        Track( "split-scroll-link", split );
+        menu.Items.Add( split );
+        button.ContextMenu = menu;
+        return button;
     }
-    private SyncPanes ActiveSyncPane=>_pdfFocused?SyncPanes.Pdf:State.ActiveSide==BookSide.Original?SyncPanes.Original:SyncPanes.Revision;
-    private void SelectSyncGroup(SyncPanes group)
+    private SyncPanes ActiveSyncPane=>_pdfFocused ? SyncPanes.Pdf:State.ActiveSide == BookSide.Original ? SyncPanes.Original:SyncPanes.Revision;
+    private void SelectSyncGroup( SyncPanes group )
     {
-        CancelSynchronization();
-        State.SyncGroup=group;State.FollowPdf=group.HasFlag(SyncPanes.Pdf);
-        UpdateSyncControls();UpdateLivePdfControls();
-        GlobalStatus.Text="Sync group: "+SyncGroups.Single(g=>g.Group==group).Label+" · excluded panes remain independent";
+        CancelSynchronization( );
+        State.SyncGroup = group;
+        State.FollowPdf = group.HasFlag( SyncPanes.Pdf );
+        UpdateSyncControls( );
+        UpdateLivePdfControls( );
+        GlobalStatus.Text = "Sync group: " + SyncGroups.Single( g=>g.Group == group ).Label + " · excluded panes remain independent";
     }
-    private void UpdateSyncControls()
+    private void UpdateSyncControls( )
     {
-        var group=State.EffectiveSyncGroup;
-        foreach(var item in (Commands.GetValueOrDefault("split-scroll-link")??[]).OfType<MenuItem>())
-        {item.IsVisible=SplitScrollingUnavailable()==null;item.IsChecked=State.IsSplitScrollLinked(State.ActiveSide);ToolTip.SetTip(item,"Link viewports inside this source. Changing this preference retains both positions.");}
-        foreach(var (id,_,value) in SyncGroups)
-            foreach(var item in (Commands.GetValueOrDefault(id)??[]).OfType<MenuItem>())item.IsChecked=value==group;
-        foreach(var (id,mode) in new[]{("sync-locked",SynchronizationMode.Locked),("sync-manual",SynchronizationMode.Manual)})
-            foreach(var item in (Commands.GetValueOrDefault(id)??[]).OfType<MenuItem>())item.IsChecked=State.EffectiveSyncMode==mode;
-        var unavailable=SyncUnavailable();
-        foreach(var control in Commands.GetValueOrDefault("sync-now")??[]){control.IsEnabled=unavailable==null;ToolTip.SetTip(control,unavailable??"Align the selected sources from the active pane.");}
-        var text=State.EffectiveSyncMode+" · "+SyncGroups.Single(g=>g.Group==group).Label+". "+(_syncDetail??unavailable??"Sync now aligns from the active pane. Excluded panes stay independent.");
-        foreach(var control in Commands.GetValueOrDefault("sync")??[])
-        {ToolTip.SetTip(control,text);AutomationProperties.SetName(control,"Synchronization options");AutomationProperties.SetHelpText(control,text);}
+        var group = State.EffectiveSyncGroup;
+        foreach ( var item in ( Commands.GetValueOrDefault( "split-scroll-link" ) ?? [ ] ).OfType<MenuItem>( ) )
+        {
+            item.IsVisible = SplitScrollingUnavailable( ) == null;
+            item.IsChecked = State.IsSplitScrollLinked( State.ActiveSide );
+            ToolTip.SetTip( item, "Link viewports inside this source. Changing this preference retains both positions." );
+        }
+        foreach ( var ( id, _, value ) in SyncGroups )
+        {
+            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [ ] ).OfType<MenuItem>( ) )
+            {
+                item.IsChecked = value == group;
+            }
+        }
+
+        foreach ( var ( id, mode ) in new[ ]
+        {
+            ( "sync-locked", SynchronizationMode.Locked ),
+            ( "sync-manual", SynchronizationMode.Manual )
+        } )
+        {
+            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [ ] ).OfType<MenuItem>( ) )
+            {
+                item.IsChecked = State.EffectiveSyncMode == mode;
+            }
+        }
+
+        var unavailable = SyncUnavailable( );
+        foreach ( var control in Commands.GetValueOrDefault( "sync-now" ) ?? [ ] )
+        {
+            control.IsEnabled = unavailable == null;
+            ToolTip.SetTip( control, unavailable ?? "Align the selected sources from the active pane." );
+        }
+        var text = State.EffectiveSyncMode + " · " + SyncGroups.Single( g=>g.Group == group ).Label + ". " + ( _syncDetail ?? unavailable ?? "Sync now aligns from the active pane. Excluded panes stay independent." );
+        foreach ( var control in Commands.GetValueOrDefault( "sync" ) ?? [ ] )
+        {
+            Describe( control, "Synchronization options", text );
+        }
     }
 
-    private void SetSyncMode(SynchronizationMode mode)
+    private void SetSyncMode( SynchronizationMode mode )
     {
-        CancelSynchronization();State.SyncMode=mode;State.SyncScrolling=mode==SynchronizationMode.Locked;
-        _syncDetail=mode==SynchronizationMode.Locked?"Navigation in a selected source follows automatically.":"Positions remain independent until Sync now.";
-        UpdateSyncControls();GlobalStatus.Text=mode+" sync · "+_syncDetail;
+        CancelSynchronization( );
+        State.SyncMode = mode;
+        State.SyncScrolling = mode == SynchronizationMode.Locked;
+        _syncDetail = mode == SynchronizationMode.Locked ? "Navigation in a selected source follows automatically.":"Positions remain independent until Sync now.";
+        UpdateSyncControls( );
+        GlobalStatus.Text = mode + " sync · " + _syncDetail;
     }
     private SyncPanes VisibleSyncPanes=>
-        (_bookPanes.ContainsKey(BookSide.Original)?SyncPanes.Original:0)|(_bookPanes.ContainsKey(BookSide.Revision)?SyncPanes.Revision:0)|
-        (State.Mode==WorkMode.Compare&&State.ThreeWay&&_livePdfCount>0?SyncPanes.Pdf:0);
-    private string? SyncUnavailable()
+        ( _bookPanes.ContainsKey( BookSide.Original ) ? SyncPanes.Original:0 ) | ( _bookPanes.ContainsKey( BookSide.Revision ) ? SyncPanes.Revision:0 ) |
+        ( State.Mode == WorkMode.Compare && State.ThreeWay && _livePdfCount > 0 ? SyncPanes.Pdf:0 );
+    private string? SyncUnavailable( )
     {
-        var available=State.EffectiveSyncGroup&VisibleSyncPanes;
-        if(!available.HasFlag(ActiveSyncPane))return "The active pane is outside the visible synchronization group.";
-        foreach(var (side,pane) in new[]{(BookSide.Original,SyncPanes.Original),(BookSide.Revision,SyncPanes.Revision)})
-            if(available.HasFlag(pane)&&Session.BookFor(side) is {} book&&State.ResourceFor(side,book)==null)return "Open a document in each selected book source before synchronizing.";
-        var count=Enum.GetValues<SyncPanes>().Where(v=>v is SyncPanes.Original or SyncPanes.Revision or SyncPanes.Pdf).Count(v=>available.HasFlag(v));
-        return count<2?"Show and load at least two selected sources to synchronize.":null;
+        var available = State.EffectiveSyncGroup & VisibleSyncPanes;
+        if ( ! available.HasFlag( ActiveSyncPane ) )
+            return "The active pane is outside the visible synchronization group.";
+        foreach ( var ( side, pane ) in new[ ]
+        {
+            ( BookSide.Original, SyncPanes.Original ),
+            ( BookSide.Revision, SyncPanes.Revision )
+        } )
+        {
+            if ( available.HasFlag( pane ) && Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) == null )
+                return "Open a document in each selected book source before synchronizing.";
+        }
+
+        var count = Enum.GetValues<SyncPanes>( ).Where( v=>v is SyncPanes.Original or SyncPanes.Revision or SyncPanes.Pdf ).Count( v=>available.HasFlag( v ) );
+        return count < 2 ? "Show and load at least two selected sources to synchronize.":null;
     }
-    private readonly LatestOperation _syncWork=new();
+    private readonly LatestOperation _syncWork = new( );
     private bool _synchronizing;
     private string? _syncDetail;
-    private readonly Dictionary<BookSide,bool> _syncReading=[];
+    private readonly Dictionary<BookSide, bool> _syncReading = [ ];
     private NavigationMap? _navigationMap;
-    private NavigationInput? _navigationBefore,_navigationAfter;
-    internal Task SynchronizationTask=Task.CompletedTask;
-    private void CancelSynchronization(){_syncWork.Cancel();CancelChangeNavigation();}
-    private void DisposeSynchronization(){CancelSynchronization();CancelPositionStatus();_navigationMap?.Dispose();_navigationMap=null;_navigationBefore=_navigationAfter=null;_syncReading.Clear();_bookRevealReads.Clear();_syncDetail=null;}
-    private void NavigationChanged(BookSide side,bool reading,bool explicitReveal=false)
+    private NavigationInput? _navigationBefore, _navigationAfter;
+    internal Task SynchronizationTask = Task.CompletedTask;
+    private void CancelSynchronization( )
     {
-        if(_rendering||_restoringLocations||_capturingWorkspaceReading||_synchronizing||_applyingChangeNavigation||_closed||FileWriteInProgress||ActiveSyncPane!=(side==BookSide.Original?SyncPanes.Original:SyncPanes.Revision))return;
-        if(!reading&&!explicitReveal)_bookRevealReads.Remove(side);
-        if(reading&&_bookRevealReads.Contains(side))return;
+        _syncWork.Cancel( );
+        CancelChangeNavigation( );
+    }
+    private void DisposeSynchronization( )
+    {
+        CancelSynchronization( );
+        CancelPositionStatus( );
+        _navigationMap?.Dispose( );
+        _navigationMap = null;
+        _navigationBefore = _navigationAfter = null;
+        _syncReading.Clear( );
+        _bookRevealReads.Clear( );
+        _syncDetail = null;
+    }
+    private void NavigationChanged( BookSide side, bool reading, bool explicitReveal = false )
+    {
+        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _synchronizing || _applyingChangeNavigation || _closed || FileWriteInProgress || ActiveSyncPane != ( side == BookSide.Original ? SyncPanes.Original:SyncPanes.Revision ) )
+            return;
+        if ( ! reading && ! explicitReveal )
+        {
+            _bookRevealReads.Remove( side );
+        }
+
+        if ( reading && _bookRevealReads.Contains( side ) )
+            return;
         // Reflow/caret visibility can emit scroll events while an explicit change is loading.
         // Actual pointer input cancels that navigation at the source pane boundary instead.
-        if(reading&&!SelectedChangeTask.IsCompleted&&_changeWork.IsRunning)return;
-        CancelChangeNavigation();
-        _syncReading[side]=reading;
-        if(State.EffectiveSyncMode==SynchronizationMode.Locked&&State.SyncScrolling&&SyncUnavailable()==null)StartSynchronization(false);
+        if ( reading && ! SelectedChangeTask.IsCompleted && _changeWork.IsRunning )
+            return;
+        CancelChangeNavigation( );
+        _syncReading[ side ] = reading;
+        if ( State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && SyncUnavailable( ) == null )
+        {
+            StartSynchronization( false );
+        }
     }
-    private void PdfNavigationChanged()
+    private void PdfNavigationChanged( )
     {
-        if(_rendering||_restoringLocations||_synchronizing||_closed||FileWriteInProgress)return;
-        CancelChangeNavigation();
-        ActivatePdfSource();
-        if(State.EffectiveSyncMode==SynchronizationMode.Locked&&State.SyncScrolling&&SyncUnavailable()==null)StartSynchronization(false);
+        if ( _rendering || _restoringLocations || _synchronizing || _closed || FileWriteInProgress )
+            return;
+        CancelChangeNavigation( );
+        ActivatePdfSource( );
+        if ( State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && SyncUnavailable( ) == null )
+        {
+            StartSynchronization( false );
+        }
     }
-    private Task StartSynchronization(bool manual)
+    private Task StartSynchronization( bool manual )
     {
-        CancelSynchronization();
-        SynchronizationTask=SynchronizeAsync(manual,_syncWork.Begin());return SynchronizationTask;
+        CancelSynchronization( );
+        SynchronizationTask = SynchronizeAsync( manual, _syncWork.Begin( ) );
+        return SynchronizationTask;
     }
-    private static bool SameNavigationInput(NavigationInput? a,NavigationInput? b)=>a==null||b==null?a==b:
-        a.Name==b.Name&&a.Documents.SequenceEqual(b.Documents)&&a.Resources.Count==b.Resources.Count&&a.Resources.All(p=>b.Resources.TryGetValue(p.Key,out var value)&&ReferenceEquals(p.Value,value));
-    private async Task<NavigationMap> GetNavigationMapAsync(CancellationToken ct)
+    private static bool SameNavigationInput( NavigationInput? a, NavigationInput? b )=>a == null || b == null ? a == b:
+        a.Name == b.Name && a.Documents.SequenceEqual( b.Documents ) && a.Resources.Count == b.Resources.Count && a.Resources.All( p=>b.Resources.TryGetValue( p.Key, out var value ) && ReferenceEquals( p.Value, value ) );
+    private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct )
     {
-        var before=Session.Project.Before is {} original?NavigationInput.Capture(original,Session.Buffers.Where(b=>b.Side==BookSide.Original)):null;
-        var after=Session.Project.After is {} revision?NavigationInput.Capture(revision,Session.Buffers.Where(b=>b.Side==BookSide.Revision)):null;
-        if(_navigationMap!=null&&SameNavigationInput(before,_navigationBefore)&&SameNavigationInput(after,_navigationAfter))return _navigationMap;
-        var map=await Task.Run(()=>new NavigationMap(before,after,ct),ct);
-        if(ct.IsCancellationRequested){map.Dispose();ct.ThrowIfCancellationRequested();}
-        _navigationMap?.Dispose();_navigationMap=map;_navigationBefore=before;_navigationAfter=after;return map;
+        var before = Session.Project.Before is { } original ? NavigationInput.Capture( original, Session.Buffers.Where( b=>b.Side == BookSide.Original ) ):null;
+        var after = Session.Project.After is { } revision ? NavigationInput.Capture( revision, Session.Buffers.Where( b=>b.Side == BookSide.Revision ) ):null;
+        if ( _navigationMap != null && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter ) )
+            return _navigationMap;
+        var map = await Task.Run( ( )=>new NavigationMap( before, after, ct ), ct );
+        if ( ct.IsCancellationRequested )
+        {
+            map.Dispose( );
+            ct.ThrowIfCancellationRequested( );
+        }
+        _navigationMap?.Dispose( );
+        _navigationMap = map;
+        _navigationBefore = before;
+        _navigationAfter = after;
+        return map;
     }
-    private async Task SynchronizeAsync(bool manual,LatestOperation.Ticket operation)
+    private async Task SynchronizeAsync( bool manual, LatestOperation.Ticket operation )
     {
-        using var lifetime=operation;
-        var ct=operation.Token;
+        using var lifetime = operation;
+        var ct = operation.Token;
         try
         {
-            if(!manual)await Task.Delay(90,ct);
-            if(SyncUnavailable() is {} unavailable){if(manual)SetSyncResult(unavailable);return;}
-            var leader=ActiveSyncPane;var side=State.ActiveSide;var group=State.EffectiveSyncGroup&VisibleSyncPanes;
-            var path=leader==SyncPanes.Pdf?null:State.ResourceFor(side,Session.BookFor(side)!);
-            var reading=leader!=SyncPanes.Pdf&&_syncReading.GetValueOrDefault(side);
-            var view=path==null?null:State.ViewFor(side,path);
-            if(reading&&State.ReadingResources.TryGetValue(side,out var readingPath))view=State.ViewFor(side,readingPath);
-            var location=reading?view?.Reading?.Location:view?.Position??view?.Reading?.Location;
-            if(leader!=SyncPanes.Pdf&&location==null){SetSyncResult("No semantic location in the active document. Select text or scroll to a paragraph.");return;}
-            if(leader!=SyncPanes.Pdf&&Session.Buffers.FirstOrDefault(b=>b.Side==side&&b.Path==location!.Path) is {Error:not null}&&(!reading||view?.ActiveSubview==EditorView.Code))
-            {SetSyncResult("Active source draft is invalid; fix it before aligning from Code.");return;}
-            var map=await GetNavigationMapAsync(ct);ct.ThrowIfCancellationRequested();
-            if(!operation.IsCurrent||ActiveSyncPane!=leader||group!=(State.EffectiveSyncGroup&VisibleSyncPanes))return;
-            var targets=new List<NavigationTarget>();var messages=new List<string>();int? pdfPage=null;
-            foreach(var targetSide in Enum.GetValues<BookSide>())
+            if ( ! manual )
             {
-                var flag=targetSide==BookSide.Original?SyncPanes.Original:SyncPanes.Revision;if(flag==leader||!group.HasFlag(flag))continue;
-                var target=leader==SyncPanes.Pdf?map.FromPdf(Session.Project.PdfPage,Session.Project.PageMapping,targetSide):map.Map(location!,targetSide);
-                if(target==null)messages.Add(targetSide+": no unambiguous text/page anchor");else targets.Add(target);
+                await Task.Delay( 90, ct );
             }
-            if(leader!=SyncPanes.Pdf&&group.HasFlag(SyncPanes.Pdf))
+
+            if ( SyncUnavailable( ) is { } unavailable )
             {
-                var marker=map.PageFor(location!);var resolved=marker==null?null:Session.Project.PageMapping.Resolve(marker,map.OriginalPages);
-                if(resolved is >=1&&resolved<=_livePdfCount)pdfPage=resolved;
-                else messages.Add("PDF: "+(marker==null?"no source page marker":"page calibration required"));
+                if ( manual )
+                {
+                    SetSyncResult( unavailable );
+                }
+
+                return;
             }
-            _synchronizing=true;_restoringLocations=true;
+            var leader = ActiveSyncPane;
+            var side = State.ActiveSide;
+            var group = State.EffectiveSyncGroup & VisibleSyncPanes;
+            var path = leader == SyncPanes.Pdf ? null:State.ResourceFor( side, Session.BookFor( side ) ! );
+            var reading = leader != SyncPanes.Pdf && _syncReading.GetValueOrDefault( side );
+            var view = path == null ? null:State.ViewFor( side, path );
+            if ( reading && State.ReadingResources.TryGetValue( side, out var readingPath ) )
+            {
+                view = State.ViewFor( side, readingPath );
+            }
+
+            var location = reading ? view?.Reading?.Location:view?.Position ?? view?.Reading?.Location;
+            if ( leader != SyncPanes.Pdf && location == null )
+            {
+                SetSyncResult( "No semantic location in the active document. Select text or scroll to a paragraph." );
+                return;
+            }
+            if ( leader != SyncPanes.Pdf && Session.Buffers.FirstOrDefault( b=>b.Side == side && b.Path == location !.Path ) is { Error:not null } && ( ! reading || view?.ActiveSubview == EditorView.Code ) )
+            {
+                SetSyncResult( "Active source draft is invalid; fix it before aligning from Code." );
+                return;
+            }
+            var map = await GetNavigationMapAsync( ct );
+            ct.ThrowIfCancellationRequested( );
+            if ( ! operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
+                return;
+            var targets = new List<NavigationTarget>( );
+            var messages = new List<string>( );
+            int? pdfPage = null;
+            foreach ( var targetSide in Enum.GetValues<BookSide>( ) )
+            {
+                var flag = targetSide == BookSide.Original ? SyncPanes.Original:SyncPanes.Revision;
+                if ( flag == leader || ! group.HasFlag( flag ) )
+                    continue;
+                var target = leader == SyncPanes.Pdf ? map.FromPdf( Session.Project.PdfPage, Session.Project.PageMapping, targetSide ):map.Map( location !, targetSide );
+                if ( target == null )
+                {
+                    messages.Add( targetSide + ": no unambiguous text/page anchor" );
+                }
+                else
+                {
+                    targets.Add( target );
+                }
+            }
+            if ( leader != SyncPanes.Pdf && group.HasFlag( SyncPanes.Pdf ) )
+            {
+                var marker = map.PageFor( location ! );
+                var resolved = marker == null ? null:Session.Project.PageMapping.Resolve( marker, map.OriginalPages );
+                if ( resolved is >= 1 && resolved <= _livePdfCount )
+                {
+                    pdfPage = resolved;
+                }
+                else
+                {
+                    messages.Add( "PDF: " + ( marker == null ? "no source page marker":"page calibration required" ) );
+                }
+            }
+            _synchronizing = true;
+            _restoringLocations = true;
             try
             {
-                foreach(var target in targets)
+                foreach ( var target in targets )
                 {
-                    if(SynchronizedLocationUnavailable(target.Location) is {} unavailableLocation){messages.Add(unavailableLocation);continue;}
-                    var buffer=Session.Open(target.Location.Side,target.Location.Path);
-                    var targetView=State.ViewFor(target.Location.Side,target.Location.Path);
-                    if(buffer.Error!=null&&(targetView.Editor is EditorView.Code or EditorView.Split))
-                    {messages.Add(target.Location.Side+": invalid Code draft retained");continue;}
-                    PositionSynchronizedBook(target.Location,reading?view?.Reading?.Fraction??0:0,!reading);
-                    if(target.Approximate)messages.Add(target.Location.Side+": nearest matched text boundary");
+                    if ( SynchronizedLocationUnavailable( target.Location ) is { } unavailableLocation )
+                    {
+                        messages.Add( unavailableLocation );
+                        continue;
+                    }
+                    var buffer = Session.Open( target.Location.Side, target.Location.Path );
+                    var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
+                    if ( buffer.Error != null && ( targetView.Editor is EditorView.Code or EditorView.Split ) )
+                    {
+                        messages.Add( target.Location.Side + ": invalid Code draft retained" );
+                        continue;
+                    }
+                    PositionSynchronizedBook( target.Location, reading ? view?.Reading?.Fraction ?? 0:0, ! reading );
+                    if ( target.Approximate )
+                    {
+                        messages.Add( target.Location.Side + ": nearest matched text boundary" );
+                    }
                 }
-                UpdateLayout();
+                UpdateLayout( );
             }
-            finally{_restoringLocations=false;_synchronizing=false;}
-            if(pdfPage is {} page&&page!=Session.Project.PdfPage)
-            {Session.Project.PdfPage=page;await RenderLivePdfAsync();}
-            if(ct.IsCancellationRequested||!operation.IsCurrent)return;
-            SetSyncResult(messages.Count==0?"Selected sources aligned · PDF linkage uses page anchors":string.Join(" · ",messages));
-        }
-        catch(OperationCanceledException){}
-        catch(Exception ex){if(!ct.IsCancellationRequested)SetSyncResult("Synchronization failed: "+ex.Message);}
-    }
-    private void SetSyncResult(string text){_syncDetail=text;GlobalStatus.Text=text;UpdateSyncControls();}
-    private string? SynchronizedLocationUnavailable(DocumentLocation location)=>
-        Session.BookFor(location.Side)?.AllDocuments.Any(d=>d.Path==location.Path)!=true?
-            location.Side+": HTML source is unavailable ("+location.Path+")":null;
-    private void PositionSynchronizedBook(DocumentLocation location,double fraction,bool selection)
-    {
-        var side=location.Side;var path=location.Path;var view=State.ViewFor(side,path);var buffer=Session.Open(side,path);
-        var previousPath=State.ActiveResources.GetValueOrDefault(side);var resourceChanged=previousPath!=path;
-        if(resourceChanged&&previousPath!=null)view.Editor??=State.ViewFor(side,previousPath).Editor;
-        State.ActiveResources[side]=path;
-        if(State.ActiveSide==side){State.ActivePath=path;if(!_pdfFocused)State.Editor=view.Editor??EditorView.Design;UpdateActiveDocumentTabs();}
-        var rendered=CodeEditors.ContainsKey(side+":"+path)||_designRenderRevisions.ContainsKey((side,path));
-        if(resourceChanged&&State.Scope==BookViewScope.CurrentHtml||State.Scope==BookViewScope.EntireEpub&&!rendered)RebuildBookPane(side);
-        if(selection)
-        {
-            view.Position=location;view.Selection=new(location,location);
-            view.SelectionStart=view.SelectionEnd=location.SourceOffset??0;
-        }
-        StoreReading(new(location,fraction));
-        if(CodeEditors.TryGetValue(side+":"+path,out var code))
-        {
-            var offset=ResolveSourceOffset(buffer,location,0);var line=code.Document.GetLineByOffset(offset).LineNumber;
-            if(selection){code.Select(offset,0);code.CaretOffset=offset;}
-            var y=(line-1+fraction)*code.TextArea.TextView.DefaultLineHeight;
-            if(_codeBookScrolls.TryGetValue(side,out var outer)&&outer.Content is Control content)
-                outer.Offset=new(outer.Offset.X,(code.TranslatePoint(default,content)?.Y??0)+y);
-            else SetSourceViewport(code,y:y);
-        }
-        if(location.BlockIndex is {} block&&_designAnchors.TryGetValue((side,path,block),out var target)&&target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is {} scroll&&scroll.Content is Control surface)
-        {
-            scroll.Offset=new(scroll.Offset.X,(target.TranslatePoint(default,surface)?.Y??0)+fraction*target.Bounds.Height);
-            if(selection)
+            finally
             {
-                var display=target as SelectableTextBlock??(target as Grid)?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
-                if(display!=null)display.SelectionStart=display.SelectionEnd=location.TextOffset;
+                _restoringLocations = false;
+                _synchronizing = false;
+            }
+            if ( pdfPage is { } page && page != Session.Project.PdfPage )
+            {
+                Session.Project.PdfPage = page;
+                await RenderLivePdfAsync( );
+            }
+            if ( ct.IsCancellationRequested || ! operation.IsCurrent )
+                return;
+            SetSyncResult( messages.Count == 0 ? "Selected sources aligned · PDF linkage uses page anchors":string.Join( " · ", messages ) );
+        }
+        catch ( OperationCanceledException )
+        {
+        }
+        catch ( Exception ex )
+        {
+            if ( ! ct.IsCancellationRequested )
+            {
+                SetSyncResult( "Synchronization failed: " + ex.Message );
+            }
+        }
+    }
+    private void SetSyncResult( string text )
+    {
+        _syncDetail = text;
+        GlobalStatus.Text = text;
+        UpdateSyncControls( );
+    }
+    private string? SynchronizedLocationUnavailable( DocumentLocation location )=>
+        Session.BookFor( location.Side )?.AllDocuments.Any( d=>d.Path == location.Path ) != true ?
+            location.Side + ": HTML source is unavailable (" + location.Path + ")":null;
+    private void PositionSynchronizedBook( DocumentLocation location, double fraction, bool selection )
+    {
+        var side = location.Side;
+        var path = location.Path;
+        var view = State.ViewFor( side, path );
+        var buffer = Session.Open( side, path );
+        var previousPath = State.ActiveResources.GetValueOrDefault( side );
+        var resourceChanged = previousPath != path;
+        if ( resourceChanged && previousPath != null )
+        {
+            view.Editor ??= State.ViewFor( side, previousPath ).Editor;
+        }
+
+        State.ActiveResources[ side ] = path;
+        if ( State.ActiveSide == side )
+        {
+            State.ActivePath = path;
+            if ( ! _pdfFocused )
+            {
+                State.Editor = view.Editor ?? EditorView.Design;
+            }
+
+            UpdateActiveDocumentTabs( );
+        }
+        var rendered = CodeEditors.ContainsKey( side + ":" + path ) || _designRenderRevisions.ContainsKey( ( side, path ) );
+        if ( resourceChanged && State.Scope == BookViewScope.CurrentHtml || State.Scope == BookViewScope.EntireEpub && ! rendered )
+        {
+            RebuildBookPane( side );
+        }
+
+        if ( selection )
+        {
+            view.Position = location;
+            view.Selection = new( location, location );
+            view.SelectionStart = view.SelectionEnd = location.SourceOffset ?? 0;
+        }
+        StoreReading( new( location, fraction ) );
+        if ( CodeEditors.TryGetValue( side + ":" + path, out var code ) )
+        {
+            var offset = ResolveSourceOffset( buffer, location, 0 );
+            var line = code.Document.GetLineByOffset( offset ).LineNumber;
+            if ( selection )
+            {
+                code.Select( offset, 0 );
+                code.CaretOffset = offset;
+            }
+            var y = ( line - 1 + fraction ) * code.TextArea.TextView.DefaultLineHeight;
+            if ( _codeBookScrolls.TryGetValue( side, out var outer ) && outer.Content is Control content )
+            {
+                outer.Offset = new( outer.Offset.X, ( code.TranslatePoint( default, content )?.Y ?? 0 ) + y );
+            }
+            else
+            {
+                SetSourceViewport( code, y:y );
+            }
+        }
+        if ( location.BlockIndex is { } block && _designAnchors.TryGetValue( ( side, path, block ), out var target ) && target.GetVisualAncestors( ).OfType<ScrollViewer>( ).FirstOrDefault( ) is { } scroll && scroll.Content is Control surface )
+        {
+            scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, surface )?.Y ?? 0 ) + fraction * target.Bounds.Height );
+            if ( selection )
+            {
+                var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>( ).FirstOrDefault( );
+                if ( display != null )
+                {
+                    display.SelectionStart = display.SelectionEnd = location.TextOffset;
+                }
             }
         }
     }

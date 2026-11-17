@@ -3,12 +3,12 @@
 | Item | Current state |
 |---|---|
 | Completed features | 131 of 191; 60 remain |
-| Verified application source | `c55e95b`; later verification notes change documentation only |
+| Verified application source | Cleanup continuation from `d474f6f`, in this checkpoint's source commit |
 | Release build | Zero warnings/errors |
-| Tests | 132 core, 222 native GUI, 4 packaging, 8 CI policy passed |
+| Tests | 132 core, 223 native GUI, 4 packaging, 15 CI policy/measurement/style checks passed |
 | Other checks | Runner manifest/parser, actionlint, icons, generated checklist and 487 local Markdown links passed |
 | Remote CI | Prepare fails before its first step; no remote verification after `437b68e` |
-| Active phase | Second architecture-debt round; unmet size/ownership goals recorded; 0/10 new features |
+| Active phase | Tool panels, syntax metrics and repository C# 15 style applied; 0/10 new features |
 
 Verified batch: WORK-01, WORK-03, WORK-05, WORK-06, WORK-09, WORK-08,
 WORK-02, SAVE-08, DIFF-05, DESIGN-08. Checkpoint repairs covered Inspector
@@ -23,9 +23,25 @@ and operation owners, exact XML indexing and isolated native cases. Read its
 The 20% code-reduction goal is not achieved; the document workspace and mutable
 compatibility APIs still need further decomposition. Do not mark those goals done.
 
-Final logs: `/workspace/work/bookproof-implementation/debt2-build-final.log` and
-`debt2-{core,gui}-final-verified.log`. Next mandatory feature checkpoint:
+This continuation starts from `d474f6f`. Find and Problems own their controls,
+selection guards and rendering; 31 descriptions share accessibility helpers and
+54 unused imports are removed after semantic compiler verification. FindControl
+sites fell from 137 to 102. Application bytes fell from 789,955 to 788,266 (0.21%);
+all source files, including the extracted components, remain in the measurement.
+That byte comparison predates the requested style pass and is secondary evidence.
+
+Primary syntax-token comparison now starts at `9c505b3`: 162,485 originally versus
+163,488 after required braces/layout (0.62% growth, no claimed reduction). The 95th
+percentile fell from 46 to 24 tokens/code line; lines above 40 fell from 769 to 228.
+Identifier length has no weight. The SDK 11.0.100/C# 15 policy, IDE settings and
+`scripts/format_code.py` check are applied to source/tests/tools; literal data is
+preserved. CI and guest provisioning install SDK 11 alongside the net10 toolchain.
+
+Current logs: `/workspace/work/bookproof-implementation/debt3-build-final.log` and
+`debt3-{core,gui}.log`. Next mandatory feature checkpoint:
 **141 completed**. No new features were taken; all previous regression cases remain.
+Styled-source verification: `styled-build.log`, `styled-{core,gui,ci,packaging}.log`
+and `style-verified.log` in the same log folder. All local checks pass.
 GitHub run `44049144527` for `c55e95b` failed prepare with zero steps;
 test, desktop and release jobs skipped. Local results do not establish remote
 verification. This blockage persists from the previous baseline run.

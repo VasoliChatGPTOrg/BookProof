@@ -95,6 +95,11 @@ publishes and x64/x86 executable checks use the Windows VM. Preinstalled guest
 pull requests and arbitrary branch pushes do not execute on personal VMs.
 One active workflow still finishes while the newest pending run batches pushes.
 
+Guests need .NET SDK 11.0.100 for the pinned C# 15 compiler and the .NET 10 SDK/runtime
+for the application/tests. The provisioning script installs both. Existing guests
+must add SDK 11.0.100 before running the updated workflow; keep both on the guest,
+never install runner tooling on the Windows host.
+
 Self-hosted execution does not eliminate GitHub's separate artifact storage quota.
 This mode preserves downloads outside the checkout in each guest instead of
 uploading Actions artifacts or publishing a tag release:

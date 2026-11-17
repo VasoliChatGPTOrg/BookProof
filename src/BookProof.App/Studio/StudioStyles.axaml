@@ -3,24 +3,86 @@
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="Studio.Editor.Background">#FFFFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Editor.Foreground">#263244</SolidColorBrush><SolidColorBrush x:Key="Studio.Editor.Caret">#172B4D</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Editor.OverviewSurface">#F0F2F6</SolidColorBrush><SolidColorBrush x:Key="Studio.Editor.OverviewDensity">#5C6675</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Editor.Selection">#D8E7FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Editor.SelectionInk">#172B4D</SolidColorBrush><Pen x:Key="Studio.Editor.SelectionBorder" Brush="#0057CC" Thickness="1"/><SolidColorBrush x:Key="Studio.Editor.Search">#FFF0A0</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Syntax.Text">#263244</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Comment">#387043</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Keyword">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Tag">#6B2E83</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Attribute">#9C2F16</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.String">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Entity">#086A5C</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Error">#B42332</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Punctuation">#45576D</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Brand.Background">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.Brand.Ink">#FFFFFF</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Warning">#8A5800</SolidColorBrush><SolidColorBrush x:Key="Studio.Disabled">#9CA5B2</SolidColorBrush><SolidColorBrush x:Key="Studio.SelectedForeground">#0057CC</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.PrimaryBackground">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Selection">#E3F0FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Success">#16763B</SolidColorBrush><SolidColorBrush x:Key="Studio.Danger">#B42332</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#FCE4E6</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.DeleteText">#7F1D2D</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertBackground">#E0F1E4</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertText">#13512A</SolidColorBrush><SolidColorBrush x:Key="Studio.Canvas">#F0F2F6</SolidColorBrush><SolidColorBrush x:Key="Studio.Surface">#FFFFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Foreground">#263244</SolidColorBrush><SolidColorBrush x:Key="Studio.Muted">#5C6675</SolidColorBrush><SolidColorBrush x:Key="Studio.Border">#D7DDE6</SolidColorBrush><SolidColorBrush x:Key="Studio.Accent">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.Source">#F5F7FA</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Background">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Foreground">#263244</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Caret">#172B4D</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.OverviewSurface">#F0F2F6</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.OverviewDensity">#5C6675</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Selection">#D8E7FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.SelectionInk">#172B4D</SolidColorBrush>
+          <Pen x:Key="Studio.Editor.SelectionBorder" Brush="#0057CC" Thickness="1" />
+          <SolidColorBrush x:Key="Studio.Editor.Search">#FFF0A0</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Text">#263244</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Comment">#387043</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Keyword">#0057CC</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Tag">#6B2E83</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Attribute">#9C2F16</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.String">#0057CC</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Entity">#086A5C</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Error">#B42332</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Punctuation">#45576D</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Brand.Background">#0057CC</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Brand.Ink">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Warning">#8A5800</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Disabled">#9CA5B2</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.SelectedForeground">#0057CC</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.PrimaryBackground">#0057CC</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Selection">#E3F0FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Success">#16763B</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Danger">#B42332</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#FCE4E6</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.DeleteText">#7F1D2D</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.InsertBackground">#E0F1E4</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.InsertText">#13512A</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Canvas">#F0F2F6</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Surface">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Foreground">#263244</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Muted">#5C6675</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Border">#D7DDE6</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Accent">#0057CC</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Source">#F5F7FA</SolidColorBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="Studio.Editor.Background">#1F242C</SolidColorBrush><SolidColorBrush x:Key="Studio.Editor.Foreground">#E4E8EF</SolidColorBrush><SolidColorBrush x:Key="Studio.Editor.Caret">#FFFFFF</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Editor.OverviewSurface">#171B22</SolidColorBrush><SolidColorBrush x:Key="Studio.Editor.OverviewDensity">#B0BAC9</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Editor.Selection">#34475F</SolidColorBrush><SolidColorBrush x:Key="Studio.Editor.SelectionInk">#FFFFFF</SolidColorBrush><Pen x:Key="Studio.Editor.SelectionBorder" Brush="#80B4FF" Thickness="1"/><SolidColorBrush x:Key="Studio.Editor.Search">#383D46</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Syntax.Text">#E4E8EF</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Comment">#91B882</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Keyword">#85BFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Tag">#D5A8F0</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Attribute">#9CDCFE</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.String">#E8AD95</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Entity">#DFC484</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Error">#FF949E</SolidColorBrush><SolidColorBrush x:Key="Studio.Syntax.Punctuation">#BBC6D6</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Brand.Background">#80B4FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Brand.Ink">#171B22</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Warning">#F3C06B</SolidColorBrush><SolidColorBrush x:Key="Studio.Disabled">#596272</SolidColorBrush><SolidColorBrush x:Key="Studio.SelectedForeground">#80B4FF</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.PrimaryBackground">#0057CC</SolidColorBrush><SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush><SolidColorBrush x:Key="Studio.Selection">#243C5A</SolidColorBrush><SolidColorBrush x:Key="Studio.Success">#78D99E</SolidColorBrush><SolidColorBrush x:Key="Studio.Danger">#FF949E</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#542B34</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.DeleteText">#FFCED3</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertBackground">#213F32</SolidColorBrush><SolidColorBrush x:Key="Studio.Diff.InsertText">#AAE5BB</SolidColorBrush><SolidColorBrush x:Key="Studio.Canvas">#171B22</SolidColorBrush><SolidColorBrush x:Key="Studio.Surface">#222730</SolidColorBrush><SolidColorBrush x:Key="Studio.Foreground">#E4E8EF</SolidColorBrush><SolidColorBrush x:Key="Studio.Muted">#B0BAC9</SolidColorBrush><SolidColorBrush x:Key="Studio.Border">#414A58</SolidColorBrush><SolidColorBrush x:Key="Studio.Accent">#80B4FF</SolidColorBrush><SolidColorBrush x:Key="Studio.Source">#292F39</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Background">#1F242C</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Foreground">#E4E8EF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Caret">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.OverviewSurface">#171B22</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.OverviewDensity">#B0BAC9</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Selection">#34475F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.SelectionInk">#FFFFFF</SolidColorBrush>
+          <Pen x:Key="Studio.Editor.SelectionBorder" Brush="#80B4FF" Thickness="1" />
+          <SolidColorBrush x:Key="Studio.Editor.Search">#383D46</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Text">#E4E8EF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Comment">#91B882</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Keyword">#85BFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Tag">#D5A8F0</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Attribute">#9CDCFE</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.String">#E8AD95</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Entity">#DFC484</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Error">#FF949E</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Punctuation">#BBC6D6</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Brand.Background">#80B4FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Brand.Ink">#171B22</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Warning">#F3C06B</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Disabled">#596272</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.SelectedForeground">#80B4FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.PrimaryBackground">#0057CC</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Selection">#243C5A</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Success">#78D99E</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Danger">#FF949E</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#542B34</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.DeleteText">#FFCED3</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.InsertBackground">#213F32</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.InsertText">#AAE5BB</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Canvas">#171B22</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Surface">#222730</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Foreground">#E4E8EF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Muted">#B0BAC9</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Border">#414A58</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Accent">#80B4FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Source">#292F39</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
       <SolidColorBrush x:Key="Studio.Document.ScanPaper">#E9E4DA</SolidColorBrush>
@@ -32,126 +94,333 @@
       <SolidColorBrush x:Key="Studio.Document.DarkEdge">#465465</SolidColorBrush>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio"><Setter Property="Background" Value="{DynamicResource Studio.Canvas}"/><Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}"/><Setter Property="FontSize" Value="13"/></Style>
-  <Style Selector="Window.studio TextBlock.studio-muted"><Setter Property="Foreground" Value="{DynamicResource Studio.Muted}"/><Setter Property="FontSize" Value="11"/></Style>
-  <Style Selector="Window.studio TextBlock.studio-strong"><Setter Property="FontWeight" Value="SemiBold"/></Style>
-  <Style Selector="Window.studio TextBlock.studio-brand"><Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
-  <Style Selector="Window.studio Border.studio-surface"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/></Style>
-  <Style Selector="Window.studio Border.studio-source"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
-  <Style Selector="Window.studio Border.studio-group"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/></Style>
-  <Style Selector="Window.studio Border.studio-logo"><Setter Property="Background" Value="{DynamicResource Studio.Brand.Background}"/></Style>
-  <Style Selector="Window.studio Path.studio-brand-mark"><Setter Property="Fill" Value="{DynamicResource Studio.Brand.Ink}"/></Style>
-  <Style Selector="Window.studio Border.studio-paper"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/></Style>
-  <Style Selector="Window.studio Border.studio-style-paper"><Setter Property="Background" Value="{DynamicResource Studio.Document.LightPaper}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Document.LightEdge}"/></Style>
-  <Style Selector="Window.studio Border.studio-scan"><Setter Property="Background" Value="{DynamicResource Studio.Document.ScanPaper}"/></Style>
-  <Style Selector="Window.studio Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Foreground}"/></Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-muted"><Setter Property="Stroke" Value="{DynamicResource Studio.Muted}"/></Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-selected"><Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}"/></Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-success"><Setter Property="Stroke" Value="{DynamicResource Studio.Success}"/></Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-danger"><Setter Property="Stroke" Value="{DynamicResource Studio.Danger}"/></Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-warning"><Setter Property="Stroke" Value="{DynamicResource Studio.Warning}"/></Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-disabled"><Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}"/></Style>
-  <Style Selector="Window.studio Button.studio-command"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
-  <Style Selector="Window.studio Button.studio-primary"><Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}"/><Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}"/></Style>
-  <Style Selector="Window.studio Button.studio-primary TextBlock"><Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}"/></Style>
-  <Style Selector="Window.studio Button.studio-primary Path"><Setter Property="Stroke" Value="{DynamicResource Studio.OnPrimary}"/></Style>
-  <Style Selector="Window.studio TextBox"><Setter Property="MinWidth" Value="0"/><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="6,4"/></Style>
-  <Style Selector="Window.studio ComboBox"><Setter Property="Padding" Value="6,3"/></Style>
-  <Style Selector="Window.studio TabControl.studio-inspector-only-dock"><Setter Property="Template"><ControlTemplate><ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/></ControlTemplate></Setter></Style>
-  <Style Selector="Window.studio TabItem"><Setter Property="Padding" Value="9,4"/><Setter Property="FontSize" Value="12"/></Style>
-  <Style Selector="studio|DocumentFlowPanel"><Setter Property="Paper" Value="{DynamicResource Studio.Surface}"/><Setter Property="Edge" Value="{DynamicResource Studio.Border}"/><Setter Property="Ink" Value="{DynamicResource Studio.Muted}"/></Style>
-  <Style Selector="studio|DocumentRuler"><Setter Property="Ink" Value="{DynamicResource Studio.Muted}"/><Setter Property="Edge" Value="{DynamicResource Studio.Border}"/><Setter Property="Surface" Value="{DynamicResource Studio.Source}"/></Style>
-  <Style Selector="studio|SourceOverview"><Setter Property="Surface" Value="{DynamicResource Studio.Editor.OverviewSurface}"/><Setter Property="Density" Value="{DynamicResource Studio.Editor.OverviewDensity}"/><Setter Property="Accent" Value="{DynamicResource Studio.Accent}"/><Setter Property="Error" Value="{DynamicResource Studio.Danger}"/></Style>
-  <Style Selector="studio|SourceOverview:pointerover, studio|SourceOverview:focus-visible"><Setter Property="Density" Value="{DynamicResource Studio.Accent}"/></Style>
-  <Style Selector="studio|SourceOverview:disabled"><Setter Property="Density" Value="{DynamicResource Studio.Disabled}"/><Setter Property="Accent" Value="{DynamicResource Studio.Disabled}"/></Style>
-  <Style Selector="edit|TextEditor:disabled"><Setter Property="Opacity" Value="0.55"/></Style>
-  <Style Selector="Window.studio Button.studio-editor-active"><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
-  <Style Selector="Window.studio Button"><Setter Property="CornerRadius" Value="4"/><Setter Property="Cursor" Value="Hand"/></Style>
-  <Style Selector="Window.studio Button.studio-command:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
-  <Style Selector="Window.studio Button.studio-outline"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/><Setter Property="BorderThickness" Value="1"/></Style>
-  <Style Selector="Window.studio Button.studio-style-card"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="8,3"/></Style>
-  <Style Selector="Window.studio Button.studio-style-card.selected"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="2"/></Style>
-  <Style Selector="Window.studio Button.studio-primary"><Setter Property="FontWeight" Value="SemiBold"/></Style>
-  <Style Selector="Window.studio Button.studio-file-error"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Danger}"/><Setter Property="BorderThickness" Value="1"/></Style>
-  <Style Selector="Window.studio Button.studio-file-error TextBlock"><Setter Property="Foreground" Value="{DynamicResource Studio.Danger}"/></Style>
-  <Style Selector="Window.studio Button.studio-file-error Path"><Setter Property="Stroke" Value="{DynamicResource Studio.Danger}"/></Style>
-  <Style Selector="Window.studio TextBlock.studio-file-error"><Setter Property="Foreground" Value="{DynamicResource Studio.Danger}"/></Style>
-  <Style Selector="Window.studio Button.studio-status-action"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
-  <Style Selector="Window.studio TextBlock.studio-validation-stale"><Setter Property="FontWeight" Value="SemiBold"/></Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider"><Setter Property="Background" Value="{DynamicResource Studio.Border}"/></Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover"><Setter Property="Background" Value="{DynamicResource Studio.Accent}"/></Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider:focus"><Setter Property="Background" Value="{DynamicResource Studio.Accent}"/></Style>
-  <Style Selector="Window.studio TextBox"><Setter Property="CornerRadius" Value="4"/></Style>
-  <Style Selector="Window.studio TabControl"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="VerticalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="Window.studio">
+    <Setter Property="Background" Value="{DynamicResource Studio.Canvas}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-muted">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+    <Setter Property="FontSize" Value="11" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-strong">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-brand">
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-surface">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-group">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-logo">
+    <Setter Property="Background" Value="{DynamicResource Studio.Brand.Background}" />
+  </Style>
+  <Style Selector="Window.studio Path.studio-brand-mark">
+    <Setter Property="Fill" Value="{DynamicResource Studio.Brand.Ink}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-paper">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-style-paper">
+    <Setter Property="Background" Value="{DynamicResource Studio.Document.LightPaper}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Document.LightEdge}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-scan">
+    <Setter Property="Background" Value="{DynamicResource Studio.Document.ScanPaper}" />
+  </Style>
+  <Style Selector="Window.studio Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Foreground}" />
+  </Style>
+  <Style Selector="Window.studio Path.studio-icon.studio-icon-muted">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Muted}" />
+  </Style>
+  <Style Selector="Window.studio Path.studio-icon.studio-icon-selected">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}" />
+  </Style>
+  <Style Selector="Window.studio Path.studio-icon.studio-icon-success">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Success}" />
+  </Style>
+  <Style Selector="Window.studio Path.studio-icon.studio-icon-danger">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />
+  </Style>
+  <Style Selector="Window.studio Path.studio-icon.studio-icon-warning">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Warning}" />
+  </Style>
+  <Style Selector="Window.studio Path.studio-icon.studio-icon-disabled">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-command">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-primary">
+    <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-primary TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-primary Path">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.OnPrimary}" />
+  </Style>
+  <Style Selector="Window.studio TextBox">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Padding" Value="6,4" />
+  </Style>
+  <Style Selector="Window.studio ComboBox">
+    <Setter Property="Padding" Value="6,3" />
+  </Style>
+  <Style Selector="Window.studio TabControl.studio-inspector-only-dock">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Window.studio TabItem">
+    <Setter Property="Padding" Value="9,4" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="studio|DocumentFlowPanel">
+    <Setter Property="Paper" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="Edge" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="Ink" Value="{DynamicResource Studio.Muted}" />
+  </Style>
+  <Style Selector="studio|DocumentRuler">
+    <Setter Property="Ink" Value="{DynamicResource Studio.Muted}" />
+    <Setter Property="Edge" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="Surface" Value="{DynamicResource Studio.Source}" />
+  </Style>
+  <Style Selector="studio|SourceOverview">
+    <Setter Property="Surface" Value="{DynamicResource Studio.Editor.OverviewSurface}" />
+    <Setter Property="Density" Value="{DynamicResource Studio.Editor.OverviewDensity}" />
+    <Setter Property="Accent" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="Error" Value="{DynamicResource Studio.Danger}" />
+  </Style>
+  <Style Selector="studio|SourceOverview:pointerover, studio|SourceOverview:focus-visible">
+    <Setter Property="Density" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="studio|SourceOverview:disabled">
+    <Setter Property="Density" Value="{DynamicResource Studio.Disabled}" />
+    <Setter Property="Accent" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
+  <Style Selector="edit|TextEditor:disabled">
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-editor-active">
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Window.studio Button">
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-command:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-outline">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-style-card">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-style-card.selected">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-primary">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-file-error">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Danger}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-file-error TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Danger}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-file-error Path">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-file-error">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Danger}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-status-action">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-validation-stale">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Window.studio GridSplitter.studio-linked-divider">
+    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio GridSplitter.studio-linked-divider:focus">
+    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio TextBox">
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+  <Style Selector="Window.studio TabControl">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+  </Style>
   <Style Selector="Window.studio TabControl.studio-ribbon">
     <Setter Property="Template">
       <ControlTemplate>
         <Grid RowDefinitions="34,Auto">
-          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="12,0,280,0"/>
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="12,0,280,0" />
           <Border Grid.Row="1" Background="{DynamicResource Studio.Source}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="1" CornerRadius="6" Margin="2,0,2,6" Padding="2,4">
-            <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+            <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
           </Border>
         </Grid>
       </ControlTemplate>
     </Setter>
   </Style>
   <Style Selector="Window.studio TabItem">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
     <Setter Property="Template">
       <ControlTemplate>
         <Grid>
-        <Border Name="TabSurface" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1">
-          <Grid RowDefinitions="*,3">
-            <Grid ColumnDefinitions="*,Auto">
-              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-              <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Width="22" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False"/>
+          <Border Name="TabSurface" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1">
+            <Grid RowDefinitions="*,3">
+              <Grid ColumnDefinitions="*,Auto">
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Width="22" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False" />
+              </Grid>
+              <Border Name="SelectionLine" Grid.Row="1" Background="{DynamicResource Studio.Accent}" IsVisible="False" />
             </Grid>
-            <Border Name="SelectionLine" Grid.Row="1" Background="{DynamicResource Studio.Accent}" IsVisible="False"/>
-          </Grid>
-        </Border>
-        <Border Name="FocusOutline" BorderBrush="{DynamicResource Studio.Accent}" BorderThickness="2" CornerRadius="3" Margin="2" IsVisible="False" IsHitTestVisible="False"/>
+          </Border>
+          <Border Name="FocusOutline" BorderBrush="{DynamicResource Studio.Accent}" BorderThickness="2" CornerRadius="3" Margin="2" IsVisible="False" IsHitTestVisible="False" />
         </Grid>
       </ControlTemplate>
     </Setter>
-    <Setter Property="Padding" Value="12,4"/>
-    <Setter Property="MinHeight" Value="32"/>
-    <Setter Property="Height" Value="32"/>
-    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="FontSize" Value="13" />
   </Style>
-  <Style Selector="Window.studio TabItem:selected"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{DynamicResource Studio.Accent}"/></Style>
-  <Style Selector="Window.studio TabItem:selected /template/ Border#SelectionLine"><Setter Property="IsVisible" Value="True"/></Style>
-  <Style Selector="Window.studio TabItem.studio-document-tab /template/ Button#CloseDocumentButton"><Setter Property="IsVisible" Value="True"/></Style>
-  <Style Selector="Window.studio TabItem:focus-visible /template/ Border#FocusOutline"><Setter Property="IsVisible" Value="True"/></Style>
-  <Style Selector="Window.studio Button:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="2"/></Style>
-  <Style Selector="Window.studio TabItem.studio-tab-dragging"><Setter Property="Opacity" Value="0.65"/></Style>
-  <Style Selector="Window.studio TabItem.studio-draft"><Setter Property="FontStyle" Value="Italic"/></Style>
-  <Style Selector="Window.studio TabItem:pointerover"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
-  <Style Selector="Window.studio TabControl.studio-ribbon TabItem"><Setter Property="Padding" Value="14,6"/><Setter Property="Height" Value="34"/></Style>
-  <Style Selector="Window.studio TabControl.studio-documents TabItem"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="Padding" Value="14,2"/><Setter Property="MinWidth" Value="140"/></Style>
-  <Style Selector="Window.studio TabControl.studio-documents TabItem /template/ Border#TabSurface"><Setter Property="CornerRadius" Value="5,5,0,0"/><Setter Property="BorderThickness" Value="1"/></Style>
-  <Style Selector="Window.studio Border.studio-revision-header"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="0,1,0,0"/></Style>
-  <Style Selector="Window.studio Border.studio-source.studio-active-source"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/><Setter Property="BorderThickness" Value="0,0,0,2"/></Style>
-  <Style Selector="Window.studio Border.studio-revision-header Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Accent}"/></Style>
-  <Style Selector="Window.studio TabControl.studio-ribbon TabItem:selected, Window.studio TabControl.studio-documents TabItem:selected"><Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}"/></Style>
-  <Style Selector="Window.studio Button.studio-accent-command Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Accent}"/></Style>
-  <Style Selector="Window.studio Button.studio-success-command Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Success}"/></Style>
-  <Style Selector="Window.studio Button.studio-danger-command Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Danger}"/></Style>
-  <Style Selector="Window.studio Button.studio-editor-active Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}"/></Style>
-  <Style Selector="Window.studio Button:disabled Path.studio-icon"><Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}"/></Style>
-  <Style Selector="Window.studio TabControl.studio-tool-tabs"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/></Style>
-  <Style Selector="Window.studio TabControl.studio-tool-tabs /template/ ContentPresenter#PART_SelectedContentHost"><Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}"/><Setter Property="BorderThickness" Value="0,1,0,0"/></Style>
-  <Style Selector="Window.studio TabControl.collapsed /template/ ContentPresenter#PART_SelectedContentHost"><Setter Property="IsVisible" Value="False"/></Style>
-  <Style Selector="Window.studio ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
-  <Style Selector="Window.studio ListBox"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/><Setter Property="BorderThickness" Value="0"/></Style>
-  <Style Selector="Window.studio TreeView"><Setter Property="Background" Value="{DynamicResource Studio.Surface}"/></Style>
+  <Style Selector="Window.studio TabItem:selected">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio TabItem:selected /template/ Border#SelectionLine">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Window.studio TabItem.studio-document-tab /template/ Button#CloseDocumentButton">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Window.studio TabItem:focus-visible /template/ Border#FocusOutline">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Window.studio Button:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Window.studio TabItem.studio-tab-dragging">
+    <Setter Property="Opacity" Value="0.65" />
+  </Style>
+  <Style Selector="Window.studio TabItem.studio-draft">
+    <Setter Property="FontStyle" Value="Italic" />
+  </Style>
+  <Style Selector="Window.studio TabItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+  </Style>
+  <Style Selector="Window.studio TabControl.studio-ribbon TabItem">
+    <Setter Property="Padding" Value="14,6" />
+    <Setter Property="Height" Value="34" />
+  </Style>
+  <Style Selector="Window.studio TabControl.studio-documents TabItem">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="Padding" Value="14,2" />
+    <Setter Property="MinWidth" Value="140" />
+  </Style>
+  <Style Selector="Window.studio TabControl.studio-documents TabItem /template/ Border#TabSurface">
+    <Setter Property="CornerRadius" Value="5,5,0,0" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-revision-header">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source.studio-active-source">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-revision-header Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio TabControl.studio-ribbon TabItem:selected, Window.studio TabControl.studio-documents TabItem:selected">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-accent-command Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-success-command Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Success}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-danger-command Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-editor-active Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}" />
+  </Style>
+  <Style Selector="Window.studio Button:disabled Path.studio-icon">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
+  <Style Selector="Window.studio TabControl.studio-tool-tabs">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+  </Style>
+  <Style Selector="Window.studio TabControl.studio-tool-tabs /template/ ContentPresenter#PART_SelectedContentHost">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+  <Style Selector="Window.studio TabControl.collapsed /template/ ContentPresenter#PART_SelectedContentHost">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="Window.studio ListBoxItem">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Window.studio ListBox">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Window.studio TreeView">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+  </Style>
   <Style Selector="Window.studio ListBox.studio-changes ListBoxItem">
-    <Setter Property="Margin" Value="4,2"/>
-    <Setter Property="Template"><ControlTemplate>
-      <Border Name="ChangeCard" Padding="6,0" BorderThickness="3,0,0,0" BorderBrush="Transparent" CornerRadius="4" Background="Transparent">
-        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch"/>
-      </Border>
-    </ControlTemplate></Setter>
+    <Setter Property="Margin" Value="4,2" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="ChangeCard" Padding="6,0" BorderThickness="3,0,0,0" BorderBrush="Transparent" CornerRadius="4" Background="Transparent">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
   </Style>
-  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:selected /template/ Border#ChangeCard"><Setter Property="Background" Value="{DynamicResource Studio.Selection}"/><Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}"/></Style>
-  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:pointerover /template/ Border#ChangeCard"><Setter Property="Background" Value="{DynamicResource Studio.Source}"/></Style>
+  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:selected /template/ Border#ChangeCard">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:pointerover /template/ Border#ChangeCard">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+  </Style>
 </Styles>

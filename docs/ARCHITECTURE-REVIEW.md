@@ -1,9 +1,10 @@
-# Architecture review and debt round 2
+# Architecture review and cleanup
 
 Baseline: `949257d`. The original review judged domain boundaries stronger than
 UI ownership, with moderate overall health (approximately 6/10 by engineering
 judgment). Its historical assessment remains in that commit. This follow-up
 records implemented changes and remaining debt without completing backlog feature IDs.
+The latest continuation starts from `d474f6f` and extracts independent tool panels.
 **The requested 20% application-code reduction has not been achieved.**
 New operation owners, immutable analysis inputs and history accounting add code;
 removing retired docking paths, repeated XML indexing and command wrappers does
@@ -23,37 +24,63 @@ is counted as a reduction.
 | Input replacement | Nested input leases preserve originally disabled controls and overlapping locks. Book/project replacement disables obsolete editors while the model and views are replaced. |
 | Exact source indexing | Language, structure, folding, navigation and Design range mapping share `SourceXml`. It preserves UTF-16 offsets, CRLF, namespaces, quoted attributes and empty-element boundaries. Tolerant completion remains separate. |
 | Dense rules | Inspection runs through named rule operations. Workspace recovery has a document-specific restore function. Structural commands reuse their parsed element list. |
+| Tool panel boundaries | Find and Problems own their controls, selection guards, option/filter state and accessible result rendering. The Window supplies command/navigation callbacks. The panels can run without a StudioWindow; names, command IDs and docked/floating behavior remain compatible. |
+| Shared presentation | Basic control builders no longer depend on the Window. Shared helpers replace 31 repeated accessibility descriptions without changing their text. A semantic compiler scan removed 54 unused imports; explicit interface implementations were retained. |
 | Retired paths | Removed the unused self-owned docking layout, global layout file, Center region and fallback tab construction. Component tests exercise the production external-region constructor. |
 | Regression isolation | Every native case owns its windows, temporary files and appearance settings. Tests await actual command, preview and synchronization tasks instead of fixed delays. Validation findings use an injected analysis port rather than private-field injection. A CI check enforces the Core/UI dependency boundary. |
 
-## Measurements
+## Syntax-token measurements
 
-Run `python3 scripts/measure_codebase.py --baseline 949257d`. Scope: handwritten
-`src` C#/AXAML, excluding Assets/bin/obj; tests and documentation are reported
-separately.
+Primary size is language syntax tokens, not characters, UTF-8 bytes or identifier
+length. C# uses the SDK's Roslyn lexer; comments, trivia, EOF, missing and synthetic
+zero-width tokens are excluded. Every identifier/literal is one token regardless
+of length. AXAML counts element delimiters/names, attribute names/assignments/values
+and nonblank literal text; each name/value is one unit. Source C#/AXAML totals use
+the same scope throughout, excluding Assets/bin/obj. C# test tokens are separate.
 
-| Application metric | Before | After |
-|---|---:|---:|
-| Bytes | 780,969 | 789,955 (+1.15%) |
-| Nonblank lines | 10,402 | 10,765 |
-| Nonwhitespace characters | 658,064 | 666,404 |
-| Source files | 109 | 119 |
+Run `python3 scripts/measure_codebase.py --baseline 9c505b3`. Pass `--dotnet` or set
+`BOOKPROOF_DOTNET` when the pinned SDK executable is not on PATH. Tests verify that
+longer descriptive names do not increase the result and minification cannot reduce
+it. Byte/character counts remain secondary diagnostics.
 
-`StudioWindow` has 172 direct fields (184 before), 37 bool fields (39 before),
-and about 75.7k syntax tokens (77.5k before). It still accounts for about 74%
-of App C#. The smaller field count does not establish independent ownership of
-the document workspace. Production code still contains 137 FindControl sites.
-
-The Roslyn scan uses the same token-window method as the baseline review.
-Identifier/literal-blind candidates indicate similar structure, not removable code.
-
-| Minimum token window | Exact coverage before | After | Shape candidates before | After |
+| Application metric | Cleanup start `9c505b3` | Round 2 start `949257d` | Continuation start `d474f6f` | After style |
 |---|---:|---:|---:|---:|
-| 30 | 3.22% | 2.78% | 18.38% | 17.86% |
-| 50 | 0.30% | 0.22% | 4.43% | 4.54% |
-| 80 | 0% | 0% | 1.51% | 1.60% |
+| Syntax tokens | 162,485 | 160,090 | 162,004 | 163,488 |
+| Nonblank lines | 10,537 | 10,402 | 10,765 | 23,384 |
+| 95th-percentile tokens/code line | 46 | 46 | 45 | 24 |
+| Maximum tokens/code line | 141 | 141 | 141 | 97 |
+| Code lines above 40 tokens | 769 | 739 | 716 | 228 |
 
-A local single-pass probe used 1,200 paragraphs per book, one changed passage,
+The original-start comparison is **0.62% more tokens**, not a reduction. Required
+control-flow braces add syntax tokens; Allman layout and statement/list expansion
+add physical lines while reducing density. These formatting costs are kept visible.
+The 20% target is not achieved. Identifier shortening and packing statements onto
+one line provide no credit. No source is moved outside the measured scope.
+
+## Style and toolchain
+
+The repository pins .NET SDK 11.0.100 and C# 15; the application retains the .NET 10
+runtime target. IDE rules live in .editorconfig. `python3 scripts/format_code.py`
+verifies the complete policy; add `--write` to apply it. The CI test job runs this
+check. Supported IDE rules cover spacing, Allman braces, naming and modern-language
+suggestions. The SDK-only tool completes exact operator spacing and brace exceptions
+that standard EditorConfig cannot fully express.
+
+Control-flow bodies require braces except a single return/break/continue; else-if
+chains remain flat. Expression bodies and using declarations remain appropriate.
+Parentheses/square brackets contain spaces; operators are separated from operands,
+except dots, arrows and colons. Block/declaration/initializer braces use Allman;
+interpolation and inline property patterns retain their language layout. Comments,
+literals, book fixtures and markup content are preserved. Descriptive domain names
+and shallow control flow take precedence over artificially short code.
+
+Find/Problems presentation state and primitive builders are extracted from the
+Window, and 35 runtime FindControl sites were removed (137 to 102 before style).
+Document rendering/workflow policy and mutable compatibility APIs still need work.
+Previous clone measurements remain in the historical commits; formatting changes
+make physical-line comparisons to those snapshots unsuitable as size evidence.
+
+A round-2 local single-pass probe used 1,200 paragraphs per book, one changed passage,
 and a 4 MiB random resource in each book. Initial synchronous input capture took
 88 ms; full background analysis took 3.80 s. The next 100 view/PDF-only analysis requests
 took 4.34 ms total, with exactly one published comparison and validation run.
@@ -67,7 +94,8 @@ workspace, not benchmark guarantees or total-process memory measurements.
 - [x] Bound committed history and share unchanged resource storage.
 - [x] Share command execution/shortcut and operation-lifetime mechanisms.
 - [x] Unify exact XML indexing, remove retired docking paths and isolate native cases.
-- [ ] Reduce total application code by 20%. The target is 624,775 bytes or less.
+- [x] Extract Find/Problems presentation state and shared control construction from the Window.
+- [ ] Reduce application syntax tokens by 20% from the original cleanup start (162,485 to 129,988 or fewer).
 - [ ] Decompose the document workspace further. `StudioWindow` still owns rendering,
   command workflow callbacks and presentation policy across its partial files.
   Moving them into one large ViewModel would preserve the coupling.
@@ -77,7 +105,7 @@ workspace, not benchmark guarantees or total-process memory measurements.
   analysis stamps. Snapshots already captured are independently owned.
 - [ ] Replace remaining runtime control-name wiring and private-reflection test
   access where a focused component boundary is introduced. This round does not
-  claim that all 137 FindControl sites or all test internals have been removed.
+  claim that the remaining 102 FindControl sites or all test internals have been removed.
 - [ ] Profile larger real-world books. Input capture still serializes dirty DOMs
   and copies changed resources synchronously before background analysis.
 
@@ -87,10 +115,9 @@ preservation contracts, not the absence of all architectural debt.
 
 ## Verification
 
-The final Release build passes with zero warnings/errors; all 132 Core and 222
-native GUI checks pass, including oversized-history Redo, blocked replacement and
-responsive validation regressions. Packaging (4), CI policy (8), runner
-manifest/parser, actionlint, icons, the generated feature checklist and all 487
-local Markdown links pass. Documentation is consolidated here rather than adding
-a second follow-up report.
+The styled C# 15 Release build passes without warnings/errors: 132 Core, 223
+native GUI, 4 packaging and 15 CI policy/measurement/style checks pass, along with
+the formatter, runner parser, actionlint, icons and generated checklist. Final
+source/CI references are recorded in the checkpoint. Documentation remains
+consolidated here rather than adding another report.
 See [checkpoint](design/LOOP-STATUS.md) for the final evidence and remote CI status.

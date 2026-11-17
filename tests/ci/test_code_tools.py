@@ -1,0 +1,118 @@
+"""Code size must ignore identifier length and expose formatting compression."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from code_tools import command
+
+
+class CodeToolsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = command()
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.directory = Path(self.temporary.name)
+        (self.directory / 'src').mkdir()
+        shutil.copyfile(ROOT / '.editorconfig', self.directory / '.editorconfig')
+
+    def git(self, *arguments):
+        return subprocess.check_output(['git', *arguments], cwd=self.directory, stderr=subprocess.PIPE)
+
+    def baseline(self, source, name='Sample.cs'):
+        path = self.directory / 'src' / name
+        path.write_text(source, encoding='utf-8')
+        self.git('init', '-q')
+        self.git('add', '.')
+        self.git('-c', 'user.name=Code metrics', '-c', 'user.email=metrics@example.invalid',
+                 'commit', '-qm', 'Baseline fixture')
+        return path
+
+    def metrics(self):
+        output = subprocess.check_output(self.tool + ['--root', str(self.directory),
+            '--baseline', 'HEAD', '--line-limit', '12'])
+        data = json.loads(output)
+        return data['before']['application'], data['after']['application']
+
+    def style(self, write=False):
+        return subprocess.run(self.tool + ['style', '--root', str(self.directory),
+            '--write' if write else '--check'], capture_output=True, text=True)
+
+    def test_descriptive_names_and_comments_do_not_increase_code_size(self):
+        path = self.baseline('class Sample { int Read(int x) => x + 1; }')
+        path.write_text('class Sample { int Read(int sourcePosition) => sourcePosition + 1; } // Explanation', encoding='utf-8')
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        self.assertGreater(path.stat().st_size, len('class Sample { int Read(int x) => x + 1; }'))
+
+    def test_minification_changes_density_but_does_not_remove_tokens(self):
+        path = self.baseline('class Sample\n{\n    int Read(int x) => x + 1;\n}\n')
+        path.write_text('class Sample{int Read(int x)=>x+1;}', encoding='utf-8')
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        self.assertLess(after['code_lines'], before['code_lines'])
+        self.assertGreater(after['lines_above_limit'], before['lines_above_limit'])
+
+    def test_markup_names_and_values_are_single_syntax_units(self):
+        path = self.baseline('<Panel><Text Text="Short" /></Panel>', 'Sample.axaml')
+        path.write_text('<DocumentWorkspace><Caption Caption="Descriptive text" /></DocumentWorkspace>', encoding='utf-8')
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        self.assertEqual(0, after['csharp_tokens'])
+        self.assertEqual(after['syntax_tokens'], after['markup_tokens'])
+
+    def test_assets_and_build_outputs_stay_outside_the_same_scope(self):
+        self.baseline('class Sample { }')
+        for folder in ('Assets', 'bin', 'obj'):
+            directory = self.directory / 'src' / folder
+            directory.mkdir()
+            (directory / 'Ignored.cs').write_text('class Extra { int Value; }', encoding='utf-8')
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        self.assertEqual(1, after['syntax_files'])
+
+    def test_style_enforces_braces_spacing_and_stable_second_pass(self):
+        path = self.baseline('class Sample{int Counter;int Read()=>Counter;void Work(){if(Counter>0)Counter++;if(Counter==0)return;}}')
+        self.assertEqual(1, self.style().returncode)
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = path.read_text()
+        self.assertIn('Read( )=>Counter', text)
+        self.assertIn('Counter ++;', text)
+        self.assertRegex(text, r'if \( Counter > 0 \)\s*\{')
+        self.assertRegex(text, r'if \( Counter == 0 \)\s*return;')
+        result = self.style()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
+    def test_style_preserves_literal_data_and_markup_content(self):
+        literal = 'a+(b)=>c:[]{}'
+        path = self.baseline('class Sample{string Value="' + literal + '";}')
+        markup = self.directory / 'src' / 'Sample.axaml'
+        markup.write_text('<Panel><Caption>Literal text</Caption></Panel>', encoding='utf-8')
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn('"' + literal + '"', path.read_text())
+        self.assertIn('<Caption>Literal text</Caption>', markup.read_text())
+
+    def test_nested_initializers_and_callbacks_have_stable_layout(self):
+        path = self.baseline('class Sample{void Build(){Add(new Box{Template=new Template((item,_)=>{var row=new Row{Caption="Title",Children={new Text{Value="Caption"}}};Place(row,new Text{Value="Shortcut",Classes={"muted"}},0,1);return row;})});}}')
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        result = self.style()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        lines = path.read_text().splitlines()
+        for index, line in enumerate(lines[:-1]):
+            if line.strip() in ('Children =', 'Classes ='):
+                self.assertEqual(len(line) - len(line.lstrip()), len(lines[index + 1]) - len(lines[index + 1].lstrip()))
+
+
+if __name__ == '__main__':
+    unittest.main()

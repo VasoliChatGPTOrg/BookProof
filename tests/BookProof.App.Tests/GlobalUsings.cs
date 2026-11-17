@@ -10,4 +10,3 @@ global using Avalonia.VisualTree;
 global using Avalonia.Controls.Documents;
 global using BookProof.App;
 global using BookProof.Core;
-

@@ -6,18 +6,46 @@ namespace BookProof.App;
 /// <summary>Transform a display copy only. The renderer cache and original PDF bytes are never modified.</summary>
 internal static class PdfDisplayBitmap
 {
-    internal static Bitmap Create(byte[] png,bool night)
+    internal static Bitmap Create( byte[ ] png, bool night )
     {
-        if(!night){using var stream=new MemoryStream(png,false);return new Bitmap(stream);}
-        using var original=SKImage.FromEncodedData(png)??throw new InvalidDataException("The PDF page image cannot be decoded.");
-        using var surface=SKSurface.Create(new SKImageInfo(original.Width,original.Height,SKColorType.Bgra8888,SKAlphaType.Premul))??throw new InvalidDataException("The PDF display image cannot be allocated.");
+        if ( ! night )
+        {
+            using var stream = new MemoryStream( png, false );
+            return new Bitmap( stream );
+        }
+        using var original = SKImage.FromEncodedData( png ) ?? throw new InvalidDataException( "The PDF page image cannot be decoded." );
+        using var surface = SKSurface.Create( new SKImageInfo( original.Width, original.Height, SKColorType.Bgra8888, SKAlphaType.Premul ) ) ?? throw new InvalidDataException( "The PDF display image cannot be allocated." );
         // Map white paper to #1b242b and black ink to #d9e3ea, preserving antialiased contrast.
-        using var filter=SKColorFilter.CreateColorMatrix([
-            -190f/255,0,0,0,217f/255,
-            0,-191f/255,0,0,227f/255,
-            0,0,-191f/255,0,234f/255,
-            0,0,0,1,0]);
-        using var paint=new SKPaint {ColorFilter=filter};surface.Canvas.Clear(new SKColor(27,36,43));surface.Canvas.DrawImage(original,0,0,paint);
-        using var image=surface.Snapshot();using var encoded=image.Encode(SKEncodedImageFormat.Png,100);using var output=encoded.AsStream();return new Bitmap(output);
+        using var filter = SKColorFilter.CreateColorMatrix( [
+            - 190f / 255,
+0,
+0,
+0,
+217f / 255,
+            0,
+- 191f / 255,
+0,
+0,
+227f / 255,
+            0,
+0,
+- 191f / 255,
+0,
+234f / 255,
+            0,
+0,
+0,
+1,
+0 ] );
+        using var paint = new SKPaint
+        {
+            ColorFilter = filter
+        };
+        surface.Canvas.Clear( new SKColor( 27, 36, 43 ) );
+        surface.Canvas.DrawImage( original, 0, 0, paint );
+        using var image = surface.Snapshot( );
+        using var encoded = image.Encode( SKEncodedImageFormat.Png, 100 );
+        using var output = encoded.AsStream( );
+        return new Bitmap( output );
     }
 }

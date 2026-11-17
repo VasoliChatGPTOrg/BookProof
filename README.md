@@ -6,10 +6,17 @@ production UI; incomplete actions are developed in that workspace.
 
 ## Run
 
+Build with the .NET 11 SDK pinned in global.json (C# 15); the application targets
+the .NET 10 runtime. IDE formatting rules are in .editorconfig.
+
 ```sh
 dotnet run --project src/BookProof.App
 dotnet run --project src/BookProof.App -- --demo
 ```
+
+Before committing C#, run `python3 scripts/format_code.py` (add `--write` to fix).
+Measure cleanup with `python3 scripts/measure_codebase.py --baseline 9c505b3`;
+syntax tokens and line density are primary, identifier length is not a size penalty.
 
 Original accepts EPUB or HTML/XHTML; Revision accepts EPUB; source PDF is optional.
 The bundled demo uses synthetic books. `--mockup compare|edit|split|code|pdf` is a
