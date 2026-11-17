@@ -63,7 +63,7 @@ BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implement
 
 ## GitHub and VMware runners
 
-Hosted run `44086957492` for `e9e62d5` failed prepare with zero steps; downstream
+Verified source: `170b57b`. Hosted run `44089260443` failed prepare with zero steps; downstream
 jobs skipped. Do not infer remote test success from a push. Last confirmed remote test commit: 437b68e, with passing
 publishing/EXE checks and quota-only artifact upload failure. Inspect current runs
 by SHA through connector GET fetch when gh is blocked.

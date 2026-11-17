@@ -3,7 +3,7 @@
 | Item | Current state |
 |---|---|
 | Completed features | 131 of 191; 60 remain |
-| Verified application source | Cleanup continuation from `d474f6f`, in this checkpoint's source commit |
+| Verified application source | `170b57b`, cleanup continuation from `d474f6f` |
 | Release build | Zero warnings/errors |
 | Tests | 132 core, 223 native GUI, 4 packaging, 15 CI policy/measurement/style checks passed |
 | Other checks | Runner manifest/parser, actionlint, icons, generated checklist and 488 local Markdown links passed |
@@ -47,7 +47,7 @@ and `style-verified.log` in the same log folder. All local checks pass.
 The subsequent modernized source also passes `modern-build.log`,
 `modern-{core,gui,ci}.log` and `modern-collection-style.log`; collection layout changes
 preserve the verified syntax tokens.
-GitHub run `44086957492` for `e9e62d5` failed prepare with zero steps;
+GitHub run `44089260443` for `170b57b` failed prepare with zero steps;
 test, desktop and release jobs skipped. Local results do not establish remote
 verification. This blockage persists from the previous baseline run.
 Preserve all completed/remaining checkbox IDs. When feature work resumes, write
