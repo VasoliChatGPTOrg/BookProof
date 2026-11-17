@@ -44,8 +44,10 @@ verification until the ten-feature checkpoint.
 
 Current batch: all ten items are implemented/pushed (WORK-01, WORK-03, WORK-05,
 WORK-06, WORK-09, WORK-08, WORK-02, SAVE-08, DIFF-05, DESIGN-08). There are now 131
-implemented features. The mandatory checkpoint and fixes are next; no batch code
-has been built/run yet. After all checks pass, begin the requested cleanup phases
+implemented features. The mandatory checkpoint is in progress. Build is clean and 127 core checks
+pass. Initial GUI checks found Inspector-hidden metadata regressions; those and
+two production-docking checks now pass after repair. The complete GUI run is
+still required. After all checks pass, begin the requested cleanup phases
 instead of taking another TODO. See LOOP-STATUS.md and the live working tree.
 
 The verified baseline is SAVE-02 commit `51f56cb`: 123 core, 195 native GUI,

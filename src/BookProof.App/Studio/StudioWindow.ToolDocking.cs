@@ -82,6 +82,7 @@ public sealed partial class StudioWindow
         if(id=="correction"&&action!="hide"&&State.Mode!=WorkMode.Compare){SetWorkMode(WorkMode.Compare);await RefreshLiveAsync();}
         CaptureWorkspaceReading();
         switch(action){case "left":ToolDock.Dock(id,DockRegion.Left);break;case "right":ToolDock.Dock(id,DockRegion.Right);break;case "bottom":ToolDock.Dock(id,DockRegion.Bottom);break;case "float":ToolDock.Float(id);break;case "hide":ToolDock.Hide(id);break;case "pin":ToolDock.Pin(id,!ToolDock.IsPinned(id));break;case "show":SelectToolPane(id);break;}
+        if(id=="inspector"&&action=="hide"&&ToolDock.RegionFor(id)==DockRegion.Right&&ToolDock.Count(DockRegion.Right)==0){State.InspectorHidden=true;State.InspectorPinned=false;}
         UpdateDockRegions();GlobalStatus.Text=id+" panel · "+action;
     }
     private IEnumerable<CommandDefinition> ToolDockCommandDefinitions()
@@ -103,6 +104,6 @@ public sealed partial class StudioWindow
             foreach(var action in new[]{"show","left","right","bottom","float","pin","hide"})
             {var item=new MenuItem {Header=action=="pin"?ToolDock.IsPinned(id)?"Unpin":"Pin":char.ToUpperInvariant(action[0])+action[1..]};item.Click+=async(_,_)=>await ChangeToolDockAsync(action,id);parent.Items.Add(item);}menu.Items.Add(parent);
         }
-        Control anchor=Commands["tool-docking"].OfType<Button>().First();if(anchor.GetVisualRoot()==null)anchor=GlobalStatus;anchor.ContextMenu=menu;menu.Open(anchor);
+        Control anchor=Commands["tool-docking"].OfType<Button>().First();if(TopLevel.GetTopLevel(anchor)==null)anchor=GlobalStatus;anchor.ContextMenu=menu;menu.Open(anchor);
     }
 }

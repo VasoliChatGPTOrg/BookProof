@@ -2671,9 +2671,9 @@ Test("Production tool docking moves real panes keeps content instances and suppo
 });
 Test("Production tool docking preserves default hierarchy and reveals hidden panes by their stable identities after region changes", () =>
 {
-    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Check(studio.ToolDock!=null&&studio.ToolDock.Count(DockRegion.Left)==2&&studio.ToolDock.RegionFor("inspector")==DockRegion.Right);var inspector=studio.FindControl<TabControl>("StudioInspectorTabs")!;
-    foreach(var id in new[]{"changes","book","inspector","validation","find","pdf-alignment"}){Pump(studio.ChangeToolDockAsync("hide",id));Check(studio.ToolDock.IsHidden(id));Pump(studio.ExecuteAsync("focus-"+id));Check(!studio.ToolDock.IsHidden(id));}
-    Pump(studio.ChangeToolDockAsync("bottom","inspector"));Pump(studio.ExecuteAsync("focus-inspector"));Check(ReferenceEquals(inspector,studio.FindControl<TabControl>("StudioInspectorTabs"))&&studio.ToolDock.IsSelected("inspector"));studio.CloseTestSession();
+    var studio=new StudioWindow("edit",false);studio.Show();Pump(studio.LoadBookAsync(BookSide.Revision,NavigationBook()));Check(studio.ToolDock!=null&&studio.ToolDock.Count(DockRegion.Left)==2&&studio.ToolDock.RegionFor("inspector")==DockRegion.Right);var inspector=studio.FindControl<TabControl>("StudioInspectorTabs")!;var dock=studio.ToolDock!;
+    foreach(var id in new[]{"changes","book","inspector","validation","find","pdf-alignment"}){Pump(studio.ChangeToolDockAsync("hide",id));Check(dock.IsHidden(id));Pump(studio.ExecuteAsync("focus-"+id));Check(!dock.IsHidden(id));}
+    Pump(studio.ChangeToolDockAsync("bottom","inspector"));Pump(studio.ExecuteAsync("focus-inspector"));Check(ReferenceEquals(inspector,studio.FindControl<TabControl>("StudioInspectorTabs"))&&dock.IsSelected("inspector"));studio.CloseTestSession();
 });
 
 Test("Document tab reordering retains source editor identity selection focus and all valid or invalid drafts", () =>
