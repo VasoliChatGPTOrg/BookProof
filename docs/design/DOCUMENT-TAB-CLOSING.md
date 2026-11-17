@@ -24,5 +24,5 @@ sources instead of silently selecting a document.
 Tests added: actual close-button automation identity and inactive closure, exact
 active draft/selection retention, cancel/discard/save and invalid sibling guards,
 stale dialog context, Ctrl/Cmd+W, last-tab empty state, Save/reopen, and core empty
-list/resource/context persistence. **Execution is pending batch checkpoint 131**
+list/resource/context persistence. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**
 under the user's ten-feature cadence; no per-feature checks were run.

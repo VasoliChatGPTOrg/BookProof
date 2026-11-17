@@ -15,5 +15,4 @@ attached fallback anchor even when the View ribbon is not currently rendered.
 
 Three native regression tests cover draft search after moving/hiding/floating,
 live profile findings, native detached-window Save shortcuts, preserved control
-identity and file-write/close locks. **Verification pending checkpoint 131;
-no per-feature build, test or check was run.**
+identity and file-write/close locks. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**

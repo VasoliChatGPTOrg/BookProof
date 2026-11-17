@@ -15,5 +15,4 @@ reopen through their own cached context.
 
 Two native tests were added for direct-engine docking with live HTML/CSS selection
 and scroll context, original resource bytes, invalid sibling drafts, view axes and
-nested transaction notification counts. **Verification pending checkpoint 131;
-no per-feature checks were run.**
+nested transaction notification counts. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**

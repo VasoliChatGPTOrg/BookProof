@@ -8,6 +8,5 @@ last-valid preview. Author markup remains separate; see DECORATION-ISOLATION.md.
 A native end-to-end test now covers copying decorated Original text as plain text,
 review metadata, invalid-draft last-valid preview without committed Revision marks,
 unchanged original/revision resources and exact resource bytes after project
-Save/reopen and EPUB export. **Verification pending checkpoint 131; no per-feature
-checks were run.** This is additional acceptance of the existing rendering boundary,
+Save/reopen and EPUB export. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**
 not a second decoration implementation.

@@ -16,4 +16,4 @@ in DOCUMENT-TAB-CLOSING.md. File operations temporarily block tab mutations.
 Three native regression tests were added for command/context/keyboard reorder,
 actual title dragging, source editor identity and focus, mixed valid/invalid
 drafts, cached reopening/selection and independent source order after Save/reopen.
-**Verification pending batch checkpoint 131; no per-feature checks were run.**
+**Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**

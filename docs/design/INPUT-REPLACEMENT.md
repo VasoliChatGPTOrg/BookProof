@@ -21,5 +21,4 @@ prompt. Shared preparation avoids validating/hashing the same large scan twice.
 Three new native tests cover canceled pickers, broken revision/PDF candidates,
 changed confirmation context, canceled Save/Cancel/Discard and retained valid plus
 invalid sibling drafts during PDF replacement. Existing project, tab and window
-close tests cover the remaining entry points. **Verification pending checkpoint
-131; no per-feature checks were run.**
+close tests cover the remaining entry points. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**

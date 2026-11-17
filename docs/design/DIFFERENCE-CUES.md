@@ -14,5 +14,4 @@ row is introduced and no mark is serialized into book markup.
 
 A native test was added for the shape/legend distinction across both themes,
 Code and edited Design, with unchanged committed resource bytes. Existing contrast
-and export-isolation tests remain part of the batch suite. **Verification pending
-checkpoint 131; no per-feature checks were run.**
+and export-isolation tests remain part of the batch suite. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**

@@ -21,5 +21,4 @@ recovery and protect the original project through compatibility-copy handling.
 Added three core tests for normalization/cloning, monitor removal/negative origins/
 DPI and future-version input protection; two native tests cover project/layout-slot
 round trips, exact control retention, multi-window return order and offscreen
-recovery with retained drafts. **Verification pending checkpoint 131; no
-per-feature build, test or check was run.**
+recovery with retained drafts. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**

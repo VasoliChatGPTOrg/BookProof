@@ -20,6 +20,5 @@ silently reopened by moving its tools.
 
 Two production native regression tests were added for live source drafts and
 selection, content identity, focus, relocation, hiding/revealing, pinning and
-floating. **Verification is pending batch checkpoint 131; no per-feature build,
-test or verification was run.** Connection/command continuity and monitor-safe
+floating. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**
 persistence remain tracked by their separate workspace requirements.

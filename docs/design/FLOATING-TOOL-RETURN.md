@@ -12,5 +12,4 @@ all operations without dragging; tab context menus remain available as well.
 
 Two native regression tests were added for repeated float/close/return order,
 control and source draft/selection identity, canceled owner closing, action search
-coverage and direct command dispatch. **Verification pending checkpoint 131;
-no per-feature build, test or verification run.**
+coverage and direct command dispatch. **Verified at checkpoint 131: clean Release build, 127 core and 218 GUI checks passed.**

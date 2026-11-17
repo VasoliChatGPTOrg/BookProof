@@ -42,19 +42,11 @@ The authoritative current batch and verification checkpoint are in
 include all completed and remaining IDs. Implemented items may be marked pending
 verification until the ten-feature checkpoint.
 
-Current batch: all ten items are implemented/pushed (WORK-01, WORK-03, WORK-05,
-WORK-06, WORK-09, WORK-08, WORK-02, SAVE-08, DIFF-05, DESIGN-08). There are now 131
-implemented features. The mandatory checkpoint is in progress. Build is clean and 127 core checks
-pass. Initial GUI checks found Inspector-hidden metadata regressions; those and
-two production-docking checks now pass after repair. A full GUI pass reached
-216 passing checks and found one hidden-Find cache bug. That is fixed, with two
-focused checks including same-version project replacement passing. A final full
-GUI/core pass is still required. After all checks pass, begin the requested cleanup phases
-instead of taking another TODO. See LOOP-STATUS.md and the live working tree.
-
-The verified baseline is SAVE-02 commit `51f56cb`: 123 core, 195 native GUI,
-4 packaging and 7 CI checks, manifest/parser, actionlint and icon generation passed.
-Subsequent batch changes have tests written but have not been built/run by design.
+Checkpoint 131 is complete at application commit `1472660`: zero-warning Release
+build, 127 core, 218 GUI, 4 packaging and 7 CI checks passed, along with runner,
+actionlint, icons and checklist checks. All ten batch features and repairs are
+pushed. The active phase is application/documentation cleanup, followed by a
+separate test-only refactor. Do not take another TODO before these phases finish.
 
 ## Tools and verification
 
