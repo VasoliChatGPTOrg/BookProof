@@ -15,6 +15,9 @@
 
 - Use the pinned .NET 11 SDK and C# 15, including earlier language features where
   they improve the code. The application still targets the .NET 10 runtime.
+- Modernization includes explicit state ownership, typed domain models, immutable
+  data at concurrency boundaries and cancellable asynchronous work. Select language
+  features for clarity and simpler design rather than version novelty.
 - Place braces on new lines. Control-flow bodies require braces except a single
   simple return, break or continue; keep else-if chains flat. Simple expression
   bodies and using declarations remain appropriate.

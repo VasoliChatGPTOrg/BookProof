@@ -25,16 +25,15 @@ public sealed class ContentDocument
     {
         get; init;
     }
-    private bool _dirty;
     public long Revision
     {
         get; private set;
     }
     public bool Dirty
     {
-        get=>_dirty; set
+        get; set
         {
-            _dirty = value;
+            field = value;
             Revision ++;
         }
     }

@@ -6,8 +6,8 @@ public sealed record SourceStructureResult( string Text, int Anchor, int Active 
 /// <summary>Conservative structural commands for exact, well-formed XHTML source ranges.</summary>
 public static class SourceStructure
 {
-    public static readonly IReadOnlyList<string> InlineTags = Array.AsReadOnly( new[ ]
-    {
+    public static readonly IReadOnlyList<string> InlineTags =
+    [
         "span",
         "em",
         "strong",
@@ -22,9 +22,9 @@ public static class SourceStructure
         "small",
         "abbr",
         "cite"
-    } );
-    public static readonly IReadOnlyList<string> ParagraphTags = Array.AsReadOnly( new[ ]
-    {
+    ];
+    public static readonly IReadOnlyList<string> ParagraphTags =
+    [
         "p",
         "h1",
         "h2",
@@ -32,9 +32,11 @@ public static class SourceStructure
         "h4",
         "h5",
         "h6"
-    } );
-    private static readonly HashSet<string> Phrasing = new( InlineTags.Concat( new[ ]
-    {
+    ];
+    private static readonly HashSet<string> Phrasing =
+    [
+        with( StringComparer.Ordinal ),
+        .. InlineTags,
         "a",
         "img",
         "br",
@@ -44,9 +46,12 @@ public static class SourceStructure
         "rp",
         "bdi",
         "bdo"
-    } ), StringComparer.Ordinal );
-    private static readonly HashSet<string> PhrasingParents = new( Phrasing.Concat( ParagraphTags ).Concat( new[ ]
-    {
+    ];
+    private static readonly HashSet<string> PhrasingParents =
+    [
+        with( StringComparer.Ordinal ),
+        .. Phrasing,
+        .. ParagraphTags,
         "body",
         "div",
         "section",
@@ -64,8 +69,7 @@ public static class SourceStructure
         "dd",
         "figcaption",
         "figure"
-    } ),
-StringComparer.Ordinal );
+    ];
     private const string Xhtml = "http://www.w3.org/1999/xhtml";
 
 

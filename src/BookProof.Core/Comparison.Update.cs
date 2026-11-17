@@ -67,24 +67,21 @@ public static partial class ComparisonEngine
     {
         if ( start < 0 || start + length > tokens.Count )
             return false;
-        var found = 0;
-        for ( var i = 0; i + length <= tokens.Count; i ++ )
+        var matchCount = 0;
+    candidateWindows:
+        for ( var candidateOffset = 0; candidateOffset + length <= tokens.Count; candidateOffset ++ )
         {
             ct.ThrowIfCancellationRequested( );
-            var same = true;
-            for ( var j = 0; j < length; j ++ )
+            for ( var tokenIndex = 0; tokenIndex < length; tokenIndex ++ )
             {
-                if ( tokens[ i + j ].Key != tokens[ start + j ].Key )
-                {
-                    same = false;
-                    break;
-                }
+                if ( tokens[ candidateOffset + tokenIndex ].Key != tokens[ start + tokenIndex ].Key )
+                    continue candidateWindows;
             }
 
-            if ( same && ++ found > 1 )
+            if ( ++ matchCount > 1 )
                 return false;
         }
-        return found == 1;
+        return matchCount == 1;
     }
     public static TextChange? RetainSelection( Comparison previous, TextChange? selected, Comparison current )
     {

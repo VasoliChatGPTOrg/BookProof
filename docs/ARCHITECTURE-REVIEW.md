@@ -1,6 +1,7 @@
 # Architecture review and cleanup
 
-Baseline: `949257d`. The original review judged domain boundaries stronger than
+Original cleanup baseline: `9c505b3`; round-2 baseline: `949257d`.
+The original review judged domain boundaries stronger than
 UI ownership, with moderate overall health (approximately 6/10 by engineering
 judgment). Its historical assessment remains in that commit. This follow-up
 records implemented changes and remaining debt without completing backlog feature IDs.
@@ -26,6 +27,7 @@ is counted as a reduction.
 | Dense rules | Inspection runs through named rule operations. Workspace recovery has a document-specific restore function. Structural commands reuse their parsed element list. |
 | Tool panel boundaries | Find and Problems own their controls, selection guards, option/filter state and accessible result rendering. The Window supplies command/navigation callbacks. The panels can run without a StudioWindow; names, command IDs and docked/floating behavior remain compatible. |
 | Shared presentation | Basic control builders no longer depend on the Window. Shared helpers replace 31 repeated accessibility descriptions without changing their text. A semantic compiler scan removed 54 unused imports; explicit interface implementations were retained. |
+| Modern C# | Collection expressions retain explicit ordinal comparers, a labeled continue removes a nested-loop flag, and a field-backed property removes redundant state. Descriptive local names preserve intent. |
 | Retired paths | Removed the unused self-owned docking layout, global layout file, Center region and fallback tab construction. Component tests exercise the production external-region constructor. |
 | Regression isolation | Every native case owns its windows, temporary files and appearance settings. Tests await actual command, preview and synchronization tasks instead of fixed delays. Validation findings use an injected analysis port rather than private-field injection. A CI check enforces the Core/UI dependency boundary. |
 
@@ -43,15 +45,16 @@ Run `python3 scripts/measure_codebase.py --baseline 9c505b3`. Pass `--dotnet` or
 longer descriptive names do not increase the result and minification cannot reduce
 it. Byte/character counts remain secondary diagnostics.
 
-| Application metric | Cleanup start `9c505b3` | Round 2 start `949257d` | Continuation start `d474f6f` | After style |
-|---|---:|---:|---:|---:|
-| Syntax tokens | 162,485 | 160,090 | 162,004 | 163,488 |
-| Nonblank lines | 10,537 | 10,402 | 10,765 | 23,384 |
-| 95th-percentile tokens/code line | 46 | 46 | 45 | 24 |
-| Maximum tokens/code line | 141 | 141 | 141 | 97 |
-| Code lines above 40 tokens | 769 | 739 | 716 | 228 |
+| Application metric | Cleanup start `9c505b3` | Round 2 start `949257d` | Continuation start `d474f6f` | After style `e9e62d5` | Current |
+|---|---:|---:|---:|---:|---:|
+| Syntax tokens | 162,485 | 160,090 | 162,004 | 163,488 | 163,444 |
+| Nonblank lines | 10,537 | 10,402 | 10,765 | 23,384 | 23,384 |
+| 95th-percentile tokens/code line | 46 | 46 | 45 | 24 | 24 |
+| Maximum tokens/code line | 141 | 141 | 141 | 97 | 97 |
+| Code lines above 40 tokens | 769 | 739 | 716 | 228 | 228 |
 
-The original-start comparison is **0.62% more tokens**, not a reduction. Required
+The latest simplification removes 44 syntax tokens from the styled checkpoint.
+The original-start comparison is **0.59% more tokens**, not a reduction. Required
 control-flow braces add syntax tokens; Allman layout and statement/list expansion
 add physical lines while reducing density. These formatting costs are kept visible.
 The 20% target is not achieved. Identifier shortening and packing statements onto
@@ -73,6 +76,9 @@ except dots, arrows and colons. Block/declaration/initializer braces use Allman;
 interpolation and inline property patterns retain their language layout. Comments,
 literals, book fixtures and markup content are preserved. Descriptive domain names
 and shallow control flow take precedence over artificially short code.
+Modernization also means explicit ownership, typed domain models, immutable worker
+inputs and cancellable asynchronous operations. C# 15 includes useful earlier
+features; language novelty alone is not a reason to rewrite a working abstraction.
 
 Find/Problems presentation state and primitive builders are extracted from the
 Window, and 35 runtime FindControl sites were removed (137 to 102 before style).
@@ -115,7 +121,7 @@ preservation contracts, not the absence of all architectural debt.
 
 ## Verification
 
-The styled C# 15 Release build passes without warnings/errors: 132 Core, 223
+The modernized C# 15 Release build passes without warnings/errors: 132 Core, 223
 native GUI, 4 packaging and 15 CI policy/measurement/style checks pass, along with
 the formatter, runner parser, actionlint, icons and generated checklist. Final
 source/CI references are recorded in the checkpoint. Documentation remains

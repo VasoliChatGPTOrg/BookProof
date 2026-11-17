@@ -6,9 +6,9 @@
 | Verified application source | Cleanup continuation from `d474f6f`, in this checkpoint's source commit |
 | Release build | Zero warnings/errors |
 | Tests | 132 core, 223 native GUI, 4 packaging, 15 CI policy/measurement/style checks passed |
-| Other checks | Runner manifest/parser, actionlint, icons, generated checklist and 487 local Markdown links passed |
+| Other checks | Runner manifest/parser, actionlint, icons, generated checklist and 488 local Markdown links passed |
 | Remote CI | Prepare fails before its first step; no remote verification after `437b68e` |
-| Active phase | Tool panels, syntax metrics and repository C# 15 style applied; 0/10 new features |
+| Active phase | Tool panels, syntax metrics, C# 15 policy and modern comparison/collection/property cleanup; 0/10 new features |
 
 Verified batch: WORK-01, WORK-03, WORK-05, WORK-06, WORK-09, WORK-08,
 WORK-02, SAVE-08, DIFF-05, DESIGN-08. Checkpoint repairs covered Inspector
@@ -31,8 +31,10 @@ all source files, including the extracted components, remain in the measurement.
 That byte comparison predates the requested style pass and is secondary evidence.
 
 Primary syntax-token comparison now starts at `9c505b3`: 162,485 originally versus
-163,488 after required braces/layout (0.62% growth, no claimed reduction). The 95th
-percentile fell from 46 to 24 tokens/code line; lines above 40 fell from 769 to 228.
+163,444 after required braces/layout and modern simplification (0.59% growth,
+no overall reduction). The latest step removes 44 tokens from styled `e9e62d5`.
+The 95th percentile fell from 46 to 24 tokens/code line; lines above 40 fell from
+769 to 228.
 Identifier length has no weight. The SDK 11.0.100/C# 15 policy, IDE settings and
 `scripts/format_code.py` check are applied to source/tests/tools; literal data is
 preserved. CI and guest provisioning install SDK 11 alongside the net10 toolchain.
@@ -42,7 +44,10 @@ Current logs: `/workspace/work/bookproof-implementation/debt3-build-final.log` a
 **141 completed**. No new features were taken; all previous regression cases remain.
 Styled-source verification: `styled-build.log`, `styled-{core,gui,ci,packaging}.log`
 and `style-verified.log` in the same log folder. All local checks pass.
-GitHub run `44049144527` for `c55e95b` failed prepare with zero steps;
+The subsequent modernized source also passes `modern-build.log`,
+`modern-{core,gui,ci}.log` and `modern-collection-style.log`; collection layout changes
+preserve the verified syntax tokens.
+GitHub run `44086957492` for `e9e62d5` failed prepare with zero steps;
 test, desktop and release jobs skipped. Local results do not establish remote
 verification. This blockage persists from the previous baseline run.
 Preserve all completed/remaining checkbox IDs. When feature work resumes, write

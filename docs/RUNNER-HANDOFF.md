@@ -21,6 +21,9 @@ command/operation owners and exact XML indexing remain in place. The requested
 20% reduction and complete workspace/mutation-boundary redesign remain unmet;
 do not mark those goals done or restart completed changes. C# style is now applied
 repository-wide; SDK 11.0.100/C# 15 are pinned while the app targets net10.0.
+Modernization covers ownership and domain design as well as useful features from
+C# 15 and earlier versions. The latest comparison/collection/property simplification
+removes 44 syntax tokens; the original-start total remains 0.59% larger.
 Primary size is syntax tokens: identifier/literal length and formatting compression
 do not reduce it. Compare from `9c505b3` as well as later phase boundaries; report
 nonblank lines and tokens/line. Follow AGENTS.md/.editorconfig and run the style tool.
@@ -60,7 +63,7 @@ BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implement
 
 ## GitHub and VMware runners
 
-Hosted run `44049144527` for `c55e95b` failed prepare with zero steps; downstream
+Hosted run `44086957492` for `e9e62d5` failed prepare with zero steps; downstream
 jobs skipped. Do not infer remote test success from a push. Last confirmed remote test commit: 437b68e, with passing
 publishing/EXE checks and quota-only artifact upload failure. Inspect current runs
 by SHA through connector GET fetch when gh is blocked.
