@@ -15,28 +15,28 @@ namespace BookProof.App;
 public sealed partial class StudioWindow:Window
 {
     internal readonly Dictionary<string, List<Control>> Commands = new( StringComparer.Ordinal );
-    private readonly NameScope _names = new( );
-    private static readonly IReadOnlyDictionary<string, StreamGeometry> IconGeometries = ReadIcons( );
-    internal Grid Shell = null !, Body = null !;
-    internal ContentControl LeftHost = null !, DocumentHost = null !, InspectorHost = null !, BottomHost = null !, EditorHost = null !;
-    internal TabControl DocumentTabs = null !;
-    internal TabControl Ribbon = null !;
-    internal TextBlock ProjectLabel = null !, SaveLabel = null !, GlobalStatus = null !, DocumentStatus = null !, AppearanceStatus = null !;
-    internal TextBlock SourcePositionStatus = null !;
-    internal TextBlock PositionStatus = null !;
-    internal Button ValidationStatus = null !;
-    private TextBlock _globalValidationText = null !;
-    internal TextBlock ZoomLabel = null !;
-    internal Slider ZoomSlider = null !;
+    private readonly NameScope _names = new();
+    private static readonly IReadOnlyDictionary<string, StreamGeometry> IconGeometries = ReadIcons();
+    internal Grid Shell = null!, Body = null!;
+    internal ContentControl LeftHost = null!, DocumentHost = null!, InspectorHost = null!, BottomHost = null!, EditorHost = null!;
+    internal TabControl DocumentTabs = null!;
+    internal TabControl Ribbon = null!;
+    internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!, AppearanceStatus = null!;
+    internal TextBlock SourcePositionStatus = null!;
+    internal TextBlock PositionStatus = null!;
+    internal Button ValidationStatus = null!;
+    private TextBlock _globalValidationText = null!;
+    internal TextBlock ZoomLabel = null!;
+    internal Slider ZoomSlider = null!;
     internal string Screen;
     internal WorkspaceState State;
     internal bool Mockup;
     private bool _actionsAttached;
-    private sealed record PreviewBook( string Title, string Heading, string Subtitle, string NextHeading, string OriginalWord, string RevisedWord, string OriginalSnippet, string RevisionSnippet, string[ ] Excerpts, string[ ] Paragraphs, string Source );
-    private static readonly PreviewBook Preview = ReadPreviewBook( );
-    internal static readonly string[ ] Paragraphs = Preview.Paragraphs;
+    private sealed record PreviewBook( string Title, string Heading, string Subtitle, string NextHeading, string OriginalWord, string RevisedWord, string OriginalSnippet, string RevisionSnippet, string[] Excerpts, string[] Paragraphs, string Source );
+    private static readonly PreviewBook Preview = ReadPreviewBook();
+    internal static readonly string[] Paragraphs = Preview.Paragraphs;
     internal static readonly string SampleSource = Preview.Source;
-    private static PreviewBook ReadPreviewBook( )
+    private static PreviewBook ReadPreviewBook()
     {
         using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Preview/book.json" ) );
         return JsonSerializer.Deserialize<PreviewBook>( stream ) ?? throw new InvalidDataException( "Preview book data is missing." );
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow:Window
 
     public StudioWindow( string screen = "compare", bool mockup = true, ReviewAnalysis? analysis = null )
     {
-        _analysis = analysis ?? new( );
+        _analysis = analysis ?? new();
         _commandRouter = new( GetCommandUnavailable );
         Screen = screen;
         State = WorkspaceState.ForPreview( screen );
@@ -62,8 +62,8 @@ public sealed partial class StudioWindow:Window
         {
             RowDefinitions = new( "40,Auto,*,26" )
         };
-        Shell.Children.Add( BuildTitle( ) );
-        Place( Shell, BuildRibbon( ), 1 );
+        Shell.Children.Add( BuildTitle() );
+        Place( Shell, BuildRibbon(), 1 );
         Body = new Grid
         {
             ColumnDefinitions = new( "260,5,*,5,250" ),
@@ -71,7 +71,7 @@ public sealed partial class StudioWindow:Window
         };
         LeftHost = Named( "StudioLeft", new ContentControl
         {
-            Content = BuildNavigation( ),
+            Content = BuildNavigation(),
             Margin = new Thickness( 0, 34, 0, 0 )
         } );
         DocumentHost = Named( "StudioDocument", new ContentControl
@@ -80,13 +80,13 @@ public sealed partial class StudioWindow:Window
         } );
         InspectorHost = Named( "StudioInspector", new ContentControl
         {
-            Content = BuildInspector( ),
+            Content = BuildInspector(),
             Margin = new Thickness( 0, 34, 0, 0 )
         } );
         Place( Body, LeftHost, 0, 0 );
-        Place( Body, Splitter( ), 0, 1 );
+        Place( Body, Splitter(), 0, 1 );
         Place( Body, DocumentHost, 0, 2 );
-        Place( Body, Splitter( ), 0, 3 );
+        Place( Body, Splitter(), 0, 3 );
         Place( Body, InspectorHost, 0, 4 );
         Place( Shell, Body, 2 );
         var status = new Grid
@@ -154,23 +154,23 @@ Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus =
 1 );
         Place( Shell, status, 3 );
         Content = Shell;
-        ActualThemeVariantChanged += ( _, _ )=>UpdateAppearanceStatus( );
-        UpdateAppearanceStatus( );
-        SizeChanged += ( _, _ )=>ApplyResponsiveWorkspace( );
-        ApplyResponsiveWorkspace( );
-        if ( ! Mockup )
+        ActualThemeVariantChanged += ( _, _ ) => UpdateAppearanceStatus();
+        UpdateAppearanceStatus();
+        SizeChanged += ( _, _ ) => ApplyResponsiveWorkspace();
+        ApplyResponsiveWorkspace();
+        if ( !Mockup )
         {
-            AttachActions( );
+            AttachActions();
         }
     }
 
-    private void UpdateAppearanceStatus( )
+    private void UpdateAppearanceStatus()
     {
         AppearanceStatus.Text = ActualThemeVariant == ThemeVariant.Dark ? "Dark":"Light";
         ToolTip.SetTip( AppearanceStatus, "App appearance: " + StudioAppearance.Current );
     }
 
-    private Control BuildTitle( )
+    private Control BuildTitle()
     {
         var header = new Grid
         {
@@ -178,7 +178,7 @@ Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus =
             ColumnSpacing = 8,
             Margin = new Thickness( 12, 4 )
         };
-        var logo = Named( "StudioBrandMark", BrandMark.Create( ) );
+        var logo = Named( "StudioBrandMark", BrandMark.Create() );
         ProjectLabel = Named( "StudioProjectTitle", ChromeText( Preview.Title ) );
         SaveLabel = Named( "StudioSaveState", Text( "Preview", "muted" ) );
         header.Children.Add( Row( logo, Text( "BookProof", "brand" ), Text( "│", "muted" ) ) );
@@ -192,7 +192,7 @@ Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus =
         return header;
     }
 
-    private Control BuildNavigation( )
+    private Control BuildNavigation()
     {
         var tabs = Named( "StudioNavigator", new TabControl
         {
@@ -216,7 +216,7 @@ Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus =
                 "studio-changes"
             }
         } );
-        var entries = new[ ]
+        var entries = new[]
         {
             ( "OCR correction", Preview.Excerpts[ 0 ], "error" ),
             ( "Punctuation", Preview.Excerpts[ 1 ], "warning" ),
@@ -365,11 +365,11 @@ new StackPanel
         editor.Children.Add( documents );
         Control content = screen switch
         {
-            "edit"=>SourcePane( "REVISION", "Kant_revision.epub", Paper( false, true ) ),
-            "split"=>Columns( SourcePane( "HTML SOURCE", "Predgovor.xhtml", CodePreview( ) ), SourcePane( "DESIGN", "Linked preview · editable", Paper( false, false ) ) ),
-            "code"=>Columns( SourcePane( "ORIGINAL", "Kant_original.epub", CodePreview( true ) ), SourcePane( "REVISION", "Kant_revision.epub", CodePreview( ) ) ),
-            "pdf"=>Columns( SourcePane( "ORIGINAL PDF", "Kant_scan.pdf", PdfPreview( ) ), SourcePane( "ORIGINAL EPUB", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISED EPUB", "Kant_revision.epub", Paper( false, false ) ) ),
-            _=>Columns( SourcePane( "ORIGINAL", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISION", "Kant_revision.epub", Paper( false, false ) ) )
+            "edit" => SourcePane( "REVISION", "Kant_revision.epub", Paper( false, true ) ),
+            "split" => Columns( SourcePane( "HTML SOURCE", "Predgovor.xhtml", CodePreview() ), SourcePane( "DESIGN", "Linked preview · editable", Paper( false, false ) ) ),
+            "code" => Columns( SourcePane( "ORIGINAL", "Kant_original.epub", CodePreview( true ) ), SourcePane( "REVISION", "Kant_revision.epub", CodePreview() ) ),
+            "pdf" => Columns( SourcePane( "ORIGINAL PDF", "Kant_scan.pdf", PdfPreview() ), SourcePane( "ORIGINAL EPUB", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISED EPUB", "Kant_revision.epub", Paper( false, false ) ) ),
+            _ => Columns( SourcePane( "ORIGINAL", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISION", "Kant_revision.epub", Paper( false, false ) ) )
         };
         Place( editor, EditorHost = Named( "StudioEditorContent", new ContentControl
         {
@@ -387,18 +387,18 @@ new StackPanel
         SourcePositionStatus.IsVisible = false;
         SourcePositionStatus.Margin = new Thickness( 8, 0 );
         Place( local, SourcePositionStatus, 0, 1 );
-        Place( local, Row( EditorModeButton( "view-code", "Code" ), EditorModeButton( "view-split", "Split" ), EditorModeButton( "view-design", "Design" ), SyncControl( ) ), 0, 2 );
+        Place( local, Row( EditorModeButton( "view-code", "Code" ), EditorModeButton( "view-split", "Split" ), EditorModeButton( "view-design", "Design" ), SyncControl() ), 0, 2 );
         Place( editor, local, 2 );
         Place( editor, Splitter( true ), 3 );
         BottomHost = Named( "StudioBottom", new ContentControl
         {
-            Content = BuildBottom( )
+            Content = BuildBottom()
         } );
         Place( editor, BottomHost, 4 );
         return editor;
     }
 
-    private Control BuildInspector( )
+    private Control BuildInspector()
     {
         var stack = new StackPanel
         {
@@ -519,14 +519,14 @@ new StackPanel
                 }
             } )
         } );
-        stack.Children.Add( BuildPdfInspector( ) );
+        stack.Children.Add( BuildPdfInspector() );
         return Surface( new ScrollViewer
         {
             Content = stack
         } );
     }
 
-    private TabControl BuildBottom( )
+    private TabControl BuildBottom()
     {
         var tabs = Named( "StudioToolTabs", new TabControl
         {
@@ -561,7 +561,7 @@ new StackPanel
             Content = correction,
             IsVisible = State.Mode == WorkMode.Compare
         } ) );
-        var problems = BuildProblems( );
+        var problems = BuildProblems();
         tabs.Items.Add( new TabItem
         {
             Header = "Validation",
@@ -584,7 +584,7 @@ new ScrollViewer
                     "studio-muted"
                 }
                         } ),
-            BuildSourceDiagnostics( ),
+            BuildSourceDiagnostics(),
             problems
         }
     }
@@ -593,12 +593,12 @@ new ScrollViewer
         tabs.Items.Add( new TabItem
         {
             Header = "Find in EPUB",
-            Content = BuildFindPanel( )
+            Content = BuildFindPanel()
         } );
         tabs.Items.Add( new TabItem
         {
             Header = "PDF alignment",
-            Content = BuildPdfAlignmentPanel( )
+            Content = BuildPdfAlignmentPanel()
         } );
         tabs.SelectedIndex = State.Mode == WorkMode.Edit ? 1:0;
         return tabs;
@@ -682,7 +682,7 @@ new ScrollViewer
             }
         };
     }
-    private Control CodePreview( bool original = false )=>new TextBox
+    private Control CodePreview( bool original = false ) => new TextBox
     {
         Text = original ? SampleSource.Replace( Preview.RevisedWord, Preview.OriginalWord ):SampleSource,
         IsReadOnly = true,
@@ -694,7 +694,7 @@ new ScrollViewer
         Padding = new Thickness( 12 ),
         TextWrapping = TextWrapping.NoWrap
     };
-    private Control PdfPreview( )=>new Grid
+    private Control PdfPreview() => new Grid
     {
         RowDefinitions = new( "32,*" ),
         Children =
@@ -756,7 +756,7 @@ new ScrollViewer
                     heading.Name = "StudioPdfSourceHeader";
                     heading.Classes.Add( "studio-read-only" );
                     heading.Classes.Set( "studio-active-source", _pdfFocused );
-                    RegisterViewCleanup( ( )=>
+                    Views.Register( () =>
                     {
                         if ( ReferenceEquals( _pdfSourceHeader, heading ) )
                         {
@@ -822,12 +822,12 @@ new ScrollViewer
         Track( id, button );
         if ( _actionsAttached )
         {
-            button.Click += async ( _, _ )=>await ExecuteAsync( id );
-            RegisterViewCleanup( ( )=>Commands[ id ].Remove( button ) );
+            button.Click += async ( _, _ ) => await ExecuteAsync( id );
+            Views.Register( () => Commands[ id ].Remove( button ) );
         }
         return button;
     }
-    private Menu Menu( string title, params ( string Label, string Id )[ ] entries )
+    private Menu Menu( string title, params ( string Label, string Id )[] entries )
     {
         var parent = new MenuItem
         {
@@ -854,9 +854,9 @@ new ScrollViewer
     }
     private void Track( string id, Control control )
     {
-        if ( ! Commands.TryGetValue( id, out var list ) )
+        if ( !Commands.TryGetValue( id, out var list ) )
         {
-            Commands[ id ] = list = [ ];
+            Commands[ id ] = list = [];
         }
 
         list.Add( control );
@@ -893,11 +893,11 @@ new ScrollViewer
             Child = path
         };
     }
-    private static IReadOnlyDictionary<string, StreamGeometry> ReadIcons( )
+    private static IReadOnlyDictionary<string, StreamGeometry> ReadIcons()
     {
         using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Icons/icons.json" ) );
         using var json = JsonDocument.Parse( stream );
-        return json.RootElement.GetProperty( "icons" ).EnumerateArray( ).ToDictionary( i=>i.GetProperty( "id" ).GetString( ) !,
-i=>StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray( ).Select( p=>p.GetString( ) ) ) ) );
+        return json.RootElement.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,
+i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
     }
 }

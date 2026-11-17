@@ -7,23 +7,14 @@ public sealed partial class StudioWindow
 {
     private DocumentLocation SourceLocation( SourceBuffer buffer, int offset )
     {
-        if ( buffer.Error != null || Session.BookFor( buffer.Side )?.AllDocuments.Any( d=>d.Path == buffer.Path ) != true )
+        if ( buffer.Error != null || Session.BookFor( buffer.Side )?.AllDocuments.Any( d => d.Path == buffer.Path ) != true )
             return new( buffer.Side, buffer.Path )
             {
                 SourceOffset = Math.Clamp( offset, 0, buffer.Draft.Length )
             };
         return SourceLocationModel( buffer ).LocationAtSource( buffer.Side, buffer.Path, offset );
     }
-    private DesignDocument SourceLocationModel( SourceBuffer buffer )
-    {
-        if ( ! _codeStyleModels.TryGetValue( buffer, out var cached ) || cached.Revision != buffer.Revision )
-        {
-            cached.Model?.Dispose( );
-            cached = ( buffer.Revision, new DesignDocument( buffer.ValidPreview, Session.BookFor( buffer.Side ), buffer.Path ) );
-            _codeStyleModels[ buffer ] = cached;
-        }
-        return cached.Model;
-    }
+    private DesignDocument SourceLocationModel( SourceBuffer buffer ) => Views[ buffer.Side ].SourceModel( buffer, Session.BookFor( buffer.Side ) );
 
     private void CaptureCodeSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
     {
@@ -47,10 +38,9 @@ public sealed partial class StudioWindow
     {
         if ( location == null )
             return Math.Clamp( fallback, 0, buffer.Draft.Length );
-        if ( buffer.Error != null || Session.BookFor( buffer.Side )?.AllDocuments.Any( d=>d.Path == buffer.Path ) != true )
+        if ( buffer.Error != null || Session.BookFor( buffer.Side )?.AllDocuments.Any( d => d.Path == buffer.Path ) != true )
             return Math.Clamp( location.SourceOffset ?? fallback, 0, buffer.Draft.Length );
-        using var model = new DesignDocument( buffer.ValidPreview );
-        return model.SourceOffsetAtLocation( location ) ?? Math.Clamp( location.SourceOffset ?? fallback, 0, buffer.Draft.Length );
+        return SourceLocationModel( buffer ).SourceOffsetAtLocation( location ) ?? Math.Clamp( location.SourceOffset ?? fallback, 0, buffer.Draft.Length );
     }
     private void RestoreCodeSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
     {
@@ -75,8 +65,8 @@ public sealed partial class StudioWindow
         LinkDesignSelection( buffer );
         if ( State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
         {
-            UpdateStyleInspector( );
-            UpdateDocumentStatus( );
+            UpdateStyleInspector();
+            UpdateDocumentStatus();
         }
         NavigationChanged( buffer.Side, false );
     }

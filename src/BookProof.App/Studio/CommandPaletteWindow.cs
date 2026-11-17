@@ -12,14 +12,8 @@ internal sealed record CommandMatch( string Id, string Title, string Category, s
 
 internal sealed class CommandPaletteWindow:StudioDialog
 {
-    internal TextBox Query
-    {
-        get;
-    }
-    internal ListBox Results
-    {
-        get;
-    }
+    internal TextBox Query { get; }
+    internal ListBox Results { get; }
     private readonly TextBlock _hint;
     internal CommandPaletteWindow( Func<string, IReadOnlyList<CommandMatch>> search )
     {
@@ -59,41 +53,41 @@ internal sealed class CommandPaletteWindow:StudioDialog
         StudioControls.Place( root, Results, 1 );
         StudioControls.Place( root, _hint, 2 );
         Content = root;
-        void Refresh( )
+        void Refresh()
         {
             Results.ItemsSource = search( Query.Text ?? "" );
             Results.SelectedIndex = Results.ItemCount > 0 ? 0:- 1;
             _hint.Text = Results.ItemCount == 0 ? "No matching commands":"Enter runs the selected command · Esc closes";
         }
-        Query.TextChanged += ( _, _ )=>Refresh( );
-        KeyDown += ( _, e )=>
+        Query.TextChanged += ( _, _ ) => Refresh();
+        KeyDown += ( _, e ) =>
         {
             if ( e.Key == Key.Escape )
             {
                 e.Handled = true;
-                Close( );
+                Close();
             }
             else if ( e.Key == Key.Enter )
             {
                 e.Handled = true;
-                Choose( );
+                Choose();
             }
             else if ( Query.IsKeyboardFocusWithin && e.Key is Key.Down or Key.Up )
             {
                 e.Handled = true;
-                Results.Focus( );
+                Results.Focus();
                 Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1:- 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
             }
         };
-        Results.DoubleTapped += ( _, _ )=>Choose( );
-        Opened += ( _, _ )=>
+        Results.DoubleTapped += ( _, _ ) => Choose();
+        Opened += ( _, _ ) =>
         {
-            Query.Focus( );
-            Query.SelectAll( );
+            Query.Focus();
+            Query.SelectAll();
         };
-        Refresh( );
+        Refresh();
     }
-    private void Choose( )
+    private void Choose()
     {
         if ( Results.SelectedItem is not CommandMatch command )
             return;
@@ -107,7 +101,7 @@ internal sealed class CommandPaletteWindow:StudioDialog
     private static Control BuildCommandRow( CommandMatch? command, INameScope _ )
     {
         if ( command == null )
-            return new TextBlock( );
+            return new TextBlock();
         var row = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),

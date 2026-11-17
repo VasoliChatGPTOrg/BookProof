@@ -3,8 +3,8 @@ namespace BookProof.Core;
 /// <summary>Explicit normalized image coordinates, bound to the exact PDF bytes and physical page.</summary>
 public sealed record PdfReferenceRegion( string SourceHash, int Page, double X, double Y, double Width, double Height )
 {
-    public bool IsValid( int pageCount )=>SourceHash is { Length:64 } && SourceHash.All( Uri.IsHexDigit ) && Page >= 1 && Page <= pageCount &&
-        new[ ]
+    public bool IsValid( int pageCount ) => SourceHash is { Length:64 } && SourceHash.All( Uri.IsHexDigit ) && Page >= 1 && Page <= pageCount &&
+        new[]
         {
             X,
             Y,

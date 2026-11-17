@@ -13,7 +13,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Control BuildRibbon( )
+    private Control BuildRibbon()
     {
         Ribbon = Named( "StudioRibbon", new TabControl
         {
@@ -48,7 +48,7 @@ new StackPanel
         Row( IconCommand( "list", "List", "list" ), Cmd( "find", "Find", "search" ) )
     }
 } ),
-            Group( "Styles", BuildStyleGallery( ) ) ) );
+            Group( "Styles", BuildStyleGallery() ) ) );
         Ribbon.Items.Add( RibbonTab( "Insert",
 Group( "Content",
 Cmd( "insert-link", "Link", "link" ),
@@ -59,12 +59,12 @@ Cmd( "insert-page", "Page marker", "page-anchor" ) ) ) );
         Ribbon.Items.Add( RibbonTab( "Compare",
             Group( "Sources", Cmd( "open-original", "Original", "document" ), Cmd( "open-revision", "Revision", "document" ), Cmd( "open-pdf", "PDF source", "pdf-source" ) ),
             Group( "Changes", Cmd( "previous", "Previous", "previous" ), Cmd( "next", "Next", "next" ), Cmd( "accept", "Accept", "accept" ), Cmd( "restore", "Reject", "reject" ) ),
-            Group( "Review", Cmd( "reviewed", "Mark reviewed", "reviewed" ), CompareOptionsMenu( ) ),
+            Group( "Review", Cmd( "reviewed", "Mark reviewed", "reviewed" ), CompareOptionsMenu() ),
             Group( "Comparison", Cmd( "two-way", "2-way", "compare" ), Cmd( "three-way", "3-way", "three-way" ) ) ) );
         Ribbon.Items.Add( RibbonTab( "Review",
 Group( "Changes", Cmd( "previous", "Previous", "previous" ), Cmd( "next", "Next", "next" ), Cmd( "reviewed", "Reviewed", "reviewed" ), Cmd( "restore", "Restore original", "restore" ) ),
             Group( "History", Cmd( "undo", "Undo", "undo" ), Cmd( "redo", "Redo", "redo" ) ),
-Group( "Proofing", Cmd( "validation", "Validation", "validation" ), Cmd( "report", "Report JSON", "report" ), LanguageMenu( ) ) ) );
+Group( "Proofing", Cmd( "validation", "Validation", "validation" ), Cmd( "report", "Report JSON", "report" ), LanguageMenu() ) ) );
         Ribbon.Items.Add( RibbonTab( "EPUB",
 Group( "Source", Cmd( "format-source", "Format source", "format-source" ), Cmd( "clean-html", "Clean HTML", "clean-html" ), Cmd( "apply-drafts", "Apply drafts", "accept" ), Cmd( "discard-draft", "Discard draft", "restore" ) ),
             Group( "Book", Cmd( "toc", "Contents", "outline" ), Cmd( "metadata", "Metadata", "metadata" ), Cmd( "stylesheet", "Stylesheet", "stylesheet" ) ) ) );
@@ -82,12 +82,12 @@ Menu( "Presentation",
 Menu( "Mode", ( "Edit", "mode-edit" ), ( "Compare", "mode-compare" ) ),
 Cmd( "sync", "Sync scrolling", "sync" ) ),
             Group( "Workspace",
-PanelMenu( ),
+PanelMenu(),
 Cmd( "tool-docking", "Dock tools…", "dock" ),
 Menu( "Layouts", ( "Edit", "layout-edit" ), ( "Compare", "layout-compare" ), ( "PDF 3-way", "layout-pdf" ), ( "Save current layout", "layout-save" ), ( "Reset current layout", "layout-reset" ) ),
 Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
             Group( "Appearance", Menu( "Theme", ( "Light", "theme-light" ), ( "Dark", "theme-dark" ), ( "System", "theme-system" ), ( "Dark document paper", "paper-theme" ) ) ) ) );
-        var host = new Grid( );
+        var host = new Grid();
         host.Children.Add( Ribbon );
         var collapse = IconCommand( "collapse-ribbon", "Collapse ribbon", "chevron-down" );
         collapse.Classes.Add( "studio-ribbon-toggle" );
@@ -110,14 +110,14 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
         return host;
     }
 
-    private Control BuildStyleGallery( )
+    private Control BuildStyleGallery()
     {
-        var gallery = Named( "StudioStyleGallery", new ContentControl( ) );
+        var gallery = Named( "StudioStyleGallery", new ContentControl() );
         gallery.Content = StyleGalleryContent( BookStyles.Defaults );
         return gallery;
     }
 
-    private Menu PanelMenu( )=>Menu( "Panels",
+    private Menu PanelMenu() => Menu( "Panels",
 ( "Changes", "focus-changes" ),
 ( "Book", "focus-book" ),
 ( "Inspector", "focus-inspector" ),
@@ -148,7 +148,7 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
         return button;
     }
 
-    private static Control Group( string label, params Control[ ] controls )
+    private static Control Group( string label, params Control[] controls )
     {
         var grid = new Grid
         {
@@ -178,7 +178,7 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
         };
     }
 
-    private Control RibbonTab( string name, params Control[ ] groups )
+    private Control RibbonTab( string name, params Control[] groups )
     {
         var content = new Grid
         {
@@ -190,7 +190,7 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
             Content = Row( groups )
         } );
-        Place( content, PanelMenu( ), 0, 1 );
+        Place( content, PanelMenu(), 0, 1 );
         return new TabItem
         {
             Header = name,
@@ -198,20 +198,20 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
         };
     }
 
-    private void AttachRibbonActions( )
+    private void AttachRibbonActions()
     {
-        Ribbon.SelectionChanged += ( _, _ )=>
+        Ribbon.SelectionChanged += ( _, _ ) =>
         {
             State.RibbonTab = Ribbon.SelectedIndex;
             SetRibbonCollapsed( false );
         };
         Ribbon.AddHandler( PointerPressedEvent,
-( _, e )=>
+( _, e ) =>
         {
-            var header = ( e.Source as Visual )?.GetSelfAndVisualAncestors( ).OfType<TabItem>( ).FirstOrDefault( t=>Ribbon.Items.Contains( t ) );
+            var header = ( e.Source as Visual )?.GetSelfAndVisualAncestors().OfType<TabItem>().FirstOrDefault( t => Ribbon.Items.Contains( t ) );
             if ( header == null )
                 return;
-            SetRibbonCollapsed( e.ClickCount == 2 ? ! State.RibbonCollapsed:false );
+            SetRibbonCollapsed( e.ClickCount == 2 ? !State.RibbonCollapsed:false );
             if ( e.ClickCount == 2 )
             {
                 e.Handled = true;
@@ -220,12 +220,12 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
 RoutingStrategies.Tunnel,
 true );
         AddHandler( KeyDownEvent,
-( _, e )=>
+( _, e ) =>
         {
-            if ( e.Key != Key.F1 || ! e.KeyModifiers.HasFlag( KeyModifiers.Control ) && ! e.KeyModifiers.HasFlag( KeyModifiers.Meta ) )
+            if ( e.Key != Key.F1 || !e.KeyModifiers.HasFlag( KeyModifiers.Control ) && !e.KeyModifiers.HasFlag( KeyModifiers.Meta ) )
                 return;
             e.Handled = true;
-            SetRibbonCollapsed( ! State.RibbonCollapsed );
+            SetRibbonCollapsed( !State.RibbonCollapsed );
         },
 RoutingStrategies.Tunnel,
 true );
@@ -237,10 +237,10 @@ true );
         State.RibbonCollapsed = collapsed;
         Ribbon.Classes.Set( "collapsed", collapsed );
         var label = collapsed ? "Expand ribbon":"Collapse ribbon";
-        foreach ( var button in ( Commands.GetValueOrDefault( "collapse-ribbon" ) ?? [ ] ).OfType<Button>( ) )
+        foreach ( var button in ( Commands.GetValueOrDefault( "collapse-ribbon" ) ?? [] ).OfType<Button>() )
         {
             var icon = Glyph( "chevron-down" );
-            if ( ! collapsed )
+            if ( !collapsed )
             {
                 icon.RenderTransform = new RotateTransform( 180 );
             }

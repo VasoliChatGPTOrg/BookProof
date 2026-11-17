@@ -1,9 +1,9 @@
 internal sealed partial class CoreSuite
 {
-    private async Task NavigationAndValidation( )
+    private async Task NavigationAndValidation()
     {
         await Test( "Design anchors resolve exact duplicate headings, inline IDs and containers without inventing hidden blocks",
-( )=>
+() =>
         {
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Anchors</title></head><body><section id='chapter'><h1 id='duplicate'>Title</h1><p>Inline <span id='inline'>anchor</span>.</p><h2 id='duplicate'>Title</h2><div hidden='hidden'><p id='hidden'>Hidden</p></div></section></body></html>";
             using var model = new DesignDocument( source );
@@ -13,42 +13,42 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
         await Test( "Validation source ranges identify duplicate IDs and anonymous elements in exact serialized Unicode source",
-async ( )=>
+async () =>
         {
             var book = await Html( "<p id='same'>😀 First</p>\r\n<p id='same' data-special='x>y'>Second</p><p hidden='hidden'>Hidden</p>", "<link rel='stylesheet' href='rules.css'/>" );
             book.Resources[ "rules.css" ] = Encoding.UTF8.GetBytes( "p{display:none;position:absolute}" );
-            await book.AttachStylesAsync( );
-            var source = book.Documents[ 0 ].Serialize( );
-            var rows = Inspector.Inspect( book, new ValidationProfile( ) );
-            var duplicate = rows.Single( row=>row.Name == "Duplicate ID" ).Source !;
+            await book.AttachStylesAsync();
+            var source = book.Documents[ 0 ].Serialize();
+            var rows = Inspector.Inspect( book, new ValidationProfile() );
+            var duplicate = rows.Single( row => row.Name == "Duplicate ID" ).Source!;
             var expected = source.IndexOf( "<p id='same' data-special", StringComparison.Ordinal );
             Check( duplicate.Offset == expected && duplicate.Text == source && duplicate.Side == BookSide.Revision && duplicate.Line == 2 && source.Substring( expected, duplicate.Length ) == "<p id='same' data-special='x>y'>" );
-            Check( rows.Single( row=>row.Name == "Hidden content" ).Source !.Offset == source.IndexOf( "<p hidden", StringComparison.Ordinal ) );
-            var css = rows.Single( row=>row.Name == "CSS hides content" ).Source !;
+            Check( rows.Single( row => row.Name == "Hidden content" ).Source!.Offset == source.IndexOf( "<p hidden", StringComparison.Ordinal ) );
+            var css = rows.Single( row => row.Name == "CSS hides content" ).Source!;
             Check( css.Path == "rules.css" && css.Offset == null && css.Text == "p{display:none;position:absolute}" );
-            Check( Inspector.Inspect( book, new ValidationProfile( ), BookSide.Original ).Single( row=>row.Name == "Duplicate ID" ).Source !.Side == BookSide.Original );
+            Check( Inspector.Inspect( book, new ValidationProfile(), BookSide.Original ).Single( row => row.Name == "Duplicate ID" ).Source!.Side == BookSide.Original );
             var doc = book.Documents[ 0 ];
-            doc.Dom.QuerySelector( "p" ) !.SetAttribute( "data-dirty", "yes" );
+            doc.Dom.QuerySelector( "p" )!.SetAttribute( "data-dirty", "yes" );
             doc.Dirty = true;
-            duplicate = Inspector.Inspect( book, new ValidationProfile( ) ).Single( row=>row.Name == "Duplicate ID" ).Source !;
-            source = doc.Serialize( );
-            Check( duplicate.Text == source && duplicate.Offset == source.IndexOf( "<p id=\"same\" data-special", StringComparison.Ordinal ) && ! source.Contains( "data-bookproof-injected" ) );
+            duplicate = Inspector.Inspect( book, new ValidationProfile() ).Single( row => row.Name == "Duplicate ID" ).Source!;
+            source = doc.Serialize();
+            Check( duplicate.Text == source && duplicate.Offset == source.IndexOf( "<p id=\"same\" data-special", StringComparison.Ordinal ) && !source.Contains( "data-bookproof-injected" ) );
         } );
         await Test( "Semantic problem navigation distinguishes original removals revision additions and ambiguous markers",
-async ( )=>
+async () =>
         {
             var before = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Text</p>" );
             var after = await Html( "<span id='new' role='doc-pagebreak' aria-label='2'></span><p>Text</p>" );
             var rows = Inspector.CompareSemantics( before, after );
-            var removed = rows.Single( row=>row.Name == "Page marker removed" ).Source !;
-            var added = rows.Single( row=>row.Name == "Page marker added" ).Source !;
-            Check( removed.Side == BookSide.Original && removed.Text.Substring( removed.Offset !.Value, removed.Length ).Contains( "id='old'" ) );
-            Check( added.Side == BookSide.Revision && added.Text.Substring( added.Offset !.Value, added.Length ).Contains( "id='new'" ) );
+            var removed = rows.Single( row => row.Name == "Page marker removed" ).Source!;
+            var added = rows.Single( row => row.Name == "Page marker added" ).Source!;
+            Check( removed.Side == BookSide.Original && removed.Text.Substring( removed.Offset!.Value, removed.Length ).Contains( "id='old'" ) );
+            Check( added.Side == BookSide.Revision && added.Text.Substring( added.Offset!.Value, added.Length ).Contains( "id='new'" ) );
             var duplicate = await Html( "<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>" );
-            Check( Inspector.CompareSemantics( await Html( "<p>No pages</p>" ), duplicate ).Where( row=>row.Name == "Page marker added" ).All( row=>row.Source is { Offset:null } ) );
+            Check( Inspector.CompareSemantics( await Html( "<p>No pages</p>" ), duplicate ).Where( row => row.Name == "Page marker added" ).All( row => row.Source is { Offset:null } ) );
         } );
         await Test( "Source overview preferences persist by source and resource and default off in older workspace JSON",
-async ( )=>
+async () =>
         {
             var before = await Html( "<p>Original</p>" );
             var after = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
@@ -59,23 +59,23 @@ async ( )=>
             };
             project.Workspace.ViewFor( BookSide.Original, before.Documents[ 0 ].Path ).ShowSourceOverview = true;
             project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview = true;
-            var path = Path.Combine( Path.GetTempPath( ), "bookproof-overview-" + Guid.NewGuid( ).ToString( "N" ) + ".bookproof" );
-            var bytes = after.Resources.ToDictionary( item=>item.Key, item=>item.Value.ToArray( ) );
+            var path = Path.Combine( Path.GetTempPath(), "bookproof-overview-" + Guid.NewGuid().ToString( "N" ) + ".bookproof" );
+            var bytes = after.Resources.ToDictionary( item => item.Key, item => item.Value.ToArray() );
             try
             {
                 await project.SaveAsync( path );
                 var loaded = await ReviewProject.LoadAsync( path );
                 Check( loaded.Workspace.ViewFor( BookSide.Original, before.Documents[ 0 ].Path ).ShowSourceOverview && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview );
-                Check( bytes.All( item=>loaded.After !.Resources[ item.Key ].SequenceEqual( item.Value ) ) && ! loaded.Workspace.ViewFor( BookSide.Revision, "nav.xhtml" ).ShowSourceOverview );
-                var json = System.Text.Json.Nodes.JsonNode.Parse( System.Text.Json.JsonSerializer.Serialize( loaded.Workspace, ValidationProfile.JsonOptions ) ) !;
-                foreach ( var entry in json[ "Documents" ] !.AsObject( ) )
+                Check( bytes.All( item => loaded.After!.Resources[ item.Key ].SequenceEqual( item.Value ) ) && !loaded.Workspace.ViewFor( BookSide.Revision, "nav.xhtml" ).ShowSourceOverview );
+                var json = System.Text.Json.Nodes.JsonNode.Parse( System.Text.Json.JsonSerializer.Serialize( loaded.Workspace, ValidationProfile.JsonOptions ) )!;
+                foreach ( var entry in json[ "Documents" ]!.AsObject() )
                 {
-                    entry.Value !.AsObject( ).Remove( "ShowSourceOverview" );
+                    entry.Value!.AsObject().Remove( "ShowSourceOverview" );
                 }
 
-                var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( json.ToJsonString( ), ValidationProfile.JsonOptions );
+                var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( json.ToJsonString(), ValidationProfile.JsonOptions );
                 var restored = WorkspaceState.Restore( legacy, before, after, false );
-                Check( restored.Documents.Values.All( view=>! view.ShowSourceOverview ) );
+                Check( restored.Documents.Values.All( view => !view.ShowSourceOverview ) );
             }
             finally
             {
@@ -83,12 +83,12 @@ async ( )=>
             }
         } );
         await Test( "Incomplete validation profiles fail explicitly instead of producing successful counters",
-async ( )=>
+async () =>
         {
             var book = await Html( "<p>Validate</p>" );
             var profile = new ValidationProfile
             {
-                AllowedElements = null !
+                AllowedElements = null!
             };
             var rejected = false;
             try
@@ -100,34 +100,34 @@ async ( )=>
                 rejected = ex.Message.Contains( "AllowedElements" );
             }
             Check( rejected );
-            Check( Inspector.Inspect( book, new ValidationProfile( ) ).All( r=>r.Severity != "Error" ) );
+            Check( Inspector.Inspect( book, new ValidationProfile() ).All( r => r.Severity != "Error" ) );
         } );
         await Test( "Literal source search preserves Unicode offsets, case rules and actual line positions",
-( )=>
+() =>
         {
             var source = "<p>😀 č ć</p>\r\n<p>Č ć Ж</p>";
             var input = new SourceSearchInput( BookSide.Original, "text.xhtml", source, true );
             var result = SourceSearch.Find( [ input ], "Č ć" );
-            Check( result.Matches.Count == 2 && ! result.Truncated );
+            Check( result.Matches.Count == 2 && !result.Truncated );
             Check( result.Matches[ 0 ].Offset == source.IndexOf( "č ć", StringComparison.Ordinal ) && result.Matches[ 1 ] is { Line:2, Column:4 } );
-            Check( result.Matches.All( m=>m.Document.ReadOnly && source.Substring( m.Offset, m.Length ).Equals( "č ć", StringComparison.OrdinalIgnoreCase ) ) );
+            Check( result.Matches.All( m => m.Document.ReadOnly && source.Substring( m.Offset, m.Length ).Equals( "č ć", StringComparison.OrdinalIgnoreCase ) ) );
             Check( SourceSearch.Find( [ input ], "c c" ).Matches.Count == 0 && SourceSearch.Find( [ input ], "c\u030c" ).Matches.Count == 0 );
             return Task.CompletedTask;
         } );
         await Test( "Source search never crosses resources and identifies truncated or cancelled work",
-( )=>
+() =>
         {
-            var inputs = new[ ]
+            var inputs = new[]
             {
                 new SourceSearchInput( BookSide.Revision, "one.xhtml", "first needle needle", false ),
         new SourceSearchInput( BookSide.Revision, "two.xhtml", "second needle", false )
             };
             Check( SourceSearch.Find( inputs, "first needle needle second" ).Matches.Count == 0 );
             var limited = SourceSearch.Find( inputs, "needle", 2 );
-            Check( limited.Truncated && limited.Matches.Count == 2 && limited.Matches.All( m=>m.Document.Path == "one.xhtml" ) );
+            Check( limited.Truncated && limited.Matches.Count == 2 && limited.Matches.All( m => m.Document.Path == "one.xhtml" ) );
             Check( SourceSearch.Find( inputs, "", 2 ).Matches.Count == 0 );
-            using var cancelled = new CancellationTokenSource( );
-            cancelled.Cancel( );
+            using var cancelled = new CancellationTokenSource();
+            cancelled.Cancel();
             var stopped = false;
             try
             {
@@ -141,7 +141,7 @@ async ( )=>
             return Task.CompletedTask;
         } );
         await Test( "Document locations retain semantic offsets, source positions and directional selection",
-( )=>
+() =>
         {
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Positions</title></head><body><p id='p'>A &amp; <em>😀 Ж</em> tail.</p><p>Second.</p></body></html>";
             using var model = new DesignDocument( source );
@@ -157,7 +157,7 @@ async ( )=>
             return Task.CompletedTask;
         } );
         await Test( "Portable workspace preserves reverse selections and sanitizes malformed selection locations",
-async ( )=>
+async () =>
         {
             var book = await Sample( "revision.epub" );
             var project = new ReviewProject
@@ -173,15 +173,15 @@ async ( )=>
                 SourceOffset = 100
             } );
             view.Position = view.Selection.Active;
-            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
             try
             {
                 await project.SaveAsync( path );
                 var loaded = await ReviewProject.LoadAsync( path );
                 var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
                 Check( restored.Selection?.Direction == SelectionDirection.Backward && restored.Selection.Anchor.SourceOffset == 120 && restored.Selection.Active.SourceOffset == 100 && restored.SelectionStart == 100 && restored.SelectionEnd == 120 );
-                Check( book.Resources.All( r=>loaded.After !.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-                view.Selection = new( null !, new( BookSide.Original, "missing.xhtml" ) );
+                Check( book.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+                view.Selection = new( null!, new( BookSide.Original, "missing.xhtml" ) );
                 view.SelectionStart = 10;
                 view.SelectionEnd = 15;
                 view.Position = new( BookSide.Revision, "book.xhtml" )
@@ -198,11 +198,11 @@ async ( )=>
             }
         } );
         await Test( "Semantic locations resolve back to entity-aware source boundaries including original HTML",
-( )=>
+() =>
         {
             var source = "<html><head><title>Positions</title></head><body><p id='p'>A &amp; <em data-x='a>b'>😀 Ж</em> tail.<br>End.</p></body></html>";
             using var model = new DesignDocument( source );
-            foreach ( var textOffset in new[ ]
+            foreach ( var textOffset in new[]
             {
                 0,
         4,
@@ -223,9 +223,9 @@ async ( )=>
             return Task.CompletedTask;
         } );
         await Test( "Reading and PDF view preferences restore safely and replacing one book retains its peer",
-async ( )=>
+async () =>
         {
-            var session = new EditingSession( );
+            var session = new EditingSession();
             session.SetBook( BookSide.Original, await Sample( "original.html" ) );
             session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
             var original = session.Workspace.ViewFor( BookSide.Original, "original.html" );
@@ -240,7 +240,7 @@ async ( )=>
             {
                 BlockIndex = int.MaxValue
             }, double.NaN );
-            session.Workspace.PdfView = new( )
+            session.Workspace.PdfView = new()
             {
                 Zoom = double.NaN,
                 ViewportX = - 1,
@@ -251,16 +251,16 @@ async ( )=>
             Check( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Reading is { Fraction:0, Location:{ BlockIndex:null } } && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SourceHorizontalOffset == 0 );
             Check( restored.PdfView is { Zoom:1, ViewportX:0, ViewportY:0, Page:1 } && restored.ReadingResources[ BookSide.Original ] == "original.html" );
             session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-            Check( ReferenceEquals( original, session.Workspace.ViewFor( BookSide.Original, "original.html" ) ) && ! session.Workspace.Documents.ContainsKey( "Revision:book.xhtml" ) && session.Workspace.ReadingResources[ BookSide.Original ] == "original.html" );
+            Check( ReferenceEquals( original, session.Workspace.ViewFor( BookSide.Original, "original.html" ) ) && !session.Workspace.Documents.ContainsKey( "Revision:book.xhtml" ) && session.Workspace.ReadingResources[ BookSide.Original ] == "original.html" );
         } );
         await Test( "Synchronization groups persist every pair and migrate legacy preferences",
-async ( )=>
+async () =>
         {
             var book = await Sample( "revision.epub" );
-            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
             try
             {
-                foreach ( var group in new[ ]
+                foreach ( var group in new[]
                 {
                     SyncPanes.Books,
             SyncPanes.Pdf | SyncPanes.Original,
@@ -278,11 +278,11 @@ async ( )=>
                     Check( loaded.Workspace.EffectiveSyncGroup == group );
                     Check( WorkspaceState.Restore( loaded.Workspace, null, book, false ).EffectiveSyncGroup == group );
                 }
-                Check( WorkspaceState.Restore( new( )
+                Check( WorkspaceState.Restore( new()
                 {
                     FollowPdf = false
                 }, null, book, false ).EffectiveSyncGroup == SyncPanes.Books );
-                Check( WorkspaceState.Restore( new( )
+                Check( WorkspaceState.Restore( new()
                 {
                     SyncGroup = ( SyncPanes ) 99
                 }, null, book, false ).EffectiveSyncGroup == SyncPanes.All );
@@ -293,26 +293,26 @@ async ( )=>
             }
         } );
         await Test( "Navigation aligns matched tokens across different wrapping inline markup and resource splits",
-async ( )=>
+async () =>
         {
             var original = await Html( "<h1>Title</h1><p id='first'>Alpha <em>unchanged</em> text with old ending.</p><p id='last'>Gamma end.</p>", name:"original.html" );
             var revision = await Html( "<h1>Title</h1>", name:"one.html" );
             var second = await Html( "<p id='different'>Alpha&nbsp;  \n<strong>unchanged</strong> text with new ending.</p><p>Gamma end.</p>", name:"two.html" );
             revision.Documents.Add( second.Documents[ 0 ] );
             revision.Resources[ "two.html" ] = second.OriginalBytes;
-            using var map = new NavigationMap( NavigationInput.Capture( original, [ ] ), NavigationInput.Capture( revision, [ ] ) );
+            using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
             var target = map.Map( new( BookSide.Original, "original.html", "first", 8 ), BookSide.Revision );
             Check( target is { Location:{ Path:"two.html", ElementId:"different" }, Approximate:false } );
             using var model = new DesignDocument( second.Documents[ 0 ].OriginalHtml );
-            Check( model.LocationAtSource( BookSide.Revision, "two.html", target !.Location.SourceOffset !.Value ).TextOffset == target.Location.TextOffset );
+            Check( model.LocationAtSource( BookSide.Revision, "two.html", target!.Location.SourceOffset!.Value ).TextOffset == target.Location.TextOffset );
             Check( map.Map( target.Location, BookSide.Original )?.Location is { Path:"original.html", TextOffset:8 } );
-            var comparison = map.Comparison !;
+            var comparison = map.Comparison!;
             var raw = comparison.Before.Text.IndexOf( "old", StringComparison.Ordinal );
             Check( NavigationMap.MapOffset( comparison, BookSide.Original, raw ) is { Approximate:true } );
-            Check( original.Documents.All( d=>! d.Dirty ) && revision.Documents.All( d=>! d.Dirty ) );
+            Check( original.Documents.All( d => !d.Dirty ) && revision.Documents.All( d => !d.Dirty ) );
         } );
         await Test( "Navigation snapshots use valid drafts and reject ambiguous absent and unrelated anchors",
-async ( )=>
+async () =>
         {
             var original = await Html( "<p id='p'>Alpha stable text</p>", name:"a.html" );
             var revision = await Html( "<p id='q'>Alpha stable text</p>", name:"b.html" );
@@ -320,23 +320,23 @@ async ( )=>
             buffer.Update( buffer.Draft.Replace( "Alpha", "Inserted Alpha" ), false );
             buffer.Update( "<html", true );
             Check( buffer.Error != null );
-            using var map = new NavigationMap( NavigationInput.Capture( original, [ ] ), NavigationInput.Capture( revision, [ buffer ] ) );
+            using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [ buffer ] ) );
             Check( map.Map( new( BookSide.Original, "a.html", "p", 6 ), BookSide.Revision )?.Location.TextOffset == 15 );
             Check( map.Map( new( BookSide.Original, "a.html", "missing" ), BookSide.Revision ) == null );
             var other = await Html( "<p>Different</p>" );
-            using var unrelated = new NavigationMap( NavigationInput.Capture( original, [ ] ), NavigationInput.Capture( other, [ ] ) );
+            using var unrelated = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( other, [] ) );
             Check( unrelated.Map( new( BookSide.Original, "a.html", "p" ), BookSide.Revision ) == null );
             var duplicate = await Html( "<p id='p'>Alpha</p><p id='p'>stable text</p>", name:"dup.html" );
-            using var ambiguous = new NavigationMap( NavigationInput.Capture( duplicate, [ ] ), NavigationInput.Capture( revision, [ ] ) );
+            using var ambiguous = new NavigationMap( NavigationInput.Capture( duplicate, [] ), NavigationInput.Capture( revision, [] ) );
             Check( ambiguous.Map( new( BookSide.Original, "dup.html", "p" ), BookSide.Revision ) == null );
         } );
         await Test( "PDF inverse navigation requires one calibrated physical page and preserves printed labels",
-async ( )=>
+async () =>
         {
             var original = await Html( "<p>Start <span id='i' role='doc-pagebreak' aria-label='i'></span>Alpha.</p><p><span id='ii' role='doc-pagebreak' aria-label='ii'></span>Beta.</p>", name:"original.html" );
             var revision = await Html( "<p>Start Alpha.</p><p id='beta'>Beta.</p>", name:"revision.html" );
-            using var map = new NavigationMap( NavigationInput.Capture( original, [ ] ), NavigationInput.Capture( revision, [ ] ) );
-            var mapping = new PageMapping( );
+            using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+            var mapping = new PageMapping();
             Check( map.FromPdf( 2, mapping, BookSide.Revision ) == null );
             mapping.Calibrate( map.OriginalPages[ 0 ], 1 );
             Check( map.FromPdf( 2, mapping, BookSide.Revision )?.Location.ElementId == "beta" );
@@ -346,54 +346,54 @@ async ( )=>
             Check( map.FromPdf( 3, mapping, BookSide.Original ) == null && map.OriginalPages[ 0 ].Label == "i" );
         } );
         await Test( "Synchronization mode copies safely and migrates an unlocked legacy workspace",
-( )=>
+() =>
         {
-            Check( WorkspaceState.Restore( new( )
+            Check( WorkspaceState.Restore( new()
             {
                 SyncScrolling = false
             }, null, null, false ).EffectiveSyncMode == SynchronizationMode.Manual );
-            Check( WorkspaceState.Restore( new( )
+            Check( WorkspaceState.Restore( new()
             {
                 SyncMode = SynchronizationMode.Manual
             }, null, null, false ).EffectiveSyncMode == SynchronizationMode.Manual );
-            Check( WorkspaceState.Restore( new( )
+            Check( WorkspaceState.Restore( new()
             {
                 SyncMode = ( SynchronizationMode ) 99
             }, null, null, false ).EffectiveSyncMode == SynchronizationMode.Locked );
             return Task.CompletedTask;
         } );
         await Test( "Navigation ranges retain exact inline source endpoints and independent footnote scope",
-async ( )=>
+async () =>
         {
             var original = await Html( "<p id='p'>Alpha <em>changed</em> text.</p><p>With" + reference + "</p>" + note, name:"a.html" );
             var revision = await Html( "<p id='p'>Alpha <em>corrected</em> text.</p><p>With" + reference + "</p>" + note.Replace( "Tekst", "Changed" ), name:"b.html" );
-            using var map = new NavigationMap( NavigationInput.Capture( original, [ ] ), NavigationInput.Capture( revision, [ ] ) );
+            using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
             var comparison = Compare( original, revision );
-            var change = comparison.Changes.Single( );
-            var range = map.RangeAt( comparison.After, BookSide.Revision, change.AfterStart, change.AfterLength ) !;
-            Check( range.Start.ElementId == "p" && range.Start.TextOffset == 6 && range.End.TextOffset == 15 && ! range.Truncated );
+            var change = comparison.Changes.Single();
+            var range = map.RangeAt( comparison.After, BookSide.Revision, change.AfterStart, change.AfterLength )!;
+            Check( range.Start.ElementId == "p" && range.Start.TextOffset == 6 && range.End.TextOffset == 15 && !range.Truncated );
             var source = revision.Documents[ 0 ].OriginalHtml;
-            var selected = source[ range.Start.SourceOffset !.Value .. range.End.SourceOffset !.Value ];
+            var selected = source[ range.Start.SourceOffset!.Value .. range.End.SourceOffset!.Value ];
             Check( selected == "corrected", $"Selected source: {selected}; range: {range}" );
             var notes = Compare( original, revision, TextScope.Footnotes );
-            change = notes.Changes.Single( );
-            range = map.RangeAt( notes.After, BookSide.Revision, change.AfterStart, change.AfterLength ) !;
-            Check( range.Start.BlockIndex == 2 && range.Start.TextOffset == 0 && source[ range.Start.SourceOffset !.Value .. range.End.SourceOffset !.Value ] == "Changed" );
+            change = notes.Changes.Single();
+            range = map.RangeAt( notes.After, BookSide.Revision, change.AfterStart, change.AfterLength )!;
+            Check( range.Start.BlockIndex == 2 && range.Start.TextOffset == 0 && source[ range.Start.SourceOffset!.Value .. range.End.SourceOffset!.Value ] == "Changed" );
         } );
         await Test( "Navigation ranges stop at source boundaries instead of selecting an unrelated file",
-async ( )=>
+async () =>
         {
             var original = await Html( "<p>First old text</p><p>Second old text</p>", name:"original.html" );
             var revision = await Html( "<p>First new text</p>", name:"first.html" );
             var second = await Html( "<p>Second new text</p>", name:"second.html" );
             revision.Documents.Add( second.Documents[ 0 ] );
             revision.Resources[ "second.html" ] = second.OriginalBytes;
-            using var map = new NavigationMap( NavigationInput.Capture( original, [ ] ), NavigationInput.Capture( revision, [ ] ) );
-            var range = map.RangeAt( BookSide.Revision, 0, map.Comparison !.After.Text.Length ) !;
+            using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+            var range = map.RangeAt( BookSide.Revision, 0, map.Comparison!.After.Text.Length )!;
             Check( range is { Start:{ Path:"first.html" }, End:{ Path:"first.html" }, Truncated:true } && range.End.SourceOffset > range.Start.SourceOffset );
         } );
         await Test( "Source element inspection resolves inline IDs and exact enclosing tag ranges",
-( )=>
+() =>
         {
             var source = "<html><head><title>Elements</title></head><body><p id='p'>A <span id='inline' style='color:blue'>word <em>inside</em></span> tail.</p></body></html>";
             using var model = new DesignDocument( source );
@@ -403,7 +403,7 @@ async ( )=>
             return Task.CompletedTask;
         } );
         await Test( "Duplicate block IDs use an explicit structural location and never guess an ambiguous ID",
-( )=>
+() =>
         {
             var source = "<html><head><title>Duplicates</title></head><body><p id='same'>First</p><p id='same'>Second</p></body></html>";
             using var model = new DesignDocument( source );
@@ -415,7 +415,7 @@ async ( )=>
             return Task.CompletedTask;
         } );
         await Test( "Split scroll settings and separate viewport anchors persist and sanitize safely",
-async ( )=>
+async () =>
         {
             var book = await Sample( "revision.epub" );
             var project = new ReviewProject
@@ -435,13 +435,13 @@ async ( )=>
                 BlockIndex = 2
             }, .6 );
             project.Workspace.CodeReadingResources[ BookSide.Revision ] = project.Workspace.DesignReadingResources[ BookSide.Revision ] = "book.xhtml";
-            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
             try
             {
                 await project.SaveAsync( path );
                 var loaded = await ReviewProject.LoadAsync( path );
                 var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
-                Check( ! loaded.Workspace.IsSplitScrollLinked( BookSide.Revision ) && ! loaded.Workspace.IsSplitScrollLinked( BookSide.Original ) );
+                Check( !loaded.Workspace.IsSplitScrollLinked( BookSide.Revision ) && !loaded.Workspace.IsSplitScrollLinked( BookSide.Original ) );
                 Check( restored.CodeReading?.Location.BlockIndex == 1 && restored.DesignReading?.Location.BlockIndex == 2 && restored.DesignReading.Fraction == .6 );
                 Check( loaded.Workspace.CodeReadingResources[ BookSide.Revision ] == "book.xhtml" && loaded.Workspace.DesignReadingResources[ BookSide.Revision ] == "book.xhtml" );
                 view.CodeReading = new( new( BookSide.Revision, "book.xhtml" )
@@ -452,7 +452,7 @@ async ( )=>
                 project.Workspace.CodeReadingResources[ BookSide.Original ] = "missing.xhtml";
                 var clean = WorkspaceState.Restore( project.Workspace, null, book, false );
                 Check( clean.ViewFor( BookSide.Revision, "book.xhtml" ).CodeReading is { Fraction:0, Location:{ BlockIndex:null } } && clean.ViewFor( BookSide.Revision, "book.xhtml" ).DesignReading?.Fraction == 0 );
-                Check( ! clean.CodeReadingResources.ContainsKey( BookSide.Original ) && new WorkspaceState( ).IsSplitScrollLinked( BookSide.Revision ) );
+                Check( !clean.CodeReadingResources.ContainsKey( BookSide.Original ) && new WorkspaceState().IsSplitScrollLinked( BookSide.Revision ) );
             }
             finally
             {
@@ -460,11 +460,11 @@ async ( )=>
             }
         } );
         await Test( "Printed source labels remain separate from original PDF mapping labels",
-async ( )=>
+async () =>
         {
             var original = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='12'></span>Same text.</p>", name:"original.html" );
             var revision = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='xii'></span>Same text.</p>", name:"revision.html" );
-            using var map = new NavigationMap( NavigationInput.Capture( original, [ ] ), NavigationInput.Capture( revision, [ ] ) );
+            using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
             var location = new DocumentLocation( BookSide.Revision, "revision.html", "text", 3 )
             {
                 BlockIndex = 0
@@ -473,20 +473,20 @@ async ( )=>
             Check( map.SourcePageAt( new( BookSide.Revision, "revision.html", "missing" ) ) == null );
         } );
         await Test( "Source outline explicitly identifies printed EPUB pages including labels without IDs",
-( )=>
+() =>
         {
             var source = "<html><head><title>Outline</title></head><body><h1>Heading</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Text <span id='numbered' role='doc-pagebreak' aria-label='42'></span>tail.</p></body></html>";
             var outline = Book.GetSourceOutline( source );
-            var pages = outline.Where( m=>m.Kind == SourceLandmarkKind.PrintedPage ).ToArray( );
+            var pages = outline.Where( m => m.Kind == SourceLandmarkKind.PrintedPage ).ToArray();
             Check( pages.Length == 2 && pages[ 0 ] is { Id:null, PrintedLabel:"vii" } && pages[ 0 ].Label == "EPUB page vii" );
             Check( pages[ 1 ].Label == "EPUB page 42 · #numbered" && source[ pages[ 0 ].Offset .. ].StartsWith( "<span role=" ) );
-            Check( outline.Single( m=>m.Kind == SourceLandmarkKind.Heading ).Label.StartsWith( "h1" ) );
+            Check( outline.Single( m => m.Kind == SourceLandmarkKind.Heading ).Label.StartsWith( "h1" ) );
             return Task.CompletedTask;
         } );
         await Test( "PDF mapping exposes exact numeric ordinal and unresolved provenance without inventing identities",
-( )=>
+() =>
         {
-            var pages = new[ ]
+            var pages = new[]
             {
                 new PageMarker( "a#first", "10", "a", 0, 0 ),
         new PageMarker( "a#second", "12", "a", 20, 1 ),
@@ -511,11 +511,11 @@ async ( )=>
             Check( ordinal is { PdfPage:5, Basis:PageMappingBasis.OrdinalFromAnchor } && ordinal.AnchorMarker == pages[ 0 ] );
             mapping.Calibrate( pages[ 1 ], 8 );
             Check( mapping.Describe( pages[ 2 ], pages ) is { PdfPage:9, AnchorMarker:{ Key:"a#second" } } );
-            mapping.Anchors.RemoveAll( a=>a.MarkerKey == pages[ 1 ].Key );
+            mapping.Anchors.RemoveAll( a => a.MarkerKey == pages[ 1 ].Key );
             Check( mapping.Resolve( pages[ 2 ], pages ) == 5 );
-            mapping.Anchors.Clear( );
+            mapping.Anchors.Clear();
             Check( mapping.Describe( pages[ 2 ], pages ) is { PdfPage:null, Basis:PageMappingBasis.Unresolved, Problem:not null } );
-            var duplicates = new[ ]
+            var duplicates = new[]
             {
                 pages[ 0 ],
         pages[ 0 ] with
@@ -525,13 +525,13 @@ async ( )=>
             };
             mapping.Calibrate( pages[ 0 ], 2 );
             Check( mapping.Describe( pages[ 0 ], duplicates ) is { PdfPage:null, Problem:not null } );
-            Check( mapping.Describe( pages[ 0 ], [ ] ) is { PdfPage:null, Problem:not null } );
+            Check( mapping.Describe( pages[ 0 ], [] ) is { PdfPage:null, Problem:not null } );
             mapping.Anchors.Add( new( pages[ 0 ].Key, 3 ) );
             Check( mapping.Describe( pages[ 1 ], pages ) is { PdfPage:null, Problem:not null } );
             return Task.CompletedTask;
         } );
         await Test( "Source column weights and explicit Inspector hiding persist with conservative layout defaults",
-async ( )=>
+async () =>
         {
             var book = await Html( "<p>Layout preferences do not change book content.</p>" );
             var saved = new WorkspaceState
@@ -547,7 +547,7 @@ async ( )=>
                 After = book,
                 Workspace = clean
             };
-            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
             try
             {
                 await project.SaveAsync( path );
@@ -556,15 +556,15 @@ async ( )=>
                 saved.TwoWayPaneWeights = [ double.NaN, 1 ];
                 saved.ThreeWayPaneWeights = [ 0, - 1, 2 ];
                 clean = WorkspaceState.Restore( saved, null, book, false );
-                Check( clean.TwoWayPaneWeights.SequenceEqual( new[ ]
+                Check( clean.TwoWayPaneWeights.SequenceEqual( new[]
                 {
                     .5,
             .5
-                } ) && clean.ThreeWayPaneWeights.All( v=>Math.Abs( v - 1d / 3 ) < 1e-9 ) );
-                saved.TwoWayPaneWeights = null !;
+                } ) && clean.ThreeWayPaneWeights.All( v => Math.Abs( v - 1d / 3 ) < 1e-9 ) );
+                saved.TwoWayPaneWeights = null!;
                 saved.ThreeWayPaneWeights = [ 1 ];
                 clean = WorkspaceState.Restore( saved, null, book, false );
-                Check( clean.SourcePaneWeights( 2 ).All( v=>v == .5 ) && clean.SourcePaneWeights( 1 ).Single( ) == 1 );
+                Check( clean.SourcePaneWeights( 2 ).All( v => v == .5 ) && clean.SourcePaneWeights( 1 ).Single() == 1 );
             }
             finally
             {
@@ -572,10 +572,10 @@ async ( )=>
             }
         } );
         await Test( "Auxiliary source navigation resolves its own blocks and repeated no-ID page labels outside lexical comparison",
-( )=>
+() =>
         {
             var auxiliary = "<html><head><title>Auxiliary</title></head><body><h1 id='heading'>Appendix</h1><p id='text'><span role='doc-pagebreak' aria-label='iv'></span>First text. <span role='doc-pagebreak' aria-label='ix'></span>Later text.</p></body></html>";
-            var input = new NavigationInput( "auxiliary", [ new( "main.xhtml", "<html><head><title>Main</title></head><body><p>Main spine.</p></body></html>", true ), new( "aux.xhtml", auxiliary, false ) ], new Dictionary<string, byte[ ]>( ) );
+            var input = new NavigationInput( "auxiliary", [ new( "main.xhtml", "<html><head><title>Main</title></head><body><p>Main spine.</p></body></html>", true ), new( "aux.xhtml", auxiliary, false ) ], new Dictionary<string, byte[]>() );
             using var map = new NavigationMap( null, input );
             var offset = auxiliary.LastIndexOf( "<span", StringComparison.Ordinal );
             var location = new DocumentLocation( BookSide.Revision, "aux.xhtml" )
@@ -589,11 +589,11 @@ async ( )=>
             return Task.CompletedTask;
         } );
         await Test( "Document reading geometry normalizes and persists independently for each source",
-async ( )=>
+async () =>
         {
             var book = await Html( "<p>Reading preferences preserve source content.</p>" );
-            var workspace = new WorkspaceState( );
-            workspace.Presentations[ BookSide.Revision ] = new( )
+            var workspace = new WorkspaceState();
+            workspace.Presentations[ BookSide.Revision ] = new()
             {
                 Width = 960,
                 Height = 1200,
@@ -608,7 +608,7 @@ async ( )=>
                 After = book,
                 Workspace = workspace
             };
-            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
             try
             {
                 await project.SaveAsync( path );
@@ -616,7 +616,7 @@ async ( )=>
                 var paper = loaded.Workspace.PresentationFor( BookSide.Revision );
                 Check( paper is { Width:960, Height:1200, Left:60, Right:70, Top:40, Bottom:50, FitToPane:false } );
                 Check( loaded.Workspace.PresentationFor( BookSide.Original ) is { Width:740, Left:25, FitToPane:true } );
-                var bad = DocumentPresentation.Normalize( new( )
+                var bad = DocumentPresentation.Normalize( new()
                 {
                     Width = double.NaN,
                     Height = - 1,
@@ -632,10 +632,10 @@ async ( )=>
             }
         } );
         await Test( "Code appearance and Split orientation persist independently of reading zoom",
-async ( )=>
+async () =>
         {
             var book = await Html( "<p>Code view settings are not book content.</p>" );
-            var state = new WorkspaceState( );
+            var state = new WorkspaceState();
             var view = state.ViewFor( BookSide.Revision, book.Documents[ 0 ].Path );
             state.GroupChangesByFile = true;
             view.SourceFontSize = 21;
@@ -647,7 +647,7 @@ async ( )=>
                 After = book,
                 Workspace = state
             };
-            var path = Path.Combine( Path.GetTempPath( ), Guid.NewGuid( ) + ".bookproof" );
+            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
             try
             {
                 await project.SaveAsync( path );

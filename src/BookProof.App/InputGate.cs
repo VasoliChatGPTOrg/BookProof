@@ -4,10 +4,10 @@ namespace BookProof.App;
 
 internal sealed class InputGate
 {
-    private readonly Dictionary<Control, ( int Count, bool Enabled )> _held = [ ];
-    internal bool IsLocked=>_held.Count > 0;
+    private readonly Dictionary<Control, ( int Count, bool Enabled )> _held = [];
+    internal bool IsLocked => _held.Count > 0;
     internal event Action? Changed;
-    internal IDisposable Lock( params Control[ ] controls )
+    internal IDisposable Lock( params Control[] controls )
     {
         foreach ( var control in controls )
         {
@@ -15,13 +15,13 @@ internal sealed class InputGate
             _held[ control ] = ( prior.Item1 + 1, prior.Item2 );
             control.IsEnabled = false;
         }
-        Changed?.Invoke( );
+        Changed?.Invoke();
         return new Lease( this, controls );
     }
-    private sealed class Lease( InputGate owner, Control[ ] controls ):IDisposable
+    private sealed class Lease( InputGate owner, Control[] controls ):IDisposable
     {
         private InputGate? _owner = owner;
-        public void Dispose( )
+        public void Dispose()
         {
             if ( Interlocked.Exchange( ref _owner, null ) is not { } gate )
                 return;
@@ -38,7 +38,7 @@ internal sealed class InputGate
                     control.IsEnabled = held.Enabled;
                 }
             }
-            gate.Changed?.Invoke( );
+            gate.Changed?.Invoke();
         }
     }
 }

@@ -4,14 +4,14 @@ namespace BookProof.Core;
 
 internal static class SourceText
 {
-    internal static XmlReader ReadXml( string source )=>XmlReader.Create( new StringReader( source ),
+    internal static XmlReader ReadXml( string source ) => XmlReader.Create( new StringReader( source ),
         new XmlReaderSettings
         {
             DtdProcessing = DtdProcessing.Ignore,
             XmlResolver = null
         } );
 
-    internal static int[ ] LineStarts( string source, CancellationToken ct = default )
+    internal static int[] LineStarts( string source, CancellationToken ct = default )
     {
         var lines = new List<int>
         {
@@ -21,7 +21,7 @@ internal static class SourceText
         {
             if ( ( index & 4095 ) == 0 )
             {
-                ct.ThrowIfCancellationRequested( );
+                ct.ThrowIfCancellationRequested();
             }
 
             if ( source[ index ] == '\r' )
@@ -38,6 +38,6 @@ internal static class SourceText
                 lines.Add( index + 1 );
             }
         }
-        return lines.ToArray( );
+        return lines.ToArray();
     }
 }

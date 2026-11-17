@@ -7,11 +7,11 @@ public sealed record SourceLayoutAnalysis( IReadOnlyList<SourceFoldRange> Folds,
 {
     public SourceSpan? MatchAt( int caret )
     {
-        foreach ( var position in caret > 0 ? new[ ]
+        foreach ( var position in caret > 0 ? new[]
         {
             caret,
             caret - 1
-        }:new[ ]
+        }:new[]
         {
             caret
         } )
@@ -29,11 +29,11 @@ public sealed record SourceLayoutAnalysis( IReadOnlyList<SourceFoldRange> Folds,
     }
     public SourceBracketPair? PairAt( int caret )
     {
-        foreach ( var position in caret > 0 ? new[ ]
+        foreach ( var position in caret > 0 ? new[]
         {
             caret,
             caret - 1
-        }:new[ ]
+        }:new[]
         {
             caret
         } )
@@ -55,20 +55,20 @@ public static class SourceLayout
     public const int MaximumRegions = 6000;
     public static SourceLayoutAnalysis Analyze( string source, bool css = false, CancellationToken ct = default )
     {
-        ct.ThrowIfCancellationRequested( );
-        var folds = new List<SourceFoldRange>( );
-        var pairs = new List<SourceBracketPair>( );
+        ct.ThrowIfCancellationRequested();
+        var folds = new List<SourceFoldRange>();
+        var pairs = new List<SourceBracketPair>();
         var truncated = false;
         if ( css )
         {
-            Css( );
+            Css();
         }
         else
         {
-            Xml( );
+            Xml();
         }
 
-        return new( folds.OrderBy( fold=>fold.Offset ).ToArray( ), pairs.OrderBy( pair=>pair.Opening.Offset ).ToArray( ), truncated );
+        return new( folds.OrderBy( fold => fold.Offset ).ToArray(), pairs.OrderBy( pair => pair.Opening.Offset ).ToArray(), truncated );
         void Pair( int open, int openLength, int close, int closeLength, string kind )
         {
             if ( pairs.Count < MaximumRegions )
@@ -93,20 +93,20 @@ public static class SourceLayout
                 truncated = true;
             }
         }
-        void Xml( )
+        void Xml()
         {
-            foreach ( var element in SourceXml.Read( source, ct ).Where( element=>! element.Empty ) )
+            foreach ( var element in SourceXml.Read( source, ct ).Where( element => !element.Empty ) )
             {
                 Pair( element.NameStart, element.Name.Length, element.CloseStart + 2, element.Name.Length, "XML tag" );
                 Fold( element.OpenEnd, element.CloseStart, element.Name, element.Start );
             }
         }
-        void Css( )
+        void Css()
         {
-            var stack = new Stack<( char Value, int Offset )>( );
+            var stack = new Stack<( char Value, int Offset )>();
             for ( var index = 0; index < source.Length; index ++ )
             {
-                ct.ThrowIfCancellationRequested( );
+                ct.ThrowIfCancellationRequested();
                 var value = source[ index ];
                 if ( value == '/' && index + 1 < source.Length && source[ index + 1 ] == '*' )
                 {
@@ -135,14 +135,14 @@ public static class SourceLayout
                     index ++;
                     continue;
                 }
-                if ( value == '(' && index >= 3 && source.AsSpan( index - 3, 3 ).Equals( "url", StringComparison.OrdinalIgnoreCase ) && ( index == 3 || ! char.IsLetterOrDigit( source[ index - 4 ] ) && source[ index - 4 ] is not ( '_' or '-' ) ) )
+                if ( value == '(' && index >= 3 && source.AsSpan( index - 3, 3 ).Equals( "url", StringComparison.OrdinalIgnoreCase ) && ( index == 3 || !char.IsLetterOrDigit( source[ index - 4 ] ) && source[ index - 4 ] is not ( '_' or '-' ) ) )
                 {
                     var urlStart = index;
                     var quote = '\0';
                     var closed = false;
                     for ( index ++; index < source.Length; index ++ )
                     {
-                        ct.ThrowIfCancellationRequested( );
+                        ct.ThrowIfCancellationRequested();
                         var item = source[ index ];
                         if ( item == '\\' )
                         {
@@ -185,17 +185,17 @@ public static class SourceLayout
                     continue;
                 var opening = value switch
                 {
-                    ')'=>'(',
-                    ']'=>'[',
-                    _=>'{'
+                    ')' => '(',
+                    ']' => '[',
+                    _ => '{'
                 };
                 // A mismatched closer invalidates its enclosing candidates; never invent a pair.
-                if ( stack.Count == 0 || stack.Peek( ).Value != opening )
+                if ( stack.Count == 0 || stack.Peek().Value != opening )
                 {
-                    stack.Clear( );
+                    stack.Clear();
                     continue;
                 }
-                var start = stack.Pop( ).Offset;
+                var start = stack.Pop().Offset;
                 Pair( start, 1, index, 1, "CSS delimiter" );
                 if ( opening == '{' )
                 {

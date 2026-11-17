@@ -1,15 +1,12 @@
 internal sealed class GuiCase:IDisposable
 {
-    private readonly HashSet<Window> _windows = [ ];
+    private readonly HashSet<Window> _windows = [];
     private readonly string _settings = StudioAppearance.SettingsPath;
     private readonly AppearancePreference _appearance = StudioAppearance.Current;
-    internal string DirectoryPath
-    {
-        get;
-    }
+    internal string DirectoryPath { get; }
     internal GuiCase( string root )
     {
-        DirectoryPath = Path.Combine( root, Guid.NewGuid( ).ToString( "N" ) );
+        DirectoryPath = Path.Combine( root, Guid.NewGuid().ToString( "N" ) );
         Directory.CreateDirectory( DirectoryPath );
         StudioAppearance.SettingsPath = Path.Combine( DirectoryPath, "appearance.json" );
         StudioAppearance.Apply( AppearancePreference.Light, false );
@@ -19,23 +16,23 @@ internal sealed class GuiCase:IDisposable
         _windows.Add( window );
         return window;
     }
-    public void Dispose( )
+    public void Dispose()
     {
         try
         {
-            foreach ( var window in _windows.Reverse( ) )
+            foreach ( var window in _windows.Reverse() )
             {
                 if ( window is StudioWindow studio )
                 {
-                    studio.CloseTestSession( );
+                    studio.CloseTestSession();
                 }
                 else
                 {
-                    window.Close( );
+                    window.Close();
                 }
             }
 
-            Dispatcher.UIThread.RunJobs( );
+            Dispatcher.UIThread.RunJobs();
         }
         finally
         {

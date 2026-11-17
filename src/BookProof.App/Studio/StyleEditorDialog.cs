@@ -10,15 +10,12 @@ namespace BookProof.App;
 internal sealed class StyleEditorDialog:StudioDialog
 {
     private readonly NamedStyle _original;
-    private readonly Dictionary<string, TextBox> _values = [ ];
+    private readonly Dictionary<string, TextBox> _values = [];
     private readonly TextBox _name, _css;
     private readonly ComboBox _tag;
     private readonly TextBlock _preview, _error;
     private readonly Button _apply;
-    internal NamedStyle? Candidate
-    {
-        get; private set;
-    }
+    internal NamedStyle? Candidate { get; private set; }
 
     internal StyleEditorDialog( NamedStyle style, bool create = false )
     {
@@ -68,7 +65,7 @@ internal sealed class StyleEditorDialog:StudioDialog
         _tag = Register( "StyleTag",
 new ComboBox
 {
-    ItemsSource = new[ ]
+    ItemsSource = new[]
             {
                 "Keep existing tag",
         "p",
@@ -181,9 +178,9 @@ new Border
             IsDefault = true,
             Padding = new Thickness( 16, 8 )
         } );
-        var cancel = CancelButton( );
+        var cancel = CancelButton();
         cancel.Padding = new Thickness( 16, 8 );
-        _apply.Click += ( _, _ )=>
+        _apply.Click += ( _, _ ) =>
         {
             if ( Candidate != null )
             {
@@ -198,14 +195,14 @@ new Border
         StudioControls.Place( footer, StudioControls.Row( cancel, _apply ), 0, 1 );
         StudioControls.Place( root, footer, 2 );
         Content = root;
-        _name.TextChanged += ( _, _ )=>Refresh( );
-        _tag.SelectionChanged += ( _, _ )=>Refresh( );
+        _name.TextChanged += ( _, _ ) => Refresh();
+        _tag.SelectionChanged += ( _, _ ) => Refresh();
         foreach ( var field in _values.Values )
         {
-            field.TextChanged += ( _, _ )=>Refresh( );
+            field.TextChanged += ( _, _ ) => Refresh();
         }
 
-        Refresh( );
+        Refresh();
     }
 
     private TextBox Value( string property, string placeholder )
@@ -219,26 +216,26 @@ new Border
         return field;
     }
 
-    private Control Options( string property, params string[ ] options )
+    private Control Options( string property, params string[] options )
     {
         var field = Value( property, options[ 0 ] );
         var choices = new ComboBox
         {
-            ItemsSource = new[ ]
+            ItemsSource = new[]
             {
                 "Inherit"
-            }.Concat( options ).ToArray( ),
+            }.Concat( options ).ToArray(),
             SelectedItem = options.Contains( field.Text ) ? field.Text:"Inherit",
             MinWidth = 32,
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
-        choices.SelectionChanged += ( _, _ )=>field.Text = choices.SelectedItem is string value && value != "Inherit" ? value:"";
+        choices.SelectionChanged += ( _, _ ) => field.Text = choices.SelectedItem is string value && value != "Inherit" ? value:"";
         return choices;
     }
 
 
 
-    private void Refresh( )
+    private void Refresh()
     {
         try
         {
@@ -267,7 +264,7 @@ new Border
             _preview.FontSize = StylePresentation.Length( p.GetValueOrDefault( "font-size" ), 16 );
             _preview.FontWeight = p.GetValueOrDefault( "font-weight" ) is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold:FontWeight.Normal;
             _preview.FontStyle = p.GetValueOrDefault( "font-style" ) is "italic" or "oblique" ? FontStyle.Italic:FontStyle.Normal;
-            _preview.Foreground = StylePresentation.Brush( p.GetValueOrDefault( "color" ) ) ?? ( IBrush ) this.FindResource( "Studio.Document.LightInk" ) !;
+            _preview.Foreground = StylePresentation.Brush( p.GetValueOrDefault( "color" ) ) ?? ( IBrush ) this.FindResource( "Studio.Document.LightInk" )!;
             _preview.Background = StylePresentation.Brush( p.GetValueOrDefault( "background-color" ) );
             _preview.TextAlignment = StylePresentation.Alignment( p.GetValueOrDefault( "text-align" ) );
             _preview.LineHeight = StylePresentation.LineHeight( p.GetValueOrDefault( "line-height" ), _preview.FontSize );

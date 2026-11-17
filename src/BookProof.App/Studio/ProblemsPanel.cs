@@ -14,13 +14,13 @@ internal sealed class ProblemsPanel:ToolPanel
     private readonly ComboBox _filter;
     private readonly Button _open;
     private readonly TextBlock _counts;
-    private ValidationCheck _check = new( );
+    private ValidationCheck _check = new();
     private bool _hasRevision, _setting;
-    private static string Severity( InspectionRow row )=>row.Severity switch
+    private static string Severity( InspectionRow row ) => row.Severity switch
     {
-        "Error"=>"Error",
-        "Warning"=>"Warning",
-        _=>"Suggestion"
+        "Error" => "Error",
+        "Warning" => "Warning",
+        _ => "Suggestion"
     };
 
     internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate ):base( names )
@@ -33,10 +33,10 @@ new ListBox
 {
     MinHeight = 80,
     MaxHeight = 260,
-    ItemTemplate = new FuncDataTemplate<InspectionRow>( ( row, _ )=>
+    ItemTemplate = new FuncDataTemplate<InspectionRow>( ( row, _ ) =>
             {
                 if ( row == null )
-                    return new TextBlock( );
+                    return new TextBlock();
                 var severity = Severity( row );
                 var panel = new StackPanel
                 {
@@ -86,29 +86,29 @@ new ListBox
 } );
         AutomationProperties.SetName( _list, "Validation problems" );
         AutomationProperties.SetHelpText( _list, "Errors, warnings and suggestions from committed content. Press Enter or double-click to open the checked source. Pending drafts are retained." );
-        void Navigate( )
+        void Navigate()
         {
             if ( _list.SelectedItem is InspectionRow row )
             {
                 navigate( row );
             }
         }
-        _list.KeyDown += ( _, e )=>
+        _list.KeyDown += ( _, e ) =>
         {
             if ( e.Key == Key.Enter )
             {
                 e.Handled = true;
-                Navigate( );
+                Navigate();
             }
         };
-        _list.DoubleTapped += ( _, e )=>
+        _list.DoubleTapped += ( _, e ) =>
         {
             e.Handled = true;
-            Navigate( );
+            Navigate();
         };
         _filter = Named( "StudioProblemFilter", new ComboBox
         {
-            ItemsSource = new[ ]
+            ItemsSource = new[]
             {
                 "All severities",
                 "Errors",
@@ -119,11 +119,11 @@ new ListBox
             Width = 145
         } );
         AutomationProperties.SetName( _filter, "Filter validation problems by severity" );
-        _filter.SelectionChanged += ( _, _ )=>
+        _filter.SelectionChanged += ( _, _ ) =>
         {
-            if ( ! _setting )
+            if ( !_setting )
             {
-                Render( );
+                Render();
             }
         };
         _open = Named( "StudioProblemOpenSource", new Button
@@ -131,11 +131,11 @@ new ListBox
             Content = "Open source",
             IsEnabled = false
         } );
-        _open.Click += ( _, _ )=>Navigate( );
+        _open.Click += ( _, _ ) => Navigate();
         AutomationProperties.SetName( _open, "Open selected problem source" );
-        _list.SelectionChanged += ( _, _ )=>
+        _list.SelectionChanged += ( _, _ ) =>
         {
-            if ( ! _setting )
+            if ( !_setting )
             {
                 _open.IsEnabled = _list.SelectedItem is InspectionRow { Source:not null };
             }
@@ -165,34 +165,34 @@ new ListBox
     {
         _check = check;
         _hasRevision = hasRevision;
-        Render( );
+        Render();
     }
-    private void Render( )
+    private void Render()
     {
         var selected = _list.SelectedItem as InspectionRow;
         var severity = _filter.SelectedIndex switch
         {
-            1=>"Error",
-            2=>"Warning",
-            3=>"Suggestion",
-            _=>null
+            1 => "Error",
+            2 => "Warning",
+            3 => "Suggestion",
+            _ => null
         };
         _setting = true;
         try
         {
             var groups = _check.Issues.ToLookup( Severity );
-            var rows = _check.Issues.Where( row=>severity == null || Severity( row ) == severity ).OrderBy( row=>Severity( row ) switch
+            var rows = _check.Issues.Where( row => severity == null || Severity( row ) == severity ).OrderBy( row => Severity( row ) switch
             {
-                "Error"=>0,
-                "Warning"=>1,
-                _=>2
-            } ).ToArray( );
+                "Error" => 0,
+                "Warning" => 1,
+                _ => 2
+            } ).ToArray();
             _list.SelectedItem = null;
             _list.ItemsSource = rows;
-            _list.SelectedItem = rows.FirstOrDefault( row=>row == selected );
+            _list.SelectedItem = rows.FirstOrDefault( row => row == selected );
             _open.IsEnabled = _list.SelectedItem is InspectionRow { Source:not null };
-            _counts.Text = _check.Failure != null ? "Validation failed · results unavailable":! _hasRevision ? "No revision validated":_check.Version < 0 ? "Validation pending":
-                $"{groups[ "Error" ].Count( )} errors · {groups[ "Warning" ].Count( )} warnings · {groups[ "Suggestion" ].Count( )} suggestions";
+            _counts.Text = _check.Failure != null ? "Validation failed · results unavailable":!_hasRevision ? "No revision validated":_check.Version < 0 ? "Validation pending":
+                $"{groups[ "Error" ].Count()} errors · {groups[ "Warning" ].Count()} warnings · {groups[ "Suggestion" ].Count()} suggestions";
             AutomationProperties.SetName( _counts, _counts.Text );
         }
         finally

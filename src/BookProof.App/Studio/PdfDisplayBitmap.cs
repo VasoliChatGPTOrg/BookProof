@@ -6,9 +6,9 @@ namespace BookProof.App;
 /// <summary>Transform a display copy only. The renderer cache and original PDF bytes are never modified.</summary>
 internal static class PdfDisplayBitmap
 {
-    internal static Bitmap Create( byte[ ] png, bool night )
+    internal static Bitmap Create( byte[] png, bool night )
     {
-        if ( ! night )
+        if ( !night )
         {
             using var stream = new MemoryStream( png, false );
             return new Bitmap( stream );
@@ -43,9 +43,9 @@ internal static class PdfDisplayBitmap
         };
         surface.Canvas.Clear( new SKColor( 27, 36, 43 ) );
         surface.Canvas.DrawImage( original, 0, 0, paint );
-        using var image = surface.Snapshot( );
+        using var image = surface.Snapshot();
         using var encoded = image.Encode( SKEncodedImageFormat.Png, 100 );
-        using var output = encoded.AsStream( );
+        using var output = encoded.AsStream();
         return new Bitmap( output );
     }
 }

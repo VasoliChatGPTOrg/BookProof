@@ -1,177 +1,177 @@
 internal sealed partial class GuiSuite
 {
-    private void Docking( )
+    private void Docking()
     {
         Test( "Docking transactions retain multiple HTML CSS drafts selections zoom and viewport context through direct engine and menu mutations",
-( )=>
+() =>
         {
             var seed = new EditingSession( new ReviewProject
             {
-                After = NavigationBook( )
+                After = NavigationBook()
             } );
             Pump( seed.ModifyStyleAsync( BookStyles.Defaults[ 0 ] with
             {
-                Properties = new( )
+                Properties = new()
                 {
                     [ "font-size" ] = "12pt"
                 }
             } ) );
-            var book = seed.Project.After !;
-            var css = book.Resources.Keys.Single( path=>path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
+            var book = seed.Project.After!;
+            var css = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
             var baseline = Snapshot( book );
-            var studio = OpenStudio( );
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook( ) ) );
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "current-html" );
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, css ) ) );
-            var cssEditor = studio.CodeEditors[ "Revision:" + css ];
+            var cssEditor = studio.Views[ BookSide.Revision ].Editors[ css ];
             cssEditor.Select( 7, 3 );
-            cssEditor.TextArea.Focus( );
+            cssEditor.TextArea.Focus();
             var cssSelection = studio.State.ViewFor( BookSide.Revision, css ).Selection;
             studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Editor = EditorView.Code;
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
-            var editor = studio.CodeEditors[ "Revision:second.xhtml" ];
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             editor.Text += "<!-- active draft retained -->";
             editor.Select( 12, 4 );
-            editor.TextArea.Focus( );
+            editor.TextArea.Focus();
             ScrollSource( editor, 300 );
-            Dispatcher.UIThread.RunJobs( );
+            Dispatcher.UIThread.RunJobs();
             var offset = editor.TextArea.TextView.ScrollOffset.Y;
             var draft = editor.Text;
             var other = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
             studio.Session.UpdateDraft( other, "<invalid" );
             var sourceScope = studio.State.Scope;
             var flow = studio.State.Flow;
-            studio.ToolDock !.Dock( "validation", DockRegion.Left );
+            studio.ToolDock!.Dock( "validation", DockRegion.Left );
             studio.ToolDock.Float( "inspector" );
             studio.ToolDock.Dock( "find", DockRegion.Right );
             studio.ToolDock.Pin( "find", true );
             studio.ToolDock.Hide( "inspector" );
             Execute( studio, "focus-inspector" );
-            Check( ReferenceEquals( editor, studio.CodeEditors[ "Revision:second.xhtml" ] ) && editor.Text == draft && editor.SelectionStart == 12 && editor.SelectionLength == 4 && Math.Abs( editor.TextArea.TextView.ScrollOffset.Y - offset ) < 4 && other.Draft == "<invalid" && other.Modified && studio.State.Scope == sourceScope && studio.State.Flow == flow && Preserved( book, baseline ) );
+            Check( ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && editor.Text == draft && editor.SelectionStart == 12 && editor.SelectionLength == 4 && Math.Abs( editor.TextArea.TextView.ScrollOffset.Y - offset ) < 4 && other.Draft == "<invalid" && other.Modified && studio.State.Scope == sourceScope && studio.State.Flow == flow && Preserved( book, baseline ) );
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, css ) ) );
-            Check( studio.CodeEditors[ "Revision:" + css ].IsReadOnly && studio.CodeEditors[ "Revision:" + css ].SelectionStart == 7 && studio.CodeEditors[ "Revision:" + css ].SelectionLength == 3 && studio.State.ViewFor( BookSide.Revision, css ).Selection == cssSelection );
+            Check( studio.Views[ BookSide.Revision ].Editors[ css ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ css ].SelectionStart == 7 && studio.Views[ BookSide.Revision ].Editors[ css ].SelectionLength == 3 && studio.State.ViewFor( BookSide.Revision, css ).Selection == cssSelection );
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
-            Check( studio.CodeEditors[ "Revision:second.xhtml" ].Text == draft && studio.CodeEditors[ "Revision:second.xhtml" ].SelectionStart == 12 && other.Draft == "<invalid" );
-            studio.CloseTestSession( );
+            Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].Text == draft && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectionStart == 12 && other.Draft == "<invalid" );
+            studio.CloseTestSession();
         } );
         Test( "Docking context transactions capture and restore reading once across nested region and visibility changes",
-( )=>
+() =>
         {
             var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "view-code" );
-            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Select( 12, 4 );
             var before = editor.Text;
             var changing = 0;
             var changed = 0;
-            studio.ToolDock !.LayoutChanging += ( )=>changing ++;
-            studio.ToolDock.LayoutMutationCompleted += ( )=>changed ++;
-            using ( studio.ToolDock.BeginLayoutChange( ) )
+            studio.ToolDock!.LayoutChanging += () => changing ++;
+            studio.ToolDock.LayoutMutationCompleted += () => changed ++;
+            using ( studio.ToolDock.BeginLayoutChange() )
             {
                 studio.ToolDock.Dock( "find", DockRegion.Left );
                 studio.ToolDock.Float( "validation" );
                 studio.ToolDock.Pin( "find", true );
             }
-            Check( changing == 1 && changed == 1 && ReferenceEquals( editor, studio.CodeEditors[ "Revision:book.xhtml" ] ) && editor.Text == before && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
-            studio.CloseTestSession( );
+            Check( changing == 1 && changed == 1 && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && editor.Text == before && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
+            studio.CloseTestSession();
         } );
 
         Test( "Project and saved workspace layouts restore dock groups hidden pins and floating bounds with retained control instances",
-( )=>
+() =>
         {
-            var studio = OpenStudio( );
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook( ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "current-html", "view-code" );
             var find = Find<TextBox>( studio, "StudioFind" );
-            var original = studio.Session.Project.Before !.Resources.ToDictionary( r=>r.Key, r=>r.Value.ToArray( ) );
+            var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             Pump( studio.ChangeToolDockAsync( "left", "validation" ) );
             Pump( studio.ChangeToolDockAsync( "pin", "validation" ) );
             Pump( studio.ChangeToolDockAsync( "hide", "inspector" ) );
             Pump( studio.ChangeToolDockAsync( "float", "find" ) );
-            var floating = studio.ToolDock !.FloatingWindow( "find" ) !;
+            var floating = studio.ToolDock!.FloatingWindow( "find" )!;
             floating.Position = new( 110, 90 );
             floating.Width = 610;
             floating.Height = 410;
-            studio.UpdateLayout( );
+            studio.UpdateLayout();
             Execute( studio, "layout-save" );
             var path = Path.Combine( temp, "project-docking-state.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Execute( studio, "layout-reset" );
-            Check( ! studio.ToolDock.IsFloating( "find" ) && ! studio.ToolDock.IsHidden( "inspector" ) && studio.ToolDock.RegionFor( "validation" ) == DockRegion.Bottom );
+            Check( !studio.ToolDock.IsFloating( "find" ) && !studio.ToolDock.IsHidden( "inspector" ) && studio.ToolDock.RegionFor( "validation" ) == DockRegion.Bottom );
             Execute( studio, "layout-compare" );
             Check( studio.ToolDock.IsFloating( "find" ) && studio.ToolDock.IsHidden( "inspector" ) && studio.ToolDock.IsPinned( "validation" ) && studio.ToolDock.RegionFor( "validation" ) == DockRegion.Left && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ) );
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );
             Pump( reopened.LoadProjectLiveAsync( path ) );
-            Check( reopened.ToolDock !.IsFloating( "find" ) && reopened.ToolDock.IsHidden( "inspector" ) && reopened.ToolDock.IsPinned( "validation" ) && reopened.ToolDock.RegionFor( "validation" ) == DockRegion.Left && reopened.State.LayoutPresets[ WorkspaceLayoutKind.Compare ].Docking != null && original.All( r=>reopened.Session.Project.Before !.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-            var restored = reopened.ToolDock.FloatingWindow( "find" ) !;
+            Check( reopened.ToolDock!.IsFloating( "find" ) && reopened.ToolDock.IsHidden( "inspector" ) && reopened.ToolDock.IsPinned( "validation" ) && reopened.ToolDock.RegionFor( "validation" ) == DockRegion.Left && reopened.State.LayoutPresets[ WorkspaceLayoutKind.Compare ].Docking != null && original.All( r => reopened.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+            var restored = reopened.ToolDock.FloatingWindow( "find" )!;
             Check( restored.Width <= 610 && restored.Height <= 410 && restored.Position.X >= 0 && restored.Position.Y >= 0 );
-            reopened.CloseTestSession( );
+            reopened.CloseTestSession();
         } );
         Test( "Floating tools fit new monitor work areas and retain source data while multiple tool returns preserve logical group order",
-( )=>
+() =>
         {
-            var studio = OpenStudio( );
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook( ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "view-code" );
-            var source = studio.CodeEditors[ "Revision:book.xhtml" ];
+            var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             source.Text += "<!-- monitor layout keeps draft -->";
             var draft = source.Text;
             var tabs = Find<TabControl>( studio, "StudioToolTabs" );
-            var order = tabs.Items.OfType<TabItem>( ).Select( tab=>tab.Tag as string ).ToArray( );
+            var order = tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).ToArray();
             Pump( studio.ChangeToolDockAsync( "float", "find" ) );
             Pump( studio.ChangeToolDockAsync( "float", "validation" ) );
-            var find = studio.ToolDock !.FloatingWindow( "find" ) !;
-            var validation = studio.ToolDock.FloatingWindow( "validation" ) !;
+            var find = studio.ToolDock!.FloatingWindow( "find" )!;
+            var validation = studio.ToolDock.FloatingWindow( "validation" )!;
             find.Position = new( 50000, - 50000 );
             studio.ToolDock.EnsureFloatingReachable( [ new( 0, 0, 800, 600 ) ] );
             Check( find.Position.X >= 0 && find.Position.X < 800 && find.Position.Y >= 0 && find.Position.Y < 600 && find.Width <= 800 && find.Height <= 600 && source.Text == draft );
-            find.Close( );
-            validation.Close( );
-            Dispatcher.UIThread.RunJobs( );
-            Check( tabs.Items.OfType<TabItem>( ).Select( tab=>tab.Tag as string ).SequenceEqual( order ) && source.Text == draft && ReferenceEquals( source, studio.CodeEditors[ "Revision:book.xhtml" ] ) );
-            studio.CloseTestSession( );
+            find.Close();
+            validation.Close();
+            Dispatcher.UIThread.RunJobs();
+            Check( tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( order ) && source.Text == draft && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
+            studio.CloseTestSession();
         } );
 
         Test( "Closing floating production tools returns them to their original group slot once and retains live controls and draft selection",
-( )=>
+() =>
         {
-            var studio = OpenStudio( );
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook( ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "current-html", "view-code" );
-            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Text += "<!-- float close keeps draft -->";
             editor.Select( 12, 4 );
             var draft = editor.Text;
             var tabs = Find<TabControl>( studio, "StudioToolTabs" );
-            var order = tabs.Items.OfType<TabItem>( ).Select( tab=>tab.Tag as string ).ToArray( );
+            var order = tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).ToArray();
             var find = Find<TextBox>( studio, "StudioFind" );
             for ( var attempt = 0; attempt < 3; attempt ++ )
             {
                 Execute( studio, "tool:float:find" );
-                var window = studio.ToolDock !.FloatingWindow( "find" ) !;
+                var window = studio.ToolDock!.FloatingWindow( "find" )!;
                 Execute( studio, "tool:float:find" );
                 Check( ReferenceEquals( window, studio.ToolDock.FloatingWindow( "find" ) ) );
-                window.Close( );
-                Dispatcher.UIThread.RunJobs( );
-                Check( ! studio.ToolDock.IsFloating( "find" ) && tabs.Items.OfType<TabItem>( ).Select( tab=>tab.Tag as string ).SequenceEqual( order ) && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ) && editor.Text == draft && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
+                window.Close();
+                Dispatcher.UIThread.RunJobs();
+                Check( !studio.ToolDock.IsFloating( "find" ) && tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( order ) && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ) && editor.Text == draft && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
             }
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
         } );
         Test( "Canceled owner closing keeps floating tool redocking active and search exposes every pane action without pointer dragging",
-( )=>
+() =>
         {
             var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- canceled owner close -->" );
-            studio.ConfirmChoiceOverride = ( )=>Task.FromResult( "cancel" );
-            foreach ( var action in new[ ]
+            studio.ConfirmChoiceOverride = () => Task.FromResult( "cancel" );
+            foreach ( var action in new[]
             {
                 "show",
         "left",
@@ -182,34 +182,34 @@ internal sealed partial class GuiSuite
         "hide"
             } )
             {
-                Check( studio.SearchCommandsFor( action + " find" ).Any( match=>match.Id == "tool:" + action + ":find" ) );
+                Check( studio.SearchCommandsFor( action + " find" ).Any( match => match.Id == "tool:" + action + ":find" ) );
             }
 
             Execute( studio, "tool:float:find" );
-            var window = studio.ToolDock !.FloatingWindow( "find" ) !;
-            studio.Close( );
-            Dispatcher.UIThread.RunJobs( );
+            var window = studio.ToolDock!.FloatingWindow( "find" )!;
+            studio.Close();
+            Dispatcher.UIThread.RunJobs();
             Check( studio.IsVisible && window.IsVisible && buffer.Modified );
-            window.Close( );
-            Dispatcher.UIThread.RunJobs( );
-            Check( ! studio.ToolDock.IsFloating( "find" ) && ! studio.ToolDock.IsHidden( "find" ) && buffer.Modified );
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+            Check( !studio.ToolDock.IsFloating( "find" ) && !studio.ToolDock.IsHidden( "find" ) && buffer.Modified );
             Execute( studio, "tool:right:find" );
             Check( studio.ToolDock.RegionFor( "find" ) == DockRegion.Right );
             Execute( studio, "tool:hide:find" );
             Check( studio.ToolDock.IsHidden( "find" ) );
             Execute( studio, "tool:show:find" );
-            Check( ! studio.ToolDock.IsHidden( "find" ) );
-            studio.CloseTestSession( );
+            Check( !studio.ToolDock.IsHidden( "find" ) );
+            studio.CloseTestSession();
         } );
 
         Test( "Docked hidden and floating Find keeps live draft search controls and result navigation connected",
-( )=>
+() =>
         {
-            var studio = OpenStudio( );
-            var original = NavigationBook( );
+            var studio = OpenStudio();
+            var original = NavigationBook();
             var bytes = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "current-html", "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- unique-floating-needle -->" );
@@ -220,11 +220,11 @@ internal sealed partial class GuiSuite
             Check( results.ItemCount == 1 && ReferenceEquals( field, studio.FindControl<TextBox>( "StudioFind" ) ) );
             Pump( studio.ChangeToolDockAsync( "float", "find" ) );
             field.Text = "judgement";
-            Dispatcher.UIThread.RunJobs( );
+            Dispatcher.UIThread.RunJobs();
             Pump( studio.FindTask );
-            Check( results.ItemCount > 0 && studio.ToolDock !.FloatingWindow( "find" ) !.GetVisualDescendants( ).Contains( field ) );
+            Check( results.ItemCount > 0 && studio.ToolDock!.FloatingWindow( "find" )!.GetVisualDescendants().Contains( field ) );
             field.Text = "new-hidden-needle";
-            Dispatcher.UIThread.RunJobs( );
+            Dispatcher.UIThread.RunJobs();
             Pump( studio.FindTask );
             Pump( studio.ChangeToolDockAsync( "hide", "find" ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- new-hidden-needle -->" );
@@ -232,15 +232,15 @@ internal sealed partial class GuiSuite
             Pump( studio.FindTask );
             Check( results.ItemCount == 1 && buffer.Modified && buffer.Draft.Contains( "unique-floating-needle" ) && Preserved( original, bytes ),
         $"Hidden Find result count {results.ItemCount}, {studio.State.ActiveSide}/{studio.State.ActivePath}, complete={studio.FindTask.IsCompleted}, status={Find<TextBlock>( studio, "StudioFindStatus" ).Text}" );
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
         } );
         Test( "Visible floating Find refreshes after project replacement with identical paths and unchanged session version",
-( )=>
+() =>
         {
-            var first = NavigationBook( );
-            var second = NavigationBook( );
+            var first = NavigationBook();
+            var second = NavigationBook();
             Pump( first.ReplaceDocumentSourceAsync( "book.xhtml", first.GetDocumentSource( "book.xhtml" ).Replace( "judgement", "first-project-needle" ) ) );
-            var paths = new[ ]
+            var paths = new[]
             {
                 Path.Combine( temp, "find-first-project.bookproof" ),
         Path.Combine( temp, "find-second-project.bookproof" )
@@ -250,7 +250,7 @@ internal sealed partial class GuiSuite
                 var project = new ReviewProject
                 {
                     After = index == 0 ? first:second,
-                    Workspace = new( )
+                    Workspace = new()
                     {
                         Mode = WorkMode.Edit,
                         Editor = EditorView.Code,
@@ -270,69 +270,69 @@ internal sealed partial class GuiSuite
             var version = studio.Session.ChangeVersion;
             Pump( studio.LoadProjectLiveAsync( paths[ 1 ], confirmReplacement:true ) );
             Pump( studio.FindTask );
-            Check( studio.Session.ChangeVersion == version && studio.ToolDock !.IsFloating( "find" ) && list.ItemCount == 0 );
-            studio.CloseTestSession( );
+            Check( studio.Session.ChangeVersion == version && studio.ToolDock!.IsFloating( "find" ) && list.ItemCount == 0 );
+            studio.CloseTestSession();
         } );
 
         Test( "Floating validation remains connected to profile findings and command shortcuts across project writes",
-( )=>
+() =>
         {
-            var studio = OpenStudio( );
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook( ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "validation" );
             var problems = Find<ListBox>( studio, "StudioProblems" );
-            var content = studio.ToolDock !.ContentFor( "validation" );
+            var content = studio.ToolDock!.ContentFor( "validation" );
             Pump( studio.ChangeToolDockAsync( "float", "validation" ) );
             studio.Session.Project.Profile.AllowedElements.Remove( "p" );
-            studio.Session.Touch( );
+            studio.Session.Touch();
             Execute( studio, "validation" );
             Check( problems.ItemCount > 0 && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
             var path = Path.Combine( temp, "floating-shortcut-save.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- floating shortcut save -->" );
-            var window = studio.ToolDock.FloatingWindow( "validation" ) !;
+            var window = studio.ToolDock.FloatingWindow( "validation" )!;
             window.KeyPress( Key.S, RawInputModifiers.Control, PhysicalKey.S, "s" );
             window.KeyRelease( Key.S, RawInputModifiers.Control, PhysicalKey.S, "s" );
             Pump( studio.FloatingToolCommandTask );
             var reading = ReviewProject.LoadAsync( path );
             Pump( reading );
-            Check( reading.GetAwaiter( ).GetResult( ).After !.GetDocumentSource( "book.xhtml" ).Contains( "floating shortcut save" ) && window.IsVisible && window.IsEnabled && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
-            studio.CloseTestSession( );
+            Check( reading.GetAwaiter().GetResult().After!.GetDocumentSource( "book.xhtml" ).Contains( "floating shortcut save" ) && window.IsVisible && window.IsEnabled && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
+            studio.CloseTestSession();
         } );
         Test( "Floating tool file-write locks block layout mutations and redocking close until the snapshot finishes",
-( )=>
+() =>
         {
             var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Pump( studio.ChangeToolDockAsync( "float", "find" ) );
-            var window = studio.ToolDock !.FloatingWindow( "find" ) !;
+            var window = studio.ToolDock!.FloatingWindow( "find" )!;
             var gate = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.ProjectSaveOverride = async ( project, path )=>
+            studio.ProjectSaveOverride = async ( project, path ) =>
                     {
                         await gate.Task;
                         await project.SaveAsync( path );
                     };
             var task = studio.SaveProjectToAsync( Path.Combine( temp, "floating-input-lock.bookproof" ) );
-            Check( ! window.IsEnabled );
+            Check( !window.IsEnabled );
             Pump( studio.ChangeToolDockAsync( "hide", "find" ) );
-            window.Close( );
+            window.Close();
             Check( window.IsVisible && studio.ToolDock.IsFloating( "find" ) );
-            gate.SetResult( );
+            gate.SetResult();
             Pump( task );
             Check( window.IsEnabled && window.IsVisible && studio.ToolDock.IsFloating( "find" ) );
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
         } );
 
         Test( "Production tool docking moves real panes keeps content instances and supports hiding pinning and floating without changing drafts",
-( )=>
+() =>
         {
-            var studio = OpenStudio( );
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook( ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "current-html", "view-code" );
-            var source = studio.CodeEditors[ "Revision:book.xhtml" ];
+            var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             source.Text += "<!-- retained during docking -->";
             source.Select( 16, 4 );
             var draft = source.Text;
@@ -341,28 +341,28 @@ internal sealed partial class GuiSuite
             var correction = Find<TextBox>( studio, "StudioAfterChange" );
             Pump( studio.ChangeToolDockAsync( "left", "find" ) );
             Execute( studio, "focus-find" );
-            Check( studio.ToolDock !.RegionFor( "find" ) == DockRegion.Left && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ) && find.IsFocused && ReferenceEquals( source, studio.CodeEditors[ "Revision:book.xhtml" ] ) );
+            Check( studio.ToolDock!.RegionFor( "find" ) == DockRegion.Left && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ) && find.IsFocused && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
             Pump( studio.ChangeToolDockAsync( "right", "book" ) );
             Pump( studio.ChangeToolDockAsync( "pin", "book" ) );
             Check( studio.ToolDock.IsPinned( "book" ) && studio.State.InspectorPinned && ReferenceEquals( tree, studio.FindControl<TreeView>( "StudioBookTree" ) ) );
             Pump( studio.ChangeToolDockAsync( "float", "correction" ) );
-            var floating = studio.ToolDock.FloatingWindow( "correction" ) !;
-            Check( floating.IsVisible && floating.Classes.Contains( "studio" ) && floating.GetVisualDescendants( ).Contains( correction ) );
+            var floating = studio.ToolDock.FloatingWindow( "correction" )!;
+            Check( floating.IsVisible && floating.Classes.Contains( "studio" ) && floating.GetVisualDescendants().Contains( correction ) );
             Pump( studio.ChangeToolDockAsync( "hide", "correction" ) );
             Check( studio.ToolDock.IsHidden( "correction" ) );
             Execute( studio, "focus-correction" );
-            Check( ! studio.ToolDock.IsHidden( "correction" ) && ReferenceEquals( correction, studio.FindControl<TextBox>( "StudioAfterChange" ) ) && studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && studio.CodeEditors[ "Revision:book.xhtml" ].SelectionStart == 16 && studio.CodeEditors[ "Revision:book.xhtml" ].SelectionLength == 4 );
-            studio.CloseTestSession( );
+            Check( !studio.ToolDock.IsHidden( "correction" ) && ReferenceEquals( correction, studio.FindControl<TextBox>( "StudioAfterChange" ) ) && studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 16 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 );
+            studio.CloseTestSession();
         } );
         Test( "Production tool docking preserves default hierarchy and reveals hidden panes by their stable identities after region changes",
-( )=>
+() =>
         {
             var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Check( studio.ToolDock != null && studio.ToolDock.Count( DockRegion.Left ) == 2 && studio.ToolDock.RegionFor( "inspector" ) == DockRegion.Right );
             var inspector = Find<TabControl>( studio, "StudioInspectorTabs" );
-            var dock = studio.ToolDock !;
-            foreach ( var id in new[ ]
+            var dock = studio.ToolDock!;
+            foreach ( var id in new[]
             {
                 "changes",
         "book",
@@ -375,145 +375,145 @@ internal sealed partial class GuiSuite
                 Pump( studio.ChangeToolDockAsync( "hide", id ) );
                 Check( dock.IsHidden( id ) );
                 Pump( studio.ExecuteAsync( "focus-" + id ) );
-                Check( ! dock.IsHidden( id ) );
+                Check( !dock.IsHidden( id ) );
             }
             Pump( studio.ChangeToolDockAsync( "bottom", "inspector" ) );
             Execute( studio, "focus-inspector" );
             Check( ReferenceEquals( inspector, studio.FindControl<TabControl>( "StudioInspectorTabs" ) ) && dock.IsSelected( "inspector" ) );
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
         } );
 
         Test( "Document tab reordering retains source editor identity selection focus and all valid or invalid drafts",
-( )=>
+() =>
         {
             var studio = OpenStudio( "edit" );
-            var book = NavigationBook( );
+            var book = NavigationBook();
             var bytes = Snapshot( book );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "current-html", "view-code" );
-            var source = studio.CodeEditors[ "Revision:book.xhtml" ];
+            var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             source.Text += "<!-- reorder draft -->";
             source.Select( 18, 4 );
-            source.TextArea.Focus( );
+            source.TextArea.Focus();
             var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
             var draft = source.Text;
             var prompts = 0;
-            studio.CloseDocumentChoiceOverride = _=>
+            studio.CloseDocumentChoiceOverride = _ =>
                     {
                         prompts ++;
                         return Task.FromResult( "cancel" );
                     };
             Pump( studio.MoveDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 1 ) );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[ ]
+            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
             {
                 "second.xhtml",
         "book.xhtml"
-            } ) && ReferenceEquals( source, studio.CodeEditors[ "Revision:book.xhtml" ] ) && source.SelectionStart == 18 && source.SelectionLength == 4 && source.IsKeyboardFocusWithin && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
+            } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.SelectionStart == 18 && source.SelectionLength == 4 && source.IsKeyboardFocusWithin && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
             studio.KeyPress( Key.PageUp, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             studio.KeyRelease( Key.PageUp, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             Pump( studio.DocumentTabActionTask );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[ ]
+            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
             {
                 "book.xhtml",
         "second.xhtml"
-            } ) && ReferenceEquals( source, studio.CodeEditors[ "Revision:book.xhtml" ] ) && Preserved( book, bytes ) );
-            var tab = studio.DocumentTabs.Items.OfType<TabItem>( ).First( );
-            tab.ContextMenu !.Items.OfType<MenuItem>( ).Single( item=>item.Header as string == "Move tab right" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && Preserved( book, bytes ) );
+            var tab = studio.DocumentTabs.Items.OfType<TabItem>().First();
+            tab.ContextMenu!.Items.OfType<MenuItem>().Single( item => item.Header as string == "Move tab right" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.DocumentTabActionTask );
             Check( studio.State.OpenDocuments[ BookSide.Revision ][ 1 ] == "book.xhtml" && source.Text == draft && sibling.Draft == "<invalid" );
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
         } );
         Test( "Document tab title dragging changes order without changing the active document or applying content",
-( )=>
+() =>
         {
             var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "current-html", "view-code" );
-            studio.UpdateLayout( );
-            var first = studio.DocumentTabs.Items.OfType<TabItem>( ).First( );
-            var last = studio.DocumentTabs.Items.OfType<TabItem>( ).Last( );
-            var title = ( TextBlock ) first.Header !;
-            var from = title.TranslatePoint( new( 8, title.Bounds.Height / 2 ), studio ) !.Value;
-            var to = last.TranslatePoint( new( last.Bounds.Width - 8, last.Bounds.Height / 2 ), studio ) !.Value;
-            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
+            studio.UpdateLayout();
+            var first = studio.DocumentTabs.Items.OfType<TabItem>().First();
+            var last = studio.DocumentTabs.Items.OfType<TabItem>().Last();
+            var title = ( TextBlock ) first.Header!;
+            var from = title.TranslatePoint( new( 8, title.Bounds.Height / 2 ), studio )!.Value;
+            var to = last.TranslatePoint( new( last.Bounds.Width - 8, last.Bounds.Height / 2 ), studio )!.Value;
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             studio.MouseDown( from, MouseButton.Left );
             studio.MouseMove( to );
             studio.MouseUp( to, MouseButton.Left );
             Pump( studio.DocumentTabActionTask );
-            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[ ]
+            Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
             {
                 "second.xhtml",
         "book.xhtml"
-            } ) && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.CodeEditors[ "Revision:book.xhtml" ] ) && ! studio.Session.HasDrafts );
-            studio.CloseTestSession( );
+            } ) && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.HasDrafts );
+            studio.CloseTestSession();
         } );
         Test( "Document tab opening restores cached selection keeps unrelated drafts and persists independent reordered groups",
-( )=>
+() =>
         {
-            var studio = OpenStudio( );
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook( ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "current-html", "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.CodeEditors[ "Revision:book.xhtml" ].Select( 12, 5 );
+            studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Select( 12, 5 );
             var selected = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
             var prompts = 0;
-            studio.CloseDocumentChoiceOverride = _=>
+            studio.CloseDocumentChoiceOverride = _ =>
                     {
                         prompts ++;
                         return Task.FromResult( "cancel" );
                     };
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
-            Check( prompts == 0 && studio.CodeEditors[ "Revision:book.xhtml" ].SelectionStart == 12 && studio.CodeEditors[ "Revision:book.xhtml" ].SelectionLength == 5 && sibling.Draft == "<invalid" && ! buffer.Modified );
-            sibling.Discard( );
+            Check( prompts == 0 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 5 && sibling.Draft == "<invalid" && !buffer.Modified );
+            sibling.Discard();
             Pump( studio.ReorderDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 0 ) );
             Pump( studio.ReorderDocumentTabAsync( new( BookSide.Original, "second.xhtml" ), 0 ) );
-            var revision = studio.State.OpenDocuments[ BookSide.Revision ].ToArray( );
-            var original = studio.State.OpenDocuments[ BookSide.Original ].ToArray( );
+            var revision = studio.State.OpenDocuments[ BookSide.Revision ].ToArray();
+            var original = studio.State.OpenDocuments[ BookSide.Original ].ToArray();
             var path = Path.Combine( temp, "reordered-tabs.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( revision ) && studio.State.OpenDocuments[ BookSide.Original ].SequenceEqual( original ) );
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
         } );
 
         Test( "Document close controls retain full source identity and close inactive clean tabs without changing the active draft",
-( )=>
+() =>
         {
-            var studio = OpenStudio( );
-            var original = NavigationBook( );
+            var studio = OpenStudio();
+            var original = NavigationBook();
             var bytes = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "current-html", "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- keep active draft -->" );
             var draft = buffer.Draft;
-            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Select( 12, 4 );
             var prompts = 0;
-            studio.CloseDocumentChoiceOverride = _=>
+            studio.CloseDocumentChoiceOverride = _ =>
                     {
                         prompts ++;
                         return Task.FromResult( "cancel" );
                     };
-            var tab = studio.DocumentTabs.Items.OfType<TabItem>( ).Single( tab=>tab.Tag is DocumentLocation location && location.Path == "second.xhtml" );
-            var close = tab.GetVisualDescendants( ).OfType<Button>( ).Single( button=>button.Name == "CloseDocumentButton" );
-            Check( close.IsVisible && Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( close ) !.GetName( ).Contains( "Revision document second.xhtml" ) );
+            var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( tab => tab.Tag is DocumentLocation location && location.Path == "second.xhtml" );
+            var close = tab.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "CloseDocumentButton" );
+            Check( close.IsVisible && Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( close )!.GetName().Contains( "Revision document second.xhtml" ) );
             close.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.DocumentTabActionTask );
-            Check( prompts == 0 && studio.State.ActivePath == "book.xhtml" && buffer.Modified && buffer.Draft == draft && studio.CodeEditors[ "Revision:book.xhtml" ].SelectionStart == 12 && studio.CodeEditors[ "Revision:book.xhtml" ].SelectionLength == 4 && ! studio.State.OpenDocuments[ BookSide.Revision ].Contains( "second.xhtml" ) && Preserved( original, bytes ) );
-            studio.CloseTestSession( );
+            Check( prompts == 0 && studio.State.ActivePath == "book.xhtml" && buffer.Modified && buffer.Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "second.xhtml" ) && Preserved( original, bytes ) );
+            studio.CloseTestSession();
         } );
         Test( "Document close cancel discard save and failed save preserve unrelated drafts and never remove EPUB resources",
-( )=>
+() =>
         {
             var studio = OpenStudio( "edit" );
-            var book = NavigationBook( );
+            var book = NavigationBook();
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "current-html", "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -522,67 +522,67 @@ internal sealed partial class GuiSuite
             var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
             var draft = buffer.Draft;
-            studio.CloseDocumentChoiceOverride = _=>Task.FromResult( "cancel" );
+            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( "cancel" );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( buffer.Draft == draft && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && sibling.Draft == "<invalid" );
             var saved = Path.Combine( temp, "tab-close-save.bookproof" );
-            sibling.Discard( );
+            sibling.Discard();
             Pump( studio.SaveProjectToAsync( saved ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save failure stays open -->" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
-            studio.CloseDocumentChoiceOverride = _=>Task.FromResult( "save" );
+            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( "save" );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( buffer.Modified && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && sibling.Draft == "<invalid" );
-            studio.CloseDocumentChoiceOverride = _=>Task.FromResult( "discard" );
+            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( "discard" );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
-            Check( ! buffer.Modified && sibling.Modified && sibling.Draft == "<invalid" && book.Resources.ContainsKey( "book.xhtml" ) && ! studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) );
-            sibling.Discard( );
+            Check( !buffer.Modified && sibling.Modified && sibling.Draft == "<invalid" && book.Resources.ContainsKey( "book.xhtml" ) && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) );
+            sibling.Discard();
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Pump( studio.RefreshLiveAsync( ) );
+            Pump( studio.RefreshLiveAsync() );
             Execute( studio, "view-code" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- saved before closing -->" );
-            studio.CloseDocumentChoiceOverride = _=>Task.FromResult( "save" );
+            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( "save" );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
-            Check( ! studio.Session.HasDrafts && ! studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && studio.Session.Project.After !.GetDocumentSource( "book.xhtml" ).Contains( "saved before closing" ) );
+            Check( !studio.Session.HasDrafts && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "saved before closing" ) );
             var reading = ReviewProject.LoadAsync( saved );
             Pump( reading );
-            Check( reading.GetAwaiter( ).GetResult( ).After !.GetDocumentSource( "book.xhtml" ).Contains( "saved before closing" ) );
-            studio.CloseTestSession( );
+            Check( reading.GetAwaiter().GetResult().After!.GetDocumentSource( "book.xhtml" ).Contains( "saved before closing" ) );
+            studio.CloseTestSession();
         } );
         Test( "Document close rejects a changed prompt context and supports keyboard closing the last tab without reopening it",
-( )=>
+() =>
         {
             var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook( ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "current-html", "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- first draft -->" );
-            studio.CloseDocumentChoiceOverride = _=>
+            studio.CloseDocumentChoiceOverride = _ =>
                     {
                         studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- changed while prompting -->" );
                         return Task.FromResult( "discard" );
                     };
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
-            Check( buffer.Modified && buffer.Draft.Contains( "changed while prompting" ) && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && studio.GlobalStatus.Text !.Contains( "changed" ) );
-            buffer.Discard( );
+            Check( buffer.Modified && buffer.Draft.Contains( "changed while prompting" ) && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && studio.GlobalStatus.Text!.Contains( "changed" ) );
+            buffer.Discard();
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
-            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
-            editor.TextArea.Focus( );
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            editor.TextArea.Focus();
             studio.KeyPress( Key.W, RawInputModifiers.Control, PhysicalKey.W, "w" );
             studio.KeyRelease( Key.W, RawInputModifiers.Control, PhysicalKey.W, "w" );
             Pump( studio.DocumentTabActionTask );
-            Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath == null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After !.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants( ).OfType<TextBlock>( ).Any( text=>text.Text !.Contains( "No document open" ) ) );
+            Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath == null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
             var path = Path.Combine( temp, "closed-document-view.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath == null );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Pump( studio.RefreshLiveAsync( ) );
-            Check( studio.DocumentTabs.Items.Count == 1 && studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[ ]
+            Pump( studio.RefreshLiveAsync() );
+            Check( studio.DocumentTabs.Items.Count == 1 && studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[]
             {
                 "book.xhtml"
             } ) );
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
         } );
     }
 }

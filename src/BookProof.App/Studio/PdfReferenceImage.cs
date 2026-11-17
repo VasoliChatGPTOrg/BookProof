@@ -10,27 +10,27 @@ internal sealed class PdfReferenceImage:Image
     public static readonly StyledProperty<IBrush?> RegionBrushProperty = AvaloniaProperty.Register<PdfReferenceImage, IBrush?>( nameof( RegionBrush ) );
     public IBrush? RegionBrush
     {
-        get=>GetValue( RegionBrushProperty ); set=>SetValue( RegionBrushProperty, value );
+        get => GetValue( RegionBrushProperty ); set => SetValue( RegionBrushProperty, value );
     }
     private readonly RegionOverlay _overlay;
     private PdfReferenceRegion? _region;
     internal PdfReferenceRegion? Region
     {
-        get=>_region; set
+        get => _region; set
         {
             _region = value;
-            _overlay.InvalidateVisual( );
+            _overlay.InvalidateVisual();
         }
     }
-    internal Rect RegionBounds=>_region is { } r ? new( r.X * Bounds.Width, r.Y * Bounds.Height, r.Width * Bounds.Width, r.Height * Bounds.Height ):default;
-    internal PdfReferenceImage( )
+    internal Rect RegionBounds => _region is { } r ? new( r.X * Bounds.Width, r.Y * Bounds.Height, r.Width * Bounds.Width, r.Height * Bounds.Height ):default;
+    internal PdfReferenceImage()
     {
         _overlay = new( this )
         {
             IsHitTestVisible = false
         };
         VisualChildren.Add( _overlay );
-        SizeChanged += ( _, e )=>
+        SizeChanged += ( _, e ) =>
         {
             _overlay.Measure( e.NewSize );
             _overlay.Arrange( new Rect( e.NewSize ) );
@@ -41,7 +41,7 @@ internal sealed class PdfReferenceImage:Image
         base.OnPropertyChanged( change );
         if ( change.Property == RegionBrushProperty )
         {
-            _overlay?.InvalidateVisual( );
+            _overlay?.InvalidateVisual();
         }
     }
     private sealed class RegionOverlay( PdfReferenceImage owner ):Control

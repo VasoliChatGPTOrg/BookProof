@@ -5,15 +5,13 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly Dictionary<( BookSide Side, string Path, int Index ), Control> _designAnchors = [ ];
-
     private async Task OpenExplorerLocationAsync( object? selected )
     {
         var location = selected switch
         {
-            DocumentLocation direct=>direct,
-            ExplorerHeading heading=>heading.Location,
-            _=>null
+            DocumentLocation direct => direct,
+            ExplorerHeading heading => heading.Location,
+            _ => null
         };
         if ( location == null )
             return;
@@ -28,10 +26,10 @@ public sealed partial class StudioWindow
 
             if ( buffer.Revision != landmark.Revision )
             {
-                var matches = Book.GetSourceOutline( buffer.ValidPreview ).Where( m=>location.ElementId != null ? m.Id == location.ElementId:m.Label == landmark.Label ).ToArray( );
+                var matches = Book.GetSourceOutline( buffer.ValidPreview ).Where( m => location.ElementId != null ? m.Id == location.ElementId:m.Label == landmark.Label ).ToArray();
                 if ( matches.Length != 1 )
                 {
-                    RefreshBookOutline( );
+                    RefreshBookOutline();
                     throw new InvalidOperationException( "This heading changed or is ambiguous in the current draft. The Book outline was refreshed; select the current heading again." );
                 }
                 location = location with
@@ -48,7 +46,7 @@ public sealed partial class StudioWindow
             view.Selection = new( location, location );
             view.SelectionStart = view.SelectionEnd = offset;
         }
-        await RefreshLiveAsync( );
+        await RefreshLiveAsync();
         if ( location.SourceOffset != null || location.ElementId != null )
         {
             NavigateToBookLocation( location, buffer );
@@ -64,24 +62,24 @@ public sealed partial class StudioWindow
         var reading = SourceLocation( buffer, ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
         try
         {
-            UpdateLayout( );
-            if ( State.Editor is EditorView.Code or EditorView.Split && CodeEditors.TryGetValue( location.Side + ":" + location.Path, out var editor ) )
+            UpdateLayout();
+            if ( State.Editor is EditorView.Code or EditorView.Split && Views[ location.Side ].Editors.TryGetValue( location.Path, out var editor ) )
             {
                 if ( location.SourceOffset is { } offset )
                 {
                     editor.Select( Math.Clamp( offset, 0, editor.Text.Length ), 0 );
                 }
 
-                editor.TextArea.Focus( );
+                editor.TextArea.Focus();
                 found = true;
                 RevealCodeCaret( location.Side, editor );
             }
             if ( State.Editor is EditorView.Design or EditorView.Split )
             {
                 using var model = new DesignDocument( buffer.ValidPreview, Session.BookFor( location.Side ), location.Path );
-                if ( model.BlockAtAnchor( location.ElementId, location.SourceOffset ) is { } index && _designAnchors.TryGetValue( ( location.Side, location.Path, index ), out var target ) )
+                if ( model.BlockAtAnchor( location.ElementId, location.SourceOffset ) is { } index && Views[ location.Side ].DesignBlocks.TryGetValue( ( location.Path, index ), out var target ) )
                 {
-                    target.BringIntoView( );
+                    target.BringIntoView();
                     SelectParagraph( buffer, index );
                     reading = reading with
                     {
@@ -90,7 +88,7 @@ public sealed partial class StudioWindow
                     found = true;
                 }
             }
-            UpdateLayout( );
+            UpdateLayout();
         }
         finally
         {
@@ -105,6 +103,6 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = found ? $"{location.Side} · {location.Path}" + ( location.ElementId != null ? " #" + location.ElementId:"" ) + " · location selected":
                     "This element has no visible Design block. Use Code to inspect its source.";
         NavigationChanged( location.Side, false, true );
-        QueuePositionStatus( );
+        QueuePositionStatus();
     }
 }

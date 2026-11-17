@@ -2,7 +2,7 @@ namespace BookProof.App;
 
 internal static class StudioCommandCatalog
 {
-    internal static readonly CommandDefinition[ ] Definitions = [
+    internal static readonly CommandDefinition[] Definitions = [
         new( "source-toggle-fold","Toggle current source folding","Source","Ctrl/Cmd+Shift+F" ),
         new( "source-collapse-folds","Collapse source folds","Source" ),
 new( "source-expand-folds","Expand source folds","Source" ),

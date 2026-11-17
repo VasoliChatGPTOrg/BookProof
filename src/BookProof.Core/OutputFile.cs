@@ -4,11 +4,11 @@ internal static class OutputFile
 {
     internal static void ProtectInputs( string path, IEnumerable<string?> inputs, string message )
     {
-        var comparison = OperatingSystem.IsWindows( ) || OperatingSystem.IsMacOS( )
+        var comparison = OperatingSystem.IsWindows() || OperatingSystem.IsMacOS()
             ? StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
         var resolved = ResolveLinks( Path.GetFullPath( path ) );
-        if ( inputs.Where( input=>! string.IsNullOrWhiteSpace( input ) )
-            .Any( input=>resolved.Equals( ResolveLinks( Path.GetFullPath( input ! ) ), comparison ) ) )
+        if ( inputs.Where( input => !string.IsNullOrWhiteSpace( input ) )
+            .Any( input => resolved.Equals( ResolveLinks( Path.GetFullPath( input! ) ), comparison ) ) )
         {
             throw new InvalidOperationException( message );
         }
@@ -16,7 +16,7 @@ internal static class OutputFile
 
     internal static string ResolveLinks( string full )
     {
-        var root = Path.GetPathRoot( full ) !;
+        var root = Path.GetPathRoot( full )!;
         var resolved = root;
         foreach ( var part in Path.GetRelativePath( root, full ).Split(
             [ Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar ], StringSplitOptions.RemoveEmptyEntries ) )
@@ -31,7 +31,7 @@ internal static class OutputFile
 
     internal static async Task WriteAsync( string path, Func<Stream, Task> write, Action validate, CancellationToken ct = default )
     {
-        var temporary = path + "." + Guid.NewGuid( ).ToString( "N" ) + ".tmp";
+        var temporary = path + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";
         try
         {
             await using ( var output = new FileStream( temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true ) )
@@ -39,8 +39,8 @@ internal static class OutputFile
                 await write( output );
                 await output.FlushAsync( ct );
             }
-            ct.ThrowIfCancellationRequested( );
-            validate( );
+            ct.ThrowIfCancellationRequested();
+            validate();
             File.Move( temporary, path, true );
         }
         finally

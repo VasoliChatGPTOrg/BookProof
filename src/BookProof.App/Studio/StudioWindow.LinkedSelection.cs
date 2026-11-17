@@ -9,19 +9,18 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly Dictionary<( BookSide Side, string Path ), int> _designRenderRevisions = [ ];
-    private bool CanLinkSelection( SourceBuffer buffer )=>buffer.Error == null && CodeEditors.ContainsKey( buffer.Side + ":" + buffer.Path ) &&
-        _designRenderRevisions.GetValueOrDefault( ( buffer.Side, buffer.Path ), - 1 ) == buffer.Revision;
+    private bool CanLinkSelection( SourceBuffer buffer ) => buffer.Error == null && Views[ buffer.Side ].Editors.ContainsKey( buffer.Path ) &&
+        Views[ buffer.Side ].HasCurrentDesign( buffer );
 
     private void LinkCodeSelection( SourceBuffer buffer, bool navigate = true )
     {
-        if ( _rendering || _restoringLocations || ! CanLinkSelection( buffer ) )
+        if ( _rendering || _restoringLocations || !CanLinkSelection( buffer ) )
             return;
         HighlightDesignSelection( buffer, navigate );
     }
     private void HighlightDesignSelection( SourceBuffer buffer, bool navigate = false, bool expandCaretElement = true )
     {
-        if ( buffer.Error != null || _designRenderRevisions.GetValueOrDefault( ( buffer.Side, buffer.Path ), - 1 ) != buffer.Revision )
+        if ( buffer.Error != null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
             return;
         var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
         if ( selection == null )
@@ -30,14 +29,14 @@ public sealed partial class StudioWindow
         _restoringLocations = true;
         try
         {
-            foreach ( var flow in _designAnchors.Where( p=>p.Key.Side == buffer.Side ).Select( p=>p.Value.GetVisualAncestors( ).OfType<DocumentFlowPanel>( ).FirstOrDefault( ) ).OfType<DocumentFlowPanel>( ).Distinct( ) )
+            foreach ( var flow in Views[ buffer.Side ].DesignBlocks.Select( p => p.Value.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault() ).OfType<DocumentFlowPanel>().Distinct() )
             {
                 flow.SelectElementBlock( null );
             }
 
-            if ( selection.Active.BlockIndex is not { } active || ! _designAnchors.TryGetValue( ( buffer.Side, buffer.Path, active ), out var target ) )
+            if ( selection.Active.BlockIndex is not { } active || !Views[ buffer.Side ].DesignBlocks.TryGetValue( ( buffer.Path, active ), out var target ) )
                 return;
-            target.GetVisualAncestors( ).OfType<DocumentFlowPanel>( ).FirstOrDefault( )?.SelectElementBlock( target );
+            target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectElementBlock( target );
             var model = SourceLocationModel( buffer );
             var anchor = selection.Anchor.BlockIndex ?? active;
             var first = Math.Min( anchor, active );
@@ -45,9 +44,9 @@ public sealed partial class StudioWindow
             var backward = selection.Direction == SelectionDirection.Backward;
             var start = backward ? selection.Active:selection.Anchor;
             var end = backward ? selection.Anchor:selection.Active;
-            foreach ( var ( key, control ) in _designAnchors.Where( p=>p.Key.Side == buffer.Side && p.Key.Path == buffer.Path ) )
+            foreach ( var ( key, control ) in Views[ buffer.Side ].DesignBlocks.Where( p => p.Key.Path == buffer.Path ) )
             {
-                var display = control as SelectableTextBlock ?? ( control as Grid )?.Children.OfType<SelectableTextBlock>( ).FirstOrDefault( );
+                var display = control as SelectableTextBlock ?? ( control as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
                 if ( display == null )
                     continue;
                 if ( key.Index < first || key.Index > last )
@@ -61,9 +60,9 @@ public sealed partial class StudioWindow
                 display.SelectionEnd = backward ? a:b;
             }
             if ( expandCaretElement && selection.Direction == SelectionDirection.None && selection.Active.SourceOffset is { } offset && model.ElementAtSourceOffset( offset ) is { } inline &&
-                inline != model.Blocks[ active ] && inline.Ancestors<IElement>( ).Contains( model.Blocks[ active ] ) && inline.SourceReference?.Position.Index is { } opening )
+                inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && inline.SourceReference?.Position.Index is { } opening )
             {
-                var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>( ).FirstOrDefault( );
+                var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
                 var begin = model.LocationAtSource( buffer.Side, buffer.Path, opening ).TextOffset;
                 if ( display != null )
                 {
@@ -73,10 +72,10 @@ public sealed partial class StudioWindow
             }
             if ( navigate )
             {
-                target.BringIntoView( );
+                target.BringIntoView();
             }
 
-            UpdateLayout( );
+            UpdateLayout();
         }
         finally
         {
@@ -85,7 +84,7 @@ public sealed partial class StudioWindow
     }
     private void LinkDesignSelection( SourceBuffer buffer, bool navigate = true )
     {
-        if ( _rendering || _restoringLocations || ! CanLinkSelection( buffer ) )
+        if ( _rendering || _restoringLocations || !CanLinkSelection( buffer ) )
             return;
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var selection = view.Selection;
@@ -93,11 +92,11 @@ public sealed partial class StudioWindow
             return;
         if ( selection.Active.BlockIndex == null && selection.Active.ElementId == null )
             return;
-        var code = CodeEditors[ buffer.Side + ":" + buffer.Path ];
+        var code = Views[ buffer.Side ].Editors[ buffer.Path ];
         var model = SourceLocationModel( buffer );
         var backward = selection.Direction == SelectionDirection.Backward;
         var anchor = model.SourceOffsetAtLocation( selection.Anchor, backward );
-        var active = model.SourceOffsetAtLocation( selection.Active, ! backward && selection.Direction != SelectionDirection.None );
+        var active = model.SourceOffsetAtLocation( selection.Active, !backward && selection.Direction != SelectionDirection.None );
         if ( anchor == null || active == null )
             return;
         var restore = _restoringLocations;
@@ -119,12 +118,12 @@ public sealed partial class StudioWindow
             {
                 RevealCodeCaret( buffer.Side, code );
             }
-            if ( selection.Active.BlockIndex is { } block && _designAnchors.TryGetValue( ( buffer.Side, buffer.Path, block ), out var target ) )
+            if ( selection.Active.BlockIndex is { } block && Views[ buffer.Side ].DesignBlocks.TryGetValue( ( buffer.Path, block ), out var target ) )
             {
-                target.GetVisualAncestors( ).OfType<DocumentFlowPanel>( ).FirstOrDefault( )?.SelectElementBlock( target );
+                target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectElementBlock( target );
             }
 
-            UpdateLayout( );
+            UpdateLayout();
         }
         finally
         {
@@ -135,9 +134,9 @@ public sealed partial class StudioWindow
     {
         SourceFeatures.GetValueOrDefault( code )?.Reveal( code.SelectionStart, code.SelectionLength );
         code.ScrollTo( code.TextArea.Caret.Line, code.TextArea.Caret.Column );
-        if ( _codeBookScrolls.TryGetValue( side, out var outer ) && outer.Content is Control content )
+        if ( Views[ side ].CodeScroll is { Content:Control content } outer )
         {
-            UpdateLayout( );
+            UpdateLayout();
             var textView = code.TextArea.TextView;
             var point = textView.GetVisualPosition( code.TextArea.Caret.Position, VisualYPosition.LineMiddle ) - textView.ScrollOffset;
             if ( textView.TranslatePoint( point, content ) is { } caret )

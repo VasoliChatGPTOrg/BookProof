@@ -12,16 +12,16 @@ namespace BookProof.Core;
 
 public sealed record NamedStyle( string Id, string Name, string? Tag, string ClassName, Dictionary<string, string> Properties )
 {
-    public override string ToString( )=>Name;
-    [ JsonIgnore ] public string Selector=>( Tag ?? "" ) + "." + CssIdentifier( ClassName );
-    [ JsonIgnore ] public string Css=>Rule( Selector );
-    internal string Rule( string selector )=>selector + " {\n" + string.Join( "\n", Properties.OrderBy( p=>p.Key, StringComparer.Ordinal ).Select( p=>$"  {p.Key}: {p.Value};" ) ) + "\n}";
+    public override string ToString() => Name;
+    [ JsonIgnore ] public string Selector => ( Tag ?? "" ) + "." + CssIdentifier( ClassName );
+    [ JsonIgnore ] public string Css => Rule( Selector );
+    internal string Rule( string selector ) => selector + " {\n" + string.Join( "\n", Properties.OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => $"  {p.Key}: {p.Value};" ) ) + "\n}";
 
     public static string CssIdentifier( string value )
     {
-        var output = new StringBuilder( );
+        var output = new StringBuilder();
         var index = 0;
-        foreach ( var rune in value.EnumerateRunes( ) )
+        foreach ( var rune in value.EnumerateRunes() )
         {
             if ( rune.Value >= 128 || rune.Value is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or '_' || index > 0 && rune.Value is >= '0' and <= '9' or '-' )
             {
@@ -34,7 +34,7 @@ public sealed record NamedStyle( string Id, string Name, string? Tag, string Cla
 
             index ++;
         }
-        return output.ToString( );
+        return output.ToString();
     }
 }
 
@@ -44,31 +44,28 @@ public static class BookStyles
     private const string Header = "/* BookProof named styles v2\n";
     private const string LegacyHeader = "/* BookProof named styles v1\n";
     private static readonly HashSet<string> Tags = [ "p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote" ];
-    public static IReadOnlyList<NamedStyle> Defaults
-    {
-        get;
-    } = CreateDefaults( );
+    public static IReadOnlyList<NamedStyle> Defaults { get; } = CreateDefaults();
 
     public static IReadOnlyList<NamedStyle> Catalog( Book book )
     {
         var managed = ReadManaged( book ).Styles;
-        var result = Defaults.Select( s=>managed.FirstOrDefault( m=>m.Id == s.Id ) ?? Copy( s ) ).ToList( );
-        result.AddRange( managed.Where( s=>result.All( r=>r.Id != s.Id ) ) );
-        var classes = book.AllDocuments.SelectMany( d=>DesignDocument.GetBlocks( d.Dom ) ).SelectMany( e=>e.ClassList.Select( token=>( Token:token, Tag:e.LocalName ) ) ).GroupBy( x=>x.Token, StringComparer.Ordinal ).OrderBy( g=>g.Key, StringComparer.Ordinal );
+        var result = Defaults.Select( s => managed.FirstOrDefault( m => m.Id == s.Id ) ?? Copy( s ) ).ToList();
+        result.AddRange( managed.Where( s => result.All( r => r.Id != s.Id ) ) );
+        var classes = book.AllDocuments.SelectMany( d => DesignDocument.GetBlocks( d.Dom ) ).SelectMany( e => e.ClassList.Select( token => ( Token:token, Tag:e.LocalName ) ) ).GroupBy( x => x.Token, StringComparer.Ordinal ).OrderBy( g => g.Key, StringComparer.Ordinal );
         var rules = ReadSimpleRules( book );
         foreach ( var group in classes )
         {
             var token = group.Key;
-            if ( result.Any( s=>s.ClassName == token ) )
+            if ( result.Any( s => s.ClassName == token ) )
                 continue;
-            var tags = group.Select( x=>x.Tag ).Distinct( StringComparer.Ordinal ).ToArray( );
+            var tags = group.Select( x => x.Tag ).Distinct( StringComparer.Ordinal ).ToArray();
             var tag = tags.Length == 1 && Tags.Contains( tags[ 0 ] ) ? tags[ 0 ]:null;
-            var style = new NamedStyle( "class:" + token, token, tag, token, [ ] );
-            foreach ( var selector in new[ ]
+            var style = new NamedStyle( "class:" + token, token, tag, token, [] );
+            foreach ( var selector in new[]
             {
                 "." + NamedStyle.CssIdentifier( token ),
                 style.Selector
-            }.Distinct( ) )
+            }.Distinct() )
             {
                 if ( rules.TryGetValue( selector, out var properties ) )
                 {
@@ -87,23 +84,23 @@ public static class BookStyles
     private static Dictionary<string, Dictionary<string, string>> ReadSimpleRules( Book book )
     {
         var result = new Dictionary<string, Dictionary<string, string>>( StringComparer.Ordinal );
-        var parser = new CssParser( );
-        foreach ( var css in book.AllDocuments.SelectMany( d=>d.Dom.QuerySelectorAll( "style" ) ).Select( s=>s.TextContent ).Distinct( StringComparer.Ordinal ) )
+        var parser = new CssParser();
+        foreach ( var css in book.AllDocuments.SelectMany( d => d.Dom.QuerySelectorAll( "style" ) ).Select( s => s.TextContent ).Distinct( StringComparer.Ordinal ) )
         {
-            foreach ( var rule in parser.ParseStyleSheet( css ).Rules.OfType<ICssStyleRule>( ) )
+            foreach ( var rule in parser.ParseStyleSheet( css ).Rules.OfType<ICssStyleRule>() )
             {
-                foreach ( var selector in rule.SelectorText.Split( ',' ).Select( s=>s.Trim( ) ) )
+                foreach ( var selector in rule.SelectorText.Split( ',' ).Select( s => s.Trim() ) )
                 {
-                    if ( ! result.TryGetValue( selector, out var values ) )
+                    if ( !result.TryGetValue( selector, out var values ) )
                     {
-                        result[ selector ] = values = [ ];
+                        result[ selector ] = values = [];
                     }
 
                     foreach ( var property in rule.Style )
                     {
                         try
                         {
-                            var safe = Validate( new( "import", "Imported style", null, "import", new( )
+                            var safe = Validate( new( "import", "Imported style", null, "import", new()
                             {
                                 [ property.Name ] = property.Value
                             } ) );
@@ -120,7 +117,7 @@ public static class BookStyles
         return result;
     }
 
-    public static NamedStyle Copy( NamedStyle style )=>style with
+    public static NamedStyle Copy( NamedStyle style ) => style with
     {
         Properties = new( style.Properties, StringComparer.Ordinal )
     };
@@ -132,12 +129,12 @@ public static class BookStyles
             throw new InvalidDataException( "A style needs a name of at most 100 characters and a stable ID." );
         }
 
-        if ( style.Tag != null && ! Tags.Contains( style.Tag ) )
+        if ( style.Tag != null && !Tags.Contains( style.Tag ) )
         {
             throw new InvalidDataException( "Unsupported paragraph style tag." );
         }
 
-        if ( string.IsNullOrWhiteSpace( style.ClassName ) || style.ClassName.Any( c=>char.IsWhiteSpace( c ) || char.IsControl( c ) ) || style.ClassName.Length > 150 )
+        if ( string.IsNullOrWhiteSpace( style.ClassName ) || style.ClassName.Any( c => char.IsWhiteSpace( c ) || char.IsControl( c ) ) || style.ClassName.Length > 150 )
         {
             throw new InvalidDataException( "A style needs a single valid class token." );
         }
@@ -145,24 +142,24 @@ public static class BookStyles
         var normalized = new Dictionary<string, string>( StringComparer.Ordinal );
         foreach ( var ( property, raw ) in style.Properties )
         {
-            var value = raw.Trim( );
+            var value = raw.Trim();
             var length = Regex.IsMatch( value, @"^-?(?:\d+(?:\.\d+)?|\.\d+)(?:em|rem|pt|px|%)$", RegexOptions.CultureInvariant ) || value == "0";
-            var positiveLength = length && ! value.StartsWith( '-' );
+            var positiveLength = length && !value.StartsWith( '-' );
             var valid = property switch
             {
-                "font-family"=>Regex.IsMatch( value, "^(?:[\\p{L}_][\\p{L}\\p{N}_ -]*|'[\\p{L}\\p{N}_ -]+'|\"[\\p{L}\\p{N}_ -]+\")(?:\\s*,\\s*(?:[\\p{L}_][\\p{L}\\p{N}_ -]*|'[\\p{L}\\p{N}_ -]+'|\"[\\p{L}\\p{N}_ -]+\"))*$" ),
-                "font-size"=>positiveLength && value != "0",
-                "font-weight"=>value is "normal" or "bold" || Regex.IsMatch( value, "^[1-9]00$" ),
-                "font-style"=>value is "normal" or "italic" or "oblique",
-                "text-decoration"=>value is "none" or "underline" or "line-through" or "underline line-through",
-                "text-align"=>value is "left" or "center" or "right" or "justify" or "start" or "end",
-                "color" or "background-color"=>Regex.IsMatch( value, "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" ) || value is "transparent" or "black" or "white",
-                "line-height"=>positiveLength || value == "normal" || decimal.TryParse( value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number ) && number > 0,
-                "text-indent"=>length,
-                "margin-top" or "margin-bottom" or "margin-left" or "margin-right"=>positiveLength,
-                _=>false
+                "font-family" => Regex.IsMatch( value, "^(?:[\\p{L}_][\\p{L}\\p{N}_ -]*|'[\\p{L}\\p{N}_ -]+'|\"[\\p{L}\\p{N}_ -]+\")(?:\\s*,\\s*(?:[\\p{L}_][\\p{L}\\p{N}_ -]*|'[\\p{L}\\p{N}_ -]+'|\"[\\p{L}\\p{N}_ -]+\"))*$" ),
+                "font-size" => positiveLength && value != "0",
+                "font-weight" => value is "normal" or "bold" || Regex.IsMatch( value, "^[1-9]00$" ),
+                "font-style" => value is "normal" or "italic" or "oblique",
+                "text-decoration" => value is "none" or "underline" or "line-through" or "underline line-through",
+                "text-align" => value is "left" or "center" or "right" or "justify" or "start" or "end",
+                "color" or "background-color" => Regex.IsMatch( value, "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" ) || value is "transparent" or "black" or "white",
+                "line-height" => positiveLength || value == "normal" || decimal.TryParse( value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number ) && number > 0,
+                "text-indent" => length,
+                "margin-top" or "margin-bottom" or "margin-left" or "margin-right" => positiveLength,
+                _ => false
             };
-            if ( ! valid )
+            if ( !valid )
             {
                 throw new InvalidDataException( $"Unsupported {property} value: {value}" );
             }
@@ -171,41 +168,41 @@ public static class BookStyles
         }
         return style with
         {
-            Name = style.Name.Trim( ),
+            Name = style.Name.Trim(),
             Properties = normalized
         };
     }
 
     public static string Save( Book book, NamedStyle requested )
     {
-        if ( ! book.IsEpub )
+        if ( !book.IsEpub )
         {
             throw new InvalidOperationException( "Named styles can only change the revision EPUB." );
         }
 
         var style = Validate( requested );
         var managed = ReadManaged( book );
-        if ( managed.Styles.Any( s=>s.Id != style.Id && s.ClassName == style.ClassName ) )
+        if ( managed.Styles.Any( s => s.Id != style.Id && s.ClassName == style.ClassName ) )
         {
             throw new InvalidDataException( "Another named style already owns this class." );
         }
 
-        var styles = managed.Styles.Where( s=>s.Id != style.Id ).Append( style ).OrderBy( s=>s.Id, StringComparer.Ordinal ).ToList( );
+        var styles = managed.Styles.Where( s => s.Id != style.Id ).Append( style ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
         var path = managed.Path ?? NewPath( book );
         book.Resources[ path ] = Encoding.UTF8.GetBytes( Serialize( styles ) );
-        var package = Book.ReadXml( book.Resources[ book.PackagePath ! ] );
-        var manifest = package.Descendants( ).First( e=>e.Name.LocalName == "manifest" );
-        if ( ! manifest.Elements( ).Any( e=>Book.ResolvePath( book.PackagePath !, ( string? ) e.Attribute( "href" ) ?? "" ) == path ) )
+        var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
+        var manifest = package.Descendants().First( e => e.Name.LocalName == "manifest" );
+        if ( !manifest.Elements().Any( e => Book.ResolvePath( book.PackagePath!, ( string? ) e.Attribute( "href" ) ?? "" ) == path ) )
         {
             var id = "bookproof-styles";
             var suffix = 1;
-            while ( manifest.Elements( ).Any( e=>( string? ) e.Attribute( "id" ) == id ) )
+            while ( manifest.Elements().Any( e => ( string? ) e.Attribute( "id" ) == id ) )
             {
                 id = "bookproof-styles-" + suffix ++;
             }
 
-            manifest.Add( new XElement( manifest.Name.Namespace + "item", new XAttribute( "id", id ), new XAttribute( "href", Relative( book.PackagePath !, path ) ), new XAttribute( "media-type", "text/css" ) ) );
-            book.Resources[ book.PackagePath ! ] = Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) );
+            manifest.Add( new XElement( manifest.Name.Namespace + "item", new XAttribute( "id", id ), new XAttribute( "href", Relative( book.PackagePath!, path ) ), new XAttribute( "media-type", "text/css" ) ) );
+            book.Resources[ book.PackagePath! ] = Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) );
         }
         foreach ( var document in book.AllDocuments )
         {
@@ -214,7 +211,7 @@ public static class BookStyles
                 throw new InvalidDataException( document.Path + " needs an XHTML head for its stylesheet link." );
             }
 
-            if ( ! document.Dom.QuerySelectorAll( "link[rel~='stylesheet'][href]" ).Any( e=>! Book.IsRemote( e.GetAttribute( "href" ) ! ) && Book.ResolvePath( document.Path, e.GetAttribute( "href" ) ! ) == path ) )
+            if ( !document.Dom.QuerySelectorAll( "link[rel~='stylesheet'][href]" ).Any( e => !Book.IsRemote( e.GetAttribute( "href" )! ) && Book.ResolvePath( document.Path, e.GetAttribute( "href" )! ) == path ) )
             {
                 var link = document.Dom.CreateElement( "link" );
                 link.SetAttribute( "rel", "stylesheet" );
@@ -229,7 +226,7 @@ public static class BookStyles
 
     internal static void Apply( Book book, string path, int index, NamedStyle style )
     {
-        var document = book.AllDocuments.FirstOrDefault( d=>d.Path == path ) ?? throw new InvalidDataException( "Select an XHTML paragraph." );
+        var document = book.AllDocuments.FirstOrDefault( d => d.Path == path ) ?? throw new InvalidDataException( "Select an XHTML paragraph." );
         var blocks = DesignDocument.GetBlocks( document.Dom );
         if ( index < 0 || index >= blocks.Count )
         {
@@ -267,7 +264,7 @@ public static class BookStyles
                 element = replacement;
             }
         }
-        var owned = ReadManaged( book ).Styles.Select( s=>s.ClassName ).Concat( Defaults.Select( s=>s.ClassName ) ).Where( c=>c.StartsWith( "bp-", StringComparison.Ordinal ) ).ToArray( );
+        var owned = ReadManaged( book ).Styles.Select( s => s.ClassName ).Concat( Defaults.Select( s => s.ClassName ) ).Where( c => c.StartsWith( "bp-", StringComparison.Ordinal ) ).ToArray();
         foreach ( var token in owned )
         {
             element.ClassList.Remove( token );
@@ -275,7 +272,7 @@ public static class BookStyles
 
         element.ClassList.Add( style.ClassName );
         document.Dirty = true;
-        if ( style.Properties.Count > 0 || ! style.Id.StartsWith( "class:", StringComparison.Ordinal ) )
+        if ( style.Properties.Count > 0 || !style.Id.StartsWith( "class:", StringComparison.Ordinal ) )
         {
             Save( book, style );
         }
@@ -283,12 +280,12 @@ public static class BookStyles
 
     private static ( string? Path, List<NamedStyle> Styles ) ReadManaged( Book book )
     {
-        foreach ( var ( path, bytes ) in book.Resources.Where( r=>r.Key.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) ) )
+        foreach ( var ( path, bytes ) in book.Resources.Where( r => r.Key.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) ) )
         {
             var css = Encoding.UTF8.GetString( bytes );
             var legacy = css.StartsWith( LegacyHeader, StringComparison.Ordinal );
             var header = legacy ? LegacyHeader:Header;
-            if ( ! css.StartsWith( header, StringComparison.Ordinal ) )
+            if ( !css.StartsWith( header, StringComparison.Ordinal ) )
                 continue;
             var end = css.IndexOf( "\n*/", header.Length, StringComparison.Ordinal );
             if ( end < 0 )
@@ -299,36 +296,36 @@ public static class BookStyles
             List<NamedStyle> styles;
             try
             {
-                styles = JsonSerializer.Deserialize<List<NamedStyle>>( css[ header.Length .. end ] ) ?? throw new JsonException( );
+                styles = JsonSerializer.Deserialize<List<NamedStyle>>( css[ header.Length .. end ] ) ?? throw new JsonException();
             }
             catch ( JsonException ex )
             {
                 throw new InvalidDataException( "The named styles catalog is damaged: " + path, ex );
             }
-            styles = styles.Select( Validate ).OrderBy( s=>s.Id, StringComparer.Ordinal ).ToList( );
-            if ( styles.Select( s=>s.Id ).Distinct( ).Count( ) != styles.Count || styles.Select( s=>s.ClassName ).Distinct( ).Count( ) != styles.Count || css != Serialize( styles, legacy ) )
+            styles = styles.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
+            if ( styles.Select( s => s.Id ).Distinct().Count() != styles.Count || styles.Select( s => s.ClassName ).Distinct().Count() != styles.Count || css != Serialize( styles, legacy ) )
             {
                 throw new InvalidDataException( "The generated named stylesheet was changed outside the style editor; preserve and review it in source before editing styles: " + path );
             }
 
             return ( path, styles );
         }
-        return ( null, [ ] );
+        return ( null, [] );
     }
 
     private static string Serialize( List<NamedStyle> styles, bool legacy = false )
     {
         // Escape slashes so user-defined names can never terminate the metadata comment.
-        var metadata = JsonSerializer.Serialize( styles.Select( s=>s with
+        var metadata = JsonSerializer.Serialize( styles.Select( s => s with
         {
-            Properties = s.Properties.OrderBy( p=>p.Key, StringComparer.Ordinal ).ToDictionary( )
+            Properties = s.Properties.OrderBy( p => p.Key, StringComparer.Ordinal ).ToDictionary()
         } ) ).Replace( "/", "\\u002F" );
-        return ( legacy ? LegacyHeader:Header ) + metadata + "\n*/\n\n" + string.Join( "\n\n", styles.Select( s=>legacy ? s.Rule( "." + NamedStyle.CssIdentifier( s.ClassName ) ):s.Css ) ) + "\n";
+        return ( legacy ? LegacyHeader:Header ) + metadata + "\n*/\n\n" + string.Join( "\n\n", styles.Select( s => legacy ? s.Rule( "." + NamedStyle.CssIdentifier( s.ClassName ) ):s.Css ) ) + "\n";
     }
 
     private static string NewPath( Book book )
     {
-        var directory = book.PackagePath !.Contains( '/' ) ? book.PackagePath[ .. ( book.PackagePath.LastIndexOf( '/' ) + 1 ) ]:"";
+        var directory = book.PackagePath!.Contains( '/' ) ? book.PackagePath[ .. ( book.PackagePath.LastIndexOf( '/' ) + 1 ) ]:"";
         var path = directory + "Styles/bookproof.css";
         var suffix = 1;
         while ( book.Resources.ContainsKey( path ) )
@@ -352,7 +349,7 @@ public static class BookStyles
         return string.Concat( Enumerable.Repeat( "../", origin.Length - shared ) ) + string.Join( '/', target.Skip( shared ).Select( Uri.EscapeDataString ) );
     }
 
-    private static IReadOnlyList<NamedStyle> CreateDefaults( )
+    private static IReadOnlyList<NamedStyle> CreateDefaults()
     {
         var styles = new List<NamedStyle>
         {
@@ -360,7 +357,7 @@ public static class BookStyles
 "Body text",
 "p",
 "bp-body",
-new( )
+new()
             {
                 [ "font-family" ] = "Georgia, serif",
     [ "font-size" ] = "1em",
@@ -373,7 +370,7 @@ new( )
     [ "margin-bottom" ] = "0.5em"
             } )
         };
-        var sizes = new[ ]
+        var sizes = new[]
         {
             "2em",
             "1.6em",
@@ -388,7 +385,7 @@ new( )
 "Heading " + i,
 "h" + i,
 "bp-heading-" + i,
-new( )
+new()
 {
     [ "font-size" ] = sizes[ i - 1 ],
     [ "font-weight" ] = "bold",
@@ -404,7 +401,7 @@ new( )
 "Quote",
 "blockquote",
 "bp-quote",
-new( )
+new()
 {
     [ "font-style" ] = "italic",
     [ "text-indent" ] = "0",
@@ -417,7 +414,7 @@ new( )
 "Subtitle",
 "p",
 "bp-subtitle",
-new( )
+new()
 {
     [ "font-style" ] = "italic",
     [ "font-size" ] = "1.2em",

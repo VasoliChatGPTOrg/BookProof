@@ -20,7 +20,7 @@ internal readonly record struct SourceSelection( int Anchor, int Active )
         editor.CaretOffset = Active;
         if ( focus )
         {
-            editor.TextArea.Focus( );
+            editor.TextArea.Focus();
         }
     }
 

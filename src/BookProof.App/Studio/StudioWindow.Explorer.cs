@@ -10,13 +10,13 @@ internal sealed record ExplorerHeading( DocumentLocation Location, string Label,
 public sealed partial class StudioWindow
 {
     private ExplorerResource? _inspectedResource;
-    private void RefreshBookOutline( )
+    private void RefreshBookOutline()
     {
         var rendering = _rendering;
         _rendering = true;
         try
         {
-            RefreshBookExplorer( );
+            RefreshBookExplorer();
         }
         finally
         {
@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
     }
     private static IEnumerable<TreeViewItem> ExplorerNodes( ItemsControl parent )
     {
-        foreach ( var item in parent.Items.OfType<TreeViewItem>( ) )
+        foreach ( var item in parent.Items.OfType<TreeViewItem>() )
         {
             yield return item;
             foreach ( var child in ExplorerNodes( item ) )
@@ -34,10 +34,10 @@ public sealed partial class StudioWindow
             }
         }
     }
-    private void RefreshBookExplorer( )
+    private void RefreshBookExplorer()
     {
-        var tree = this.FindControl<TreeView>( "StudioBookTree" ) !;
-        var expanded = ExplorerNodes( tree ).Where( n=>n.IsExpanded && n.Tag != null ).Select( n=>n.Tag ! ).ToHashSet( );
+        var tree = this.FindControl<TreeView>( "StudioBookTree" )!;
+        var expanded = ExplorerNodes( tree ).Where( n => n.IsExpanded && n.Tag != null ).Select( n => n.Tag! ).ToHashSet();
         var initial = tree.ItemCount == 0;
         var selected = ( tree.SelectedItem as TreeViewItem )?.Tag;
         if ( selected is ExplorerResource && _inspectedResource == null )
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
         }
 
         selected ??= State.ActivePath == null ? null:new DocumentLocation( State.ActiveSide, State.ActivePath );
-        tree.Items.Clear( );
+        tree.Items.Clear();
         TreeViewItem Branch( string text, string key, bool defaultExpanded = false, int depth = 2 )
         {
             var branch = new TreeViewItem
@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
             ToolTip.SetTip( branch, text );
             return branch;
         }
-        foreach ( var ( side, book ) in new[ ]
+        foreach ( var ( side, book ) in new[]
         {
             ( BookSide.Revision, Session.Project.After ),
             ( BookSide.Original, Session.Project.Before )
@@ -69,16 +69,16 @@ public sealed partial class StudioWindow
                 continue;
             var root = Branch( side + " · " + book.Name + ( side == BookSide.Original ? " · Read-only":"" ), side + ":root", true, 1 );
             AutomationProperties.SetName( root, side + " book " + book.Name + ( side == BookSide.Original ? ", read only":"" ) );
-            var catalog = book.GetResourceCatalog( );
-            foreach ( var group in Enum.GetValues<ResourceGroup>( ) )
+            var catalog = book.GetResourceCatalog();
+            foreach ( var group in Enum.GetValues<ResourceGroup>() )
             {
-                var resources = catalog.Where( r=>r.Group == group ).ToArray( );
-                var label = group == ResourceGroup.Package ? "Package and navigation":group.ToString( );
+                var resources = catalog.Where( r => r.Group == group ).ToArray();
+                var label = group == ResourceGroup.Package ? "Package and navigation":group.ToString();
                 var folder = Branch( $"{label} ({resources.Length})", side + ":group:" + group, group == ResourceGroup.Text );
                 foreach ( var resource in resources )
                 {
                     var location = new DocumentLocation( side, resource.Path );
-                    var readOnly = side == BookSide.Original || ! resource.IsContent;
+                    var readOnly = side == BookSide.Original || !resource.IsContent;
                     var role = readOnly ? "Read-only":"Editable revision";
                     var title = ( resource.SpineIndex is { } index ? $"{index:00} · ":resource.IsContent ? "Auxiliary · ":"" ) + resource.Path;
                     var file = new TreeViewItem
@@ -92,7 +92,7 @@ public sealed partial class StudioWindow
                     Describe( file, description );
                     if ( resource.IsContent )
                     {
-                        var source = Session.Buffers.FirstOrDefault( b=>b.Side == side && b.Path == resource.Path )?.ValidPreview ?? book.GetDocumentSource( resource.Path );
+                        var source = Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == resource.Path )?.ValidPreview ?? book.GetDocumentSource( resource.Path );
                         foreach ( var mark in Book.GetSourceOutline( source ) )
                         {
                             var heading = new TreeViewItem
@@ -105,7 +105,7 @@ public sealed partial class StudioWindow
                                     SourceOffset = mark.Offset
                                 },
 mark.Label,
-                                Session.Buffers.FirstOrDefault( b=>b.Side == side && b.Path == resource.Path )?.Revision ?? 0 )
+                                Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == resource.Path )?.Revision ?? 0 )
                             };
                             AutomationProperties.SetName( heading, $"{side} · {resource.Path} · {mark.Label} · source line {mark.Line} · {role}" );
                             file.Items.Add( heading );
@@ -126,7 +126,7 @@ mark.Kind == SourceLandmarkKind.PrintedPage ? $"Printed EPUB label: {mark.Printe
                 tree.SelectedItem = item;
                 return true;
             }
-            var contains = item.Items.OfType<TreeViewItem>( ).Any( Restore );
+            var contains = item.Items.OfType<TreeViewItem>().Any( Restore );
             if ( contains )
             {
                 item.IsExpanded = true;
@@ -134,7 +134,7 @@ mark.Kind == SourceLandmarkKind.PrintedPage ? $"Printed EPUB label: {mark.Printe
 
             return contains;
         }
-        foreach ( var root in tree.Items.OfType<TreeViewItem>( ) )
+        foreach ( var root in tree.Items.OfType<TreeViewItem>() )
         {
             Restore( root );
         }
@@ -148,29 +148,29 @@ mark.Kind == SourceLandmarkKind.PrintedPage ? $"Printed EPUB label: {mark.Printe
     private void ShowResourceInspection( ExplorerResource selected, bool reveal = true )
     {
         var book = Session.BookFor( selected.Side );
-        var resource = book?.GetResourceCatalog( ).FirstOrDefault( r=>r.Path == selected.Path );
+        var resource = book?.GetResourceCatalog().FirstOrDefault( r => r.Path == selected.Path );
         if ( resource == null )
         {
-            ClearResourceInspection( );
+            ClearResourceInspection();
             return;
         }
         _inspectedResource = selected;
-        var details = this.FindControl<SelectableTextBlock>( "StudioResourceDetails" ) !;
-        details.Text = $"{selected.Side} · {book !.Name}\n\n{resource.Path}\n\n{resource.Group}\n{resource.MediaType}\n{resource.ByteLength:N0} committed bytes\n\nRead-only resource metadata\nPreview and replacement unavailable.";
+        var details = this.FindControl<SelectableTextBlock>( "StudioResourceDetails" )!;
+        details.Text = $"{selected.Side} · {book!.Name}\n\n{resource.Path}\n\n{resource.Group}\n{resource.MediaType}\n{resource.ByteLength:N0} committed bytes\n\nRead-only resource metadata\nPreview and replacement unavailable.";
         details.IsVisible = true;
-        this.FindControl<TextBlock>( "StudioParagraphStructure" ) !.IsVisible = false;
-        if ( ! reveal )
+        this.FindControl<TextBlock>( "StudioParagraphStructure" )!.IsVisible = false;
+        if ( !reveal )
             return;
         State.InspectorHidden = false;
         State.InspectorPinned = true;
-        ApplyResponsiveWorkspace( );
-        this.FindControl<TabControl>( "StudioInspectorTabs" ) !.SelectedIndex = 1;
+        ApplyResponsiveWorkspace();
+        this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex = 1;
         GlobalStatus.Text = $"{selected.Side} · {resource.Path} · resource metadata in Inspector";
     }
-    private void ClearResourceInspection( )
+    private void ClearResourceInspection()
     {
         _inspectedResource = null;
-        this.FindControl<SelectableTextBlock>( "StudioResourceDetails" ) !.IsVisible = false;
-        this.FindControl<TextBlock>( "StudioParagraphStructure" ) !.IsVisible = true;
+        this.FindControl<SelectableTextBlock>( "StudioResourceDetails" )!.IsVisible = false;
+        this.FindControl<TextBlock>( "StudioParagraphStructure" )!.IsVisible = true;
     }
 }

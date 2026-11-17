@@ -6,35 +6,14 @@ public enum WorkspaceLayoutKind
 }
 public sealed class WorkspaceToolLayout
 {
-    public double NavigatorWidth
-    {
-        get; set;
-    } = 260;
-    public double InspectorWidth
-    {
-        get; set;
-    } = 250;
-    public double BottomHeight
-    {
-        get; set;
-    } = 150;
-    public bool BottomVisible
-    {
-        get; set;
-    } = true;
-    public int NavigatorTab
-    {
-        get; set;
-    }
-    public int InspectorTab
-    {
-        get; set;
-    }
-    public int ToolTab
-    {
-        get; set;
-    }
-    public static WorkspaceToolLayout Normalize( WorkspaceToolLayout? value )=>new( )
+    public double NavigatorWidth { get; set; } = 260;
+    public double InspectorWidth { get; set; } = 250;
+    public double BottomHeight { get; set; } = 150;
+    public bool BottomVisible { get; set; } = true;
+    public int NavigatorTab { get; set; }
+    public int InspectorTab { get; set; }
+    public int ToolTab { get; set; }
+    public static WorkspaceToolLayout Normalize( WorkspaceToolLayout? value ) => new()
     {
         NavigatorWidth = Bound( value?.NavigatorWidth ?? 260, 160, 520, 260 ),
         InspectorWidth = Bound( value?.InspectorWidth ?? 250, 180, 520, 250 ),
@@ -44,85 +23,43 @@ public sealed class WorkspaceToolLayout
         InspectorTab = Math.Clamp( value?.InspectorTab ?? 0, 0, 2 ),
         ToolTab = Math.Clamp( value?.ToolTab ?? 0, 0, 3 )
     };
-    private static double Bound( double value, double min, double max, double fallback )=>double.IsFinite( value ) ? Math.Clamp( value, min, max ):fallback;
+    private static double Bound( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ):fallback;
 }
 public sealed class WorkspaceSourceLayout
 {
-    public EditorView Editor
-    {
-        get; set;
-    } = EditorView.Design;
-    public bool Stacked
-    {
-        get; set;
-    }
-    public double SplitRatio
-    {
-        get; set;
-    } = .5;
+    public EditorView Editor { get; set; } = EditorView.Design;
+    public bool Stacked { get; set; }
+    public double SplitRatio { get; set; } = .5;
 }
 public sealed class WorkspaceLayoutPreset
 {
     public const int CurrentVersion = 1;
-    public int Version
-    {
-        get; set;
-    } = CurrentVersion;
-    public bool NavigatorPinned
-    {
-        get; set;
-    }
-    public bool InspectorPinned
-    {
-        get; set;
-    }
-    public bool InspectorHidden
-    {
-        get; set;
-    }
-    public bool RibbonCollapsed
-    {
-        get; set;
-    }
-    public int RibbonTab
-    {
-        get; set;
-    } = 3;
-    public List<double> TwoWayWeights
-    {
-        get; set;
-    } = [ .5, .5 ];
-    public List<double> ThreeWayWeights
-    {
-        get; set;
-    } = [ 1d / 3, 1d / 3, 1d / 3 ];
-    public WorkspaceDockingState? Docking
-    {
-        get; set;
-    }
-    public WorkspaceToolLayout Tools
-    {
-        get; set;
-    } = new( );
-    public Dictionary<BookSide, WorkspaceSourceLayout> Sources
-    {
-        get; set;
-    } = [ ];
+    public int Version { get; set; } = CurrentVersion;
+    public bool NavigatorPinned { get; set; }
+    public bool InspectorPinned { get; set; }
+    public bool InspectorHidden { get; set; }
+    public bool RibbonCollapsed { get; set; }
+    public int RibbonTab { get; set; } = 3;
+    public List<double> TwoWayWeights { get; set; } = [ .5, .5 ];
+    public List<double> ThreeWayWeights { get; set; } = [ 1d / 3, 1d / 3, 1d / 3 ];
+    public WorkspaceDockingState? Docking { get; set; }
+    public WorkspaceToolLayout Tools { get; set; } = new();
+    public Dictionary<BookSide, WorkspaceSourceLayout> Sources { get; set; } = [];
 }
 public static class WorkspaceLayouts
 {
-    public static WorkspaceLayoutKind Current( WorkspaceState state )=>state.Mode == WorkMode.Edit ? WorkspaceLayoutKind.Edit:state.ThreeWay ? WorkspaceLayoutKind.PdfCompare:WorkspaceLayoutKind.Compare;
-    public static WorkspaceLayoutPreset Default( WorkspaceLayoutKind kind )=>new( )
+    public static WorkspaceLayoutKind Current( WorkspaceState state ) => state.Mode == WorkMode.Edit ? WorkspaceLayoutKind.Edit:state.ThreeWay ? WorkspaceLayoutKind.PdfCompare:WorkspaceLayoutKind.Compare;
+    public static WorkspaceLayoutPreset Default( WorkspaceLayoutKind kind ) => new()
     {
         RibbonTab = kind == WorkspaceLayoutKind.Edit ? 1:3,
         InspectorHidden = kind == WorkspaceLayoutKind.PdfCompare,
-        Tools = new( )
+        Tools = new()
         {
             NavigatorTab = kind == WorkspaceLayoutKind.Edit ? 1:0,
             ToolTab = kind == WorkspaceLayoutKind.Edit ? 1:0,
             BottomVisible = kind != WorkspaceLayoutKind.Edit
         },
-        Sources = Enum.GetValues<BookSide>( ).ToDictionary( side=>side, side=>new WorkspaceSourceLayout( ) )
+        Sources = Enum.GetValues<BookSide>().ToDictionary( side => side, side => new WorkspaceSourceLayout() )
     };
     public static WorkspaceLayoutPreset Normalize( WorkspaceLayoutPreset? value, WorkspaceLayoutKind kind )
     {
@@ -142,13 +79,13 @@ public static class WorkspaceLayouts
             RibbonCollapsed = value.RibbonCollapsed,
             RibbonTab = Math.Clamp( value.RibbonTab, 0, 6 ),
             Tools = WorkspaceToolLayout.Normalize( value.Tools ),
-            TwoWayWeights = weights.SourcePaneWeights( 2 ).ToList( ),
-            ThreeWayWeights = weights.SourcePaneWeights( 3 ).ToList( )
+            TwoWayWeights = weights.SourcePaneWeights( 2 ).ToList(),
+            ThreeWayWeights = weights.SourcePaneWeights( 3 ).ToList()
         };
-        foreach ( var side in Enum.GetValues<BookSide>( ) )
+        foreach ( var side in Enum.GetValues<BookSide>() )
         {
             var source = value.Sources?.GetValueOrDefault( side );
-            result.Sources[ side ] = new( )
+            result.Sources[ side ] = new()
             {
                 Editor = source != null && Enum.IsDefined( source.Editor ) ? source.Editor:EditorView.Design,
                 Stacked = source?.Stacked ?? false,
@@ -159,7 +96,7 @@ public static class WorkspaceLayouts
     }
     public static Dictionary<WorkspaceLayoutKind, WorkspaceLayoutPreset> NormalizePresets( IReadOnlyDictionary<WorkspaceLayoutKind, WorkspaceLayoutPreset>? values )
     {
-        var result = new Dictionary<WorkspaceLayoutKind, WorkspaceLayoutPreset>( );
+        var result = new Dictionary<WorkspaceLayoutKind, WorkspaceLayoutPreset>();
         if ( values == null )
             return result;
         foreach ( var ( kind, value ) in values )

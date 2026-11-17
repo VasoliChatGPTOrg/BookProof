@@ -11,9 +11,9 @@ internal static class DistributionVerification
 {
     internal static void Run( string? reportPath )
     {
-        var original = Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ).GetAwaiter( ).GetResult( );
-        var revision = Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ).GetAwaiter( ).GetResult( );
-        var comparison = ComparisonEngine.Compare( original, revision, new( ) );
+        var original = Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ).GetAwaiter().GetResult();
+        var revision = Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ).GetAwaiter().GetResult();
+        var comparison = ComparisonEngine.Compare( original, revision, new() );
         if ( comparison.Changes.Count == 0 )
         {
             throw new InvalidDataException( "Bundled books did not produce their expected editorial differences." );
@@ -24,28 +24,28 @@ internal static class DistributionVerification
         using var pdf = new MemoryStream( pdfBytes );
         using var image = PDFtoImage.Conversion.ToImage( pdf, page:0, options:new PDFtoImage.RenderOptions( Dpi:40 ) );
         using var encoded = image.Encode( SKEncodedImageFormat.Png, 100 );
-        using var typeface = SKTypeface.FromStream( new MemoryStream( BundledAssets.Font( ) ) );
+        using var typeface = SKTypeface.FromStream( new MemoryStream( BundledAssets.Font() ) );
         if ( pages < 1 || encoded.Size == 0 || typeface == null )
         {
             throw new InvalidDataException( "Native PDF/image/font verification failed." );
         }
 
-        var licenses = BundledAssets.LicenseNames.Select( name=>new
+        var licenses = BundledAssets.LicenseNames.Select( name => new
         {
             Name = name,
             Characters = BundledAssets.License( name ).Length
-        } ).ToArray( );
-        if ( licenses.Any( license=>license.Characters < 20 ) )
+        } ).ToArray();
+        if ( licenses.Any( license => license.Characters < 20 ) )
         {
             throw new InvalidDataException( "A bundled license is missing." );
         }
 
         var assembly = typeof( App ).Assembly;
-        var process = Environment.ProcessPath !;
+        var process = Environment.ProcessPath!;
         var file = FileVersionInfo.GetVersionInfo( process );
         var report = JsonSerializer.Serialize( new
         {
-            Version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>( )?.InformationalVersion,
+            Version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion,
             FileVersion = file.FileVersion,
             Executable = process,
             ApplicationDirectory = CrashReporting.ApplicationDirectory,

@@ -2,56 +2,49 @@
 
 | Item | Current state |
 |---|---|
-| Completed features | 131 of 191; 60 remain |
-| Verified application source | `170b57b`, cleanup continuation from `d474f6f` |
+| Features | 131 of 191 completed; 60 remain; next mandatory checkpoint 141 |
+| Verified source | Book-pane ownership and clarified C# style, in this checkpoint's source commit |
+| Compiler | SDK 11.0.100/C# 15; app/test runtime net10.0; nullable enabled; warnings are errors |
 | Release build | Zero warnings/errors |
-| Tests | 132 core, 223 native GUI, 4 packaging, 15 CI policy/measurement/style checks passed |
-| Other checks | Runner manifest/parser, actionlint, icons, generated checklist and 488 local Markdown links passed |
+| Tests | 132 Core, 227 native GUI, 4 packaging, 16 CI policy/measurement/style checks passed |
+| Other checks | Formatter, nullable-error compiler probe, runner manifest/parser, actionlint, icons, generated checklist and 496 local Markdown links passed |
 | Remote CI | Prepare fails before its first step; no remote verification after `437b68e` |
-| Active phase | Tool panels, syntax metrics, C# 15 policy and modern comparison/collection/property cleanup; 0/10 new features |
+| Active phase | Technical-debt cleanup; 0/10 new features |
 
-Verified batch: WORK-01, WORK-03, WORK-05, WORK-06, WORK-09, WORK-08,
-WORK-02, SAVE-08, DIFF-05, DESIGN-08. Checkpoint repairs covered Inspector
-visibility metadata and hidden Find refresh across edits and project replacement.
-Logs: `/workspace/work/bookproof-implementation/batch-131-verified-{core,gui}.log`.
+[Architecture review](../ARCHITECTURE-REVIEW.md) records implemented boundaries,
+measurements and open limits. [Runner/new-chat handoff](../RUNNER-HANDOFF.md)
+contains continuation rules and verification commands. Historical cleanup and
+separate test-only work remain in [cleanup measurements](../CLEANUP.md).
 
-The earlier application/docs cleanup and separate test-only refactor are recorded
-in [cleanup measurements](../CLEANUP.md). The next architecture round adds cached
-background analysis, shared/bounded history, mutation notifications, common command
-and operation owners, exact XML indexing and isolated native cases. Read its
-[results and open limits](../ARCHITECTURE-REVIEW.md) and [runner handoff](../RUNNER-HANDOFF.md).
-The 20% code-reduction goal is not achieved; the document workspace and mutable
-compatibility APIs still need further decomposition. Do not mark those goals done.
+This round starts from `89c96d9`. DocumentViews and BookPaneViews own per-book
+editors, Design anchors/revisions, scroll surfaces, cached models and resource
+retirement. Partial rebuilds preserve the peer; failed construction and unattached
+controls release resources. Retired Code/Design events cannot replace current drafts.
+Source folding/matching uses LatestOperation and a theme host/update callback,
+independent of StudioWindow. Completion shares structural phrasing classification;
+PDF and editor limits/timeouts have names and retain their previous values.
 
-This continuation starts from `d474f6f`. Find and Problems own their controls,
-selection guards and rendering; 31 descriptions share accessibility helpers and
-54 unused imports are removed after semantic compiler verification. FindControl
-sites fell from 137 to 102. Application bytes fell from 789,955 to 788,266 (0.21%);
-all source files, including the extracted components, remain in the measurement.
-That byte comparison predates the requested style pass and is secondary evidence.
+The clarified policy is applied throughout: inline plain auto properties, empty
+`()`/`[]`, attached `!`, spaced lambda/expression arrows and unspaced pointer arrows.
+The root .editorconfig supplies Visual Studio/Rider settings; the formatter and
+regressions cover exceptions and preserved literals/comments. Directory.Build.props
+enables nullable analysis and warnings as errors for application, tests and tools.
+A separate build importing the shared props rejects an intentional nullable
+dereference as error CS8602; no suppression is used to satisfy the policy.
 
-Primary syntax-token comparison now starts at `9c505b3`: 162,485 originally versus
-163,444 after required braces/layout and modern simplification (0.59% growth,
-no overall reduction). The latest step removes 44 tokens from styled `e9e62d5`.
-The 95th percentile fell from 46 to 24 tokens/code line; lines above 40 fell from
-769 to 228.
-Identifier length has no weight. The SDK 11.0.100/C# 15 policy, IDE settings and
-`scripts/format_code.py` check are applied to source/tests/tools; literal data is
-preserved. CI and guest provisioning install SDK 11 alongside the net10 toolchain.
+Application size: **163,373 syntax tokens**, down 71 (0.04%) this round; **22,634
+nonblank lines**, down 750 largely through auto-property layout. The original
+`9c505b3` had 162,485 tokens: current growth is 0.55%, so the 20% reduction remains
+unmet. Descriptive names and formatting receive no token-size penalty or credit.
+The 95th-percentile density is 24 tokens/code line; 228 lines exceed 40 tokens
+(originally 46 and 769). Rendering/workflow and mutation-boundary debt remains open.
 
-Current logs: `/workspace/work/bookproof-implementation/debt3-build-final.log` and
-`debt3-{core,gui}.log`. Next mandatory feature checkpoint:
-**141 completed**. No new features were taken; all previous regression cases remain.
-Styled-source verification: `styled-build.log`, `styled-{core,gui,ci,packaging}.log`
-and `style-verified.log` in the same log folder. All local checks pass.
-The subsequent modernized source also passes `modern-build.log`,
-`modern-{core,gui,ci}.log` and `modern-collection-style.log`; collection layout changes
-preserve the verified syntax tokens.
-GitHub run `44089260443` for `170b57b` failed prepare with zero steps;
-test, desktop and release jobs skipped. Local results do not establish remote
-verification. This blockage persists from the previous baseline run.
-Preserve all completed/remaining checkbox IDs. When feature work resumes, write
-tests with each feature and commit/push without per-feature execution; run the
-complete suite after ten features. Enable self-hosted mode only when the user's
-VMware guest runners are ready. The last remote tested commit `437b68e` passed
-tests/publishing/EXE verification; uploads alone failed on storage quota.
+Logs: `/workspace/work/bookproof-implementation/views-strict-build.log`,
+`views-{core,gui,ci,packaging}.log`, `views-style-check.log` and syntax/size JSON reports.
+All four new resource-retirement/source-analysis cases pass. Supporting checks
+retain 92 icons and all 191 feature IDs; no feature ID is completed by cleanup.
+
+Most recently observed hosted source: `170b57b`, run `44089260443`; prepare failed
+with zero steps and test/desktop/release jobs skipped. Local results do not establish
+remote verification. Enable self-hosted mode only when both VMware guest runners
+are ready. Never install a runner on the host.

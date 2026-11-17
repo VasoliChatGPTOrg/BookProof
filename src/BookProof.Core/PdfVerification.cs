@@ -15,7 +15,7 @@ PdfReferenceRegion? Region,
 DateTimeOffset RecordedAt,
 TextScope Scope = TextScope.MainText )
 {
-    public bool Matches( PdfVerification current )=>( this with
+    public bool Matches( PdfVerification current ) => ( this with
     {
         RecordedAt = current.RecordedAt
     } ) == current;

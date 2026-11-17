@@ -14,10 +14,7 @@ public sealed partial class StudioWindow
     private ScrollViewer? _livePdfViewport;
     private NumericUpDown? _livePdfPageInput;
     private TextBlock? _livePdfZoomLabel;
-    internal PdfPageCache PdfRenderer
-    {
-        get; set;
-    } = new( );
+    internal PdfPageCache PdfRenderer { get; set; } = new();
     private TextBlock? _livePdfRenderStatus;
     private Button? _livePdfRetry;
     private bool _livePdfRendering;
@@ -28,11 +25,11 @@ public sealed partial class StudioWindow
     private string? _livePdfSourcePath;
     private bool _pdfFocused
     {
-        get=>State.PdfFocused; set=>State.PdfFocused = value;
+        get => State.PdfFocused; set => State.PdfFocused = value;
     }
-    internal int LivePdfCount=>_livePdfCount;
+    internal int LivePdfCount => _livePdfCount;
 
-    internal async Task LoadLivePdfAsync( byte[ ] bytes, string name, bool preserveMapping = false, bool markDirty = true, string? sourcePath = null, ( int Count, string Identity )? prepared = null )
+    internal async Task LoadLivePdfAsync( byte[] bytes, string name, bool preserveMapping = false, bool markDirty = true, string? sourcePath = null, ( int Count, string Identity )? prepared = null )
     {
         if ( FileWriteInProgress )
         {
@@ -42,10 +39,10 @@ public sealed partial class StudioWindow
         var ( count, identity ) = prepared ?? await PreparePdfAsync( bytes );
         if ( _pdfRetired )
             return;
-        var replaced = Session.Project.PdfBytes != null && ! preserveMapping;
-        if ( ! preserveMapping )
+        var replaced = Session.Project.PdfBytes != null && !preserveMapping;
+        if ( !preserveMapping )
         {
-            CaptureWorkspaceReading( );
+            CaptureWorkspaceReading();
         }
 
         _livePdfGeneration ++;
@@ -56,15 +53,15 @@ public sealed partial class StudioWindow
         Session.Project.PdfName = name;
         _livePdfSourcePath = sourcePath;
         Session.Project.PdfPage = preserveMapping ? Math.Clamp( Session.Project.PdfPage, 1, count ):1;
-        if ( ! preserveMapping )
+        if ( !preserveMapping )
         {
-            Session.Project.PageMapping = new( );
-            Session.Project.PdfRegions.Clear( );
-            Session.Project.PdfVerifications.Clear( );
+            Session.Project.PageMapping = new();
+            Session.Project.PdfRegions.Clear();
+            Session.Project.PdfVerifications.Clear();
         }
-        if ( ! preserveMapping )
+        if ( !preserveMapping )
         {
-            State.PdfView = new( );
+            State.PdfView = new();
         }
 
         _livePdfZoom = State.PdfView.Zoom;
@@ -72,14 +69,14 @@ public sealed partial class StudioWindow
         _pdfFitPage = State.PdfView.FitPage;
         if ( markDirty )
         {
-            Session.Touch( );
+            Session.Touch();
         }
 
         _restoringPdf = true;
         try
         {
-            await RenderLivePdfAsync( );
-            if ( ! _pdfRetired && ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+            await RenderLivePdfAsync();
+            if ( !_pdfRetired && ReferenceEquals( bytes, Session.Project.PdfBytes ) )
             {
                 await RefreshLiveAsync( false );
             }
@@ -93,7 +90,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = "PDF replaced · calibration reset for the new scan";
         }
     }
-    private Control LivePdfPane( )
+    private Control LivePdfPane()
     {
         var grid = new Grid
         {
@@ -134,17 +131,17 @@ new StackPanel
             ShowButtonSpinner = false
         };
         Avalonia.Automation.AutomationProperties.SetName( _livePdfPageInput, "PDF page" );
-        _livePdfPageInput.ValueChanged += async ( _, _ )=>
+        _livePdfPageInput.ValueChanged += async ( _, _ ) =>
         {
             var page = Math.Clamp( ( int ) ( _livePdfPageInput.Value ?? 1 ), 1, Math.Max( 1, _livePdfCount ) );
             if ( page == Session.Project.PdfPage )
                 return;
             Session.Project.PdfPage = page;
-            Session.Touch( );
-            PdfNavigationChanged( );
+            Session.Touch();
+            PdfNavigationChanged();
             try
             {
-                await RenderLivePdfAsync( );
+                await RenderLivePdfAsync();
             }
             catch ( Exception ex )
             {
@@ -152,7 +149,7 @@ new StackPanel
             }
         };
         _livePdfZoomLabel = Text( "Fit width", "muted" );
-        foreach ( var control in new Control[ ]
+        foreach ( var control in new Control[]
         {
             PdfIconButton( "pdf-previous", "Previous PDF page", "previous" ),
             _livePdfPageInput,
@@ -176,11 +173,11 @@ new StackPanel
             VerticalAlignment = VerticalAlignment.Top,
             HorizontalAlignment = HorizontalAlignment.Center,
             Margin = new Thickness( 8 ),
-            IsVisible = ! _livePdfRendering && _livePdfRenderError == null
+            IsVisible = !_livePdfRendering && _livePdfRenderError == null
         };
         ( ( PdfReferenceImage ) _livePdfImage ).Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
-        var regionMenu = new ContextMenu( );
-        foreach ( var ( id, label ) in new[ ]
+        var regionMenu = new ContextMenu();
+        foreach ( var ( id, label ) in new[]
         {
             ( "pdf-reference-region", "Set reference rectangle…" ),
             ( "pdf-clear-region", "Clear reference rectangle" )
@@ -188,11 +185,11 @@ new StackPanel
         {
             regionMenu.Items.Add( PdfMenuItem( id, label ) );
         }
-        regionMenu.Items.Add( new Separator( ) );
+        regionMenu.Items.Add( new Separator() );
         regionMenu.Items.Add( PdfMenuItem( "pdf-night-colors", "Night colors (display only)", true ) );
         _livePdfImage.ContextMenu = regionMenu;
-        UpdatePdfReferenceRegion( );
-        UpdatePdfAppearanceControls( );
+        UpdatePdfReferenceRegion();
+        UpdatePdfAppearanceControls();
         var scroll = new ScrollViewer
         {
             Content = _livePdfImage,
@@ -201,8 +198,8 @@ new StackPanel
         };
         _livePdfViewport = scroll;
         Place( grid, scroll, 1 );
-        scroll.SizeChanged += ( _, _ )=>ApplyLivePdfZoom( );
-        scroll.ScrollChanged += ( _, _ )=>CapturePdfReading( );
+        scroll.SizeChanged += ( _, _ ) => ApplyLivePdfZoom();
+        scroll.ScrollChanged += ( _, _ ) => CapturePdfReading();
         _livePdfRenderStatus = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap
@@ -220,24 +217,24 @@ new StackPanel
                 _livePdfRetry
             }
         }, 1 );
-        UpdatePdfRenderStatus( );
+        UpdatePdfRenderStatus();
         var pane = SourcePane( "ORIGINAL PDF", Session.Project.PdfName ?? "PDF", grid, role:"Read-only" );
         pane.Tag = "pdf-reference";
-        pane.AddHandler( PointerPressedEvent, ( _, _ )=>
+        pane.AddHandler( PointerPressedEvent, ( _, _ ) =>
         {
-            CancelChangeNavigation( );
-            ActivatePdfSource( );
+            CancelChangeNavigation();
+            ActivatePdfSource();
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, true );
-        pane.AddHandler( PointerWheelChangedEvent, ( _, _ )=>
+        pane.AddHandler( PointerWheelChangedEvent, ( _, _ ) =>
         {
-            CancelChangeNavigation( );
-            ActivatePdfSource( );
+            CancelChangeNavigation();
+            ActivatePdfSource();
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        pane.GotFocus += ( _, _ )=>
+        pane.GotFocus += ( _, _ ) =>
         {
-            if ( ! _rendering && ! _restoringLocations && ! _synchronizing )
+            if ( !_rendering && !_restoringLocations && !_synchronizing )
             {
-                ActivatePdfSource( );
+                ActivatePdfSource();
             }
         };
         return pane;
@@ -251,17 +248,17 @@ new StackPanel
         button.Padding = new Thickness( 4 );
         return button;
     }
-    internal void ActivatePdfSource( )
+    internal void ActivatePdfSource()
     {
-        if ( ! _pdfFocused )
+        if ( !_pdfFocused )
         {
-            CancelSynchronization( );
+            CancelSynchronization();
         }
 
         _pdfFocused = true;
-        UpdateDocumentStatus( );
-        UpdateEditorContext( );
-        UpdateStyleInspector( );
+        UpdateDocumentStatus();
+        UpdateEditorContext();
+        UpdateStyleInspector();
     }
     internal void ActivateBookSource( BookSide side, string path )
     {
@@ -270,16 +267,16 @@ new StackPanel
             return;
         if ( _pdfFocused || State.ActiveSide != side )
         {
-            CancelSynchronization( );
+            CancelSynchronization();
         }
 
-        ClearResourceInspection( );
-        if ( ! WorkspaceState.IsTextResource( book, path ) )
+        ClearResourceInspection();
+        if ( !WorkspaceState.IsTextResource( book, path ) )
         {
-            path = State.ResourceFor( side, book ) ?? book.Documents.First( ).Path;
+            path = State.ResourceFor( side, book ) ?? book.Documents.First().Path;
         }
 
-        if ( book.AllDocuments.All( d=>d.Path != path ) )
+        if ( book.AllDocuments.All( d => d.Path != path ) )
         {
             State.Scope = BookViewScope.CurrentHtml;
         }
@@ -294,18 +291,15 @@ new StackPanel
         State.ActivePath = path;
         State.ActiveResources[ side ] = path;
         var view = State.ViewFor( side, path );
-        view.Editor = book.AllDocuments.Any( d=>d.Path == path ) ? view.Editor ?? EditorView.Design:EditorView.Code;
+        view.Editor = book.AllDocuments.Any( d => d.Path == path ) ? view.Editor ?? EditorView.Design:EditorView.Code;
         State.Editor = view.Editor.Value;
-        UpdateDocumentStatus( );
-        UpdateEditorContext( );
-        UpdateStyleInspector( );
+        UpdateDocumentStatus();
+        UpdateEditorContext();
+        UpdateStyleInspector();
     }
-    internal Task PdfRenderTask
-    {
-        get; private set;
-    } = Task.CompletedTask;
-    private Task RenderLivePdfAsync( )=>PdfRenderTask = RenderLivePdfCoreAsync( );
-    private async Task RenderLivePdfCoreAsync( )
+    internal Task PdfRenderTask { get; private set; } = Task.CompletedTask;
+    private Task RenderLivePdfAsync() => PdfRenderTask = RenderLivePdfCoreAsync();
+    private async Task RenderLivePdfCoreAsync()
     {
         var bytes = Session.Project.PdfBytes;
         if ( bytes == null || _livePdfCount == 0 )
@@ -324,27 +318,27 @@ new StackPanel
         }
         _livePdfRendering = true;
         _livePdfRenderError = null;
-        UpdatePdfRenderStatus( );
+        UpdatePdfRenderStatus();
         try
         {
             var png = await PdfRenderer.GetAsync( page );
-            if ( generation != _livePdfGeneration || _pdfRetired || ! ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+            if ( generation != _livePdfGeneration || _pdfRetired || !ReferenceEquals( bytes, Session.Project.PdfBytes ) )
                 return;
             Bitmap image;
-            await _pdfDisplayGate.WaitAsync( );
+            await _pdfDisplayGate.WaitAsync();
             try
             {
-                if ( generation != _livePdfGeneration || _pdfRetired || ! ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+                if ( generation != _livePdfGeneration || _pdfRetired || !ReferenceEquals( bytes, Session.Project.PdfBytes ) )
                     return;
-                image = await Task.Run( ( )=>PdfDisplayBitmap.Create( png, night ) );
+                image = await Task.Run( () => PdfDisplayBitmap.Create( png, night ) );
             }
             finally
             {
-                _pdfDisplayGate.Release( );
+                _pdfDisplayGate.Release();
             }
-            if ( generation != _livePdfGeneration || _pdfRetired || ! ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+            if ( generation != _livePdfGeneration || _pdfRetired || !ReferenceEquals( bytes, Session.Project.PdfBytes ) )
             {
-                image.Dispose( );
+                image.Dispose();
                 return;
             }
             var restoring = _restoringPdf;
@@ -359,49 +353,49 @@ new StackPanel
                     _livePdfImage.Source = image;
                 }
 
-                UpdatePdfInspector( );
-                old?.Dispose( );
+                UpdatePdfInspector();
+                old?.Dispose();
                 if ( _livePdfPageInput != null )
                 {
                     _livePdfPageInput.Value = page;
                 }
 
                 _livePdfRendering = false;
-                UpdatePdfRenderStatus( );
-                ApplyLivePdfZoom( );
-                UpdateLivePdfControls( );
-                UpdatePdfReferenceRegion( );
-                UpdateLayout( );
-                RestorePdfReading( );
-                UpdateLayout( );
+                UpdatePdfRenderStatus();
+                ApplyLivePdfZoom();
+                UpdateLivePdfControls();
+                UpdatePdfReferenceRegion();
+                UpdateLayout();
+                RestorePdfReading();
+                UpdateLayout();
             }
             finally
             {
                 _restoringPdf = restoring;
             }
-            QueuePositionStatus( );
-            UpdateSelectedChangeDetails( );
+            QueuePositionStatus();
+            UpdateSelectedChangeDetails();
             if ( _pdfFocused )
             {
-                UpdateDocumentStatus( );
+                UpdateDocumentStatus();
             }
         }
         catch ( Exception ex )
         {
-            if ( generation != _livePdfGeneration || _pdfRetired || ! ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+            if ( generation != _livePdfGeneration || _pdfRetired || !ReferenceEquals( bytes, Session.Project.PdfBytes ) )
                 return;
             _livePdfRendering = false;
             _livePdfRenderError = $"PDF page {page} could not be rendered. Use Render this PDF page again to retry.\n{ex.Message}";
-            UpdatePdfRenderStatus( );
+            UpdatePdfRenderStatus();
             throw;
         }
     }
-    private void UpdatePdfRenderStatus( )
+    private void UpdatePdfRenderStatus()
     {
-        UpdatePdfInspector( );
+        UpdatePdfInspector();
         if ( _livePdfImage != null )
         {
-            _livePdfImage.IsVisible = ! _livePdfRendering && _livePdfRenderError == null;
+            _livePdfImage.IsVisible = !_livePdfRendering && _livePdfRenderError == null;
         }
 
         if ( _livePdfRetry != null )
@@ -415,7 +409,7 @@ new StackPanel
         _livePdfRenderStatus.IsVisible = _livePdfRendering || _livePdfRenderError != null;
         Avalonia.Automation.AutomationProperties.SetName( _livePdfRenderStatus, _livePdfRenderStatus.Text ?? "" );
     }
-    private void ApplyLivePdfZoom( )
+    private void ApplyLivePdfZoom()
     {
         if ( _livePdfImage == null || _livePdfBitmap == null )
             return;
@@ -435,8 +429,8 @@ new StackPanel
         State.PdfView.Zoom = _livePdfZoom;
         State.PdfView.FitWidth = _pdfFitWidth;
         State.PdfView.FitPage = _pdfFitPage;
-        UpdatePdfAppearanceControls( );
-        UpdateZoomStatus( );
+        UpdatePdfAppearanceControls();
+        UpdateZoomStatus();
     }
     private async Task MoveLivePdfAsync( int delta )
     {
@@ -446,20 +440,20 @@ new StackPanel
         if ( page == Session.Project.PdfPage )
             return;
         Session.Project.PdfPage = page;
-        Session.Touch( );
+        Session.Touch();
         if ( State.ThreeWay && State.Mode == WorkMode.Compare )
         {
-            PdfNavigationChanged( );
+            PdfNavigationChanged();
         }
 
-        await RenderLivePdfAsync( );
+        await RenderLivePdfAsync();
     }
     private bool _settingPdfAlignment;
-    private PageMarker? SelectedLiveSourceMarker( )
+    private PageMarker? SelectedLiveSourceMarker()
     {
         if ( _pdfCalibrationKey is { } chosen )
         {
-            var matches = _liveBaselinePages.Where( p=>p.Key == chosen ).ToArray( );
+            var matches = _liveBaselinePages.Where( p => p.Key == chosen ).ToArray();
             return matches.Length == 1 ? matches[ 0 ]:null;
         }
         if ( State.ActiveSide == BookSide.Original && State.ActivePath is { } path )
@@ -467,7 +461,7 @@ new StackPanel
             var location = State.ViewFor( BookSide.Original, path ).Position;
             if ( location?.ElementId is { } id )
             {
-                var markers = _liveBaselinePages.Where( p=>p.Document == path && p.Key == path + "#" + id ).ToArray( );
+                var markers = _liveBaselinePages.Where( p => p.Document == path && p.Key == path + "#" + id ).ToArray();
                 if ( markers.Length == 1 )
                     return markers[ 0 ];
             }
@@ -475,10 +469,10 @@ new StackPanel
             {
                 var buffer = Session.Open( BookSide.Original, path );
                 var offset = ResolveSourceOffset( buffer, location, 0 );
-                var sourcePage = Book.GetSourceOutline( buffer.ValidPreview ).LastOrDefault( p=>p.Kind == SourceLandmarkKind.PrintedPage && p.Offset <= offset );
+                var sourcePage = Book.GetSourceOutline( buffer.ValidPreview ).LastOrDefault( p => p.Kind == SourceLandmarkKind.PrintedPage && p.Offset <= offset );
                 if ( sourcePage != null )
                 {
-                    var matches = _liveBaselinePages.Where( p=>p.Key == path + "#" + sourcePage.Id ).ToArray( );
+                    var matches = _liveBaselinePages.Where( p => p.Key == path + "#" + sourcePage.Id ).ToArray();
                     if ( matches.Length == 1 )
                         return matches[ 0 ];
                 }
@@ -486,21 +480,21 @@ new StackPanel
             }
         }
         var projected = _liveChange == null ? null:_liveComparison?.Before.PageAt( _liveChange.BeforeStart );
-        return projected == null ? null:_liveBaselinePages.FirstOrDefault( p=>p.Key == projected.Key );
+        return projected == null ? null:_liveBaselinePages.FirstOrDefault( p => p.Key == projected.Key );
     }
-    private void UpdateLivePdfControls( )
+    private void UpdateLivePdfControls()
     {
         _settingPdfAlignment = true;
         try
         {
-            var page = this.FindControl<NumericUpDown>( "StudioPdfAlignmentPage" ) !;
+            var page = this.FindControl<NumericUpDown>( "StudioPdfAlignmentPage" )!;
             page.Maximum = Math.Max( 1, _livePdfCount );
             page.Value = Session.Project.PdfPage;
             page.IsEnabled = _livePdfCount > 0;
-            var offset = this.FindControl<NumericUpDown>( "StudioPdfOffset" ) !;
+            var offset = this.FindControl<NumericUpDown>( "StudioPdfOffset" )!;
             offset.Value = Session.Project.PageMapping.Offset;
             offset.IsEnabled = _livePdfCount > 0;
-            var follow = this.FindControl<CheckBox>( "StudioPdfFollow" ) !;
+            var follow = this.FindControl<CheckBox>( "StudioPdfFollow" )!;
             follow.IsChecked = State.FollowPdf;
             follow.IsEnabled = _livePdfCount > 0;
         }
@@ -508,17 +502,17 @@ new StackPanel
         {
             _settingPdfAlignment = false;
         }
-        RefreshPdfAnchorChoices( );
-        UpdatePdfVerificationControls( );
-        UpdatePdfAppearanceControls( );
+        RefreshPdfAnchorChoices();
+        UpdatePdfVerificationControls();
+        UpdatePdfAppearanceControls();
     }
     internal async Task FollowLivePdfAsync( bool allowNavigation = true )
     {
         if ( _pdfRetired )
             return;
-        RefreshPdfAnchorChoices( );
-        var label = this.FindControl<TextBlock>( "StudioPdfMapping" ) !;
-        var marker = SelectedLiveSourceMarker( );
+        RefreshPdfAnchorChoices();
+        var label = this.FindControl<TextBlock>( "StudioPdfMapping" )!;
+        var marker = SelectedLiveSourceMarker();
         if ( Session.Project.PdfBytes == null )
         {
             label.Text = "No PDF loaded";
@@ -533,13 +527,13 @@ new StackPanel
         var resolved = mapping.PdfPage;
         label.Text = MappingDescription( marker, mapping );
         Describe( label, label.Text );
-        QueuePositionStatus( );
-        if ( ! resolved.HasValue || resolved > _livePdfCount || ! allowNavigation || _pdfCalibrationKey != null || ! State.FollowPdf || ! State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || ! State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || ! State.EffectiveSyncGroup.HasFlag( ActiveSyncPane ) || _pdfFocused || Session.Project.PdfPage == resolved )
+        QueuePositionStatus();
+        if ( !resolved.HasValue || resolved > _livePdfCount || !allowNavigation || _pdfCalibrationKey != null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( ActiveSyncPane ) || _pdfFocused || Session.Project.PdfPage == resolved )
             return;
         Session.Project.PdfPage = resolved.Value;
         try
         {
-            await RenderLivePdfAsync( );
+            await RenderLivePdfAsync();
         }
         catch ( Exception ex )
         {
@@ -547,7 +541,7 @@ new StackPanel
         }
     }
 
-    private void ClearLivePdfData( )
+    private void ClearLivePdfData()
     {
         _livePdfIdentity = null;
         _livePdfRenderedPage = 0;
@@ -566,11 +560,11 @@ new StackPanel
             _pdfInspectorImage.Source = null;
         }
 
-        _livePdfBitmap?.Dispose( );
+        _livePdfBitmap?.Dispose();
         _livePdfBitmap = null;
-        UpdatePdfInspector( );
+        UpdatePdfInspector();
     }
-    private void DisposeLivePdf( )
+    private void DisposeLivePdf()
     {
         _pdfRetired = true;
         _livePdfGeneration ++;
@@ -584,8 +578,8 @@ new StackPanel
             _pdfInspectorImage.Source = null;
         }
 
-        _livePdfBitmap?.Dispose( );
+        _livePdfBitmap?.Dispose();
         _livePdfBitmap = null;
-        PdfRenderer.Dispose( );
+        PdfRenderer.Dispose();
     }
 }

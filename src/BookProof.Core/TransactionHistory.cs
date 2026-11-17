@@ -1,29 +1,23 @@
 namespace BookProof.Core;
 
-internal sealed class TransactionHistory<T>( Func<T, IEnumerable<byte[ ]>> assets, int limit, long byteLimit )
+internal sealed class TransactionHistory<T>( Func<T, IEnumerable<byte[]>> assets, int limit, long byteLimit )
 {
-    private readonly LinkedList<T> _undo = [ ], _redo = [ ];
-    private readonly Dictionary<byte[ ], int> _references = new( ReferenceEqualityComparer.Instance );
-    public int Count=>_undo.Count + _redo.Count;
-    public long Bytes
+    private readonly LinkedList<T> _undo = [], _redo = [];
+    private readonly Dictionary<byte[], int> _references = new( ReferenceEqualityComparer.Instance );
+    public int Count => _undo.Count + _redo.Count;
+    public long Bytes { get; private set; }
+    public int Dropped { get; private set; }
+    public bool CanUndo => _undo.Count > 0;
+    public bool CanRedo => _redo.Count > 0;
+    public void Clear()
     {
-        get; private set;
-    }
-    public int Dropped
-    {
-        get; private set;
-    }
-    public bool CanUndo=>_undo.Count > 0;
-    public bool CanRedo=>_redo.Count > 0;
-    public void Clear( )
-    {
-        _undo.Clear( );
-        _redo.Clear( );
-        _references.Clear( );
+        _undo.Clear();
+        _redo.Clear();
+        _references.Clear();
         Bytes = 0;
         Dropped = 0;
     }
-    public T Peek( bool redo )=>( redo ? _redo:_undo ).Last !.Value;
+    public T Peek( bool redo ) => ( redo ? _redo:_undo ).Last!.Value;
     public void Push( T value )
     {
         foreach ( var item in _redo )
@@ -31,14 +25,14 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<byte[ ]>> asset
             Track( item, false );
         }
 
-        _redo.Clear( );
+        _redo.Clear();
         Add( _undo, value );
     }
     public void Move( T current, bool redo )
     {
         var from = redo ? _redo:_undo;
-        Track( from.Last !.Value, false );
-        from.RemoveLast( );
+        Track( from.Last!.Value, false );
+        from.RemoveLast();
         Add( redo ? _undo:_redo, current );
     }
     private void Add( LinkedList<T> target, T value )
@@ -53,8 +47,8 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<byte[ ]>> asset
                 oldest = ReferenceEquals( target, _undo ) ? _redo:_undo;
             }
 
-            Track( oldest.First !.Value, false );
-            oldest.RemoveFirst( );
+            Track( oldest.First!.Value, false );
+            oldest.RemoveFirst();
             Dropped ++;
         }
     }

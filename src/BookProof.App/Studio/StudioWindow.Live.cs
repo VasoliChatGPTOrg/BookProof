@@ -11,40 +11,15 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    internal EditingSession Session = null !;
-    private Comparison? _liveComparison=>_analysis.Comparison;
+    internal EditingSession Session = null!;
+    private Comparison? _liveComparison => _analysis.Comparison;
     private TextChange? _liveChange;
-    private List<PageMarker> _liveBaselinePages = [ ];
+    private List<PageMarker> _liveBaselinePages = [];
     private bool _rendering;
-    private readonly List<DesignDocument> _designDocuments = [ ];
-    private readonly List<Action> _viewCleanup = [ ];
-    private readonly Dictionary<BookSide, List<Action>> _paneCleanup = [ ];
-    private readonly Dictionary<BookSide, ContentControl> _bookPanes = [ ];
-    private BookSide? _buildingPane;
-    private void RegisterViewCleanup( Action cleanup )
-    {
-        if ( _buildingPane is { } side )
-        {
-            if ( ! _paneCleanup.TryGetValue( side, out var actions ) )
-            {
-                _paneCleanup[ side ] = actions = [ ];
-            }
-
-            actions.Add( cleanup );
-        }
-        else
-        {
-            _viewCleanup.Add( cleanup );
-        }
-    }
+    internal readonly DocumentViews Views = new();
     private SourceBuffer? _designChanging;
-    private readonly Dictionary<string, ScrollViewer> _scrolls = [ ];
-    internal Task PreviewUpdateTask
-    {
-        get; private set;
-    } = Task.CompletedTask;
+    internal Task PreviewUpdateTask { get; private set; } = Task.CompletedTask;
     private TextBox? _activeText;
-    internal readonly Dictionary<string, NativeCodeEditor> CodeEditors = [ ];
 
     internal async Task LoadBookAsync( BookSide side, Book book )
     {
@@ -53,7 +28,7 @@ public sealed partial class StudioWindow
             throw new InvalidOperationException( "Wait for the file write before replacing a book." );
         }
 
-        CaptureWorkspaceReading( );
+        CaptureWorkspaceReading();
         using var input = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
         _saveFailure = _exportFailure = null;
         Session.SetBook( side, book );
@@ -65,22 +40,22 @@ public sealed partial class StudioWindow
         }
 
         SetWorkMode( State.Mode );
-        await RefreshLiveAsync( );
+        await RefreshLiveAsync();
     }
 
     internal async Task RefreshLiveAsync( bool captureLocations = true )
     {
-        CancelPositionStatus( );
-        CancelSynchronization( );
+        CancelPositionStatus();
+        CancelSynchronization();
         var session = Session;
         var previousComparison = _liveComparison;
         var previousChange = _liveChange;
         var previousOriginal = _analysis.ComparedOriginal;
-        if ( ! await _analysis.PrepareAsync( session.Project, session.ChangeVersion ) || _closed || ! ReferenceEquals( session, Session ) )
+        if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion ) || _closed || !ReferenceEquals( session, Session ) )
             return;
         if ( captureLocations )
         {
-            CaptureWorkspaceReading( );
+            CaptureWorkspaceReading();
         }
 
         _restoringLocations = true;
@@ -88,14 +63,12 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
-            UpdateWorkModeControls( );
-            CleanupLiveViews( );
-            _scrolls.Clear( );
-            CodeEditors.Clear( );
+            UpdateWorkModeControls();
+            CleanupLiveViews();
             var triple = State.ThreeWay && State.Mode == WorkMode.Compare;
             _pdfFocused &= triple;
-            ApplyResponsiveWorkspace( );
-            if ( ! triple )
+            ApplyResponsiveWorkspace();
+            if ( !triple )
             {
                 _livePdfImage = null;
                 _livePdfPageInput = null;
@@ -106,13 +79,13 @@ public sealed partial class StudioWindow
             var before = Session.Project.Before;
             SetChromeText( ProjectLabel, after?.Title ?? before?.Title ?? "Open an EPUB to begin" );
             _liveBaselinePages = _analysis.OriginalPages;
-            _liveChange = _liveComparison == null ? null:previousComparison == null ? _liveComparison.Changes.FirstOrDefault( ):ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison );
+            _liveChange = _liveComparison == null ? null:previousComparison == null ? _liveComparison.Changes.FirstOrDefault():ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison );
             var selectionLost = previousChange != null && _liveChange == null && previousComparison?.Options == Session.Project.Options && ReferenceEquals( previousOriginal, before );
-            FilterLiveChanges( ! selectionLost );
-            UpdateCompareScopeControls( );
-            RenderValidationState( );
-            RefreshBookExplorer( );
-            DocumentTabs.Items.Clear( );
+            FilterLiveChanges( !selectionLost );
+            UpdateCompareScopeControls();
+            RenderValidationState();
+            RefreshBookExplorer();
+            DocumentTabs.Items.Clear();
             var activeBook = Session.BookFor( State.ActiveSide ) ?? after ?? before;
             if ( activeBook == after )
             {
@@ -126,34 +99,22 @@ public sealed partial class StudioWindow
 
             State.ActivePath = activeBook == null ? null:State.ResourceFor( State.ActiveSide, activeBook );
             State.Editor = State.ActivePath == null ? EditorView.Design:State.ViewFor( State.ActiveSide, State.ActivePath ).Editor ?? EditorView.Design;
-            foreach ( var path in activeBook == null ? [ ]:State.OpenDocumentPathsFor( State.ActiveSide, activeBook ) )
+            foreach ( var path in activeBook == null ? []:State.OpenDocumentPathsFor( State.ActiveSide, activeBook ) )
             {
                 DocumentTabs.Items.Add( DocumentTab( State.ActiveSide, path ) );
             }
 
-            DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>( ).FirstOrDefault( t=>( ( DocumentLocation ) t.Tag ! ).Path == State.ActivePath );
-            var panes = new List<Control>( );
-            if ( State.Mode == WorkMode.Compare && State.ThreeWay )
+            DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault( t => ( ( DocumentLocation ) t.Tag! ).Path == State.ActivePath );
+            var panes = new List<Control>();
+            if ( triple )
             {
-                panes.Add( LivePdfPane( ) );
-                panes.Add( before != null ? LivePane( BookSide.Original, before.IsEpub ? "ORIGINAL EPUB":"ORIGINAL HTML" ):SourcePane( "ORIGINAL EPUB", "No original loaded", Cmd( "open-original", "Open original", "document" ) ) );
-                panes.Add( after != null ? LivePane( BookSide.Revision, "REVISED EPUB" ):SourcePane( "REVISED EPUB", "No revision loaded", Cmd( "open-revision", "Open revision", "document" ) ) );
+                panes.Add( LivePdfPane() );
             }
-            else
+            foreach ( var side in Enum.GetValues<BookSide>() )
             {
-                if ( State.Mode == WorkMode.Compare && before != null )
-                {
-                    panes.Add( LivePane( BookSide.Original ) );
-                }
-
-                if ( after != null )
-                {
-                    panes.Add( LivePane( BookSide.Revision ) );
-                }
-                else if ( before != null && panes.Count == 0 )
-                {
-                    panes.Add( LivePane( BookSide.Original ) );
-                }
+                if ( !triple && ( Session.BookFor( side ) == null || side == BookSide.Original && State.Mode == WorkMode.Edit && after != null ) )
+                    continue;
+                panes.Add( LivePane( side ) );
             }
             EditorHost.Content = panes.Count == 0 ? new TextBlock
             {
@@ -161,27 +122,26 @@ public sealed partial class StudioWindow
                 Margin = new Thickness( 30 ),
                 TextWrapping = TextWrapping.Wrap
             }:ComparisonColumns( panes );
-            UpdateDocumentStatus( );
-            UpdateLiveCorrection( );
-            UpdateEditorContext( );
-            UpdateStyleCatalog( );
+            UpdateDocumentStatus();
+            UpdateLiveCorrection();
+            UpdateEditorContext();
+            UpdateStyleCatalog();
             GlobalStatus.Text = State.Mode == WorkMode.Edit ? "Editing revision · local processing":$"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
             if ( selectionLost )
             {
                 GlobalStatus.Text = "The selected change no longer has a unique original anchor. Select a current change.";
             }
 
-            UpdateLivePdfControls( );
-            UpdateFileCommands( );
-            _renderedBooks.Clear( );
+            UpdateLivePdfControls();
+            UpdateFileCommands();
             if ( before != null )
             {
-                _renderedBooks[ BookSide.Original ] = before;
+                Views[ BookSide.Original ].Book = before;
             }
 
             if ( after != null )
             {
-                _renderedBooks[ BookSide.Revision ] = after;
+                Views[ BookSide.Revision ].Book = after;
             }
 
             built = true;
@@ -189,14 +149,14 @@ public sealed partial class StudioWindow
         finally
         {
             _rendering = false;
-            if ( ! built )
+            if ( !built )
             {
                 _restoringLocations = false;
             }
         }
         try
         {
-            RestoreWorkspaceReading( );
+            RestoreWorkspaceReading();
         }
         finally
         {
@@ -208,31 +168,29 @@ public sealed partial class StudioWindow
             RestoreLinkedSelection( buffer );
         }
 
-        QueuePositionStatus( );
-        await FollowLivePdfAsync( );
+        QueuePositionStatus();
+        await FollowLivePdfAsync();
     }
 
-    private Control LivePane( BookSide side, string? title = null )
+    private Control LivePane( BookSide side )
     {
-        var host = new ContentControl( );
-        _bookPanes[ side ] = host;
-        _buildingPane = side;
-        try
+        var book = Session.BookFor( side );
+        var title = State.ThreeWay && State.Mode == WorkMode.Compare
+            ? side == BookSide.Revision ? "REVISED EPUB":book?.IsEpub != false ? "ORIGINAL EPUB":"ORIGINAL HTML"
+            :side.ToString().ToUpperInvariant();
+        if ( book == null )
         {
-            host.Content = BuildBookPane( side, title );
+            var source = side == BookSide.Original ? "original":"revision";
+            return SourcePane( title, "No " + source + " loaded", Cmd( "open-" + source, "Open " + source, "document" ) );
         }
-        finally
-        {
-            _buildingPane = null;
-        }
-        return host;
+        return Views.Render( side, () => BuildBookPane( side, title ) );
     }
-    private Control BuildBookPane( BookSide side, string? title = null )
+    private Control BuildBookPane( BookSide side, string title )
     {
-        var book = Session.BookFor( side ) !;
+        var book = Session.BookFor( side )!;
         var path = State.ResourceFor( side, book );
         if ( path == null )
-            return SourcePane( title ?? ( side == BookSide.Original ? "ORIGINAL":"REVISION" ),
+            return SourcePane( title,
 book.Name,
 new StackPanel
 {
@@ -250,95 +208,52 @@ new StackPanel
 },
 role:side == BookSide.Original ? "Read-only":"Editable" );
         var buffers = State.Scope == BookViewScope.EntireEpub
-            ? book.Documents.Concat( book.AuxiliaryDocuments.Where( d=>State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )
-                .Select( d=>Session.Open( side, d.Path ) ).ToArray( )
+            ? book.Documents.Concat( book.AuxiliaryDocuments.Where( d => State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )
+                .Select( d => Session.Open( side, d.Path ) ).ToArray()
             :[ Session.Open( side, path ) ];
         var presentation = State.ViewFor( side, path ).Editor ?? EditorView.Design;
         Control view = presentation switch
         {
-            EditorView.Code=>LiveCodeDocuments( buffers ),
-            EditorView.Split=>LiveSplit( buffers ),
-            _=>LiveDesignDocuments( buffers )
+            EditorView.Code => LiveCodeDocuments( buffers ),
+            EditorView.Split => LiveSplit( buffers ),
+            _ => LiveDesignDocuments( buffers )
         };
-        var pane = SourcePane( title ?? ( side == BookSide.Original ? "ORIGINAL":"REVISION" ), path, view, bookSide:side );
+        var pane = SourcePane( title, path, view, bookSide:side );
         pane.AddHandler( PointerPressedEvent,
-( _, _ )=>
+( _, _ ) =>
         {
-            CancelChangeNavigation( );
+            CancelChangeNavigation();
             _bookRevealReads.Remove( side );
             ActivateBookSource( side, State.ActiveResources.GetValueOrDefault( side, path ) );
         },
 Avalonia.Interactivity.RoutingStrategies.Bubble,
 true );
-        pane.AddHandler( PointerWheelChangedEvent, ( _, _ )=>
+        pane.AddHandler( PointerWheelChangedEvent, ( _, _ ) =>
         {
             _bookRevealReads.Remove( side );
-            CancelChangeNavigation( );
+            CancelChangeNavigation();
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        pane.AddHandler( KeyDownEvent, ( _, _ )=>_bookRevealReads.Remove( side ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        pane.AddHandler( KeyDownEvent, ( _, _ ) => _bookRevealReads.Remove( side ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         return pane;
     }
 
     private void RebuildBookPane( BookSide side )
     {
-        foreach ( var key in _pendingViewportReads.Keys.Where( k=>k.Side == side ).ToArray( ) )
+        foreach ( var key in _pendingViewportReads.Keys.Where( k => k.Side == side ).ToArray() )
         {
             _pendingViewportReads.Remove( key );
         }
 
-        if ( ! _bookPanes.TryGetValue( side, out var host ) )
+        if ( Views[ side ].Host == null )
             return;
-        if ( _paneCleanup.Remove( side, out var actions ) )
-        {
-            foreach ( var cleanup in actions )
-            {
-                cleanup( );
-            }
-        }
-
-        host.Content = null;
-        foreach ( var key in _designAnchors.Keys.Where( k=>k.Side == side ).ToArray( ) )
-        {
-            _designAnchors.Remove( key );
-        }
-
-        foreach ( var key in _designRenderRevisions.Keys.Where( k=>k.Side == side ).ToArray( ) )
-        {
-            _designRenderRevisions.Remove( key );
-        }
-
-        foreach ( var key in CodeEditors.Keys.Where( k=>k.StartsWith( side + ":", StringComparison.Ordinal ) ).ToArray( ) )
-        {
-            CodeEditors.Remove( key );
-        }
-
-        foreach ( var key in _scrolls.Keys.Where( k=>k.StartsWith( side + ":", StringComparison.Ordinal ) ).ToArray( ) )
-        {
-            _scrolls.Remove( key );
-        }
-
-        _codeBookScrolls.Remove( side );
-        foreach ( var buffer in _codeStyleModels.Keys.Where( b=>b.Side == side ).ToArray( ) )
-        {
-            _codeStyleModels[ buffer ].Model.Dispose( );
-            _codeStyleModels.Remove( buffer );
-        }
-        _buildingPane = side;
-        try
-        {
-            host.Content = BuildBookPane( side, State.ThreeWay ? ( side == BookSide.Original ? ( Session.BookFor( side ) !.IsEpub ? "ORIGINAL EPUB":"ORIGINAL HTML" ):"REVISED EPUB" ):null );
-        }
-        finally
-        {
-            _buildingPane = null;
-        }
-        UpdateLayout( );
+        LivePane( side );
+        UpdateLayout();
     }
 
     private NativeCodeEditor LiveCode( SourceBuffer buffer )
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
-        var resource = Session.BookFor( buffer.Side ) !.GetResourceCatalog( ).First( r=>r.Path == buffer.Path );
+        var resource = Session.BookFor( buffer.Side )!.GetResourceCatalog().First( r => r.Path == buffer.Path );
         var syntax = resource.Group == ResourceGroup.Styles ? "CSS":resource.IsContent || resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ? "XML":null;
         var source = new NativeCodeEditor
         {
@@ -354,8 +269,8 @@ true );
         AttachSourceFeatures( source, buffer, syntax );
         source.Document.UndoStack.SizeLimit = 0;
         AttachDraftHistory( source, buffer, EditorView.Code );
-        source.AddHandler( PointerWheelChangedEvent, ( _, _ )=>ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        source.AddHandler( PointerPressedEvent, ( _, _ )=>ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        source.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        source.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         AttachSourceContextMenu( source, buffer );
         AttachSourceCompletion( source, buffer );
         AttachSourceNavigation( source, buffer );
@@ -365,19 +280,19 @@ true );
         Avalonia.Automation.AutomationProperties.SetName( source.TextArea, sourceName );
         Avalonia.Automation.AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? "Read-only source. Select and copy text; book content cannot be edited here. ":"" ) + ResourceEditingHelp );
         RestoreCodeSelection( buffer, source, state );
-        CodeEditors[ buffer.Side + ":" + buffer.Path ] = source;
+        Views[ buffer.Side ].Editors[ buffer.Path ] = source;
         var syncing = false;
-        source.TextArea.GotFocus += ( _, _ )=>
+        source.TextArea.GotFocus += ( _, _ ) =>
         {
-            if ( _rendering )
+            if ( _rendering || !Views.IsCurrent( buffer, source ) )
                 return;
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
             SelectCodeParagraph( buffer, source.CaretOffset );
         };
-        source.TextArea.TextView.ScrollOffsetChanged += ( _, _ )=>QueueViewportReading( buffer.Side, EditorView.Code );
+        source.TextArea.TextView.ScrollOffsetChanged += ( _, _ ) => QueueViewportReading( buffer.Side, EditorView.Code );
         void SelectionChanged( object? sender, EventArgs args )
         {
-            if ( syncing || _rendering || _restoringLocations || source.Text != buffer.Draft )
+            if ( syncing || _rendering || _restoringLocations || !Views.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
                 return;
             CaptureCodeSelection( buffer, source, state );
             if ( source.IsKeyboardFocusWithin )
@@ -387,7 +302,7 @@ true );
 
             if ( State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
             {
-                UpdateDocumentStatus( );
+                UpdateDocumentStatus();
             }
         }
         source.TextArea.SelectionChanged += SelectionChanged;
@@ -411,10 +326,10 @@ true );
             }
         }
         buffer.Changed += SyncSource;
-        RegisterViewCleanup( ( )=>buffer.Changed -= SyncSource );
-        source.TextChanged += ( _, _ )=>
+        Views.Register( () => buffer.Changed -= SyncSource );
+        source.TextChanged += ( _, _ ) =>
         {
-            if ( _rendering || buffer.ReadOnly || source.Text == buffer.Draft )
+            if ( _rendering || !Views.IsCurrent( buffer, source ) || buffer.ReadOnly || source.Text == buffer.Draft )
                 return;
             Session.UpdateDraft( buffer, source.Text );
             CaptureCodeSelection( buffer, source, state );
@@ -425,13 +340,13 @@ true );
 
             if ( State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
             {
-                UpdateDocumentStatus( );
+                UpdateDocumentStatus();
             }
         };
         return source;
     }
 
-    private Control LiveCodeDocuments( SourceBuffer[ ] buffers )
+    private Control LiveCodeDocuments( SourceBuffer[] buffers )
     {
         if ( buffers.Length == 1 )
             return LiveCodeSurface( buffers[ 0 ] );
@@ -441,62 +356,58 @@ true );
         };
         foreach ( var buffer in buffers )
         {
-            stack.Children.Add( ResourceBoundary( buffer, Session.BookFor( buffer.Side ) !.Documents.Any( d=>d.Path == buffer.Path ) ? " · Source document":" · Auxiliary HTML · outside the spine" ) );
+            stack.Children.Add( ResourceBoundary( buffer ) );
             stack.Children.Add( LiveCodeSurface( buffer ) );
         }
         var scroll = new ScrollViewer
         {
             Content = stack
         };
-        _codeBookScrolls[ buffers[ 0 ].Side ] = scroll;
-        void ActivateCode( )
+        Views[ buffers[ 0 ].Side ].CodeScroll = scroll;
+        void ActivateCode()
         {
             ActivateRenderedSubview( buffers[ 0 ].Side, State.ActiveResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path ), EditorView.Code );
         }
-        scroll.AddHandler( PointerWheelChangedEvent, ( _, _ )=>ActivateCode( ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        scroll.AddHandler( PointerPressedEvent, ( _, _ )=>ActivateCode( ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        scroll.ScrollChanged += ( _, _ )=>QueueViewportReading( buffers[ 0 ].Side, EditorView.Code );
+        scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( buffers[ 0 ].Side, EditorView.Code );
         return scroll;
     }
-    private Control LiveDesignDocuments( SourceBuffer[ ] buffers, bool split = false )
+    private Control LiveDesignDocuments( SourceBuffer[] buffers, bool split = false )
     {
+        var paneViews = Views[ buffers[ 0 ].Side ];
         var paperVariant = State.DarkPaper ? "Dark":"Light";
-        var paperInk = ( IBrush ) this.FindResource( "Studio.Document." + paperVariant + "Ink" ) !;
+        var paperInk = ( IBrush ) this.FindResource( "Studio.Document." + paperVariant + "Ink" )!;
         var flow = new DocumentFlowPanel
         {
             Flow = State.Flow,
             Presentation = State.PresentationFor( buffers[ 0 ].Side ),
-            Paper = ( IBrush ) this.FindResource( "Studio.Document." + paperVariant + "Paper" ) !,
-            Edge = ( IBrush ) this.FindResource( "Studio.Document." + paperVariant + "Edge" ) !,
+            Paper = ( IBrush ) this.FindResource( "Studio.Document." + paperVariant + "Paper" )!,
+            Edge = ( IBrush ) this.FindResource( "Studio.Document." + paperVariant + "Edge" )!,
             Ink = paperInk
         };
         flow.Bind( DocumentFlowPanel.ChangeAccentProperty, this.GetResourceObservable( "Studio.Accent" ) );
-        var ownedModels = new List<DesignDocument>( );
-        var retired = false;
-        flow.DetachedFromVisualTree += ( _, _ )=>
+        var ownedModels = new List<DesignDocument>();
+        flow.DetachedFromVisualTree += ( _, _ ) =>
         {
-            retired = true;
             foreach ( var model in ownedModels )
             {
-                if ( _designDocuments.Remove( model ) )
-                {
-                    model.Dispose( );
-                }
+                paneViews.ReleaseDesign( model );
             }
         };
         foreach ( var buffer in buffers )
         {
-            foreach ( var key in _designAnchors.Keys.Where( k=>k.Side == buffer.Side && k.Path == buffer.Path ).ToArray( ) )
+            foreach ( var key in paneViews.DesignBlocks.Keys.Where( k => k.Path == buffer.Path ).ToArray() )
             {
-                _designAnchors.Remove( key );
+                paneViews.DesignBlocks.Remove( key );
             }
 
             var model = new DesignDocument( buffer.ValidPreview, Session.BookFor( buffer.Side ), buffer.Path );
-            _designDocuments.Add( model );
+            paneViews.OwnDesign( model );
             ownedModels.Add( model );
             var renderedRevision = buffer.Revision;
-            _designRenderRevisions[ ( buffer.Side, buffer.Path ) ] = buffer.Revision;
-            if ( buffer.Error != null && ! split )
+            paneViews.DesignRevisions[ buffer.Path ] = buffer.Revision;
+            if ( buffer.Error != null && !split )
             {
                 flow.Children.Add( new TextBlock
                 {
@@ -512,7 +423,7 @@ true );
             var positions = MapProjectionPositions( buffer, model );
             if ( State.Scope == BookViewScope.EntireEpub )
             {
-                flow.Children.Add( ResourceBoundary( buffer, Session.BookFor( buffer.Side ) !.Documents.Any( d=>d.Path == buffer.Path ) ? " · Chapter boundary":" · Auxiliary HTML · outside the spine", design:true ) );
+                flow.Children.Add( ResourceBoundary( buffer, design:true ) );
             }
 
             for ( var index = 0; index < model.Blocks.Count; index ++ )
@@ -537,29 +448,29 @@ true );
                     FontWeight = formatting.GetValueOrDefault( "font-weight" ) is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold:FontWeight.Normal,
                     FontStyle = formatting.GetValueOrDefault( "font-style" ) is "italic" or "oblique" ? FontStyle.Italic:FontStyle.Normal
                 };
-                AddInlines( display.Inlines !, element, positions:positions, side:buffer.Side );
+                AddInlines( display.Inlines!, element, positions:positions, side:buffer.Side );
                 display.Tag = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null:element.Id )
                 {
                     SourceOffset = element.SourceReference?.Position.Index
                 };
-                display.GotFocus += ( _, _ )=>
+                display.GotFocus += ( _, _ ) =>
                 {
-                    if ( ! retired && ! _rendering && ! _restoringLocations )
+                    if ( paneViews.Owns( model ) && !_rendering && !_restoringLocations )
                     {
                         ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design );
                         SelectParagraph( buffer, blockIndex );
                     }
                 };
                 var updatingDisplay = false;
-                display.PropertyChanged += ( _, e )=>
+                display.PropertyChanged += ( _, e ) =>
                 {
-                    if ( ! updatingDisplay && ! retired && ! _rendering && ! _restoringLocations && renderedRevision == buffer.Revision && ( e.Property == SelectableTextBlock.SelectionStartProperty || e.Property == SelectableTextBlock.SelectionEndProperty ) )
+                    if ( !updatingDisplay && paneViews.Owns( model ) && !_rendering && !_restoringLocations && renderedRevision == buffer.Revision && ( e.Property == SelectableTextBlock.SelectionStartProperty || e.Property == SelectableTextBlock.SelectionEndProperty ) )
                     {
                         CaptureDesignSelection( buffer, blockIndex, element.Id, display.SelectionStart, display.SelectionEnd, element.TextContent.Length );
                     }
                 };
                 display.AddHandler( Avalonia.Input.InputElement.PointerPressedEvent,
-( _, _ )=>
+( _, _ ) =>
                 {
                     ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design );
                     SelectParagraph( buffer, blockIndex );
@@ -575,7 +486,7 @@ true );
                 if ( buffer.ReadOnly || buffer.Error != null )
                 {
                     flow.Children.Add( display );
-                    _designAnchors[ ( buffer.Side, buffer.Path, index ) ] = display;
+                    paneViews.DesignBlocks[ ( buffer.Path, index ) ] = display;
                     continue;
                 }
                 var edit = new TextBox
@@ -607,47 +518,47 @@ true );
                         edit
                     }
                 };
-                _designAnchors[ ( buffer.Side, buffer.Path, index ) ] = cell;
+                paneViews.DesignBlocks[ ( buffer.Path, index ) ] = cell;
                 display.AddHandler( Avalonia.Input.InputElement.PointerPressedEvent,
-( _, e )=>
+( _, e ) =>
                 {
-                    if ( e.ClickCount == 2 )
+                    if ( e.ClickCount == 2 && paneViews.Owns( model ) )
                     {
                         display.IsVisible = false;
                         edit.IsVisible = true;
-                        edit.Focus( );
+                        edit.Focus();
                         edit.CaretIndex = edit.Text?.Length ?? 0;
                         e.Handled = true;
                     }
                 },
 Avalonia.Interactivity.RoutingStrategies.Tunnel,
 true );
-                void RememberDesignSelection( )
+                void RememberDesignSelection()
                 {
-                    if ( retired || _rendering || _restoringLocations || renderedRevision != buffer.Revision )
+                    if ( !paneViews.Owns( model ) || _rendering || _restoringLocations || renderedRevision != buffer.Revision )
                         return;
                     var start = Math.Min( edit.SelectionStart, edit.SelectionEnd );
                     var end = Math.Max( edit.SelectionStart, edit.SelectionEnd );
                     var anchor = start == end ? edit.CaretIndex:edit.CaretIndex <= start ? end:start;
                     CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, edit.CaretIndex, element.TextContent.Length );
                 }
-                edit.PropertyChanged += ( _, e )=>
+                edit.PropertyChanged += ( _, e ) =>
                 {
                     if ( e.Property == TextBox.CaretIndexProperty || e.Property == TextBox.SelectionStartProperty || e.Property == TextBox.SelectionEndProperty )
                     {
-                        RememberDesignSelection( );
+                        RememberDesignSelection();
                     }
                 };
-                edit.GotFocus += ( _, _ )=>
+                edit.GotFocus += ( _, _ ) =>
                 {
                     _activeText = edit;
                     ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design );
                     SelectParagraph( buffer, blockIndex );
-                    RememberDesignSelection( );
+                    RememberDesignSelection();
                 };
-                edit.TextChanged += ( _, _ )=>
+                edit.TextChanged += ( _, _ ) =>
                 {
-                    if ( retired || _rendering || ( edit.Text ?? "" ) == element.TextContent )
+                    if ( !paneViews.Owns( model ) || _rendering || ( edit.Text ?? "" ) == element.TextContent )
                         return;
                     if ( renderedRevision != buffer.Revision )
                     {
@@ -661,22 +572,24 @@ true );
                     {
                         Session.UpdateDraft( buffer, model.Source );
                         renderedRevision = buffer.Revision;
-                        _designRenderRevisions[ ( buffer.Side, buffer.Path ) ] = buffer.Revision;
+                        paneViews.DesignRevisions[ buffer.Path ] = buffer.Revision;
                         SelectParagraph( buffer, blockIndex );
-                        RememberDesignSelection( );
+                        RememberDesignSelection();
                     }
                     finally
                     {
                         _designChanging = null;
                     }
                 };
-                edit.LostFocus += ( _, _ )=>
+                edit.LostFocus += ( _, _ ) =>
                 {
-                    RememberDesignSelection( );
+                    if ( !paneViews.Owns( model ) )
+                        return;
+                    RememberDesignSelection();
                     updatingDisplay = true;
                     try
                     {
-                        display.Inlines !.Clear( );
+                        display.Inlines!.Clear();
                         AddInlines( display.Inlines, element, positions:buffer.Modified ? null:positions, side:buffer.Side );
                         display.IsVisible = true;
                         edit.IsVisible = false;
@@ -695,9 +608,9 @@ true );
             Content = flow,
             HorizontalScrollBarVisibility = State.PresentationFor( buffers[ 0 ].Side ).FitToPane ? Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled:Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
         };
-        scroll.ScrollChanged += ( _, _ )=>QueueViewportReading( buffers[ 0 ].Side, EditorView.Design );
+        scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( buffers[ 0 ].Side, EditorView.Design );
         scroll.AddHandler( PointerWheelChangedEvent,
-( _, _ )=>
+( _, _ ) =>
         {
             var path = State.DesignReadingResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path );
             ActivateRenderedSubview( buffers[ 0 ].Side, path, EditorView.Design );
@@ -705,15 +618,15 @@ true );
 Avalonia.Interactivity.RoutingStrategies.Tunnel,
 true );
         scroll.AddHandler( PointerPressedEvent,
-( _, _ )=>ActivateRenderedSubview( buffers[ 0 ].Side, State.DesignReadingResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path ), EditorView.Design ),
+( _, _ ) => ActivateRenderedSubview( buffers[ 0 ].Side, State.DesignReadingResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path ), EditorView.Design ),
 Avalonia.Interactivity.RoutingStrategies.Tunnel,
 true );
         foreach ( var buffer in buffers )
         {
-            _scrolls[ buffer.Side + ":" + buffer.Path ] = scroll;
+            paneViews.DesignScrolls[ buffer.Path ] = scroll;
         }
 
-        if ( ! State.ShowRuler )
+        if ( !State.ShowRuler )
             return scroll;
         var ruled = new Grid
         {
@@ -728,7 +641,7 @@ true );
         Place( ruled, scroll, 1 );
         return ruled;
     }
-    private Control LiveSplit( SourceBuffer[ ] buffers )
+    private Control LiveSplit( SourceBuffer[] buffers )
     {
         var code = LiveCodeDocuments( buffers );
         var preview = new ContentControl
@@ -750,36 +663,36 @@ true );
         };
         design.Children.Add( validity );
         Place( design, preview, 1 );
-        void UpdatePreviewStatus( )
+        void UpdatePreviewStatus()
         {
-            var invalid = buffers.Where( b=>b.Error != null ).ToArray( );
-            var stale = buffers.Any( b=>! _designRenderRevisions.TryGetValue( ( b.Side, b.Path ), out var revision ) || revision != b.Revision );
-            validity.Text = invalid.Length > 0 ? "Design shows last valid XHTML · invalid Code: " + string.Join( ", ", invalid.Select( b=>b.Path ) ):stale ? "Updating Design preview…":"";
+            var invalid = buffers.Where( b => b.Error != null ).ToArray();
+            var stale = buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) );
+            validity.Text = invalid.Length > 0 ? "Design shows last valid XHTML · invalid Code: " + string.Join( ", ", invalid.Select( b => b.Path ) ):stale ? "Updating Design preview…":"";
             validity.IsVisible = invalid.Length > 0 || stale;
-            foreach ( var buffer in buffers.Where( b=>b.Error != null || ! _designRenderRevisions.TryGetValue( ( b.Side, b.Path ), out var revision ) || revision != b.Revision ) )
+            foreach ( var buffer in buffers.Where( b => b.Error != null || !Views[ b.Side ].HasCurrentDesign( b ) ) )
             {
-                foreach ( var editor in preview.GetVisualDescendants( ).OfType<TextBox>( ).Where( e=>e.Parent is Grid { Tag:DocumentLocation location } && location.Path == buffer.Path ) )
+                foreach ( var editor in preview.GetVisualDescendants().OfType<TextBox>().Where( e => e.Parent is Grid { Tag:DocumentLocation location } && location.Path == buffer.Path ) )
                 {
                     editor.IsReadOnly = true;
                 }
             }
 
-            var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b=>b.Path + ": " + b.Error ) ) + "\nThe invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.":validity.Text;
+            var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b => b.Path + ": " + b.Error ) ) + "\nThe invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.":validity.Text;
             Describe( validity, validity.Text, help );
         }
-        UpdatePreviewStatus( );
-        var work = new LatestOperation( );
-        async Task RefreshPreviewAsync( )
+        UpdatePreviewStatus();
+        var work = new LatestOperation();
+        async Task RefreshPreviewAsync()
         {
-            using var operation = work.Begin( );
+            using var operation = work.Begin();
             try
             {
                 await Task.Delay( 250, operation.Token );
-                if ( ! operation.IsCurrent )
+                if ( !operation.IsCurrent )
                     return;
                 preview.Content = LiveDesignDocuments( buffers, split:true );
-                UpdatePreviewStatus( );
-                UpdateLayout( );
+                UpdatePreviewStatus();
+                UpdateLayout();
                 foreach ( var buffer in buffers )
                 {
                     RestoreLinkedSelection( buffer, true );
@@ -793,17 +706,17 @@ true );
         {
             if ( ReferenceEquals( sender, _designChanging ) )
                 return;
-            UpdatePreviewStatus( );
-            PreviewUpdateTask = RefreshPreviewAsync( );
+            UpdatePreviewStatus();
+            PreviewUpdateTask = RefreshPreviewAsync();
         }
         foreach ( var buffer in buffers )
         {
             buffer.Changed += RefreshPreview;
         }
 
-        RegisterViewCleanup( ( )=>
+        Views.Register( () =>
         {
-            work.Dispose( );
+            work.Dispose();
             foreach ( var buffer in buffers )
             {
                 buffer.Changed -= RefreshPreview;
@@ -811,55 +724,21 @@ true );
         } );
         return LinkedSplitLayout( buffers, code, design );
     }
-    private void CleanupLiveViews( )
+    private void CleanupLiveViews()
     {
-        _pendingViewportReads.Clear( );
-        foreach ( var actions in _paneCleanup.Values )
-        {
-            foreach ( var cleanup in actions )
-            {
-                cleanup( );
-            }
-        }
-
-        _paneCleanup.Clear( );
-        _bookPanes.Clear( );
-        _designAnchors.Clear( );
-        _designRenderRevisions.Clear( );
-        CodeEditors.Clear( );
-        _scrolls.Clear( );
-        _codeBookScrolls.Clear( );
-        _renderedBooks.Clear( );
-        foreach ( var cleanup in _viewCleanup )
-        {
-            cleanup( );
-        }
-
-        _viewCleanup.Clear( );
-        foreach ( var cached in _codeStyleModels.Values )
-        {
-            cached.Model.Dispose( );
-        }
-
-        _codeStyleModels.Clear( );
-        foreach ( var model in _designDocuments.ToArray( ) )
-        {
-            if ( _designDocuments.Remove( model ) )
-            {
-                model.Dispose( );
-            }
-        }
+        _pendingViewportReads.Clear();
+        Views.Clear();
     }
 
     private Dictionary<IText, int> MapProjectionPositions( SourceBuffer buffer, DesignDocument model )
     {
-        var result = new Dictionary<IText, int>( );
+        var result = new Dictionary<IText, int>();
         if ( State.Mode != WorkMode.Compare || buffer.Modified || _liveComparison == null )
             return result;
         var projection = buffer.Side == BookSide.Original ? _liveComparison.Before:_liveComparison.After;
-        var segments = projection.Segments.Where( s=>s.Document.Path == buffer.Path ).ToDictionary( s=>s.Node, s=>s.Start );
-        var original = projection.Book.AllDocuments.FirstOrDefault( document=>document.Path == buffer.Path )?.Dom.Body;
-        var copy = model.Blocks.FirstOrDefault( )?.Owner?.Body;
+        var segments = projection.Segments.Where( s => s.Document.Path == buffer.Path ).ToDictionary( s => s.Node, s => s.Start );
+        var original = projection.Book.AllDocuments.FirstOrDefault( document => document.Path == buffer.Path )?.Dom.Body;
+        var copy = model.Blocks.FirstOrDefault()?.Owner?.Body;
         if ( original == null || copy == null )
             return result;
         void Map( INode left, INode right )
@@ -885,7 +764,7 @@ true );
         {
             var start = 0;
             var mapped = positions?.TryGetValue( text, out start ) == true;
-            var changes = mapped ? _liveComparison !.Changes.Where( c=>start < ( side == BookSide.Original ? c.BeforeStart + c.BeforeLength:c.AfterStart + c.AfterLength ) && start + text.Data.Length > ( side == BookSide.Original ? c.BeforeStart:c.AfterStart ) ).ToArray( ):[ ];
+            var changes = mapped ? _liveComparison!.Changes.Where( c => start < ( side == BookSide.Original ? c.BeforeStart + c.BeforeLength:c.AfterStart + c.AfterLength ) && start + text.Data.Length > ( side == BookSide.Original ? c.BeforeStart:c.AfterStart ) ).ToArray():[];
             var cuts = new SortedSet<int>
             {
                 0,
@@ -898,12 +777,12 @@ true );
                 cuts.Add( Math.Clamp( a, 0, text.Data.Length ) );
                 cuts.Add( Math.Clamp( b, 0, text.Data.Length ) );
             }
-            var points = cuts.ToArray( );
+            var points = cuts.ToArray();
             for ( var i = 0; i < points.Length - 1; i ++ )
             {
                 var a = points[ i ];
                 var b = points[ i + 1 ];
-                var changed = changes.Any( c=>start + a < ( side == BookSide.Original ? c.BeforeStart + c.BeforeLength:c.AfterStart + c.AfterLength ) && start + b > ( side == BookSide.Original ? c.BeforeStart:c.AfterStart ) );
+                var changed = changes.Any( c => start + a < ( side == BookSide.Original ? c.BeforeStart + c.BeforeLength:c.AfterStart + c.AfterLength ) && start + b > ( side == BookSide.Original ? c.BeforeStart:c.AfterStart ) );
                 var run = new Run( text.Data[ a .. b ] );
                 if ( bold )
                 {
@@ -934,7 +813,7 @@ true );
             italic |= el.LocalName is "i" or "em" or "cite";
             if ( el.LocalName == "br" )
             {
-                target.Add( new LineBreak( ) );
+                target.Add( new LineBreak() );
             }
         }
         foreach ( var child in node.ChildNodes )

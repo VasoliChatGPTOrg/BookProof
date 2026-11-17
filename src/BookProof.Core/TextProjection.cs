@@ -14,61 +14,34 @@ public sealed record TextSegment( IText Node, ContentDocument Document, int Star
 public sealed record ReadingBlock( int Index, string Document, string Kind, string Label, int Start, int Length );
 public sealed record TextToken( string Value, string Key, int Start, int Length )
 {
-    public int End=>Start + Length;
+    public int End => Start + Length;
 }
 public sealed record InlineAnnotation( int Position, string Kind, string Label, string Key, string Detail );
 
 public sealed class TextProjection
 {
-    public required Book Book
-    {
-        get; init;
-    }
-    public required string Text
-    {
-        get; init;
-    }
-    public required List<TextSegment> Segments
-    {
-        get; init;
-    }
-    public required List<ReadingBlock> Blocks
-    {
-        get; init;
-    }
-    public required List<PageMarker> Pages
-    {
-        get; init;
-    }
-    public required List<TextToken> Tokens
-    {
-        get; init;
-    }
-    public Dictionary<string, PageMarker?> ReferencePages
-    {
-        get; init;
-    } = [ ];
-    public Dictionary<string, int> ReferencePositions
-    {
-        get; init;
-    } = [ ];
-    public List<InlineAnnotation> Annotations
-    {
-        get; init;
-    } = [ ];
-    public PageMarker? PageAt( int position )=>Pages.LastOrDefault( p=>p.Position <= position );
-    public ReadingBlock? BlockAt( int position )=>Blocks.FirstOrDefault( b=>position >= b.Start && position <= b.Start + b.Length ) ?? Blocks.LastOrDefault( );
+    public required Book Book { get; init; }
+    public required string Text { get; init; }
+    public required List<TextSegment> Segments { get; init; }
+    public required List<ReadingBlock> Blocks { get; init; }
+    public required List<PageMarker> Pages { get; init; }
+    public required List<TextToken> Tokens { get; init; }
+    public Dictionary<string, PageMarker?> ReferencePages { get; init; } = [];
+    public Dictionary<string, int> ReferencePositions { get; init; } = [];
+    public List<InlineAnnotation> Annotations { get; init; } = [];
+    public PageMarker? PageAt( int position ) => Pages.LastOrDefault( p => p.Position <= position );
+    public ReadingBlock? BlockAt( int position ) => Blocks.FirstOrDefault( b => position >= b.Start && position <= b.Start + b.Length ) ?? Blocks.LastOrDefault();
 
     public static TextProjection Build( Book book, CompareOptions options )
     {
-        var text = new StringBuilder( );
-        var segments = new List<TextSegment>( );
-        var blocks = new List<ReadingBlock>( );
-        var pages = new List<PageMarker>( );
-        var hidden = new Dictionary<IElement, bool>( );
-        var referencePages = new Dictionary<string, PageMarker?>( );
-        var referencePositions = new Dictionary<string, int>( );
-        var annotations = new List<InlineAnnotation>( );
+        var text = new StringBuilder();
+        var segments = new List<TextSegment>();
+        var blocks = new List<ReadingBlock>();
+        var pages = new List<PageMarker>();
+        var hidden = new Dictionary<IElement, bool>();
+        var referencePages = new Dictionary<string, PageMarker?>();
+        var referencePositions = new Dictionary<string, int>();
+        var annotations = new List<InlineAnnotation>();
         var blockStart = 0;
         var blockKind = "p";
         var blockLabel = "";
@@ -93,12 +66,12 @@ public sealed class TextProjection
             hidden[ element ] = result;
             return result;
         }
-        void Flush( )
+        void Flush()
         {
             var length = text.Length - blockStart;
-            if ( length > 0 && ! string.IsNullOrWhiteSpace( text.ToString( blockStart, length ) ) )
+            if ( length > 0 && !string.IsNullOrWhiteSpace( text.ToString( blockStart, length ) ) )
             {
-                blocks.Add( new ReadingBlock( blocks.Count, currentDocument !.Path, blockKind, blockLabel, blockStart, length ) );
+                blocks.Add( new ReadingBlock( blocks.Count, currentDocument!.Path, blockKind, blockLabel, blockStart, length ) );
             }
 
             if ( text.Length > 0 && text[ ^ 1 ] != '\n' )
@@ -114,7 +87,7 @@ public sealed class TextProjection
             {
                 if ( t.Data.Length == 0 )
                     return;
-                segments.Add( new TextSegment( t, currentDocument !, text.Length, t.Data.Length, inherited ) );
+                segments.Add( new TextSegment( t, currentDocument!, text.Length, t.Data.Length, inherited ) );
                 text.Append( t.Data );
                 return;
             }
@@ -124,7 +97,7 @@ public sealed class TextProjection
             {
                 if ( skipNotes )
                 {
-                    pages.Add( new PageMarker( Semantics.Key( currentDocument !.Path, element ), Semantics.PageLabel( element ), currentDocument.Path, text.Length, pages.Count ) );
+                    pages.Add( new PageMarker( Semantics.Key( currentDocument!.Path, element ), Semantics.PageLabel( element ), currentDocument.Path, text.Length, pages.Count ) );
                     annotations.Add( new InlineAnnotation( text.Length, "Page", Semantics.PageLabel( element ), Semantics.Key( currentDocument.Path, element ), "" ) );
                 }
                 return; // Page markers must never break a word or enter the lexical diff.
@@ -138,20 +111,20 @@ public sealed class TextProjection
             {
                 if ( skipNotes )
                 {
-                    var key = Semantics.Key( currentDocument !.Path, element );
-                    referencePages[ key ] = pages.LastOrDefault( );
+                    var key = Semantics.Key( currentDocument!.Path, element );
+                    referencePages[ key ] = pages.LastOrDefault();
                     referencePositions[ key ] = text.Length;
                     var target = Semantics.ResolveLink( book, currentDocument, element.GetAttribute( "href" ) ?? "", out _ );
-                    annotations.Add( new InlineAnnotation( text.Length, "Footnote", element.TextContent.Trim( ), key, target?.TextContent ?? "Broken footnote reference" ) );
+                    annotations.Add( new InlineAnnotation( text.Length, "Footnote", element.TextContent.Trim(), key, target?.TextContent ?? "Broken footnote reference" ) );
                 }
                 return; // Reference labels are audited separately.
 
             }
-            if ( ! skipNotes && element != root && Semantics.IsNote( element ) )
+            if ( !skipNotes && element != root && Semantics.IsNote( element ) )
                 return;
-            if ( ! skipNotes && element.LocalName == "a" )
+            if ( !skipNotes && element.LocalName == "a" )
             {
-                var target = Semantics.ResolveLink( book, currentDocument !, element.GetAttribute( "href" ) ?? "", out _ );
+                var target = Semantics.ResolveLink( book, currentDocument!, element.GetAttribute( "href" ) ?? "", out _ );
                 if ( Semantics.IsBacklink( element ) || target != null && Semantics.IsNoteRef( target ) )
                     return;
             }
@@ -161,7 +134,7 @@ public sealed class TextProjection
             var oldKind = blockKind;
             if ( isBlock )
             {
-                Flush( );
+                Flush();
                 blockKind = element.LocalName;
             }
             if ( element.LocalName == "br" )
@@ -183,7 +156,7 @@ public sealed class TextProjection
 
             if ( isBlock )
             {
-                Flush( );
+                Flush();
                 blockKind = oldKind;
             }
         }
@@ -196,10 +169,10 @@ public sealed class TextProjection
                 blockStart = text.Length;
                 if ( document.Dom.Body != null )
                 {
-                    Visit( document.Dom.Body, new TextStyle( ) );
+                    Visit( document.Dom.Body, new TextStyle() );
                 }
 
-                Flush( );
+                Flush();
             }
         }
         else
@@ -214,8 +187,8 @@ public sealed class TextProjection
         if ( options.Scope != TextScope.MainText )
         {
             skipNotes = false;
-            var ordered = new List<( ContentDocument Doc, IElement Note, string Label, PageMarker? Page )>( );
-            var seen = new HashSet<IElement>( );
+            var ordered = new List<( ContentDocument Doc, IElement Note, string Label, PageMarker? Page )>();
+            var seen = new HashSet<IElement>();
             foreach ( var document in book.AllDocuments )
             {
                 foreach ( var reference in document.Dom.All.Where( Semantics.IsNoteRef ) )
@@ -223,7 +196,7 @@ public sealed class TextProjection
                     var note = Semantics.ResolveLink( book, document, reference.GetAttribute( "href" ) ?? "", out var doc );
                     if ( note != null && doc != null && Semantics.IsNote( note ) && seen.Add( note ) )
                     {
-                        ordered.Add( ( doc, note, reference.TextContent.Trim( ), referencePages.GetValueOrDefault( Semantics.Key( document.Path, reference ) ) ) );
+                        ordered.Add( ( doc, note, reference.TextContent.Trim(), referencePages.GetValueOrDefault( Semantics.Key( document.Path, reference ) ) ) );
                     }
                 }
             }
@@ -241,7 +214,7 @@ public sealed class TextProjection
 
             foreach ( var ( document, note, label, page ) in ordered )
             {
-                Flush( );
+                Flush();
                 currentDocument = document;
                 blockLabel = "Footnote " + label;
                 blockKind = "aside";
@@ -253,11 +226,11 @@ public sealed class TextProjection
                     } );
                 }
 
-                Visit( note, new TextStyle( ), note );
-                Flush( );
+                Visit( note, new TextStyle(), note );
+                Flush();
             }
         }
-        var raw = text.ToString( );
+        var raw = text.ToString();
         return new TextProjection
         {
             Book = book,
@@ -278,16 +251,16 @@ public sealed class TextProjection
         var map = new List<int>( raw.Length );
         for ( var i = 0; i < raw.Length; i ++ )
         {
-            if ( ! options.IgnoreSoftHyphens || raw[ i ] != '\u00ad' )
+            if ( !options.IgnoreSoftHyphens || raw[ i ] != '\u00ad' )
             {
                 clean.Append( raw[ i ] );
                 map.Add( i );
             }
         }
 
-        var tokens = new List<TextToken>( );
+        var tokens = new List<TextToken>();
         var pattern = options.IgnoreWhitespace ? @"[\p{L}\p{M}\p{N}_]+|[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\s]":@"[\p{L}\p{M}\p{N}_]+|\s+|[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\s]";
-        foreach ( Match m in Regex.Matches( clean.ToString( ), pattern ) )
+        foreach ( Match m in Regex.Matches( clean.ToString(), pattern ) )
         {
             var start = map[ m.Index ];
             var end = map[ m.Index + m.Length - 1 ] + 1;

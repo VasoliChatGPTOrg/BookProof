@@ -10,18 +10,18 @@ public partial class App:Application
 {
     // Text presenters can request $Default before inheriting a control's font.
     // Always resolve that request to a bundled font, including on font-minimal desktops.
-    public static AppBuilder ConfigureFonts( AppBuilder builder )=>builder.WithInterFont( )
+    public static AppBuilder ConfigureFonts( AppBuilder builder ) => builder.WithInterFont()
         .With( new FontManagerOptions
         {
             DefaultFamilyName = "fonts:Inter#Inter"
         } );
 
-    public override void Initialize( )
+    public override void Initialize()
     {
-        CrashReporting.InstallDispatcher( );
+        CrashReporting.InstallDispatcher();
         AvaloniaXamlLoader.Load( this );
     }
-    internal static Window CreateMainWindow( string[ ] args )
+    internal static Window CreateMainWindow( string[] args )
     {
         var preview = Array.IndexOf( args, "--mockup" );
         if ( preview >= 0 )
@@ -29,11 +29,11 @@ public partial class App:Application
         var window = new StudioWindow( "compare", false );
         if ( args.Contains( "--demo" ) )
         {
-            window.Opened += async ( _, _ )=>
+            window.Opened += async ( _, _ ) =>
             {
                 try
                 {
-                    window.StartupTask = window.LoadDemoLiveAsync( );
+                    window.StartupTask = window.LoadDemoLiveAsync();
                     await window.StartupTask;
                 }
                 catch ( Exception ex )
@@ -46,12 +46,12 @@ public partial class App:Application
         return window;
     }
 
-    public override void OnFrameworkInitializationCompleted( )
+    public override void OnFrameworkInitializationCompleted()
     {
         if ( ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop )
         {
-            desktop.MainWindow = CreateMainWindow( desktop.Args ?? [ ] );
+            desktop.MainWindow = CreateMainWindow( desktop.Args ?? [] );
         }
-        base.OnFrameworkInitializationCompleted( );
+        base.OnFrameworkInitializationCompleted();
     }
 }

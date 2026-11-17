@@ -13,23 +13,23 @@ public sealed partial class NavigationMap
         if ( length == 0 )
         {
             var point = LocationAtProjection( source.Projection, side, offset )?.Location;
-            if ( point?.SourceOffset is not { } raw || ! source.Models.TryGetValue( point.Path, out var model ) )
+            if ( point?.SourceOffset is not { } raw || !source.Models.TryGetValue( point.Path, out var model ) )
                 return null;
             // A UTF-16 position inside an encoded scalar or a generated gap has no exact source caret.
             var actual = model.LocationAtSource( side, point.Path, raw );
             if ( actual.BlockIndex != point.BlockIndex || actual.TextOffset != point.TextOffset || ProjectionOffset( actual ) != offset )
                 return null;
-            return Array.AsReadOnly( new[ ]
+            return Array.AsReadOnly( new[]
             {
                 new SourceTextRange( raw, 0 )
             } );
         }
-        var ranges = new List<SourceTextRange>( );
+        var ranges = new List<SourceTextRange>();
         string? path = null;
         var covered = 0;
         foreach ( var segment in source.Projection.Segments )
         {
-            ct.ThrowIfCancellationRequested( );
+            ct.ThrowIfCancellationRequested();
             var start = Math.Max( offset, segment.Start );
             var end = Math.Min( offset + length, segment.Start + segment.Length );
             if ( end <= start )
@@ -51,6 +51,6 @@ public sealed partial class NavigationMap
             ranges.Add( new( first, last - first ) );
             covered += end - start;
         }
-        return covered == length && ranges.Count > 0 ? Array.AsReadOnly( ranges.ToArray( ) ):null;
+        return covered == length && ranges.Count > 0 ? Array.AsReadOnly( ranges.ToArray() ):null;
     }
 }

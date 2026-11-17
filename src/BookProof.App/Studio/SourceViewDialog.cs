@@ -29,11 +29,11 @@ internal sealed class SourceViewDialog:StudioDialog
             Register( name, field );
             AutomationProperties.SetName( field, field is ContentControl { Content:string label } ? label:name switch
             {
-                "SourceFontSize"=>"Code font size",
-                "SourceZoom"=>"Code scale percent",
-                "SourceLayout"=>"Split layout",
-                "SourceIndentationSize"=>"Indentation size in columns",
-                _=>name
+                "SourceFontSize" => "Code font size",
+                "SourceZoom" => "Code scale percent",
+                "SourceLayout" => "Split layout",
+                "SourceIndentationSize" => "Indentation size in columns",
+                _ => name
             } );
             return field;
         }
@@ -51,7 +51,7 @@ internal sealed class SourceViewDialog:StudioDialog
         } );
         var layout = Field( "SourceLayout", new ComboBox
         {
-            ItemsSource = new[ ]
+            ItemsSource = new[]
             {
                 "Code beside Design",
                 "Code above Design"
@@ -74,7 +74,7 @@ internal sealed class SourceViewDialog:StudioDialog
         var indent = Field( "SourceIndentationSize",
 new ComboBox
 {
-    ItemsSource = Enumerable.Range( 2, 7 ).ToArray( ),
+    ItemsSource = Enumerable.Range( 2, 7 ).ToArray(),
     SelectedItem = Math.Clamp( current.IndentationSize, 2, 8 ),
     HorizontalAlignment = HorizontalAlignment.Stretch
 } );
@@ -108,8 +108,8 @@ new ComboBox
                 "studio-primary"
             }
         } );
-        var cancel = CancelButton( );
-        apply.Click += ( _, _ )=>
+        var cancel = CancelButton();
+        apply.Click += ( _, _ ) =>
         {
             if ( font.Value != null && zoom.Value != null )
             {

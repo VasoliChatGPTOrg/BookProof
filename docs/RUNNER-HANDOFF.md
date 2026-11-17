@@ -1,44 +1,40 @@
 # Runner and new-chat handoff
 
-Read AGENTS.md and this file. Repository: VasoliChatGPTOrg/BookProof, main;
+Read AGENTS.md, [architecture review](ARCHITECTURE-REVIEW.md) and
+[checkpoint](design/LOOP-STATUS.md). Repository: VasoliChatGPTOrg/BookProof, main;
 checkout: /workspace/BookProof. Speak Serbian; code/comments/Markdown are English.
-StudioWindow is the only production UI. Preserve book/PDF bytes, valid/invalid
-drafts, ownership, selection and reading positions. Push after every commit.
+Preserve originals/PDF bytes, valid/invalid drafts, selections and reading positions.
+StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current task
 
-Checkpoint 131 is complete: 131 implemented, 60 remaining, all 191 IDs retained
-in FEATURES.md/CHECKLIST.md. The earlier cleanup and separate test-only refactor
-are recorded in [cleanup measurements](CLEANUP.md).
+Continue technical-debt cleanup. Find/Problems panels and book-pane view resources
+now have independent owners. Source folding/matching no longer depends on the Window
+and shares LatestOperation cancellation. Retired editors cannot replace current drafts.
+The report records remaining rendering/workflow coupling and mutable compatibility APIs;
+these goals and the requested 20% syntax-token reduction remain open.
 
-The current cleanup continues from `d474f6f`: Find and Problems now own their
-presentation state outside StudioWindow; control builders and repeated accessibility
-metadata are shared, and 54 compiler-confirmed unused imports are removed. Read
-[the report](ARCHITECTURE-REVIEW.md) and [checkpoint](design/LOOP-STATUS.md) for
-verification and measurements: a clean Release build, 132 Core, 223 GUI, 4
-packaging, 15 CI policy/measurement/style checks and supporting checks pass. Earlier background analysis, bounded history,
-command/operation owners and exact XML indexing remain in place. The requested
-20% reduction and complete workspace/mutation-boundary redesign remain unmet;
-do not mark those goals done or restart completed changes. C# style is now applied
-repository-wide; SDK 11.0.100/C# 15 are pinned while the app targets net10.0.
-Modernization covers ownership and domain design as well as useful features from
-C# 15 and earlier versions. The latest comparison/collection/property simplification
-removes 44 syntax tokens; the original-start total remains 0.59% larger.
-Primary size is syntax tokens: identifier/literal length and formatting compression
-do not reduce it. Compare from `9c505b3` as well as later phase boundaries; report
-nonblank lines and tokens/line. Follow AGENTS.md/.editorconfig and run the style tool.
+The original size baseline is `9c505b3`; this round starts from `89c96d9`.
+Identifier/literal length and formatting compression do not reduce syntax-token size.
+Report nonblank lines and token density too. Current size: 163,373 application tokens,
+71 fewer this round but 0.55% above the original baseline.
 
-No feature was taken during cleanup. Next feature checkpoint is 141 completed:
-implement one TODO and write tests at a time, commit/push without per-feature
-execution, then run/fix the full suite after ten features. Record pending evidence
-and the threshold in LOOP-STATUS.md. Resume the backlog when requested; do not redo
-completed cleanup or features. No feature ID is completed by architecture work.
+SDK 11.0.100/C# 15 are pinned; application/tests target net10.0, tooling net11.0.
+Nullable analysis and warnings as errors are global in Directory.Build.props.
+Follow the corrected style: inline auto properties, empty `()`/`[]`, spaced `=>`,
+attached `!`, Allman executable bodies and the control-flow exceptions in AGENTS.md.
+The root .editorconfig supplies Visual Studio and Rider/ReSharper rules; the style
+command covers remaining exceptions. Use modern C# features where they simplify design.
+
+No feature ID was completed during cleanup: 131 done, 60 remaining, all 191 retained.
+When feature work resumes, implement/write tests/commit/push one TODO at a time;
+run and fix the full suite after ten features. Next feature checkpoint: **141**.
 
 ## Verification
 
-Installed tools: /workspace/work/dotnet/dotnet,
-/workspace/work/powershell-check/pwsh, /workspace/work/actionlint/actionlint.
-Use these absolute paths if not on PATH; restore dependencies when needed.
+Verified locally: Release build with zero warnings/errors, 132 Core, 227 GUI,
+4 packaging and 16 CI policy/measurement/style checks. Supporting evidence and
+remote status are in the checkpoint. Workspace interruption did not lose the edits.
 
 ```bash
 dotnet build BookProof.slnx -c Release -m:1 --no-restore --nologo
@@ -54,26 +50,23 @@ python3 scripts/generate_icons.py --check
 python3 scripts/measure_codebase.py --baseline 9c505b3
 ```
 
-Set BOOKPROOF_DOTNET=/workspace/work/dotnet/dotnet for Python commands when dotnet
-is not on PATH. The SDK-only tool needs the pinned SDK and net11.0 tooling runtime;
-application/tests continue to use net10.0. No runner is installed on the host.
-
-Never build concurrently or run stale binaries after a failed build. GUI filtering:
+Installed executables: /workspace/work/dotnet/dotnet,
+/workspace/work/powershell-check/pwsh, /workspace/work/actionlint/actionlint.
+Set BOOKPROOF_DOTNET to the dotnet path for Python commands when it is not on PATH.
+Never build concurrently or use stale binaries after a failed build. GUI filtering:
 BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implementation.
 
 ## GitHub and VMware runners
 
-Verified source: `170b57b`. Hosted run `44089260443` failed prepare with zero steps; downstream
-jobs skipped. Do not infer remote test success from a push. Last confirmed remote test commit: 437b68e, with passing
-publishing/EXE checks and quota-only artifact upload failure. Inspect current runs
-by SHA through connector GET fetch when gh is blocked.
+Track CI by source SHA; a push is not remote test evidence. Last confirmed remote
+test source: `437b68e`, with passing publishing/EXE checks and quota-only upload failure.
+Subsequent hosted runs fail prepare before their first step; inspect current runs
+through connector GET fetch when gh is blocked.
 
-Both Windows and Linux runners must be VMware Pro guests, never host services.
-Enable BOOKPROOF_SELF_HOSTED only after both are ready/Idle. See
+Both runners must be VMware Pro guests, never host services. Enable
+BOOKPROOF_SELF_HOSTED only after both are ready/Idle. See
 [guest setup](SELF-HOSTED-RUNNERS.md) and [checksum repair](RUNNER-MANIFEST-REPAIR.md).
-The earlier workspace startup failure is resolved; inspect recovered edits normally.
 
-New-chat prompt: "Read AGENTS.md, docs/RUNNER-HANDOFF.md, docs/ARCHITECTURE-REVIEW.md and
-LOOP-STATUS.md. Inspect the working tree and continue the requested phase without
-redoing completed work. Keep the unmet size goal and remaining ownership/mutation
-debt explicit; preserve all feature IDs and push after every commit."
+New-chat prompt: "Read AGENTS.md, docs/RUNNER-HANDOFF.md and its linked review/checkpoint.
+Inspect the working tree, continue the requested phase, preserve regression coverage
+and all feature IDs, keep unmet goals explicit, and push after every commit."

@@ -4,60 +4,45 @@ public sealed record ValidationCheck( Book? Revision = null,
 Book? Original = null,
 string? Profile = null,
     long Version = - 1,
-InspectionRow[ ]? Findings = null,
+InspectionRow[]? Findings = null,
 string? Failure = null,
 ValidationReportSnapshot? Report = null )
 {
-    public InspectionRow[ ] Issues=>Findings ?? [ ];
+    public InspectionRow[] Issues => Findings ?? [];
 }
 
 public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null )
 {
-    private sealed record BookStamp( Book? Book, long Resources, ( ContentDocument Document, long Revision )[ ] Documents, MetadataItem[ ] Metadata )
+    private sealed record BookStamp( Book? Book, long Resources, ( ContentDocument Document, long Revision )[] Documents, MetadataItem[] Metadata )
     {
-        internal static BookStamp Capture( Book? book )=>new( book,
+        internal static BookStamp Capture( Book? book ) => new( book,
 book?.Resources.Revision ?? 0,
-            book?.AllDocuments.Select( document=>( document, document.Revision ) ).ToArray( ) ?? [ ],
-book?.Metadata.ToArray( ) ?? [ ] );
-        internal bool Matches( BookStamp? other )=>other != null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
+            book?.AllDocuments.Select( document => ( document, document.Revision ) ).ToArray() ?? [],
+book?.Metadata.ToArray() ?? [] );
+        internal bool Matches( BookStamp? other ) => other != null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
     }
-    private readonly SnapshotAssets _originalAssets = new( ), _revisionAssets = new( );
+    private readonly SnapshotAssets _originalAssets = new(), _revisionAssets = new();
     private BookStamp? _original, _revision;
     private CompareOptions? _options;
     private string? _profile;
     private long _generation;
     private readonly SemaphoreSlim _worker = new( 1, 1 );
-    public Comparison? Comparison
-    {
-        get; private set;
-    }
-    public Book? ComparedOriginal=>_original?.Book;
-    public List<PageMarker> OriginalPages
-    {
-        get; private set;
-    } = [ ];
-    public ValidationCheck Validation
-    {
-        get; private set;
-    } = new( );
-    public int ComparisonRuns
-    {
-        get; private set;
-    }
-    public int ValidationRuns
-    {
-        get; private set;
-    }
-    public bool IsComparisonCurrent( ReviewProject project )=>Comparison != null && project.Options == _options && BookStamp.Capture( project.Before ).Matches( _original ) && BookStamp.Capture( project.After ).Matches( _revision );
-    public void Clear( )
+    public Comparison? Comparison { get; private set; }
+    public Book? ComparedOriginal => _original?.Book;
+    public List<PageMarker> OriginalPages { get; private set; } = [];
+    public ValidationCheck Validation { get; private set; } = new();
+    public int ComparisonRuns { get; private set; }
+    public int ValidationRuns { get; private set; }
+    public bool IsComparisonCurrent( ReviewProject project ) => Comparison != null && project.Options == _options && BookStamp.Capture( project.Before ).Matches( _original ) && BookStamp.Capture( project.After ).Matches( _revision );
+    public void Clear()
     {
         _generation ++;
         Comparison = null;
-        Validation = new( );
-        OriginalPages = [ ];
+        Validation = new();
+        OriginalPages = [];
         _original = _revision = null;
-        _originalAssets.Clear( );
-        _revisionAssets.Clear( );
+        _originalAssets.Clear();
+        _revisionAssets.Clear();
         _options = null;
         _profile = null;
     }
@@ -66,20 +51,20 @@ book?.Metadata.ToArray( ) ?? [ ] );
         var generation = ++ _generation;
         var before = BookStamp.Capture( project.Before );
         var after = BookStamp.Capture( project.After );
-        var profile = project.Profile.ToJson( );
+        var profile = project.Profile.ToJson();
         var options = project.Options;
-        var booksChanged = ! before.Matches( _original ) || ! after.Matches( _revision );
+        var booksChanged = !before.Matches( _original ) || !after.Matches( _revision );
         var compare = booksChanged || options != _options;
         var validate = booksChanged || profile != _profile || forceValidation;
-        if ( ! compare && ! validate )
+        if ( !compare && !validate )
             return true;
         var original = project.Before is { } left ? BookSnapshot.Capture( left, _originalAssets, ct ):null;
         var revision = project.After is { } right ? BookSnapshot.Capture( right, _revisionAssets, ct ):null;
         if ( original == null && revision == null )
         {
             Comparison = null;
-            Validation = new( );
-            OriginalPages = [ ];
+            Validation = new();
+            OriginalPages = [];
             _original = before;
             _revision = after;
             _profile = profile;
@@ -95,7 +80,7 @@ book?.Metadata.ToArray( ) ?? [ ] );
         {
             if ( generation != _generation )
                 return false;
-            computed = await Task.Run( async ( )=>
+            computed = await Task.Run( async () =>
             {
                 var left = original == null ? null:await original.RestoreAsync( ct ).ConfigureAwait( false );
                 var right = revision == null ? null:await revision.RestoreAsync( ct ).ConfigureAwait( false );
@@ -109,20 +94,20 @@ book?.Metadata.ToArray( ) ?? [ ] );
                 var comparison = compare ? ( left == null || right == null ? null:prior == null ? ComparisonEngine.Compare( left, right, options, ct ):ComparisonEngine.Update( prior, left, right, options, ct ) ):prior;
                 if ( booksChanged )
                 {
-                    pages = left == null ? [ ]:TextProjection.Build( left, new( ) ).Pages;
+                    pages = left == null ? []:TextProjection.Build( left, new() ).Pages;
                 }
 
                 if ( validate )
                 {
-                    validation = new( );
+                    validation = new();
                     if ( right != null )
                     {
-                        InspectionRow[ ] issues = [ ];
+                        InspectionRow[] issues = [];
                         string? failure = null;
                         var time = DateTimeOffset.UtcNow;
                         try
                         {
-                            issues = ( inspect ?? Inspect )( frozen ).ToArray( );
+                            issues = ( inspect ?? Inspect )( frozen ).ToArray();
                         }
                         catch ( Exception error )
                         {
@@ -143,10 +128,10 @@ ct );
         }
         finally
         {
-            _worker.Release( );
+            _worker.Release();
         }
-        ct.ThrowIfCancellationRequested( );
-        if ( generation != _generation || ! before.Matches( BookStamp.Capture( project.Before ) ) || ! after.Matches( BookStamp.Capture( project.After ) ) || profile != project.Profile.ToJson( ) || options != project.Options )
+        ct.ThrowIfCancellationRequested();
+        if ( generation != _generation || !before.Matches( BookStamp.Capture( project.Before ) ) || !after.Matches( BookStamp.Capture( project.After ) ) || profile != project.Profile.ToJson() || options != project.Options )
             return false;
         Comparison = computed.comparison;
         Validation = computed.validation;
@@ -169,7 +154,7 @@ ct );
     }
     public static IEnumerable<InspectionRow> Inspect( ReviewProject project )
     {
-        var findings = Inspector.Inspect( project.After !, project.Profile ).Where( row=>row.Category == "Issues" );
-        return project.Before == null ? findings:findings.Concat( Inspector.CompareSemantics( project.Before, project.After ! ).Where( row=>row.Severity != "Info" ) );
+        var findings = Inspector.Inspect( project.After!, project.Profile ).Where( row => row.Category == "Issues" );
+        return project.Before == null ? findings:findings.Concat( Inspector.CompareSemantics( project.Before, project.After! ).Where( row => row.Severity != "Info" ) );
     }
 }

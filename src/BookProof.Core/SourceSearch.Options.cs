@@ -6,20 +6,20 @@ namespace BookProof.Core;
 
 public sealed record SourceSearchOptions( bool MatchCase = false, bool WholeWord = false, bool UseRegex = false )
 {
-    public string Description=>( MatchCase ? "Match case":"Ignore case" ) + " · " + ( WholeWord ? "Whole word":"Any text" ) + " · " + ( UseRegex ? ".NET regex":"Literal" ) + " · Unicode, no normalization";
+    public string Description => ( MatchCase ? "Match case":"Ignore case" ) + " · " + ( WholeWord ? "Whole word":"Any text" ) + " · " + ( UseRegex ? ".NET regex":"Literal" ) + " · Unicode, no normalization";
 }
 public static partial class SourceSearch
 {
-    private static Regex? SearchPattern( string query, SourceSearchOptions options )=>! options.UseRegex ? null:
+    private static Regex? SearchPattern( string query, SourceSearchOptions options ) => !options.UseRegex ? null:
         new Regex( query, RegexOptions.CultureInvariant | RegexOptions.Multiline | ( options.MatchCase ? RegexOptions.None:RegexOptions.IgnoreCase ), TimeSpan.FromMilliseconds( 250 ) );
     private static IEnumerable<( int Offset, int Length )> SearchMatches( string source, string query, SourceSearchOptions options, Regex? regex, CancellationToken ct )
     {
         if ( regex != null )
         {
-            for ( var match = regex.Match( source ); match.Success; match = match.NextMatch( ) )
+            for ( var match = regex.Match( source ); match.Success; match = match.NextMatch() )
             {
-                ct.ThrowIfCancellationRequested( );
-                if ( ! options.WholeWord || WholeWord( source, match.Index, match.Length ) )
+                ct.ThrowIfCancellationRequested();
+                if ( !options.WholeWord || WholeWord( source, match.Index, match.Length ) )
                 {
                     yield return ( match.Index, match.Length );
                 }
@@ -29,14 +29,14 @@ public static partial class SourceSearch
         var position = 0;
         while ( position <= source.Length - query.Length )
         {
-            ct.ThrowIfCancellationRequested( );
+            ct.ThrowIfCancellationRequested();
             var offset = source.IndexOf( query, position, options.MatchCase ? StringComparison.Ordinal:StringComparison.OrdinalIgnoreCase );
             if ( offset < 0 )
             {
                 yield break;
             }
 
-            if ( ! options.WholeWord || WholeWord( source, offset, query.Length ) )
+            if ( !options.WholeWord || WholeWord( source, offset, query.Length ) )
             {
                 yield return ( offset, query.Length );
             }
@@ -52,7 +52,7 @@ public static partial class SourceSearch
             before --;
         }
 
-        return ! WordAt( source, before ) && ! WordAt( source, offset + length );
+        return !WordAt( source, before ) && !WordAt( source, offset + length );
     }
     private static bool WordAt( string source, int offset )
     {
@@ -60,7 +60,7 @@ public static partial class SourceSearch
             return false;
         if ( source[ offset ] == '_' )
             return true;
-        if ( ! Rune.TryGetRuneAt( source, offset, out var rune ) )
+        if ( !Rune.TryGetRuneAt( source, offset, out var rune ) )
             return false;
         return Rune.GetUnicodeCategory( rune ) is UnicodeCategory.UppercaseLetter or UnicodeCategory.LowercaseLetter or UnicodeCategory.TitlecaseLetter or UnicodeCategory.ModifierLetter or UnicodeCategory.OtherLetter
             or UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.DecimalDigitNumber or UnicodeCategory.LetterNumber or UnicodeCategory.OtherNumber;

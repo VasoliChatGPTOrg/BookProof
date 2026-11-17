@@ -10,8 +10,8 @@ namespace BookProof.App;
 /// <summary>The application mark is a separate vector asset, never an action-icon mask or font glyph.</summary>
 internal static class BrandMark
 {
-    private static readonly StreamGeometry Geometry = ReadGeometry( );
-    internal static Border Create( )
+    private static readonly StreamGeometry Geometry = ReadGeometry();
+    internal static Border Create()
     {
         var mark = new Avalonia.Controls.Shapes.Path
         {
@@ -48,7 +48,7 @@ internal static class BrandMark
         AutomationProperties.SetAccessibilityView( logo, AccessibilityView.Raw );
         return logo;
     }
-    private static StreamGeometry ReadGeometry( )
+    private static StreamGeometry ReadGeometry()
     {
         using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Brand/bookproof.svg" ) );
         var svg = XDocument.Load( stream );
@@ -58,7 +58,7 @@ internal static class BrandMark
             throw new InvalidDataException( "The BookProof mark must use its canonical 24-unit view box." );
         }
 
-        var path = svg.Descendants( ns + "path" ).Single( element=>( string? ) element.Attribute( "id" ) == "mark" );
+        var path = svg.Descendants( ns + "path" ).Single( element => ( string? ) element.Attribute( "id" ) == "mark" );
         return StreamGeometry.Parse( "F0 " + ( ( string? ) path.Attribute( "d" ) ?? throw new InvalidDataException( "The BookProof mark has no vector path." ) ) );
     }
 }

@@ -15,15 +15,21 @@
 
 - Use the pinned .NET 11 SDK and C# 15, including earlier language features where
   they improve the code. The application still targets the .NET 10 runtime.
+- Keep nullable analysis enabled and all build warnings treated as errors through
+  Directory.Build.props, including tests and repository tools. Fix warnings rather
+  than suppressing them or overriding the shared policy.
 - Modernization includes explicit state ownership, typed domain models, immutable
   data at concurrency boundaries and cancellable asynchronous work. Select language
   features for clarity and simpler design rather than version novelty.
 - Place braces on new lines. Control-flow bodies require braces except a single
-  simple return, break or continue; keep else-if chains flat. Simple expression
-  bodies and using declarations remain appropriate.
-- Put spaces inside parentheses and square brackets, including empty pairs.
-  Space binary/assignment/ternary operators and separate unary operators from
-  their operands. Member-access dots, arrows and colons remain unspaced.
+  simple return, break or continue; keep else-if chains flat. Automatic properties
+  stay on one line. Simple expression bodies and using declarations remain appropriate.
+- Put spaces inside nonempty parentheses and square brackets; empty pairs are
+  `()` and `[]`. Space binary/assignment/ternary operators and lambda/expression
+  arrows. Logical negation and null-forgiving `!` attach to their operand.
+  Member-access dots, pointer arrows and colons remain unspaced.
+- Name behavioral limits, retention budgets and timing policies; keep them with
+  the component that owns the policy. Use shared constants for shared limits.
 - Prefer guard clauses and shallow nesting. Choose descriptive domain names;
   reasonable longer names are encouraged, not penalized by size metrics.
 - Apply .editorconfig and the repository style command before committing C#.

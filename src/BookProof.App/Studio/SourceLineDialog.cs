@@ -7,7 +7,7 @@ namespace BookProof.App;
 internal sealed record SourceLineChoice( int Line, int Column );
 internal sealed class SourceLineDialog:StudioDialog
 {
-    internal SourceLineDialog( string path, int[ ] lengths, SourceLineChoice current )
+    internal SourceLineDialog( string path, int[] lengths, SourceLineChoice current )
     {
         Title = "Go to source line";
         Width = 430;
@@ -20,7 +20,7 @@ internal sealed class SourceLineDialog:StudioDialog
             Value = current.Line,
             ShowButtonSpinner = true
         };
-        Register( line.Name !, line, "Source line" );
+        Register( line.Name!, line, "Source line" );
         var column = new NumericUpDown
         {
             Name = "SourceGoColumn",
@@ -28,8 +28,8 @@ internal sealed class SourceLineDialog:StudioDialog
             Maximum = lengths[ current.Line - 1 ] + 1,
             Value = current.Column
         };
-        Register( column.Name !, column, "Source column" );
-        line.ValueChanged += ( _, _ )=>
+        Register( column.Name!, column, "Source column" );
+        line.ValueChanged += ( _, _ ) =>
         {
             column.Maximum = lengths[ Math.Clamp( ( int ) ( line.Value ?? 1 ), 1, lengths.Length ) - 1 ] + 1;
             if ( column.Value > column.Maximum )
@@ -47,9 +47,9 @@ internal sealed class SourceLineDialog:StudioDialog
                 "studio-primary"
             }
         };
-        Register( go.Name !, go );
-        var cancel = CancelButton( );
-        go.Click += ( _, _ )=>
+        Register( go.Name!, go );
+        var cancel = CancelButton();
+        go.Click += ( _, _ ) =>
         {
             if ( line.Value != null && column.Value != null )
             {
@@ -83,6 +83,6 @@ internal sealed class SourceLineDialog:StudioDialog
                 StudioControls.Row( cancel, go )
             }
         };
-        Opened += ( _, _ )=>line.Focus( );
+        Opened += ( _, _ ) => line.Focus();
     }
 }

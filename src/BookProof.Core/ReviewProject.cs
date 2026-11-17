@@ -13,12 +13,9 @@ public sealed class ReviewProject
         AllowDuplicateProperties = false
     };
     private Dictionary<string, JsonElement>? _additionalSettings;
-    private readonly Dictionary<string, byte[ ]> _additionalEntries = new( StringComparer.Ordinal );
-    public string? CompatibilitySourcePath
-    {
-        get; private set;
-    }
-    public bool RequiresCompatibilityCopy=>CompatibilitySourcePath != null;
+    private readonly Dictionary<string, byte[]> _additionalEntries = new( StringComparer.Ordinal );
+    public string? CompatibilitySourcePath { get; private set; }
+    public bool RequiresCompatibilityCopy => CompatibilitySourcePath != null;
 
     public string ValidateSaveDestination( string path )
     {
@@ -31,64 +28,25 @@ public sealed class ReviewProject
 
         return full;
     }
-    public Book? Before
-    {
-        get; set;
-    }
-    public Book? After
-    {
-        get; set;
-    }
-    public byte[ ]? PdfBytes
-    {
-        get; set;
-    }
-    public List<PdfVerification> PdfVerifications
-    {
-        get; set;
-    } = [ ];
-    public List<PdfReferenceRegion> PdfRegions
-    {
-        get; set;
-    } = [ ];
-    public string? PdfName
-    {
-        get; set;
-    }
-    public int PdfPage
-    {
-        get; set;
-    } = 1;
-    public PageMapping PageMapping
-    {
-        get; set;
-    } = new( );
-    public CompareOptions Options
-    {
-        get; set;
-    } = new( );
-    public ValidationProfile Profile
-    {
-        get; set;
-    } = new( );
-    public HashSet<string> Reviewed
-    {
-        get; set;
-    } = [ ];
-    public WorkspaceState Workspace
-    {
-        get; set;
-    } = new( );
-    public List<string> LoadWarnings
-    {
-        get;
-    } = [ ];
+    public Book? Before { get; set; }
+    public Book? After { get; set; }
+    public byte[]? PdfBytes { get; set; }
+    public List<PdfVerification> PdfVerifications { get; set; } = [];
+    public List<PdfReferenceRegion> PdfRegions { get; set; } = [];
+    public string? PdfName { get; set; }
+    public int PdfPage { get; set; } = 1;
+    public PageMapping PageMapping { get; set; } = new();
+    public CompareOptions Options { get; set; } = new();
+    public ValidationProfile Profile { get; set; } = new();
+    public HashSet<string> Reviewed { get; set; } = [];
+    public WorkspaceState Workspace { get; set; } = new();
+    public List<string> LoadWarnings { get; } = [];
 
     public async Task SaveAsync( string path )
     {
         path = ValidateSaveDestination( path );
         await OutputFile.WriteAsync( path,
-async output=>
+async output =>
         {
             using var zip = new ZipArchive( output, ZipArchiveMode.Create, leaveOpen:true );
             var workspace = WorkspaceState.Restore( Workspace, Before, After, PdfBytes != null );
@@ -100,17 +58,17 @@ async output=>
             await Write( "project.json", JsonSerializer.SerializeToUtf8Bytes( manifest, ValidationProfile.JsonOptions ) );
             if ( Before != null )
             {
-                await Write( "before.bin", await Before.ExportBytesAsync( ) );
+                await Write( "before.bin", await Before.ExportBytesAsync() );
             }
 
             if ( After != null )
             {
-                await Write( "after.bin", await After.ExportBytesAsync( ) );
+                await Write( "after.bin", await After.ExportBytesAsync() );
             }
 
             if ( Before is { IsEpub:false } )
             {
-                foreach ( var ( name, data ) in Before.Resources.Where( r=>r.Key != Before.Documents[ 0 ].Path ) )
+                foreach ( var ( name, data ) in Before.Resources.Where( r => r.Key != Before.Documents[ 0 ].Path ) )
                 {
                     await Write( "before-assets/" + name, data );
                 }
@@ -118,7 +76,7 @@ async output=>
 
             if ( After is { IsEpub:false } )
             {
-                foreach ( var ( name, data ) in After.Resources.Where( r=>r.Key != After.Documents[ 0 ].Path ) )
+                foreach ( var ( name, data ) in After.Resources.Where( r => r.Key != After.Documents[ 0 ].Path ) )
                 {
                     await Write( "after-assets/" + name, data );
                 }
@@ -134,25 +92,25 @@ async output=>
                 await Write( name, data );
             }
 
-            async Task Write( string name, byte[ ] data )
+            async Task Write( string name, byte[] data )
             {
-                if ( ! written.Add( name ) )
+                if ( !written.Add( name ) )
                 {
                     throw new InvalidDataException( "A retained project attachment conflicts with a current entry: " + name );
                 }
 
                 var entry = zip.CreateEntry( name, name == "project.json" ? CompressionLevel.Optimal:CompressionLevel.NoCompression );
-                await using var stream = entry.Open( );
+                await using var stream = entry.Open();
                 await stream.WriteAsync( data );
             }
         },
-( )=>ValidateSaveDestination( path ) );
+() => ValidateSaveDestination( path ) );
     }
 
     public static async Task<ReviewProject> LoadAsync( string path )
     {
         using var zip = ZipFile.OpenRead( path );
-        if ( zip.Entries.Sum( x=>x.Length ) > 1536L * 1024 * 1024 )
+        if ( zip.Entries.Sum( x => x.Length ) > 1536L * 1024 * 1024 )
         {
             throw new InvalidDataException( "Project exceeds the decompressed size limit." );
         }
@@ -161,7 +119,7 @@ async output=>
         var names = new HashSet<string>( StringComparer.Ordinal );
         foreach ( var entry in zip.Entries )
         {
-            if ( ! names.Add( entry.FullName ) )
+            if ( !names.Add( entry.FullName ) )
             {
                 throw new InvalidDataException( "Project contains a duplicate archive entry: " + entry.FullName );
             }
@@ -187,9 +145,9 @@ async output=>
 
             var members = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
             JsonElement version = default;
-            foreach ( var member in root.EnumerateObject( ) )
+            foreach ( var member in root.EnumerateObject() )
             {
-                if ( ! members.Add( member.Name ) )
+                if ( !members.Add( member.Name ) )
                 {
                     throw new InvalidDataException( "Project manifest contains a duplicate field: " + member.Name );
                 }
@@ -199,7 +157,7 @@ async output=>
                     version = member.Value;
                 }
             }
-            if ( version.ValueKind != JsonValueKind.Number || ! version.TryGetInt32( out var number ) )
+            if ( version.ValueKind != JsonValueKind.Number || !version.TryGetInt32( out var number ) )
             {
                 throw new InvalidDataException( "Project version is missing or invalid. BookProof supports project versions 1 and 2." );
             }
@@ -215,24 +173,24 @@ async output=>
         {
             throw new InvalidDataException( "Project manifest is incompatible or malformed at " + ( ex.Path ?? "$" ) + ". The project has not been opened or changed.", ex );
         }
-        if ( manifest.Options == null || manifest.Profile == null || manifest.Mapping?.Anchors == null || manifest.Reviewed == null || manifest.Reviewed.Any( item=>item == null ) )
+        if ( manifest.Options == null || manifest.Profile == null || manifest.Mapping?.Anchors == null || manifest.Reviewed == null || manifest.Reviewed.Any( item => item == null ) )
         {
             throw new InvalidDataException( "Project review state is missing or invalid (Options, Profile, Mapping or Reviewed). The project has not been opened or changed." );
         }
 
-        if ( ! Enum.IsDefined( manifest.Options.Scope ) )
+        if ( !Enum.IsDefined( manifest.Options.Scope ) )
         {
             throw new InvalidDataException( "Project comparison scope is unsupported. The project has not been opened or changed." );
         }
 
-        if ( manifest.Mapping.Anchors.Any( anchor=>anchor == null ) )
+        if ( manifest.Mapping.Anchors.Any( anchor => anchor == null ) )
         {
             throw new InvalidDataException( "Project page mapping contains a null calibration anchor. The project has not been opened or changed." );
         }
 
         try
         {
-            manifest.Profile.ValidateConfiguration( );
+            manifest.Profile.ValidateConfiguration();
         }
         catch ( InvalidDataException ex )
         {
@@ -242,8 +200,8 @@ async output=>
         {
             Options = manifest.Options,
             Profile = manifest.Profile,
-            PdfVerifications = manifest.PdfVerifications?.Where( v=>v != null ).ToList( ) ?? [ ],
-            PdfRegions = manifest.PdfRegions?.Where( r=>r != null ).ToList( ) ?? [ ],
+            PdfVerifications = manifest.PdfVerifications?.Where( v => v != null ).ToList() ?? [],
+            PdfRegions = manifest.PdfRegions?.Where( r => r != null ).ToList() ?? [],
             PageMapping = manifest.Mapping,
             Reviewed = manifest.Reviewed,
             PdfName = manifest.PdfName,
@@ -260,7 +218,7 @@ async output=>
             project.After = await LoadBook( manifest.AfterName, "after.bin", "after-assets/" );
         }
 
-        foreach ( var ( prefix, book ) in new[ ]
+        foreach ( var ( prefix, book ) in new[]
         {
             ( "before-assets/", project.Before ),
             ( "after-assets/", project.After )
@@ -268,15 +226,15 @@ async output=>
         {
             if ( book is { IsEpub:false } )
             {
-                foreach ( var entry in zip.Entries.Where( x=>x.FullName.StartsWith( prefix ) && ! x.FullName.EndsWith( '/' ) ) )
+                foreach ( var entry in zip.Entries.Where( x => x.FullName.StartsWith( prefix ) && !x.FullName.EndsWith( '/' ) ) )
                 {
                     var resource = Book.NormalizePath( entry.FullName[ prefix.Length .. ] );
                     if ( resource != book.Documents[ 0 ].Path )
                     {
-                        book.Resources[ resource ] = ( await Read( entry.FullName ) ) !;
+                        book.Resources[ resource ] = ( await Read( entry.FullName ) )!;
                     }
                 }
-                await book.AttachStylesAsync( );
+                await book.AttachStylesAsync();
             }
         }
 
@@ -291,11 +249,11 @@ async output=>
                 {
                     project.LoadWarnings.Add( "Unsupported workspace settings version; default views were restored." );
                 }
-                else if ( saved.Docking is { } docking && ( docking.Version != WorkspaceDockingState.CurrentVersion || docking.Panes?.Any( pane=>! WorkspaceDockingState.KnownPane( pane.Key ) ) == true ) )
+                else if ( saved.Docking is { } docking && ( docking.Version != WorkspaceDockingState.CurrentVersion || docking.Panes?.Any( pane => !WorkspaceDockingState.KnownPane( pane.Key ) ) == true ) )
                 {
                     project.LoadWarnings.Add( "Unsupported docking settings; safe tool defaults were restored. Save a compatibility copy." );
                 }
-                else if ( saved.LayoutPresets?.Any( item=>! Enum.IsDefined( item.Key ) || item.Value == null || item.Value.Version != WorkspaceLayoutPreset.CurrentVersion || item.Value.Docking is { } layoutDocking && layoutDocking.Version != WorkspaceDockingState.CurrentVersion ) == true )
+                else if ( saved.LayoutPresets?.Any( item => !Enum.IsDefined( item.Key ) || item.Value == null || item.Value.Version != WorkspaceLayoutPreset.CurrentVersion || item.Value.Docking is { } layoutDocking && layoutDocking.Version != WorkspaceDockingState.CurrentVersion ) == true )
                 {
                     project.LoadWarnings.Add( "Unsupported saved workspace layout; safe defaults were restored for that layout." );
                 }
@@ -316,16 +274,16 @@ async output=>
             project.CompatibilitySourcePath = OutputFile.ResolveLinks( Path.GetFullPath( path ) );
             project.LoadWarnings.Add( "Save a compatibility copy with a different filename. The original project is protected from overwrite." );
         }
-        foreach ( var entry in zip.Entries.Where( entry=>! entry.FullName.EndsWith( '/' ) && ! consumed.Contains( entry.FullName ) ) )
+        foreach ( var entry in zip.Entries.Where( entry => !entry.FullName.EndsWith( '/' ) && !consumed.Contains( entry.FullName ) ) )
         {
-            project._additionalEntries.Add( entry.FullName, ( await Read( entry.FullName ) ) ! );
+            project._additionalEntries.Add( entry.FullName, ( await Read( entry.FullName ) )! );
         }
 
         return project;
         async Task<Book> LoadBook( string name, string binary, string assets )
         {
             var bytes = await Read( binary ) ?? throw new InvalidDataException( "Missing book: " + name );
-            if ( manifest.Version == 1 && ! name.EndsWith( ".epub", StringComparison.OrdinalIgnoreCase ) &&
+            if ( manifest.Version == 1 && !name.EndsWith( ".epub", StringComparison.OrdinalIgnoreCase ) &&
                 await Read( assets + Book.NormalizePath( name ) ) is { } original )
             {
                 try
@@ -342,16 +300,16 @@ async output=>
             }
             return await Book.LoadBytesAsync( name, bytes );
         }
-        async Task<byte[ ]?> Read( string name )
+        async Task<byte[]?> Read( string name )
         {
             var entry = zip.GetEntry( name );
             if ( entry == null )
                 return null;
             consumed.Add( name );
-            await using var stream = entry.Open( );
-            using var memory = new MemoryStream( );
+            await using var stream = entry.Open();
+            using var memory = new MemoryStream();
             await stream.CopyToAsync( memory );
-            return memory.ToArray( );
+            return memory.ToArray();
         }
     }
     private sealed record ProjectManifest( int Version,
@@ -368,9 +326,6 @@ List<PdfReferenceRegion>? PdfRegions = null,
 List<PdfVerification>? PdfVerifications = null )
     {
         [ JsonExtensionData ]
-        public Dictionary<string, JsonElement>? AdditionalSettings
-        {
-            get; set;
-        }
+        public Dictionary<string, JsonElement>? AdditionalSettings { get; set; }
     }
 }

@@ -12,25 +12,19 @@ public enum SourceLandmarkKind
 }
 public sealed record SourceLandmark( string Label, string? Id, int Offset, int Line )
 {
-    public SourceLandmarkKind Kind
-    {
-        get; init;
-    }
-    public string? PrintedLabel
-    {
-        get; init;
-    }
+    public SourceLandmarkKind Kind { get; init; }
+    public string? PrintedLabel { get; init; }
 }
 
 public sealed partial class Book
 {
-    public string GetDocumentSource( string path )=>AllDocuments.FirstOrDefault( x=>x.Path == path )?.Serialize( )
+    public string GetDocumentSource( string path ) => AllDocuments.FirstOrDefault( x => x.Path == path )?.Serialize()
         ?? throw new InvalidOperationException( "Select an HTML/XHTML content document." );
 
     /// <summary>Replace one document only after parsing succeeds. Other archive resources stay byte-identical.</summary>
     public async Task ReplaceDocumentSourceAsync( string path, string source, CancellationToken ct = default )
     {
-        var previous = AllDocuments.FirstOrDefault( x=>x.Path == path )
+        var previous = AllDocuments.FirstOrDefault( x => x.Path == path )
             ?? throw new InvalidOperationException( "Only HTML/XHTML content documents can be edited." );
         if ( Encoding.UTF8.GetByteCount( source ) > MaxFileSize )
         {
@@ -50,8 +44,8 @@ public sealed partial class Book
         // The editor buffer is Unicode; its exported bytes are always UTF-8.
         source = Regex.Replace( source, @"(<\?xml\b[^>]*\bencoding\s*=\s*['""])[^'""]+", "${1}utf-8", RegexOptions.IgnoreCase );
         source = Regex.Replace( source, @"(<meta\b[^>]*\bcharset\s*=\s*['""]?)[a-zA-Z0-9_-]+", "${1}utf-8", RegexOptions.IgnoreCase );
-        var context = BrowsingContext.New( Configuration.Default.WithCss( ) );
-        var dom = await context.OpenAsync( r=>r.Content( source ).Header( "Content-Type", "text/html; charset=utf-8" ).Address( "https://bookproof.invalid/" + path ), ct );
+        var context = BrowsingContext.New( Configuration.Default.WithCss() );
+        var dom = await context.OpenAsync( r => r.Content( source ).Header( "Content-Type", "text/html; charset=utf-8" ).Address( "https://bookproof.invalid/" + path ), ct );
         var replacement = new ContentDocument
         {
             Path = path,
@@ -63,7 +57,7 @@ public sealed partial class Book
         {
             Name = Name,
             IsEpub = IsEpub,
-            OriginalBytes = [ ]
+            OriginalBytes = []
         };
         foreach ( var pair in Resources )
         {
@@ -72,7 +66,7 @@ public sealed partial class Book
 
         staging.Documents.Add( replacement );
         await staging.AttachStylesAsync( ct );
-        ct.ThrowIfCancellationRequested( );
+        ct.ThrowIfCancellationRequested();
         var documents = Documents.Contains( previous ) ? Documents:AuxiliaryDocuments;
         documents[ documents.IndexOf( previous ) ] = replacement;
         Resources[ path ] = Encoding.UTF8.GetBytes( source );
@@ -85,27 +79,27 @@ public sealed partial class Book
         {
             IsKeepingSourceReferences = true
         } ).ParseDocument( source );
-        return dom.All.Where( e=>e.SourceReference != null && ( ! string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || Regex.IsMatch( e.LocalName, "^h[1-6]$" ) ) )
-            .Select( e=>
+        return dom.All.Where( e => e.SourceReference != null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || Regex.IsMatch( e.LocalName, "^h[1-6]$" ) ) )
+            .Select( e =>
             {
-                var text = Regex.Replace( e.TextContent, @"\s+", " " ).Trim( );
+                var text = Regex.Replace( e.TextContent, @"\s+", " " ).Trim();
                 if ( Semantics.IsPage( e ) )
-                    return new SourceLandmark( "EPUB page " + Semantics.PageLabel( e ) + ( ! string.IsNullOrEmpty( e.Id ) ? " · #" + e.Id:"" ),
+                    return new SourceLandmark( "EPUB page " + Semantics.PageLabel( e ) + ( !string.IsNullOrEmpty( e.Id ) ? " · #" + e.Id:"" ),
 string.IsNullOrEmpty( e.Id ) ? null:e.Id,
-e.SourceReference !.Position.Index,
+e.SourceReference!.Position.Index,
 e.SourceReference.Position.Line )
                     {
                         Kind = SourceLandmarkKind.PrintedPage,
                         PrintedLabel = Semantics.PageLabel( e )
                     };
-                return new SourceLandmark( e.LocalName + ( ! string.IsNullOrEmpty( e.Id ) ? " #" + e.Id:"" ) + " · " + text[ .. Math.Min( 80, text.Length ) ],
+                return new SourceLandmark( e.LocalName + ( !string.IsNullOrEmpty( e.Id ) ? " #" + e.Id:"" ) + " · " + text[ .. Math.Min( 80, text.Length ) ],
                     string.IsNullOrEmpty( e.Id ) ? null:e.Id,
-e.SourceReference !.Position.Index,
+e.SourceReference!.Position.Index,
 e.SourceReference.Position.Line )
                 {
                     Kind = Regex.IsMatch( e.LocalName, "^h[1-6]$" ) ? SourceLandmarkKind.Heading:SourceLandmarkKind.Element
                 };
             } )
-            .ToList( );
+            .ToList();
     }
 }

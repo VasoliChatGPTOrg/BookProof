@@ -15,7 +15,7 @@ internal sealed class SourceTagDialog:StudioDialog
         SizeToContent = SizeToContent.Height;
         var tag = new ComboBox
         {
-            ItemsSource = wrap ? SourceStructure.InlineTags:SourceStructure.InlineTags.Concat( SourceStructure.ParagraphTags ).ToArray( ),
+            ItemsSource = wrap ? SourceStructure.InlineTags:SourceStructure.InlineTags.Concat( SourceStructure.ParagraphTags ).ToArray(),
             SelectedItem = wrap ? "span":"strong",
             MinWidth = 150
         };
@@ -29,8 +29,8 @@ internal sealed class SourceTagDialog:StudioDialog
                 "studio-primary"
             }
         };
-        var cancel = CancelButton( );
-        apply.Click += ( _, _ )=>
+        var cancel = CancelButton();
+        apply.Click += ( _, _ ) =>
         {
             if ( tag.SelectedItem is string name )
             {

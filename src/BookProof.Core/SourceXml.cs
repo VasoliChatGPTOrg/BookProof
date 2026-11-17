@@ -16,15 +16,15 @@ bool InBody,
 int Depth,
 int Line,
 int Column,
-SourceAttribute[ ] Attributes,
+SourceAttribute[] Attributes,
 string? Inherited )
 {
-    internal string? Language=>Attribute( "lang", "" );
-    internal string? XmlLanguage=>Attribute( "lang", SourceXml.Xml );
-    internal string? Effective=>Language ?? XmlLanguage ?? Inherited;
-    internal string? Id=>Attribute( "id", "" );
-    internal int AttributeCount=>Attributes.Length;
-    internal string? Attribute( string local, string ns )=>Attributes.FirstOrDefault( attribute=>attribute.Local == local && attribute.Namespace == ns )?.Value;
+    internal string? Language => Attribute( "lang", "" );
+    internal string? XmlLanguage => Attribute( "lang", SourceXml.Xml );
+    internal string? Effective => Language ?? XmlLanguage ?? Inherited;
+    internal string? Id => Attribute( "id", "" );
+    internal int AttributeCount => Attributes.Length;
+    internal string? Attribute( string local, string ns ) => Attributes.FirstOrDefault( attribute => attribute.Local == local && attribute.Namespace == ns )?.Value;
 }
 
 internal static class SourceXml
@@ -34,34 +34,34 @@ internal static class SourceXml
     {
         var start = Math.Min( anchor, active );
         var end = Math.Max( anchor, active );
-        return elements.Where( element=>element.Start <= start && element.End >= end && ( active < element.End || anchor != active ) )
-            .OrderBy( element=>element.End - element.Start ).FirstOrDefault( );
+        return elements.Where( element => element.Start <= start && element.End >= end && ( active < element.End || anchor != active ) )
+            .OrderBy( element => element.End - element.Start ).FirstOrDefault();
     }
     internal static IEnumerable<SourceElement> Read( string source, CancellationToken ct = default )
     {
         var lines = SourceText.LineStarts( source, ct );
         using var reader = SourceText.ReadXml( source );
-        var stack = new Stack<SourceElement>( );
-        int Offset( )
+        var stack = new Stack<SourceElement>();
+        int Offset()
         {
             var location = ( IXmlLineInfo ) reader;
             return lines[ location.LineNumber - 1 ] + location.LinePosition - 1;
         }
-        while ( reader.Read( ) )
+        while ( reader.Read() )
         {
-            ct.ThrowIfCancellationRequested( );
+            ct.ThrowIfCancellationRequested();
             if ( reader.NodeType == XmlNodeType.Element )
             {
-                var start = Offset( ) - 1;
+                var start = Offset() - 1;
                 var end = SourceFormatting.TagEnd( source, start );
                 var info = ( IXmlLineInfo ) reader;
                 var line = info.LineNumber;
                 var column = info.LinePosition - 1;
-                var attributes = new List<SourceAttribute>( );
+                var attributes = new List<SourceAttribute>();
                 for ( var index = 0; index < reader.AttributeCount; index ++ )
                 {
                     reader.MoveToAttribute( index );
-                    var attributeStart = Offset( );
+                    var attributeStart = Offset();
                     var valueStart = source.IndexOf( '=', attributeStart ) + 1;
                     while ( char.IsWhiteSpace( source[ valueStart ] ) )
                     {
@@ -72,7 +72,7 @@ internal static class SourceXml
                     var valueEnd = source.IndexOf( quote, valueStart );
                     attributes.Add( new( reader.Name, reader.LocalName, reader.NamespaceURI, reader.Value, attributeStart, valueEnd + 1, valueStart, valueEnd - valueStart ) );
                 }
-                reader.MoveToElement( );
+                reader.MoveToElement();
                 stack.TryPeek( out var parent );
                 var element = new SourceElement( start,
 start + 1,
@@ -87,7 +87,7 @@ reader.IsEmptyElement,
 reader.Depth,
 line,
 column,
-attributes.ToArray( ),
+attributes.ToArray(),
 parent?.Effective );
                 if ( element.Empty )
                 {
@@ -100,8 +100,8 @@ parent?.Effective );
             }
             else if ( reader.NodeType == XmlNodeType.EndElement )
             {
-                var start = Offset( ) - 2;
-                yield return stack.Pop( ) with
+                var start = Offset() - 2;
+                yield return stack.Pop() with
                 {
                     CloseStart = start,
                     End = SourceFormatting.TagEnd( source, start )

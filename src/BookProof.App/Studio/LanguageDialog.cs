@@ -20,7 +20,7 @@ internal sealed class LanguageDialog:StudioDialog
         var initial = current == null ? LanguageMode.Inherit:current.Length == 0 ? LanguageMode.Unknown:LanguageMode.Tag;
         var setting = Register( "LanguageMode", new ComboBox
         {
-            ItemsSource = new[ ]
+            ItemsSource = new[]
             {
                 "Language tag",
                 "Inherit from parent",
@@ -51,8 +51,8 @@ internal sealed class LanguageDialog:StudioDialog
                 "studio-file-error"
             }
         }, "Language validation error" );
-        var shortcuts = StudioControls.Row( );
-        foreach ( var ( label, value ) in new[ ]
+        var shortcuts = StudioControls.Row();
+        foreach ( var ( label, value ) in new[]
         {
             ( "Serbian (Latin)", "sr-Latn" ),
             ( "Serbian (Cyrillic)", "sr-Cyrl" )
@@ -62,29 +62,29 @@ internal sealed class LanguageDialog:StudioDialog
             {
                 Content = label
             };
-            button.Click += ( _, _ )=>
+            button.Click += ( _, _ ) =>
             {
                 setting.SelectedIndex = 0;
                 tag.Text = value;
             };
             shortcuts.Children.Add( button );
         }
-        void Refresh( )
+        void Refresh()
         {
             var mode = ( LanguageMode ) setting.SelectedIndex;
             tag.IsEnabled = mode == LanguageMode.Tag;
             error.IsVisible = false;
             summary.Text = mode == LanguageMode.Inherit ? "Remove this target's language attributes and use its inherited language.":mode == LanguageMode.Unknown ? "Set both language attributes to empty, explicitly marking this target's language as unknown.":"Set both lang and xml:lang on this target. Language tag casing is normalized.";
         }
-        setting.SelectionChanged += ( _, _ )=>Refresh( );
-        tag.PropertyChanged += ( _, args )=>
+        setting.SelectionChanged += ( _, _ ) => Refresh();
+        tag.PropertyChanged += ( _, args ) =>
         {
             if ( args.Property == TextBox.TextProperty )
             {
                 error.IsVisible = false;
             }
         };
-        Refresh( );
+        Refresh();
         var apply = Register( "LanguageApply", new Button
         {
             Content = "Apply to target",
@@ -94,31 +94,31 @@ internal sealed class LanguageDialog:StudioDialog
                 "studio-primary"
             }
         }, "Apply language to target" );
-        var cancel = CancelButton( );
-        apply.Click += ( _, _ )=>
+        var cancel = CancelButton();
+        apply.Click += ( _, _ ) =>
         {
             try
             {
                 var mode = ( LanguageMode ) setting.SelectedIndex;
-                if ( ! Enum.IsDefined( mode ) )
+                if ( !Enum.IsDefined( mode ) )
                 {
                     throw new InvalidDataException( "Choose a language setting." );
                 }
 
-                if ( mode != LanguageMode.Inherit && ! canSet )
+                if ( mode != LanguageMode.Inherit && !canSet )
                 {
                     throw new InvalidDataException( "The active profile does not permit language attributes here. Inherit can remove them." );
                 }
 
-                Close( new LanguageSetting( mode, mode == LanguageMode.Tag ? BookProof.Core.LanguageTag.Normalize( ( tag.Text ?? "" ).Trim( ) ):null ) );
+                Close( new LanguageSetting( mode, mode == LanguageMode.Tag ? BookProof.Core.LanguageTag.Normalize( ( tag.Text ?? "" ).Trim() ):null ) );
             }
             catch ( InvalidDataException ex )
             {
                 error.Text = ex.Message;
                 error.IsVisible = true;
-                UpdateLayout( );
-                error.BringIntoView( );
-                tag.Focus( );
+                UpdateLayout();
+                error.BringIntoView();
+                tag.Focus();
             }
         };
         var targetLabel = new TextBlock
@@ -167,7 +167,7 @@ internal sealed class LanguageDialog:StudioDialog
                 error
             }
         };
-        if ( target.Language != null && target.XmlLanguage != null && ! target.Language.Equals( target.XmlLanguage, StringComparison.OrdinalIgnoreCase ) )
+        if ( target.Language != null && target.XmlLanguage != null && !target.Language.Equals( target.XmlLanguage, StringComparison.OrdinalIgnoreCase ) )
         {
             fields.Children.Insert( 3, new TextBlock
             {

@@ -15,48 +15,36 @@ public sealed class DocumentFlowPanel:Panel
     public static readonly StyledProperty<IBrush?> ChangeAccentProperty = AvaloniaProperty.Register<DocumentFlowPanel, IBrush?>( nameof( ChangeAccent ) );
     public IBrush? ChangeAccent
     {
-        get=>GetValue( ChangeAccentProperty ); set=>SetValue( ChangeAccentProperty, value );
+        get => GetValue( ChangeAccentProperty ); set => SetValue( ChangeAccentProperty, value );
     }
-    internal Control? SelectedChangeBlock
-    {
-        get; private set;
-    }
+    internal Control? SelectedChangeBlock { get; private set; }
     internal void SelectChangeBlock( Control? child )
     {
         SelectedChangeBlock = child;
-        _backdrop.InvalidateVisual( );
+        _backdrop.InvalidateVisual();
     }
-    internal Control? SelectedElementBlock
-    {
-        get; private set;
-    }
+    internal Control? SelectedElementBlock { get; private set; }
     internal void SelectElementBlock( Control? child )
     {
         SelectedElementBlock = child;
-        _backdrop.InvalidateVisual( );
+        _backdrop.InvalidateVisual();
     }
     public IBrush? Paper
     {
-        get=>GetValue( PaperProperty ); set=>SetValue( PaperProperty, value );
+        get => GetValue( PaperProperty ); set => SetValue( PaperProperty, value );
     }
     public IBrush? Edge
     {
-        get=>GetValue( EdgeProperty ); set=>SetValue( EdgeProperty, value );
+        get => GetValue( EdgeProperty ); set => SetValue( EdgeProperty, value );
     }
     public IBrush? Ink
     {
-        get=>GetValue( InkProperty ); set=>SetValue( InkProperty, value );
+        get => GetValue( InkProperty ); set => SetValue( InkProperty, value );
     }
-    public DocumentFlow Flow
-    {
-        get; init;
-    }
-    public DocumentPresentation Presentation
-    {
-        get; init;
-    } = new( );
+    public DocumentFlow Flow { get; init; }
+    public DocumentPresentation Presentation { get; init; } = new();
     private readonly PageBackdrop _backdrop;
-    public DocumentFlowPanel( )
+    public DocumentFlowPanel()
     {
         _backdrop = new PageBackdrop( this )
         {
@@ -64,16 +52,16 @@ public sealed class DocumentFlowPanel:Panel
         };
         Children.Add( _backdrop );
     }
-    private readonly List<Rect> _papers = [ ];
-    private readonly List<Rect> _positions = [ ];
-    public int PageCount=>_papers.Count;
-    internal int? SheetAt( double y )=>Flow == DocumentFlow.Pages && _papers.Count > 0 ? Math.Clamp( _papers.FindLastIndex( p=>p.Top <= y ) + 1, 1, _papers.Count ):null;
-    internal Rect FirstTextBounds=>_positions.FirstOrDefault( );
+    private readonly List<Rect> _papers = [];
+    private readonly List<Rect> _positions = [];
+    public int PageCount => _papers.Count;
+    internal int? SheetAt( double y ) => Flow == DocumentFlow.Pages && _papers.Count > 0 ? Math.Clamp( _papers.FindLastIndex( p => p.Top <= y ) + 1, 1, _papers.Count ):null;
+    internal Rect FirstTextBounds => _positions.FirstOrDefault();
     private const double Gap = 18;
     protected override Size MeasureOverride( Size availableSize )
     {
-        _papers.Clear( );
-        _positions.Clear( );
+        _papers.Clear();
+        _positions.Clear();
         var settings = DocumentPresentation.Normalize( Presentation );
         var width = settings.FitToPane ? Math.Min( settings.Width, Math.Max( 180, double.IsFinite( availableSize.Width ) ? availableSize.Width - 16:settings.Width ) ):settings.Width;
         var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + 16, availableSize.Width ):width + 16;
@@ -119,7 +107,7 @@ public sealed class DocumentFlowPanel:Panel
             Children[ i ].Arrange( _positions[ i - 1 ] );
         }
 
-        _backdrop.InvalidateVisual( );
+        _backdrop.InvalidateVisual();
         return finalSize;
     }
     protected override void OnPropertyChanged( AvaloniaPropertyChangedEventArgs change )
@@ -127,12 +115,12 @@ public sealed class DocumentFlowPanel:Panel
         base.OnPropertyChanged( change );
         if ( change.Property == PaperProperty || change.Property == EdgeProperty || change.Property == InkProperty || change.Property == ChangeAccentProperty )
         {
-            _backdrop?.InvalidateVisual( );
+            _backdrop?.InvalidateVisual();
         }
     }
     private sealed class PageBackdrop( DocumentFlowPanel owner ):Control
     {
-        public override void Render( DrawingContext context )=>owner.DrawPaper( context );
+        public override void Render( DrawingContext context ) => owner.DrawPaper( context );
     }
     private void DrawPaper( DrawingContext context )
     {
@@ -142,7 +130,7 @@ public sealed class DocumentFlowPanel:Panel
             context.DrawRectangle( Paper, Edge == null ? null:new Pen( Edge, 1 ), p, 3, 3 );
             if ( Flow != DocumentFlow.Pages )
                 continue;
-            var number = new FormattedText( ( i + 1 ).ToString( ), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, 11, Ink );
+            var number = new FormattedText( ( i + 1 ).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, 11, Ink );
             context.DrawText( number, new Point( p.X + ( p.Width - number.Width ) / 2, p.Bottom - 22 ) );
         }
         var selected = SelectedChangeBlock == null ? - 1:Children.IndexOf( SelectedChangeBlock ) - 1;

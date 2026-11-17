@@ -7,38 +7,26 @@ namespace BookProof.Core;
 public sealed record TextChange( int Number, int BeforeStart, int BeforeLength, int AfterStart, int AfterLength,
     string BeforeText, string AfterText, string Fingerprint )
 {
-    public string Kind=>BeforeLength == 0 ? "Added":AfterLength == 0 ? "Removed":"Changed";
-    public string Summary=>$"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText:BeforeText );
-    private static string Short( string value )=>value.Replace( '\n', ' ' ).Trim( ) is var t && t.Length > 68 ? t[ .. 68 ] + "…":t;
-    public override string ToString( )=>Summary;
+    public string Kind => BeforeLength == 0 ? "Added":AfterLength == 0 ? "Removed":"Changed";
+    public string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText:BeforeText );
+    private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is var t && t.Length > 68 ? t[ .. 68 ] + "…":t;
+    public override string ToString() => Summary;
 }
 public sealed record TokenHunk( int BeforeIndex, int BeforeCount, int AfterIndex, int AfterCount );
 public sealed record TokenMatchRun( int BeforeIndex, int AfterIndex, int Count );
 public sealed record Comparison( TextProjection Before, TextProjection After, List<TextChange> Changes )
 {
-    public CompareOptions Options
-    {
-        get; init;
-    } = new( );
-    public IReadOnlyList<TokenHunk> TokenHunks
-    {
-        get; init;
-    } = [ ];
-    public int RecomputedTokens
-    {
-        get; init;
-    }
-    public IReadOnlyList<TokenMatchRun> Matches
-    {
-        get; init;
-    } = [ ];
+    public CompareOptions Options { get; init; } = new();
+    public IReadOnlyList<TokenHunk> TokenHunks { get; init; } = [];
+    public int RecomputedTokens { get; init; }
+    public IReadOnlyList<TokenMatchRun> Matches { get; init; } = [];
 }
 
 public static partial class ComparisonEngine
 {
     public static Comparison Compare( Book before, Book after, CompareOptions options, CancellationToken ct = default )
     {
-        ct.ThrowIfCancellationRequested( );
+        ct.ThrowIfCancellationRequested();
         var left = TextProjection.Build( before, options );
         var right = TextProjection.Build( after, options );
         return CompareProjected( left, right, options, ct );
@@ -50,27 +38,27 @@ public static partial class ComparisonEngine
     }
     private static List<TokenHunk> DiffRegion( TextProjection left, TextProjection right, int l, int lc, int r, int rc, CompareOptions options, CancellationToken ct )
     {
-        ct.ThrowIfCancellationRequested( );
+        ct.ThrowIfCancellationRequested();
         string Region( TextProjection projection, int start, int count )
         {
             var ( offset, length ) = Range( projection, start, count );
             return count == 0 ? "":projection.Text.Substring( offset, length );
         }
-        var diffs = new Differ( ).CreateCustomDiffs( Region( left, l, lc ),
+        var diffs = new Differ().CreateCustomDiffs( Region( left, l, lc ),
 Region( right, r, rc ),
 false,
-text=>TextProjection.Tokenize( text, options ).Select( t=>t.Key ).ToArray( ) );
-        return diffs.DiffBlocks.Select( b=>new TokenHunk( l + b.DeleteStartA, b.DeleteCountA, r + b.InsertStartB, b.InsertCountB ) ).ToList( );
+text => TextProjection.Tokenize( text, options ).Select( t => t.Key ).ToArray() );
+        return diffs.DiffBlocks.Select( b => new TokenHunk( l + b.DeleteStartA, b.DeleteCountA, r + b.InsertStartB, b.InsertCountB ) ).ToList();
     }
     private static Comparison Build( TextProjection left, TextProjection right, CompareOptions options, List<TokenHunk> hunks, int recomputed, CancellationToken ct )
     {
-        var changes = new List<TextChange>( );
-        var matches = new List<TokenMatchRun>( );
+        var changes = new List<TextChange>();
+        var matches = new List<TokenMatchRun>();
         var beforeIndex = 0;
         var afterIndex = 0;
         foreach ( var block in hunks )
         {
-            ct.ThrowIfCancellationRequested( );
+            ct.ThrowIfCancellationRequested();
             var matched = block.BeforeIndex - beforeIndex;
             if ( matched > 0 )
             {
@@ -119,17 +107,17 @@ public static class TextEditor
             throw new ArgumentOutOfRangeException( nameof( start ) );
         }
 
-        var affected = projection.Segments.Where( x=>x.Start < start + length && x.Start + x.Length > start ).ToList( );
+        var affected = projection.Segments.Where( x => x.Start < start + length && x.Start + x.Length > start ).ToList();
         if ( length == 0 )
         {
-            var anchor = projection.Segments.FirstOrDefault( x=>x.Start <= start && x.Start + x.Length >= start )
-                         ?? projection.Segments.FirstOrDefault( x=>x.Start >= start ) ?? projection.Segments.LastOrDefault( );
+            var anchor = projection.Segments.FirstOrDefault( x => x.Start <= start && x.Start + x.Length >= start )
+                         ?? projection.Segments.FirstOrDefault( x => x.Start >= start ) ?? projection.Segments.LastOrDefault();
             if ( anchor == null )
             {
-                var doc = projection.Book.Documents.First( );
+                var doc = projection.Book.Documents.First();
                 var p = doc.Dom.CreateElement( "p" );
                 p.TextContent = replacement;
-                doc.Dom.Body !.AppendChild( p );
+                doc.Dom.Body!.AppendChild( p );
                 doc.Dirty = true;
                 return;
             }
@@ -154,7 +142,7 @@ public static class TextEditor
             throw new InvalidOperationException( "This change only affects generated block separators. Edit the surrounding text instead." );
         }
 
-        if ( affected.Select( x=>x.Document ).Distinct( ).Count( ) > 1 )
+        if ( affected.Select( x => x.Document ).Distinct().Count() > 1 )
         {
             throw new InvalidOperationException( "This change crosses XHTML document boundaries. Edit the affected documents separately." );
         }

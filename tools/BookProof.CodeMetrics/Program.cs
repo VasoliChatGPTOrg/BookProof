@@ -5,8 +5,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 
-if ( args.FirstOrDefault( ) == "style" ) return await CodeStyle.RunAsync( args[ 1 .. ] );
-var options = args.Chunk( 2 ).ToDictionary( pair=>pair[ 0 ], pair=>pair[ 1 ] );
+if ( args.FirstOrDefault() == "style" ) return await CodeStyle.RunAsync( args[ 1 .. ] );
+var options = args.Chunk( 2 ).ToDictionary( pair => pair[ 0 ], pair => pair[ 1 ] );
 var root = Path.GetFullPath( options[ "--root" ] );
 var limit = int.Parse( options.GetValueOrDefault( "--line-limit", "40" ) );
 if ( limit < 1 )
@@ -31,51 +31,51 @@ return 0;
 Dictionary<string, Summary> Measure( string? revision )
 {
     var paths = revision == null
-        ? new[ ]
+        ? new[]
         {
             "src",
             "tests"
-        }.Where( folder=>Directory.Exists( Path.Combine( root, folder ) ) )
-            .SelectMany( folder=>Directory.GetFiles( Path.Combine( root, folder ), "*", SearchOption.AllDirectories ) )
-            .Select( path=>Path.GetRelativePath( root, path ).Replace( '\\', '/' ) )
+        }.Where( folder => Directory.Exists( Path.Combine( root, folder ) ) )
+            .SelectMany( folder => Directory.GetFiles( Path.Combine( root, folder ), "*", SearchOption.AllDirectories ) )
+            .Select( path => Path.GetRelativePath( root, path ).Replace( '\\', '/' ) )
         :Git( "ls-tree", "-rz", "--name-only", revision, "--", "src", "tests" ).Split( '\0', StringSplitOptions.RemoveEmptyEntries );
     var groups = new Dictionary<string, List<FileMetrics>>
     {
         {
             "application",
-            [ ]
+            []
         },
         {
             "tests",
-            [ ]
+            []
         }
     };
     foreach ( var path in paths )
     {
-        if ( path.Split( '/' ).Any( part=>part is "Assets" or "bin" or "obj" or "__pycache__" ) )
+        if ( path.Split( '/' ).Any( part => part is "Assets" or "bin" or "obj" or "__pycache__" ) )
             continue;
         var extension = Path.GetExtension( path );
-        if ( extension != ".cs" && ( extension != ".axaml" || ! path.StartsWith( "src/", StringComparison.Ordinal ) ) )
+        if ( extension != ".cs" && ( extension != ".axaml" || !path.StartsWith( "src/", StringComparison.Ordinal ) ) )
             continue;
         var text = ( revision == null ? File.ReadAllText( Path.Combine( root, path ) ):Git( "show", revision + ":" + path ) ).TrimStart( '\uFEFF' );
         groups[ path.StartsWith( "src/", StringComparison.Ordinal ) ? "application":"tests" ].Add( Count( text, extension ) );
     }
-    return groups.ToDictionary( pair=>pair.Key, pair=>Summarize( pair.Value ) );
+    return groups.ToDictionary( pair => pair.Key, pair => Summarize( pair.Value ) );
 }
 
 Summary Summarize( List<FileMetrics> files )
 {
-    var lines = files.SelectMany( file=>file.Lines ).Where( count=>count > 0 ).Order( ).ToArray( );
-    var csharp = files.Where( file=>file.CSharp ).Sum( file=>file.Lines.Sum( ) );
-    var markup = files.Where( file=>! file.CSharp ).Sum( file=>file.Lines.Sum( ) );
+    var lines = files.SelectMany( file => file.Lines ).Where( count => count > 0 ).Order().ToArray();
+    var csharp = files.Where( file => file.CSharp ).Sum( file => file.Lines.Sum() );
+    var markup = files.Where( file => !file.CSharp ).Sum( file => file.Lines.Sum() );
     return new( files.Count,
 csharp + markup,
 csharp,
 markup,
 lines.Length,
         lines.Length == 0 ? 0:lines[ ( int ) Math.Ceiling( lines.Length * .95 ) - 1 ],
-        lines.LastOrDefault( ),
-lines.Count( count=>count > limit ),
+        lines.LastOrDefault(),
+lines.Count( count => count > limit ),
 limit );
 }
 
@@ -83,13 +83,13 @@ static FileMetrics Count( string text, string extension )
 {
     var source = SourceText.From( text );
     var counts = new int[ source.Lines.Count ];
-    void Add( int position )=>counts[ source.Lines.GetLineFromPosition( position ).LineNumber ] ++;
+    void Add( int position ) => counts[ source.Lines.GetLineFromPosition( position ).LineNumber ] ++;
     if ( extension == ".cs" )
     {
         var tree = CSharpSyntaxTree.ParseText( source, new CSharpParseOptions( LanguageVersion.Preview ) );
-        foreach ( var token in tree.GetRoot( ).DescendantTokens( ) )
+        foreach ( var token in tree.GetRoot().DescendantTokens() )
         {
-            if ( ! token.IsMissing && token.Span.Length > 0 )
+            if ( !token.IsMissing && token.Span.Length > 0 )
             {
                 Add( token.SpanStart );
             }
@@ -102,16 +102,16 @@ static FileMetrics Count( string text, string extension )
         DtdProcessing = DtdProcessing.Ignore,
         XmlResolver = null
     } );
-    int Position( )
+    int Position()
     {
         var info = ( IXmlLineInfo ) reader;
         return source.Lines[ info.LineNumber - 1 ].Start + info.LinePosition - 1;
     }
-    while ( reader.Read( ) )
+    while ( reader.Read() )
     {
         if ( reader.NodeType == XmlNodeType.Element )
         {
-            var name = Position( );
+            var name = Position();
             Add( name - 1 );
             Add( name );
             var end = TagEnd( text, name );
@@ -119,7 +119,7 @@ static FileMetrics Count( string text, string extension )
             for ( var index = 0; index < reader.AttributeCount; index ++ )
             {
                 reader.MoveToAttribute( index );
-                var attribute = Position( );
+                var attribute = Position();
                 Add( attribute );
                 var equals = text.IndexOf( '=', attribute + reader.Name.Length );
                 Add( equals );
@@ -131,18 +131,18 @@ static FileMetrics Count( string text, string extension )
 
                 Add( value );
             }
-            reader.MoveToElement( );
+            reader.MoveToElement();
         }
         else if ( reader.NodeType == XmlNodeType.EndElement )
         {
-            var name = Position( );
+            var name = Position();
             Add( name - 2 );
             Add( name );
             Add( text.IndexOf( '>', name ) );
         }
-        else if ( reader.NodeType is XmlNodeType.Text or XmlNodeType.CDATA && ! string.IsNullOrWhiteSpace( reader.Value ) )
+        else if ( reader.NodeType is XmlNodeType.Text or XmlNodeType.CDATA && !string.IsNullOrWhiteSpace( reader.Value ) )
         {
-            Add( Position( ) );
+            Add( Position() );
         }
     }
     return new( false, counts );
@@ -171,7 +171,7 @@ static int TagEnd( string text, int start )
     throw new InvalidDataException( "Unterminated markup tag." );
 }
 
-string Git( params string[ ] arguments )
+string Git( params string[] arguments )
 {
     var start = new ProcessStartInfo( "git" )
     {
@@ -186,9 +186,9 @@ string Git( params string[ ] arguments )
     }
 
     using var process = Process.Start( start ) ?? throw new InvalidOperationException( "Could not start Git." );
-    var output = process.StandardOutput.ReadToEnd( );
-    var error = process.StandardError.ReadToEnd( );
-    process.WaitForExit( );
+    var output = process.StandardOutput.ReadToEnd();
+    var error = process.StandardError.ReadToEnd();
+    process.WaitForExit();
     if ( process.ExitCode != 0 )
     {
         throw new InvalidOperationException( error );
@@ -197,6 +197,6 @@ string Git( params string[ ] arguments )
     return output;
 }
 
-sealed record FileMetrics( bool CSharp, int[ ] Lines );
+sealed record FileMetrics( bool CSharp, int[] Lines );
 sealed record Summary( int SyntaxFiles, int SyntaxTokens, int CsharpTokens, int MarkupTokens, int CodeLines,
     int P95TokensPerLine, int MaxTokensPerLine, int LinesAboveLimit, int LineLimit );

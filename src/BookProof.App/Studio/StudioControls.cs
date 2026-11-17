@@ -25,8 +25,8 @@ internal static class StudioControls
         AutomationProperties.SetHelpText( control, help );
         ToolTip.SetTip( control, help );
     }
-    internal static FontFamily Serif=>new( "avares://BookProof/Assets/Fonts#DejaVu Serif" );
-    internal static FontFamily Mono=>new( "avares://BookProof/Assets/Fonts#DejaVu Sans Mono" );
+    internal static FontFamily Serif => new( "avares://BookProof/Assets/Fonts#DejaVu Serif" );
+    internal static FontFamily Mono => new( "avares://BookProof/Assets/Fonts#DejaVu Sans Mono" );
     internal static TextBlock Text( string text, string? kind = null )
     {
         var c = new TextBlock
@@ -41,7 +41,7 @@ internal static class StudioControls
 
         return c;
     }
-    internal static TextBlock Heading( string text )=>new( )
+    internal static TextBlock Heading( string text ) => new()
     {
         Text = text,
         FontWeight = FontWeight.SemiBold,
@@ -58,7 +58,7 @@ internal static class StudioControls
         AutomationProperties.SetName( t, placeholder );
         return t;
     }
-    internal static ComboBox Choice( string label, params string[ ] values )
+    internal static ComboBox Choice( string label, params string[] values )
     {
         var box = new ComboBox
         {
@@ -82,7 +82,7 @@ internal static class StudioControls
         Place( row, control, 0, 1 );
         return row;
     }
-    internal static Control Labeled( string label, Control control )=>new StackPanel
+    internal static Control Labeled( string label, Control control ) => new StackPanel
     {
         Spacing = 4,
         Children =
@@ -91,7 +91,7 @@ internal static class StudioControls
             control
         }
     };
-    internal static WrapPanel Wrap( params Control[ ] controls )
+    internal static WrapPanel Wrap( params Control[] controls )
     {
         var panel = new WrapPanel
         {
@@ -104,7 +104,7 @@ internal static class StudioControls
         }
         return panel;
     }
-    internal static StackPanel Row( params Control[ ] controls )
+    internal static StackPanel Row( params Control[] controls )
     {
         var s = new StackPanel
         {
@@ -121,7 +121,7 @@ internal static class StudioControls
     }
 
 
-    internal static Border Surface( Control control )=>new( )
+    internal static Border Surface( Control control ) => new()
     {
         Classes =
         {
@@ -131,23 +131,23 @@ internal static class StudioControls
         CornerRadius = new CornerRadius( 4 ),
         Child = control
     };
-    internal static Control Columns( params Control[ ] panes )
+    internal static Control Columns( params Control[] panes )
     {
         var grid = new Grid
         {
-            ColumnDefinitions = new( string.Join( ",5,", panes.Select( _=>"*" ) ) )
+            ColumnDefinitions = new( string.Join( ",5,", panes.Select( _ => "*" ) ) )
         };
         for ( var i = 0; i < panes.Length; i ++ )
         {
             Place( grid, panes[ i ], 0, i * 2 );
             if ( i > 0 )
             {
-                Place( grid, Splitter( ), 0, i * 2 - 1 );
+                Place( grid, Splitter(), 0, i * 2 - 1 );
             }
         }
         return grid;
     }
-    internal static GridSplitter Splitter( bool horizontal = false )=>new( )
+    internal static GridSplitter Splitter( bool horizontal = false ) => new()
     {
         Background = Brushes.Transparent,
         ResizeDirection = horizontal ? GridResizeDirection.Rows:GridResizeDirection.Columns
@@ -158,5 +158,5 @@ internal static class StudioControls
         Grid.SetColumn( c, column );
         return c;
     }
-    internal static void Place( Grid grid, Control control, int row, int col = 0 )=>grid.Children.Add( At( control, row, col ) );
+    internal static void Place( Grid grid, Control control, int row, int col = 0 ) => grid.Children.Add( At( control, row, col ) );
 }

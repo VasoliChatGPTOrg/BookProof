@@ -7,25 +7,19 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    internal DockWorkspace? ToolDock
-    {
-        get; private set;
-    }
-    internal Task FloatingToolCommandTask
-    {
-        get; private set;
-    } = Task.CompletedTask;
+    internal DockWorkspace? ToolDock { get; private set; }
+    internal Task FloatingToolCommandTask { get; private set; } = Task.CompletedTask;
     private TabControl? _rightDockTabs;
     private bool _dockBottomCollapsed;
     private int _lastNavigatorTool, _lastBottomTool;
-    private static readonly string[ ] NavigatorToolIds = [ "changes", "book" ];
-    private static readonly string[ ] BottomToolIds = [ "correction", "validation", "find", "pdf-alignment" ];
-    private void InitializeToolDocking( )
+    private static readonly string[] NavigatorToolIds = [ "changes", "book" ];
+    private static readonly string[] BottomToolIds = [ "correction", "validation", "find", "pdf-alignment" ];
+    private void InitializeToolDocking()
     {
-        var navigation = this.FindControl<TabControl>( "StudioNavigator" ) !;
-        var bottom = this.FindControl<TabControl>( "StudioToolTabs" ) !;
-        var navTabs = navigation.Items.OfType<TabItem>( ).ToArray( );
-        var bottomTabs = bottom.Items.OfType<TabItem>( ).ToArray( );
+        var navigation = this.FindControl<TabControl>( "StudioNavigator" )!;
+        var bottom = this.FindControl<TabControl>( "StudioToolTabs" )!;
+        var navTabs = navigation.Items.OfType<TabItem>().ToArray();
+        var bottomTabs = bottom.Items.OfType<TabItem>().ToArray();
         var inspectorContent = InspectorHost.Content;
         InspectorHost.Content = null;
         var inspector = new TabItem
@@ -42,7 +36,7 @@ public sealed partial class StudioWindow
         };
         InspectorHost.Content = Surface( right );
         right.Items.Add( inspector );
-        var panes = new List<( string Id, string Title, TabItem Tab, DockRegion Region )>( );
+        var panes = new List<( string Id, string Title, TabItem Tab, DockRegion Region )>();
         for ( var index = 0; index < navTabs.Length; index ++ )
         {
             panes.Add( ( NavigatorToolIds[ index ], index == 0 ? "Changes":"Book", navTabs[ index ], DockRegion.Left ) );
@@ -51,7 +45,7 @@ public sealed partial class StudioWindow
         panes.Add( ( "inspector", "Inspector", inspector, DockRegion.Right ) );
         for ( var index = 0; index < bottomTabs.Length; index ++ )
         {
-            panes.Add( ( BottomToolIds[ index ], bottomTabs[ index ].Header !.ToString( ) !, bottomTabs[ index ], DockRegion.Bottom ) );
+            panes.Add( ( BottomToolIds[ index ], bottomTabs[ index ].Header!.ToString()!, bottomTabs[ index ], DockRegion.Bottom ) );
         }
 
         ToolDock = new DockWorkspace( this,
@@ -71,8 +65,8 @@ new Dictionary<DockRegion, TabControl>
         bottom
             }
         },
-panes.ToArray( ) );
-        ToolDock.CanModifyLayout = ( )=>! _closed && ! FileWriteInProgress && ! _closingDocument;
+panes.ToArray() );
+        ToolDock.CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument;
         _lastNavigatorTool = State.Mode == WorkMode.Edit ? 1:0;
         _lastBottomTool = State.Mode == WorkMode.Edit ? 1:0;
         ToolDock.Show( NavigatorToolIds[ _lastNavigatorTool ], false );
@@ -81,10 +75,10 @@ panes.ToArray( ) );
         ToolDock.LayoutChanged += UpdateDockRegions;
         ToolDock.LayoutChanging += BeginDockReadingScope;
         ToolDock.LayoutMutationCompleted += EndDockReadingScope;
-        ToolDock.PinChanged += ( id, _ )=>
+        ToolDock.PinChanged += ( id, _ ) =>
         {
             var region = ToolDock.RegionFor( id );
-            var pinned = ToolDock.PaneIds.Any( pane=>ToolDock.RegionFor( pane ) == region && ToolDock.IsPinned( pane ) );
+            var pinned = ToolDock.PaneIds.Any( pane => ToolDock.RegionFor( pane ) == region && ToolDock.IsPinned( pane ) );
             if ( region == DockRegion.Left )
             {
                 State.NavigatorPinned = pinned;
@@ -98,11 +92,11 @@ panes.ToArray( ) );
                     State.InspectorHidden = false;
                 }
             }
-            UpdateDockRegions( );
+            UpdateDockRegions();
         };
-        ToolDock.FloatingKeyDown += async ( _, e )=>
+        ToolDock.FloatingKeyDown += async ( _, e ) =>
         {
-            if ( e.Handled || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || ! ( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) )
+            if ( e.Handled || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || !( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) )
                 return;
             var id = CommandRouter.Shortcut( e );
             if ( id == null )
@@ -111,12 +105,12 @@ panes.ToArray( ) );
             FloatingToolCommandTask = ExecuteAsync( id );
             await FloatingToolCommandTask;
         };
-        UpdateDockRegions( );
-        StartDockScreenTracking( );
+        UpdateDockRegions();
+        StartDockScreenTracking();
     }
-    private bool ToolPaneSelected( string id )=>ToolDock?.IsSelected( id ) ?? ( id == "find" && this.FindControl<TabControl>( "StudioToolTabs" ) !.SelectedIndex == 2 );
-    private void SelectNavigatorTool( int index )=>SelectToolPane( NavigatorToolIds[ Math.Clamp( index, 0, 1 ) ], false );
-    private void SelectBottomTool( int index )=>SelectToolPane( BottomToolIds[ Math.Clamp( index, 0, 3 ) ], false );
+    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == "find" && this.FindControl<TabControl>( "StudioToolTabs" )!.SelectedIndex == 2 );
+    private void SelectNavigatorTool( int index ) => SelectToolPane( NavigatorToolIds[ Math.Clamp( index, 0, 1 ) ], false );
+    private void SelectBottomTool( int index ) => SelectToolPane( BottomToolIds[ Math.Clamp( index, 0, 3 ) ], false );
     private void SelectToolPane( string id, bool activate = true )
     {
         if ( ToolDock == null )
@@ -124,21 +118,21 @@ panes.ToArray( ) );
             var nav = Array.IndexOf( NavigatorToolIds, id );
             if ( nav >= 0 )
             {
-                this.FindControl<TabControl>( "StudioNavigator" ) !.SelectedIndex = nav;
+                this.FindControl<TabControl>( "StudioNavigator" )!.SelectedIndex = nav;
             }
 
             var bottom = Array.IndexOf( BottomToolIds, id );
             if ( bottom >= 0 )
             {
-                this.FindControl<TabControl>( "StudioToolTabs" ) !.SelectedIndex = bottom;
+                this.FindControl<TabControl>( "StudioToolTabs" )!.SelectedIndex = bottom;
             }
 
             return;
         }
-        using var mutation = ToolDock.BeginLayoutChange( );
+        using var mutation = ToolDock.BeginLayoutChange();
         ToolDock.Show( id, activate );
         var region = ToolDock.RegionFor( id );
-        if ( activate && ! ToolDock.IsFloating( id ) )
+        if ( activate && !ToolDock.IsFloating( id ) )
         {
             if ( region == DockRegion.Left )
             {
@@ -151,12 +145,12 @@ panes.ToArray( ) );
             }
             else if ( region == DockRegion.Bottom )
             {
-                ShowBottomTools( );
+                ShowBottomTools();
             }
         }
-        UpdateDockRegions( );
+        UpdateDockRegions();
     }
-    private void UpdateDockRegions( )
+    private void UpdateDockRegions()
     {
         if ( ToolDock == null || _restoringDockLayout )
             return;
@@ -173,10 +167,10 @@ panes.ToArray( ) );
             _lastBottomTool = tool;
         }
 
-        _rightDockTabs?.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( "inspector" ) == DockRegion.Right && ! ToolDock.IsHidden( "inspector" ) && ! ToolDock.IsFloating( "inspector" ) );
-        var document = ( Grid ) DocumentHost.Content !;
+        _rightDockTabs?.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( "inspector" ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
+        var document = ( Grid ) DocumentHost.Content!;
         var hasBottom = ToolDock.Count( DockRegion.Bottom ) > 0;
-        if ( ! hasBottom && BottomHost.IsVisible )
+        if ( !hasBottom && BottomHost.IsVisible )
         {
             _dockBottomCollapsed = true;
             BottomHost.IsVisible = false;
@@ -186,21 +180,21 @@ panes.ToArray( ) );
         else if ( hasBottom && _dockBottomCollapsed )
         {
             _dockBottomCollapsed = false;
-            ShowBottomTools( );
+            ShowBottomTools();
         }
         foreach ( var id in ToolDock.PaneIds )
         {
             if ( ToolDock.FloatingWindow( id ) is { } window )
             {
-                window.IsEnabled = ! FileWriteInProgress;
+                window.IsEnabled = !FileWriteInProgress;
             }
         }
 
-        ApplyResponsiveWorkspace( );
-        CaptureToolDockState( );
-        if ( ! _rendering && ! _closed && ToolPaneSelected( "find" ) )
+        ApplyResponsiveWorkspace();
+        CaptureToolDockState();
+        if ( !_rendering && !_closed && ToolPaneSelected( "find" ) )
         {
-            QueueFind( );
+            QueueFind();
         }
     }
     internal async Task ChangeToolDockAsync( string action, string id )
@@ -210,9 +204,9 @@ panes.ToArray( ) );
         if ( id == "correction" && action != "hide" && State.Mode != WorkMode.Compare )
         {
             SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync( );
+            await RefreshLiveAsync();
         }
-        CaptureWorkspaceReading( );
+        CaptureWorkspaceReading();
         switch ( action )
         {
             case "left":
@@ -231,7 +225,7 @@ panes.ToArray( ) );
                 ToolDock.Hide( id );
                 break;
             case "pin":
-                ToolDock.Pin( id, ! ToolDock.IsPinned( id ) );
+                ToolDock.Pin( id, !ToolDock.IsPinned( id ) );
                 break;
             case "show":
                 SelectToolPane( id );
@@ -242,14 +236,14 @@ panes.ToArray( ) );
             State.InspectorHidden = true;
             State.InspectorPinned = false;
         }
-        UpdateDockRegions( );
+        UpdateDockRegions();
         GlobalStatus.Text = id + " panel · " + action;
     }
-    private IEnumerable<CommandDefinition> ToolDockCommandDefinitions( )
+    private IEnumerable<CommandDefinition> ToolDockCommandDefinitions()
     {
-        foreach ( var id in ToolDock?.PaneIds ?? [ ] )
+        foreach ( var id in ToolDock?.PaneIds ?? [] )
         {
-            foreach ( var action in new[ ]
+            foreach ( var action in new[]
             {
                 "show",
                 "left",
@@ -266,22 +260,22 @@ panes.ToArray( ) );
         }
     }
 
-    private void OpenToolDockOptions( )
+    private void OpenToolDockOptions()
     {
         if ( ToolDock == null )
             return;
-        var menu = new ContextMenu( );
+        var menu = new ContextMenu();
         foreach ( var id in ToolDock.PaneIds )
         {
             var parent = new MenuItem
             {
                 Header = id switch
                 {
-                    "pdf-alignment"=>"PDF alignment",
-                    _=>char.ToUpperInvariant( id[ 0 ] ) + id[ 1 .. ]
+                    "pdf-alignment" => "PDF alignment",
+                    _ => char.ToUpperInvariant( id[ 0 ] ) + id[ 1 .. ]
                 }
             };
-            foreach ( var action in new[ ]
+            foreach ( var action in new[]
             {
                 "show",
                 "left",
@@ -296,12 +290,12 @@ panes.ToArray( ) );
                 {
                     Header = action == "pin" ? ToolDock.IsPinned( id ) ? "Unpin":"Pin":char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ]
                 };
-                item.Click += async ( _, _ )=>await ChangeToolDockAsync( action, id );
+                item.Click += async ( _, _ ) => await ChangeToolDockAsync( action, id );
                 parent.Items.Add( item );
             }
             menu.Items.Add( parent );
         }
-        Control anchor = Commands[ "tool-docking" ].OfType<Button>( ).First( );
+        Control anchor = Commands[ "tool-docking" ].OfType<Button>().First();
         if ( TopLevel.GetTopLevel( anchor ) == null )
         {
             anchor = GlobalStatus;
@@ -314,23 +308,23 @@ panes.ToArray( ) );
     private bool _restoringDockLayout, _dockReadingScope, _dockPreviousRestoringLocations;
     private DispatcherTimer? _dockScreenTimer;
     private string? _dockScreenSignature;
-    private void BeginDockReadingScope( )
+    private void BeginDockReadingScope()
     {
         if ( _dockReadingScope || _rendering || _restoringDockLayout || _restoringToolLayout || _closed )
             return;
-        CaptureWorkspaceReading( );
+        CaptureWorkspaceReading();
         _dockPreviousRestoringLocations = _restoringLocations;
         _restoringLocations = true;
         _dockReadingScope = true;
     }
-    private void EndDockReadingScope( )
+    private void EndDockReadingScope()
     {
-        if ( ! _dockReadingScope )
+        if ( !_dockReadingScope )
             return;
         try
         {
-            UpdateDockRegions( );
-            RestoreWorkspaceReading( );
+            UpdateDockRegions();
+            RestoreWorkspaceReading();
         }
         finally
         {
@@ -338,11 +332,11 @@ panes.ToArray( ) );
             _dockReadingScope = false;
         }
     }
-    private void CaptureToolDockState( )
+    private void CaptureToolDockState()
     {
-        if ( ToolDock != null && ! _restoringDockLayout && ! _restoringToolLayout )
+        if ( ToolDock != null && !_restoringDockLayout && !_restoringToolLayout )
         {
-            State.Docking = ToolDock.CaptureProjectState( );
+            State.Docking = ToolDock.CaptureProjectState();
         }
     }
     private void RestoreToolDockState( WorkspaceDockingState? saved )
@@ -358,58 +352,58 @@ panes.ToArray( ) );
         {
             _restoringDockLayout = false;
         }
-        UpdateDockRegions( );
+        UpdateDockRegions();
     }
-    private void RestoreDockReading( )
+    private void RestoreDockReading()
     {
         var previous = _restoringLocations;
         _restoringLocations = true;
         try
         {
-            RestoreWorkspaceReading( );
+            RestoreWorkspaceReading();
         }
         finally
         {
             _restoringLocations = previous;
         }
     }
-    private void StartDockScreenTracking( )
+    private void StartDockScreenTracking()
     {
         _dockScreenTimer = new DispatcherTimer
         {
             Interval = TimeSpan.FromSeconds( 2 )
         };
-        _dockScreenTimer.Tick += ( _, _ )=>
+        _dockScreenTimer.Tick += ( _, _ ) =>
         {
             if ( _closed || FileWriteInProgress || ToolDock == null )
                 return;
-            var signature = string.Join( "|", Screens.All.Select( screen=>screen.WorkingArea.ToString( ) + ":" + screen.Scaling ) );
+            var signature = string.Join( "|", Screens.All.Select( screen => screen.WorkingArea.ToString() + ":" + screen.Scaling ) );
             if ( signature == _dockScreenSignature )
                 return;
             _dockScreenSignature = signature;
-            ToolDock.EnsureFloatingReachable( );
-            CaptureToolDockState( );
+            ToolDock.EnsureFloatingReachable();
+            CaptureToolDockState();
         };
-        _dockScreenTimer.Start( );
-        Closed += ( _, _ )=>_dockScreenTimer.Stop( );
+        _dockScreenTimer.Start();
+        Closed += ( _, _ ) => _dockScreenTimer.Stop();
     }
 
     private bool _restoringToolLayout;
-    private WorkspaceToolLayout CaptureToolLayout( )
+    private WorkspaceToolLayout CaptureToolLayout()
     {
-        var editor = ( Grid ) DocumentHost.Content !;
-        double Width( int column, GridLength remembered, double fallback )=>Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value:remembered.IsAbsolute ? remembered.Value:fallback;
-        var result = WorkspaceToolLayout.Normalize( new( )
+        var editor = ( Grid ) DocumentHost.Content!;
+        double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value:remembered.IsAbsolute ? remembered.Value:fallback;
+        var result = WorkspaceToolLayout.Normalize( new()
         {
             NavigatorWidth = Width( 0, _navigatorPanelWidth, 260 ),
             InspectorWidth = Width( 4, _inspectorPanelWidth, 250 ),
             BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value:State.ToolLayout?.BottomHeight ?? 150,
             BottomVisible = BottomHost.IsVisible,
-            NavigatorTab = ToolDock == null ? this.FindControl<TabControl>( "StudioNavigator" ) !.SelectedIndex:_lastNavigatorTool,
-            InspectorTab = this.FindControl<TabControl>( "StudioInspectorTabs" ) !.SelectedIndex,
-            ToolTab = ToolDock == null ? this.FindControl<TabControl>( "StudioToolTabs" ) !.SelectedIndex:_lastBottomTool
+            NavigatorTab = ToolDock == null ? this.FindControl<TabControl>( "StudioNavigator" )!.SelectedIndex:_lastNavigatorTool,
+            InspectorTab = this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex,
+            ToolTab = ToolDock == null ? this.FindControl<TabControl>( "StudioToolTabs" )!.SelectedIndex:_lastBottomTool
         } );
-        if ( ! _restoringToolLayout )
+        if ( !_restoringToolLayout )
         {
             State.ToolLayout = result;
         }
@@ -418,7 +412,7 @@ panes.ToArray( ) );
     }
     private void ApplyToolLayout( WorkspaceToolLayout? saved )
     {
-        var tools = WorkspaceToolLayout.Normalize( saved ?? new( )
+        var tools = WorkspaceToolLayout.Normalize( saved ?? new()
         {
             NavigatorTab = State.Mode == WorkMode.Edit ? 1:0,
             ToolTab = State.Mode == WorkMode.Edit ? 1:0
@@ -429,23 +423,23 @@ panes.ToArray( ) );
         Body.ColumnDefinitions[ 0 ].Width = _navigatorPanelWidth;
         Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
         SelectNavigatorTool( tools.NavigatorTab );
-        this.FindControl<TabControl>( "StudioInspectorTabs" ) !.SelectedIndex = tools.InspectorTab;
+        this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex = tools.InspectorTab;
         SelectBottomTool( State.Mode == WorkMode.Edit && tools.ToolTab == 0 ? 1:tools.ToolTab );
-        var editor = ( Grid ) DocumentHost.Content !;
+        var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = tools.BottomVisible;
         editor.RowDefinitions[ 4 ].Height = new( tools.BottomVisible ? tools.BottomHeight:0 );
         editor.RowDefinitions[ 3 ].Height = new( tools.BottomVisible ? 5:0 );
-        foreach ( var splitter in editor.Children.OfType<GridSplitter>( ).Where( splitter=>Grid.GetRow( splitter ) == 3 ) )
+        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == 3 ) )
         {
             splitter.IsVisible = tools.BottomVisible;
         }
 
-        ApplyResponsiveWorkspace( );
-        UpdateLayout( );
+        ApplyResponsiveWorkspace();
+        UpdateLayout();
     }
-    private void ShowBottomTools( )
+    private void ShowBottomTools()
     {
-        var editor = ( Grid ) DocumentHost.Content !;
+        var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = true;
         if ( editor.RowDefinitions[ 4 ].Height.Value < 90 )
         {
@@ -453,7 +447,7 @@ panes.ToArray( ) );
         }
 
         editor.RowDefinitions[ 3 ].Height = new( 5 );
-        foreach ( var splitter in editor.Children.OfType<GridSplitter>( ).Where( splitter=>Grid.GetRow( splitter ) == 3 ) )
+        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == 3 ) )
         {
             splitter.IsVisible = true;
         }
@@ -468,26 +462,26 @@ panes.ToArray( ) );
             return Session.Project.Before == null && Session.Project.After == null ? "Open a book source before using or saving a workspace layout.":null;
         return null;
     }
-    private WorkspaceLayoutPreset CaptureLayoutPreset( )
+    private WorkspaceLayoutPreset CaptureLayoutPreset()
     {
         var preset = new WorkspaceLayoutPreset
         {
-            Docking = ToolDock?.CaptureProjectState( ),
+            Docking = ToolDock?.CaptureProjectState(),
             NavigatorPinned = State.NavigatorPinned,
             InspectorPinned = State.InspectorPinned,
             InspectorHidden = State.InspectorHidden,
             RibbonCollapsed = State.RibbonCollapsed,
             RibbonTab = Ribbon.SelectedIndex,
-            TwoWayWeights = State.SourcePaneWeights( 2 ).ToList( ),
-            ThreeWayWeights = State.SourcePaneWeights( 3 ).ToList( ),
-            Tools = CaptureToolLayout( )
+            TwoWayWeights = State.SourcePaneWeights( 2 ).ToList(),
+            ThreeWayWeights = State.SourcePaneWeights( 3 ).ToList(),
+            Tools = CaptureToolLayout()
         };
-        foreach ( var side in Enum.GetValues<BookSide>( ) )
+        foreach ( var side in Enum.GetValues<BookSide>() )
         {
             if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
             {
                 var view = State.ViewFor( side, path );
-                preset.Sources[ side ] = new( )
+                preset.Sources[ side ] = new()
                 {
                     Editor = view.Editor ?? EditorView.Design,
                     Stacked = State.StackedSplits.GetValueOrDefault( side ),
@@ -505,23 +499,23 @@ panes.ToArray( ) );
             GlobalStatus.Text = reason;
             return;
         }
-        CaptureWorkspaceReading( );
-        CancelSynchronization( );
-        ActiveSourceCompletion?.Close( );
+        CaptureWorkspaceReading();
+        CancelSynchronization();
+        ActiveSourceCompletion?.Close();
         var current = WorkspaceLayouts.Current( State );
         if ( command == "layout-save" )
         {
-            State.LayoutPresets[ current ] = CaptureLayoutPreset( );
-            Session.Touch( );
+            State.LayoutPresets[ current ] = CaptureLayoutPreset();
+            Session.Touch();
             GlobalStatus.Text = LayoutTitle( current ) + " layout stored in this project · Save project to persist it";
             return;
         }
         var kind = command switch
         {
-            "layout-edit"=>WorkspaceLayoutKind.Edit,
-            "layout-pdf"=>WorkspaceLayoutKind.PdfCompare,
-            "layout-compare"=>WorkspaceLayoutKind.Compare,
-            _=>current
+            "layout-edit" => WorkspaceLayoutKind.Edit,
+            "layout-pdf" => WorkspaceLayoutKind.PdfCompare,
+            "layout-compare" => WorkspaceLayoutKind.Compare,
+            _ => current
         };
         if ( command == "layout-reset" && ( kind == WorkspaceLayoutKind.Edit && Session.Project.After == null || kind == WorkspaceLayoutKind.PdfCompare && WorkspaceLayoutUnavailable( "layout-pdf" ) != null ) )
         {
@@ -547,7 +541,7 @@ panes.ToArray( ) );
                 if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
                 {
                     var view = State.ViewFor( side, path );
-                    view.Editor = book.AllDocuments.Any( item=>item.Path == path ) ? source.Editor:EditorView.Code;
+                    view.Editor = book.AllDocuments.Any( item => item.Path == path ) ? source.Editor:EditorView.Code;
                     view.SplitRatio = source.SplitRatio;
                     State.StackedSplits[ side ] = source.Stacked;
                 }
@@ -562,7 +556,7 @@ panes.ToArray( ) );
             await RefreshLiveAsync( false );
             ApplyToolLayout( preset.Tools );
             ToolDock?.RestoreProjectSelections( preset.Docking );
-            RestoreDockReading( );
+            RestoreDockReading();
             Ribbon.SelectedIndex = preset.RibbonTab;
             SetRibbonCollapsed( preset.RibbonCollapsed );
         }
@@ -572,21 +566,21 @@ panes.ToArray( ) );
         }
         GlobalStatus.Text = command == "layout-reset" ? LayoutTitle( kind ) + " default layout restored · saved slots retained":LayoutTitle( kind ) + ( custom ? " saved":" default" ) + " layout loaded · drafts and reading positions retained";
     }
-    private static string LayoutTitle( WorkspaceLayoutKind kind )=>kind switch
+    private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch
     {
-        WorkspaceLayoutKind.Edit=>"Edit",
-        WorkspaceLayoutKind.PdfCompare=>"PDF 3-way",
-        _=>"Compare"
+        WorkspaceLayoutKind.Edit => "Edit",
+        WorkspaceLayoutKind.PdfCompare => "PDF 3-way",
+        _ => "Compare"
     };
 
     private GridLength _navigatorPanelWidth = new( 260 ), _inspectorPanelWidth = new( 250 );
 
-    private void ApplyResponsiveWorkspace( )
+    private void ApplyResponsiveWorkspace()
     {
         var width = ClientSize.Width > 0 ? ClientSize.Width:Width;
         var triple = State.Mode == WorkMode.Compare && State.ThreeWay;
-        var hideNavigator = ToolDock?.Count( DockRegion.Left ) == 0 || width < 1080 && ! State.NavigatorPinned;
-        var hideInspector = ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < 1280 || triple ) && ! State.InspectorPinned;
+        var hideNavigator = ToolDock?.Count( DockRegion.Left ) == 0 || width < 1080 && !State.NavigatorPinned;
+        var hideInspector = ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < 1280 || triple ) && !State.InspectorPinned;
         ConstrainPanelWidths( width, hideNavigator, hideInspector );
         ApplyPanel( LeftHost, 0, 1, hideNavigator, ref _navigatorPanelWidth );
         ApplyPanel( InspectorHost, 4, 3, hideInspector, ref _inspectorPanelWidth );
@@ -602,7 +596,7 @@ panes.ToArray( ) );
         var minimum = ( left > 0 ? 160:0 ) + ( right > 0 ? 180:0 );
         var extra = Math.Max( 0, budget - minimum );
         var requested = Math.Max( 0, left - 160 ) + Math.Max( 0, right - 180 );
-        double Fit( double value, double min )=>min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested:0 );
+        double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested:0 );
         if ( left > 0 )
         {
             _navigatorPanelWidth = new( Fit( left, 160 ) );
@@ -623,23 +617,23 @@ panes.ToArray( ) );
             remembered = definition.Width;
             definition.Width = new( 0 );
         }
-        else if ( ! hide && definition.Width.Value == 0 )
+        else if ( !hide && definition.Width.Value == 0 )
         {
             definition.Width = remembered;
         }
 
-        panel.IsVisible = ! hide && definition.Width.Value > 0;
+        panel.IsVisible = !hide && definition.Width.Value > 0;
         Body.ColumnDefinitions[ gutter ].Width = new( panel.IsVisible ? 5:0 );
-        foreach ( var divider in Body.Children.OfType<GridSplitter>( ).Where( s=>Grid.GetColumn( s ) == gutter ) )
+        foreach ( var divider in Body.Children.OfType<GridSplitter>().Where( s => Grid.GetColumn( s ) == gutter ) )
         {
             divider.IsVisible = panel.IsVisible;
         }
     }
 
-    private void RestoreAutomaticPanels( )
+    private void RestoreAutomaticPanels()
     {
         State.NavigatorPinned = State.InspectorPinned = State.InspectorHidden = false;
-        ApplyResponsiveWorkspace( );
+        ApplyResponsiveWorkspace();
         GlobalStatus.Text = "Automatic panel layout restored · use Panels or Search commands to reveal a tool";
     }
 }

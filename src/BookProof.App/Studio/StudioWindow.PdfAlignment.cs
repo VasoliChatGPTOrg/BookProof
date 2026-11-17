@@ -12,18 +12,18 @@ public sealed partial class StudioWindow
 {
     private sealed record PdfMarkerChoice( PageMarker? Marker, string Label )
     {
-        public override string ToString( )=>Label;
+        public override string ToString() => Label;
     }
     private sealed record PdfAnchorChoice( PageCalibration Anchor, string Label )
     {
-        public override string ToString( )=>Label;
+        public override string ToString() => Label;
     }
     private string? _pdfCalibrationKey;
     private PageCalibration? _pdfSelectedAnchor;
     private Book? _pdfMarkerBook;
     private bool _updatingPdfMarkers;
 
-    private Control BuildPdfAlignmentPanel( )
+    private Control BuildPdfAlignmentPanel()
     {
         var panel = new Grid
         {
@@ -73,7 +73,7 @@ Cmd( "reset-anchors", "Reset anchors" ) );
 new ListBox
 {
     MinHeight = 35,
-    ItemTemplate = new FuncDataTemplate<PdfAnchorChoice>( ( item, _ )=>new TextBlock
+    ItemTemplate = new FuncDataTemplate<PdfAnchorChoice>( ( item, _ ) => new TextBlock
     {
         Text = item?.Label,
         TextWrapping = TextWrapping.Wrap,
@@ -110,38 +110,38 @@ new ListBox
         }, 1, 1 );
         return panel;
     }
-    private void AttachPdfAlignmentActions( )
+    private void AttachPdfAlignmentActions()
     {
-        var tabs = this.FindControl<TabControl>( "StudioToolTabs" ) !;
-        tabs.SelectionChanged += ( _, e )=>
+        var tabs = this.FindControl<TabControl>( "StudioToolTabs" )!;
+        tabs.SelectionChanged += ( _, e ) =>
         {
             if ( ReferenceEquals( e.Source, tabs ) && ToolPaneSelected( "pdf-alignment" ) )
             {
-                EnsurePdfAlignmentSpace( );
+                EnsurePdfAlignmentSpace();
             }
         };
-        AutomationProperties.SetName( this.FindControl<NumericUpDown>( "StudioPdfAlignmentPage" ) !, "Physical PDF page for calibration" );
-        AutomationProperties.SetName( this.FindControl<NumericUpDown>( "StudioPdfOffset" ) !, "Fallback offset for numeric EPUB labels" );
-        this.FindControl<ComboBox>( "StudioPdfMarkers" ) !.SelectionChanged += async ( _, _ )=>
+        AutomationProperties.SetName( this.FindControl<NumericUpDown>( "StudioPdfAlignmentPage" )!, "Physical PDF page for calibration" );
+        AutomationProperties.SetName( this.FindControl<NumericUpDown>( "StudioPdfOffset" )!, "Fallback offset for numeric EPUB labels" );
+        this.FindControl<ComboBox>( "StudioPdfMarkers" )!.SelectionChanged += async ( _, _ ) =>
         {
             if ( _updatingPdfMarkers )
                 return;
-            _pdfCalibrationKey = ( this.FindControl<ComboBox>( "StudioPdfMarkers" ) !.SelectedItem as PdfMarkerChoice )?.Marker?.Key;
+            _pdfCalibrationKey = ( this.FindControl<ComboBox>( "StudioPdfMarkers" )!.SelectedItem as PdfMarkerChoice )?.Marker?.Key;
             _pdfSelectedAnchor = null;
-            RefreshPdfAnchorChoices( );
+            RefreshPdfAnchorChoices();
             await FollowLivePdfAsync( false );
         };
-        this.FindControl<ListBox>( "StudioPdfAnchors" ) !.SelectionChanged += async ( _, _ )=>
+        this.FindControl<ListBox>( "StudioPdfAnchors" )!.SelectionChanged += async ( _, _ ) =>
         {
-            if ( _updatingPdfMarkers || this.FindControl<ListBox>( "StudioPdfAnchors" ) !.SelectedItem is not PdfAnchorChoice choice )
+            if ( _updatingPdfMarkers || this.FindControl<ListBox>( "StudioPdfAnchors" )!.SelectedItem is not PdfAnchorChoice choice )
                 return;
             _pdfSelectedAnchor = choice.Anchor;
             _pdfCalibrationKey = choice.Anchor.MarkerKey;
-            RefreshPdfAnchorChoices( );
+            RefreshPdfAnchorChoices();
             await FollowLivePdfAsync( false );
         };
     }
-    private void EnsurePdfAlignmentSpace( )
+    private void EnsurePdfAlignmentSpace()
     {
         if ( ToolDock != null && ( ToolDock.IsFloating( "pdf-alignment" ) || ToolDock.RegionFor( "pdf-alignment" ) != DockRegion.Bottom ) )
             return;
@@ -150,54 +150,54 @@ new ListBox
             document.RowDefinitions[ 4 ].Height = new GridLength( 240 );
         }
     }
-    private void RefreshPdfAnchorChoices( )
+    private void RefreshPdfAnchorChoices()
     {
         _updatingPdfMarkers = true;
         try
         {
-            if ( ! ReferenceEquals( _pdfMarkerBook, Session.Project.Before ) )
+            if ( !ReferenceEquals( _pdfMarkerBook, Session.Project.Before ) )
             {
                 _pdfMarkerBook = Session.Project.Before;
                 _pdfCalibrationKey = null;
                 _pdfSelectedAnchor = null;
             }
-            if ( _pdfSelectedAnchor != null && ! Session.Project.PageMapping.Anchors.Contains( _pdfSelectedAnchor ) )
+            if ( _pdfSelectedAnchor != null && !Session.Project.PageMapping.Anchors.Contains( _pdfSelectedAnchor ) )
             {
                 _pdfSelectedAnchor = null;
             }
 
-            var markers = this.FindControl<ComboBox>( "StudioPdfMarkers" ) !;
+            var markers = this.FindControl<ComboBox>( "StudioPdfMarkers" )!;
             var choices = new List<PdfMarkerChoice>
             {
                 new( null, "From current original location / selected change" )
             };
-            choices.AddRange( _liveBaselinePages.Select( p=>new PdfMarkerChoice( p, $"EPUB p. {p.Label} · {p.Key}" ) ) );
-            if ( _pdfCalibrationKey != null && choices.All( c=>c.Marker?.Key != _pdfCalibrationKey ) )
+            choices.AddRange( _liveBaselinePages.Select( p => new PdfMarkerChoice( p, $"EPUB p. {p.Label} · {p.Key}" ) ) );
+            if ( _pdfCalibrationKey != null && choices.All( c => c.Marker?.Key != _pdfCalibrationKey ) )
             {
                 choices.Add( new( null, "Missing marker · " + _pdfCalibrationKey ) );
             }
 
             markers.ItemsSource = choices;
-            markers.SelectedItem = choices.FirstOrDefault( c=>c.Marker?.Key == _pdfCalibrationKey ) ?? choices[ ^ 1 ];
+            markers.SelectedItem = choices.FirstOrDefault( c => c.Marker?.Key == _pdfCalibrationKey ) ?? choices[ ^ 1 ];
             markers.IsEnabled = _liveBaselinePages.Count > 0 && _livePdfCount > 0;
-            var anchors = this.FindControl<ListBox>( "StudioPdfAnchors" ) !;
-            var rows = Session.Project.PageMapping.Anchors.Select( a=>
+            var anchors = this.FindControl<ListBox>( "StudioPdfAnchors" )!;
+            var rows = Session.Project.PageMapping.Anchors.Select( a =>
             {
-                var matches = _liveBaselinePages.Where( p=>p.Key == a.MarkerKey ).ToArray( );
+                var matches = _liveBaselinePages.Where( p => p.Key == a.MarkerKey ).ToArray();
                 var issue = matches.Length == 0 ? " · missing marker":matches.Length > 1 ? " · ambiguous marker":a.PdfPage < 1 || a.PdfPage > _livePdfCount ? " · outside PDF":"";
                 return new PdfAnchorChoice( a, $"EPUB p. {( matches.Length == 1 ? matches[ 0 ].Label:"?" )} → PDF {a.PdfPage} · {a.MarkerKey}{issue}" );
-            } ).ToArray( );
+            } ).ToArray();
             anchors.ItemsSource = rows;
-            anchors.SelectedItem = rows.FirstOrDefault( r=>r.Anchor == _pdfSelectedAnchor );
+            anchors.SelectedItem = rows.FirstOrDefault( r => r.Anchor == _pdfSelectedAnchor );
             AutomationProperties.SetHelpText( anchors, rows.Length == 0 ? "No explicit anchors. Numeric labels use the fallback offset.":$"{rows.Length} explicit anchors. Select a row to adjust or remove it." );
-            foreach ( var id in new[ ]
+            foreach ( var id in new[]
             {
                 "set-anchor",
                 "remove-anchor",
                 "reset-anchors"
             } )
             {
-                foreach ( var control in Commands.GetValueOrDefault( id ) ?? [ ] )
+                foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
                 {
                     var reason = PdfAnchorUnavailable( id );
                     control.IsEnabled = reason == null;
@@ -220,10 +220,10 @@ new ListBox
             return Session.Project.PageMapping.Anchors.Count == 0 ? "No explicit anchors to reset.":null;
         if ( id == "remove-anchor" && _pdfSelectedAnchor != null )
             return null;
-        var marker = SelectedLiveSourceMarker( );
+        var marker = SelectedLiveSourceMarker();
         if ( marker == null )
             return "Select an unambiguous original page marker first.";
-        return id == "remove-anchor" && ! Session.Project.PageMapping.Anchors.Any( a=>a.MarkerKey == marker.Key ) ? "This marker has no explicit anchor.":null;
+        return id == "remove-anchor" && !Session.Project.PageMapping.Anchors.Any( a => a.MarkerKey == marker.Key ) ? "This marker has no explicit anchor.":null;
     }
     private string MappingDescription( PageMarker marker, PageMappingResolution mapping )
     {
@@ -231,11 +231,11 @@ new ListBox
         text += mapping.PdfPage is { } page ? $"→ Physical PDF page {page}" + ( page > _livePdfCount ? " · outside the loaded PDF":"" ):"→ calibration required";
         text += "\n" + ( mapping.Basis switch
         {
-            PageMappingBasis.Offset=>$"Numeric EPUB label + fallback offset {Session.Project.PageMapping.Offset:+0;-0;0}.",
-            PageMappingBasis.ExplicitAnchor=>"Direct calibrated anchor.",
-            PageMappingBasis.NumericFromAnchor=>"Numeric label difference from calibrated anchor.",
-            PageMappingBasis.OrdinalFromAnchor=>"Marker-order continuation from calibrated anchor; printed labels are nonnumeric.",
-            _=>"No unambiguous effective mapping."
+            PageMappingBasis.Offset => $"Numeric EPUB label + fallback offset {Session.Project.PageMapping.Offset:+0;-0;0}.",
+            PageMappingBasis.ExplicitAnchor => "Direct calibrated anchor.",
+            PageMappingBasis.NumericFromAnchor => "Numeric label difference from calibrated anchor.",
+            PageMappingBasis.OrdinalFromAnchor => "Marker-order continuation from calibrated anchor; printed labels are nonnumeric.",
+            _ => "No unambiguous effective mapping."
         } );
         if ( mapping.Anchor is { } anchor && mapping.AnchorMarker is { } source )
         {

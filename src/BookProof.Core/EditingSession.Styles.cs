@@ -22,24 +22,24 @@ public sealed partial class EditingSession
             throw new InvalidDataException( "Fix the XHTML draft before applying a paragraph style." );
         }
 
-        var style = BookStyles.Catalog( Project.After ! ).FirstOrDefault( s=>s.Id == styleId ) ?? throw new InvalidDataException( "The named style no longer exists." );
-        return StyleTransactionAsync( book=>BookStyles.Apply( book, selection.Path, selection.Index, style ), ct );
+        var style = BookStyles.Catalog( Project.After! ).FirstOrDefault( s => s.Id == styleId ) ?? throw new InvalidDataException( "The named style no longer exists." );
+        return StyleTransactionAsync( book => BookStyles.Apply( book, selection.Path, selection.Index, style ), ct );
     }
 
     public Task ModifyStyleAsync( NamedStyle style, CancellationToken ct = default )
     {
         var validated = BookStyles.Validate( style );
-        return StyleTransactionAsync( book=>BookStyles.Save( book, validated ), ct );
+        return StyleTransactionAsync( book => BookStyles.Save( book, validated ), ct );
     }
 
     private async Task StyleTransactionAsync( Action<Book> edit, CancellationToken ct )
     {
         var after = Project.After ?? throw new InvalidOperationException( "Open a revision EPUB first." );
         var version = ChangeVersion;
-        var buffered = Buffers.Select( b=>( Buffer:b, Revision:b.Revision, Draft:b.Draft, Baseline:b.Baseline, Modified:b.Modified ) ).ToArray( );
+        var buffered = Buffers.Select( b => ( Buffer:b, Revision:b.Revision, Draft:b.Draft, Baseline:b.Baseline, Modified:b.Modified ) ).ToArray();
         var before = Capture( after, ct );
         var staged = await before.Book.RestoreAsync( ct );
-        var modified = buffered.Where( b=>b.Modified ).ToArray( );
+        var modified = buffered.Where( b => b.Modified ).ToArray();
         foreach ( var buffer in modified )
         {
             if ( after.GetDocumentSource( buffer.Buffer.Path ) != buffer.Baseline )
@@ -52,14 +52,14 @@ public sealed partial class EditingSession
         // Valid drafts form a separate checkpoint: undoing a style must retain preceding text edits.
         var checkpoint = modified.Length == 0 ? before:Capture( staged, ct );
         edit( staged );
-        foreach ( var document in staged.AllDocuments.Where( d=>d.Dirty ) )
+        foreach ( var document in staged.AllDocuments.Where( d => d.Dirty ) )
         {
-            SourceBuffer.ValidateXhtml( document.Serialize( ) );
+            SourceBuffer.ValidateXhtml( document.Serialize() );
         }
 
         var committed = await Book.LoadBytesAsync( after.Name, await staged.ExportBytesAsync( ct ), after.SourcePath, ct );
-        ct.ThrowIfCancellationRequested( );
-        if ( ! ReferenceEquals( Project.After, after ) || version != ChangeVersion || Buffers.Count != buffered.Length || buffered.Any( b=>b.Buffer.Revision != b.Revision ) )
+        ct.ThrowIfCancellationRequested();
+        if ( !ReferenceEquals( Project.After, after ) || version != ChangeVersion || Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
         {
             throw new InvalidOperationException( "The document changed while applying the style. Your drafts are retained; select the paragraph and retry." );
         }
@@ -71,19 +71,19 @@ public sealed partial class EditingSession
 
         _history.Push( checkpoint );
         Project.After = committed;
-        Touch( );
+        Touch();
         if ( modified.Length > 0 )
         {
-            Project.Reviewed.Clear( );
+            Project.Reviewed.Clear();
         }
 
-        AcceptBuffers( ( )=>
+        AcceptBuffers( () =>
         {
             foreach ( var buffer in modified )
             {
                 buffer.Buffer.Accept( committed.GetDocumentSource( buffer.Buffer.Path ) );
             }
         } );
-        RefreshCleanBuffers( );
+        RefreshCleanBuffers();
     }
 }

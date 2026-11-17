@@ -14,15 +14,15 @@ internal sealed class DocumentRuler( DocumentFlowPanel flow ):Control
     public static readonly StyledProperty<IBrush?> SurfaceProperty = AvaloniaProperty.Register<DocumentRuler, IBrush?>( nameof( Surface ) );
     public IBrush? Ink
     {
-        get=>GetValue( InkProperty ); set=>SetValue( InkProperty, value );
+        get => GetValue( InkProperty ); set => SetValue( InkProperty, value );
     }
     public IBrush? Edge
     {
-        get=>GetValue( EdgeProperty ); set=>SetValue( EdgeProperty, value );
+        get => GetValue( EdgeProperty ); set => SetValue( EdgeProperty, value );
     }
     public IBrush? Surface
     {
-        get=>GetValue( SurfaceProperty ); set=>SetValue( SurfaceProperty, value );
+        get => GetValue( SurfaceProperty ); set => SetValue( SurfaceProperty, value );
     }
 
     protected override void OnAttachedToVisualTree( VisualTreeAttachmentEventArgs e )
@@ -36,13 +36,13 @@ internal sealed class DocumentRuler( DocumentFlowPanel flow ):Control
         flow.LayoutUpdated -= Update;
         base.OnDetachedFromVisualTree( e );
     }
-    private void Update( object? sender, EventArgs args )=>InvalidateVisual( );
+    private void Update( object? sender, EventArgs args ) => InvalidateVisual();
     protected override void OnPropertyChanged( AvaloniaPropertyChangedEventArgs change )
     {
         base.OnPropertyChanged( change );
         if ( change.Property == InkProperty || change.Property == EdgeProperty || change.Property == SurfaceProperty )
         {
-            InvalidateVisual( );
+            InvalidateVisual();
         }
     }
 
@@ -67,6 +67,6 @@ internal sealed class DocumentRuler( DocumentFlowPanel flow ):Control
             }
         }
         Label( "px", new Point( Math.Max( 0, Bounds.Width - 18 ), 1 ) );
-        void Label( string value, Point position )=>context.DrawText( new FormattedText( value, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, 9, Ink ), position );
+        void Label( string value, Point position ) => context.DrawText( new FormattedText( value, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, 9, Ink ), position );
     }
 }

@@ -9,19 +9,16 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly LatestOperation _findWork = new( );
-    private readonly DocumentSearch _search = new( );
-    private FindPanel _findPanel = null !;
+    private readonly LatestOperation _findWork = new();
+    private readonly DocumentSearch _search = new();
+    private FindPanel _findPanel = null!;
     private bool _navigatingFind, _syncingChangeSearch;
     private string? _findContext;
     private string? _findAppliedChangeQuery;
-    private EditingSession? _findSession=>_search.Current?.Session;
-    internal Task FindTask
-    {
-        get; private set;
-    } = Task.CompletedTask;
+    private EditingSession? _findSession => _search.Current?.Session;
+    internal Task FindTask { get; private set; } = Task.CompletedTask;
 
-    private void EnsureFindPaneSpace( )
+    private void EnsureFindPaneSpace()
     {
         if ( ToolDock != null && ( ToolDock.IsFloating( "find" ) || ToolDock.RegionFor( "find" ) != DockRegion.Bottom ) )
             return;
@@ -31,37 +28,37 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Control BuildFindPanel( )=>_findPanel = new( _names, ( id, title, icon )=>Cmd( id, title, icon ), IconCommand );
+    private Control BuildFindPanel() => _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), IconCommand );
 
-    private void AttachFindActions( )
+    private void AttachFindActions()
     {
-        _findPanel.Attach( ( )=>QueueFind( true ), ExecuteAsync );
-        var tabs = this.FindControl<TabControl>( "StudioToolTabs" ) !;
-        tabs.SelectionChanged += ( _, e )=>
+        _findPanel.Attach( () => QueueFind( true ), ExecuteAsync );
+        var tabs = this.FindControl<TabControl>( "StudioToolTabs" )!;
+        tabs.SelectionChanged += ( _, e ) =>
         {
             if ( ReferenceEquals( e.Source, tabs ) && ToolPaneSelected( "find" ) )
             {
-                EnsureFindPaneSpace( );
+                EnsureFindPaneSpace();
                 QueueFind( true );
             }
         };
-        this.FindControl<ComboBox>( "StudioReviewFilter" ) !.SelectionChanged += ( _, _ )=>
+        this.FindControl<ComboBox>( "StudioReviewFilter" )!.SelectionChanged += ( _, _ ) =>
         {
             if ( _findPanel.Scope == 2 )
             {
                 QueueFind( true );
             }
         };
-        this.FindControl<TextBox>( "StudioChangeSearch" ) !.TextChanged += ( _, _ )=>
+        this.FindControl<TextBox>( "StudioChangeSearch" )!.TextChanged += ( _, _ ) =>
         {
-            var text = this.FindControl<TextBox>( "StudioChangeSearch" ) !.Text ?? "";
+            var text = this.FindControl<TextBox>( "StudioChangeSearch" )!.Text ?? "";
             if ( _findPanel.Scope != 2 || _syncingChangeSearch || text == _findAppliedChangeQuery )
                 return;
             _findAppliedChangeQuery = text;
             _findPanel.Query = text;
         };
         AddHandler( KeyDownEvent,
-async ( _, e )=>
+async ( _, e ) =>
         {
             if ( e.Key != Key.F3 || string.IsNullOrEmpty( _findPanel.Query ) )
                 return;
@@ -71,20 +68,20 @@ async ( _, e )=>
 Avalonia.Interactivity.RoutingStrategies.Tunnel,
 true );
     }
-    private string FindContext=>Session.ChangeVersion + ":" + State.ActiveSide + ":" + State.ActivePath + ":" + State.PdfFocused + ":" + _findPanel.Scope + ":" + _findPanel.Rendered + ":" + _findPanel.Settings;
-    private void CancelFind( )
-    =>_findWork.Cancel( );
+    private string FindContext => Session.ChangeVersion + ":" + State.ActiveSide + ":" + State.ActivePath + ":" + State.PdfFocused + ":" + _findPanel.Scope + ":" + _findPanel.Rendered + ":" + _findPanel.Settings;
+    private void CancelFind()
+    => _findWork.Cancel();
 
     private void QueueFind( bool force = false )
     {
         if ( Mockup || Session == null || _closed || _navigatingFind )
             return;
-        if ( ! force && ( _findContext == FindContext || ! ToolPaneSelected( "find" ) ) )
+        if ( !force && ( _findContext == FindContext || !ToolPaneSelected( "find" ) ) )
             return;
-        _findPanel.UpdateOptions( );
+        _findPanel.UpdateOptions();
         _findContext = FindContext;
-        CancelFind( );
-        FindTask = RunFindAsync( _findWork.Begin( ) );
+        CancelFind();
+        FindTask = RunFindAsync( _findWork.Begin() );
     }
 
     private async Task RunFindAsync( LatestOperation.Ticket operation )
@@ -94,7 +91,7 @@ true );
         try
         {
             _search.Current = null;
-            _findPanel.ShowResults( [ ], "Searching… · local processing" );
+            _findPanel.ShowResults( [], "Searching… · local processing" );
             var query = _findPanel.Query;
             if ( query.Length == 0 )
             {
@@ -104,8 +101,8 @@ true );
                     _syncingChangeSearch = true;
                     try
                     {
-                        this.FindControl<TextBox>( "StudioChangeSearch" ) !.Text = "";
-                        FilterLiveChanges( );
+                        this.FindControl<TextBox>( "StudioChangeSearch" )!.Text = "";
+                        FilterLiveChanges();
                     }
                     finally
                     {
@@ -113,12 +110,12 @@ true );
                     }
                 }
                 var targetCaption = _findPanel.Scope == 2 ? "Changes":_findPanel.Scope == 1 ? "Revision EPUB":"Current document · " + State.ActiveSide + " · " + ( State.ActivePath ?? "no book selected" );
-                _findPanel.ShowResults( [ ],
+                _findPanel.ShowResults( [],
 targetCaption + " · enter text. " + ( _findPanel.Scope == 2 ? "Committed change excerpt":_findPanel.Rendered ? "Rendered proofreading text":"Raw-source" ) + " search · " + ( _findPanel.Scope == 2 ? "Ignore case":_findPanel.Settings.Description ) );
                 return;
             }
             await Task.Delay( 180, ct );
-            ct.ThrowIfCancellationRequested( );
+            ct.ThrowIfCancellationRequested();
             var scope = _findPanel.Scope;
             var rendered = _findPanel.Rendered;
             var settings = _findPanel.Settings;
@@ -126,38 +123,38 @@ targetCaption + " · enter text. " + ( _findPanel.Scope == 2 ? "Committed change
             {
                 if ( _liveComparison == null )
                 {
-                    _findPanel.ShowResults( [ ], "Changes · open an original and revision to compare first." );
+                    _findPanel.ShowResults( [], "Changes · open an original and revision to compare first." );
                     return;
                 }
                 _findAppliedChangeQuery = query;
                 _syncingChangeSearch = true;
                 try
                 {
-                    this.FindControl<TextBox>( "StudioChangeSearch" ) !.Text = query;
-                    FilterLiveChanges( );
+                    this.FindControl<TextBox>( "StudioChangeSearch" )!.Text = query;
+                    FilterLiveChanges();
                 }
                 finally
                 {
                     _syncingChangeSearch = false;
                 }
-                var changes = this.FindControl<ListBox>( "StudioChanges" ) !.Items.OfType<TextChange>( ).Select( c=>
-                    new FindPanelResult( c.BeforeText + " → " + c.AfterText, $"Change {c.Number} · {c.Kind} · {ContentScopeLabel( Session.Project.Options.Scope )}", c ) ).ToArray( );
-                var filter = this.FindControl<ComboBox>( "StudioReviewFilter" ) !.SelectedItem;
-                ct.ThrowIfCancellationRequested( );
-                _search.Current = new( Session, new Dictionary<BookSide, Book>( ), new SourceSearchResult( [ ], false ), "Changes", [ ] );
+                var changes = this.FindControl<ListBox>( "StudioChanges" )!.Items.OfType<TextChange>().Select( c =>
+                    new FindPanelResult( c.BeforeText + " → " + c.AfterText, $"Change {c.Number} · {c.Kind} · {ContentScopeLabel( Session.Project.Options.Scope )}", c ) ).ToArray();
+                var filter = this.FindControl<ComboBox>( "StudioReviewFilter" )!.SelectedItem;
+                ct.ThrowIfCancellationRequested();
+                _search.Current = new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), "Changes", [] );
                 _findPanel.ShowResults( changes, $"Changes · {filter} filter · {changes.Length} results · excerpts from committed comparison" );
                 return;
             }
             var snapshot = await _search.FindAsync( Session, new( State.ActiveSide, State.ActivePath, State.PdfFocused, scope, rendered, settings, query ), ct );
-            if ( ! operation.IsCurrent || _closed )
+            if ( !operation.IsCurrent || _closed )
                 return;
             _search.Current = snapshot;
             var result = snapshot.Result;
             var target = snapshot.Target;
             var unreadable = snapshot.Skipped;
-            var rows = result.Matches.Select( m=>new FindPanelResult( m.Excerpt,
+            var rows = result.Matches.Select( m => new FindPanelResult( m.Excerpt,
 $"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {( m.Document.ReadOnly ? "Read-only":"Revision source" )}" + ( m.Selection?.Anchor.BlockIndex is { } block ? $" · block {block + 1}, text {m.Selection.Anchor.TextOffset + 1}":"" ),
-m ) ).ToArray( );
+m ) ).ToArray();
             var status = target + $" · {rows.Length}" + ( result.Truncated ? "+":"" ) + " results · " + ( rendered ? "rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)":"raw source including drafts · opens Code" );
             if ( result.Unmapped > 0 )
             {
@@ -177,9 +174,9 @@ m ) ).ToArray( );
         }
         catch ( Exception ex )
         {
-            if ( operation.IsCurrent && ! _closed )
+            if ( operation.IsCurrent && !_closed )
             {
-                _findPanel.ShowResults( [ ], "Search failed: " + ex.Message );
+                _findPanel.ShowResults( [], "Search failed: " + ex.Message );
             }
         }
     }
@@ -187,19 +184,19 @@ m ) ).ToArray( );
     private async Task MoveFindAsync( int direction )
     {
         await FindTask;
-        if ( ! _findPanel.MoveSelection( direction ) )
+        if ( !_findPanel.MoveSelection( direction ) )
         {
             QueueFind( true );
             await FindTask;
-            if ( ! _findPanel.MoveSelection( direction ) )
+            if ( !_findPanel.MoveSelection( direction ) )
                 return;
         }
-        await NavigateFindResultAsync( );
+        await NavigateFindResultAsync();
     }
 
-    private async Task NavigateFindResultAsync( )
+    private async Task NavigateFindResultAsync()
     {
-        if ( FileWriteInProgress || ! ReferenceEquals( _findSession, Session ) )
+        if ( FileWriteInProgress || !ReferenceEquals( _findSession, Session ) )
             return;
         var result = _findPanel.Selected;
         if ( result == null )
@@ -209,7 +206,7 @@ m ) ).ToArray( );
         {
             if ( result.Target is TextChange change )
             {
-                var current = this.FindControl<ListBox>( "StudioChanges" ) !.Items.OfType<TextChange>( ).FirstOrDefault( c=>c.Fingerprint == change.Fingerprint );
+                var current = this.FindControl<ListBox>( "StudioChanges" )!.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
                 if ( current == null )
                 {
                     QueueFind( true );
@@ -217,7 +214,7 @@ m ) ).ToArray( );
                     return;
                 }
                 await FocusToolAsync( "focus-changes" );
-                this.FindControl<ListBox>( "StudioChanges" ) !.SelectedItem = current;
+                this.FindControl<ListBox>( "StudioChanges" )!.SelectedItem = current;
                 return;
             }
             if ( result.Target is not SourceSearchMatch hit )
@@ -230,7 +227,7 @@ m ) ).ToArray( );
             }
             if ( hit.Selection != null )
             {
-                if ( ! ReferenceEquals( _search.Current?.Books.GetValueOrDefault( hit.Document.Side ), Session.BookFor( hit.Document.Side ) ) )
+                if ( !ReferenceEquals( _search.Current?.Books.GetValueOrDefault( hit.Document.Side ), Session.BookFor( hit.Document.Side ) ) )
                 {
                     GlobalStatus.Text = "The book changed since rendered search. Run Find again.";
                     return;
@@ -243,9 +240,9 @@ m ) ).ToArray( );
             {
                 SourceOffset = hit.Offset
             } );
-            var editor = CodeEditors[ hit.Document.Side + ":" + hit.Document.Path ];
+            var editor = Views[ hit.Document.Side ].Editors[ hit.Document.Path ];
             editor.Select( hit.Offset, hit.Length );
-            editor.TextArea.Focus( );
+            editor.TextArea.Focus();
             RevealCodeCaret( hit.Document.Side, editor );
             GlobalStatus.Text = $"{hit.Document.Side} · {hit.Document.Path} · source match {hit.Line}:{hit.Column}";
         }
@@ -258,7 +255,7 @@ m ) ).ToArray( );
 
     private async Task NavigateRenderedFindAsync( SourceSearchMatch hit, SourceBuffer buffer )
     {
-        var selection = hit.Selection !;
+        var selection = hit.Selection!;
         var side = hit.Document.Side;
         var path = hit.Document.Path;
         var view = State.ViewFor( side, path );
@@ -282,20 +279,20 @@ m ) ).ToArray( );
             view.SelectionStart = hit.Offset;
             view.SelectionEnd = hit.Offset + hit.Length;
             view.ActiveSubview = renderer;
-            if ( CodeEditors.TryGetValue( side + ":" + path, out var code ) )
+            if ( Views[ side ].Editors.TryGetValue( path, out var code ) )
             {
                 RestoreCodeSelection( buffer, code, view );
                 RevealCodeCaret( side, code );
                 if ( renderer == EditorView.Code )
                 {
-                    code.TextArea.Focus( );
+                    code.TextArea.Focus();
                 }
             }
             HighlightDesignSelection( buffer, true, expandCaretElement:false );
-            if ( renderer == EditorView.Design && selection.Active.BlockIndex is { } active && _designAnchors.TryGetValue( ( side, path, active ), out var target ) )
+            if ( renderer == EditorView.Design && selection.Active.BlockIndex is { } active && Views[ side ].DesignBlocks.TryGetValue( ( path, active ), out var target ) )
             {
-                var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>( ).FirstOrDefault( );
-                display?.Focus( );
+                var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
+                display?.Focus();
             }
         }
         finally
@@ -305,33 +302,33 @@ m ) ).ToArray( );
         if ( selection.Active.BlockIndex is { } block )
         {
             StyleSelection = new( side, path, block, buffer.Revision );
-            UpdateStyleInspector( );
+            UpdateStyleInspector();
         }
         StoreReading( new( selection.Active ) );
         SuppressBookRevealReads( side );
         NavigationChanged( side, false, true );
-        UpdateDocumentStatus( );
+        UpdateDocumentStatus();
         GlobalStatus.Text = $"{side} · {path} · rendered text match · {view.Editor} · source {hit.Line}:{hit.Column}";
     }
 
-    private bool _findReplacementComplete=>_search.Current?.Complete == true;
+    private bool _findReplacementComplete => _search.Current?.Complete == true;
     private DraftReplacementPlan? _replacementUndo;
 
     private async Task PreviewFindReplacementAsync( bool all )
     {
         await FindTask;
-        if ( ! ReferenceEquals( _findSession, Session ) )
+        if ( !ReferenceEquals( _findSession, Session ) )
         {
             throw new InvalidOperationException( "Run Find in the current session before replacing." );
         }
 
-        if ( all && ! _findReplacementComplete )
+        if ( all && !_findReplacementComplete )
         {
             throw new InvalidOperationException( "Replace all requires complete results without truncation, skipped resources or cross-file/unmapped matches. Narrow the search and retry." );
         }
 
         var list = _findPanel.Results;
-        var hits = ( all ? list.Items.OfType<FindPanelResult>( ):list.SelectedItem is FindPanelResult selected ? [ selected ]:Array.Empty<FindPanelResult>( ) ).Select( row=>row.Target ).OfType<SourceSearchMatch>( ).ToArray( );
+        var hits = ( all ? list.Items.OfType<FindPanelResult>():list.SelectedItem is FindPanelResult selected ? [ selected ]:Array.Empty<FindPanelResult>() ).Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
         var plan = Session.PreviewReplacement( hits, _findPanel.Replacement );
         var dialog = new Window
         {
@@ -347,9 +344,9 @@ m ) ).ToArray( );
                 "studio"
             }
         };
-        var names = new NameScope( );
+        var names = new NameScope();
         NameScope.SetNameScope( dialog, names );
-        var pages = new TabControl( );
+        var pages = new TabControl();
         foreach ( var edit in plan.Edits )
         {
             var grid = new Grid
@@ -406,10 +403,10 @@ m ) ).ToArray( );
             Content = "Cancel",
             IsCancel = true
         };
-        names.Register( apply.Name !, apply );
-        names.Register( cancel.Name !, cancel );
-        apply.Click += ( _, _ )=>dialog.Close( true );
-        cancel.Click += ( _, _ )=>dialog.Close( false );
+        names.Register( apply.Name!, apply );
+        names.Register( cancel.Name!, cancel );
+        apply.Click += ( _, _ ) => dialog.Close( true );
+        cancel.Click += ( _, _ ) => dialog.Close( false );
         var layout = new Grid
         {
             RowDefinitions = new( "Auto,*,Auto" ),
@@ -437,29 +434,29 @@ m ) ).ToArray( );
         Grid.SetRow( buttons, 2 );
         layout.Children.Add( buttons );
         dialog.Content = layout;
-        if ( ! await dialog.ShowDialog<bool>( this ) )
+        if ( !await dialog.ShowDialog<bool>( this ) )
             return;
         _replacementUndo = Session.ApplyReplacement( plan );
-        UpdateReplacementUndo( );
-        await RefreshLiveAsync( );
+        UpdateReplacementUndo();
+        await RefreshLiveAsync();
         QueueFind( true );
         GlobalStatus.Text = $"Replaced {plan.Matches} matches in {plan.Edits.Count} revision draft files · Undo replacement restores the batch";
     }
 
-    private async Task UndoFindReplacementAsync( )
+    private async Task UndoFindReplacementAsync()
     {
         if ( _replacementUndo == null )
             return;
         Session.ApplyReplacement( _replacementUndo );
         _replacementUndo = null;
-        UpdateReplacementUndo( );
-        await RefreshLiveAsync( );
+        UpdateReplacementUndo();
+        await RefreshLiveAsync();
         QueueFind( true );
         GlobalStatus.Text = "Replacement batch undone · other drafts retained";
     }
-    private void UpdateReplacementUndo( )
+    private void UpdateReplacementUndo()
     {
-        foreach ( var control in Commands.GetValueOrDefault( "undo-replacement" ) ?? [ ] )
+        foreach ( var control in Commands.GetValueOrDefault( "undo-replacement" ) ?? [] )
         {
             control.IsEnabled = _replacementUndo != null;
         }

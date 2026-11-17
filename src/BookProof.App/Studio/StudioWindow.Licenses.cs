@@ -6,9 +6,9 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private async Task ShowLicensesAsync( )
+    private async Task ShowLicensesAsync()
     {
-        var tabs = new TabControl( );
+        var tabs = new TabControl();
         foreach ( var name in BundledAssets.LicenseNames )
         {
             tabs.Items.Add( new TabItem

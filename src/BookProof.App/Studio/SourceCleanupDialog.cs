@@ -70,20 +70,20 @@ internal sealed class SourceCleanupDialog:StudioDialog
                 "studio-primary"
             }
         };
-        var cancel = CancelButton( );
+        var cancel = CancelButton();
         SourceCleanupPreview? preview = null;
-        void Refresh( )
+        void Refresh()
         {
             preview = SourceCleanup.Preview( source, new( empty.IsChecked == true, duplicate.IsChecked == true, emphasis.IsChecked == true ) );
             after.Text = preview.After;
-            changes.ItemsSource = preview.Changes.Select( c=>$"Source offset {c.Start}: {c.Description} · {c.Before} → {c.After}" ).ToArray( );
+            changes.ItemsSource = preview.Changes.Select( c => $"Source offset {c.Start}: {c.Description} · {c.Before} → {c.After}" ).ToArray();
             summary.Text = $"{preview.Changes.Count} proposed edits · text nodes unchanged · no elements removed or reordered. Class attributes and emphasis tags may change CSS matching, accessibility semantics and appearance. Review the exact source below. Committed EPUB stays unchanged until Apply drafts.";
             apply.IsEnabled = preview.Changes.Count > 0;
         }
-        empty.IsCheckedChanged += ( _, _ )=>Refresh( );
-        duplicate.IsCheckedChanged += ( _, _ )=>Refresh( );
-        emphasis.IsCheckedChanged += ( _, _ )=>Refresh( );
-        apply.Click += ( _, _ )=>Close( preview );
+        empty.IsCheckedChanged += ( _, _ ) => Refresh();
+        duplicate.IsCheckedChanged += ( _, _ ) => Refresh();
+        emphasis.IsCheckedChanged += ( _, _ ) => Refresh();
+        apply.Click += ( _, _ ) => Close( preview );
         var panel = new Grid
         {
             Margin = new Thickness( 20 ),
@@ -114,6 +114,6 @@ internal sealed class SourceCleanupDialog:StudioDialog
         Add( columns, 4 );
         Add( StudioControls.Row( cancel, apply ), 5 );
         Content = panel;
-        Refresh( );
+        Refresh();
     }
 }

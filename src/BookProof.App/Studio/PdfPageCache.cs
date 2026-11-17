@@ -5,24 +5,25 @@ namespace BookProof.App;
 /// <summary>UI-owned bounded LRU; native rendering runs on workers and never owns controls.</summary>
 internal sealed class PdfPageCache:IDisposable
 {
-    private readonly Func<byte[ ], int, byte[ ]> _render;
+    private const int MaximumConcurrentRenders = 2;
+    private const int DefaultPageLimit = 4;
+    private const long DefaultByteLimit = 48L * 1024 * 1024;
+    private const int PreviewDpi = 110;
+    private readonly Func<byte[], int, byte[]> _render;
     private readonly int _maxPages;
     private readonly long _maxBytes;
-    private readonly Dictionary<int, ( byte[ ] Bytes, LinkedListNode<int> Node )> _cache = [ ];
-    private readonly LinkedList<int> _recent = [ ];
-    private readonly Dictionary<int, Task<byte[ ]>> _pending = [ ];
-    private readonly SemaphoreSlim _workers = new( 2, 2 );
-    private byte[ ]? _source;
+    private readonly Dictionary<int, ( byte[] Bytes, LinkedListNode<int> Node )> _cache = [];
+    private readonly LinkedList<int> _recent = [];
+    private readonly Dictionary<int, Task<byte[]>> _pending = [];
+    private readonly SemaphoreSlim _workers = new( MaximumConcurrentRenders, MaximumConcurrentRenders );
+    private byte[]? _source;
     private int _epoch;
     private bool _disposed;
-    internal int CachedPages=>_cache.Count;
-    internal long CachedBytes
-    {
-        get; private set;
-    }
-    internal int PendingPages=>_pending.Count;
+    internal int CachedPages => _cache.Count;
+    internal long CachedBytes { get; private set; }
+    internal int PendingPages => _pending.Count;
 
-    internal PdfPageCache( Func<byte[ ], int, byte[ ]>? render = null, int maxPages = 4, long maxBytes = 48L * 1024 * 1024 )
+    internal PdfPageCache( Func<byte[], int, byte[]>? render = null, int maxPages = DefaultPageLimit, long maxBytes = DefaultByteLimit )
     {
         if ( maxPages < 1 || maxBytes < 1 )
         {
@@ -33,19 +34,19 @@ internal sealed class PdfPageCache:IDisposable
         _maxPages = maxPages;
         _maxBytes = maxBytes;
     }
-    internal void Bind( byte[ ]? source )
+    internal void Bind( byte[]? source )
     {
         ObjectDisposedException.ThrowIf( _disposed, this );
         if ( ReferenceEquals( source, _source ) )
             return;
         _source = source;
         _epoch ++;
-        _pending.Clear( );
-        _cache.Clear( );
-        _recent.Clear( );
+        _pending.Clear();
+        _cache.Clear();
+        _recent.Clear();
         CachedBytes = 0;
     }
-    internal Task<byte[ ]> GetAsync( int page )
+    internal Task<byte[]> GetAsync( int page )
     {
         ObjectDisposedException.ThrowIf( _disposed, this );
         if ( page < 1 )
@@ -62,33 +63,33 @@ internal sealed class PdfPageCache:IDisposable
         }
         if ( _pending.TryGetValue( page, out var pending ) )
             return pending;
-        var completion = new TaskCompletionSource<byte[ ]>( TaskCreationOptions.RunContinuationsAsynchronously );
+        var completion = new TaskCompletionSource<byte[]>( TaskCreationOptions.RunContinuationsAsynchronously );
         _pending[ page ] = completion.Task;
         _ = RenderAsync( source, page, _epoch, completion );
         return completion.Task;
     }
-    private async Task RenderAsync( byte[ ] source, int page, int epoch, TaskCompletionSource<byte[ ]> completion )
+    private async Task RenderAsync( byte[] source, int page, int epoch, TaskCompletionSource<byte[]> completion )
     {
         try
         {
-            byte[ ] png;
-            await _workers.WaitAsync( );
+            byte[] png;
+            await _workers.WaitAsync();
             try
             {
-                png = await Task.Run( ( )=>_render( source, page ) );
+                png = await Task.Run( () => _render( source, page ) );
             }
             finally
             {
-                _workers.Release( );
+                _workers.Release();
             }
-            if ( ! _disposed && epoch == _epoch && ReferenceEquals( source, _source ) && png.LongLength <= _maxBytes )
+            if ( !_disposed && epoch == _epoch && ReferenceEquals( source, _source ) && png.LongLength <= _maxBytes )
             {
                 while ( _cache.Count >= _maxPages || CachedBytes + png.LongLength > _maxBytes )
                 {
-                    var last = _recent.Last !;
+                    var last = _recent.Last!;
                     CachedBytes -= _cache[ last.Value ].Bytes.LongLength;
                     _cache.Remove( last.Value );
-                    _recent.RemoveLast( );
+                    _recent.RemoveLast();
                 }
                 _cache[ page ] = ( png, _recent.AddFirst( page ) );
                 CachedBytes += png.LongLength;
@@ -107,21 +108,21 @@ internal sealed class PdfPageCache:IDisposable
             }
         }
     }
-    private static byte[ ] RenderPage( byte[ ] source, int page )
+    private static byte[] RenderPage( byte[] source, int page )
     {
         using var stream = new MemoryStream( source );
-        using var bitmap = PDFtoImage.Conversion.ToImage( stream, page:page - 1, options:new PDFtoImage.RenderOptions( Dpi:110 ) );
-        using var encoded = bitmap.Encode( SKEncodedImageFormat.Png, 100 );
-        return encoded.ToArray( );
+        using var bitmap = PDFtoImage.Conversion.ToImage( stream, page:page - 1, options:new PDFtoImage.RenderOptions( Dpi:PreviewDpi ) );
+        using var encoded = bitmap.Encode( SKEncodedImageFormat.Png, quality:100 );
+        return encoded.ToArray();
     }
-    public void Dispose( )
+    public void Dispose()
     {
         _disposed = true;
         _epoch ++;
         _source = null;
-        _cache.Clear( );
-        _recent.Clear( );
-        _pending.Clear( );
+        _cache.Clear();
+        _recent.Clear();
+        _pending.Clear();
         CachedBytes = 0;
     }
 }

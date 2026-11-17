@@ -1,1 +1,1 @@
-return await new CoreSuite( ).Run( args );
+return await new CoreSuite().Run( args );

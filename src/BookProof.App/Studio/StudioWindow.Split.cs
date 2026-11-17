@@ -8,10 +8,10 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Grid LinkedSplitLayout( SourceBuffer[ ] buffers, Control code, Control preview )
+    private Grid LinkedSplitLayout( SourceBuffer[] buffers, Control code, Control preview )
     {
         var side = buffers[ 0 ].Side;
-        var book = Session.BookFor( side ) !;
+        var book = Session.BookFor( side )!;
         var path = State.ResourceFor( side, book ) ?? buffers[ 0 ].Path;
         var view = State.ViewFor( side, path );
         var ratio = double.IsFinite( view.SplitRatio ) ? Math.Clamp( view.SplitRatio, .15, .85 ):.5;
@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
             grid.RowDefinitions.Add( last );
             source = first;
             design = last;
-            grid.SizeChanged += ( _, _ )=>first.MinHeight = last.MinHeight = Math.Max( 72, ( grid.Bounds.Height - 5 ) * .15 );
+            grid.SizeChanged += ( _, _ ) => first.MinHeight = last.MinHeight = Math.Max( 72, ( grid.Bounds.Height - 5 ) * .15 );
         }
         else
         {
@@ -57,9 +57,9 @@ public sealed partial class StudioWindow
             grid.ColumnDefinitions.Add( last );
             source = first;
             design = last;
-            grid.SizeChanged += ( _, _ )=>first.MinWidth = last.MinWidth = Math.Max( 96, ( grid.Bounds.Width - 5 ) * .15 );
+            grid.SizeChanged += ( _, _ ) => first.MinWidth = last.MinWidth = Math.Max( 96, ( grid.Bounds.Width - 5 ) * .15 );
         }
-        GridLength Length( AvaloniaObject definition )=>stacked ? ( ( RowDefinition ) definition ).Height:( ( ColumnDefinition ) definition ).Width;
+        GridLength Length( AvaloniaObject definition ) => stacked ? ( ( RowDefinition ) definition ).Height:( ( ColumnDefinition ) definition ).Width;
         void SetLength( AvaloniaObject definition, double value )
         {
             if ( stacked )
@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
                 view.SplitRatio = Math.Clamp( first.Value / total, .15, .85 );
             }
         }
-        void Balance( )
+        void Balance()
         {
             SetLength( source, .5 );
             SetLength( design, .5 );
@@ -106,27 +106,27 @@ public sealed partial class StudioWindow
         }
         source.PropertyChanged += Remember;
         design.PropertyChanged += Remember;
-        RegisterViewCleanup( ( )=>
+        Views.Register( () =>
         {
             source.PropertyChanged -= Remember;
             design.PropertyChanged -= Remember;
         } );
-        divider.DoubleTapped += ( _, e )=>
+        divider.DoubleTapped += ( _, e ) =>
         {
-            Balance( );
+            Balance();
             e.Handled = true;
         };
-        divider.KeyDown += ( _, e )=>
+        divider.KeyDown += ( _, e ) =>
         {
             if ( e.Key == Key.Home )
             {
-                Balance( );
+                Balance();
                 e.Handled = true;
             }
         };
         Place( grid, SourcePane( "HTML SOURCE", path, code ), 0, 0 );
         Place( grid, divider, stacked ? 1:0, stacked ? 0:1 );
-        Place( grid, SourcePane( "DESIGN", buffers.All( b=>b.ReadOnly ) ? "Read-only original":"Editable · shared draft", preview ), stacked ? 2:0, stacked ? 0:2 );
+        Place( grid, SourcePane( "DESIGN", buffers.All( b => b.ReadOnly ) ? "Read-only original":"Editable · shared draft", preview ), stacked ? 2:0, stacked ? 0:2 );
         return grid;
     }
 }

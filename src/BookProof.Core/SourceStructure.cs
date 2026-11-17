@@ -71,12 +71,13 @@ public static class SourceStructure
         "figure"
     ];
     private const string Xhtml = "http://www.w3.org/1999/xhtml";
+    internal static bool IsPhrasing( string tag ) => Phrasing.Contains( tag );
 
 
     public static SourceStructureResult Wrap( string source, int anchor, int active, string tag )
     {
         CheckRange( source, anchor, active );
-        if ( ! InlineTags.Contains( tag ) )
+        if ( !InlineTags.Contains( tag ) )
         {
             throw new InvalidDataException( "Choose a supported inline wrapper." );
         }
@@ -92,8 +93,8 @@ public static class SourceStructure
         var result = source[ .. start ] + opening + source[ start .. end ] + "</" + tag + ">" + source[ end .. ];
         SourceBuffer.ValidateXhtml( result );
         var elements = Elements( result );
-        var wrapper = elements.SingleOrDefault( e=>e.Start == start && e.Local == tag && e.Namespace == Xhtml );
-        if ( wrapper == null || ! wrapper.InBody || ! AllowsPhrasingParent( elements, wrapper ) || elements.Any( e=>e.Start > wrapper.Start && e.End < wrapper.End && ( e.Namespace != Xhtml || ! Phrasing.Contains( e.Local ) ) ) )
+        var wrapper = elements.SingleOrDefault( e => e.Start == start && e.Local == tag && e.Namespace == Xhtml );
+        if ( wrapper == null || !wrapper.InBody || !AllowsPhrasingParent( elements, wrapper ) || elements.Any( e => e.Start > wrapper.Start && e.End < wrapper.End && ( e.Namespace != Xhtml || !Phrasing.Contains( e.Local ) ) ) )
         {
             throw new InvalidDataException( "Wrap only complete phrasing content inside the XHTML body; block or unsupported elements require explicit source editing." );
         }
@@ -105,12 +106,12 @@ public static class SourceStructure
         CheckRange( source, anchor, active );
         var elements = Elements( source );
         var element = At( elements, anchor, active );
-        if ( ! element.InBody || element.Namespace != Xhtml || ! InlineTags.Contains( element.Local ) || element.Empty )
+        if ( !element.InBody || element.Namespace != Xhtml || !InlineTags.Contains( element.Local ) || element.Empty )
         {
             throw new InvalidDataException( "Choose a nonempty supported inline element to unwrap." );
         }
 
-        if ( ! AllowsPhrasingParent( elements, element ) || elements.Any( e=>e.Start > element.Start && e.End < element.End && ( e.Namespace != Xhtml || ! Phrasing.Contains( e.Local ) ) ) )
+        if ( !AllowsPhrasingParent( elements, element ) || elements.Any( e => e.Start > element.Start && e.End < element.End && ( e.Namespace != Xhtml || !Phrasing.Contains( e.Local ) ) ) )
         {
             throw new InvalidDataException( "Unwrap only supported phrasing content in a compatible parent." );
         }
@@ -120,7 +121,7 @@ public static class SourceStructure
             throw new InvalidDataException( "Unwrap would remove attributes such as IDs, language, classes or references. Edit these explicitly in source first." );
         }
 
-        var changes = new[ ]
+        var changes = new[]
         {
             new SourceCleanupChange( element.Start, element.OpenEnd - element.Start, source[ element.Start .. element.OpenEnd ], "", "Remove opening tag" ),
             new SourceCleanupChange( element.CloseStart, element.End - element.CloseStart, source[ element.CloseStart .. element.End ], "", "Remove closing tag" )
@@ -134,12 +135,12 @@ public static class SourceStructure
         var element = At( elements, anchor, active );
         var inline = InlineTags.Contains( element.Local ) && InlineTags.Contains( tag );
         var paragraph = ParagraphTags.Contains( element.Local ) && ParagraphTags.Contains( tag );
-        if ( ! element.InBody || element.Namespace != Xhtml || ( ! inline && ! paragraph ) )
+        if ( !element.InBody || element.Namespace != Xhtml || ( !inline && !paragraph ) )
         {
             throw new InvalidDataException( "Rename within supported inline tags or within paragraph/heading tags. Structural containers and foreign elements require explicit source editing." );
         }
 
-        if ( elements.Any( e=>e.Start > element.Start && e.End < element.End && ( e.Namespace != Xhtml || ! Phrasing.Contains( e.Local ) ) ) )
+        if ( elements.Any( e => e.Start > element.Start && e.End < element.End && ( e.Namespace != Xhtml || !Phrasing.Contains( e.Local ) ) ) )
         {
             throw new InvalidDataException( "This element contains block or unsupported content; rename it explicitly in source." );
         }
@@ -150,7 +151,7 @@ public static class SourceStructure
         {
             new( element.NameStart, element.Name.Length, element.Name, name, "Rename opening tag" )
         };
-        if ( ! element.Empty )
+        if ( !element.Empty )
         {
             changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, "Rename closing tag" ) );
         }
@@ -160,7 +161,7 @@ public static class SourceStructure
     private static SourceStructureResult Apply( string source, int anchor, int active, IReadOnlyList<SourceCleanupChange> changes )
     {
         var result = source;
-        foreach ( var change in changes.Reverse( ) )
+        foreach ( var change in changes.Reverse() )
         {
             result = result.Remove( change.Start, change.Length ).Insert( change.Start, change.After );
         }
@@ -171,7 +172,7 @@ public static class SourceStructure
     }
     private static bool AllowsPhrasingParent( List<SourceElement> elements, SourceElement element )
     {
-        var parent = elements.Where( e=>e.Start < element.Start && e.End > element.End ).OrderBy( e=>e.End - e.Start ).FirstOrDefault( );
+        var parent = elements.Where( e => e.Start < element.Start && e.End > element.End ).OrderBy( e => e.End - e.Start ).FirstOrDefault();
         return parent != null && parent.Namespace == Xhtml && PhrasingParents.Contains( parent.Local );
     }
     private static void CheckRange( string source, int anchor, int active )
@@ -182,7 +183,7 @@ public static class SourceStructure
             throw new InvalidDataException( "The source selection is out of date." );
         }
 
-        foreach ( var offset in new[ ]
+        foreach ( var offset in new[]
         {
             anchor,
             active
@@ -194,7 +195,7 @@ public static class SourceStructure
             }
         }
     }
-    private static SourceElement At( List<SourceElement> elements, int anchor, int active )=>SourceXml.At( elements, anchor, active )
+    private static SourceElement At( List<SourceElement> elements, int anchor, int active ) => SourceXml.At( elements, anchor, active )
         ?? throw new InvalidDataException( "Place the caret inside an XHTML element or select its content." );
-    private static List<SourceElement> Elements( string source )=>SourceXml.Read( source ).ToList( );
+    private static List<SourceElement> Elements( string source ) => SourceXml.Read( source ).ToList();
 }

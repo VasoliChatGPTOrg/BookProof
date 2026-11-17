@@ -19,28 +19,25 @@ internal sealed class SourceOverview:Control, IDisposable
     public static readonly StyledProperty<IBrush?> ErrorProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Error ) );
     public IBrush? Surface
     {
-        get=>GetValue( SurfaceProperty ); set=>SetValue( SurfaceProperty, value );
+        get => GetValue( SurfaceProperty ); set => SetValue( SurfaceProperty, value );
     }
     public IBrush? Density
     {
-        get=>GetValue( DensityProperty ); set=>SetValue( DensityProperty, value );
+        get => GetValue( DensityProperty ); set => SetValue( DensityProperty, value );
     }
     public IBrush? Accent
     {
-        get=>GetValue( AccentProperty ); set=>SetValue( AccentProperty, value );
+        get => GetValue( AccentProperty ); set => SetValue( AccentProperty, value );
     }
     public IBrush? Error
     {
-        get=>GetValue( ErrorProperty ); set=>SetValue( ErrorProperty, value );
+        get => GetValue( ErrorProperty ); set => SetValue( ErrorProperty, value );
     }
     private readonly TextEditor _editor;
     private readonly SourceBuffer _buffer;
     private readonly Action<int> _navigate;
     private bool _disposed;
-    internal int SamplesDrawn
-    {
-        get; private set;
-    }
+    internal int SamplesDrawn { get; private set; }
     internal SourceOverview( TextEditor editor, SourceBuffer buffer, Action<int> navigate )
     {
         _editor = editor;
@@ -57,26 +54,26 @@ internal sealed class SourceOverview:Control, IDisposable
         editor.TextChanged += Refresh;
         editor.TextArea.Caret.PositionChanged += Refresh;
         buffer.Changed += Refresh;
-        UpdateDescription( );
+        UpdateDescription();
     }
-    protected override AutomationPeer OnCreateAutomationPeer( )=>new ControlAutomationPeer( this );
+    protected override AutomationPeer OnCreateAutomationPeer() => new ControlAutomationPeer( this );
     private void Refresh( object? sender, EventArgs args )
     {
-        if ( Dispatcher.UIThread.CheckAccess( ) )
+        if ( Dispatcher.UIThread.CheckAccess() )
         {
-            if ( ! _disposed )
+            if ( !_disposed )
             {
-                UpdateDescription( );
-                InvalidateMeasure( );
-                InvalidateVisual( );
+                UpdateDescription();
+                InvalidateMeasure();
+                InvalidateVisual();
             }
         }
         else
         {
-            Dispatcher.UIThread.Post( ( )=>Refresh( sender, args ) );
+            Dispatcher.UIThread.Post( () => Refresh( sender, args ) );
         }
     }
-    private void UpdateDescription( )
+    private void UpdateDescription()
     {
         var text = $"{_buffer.Side} · {_buffer.Path} · source overview · {_editor.Document.LineCount} lines · caret line {_editor.TextArea.Caret.Line}" + ( _buffer.Diagnostic is { } error ? $" · syntax error at line {error.Line}":"" ) + ( _buffer.ReadOnly ? " · read-only":"" );
         AutomationProperties.SetName( this, text );
@@ -93,7 +90,7 @@ internal sealed class SourceOverview:Control, IDisposable
         base.OnPropertyChanged( change );
         if ( change.Property == SurfaceProperty || change.Property == DensityProperty || change.Property == AccentProperty || change.Property == ErrorProperty || change.Property == IsFocusedProperty )
         {
-            InvalidateVisual( );
+            InvalidateVisual();
         }
     }
     public override void Render( DrawingContext context )
@@ -137,7 +134,7 @@ new Rect( 1, Math.Clamp( caret - 2, 0, Math.Max( 0, height - 4 ) ), Math.Max( 0,
     protected override void OnPointerPressed( PointerPressedEventArgs e )
     {
         base.OnPointerPressed( e );
-        if ( ! IsEffectivelyEnabled || ! e.GetCurrentPoint( this ).Properties.IsLeftButtonPressed || _disposed )
+        if ( !IsEffectivelyEnabled || !e.GetCurrentPoint( this ).Properties.IsLeftButtonPressed || _disposed )
             return;
         var line = 1 + ( int ) Math.Round( Math.Clamp( e.GetPosition( this ).Y / Math.Max( 1, Bounds.Height ), 0, 1 ) * ( _editor.Document.LineCount - 1 ) );
         e.Handled = true;
@@ -146,24 +143,24 @@ new Rect( 1, Math.Clamp( caret - 2, 0, Math.Max( 0, height - 4 ) ), Math.Max( 0,
     protected override void OnKeyDown( KeyEventArgs e )
     {
         base.OnKeyDown( e );
-        if ( _disposed || ! IsEffectivelyEnabled || e.KeyModifiers != KeyModifiers.None || e.Key is not ( Key.Up or Key.Down or Key.PageUp or Key.PageDown or Key.Home or Key.End ) )
+        if ( _disposed || !IsEffectivelyEnabled || e.KeyModifiers != KeyModifiers.None || e.Key is not ( Key.Up or Key.Down or Key.PageUp or Key.PageDown or Key.Home or Key.End ) )
             return;
         var current = _editor.TextArea.Caret.Line;
         var count = _editor.Document.LineCount;
         var line = e.Key switch
         {
-            Key.Up=>current - 1,
-            Key.Down=>current + 1,
-            Key.PageUp=>current - 20,
-            Key.PageDown=>current + 20,
-            Key.Home=>1,
-            Key.End=>count,
-            _=>0
+            Key.Up => current - 1,
+            Key.Down => current + 1,
+            Key.PageUp => current - 20,
+            Key.PageDown => current + 20,
+            Key.Home => 1,
+            Key.End => count,
+            _ => 0
         };
         e.Handled = true;
         _navigate( Math.Clamp( line, 1, count ) );
     }
-    public void Dispose( )
+    public void Dispose()
     {
         _disposed = true;
         _editor.TextChanged -= Refresh;

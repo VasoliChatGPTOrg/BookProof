@@ -11,25 +11,22 @@ public sealed class DesignDocument:IDisposable
     private readonly IDocument _document;
     private readonly Dictionary<int, int> _sourceEnds;
     private readonly string _source;
-    public IReadOnlyList<IElement> Blocks
-    {
-        get;
-    }
-    internal IDocument Document=>_document;
+    public IReadOnlyList<IElement> Blocks { get; }
+    internal IDocument Document => _document;
     public DesignDocument( string source, Book? book = null, string? path = null )
     {
         _source = source;
         _document = new HtmlParser( new HtmlParserOptions
         {
             IsKeepingSourceReferences = true
-        }, BrowsingContext.New( Configuration.Default.WithCss( ) ) ).ParseDocument( source );
+        }, BrowsingContext.New( Configuration.Default.WithCss() ) ).ParseDocument( source );
         _sourceEnds = ReadSourceEnds( source );
         Blocks = GetBlocks( _document );
-        var blockStarts = Blocks.Select( b=>b.SourceReference?.Position.Index ?? source.Length ).ToArray( );
+        var blockStarts = Blocks.Select( b => b.SourceReference?.Position.Index ?? source.Length ).ToArray();
         for ( var blockIndex = 0; blockIndex < Blocks.Count; blockIndex ++ )
         {
             var block = Blocks[ blockIndex ];
-            if ( block.SourceReference?.Position.Index is { } opening && ! _sourceEnds.ContainsKey( opening ) )
+            if ( block.SourceReference?.Position.Index is { } opening && !_sourceEnds.ContainsKey( opening ) )
             {
                 var next = blockIndex + 1 < blockStarts.Length ? blockStarts[ blockIndex + 1 ]:source.Length;
                 var closing = source.IndexOf( "</" + block.LocalName, opening, Math.Max( 0, next - opening ), StringComparison.OrdinalIgnoreCase );
@@ -41,11 +38,11 @@ public sealed class DesignDocument:IDisposable
         {
             foreach ( var link in _document.QuerySelectorAll( "link[rel~='stylesheet'][href]" ) )
             {
-                var href = link.GetAttribute( "href" ) !;
+                var href = link.GetAttribute( "href" )!;
                 if ( Book.IsRemote( href ) )
                     continue;
                 var resource = Book.ResolvePath( path, href );
-                if ( ! book.Resources.TryGetValue( resource, out var bytes ) )
+                if ( !book.Resources.TryGetValue( resource, out var bytes ) )
                     continue;
                 var style = _document.CreateElement( "style" );
                 style.SetAttribute( "data-bookproof-injected", resource );
@@ -54,15 +51,15 @@ public sealed class DesignDocument:IDisposable
             }
         }
     }
-    internal static IReadOnlyList<IElement> GetBlocks( IDocument document )=>document.Body?.QuerySelectorAll( "h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption" )
-            .Where( e=>! e.QuerySelectorAll( "h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption" ).Any( ) )
-            .Where( e=>! e.Ancestors<IElement>( ).Any( a=>a.LocalName is "script" or "style" or "template" || a.HasAttribute( "hidden" ) ) )
-            .ToList( ) ?? [ ];
+    internal static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( "h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption" )
+            .Where( e => !e.QuerySelectorAll( "h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption" ).Any() )
+            .Where( e => !e.Ancestors<IElement>().Any( a => a.LocalName is "script" or "style" or "template" || a.HasAttribute( "hidden" ) ) )
+            .ToList() ?? [];
 
     public IReadOnlyDictionary<string, string> Formatting( IElement element )
     {
         var css = _document.DefaultView?.GetComputedStyle( element );
-        return css?.ToDictionary( p=>p.Name, p=>p.Value, StringComparer.Ordinal ) ?? [ ];
+        return css?.ToDictionary( p => p.Name, p => p.Value, StringComparer.Ordinal ) ?? [];
     }
     public string Source
     {
@@ -71,10 +68,10 @@ public sealed class DesignDocument:IDisposable
             using var clone = ( IDocument ) _document.Clone( true );
             foreach ( var style in clone.QuerySelectorAll( "[data-bookproof-injected]" ) )
             {
-                style.Remove( );
+                style.Remove();
             }
 
-            return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + clone.DocumentElement !.ToHtml( ContentDocument.Formatter );
+            return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + clone.DocumentElement!.ToHtml( ContentDocument.Formatter );
         }
     }
     public int? BlockAtSourceOffset( int offset )
@@ -87,9 +84,9 @@ public sealed class DesignDocument:IDisposable
 
         return null;
     }
-    public IElement? ElementAtSourceOffset( int offset )=>_document.All
-        .Where( e=>e.SourceReference?.Position.Index is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
-        .OrderByDescending( e=>e.SourceReference !.Position.Index ).FirstOrDefault( )
+    public IElement? ElementAtSourceOffset( int offset ) => _document.All
+        .Where( e => e.SourceReference?.Position.Index is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
+        .OrderByDescending( e => e.SourceReference!.Position.Index ).FirstOrDefault()
         ?? ( BlockAtSourceOffset( offset ) is { } block ? Blocks[ block ]:null );
     public int? BlockAtAnchor( string? elementId, int? sourceOffset )
     {
@@ -100,7 +97,7 @@ public sealed class DesignDocument:IDisposable
             return null;
         for ( var i = 0; i < Blocks.Count; i ++ )
         {
-            if ( Blocks[ i ] == target || target.Ancestors<IElement>( ).Contains( Blocks[ i ] ) || Blocks[ i ].Ancestors<IElement>( ).Contains( target ) )
+            if ( Blocks[ i ] == target || target.Ancestors<IElement>().Contains( Blocks[ i ] ) || Blocks[ i ].Ancestors<IElement>().Contains( target ) )
                 return i;
         }
 
@@ -115,8 +112,8 @@ public sealed class DesignDocument:IDisposable
                 SourceOffset = offset
             };
         var block = Blocks[ index ];
-        var start = block.SourceReference !.Position.Index;
-        using var prefix = new HtmlParser( ).ParseDocument( _source[ start .. offset ] );
+        var start = block.SourceReference!.Position.Index;
+        using var prefix = new HtmlParser().ParseDocument( _source[ start .. offset ] );
         var textOffset = Math.Clamp( prefix.Body?.TextContent.Length ?? 0, 0, block.TextContent.Length );
         return new( side, path, string.IsNullOrEmpty( block.Id ) ? null:block.Id, textOffset )
         {
@@ -128,13 +125,13 @@ public sealed class DesignDocument:IDisposable
     {
         var target = string.IsNullOrEmpty( location.ElementId ) ? null:_document.GetElementById( location.ElementId );
         var index = location.BlockIndex is { } candidate && candidate >= 0 && candidate < Blocks.Count ? candidate:BlockAtAnchor( location.ElementId, null );
-        if ( ! string.IsNullOrEmpty( location.ElementId ) )
+        if ( !string.IsNullOrEmpty( location.ElementId ) )
         {
             if ( location.BlockIndex is { } known && known >= 0 && known < Blocks.Count && Blocks[ known ].Id == location.ElementId )
             {
                 target = Blocks[ known ];
             }
-            else if ( _document.All.Count( e=>e.Id == location.ElementId ) > 1 )
+            else if ( _document.All.Count( e => e.Id == location.ElementId ) > 1 )
                 return null;
             if ( target == null )
                 return null;
@@ -142,15 +139,15 @@ public sealed class DesignDocument:IDisposable
         var element = target ?? ( index is { } block ? Blocks[ block ]:null );
         if ( element?.SourceReference?.Position.Index is not { } start )
             return location.SourceOffset is { } raw ? Math.Clamp( raw, 0, _source.Length ):null;
-        if ( ! _sourceEnds.TryGetValue( start, out var end ) )
+        if ( !_sourceEnds.TryGetValue( start, out var end ) )
         {
             var closing = _source.IndexOf( "</" + element.LocalName, start, StringComparison.OrdinalIgnoreCase );
-            end = closing >= 0 ? _source.IndexOf( '>', closing ) + 1:Blocks.Select( b=>b.SourceReference?.Position.Index ?? int.MaxValue ).FirstOrDefault( p=>p > start, _source.Length );
+            end = closing >= 0 ? _source.IndexOf( '>', closing ) + 1:Blocks.Select( b => b.SourceReference?.Position.Index ?? int.MaxValue ).FirstOrDefault( p => p > start, _source.Length );
         }
         end = Math.Clamp( end, start, _source.Length );
         if ( location.SourceOffset is { } existing && existing >= start && existing <= end )
         {
-            using var prefix = new HtmlParser( ).ParseDocument( _source[ start .. existing ] );
+            using var prefix = new HtmlParser().ParseDocument( _source[ start .. existing ] );
             if ( ( prefix.Body?.TextContent.Length ?? 0 ) == location.TextOffset )
                 return existing;
         }
@@ -199,7 +196,7 @@ public sealed class DesignDocument:IDisposable
                 if ( semicolon >= 0 )
                 {
                     var entity = _source[ i .. ( semicolon + 1 ) ];
-                    using var decoded = new HtmlParser( ).ParseDocument( entity );
+                    using var decoded = new HtmlParser().ParseDocument( entity );
                     var value = decoded.Body?.TextContent ?? entity;
                     if ( value != entity )
                     {
@@ -223,11 +220,11 @@ public sealed class DesignDocument:IDisposable
     {
         try
         {
-            return SourceXml.Read( source ).ToDictionary( element=>element.Start, element=>element.End );
+            return SourceXml.Read( source ).ToDictionary( element => element.Start, element => element.End );
         }
         catch ( XmlException )
         {
-            return [ ];
+            return [];
         }
     }
     public static IEnumerable<IText> TextNodes( INode node )
@@ -249,8 +246,8 @@ public sealed class DesignDocument:IDisposable
     }
     public void ReplaceBlockText( IElement element, string value )
     {
-        var nodes = TextNodes( element ).ToArray( );
-        var original = string.Concat( nodes.Select( n=>n.Data ) );
+        var nodes = TextNodes( element ).ToArray();
+        var original = string.Concat( nodes.Select( n => n.Data ) );
         var prefix = 0;
         while ( prefix < original.Length && prefix < value.Length && original[ prefix ] == value[ prefix ] )
         {
@@ -292,5 +289,5 @@ public sealed class DesignDocument:IDisposable
             offset += length;
         }
     }
-    public void Dispose( )=>_document.Dispose( );
+    public void Dispose() => _document.Dispose();
 }

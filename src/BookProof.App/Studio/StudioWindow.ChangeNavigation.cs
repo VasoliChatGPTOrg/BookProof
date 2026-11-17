@@ -6,15 +6,12 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly LatestOperation _changeWork = new( );
+    private readonly LatestOperation _changeWork = new();
     private bool _applyingChangeNavigation;
     internal Task SelectedChangeTask = Task.CompletedTask;
-    internal Task ChangeShortcutTask
-    {
-        get; private set;
-    } = Task.CompletedTask;
-    private void CancelChangeNavigation( )=>_changeWork.Cancel( );
-    private void UpdateActiveDocumentTabs( )
+    internal Task ChangeShortcutTask { get; private set; } = Task.CompletedTask;
+    private void CancelChangeNavigation() => _changeWork.Cancel();
+    private void UpdateActiveDocumentTabs()
     {
         var book = Session.BookFor( State.ActiveSide );
         if ( book == null )
@@ -24,41 +21,41 @@ public sealed partial class StudioWindow
         try
         {
             var documents = State.OpenDocumentPathsFor( State.ActiveSide, book );
-            var existing = DocumentTabs.Items.OfType<TabItem>( ).Select( t=>t.Tag ).OfType<DocumentLocation>( ).ToArray( );
-            if ( existing.Length != documents.Count || existing.Where( ( l, i )=>l.Side != State.ActiveSide || l.Path != documents[ i ] ).Any( ) )
+            var existing = DocumentTabs.Items.OfType<TabItem>().Select( t => t.Tag ).OfType<DocumentLocation>().ToArray();
+            if ( existing.Length != documents.Count || existing.Where( ( l, i ) => l.Side != State.ActiveSide || l.Path != documents[ i ] ).Any() )
             {
-                DocumentTabs.Items.Clear( );
+                DocumentTabs.Items.Clear();
                 foreach ( var path in documents )
                 {
                     DocumentTabs.Items.Add( DocumentTab( State.ActiveSide, path ) );
                 }
             }
-            DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>( ).FirstOrDefault( t=>t.Tag is DocumentLocation l && l.Path == State.ActivePath );
+            DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault( t => t.Tag is DocumentLocation l && l.Path == State.ActivePath );
         }
         finally
         {
             _rendering = rendering;
         }
-        UpdateDocumentTabStates( );
+        UpdateDocumentTabStates();
     }
-    private void QueueSelectedChange( )
+    private void QueueSelectedChange()
     {
-        CancelSynchronization( );
-        UpdateSelectedChangeDetails( );
+        CancelSynchronization();
+        UpdateSelectedChangeDetails();
         if ( _liveChange == null || _liveComparison == null || FileWriteInProgress )
             return;
         // A queued layout/caret reveal must not replace explicit review navigation.
-        if ( ! _pdfFocused )
+        if ( !_pdfFocused )
         {
             SuppressBookRevealReads( State.ActiveSide );
         }
 
-        SelectedChangeTask = NavigateSelectedChangeAsync( _liveComparison, _liveChange, _changeWork.Begin( ) );
+        SelectedChangeTask = NavigateSelectedChangeAsync( _liveComparison, _liveChange, _changeWork.Begin() );
     }
     private void UpdateSelectedChangeDetails( string? navigation = null )
     {
-        UpdatePdfVerificationControls( );
-        var label = this.FindControl<TextBlock>( "StudioSelectedChangeDetails" ) !;
+        UpdatePdfVerificationControls();
+        var label = this.FindControl<TextBlock>( "StudioSelectedChangeDetails" )!;
         var change = _liveChange;
         var comparison = _liveComparison;
         if ( change == null || comparison == null )
@@ -73,16 +70,16 @@ public sealed partial class StudioWindow
             return role + ": " + ( block?.Document ?? "No text anchor" ) + ( page == null ? "":" · EPUB p. " + page.Label );
         }
         var text = $"Change {change.Number} · {change.Kind} · Committed\n" + Detail( comparison.Before, change.BeforeStart, "Original" ) + "\n" + Detail( comparison.After, change.AfterStart, "Revision" );
-        if ( Session.Buffers.Any( b=>b.Side == BookSide.Revision && b.Modified ) )
+        if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
         {
             text += "\nCommitted comparison · revision drafts not located";
         }
 
-        if ( CurrentPdfVerification( ) is { } verification )
+        if ( CurrentPdfVerification() is { } verification )
         {
             text += $"\nManually verified against PDF page {verification.Page} · {verification.RecordedAt:yyyy-MM-dd HH:mm} UTC";
         }
-        else if ( HasStalePdfVerification( ) )
+        else if ( HasStalePdfVerification() )
         {
             text += "\nPrevious PDF verification is stale for this change/context. Verify again after checking the scan.";
         }
@@ -107,27 +104,27 @@ public sealed partial class StudioWindow
             var linked = State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && State.EffectiveSyncGroup.HasFlag( leader );
             var targets = ( leader | ( linked ? State.EffectiveSyncGroup:0 ) ) & visible;
             var map = await GetNavigationMapAsync( ct );
-            ct.ThrowIfCancellationRequested( );
-            if ( _liveChange?.Fingerprint != change.Fingerprint || ! ReferenceEquals( _liveComparison, comparison ) || leader != ActiveSyncPane )
+            ct.ThrowIfCancellationRequested();
+            if ( _liveChange?.Fingerprint != change.Fingerprint || !ReferenceEquals( _liveComparison, comparison ) || leader != ActiveSyncPane )
                 return;
-            var messages = new List<string>( );
-            var codeFocused = CodeEditors.Values.FirstOrDefault( e=>e.IsKeyboardFocusWithin )?.Tag as DocumentLocation;
+            var messages = new List<string>();
+            var codeFocused = Views.Editors.FirstOrDefault( e => e.IsKeyboardFocusWithin )?.Tag as DocumentLocation;
             var designFocused = _activeText?.IsKeyboardFocusWithin == true;
             _applyingChangeNavigation = true;
             _restoringLocations = true;
             try
             {
-                foreach ( var flow in EditorHost.GetVisualDescendants( ).OfType<DocumentFlowPanel>( ) )
+                foreach ( var flow in EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>() )
                 {
                     flow.SelectChangeBlock( null );
                 }
 
-                foreach ( var side in Enum.GetValues<BookSide>( ) )
+                foreach ( var side in Enum.GetValues<BookSide>() )
                 {
                     var flag = side == BookSide.Original ? SyncPanes.Original:SyncPanes.Revision;
-                    if ( ! targets.HasFlag( flag ) )
+                    if ( !targets.HasFlag( flag ) )
                         continue;
-                    if ( side == BookSide.Revision && Session.Buffers.Any( b=>b.Side == side && b.Modified ) )
+                    if ( side == BookSide.Revision && Session.Buffers.Any( b => b.Side == side && b.Modified ) )
                     {
                         messages.Add( "Revision drafts retained; Apply/discard before locating committed changes" );
                         continue;
@@ -145,13 +142,13 @@ public sealed partial class StudioWindow
                         continue;
                     }
                     PositionSynchronizedBook( range.Start, 0, true );
-                    SelectChangeRange( range, leader == flag && codeFocused?.Side == side, designFocused && State.ActiveSide == side && ! _pdfFocused );
+                    SelectChangeRange( range, leader == flag && codeFocused?.Side == side, designFocused && State.ActiveSide == side && !_pdfFocused );
                     if ( range.Truncated )
                     {
                         messages.Add( side + ": selection continues beyond this source range" );
                     }
                 }
-                UpdateLayout( );
+                UpdateLayout();
             }
             finally
             {
@@ -167,7 +164,7 @@ public sealed partial class StudioWindow
                     if ( page != Session.Project.PdfPage )
                     {
                         Session.Project.PdfPage = page.Value;
-                        await RenderLivePdfAsync( );
+                        await RenderLivePdfAsync();
                     }
                 }
                 else
@@ -179,7 +176,7 @@ public sealed partial class StudioWindow
                 return;
             var result = messages.Count == 0 ? "Selected change located · " + ( linked ? "Locked group":"active pane only" ):string.Join( " · ", messages );
             UpdateSelectedChangeDetails( result );
-            UpdateDocumentStatus( );
+            UpdateDocumentStatus();
             GlobalStatus.Text = result;
         }
         catch ( OperationCanceledException )
@@ -187,7 +184,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            if ( ! ct.IsCancellationRequested )
+            if ( !ct.IsCancellationRequested )
             {
                 GlobalStatus.Text = "Change navigation failed: " + ex.Message;
                 UpdateSelectedChangeDetails( GlobalStatus.Text );
@@ -203,34 +200,34 @@ public sealed partial class StudioWindow
         view.SelectionEnd = range.End.SourceOffset ?? view.SelectionStart;
         view.Position = range.End;
         _syncReading[ location.Side ] = false;
-        if ( State.ActiveSide == location.Side && ! _pdfFocused && location.BlockIndex is { } index )
+        if ( State.ActiveSide == location.Side && !_pdfFocused && location.BlockIndex is { } index )
         {
             StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
-            UpdateStyleInspector( );
+            UpdateStyleInspector();
         }
-        if ( CodeEditors.TryGetValue( location.Side + ":" + location.Path, out var code ) )
+        if ( Views[ location.Side ].Editors.TryGetValue( location.Path, out var code ) )
         {
             code.Select( view.SelectionStart, Math.Max( 0, view.SelectionEnd - view.SelectionStart ) );
             if ( focusCode )
             {
-                code.TextArea.Focus( );
+                code.TextArea.Focus();
             }
         }
-        if ( location.BlockIndex is not { } block || ! _designAnchors.TryGetValue( ( location.Side, location.Path, block ), out var target ) )
+        if ( location.BlockIndex is not { } block || !Views[ location.Side ].DesignBlocks.TryGetValue( ( location.Path, block ), out var target ) )
             return;
-        var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>( ).FirstOrDefault( );
+        var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
         var end = range.End.BlockIndex == block ? range.End.TextOffset:display?.Text?.Length ?? location.TextOffset;
         if ( display != null )
         {
             display.SelectionStart = location.TextOffset;
             display.SelectionEnd = end;
         }
-        target.GetVisualAncestors( ).OfType<DocumentFlowPanel>( ).FirstOrDefault( )?.SelectChangeBlock( target );
-        if ( focusDesign && target is Grid cell && cell.Children.OfType<TextBox>( ).FirstOrDefault( ) is { } edit && display != null )
+        target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectChangeBlock( target );
+        if ( focusDesign && target is Grid cell && cell.Children.OfType<TextBox>().FirstOrDefault() is { } edit && display != null )
         {
             display.IsVisible = false;
             edit.IsVisible = true;
-            edit.Focus( );
+            edit.Focus();
             edit.SelectionStart = location.TextOffset;
             edit.SelectionEnd = end;
             edit.CaretIndex = end;

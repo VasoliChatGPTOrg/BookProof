@@ -20,13 +20,13 @@ public sealed partial class StudioWindow
                 "studio-source-columns"
             }
         };
-        var columns = new List<ColumnDefinition>( );
-        var names = count == 3 ? new[ ]
+        var columns = new List<ColumnDefinition>();
+        var names = count == 3 ? new[]
         {
             "PDF",
             "Original",
             "Revision"
-        }:new[ ]
+        }:new[]
         {
             "Original",
             "Revision"
@@ -46,14 +46,14 @@ public sealed partial class StudioWindow
             grid.ColumnDefinitions.Add( column );
             Place( grid, panes[ i ], 0, i * 2 );
         }
-        void Remember( )
+        void Remember()
         {
-            if ( balancing || count < 2 || columns.Any( c=>! c.Width.IsStar ) )
+            if ( balancing || count < 2 || columns.Any( c => !c.Width.IsStar ) )
                 return;
-            var sum = columns.Sum( c=>c.Width.Value );
+            var sum = columns.Sum( c => c.Width.Value );
             if ( sum <= 0 )
                 return;
-            var current = columns.Select( c=>c.Width.Value / sum ).ToList( );
+            var current = columns.Select( c => c.Width.Value / sum ).ToList();
             if ( count == 3 )
             {
                 State.ThreeWayPaneWeights = current;
@@ -67,10 +67,10 @@ public sealed partial class StudioWindow
         {
             if ( args.Property == ColumnDefinition.WidthProperty )
             {
-                Remember( );
+                Remember();
             }
         }
-        void Balance( )
+        void Balance()
         {
             balancing = true;
             try
@@ -84,14 +84,14 @@ public sealed partial class StudioWindow
             {
                 balancing = false;
             }
-            Remember( );
+            Remember();
         }
         foreach ( var column in columns )
         {
             column.PropertyChanged += Changed;
         }
 
-        grid.SizeChanged += ( _, _ )=>
+        grid.SizeChanged += ( _, _ ) =>
         {
             foreach ( var column in columns )
             {
@@ -115,23 +115,23 @@ public sealed partial class StudioWindow
             AutomationProperties.SetName( divider, $"Resize {names[ i - 1 ]} and {names[ i ]} source columns" );
             const string help = "Drag or use Left/Right arrow keys to resize. Home or double-click balances all source columns.";
             Explain( divider, help );
-            divider.KeyDown += ( _, e )=>
+            divider.KeyDown += ( _, e ) =>
             {
                 if ( e.Key == Key.Home )
                 {
-                    Balance( );
+                    Balance();
                     e.Handled = true;
                 }
             };
-            divider.DoubleTapped += ( _, e )=>
+            divider.DoubleTapped += ( _, e ) =>
             {
-                Balance( );
+                Balance();
                 e.Handled = true;
             };
             Place( grid, divider, 0, i * 2 - 1 );
         }
         _balanceSourceColumns = count > 1 ? Balance:null;
-        RegisterViewCleanup( ( )=>
+        Views.Register( () =>
         {
             foreach ( var column in columns )
             {
@@ -141,16 +141,16 @@ public sealed partial class StudioWindow
         } );
         return grid;
     }
-    private Grid? ActiveSourceColumns=>EditorHost.Content is Grid grid && grid.Classes.Contains( "studio-source-columns" ) && grid.ColumnDefinitions.Count > 1 ? grid:null;
-    private void UpdateSourceColumnCommands( )
+    private Grid? ActiveSourceColumns => EditorHost.Content is Grid grid && grid.Classes.Contains( "studio-source-columns" ) && grid.ColumnDefinitions.Count > 1 ? grid:null;
+    private void UpdateSourceColumnCommands()
     {
-        foreach ( var id in new[ ]
+        foreach ( var id in new[]
         {
             "balance-source-columns",
             "focus-source-divider"
         } )
         {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [ ] )
+            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 var reason = CommandUnavailable( id );
                 control.IsEnabled = reason == null;
@@ -158,30 +158,30 @@ public sealed partial class StudioWindow
             }
         }
     }
-    private void BalanceSourceColumns( )
+    private void BalanceSourceColumns()
     {
         if ( ActiveSourceColumns == null )
         {
             GlobalStatus.Text = "Show at least two source columns first.";
             return;
         }
-        _balanceSourceColumns?.Invoke( );
+        _balanceSourceColumns?.Invoke();
         GlobalStatus.Text = "Source columns balanced";
     }
-    private void FocusSourceDivider( )
+    private void FocusSourceDivider()
     {
         if ( ActiveSourceColumns == null )
         {
             GlobalStatus.Text = "Show at least two source columns first.";
             return;
         }
-        ActiveSourceColumns.Children.OfType<GridSplitter>( ).FirstOrDefault( )?.Focus( );
+        ActiveSourceColumns.Children.OfType<GridSplitter>().FirstOrDefault()?.Focus();
     }
-    private void HideInspector( )
+    private void HideInspector()
     {
         State.InspectorHidden = true;
         State.InspectorPinned = false;
-        ApplyResponsiveWorkspace( );
+        ApplyResponsiveWorkspace();
         GlobalStatus.Text = "Inspector hidden · Panels or Search commands can show it again";
     }
 }

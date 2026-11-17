@@ -86,8 +86,8 @@ element.End - element.Start );
         var hasBase = false;
         foreach ( var element in SourceXml.Read( source, ct ) )
         {
-            hasBase |= element.Attribute( "base", SourceXml.Xml ) != null || element.Local == "base" && element.Attributes.Any( attribute=>attribute.Name == "href" );
-            foreach ( var attribute in element.Attributes.Where( attribute=>attribute.Local is "href" or "src" or "poster" or "data" ) )
+            hasBase |= element.Attribute( "base", SourceXml.Xml ) != null || element.Local == "base" && element.Attributes.Any( attribute => attribute.Name == "href" );
+            foreach ( var attribute in element.Attributes.Where( attribute => attribute.Local is "href" or "src" or "poster" or "data" ) )
             {
                 if ( caret >= attribute.ValueStart && caret <= attribute.ValueStart + attribute.ValueLength )
                 {
@@ -109,7 +109,7 @@ element.End - element.Start );
     }
     public static LocalSourceTarget Resolve( Book book, string from, string reference )
     {
-        if ( reference.Length == 0 || reference != reference.Trim( ) )
+        if ( reference.Length == 0 || reference != reference.Trim() )
         {
             throw new InvalidDataException( "Use an explicit local reference without leading or trailing whitespace." );
         }
@@ -122,7 +122,7 @@ element.End - element.Start );
         var parts = reference.Split( '#', 2 );
         var raw = parts[ 0 ].Split( '?', 2 )[ 0 ];
         var path = raw.Length == 0 ? from:Book.ResolvePath( from, parts[ 0 ] );
-        if ( ! book.Resources.ContainsKey( path ) )
+        if ( !book.Resources.ContainsKey( path ) )
         {
             throw new InvalidDataException( "Reference target is not a resource in this loaded book: " + path );
         }
@@ -132,21 +132,21 @@ element.End - element.Start );
     }
     public static SourceSpan FindId( string source, string id, bool html = false, CancellationToken ct = default )
     {
-        var matches = new List<int>( );
+        var matches = new List<int>();
         if ( html )
         {
-            ct.ThrowIfCancellationRequested( );
+            ct.ThrowIfCancellationRequested();
             using var document = new HtmlParser( new HtmlParserOptions
             {
                 IsKeepingSourceReferences = true
             } ).ParseDocument( source );
-            matches.AddRange( document.All.Where( element=>element.Id == id && element.SourceReference != null ).Select( element=>element.SourceReference !.Position.Index ) );
+            matches.AddRange( document.All.Where( element => element.Id == id && element.SourceReference != null ).Select( element => element.SourceReference!.Position.Index ) );
         }
         else
         {
-            matches.AddRange( SourceXml.Read( source, ct ).Where( element=>element.Id == id ).Select( element=>element.Start ) );
+            matches.AddRange( SourceXml.Read( source, ct ).Where( element => element.Id == id ).Select( element => element.Start ) );
         }
-        ct.ThrowIfCancellationRequested( );
+        ct.ThrowIfCancellationRequested();
         if ( matches.Count != 1 )
         {
             throw new InvalidDataException( matches.Count == 0 ? "The fragment ID is missing in the current target source: " + id:"The fragment ID is ambiguous in the current target source: " + id );
@@ -157,7 +157,7 @@ element.End - element.Start );
     }
     private static SourceReference HtmlReference( string source, int caret, CancellationToken ct )
     {
-        ct.ThrowIfCancellationRequested( );
+        ct.ThrowIfCancellationRequested();
         using var document = new HtmlParser( new HtmlParserOptions
         {
             IsKeepingSourceReferences = true
@@ -166,7 +166,7 @@ element.End - element.Start );
         var hasBase = false;
         foreach ( var element in document.All )
         {
-            ct.ThrowIfCancellationRequested( );
+            ct.ThrowIfCancellationRequested();
             hasBase |= element.LocalName == "base" && element.HasAttribute( "href" ) || element.HasAttribute( "xml:base" );
             if ( element.SourceReference?.Position.Index is not { } opening || opening < 0 || opening >= source.Length || source[ opening ] != '<' )
                 continue;
@@ -177,7 +177,7 @@ element.End - element.Start );
             var duplicate = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
             SourceReference? candidate = null;
             var index = opening + 1;
-            while ( index < end && ! char.IsWhiteSpace( source[ index ] ) && source[ index ] is not ( '>' or '/' ) )
+            while ( index < end && !char.IsWhiteSpace( source[ index ] ) && source[ index ] is not ( '>' or '/' ) )
             {
                 index ++;
             }
@@ -192,7 +192,7 @@ element.End - element.Start );
                 if ( index >= end || source[ index ] is '>' or '/' )
                     break;
                 var nameStart = index;
-                while ( index < end && ! char.IsWhiteSpace( source[ index ] ) && source[ index ] is not ( '=' or '>' or '/' ) )
+                while ( index < end && !char.IsWhiteSpace( source[ index ] ) && source[ index ] is not ( '=' or '>' or '/' ) )
                 {
                     index ++;
                 }
@@ -203,7 +203,7 @@ element.End - element.Start );
                     continue;
                 }
                 var name = source[ nameStart .. index ];
-                if ( ! names.Add( name ) )
+                if ( !names.Add( name ) )
                 {
                     duplicate.Add( name );
                 }
@@ -223,7 +223,7 @@ element.End - element.Start );
 
                 var quote = index < end && source[ index ] is '\'' or '"' ? source[ index ++ ]:'\0';
                 var start = index;
-                while ( index < end && ( quote != '\0' ? source[ index ] != quote:! char.IsWhiteSpace( source[ index ] ) && source[ index ] != '>' ) )
+                while ( index < end && ( quote != '\0' ? source[ index ] != quote:!char.IsWhiteSpace( source[ index ] ) && source[ index ] != '>' ) )
                 {
                     index ++;
                 }
@@ -234,9 +234,9 @@ element.End - element.Start );
                     index ++;
                 }
 
-                if ( caret >= start && caret <= finish && name.Split( ':' ).Last( ).ToLowerInvariant( ) is "href" or "src" or "poster" or "data" )
+                if ( caret >= start && caret <= finish && name.Split( ':' ).Last().ToLowerInvariant() is "href" or "src" or "poster" or "data" )
                 {
-                    candidate = new( element.GetAttribute( name.ToLowerInvariant( ) ) ?? element.GetAttribute( name ) ?? System.Net.WebUtility.HtmlDecode( source[ start .. finish ] ),
+                    candidate = new( element.GetAttribute( name.ToLowerInvariant() ) ?? element.GetAttribute( name ) ?? System.Net.WebUtility.HtmlDecode( source[ start .. finish ] ),
 new( start, finish - start ),
 name );
                 }
@@ -267,7 +267,7 @@ name );
     {
         for ( var index = 0; index < source.Length; )
         {
-            ct.ThrowIfCancellationRequested( );
+            ct.ThrowIfCancellationRequested();
             if ( source.AsSpan( index ).StartsWith( "/*" ) )
             {
                 var commentEnd = source.IndexOf( "*/", index + 2, StringComparison.Ordinal );
@@ -280,8 +280,8 @@ name );
                 continue;
             }
             var import = source[ index ] == '@' && source.AsSpan( index ).StartsWith( "@import", StringComparison.OrdinalIgnoreCase ) && index + 7 < source.Length && char.IsWhiteSpace( source[ index + 7 ] );
-            var url = ( index == 0 || ! NameChar( source[ index - 1 ] ) ) && source.AsSpan( index ).StartsWith( "url(", StringComparison.OrdinalIgnoreCase );
-            if ( ! import && ! url )
+            var url = ( index == 0 || !NameChar( source[ index - 1 ] ) ) && source.AsSpan( index ).StartsWith( "url(", StringComparison.OrdinalIgnoreCase );
+            if ( !import && !url )
             {
                 index ++;
                 continue;
@@ -297,7 +297,7 @@ name );
             var quote = index < source.Length && source[ index ] is '\'' or '"' ? source[ index ++ ]:'\0';
             var start = index;
             var escaped = false;
-            while ( index < source.Length && ( quote != '\0' ? source[ index ] != quote:source[ index ] != ')' && ! char.IsWhiteSpace( source[ index ] ) ) )
+            while ( index < source.Length && ( quote != '\0' ? source[ index ] != quote:source[ index ] != ')' && !char.IsWhiteSpace( source[ index ] ) ) )
             {
                 if ( source[ index ] == '\\' )
                 {
@@ -316,7 +316,7 @@ name );
                 index ++;
             }
 
-            if ( ! import )
+            if ( !import )
             {
                 while ( index < source.Length && char.IsWhiteSpace( source[ index ] ) )
                 {
@@ -355,7 +355,7 @@ name );
                 break;
         }
     }
-    private static bool NameChar( char value )=>char.IsLetterOrDigit( value ) || value is '_' or '-' or '\\';
+    private static bool NameChar( char value ) => char.IsLetterOrDigit( value ) || value is '_' or '-' or '\\';
     private static void CheckCaret( string source, int caret )
     {
         if ( caret < 0 || caret > source.Length )

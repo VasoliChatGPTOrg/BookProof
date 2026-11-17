@@ -6,13 +6,13 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SourceBuffer? ActiveDraftBuffer=>_pdfFocused || State.ActivePath == null ? null:Session.Buffers.FirstOrDefault( buffer=>buffer.Side == State.ActiveSide && buffer.Path == State.ActivePath && ! buffer.ReadOnly );
+    private SourceBuffer? ActiveDraftBuffer => _pdfFocused || State.ActivePath == null ? null:Session.Buffers.FirstOrDefault( buffer => buffer.Side == State.ActiveSide && buffer.Path == State.ActivePath && !buffer.ReadOnly );
     private void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer )
     {
         control.AddHandler( KeyDownEvent,
-async ( _, e )=>
+async ( _, e ) =>
         {
-            if ( ! ( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.Key is not ( Key.Z or Key.Y ) )
+            if ( !( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.Key is not ( Key.Z or Key.Y ) )
                 return;
             e.Handled = true;
             if ( buffer.ReadOnly )
@@ -28,7 +28,7 @@ true );
     }
     private void AddDraftHistoryMenu( ContextMenu menu, SourceBuffer buffer, EditorView renderer )
     {
-        foreach ( var id in new[ ]
+        foreach ( var id in new[]
         {
             "undo",
             "redo"
@@ -38,22 +38,22 @@ true );
             {
                 Header = id == "undo" ? "Undo document draft edit":"Redo document draft edit"
             };
-            bool Available( )=>Session.Buffers.Contains( buffer ) && ( id == "undo" ? buffer.CanUndo:buffer.CanRedo );
-            menu.Opening += ( _, _ )=>item.IsEnabled = Available( );
-            item.Click += async ( _, _ )=>
+            bool Available() => Session.Buffers.Contains( buffer ) && ( id == "undo" ? buffer.CanUndo:buffer.CanRedo );
+            menu.Opening += ( _, _ ) => item.IsEnabled = Available();
+            item.Click += async ( _, _ ) =>
             {
-                if ( ! Available( ) )
+                if ( !Available() )
                     return;
                 ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
                 await ExecuteAsync( id );
             };
             menu.Items.Add( item );
         }
-        menu.Items.Add( new Separator( ) );
+        menu.Items.Add( new Separator() );
     }
     private void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer )
     {
-        var menu = new ContextMenu( );
+        var menu = new ContextMenu();
         AddDraftHistoryMenu( menu, buffer, EditorView.Design );
         var cut = new MenuItem
         {
@@ -71,17 +71,17 @@ true );
         {
             Header = "Select all"
         };
-        cut.Click += ( _, _ )=>edit.Cut( );
-        copy.Click += ( _, _ )=>edit.Copy( );
-        paste.Click += ( _, _ )=>edit.Paste( );
-        all.Click += ( _, _ )=>edit.SelectAll( );
-        menu.Opening += ( _, _ )=>
+        cut.Click += ( _, _ ) => edit.Cut();
+        copy.Click += ( _, _ ) => edit.Copy();
+        paste.Click += ( _, _ ) => edit.Paste();
+        all.Click += ( _, _ ) => edit.SelectAll();
+        menu.Opening += ( _, _ ) =>
         {
-            cut.IsEnabled = ! edit.IsReadOnly && edit.SelectionStart != edit.SelectionEnd;
+            cut.IsEnabled = !edit.IsReadOnly && edit.SelectionStart != edit.SelectionEnd;
             copy.IsEnabled = edit.SelectionStart != edit.SelectionEnd;
-            paste.IsEnabled = ! edit.IsReadOnly;
+            paste.IsEnabled = !edit.IsReadOnly;
         };
-        foreach ( var item in new[ ]
+        foreach ( var item in new[]
         {
             cut,
             copy,
@@ -104,8 +104,8 @@ true );
         var buffer = ActiveDraftBuffer;
         if ( buffer != null && ( redo ? buffer.CanRedo:buffer.CanUndo ) )
         {
-            ActiveSourceCompletion?.Close( );
-            CaptureWorkspaceReading( );
+            ActiveSourceCompletion?.Close();
+            CaptureWorkspaceReading();
             var designFocused = _activeText?.IsKeyboardFocusWithin == true;
             if ( redo )
             {
@@ -116,7 +116,7 @@ true );
                 Session.UndoDraft( buffer );
             }
 
-            if ( ! designFocused && State.ViewFor( buffer.Side, buffer.Path ).ActiveSubview == EditorView.Code && CodeEditors.TryGetValue( buffer.Side + ":" + buffer.Path, out var code ) )
+            if ( !designFocused && State.ViewFor( buffer.Side, buffer.Path ).ActiveSubview == EditorView.Code && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
             {
                 CaptureCodeSelection( buffer, code, State.ViewFor( buffer.Side, buffer.Path ) );
             }
@@ -128,28 +128,28 @@ true );
             }
             else
             {
-                UpdateDocumentStatus( );
-                UpdateFileCommands( );
+                UpdateDocumentStatus();
+                UpdateFileCommands();
             }
             GlobalStatus.Text = $"{( redo ? "Redid":"Undid" )} {buffer.Path} draft edit · shared Code/Design history · committed book unchanged";
             return;
         }
         if ( redo )
         {
-            await Session.RedoAsync( );
+            await Session.RedoAsync();
         }
         else
         {
-            await Session.UndoAsync( );
+            await Session.UndoAsync();
         }
 
-        await RefreshLiveAsync( );
+        await RefreshLiveAsync();
     }
-    private void UpdateHistoryCommands( )
+    private void UpdateHistoryCommands()
     {
         if ( Mockup || Session == null )
             return;
-        foreach ( var id in new[ ]
+        foreach ( var id in new[]
         {
             "undo",
             "redo"
@@ -158,12 +158,12 @@ true );
             var reason = CommandUnavailable( id );
             var draft = ActiveDraftBuffer is { } buffer && ( id == "undo" ? buffer.CanUndo:buffer.CanRedo );
             var help = reason ?? ( draft ? $"{id} the active resource draft edit · one history shared by Code and Design.":$"{id} the latest committed book transaction." );
-            if ( ! draft )
+            if ( !draft )
             {
                 help += $" Retained committed history: {Session.HistoryCount} snapshots, {Session.HistoryBytes / 1024 / 1024} MiB; {Session.TrimmedHistoryCount} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.";
             }
 
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [ ] )
+            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = reason == null;
                 Explain( control, help );

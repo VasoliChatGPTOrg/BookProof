@@ -10,31 +10,28 @@ namespace BookProof.App;
 
 internal sealed record FindPanelResult( string Excerpt, string Location, object Target )
 {
-    public override string ToString( )=>Location + " · " + Excerpt;
+    public override string ToString() => Location + " · " + Excerpt;
 }
 
 internal sealed class FindPanel:ToolPanel
 {
     private readonly TextBox _query, _replacement;
     private readonly ComboBox _scope, _representation;
-    private readonly MenuItem[ ] _options;
+    private readonly MenuItem[] _options;
     private readonly Button _optionsButton, _previous, _next;
     private readonly TextBlock _status;
     private readonly Expander _replacementTools;
     private bool _settingResults;
-    internal ListBox Results
-    {
-        get;
-    }
-    internal FindPanelResult? Selected=>Results.SelectedItem as FindPanelResult;
+    internal ListBox Results { get; }
+    internal FindPanelResult? Selected => Results.SelectedItem as FindPanelResult;
     internal string Query
     {
-        get=>_query.Text ?? ""; set=>_query.Text = value;
+        get => _query.Text ?? ""; set => _query.Text = value;
     }
-    internal string Replacement=>_replacement.Text ?? "";
-    internal int Scope=>_scope.SelectedIndex;
-    internal bool Rendered=>_representation.SelectedIndex == 1;
-    internal SourceSearchOptions Settings=>new( _options[ 0 ].IsChecked, _options[ 1 ].IsChecked, _options[ 2 ].IsChecked );
+    internal string Replacement => _replacement.Text ?? "";
+    internal int Scope => _scope.SelectedIndex;
+    internal bool Rendered => _representation.SelectedIndex == 1;
+    internal SourceSearchOptions Settings => new( _options[ 0 ].IsChecked, _options[ 1 ].IsChecked, _options[ 2 ].IsChecked );
 
     internal FindPanel( NameScope names, Func<string, string, string?, Button> command, Func<string, string, string, Button> icon ):base( names )
     {
@@ -42,7 +39,7 @@ internal sealed class FindPanel:ToolPanel
         Margin = new Thickness( 8 );
         _scope = Named( "StudioFindScope", new ComboBox
         {
-            ItemsSource = new[ ]
+            ItemsSource = new[]
             {
                 "Current document",
                 "Revision EPUB",
@@ -54,7 +51,7 @@ internal sealed class FindPanel:ToolPanel
         AutomationProperties.SetName( _scope, "Search target" );
         _representation = Named( "StudioFindRepresentation", new ComboBox
         {
-            ItemsSource = new[ ]
+            ItemsSource = new[]
             {
                 "Raw source",
                 "Rendered text"
@@ -67,24 +64,24 @@ internal sealed class FindPanel:ToolPanel
         _query = Named( "StudioFind", Field( "Find…", 170 ) );
         _replacement = Named( "StudioReplace", Field( "Replace…", 170 ) );
         ToolTip.SetTip( _replacement, "Replacement is literal text. Regex capture/context substitutions are unsupported. Rendered replacement preserves inline structure and escapes inserted text; raw source must remain valid XHTML." );
-        _options = new[ ]
+        _options = new[]
         {
             ( "StudioFindMatchCase", "Match case" ),
             ( "StudioFindWholeWord", "Whole word" ),
             ( "StudioFindRegex", "Regular expression (.NET)" )
         }
-            .Select( item=>Named( item.Item1, new MenuItem
+            .Select( item => Named( item.Item1, new MenuItem
             {
                 Header = item.Item2,
                 ToggleType = MenuItemToggleType.CheckBox
-            } ) ).ToArray( );
-        var menu = new ContextMenu( );
+            } ) ).ToArray();
+        var menu = new ContextMenu();
         foreach ( var option in _options )
         {
             menu.Items.Add( option );
         }
 
-        menu.Items.Add( new Separator( ) );
+        menu.Items.Add( new Separator() );
         menu.Items.Add( new MenuItem
         {
             Header = "Unicode · no accent stripping or normalization",
@@ -97,7 +94,7 @@ internal sealed class FindPanel:ToolPanel
             MinHeight = 27,
             Padding = new Thickness( 6, 3 )
         } );
-        _optionsButton.Click += ( _, _ )=>menu.Open( _optionsButton );
+        _optionsButton.Click += ( _, _ ) => menu.Open( _optionsButton );
         var help = "Literal matching preserves exact Unicode characters. Whole word uses Unicode letters, marks, numbers and underscore as word characters. Regex uses culture-invariant .NET UTF-16 matching with multiline anchors, no implicit single-line dot, and a 250 ms timeout. No accent stripping or normalization is performed. Changes uses its own case-insensitive excerpt filter.";
         Describe( _optionsButton, "Find options", help );
         _previous = icon( "find-previous", "Previous result", "previous" );
@@ -115,7 +112,7 @@ internal sealed class FindPanel:ToolPanel
         Place( this, _status, 1 );
         Results = Named( "StudioFindResults", new ListBox
         {
-            ItemTemplate = new FuncDataTemplate<FindPanelResult>( ( hit, _ )=>ResultRow( hit ) )
+            ItemTemplate = new FuncDataTemplate<FindPanelResult>( ( hit, _ ) => ResultRow( hit ) )
         } );
         AutomationProperties.SetName( Results, "Find results" );
         Place( this, Results, 2 );
@@ -131,28 +128,28 @@ internal sealed class FindPanel:ToolPanel
 
     internal void Attach( Action changed, Func<string, Task> execute )
     {
-        _query.TextChanged += ( _, _ )=>changed( );
-        _scope.SelectionChanged += ( _, _ )=>changed( );
-        _representation.SelectionChanged += ( _, _ )=>changed( );
+        _query.TextChanged += ( _, _ ) => changed();
+        _scope.SelectionChanged += ( _, _ ) => changed();
+        _representation.SelectionChanged += ( _, _ ) => changed();
         foreach ( var option in _options )
         {
-            option.PropertyChanged += ( _, e )=>
+            option.PropertyChanged += ( _, e ) =>
             {
                 if ( e.Property == MenuItem.IsCheckedProperty )
                 {
-                    changed( );
+                    changed();
                 }
             };
         }
 
-        Results.SelectionChanged += async ( _, _ )=>
+        Results.SelectionChanged += async ( _, _ ) =>
         {
-            if ( ! _settingResults )
+            if ( !_settingResults )
             {
                 await execute( "find-selected" );
             }
         };
-        _query.KeyDown += async ( _, e )=>
+        _query.KeyDown += async ( _, e ) =>
         {
             if ( e.Key == Key.Enter )
             {
@@ -161,8 +158,8 @@ internal sealed class FindPanel:ToolPanel
             }
         };
     }
-    internal void UpdateOptions( )=>_representation.IsEnabled = _optionsButton.IsEnabled = Scope != 2;
-    internal void FocusQuery( )=>_query.Focus( );
+    internal void UpdateOptions() => _representation.IsEnabled = _optionsButton.IsEnabled = Scope != 2;
+    internal void FocusQuery() => _query.Focus();
     internal void FocusSource( bool replace )
     {
         _scope.SelectedIndex = 0;
@@ -172,10 +169,10 @@ internal sealed class FindPanel:ToolPanel
             _replacementTools.IsExpanded = true;
         }
 
-        UpdateLayout( );
-        ( replace ? _replacement:_query ).Focus( );
+        UpdateLayout();
+        ( replace ? _replacement:_query ).Focus();
     }
-    internal void ShowResults( FindPanelResult[ ] results, string status, string? detail = null )
+    internal void ShowResults( FindPanelResult[] results, string status, string? detail = null )
     {
         _settingResults = true;
         try
@@ -210,7 +207,7 @@ internal sealed class FindPanel:ToolPanel
     private static Control ResultRow( FindPanelResult? hit )
     {
         if ( hit == null )
-            return new TextBlock( );
+            return new TextBlock();
         var location = Text( hit.Location, "muted" );
         location.TextTrimming = TextTrimming.CharacterEllipsis;
         ToolTip.SetTip( location, hit.Location );
@@ -228,8 +225,8 @@ internal sealed class FindPanel:ToolPanel
                 location
             }
         };
-        AutomationProperties.SetName( row, hit.ToString( ) );
-        ToolTip.SetTip( row, hit.ToString( ) );
+        AutomationProperties.SetName( row, hit.ToString() );
+        ToolTip.SetTip( row, hit.ToString() );
         return row;
     }
 }

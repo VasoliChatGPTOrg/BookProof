@@ -7,7 +7,10 @@ production UI; incomplete actions are developed in that workspace.
 ## Run
 
 Build with the .NET 11 SDK pinned in global.json (C# 15); the application targets
-the .NET 10 runtime. IDE formatting rules are in .editorconfig.
+the .NET 10 runtime. [`.editorconfig`](.editorconfig) at the repository root supplies
+formatting, naming and inspection settings for Visual Studio and Rider/ReSharper.
+Open BookProof.slnx with EditorConfig support enabled; no separate IDE settings
+file is required. The style command enforces the remaining brace exceptions.
 
 ```sh
 dotnet run --project src/BookProof.App

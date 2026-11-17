@@ -5,9 +5,9 @@ namespace BookProof.App;
 
 internal class StudioDialog:Window
 {
-    private readonly NameScope _names = new( );
+    private readonly NameScope _names = new();
 
-    internal StudioDialog( )
+    internal StudioDialog()
     {
         NameScope.SetNameScope( this, _names );
         Classes.Add( "studio" );
@@ -26,14 +26,14 @@ internal class StudioDialog:Window
         return control;
     }
 
-    protected Button CancelButton( )
+    protected Button CancelButton()
     {
         var button = new Button
         {
             Content = "Cancel",
             IsCancel = true
         };
-        button.Click += ( _, _ )=>Close( );
+        button.Click += ( _, _ ) => Close();
         return button;
     }
 
@@ -45,7 +45,7 @@ internal class StudioDialog:Window
             ColumnDefinitions = new( "*,*" ),
             ColumnSpacing = columnSpacing
         };
-        Control Label( string text, Control field )=>new StackPanel
+        Control Label( string text, Control field ) => new StackPanel
         {
             Spacing = labelSpacing,
             Children =

@@ -6,13 +6,13 @@ public sealed partial class SourceBuffer
     private const long HistoryByteLimit = 8 * 1024 * 1024;
     private sealed record DraftEdit( int Offset, string Removed, string Inserted, bool BeforeXhtml, bool AfterXhtml, string? BeforePreview, string? AfterPreview )
     {
-        internal long Bytes=>2L * ( Removed.Length + Inserted.Length + ( BeforePreview?.Length ?? 0 ) + ( AfterPreview?.Length ?? 0 ) );
+        internal long Bytes => 2L * ( Removed.Length + Inserted.Length + ( BeforePreview?.Length ?? 0 ) + ( AfterPreview?.Length ?? 0 ) );
     }
-    private readonly List<DraftEdit> _history = [ ];
+    private readonly List<DraftEdit> _history = [];
     private int _historyPosition;
     private long _historyBytes;
-    public bool CanUndo=>! ReadOnly && _historyPosition > 0;
-    public bool CanRedo=>! ReadOnly && _historyPosition < _history.Count;
+    public bool CanUndo => !ReadOnly && _historyPosition > 0;
+    public bool CanRedo => !ReadOnly && _historyPosition < _history.Count;
 
     private static DraftEdit Difference( string before, string after, bool beforeXhtml, bool afterXhtml, string? beforePreview, string? afterPreview )
     {
@@ -49,9 +49,9 @@ public sealed partial class SourceBuffer
             _historyPosition --;
         }
     }
-    private void ClearDraftHistory( )
+    private void ClearDraftHistory()
     {
-        _history.Clear( );
+        _history.Clear();
         _historyPosition = 0;
         _historyBytes = 0;
     }
@@ -62,12 +62,12 @@ public sealed partial class SourceBuffer
             throw new InvalidOperationException( "The original is read only." );
         }
 
-        if ( redo ? ! CanRedo:! CanUndo )
+        if ( redo ? !CanRedo:!CanUndo )
             return false;
         var edit = _history[ redo ? _historyPosition:_historyPosition - 1 ];
         var expected = redo ? edit.Removed:edit.Inserted;
         var replacement = redo ? edit.Inserted:edit.Removed;
-        if ( edit.Offset > Draft.Length - expected.Length || ! Draft.AsSpan( edit.Offset, expected.Length ).SequenceEqual( expected ) )
+        if ( edit.Offset > Draft.Length - expected.Length || !Draft.AsSpan( edit.Offset, expected.Length ).SequenceEqual( expected ) )
         {
             throw new InvalidOperationException( "Draft history no longer matches the source." );
         }
@@ -79,7 +79,7 @@ public sealed partial class SourceBuffer
             ValidPreview = preview;
         }
 
-        ValidateCurrent( );
+        ValidateCurrent();
         _historyPosition += redo ? 1:- 1;
         Revision ++;
         Changed?.Invoke( this, EventArgs.Empty );
@@ -87,7 +87,7 @@ public sealed partial class SourceBuffer
     }
     private void RebaseDraftHistory( string source )
     {
-        ClearDraftHistory( );
+        ClearDraftHistory();
         if ( Draft != source )
         {
             RecordDraftEdit( source, _requireXhtml, null );
@@ -97,16 +97,16 @@ public sealed partial class SourceBuffer
 
 public sealed partial class EditingSession
 {
-    public bool UndoDraft( SourceBuffer buffer )=>RestoreDraft( buffer, false );
-    public bool RedoDraft( SourceBuffer buffer )=>RestoreDraft( buffer, true );
+    public bool UndoDraft( SourceBuffer buffer ) => RestoreDraft( buffer, false );
+    public bool RedoDraft( SourceBuffer buffer ) => RestoreDraft( buffer, true );
     private bool RestoreDraft( SourceBuffer buffer, bool redo )
     {
-        if ( ! Buffers.Contains( buffer ) )
+        if ( !Buffers.Contains( buffer ) )
         {
             throw new InvalidOperationException( "Buffer belongs to another session." );
         }
 
-        if ( ! buffer.RestoreDraftHistory( redo ) )
+        if ( !buffer.RestoreDraftHistory( redo ) )
             return false;
         return true;
     }

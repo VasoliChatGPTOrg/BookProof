@@ -5,7 +5,7 @@ The original review judged domain boundaries stronger than
 UI ownership, with moderate overall health (approximately 6/10 by engineering
 judgment). Its historical assessment remains in that commit. This follow-up
 records implemented changes and remaining debt without completing backlog feature IDs.
-The latest continuation starts from `d474f6f` and extracts independent tool panels.
+The latest continuation starts from `89c96d9` and separates document-view ownership.
 **The requested 20% application-code reduction has not been achieved.**
 New operation owners, immutable analysis inputs and history accounting add code;
 removing retired docking paths, repeated XML indexing and command wrappers does
@@ -26,8 +26,11 @@ is counted as a reduction.
 | Exact source indexing | Language, structure, folding, navigation and Design range mapping share `SourceXml`. It preserves UTF-16 offsets, CRLF, namespaces, quoted attributes and empty-element boundaries. Tolerant completion remains separate. |
 | Dense rules | Inspection runs through named rule operations. Workspace recovery has a document-specific restore function. Structural commands reuse their parsed element list. |
 | Tool panel boundaries | Find and Problems own their controls, selection guards, option/filter state and accessible result rendering. The Window supplies command/navigation callbacks. The panels can run without a StudioWindow; names, command IDs and docked/floating behavior remain compatible. |
+| Document view ownership | Each book pane owns its editors, Design anchors/revisions, scroll surfaces, cached models and cleanup callbacks. Keys are resource paths within a typed book-side owner. Partial rebuilds retain the other side; failed construction and unattached controls release resources too. Retired Code/Design controls cannot overwrite current drafts. |
+| Source analysis | Folding and matching accept a theme host and update callback instead of StudioWindow. LatestOperation replaces a second cancellation/generation implementation; superseded or disposed work cannot publish. |
 | Shared presentation | Basic control builders no longer depend on the Window. Shared helpers replace 31 repeated accessibility descriptions without changing their text. A semantic compiler scan removed 54 unused imports; explicit interface implementations were retained. |
 | Modern C# | Collection expressions retain explicit ordinal comparers, a labeled continue removes a nested-loop flag, and a field-backed property removes redundant state. Descriptive local names preserve intent. |
+| Shared policy | Completion and structural edits share phrasing-element classification. Regex timeouts, suggestion limits, source-analysis bounds and PDF rendering/cache limits are named in their owning components. One PDF input-size check replaces three copies; policy values remain unchanged. |
 | Retired paths | Removed the unused self-owned docking layout, global layout file, Center region and fallback tab construction. Component tests exercise the production external-region constructor. |
 | Regression isolation | Every native case owns its windows, temporary files and appearance settings. Tests await actual command, preview and synchronization tasks instead of fixed delays. Validation findings use an injected analysis port rather than private-field injection. A CI check enforces the Core/UI dependency boundary. |
 
@@ -47,14 +50,15 @@ it. Byte/character counts remain secondary diagnostics.
 
 | Application metric | Cleanup start `9c505b3` | Round 2 start `949257d` | Continuation start `d474f6f` | After style `e9e62d5` | Current |
 |---|---:|---:|---:|---:|---:|
-| Syntax tokens | 162,485 | 160,090 | 162,004 | 163,488 | 163,444 |
-| Nonblank lines | 10,537 | 10,402 | 10,765 | 23,384 | 23,384 |
+| Syntax tokens | 162,485 | 160,090 | 162,004 | 163,488 | 163,373 |
+| Nonblank lines | 10,537 | 10,402 | 10,765 | 23,384 | 22,634 |
 | 95th-percentile tokens/code line | 46 | 46 | 45 | 24 | 24 |
 | Maximum tokens/code line | 141 | 141 | 141 | 97 | 97 |
 | Code lines above 40 tokens | 769 | 739 | 716 | 228 | 228 |
 
-The latest simplification removes 44 syntax tokens from the styled checkpoint.
-The original-start comparison is **0.59% more tokens**, not a reduction. Required
+This round removes 71 tokens (0.04%) from `89c96d9` and 750 nonblank lines, largely
+through the clarified automatic-property layout. Formatting receives no token credit.
+The original-start comparison is **0.55% more tokens**, not a reduction. Required
 control-flow braces add syntax tokens; Allman layout and statement/list expansion
 add physical lines while reducing density. These formatting costs are kept visible.
 The 20% target is not achieved. Identifier shortening and packing statements onto
@@ -63,16 +67,22 @@ one line provide no credit. No source is moved outside the measured scope.
 ## Style and toolchain
 
 The repository pins .NET SDK 11.0.100 and C# 15; the application retains the .NET 10
-runtime target. IDE rules live in .editorconfig. `python3 scripts/format_code.py`
+runtime target. Directory.Build.props enables nullable analysis and treats warnings
+as errors for application, tests and tools. IDE rules live in [.editorconfig](../.editorconfig),
+including explicit Rider/ReSharper automatic-property settings.
+`python3 scripts/format_code.py`
 verifies the complete policy; add `--write` to apply it. The CI test job runs this
 check. Supported IDE rules cover spacing, Allman braces, naming and modern-language
 suggestions. The SDK-only tool completes exact operator spacing and brace exceptions
 that standard EditorConfig cannot fully express.
 
 Control-flow bodies require braces except a single return/break/continue; else-if
-chains remain flat. Expression bodies and using declarations remain appropriate.
-Parentheses/square brackets contain spaces; operators are separated from operands,
-except dots, arrows and colons. Block/declaration/initializer braces use Allman;
+chains remain flat. Plain automatic properties stay on one line; executable
+accessors retain block layout. Expression bodies and using declarations remain appropriate.
+Nonempty parentheses/square brackets contain spaces; empty pairs are `()` and `[]`.
+Lambda/expression arrows have spaces; logical negation and null-forgiving `!`
+attach to their operand. Dots, pointer arrows and colons stay unspaced.
+Block/declaration/initializer braces use Allman;
 interpolation and inline property patterns retain their language layout. Comments,
 literals, book fixtures and markup content are preserved. Descriptive domain names
 and shallow control flow take precedence over artificially short code.
@@ -80,9 +90,10 @@ Modernization also means explicit ownership, typed domain models, immutable work
 inputs and cancellable asynchronous operations. C# 15 includes useful earlier
 features; language novelty alone is not a reason to rewrite a working abstraction.
 
-Find/Problems presentation state and primitive builders are extracted from the
-Window, and 35 runtime FindControl sites were removed (137 to 102 before style).
-Document rendering/workflow policy and mutable compatibility APIs still need work.
+Find/Problems presentation state, primitive builders and document-view resource
+ownership are extracted from the Window. Runtime FindControl sites remain at 102
+(down from 137 before the panel extraction). Document rendering/workflow policy
+and mutable compatibility APIs still need work.
 Previous clone measurements remain in the historical commits; formatting changes
 make physical-line comparisons to those snapshots unsuitable as size evidence.
 
@@ -101,6 +112,8 @@ workspace, not benchmark guarantees or total-process memory measurements.
 - [x] Share command execution/shortcut and operation-lifetime mechanisms.
 - [x] Unify exact XML indexing, remove retired docking paths and isolate native cases.
 - [x] Extract Find/Problems presentation state and shared control construction from the Window.
+- [x] Separate book-pane resource ownership and reject edits from retired views.
+- [x] Reuse operation cancellation for source analysis and remove its Window dependency.
 - [ ] Reduce application syntax tokens by 20% from the original cleanup start (162,485 to 129,988 or fewer).
 - [ ] Decompose the document workspace further. `StudioWindow` still owns rendering,
   command workflow callbacks and presentation policy across its partial files.
@@ -121,9 +134,11 @@ preservation contracts, not the absence of all architectural debt.
 
 ## Verification
 
-The modernized C# 15 Release build passes without warnings/errors: 132 Core, 223
-native GUI, 4 packaging and 15 CI policy/measurement/style checks pass, along with
-the formatter, runner parser, actionlint, icons and generated checklist. Final
-source/CI references are recorded in the checkpoint. Documentation remains
+The strict C# 15 Release build passes without warnings/errors: 132 Core, 227
+native GUI, 4 packaging and 16 CI policy/measurement/style checks pass, along with
+the formatter, runner parser, actionlint, icons and generated checklist. An isolated
+compiler-policy probe rejects an intentional nullable dereference as CS8602
+in an isolated project importing the shared props. All 496 local Markdown links resolve.
+Source/CI references are recorded in the checkpoint. Documentation remains
 consolidated here rather than adding another report.
 See [checkpoint](design/LOOP-STATUS.md) for the final evidence and remote CI status.

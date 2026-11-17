@@ -17,41 +17,41 @@ internal static class WorkspaceCapture
         var directory = Path.GetFullPath( destination );
         Directory.CreateDirectory( directory );
         var studio = ( StudioWindow ) App.CreateMainWindow( [ "--demo" ] );
-        studio.Show( );
-        Dispatcher.UIThread.RunJobs( );
+        studio.Show();
+        Dispatcher.UIThread.RunJobs();
         Pump( studio.StartupTask );
         try
         {
-            var original = studio.Session.Project.Before !.OriginalBytes.ToArray( );
-            var pdf = studio.Session.Project.PdfBytes !.ToArray( );
-            var resources = studio.Session.Project.After !.Resources.ToDictionary( item=>item.Key, item=>item.Value.ToArray( ) );
+            var original = studio.Session.Project.Before!.OriginalBytes.ToArray();
+            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var resources = studio.Session.Project.After!.Resources.ToDictionary( item => item.Key, item => item.Value.ToArray() );
             Command( "theme-dark" );
             Command( "sync-manual" );
             studio.State.FollowPdf = false;
             Command( "mode-edit" );
             Command( "view-design" );
-            if ( ! studio.State.DarkPaper )
+            if ( !studio.State.DarkPaper )
             {
                 Command( "paper-theme" );
             }
 
-            Settle( );
-            if ( studio.EditorHost.GetVisualDescendants( ).OfType<SelectableTextBlock>( ).Skip( 1 ).FirstOrDefault( ) is { } paragraph )
+            Settle();
+            if ( studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Skip( 1 ).FirstOrDefault() is { } paragraph )
             {
-                var point = paragraph.TranslatePoint( new Point( 8, 8 ), studio ) !.Value;
+                var point = paragraph.TranslatePoint( new Point( 8, 8 ), studio )!.Value;
                 studio.MouseDown( point, MouseButton.Left );
                 studio.MouseUp( point, MouseButton.Left );
             }
             Capture( "dark-edit-design.png" );
             Command( "view-split" );
-            studio.SourceViewDialogOverride = choice=>Task.FromResult<SourceViewChoice?>( choice with
+            studio.SourceViewDialogOverride = choice => Task.FromResult<SourceViewChoice?>( choice with
             {
                 Overview = true
             } );
             Command( "source-view-preferences" );
-            var editor = studio.CodeEditors[ "Revision:book.xhtml" ];
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.CaretOffset = Math.Max( 0, editor.Text.IndexOf( "judgement", StringComparison.Ordinal ) );
-            editor.TextArea.Focus( );
+            editor.TextArea.Focus();
             Capture( "dark-edit-split.png" );
             Command( "mode-compare" );
             Command( "two-way" );
@@ -62,8 +62,8 @@ internal static class WorkspaceCapture
             Capture( "dark-three-way.png" );
             Command( "pdf-night-colors" );
             Capture( "dark-three-way-night.png" );
-            if ( studio.Session.HasDrafts || ! studio.Session.Project.Before.OriginalBytes.SequenceEqual( original ) || ! studio.Session.Project.PdfBytes.SequenceEqual( pdf ) ||
-                resources.Count != studio.Session.Project.After.Resources.Count || resources.Any( item=>! studio.Session.Project.After.Resources[ item.Key ].SequenceEqual( item.Value ) ) )
+            if ( studio.Session.HasDrafts || !studio.Session.Project.Before.OriginalBytes.SequenceEqual( original ) || !studio.Session.Project.PdfBytes.SequenceEqual( pdf ) ||
+                resources.Count != studio.Session.Project.After.Resources.Count || resources.Any( item => !studio.Session.Project.After.Resources[ item.Key ].SequenceEqual( item.Value ) ) )
             {
                 throw new InvalidOperationException( "Capturing workspace views changed the sample content." );
             }
@@ -72,27 +72,27 @@ internal static class WorkspaceCapture
         }
         finally
         {
-            studio.CloseTestSession( );
+            studio.CloseTestSession();
         }
 
         void Command( string id )
         {
             Pump( studio.ExecuteAsync( id ) );
-            Settle( );
+            Settle();
         }
         void Capture( string name )
         {
-            Settle( );
+            Settle();
             if ( studio.Mockup || studio.ActualThemeVariant != ThemeVariant.Dark )
             {
                 throw new InvalidOperationException( "Capture must use the dark production UI." );
             }
 
-            using var frame = studio.CaptureRenderedFrame( ) ?? throw new InvalidOperationException( "The workspace did not produce a frame." );
+            using var frame = studio.CaptureRenderedFrame() ?? throw new InvalidOperationException( "The workspace did not produce a frame." );
             frame.Save( Path.Combine( directory, name ), PngBitmapEncoderOptions.Default );
             Console.WriteLine( name );
         }
-        void Settle( )
+        void Settle()
         {
             for ( var attempt = 0; attempt < 20; attempt ++ )
             {
@@ -104,8 +104,8 @@ internal static class WorkspaceCapture
                 Pump( position );
                 Pump( render );
                 Pump( sync );
-                studio.UpdateLayout( );
-                Dispatcher.UIThread.RunJobs( );
+                studio.UpdateLayout();
+                Dispatcher.UIThread.RunJobs();
                 if ( ReferenceEquals( change, studio.SelectedChangeTask ) && ReferenceEquals( position, studio.PositionStatusTask ) && ReferenceEquals( render, studio.PdfRenderTask ) && ReferenceEquals( sync, studio.SynchronizationTask ) )
                     return;
             }
@@ -114,18 +114,18 @@ internal static class WorkspaceCapture
     }
     private static void Pump( Task task )
     {
-        var watch = System.Diagnostics.Stopwatch.StartNew( );
-        while ( ! task.IsCompleted && watch.Elapsed < TimeSpan.FromSeconds( 30 ) )
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while ( !task.IsCompleted && watch.Elapsed < TimeSpan.FromSeconds( 30 ) )
         {
-            Dispatcher.UIThread.RunJobs( );
+            Dispatcher.UIThread.RunJobs();
             Thread.Sleep( 1 );
         }
-        if ( ! task.IsCompleted )
+        if ( !task.IsCompleted )
         {
             throw new TimeoutException( "Workspace capture operation did not finish." );
         }
 
-        task.GetAwaiter( ).GetResult( );
-        Dispatcher.UIThread.RunJobs( );
+        task.GetAwaiter().GetResult();
+        Dispatcher.UIThread.RunJobs();
     }
 }

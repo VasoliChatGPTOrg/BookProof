@@ -6,32 +6,29 @@ using System.Text;
 internal sealed class LocalResourceProbe:IDisposable
 {
     private readonly TcpListener _listener = new( IPAddress.Loopback, 0 );
-    private readonly CancellationTokenSource _stop = new( );
+    private readonly CancellationTokenSource _stop = new();
     private readonly Task _accepting;
     private int _connections;
-    internal string Address
+    internal string Address { get; }
+    internal int Connections => Volatile.Read( ref _connections );
+    internal LocalResourceProbe()
     {
-        get;
-    }
-    internal int Connections=>Volatile.Read( ref _connections );
-    internal LocalResourceProbe( )
-    {
-        _listener.Start( );
+        _listener.Start();
         Address = $"http://127.0.0.1:{( ( IPEndPoint ) _listener.LocalEndpoint ).Port}/";
         _accepting = Task.Run( AcceptAsync );
     }
-    private async Task AcceptAsync( )
+    private async Task AcceptAsync()
     {
         var response = Encoding.ASCII.GetBytes( "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Type: text/css\r\nConnection: close\r\n\r\n  " );
         try
         {
-            while ( ! _stop.IsCancellationRequested )
+            while ( !_stop.IsCancellationRequested )
             {
                 using var client = await _listener.AcceptTcpClientAsync( _stop.Token );
                 Interlocked.Increment( ref _connections );
                 try
                 {
-                    await client.GetStream( ).WriteAsync( response, _stop.Token );
+                    await client.GetStream().WriteAsync( response, _stop.Token );
                 }
                 catch ( IOException )
                 {
@@ -48,11 +45,11 @@ internal sealed class LocalResourceProbe:IDisposable
         {
         }
     }
-    public void Dispose( )
+    public void Dispose()
     {
-        _stop.Cancel( );
-        _listener.Stop( );
-        _accepting.GetAwaiter( ).GetResult( );
-        _stop.Dispose( );
+        _stop.Cancel();
+        _listener.Stop();
+        _accepting.GetAwaiter().GetResult();
+        _stop.Dispose();
     }
 }

@@ -85,7 +85,7 @@ class CodeToolsTests(unittest.TestCase):
         result = self.style(write=True)
         self.assertEqual(0, result.returncode, result.stderr)
         text = path.read_text()
-        self.assertIn('Read( )=>Counter', text)
+        self.assertIn('Read() => Counter', text)
         self.assertIn('Counter ++;', text)
         self.assertRegex(text, r'if \( Counter > 0 \)\s*\{')
         self.assertRegex(text, r'if \( Counter == 0 \)\s*return;')
@@ -101,6 +101,35 @@ class CodeToolsTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn('"' + literal + '"', path.read_text())
         self.assertIn('<Caption>Literal text</Caption>', markup.read_text())
+
+    def test_style_keeps_auto_properties_inline_and_distinguishes_lambda_and_pointer_arrows(self):
+        path = self.baseline('''class Sample {
+public object Value
+{
+get; private set;
+} = new( );
+public int[] Values {get;set;} = [ ];
+bool Ready(bool value)=>! value;
+System.Func<int,int> Increment = value=>value+1;
+unsafe void Visit(Node* node){node ->Read( );}
+int Custom {get {return 1;} set {Work(value);}}
+int Commented {
+// Preserve this accessor comment.
+get; set;
+}
+}''')
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = path.read_text()
+        self.assertIn('public object Value { get; private set; } = new();', text)
+        self.assertIn('public int[] Values { get; set; } = [];', text)
+        self.assertIn('Ready( bool value ) => !value', text)
+        self.assertIn('value => value + 1', text)
+        self.assertIn('node->Read();', text)
+        self.assertRegex(text, r'get\s*\n\s*\{\s*return 1;')
+        self.assertIn('// Preserve this accessor comment.', text)
+        result = self.style()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
     def test_nested_initializers_and_callbacks_have_stable_layout(self):
         path = self.baseline('class Sample{void Build(){Add(new Box{Template=new Template((item,_)=>{var row=new Row{Caption="Title",Children={new Text{Value="Caption"}}};Place(row,new Text{Value="Shortcut",Classes={"muted"}},0,1);return row;})});}}')

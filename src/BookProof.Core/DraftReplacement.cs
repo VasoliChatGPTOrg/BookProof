@@ -8,24 +8,15 @@ public sealed record DraftReplacementEdit( string Path, string Before, string Af
 /// <summary>An immutable, source-bound preview; applying its inverse undoes the whole batch.</summary>
 public sealed class DraftReplacementPlan
 {
-    internal EditingSession Owner
-    {
-        get;
-    }
-    internal Book Book
-    {
-        get;
-    }
-    public IReadOnlyList<DraftReplacementEdit> Edits
-    {
-        get;
-    }
-    public int Matches=>Edits.Sum( edit=>edit.Matches );
+    internal EditingSession Owner { get; }
+    internal Book Book { get; }
+    public IReadOnlyList<DraftReplacementEdit> Edits { get; }
+    public int Matches => Edits.Sum( edit => edit.Matches );
     internal DraftReplacementPlan( EditingSession owner, Book book, IEnumerable<DraftReplacementEdit> edits )
     {
         Owner = owner;
         Book = book;
-        Edits = Array.AsReadOnly( edits.ToArray( ) );
+        Edits = Array.AsReadOnly( edits.ToArray() );
     }
 }
 
@@ -39,10 +30,10 @@ public sealed partial class EditingSession
             throw new InvalidOperationException( "Select a revision search result first." );
         }
 
-        var edits = new List<DraftReplacementEdit>( );
-        foreach ( var group in matches.GroupBy( hit=>hit.Document.Path, StringComparer.Ordinal ) )
+        var edits = new List<DraftReplacementEdit>();
+        foreach ( var group in matches.GroupBy( hit => hit.Document.Path, StringComparer.Ordinal ) )
         {
-            if ( group.Any( hit=>hit.Document.ReadOnly || hit.Document.Side != BookSide.Revision ) )
+            if ( group.Any( hit => hit.Document.ReadOnly || hit.Document.Side != BookSide.Revision ) )
             {
                 throw new InvalidOperationException( "Replacement is available only for editable revision content." );
             }
@@ -53,23 +44,23 @@ public sealed partial class EditingSession
                 throw new InvalidOperationException( "This resource is read only: " + group.Key );
             }
 
-            if ( group.Any( hit=>hit.Document.Source != buffer.Draft ) )
+            if ( group.Any( hit => hit.Document.Source != buffer.Draft ) )
             {
                 throw new InvalidOperationException( "The source changed since search. Run Find again: " + group.Key );
             }
 
             var source = buffer.Draft;
             var end = source.Length + 1;
-            var seen = new HashSet<( int, int )>( );
-            var spans = new List<( int Offset, int Length, string Text )>( );
-            foreach ( var hit in group.OrderByDescending( hit=>hit.Offset ) )
+            var seen = new HashSet<( int, int )>();
+            var spans = new List<( int Offset, int Length, string Text )>();
+            foreach ( var hit in group.OrderByDescending( hit => hit.Offset ) )
             {
                 if ( hit.UsesRegex && HasRegexSubstitution( replacement ) )
                 {
                     throw new InvalidOperationException( "Regex capture/context substitutions are not supported in replacement text. Use a literal replacement without $1, ${name}, $&, $$ or related substitution syntax." );
                 }
 
-                if ( hit.Offset < 0 || hit.Length < 0 || hit.Offset > source.Length - hit.Length || hit.Offset + hit.Length > end || ! seen.Add( ( hit.Offset, hit.Length ) ) )
+                if ( hit.Offset < 0 || hit.Length < 0 || hit.Offset > source.Length - hit.Length || hit.Offset + hit.Length > end || !seen.Add( ( hit.Offset, hit.Length ) ) )
                 {
                     throw new InvalidOperationException( "Overlapping or invalid replacement ranges in " + group.Key );
                 }
@@ -105,12 +96,12 @@ public sealed partial class EditingSession
 
                 end = hit.Offset;
             }
-            var builder = new StringBuilder( );
+            var builder = new StringBuilder();
             var cursor = 0;
-            seen.Clear( );
-            foreach ( var span in spans.OrderBy( span=>span.Offset ).ThenBy( span=>span.Length ) )
+            seen.Clear();
+            foreach ( var span in spans.OrderBy( span => span.Offset ).ThenBy( span => span.Length ) )
             {
-                if ( span.Offset < cursor || ! seen.Add( ( span.Offset, span.Length ) ) )
+                if ( span.Offset < cursor || !seen.Add( ( span.Offset, span.Length ) ) )
                 {
                     throw new InvalidOperationException( "Overlapping rendered text ranges in " + group.Key );
                 }
@@ -125,14 +116,14 @@ public sealed partial class EditingSession
                 cursor = span.Offset + span.Length;
             }
             builder.Append( source, cursor, source.Length - cursor );
-            var after = builder.ToString( );
+            var after = builder.ToString();
             SourceBuffer.ValidateXhtml( after );
-            edits.Add( new( group.Key, source, after, group.Count( ) ) );
+            edits.Add( new( group.Key, source, after, group.Count() ) );
         }
         return new( this, book, edits );
     }
 
-    private static bool SplitsScalar( string source, int offset )=>offset > 0 && offset < source.Length && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );
+    private static bool SplitsScalar( string source, int offset ) => offset > 0 && offset < source.Length && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );
     private static bool HasRegexSubstitution( string replacement )
     {
         for ( var i = 0; i + 1 < replacement.Length; i ++ )
@@ -146,12 +137,12 @@ public sealed partial class EditingSession
 
     public DraftReplacementPlan ApplyReplacement( DraftReplacementPlan plan )
     {
-        if ( ! ReferenceEquals( plan.Owner, this ) || ! ReferenceEquals( plan.Book, Project.After ) )
+        if ( !ReferenceEquals( plan.Owner, this ) || !ReferenceEquals( plan.Book, Project.After ) )
         {
             throw new InvalidOperationException( "The revision changed. Preview replacement again." );
         }
 
-        var buffers = plan.Edits.Select( edit=>( Edit:edit, Buffer:Open( BookSide.Revision, edit.Path ) ) ).ToArray( );
+        var buffers = plan.Edits.Select( edit => ( Edit:edit, Buffer:Open( BookSide.Revision, edit.Path ) ) ).ToArray();
         foreach ( var ( edit, buffer ) in buffers )
         {
             if ( buffer.ReadOnly || buffer.Draft != edit.Before )
@@ -164,6 +155,6 @@ public sealed partial class EditingSession
             UpdateDraft( buffer, edit.After );
         }
 
-        return new( this, plan.Book, plan.Edits.Select( edit=>new DraftReplacementEdit( edit.Path, edit.After, edit.Before, edit.Matches ) ) );
+        return new( this, plan.Book, plan.Edits.Select( edit => new DraftReplacementEdit( edit.Path, edit.After, edit.Before, edit.Matches ) ) );
     }
 }

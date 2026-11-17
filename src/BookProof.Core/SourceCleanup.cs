@@ -28,25 +28,25 @@ public static class SourceCleanup
     public static SourceCleanupPreview Preview( string source, SourceCleanupOptions options )
     {
         SourceBuffer.ValidateXhtml( source );
-        var changes = new List<SourceCleanupChange>( );
+        var changes = new List<SourceCleanupChange>();
         var lines = SourceText.LineStarts( source );
         using var reader = SourceText.ReadXml( source );
-        int Offset( )
+        int Offset()
         {
             var info = ( IXmlLineInfo ) reader;
             return lines[ info.LineNumber - 1 ] + info.LinePosition - 1;
         }
-        while ( reader.Read( ) )
+        while ( reader.Read() )
         {
             if ( reader.NamespaceURI != "http://www.w3.org/1999/xhtml" || reader.NodeType is not ( XmlNodeType.Element or XmlNodeType.EndElement ) )
                 continue;
             if ( options.SemanticEmphasis && reader.LocalName is "b" or "i" )
             {
-                var start = Offset( );
+                var start = Offset();
                 var name = reader.Name;
                 var local = reader.LocalName == "b" ? "strong":"em";
                 var renamed = reader.Prefix.Length > 0 ? reader.Prefix + ":" + local:local;
-                if ( ! source.AsSpan( start ).StartsWith( name, StringComparison.Ordinal ) )
+                if ( !source.AsSpan( start ).StartsWith( name, StringComparison.Ordinal ) )
                 {
                     throw new InvalidDataException( "Cannot locate the exact source tag; cleanup was cancelled." );
                 }
@@ -60,19 +60,19 @@ public static class SourceCleanup
                 reader.MoveToAttribute( a );
                 if ( reader.Name != "class" || reader.NamespaceURI.Length > 0 )
                     continue;
-                var parts = reader.Value.Split( new[ ]
+                var parts = reader.Value.Split( new[]
                 {
                     ' ',
                     '\t',
                     '\r',
                     '\n'
                 }, StringSplitOptions.RemoveEmptyEntries );
-                var unique = parts.Distinct( StringComparer.Ordinal ).ToArray( );
+                var unique = parts.Distinct( StringComparer.Ordinal ).ToArray();
                 var empty = options.RemoveEmptyClasses && parts.Length == 0;
                 var duplicate = options.DeduplicateClasses && unique.Length < parts.Length;
-                if ( ! empty && ! duplicate )
+                if ( !empty && !duplicate )
                     continue;
-                var start = Offset( );
+                var start = Offset();
                 var equals = source.IndexOf( '=', start );
                 var quote = equals + 1;
                 while ( char.IsWhiteSpace( source[ quote ] ) )
@@ -85,18 +85,18 @@ public static class SourceCleanup
                 var replacement = empty ? "":"class=" + source[ quote ] + string.Join( " ", unique ) + source[ quote ];
                 changes.Add( new( start, end - start, old, replacement, empty ? "Remove empty class attribute (attribute selectors may change)":"Remove repeated class tokens (exact-value selectors may change)" ) );
             }
-            reader.MoveToElement( );
+            reader.MoveToElement();
         }
-        changes.Sort( ( a, b )=>a.Start.CompareTo( b.Start ) );
+        changes.Sort( ( a, b ) => a.Start.CompareTo( b.Start ) );
         var output = new StringBuilder( source );
-        foreach ( var change in changes.AsEnumerable( ).Reverse( ) )
+        foreach ( var change in changes.AsEnumerable().Reverse() )
         {
             output.Remove( change.Start, change.Length ).Insert( change.Start, change.After );
         }
 
-        var result = output.ToString( );
+        var result = output.ToString();
         SourceBuffer.ValidateXhtml( result );
-        if ( ! TextEvents( source ).SequenceEqual( TextEvents( result ) ) )
+        if ( !TextEvents( source ).SequenceEqual( TextEvents( result ) ) )
         {
             throw new InvalidDataException( "Cleanup would change text content; source was retained." );
         }
@@ -106,7 +106,7 @@ public static class SourceCleanup
     private static IEnumerable<( XmlNodeType, string )> TextEvents( string source )
     {
         using var reader = SourceText.ReadXml( source );
-        while ( reader.Read( ) )
+        while ( reader.Read() )
         {
             if ( reader.NodeType is XmlNodeType.Text or XmlNodeType.Whitespace or XmlNodeType.SignificantWhitespace or XmlNodeType.CDATA )
             {

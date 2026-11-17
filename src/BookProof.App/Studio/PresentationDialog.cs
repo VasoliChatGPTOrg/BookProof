@@ -10,7 +10,7 @@ namespace BookProof.App;
 internal sealed record PresentationChoice( DocumentPresentation Paper, double Zoom );
 internal sealed class PresentationDialog:StudioDialog
 {
-    private readonly Dictionary<string, NumericUpDown> _fields = [ ];
+    private readonly Dictionary<string, NumericUpDown> _fields = [];
     private readonly CheckBox _fit;
     private readonly TextBlock _error;
     private readonly Button _apply;
@@ -71,9 +71,9 @@ internal sealed class PresentationDialog:StudioDialog
         {
             Content = "Reset paper and zoom"
         } );
-        var cancel = CancelButton( );
-        reset.Click += ( _, _ )=>Load( new( ), 1 );
-        _apply.Click += ( _, _ )=>Close( Choice( ) );
+        var cancel = CancelButton();
+        reset.Click += ( _, _ ) => Load( new(), 1 );
+        _apply.Click += ( _, _ ) => Close( Choice() );
         var root = new Grid
         {
             RowDefinitions = new( "*,Auto" ),
@@ -90,7 +90,7 @@ internal sealed class PresentationDialog:StudioDialog
         Content = root;
         foreach ( var field in _fields.Values )
         {
-            field.ValueChanged += ( _, _ )=>Validate( );
+            field.ValueChanged += ( _, _ ) => Validate();
         }
 
         Load( paper, zoom );
@@ -110,8 +110,8 @@ internal sealed class PresentationDialog:StudioDialog
         return field;
     }
 
-    private double Value( string key )=>( double ) ( _fields[ key ].Value ?? 0 );
-    private PresentationChoice Choice( )=>new( new( )
+    private double Value( string key ) => ( double ) ( _fields[ key ].Value ?? 0 );
+    private PresentationChoice Choice() => new( new()
     {
         Width = Value( "Width" ),
         Height = Value( "Height" ),
@@ -140,11 +140,11 @@ Value( "Zoom" ) / 100 );
         }
 
         _fit.IsChecked = paper.FitToPane;
-        Validate( );
+        Validate();
     }
-    private void Validate( )
+    private void Validate()
     {
-        var ready = _fields.Values.All( v=>v.Value != null ) && Value( "Top" ) <= Value( "Height" ) * .3 && Value( "Bottom" ) <= Value( "Height" ) * .3 && Value( "Left" ) <= Value( "Width" ) * .3 && Value( "Right" ) <= Value( "Width" ) * .3;
+        var ready = _fields.Values.All( v => v.Value != null ) && Value( "Top" ) <= Value( "Height" ) * .3 && Value( "Bottom" ) <= Value( "Height" ) * .3 && Value( "Left" ) <= Value( "Width" ) * .3 && Value( "Right" ) <= Value( "Width" ) * .3;
         _apply.IsEnabled = ready;
         _error.Text = ready ? "":"Each margin must be at most 30% of its paper dimension.";
     }

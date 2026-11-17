@@ -23,7 +23,7 @@ public sealed record FormattedSource( string Text, IReadOnlyList<SourceFormatEdi
                         return edit.Start + delta + token.After + relative - token.Before;
                 }
 
-                var next = edit.Tokens.FirstOrDefault( t=>t.Before >= relative );
+                var next = edit.Tokens.FirstOrDefault( t => t.Before >= relative );
                 return edit.Start + delta + ( next?.After ?? edit.After.Length );
             }
             delta += edit.After.Length - edit.Before.Length;
@@ -41,7 +41,7 @@ public static class SourceFormatting
         SourceBuffer.ValidateXhtml( source );
         var eol = source.Contains( "\r\n", StringComparison.Ordinal ) ? "\r\n":"\n";
         var output = new StringBuilder( source.Length );
-        var edits = new List<SourceFormatEdit>( );
+        var edits = new List<SourceFormatEdit>();
         var depth = 0;
         for ( var i = 0; i < source.Length; )
         {
@@ -64,7 +64,7 @@ public static class SourceFormatting
             else
             {
                 var nameEnd = 1;
-                while ( nameEnd < raw.Length && ! char.IsWhiteSpace( raw[ nameEnd ] ) && raw[ nameEnd ] is not ( '/' or '>' ) )
+                while ( nameEnd < raw.Length && !char.IsWhiteSpace( raw[ nameEnd ] ) && raw[ nameEnd ] is not ( '/' or '>' ) )
                 {
                     nameEnd ++;
                 }
@@ -76,7 +76,7 @@ public static class SourceFormatting
                 {
                     new( 0, 0, nameEnd )
                 };
-                var attributes = Attributes.Matches( raw[ nameEnd .. ] ).Cast<Match>( ).ToArray( );
+                var attributes = Attributes.Matches( raw[ nameEnd .. ] ).Cast<Match>().ToArray();
                 foreach ( var attribute in attributes )
                 {
                     formatted.Append( attributes.Length > 1 ? eol + new string( ' ', Math.Min( depth + 1, 24 ) * 2 ):" " );
@@ -85,23 +85,23 @@ public static class SourceFormatting
                 }
                 tokens.Add( new( raw.Length - tail.Length, formatted.Length, tail.Length ) );
                 formatted.Append( tail );
-                var value = formatted.ToString( );
+                var value = formatted.ToString();
                 output.Append( value );
                 if ( raw != value )
                 {
                     edits.Add( new( i, raw, value, tokens ) );
                 }
 
-                if ( ! empty )
+                if ( !empty )
                 {
                     depth ++;
                 }
             }
             i = end;
         }
-        var result = output.ToString( );
+        var result = output.ToString();
         SourceBuffer.ValidateXhtml( result );
-        if ( ! Equivalent( source, result ) )
+        if ( !Equivalent( source, result ) )
         {
             throw new InvalidDataException( "Formatting would change XML content; source was retained." );
         }
@@ -157,9 +157,9 @@ public static class SourceFormatting
     {
         using var left = SourceText.ReadXml( before );
         using var right = SourceText.ReadXml( after );
-        while ( left.Read( ) )
+        while ( left.Read() )
         {
-            if ( ! right.Read( ) || left.NodeType != right.NodeType || left.Name != right.Name || left.NamespaceURI != right.NamespaceURI || left.Value != right.Value || left.AttributeCount != right.AttributeCount || left.IsEmptyElement != right.IsEmptyElement )
+            if ( !right.Read() || left.NodeType != right.NodeType || left.Name != right.Name || left.NamespaceURI != right.NamespaceURI || left.Value != right.Value || left.AttributeCount != right.AttributeCount || left.IsEmptyElement != right.IsEmptyElement )
                 return false;
             var count = left.AttributeCount;
             for ( var i = 0; i < count; i ++ )
@@ -171,10 +171,10 @@ public static class SourceFormatting
             }
             if ( count > 0 )
             {
-                left.MoveToElement( );
-                right.MoveToElement( );
+                left.MoveToElement();
+                right.MoveToElement();
             }
         }
-        return ! right.Read( );
+        return !right.Read();
     }
 }

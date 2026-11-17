@@ -2,35 +2,35 @@ internal sealed partial class CoreSuite
 {
     private int passed, failed;
     private static readonly string samples = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
-    private static Task<Book> Sample( string name )=>Book.LoadAsync( Path.Combine( samples, name ) );
+    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( samples, name ) );
     private const string note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
     private const string reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
-    internal async Task<int> Run( string[ ] args )
+    internal async Task<int> Run( string[] args )
     {
-        await WorkspaceAndSource( );
-        await Projections( );
-        await Editing( );
-        await Persistence( );
-        await NavigationAndValidation( );
-        await SourceTransforms( );
-        await SearchAndHistory( );
-        await ReportsAndPdf( );
+        await WorkspaceAndSource();
+        await Projections();
+        await Editing();
+        await Persistence();
+        await NavigationAndValidation();
+        await SourceTransforms();
+        await SearchAndHistory();
+        await ReportsAndPdf();
         if ( args.Length > 0 )
         {
             await Test( "Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",
-async ( )=>
+async () =>
             {
-                var watch = System.Diagnostics.Stopwatch.StartNew( );
+                var watch = System.Diagnostics.Stopwatch.StartNew();
                 var book = await Book.LoadAsync( args[ 0 ] );
-                var inspection = Inspector.Inspect( book, new ValidationProfile( ) );
-                Check( inspection.Count( x=>x.Category == "Footnotes" ) == 80 );
-                Check( inspection.Count( x=>x.Category == "Pages" ) == 393 );
-                Check( ! inspection.Any( x=>x.Name == "Broken footnote reference" ) );
+                var inspection = Inspector.Inspect( book, new ValidationProfile() );
+                Check( inspection.Count( x => x.Category == "Footnotes" ) == 80 );
+                Check( inspection.Count( x => x.Category == "Pages" ) == 393 );
+                Check( !inspection.Any( x => x.Name == "Broken footnote reference" ) );
                 Check( ComparisonEngine.Compare( book, book, new CompareOptions( Scope:TextScope.All ) ).Changes.Count == 0 );
-                var bytes = await book.ExportBytesAsync( );
+                var bytes = await book.ExportBytesAsync();
                 var reload = await Book.LoadBytesAsync( "roundtrip.epub", bytes );
-                Check( book.Resources.All( x=>reload.Resources.TryGetValue( x.Key, out var y ) && x.Value.SequenceEqual( y ) ), "Changed an unedited resource" );
+                Check( book.Resources.All( x => reload.Resources.TryGetValue( x.Key, out var y ) && x.Value.SequenceEqual( y ) ), "Changed an unedited resource" );
                 Console.WriteLine( $"  Real book: {book.Documents.Count} spine documents; {watch.ElapsedMilliseconds:N0} ms." );
             } );
         }
@@ -43,7 +43,7 @@ async ( )=>
     {
         try
         {
-            await body( );
+            await body();
             Console.WriteLine( "PASS " + name );
             passed ++;
         }
@@ -55,11 +55,11 @@ async ( )=>
     }
     void Check( bool condition, string message = "Assertion failed" )
     {
-        if ( ! condition )
+        if ( !condition )
         {
             throw new Exception( message );
         }
     }
-    Task<Book> Html( string body, string head = "", string name = "test.html" )=>Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
-    Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText )=>ComparisonEngine.Compare( a, b, new CompareOptions( Scope:scope ) );
+    Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
+    Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope:scope ) );
 }

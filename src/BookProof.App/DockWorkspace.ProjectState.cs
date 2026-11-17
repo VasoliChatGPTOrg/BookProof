@@ -5,17 +5,17 @@ namespace BookProof.App;
 
 public sealed partial class DockWorkspace
 {
-    private readonly Dictionary<DockRegion, List<string>> _logicalOrder = [ ];
+    private readonly Dictionary<DockRegion, List<string>> _logicalOrder = [];
     private bool _restoringProjectLayout;
     private int _layoutMutationDepth;
-    public IDisposable BeginLayoutChange( )
+    public IDisposable BeginLayoutChange()
     {
-        var notify = _layoutMutationDepth ++ == 0 && ! _restoringProjectLayout;
+        var notify = _layoutMutationDepth ++ == 0 && !_restoringProjectLayout;
         try
         {
             if ( notify )
             {
-                LayoutChanging?.Invoke( );
+                LayoutChanging?.Invoke();
             }
         }
         catch
@@ -25,41 +25,41 @@ public sealed partial class DockWorkspace
         }
         return new LayoutMutation( this );
     }
-    private void EndLayoutChange( )
+    private void EndLayoutChange()
     {
-        if ( -- _layoutMutationDepth == 0 && ! _restoringProjectLayout )
+        if ( -- _layoutMutationDepth == 0 && !_restoringProjectLayout )
         {
-            LayoutMutationCompleted?.Invoke( );
+            LayoutMutationCompleted?.Invoke();
         }
     }
     private sealed class LayoutMutation( DockWorkspace owner ):IDisposable
     {
         private DockWorkspace? _owner = owner;
-        public void Dispose( )
+        public void Dispose()
         {
             var current = _owner;
             _owner = null;
-            current?.EndLayoutChange( );
+            current?.EndLayoutChange();
         }
     }
     private List<string> LogicalOrderFor( DockRegion region )
     {
-        if ( ! _logicalOrder.TryGetValue( region, out var order ) )
+        if ( !_logicalOrder.TryGetValue( region, out var order ) )
         {
-            _logicalOrder[ region ] = order = [ ];
+            _logicalOrder[ region ] = order = [];
         }
 
         return order;
     }
-    private void NotifyLayoutChanged( )
+    private void NotifyLayoutChanged()
     {
-        if ( ! _restoringProjectLayout )
+        if ( !_restoringProjectLayout )
         {
-            LayoutChanged?.Invoke( );
+            LayoutChanged?.Invoke();
         }
     }
-    private IReadOnlyList<MonitorWorkArea> WorkAreas( )=>_owner.Screens.All.Select( screen=>new MonitorWorkArea( screen.WorkingArea.X, screen.WorkingArea.Y, screen.WorkingArea.Width, screen.WorkingArea.Height, screen.Scaling ) ).ToArray( );
-    private FloatingToolBounds CaptureBounds( Window window )=>new( )
+    private IReadOnlyList<MonitorWorkArea> WorkAreas() => _owner.Screens.All.Select( screen => new MonitorWorkArea( screen.WorkingArea.X, screen.WorkingArea.Y, screen.WorkingArea.Width, screen.WorkingArea.Height, screen.Scaling ) ).ToArray();
+    private FloatingToolBounds CaptureBounds( Window window ) => new()
     {
         HasPosition = true,
         X = window.Position.X,
@@ -71,12 +71,12 @@ public sealed partial class DockWorkspace
     private void PlaceFloatingWindow( Window window, FloatingToolBounds? saved, IReadOnlyList<MonitorWorkArea>? screens = null )
     {
         var bounds = WorkspaceDockingState.NormalizeBounds( saved );
-        if ( ! bounds.HasPosition )
+        if ( !bounds.HasPosition )
         {
             bounds.X = _owner.Position.X + Math.Max( 0, ( _owner.Bounds.Width - bounds.Width ) / 2 ) * _owner.RenderScaling;
             bounds.Y = _owner.Position.Y + Math.Max( 0, ( _owner.Bounds.Height - bounds.Height ) / 2 ) * _owner.RenderScaling;
         }
-        bounds = WorkspaceDockingState.KeepReachable( bounds, screens ?? WorkAreas( ) );
+        bounds = WorkspaceDockingState.KeepReachable( bounds, screens ?? WorkAreas() );
         window.WindowStartupLocation = WindowStartupLocation.Manual;
         window.MinWidth = Math.Min( 340, bounds.Width );
         window.MinHeight = Math.Min( 250, bounds.Height );
@@ -86,7 +86,7 @@ public sealed partial class DockWorkspace
     }
     public void EnsureFloatingReachable( IReadOnlyList<MonitorWorkArea>? screens = null )
     {
-        if ( CanModifyLayout?.Invoke( ) == false )
+        if ( CanModifyLayout?.Invoke() == false )
             return;
         foreach ( var pane in _panes.Values )
         {
@@ -97,20 +97,20 @@ public sealed partial class DockWorkspace
             }
         }
     }
-    public WorkspaceDockingState CaptureProjectState( )
+    public WorkspaceDockingState CaptureProjectState()
     {
-        var state = new WorkspaceDockingState( );
+        var state = new WorkspaceDockingState();
         foreach ( var pane in _panes.Values )
         {
-            if ( ! WorkspaceDockingState.KnownPane( pane.Id ) )
+            if ( !WorkspaceDockingState.KnownPane( pane.Id ) )
                 continue;
             var region = pane.Region switch
             {
-                DockRegion.Left=>ToolDockRegion.Left,
-                DockRegion.Right=>ToolDockRegion.Right,
-                _=>ToolDockRegion.Bottom
+                DockRegion.Left => ToolDockRegion.Left,
+                DockRegion.Right => ToolDockRegion.Right,
+                _ => ToolDockRegion.Bottom
             };
-            state.Panes[ pane.Id ] = new( )
+            state.Panes[ pane.Id ] = new()
             {
                 Region = region,
                 Order = Math.Max( 0, LogicalOrderFor( pane.Region ).IndexOf( pane.Id ) ),
@@ -126,9 +126,9 @@ public sealed partial class DockWorkspace
             {
                 state.Selected[ region switch
                 {
-                    DockRegion.Left=>ToolDockRegion.Left,
-                    DockRegion.Right=>ToolDockRegion.Right,
-                    _=>ToolDockRegion.Bottom
+                    DockRegion.Left => ToolDockRegion.Left,
+                    DockRegion.Right => ToolDockRegion.Right,
+                    _ => ToolDockRegion.Bottom
                 } ] = id;
             }
         }
@@ -137,7 +137,7 @@ public sealed partial class DockWorkspace
     }
     public void RestoreProjectState( WorkspaceDockingState? saved )
     {
-        if ( CanModifyLayout?.Invoke( ) == false )
+        if ( CanModifyLayout?.Invoke() == false )
             return;
         var state = WorkspaceDockingState.Normalize( saved );
         _restoringProjectLayout = true;
@@ -150,18 +150,18 @@ public sealed partial class DockWorkspace
 
             foreach ( var order in _logicalOrder.Values )
             {
-                order.Clear( );
+                order.Clear();
             }
 
-            foreach ( var ( id, value ) in state.Panes.OrderBy( pair=>pair.Value.Region ).ThenBy( pair=>pair.Value.Order ).ThenBy( pair=>pair.Key, StringComparer.Ordinal ) )
+            foreach ( var ( id, value ) in state.Panes.OrderBy( pair => pair.Value.Region ).ThenBy( pair => pair.Value.Order ).ThenBy( pair => pair.Key, StringComparer.Ordinal ) )
             {
-                if ( ! _panes.TryGetValue( id, out var pane ) )
+                if ( !_panes.TryGetValue( id, out var pane ) )
                     continue;
                 pane.Region = value.Region switch
                 {
-                    ToolDockRegion.Left=>DockRegion.Left,
-                    ToolDockRegion.Right=>DockRegion.Right,
-                    _=>DockRegion.Bottom
+                    ToolDockRegion.Left => DockRegion.Left,
+                    ToolDockRegion.Right => DockRegion.Right,
+                    _ => DockRegion.Bottom
                 };
                 LogicalOrderFor( pane.Region ).Add( id );
                 pane.Pinned = value.Pinned;
@@ -169,9 +169,9 @@ public sealed partial class DockWorkspace
             }
             foreach ( var ( region, order ) in _logicalOrder )
             {
-                foreach ( var id in order.ToArray( ) )
+                foreach ( var id in order.ToArray() )
                 {
-                    if ( ! state.Panes[ id ].Hidden )
+                    if ( !state.Panes[ id ].Hidden )
                     {
                         Dock( _panes[ id ], region );
                     }
@@ -191,7 +191,7 @@ public sealed partial class DockWorkspace
         finally
         {
             _restoringProjectLayout = false;
-            UpdateRegions( );
+            UpdateRegions();
         }
     }
     public void RestoreProjectSelections( WorkspaceDockingState? saved )
@@ -199,7 +199,7 @@ public sealed partial class DockWorkspace
         var state = WorkspaceDockingState.Normalize( saved );
         foreach ( var ( region, id ) in state.Selected )
         {
-            if ( _panes.TryGetValue( id, out var pane ) && pane.Tab?.IsVisible == true && ! IsFloating( id ) )
+            if ( _panes.TryGetValue( id, out var pane ) && pane.Tab?.IsVisible == true && !IsFloating( id ) )
             {
                 _regions[ pane.Region ].SelectedItem = pane.Tab;
             }
@@ -209,7 +209,7 @@ public sealed partial class DockWorkspace
         {
             if ( tabs.SelectedItem is not TabItem { IsVisible:true } )
             {
-                tabs.SelectedItem = tabs.Items.OfType<TabItem>( ).FirstOrDefault( tab=>tab.IsVisible );
+                tabs.SelectedItem = tabs.Items.OfType<TabItem>().FirstOrDefault( tab => tab.IsVisible );
             }
         }
     }
