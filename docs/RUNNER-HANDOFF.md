@@ -35,6 +35,8 @@ run and fix the full suite after ten features. Next feature checkpoint: **141**.
 Verified locally: Release build with zero warnings/errors, 132 Core, 227 GUI,
 4 packaging and 16 CI policy/measurement/style checks. Supporting evidence and
 remote status are in the checkpoint. Workspace interruption did not lose the edits.
+Verified source: `87151af`; hosted run `44108614128` failed prepare with zero steps,
+and all downstream jobs were skipped. Remote tests did not execute.
 
 ```bash
 dotnet build BookProof.slnx -c Release -m:1 --no-restore --nologo

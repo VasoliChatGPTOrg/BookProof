@@ -3,7 +3,7 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed; 60 remain; next mandatory checkpoint 141 |
-| Verified source | Book-pane ownership and clarified C# style, in this checkpoint's source commit |
+| Verified source | `87151af`: book-pane ownership and clarified C# style |
 | Compiler | SDK 11.0.100/C# 15; app/test runtime net10.0; nullable enabled; warnings are errors |
 | Release build | Zero warnings/errors |
 | Tests | 132 Core, 227 native GUI, 4 packaging, 16 CI policy/measurement/style checks passed |
@@ -44,7 +44,7 @@ Logs: `/workspace/work/bookproof-implementation/views-strict-build.log`,
 All four new resource-retirement/source-analysis cases pass. Supporting checks
 retain 92 icons and all 191 feature IDs; no feature ID is completed by cleanup.
 
-Most recently observed hosted source: `170b57b`, run `44089260443`; prepare failed
+Hosted source `87151af`, run `44108614128`: prepare failed
 with zero steps and test/desktop/release jobs skipped. Local results do not establish
 remote verification. Enable self-hosted mode only when both VMware guest runners
 are ready. Never install a runner on the host.
