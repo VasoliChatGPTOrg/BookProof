@@ -42,7 +42,7 @@ public static partial class SourceSearch
             var input = new NavigationInput( "Rendered search",
 valid.Select( d => new NavigationDocument( d.Path, d.Source, true ) ).ToArray(),
 resources.GetValueOrDefault( group.Key ) ?? new Dictionary<string, ImmutableArray<byte>>() );
-            using var map = new NavigationMap( group.Key == BookSide.Original ? input:null, group.Key == BookSide.Revision ? input:null, ct );
+            using var map = new NavigationMap( group.Key == BookSide.Original ? input : null, group.Key == BookSide.Revision ? input : null, ct );
             var text = map.ProjectionText( group.Key ) ?? "";
             foreach ( var ( offset, length ) in SearchMatches( text, query, settings, pattern, ct ) )
             {
@@ -53,7 +53,7 @@ resources.GetValueOrDefault( group.Key ) ?? new Dictionary<string, ImmutableArra
                         SkippedResources = skipped
                     };
                 var range = map.RangeAt( group.Key, offset, length );
-                if ( range is not { Truncated:false, Start.SourceOffset:{ } start, End.SourceOffset:{ } end } || !byPath.TryGetValue( range.Start.Path, out var document ) || end < start || length > 0 && end == start || end > document.Source.Length )
+                if ( range is not { Truncated: false, Start.SourceOffset: { } start, End.SourceOffset: { } end } || !byPath.TryGetValue( range.Start.Path, out var document ) || end < start || length > 0 && end == start || end > document.Source.Length )
                 {
                     unmapped ++;
                     continue;
@@ -67,7 +67,7 @@ resources.GetValueOrDefault( group.Key ) ?? new Dictionary<string, ImmutableArra
 
                 var excerptStart = Math.Max( 0, offset - 30 );
                 var excerptLength = Math.Min( text.Length - excerptStart, length + 60 );
-                var excerpt = new string( text.AsSpan( excerptStart, excerptLength ).ToArray().Select( c => char.IsControl( c ) ? ' ':c ).ToArray() );
+                var excerpt = new string( text.AsSpan( excerptStart, excerptLength ).ToArray().Select( c => char.IsControl( c ) ? ' ' : c ).ToArray() );
                 matches.Add( new( document, start, end - start, line + 1, start - starts[ line ] + 1, excerpt )
                 {
                     Selection = new( range.Start, range.End ),

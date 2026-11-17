@@ -71,7 +71,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "element-language" );
             using ( var model = new DesignDocument( buffer.Draft ) )
             {
-                Check( selectedTarget is { Document:false, LocalName:"h1", InheritedLanguage:"sr-Cyrl-RS" } && model.Blocks[ 0 ].GetAttribute( "lang" ) == "en-GB" && model.Blocks[ 0 ].GetAttribute( "xml:lang" ) == "en-GB",
+                Check( selectedTarget is { Document: false, LocalName: "h1", InheritedLanguage: "sr-Cyrl-RS" } && model.Blocks[ 0 ].GetAttribute( "lang" ) == "en-GB" && model.Blocks[ 0 ].GetAttribute( "xml:lang" ) == "en-GB",
 $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selectedTarget?.InheritedLanguage}; selection={studio.StyleSelection}; attributes=" + string.Join( ", ", model.Blocks[ 0 ].Attributes.Select( attribute => attribute.Name + "=" + attribute.Value ) ) );
             }
             studio.LanguageDialogOverride = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Unknown ) );
@@ -184,7 +184,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
             Find<Button>( dialog, "LanguageApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Check( dialog.IsVisible && Find<TextBlock>( dialog, "LanguageError" ).IsVisible && !result.IsCompleted );
             tag.Text = "SR-latn";
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 dialog.UpdateLayout();
@@ -332,7 +332,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
                 studio.UpdateLayout();
                 using var frame = studio.CaptureRenderedFrame();
                 Check( frame != null && features.GuideSegmentsDrawn > 0 && features.BracketRectanglesDrawn >= 2, "Missing actual indentation/matching decorations" );
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
                     frame!.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -421,10 +421,10 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
             studio.UpdateLayout();
             editor.TextArea.TextView.EnsureVisualLines();
             Check( editor.WordWrap && editor.TextArea.TextView.VisualLines.Any( line => line.TextLines.Count > 1 ) && studio.State.Flow == DocumentFlow.Continuous && studio.State.Scope == BookViewScope.EntireEpub );
-            var dialog = new SourceViewDialog( new( 13, 1, false, WordWrap:true, IndentationSize:8, TabsToSpaces:false, Folding:true, Guides:true, MatchBrackets:false ) );
+            var dialog = new SourceViewDialog( new( 13, 1, false, WordWrap: true, IndentationSize: 8, TabsToSpaces: false, Folding: true, Guides: true, MatchBrackets: false ) );
             dialog.Show( studio );
             Check( Find<CheckBox>( dialog, "SourceWordWrap" ).IsChecked == true && Find<ComboBox>( dialog, "SourceIndentationSize" ).SelectedItem is 8 && Find<CheckBox>( dialog, "SourceFolding" ).IsChecked == true && Find<CheckBox>( dialog, "SourceMatchBrackets" ).IsChecked == false && dialog.Content is Grid && dialog.GetVisualDescendants().OfType<ScrollViewer>().Any() );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 dialog.CaptureRenderedFrame()?.Save( Path.Combine( captures, "source-preferences.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -483,7 +483,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
                     pdf = SampleBytes( "source.pdf" );
                     var pdfPath = Path.Combine( inputs, "scan.pdf" );
                     File.WriteAllBytes( pdfPath, pdf );
-                    Pump( studio.LoadLivePdfAsync( pdf, "scan.pdf", sourcePath:pdfPath ) );
+                    Pump( studio.LoadLivePdfAsync( pdf, "scan.pdf", sourcePath: pdfPath ) );
                 }
                 studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
                 Execute( studio, "view-code" );
@@ -505,7 +505,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
                 Check( restored.State.Mode == WorkMode.Edit && restored.Session.Project.Before == null && restored.State.ActiveSide == BookSide.Revision && restored.State.ActivePath == "second.xhtml" && restored.State.Editor == EditorView.Code && !restored.Session.HasDrafts && !restored.Session.Dirty );
                 var reopened = restored.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
                 Check( reopened.Text == text && reopened.SelectionStart == 30 && reopened.SelectionLength == 7 && resources.All( r => restored.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-                Check( withPdf ? restored.Session.Project.PdfBytes!.SequenceEqual( pdf! ) && restored.Session.Project.PdfName == "scan.pdf":restored.Session.Project.PdfBytes == null );
+                Check( withPdf ? restored.Session.Project.PdfBytes!.SequenceEqual( pdf! ) && restored.Session.Project.PdfName == "scan.pdf" : restored.Session.Project.PdfBytes == null );
                 restored.CloseTestSession();
             }
         } );
@@ -552,7 +552,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
             var rejected = false;
             try
             {
-                Pump( studio.LoadProjectLiveAsync( path, confirmReplacement:true ) );
+                Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             }
             catch ( InvalidDataException ex )
             {
@@ -592,11 +592,11 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
                 rejected = false;
                 try
                 {
-                    Pump( studio.LoadProjectLiveAsync( path, confirmReplacement:true ) );
+                    Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
                 }
                 catch ( InvalidDataException ex )
                 {
-                    rejected = ex.Message.Contains( field == "null-anchor" ? "calibration anchor":field == "unknown-scope" ? "comparison scope":field );
+                    rejected = ex.Message.Contains( field == "null-anchor" ? "calibration anchor" : field == "unknown-scope" ? "comparison scope" : field );
                 }
                 Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor.SelectionStart == 8 && editor.SelectionLength == 3 && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
             }
@@ -605,7 +605,7 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
             rejected = false;
             try
             {
-                Pump( studio.LoadProjectLiveAsync( path, confirmReplacement:true ) );
+                Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             }
             catch ( Exception )
             {
@@ -619,10 +619,10 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
                         prompts ++;
                         return Task.FromResult( "cancel" );
                     };
-            Pump( studio.LoadProjectLiveAsync( path, confirmReplacement:true ) );
+            Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( prompts == 1 && ReferenceEquals( studio.Session, session ) && buffer.Draft == draft );
             studio.ConfirmChoiceOverride = () => Task.FromResult( "discard" );
-            Pump( studio.LoadProjectLiveAsync( path, confirmReplacement:true ) );
+            Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( !ReferenceEquals( studio.Session, session ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
@@ -716,11 +716,11 @@ $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selected
                 var rejected = false;
                 try
                 {
-                    Pump( extension == ".epub" ? studio.ExportRevisionToAsync( path ):studio.ExportValidationReportToAsync( path ) );
+                    Pump( extension == ".epub" ? studio.ExportRevisionToAsync( path ) : studio.ExportValidationReportToAsync( path ) );
                 }
                 catch ( InvalidOperationException ex )
                 {
-                    rejected = ex.Message.Contains( extension == ".epub" ? "separate reviewed copy":"different path" );
+                    rejected = ex.Message.Contains( extension == ".epub" ? "separate reviewed copy" : "different path" );
                 }
                 Check( rejected && buffer.Modified && buffer.Draft == draft && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == committed && original.SequenceEqual( File.ReadAllBytes( path ) ) );
                 studio.CloseTestSession();

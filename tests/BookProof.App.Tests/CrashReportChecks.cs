@@ -55,7 +55,7 @@ internal static class CrashReportChecks
 
     internal static void Check( string scenario, string root, bool blockedPrimary = false )
     {
-        var directory = Path.Combine( root, "crash-" + scenario + ( blockedPrimary ? "-fallback":"" ) );
+        var directory = Path.Combine( root, "crash-" + scenario + ( blockedPrimary ? "-fallback" : "" ) );
         Directory.CreateDirectory( directory );
         var primary = Path.Combine( directory, "app" );
         var fallback = Path.Combine( directory, "fallback" );
@@ -102,7 +102,7 @@ internal static class CrashReportChecks
             process.Kill( true );
             throw new TimeoutException( "Crash probe timed out: " + scenario );
         }
-        var files = Directory.GetFiles( blockedPrimary ? fallback:primary, "BookProof-crash-*.txt" );
+        var files = Directory.GetFiles( blockedPrimary ? fallback : primary, "BookProof-crash-*.txt" );
         if ( files.Length != 1 )
         {
             throw new Exception( $"Expected one crash report for {scenario}; got {files.Length}. {error.GetAwaiter().GetResult()}" );
@@ -140,7 +140,7 @@ internal static class CrashReportChecks
             throw new Exception( "Background thread hook did not record the failure." );
         }
 
-        if ( scenario == "task" ? ( process.ExitCode != 0 || !report.Contains( "Process terminating: False" ) ):process.ExitCode == 0 )
+        if ( scenario == "task" ? ( process.ExitCode != 0 || !report.Contains( "Process terminating: False" ) ) : process.ExitCode == 0 )
         {
             throw new Exception( "Unexpected crash probe exit state: " + scenario + " " + process.ExitCode );
         }

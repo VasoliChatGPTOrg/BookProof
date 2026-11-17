@@ -92,7 +92,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                 double Linear( byte value )
                 {
                     var channel = value / 255d;
-                    return channel <= .04045 ? channel / 12.92:Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
+                    return channel <= .04045 ? channel / 12.92 : Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
                 }
                 double Light( Avalonia.Media.Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
                 var a = Light( first );
@@ -121,7 +121,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             studio.UpdateLayout();
             var map = studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Single();
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( map.Tag is DocumentLocation { Side:BookSide.Revision, Path:"book.xhtml" } && map.Bounds.Width == 16 && map.Bounds.Height <= 320 && map.Bounds.Height > 0 );
+            Check( map.Tag is DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" } && map.Bounds.Width == 16 && map.Bounds.Height <= 320 && map.Bounds.Height > 0 );
             var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( map );
             Check( peer != null && peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
             foreach ( var theme in new[] { "theme-dark", "theme-light" } )
@@ -205,7 +205,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                     double Linear( byte value )
                     {
                         var channel = value / 255d;
-                        return channel <= .04045 ? channel / 12.92:Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
+                        return channel <= .04045 ? channel / 12.92 : Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
                     }
                     double Light( Avalonia.Media.Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
                     var a = Light( ink );
@@ -483,7 +483,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                 double Linear( byte value )
                 {
                     var x = value / 255d;
-                    return x <= .04045 ? x / 12.92:Math.Pow( ( x + .055 ) / 1.055, 2.4 );
+                    return x <= .04045 ? x / 12.92 : Math.Pow( ( x + .055 ) / 1.055, 2.4 );
                 }
                 return .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
             }
@@ -519,7 +519,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                     studio.UpdateLayout();
                     Check( logo.Bounds.Width == size && logo.Bounds.Height == size && mark.Bounds.Width > 0 && mark.Bounds.Height > 0 );
                 }
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
                     studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "brand-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );

@@ -19,7 +19,7 @@ async ( _, e ) =>
             if ( command && e.KeyModifiers.HasFlag( KeyModifiers.Shift ) && !e.KeyModifiers.HasFlag( KeyModifiers.Alt ) && e.Key is Key.PageUp or Key.PageDown )
             {
                 e.Handled = true;
-                DocumentTabActionTask = ExecuteAsync( e.Key == Key.PageUp ? "move-tab-left":"move-tab-right" );
+                DocumentTabActionTask = ExecuteAsync( e.Key == Key.PageUp ? "move-tab-left" : "move-tab-right" );
                 await DocumentTabActionTask;
                 return;
             }
@@ -89,7 +89,7 @@ true );
             var draft = buffer?.Draft;
             if ( buffer?.Modified == true )
             {
-                var choice = CloseDocumentChoiceOverride != null ? await CloseDocumentChoiceOverride( location ):await ShowCloseDocumentDialogAsync( location );
+                var choice = CloseDocumentChoiceOverride != null ? await CloseDocumentChoiceOverride( location ) : await ShowCloseDocumentDialogAsync( location );
                 if ( _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, Session.BookFor( location.Side ) ) || buffer.Revision != revision || buffer.Draft != draft || FileWriteInProgress )
                 {
                     GlobalStatus.Text = "The document changed while the close prompt was open. Close canceled.";
@@ -135,7 +135,7 @@ true );
 
             if ( State.ActiveSide == location.Side && State.ActivePath == location.Path )
             {
-                State.ActivePath = paths.Count == 0 ? null:paths[ Math.Min( index, paths.Count - 1 ) ];
+                State.ActivePath = paths.Count == 0 ? null : paths[ Math.Min( index, paths.Count - 1 ) ];
             }
 
             if ( State.ActiveSide == location.Side && State.ActivePath is { } next )
@@ -270,7 +270,7 @@ true );
         tab.ContextMenu.Items.Add( right );
         tab.ContextMenu.Opening += ( _, _ ) =>
         {
-            var paths = Session.BookFor( location.Side ) is { } book ? State.OpenDocumentPathsFor( location.Side, book ):[];
+            var paths = Session.BookFor( location.Side ) is { } book ? State.OpenDocumentPathsFor( location.Side, book ) : [];
             var index = paths.ToList().IndexOf( location.Path );
             left.IsEnabled = !FileWriteInProgress && !_closingDocument && index > 0;
             right.IsEnabled = !FileWriteInProgress && !_closingDocument && index >= 0 && index < paths.Count - 1;

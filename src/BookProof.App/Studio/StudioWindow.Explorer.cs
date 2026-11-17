@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
             selected = null;
         }
 
-        selected ??= State.ActivePath == null ? null:new DocumentLocation( State.ActiveSide, State.ActivePath );
+        selected ??= State.ActivePath == null ? null : new DocumentLocation( State.ActiveSide, State.ActivePath );
         tree.Items.Clear();
         TreeViewItem Branch( string text, string key, bool defaultExpanded = false, int depth = 2 )
         {
@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
                 Header = text,
                 HeaderTemplate = TreeChromeHeader( tree, depth ),
                 Tag = key,
-                IsExpanded = initial ? defaultExpanded:expanded.Contains( key )
+                IsExpanded = initial ? defaultExpanded : expanded.Contains( key )
             };
             ToolTip.SetTip( branch, text );
             return branch;
@@ -65,25 +65,25 @@ public sealed partial class StudioWindow
         {
             if ( book == null )
                 continue;
-            var root = Branch( side + " · " + book.Name + ( side == BookSide.Original ? " · Read-only":"" ), side + ":root", true, 1 );
-            AutomationProperties.SetName( root, side + " book " + book.Name + ( side == BookSide.Original ? ", read only":"" ) );
+            var root = Branch( side + " · " + book.Name + ( side == BookSide.Original ? " · Read-only" : "" ), side + ":root", true, 1 );
+            AutomationProperties.SetName( root, side + " book " + book.Name + ( side == BookSide.Original ? ", read only" : "" ) );
             var catalog = book.GetResourceCatalog();
             foreach ( var group in Enum.GetValues<ResourceGroup>() )
             {
                 var resources = catalog.Where( r => r.Group == group ).ToArray();
-                var label = group == ResourceGroup.Package ? "Package and navigation":group.ToString();
+                var label = group == ResourceGroup.Package ? "Package and navigation" : group.ToString();
                 var folder = Branch( $"{label} ({resources.Length})", side + ":group:" + group, group == ResourceGroup.Text );
                 foreach ( var resource in resources )
                 {
                     var location = new DocumentLocation( side, resource.Path );
                     var readOnly = side == BookSide.Original || !resource.IsContent;
-                    var role = readOnly ? "Read-only":"Editable revision";
-                    var title = ( resource.SpineIndex is { } index ? $"{index:00} · ":resource.IsContent ? "Auxiliary · ":"" ) + resource.Path;
+                    var role = readOnly ? "Read-only" : "Editable revision";
+                    var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? "Auxiliary · " : "" ) + resource.Path;
                     var file = new TreeViewItem
                     {
                         Header = title,
                         HeaderTemplate = TreeChromeHeader( tree, 3 ),
-                        Tag = resource.IsText ? ( object ) location:new ExplorerResource( side, resource.Path ),
+                        Tag = resource.IsText ? ( object ) location : new ExplorerResource( side, resource.Path ),
                         IsExpanded = expanded.Contains( location )
                     };
                     var description = $"{side} · {resource.Path} · {role} · {resource.MediaType} · {resource.ByteLength:N0} committed bytes";
@@ -108,7 +108,7 @@ mark.Label,
                             AutomationProperties.SetName( heading, $"{side} · {resource.Path} · {mark.Label} · source line {mark.Line} · {role}" );
                             file.Items.Add( heading );
                             ToolTip.SetTip( heading,
-mark.Kind == SourceLandmarkKind.PrintedPage ? $"Printed EPUB label: {mark.PrintedLabel}. This is not an editor sheet or physical PDF index.\n{resource.Path} · source line {mark.Line}":$"{mark.Label}\n{resource.Path} · source line {mark.Line}" );
+mark.Kind == SourceLandmarkKind.PrintedPage ? $"Printed EPUB label: {mark.PrintedLabel}. This is not an editor sheet or physical PDF index.\n{resource.Path} · source line {mark.Line}" : $"{mark.Label}\n{resource.Path} · source line {mark.Line}" );
                         }
                     }
                     folder.Items.Add( file );

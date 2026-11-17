@@ -39,7 +39,7 @@ public static class SourceFormatting
     public static FormattedSource FormatXhtml( string source )
     {
         SourceBuffer.ValidateXhtml( source );
-        var eol = source.Contains( "\r\n", StringComparison.Ordinal ) ? "\r\n":"\n";
+        var eol = source.Contains( "\r\n", StringComparison.Ordinal ) ? "\r\n" : "\n";
         var output = new StringBuilder( source.Length );
         var edits = new List<SourceFormatEdit>();
         var depth = 0;
@@ -70,13 +70,13 @@ public static class SourceFormatting
                 }
 
                 var empty = raw.EndsWith( "/>", StringComparison.Ordinal );
-                var tail = empty ? "/>":">";
+                var tail = empty ? "/>" : ">";
                 var formatted = new StringBuilder( raw[ .. nameEnd ] );
                 var tokens = new List<SourceFormatToken> { new( 0, 0, nameEnd ) };
                 var attributes = Attributes.Matches( raw[ nameEnd .. ] ).Cast<Match>().ToArray();
                 foreach ( var attribute in attributes )
                 {
-                    formatted.Append( attributes.Length > 1 ? eol + new string( ' ', Math.Min( depth + 1, 24 ) * 2 ):" " );
+                    formatted.Append( attributes.Length > 1 ? eol + new string( ' ', Math.Min( depth + 1, 24 ) * 2 ) : " " );
                     tokens.Add( new( nameEnd + attribute.Index, formatted.Length, attribute.Length ) );
                     formatted.Append( attribute.Value );
                 }

@@ -17,7 +17,7 @@ internal sealed class BookSnapshot
         _name = book.Name;
         _sourcePath = book.SourcePath;
         _epub = book.IsEpub;
-        _main = book.IsEpub ? "":book.Documents[ 0 ].Path;
+        _main = book.IsEpub ? "" : book.Documents[ 0 ].Path;
         _resources = resources;
         _metadata = book.Metadata.ToArray();
         _warnings = book.ImportWarnings.ToArray();

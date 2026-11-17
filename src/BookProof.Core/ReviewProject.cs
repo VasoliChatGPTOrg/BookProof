@@ -48,7 +48,7 @@ public sealed class ReviewProject
         await OutputFile.WriteAsync( path,
 async output =>
         {
-            using var zip = new ZipArchive( output, ZipArchiveMode.Create, leaveOpen:true );
+            using var zip = new ZipArchive( output, ZipArchiveMode.Create, leaveOpen: true );
             var workspace = WorkspaceState.Restore( Workspace, Before, After, PdfBytes != null );
             var written = new HashSet<string>( StringComparer.Ordinal );
             var manifest = new ProjectManifest( CurrentVersion, Before?.Name, After?.Name, PdfName, PdfPage, Options, Profile, PageMapping, Reviewed, JsonSerializer.SerializeToElement( workspace, ValidationProfile.JsonOptions ), PdfRegions, PdfVerifications )
@@ -66,7 +66,7 @@ async output =>
                 await Write( "after.bin", await After.ExportBytesAsync() );
             }
 
-            if ( Before is { IsEpub:false } )
+            if ( Before is { IsEpub: false } )
             {
                 foreach ( var ( name, data ) in Before.Resources.Where( r => r.Key != Before.Documents[ 0 ].Path ) )
                 {
@@ -74,7 +74,7 @@ async output =>
                 }
             }
 
-            if ( After is { IsEpub:false } )
+            if ( After is { IsEpub: false } )
             {
                 foreach ( var ( name, data ) in After.Resources.Where( r => r.Key != After.Documents[ 0 ].Path ) )
                 {
@@ -99,7 +99,7 @@ async output =>
                     throw new InvalidDataException( "A retained project attachment conflicts with a current entry: " + name );
                 }
 
-                var entry = zip.CreateEntry( name, name == "project.json" ? CompressionLevel.Optimal:CompressionLevel.NoCompression );
+                var entry = zip.CreateEntry( name, name == "project.json" ? CompressionLevel.Optimal : CompressionLevel.NoCompression );
                 await using var stream = entry.Open();
                 await stream.WriteAsync( data );
             }
@@ -224,7 +224,7 @@ async output =>
             ( "after-assets/", project.After )
         } )
         {
-            if ( book is { IsEpub:false } )
+            if ( book is { IsEpub: false } )
             {
                 foreach ( var entry in zip.Entries.Where( x => x.FullName.StartsWith( prefix ) && !x.FullName.EndsWith( '/' ) ) )
                 {
@@ -240,7 +240,7 @@ async output =>
 
         project.PdfBytes = await Read( "source.pdf" );
         WorkspaceState? saved = null;
-        if ( manifest.Workspace is { ValueKind:JsonValueKind.Object } settings )
+        if ( manifest.Workspace is { ValueKind: JsonValueKind.Object } settings )
         {
             try
             {
@@ -263,7 +263,7 @@ async output =>
                 project.LoadWarnings.Add( "Invalid workspace settings; default views were restored." );
             }
         }
-        else if ( manifest.Workspace is { ValueKind:not JsonValueKind.Null } )
+        else if ( manifest.Workspace is { ValueKind: not JsonValueKind.Null } )
         {
             project.LoadWarnings.Add( "Invalid workspace settings; default views were restored." );
         }

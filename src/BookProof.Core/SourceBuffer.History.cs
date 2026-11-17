@@ -37,7 +37,7 @@ public sealed partial class SourceBuffer
             _historyBytes -= _history[ i ].Bytes;
             _history.RemoveAt( i );
         }
-        var edit = Difference( before, Draft, beforeXhtml, _requireXhtml, beforePreview, Error == null ? null:ValidPreview );
+        var edit = Difference( before, Draft, beforeXhtml, _requireXhtml, beforePreview, Error == null ? null : ValidPreview );
         _history.Add( edit );
         _historyBytes += edit.Bytes;
         _historyPosition ++;
@@ -62,25 +62,25 @@ public sealed partial class SourceBuffer
             throw new InvalidOperationException( "The original is read only." );
         }
 
-        if ( redo ? !CanRedo:!CanUndo )
+        if ( redo ? !CanRedo : !CanUndo )
             return false;
-        var edit = _history[ redo ? _historyPosition:_historyPosition - 1 ];
-        var expected = redo ? edit.Removed:edit.Inserted;
-        var replacement = redo ? edit.Inserted:edit.Removed;
+        var edit = _history[ redo ? _historyPosition : _historyPosition - 1 ];
+        var expected = redo ? edit.Removed : edit.Inserted;
+        var replacement = redo ? edit.Inserted : edit.Removed;
         if ( edit.Offset > Draft.Length - expected.Length || !Draft.AsSpan( edit.Offset, expected.Length ).SequenceEqual( expected ) )
         {
             throw new InvalidOperationException( "Draft history no longer matches the source." );
         }
 
         Draft = Draft.Remove( edit.Offset, expected.Length ).Insert( edit.Offset, replacement );
-        _requireXhtml = redo ? edit.AfterXhtml:edit.BeforeXhtml;
-        if ( ( redo ? edit.AfterPreview:edit.BeforePreview ) is { } preview )
+        _requireXhtml = redo ? edit.AfterXhtml : edit.BeforeXhtml;
+        if ( ( redo ? edit.AfterPreview : edit.BeforePreview ) is { } preview )
         {
             ValidPreview = preview;
         }
 
         ValidateCurrent();
-        _historyPosition += redo ? 1:- 1;
+        _historyPosition += redo ? 1 : - 1;
         Revision ++;
         Changed?.Invoke( this, EventArgs.Empty );
         return true;

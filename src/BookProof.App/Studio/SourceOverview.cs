@@ -7,7 +7,7 @@ using TextEditor = AvaloniaEdit.TextEditor;
 namespace BookProof.App;
 
 /// <summary>A bounded, view-only source line map. It never writes or normalizes document text.</summary>
-internal sealed class SourceOverview:Control, IDisposable
+internal sealed class SourceOverview : Control, IDisposable
 {
     public static readonly StyledProperty<IBrush?> SurfaceProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Surface ) );
     public static readonly StyledProperty<IBrush?> DensityProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Density ) );
@@ -71,7 +71,7 @@ internal sealed class SourceOverview:Control, IDisposable
     }
     private void UpdateDescription()
     {
-        var text = $"{_buffer.Side} · {_buffer.Path} · source overview · {_editor.Document.LineCount} lines · caret line {_editor.TextArea.Caret.Line}" + ( _buffer.Diagnostic is { } error ? $" · syntax error at line {error.Line}":"" ) + ( _buffer.ReadOnly ? " · read-only":"" );
+        var text = $"{_buffer.Side} · {_buffer.Path} · source overview · {_editor.Document.LineCount} lines · caret line {_editor.TextArea.Caret.Line}" + ( _buffer.Diagnostic is { } error ? $" · syntax error at line {error.Line}" : "" ) + ( _buffer.ReadOnly ? " · read-only" : "" );
         AutomationProperties.SetName( this, text );
         AutomationProperties.SetHelpText( this, "Click to select a source line. Up/Down, Page Up/Page Down, Home and End navigate lines. The map is not a printed-page or PDF map." );
         ToolTip.SetTip( this, text );
@@ -79,7 +79,7 @@ internal sealed class SourceOverview:Control, IDisposable
     protected override Size MeasureOverride( Size availableSize )
     {
         var height = Math.Min( 320, Math.Max( 60, _editor.Document.LineCount * 3d ) );
-        return new( 16, double.IsFinite( availableSize.Height ) ? Math.Min( height, availableSize.Height ):height );
+        return new( 16, double.IsFinite( availableSize.Height ) ? Math.Min( height, availableSize.Height ) : height );
     }
     protected override void OnPropertyChanged( AvaloniaPropertyChangedEventArgs change )
     {
@@ -113,7 +113,7 @@ new Rect( 2, ( line - .5 ) * height / count, Math.Max( 1, ( width - 4 ) * Math.M
         }
         var caret = ( _editor.TextArea.Caret.Line - .5 ) * height / count;
         context.DrawRectangle( null,
-Accent == null ? null:new Pen( Accent, 1.5 ),
+Accent == null ? null : new Pen( Accent, 1.5 ),
 new Rect( 1, Math.Clamp( caret - 2, 0, Math.Max( 0, height - 4 ) ), Math.Max( 0, width - 2 ), 4 ) );
         if ( _buffer.Diagnostic is { } diagnostic && Error != null )
         {

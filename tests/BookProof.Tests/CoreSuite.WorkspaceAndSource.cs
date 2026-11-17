@@ -164,7 +164,7 @@ async () =>
         await Test( "Committed history enforces shared entry and byte budgets while retaining the nearest snapshot",
 async () =>
         {
-            var session = new EditingSession( historyLimit:2 );
+            var session = new EditingSession( historyLimit: 2 );
             session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             for ( var round = 0; round < 3; round ++ )
@@ -178,7 +178,7 @@ async () =>
             Check( !session.CanUndo && session.CanRedo && buffer.Draft.Contains( "round0" ) && !buffer.Draft.Contains( "round1" ) );
             await session.RedoAsync();
             Check( buffer.Draft.Contains( "round1" ) && !buffer.Draft.Contains( "round2" ) && session.HistoryCount == 2 );
-            var bounded = new EditingSession( historyByteLimit:1 );
+            var bounded = new EditingSession( historyByteLimit: 1 );
             bounded.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
             var draft = bounded.Open( BookSide.Revision, "book.xhtml" );
             for ( var round = 0; round < 3; round ++ )
@@ -189,7 +189,7 @@ async () =>
             Check( bounded.HistoryCount == 1 && bounded.TrimmedHistoryCount == 2 );
             await bounded.UndoAsync();
             Check( !bounded.CanUndo && bounded.CanRedo && !draft.Draft.Contains( "budget2" ) );
-            var growing = new EditingSession( historyByteLimit:50_000 );
+            var growing = new EditingSession( historyByteLimit: 50_000 );
             growing.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
             var current = growing.Open( BookSide.Revision, "book.xhtml" );
             for ( var round = 0; round < 2; round ++ )
@@ -206,7 +206,7 @@ async () =>
             var invalid = false;
             try
             {
-                _ = new EditingSession( historyByteLimit:0 );
+                _ = new EditingSession( historyByteLimit: 0 );
             }
             catch ( ArgumentOutOfRangeException error )
             {
@@ -227,7 +227,7 @@ async () =>
             var version = session.ChangeVersion;
             buffer.Discard();
             Check( session.ChangeVersion == version + 1 && !session.HasDrafts && buffer.Draft == original );
-            Check( session.Buffers is ICollection<SourceBuffer> { IsReadOnly:true } );
+            Check( session.Buffers is ICollection<SourceBuffer> { IsReadOnly: true } );
             session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
             var detachedVersion = session.ChangeVersion;
             buffer.Update( original + "<!-- detached -->" );
@@ -344,7 +344,7 @@ async () =>
         await Test( "Explicit empty document lists preserve closed views while retaining resources and inactive editor context",
 async () =>
         {
-            var book = await Html( "<p>Retained book.</p>", name:"closed.html" );
+            var book = await Html( "<p>Retained book.</p>", name: "closed.html" );
             var state = new WorkspaceState
             {
                 Mode = WorkMode.Compare,
@@ -525,7 +525,7 @@ async () =>
                     }
                     catch ( InvalidDataException ex )
                     {
-                        rejected = ex.Message.Contains( field == "null-anchor" ? "calibration anchor":field == "unknown-scope" ? "comparison scope":field ) && ex.Message.Contains( "not been opened or changed" );
+                        rejected = ex.Message.Contains( field == "null-anchor" ? "calibration anchor" : field == "unknown-scope" ? "comparison scope" : field ) && ex.Message.Contains( "not been opened or changed" );
                     }
                     Check( rejected && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ), field );
                 }
@@ -764,7 +764,7 @@ async () =>
             var canceled = false;
             try
             {
-                SourceLanguage.Describe( source, 0, 0, ct:new CancellationToken( true ) );
+                SourceLanguage.Describe( source, 0, 0, ct: new CancellationToken( true ) );
             }
             catch ( OperationCanceledException )
             {
@@ -823,7 +823,7 @@ async () =>
             var canceled = false;
             try
             {
-                SourceLayout.Analyze( large, ct:new CancellationToken( true ) );
+                SourceLayout.Analyze( large, ct: new CancellationToken( true ) );
             }
             catch ( OperationCanceledException )
             {
@@ -900,13 +900,13 @@ async () =>
                     var project = new ReviewProject
                     {
                         Before = before,
-                        After = hasRevision ? revision:null,
-                        PdfBytes = hasPdf ? pdf:null,
-                        PdfName = hasPdf ? "scan.pdf":null,
+                        After = hasRevision ? revision : null,
+                        PdfBytes = hasPdf ? pdf : null,
+                        PdfName = hasPdf ? "scan.pdf" : null,
                         Workspace = new()
                         {
-                            Mode = before == null ? WorkMode.Edit:WorkMode.Compare,
-                            ActiveSide = hasRevision ? BookSide.Revision:BookSide.Original
+                            Mode = before == null ? WorkMode.Edit : WorkMode.Compare,
+                            ActiveSide = hasRevision ? BookSide.Revision : BookSide.Original
                         },
                         Reviewed = [ "proof-state" ]
                     };
@@ -932,7 +932,7 @@ async () =>
                         Check( pair.Item2!.Name == pair.Item1.Name && pair.Item2.IsEpub == pair.Item1.IsEpub && pair.Item2.SourcePath == null && pair.Item1.Resources.Count == pair.Item2.Resources.Count && pair.Item1.Resources.All( r => pair.Item2.Resources[ r.Key ].SequenceEqual( r.Value ) ),
         name + " resource bytes" );
                     }
-                    Check( project.PdfBytes == null ? loaded.PdfBytes == null:loaded.PdfBytes!.SequenceEqual( pdf ) && loaded.PdfName == "scan.pdf", name + " PDF" );
+                    Check( project.PdfBytes == null ? loaded.PdfBytes == null : loaded.PdfBytes!.SequenceEqual( pdf ) && loaded.PdfName == "scan.pdf", name + " PDF" );
                     if ( project.Before == html )
                     {
                         Check( !TextProjection.Build( loaded.Before!, new CompareOptions() ).Text.Contains( "Hidden original" ) && loaded.Before!.Resources.ContainsKey( "assets/pixel.png" ) );
@@ -1037,7 +1037,7 @@ async () =>
 
                         if ( kind is "duplicate-entry" or "unsafe-entry" )
                         {
-                            using var output = zip.CreateEntry( kind == "duplicate-entry" ? "project.json":"../outside.txt" ).Open();
+                            using var output = zip.CreateEntry( kind == "duplicate-entry" ? "project.json" : "../outside.txt" ).Open();
                             output.WriteByte( 42 );
                         }
                     }
@@ -1249,10 +1249,10 @@ async () =>
             var link = SourceNavigation.ReferenceAt( xml, xml.IndexOf( "next", StringComparison.Ordinal ) );
             Check( link.Value == "next.xhtml?x=1&y=2#n" && xml.Substring( link.Range.Offset, link.Range.Length ) == "next.xhtml?x=1&amp;y=2#n" );
             var html = "<HTML><body><A HREF=next.xhtml#p>next<script>const x=\"href='fake'\";</script>";
-            Check( SourceNavigation.ReferenceAt( html, html.IndexOf( "next.xhtml", StringComparison.Ordinal ), html:true ).Value == "next.xhtml#p" );
+            Check( SourceNavigation.ReferenceAt( html, html.IndexOf( "next.xhtml", StringComparison.Ordinal ), html: true ).Value == "next.xhtml#p" );
             var css = "/* url(fake) */ a{content:'url(fake)';background:url( '../images/a b.png' )} @import \"theme.css\";";
-            Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "../images", StringComparison.Ordinal ), css:true ).Value == "../images/a b.png" );
-            Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "theme.css", StringComparison.Ordinal ), css:true ).Value == "theme.css" );
+            Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "../images", StringComparison.Ordinal ), css: true ).Value == "../images/a b.png" );
+            Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "theme.css", StringComparison.Ordinal ), css: true ).Value == "theme.css" );
             foreach ( var tuple in new[]
             {
                 ( "<r xml:base='other/'><a href='next'/></r>", "next", false, false ),
@@ -1311,7 +1311,7 @@ async () =>
             var text = "<r>\r\n<p id='a b' title='>'>Text</p></r>";
             var range = SourceNavigation.FindId( text, "a b" );
             Check( text.Substring( range.Offset, range.Length ) == "<p id='a b' title='>'>" );
-            Check( SourceNavigation.FindId( "<HTML><P ID=foo>hello", "foo", html:true ).Offset == 6 );
+            Check( SourceNavigation.FindId( "<HTML><P ID=foo>hello", "foo", html: true ).Offset == 6 );
             foreach ( var source in new[] { "<r/>", "<r><p id='a'/><p id='a'/></r>" } )
             {
                 var rejected = false;

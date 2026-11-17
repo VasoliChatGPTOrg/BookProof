@@ -7,7 +7,7 @@ namespace BookProof.App;
 
 internal sealed record CommandMatch( string Id, string Title, string Category, string? Shortcut, string? DisabledReason );
 
-internal sealed class CommandPaletteWindow:StudioDialog
+internal sealed class CommandPaletteWindow : StudioDialog
 {
     internal TextBox Query { get; }
     internal ListBox Results { get; }
@@ -50,8 +50,8 @@ internal sealed class CommandPaletteWindow:StudioDialog
         void Refresh()
         {
             Results.ItemsSource = search( Query.Text ?? "" );
-            Results.SelectedIndex = Results.ItemCount > 0 ? 0:- 1;
-            _hint.Text = Results.ItemCount == 0 ? "No matching commands":"Enter runs the selected command · Esc closes";
+            Results.SelectedIndex = Results.ItemCount > 0 ? 0 : - 1;
+            _hint.Text = Results.ItemCount == 0 ? "No matching commands" : "Enter runs the selected command · Esc closes";
         }
         Query.TextChanged += ( _, _ ) => Refresh();
         KeyDown += ( _, e ) =>
@@ -70,7 +70,7 @@ internal sealed class CommandPaletteWindow:StudioDialog
             {
                 e.Handled = true;
                 Results.Focus();
-                Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1:- 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
+                Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1 : - 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
             }
         };
         Results.DoubleTapped += ( _, _ ) => Choose();
@@ -100,7 +100,7 @@ internal sealed class CommandPaletteWindow:StudioDialog
         {
             ColumnDefinitions = new( "*,Auto" ),
             Margin = new Thickness( 8, 6 ),
-            Opacity = command.DisabledReason == null ? 1:.55
+            Opacity = command.DisabledReason == null ? 1 : .55
         };
         var title = new TextBlock
         {

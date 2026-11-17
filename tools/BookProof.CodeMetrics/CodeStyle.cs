@@ -23,7 +23,7 @@ internal static class CodeStyle
         using var workspace = new AdhocWorkspace( MefHostServices.Create( assemblies ) );
         var project = workspace.AddProject( "Repository style", LanguageNames.CSharp )
             .WithParseOptions( new CSharpParseOptions( LanguageVersion.CSharp15 ) )
-            .AddAnalyzerConfigDocument( ".editorconfig", SourceText.From( File.ReadAllText( Path.Combine( root, ".editorconfig" ) ) ), filePath:Path.Combine( root, ".editorconfig" ) ).Project;
+            .AddAnalyzerConfigDocument( ".editorconfig", SourceText.From( File.ReadAllText( Path.Combine( root, ".editorconfig" ) ) ), filePath: Path.Combine( root, ".editorconfig" ) ).Project;
         var changed = 0;
         foreach ( var directory in new[] { "src", "tests", "tools" }.Select( folder => Path.Combine( root, folder ) ).Where( Directory.Exists ) )
         {
@@ -31,7 +31,7 @@ internal static class CodeStyle
             .Where( path => !path.Split( Path.DirectorySeparatorChar ).Any( part => part is "bin" or "obj" or "Assets" ) ) )
             {
                 var original = File.ReadAllText( path );
-                var document = project.AddDocument( Path.GetFileName( path ), SourceText.From( original ), filePath:path );
+                var document = project.AddDocument( Path.GetFileName( path ), SourceText.From( original ), filePath: path );
                 var syntax = await document.GetSyntaxRootAsync() ?? throw new InvalidDataException( path );
                 var output = original;
                 var stable = false;
@@ -94,8 +94,8 @@ internal static class CodeStyle
                 File.WriteAllText( path, output );
             }
         }
-        Console.WriteLine( $"{changed} source files {( write ? "formatted":"need formatting" )}." );
-        return write || changed == 0 ? 0:1;
+        Console.WriteLine( $"{changed} source files {( write ? "formatted" : "need formatting" )}." );
+        return write || changed == 0 ? 0 : 1;
     }
 
     private static IEnumerable<( int Kind, string Text )> WithoutBraces( SyntaxNode root )
@@ -117,7 +117,7 @@ internal static class CodeStyle
             var between = text.Substring( start, length );
             if ( between.Any( character => !char.IsWhiteSpace( character ) ) )
                 continue;
-            var gap = EmptyPair( left, right ) ? "":InlineGap( left, right, between ) ?? BraceGap( left, right, source );
+            var gap = EmptyPair( left, right ) ? "" : InlineGap( left, right, between ) ?? BraceGap( left, right, source );
             if ( gap == null && !between.Contains( '\n' ) && !between.Contains( '\r' ) )
             {
                 gap = Gap( left, right );
@@ -160,10 +160,10 @@ internal static class CodeStyle
         if ( container == null || !( container.Span.Contains( left.Span ) || right.IsKind( SyntaxKind.OpenBraceToken ) ) )
             return null;
         if ( container is AccessorListSyntax )
-            return right.IsKind( SyntaxKind.SemicolonToken ) ? "":" ";
+            return right.IsKind( SyntaxKind.SemicolonToken ) ? "" : " ";
         if ( left.IsKind( SyntaxKind.OpenBraceToken ) || right.IsKind( SyntaxKind.OpenBraceToken ) || right.IsKind( SyntaxKind.CloseBraceToken ) )
             return " ";
-        return between.Contains( '\n' ) ? Gap( left, right ) ?? ( right.IsKind( SyntaxKind.CommaToken ) ? "":" " ):null;
+        return between.Contains( '\n' ) ? Gap( left, right ) ?? ( right.IsKind( SyntaxKind.CommaToken ) ? "" : " " ) : null;
     }
 
     private static bool EmptyPair( SyntaxToken left, SyntaxToken right ) =>
@@ -176,9 +176,9 @@ internal static class CodeStyle
         {
             var line = source.Lines.GetLineFromPosition( target.SpanStart );
             var prefix = source.ToString( Microsoft.CodeAnalysis.Text.TextSpan.FromBounds( line.Start, target.SpanStart ) );
-            return prefix.All( char.IsWhiteSpace ) ? prefix.Length:- 1;
+            return prefix.All( char.IsWhiteSpace ) ? prefix.Length : - 1;
         }
-        if ( token.Parent is InitializerExpressionSyntax { Parent:AssignmentExpressionSyntax assignment } )
+        if ( token.Parent is InitializerExpressionSyntax { Parent: AssignmentExpressionSyntax assignment } )
         {
             return text.Lines.GetLineFromPosition( assignment.Left.SpanStart ).ToString().TakeWhile( char.IsWhiteSpace ).Count();
         }
@@ -221,7 +221,7 @@ internal static class CodeStyle
         return null;
     }
 
-    private static bool Unspaced( SyntaxToken token ) => token.Kind() is SyntaxKind.DotToken or SyntaxKind.ColonToken or
+    private static bool Unspaced( SyntaxToken token ) => token.Kind() is SyntaxKind.DotToken or
         SyntaxKind.ColonColonToken or SyntaxKind.MinusGreaterThanToken;
 
     private static bool BinaryOperator( SyntaxToken token ) => token.Parent switch
@@ -229,24 +229,24 @@ internal static class CodeStyle
         BinaryExpressionSyntax expression => expression.OperatorToken == token,
         AssignmentExpressionSyntax expression => expression.OperatorToken == token,
         EqualsValueClauseSyntax expression => expression.EqualsToken == token,
-        ConditionalExpressionSyntax expression => expression.QuestionToken == token,
+        ConditionalExpressionSyntax expression => expression.QuestionToken == token || expression.ColonToken == token,
         RangeExpressionSyntax expression => expression.OperatorToken == token,
         SpreadElementSyntax expression => expression.OperatorToken == token,
         OperatorDeclarationSyntax declaration => declaration.OperatorToken == token,
         _ => false
     };
 
-    private sealed class LayoutDelimiters:CSharpSyntaxRewriter
+    private sealed class LayoutDelimiters : CSharpSyntaxRewriter
     {
         private static SyntaxTriviaList NewLine( SyntaxTriviaList trivia )
-            => trivia.Any( item => item.IsKind( SyntaxKind.EndOfLineTrivia ) ) ? trivia:trivia.Add( SyntaxFactory.ElasticLineFeed );
+            => trivia.Any( item => item.IsKind( SyntaxKind.EndOfLineTrivia ) ) ? trivia : trivia.Add( SyntaxFactory.ElasticLineFeed );
 
-        private static SeparatedSyntaxList<T> Wrap<T>( SeparatedSyntaxList<T> items ) where T:SyntaxNode
+        private static SeparatedSyntaxList<T> Wrap<T>( SeparatedSyntaxList<T> items ) where T : SyntaxNode
         {
             if ( items.Sum( item => item.DescendantTokens().Count( token => token.Span.Length > 0 ) ) + items.SeparatorCount <= MaximumListTokens )
                 return items;
             return SyntaxFactory.SeparatedList<T>( items.GetWithSeparators().Select( item => item.IsToken
-                ? ( SyntaxNodeOrToken ) item.AsToken().WithTrailingTrivia( NewLine( item.AsToken().TrailingTrivia ) ):item ) );
+                ? ( SyntaxNodeOrToken ) item.AsToken().WithTrailingTrivia( NewLine( item.AsToken().TrailingTrivia ) ) : item ) );
         }
         public override SyntaxNode? VisitArgumentList( ArgumentListSyntax node )
         {
@@ -270,10 +270,10 @@ internal static class CodeStyle
         }
     }
 
-    private sealed class RequiredBraces:CSharpSyntaxRewriter
+    private sealed class RequiredBraces : CSharpSyntaxRewriter
     {
         private static StatementSyntax Body( StatementSyntax statement ) => statement is BlockSyntax or ReturnStatementSyntax or BreakStatementSyntax or ContinueStatementSyntax
-            ? statement:SyntaxFactory.Block( statement.WithoutLeadingTrivia() ).WithLeadingTrivia( statement.GetLeadingTrivia() );
+            ? statement : SyntaxFactory.Block( statement.WithoutLeadingTrivia() ).WithLeadingTrivia( statement.GetLeadingTrivia() );
         public override SyntaxNode? VisitIfStatement( IfStatementSyntax node )
         {
             var visited = ( IfStatementSyntax ) base.VisitIfStatement( node )!;
@@ -282,7 +282,7 @@ internal static class CodeStyle
         public override SyntaxNode? VisitElseClause( ElseClauseSyntax node )
         {
             var visited = ( ElseClauseSyntax ) base.VisitElseClause( node )!;
-            return visited.Statement is IfStatementSyntax ? visited:visited.WithStatement( Body( visited.Statement ) );
+            return visited.Statement is IfStatementSyntax ? visited : visited.WithStatement( Body( visited.Statement ) );
         }
         public override SyntaxNode? VisitForStatement( ForStatementSyntax node )
         {

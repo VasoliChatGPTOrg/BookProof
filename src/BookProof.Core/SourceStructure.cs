@@ -145,7 +145,7 @@ public static class SourceStructure
             throw new InvalidDataException( "This element contains block or unsupported content; rename it explicitly in source." );
         }
 
-        var prefix = element.Name.Contains( ':' ) ? element.Name[ .. ( element.Name.IndexOf( ':' ) + 1 ) ]:"";
+        var prefix = element.Name.Contains( ':' ) ? element.Name[ .. ( element.Name.IndexOf( ':' ) + 1 ) ] : "";
         var name = prefix + tag;
         var changes = new List<SourceCleanupChange>
         {

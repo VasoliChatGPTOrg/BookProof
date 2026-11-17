@@ -113,7 +113,7 @@ StringComparer.Ordinal );
             return null;
         var fragment = source[ ( start + 1 ) .. caret ];
         var closing = fragment.StartsWith( '/' );
-        var nameStart = start + 1 + ( closing ? 1:0 );
+        var nameStart = start + 1 + ( closing ? 1 : 0 );
         var nameEnd = nameStart;
         while ( nameEnd < source.Length && NameCharacter( source[ nameEnd ] ) )
         {
@@ -135,12 +135,12 @@ StringComparer.Ordinal );
                 if ( stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != Xhtml )
                     return null;
                 names = catalog.Elements.Where( n => !n.Contains( ':' ) && ValidName( n ) ).Where( n => ChildAllowed( parent, n ) ).Where( n => n is not ( "script" or "iframe" or "object" or "embed" ) );
-                var alias = prefix.Contains( ':' ) ? prefix[ .. ( prefix.IndexOf( ':' ) + 1 ) ]:namespaces.GetValueOrDefault( "" ) == Xhtml || stack.Count == 0 ? "":namespaces.FirstOrDefault( n => n.Value == Xhtml ).Key is { } key ? key + ":":"";
+                var alias = prefix.Contains( ':' ) ? prefix[ .. ( prefix.IndexOf( ':' ) + 1 ) ] : namespaces.GetValueOrDefault( "" ) == Xhtml || stack.Count == 0 ? "" : namespaces.FirstOrDefault( n => n.Value == Xhtml ).Key is { } key ? key + ":" : "";
                 if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != Xhtml )
                     return null;
                 names = names.Select( n => alias + n );
             }
-            return Result( nameStart, nameEnd, closing ? "Closing tag":"Element name", prefix, names, "XHTML tag name; complete the remaining tag syntax explicitly" );
+            return Result( nameStart, nameEnd, closing ? "Closing tag" : "Element name", prefix, names, "XHTML tag name; complete the remaining tag syntax explicitly" );
         }
         if ( closing )
             return null;
@@ -215,7 +215,7 @@ StringComparer.Ordinal );
                     values = catalog.Paths.Select( target => Relative( path, target ) );
                     if ( attribute == "href" )
                     {
-                        values = values.Concat( catalog.Targets.Concat( elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( path, e.Id! ) ) ).Select( t => ( t.Path == path ? "":Relative( path, t.Path ) ) + "#" + Uri.EscapeDataString( t.Id ) ) );
+                        values = values.Concat( catalog.Targets.Concat( elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( path, e.Id! ) ) ).Select( t => ( t.Path == path ? "" : Relative( path, t.Path ) ) + "#" + Uri.EscapeDataString( t.Id ) ) );
                     }
 
                     detail = "Local EPUB resource or fragment target";
@@ -228,8 +228,8 @@ StringComparer.Ordinal );
                 case "id":
                     var used = elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => e.Id! ).ToHashSet( StringComparer.Ordinal );
                     var typed = source[ valueStart .. caret ];
-                    var seed = ValidName( typed ) && !typed.Contains( ':' ) ? typed:"item";
-                    values = Enumerable.Range( 1, 20 ).Select( i => i == 1 ? seed:seed + "-" + i ).Where( id => !used.Contains( id ) );
+                    var seed = ValidName( typed ) && !typed.Contains( ':' ) ? typed : "item";
+                    values = Enumerable.Range( 1, 20 ).Select( i => i == 1 ? seed : seed + "-" + i ).Where( id => !used.Contains( id ) );
                     detail = "Unused ID in the current resource";
                     break;
                 default:
@@ -332,7 +332,7 @@ catalog.Attributes.Where( ValidName ).Where( a => !existing.Contains( a ) && !a.
                 "xml",
                 "http://www.w3.org/XML/1998/namespace"
             }
-        }:new( inherited, StringComparer.Ordinal );
+        } : new( inherited, StringComparer.Ordinal );
         foreach ( Match match in Regex.Matches( tag, @"(?:^|\s)xmlns(?::(?<prefix>[\p{L}_][\p{L}\p{N}_.\-]*))?\s*=\s*(?:""(?<value>[^""]*)""|'(?<value>[^']*)')", RegexOptions.CultureInvariant, MatchTimeout ) )
         {
             result[ match.Groups[ "prefix" ].Value ] = System.Net.WebUtility.HtmlDecode( match.Groups[ "value" ].Value );
@@ -340,7 +340,7 @@ catalog.Attributes.Where( ValidName ).Where( a => !existing.Contains( a ) && !a.
 
         return result;
     }
-    private static string? Namespace( string name, Dictionary<string, string> namespaces ) => namespaces.GetValueOrDefault( name.Contains( ':' ) ? name[ .. name.IndexOf( ':' ) ]:"" );
+    private static string? Namespace( string name, Dictionary<string, string> namespaces ) => namespaces.GetValueOrDefault( name.Contains( ':' ) ? name[ .. name.IndexOf( ':' ) ] : "" );
     private static bool NameCharacter( char c ) => char.IsLetterOrDigit( c ) || c is '_' or '-' or '.' or ':';
     private static bool XmlSpace( char c ) => c is ' ' or '\t' or '\r' or '\n';
     private static string Escape( string value ) => value.Replace( "&", "&amp;", StringComparison.Ordinal ).Replace( "\"", "&quot;", StringComparison.Ordinal ).Replace( "'", "&apos;", StringComparison.Ordinal ).Replace( "<", "&lt;", StringComparison.Ordinal ).Replace( ">", "&gt;", StringComparison.Ordinal );

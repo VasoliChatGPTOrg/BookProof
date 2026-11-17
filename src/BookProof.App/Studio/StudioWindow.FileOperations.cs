@@ -76,13 +76,13 @@ public sealed partial class StudioWindow
     private string? FileCommandUnavailable( string id )
     {
         if ( FileWriteInProgress )
-            return _savingProject ? "Wait for the project save to finish.":_exportingRevision ? "Wait for the EPUB export to finish.":"Wait for the report export to finish.";
-        if ( id == "export" && Session.Project.After is not { IsEpub:true } )
+            return _savingProject ? "Wait for the project save to finish." : _exportingRevision ? "Wait for the EPUB export to finish." : "Wait for the report export to finish.";
+        if ( id == "export" && Session.Project.After is not { IsEpub: true } )
             return "Open a revision EPUB first.";
         if ( id == "save" && Session.Project.Before == null && Session.Project.After == null && Session.Project.PdfBytes == null )
             return "Open a book or source PDF before saving a project.";
         if ( Session.Buffers.FirstOrDefault( b => b.Modified && b.Error != null ) is { } invalid )
-            return "Fix or discard the invalid draft in " + invalid.Path + " before " + ( id == "save" ? "saving.":"exporting." );
+            return "Fix or discard the invalid draft in " + invalid.Path + " before " + ( id == "save" ? "saving." : "exporting." );
         if ( id == "export" && !Session.HasDrafts && _analysis.Validation.Failure != null )
             return "Validation failed. Run Validation after correcting the profile/input: " + _analysis.Validation.Failure;
         if ( id == "export" && !Session.HasDrafts && _exportValidationBlocked && Session.Project.Profile.BlockExportOnErrors )
@@ -110,21 +110,21 @@ public sealed partial class StudioWindow
         UpdateZoomStatus();
         UpdateHistoryCommands();
         UpdateReportCommand();
-        SaveLabel.Text = _savingProject ? "Saving…":_saveFailure != null ? "Save failed":Session.Dirty || Session.HasDrafts ? "● Unsaved":Session.Project.RequiresCompatibilityCopy && _liveProjectPath == null ? "Compatibility copy":"✓ Saved";
+        SaveLabel.Text = _savingProject ? "Saving…" : _saveFailure != null ? "Save failed" : Session.Dirty || Session.HasDrafts ? "● Unsaved" : Session.Project.RequiresCompatibilityCopy && _liveProjectPath == null ? "Compatibility copy" : "✓ Saved";
         SaveLabel.Classes.Set( "studio-file-error", _saveFailure != null );
-        ToolTip.SetTip( SaveLabel, _saveFailure ?? ( Session.Project.RequiresCompatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings ):Session.Dirty || Session.HasDrafts ? "The project has unsaved changes.":"The project has no pending content changes." ) );
+        ToolTip.SetTip( SaveLabel, _saveFailure ?? ( Session.Project.RequiresCompatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings ) : Session.Dirty || Session.HasDrafts ? "The project has unsaved changes." : "The project has no pending content changes." ) );
         foreach ( var id in new[] { "save", "export" } )
         {
             var reason = FileCommandUnavailable( id );
-            var error = id == "save" ? _saveFailure:_exportFailure;
-            var busy = id == "save" ? _savingProject:_exportingRevision;
-            var label = busy ? ( id == "save" ? "Saving…":"Exporting…" ):error != null ? ( id == "save" ? "Retry save":"Retry export" ):( id == "save" ? "Save":"Export EPUB" );
-            var help = reason ?? ( error != null ? "Last attempt failed: " + error + " Retry when ready.":id == "save" ? ( Session.Project.RequiresCompatibilityCopy ? "Save a compatibility copy with a different filename. Original project settings are protected from overwrite.":"Save the portable project, applying valid drafts. Export is a separate action." ):"Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project." );
+            var error = id == "save" ? _saveFailure : _exportFailure;
+            var busy = id == "save" ? _savingProject : _exportingRevision;
+            var label = busy ? ( id == "save" ? "Saving…" : "Exporting…" ) : error != null ? ( id == "save" ? "Retry save" : "Retry export" ) : ( id == "save" ? "Save" : "Export EPUB" );
+            var help = reason ?? ( error != null ? "Last attempt failed: " + error + " Retry when ready." : id == "save" ? ( Session.Project.RequiresCompatibilityCopy ? "Save a compatibility copy with a different filename. Original project settings are protected from overwrite." : "Save the portable project, applying valid drafts. Export is a separate action." ) : "Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project." );
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = reason == null;
                 control.Classes.Set( "studio-file-error", error != null && !busy );
-                Describe( control, label + ( id == "save" ? " project":"" ), help );
+                Describe( control, label + ( id == "save" ? " project" : "" ), help );
                 if ( control is Button button )
                 {
                     if ( button.Content is TextBlock text )
@@ -209,7 +209,7 @@ public sealed partial class StudioWindow
                 await EpubExport.WriteCopyAsync( book, path, protectedPaths );
             }
 
-            GlobalStatus.Text = version == Session.ChangeVersion ? "Reviewed EPUB exported · project save is separate":"Reviewed EPUB snapshot exported; newer changes remain unsaved";
+            GlobalStatus.Text = version == Session.ChangeVersion ? "Reviewed EPUB exported · project save is separate" : "Reviewed EPUB snapshot exported; newer changes remain unsaved";
         }
         catch ( Exception ex )
         {
@@ -298,8 +298,8 @@ public sealed partial class StudioWindow
             if ( _closed )
                 return;
             await RefreshLiveAsync();
-            SaveLabel.Text = current ? "✓ Saved":"● Unsaved";
-            GlobalStatus.Text = current ? "Project saved":"Project snapshot saved; newer changes remain unsaved";
+            SaveLabel.Text = current ? "✓ Saved" : "● Unsaved";
+            GlobalStatus.Text = current ? "Project saved" : "Project snapshot saved; newer changes remain unsaved";
         }
     }
 
@@ -337,7 +337,7 @@ public sealed partial class StudioWindow
         {
             State = project.Workspace;
             Session = new EditingSession( project );
-            _liveProjectPath = project.RequiresCompatibilityCopy ? null:path;
+            _liveProjectPath = project.RequiresCompatibilityCopy ? null : path;
             ObserveFileSession();
             _liveChange = null;
             _analysis.Clear();
@@ -350,7 +350,7 @@ public sealed partial class StudioWindow
             RestoreToolDockState( savedDocking );
             if ( project.PdfBytes != null )
             {
-                await LoadLivePdfAsync( project.PdfBytes, project.PdfName ?? "source.pdf", preserveMapping:true, markDirty:false );
+                await LoadLivePdfAsync( project.PdfBytes, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false );
             }
             else
             {
@@ -421,7 +421,7 @@ public sealed partial class StudioWindow
         var prepared = await Task.Run( () =>
         {
             using var stream = new MemoryStream( bytes );
-            return ( Count:PDFtoImage.Conversion.GetPageCount( stream ), Identity:Convert.ToHexString( System.Security.Cryptography.SHA256.HashData( bytes ) ) );
+            return ( Count: PDFtoImage.Conversion.GetPageCount( stream ), Identity: Convert.ToHexString( System.Security.Cryptography.SHA256.HashData( bytes ) ) );
         } );
         if ( prepared.Count < 1 )
         {
@@ -444,7 +444,7 @@ public sealed partial class StudioWindow
         if ( session.Project.PdfBytes != null && ( session.Dirty || session.HasDrafts ) )
         {
             var version = session.ChangeVersion;
-            var choice = PdfReplacementChoiceOverride != null ? await PdfReplacementChoiceOverride():await ShowPdfReplacementDialogAsync();
+            var choice = PdfReplacementChoiceOverride != null ? await PdfReplacementChoiceOverride() : await ShowPdfReplacementDialogAsync();
             if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
             {
                 GlobalStatus.Text = "Project changed while confirming PDF replacement. Open again.";
@@ -461,7 +461,7 @@ public sealed partial class StudioWindow
         }
         if ( ReplacementSessionCurrent( session ) )
         {
-            await LoadLivePdfAsync( bytes, Path.GetFileName( path ), sourcePath:path, prepared:prepared );
+            await LoadLivePdfAsync( bytes, Path.GetFileName( path ), sourcePath: path, prepared: prepared );
         }
     }
     private Task<string> ShowPdfReplacementDialogAsync()
@@ -507,8 +507,8 @@ public sealed partial class StudioWindow
 
     private bool _openingFileBlock;
     internal Task FileBlockNavigationTask { get; private set; } = Task.CompletedTask;
-    private string? BlockingFileIssue() => Session.Buffers.Any( buffer => buffer.Modified && buffer.Diagnostic != null ) ? FileCommandUnavailable( "save" ):
-        Session.Project.After != null && !Session.HasDrafts && ( _analysis.Validation.Failure != null || _exportValidationBlocked && Session.Project.Profile.BlockExportOnErrors ) ? FileCommandUnavailable( "export" ):null;
+    private string? BlockingFileIssue() => Session.Buffers.Any( buffer => buffer.Modified && buffer.Diagnostic != null ) ? FileCommandUnavailable( "save" ) :
+        Session.Project.After != null && !Session.HasDrafts && ( _analysis.Validation.Failure != null || _exportValidationBlocked && Session.Project.Profile.BlockExportOnErrors ) ? FileCommandUnavailable( "export" ) : null;
     private Task ShowFileBlockAsync( string reason ) => FileBlockNavigationTask = ShowFileBlockCoreAsync( reason );
     private async Task ShowFileBlockCoreAsync( string reason )
     {
@@ -569,7 +569,7 @@ public sealed partial class StudioWindow
     private string? _reportFailure;
     internal Func<Task<string?>>? ReportPathOverride;
     internal Func<ValidationReportDocument, string, IEnumerable<string?>, Task>? ReportWriteOverride;
-    private string? ReportUnavailable() => FileWriteInProgress ? "Wait for the current file write to finish.":_analysis.Validation.Report == null ? "Open a revision and run Validation before exporting its report.":null;
+    private string? ReportUnavailable() => FileWriteInProgress ? "Wait for the current file write to finish." : _analysis.Validation.Report == null ? "Open a revision and run Validation before exporting its report." : null;
     internal ValidationReportDocument CreateValidationReport()
     {
         if ( _analysis.Validation.Report == null )
@@ -591,7 +591,7 @@ Session.Buffers );
             GlobalStatus.Text = reason;
             return;
         }
-        var path = ReportPathOverride != null ? await ReportPathOverride():await SaveLivePathAsync( "BookProof-validation.json", "*.json" );
+        var path = ReportPathOverride != null ? await ReportPathOverride() : await SaveLivePathAsync( "BookProof-validation.json", "*.json" );
         if ( path != null )
         {
             await ExportValidationReportToAsync( path );
@@ -628,7 +628,7 @@ Session.Buffers );
                 await ValidationReportExport.WriteAsync( report, path, inputs );
             }
 
-            GlobalStatus.Text = $"Validation JSON report exported · {report.Scope} · captured project version {report.CapturedProjectVersion}" + ( report.AtExport.HasUnvalidatedDrafts ? " · drafts excluded":"" ) + ( report.AtExport.CommittedResultsStale ? " · stale committed results identified":"" );
+            GlobalStatus.Text = $"Validation JSON report exported · {report.Scope} · captured project version {report.CapturedProjectVersion}" + ( report.AtExport.HasUnvalidatedDrafts ? " · drafts excluded" : "" ) + ( report.AtExport.CommittedResultsStale ? " · stale committed results identified" : "" );
         }
         catch ( Exception ex )
         {
@@ -645,7 +645,7 @@ Session.Buffers );
     private void UpdateReportCommand()
     {
         var reason = ReportUnavailable();
-        var help = reason ?? ( _reportFailure == null ? "Export the captured validation snapshot as JSON; scope, version, locations, stale state and excluded drafts are explicit. This does not apply drafts or save the project.":"Report export failed: " + _reportFailure + " Retry when ready." );
+        var help = reason ?? ( _reportFailure == null ? "Export the captured validation snapshot as JSON; scope, version, locations, stale state and excluded drafts are explicit. This does not apply drafts or save the project." : "Report export failed: " + _reportFailure + " Retry when ready." );
         foreach ( var control in Commands.GetValueOrDefault( "report" ) ?? [] )
         {
             control.IsEnabled = reason == null;

@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         var panes = new List<( string Id, string Title, TabItem Tab, DockRegion Region )>();
         for ( var index = 0; index < navTabs.Length; index ++ )
         {
-            panes.Add( ( NavigatorToolIds[ index ], index == 0 ? "Changes":"Book", navTabs[ index ], DockRegion.Left ) );
+            panes.Add( ( NavigatorToolIds[ index ], index == 0 ? "Changes" : "Book", navTabs[ index ], DockRegion.Left ) );
         }
 
         panes.Add( ( "inspector", "Inspector", inspector, DockRegion.Right ) );
@@ -62,8 +62,8 @@ new Dictionary<DockRegion, TabControl>
         },
 panes.ToArray() );
         ToolDock.CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument;
-        _lastNavigatorTool = State.Mode == WorkMode.Edit ? 1:0;
-        _lastBottomTool = State.Mode == WorkMode.Edit ? 1:0;
+        _lastNavigatorTool = State.Mode == WorkMode.Edit ? 1 : 0;
+        _lastBottomTool = State.Mode == WorkMode.Edit ? 1 : 0;
         ToolDock.Show( NavigatorToolIds[ _lastNavigatorTool ], false );
         ToolDock.Show( "inspector", false );
         ToolDock.Show( BottomToolIds[ _lastBottomTool ], false );
@@ -249,7 +249,7 @@ panes.ToArray() );
                 "hide"
             } )
             {
-                var verb = action is "left" or "right" or "bottom" ? "Dock " + action:char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ];
+                var verb = action is "left" or "right" or "bottom" ? "Dock " + action : char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ];
                 yield return new( "tool:" + action + ":" + id, verb + " " + id.Replace( '-', ' ' ) + " panel", "Panels" );
             }
         }
@@ -283,7 +283,7 @@ panes.ToArray() );
             {
                 var item = new MenuItem
                 {
-                    Header = action == "pin" ? ToolDock.IsPinned( id ) ? "Unpin":"Pin":char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ]
+                    Header = action == "pin" ? ToolDock.IsPinned( id ) ? "Unpin" : "Pin" : char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ]
                 };
                 item.Click += async ( _, _ ) => await ChangeToolDockAsync( action, id );
                 parent.Items.Add( item );
@@ -387,16 +387,16 @@ panes.ToArray() );
     private WorkspaceToolLayout CaptureToolLayout()
     {
         var editor = ( Grid ) DocumentHost.Content!;
-        double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value:remembered.IsAbsolute ? remembered.Value:fallback;
+        double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
         var result = WorkspaceToolLayout.Normalize( new()
         {
             NavigatorWidth = Width( 0, _navigatorPanelWidth, 260 ),
             InspectorWidth = Width( 4, _inspectorPanelWidth, 250 ),
-            BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value:State.ToolLayout?.BottomHeight ?? 150,
+            BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value : State.ToolLayout?.BottomHeight ?? 150,
             BottomVisible = BottomHost.IsVisible,
-            NavigatorTab = ToolDock == null ? this.FindControl<TabControl>( "StudioNavigator" )!.SelectedIndex:_lastNavigatorTool,
+            NavigatorTab = ToolDock == null ? this.FindControl<TabControl>( "StudioNavigator" )!.SelectedIndex : _lastNavigatorTool,
             InspectorTab = this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex,
-            ToolTab = ToolDock == null ? this.FindControl<TabControl>( "StudioToolTabs" )!.SelectedIndex:_lastBottomTool
+            ToolTab = ToolDock == null ? this.FindControl<TabControl>( "StudioToolTabs" )!.SelectedIndex : _lastBottomTool
         } );
         if ( !_restoringToolLayout )
         {
@@ -409,8 +409,8 @@ panes.ToArray() );
     {
         var tools = WorkspaceToolLayout.Normalize( saved ?? new()
         {
-            NavigatorTab = State.Mode == WorkMode.Edit ? 1:0,
-            ToolTab = State.Mode == WorkMode.Edit ? 1:0
+            NavigatorTab = State.Mode == WorkMode.Edit ? 1 : 0,
+            ToolTab = State.Mode == WorkMode.Edit ? 1 : 0
         } );
         State.ToolLayout = tools;
         _navigatorPanelWidth = new( tools.NavigatorWidth );
@@ -419,11 +419,11 @@ panes.ToArray() );
         Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
         SelectNavigatorTool( tools.NavigatorTab );
         this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex = tools.InspectorTab;
-        SelectBottomTool( State.Mode == WorkMode.Edit && tools.ToolTab == 0 ? 1:tools.ToolTab );
+        SelectBottomTool( State.Mode == WorkMode.Edit && tools.ToolTab == 0 ? 1 : tools.ToolTab );
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = tools.BottomVisible;
-        editor.RowDefinitions[ 4 ].Height = new( tools.BottomVisible ? tools.BottomHeight:0 );
-        editor.RowDefinitions[ 3 ].Height = new( tools.BottomVisible ? 5:0 );
+        editor.RowDefinitions[ 4 ].Height = new( tools.BottomVisible ? tools.BottomHeight : 0 );
+        editor.RowDefinitions[ 3 ].Height = new( tools.BottomVisible ? 5 : 0 );
         foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == 3 ) )
         {
             splitter.IsVisible = tools.BottomVisible;
@@ -450,11 +450,11 @@ panes.ToArray() );
     private string? WorkspaceLayoutUnavailable( string command )
     {
         if ( command == "layout-edit" )
-            return Session.Project.After == null ? "Open a revision EPUB for the Edit layout.":null;
+            return Session.Project.After == null ? "Open a revision EPUB for the Edit layout." : null;
         if ( command == "layout-pdf" )
-            return Session.Project.Before == null || Session.Project.After == null || Session.Project.PdfBytes == null ? "Open original, revision and PDF sources for the PDF 3-way layout.":null;
+            return Session.Project.Before == null || Session.Project.After == null || Session.Project.PdfBytes == null ? "Open original, revision and PDF sources for the PDF 3-way layout." : null;
         if ( command is "layout-compare" or "layout-save" )
-            return Session.Project.Before == null && Session.Project.After == null ? "Open a book source before using or saving a workspace layout.":null;
+            return Session.Project.Before == null && Session.Project.After == null ? "Open a book source before using or saving a workspace layout." : null;
         return null;
     }
     private WorkspaceLayoutPreset CaptureLayoutPreset()
@@ -518,13 +518,13 @@ panes.ToArray() );
         }
 
         var custom = command != "layout-reset" && State.LayoutPresets.TryGetValue( kind, out _ );
-        var preset = custom ? WorkspaceLayouts.Normalize( State.LayoutPresets[ kind ], kind ):WorkspaceLayouts.Default( kind );
+        var preset = custom ? WorkspaceLayouts.Normalize( State.LayoutPresets[ kind ], kind ) : WorkspaceLayouts.Default( kind );
         _restoringToolLayout = true;
         try
         {
             _pdfFocused = false;
             State.ThreeWay = kind == WorkspaceLayoutKind.PdfCompare;
-            SetWorkMode( kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit:WorkMode.Compare );
+            SetWorkMode( kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );
             State.NavigatorPinned = preset.NavigatorPinned;
             State.InspectorPinned = preset.InspectorPinned;
             State.InspectorHidden = preset.InspectorHidden;
@@ -536,7 +536,7 @@ panes.ToArray() );
                 if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
                 {
                     var view = State.ViewFor( side, path );
-                    view.Editor = book.AllDocuments.Any( item => item.Path == path ) ? source.Editor:EditorView.Code;
+                    view.Editor = book.AllDocuments.Any( item => item.Path == path ) ? source.Editor : EditorView.Code;
                     view.SplitRatio = source.SplitRatio;
                     State.StackedSplits[ side ] = source.Stacked;
                 }
@@ -559,7 +559,7 @@ panes.ToArray() );
         {
             _restoringToolLayout = false;
         }
-        GlobalStatus.Text = command == "layout-reset" ? LayoutTitle( kind ) + " default layout restored · saved slots retained":LayoutTitle( kind ) + ( custom ? " saved":" default" ) + " layout loaded · drafts and reading positions retained";
+        GlobalStatus.Text = command == "layout-reset" ? LayoutTitle( kind ) + " default layout restored · saved slots retained" : LayoutTitle( kind ) + ( custom ? " saved" : " default" ) + " layout loaded · drafts and reading positions retained";
     }
     private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch
     {
@@ -572,7 +572,7 @@ panes.ToArray() );
 
     private void ApplyResponsiveWorkspace()
     {
-        var width = ClientSize.Width > 0 ? ClientSize.Width:Width;
+        var width = ClientSize.Width > 0 ? ClientSize.Width : Width;
         var triple = State.Mode == WorkMode.Compare && State.ThreeWay;
         var hideNavigator = ToolDock?.Count( DockRegion.Left ) == 0 || width < 1080 && !State.NavigatorPinned;
         var hideInspector = ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < 1280 || triple ) && !State.InspectorPinned;
@@ -583,15 +583,15 @@ panes.ToArray() );
 
     private void ConstrainPanelWidths( double width, bool hideNavigator, bool hideInspector )
     {
-        var left = hideNavigator ? 0:Body.ColumnDefinitions[ 0 ].Width.Value > 0 ? Body.ColumnDefinitions[ 0 ].Width.Value:_navigatorPanelWidth.Value;
-        var right = hideInspector ? 0:Body.ColumnDefinitions[ 4 ].Width.Value > 0 ? Body.ColumnDefinitions[ 4 ].Width.Value:_inspectorPanelWidth.Value;
+        var left = hideNavigator ? 0 : Body.ColumnDefinitions[ 0 ].Width.Value > 0 ? Body.ColumnDefinitions[ 0 ].Width.Value : _navigatorPanelWidth.Value;
+        var right = hideInspector ? 0 : Body.ColumnDefinitions[ 4 ].Width.Value > 0 ? Body.ColumnDefinitions[ 4 ].Width.Value : _inspectorPanelWidth.Value;
         var budget = Math.Max( 340, width - 502 );
         if ( left + right <= budget )
             return;
-        var minimum = ( left > 0 ? 160:0 ) + ( right > 0 ? 180:0 );
+        var minimum = ( left > 0 ? 160 : 0 ) + ( right > 0 ? 180 : 0 );
         var extra = Math.Max( 0, budget - minimum );
         var requested = Math.Max( 0, left - 160 ) + Math.Max( 0, right - 180 );
-        double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested:0 );
+        double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested : 0 );
         if ( left > 0 )
         {
             _navigatorPanelWidth = new( Fit( left, 160 ) );
@@ -618,7 +618,7 @@ panes.ToArray() );
         }
 
         panel.IsVisible = !hide && definition.Width.Value > 0;
-        Body.ColumnDefinitions[ gutter ].Width = new( panel.IsVisible ? 5:0 );
+        Body.ColumnDefinitions[ gutter ].Width = new( panel.IsVisible ? 5 : 0 );
         foreach ( var divider in Body.Children.OfType<GridSplitter>().Where( s => Grid.GetColumn( s ) == gutter ) )
         {
             divider.IsVisible = panel.IsVisible;

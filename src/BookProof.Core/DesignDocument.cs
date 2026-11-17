@@ -6,7 +6,7 @@ using System.Xml;
 namespace BookProof.Core;
 
 /// <summary>Local XHTML editing surface. Text operations retain existing inline nodes and IDs.</summary>
-public sealed class DesignDocument:IDisposable
+public sealed class DesignDocument : IDisposable
 {
     private readonly IDocument _document;
     private readonly Dictionary<int, int> _sourceEnds;
@@ -28,9 +28,9 @@ public sealed class DesignDocument:IDisposable
             var block = Blocks[ blockIndex ];
             if ( block.SourceReference?.Position.Index is { } opening && !_sourceEnds.ContainsKey( opening ) )
             {
-                var next = blockIndex + 1 < blockStarts.Length ? blockStarts[ blockIndex + 1 ]:source.Length;
+                var next = blockIndex + 1 < blockStarts.Length ? blockStarts[ blockIndex + 1 ] : source.Length;
                 var closing = source.IndexOf( "</" + block.LocalName, opening, Math.Max( 0, next - opening ), StringComparison.OrdinalIgnoreCase );
-                var end = closing < 0 ? next:source.IndexOf( '>', closing ) + 1;
+                var end = closing < 0 ? next : source.IndexOf( '>', closing ) + 1;
                 _sourceEnds[ opening ] = Math.Clamp( Math.Min( end, next ), opening, source.Length );
             }
         }
@@ -87,12 +87,12 @@ public sealed class DesignDocument:IDisposable
     public IElement? ElementAtSourceOffset( int offset ) => _document.All
         .Where( e => e.SourceReference?.Position.Index is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
         .OrderByDescending( e => e.SourceReference!.Position.Index ).FirstOrDefault()
-        ?? ( BlockAtSourceOffset( offset ) is { } block ? Blocks[ block ]:null );
+        ?? ( BlockAtSourceOffset( offset ) is { } block ? Blocks[ block ] : null );
     public int? BlockAtAnchor( string? elementId, int? sourceOffset )
     {
         if ( sourceOffset is { } offset && BlockAtSourceOffset( offset ) is { } sourceBlock )
             return sourceBlock;
-        var target = string.IsNullOrEmpty( elementId ) ? null:_document.GetElementById( elementId );
+        var target = string.IsNullOrEmpty( elementId ) ? null : _document.GetElementById( elementId );
         if ( target == null )
             return null;
         for ( var i = 0; i < Blocks.Count; i ++ )
@@ -115,7 +115,7 @@ public sealed class DesignDocument:IDisposable
         var start = block.SourceReference!.Position.Index;
         using var prefix = new HtmlParser().ParseDocument( _source[ start .. offset ] );
         var textOffset = Math.Clamp( prefix.Body?.TextContent.Length ?? 0, 0, block.TextContent.Length );
-        return new( side, path, string.IsNullOrEmpty( block.Id ) ? null:block.Id, textOffset )
+        return new( side, path, string.IsNullOrEmpty( block.Id ) ? null : block.Id, textOffset )
         {
             SourceOffset = offset,
             BlockIndex = index
@@ -123,8 +123,8 @@ public sealed class DesignDocument:IDisposable
     }
     public int? SourceOffsetAtLocation( DocumentLocation location, bool preferPrevious = false )
     {
-        var target = string.IsNullOrEmpty( location.ElementId ) ? null:_document.GetElementById( location.ElementId );
-        var index = location.BlockIndex is { } candidate && candidate >= 0 && candidate < Blocks.Count ? candidate:BlockAtAnchor( location.ElementId, null );
+        var target = string.IsNullOrEmpty( location.ElementId ) ? null : _document.GetElementById( location.ElementId );
+        var index = location.BlockIndex is { } candidate && candidate >= 0 && candidate < Blocks.Count ? candidate : BlockAtAnchor( location.ElementId, null );
         if ( !string.IsNullOrEmpty( location.ElementId ) )
         {
             if ( location.BlockIndex is { } known && known >= 0 && known < Blocks.Count && Blocks[ known ].Id == location.ElementId )
@@ -136,13 +136,13 @@ public sealed class DesignDocument:IDisposable
             if ( target == null )
                 return null;
         }
-        var element = target ?? ( index is { } block ? Blocks[ block ]:null );
+        var element = target ?? ( index is { } block ? Blocks[ block ] : null );
         if ( element?.SourceReference?.Position.Index is not { } start )
-            return location.SourceOffset is { } raw ? Math.Clamp( raw, 0, _source.Length ):null;
+            return location.SourceOffset is { } raw ? Math.Clamp( raw, 0, _source.Length ) : null;
         if ( !_sourceEnds.TryGetValue( start, out var end ) )
         {
             var closing = _source.IndexOf( "</" + element.LocalName, start, StringComparison.OrdinalIgnoreCase );
-            end = closing >= 0 ? _source.IndexOf( '>', closing ) + 1:Blocks.Select( b => b.SourceReference?.Position.Index ?? int.MaxValue ).FirstOrDefault( p => p > start, _source.Length );
+            end = closing >= 0 ? _source.IndexOf( '>', closing ) + 1 : Blocks.Select( b => b.SourceReference?.Position.Index ?? int.MaxValue ).FirstOrDefault( p => p > start, _source.Length );
         }
         end = Math.Clamp( end, start, _source.Length );
         if ( location.SourceOffset is { } existing && existing >= start && existing <= end )
@@ -163,7 +163,7 @@ public sealed class DesignDocument:IDisposable
                 if ( _source.AsSpan( i ).StartsWith( "<!--" ) )
                 {
                     var close = _source.IndexOf( "-->", i + 4, StringComparison.Ordinal );
-                    i = close < 0 ? end:close + 3;
+                    i = close < 0 ? end : close + 3;
                     continue;
                 }
                 var quote = '\0';
@@ -283,7 +283,7 @@ public sealed class DesignDocument:IDisposable
             {
                 var start = Math.Max( 0, prefix - offset );
                 var end = Math.Min( length, prefix + removed - offset );
-                node.Data = node.Data[ .. start ] + ( first ? inserted:"" ) + node.Data[ end .. ];
+                node.Data = node.Data[ .. start ] + ( first ? inserted : "" ) + node.Data[ end .. ];
                 first = false;
             }
             offset += length;

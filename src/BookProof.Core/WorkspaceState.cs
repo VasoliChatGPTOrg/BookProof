@@ -50,9 +50,9 @@ public sealed record DocumentSelection( DocumentLocation Anchor, DocumentLocatio
         {
             if ( Anchor == null || Active == null || Anchor.Side != Active.Side || Anchor.Path != Active.Path )
                 return SelectionDirection.None;
-            var comparison = Anchor.SourceOffset is { } a && Active.SourceOffset is { } b ? b.CompareTo( a ):
-                Anchor.BlockIndex is { } first && Active.BlockIndex is { } last && first != last ? last.CompareTo( first ):Active.TextOffset.CompareTo( Anchor.TextOffset );
-            return comparison < 0 ? SelectionDirection.Backward:comparison > 0 ? SelectionDirection.Forward:SelectionDirection.None;
+            var comparison = Anchor.SourceOffset is { } a && Active.SourceOffset is { } b ? b.CompareTo( a ) :
+                Anchor.BlockIndex is { } first && Active.BlockIndex is { } last && first != last ? last.CompareTo( first ) : Active.TextOffset.CompareTo( Anchor.TextOffset );
+            return comparison < 0 ? SelectionDirection.Backward : comparison > 0 ? SelectionDirection.Forward : SelectionDirection.None;
         }
     }
 }
@@ -111,9 +111,9 @@ public sealed partial class WorkspaceState
     public SyncPanes? SyncGroup { get; set; }
     public SynchronizationMode? SyncMode { get; set; }
     [ System.Text.Json.Serialization.JsonIgnore ]
-    public SynchronizationMode EffectiveSyncMode => SyncMode ?? ( SyncScrolling ? SynchronizationMode.Locked:SynchronizationMode.Manual );
+    public SynchronizationMode EffectiveSyncMode => SyncMode ?? ( SyncScrolling ? SynchronizationMode.Locked : SynchronizationMode.Manual );
     [ System.Text.Json.Serialization.JsonIgnore ]
-    public SyncPanes EffectiveSyncGroup => SyncGroup ?? ( FollowPdf ? SyncPanes.All:SyncPanes.Books );
+    public SyncPanes EffectiveSyncGroup => SyncGroup ?? ( FollowPdf ? SyncPanes.All : SyncPanes.Books );
     public bool ShowRuler { get; set; }
     public bool DarkPaper { get; set; }
     public bool RibbonCollapsed { get; set; }
@@ -124,7 +124,7 @@ public sealed partial class WorkspaceState
     public bool NavigatorPinned { get; set; }
     public List<double> TwoWayPaneWeights { get; set; } = [ 1, 1 ];
     public List<double> ThreeWayPaneWeights { get; set; } = [ 1, 1, 1 ];
-    public IReadOnlyList<double> SourcePaneWeights( int count ) => NormalizePaneWeights( count == 3 ? ThreeWayPaneWeights:count == 2 ? TwoWayPaneWeights:null, count );
+    public IReadOnlyList<double> SourcePaneWeights( int count ) => NormalizePaneWeights( count == 3 ? ThreeWayPaneWeights : count == 2 ? TwoWayPaneWeights : null, count );
     public WorkspaceDockingState? Docking { get; set; }
     public WorkspaceToolLayout? ToolLayout { get; set; }
     public Dictionary<WorkspaceLayoutKind, WorkspaceLayoutPreset> LayoutPresets { get; set; } = [];
@@ -160,16 +160,16 @@ public sealed partial class WorkspaceState
     }
     public static WorkspaceState ForPreview( string screen ) => new()
     {
-        Mode = screen is "edit" or "split" ? WorkMode.Edit:WorkMode.Compare,
+        Mode = screen is "edit" or "split" ? WorkMode.Edit : WorkMode.Compare,
         Editor = screen switch
         {
             "split" => EditorView.Split,
             "code" => EditorView.Code,
             _ => EditorView.Design
         },
-        Flow = screen is "edit" or "code" or "pdf" ? DocumentFlow.Continuous:DocumentFlow.Pages,
-        Scope = screen is "edit" or "code" or "pdf" ? BookViewScope.EntireEpub:BookViewScope.CurrentHtml,
+        Flow = screen is "edit" or "code" or "pdf" ? DocumentFlow.Continuous : DocumentFlow.Pages,
+        Scope = screen is "edit" or "code" or "pdf" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml,
         ThreeWay = screen == "pdf",
-        RibbonTab = screen is "edit" or "split" ? 1:3
+        RibbonTab = screen is "edit" or "split" ? 1 : 3
     };
 }

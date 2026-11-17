@@ -1,6 +1,6 @@
-[ assembly:SupportedOSPlatform( "linux" ) ]
-[ assembly:SupportedOSPlatform( "windows" ) ]
-[ assembly:SupportedOSPlatform( "macos" ) ]
+[ assembly: SupportedOSPlatform( "linux" ) ]
+[ assembly: SupportedOSPlatform( "windows" ) ]
+[ assembly: SupportedOSPlatform( "macos" ) ]
 
 if ( args.Length == 4 && args[ 0 ] == "--crash-probe" ) return CrashReportChecks.Probe( args );
 

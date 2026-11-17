@@ -1,4 +1,4 @@
-internal sealed class GuiCase:IDisposable
+internal sealed class GuiCase : IDisposable
 {
     private readonly HashSet<Window> _windows = [];
     private readonly string _settings = StudioAppearance.SettingsPath;
@@ -11,7 +11,7 @@ internal sealed class GuiCase:IDisposable
         StudioAppearance.SettingsPath = Path.Combine( DirectoryPath, "appearance.json" );
         StudioAppearance.Apply( AppearancePreference.Light, false );
     }
-    internal T Track<T>( T window ) where T:Window
+    internal T Track<T>( T window ) where T : Window
     {
         _windows.Add( window );
         return window;

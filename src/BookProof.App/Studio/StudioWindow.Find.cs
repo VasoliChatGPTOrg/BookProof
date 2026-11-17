@@ -59,7 +59,7 @@ async ( _, e ) =>
             if ( e.Key != Key.F3 || string.IsNullOrEmpty( _findPanel.Query ) )
                 return;
             e.Handled = true;
-            await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "find-previous":"find-next" );
+            await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "find-previous" : "find-next" );
         },
 Avalonia.Interactivity.RoutingStrategies.Tunnel,
 true );
@@ -105,9 +105,9 @@ true );
                         _syncingChangeSearch = false;
                     }
                 }
-                var targetCaption = _findPanel.Scope == 2 ? "Changes":_findPanel.Scope == 1 ? "Revision EPUB":"Current document · " + State.ActiveSide + " · " + ( State.ActivePath ?? "no book selected" );
+                var targetCaption = _findPanel.Scope == 2 ? "Changes" : _findPanel.Scope == 1 ? "Revision EPUB" : "Current document · " + State.ActiveSide + " · " + ( State.ActivePath ?? "no book selected" );
                 _findPanel.ShowResults( [],
-targetCaption + " · enter text. " + ( _findPanel.Scope == 2 ? "Committed change excerpt":_findPanel.Rendered ? "Rendered proofreading text":"Raw-source" ) + " search · " + ( _findPanel.Scope == 2 ? "Ignore case":_findPanel.Settings.Description ) );
+targetCaption + " · enter text. " + ( _findPanel.Scope == 2 ? "Committed change excerpt" : _findPanel.Rendered ? "Rendered proofreading text" : "Raw-source" ) + " search · " + ( _findPanel.Scope == 2 ? "Ignore case" : _findPanel.Settings.Description ) );
                 return;
             }
             await Task.Delay( 180, ct );
@@ -149,9 +149,9 @@ targetCaption + " · enter text. " + ( _findPanel.Scope == 2 ? "Committed change
             var target = snapshot.Target;
             var unreadable = snapshot.Skipped;
             var rows = result.Matches.Select( m => new FindPanelResult( m.Excerpt,
-$"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {( m.Document.ReadOnly ? "Read-only":"Revision source" )}" + ( m.Selection?.Anchor.BlockIndex is { } block ? $" · block {block + 1}, text {m.Selection.Anchor.TextOffset + 1}":"" ),
+$"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {( m.Document.ReadOnly ? "Read-only" : "Revision source" )}" + ( m.Selection?.Anchor.BlockIndex is { } block ? $" · block {block + 1}, text {m.Selection.Anchor.TextOffset + 1}" : "" ),
 m ) ).ToArray();
-            var status = target + $" · {rows.Length}" + ( result.Truncated ? "+":"" ) + " results · " + ( rendered ? "rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)":"raw source including drafts · opens Code" );
+            var status = target + $" · {rows.Length}" + ( result.Truncated ? "+" : "" ) + " results · " + ( rendered ? "rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)" : "raw source including drafts · opens Code" );
             if ( result.Unmapped > 0 )
             {
                 status += $" · {result.Unmapped} matches cross file/generated boundaries or lack reliable source ranges";
@@ -159,11 +159,11 @@ m ) ).ToArray();
 
             if ( unreadable.Count > 0 )
             {
-                status += $" · {unreadable.Count} " + ( rendered ? "skipped resources":"unreadable resources" );
+                status += $" · {unreadable.Count} " + ( rendered ? "skipped resources" : "unreadable resources" );
             }
 
             status += " · " + settings.Description;
-            _findPanel.ShowResults( rows, status, status + ( unreadable.Count > 0 ? "\n" + string.Join( "\n", unreadable ):"" ) );
+            _findPanel.ShowResults( rows, status, status + ( unreadable.Count > 0 ? "\n" + string.Join( "\n", unreadable ) : "" ) );
         }
         catch ( OperationCanceledException )
         {
@@ -258,11 +258,11 @@ m ) ).ToArray();
         if ( view.Editor == null )
         {
             var previous = State.ActiveResources.GetValueOrDefault( side );
-            var prior = previous == null ? null:State.ViewFor( side, previous );
-            view.Editor = prior?.Editor ?? ( State.ActiveSide == side ? State.Editor:EditorView.Design );
+            var prior = previous == null ? null : State.ViewFor( side, previous );
+            view.Editor = prior?.Editor ?? ( State.ActiveSide == side ? State.Editor : EditorView.Design );
             view.ActiveSubview = prior?.ActiveSubview ?? EditorView.Design;
         }
-        var renderer = view.Editor == EditorView.Code ? EditorView.Code:view.Editor == EditorView.Design ? EditorView.Design:view.ActiveSubview;
+        var renderer = view.Editor == EditorView.Code ? EditorView.Code : view.Editor == EditorView.Design ? EditorView.Design : view.ActiveSubview;
         await OpenExplorerLocationAsync( selection.Anchor );
         if ( buffer.Draft != hit.Document.Source )
             return;
@@ -284,7 +284,7 @@ m ) ).ToArray();
                     code.TextArea.Focus();
                 }
             }
-            HighlightDesignSelection( buffer, true, expandCaretElement:false );
+            HighlightDesignSelection( buffer, true, expandCaretElement: false );
             if ( renderer == EditorView.Design && selection.Active.BlockIndex is { } active && Views[ side ].DesignBlocks.TryGetValue( ( path, active ), out var target ) )
             {
                 var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
@@ -324,7 +324,7 @@ m ) ).ToArray();
         }
 
         var list = _findPanel.Results;
-        var hits = ( all ? list.Items.OfType<FindPanelResult>():list.SelectedItem is FindPanelResult selected ? [ selected ]:Array.Empty<FindPanelResult>() ).Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
+        var hits = ( all ? list.Items.OfType<FindPanelResult>() : list.SelectedItem is FindPanelResult selected ? [ selected ] : Array.Empty<FindPanelResult>() ).Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
         var plan = Session.PreviewReplacement( hits, _findPanel.Replacement );
         var dialog = new Window
         {

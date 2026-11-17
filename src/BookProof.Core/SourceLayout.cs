@@ -7,7 +7,7 @@ public sealed record SourceLayoutAnalysis( IReadOnlyList<SourceFoldRange> Folds,
 {
     public SourceSpan? MatchAt( int caret )
     {
-        foreach ( var position in caret > 0 ? new[] { caret, caret - 1 }:new[] { caret } )
+        foreach ( var position in caret > 0 ? new[] { caret, caret - 1 } : new[] { caret } )
         {
             foreach ( var pair in Pairs )
             {
@@ -22,7 +22,7 @@ public sealed record SourceLayoutAnalysis( IReadOnlyList<SourceFoldRange> Folds,
     }
     public SourceBracketPair? PairAt( int caret )
     {
-        foreach ( var position in caret > 0 ? new[] { caret, caret - 1 }:new[] { caret } )
+        foreach ( var position in caret > 0 ? new[] { caret, caret - 1 } : new[] { caret } )
         {
             foreach ( var pair in Pairs )
             {

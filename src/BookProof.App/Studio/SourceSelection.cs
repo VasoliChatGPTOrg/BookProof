@@ -10,7 +10,7 @@ internal readonly record struct SourceSelection( int Anchor, int Active )
         var active = editor.CaretOffset;
         var start = editor.SelectionStart;
         var anchor = editor.SelectionLength == 0 ? active
-            :active <= start ? start + editor.SelectionLength:start;
+            : active <= start ? start + editor.SelectionLength : start;
         return new( anchor, active );
     }
 

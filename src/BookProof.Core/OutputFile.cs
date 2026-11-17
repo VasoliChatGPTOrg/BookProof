@@ -5,7 +5,7 @@ internal static class OutputFile
     internal static void ProtectInputs( string path, IEnumerable<string?> inputs, string message )
     {
         var comparison = OperatingSystem.IsWindows() || OperatingSystem.IsMacOS()
-            ? StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
+            ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         var resolved = ResolveLinks( Path.GetFullPath( path ) );
         if ( inputs.Where( input => !string.IsNullOrWhiteSpace( input ) )
             .Any( input => resolved.Equals( ResolveLinks( Path.GetFullPath( input! ) ), comparison ) ) )
@@ -22,8 +22,8 @@ internal static class OutputFile
             [ Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar ], StringSplitOptions.RemoveEmptyEntries ) )
         {
             var next = Path.Combine( resolved, part );
-            FileSystemInfo info = Directory.Exists( next ) ? new DirectoryInfo( next ):new FileInfo( next );
-            resolved = info.LinkTarget == null ? next:info.ResolveLinkTarget( true )?.FullName
+            FileSystemInfo info = Directory.Exists( next ) ? new DirectoryInfo( next ) : new FileInfo( next );
+            resolved = info.LinkTarget == null ? next : info.ResolveLinkTarget( true )?.FullName
                 ?? throw new IOException( "Cannot resolve the export path: " + next );
         }
         return resolved;

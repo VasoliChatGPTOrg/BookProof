@@ -47,17 +47,17 @@ internal sealed partial class GuiSuite
             var problems = new ProblemsPanel( names, ( _, _ ) => new Border(), row => opened = row );
             var list = ( ListBox ) names.Find( "StudioProblems" )!;
             var open = ( Button ) names.Find( "StudioProblemOpenSource" )!;
-            problems.Show( new( Version:3, Findings:[ warning, error ] ), true );
+            problems.Show( new( Version: 3, Findings: [ warning, error ] ), true );
             Check( list.ItemCount == 2 && Equals( list.Items[ 0 ], error ) );
             list.SelectedItem = error;
             Check( open.IsEnabled );
-            problems.Show( new( Version:4, Findings:[ error, warning ] ), true );
+            problems.Show( new( Version: 4, Findings: [ error, warning ] ), true );
             Check( ReferenceEquals( list.SelectedItem, error ) && opened == null );
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Check( ReferenceEquals( opened, error ) );
             ( ( ComboBox ) names.Find( "StudioProblemFilter" )! ).SelectedIndex = 2;
             Check( list.ItemCount == 1 && ReferenceEquals( list.Items[ 0 ], warning ) && !open.IsEnabled );
-            problems.Show( new( Failure:"Profile failed" ), true );
+            problems.Show( new( Failure: "Profile failed" ), true );
             Check( list.ItemCount == 0 && ( ( TextBlock ) names.Find( "StudioProblemCounts" )! ).Text == "Validation failed · results unavailable" );
         } );
         Test( "Background analysis protects replacement and leaves validation and draft editing responsive",
@@ -135,7 +135,7 @@ internal sealed partial class GuiSuite
             Check( scope.Text!.Contains( "Drafts not validated" ) && scope.Text.Contains( "1 invalid" ) && summary.Text!.StartsWith( "Drafts not validated" ) && scope.Classes.Contains( "studio-validation-stale" ) );
             Execute( studio, "validation" );
             Check( scope.Text!.Contains( "Drafts not validated" ) && buffer.Draft == "<html><broken>" );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 studio.UpdateLayout();
@@ -190,7 +190,7 @@ internal sealed partial class GuiSuite
             Pump( studio.ProblemNavigationTask );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( editor.SelectedText == "<p id='duplicate-problem' data-check='x'>" && editor.CaretOffset == source.IndexOf( "<p id='duplicate-problem' data-check", StringComparison.Ordinal ) + editor.SelectionLength && editor.IsKeyboardFocusWithin );
-            Check( other.Draft == draft && other.Modified && Preserved( book, baseline ) && list.SelectedItem is InspectionRow { Name:"Duplicate ID" } );
+            Check( other.Draft == draft && other.Modified && Preserved( book, baseline ) && list.SelectedItem is InspectionRow { Name: "Duplicate ID" } );
             Check( ReferenceEquals( list.SelectedItem, list.Items.OfType<InspectionRow>().Single( row => row.Name == "Duplicate ID" ) ), "The retained selection must belong to the current validation snapshot" );
             filter.SelectedIndex = 2;
             Check( list.ItemCount > 0 && list.Items.OfType<InspectionRow>().All( row => row.Severity == "Warning" ) );
@@ -298,7 +298,7 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             RunFind( studio, "Shared title", 0 );
             var results = Find<ListBox>( studio, "StudioFindResults" );
-            Check( results.ItemCount == 2 && results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch { Document:{ Side:BookSide.Original, ReadOnly:true } } ) );
+            Check( results.ItemCount == 2 && results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch { Document: { Side: BookSide.Original, ReadOnly: true } } ) );
             Check( Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "Current document · Original · second.xhtml" ) );
             Execute( studio, "find-next" );
             Check( studio.Views[ BookSide.Original ].Editors.ContainsKey( "second.xhtml" ),
@@ -309,7 +309,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Shared title", "Revision draft target" ) );
             var draft = buffer.Draft;
             RunFind( studio, "Revision draft target", 1 );
-            Check( results.ItemCount == 2 && results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch { Document:{ Side:BookSide.Revision, Path:"second.xhtml" } } ) );
+            Check( results.ItemCount == 2 && results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch { Document: { Side: BookSide.Revision, Path: "second.xhtml" } } ) );
             Check( studio.State.ActiveSide == BookSide.Original && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.StartsWith( "Revision EPUB" ) );
             Execute( studio, "find-next" );
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -317,7 +317,7 @@ internal sealed partial class GuiSuite
             Check( original.Resources[ "second.xhtml" ].SequenceEqual( NavigationBook().Resources[ "second.xhtml" ] ) );
             studio.UpdateLayout();
             Check( results.Bounds.Height >= 64, "The Find result list is not tall enough to read its rows" );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 studio.UpdateLayout();
@@ -429,7 +429,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             Dispatcher.UIThread.RunJobs();
             var selection = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
             Check( selection?.Direction == SelectionDirection.Backward && selection.Anchor.BlockIndex != null && selection.Anchor.TextOffset == 18 && selection.Active.TextOffset == 7 && selection.Active.SourceOffset == null );
-            var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side:BookSide.Original } && t.Inlines!.OfType<Run>().Sum( r => r.Text?.Length ?? 0 ) > 20 );
+            var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side: BookSide.Original } && t.Inlines!.OfType<Run>().Sum( r => r.Text?.Length ?? 0 ) > 20 );
             display.SelectionStart = 18;
             display.SelectionEnd = 7;
             Dispatcher.UIThread.RunJobs();
@@ -476,7 +476,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "entire-epub" );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location:{ Path:"second.xhtml", ElementId:"target-heading" } } );
+            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: "target-heading" } } );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             Execute( studio, "continuous" );
@@ -485,7 +485,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             Execute( studio, "current-html" );
             studio.UpdateLayout();
             Check( studio.State.ActivePath == "second.xhtml" );
-            var target = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Path:"second.xhtml", ElementId:"target-heading" } );
+            var target = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Path: "second.xhtml", ElementId: "target-heading" } );
             var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().First();
             Check( scroll.Offset.Y > 0 );
             Execute( studio, "entire-epub", "pages" );
@@ -538,7 +538,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             Check( studio.State.PdfView.Zoom == 2 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5 && studio.Session.Project.PdfPage == page );
             Check( Math.Abs( viewport.Offset.Y - 400 ) < 3, $"Project reopen lost the saved physical PDF viewport: {viewport.Offset}" );
             Check( originalBytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revisionBytes.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.PdfBytes!.SequenceEqual( pdfBytes ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "three-source-view-continuity.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );

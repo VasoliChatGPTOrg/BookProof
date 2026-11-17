@@ -136,7 +136,7 @@ DispatcherPriority.Background );
         if ( _rendering || _restoringLocations || scroll.Content is not DocumentFlowPanel flow || scroll.Bounds.Height <= 0 )
             return;
         var candidates = Views[ side ].DesignBlocks.Where( p => p.Value.GetVisualAncestors().Contains( flow ) )
-            .Select( p => ( p.Key, Control:p.Value, Top:p.Value.TranslatePoint( default, flow )?.Y ?? 0 ) ).OrderBy( p => p.Top ).ToArray();
+            .Select( p => ( p.Key, Control: p.Value, Top: p.Value.TranslatePoint( default, flow )?.Y ?? 0 ) ).OrderBy( p => p.Top ).ToArray();
         var target = candidates.FirstOrDefault( p => p.Top + p.Control.Bounds.Height >= scroll.Offset.Y );
         if ( target.Control == null )
             return;
@@ -195,7 +195,7 @@ Math.Clamp( ( scroll.Offset.Y - target.Top ) / Math.Max( 1, target.Control.Bound
         }
 
         var hit = editor.TextArea.TextView.GetPosition( new Point( x, offset + height * .1 ) );
-        var raw = hit is { } position && position.Line == line ? editor.Document.GetOffset( position.Line, position.Column ):sourceLine.Offset;
+        var raw = hit is { } position && position.Line == line ? editor.Document.GetOffset( position.Line, position.Column ) : sourceLine.Offset;
         var sourceLocation = SourceLocation( buffer, raw );
         if ( sourceLocation.BlockIndex == null && buffer.Error == null && Session.BookFor( side )?.AllDocuments.Any( d => d.Path == buffer.Path ) == true )
         {
@@ -245,22 +245,22 @@ Math.Clamp( ( scroll.Offset.Y - target.Top ) / Math.Max( 1, target.Control.Bound
             var active = State.ResourceFor( side, book );
             if ( active == null )
                 continue;
-            var path = State.Scope == BookViewScope.EntireEpub && State.ReadingResources.TryGetValue( side, out var remembered ) && book.AllDocuments.Any( d => d.Path == remembered ) ? remembered:active;
+            var path = State.Scope == BookViewScope.EntireEpub && State.ReadingResources.TryGetValue( side, out var remembered ) && book.AllDocuments.Any( d => d.Path == remembered ) ? remembered : active;
             var view = State.ViewFor( side, path );
-            var reading = view.Reading ?? ( view.Position == null ? null:new ReadingPosition( view.Position ) );
+            var reading = view.Reading ?? ( view.Position == null ? null : new ReadingPosition( view.Position ) );
             var independent = HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
             ReadingPosition? RendererReading( EditorView renderer )
             {
                 if ( !independent )
                     return reading;
-                var resources = renderer == EditorView.Code ? State.CodeReadingResources:State.DesignReadingResources;
-                var resource = State.Scope == BookViewScope.EntireEpub && resources.TryGetValue( side, out var saved ) && book.AllDocuments.Any( d => d.Path == saved ) ? saved:active;
+                var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
+                var resource = State.Scope == BookViewScope.EntireEpub && resources.TryGetValue( side, out var saved ) && book.AllDocuments.Any( d => d.Path == saved ) ? saved : active;
                 var preference = State.ViewFor( side, resource );
-                return ( renderer == EditorView.Code ? preference.CodeReading:preference.DesignReading ) ?? reading;
+                return ( renderer == EditorView.Code ? preference.CodeReading : preference.DesignReading ) ?? reading;
             }
             RestoreCodeViewport( side, RendererReading( EditorView.Code ) );
             var design = RendererReading( EditorView.Design );
-            if ( design is { Location:{ BlockIndex:null, ElementId:null } } && Session.Open( side, design.Location.Path ).Error != null )
+            if ( design is { Location: { BlockIndex: null, ElementId: null } } && Session.Open( side, design.Location.Path ).Error != null )
             {
                 design = State.ViewFor( side, design.Location.Path ).DesignReading;
             }

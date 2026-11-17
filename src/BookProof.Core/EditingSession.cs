@@ -29,7 +29,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
             return;
         var before = Draft;
         var beforeXhtml = _requireXhtml;
-        var beforePreview = Error == null ? null:ValidPreview;
+        var beforePreview = Error == null ? null : ValidPreview;
         Draft = value;
         Revision ++;
         _requireXhtml = requireXhtml;
@@ -136,7 +136,7 @@ public sealed partial class EditingSession
         Workspace = workspace ?? Project.Workspace;
         Project.Workspace = Workspace;
     }
-    public Book? BookFor( BookSide side ) => side == BookSide.Original ? Project.Before:Project.After;
+    public Book? BookFor( BookSide side ) => side == BookSide.Original ? Project.Before : Project.After;
     public void SetBook( BookSide side, Book book )
     {
         if ( HasDrafts )
@@ -179,7 +179,7 @@ public sealed partial class EditingSession
 
         _buffers.RemoveAll( b => b.Side == side );
         Project.Reviewed.Clear();
-        Workspace.Mode = Project.Before == null ? WorkMode.Edit:WorkMode.Compare;
+        Workspace.Mode = Project.Before == null ? WorkMode.Edit : WorkMode.Compare;
         Workspace.ActiveSide = side;
         Workspace.ActivePath = book.Documents.FirstOrDefault()?.Path;
         Touch();
@@ -221,7 +221,7 @@ public sealed partial class EditingSession
     }
     public async Task ApplyDraftsAsync( CancellationToken ct = default )
     {
-        var modified = Buffers.Where( b => b.Modified ).Select( b => ( Buffer:b, Revision:b.Revision, Draft:b.Draft, Baseline:b.Baseline ) ).ToArray();
+        var modified = Buffers.Where( b => b.Modified ).Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline ) ).ToArray();
         if ( modified.Length == 0 )
             return;
         var after = Project.After ?? throw new InvalidOperationException( "Open a revision first." );
@@ -337,7 +337,7 @@ public sealed partial class EditingSession
             throw new InvalidOperationException( "Apply or discard drafts before Undo/Redo." );
         }
 
-        if ( !( redo ? CanRedo:CanUndo ) || Project.After == null )
+        if ( !( redo ? CanRedo : CanUndo ) || Project.After == null )
             return;
         var previous = _history.Peek( redo );
         var after = Project.After;
@@ -365,7 +365,7 @@ public sealed partial class EditingSession
             {
                 if ( Project.After?.Resources.TryGetValue( buffer.Path, out var bytes ) == true )
                 {
-                    buffer.Accept( Project.After.AllDocuments.Any( d => d.Path == buffer.Path ) ? Project.After.GetDocumentSource( buffer.Path ):Book.Decode( bytes ) );
+                    buffer.Accept( Project.After.AllDocuments.Any( d => d.Path == buffer.Path ) ? Project.After.GetDocumentSource( buffer.Path ) : Book.Decode( bytes ) );
                 }
             }
         } );

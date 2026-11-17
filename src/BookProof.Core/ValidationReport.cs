@@ -40,7 +40,7 @@ public sealed class ValidationReportSnapshot
     {
         _revision = revision.Name;
         _original = original?.Name;
-        _scope = original == null ? "Committed revision":"Committed revision + original semantic audit";
+        _scope = original == null ? "Committed revision" : "Committed revision + original semantic audit";
         _version = version;
         _failure = failure;
         _validatedAt = validatedAt.ToUniversalTime();

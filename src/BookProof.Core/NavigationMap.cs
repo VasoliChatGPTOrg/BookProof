@@ -18,9 +18,9 @@ public sealed record NavigationRange( DocumentLocation Start, DocumentLocation E
 public sealed record PrintedSourcePage( string Key, string Label, string Document, int? SourceOffset );
 
 /// <summary>A disposable navigation-only snapshot; it never applies drafts or changes either book.</summary>
-public sealed partial class NavigationMap:IDisposable
+public sealed partial class NavigationMap : IDisposable
 {
-    private sealed class Source:IDisposable
+    private sealed class Source : IDisposable
     {
         public Book Book { get; }
         public Dictionary<string, DesignDocument> Models { get; } = [];
@@ -50,7 +50,7 @@ public sealed partial class NavigationMap:IDisposable
                         OriginalHtml = document.Source,
                         Dom = model.Document
                     };
-                    ( document.InSpine ? Book.Documents:Book.AuxiliaryDocuments ).Add( content );
+                    ( document.InSpine ? Book.Documents : Book.AuxiliaryDocuments ).Add( content );
                 }
             }
             catch
@@ -89,7 +89,7 @@ public sealed partial class NavigationMap:IDisposable
 
             if ( _before != null && _after != null )
             {
-                Comparison = ComparisonEngine.Compare( _before.Book, _after.Book, new( Scope:TextScope.All ), ct );
+                Comparison = ComparisonEngine.Compare( _before.Book, _after.Book, new( Scope: TextScope.All ), ct );
                 _before.Projection = Comparison.Before;
                 _after.Projection = Comparison.After;
             }
@@ -97,12 +97,12 @@ public sealed partial class NavigationMap:IDisposable
             {
                 if ( _before != null )
                 {
-                    _before.Projection = TextProjection.Build( _before.Book, new( Scope:TextScope.All ) );
+                    _before.Projection = TextProjection.Build( _before.Book, new( Scope: TextScope.All ) );
                 }
 
                 if ( _after != null )
                 {
-                    _after.Projection = TextProjection.Build( _after.Book, new( Scope:TextScope.All ) );
+                    _after.Projection = TextProjection.Build( _after.Book, new( Scope: TextScope.All ) );
                 }
             }
         }
@@ -112,7 +112,7 @@ public sealed partial class NavigationMap:IDisposable
             throw;
         }
     }
-    private Source? For( BookSide side ) => side == BookSide.Original ? _before:_after;
+    private Source? For( BookSide side ) => side == BookSide.Original ? _before : _after;
     public PrintedSourcePage? SourcePageAt( DocumentLocation location )
     {
         var source = For( location.Side );
@@ -124,20 +124,20 @@ public sealed partial class NavigationMap:IDisposable
         if ( raw is { } offset && model.Document.All.LastOrDefault( e => Semantics.IsPage( e ) && e.SourceReference?.Position.Index <= offset ) is { } page )
             return new( Semantics.Key( location.Path, page ), Semantics.PageLabel( page ), location.Path, page.SourceReference!.Position.Index );
         var projected = ProjectionOffset( location );
-        var inherited = projected == null ? null:source.Projection.PageAt( projected.Value );
-        return inherited == null ? null:new( inherited.Key, inherited.Label, inherited.Document, null );
+        var inherited = projected == null ? null : source.Projection.PageAt( projected.Value );
+        return inherited == null ? null : new( inherited.Key, inherited.Label, inherited.Document, null );
     }
     public int? ProjectionOffset( DocumentLocation location )
     {
         var source = For( location.Side );
         if ( source == null || !source.Models.TryGetValue( location.Path, out var model ) )
             return null;
-        var target = location.ElementId is { } id ? model.Document.All.Where( e => e.Id == id ).ToArray():[];
+        var target = location.ElementId is { } id ? model.Document.All.Where( e => e.Id == id ).ToArray() : [];
         if ( target.Length > 1 || location.ElementId != null && target.Length == 0 )
             return null;
         if ( target.FirstOrDefault() is { } marker && Semantics.IsPage( marker ) )
             return source.Projection.Pages.FirstOrDefault( p => p.Key == location.Path + "#" + marker.Id )?.Position;
-        var element = target.FirstOrDefault() ?? ( location.BlockIndex is { } index && index >= 0 && index < model.Blocks.Count ? model.Blocks[ index ]:null );
+        var element = target.FirstOrDefault() ?? ( location.BlockIndex is { } index && index >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null );
         if ( element == null && location.SourceOffset is { } raw )
         {
             var semantic = model.LocationAtSource( location.Side, location.Path, raw );
@@ -176,7 +176,7 @@ public sealed partial class NavigationMap:IDisposable
         if ( source == null )
             return null;
         var segments = projection.Segments;
-        var segment = ( preferPrevious ? segments.LastOrDefault( s => s.Start < offset && offset <= s.Start + s.Length ):null )
+        var segment = ( preferPrevious ? segments.LastOrDefault( s => s.Start < offset && offset <= s.Start + s.Length ) : null )
             ?? segments.FirstOrDefault( s => s.Start <= offset && offset < s.Start + s.Length )
             ?? segments.FirstOrDefault( s => s.Start >= offset ) ?? segments.LastOrDefault();
         if ( segment == null || !source.Models.TryGetValue( segment.Document.Path, out var model ) )
@@ -194,7 +194,7 @@ public sealed partial class NavigationMap:IDisposable
         }
         textOffset += Math.Clamp( offset - segment.Start, 0, segment.Length );
         var index = Enumerable.Range( 0, blocks.Count ).First( i => blocks[ i ] == block );
-        var id = string.IsNullOrEmpty( block.Id ) ? null:block.Id;
+        var id = string.IsNullOrEmpty( block.Id ) ? null : block.Id;
         if ( id != null && segment.Document.Dom.All.Count( e => e.Id == id ) > 1 )
         {
             id = null;
@@ -208,7 +208,7 @@ public sealed partial class NavigationMap:IDisposable
         {
             SourceOffset = model.SourceOffsetAtLocation( location, preferPrevious )
         };
-        return new( location, approximate, approximate ? "Nearest matched text boundary":"Matched text" );
+        return new( location, approximate, approximate ? "Nearest matched text boundary" : "Matched text" );
     }
     public string? ProjectionText( BookSide side ) => For( side )?.Projection.Text;
     public NavigationRange? RangeAt( BookSide side, int offset, int length )
@@ -225,8 +225,8 @@ public sealed partial class NavigationMap:IDisposable
             return null;
         var endOffset = Math.Clamp( ( long ) offset + Math.Max( 0, length ), 0, projection.Text.Length );
         var last = projection.Segments.LastOrDefault( s => s.Document.Path == start.Path && s.Start < endOffset && s.Start + s.Length >= offset );
-        var clipped = last == null ? ( int ) endOffset:( int ) Math.Min( endOffset, last.Start + last.Length );
-        var end = length == 0 ? start:LocationAtProjection( projection, side, clipped, preferPrevious:true )?.Location;
+        var clipped = last == null ? ( int ) endOffset : ( int ) Math.Min( endOffset, last.Start + last.Length );
+        var end = length == 0 ? start : LocationAtProjection( projection, side, clipped, preferPrevious: true )?.Location;
         if ( end == null || end.Path != start.Path || end.SourceOffset < start.SourceOffset )
         {
             end = start;
@@ -242,7 +242,7 @@ public sealed partial class NavigationMap:IDisposable
             if ( source == null || !source.Models.TryGetValue( location.Path, out var model ) )
                 return null;
             var raw = model.SourceOffsetAtLocation( location );
-            return raw == null ? null:new( model.LocationAtSource( target, location.Path, raw.Value ), false, "Source location" );
+            return raw == null ? null : new( model.LocationAtSource( target, location.Path, raw.Value ), false, "Source location" );
         }
         var offset = ProjectionOffset( location );
         if ( offset == null )
@@ -250,13 +250,13 @@ public sealed partial class NavigationMap:IDisposable
         if ( Comparison == null )
             return null;
         var mapped = MapOffset( Comparison, location.Side, offset.Value );
-        return mapped is { } result ? LocationAt( target, result.Offset, result.Approximate ):null;
+        return mapped is { } result ? LocationAt( target, result.Offset, result.Approximate ) : null;
     }
     public PageMarker? PageFor( DocumentLocation location )
     {
-        var original = location.Side == BookSide.Original ? location:Map( location, BookSide.Original )?.Location;
-        var offset = original == null ? null:ProjectionOffset( original );
-        return offset == null ? null:_before?.Projection.PageAt( offset.Value );
+        var original = location.Side == BookSide.Original ? location : Map( location, BookSide.Original )?.Location;
+        var offset = original == null ? null : ProjectionOffset( original );
+        return offset == null ? null : _before?.Projection.PageAt( offset.Value );
     }
     public NavigationTarget? FromPdf( int physicalPage, PageMapping mapping, BookSide target )
     {
@@ -266,12 +266,12 @@ public sealed partial class NavigationMap:IDisposable
         var original = LocationAt( BookSide.Original, matches[ 0 ].Position );
         if ( original == null )
             return null;
-        return target == BookSide.Original ? original:Map( original.Location, target );
+        return target == BookSide.Original ? original : Map( original.Location, target );
     }
     public static ( int Offset, bool Approximate )? MapOffset( Comparison comparison, BookSide from, int offset )
     {
-        var source = from == BookSide.Original ? comparison.Before:comparison.After;
-        var target = from == BookSide.Original ? comparison.After:comparison.Before;
+        var source = from == BookSide.Original ? comparison.Before : comparison.After;
+        var target = from == BookSide.Original ? comparison.After : comparison.Before;
         var tokens = source.Tokens;
         if ( tokens.Count == 0 || target.Tokens.Count == 0 || comparison.Matches.Count == 0 )
             return null;
@@ -293,8 +293,8 @@ public sealed partial class NavigationMap:IDisposable
         var runs = comparison.Matches;
         lo = 0;
         hi = runs.Count;
-        int Start( TokenMatchRun run ) => from == BookSide.Original ? run.BeforeIndex:run.AfterIndex;
-        int TargetStart( TokenMatchRun run ) => from == BookSide.Original ? run.AfterIndex:run.BeforeIndex;
+        int Start( TokenMatchRun run ) => from == BookSide.Original ? run.BeforeIndex : run.AfterIndex;
+        int TargetStart( TokenMatchRun run ) => from == BookSide.Original ? run.AfterIndex : run.BeforeIndex;
         while ( lo < hi )
         {
             var mid = ( lo + hi ) / 2;
@@ -315,13 +315,13 @@ public sealed partial class NavigationMap:IDisposable
             var same = token.Value == mapped.Value;
             return ( mapped.Start + Math.Clamp( offset - token.Start, 0, mapped.Length ), !same || offset > token.End );
         }
-        var before = previous >= 0 ? runs[ previous ]:null;
-        var after = lo < runs.Count ? runs[ lo ]:null;
-        var beforeToken = before == null ? null:tokens[ Start( before ) + before.Count - 1 ];
-        var afterToken = after == null ? null:tokens[ Start( after ) ];
+        var before = previous >= 0 ? runs[ previous ] : null;
+        var after = lo < runs.Count ? runs[ lo ] : null;
+        var beforeToken = before == null ? null : tokens[ Start( before ) + before.Count - 1 ];
+        var afterToken = after == null ? null : tokens[ Start( after ) ];
         if ( beforeToken != null && ( afterToken == null || offset - beforeToken.End <= afterToken.Start - offset ) )
             return ( target.Tokens[ TargetStart( before! ) + before!.Count - 1 ].End, true );
-        return after == null ? null:( target.Tokens[ TargetStart( after ) ].Start, true );
+        return after == null ? null : ( target.Tokens[ TargetStart( after ) ].Start, true );
     }
     private static IEnumerable<IText> TextNodes( INode node )
     {

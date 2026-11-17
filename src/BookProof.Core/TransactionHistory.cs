@@ -17,7 +17,7 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<
         Bytes = 0;
         Dropped = 0;
     }
-    public T Peek( bool redo ) => ( redo ? _redo:_undo ).Last!.Value;
+    public T Peek( bool redo ) => ( redo ? _redo : _undo ).Last!.Value;
     public void Push( T value )
     {
         foreach ( var item in _redo )
@@ -30,10 +30,10 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<
     }
     public void Move( T current, bool redo )
     {
-        var from = redo ? _redo:_undo;
+        var from = redo ? _redo : _undo;
         Track( from.Last!.Value, false );
         from.RemoveLast();
-        Add( redo ? _undo:_redo, current );
+        Add( redo ? _undo : _redo, current );
     }
     private void Add( LinkedList<T> target, T value )
     {
@@ -41,10 +41,10 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<
         Track( value, true );
         while ( Count > 1 && ( Count > limit || Bytes > byteLimit ) )
         {
-            var oldest = _undo.Count > _redo.Count ? _undo:_redo;
+            var oldest = _undo.Count > _redo.Count ? _undo : _redo;
             if ( _undo.Count == _redo.Count )
             {
-                oldest = ReferenceEquals( target, _undo ) ? _redo:_undo;
+                oldest = ReferenceEquals( target, _undo ) ? _redo : _undo;
             }
 
             Track( oldest.First!.Value, false );
@@ -56,7 +56,7 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<
     {
         foreach ( var bytes in assets( value ) )
         {
-            var count = _references.GetValueOrDefault( bytes ) + ( add ? 1:- 1 );
+            var count = _references.GetValueOrDefault( bytes ) + ( add ? 1 : - 1 );
             if ( add && count == 1 )
             {
                 Bytes += bytes.Length;

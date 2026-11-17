@@ -48,7 +48,7 @@ public sealed partial class StudioWindow
         Session.Project.PdfBytes = bytes;
         Session.Project.PdfName = name;
         _livePdfSourcePath = sourcePath;
-        Session.Project.PdfPage = preserveMapping ? Math.Clamp( Session.Project.PdfPage, 1, count ):1;
+        Session.Project.PdfPage = preserveMapping ? Math.Clamp( Session.Project.PdfPage, 1, count ) : 1;
         if ( !preserveMapping )
         {
             Session.Project.PageMapping = new();
@@ -210,7 +210,7 @@ new StackPanel
             Children = { _livePdfRenderStatus, _livePdfRetry }
         }, 1 );
         UpdatePdfRenderStatus();
-        var pane = SourcePane( "ORIGINAL PDF", Session.Project.PdfName ?? "PDF", grid, role:"Read-only" );
+        var pane = SourcePane( "ORIGINAL PDF", Session.Project.PdfName ?? "PDF", grid, role: "Read-only" );
         pane.Tag = "pdf-reference";
         pane.AddHandler( PointerPressedEvent, ( _, _ ) =>
         {
@@ -283,7 +283,7 @@ new StackPanel
         State.ActivePath = path;
         State.ActiveResources[ side ] = path;
         var view = State.ViewFor( side, path );
-        view.Editor = book.AllDocuments.Any( d => d.Path == path ) ? view.Editor ?? EditorView.Design:EditorView.Code;
+        view.Editor = book.AllDocuments.Any( d => d.Path == path ) ? view.Editor ?? EditorView.Design : EditorView.Code;
         State.Editor = view.Editor.Value;
         UpdateDocumentStatus();
         UpdateEditorContext();
@@ -397,7 +397,7 @@ new StackPanel
 
         if ( _livePdfRenderStatus == null )
             return;
-        _livePdfRenderStatus.Text = _livePdfRendering ? $"Rendering PDF page {Session.Project.PdfPage}…":_livePdfRenderError;
+        _livePdfRenderStatus.Text = _livePdfRendering ? $"Rendering PDF page {Session.Project.PdfPage}…" : _livePdfRenderError;
         _livePdfRenderStatus.IsVisible = _livePdfRendering || _livePdfRenderError != null;
         Avalonia.Automation.AutomationProperties.SetName( _livePdfRenderStatus, _livePdfRenderStatus.Text ?? "" );
     }
@@ -446,7 +446,7 @@ new StackPanel
         if ( _pdfCalibrationKey is { } chosen )
         {
             var matches = _liveBaselinePages.Where( p => p.Key == chosen ).ToArray();
-            return matches.Length == 1 ? matches[ 0 ]:null;
+            return matches.Length == 1 ? matches[ 0 ] : null;
         }
         if ( State.ActiveSide == BookSide.Original && State.ActivePath is { } path )
         {
@@ -471,8 +471,8 @@ new StackPanel
                 return null;
             }
         }
-        var projected = _liveChange == null ? null:_liveComparison?.Before.PageAt( _liveChange.BeforeStart );
-        return projected == null ? null:_liveBaselinePages.FirstOrDefault( p => p.Key == projected.Key );
+        var projected = _liveChange == null ? null : _liveComparison?.Before.PageAt( _liveChange.BeforeStart );
+        return projected == null ? null : _liveBaselinePages.FirstOrDefault( p => p.Key == projected.Key );
     }
     private void UpdateLivePdfControls()
     {
@@ -512,7 +512,7 @@ new StackPanel
         }
         if ( marker == null )
         {
-            label.Text = _pdfCalibrationKey == null ? "No source page marker at this location/change. Choose an original EPUB marker.":"Missing or ambiguous original marker · " + _pdfCalibrationKey;
+            label.Text = _pdfCalibrationKey == null ? "No source page marker at this location/change. Choose an original EPUB marker." : "Missing or ambiguous original marker · " + _pdfCalibrationKey;
             return;
         }
         var mapping = Session.Project.PageMapping.Describe( marker, _liveBaselinePages );

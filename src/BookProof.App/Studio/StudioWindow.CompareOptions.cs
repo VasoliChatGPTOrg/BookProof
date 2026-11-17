@@ -99,8 +99,8 @@ public sealed partial class StudioWindow
         }
 
         var parent = this.FindControl<MenuItem>( "StudioComparisonOptions" )!;
-        var caption = scope == TextScope.MainText ? "Options":scope == TextScope.Footnotes ? "Options · Notes":"Options · All text";
-        parent.Header = caption + ( !options.IgnoreWhitespace || !options.IgnoreSoftHyphens || options.IncludeHidden ? " · Custom ▾":" ▾" );
+        var caption = scope == TextScope.MainText ? "Options" : scope == TextScope.Footnotes ? "Options · Notes" : "Options · All text";
+        parent.Header = caption + ( !options.IgnoreWhitespace || !options.IgnoreSoftHyphens || options.IncludeHidden ? " · Custom ▾" : " ▾" );
         foreach ( var id in new[]
         {
             "compare-main",
@@ -130,7 +130,7 @@ public sealed partial class StudioWindow
             }
         }
 
-        var summary = $"Comparison content: {ContentScopeLabel( scope )}. Ignore whitespace: {( options.IgnoreWhitespace ? "On":"Off" )}. Ignore soft hyphens: {( options.IgnoreSoftHyphens ? "On":"Off" )}. Hidden text: {( options.IncludeHidden ? "Included":"Excluded" )}. Committed sources; pending drafts are not compared. Current HTML / Entire EPUB only controls the document view.";
+        var summary = $"Comparison content: {ContentScopeLabel( scope )}. Ignore whitespace: {( options.IgnoreWhitespace ? "On" : "Off" )}. Ignore soft hyphens: {( options.IgnoreSoftHyphens ? "On" : "Off" )}. Hidden text: {( options.IncludeHidden ? "Included" : "Excluded" )}. Committed sources; pending drafts are not compared. Current HTML / Entire EPUB only controls the document view.";
         Describe( parent, "Comparison options", summary );
     }
 

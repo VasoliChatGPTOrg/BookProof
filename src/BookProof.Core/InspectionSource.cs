@@ -5,9 +5,9 @@ using AngleSharp.Html.Parser;
 namespace BookProof.Core;
 
 /// <summary>A navigation range belongs to one exact committed source, never an edited draft.</summary>
-public sealed record InspectionSource( BookSide Side, string Path, [ property:JsonIgnore ] string Text, int? Offset = null, int Length = 0, int Line = 1, int Column = 1 )
+public sealed record InspectionSource( BookSide Side, string Path, [ property: JsonIgnore ] string Text, int? Offset = null, int Length = 0, int Line = 1, int Column = 1 )
 {
-    public string Location => $"{Side} · {Path}" + ( Offset.HasValue ? $" · {Line}:{Column}":" · resource" );
+    public string Location => $"{Side} · {Path}" + ( Offset.HasValue ? $" · {Line}:{Column}" : " · resource" );
     public override string ToString() => Location;
 }
 
@@ -19,7 +19,7 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side )
     {
         if ( book.AllDocuments.FirstOrDefault( d => d.Path == path ) is { } doc )
             return Document( doc ).Resource;
-        return book.Resources.TryGetValue( path, out var bytes ) ? new( side, path, Book.Decode( bytes ) ):null;
+        return book.Resources.TryGetValue( path, out var bytes ) ? new( side, path, Book.Decode( bytes ) ) : null;
     }
     public InspectionSource Element( ContentDocument doc, IElement element )
     {
@@ -33,7 +33,7 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side )
             return null;
         var matches = doc.Dom.All.Where( e => Semantics.IsPage( e ) && Semantics.Key( doc.Path, e ) == page.Key ).ToArray();
         // Duplicate marker identities are deliberately resource-level, not guessed by ID.
-        return matches.Length == 1 ? Element( doc, matches[ 0 ] ):Document( doc ).Resource;
+        return matches.Length == 1 ? Element( doc, matches[ 0 ] ) : Document( doc ).Resource;
     }
     private ( InspectionSource Resource, Dictionary<IElement, InspectionSource> Elements ) Document( ContentDocument doc )
     {
@@ -75,7 +75,7 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side )
         return _documents[ doc.Path ] = ( resource, locations );
     }
     private static bool Injected( IElement element ) => element.HasAttribute( "data-bookproof-injected" ) || element.Ancestors<IElement>().Any( e => e.HasAttribute( "data-bookproof-injected" ) );
-    private static int ParentIndex( IElement element, Dictionary<IElement, int> order ) => element.ParentElement is { } parent ? order.GetValueOrDefault( parent, - 1 ):- 1;
+    private static int ParentIndex( IElement element, Dictionary<IElement, int> order ) => element.ParentElement is { } parent ? order.GetValueOrDefault( parent, - 1 ) : - 1;
     private static IEnumerable<string> Attributes( IElement element ) => element.Attributes
         .Where( a => !a.Name.StartsWith( "xmlns", StringComparison.Ordinal ) && !( element.LocalName == "meta" && ( a.Name == "charset" || a.Name == "content" && element.HasAttribute( "http-equiv" ) ) ) )
         .Select( a => a.Name + "=" + a.Value ).Order( StringComparer.Ordinal );

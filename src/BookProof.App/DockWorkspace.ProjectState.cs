@@ -29,7 +29,7 @@ public sealed partial class DockWorkspace
             LayoutMutationCompleted?.Invoke();
         }
     }
-    private sealed class LayoutMutation( DockWorkspace owner ):IDisposable
+    private sealed class LayoutMutation( DockWorkspace owner ) : IDisposable
     {
         private DockWorkspace? _owner = owner;
         public void Dispose()
@@ -61,8 +61,8 @@ public sealed partial class DockWorkspace
         HasPosition = true,
         X = window.Position.X,
         Y = window.Position.Y,
-        Width = window.ClientSize.Width > 0 ? window.ClientSize.Width:window.Width,
-        Height = window.ClientSize.Height > 0 ? window.ClientSize.Height:window.Height,
+        Width = window.ClientSize.Width > 0 ? window.ClientSize.Width : window.Width,
+        Height = window.ClientSize.Height > 0 ? window.ClientSize.Height : window.Height,
         Scale = window.RenderScaling
     };
     private void PlaceFloatingWindow( Window window, FloatingToolBounds? saved, IReadOnlyList<MonitorWorkArea>? screens = null )
@@ -114,7 +114,7 @@ public sealed partial class DockWorkspace
                 Hidden = pane.Tab == null && pane.Floating == null,
                 Floating = pane.Floating != null,
                 Pinned = pane.Pinned,
-                Bounds = pane.Floating is { } window ? CaptureBounds( window ):WorkspaceDockingState.NormalizeBounds( pane.Bounds )
+                Bounds = pane.Floating is { } window ? CaptureBounds( window ) : WorkspaceDockingState.NormalizeBounds( pane.Bounds )
             };
         }
         foreach ( var region in _regions.Keys )
@@ -204,7 +204,7 @@ public sealed partial class DockWorkspace
 
         foreach ( var tabs in _regions.Values )
         {
-            if ( tabs.SelectedItem is not TabItem { IsVisible:true } )
+            if ( tabs.SelectedItem is not TabItem { IsVisible: true } )
             {
                 tabs.SelectedItem = tabs.Items.OfType<TabItem>().FirstOrDefault( tab => tab.IsVisible );
             }

@@ -249,7 +249,7 @@ internal sealed partial class GuiSuite
             {
                 var project = new ReviewProject
                 {
-                    After = index == 0 ? first:second,
+                    After = index == 0 ? first : second,
                     Workspace = new()
                     {
                         Mode = WorkMode.Edit,
@@ -268,7 +268,7 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioFindResults" );
             Check( list.ItemCount > 0 );
             var version = studio.Session.ChangeVersion;
-            Pump( studio.LoadProjectLiveAsync( paths[ 1 ], confirmReplacement:true ) );
+            Pump( studio.LoadProjectLiveAsync( paths[ 1 ], confirmReplacement: true ) );
             Pump( studio.FindTask );
             Check( studio.Session.ChangeVersion == version && studio.ToolDock!.IsFloating( "find" ) && list.ItemCount == 0 );
             studio.CloseTestSession();

@@ -52,11 +52,11 @@ public sealed partial class StudioWindow
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
         state.ActiveSubview = EditorView.Design;
-        state.Selection = new( new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null:id, Math.Clamp( anchor, 0, textLength ) )
+        state.Selection = new( new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null : id, Math.Clamp( anchor, 0, textLength ) )
         {
             BlockIndex = index
         },
-            new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null:id, Math.Clamp( active, 0, textLength ) )
+            new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null : id, Math.Clamp( active, 0, textLength ) )
             {
                 BlockIndex = index
             } );

@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
     private void SetWorkMode( WorkMode mode )
     {
         State.Mode = mode;
-        Ribbon.SelectedIndex = mode == WorkMode.Edit ? 1:3;
+        Ribbon.SelectedIndex = mode == WorkMode.Edit ? 1 : 3;
         if ( mode == WorkMode.Edit && Session.Project.After is { } revision )
         {
             State.ActiveSide = BookSide.Revision;
@@ -16,8 +16,8 @@ public sealed partial class StudioWindow
             State.ActivePath = State.ActiveResources.GetValueOrDefault( BookSide.Revision );
             State.ActivePath = State.ResourceFor( BookSide.Revision, revision );
         }
-        SelectNavigatorTool( mode == WorkMode.Edit ? 1:0 );
-        SelectBottomTool( mode == WorkMode.Edit ? 1:0 );
+        SelectNavigatorTool( mode == WorkMode.Edit ? 1 : 0 );
+        SelectBottomTool( mode == WorkMode.Edit ? 1 : 0 );
         UpdateWorkModeControls();
     }
     private void UpdateWorkModeControls()
@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
     {
         var before = _liveComparison?.Before.BlockAt( change.BeforeStart )?.Document;
         var after = _liveComparison?.After.BlockAt( change.AfterStart )?.Document;
-        return change.Kind == "Removed" ? "Original · " + ( before ?? "Unknown resource" ):"Revision · " + ( after ?? before ?? "Unknown resource" );
+        return change.Kind == "Removed" ? "Original · " + ( before ?? "Unknown resource" ) : "Revision · " + ( after ?? before ?? "Unknown resource" );
     }
     private void FilterLiveChanges( bool selectFirst = true )
     {
@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
         {
             if ( change == null )
                 return new TextBlock();
-            var block = change.Kind == "Removed" ? _liveComparison?.Before.BlockAt( change.BeforeStart ):_liveComparison?.After.BlockAt( change.AfterStart ) ?? _liveComparison?.Before.BlockAt( change.BeforeStart );
+            var block = change.Kind == "Removed" ? _liveComparison?.Before.BlockAt( change.BeforeStart ) : _liveComparison?.After.BlockAt( change.AfterStart ) ?? _liveComparison?.Before.BlockAt( change.BeforeStart );
             var title = $"{change.Number:00}  {change.Kind}";
             var groupLabel = ChangeFile( change );
             var row = new StackPanel
@@ -61,20 +61,20 @@ public sealed partial class StudioWindow
                 } );
             }
 
-            var text = change.Kind == "Added" ? change.AfterText:change.Kind == "Removed" ? change.BeforeText:change.BeforeText + " → " + change.AfterText;
+            var text = change.Kind == "Added" ? change.AfterText : change.Kind == "Removed" ? change.BeforeText : change.BeforeText + " → " + change.AfterText;
             var border = new Border
             {
                 Padding = new Thickness( 4, 8 ),
                 BorderThickness = new Thickness( 0, 0, 0, 1 ),
                 BorderBrush = this.FindResource( "Studio.Border" ) as IBrush,
-                Child = Row( Glyph( change.Kind == "Added" ? "plus":change.Kind == "Removed" ? "reject":"edit" ),
+                Child = Row( Glyph( change.Kind == "Added" ? "plus" : change.Kind == "Removed" ? "reject" : "edit" ),
 new StackPanel
 {
     Spacing = 4,
     Children =
     {
         Text( title, "strong" ),
-        Text( System.IO.Path.GetFileName( block?.Document ?? "" ) + " · " + ( string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? "Text":block.Label ),
+        Text( System.IO.Path.GetFileName( block?.Document ?? "" ) + " · " + ( string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? "Text" : block.Label ),
 "muted" ),
         new TextBlock
                         {
@@ -95,7 +95,7 @@ new StackPanel
         var filter = this.FindControl<ComboBox>( "StudioReviewFilter" )!.SelectedIndex;
         var query = this.FindControl<TextBox>( "StudioChangeSearch" )!.Text ?? "";
         var all = _liveComparison?.Changes ?? [];
-        var visible = all.Where( c => filter == 0 || ( filter == 1 ? !Session.Project.Reviewed.Contains( c.Fingerprint ):Session.Project.Reviewed.Contains( c.Fingerprint ) ) )
+        var visible = all.Where( c => filter == 0 || ( filter == 1 ? !Session.Project.Reviewed.Contains( c.Fingerprint ) : Session.Project.Reviewed.Contains( c.Fingerprint ) ) )
             .Where( c => ( c.BeforeText + " " + c.AfterText + " " + c.Kind + " " + ChangeFile( c ) + " " + _liveComparison?.Before.BlockAt( c.BeforeStart )?.Document + " " + _liveComparison?.After.BlockAt( c.AfterStart )?.Document ).Contains( query, StringComparison.OrdinalIgnoreCase ) ).ToList();
         _changeGroupHeaders.Clear();
         if ( State.GroupChangesByFile )
@@ -103,7 +103,7 @@ new StackPanel
             visible = visible.OrderBy( ChangeFile, StringComparer.Ordinal ).ThenBy( c => c.Number ).ToList();
             foreach ( var group in visible.GroupBy( ChangeFile ) )
             {
-                _changeGroupHeaders[ group.First() ] = group.Key + " · " + group.Count() + ( group.Count() == 1 ? " change":" changes" );
+                _changeGroupHeaders[ group.First() ] = group.Key + " · " + group.Count() + ( group.Count() == 1 ? " change" : " changes" );
             }
         }
         foreach ( var menu in ( Commands.GetValueOrDefault( "group-changes-file" ) ?? [] ).OfType<MenuItem>() )
@@ -118,13 +118,13 @@ new StackPanel
             list.ItemsSource = null;
             list.Items.Clear();
             list.ItemsSource = visible;
-            _liveChange = visible.FirstOrDefault( c => c.Fingerprint == _liveChange?.Fingerprint ) ?? ( selectFirst ? visible.FirstOrDefault():null );
+            _liveChange = visible.FirstOrDefault( c => c.Fingerprint == _liveChange?.Fingerprint ) ?? ( selectFirst ? visible.FirstOrDefault() : null );
             list.SelectedItem = _liveChange;
             this.FindControl<TextBlock>( "StudioChangeCount" )!.Text = $"{visible.Count} of {all.Count} changes";
             var reviewed = all.Count( c => Session.Project.Reviewed.Contains( c.Fingerprint ) );
             this.FindControl<TextBlock>( "StudioReviewedCount" )!.Text = $"{reviewed} reviewed";
             this.FindControl<TextBlock>( "StudioReviewProgressLabel" )!.Text = $"{reviewed} of {all.Count} reviewed";
-            this.FindControl<ProgressBar>( "StudioReviewProgress" )!.Value = all.Count == 0 ? 0:100d * reviewed / all.Count;
+            this.FindControl<ProgressBar>( "StudioReviewProgress" )!.Value = all.Count == 0 ? 0 : 100d * reviewed / all.Count;
         }
         finally
         {
@@ -143,8 +143,8 @@ new StackPanel
         var total = _liveComparison?.Changes.Count ?? 0;
         var draft = Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified );
         var stale = _liveComparison != null && !_analysis.IsComparisonCurrent( Session.Project );
-        label.Text = $"{count} of {total} changes" + ( draft ? " · committed / drafts pending":stale ? " · stale":"" );
-        var help = draft ? "Comparison describes committed sources; revision drafts are pending and have not been compared.":stale ? "The committed source changed. Comparison will update on refresh.":"Comparison describes the current committed sources.";
+        label.Text = $"{count} of {total} changes" + ( draft ? " · committed / drafts pending" : stale ? " · stale" : "" );
+        var help = draft ? "Comparison describes committed sources; revision drafts are pending and have not been compared." : stale ? "The committed source changed. Comparison will update on refresh." : "Comparison describes the current committed sources.";
         Describe( label, label.Text, help );
     }
     private void UpdateLiveCorrection()
@@ -152,10 +152,10 @@ new StackPanel
         UpdateSelectedChangeDetails();
         this.FindControl<TextBox>( "StudioBeforeChange" )!.Text = _liveChange?.BeforeText ?? "";
         this.FindControl<TextBox>( "StudioAfterChange" )!.Text = _liveChange?.AfterText ?? "";
-        this.FindControl<TextBlock>( "StudioCorrectionCaption" )!.Text = _liveChange == null ? "No selected change":$"Change {_liveChange.Number} of {_liveComparison?.Changes.Count ?? 0} · {_liveChange.Kind} · {( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Reviewed":"Pending" )} · {ContentScopeLabel( Session.Project.Options.Scope )}";
+        this.FindControl<TextBlock>( "StudioCorrectionCaption" )!.Text = _liveChange == null ? "No selected change" : $"Change {_liveChange.Number} of {_liveComparison?.Changes.Count ?? 0} · {_liveChange.Kind} · {( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Reviewed" : "Pending" )} · {ContentScopeLabel( Session.Project.Options.Scope )}";
         foreach ( var button in ( Commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
         {
-            var label = _liveChange != null && Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Mark pending":"Mark reviewed";
+            var label = _liveChange != null && Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Mark pending" : "Mark reviewed";
             button.Content = Row( Glyph( "reviewed" ), Text( label ) );
             Describe( button, label );
         }
@@ -173,7 +173,7 @@ new StackPanel
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = list.ItemCount > 0;
-                ToolTip.SetTip( control, id == "previous" ? "Previous visible change (Alt+Up)":"Next visible change (Alt+Down)" );
+                ToolTip.SetTip( control, id == "previous" ? "Previous visible change (Alt+Up)" : "Next visible change (Alt+Down)" );
             }
         }
     }
@@ -228,7 +228,7 @@ new StackPanel
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = content && !code && !_pdfFocused;
-                ToolTip.SetTip( control, code ? "Available in Design or Split view; source code is continuous.":id == "pages" ? "Show document pages":"Show the optional ruler" );
+                ToolTip.SetTip( control, code ? "Available in Design or Split view; source code is continuous." : id == "pages" ? "Show document pages" : "Show the optional ruler" );
             }
         }
 
@@ -259,14 +259,14 @@ new StackPanel
             {
                 var active = !_pdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true && State.Editor == view;
                 control.Classes.Set( "studio-editor-active", active );
-                AutomationProperties.SetName( control, view + " view" + ( active ? " (active)":"" ) );
+                AutomationProperties.SetName( control, view + " view" + ( active ? " (active)" : "" ) );
                 var description = view switch
                 {
                     EditorView.Code => "Show the current resource as source code.",
                     EditorView.Split => "Show linked Code and Design for the current HTML.",
                     _ => "Show the current HTML in Design."
                 };
-                AutomationProperties.SetHelpText( control, ( active ? "Active view. ":"" ) + description + " View changes preserve drafts." + ( control.IsEnabled ? "":" Select an HTML resource first." ) );
+                AutomationProperties.SetHelpText( control, ( active ? "Active view. " : "" ) + description + " View changes preserve drafts." + ( control.IsEnabled ? "" : " Select an HTML resource first." ) );
             }
         }
     }
@@ -278,10 +278,10 @@ new StackPanel
             GlobalStatus.Text = "No changes match the current filters.";
             return;
         }
-        var next = list.SelectedIndex < 0 ? ( delta < 0 ? list.ItemCount - 1:0 ):Math.Clamp( list.SelectedIndex + delta, 0, list.ItemCount - 1 );
+        var next = list.SelectedIndex < 0 ? ( delta < 0 ? list.ItemCount - 1 : 0 ) : Math.Clamp( list.SelectedIndex + delta, 0, list.ItemCount - 1 );
         if ( next == list.SelectedIndex )
         {
-            GlobalStatus.Text = delta < 0 ? "First visible change":"Last visible change";
+            GlobalStatus.Text = delta < 0 ? "First visible change" : "Last visible change";
             return;
         }
         list.SelectedIndex = next;

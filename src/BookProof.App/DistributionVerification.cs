@@ -21,7 +21,7 @@ internal static class DistributionVerification
         var pdfBytes = BundledAssets.Sample( "source.pdf" );
         var pages = PDFtoImage.Conversion.GetPageCount( new MemoryStream( pdfBytes ) );
         using var pdf = new MemoryStream( pdfBytes );
-        using var image = PDFtoImage.Conversion.ToImage( pdf, page:0, options:new PDFtoImage.RenderOptions( Dpi:40 ) );
+        using var image = PDFtoImage.Conversion.ToImage( pdf, page: 0, options: new PDFtoImage.RenderOptions( Dpi: 40 ) );
         using var encoded = image.Encode( SKEncodedImageFormat.Png, 100 );
         using var typeface = SKTypeface.FromStream( new MemoryStream( BundledAssets.Font() ) );
         if ( pages < 1 || encoded.Size == 0 || typeface == null )

@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
             Classes = { "studio-source-columns" }
         };
         var columns = new List<ColumnDefinition>();
-        var names = count == 3 ? new[] { "PDF", "Original", "Revision" }:new[] { "Original", "Revision" };
+        var names = count == 3 ? new[] { "PDF", "Original", "Revision" } : new[] { "Original", "Revision" };
         for ( var i = 0; i < count; i ++ )
         {
             if ( i > 0 )
@@ -113,7 +113,7 @@ public sealed partial class StudioWindow
             };
             Place( grid, divider, 0, i * 2 - 1 );
         }
-        _balanceSourceColumns = count > 1 ? Balance:null;
+        _balanceSourceColumns = count > 1 ? Balance : null;
         Views.Register( () =>
         {
             foreach ( var column in columns )
@@ -124,7 +124,7 @@ public sealed partial class StudioWindow
         } );
         return grid;
     }
-    private Grid? ActiveSourceColumns => EditorHost.Content is Grid grid && grid.Classes.Contains( "studio-source-columns" ) && grid.ColumnDefinitions.Count > 1 ? grid:null;
+    private Grid? ActiveSourceColumns => EditorHost.Content is Grid grid && grid.Classes.Contains( "studio-source-columns" ) && grid.ColumnDefinitions.Count > 1 ? grid : null;
     private void UpdateSourceColumnCommands()
     {
         foreach ( var id in new[] { "balance-source-columns", "focus-source-divider" } )

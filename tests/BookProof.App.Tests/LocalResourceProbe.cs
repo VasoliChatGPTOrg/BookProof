@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Text;
 
 /// <summary>Records attempted resource connections without depending on an external service.</summary>
-internal sealed class LocalResourceProbe:IDisposable
+internal sealed class LocalResourceProbe : IDisposable
 {
     private readonly TcpListener _listener = new( IPAddress.Loopback, 0 );
     private readonly CancellationTokenSource _stop = new();

@@ -177,19 +177,19 @@ new ListBox
             var rows = Session.Project.PageMapping.Anchors.Select( a =>
             {
                 var matches = _liveBaselinePages.Where( p => p.Key == a.MarkerKey ).ToArray();
-                var issue = matches.Length == 0 ? " · missing marker":matches.Length > 1 ? " · ambiguous marker":a.PdfPage < 1 || a.PdfPage > _livePdfCount ? " · outside PDF":"";
-                return new PdfAnchorChoice( a, $"EPUB p. {( matches.Length == 1 ? matches[ 0 ].Label:"?" )} → PDF {a.PdfPage} · {a.MarkerKey}{issue}" );
+                var issue = matches.Length == 0 ? " · missing marker" : matches.Length > 1 ? " · ambiguous marker" : a.PdfPage < 1 || a.PdfPage > _livePdfCount ? " · outside PDF" : "";
+                return new PdfAnchorChoice( a, $"EPUB p. {( matches.Length == 1 ? matches[ 0 ].Label : "?" )} → PDF {a.PdfPage} · {a.MarkerKey}{issue}" );
             } ).ToArray();
             anchors.ItemsSource = rows;
             anchors.SelectedItem = rows.FirstOrDefault( r => r.Anchor == _pdfSelectedAnchor );
-            AutomationProperties.SetHelpText( anchors, rows.Length == 0 ? "No explicit anchors. Numeric labels use the fallback offset.":$"{rows.Length} explicit anchors. Select a row to adjust or remove it." );
+            AutomationProperties.SetHelpText( anchors, rows.Length == 0 ? "No explicit anchors. Numeric labels use the fallback offset." : $"{rows.Length} explicit anchors. Select a row to adjust or remove it." );
             foreach ( var id in new[] { "set-anchor", "remove-anchor", "reset-anchors" } )
             {
                 foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
                 {
                     var reason = PdfAnchorUnavailable( id );
                     control.IsEnabled = reason == null;
-                    ToolTip.SetTip( control, reason ?? ( id == "set-anchor" ? "Link the selected EPUB marker to the current physical PDF page.":id == "remove-anchor" ? "Remove this explicit calibration; fallback mapping may apply.":"Remove all explicit calibrations; retain the numeric fallback offset." ) );
+                    ToolTip.SetTip( control, reason ?? ( id == "set-anchor" ? "Link the selected EPUB marker to the current physical PDF page." : id == "remove-anchor" ? "Remove this explicit calibration; fallback mapping may apply." : "Remove all explicit calibrations; retain the numeric fallback offset." ) );
                 }
             }
         }
@@ -205,18 +205,18 @@ new ListBox
         if ( Session.Project.PdfBytes == null )
             return "Open an original PDF first.";
         if ( id == "reset-anchors" )
-            return Session.Project.PageMapping.Anchors.Count == 0 ? "No explicit anchors to reset.":null;
+            return Session.Project.PageMapping.Anchors.Count == 0 ? "No explicit anchors to reset." : null;
         if ( id == "remove-anchor" && _pdfSelectedAnchor != null )
             return null;
         var marker = SelectedLiveSourceMarker();
         if ( marker == null )
             return "Select an unambiguous original page marker first.";
-        return id == "remove-anchor" && !Session.Project.PageMapping.Anchors.Any( a => a.MarkerKey == marker.Key ) ? "This marker has no explicit anchor.":null;
+        return id == "remove-anchor" && !Session.Project.PageMapping.Anchors.Any( a => a.MarkerKey == marker.Key ) ? "This marker has no explicit anchor." : null;
     }
     private string MappingDescription( PageMarker marker, PageMappingResolution mapping )
     {
         var text = $"EPUB p. {marker.Label} · {marker.Key}\n";
-        text += mapping.PdfPage is { } page ? $"→ Physical PDF page {page}" + ( page > _livePdfCount ? " · outside the loaded PDF":"" ):"→ calibration required";
+        text += mapping.PdfPage is { } page ? $"→ Physical PDF page {page}" + ( page > _livePdfCount ? " · outside the loaded PDF" : "" ) : "→ calibration required";
         text += "\n" + ( mapping.Basis switch
         {
             PageMappingBasis.Offset => $"Numeric EPUB label + fallback offset {Session.Project.PageMapping.Offset:+0;-0;0}.",

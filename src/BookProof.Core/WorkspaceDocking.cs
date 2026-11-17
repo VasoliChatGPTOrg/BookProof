@@ -53,7 +53,7 @@ public sealed class WorkspaceDockingState
             counts[ region ] = order + 1;
             result.Panes[ id ] = new()
             {
-                Region = source != null && Enum.IsDefined( source.Region ) ? source.Region:region,
+                Region = source != null && Enum.IsDefined( source.Region ) ? source.Region : region,
                 Order = Math.Clamp( source?.Order ?? order, 0, 100 ),
                 Hidden = source?.Hidden ?? false,
                 Floating = source?.Hidden != true && ( source?.Floating ?? false ),
@@ -106,5 +106,5 @@ public sealed class WorkspaceDockingState
         bounds.HasPosition = true;
         return bounds;
     }
-    private static double Bound( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ):fallback;
+    private static double Bound( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ) : fallback;
 }

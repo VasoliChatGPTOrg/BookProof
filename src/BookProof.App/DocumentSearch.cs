@@ -28,7 +28,7 @@ internal sealed class DocumentSearch
                 var document = book.AllDocuments.FirstOrDefault( document => document.Path == path );
                 if ( request.Rendered && ( document == null || buffer?.Error != null ) )
                 {
-                    skipped.Add( path + ": " + ( document == null ? "Rendered search requires HTML/XHTML content.":"Invalid source draft; rendered search is unavailable." ) );
+                    skipped.Add( path + ": " + ( document == null ? "Rendered search requires HTML/XHTML content." : "Invalid source draft; rendered search is unavailable." ) );
                     return;
                 }
                 if ( request.Rendered && !resources.ContainsKey( side ) )
@@ -62,7 +62,7 @@ internal sealed class DocumentSearch
         {
             var book = session.Project.After ?? throw new InvalidOperationException( "Revision EPUB · open a revision first." );
             target = "Revision EPUB · " + book.Name;
-            foreach ( var resource in book.GetResourceCatalog().Where( resource => request.Rendered ? resource.IsContent:resource.IsText ) )
+            foreach ( var resource in book.GetResourceCatalog().Where( resource => request.Rendered ? resource.IsContent : resource.IsText ) )
             {
                 Add( BookSide.Revision, book, resource.Path );
             }
@@ -73,7 +73,7 @@ internal sealed class DocumentSearch
             await _rendered.WaitAsync( ct );
             try
             {
-                result = await Task.Run( () => SourceSearch.FindRendered( inputs, request.Query, resources, ct:ct, options:request.Settings ), ct );
+                result = await Task.Run( () => SourceSearch.FindRendered( inputs, request.Query, resources, ct: ct, options: request.Settings ), ct );
             }
             finally
             {
@@ -82,7 +82,7 @@ internal sealed class DocumentSearch
         }
         else
         {
-            result = await Task.Run( () => SourceSearch.Find( inputs, request.Query, ct:ct, options:request.Settings ), ct );
+            result = await Task.Run( () => SourceSearch.Find( inputs, request.Query, ct: ct, options: request.Settings ), ct );
         }
 
         skipped.AddRange( result.SkippedResources );

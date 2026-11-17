@@ -3,7 +3,7 @@ using Avalonia.Layout;
 namespace BookProof.App;
 
 /// <summary>Edits one reusable named style; the owner commits the result as a book transaction.</summary>
-internal sealed class StyleEditorDialog:StudioDialog
+internal sealed class StyleEditorDialog : StudioDialog
 {
     private readonly NamedStyle _original;
     private readonly Dictionary<string, TextBox> _values = [];
@@ -16,7 +16,7 @@ internal sealed class StyleEditorDialog:StudioDialog
     internal StyleEditorDialog( NamedStyle style, bool create = false )
     {
         _original = BookStyles.Copy( style );
-        Title = create ? "Create style":"Modify style";
+        Title = create ? "Create style" : "Modify style";
         Width = 960;
         Height = 740;
         MinWidth = 800;
@@ -154,7 +154,7 @@ new Border
         } );
         _apply = Register( "StyleApply", new Button
         {
-            Content = create ? "Create style":"Save style",
+            Content = create ? "Create style" : "Save style",
             Classes = { "studio-primary" },
             IsDefault = true,
             Padding = new Thickness( 16, 8 )
@@ -203,11 +203,11 @@ new Border
         var choices = new ComboBox
         {
             ItemsSource = new[] { "Inherit" }.Concat( options ).ToArray(),
-            SelectedItem = options.Contains( field.Text ) ? field.Text:"Inherit",
+            SelectedItem = options.Contains( field.Text ) ? field.Text : "Inherit",
             MinWidth = 32,
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
-        choices.SelectionChanged += ( _, _ ) => field.Text = choices.SelectedItem is string value && value != "Inherit" ? value:"";
+        choices.SelectionChanged += ( _, _ ) => field.Text = choices.SelectedItem is string value && value != "Inherit" ? value : "";
         return choices;
     }
 
@@ -232,7 +232,7 @@ new Border
             Candidate = BookStyles.Validate( _original with
             {
                 Name = _name.Text ?? "",
-                Tag = _tag.SelectedItem is string tag && tag != "Keep existing tag" ? tag:null,
+                Tag = _tag.SelectedItem is string tag && tag != "Keep existing tag" ? tag : null,
                 Properties = properties
             } );
             _css.Text = Candidate.Css;
@@ -240,8 +240,8 @@ new Border
             _error.Text = "";
             var p = Candidate.Properties;
             _preview.FontSize = StylePresentation.Length( p.GetValueOrDefault( "font-size" ), 16 );
-            _preview.FontWeight = p.GetValueOrDefault( "font-weight" ) is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold:FontWeight.Normal;
-            _preview.FontStyle = p.GetValueOrDefault( "font-style" ) is "italic" or "oblique" ? FontStyle.Italic:FontStyle.Normal;
+            _preview.FontWeight = p.GetValueOrDefault( "font-weight" ) is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold : FontWeight.Normal;
+            _preview.FontStyle = p.GetValueOrDefault( "font-style" ) is "italic" or "oblique" ? FontStyle.Italic : FontStyle.Normal;
             _preview.Foreground = StylePresentation.Brush( p.GetValueOrDefault( "color" ) ) ?? ( IBrush ) this.FindResource( "Studio.Document.LightInk" )!;
             _preview.Background = StylePresentation.Brush( p.GetValueOrDefault( "background-color" ) );
             _preview.TextAlignment = StylePresentation.Alignment( p.GetValueOrDefault( "text-align" ) );

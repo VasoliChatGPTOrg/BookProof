@@ -1,4 +1,4 @@
-internal sealed partial class GuiSuite:IDisposable
+internal sealed partial class GuiSuite : IDisposable
 {
     private int passed, failed;
     private readonly string root, _tempRoot;
@@ -29,7 +29,7 @@ internal sealed partial class GuiSuite:IDisposable
         this.root = root;
         _tempRoot = temp;
     }
-    private T Track<T>( T window ) where T:Window => _case?.Track( window ) ?? window;
+    private T Track<T>( T window ) where T : Window => _case?.Track( window ) ?? window;
 
     internal int Run()
     {
@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite:IDisposable
         LanguageAndSource();
         ThemeAndPdf();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
-        return failed == 0 ? 0:1;
+        return failed == 0 ? 0 : 1;
     }
 
     public void Dispose() => _case?.Dispose();
@@ -69,11 +69,11 @@ internal sealed partial class GuiSuite:IDisposable
         root.Children.Add( right );
         Grid.SetRow( bottom, 1 );
         root.Children.Add( bottom );
-        var panes = tools.Select( tool => ( tool.Id, tool.Title, Tab:new TabItem
+        var panes = tools.Select( tool => ( tool.Id, tool.Title, Tab: new TabItem
         {
             Header = tool.Title,
             Content = tool.Content
-        }, Region:DockRegion.Left ) ).ToArray();
+        }, Region: DockRegion.Left ) ).ToArray();
         foreach ( var pane in panes )
         {
             left.Items.Add( pane.Tab );
@@ -111,7 +111,7 @@ internal sealed partial class GuiSuite:IDisposable
             Pump( studio.ExecuteAsync( command ) );
         }
     }
-    private static T Find<T>( Control owner, string name ) where T:Control => owner.FindControl<T>( name ) ?? throw new Exception( "Missing control " + name );
+    private static T Find<T>( Control owner, string name ) where T : Control => owner.FindControl<T>( name ) ?? throw new Exception( "Missing control " + name );
     private static Dictionary<string, byte[]> Snapshot( Book book ) => book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
     private static bool Preserved( Book book, Dictionary<string, byte[]> snapshot ) => snapshot.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) );
     private static void KeyStroke( TopLevel owner, Key key, RawInputModifiers modifiers, PhysicalKey physical, string? text )
@@ -128,7 +128,7 @@ internal sealed partial class GuiSuite:IDisposable
         Pump( studio.StartupTask );
         return studio;
     }
-    T Find<T>( string name ) where T:Control => Find<T>( window, name );
+    T Find<T>( string name ) where T : Control => Find<T>( window, name );
     void Check( bool condition, string message = "Assertion failed" )
     {
         if ( !condition )

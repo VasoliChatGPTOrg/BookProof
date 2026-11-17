@@ -39,8 +39,8 @@ public sealed partial class StudioWindow
             var first = Math.Min( anchor, active );
             var last = Math.Max( anchor, active );
             var backward = selection.Direction == SelectionDirection.Backward;
-            var start = backward ? selection.Active:selection.Anchor;
-            var end = backward ? selection.Anchor:selection.Active;
+            var start = backward ? selection.Active : selection.Anchor;
+            var end = backward ? selection.Anchor : selection.Active;
             foreach ( var ( key, control ) in Views[ buffer.Side ].DesignBlocks.Where( p => p.Key.Path == buffer.Path ) )
             {
                 var display = control as SelectableTextBlock ?? ( control as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
@@ -51,10 +51,10 @@ public sealed partial class StudioWindow
                     display.SelectionStart = display.SelectionEnd = 0;
                     continue;
                 }
-                var a = key.Index == first ? start.TextOffset:0;
-                var b = key.Index == last ? end.TextOffset:model.Blocks[ key.Index ].TextContent.Length;
-                display.SelectionStart = backward ? b:a;
-                display.SelectionEnd = backward ? a:b;
+                var a = key.Index == first ? start.TextOffset : 0;
+                var b = key.Index == last ? end.TextOffset : model.Blocks[ key.Index ].TextContent.Length;
+                display.SelectionStart = backward ? b : a;
+                display.SelectionEnd = backward ? a : b;
             }
             if ( expandCaretElement && selection.Direction == SelectionDirection.None && selection.Active.SourceOffset is { } offset && model.ElementAtSourceOffset( offset ) is { } inline &&
                 inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && inline.SourceReference?.Position.Index is { } opening )
@@ -131,7 +131,7 @@ public sealed partial class StudioWindow
     {
         SourceFeatures.GetValueOrDefault( code )?.Reveal( code.SelectionStart, code.SelectionLength );
         code.ScrollTo( code.TextArea.Caret.Line, code.TextArea.Caret.Column );
-        if ( Views[ side ].CodeScroll is { Content:Control content } outer )
+        if ( Views[ side ].CodeScroll is { Content: Control content } outer )
         {
             UpdateLayout();
             var textView = code.TextArea.TextView;

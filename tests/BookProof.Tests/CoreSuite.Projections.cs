@@ -20,7 +20,7 @@ async () =>
             {
                 var scope = options.Scope;
                 var projection = TextProjection.Build( book, options );
-                var main = "A\u0301😀BC\n" + ( options.IncludeHidden ? "Hidden\n":"" );
+                var main = "A\u0301😀BC\n" + ( options.IncludeHidden ? "Hidden\n" : "" );
                 var expected = scope switch
                 {
                     TextScope.MainText => main,
@@ -30,9 +30,9 @@ async () =>
                 Check( projection.Text == expected, options + ": " + projection.Text );
                 Check( projection.Tokens.All( token => projection.Text.Substring( token.Start, token.Length ) == token.Value ) );
                 var scalars = projection.Tokens.Where( token => token.Value == "😀" ).ToArray();
-                Check( scalars.Length == ( scope == TextScope.All ? 2:1 ) && scalars.All( token => token.Length == 2 ) );
-                Check( projection.ReferencePages.Count == 2 && projection.ReferencePages.Values.All( page => page is { Label:"7", Position:4 } ) );
-                Check( projection.Annotations.Count == ( scope == TextScope.Footnotes ? 0:3 ) );
+                Check( scalars.Length == ( scope == TextScope.All ? 2 : 1 ) && scalars.All( token => token.Length == 2 ) );
+                Check( projection.ReferencePages.Count == 2 && projection.ReferencePages.Values.All( page => page is { Label: "7", Position: 4 } ) );
+                Check( projection.Annotations.Count == ( scope == TextScope.Footnotes ? 0 : 3 ) );
                 if ( scope != TextScope.Footnotes )
                 {
                     Check( projection.Segments.Any( segment => segment.Node.Data == "A\u0301" && segment.Style.Bold && segment.Start == 0 && segment.Length == 2 ) );
@@ -68,7 +68,7 @@ async () =>
             var a = await Html( "<p>filo\u00adzofija</p>" );
             var b = await Html( "<p>filozofija</p>" );
             Check( Compare( a, b ).Changes.Count == 0 );
-            Check( ComparisonEngine.Compare( a, b, new CompareOptions( IgnoreSoftHyphens:false ) ).Changes.Count > 0 );
+            Check( ComparisonEngine.Compare( a, b, new CompareOptions( IgnoreSoftHyphens: false ) ).Changes.Count > 0 );
         } );
         await Test( "Page marker inside a word neither inserts space nor loses identity",
 async () =>
@@ -113,7 +113,7 @@ async () =>
         {
             var a = await Html( "<p>Vidljivo</p><p class='gone'>Sakriveno</p>", "<style>.gone{display:none}</style>" );
             Check( !TextProjection.Build( a, new CompareOptions() ).Text.Contains( "Sakriveno" ) );
-            Check( TextProjection.Build( a, new CompareOptions( IncludeHidden:true ) ).Text.Contains( "Sakriveno" ) );
+            Check( TextProjection.Build( a, new CompareOptions( IncludeHidden: true ) ).Text.Contains( "Sakriveno" ) );
         } );
         await Test( "Script content is excluded and flagged",
 async () =>
@@ -240,7 +240,7 @@ async () =>
 async () =>
         {
             var a = await Html( "<p><a id='p5' role='doc-pagebreak' aria-label='5'></a>Text" + reference + ".</p>" + note );
-            var p = TextProjection.Build( a, new CompareOptions( Scope:TextScope.Footnotes ) );
+            var p = TextProjection.Build( a, new CompareOptions( Scope: TextScope.Footnotes ) );
             Check( p.PageAt( 1 )?.Label == "5" );
         } );
         await Test( "Moving a page marker is reported even with identical text",
@@ -331,12 +331,12 @@ async () =>
             var b = await Book.LoadBytesAsync( "notes.epub", memory.ToArray() );
             Check( b.Documents.Count == 1 && b.AuxiliaryDocuments.Count == 1 );
             Check( !Inspector.Inspect( b, new ValidationProfile() ).Any( x => x.Name == "Broken footnote reference" ) );
-            var p = TextProjection.Build( b, new CompareOptions( Scope:TextScope.Footnotes ) );
+            var p = TextProjection.Build( b, new CompareOptions( Scope: TextScope.Footnotes ) );
             Check( p.Text.Contains( "Note text" ) );
             var token = p.Tokens.First( x => x.Value == "Note" );
             TextEditor.Replace( p, token.Start, token.Length, "Edited" );
             var reloaded = await Book.LoadBytesAsync( "notes.epub", await b.ExportBytesAsync() );
-            Check( TextProjection.Build( reloaded, new CompareOptions( Scope:TextScope.Footnotes ) ).Text.Contains( "Edited text" ) );
+            Check( TextProjection.Build( reloaded, new CompareOptions( Scope: TextScope.Footnotes ) ).Text.Contains( "Edited text" ) );
         } );
     }
 }

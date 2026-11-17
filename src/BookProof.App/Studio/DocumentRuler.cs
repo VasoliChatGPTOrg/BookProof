@@ -4,7 +4,7 @@ using Avalonia.Automation;
 namespace BookProof.App;
 
 /// <summary>An optional view ruler aligned to the rendered text area; it never edits book markup.</summary>
-internal sealed class DocumentRuler( DocumentFlowPanel flow ):Control
+internal sealed class DocumentRuler( DocumentFlowPanel flow ) : Control
 {
     public static readonly StyledProperty<IBrush?> InkProperty = AvaloniaProperty.Register<DocumentRuler, IBrush?>( nameof( Ink ) );
     public static readonly StyledProperty<IBrush?> EdgeProperty = AvaloniaProperty.Register<DocumentRuler, IBrush?>( nameof( Edge ) );
@@ -57,7 +57,7 @@ internal sealed class DocumentRuler( DocumentFlowPanel flow ):Control
         {
             var x = left + value;
             var major = value % 100 == 0;
-            context.DrawLine( pen, new Point( x, bottom - ( major ? 8:value % 50 == 0 ? 6:3 ) ), new Point( x, bottom ) );
+            context.DrawLine( pen, new Point( x, bottom - ( major ? 8 : value % 50 == 0 ? 6 : 3 ) ), new Point( x, bottom ) );
             if ( major && x + 28 < Bounds.Width - 20 )
             {
                 Label( value.ToString( CultureInfo.InvariantCulture ), new Point( x + 3, 1 ) );

@@ -23,12 +23,12 @@ internal static class StylePresentation
 0,
 1000 );
     }
-    internal static double LineHeight( string? css, double fontSize ) => css == null || css == "normal" ? fontSize * 1.5:double.TryParse( css, NumberStyles.Float, CultureInfo.InvariantCulture, out var multiplier ) ? Math.Clamp( multiplier * fontSize, 1, 1000 ):Math.Max( 1, Length( css, fontSize ) );
+    internal static double LineHeight( string? css, double fontSize ) => css == null || css == "normal" ? fontSize * 1.5 : double.TryParse( css, NumberStyles.Float, CultureInfo.InvariantCulture, out var multiplier ) ? Math.Clamp( multiplier * fontSize, 1, 1000 ) : Math.Max( 1, Length( css, fontSize ) );
     internal static IBrush? Brush( string? value )
     {
-        if ( value is { Length:9 } && value[ 0 ] == '#' && uint.TryParse( value.AsSpan( 1 ), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgba ) )
+        if ( value is { Length: 9 } && value[ 0 ] == '#' && uint.TryParse( value.AsSpan( 1 ), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgba ) )
             return new SolidColorBrush( Color.FromArgb( ( byte ) rgba, ( byte ) ( rgba >> 24 ), ( byte ) ( rgba >> 16 ), ( byte ) ( rgba >> 8 ) ) );
-        return value != null && Color.TryParse( value, out var color ) ? new SolidColorBrush( color ):null;
+        return value != null && Color.TryParse( value, out var color ) ? new SolidColorBrush( color ) : null;
     }
     internal static TextAlignment Alignment( string? css ) => css switch
     {
@@ -37,7 +37,7 @@ internal static class StylePresentation
         "justify" => TextAlignment.Justify,
         _ => TextAlignment.Left
     };
-    internal static FontFamily Font( string? css ) => css?.Contains( "sans", StringComparison.OrdinalIgnoreCase ) == true ? FontFamily.Default:css?.Contains( "mono", StringComparison.OrdinalIgnoreCase ) == true ? StudioControls.Mono:StudioControls.Serif;
+    internal static FontFamily Font( string? css ) => css?.Contains( "sans", StringComparison.OrdinalIgnoreCase ) == true ? FontFamily.Default : css?.Contains( "mono", StringComparison.OrdinalIgnoreCase ) == true ? StudioControls.Mono : StudioControls.Serif;
     internal static TextDecorationCollection? Decorations( string? css ) => css switch
     {
         "underline" => TextDecorations.Underline,

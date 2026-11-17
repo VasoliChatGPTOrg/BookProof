@@ -98,7 +98,7 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
                 Cmd( "export", "Export EPUB", "export-epub", true )
             }
         } );
-        Ribbon.SelectedIndex = Screen is "edit" or "split" ? 1:3;
+        Ribbon.SelectedIndex = Screen is "edit" or "split" ? 1 : 3;
         SetRibbonCollapsed( State.RibbonCollapsed );
         return host;
     }
@@ -198,7 +198,7 @@ Cmd( "collapse-ribbon", "Collapse ribbon", "chevron-down" ) ),
             var header = ( e.Source as Visual )?.GetSelfAndVisualAncestors().OfType<TabItem>().FirstOrDefault( t => Ribbon.Items.Contains( t ) );
             if ( header == null )
                 return;
-            SetRibbonCollapsed( e.ClickCount == 2 ? !State.RibbonCollapsed:false );
+            SetRibbonCollapsed( e.ClickCount == 2 ? !State.RibbonCollapsed : false );
             if ( e.ClickCount == 2 )
             {
                 e.Handled = true;
@@ -223,7 +223,7 @@ true );
     {
         State.RibbonCollapsed = collapsed;
         Ribbon.Classes.Set( "collapsed", collapsed );
-        var label = collapsed ? "Expand ribbon":"Collapse ribbon";
+        var label = collapsed ? "Expand ribbon" : "Collapse ribbon";
         foreach ( var button in ( Commands.GetValueOrDefault( "collapse-ribbon" ) ?? [] ).OfType<Button>() )
         {
             var icon = Glyph( "chevron-down" );
@@ -232,7 +232,7 @@ true );
                 icon.RenderTransform = new RotateTransform( 180 );
             }
 
-            button.Content = button.Classes.Contains( "studio-ribbon-toggle" ) ? icon:Row( icon, Text( label ) );
+            button.Content = button.Classes.Contains( "studio-ribbon-toggle" ) ? icon : Row( icon, Text( label ) );
             AutomationProperties.SetName( button, label );
             ToolTip.SetTip( button, label + " (Ctrl+F1)" );
         }

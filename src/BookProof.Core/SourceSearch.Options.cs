@@ -6,12 +6,12 @@ namespace BookProof.Core;
 
 public sealed record SourceSearchOptions( bool MatchCase = false, bool WholeWord = false, bool UseRegex = false )
 {
-    public string Description => ( MatchCase ? "Match case":"Ignore case" ) + " · " + ( WholeWord ? "Whole word":"Any text" ) + " · " + ( UseRegex ? ".NET regex":"Literal" ) + " · Unicode, no normalization";
+    public string Description => ( MatchCase ? "Match case" : "Ignore case" ) + " · " + ( WholeWord ? "Whole word" : "Any text" ) + " · " + ( UseRegex ? ".NET regex" : "Literal" ) + " · Unicode, no normalization";
 }
 public static partial class SourceSearch
 {
-    private static Regex? SearchPattern( string query, SourceSearchOptions options ) => !options.UseRegex ? null:
-        new Regex( query, RegexOptions.CultureInvariant | RegexOptions.Multiline | ( options.MatchCase ? RegexOptions.None:RegexOptions.IgnoreCase ), TimeSpan.FromMilliseconds( 250 ) );
+    private static Regex? SearchPattern( string query, SourceSearchOptions options ) => !options.UseRegex ? null :
+        new Regex( query, RegexOptions.CultureInvariant | RegexOptions.Multiline | ( options.MatchCase ? RegexOptions.None : RegexOptions.IgnoreCase ), TimeSpan.FromMilliseconds( 250 ) );
     private static IEnumerable<( int Offset, int Length )> SearchMatches( string source, string query, SourceSearchOptions options, Regex? regex, CancellationToken ct )
     {
         if ( regex != null )
@@ -30,7 +30,7 @@ public static partial class SourceSearch
         while ( position <= source.Length - query.Length )
         {
             ct.ThrowIfCancellationRequested();
-            var offset = source.IndexOf( query, position, options.MatchCase ? StringComparison.Ordinal:StringComparison.OrdinalIgnoreCase );
+            var offset = source.IndexOf( query, position, options.MatchCase ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase );
             if ( offset < 0 )
             {
                 yield break;

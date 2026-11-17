@@ -8,7 +8,7 @@ using AvaloniaEdit.Rendering;
 namespace BookProof.App;
 
 /// <summary>Owns disposable, view-only analysis and decoration for one native source editor.</summary>
-internal sealed class SourceEditorFeatures:IBackgroundRenderer, IDisposable
+internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
 {
     private const int MaximumConcurrentAnalysis = 2;
     private const int MaximumFoldLabelLength = 60;
@@ -140,7 +140,7 @@ internal sealed class SourceEditorFeatures:IBackgroundRenderer, IDisposable
             {
                 Manager.UpdateFoldings( result.Folds.Select( fold => new NewFolding( fold.Offset, fold.Offset + fold.Length )
                 {
-                    Name = "… " + ( fold.Label.Length > MaximumFoldLabelLength ? fold.Label[ .. MaximumFoldLabelLength ] + "…":fold.Label )
+                    Name = "… " + ( fold.Label.Length > MaximumFoldLabelLength ? fold.Label[ .. MaximumFoldLabelLength ] + "…" : fold.Label )
                 } ),
 - 1 );
                 var collapsed = _collapsed.Where( anchor => !anchor.IsDeleted ).Select( anchor => anchor.Offset ).ToHashSet();
@@ -188,7 +188,7 @@ internal sealed class SourceEditorFeatures:IBackgroundRenderer, IDisposable
         {
             var caret = _editor.CaretOffset;
             var header = _analysis!.Folds.Where( fold => caret >= fold.HeaderOffset && caret <= fold.Offset ).OrderBy( fold => fold.Length ).FirstOrDefault();
-            var fold = header == null ? null:Manager.AllFoldings.FirstOrDefault( fold => fold.StartOffset == header.Offset );
+            var fold = header == null ? null : Manager.AllFoldings.FirstOrDefault( fold => fold.StartOffset == header.Offset );
             fold ??= Manager.AllFoldings.Where( fold => _editor.Document.GetLineByOffset( fold.StartOffset ).LineNumber == _editor.TextArea.Caret.Line ).OrderBy( fold => fold.EndOffset - fold.StartOffset ).FirstOrDefault()
                 ?? Manager.AllFoldings.Where( fold => caret >= fold.StartOffset && caret <= fold.EndOffset ).OrderBy( fold => fold.EndOffset - fold.StartOffset ).FirstOrDefault();
             if ( fold != null )

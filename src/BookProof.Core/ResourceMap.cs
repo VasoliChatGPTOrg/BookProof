@@ -4,7 +4,7 @@ using System.Collections;
 namespace BookProof.Core;
 
 /// <summary>Versioned resources expose immutable bytes; replacing content is the mutation boundary.</summary>
-public sealed class ResourceMap:IReadOnlyDictionary<string, ImmutableArray<byte>>
+public sealed class ResourceMap : IReadOnlyDictionary<string, ImmutableArray<byte>>
 {
     private ImmutableDictionary<string, ImmutableArray<byte>> _items = ImmutableDictionary.Create<string, ImmutableArray<byte>>( StringComparer.Ordinal );
     public long Revision { get; private set; }

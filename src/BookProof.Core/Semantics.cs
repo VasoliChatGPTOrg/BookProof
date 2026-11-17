@@ -17,9 +17,9 @@ public static class Semantics
         if ( Book.IsRemote( href ) )
             return null;
         var parts = href.Split( '#', 2 );
-        var targetPath = parts[ 0 ].Length == 0 ? doc.Path:Book.ResolvePath( doc.Path, parts[ 0 ] );
+        var targetPath = parts[ 0 ].Length == 0 ? doc.Path : Book.ResolvePath( doc.Path, parts[ 0 ] );
         targetDoc = book.AllDocuments.FirstOrDefault( x => x.Path == targetPath );
-        return parts.Length == 2 ? targetDoc?.Dom.GetElementById( Uri.UnescapeDataString( parts[ 1 ] ) ):null;
+        return parts.Length == 2 ? targetDoc?.Dom.GetElementById( Uri.UnescapeDataString( parts[ 1 ] ) ) : null;
     }
 }
 
@@ -39,8 +39,8 @@ public sealed class PageMapping
     {
         var identities = pages.Where( p => p.Key == marker.Key ).Select( p => p.Order ).Distinct().Count();
         if ( identities != 1 )
-            return new( null, PageMappingBasis.Unresolved, null, null, identities == 0 ? "Source marker is missing.":"Source marker identity is ambiguous." );
-        var anchor = Anchors.Select( a => ( a, p:pages.FirstOrDefault( p => p.Key == a.MarkerKey ) ) )
+            return new( null, PageMappingBasis.Unresolved, null, null, identities == 0 ? "Source marker is missing." : "Source marker identity is ambiguous." );
+        var anchor = Anchors.Select( a => ( a, p: pages.FirstOrDefault( p => p.Key == a.MarkerKey ) ) )
             .Where( x => x.p != null && x.p.Order <= marker.Order ).OrderByDescending( x => x.p!.Order ).FirstOrDefault();
         if ( anchor.p != null )
         {
@@ -52,12 +52,12 @@ public sealed class PageMapping
                 return Result( ( long ) anchor.a.PdfPage + current - start, PageMappingBasis.NumericFromAnchor, anchor.a, anchor.p );
             return Result( ( long ) anchor.a.PdfPage + marker.Order - anchor.p.Order, PageMappingBasis.OrdinalFromAnchor, anchor.a, anchor.p );
         }
-        return int.TryParse( marker.Label, out var printed ) ? Result( ( long ) printed + Offset, PageMappingBasis.Offset, null, null ):
+        return int.TryParse( marker.Label, out var printed ) ? Result( ( long ) printed + Offset, PageMappingBasis.Offset, null, null ) :
             new( null, PageMappingBasis.Unresolved, null, null, "A nonnumeric printed label requires calibration." );
     }
-    private static int? ValidIndex( long value ) => value is >= 1 and <= int.MaxValue ? ( int ) value:null;
+    private static int? ValidIndex( long value ) => value is >= 1 and <= int.MaxValue ? ( int ) value : null;
     private static PageMappingResolution Result( long value, PageMappingBasis basis, PageCalibration? anchor, PageMarker? marker )
-        => new( ValidIndex( value ), basis, anchor, marker, ValidIndex( value ) == null ? "The mapping does not produce a positive physical PDF index.":null );
+        => new( ValidIndex( value ), basis, anchor, marker, ValidIndex( value ) == null ? "The mapping does not produce a positive physical PDF index." : null );
     public void Calibrate( PageMarker marker, int pdfPage )
     {
         Anchors.RemoveAll( x => x.MarkerKey == marker.Key );

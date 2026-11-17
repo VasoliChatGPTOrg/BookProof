@@ -72,7 +72,7 @@ public sealed partial class EditingSession
                         throw new InvalidOperationException( "A replacement cannot cross XHTML file boundaries. Replace each file separately." );
                     }
 
-                    if ( hit.TextRanges is not { Count:> 0 } ranges )
+                    if ( hit.TextRanges is not { Count: > 0 } ranges )
                     {
                         throw new InvalidOperationException( "This rendered match includes a generated separator or an unsupported/partial text boundary. Select complete text within a file and retry." );
                     }
@@ -85,7 +85,7 @@ public sealed partial class EditingSession
                             throw new InvalidOperationException( "The rendered text range is not safely mapped. Run Find again." );
                         }
 
-                        spans.Add( ( range.Offset, range.Length, first ? WebUtility.HtmlEncode( replacement ):"" ) );
+                        spans.Add( ( range.Offset, range.Length, first ? WebUtility.HtmlEncode( replacement ) : "" ) );
                         first = false;
                     }
                 }
@@ -142,7 +142,7 @@ public sealed partial class EditingSession
             throw new InvalidOperationException( "The revision changed. Preview replacement again." );
         }
 
-        var buffers = plan.Edits.Select( edit => ( Edit:edit, Buffer:Open( BookSide.Revision, edit.Path ) ) ).ToArray();
+        var buffers = plan.Edits.Select( edit => ( Edit: edit, Buffer: Open( BookSide.Revision, edit.Path ) ) ).ToArray();
         foreach ( var ( edit, buffer ) in buffers )
         {
             if ( buffer.ReadOnly || buffer.Draft != edit.Before )

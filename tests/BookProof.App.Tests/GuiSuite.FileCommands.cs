@@ -174,7 +174,7 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadAsync( original ) ).GetAwaiter().GetResult() ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, Task.Run( () => Book.LoadAsync( revision ) ).GetAwaiter().GetResult() ) );
-            Pump( studio.LoadLivePdfAsync( File.ReadAllBytes( pdf ), "scan.pdf", sourcePath:pdf ) );
+            Pump( studio.LoadLivePdfAsync( File.ReadAllBytes( pdf ), "scan.pdf", sourcePath: pdf ) );
             var projectPath = Path.Combine( directory, "project.epub" );
             Pump( studio.SaveProjectToAsync( projectPath ) );
             var paths = new[] { original, revision, pdf, projectPath };
@@ -322,7 +322,7 @@ internal sealed partial class GuiSuite
             Find<ComboBox>( studio, "StudioProblemFilter" ).SelectedIndex = 2;
             Execute( studio, "export" );
             Check( studio.State.ActivePath == "second.xhtml" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "<p id='export-duplicate'>" && studio.GlobalStatus.Text!.Contains( "Export blocked" ) && studio.GlobalStatus.Text.Contains( "No files were written" ) );
-            Check( Find<ComboBox>( studio, "StudioProblemFilter" ).SelectedIndex == 1 && Find<ListBox>( studio, "StudioProblems" ).SelectedItem is InspectionRow { Severity:"Error" } );
+            Check( Find<ComboBox>( studio, "StudioProblemFilter" ).SelectedIndex == 1 && Find<ListBox>( studio, "StudioProblems" ).SelectedItem is InspectionRow { Severity: "Error" } );
             studio.Session.Project.Profile.AllowedElements.Remove( "p" );
             studio.Session.Touch();
             Execute( studio, "export" );
@@ -411,7 +411,7 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             Check( studio.Commands[ "export" ].All( c => c.IsEnabled && c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Retry export" ) );
             Check( studio.Commands[ "export" ].All( c => Avalonia.Automation.AutomationProperties.GetHelpText( c )?.Contains( "Export target is unavailable" ) == true ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 studio.UpdateLayout();
@@ -436,15 +436,15 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "baseline.epub", book.ExportBytesAsync().GetAwaiter().GetResult() ) ).GetAwaiter().GetResult() ) );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             var nodes = TreeNodes( tree ).ToArray();
-            var files = nodes.Where( n => n.Tag is ExplorerResource || n.Tag is DocumentLocation { SourceOffset:null } ).ToArray();
+            var files = nodes.Where( n => n.Tag is ExplorerResource || n.Tag is DocumentLocation { SourceOffset: null } ).ToArray();
             Check( files.Length == book.Resources.Count * 2 && files.Select( n => n.Tag ).Distinct().Count() == files.Length );
             foreach ( var group in Enum.GetValues<ResourceGroup>() )
             {
                 Check( nodes.Any( n => Equals( n.Tag, "Revision:group:" + group ) ) );
             }
 
-            Check( nodes.Where( n => n.Tag is ExplorerResource { Side:BookSide.Original } || n.Tag is DocumentLocation { Side:BookSide.Original, SourceOffset:null } ).All( n => Avalonia.Automation.AutomationProperties.GetName( n )?.Contains( "Read-only" ) == true ) );
-            tree.SelectedItem = nodes.Single( n => n.Tag is DocumentLocation { Side:BookSide.Revision, Path:"reader.css", SourceOffset:null } );
+            Check( nodes.Where( n => n.Tag is ExplorerResource { Side: BookSide.Original } || n.Tag is DocumentLocation { Side: BookSide.Original, SourceOffset: null } ).All( n => Avalonia.Automation.AutomationProperties.GetName( n )?.Contains( "Read-only" ) == true ) );
+            tree.SelectedItem = nodes.Single( n => n.Tag is DocumentLocation { Side: BookSide.Revision, Path: "reader.css", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.State.ActivePath == "reader.css" && studio.State.Editor == EditorView.Code && studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].SyntaxHighlighting.Name == "CSS" );
             var folder = TreeNodes( tree ).Single( n => Equals( n.Tag, "Revision:group:Styles" ) );
@@ -467,17 +467,17 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var tree = Find<TreeView>( studio, "StudioBookTree" );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerResource { Side:BookSide.Revision, Path:"cover.png" } );
+            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerResource { Side: BookSide.Revision, Path: "cover.png" } );
             Dispatcher.UIThread.RunJobs();
             var details = Find<SelectableTextBlock>( studio, "StudioResourceDetails" );
             Check( details.IsVisible && details.Text!.Contains( "image/png" ) && details.Text.Contains( "3 committed bytes" ) && studio.InspectorHost.IsVisible );
             Check( studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.Buffers.Any( b => b.Path == "cover.png" ) && buffer.Draft == draft );
             Pump( studio.RefreshLiveAsync() );
-            Check( tree.SelectedItem is TreeViewItem { Tag:ExplorerResource { Path:"cover.png" } } && details.IsVisible );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Path:"invalid.css", SourceOffset:null } );
+            Check( tree.SelectedItem is TreeViewItem { Tag: ExplorerResource { Path: "cover.png" } } && details.IsVisible );
+            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Path: "invalid.css", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.GlobalStatus.Text!.StartsWith( "Could not open resource:" ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && !studio.Session.Buffers.Any( b => b.Path == "invalid.css" ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 studio.UpdateLayout();
@@ -500,11 +500,11 @@ internal sealed partial class GuiSuite
                     Pump( studio.RefreshLiveAsync() );
                     studio.Session.MarkSaved();
                     var tree = Find<TreeView>( studio, "StudioBookTree" );
-                    tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location:{ Side:BookSide.Revision, Path:"second.xhtml", ElementId:"target-heading" } } );
+                    tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Revision, Path: "second.xhtml", ElementId: "target-heading" } } );
                     Dispatcher.UIThread.RunJobs();
                     studio.UpdateLayout();
                     Check( studio.State.ActivePath == "second.xhtml" && studio.State.Scope == scope && studio.State.Flow == flow && studio.State.Editor == EditorView.Design );
-                    var target = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Path:"second.xhtml", ElementId:"target-heading" } );
+                    var target = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Path: "second.xhtml", ElementId: "target-heading" } );
                     var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().First();
                     var y = target.TranslatePoint( default, scroll )!.Value.Y;
                     Check( scroll.Offset.Y > 0 && y >= - 2 && y < scroll.Bounds.Height,
@@ -521,7 +521,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Editor = EditorView.Code;
             var tree = Find<TreeView>( studio, "StudioBookTree" );
-            var target = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location:{ Path:"second.xhtml", ElementId:"target-heading" } } );
+            var target = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: "target-heading" } } );
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "<body>", "<body><!-- moved source anchor -->\n" ) );
             var draft = buffer.Draft;
@@ -533,11 +533,11 @@ internal sealed partial class GuiSuite
             Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position?.ElementId == "target-heading" );
             editor.Text = "<html><broken>";
             editor.CaretOffset = 3;
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Path:"second.xhtml", SourceOffset:null } );
+            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Path: "second.xhtml", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             editor.CaretOffset = 3;
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location:{ Path:"second.xhtml", ElementId:"target-heading" } } );
+            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: "target-heading" } } );
             Dispatcher.UIThread.RunJobs();
             Check( editor.Text == "<html><broken>" && editor.CaretOffset == 3 && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && studio.GlobalStatus.Text!.Contains( "invalid source draft" ) );
             studio.CloseTestSession();
@@ -553,7 +553,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-code" );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
-            var target = TreeNodes( tree ).Last( n => n.Tag is ExplorerHeading { Location:{ Path:"second.xhtml", ElementId:null }, Label:"h2 · Duplicate" } );
+            var target = TreeNodes( tree ).Last( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: null }, Label: "h2 · Duplicate" } );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "<body>", "<body><!-- inserted before duplicate headings -->" ) );
@@ -561,7 +561,7 @@ internal sealed partial class GuiSuite
             tree.SelectedItem = target;
             Dispatcher.UIThread.RunJobs();
             Check( studio.GlobalStatus.Text!.Contains( "outline was refreshed" ) && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && buffer.Draft == changed );
-            tree.SelectedItem = TreeNodes( tree ).Last( n => n.Tag is ExplorerHeading { Location:{ Path:"second.xhtml", ElementId:null }, Label:"h2 · Duplicate" } );
+            tree.SelectedItem = TreeNodes( tree ).Last( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: null }, Label: "h2 · Duplicate" } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].CaretOffset == changed.LastIndexOf( "<h2>Duplicate</h2>", StringComparison.Ordinal ) && buffer.Draft == changed );
             studio.CloseTestSession();
@@ -576,14 +576,14 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Pump( studio.LoadBookAsync( BookSide.Original, book ) );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location:{ Side:BookSide.Original, Path:"second.xhtml", ElementId:"inline-anchor" } } );
+            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Original, Path: "second.xhtml", ElementId: "inline-anchor" } } );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "second.xhtml" && studio.Session.Open( BookSide.Original, "second.xhtml" ).ReadOnly );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.ElementId == "inline-anchor" && Preserved( book, bytes ) );
             studio.State.Scope = BookViewScope.EntireEpub;
             Pump( studio.RefreshLiveAsync() );
-            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location:{ Side:BookSide.Revision, Path:"nav.xhtml", ElementId:"toc-heading" } } );
+            tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Revision, Path: "nav.xhtml", ElementId: "toc-heading" } } );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             Check( studio.State.ActiveSide == BookSide.Revision && studio.State.ActivePath == "nav.xhtml" && studio.State.Scope == BookViewScope.EntireEpub && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position?.ElementId == "toc-heading" );

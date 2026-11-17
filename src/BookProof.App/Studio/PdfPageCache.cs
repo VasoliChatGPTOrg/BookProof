@@ -3,7 +3,7 @@ using SkiaSharp;
 namespace BookProof.App;
 
 /// <summary>UI-owned bounded LRU; native rendering runs on workers and never owns controls.</summary>
-internal sealed class PdfPageCache:IDisposable
+internal sealed class PdfPageCache : IDisposable
 {
     private const int MaximumConcurrentRenders = 2;
     private const int DefaultPageLimit = 4;
@@ -111,8 +111,8 @@ internal sealed class PdfPageCache:IDisposable
     private static byte[] RenderPage( byte[] source, int page )
     {
         using var stream = new MemoryStream( source );
-        using var bitmap = PDFtoImage.Conversion.ToImage( stream, page:page - 1, options:new PDFtoImage.RenderOptions( Dpi:PreviewDpi ) );
-        using var encoded = bitmap.Encode( SKEncodedImageFormat.Png, quality:100 );
+        using var bitmap = PDFtoImage.Conversion.ToImage( stream, page: page - 1, options: new PDFtoImage.RenderOptions( Dpi: PreviewDpi ) );
+        using var encoded = bitmap.Encode( SKEncodedImageFormat.Png, quality: 100 );
         return encoded.ToArray();
     }
     public void Dispose()

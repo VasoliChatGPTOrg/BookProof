@@ -7,7 +7,7 @@ public sealed partial class WorkspaceState
     /// <summary>Copy view preferences against the actual books; stale locations never select unrelated resources.</summary>
     public static WorkspaceState Restore( WorkspaceState? saved, Book? before, Book? after, bool hasPdf )
     {
-        var fallbackMode = before == null && after != null ? WorkMode.Edit:WorkMode.Compare;
+        var fallbackMode = before == null && after != null ? WorkMode.Edit : WorkMode.Compare;
         if ( saved?.Version != CurrentVersion )
         {
             saved = null;
@@ -19,14 +19,14 @@ public sealed partial class WorkspaceState
             Editor = Known( saved?.Editor, EditorView.Design ),
             Flow = Known( saved?.Flow, DocumentFlow.Pages ),
             Scope = Known( saved?.Scope, BookViewScope.CurrentHtml ),
-            ActiveSide = Known( saved?.ActiveSide, after != null ? BookSide.Revision:BookSide.Original ),
+            ActiveSide = Known( saved?.ActiveSide, after != null ? BookSide.Revision : BookSide.Original ),
             ActivePath = saved?.ActivePath,
             GroupChangesByFile = saved?.GroupChangesByFile ?? false,
             ThreeWay = saved?.ThreeWay ?? false,
             SyncScrolling = saved?.SyncScrolling ?? true,
             FollowPdf = saved?.FollowPdf ?? true,
-            SyncGroup = saved?.SyncGroup is SyncPanes.Books or ( SyncPanes.Pdf | SyncPanes.Original ) or ( SyncPanes.Pdf | SyncPanes.Revision ) or SyncPanes.All ? saved.SyncGroup:null,
-            SyncMode = saved?.SyncMode is { } syncMode && Enum.IsDefined( syncMode ) ? syncMode:null,
+            SyncGroup = saved?.SyncGroup is SyncPanes.Books or ( SyncPanes.Pdf | SyncPanes.Original ) or ( SyncPanes.Pdf | SyncPanes.Revision ) or SyncPanes.All ? saved.SyncGroup : null,
+            SyncMode = saved?.SyncMode is { } syncMode && Enum.IsDefined( syncMode ) ? syncMode : null,
             ShowRuler = saved?.ShowRuler ?? false,
             DarkPaper = saved?.DarkPaper ?? false,
             RibbonCollapsed = saved?.RibbonCollapsed ?? false,
@@ -35,10 +35,10 @@ public sealed partial class WorkspaceState
             InspectorHidden = saved?.InspectorHidden ?? false,
             TwoWayPaneWeights = NormalizePaneWeights( saved?.TwoWayPaneWeights, 2 ),
             ThreeWayPaneWeights = NormalizePaneWeights( saved?.ThreeWayPaneWeights, 3 ),
-            Docking = saved?.Docking == null ? null:WorkspaceDockingState.Normalize( saved.Docking ),
-            ToolLayout = saved?.ToolLayout == null ? null:WorkspaceToolLayout.Normalize( saved.ToolLayout ),
+            Docking = saved?.Docking == null ? null : WorkspaceDockingState.Normalize( saved.Docking ),
+            ToolLayout = saved?.ToolLayout == null ? null : WorkspaceToolLayout.Normalize( saved.ToolLayout ),
             LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),
-            RibbonTab = saved?.RibbonTab is >= 0 and <= 6 ? saved.RibbonTab:fallbackMode == WorkMode.Edit ? 1:3
+            RibbonTab = saved?.RibbonTab is >= 0 and <= 6 ? saved.RibbonTab : fallbackMode == WorkMode.Edit ? 1 : 3
         };
         foreach ( var side in Enum.GetValues<BookSide>() )
         {
@@ -111,10 +111,10 @@ public sealed partial class WorkspaceState
                 state.Documents[ pair.Key ] = RestoreDocumentView( pair.Value, side, book, path );
             }
         }
-        var active = state.ActiveSide == BookSide.Original ? before:after;
+        var active = state.ActiveSide == BookSide.Original ? before : after;
         if ( active == null || !IsTextResource( active, state.ActivePath ) )
         {
-            state.ActivePath = saved?.OpenDocuments?.GetValueOrDefault( state.ActiveSide ) is { Count:0 } ? null:active?.Documents.FirstOrDefault()?.Path;
+            state.ActivePath = saved?.OpenDocuments?.GetValueOrDefault( state.ActiveSide ) is { Count: 0 } ? null : active?.Documents.FirstOrDefault()?.Path;
         }
 
         foreach ( var ( side, book ) in new[]
@@ -152,7 +152,7 @@ public sealed partial class WorkspaceState
         if ( state.ActivePath is { } selected )
         {
             var view = state.ViewFor( state.ActiveSide, selected );
-            view.Editor = active!.AllDocuments.Any( d => d.Path == selected ) ? view.Editor ?? state.Editor:EditorView.Code;
+            view.Editor = active!.AllDocuments.Any( d => d.Path == selected ) ? view.Editor ?? state.Editor : EditorView.Code;
             state.Editor = view.Editor.Value;
         }
         state.PdfFocused = saved?.PdfFocused == true && hasPdf && state.ThreeWay && state.Mode == WorkMode.Compare;
@@ -163,14 +163,14 @@ public sealed partial class WorkspaceState
     {
         var document = book.AllDocuments.FirstOrDefault( d => d.Path == path );
         var source = document?.Serialize() ?? Book.Decode( book.Resources[ path ] );
-        var blocks = document == null ? []:DesignDocument.GetBlocks( document.Dom );
+        var blocks = document == null ? [] : DesignDocument.GetBlocks( document.Dom );
         DocumentLocation? NormalizeLocation( DocumentLocation? value )
         {
             if ( value == null )
                 return null;
             var id = value.ElementId;
-            var target = string.IsNullOrEmpty( id ) ? null:document?.Dom.GetElementById( id );
-            int? index = value.BlockIndex is { } candidate && candidate >= 0 && candidate < blocks.Count && ( id == null || target != null ) ? candidate:null;
+            var target = string.IsNullOrEmpty( id ) ? null : document?.Dom.GetElementById( id );
+            int? index = value.BlockIndex is { } candidate && candidate >= 0 && candidate < blocks.Count && ( id == null || target != null ) ? candidate : null;
             if ( index == null && target != null )
             {
                 for ( var i = 0; i < blocks.Count; i ++ )
@@ -183,16 +183,16 @@ public sealed partial class WorkspaceState
                 }
             }
 
-            var length = target?.TextContent.Length ?? ( index is { } block ? blocks[ block ].TextContent.Length:document?.Dom.Body?.TextContent.Length ?? source.Length );
+            var length = target?.TextContent.Length ?? ( index is { } block ? blocks[ block ].TextContent.Length : document?.Dom.Body?.TextContent.Length ?? source.Length );
             return new( side, path, target?.Id, Math.Clamp( value.TextOffset, 0, length ) )
             {
-                SourceOffset = value.SourceOffset is { } offset ? Math.Clamp( offset, 0, source.Length ):null,
+                SourceOffset = value.SourceOffset is { } offset ? Math.Clamp( offset, 0, source.Length ) : null,
                 BlockIndex = index
             };
         }
         var position = NormalizeLocation( view.Position );
         DocumentSelection? selection = null;
-        if ( view.Selection is { Anchor:{ } savedAnchor, Active:{ } savedActive } && savedAnchor.Side == side && savedActive.Side == side && savedAnchor.Path == path && savedActive.Path == path )
+        if ( view.Selection is { Anchor: { } savedAnchor, Active: { } savedActive } && savedAnchor.Side == side && savedActive.Side == side && savedAnchor.Path == path && savedActive.Path == path )
         {
             selection = new( NormalizeLocation( savedAnchor )!, NormalizeLocation( savedActive )! );
         }
@@ -206,10 +206,10 @@ public sealed partial class WorkspaceState
             var backward = position?.SourceOffset == start && start < end;
             selection = new( new( side, path )
             {
-                SourceOffset = backward ? end:start
+                SourceOffset = backward ? end : start
             }, new( side, path )
             {
-                SourceOffset = backward ? start:end
+                SourceOffset = backward ? start : end
             } );
         }
         if ( selection.Anchor.SourceOffset is { } anchor && selection.Active.SourceOffset is { } activeOffset )
@@ -219,15 +219,15 @@ public sealed partial class WorkspaceState
         }
         return new()
         {
-            Editor = view.Editor is { } editor && Enum.IsDefined( editor ) ? editor:null,
+            Editor = view.Editor is { } editor && Enum.IsDefined( editor ) ? editor : null,
             SelectionStart = selectionStart,
             SelectionEnd = selectionEnd,
             Selection = selection,
-            Reading = view.Reading?.Location is { } reading ? new( NormalizeLocation( reading )!, Finite( view.Reading.Fraction, 0, 1, 0 ) ):null,
-            CodeReading = view.CodeReading?.Location is { } codeReading ? new( NormalizeLocation( codeReading )!, Finite( view.CodeReading.Fraction, 0, 1, 0 ) ):null,
-            DesignReading = view.DesignReading?.Location is { } designReading ? new( NormalizeLocation( designReading )!, Finite( view.DesignReading.Fraction, 0, 1, 0 ) ):null,
+            Reading = view.Reading?.Location is { } reading ? new( NormalizeLocation( reading )!, Finite( view.Reading.Fraction, 0, 1, 0 ) ) : null,
+            CodeReading = view.CodeReading?.Location is { } codeReading ? new( NormalizeLocation( codeReading )!, Finite( view.CodeReading.Fraction, 0, 1, 0 ) ) : null,
+            DesignReading = view.DesignReading?.Location is { } designReading ? new( NormalizeLocation( designReading )!, Finite( view.DesignReading.Fraction, 0, 1, 0 ) ) : null,
             SourceHorizontalOffset = Finite( view.SourceHorizontalOffset, 0, 1e9, 0 ),
-            ActiveSubview = view.ActiveSubview == EditorView.Code ? EditorView.Code:EditorView.Design,
+            ActiveSubview = view.ActiveSubview == EditorView.Code ? EditorView.Code : EditorView.Design,
             SourceZoom = Finite( view.SourceZoom, .1, 5, 1 ),
             SourceFontSize = Finite( view.SourceFontSize, 8, 72, 13 ),
             ShowSourceOverview = view.ShowSourceOverview,
@@ -248,7 +248,7 @@ public sealed partial class WorkspaceState
         var html = book.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
         bool Available( string? path ) => path != null && book.Resources.ContainsKey( path ) && ( html.Contains( path ) || IsTextResource( book, path ) );
         var paths = ( OpenDocuments.GetValueOrDefault( side ) ?? book.Documents.Select( document => document.Path ).ToList() ).Where( Available ).Distinct( StringComparer.Ordinal ).ToList();
-        var active = side == ActiveSide ? ActivePath:ActiveResources.GetValueOrDefault( side );
+        var active = side == ActiveSide ? ActivePath : ActiveResources.GetValueOrDefault( side );
         if ( Available( active ) && !paths.Contains( active!, StringComparer.Ordinal ) )
         {
             paths.Add( active! );
@@ -260,8 +260,8 @@ public sealed partial class WorkspaceState
 
     public string? ResourceFor( BookSide side, Book book )
     {
-        bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.AllDocuments.Any( d => d.Path == candidate ):IsTextResource( book, candidate );
-        if ( OpenDocuments.GetValueOrDefault( side ) is { Count:0 } && ( side != ActiveSide || !Available( ActivePath ) ) )
+        bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.AllDocuments.Any( d => d.Path == candidate ) : IsTextResource( book, candidate );
+        if ( OpenDocuments.GetValueOrDefault( side ) is { Count: 0 } && ( side != ActiveSide || !Available( ActivePath ) ) )
         {
             ActiveResources.Remove( side );
             if ( side == ActiveSide )
@@ -271,9 +271,9 @@ public sealed partial class WorkspaceState
 
             return null;
         }
-        var path = side == ActiveSide && Available( ActivePath ) ? ActivePath:
-            ActiveResources.TryGetValue( side, out var saved ) && Available( saved ) ? saved:
-            OpenDocuments.GetValueOrDefault( side )?.FirstOrDefault( Available ) ?? ( Available( ActivePath ) ? ActivePath:book.Documents.FirstOrDefault()?.Path );
+        var path = side == ActiveSide && Available( ActivePath ) ? ActivePath :
+            ActiveResources.TryGetValue( side, out var saved ) && Available( saved ) ? saved :
+            OpenDocuments.GetValueOrDefault( side )?.FirstOrDefault( Available ) ?? ( Available( ActivePath ) ? ActivePath : book.Documents.FirstOrDefault()?.Path );
         if ( path != null )
         {
             ActiveResources[ side ] = path;
@@ -294,8 +294,8 @@ public sealed partial class WorkspaceState
             ".ncx",
             ".svg"
         }.Contains( Path.GetExtension( path ).ToLowerInvariant() ) || book.GetResourceCatalog().Any( r => r.Path == path && r.IsText ) );
-    private static T Known<T>( T? value, T fallback ) where T:struct, Enum => value is { } present && Enum.IsDefined( present ) ? present:fallback;
-    private static double Finite( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ):fallback;
+    private static T Known<T>( T? value, T fallback ) where T : struct, Enum => value is { } present && Enum.IsDefined( present ) ? present : fallback;
+    private static double Finite( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ) : fallback;
     private static List<double> NormalizePaneWeights( IReadOnlyList<double>? values, int count )
     {
         if ( count < 1 )

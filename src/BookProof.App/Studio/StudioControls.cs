@@ -140,9 +140,9 @@ internal static class StudioControls
     internal static GridSplitter Splitter( bool horizontal = false ) => new()
     {
         Background = Brushes.Transparent,
-        ResizeDirection = horizontal ? GridResizeDirection.Rows:GridResizeDirection.Columns
+        ResizeDirection = horizontal ? GridResizeDirection.Rows : GridResizeDirection.Columns
     };
-    internal static T At<T>( T c, int row, int column = 0 ) where T:Control
+    internal static T At<T>( T c, int row, int column = 0 ) where T : Control
     {
         Grid.SetRow( c, row );
         Grid.SetColumn( c, column );

@@ -62,7 +62,7 @@ public sealed partial class StudioWindow
         button.ContextMenu = menu;
         return button;
     }
-    private SyncPanes ActiveSyncPane => _pdfFocused ? SyncPanes.Pdf:State.ActiveSide == BookSide.Original ? SyncPanes.Original:SyncPanes.Revision;
+    private SyncPanes ActiveSyncPane => _pdfFocused ? SyncPanes.Pdf : State.ActiveSide == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
     private void SelectSyncGroup( SyncPanes group )
     {
         CancelSynchronization();
@@ -119,13 +119,13 @@ public sealed partial class StudioWindow
         CancelSynchronization();
         State.SyncMode = mode;
         State.SyncScrolling = mode == SynchronizationMode.Locked;
-        _syncDetail = mode == SynchronizationMode.Locked ? "Navigation in a selected source follows automatically.":"Positions remain independent until Sync now.";
+        _syncDetail = mode == SynchronizationMode.Locked ? "Navigation in a selected source follows automatically." : "Positions remain independent until Sync now.";
         UpdateSyncControls();
         GlobalStatus.Text = mode + " sync · " + _syncDetail;
     }
     private SyncPanes VisibleSyncPanes =>
-        ( Views[ BookSide.Original ].Host != null ? SyncPanes.Original:0 ) | ( Views[ BookSide.Revision ].Host != null ? SyncPanes.Revision:0 ) |
-        ( State.Mode == WorkMode.Compare && State.ThreeWay && _livePdfCount > 0 ? SyncPanes.Pdf:0 );
+        ( Views[ BookSide.Original ].Host != null ? SyncPanes.Original : 0 ) | ( Views[ BookSide.Revision ].Host != null ? SyncPanes.Revision : 0 ) |
+        ( State.Mode == WorkMode.Compare && State.ThreeWay && _livePdfCount > 0 ? SyncPanes.Pdf : 0 );
     private string? SyncUnavailable()
     {
         var available = State.EffectiveSyncGroup & VisibleSyncPanes;
@@ -142,7 +142,7 @@ public sealed partial class StudioWindow
         }
 
         var count = Enum.GetValues<SyncPanes>().Where( v => v is SyncPanes.Original or SyncPanes.Revision or SyncPanes.Pdf ).Count( v => available.HasFlag( v ) );
-        return count < 2 ? "Show and load at least two selected sources to synchronize.":null;
+        return count < 2 ? "Show and load at least two selected sources to synchronize." : null;
     }
     private readonly LatestOperation _syncWork = new();
     private bool _synchronizing;
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow
     }
     private void NavigationChanged( BookSide side, bool reading, bool explicitReveal = false )
     {
-        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _synchronizing || _applyingChangeNavigation || _closed || FileWriteInProgress || ActiveSyncPane != ( side == BookSide.Original ? SyncPanes.Original:SyncPanes.Revision ) )
+        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _synchronizing || _applyingChangeNavigation || _closed || FileWriteInProgress || ActiveSyncPane != ( side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision ) )
             return;
         if ( !reading && !explicitReveal )
         {
@@ -206,12 +206,12 @@ public sealed partial class StudioWindow
         SynchronizationTask = SynchronizeAsync( manual, _syncWork.Begin() );
         return SynchronizationTask;
     }
-    private static bool SameNavigationInput( NavigationInput? a, NavigationInput? b ) => a == null || b == null ? a == b:
+    private static bool SameNavigationInput( NavigationInput? a, NavigationInput? b ) => a == null || b == null ? a == b :
         a.Name == b.Name && a.Documents.SequenceEqual( b.Documents ) && ReferenceEquals( a.Resources, b.Resources );
     private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct )
     {
-        var before = Session.Project.Before is { } original ? NavigationInput.Capture( original, Session.Buffers.Where( b => b.Side == BookSide.Original ) ):null;
-        var after = Session.Project.After is { } revision ? NavigationInput.Capture( revision, Session.Buffers.Where( b => b.Side == BookSide.Revision ) ):null;
+        var before = Session.Project.Before is { } original ? NavigationInput.Capture( original, Session.Buffers.Where( b => b.Side == BookSide.Original ) ) : null;
+        var after = Session.Project.After is { } revision ? NavigationInput.Capture( revision, Session.Buffers.Where( b => b.Side == BookSide.Revision ) ) : null;
         if ( _navigationMap != null && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter ) )
             return _navigationMap;
         var map = await Task.Run( () => new NavigationMap( before, after, ct ), ct );
@@ -249,21 +249,21 @@ public sealed partial class StudioWindow
             var leader = ActiveSyncPane;
             var side = State.ActiveSide;
             var group = State.EffectiveSyncGroup & VisibleSyncPanes;
-            var path = leader == SyncPanes.Pdf ? null:State.ResourceFor( side, Session.BookFor( side )! );
+            var path = leader == SyncPanes.Pdf ? null : State.ResourceFor( side, Session.BookFor( side )! );
             var reading = leader != SyncPanes.Pdf && _syncReading.GetValueOrDefault( side );
-            var view = path == null ? null:State.ViewFor( side, path );
+            var view = path == null ? null : State.ViewFor( side, path );
             if ( reading && State.ReadingResources.TryGetValue( side, out var readingPath ) )
             {
                 view = State.ViewFor( side, readingPath );
             }
 
-            var location = reading ? view?.Reading?.Location:view?.Position ?? view?.Reading?.Location;
+            var location = reading ? view?.Reading?.Location : view?.Position ?? view?.Reading?.Location;
             if ( leader != SyncPanes.Pdf && location == null )
             {
                 SetSyncResult( "No semantic location in the active document. Select text or scroll to a paragraph." );
                 return;
             }
-            if ( leader != SyncPanes.Pdf && Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == location!.Path ) is { Error:not null } && ( !reading || view?.ActiveSubview == EditorView.Code ) )
+            if ( leader != SyncPanes.Pdf && Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == location!.Path ) is { Error: not null } && ( !reading || view?.ActiveSubview == EditorView.Code ) )
             {
                 SetSyncResult( "Active source draft is invalid; fix it before aligning from Code." );
                 return;
@@ -277,10 +277,10 @@ public sealed partial class StudioWindow
             int? pdfPage = null;
             foreach ( var targetSide in Enum.GetValues<BookSide>() )
             {
-                var flag = targetSide == BookSide.Original ? SyncPanes.Original:SyncPanes.Revision;
+                var flag = targetSide == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
                 if ( flag == leader || !group.HasFlag( flag ) )
                     continue;
-                var target = leader == SyncPanes.Pdf ? map.FromPdf( Session.Project.PdfPage, Session.Project.PageMapping, targetSide ):map.Map( location!, targetSide );
+                var target = leader == SyncPanes.Pdf ? map.FromPdf( Session.Project.PdfPage, Session.Project.PageMapping, targetSide ) : map.Map( location!, targetSide );
                 if ( target == null )
                 {
                     messages.Add( targetSide + ": no unambiguous text/page anchor" );
@@ -293,14 +293,14 @@ public sealed partial class StudioWindow
             if ( leader != SyncPanes.Pdf && group.HasFlag( SyncPanes.Pdf ) )
             {
                 var marker = map.PageFor( location! );
-                var resolved = marker == null ? null:Session.Project.PageMapping.Resolve( marker, map.OriginalPages );
+                var resolved = marker == null ? null : Session.Project.PageMapping.Resolve( marker, map.OriginalPages );
                 if ( resolved is >= 1 && resolved <= _livePdfCount )
                 {
                     pdfPage = resolved;
                 }
                 else
                 {
-                    messages.Add( "PDF: " + ( marker == null ? "no source page marker":"page calibration required" ) );
+                    messages.Add( "PDF: " + ( marker == null ? "no source page marker" : "page calibration required" ) );
                 }
             }
             _synchronizing = true;
@@ -321,7 +321,7 @@ public sealed partial class StudioWindow
                         messages.Add( target.Location.Side + ": invalid Code draft retained" );
                         continue;
                     }
-                    PositionSynchronizedBook( target.Location, reading ? view?.Reading?.Fraction ?? 0:0, !reading );
+                    PositionSynchronizedBook( target.Location, reading ? view?.Reading?.Fraction ?? 0 : 0, !reading );
                     if ( target.Approximate )
                     {
                         messages.Add( target.Location.Side + ": nearest matched text boundary" );
@@ -341,7 +341,7 @@ public sealed partial class StudioWindow
             }
             if ( ct.IsCancellationRequested || !operation.IsCurrent )
                 return;
-            SetSyncResult( messages.Count == 0 ? "Selected sources aligned · PDF linkage uses page anchors":string.Join( " · ", messages ) );
+            SetSyncResult( messages.Count == 0 ? "Selected sources aligned · PDF linkage uses page anchors" : string.Join( " · ", messages ) );
         }
         catch ( OperationCanceledException )
         {
@@ -362,7 +362,7 @@ public sealed partial class StudioWindow
     }
     private string? SynchronizedLocationUnavailable( DocumentLocation location ) =>
         Session.BookFor( location.Side )?.AllDocuments.Any( d => d.Path == location.Path ) != true ?
-            location.Side + ": HTML source is unavailable (" + location.Path + ")":null;
+            location.Side + ": HTML source is unavailable (" + location.Path + ")" : null;
     private void PositionSynchronizedBook( DocumentLocation location, double fraction, bool selection )
     {
         var side = location.Side;
@@ -410,13 +410,13 @@ public sealed partial class StudioWindow
                 code.CaretOffset = offset;
             }
             var y = ( line - 1 + fraction ) * code.TextArea.TextView.DefaultLineHeight;
-            if ( Views[ side ].CodeScroll is { Content:Control content } outer )
+            if ( Views[ side ].CodeScroll is { Content: Control content } outer )
             {
                 outer.Offset = new( outer.Offset.X, ( code.TranslatePoint( default, content )?.Y ?? 0 ) + y );
             }
             else
             {
-                SetSourceViewport( code, y:y );
+                SetSourceViewport( code, y: y );
             }
         }
         if ( location.BlockIndex is { } block && Views[ side ].DesignBlocks.TryGetValue( ( path, block ), out var target ) && target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is { } scroll && scroll.Content is Control surface )

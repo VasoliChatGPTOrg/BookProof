@@ -54,7 +54,7 @@ public sealed partial class Book
         };
         AttachStyles( replacement, ct );
         ct.ThrowIfCancellationRequested();
-        var documents = Documents.Contains( previous ) ? Documents:AuxiliaryDocuments;
+        var documents = Documents.Contains( previous ) ? Documents : AuxiliaryDocuments;
         documents[ documents.IndexOf( previous ) ] = replacement;
         Resources[ path ] = [ .. Encoding.UTF8.GetBytes( source ) ];
     }
@@ -71,20 +71,20 @@ public sealed partial class Book
             {
                 var text = Regex.Replace( e.TextContent, @"\s+", " " ).Trim();
                 if ( Semantics.IsPage( e ) )
-                    return new SourceLandmark( "EPUB page " + Semantics.PageLabel( e ) + ( !string.IsNullOrEmpty( e.Id ) ? " · #" + e.Id:"" ),
-string.IsNullOrEmpty( e.Id ) ? null:e.Id,
+                    return new SourceLandmark( "EPUB page " + Semantics.PageLabel( e ) + ( !string.IsNullOrEmpty( e.Id ) ? " · #" + e.Id : "" ),
+string.IsNullOrEmpty( e.Id ) ? null : e.Id,
 e.SourceReference!.Position.Index,
 e.SourceReference.Position.Line )
                     {
                         Kind = SourceLandmarkKind.PrintedPage,
                         PrintedLabel = Semantics.PageLabel( e )
                     };
-                return new SourceLandmark( e.LocalName + ( !string.IsNullOrEmpty( e.Id ) ? " #" + e.Id:"" ) + " · " + text[ .. Math.Min( 80, text.Length ) ],
-                    string.IsNullOrEmpty( e.Id ) ? null:e.Id,
+                return new SourceLandmark( e.LocalName + ( !string.IsNullOrEmpty( e.Id ) ? " #" + e.Id : "" ) + " · " + text[ .. Math.Min( 80, text.Length ) ],
+                    string.IsNullOrEmpty( e.Id ) ? null : e.Id,
 e.SourceReference!.Position.Index,
 e.SourceReference.Position.Line )
                 {
-                    Kind = Regex.IsMatch( e.LocalName, "^h[1-6]$" ) ? SourceLandmarkKind.Heading:SourceLandmarkKind.Element
+                    Kind = Regex.IsMatch( e.LocalName, "^h[1-6]$" ) ? SourceLandmarkKind.Heading : SourceLandmarkKind.Element
                 };
             } )
             .ToList();

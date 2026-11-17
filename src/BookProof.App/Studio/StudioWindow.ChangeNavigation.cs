@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
         {
             var block = projection.BlockAt( start );
             var page = projection.PageAt( start );
-            return role + ": " + ( block?.Document ?? "No text anchor" ) + ( page == null ? "":" · EPUB p. " + page.Label );
+            return role + ": " + ( block?.Document ?? "No text anchor" ) + ( page == null ? "" : " · EPUB p. " + page.Label );
         }
         var text = $"Change {change.Number} · {change.Kind} · Committed\n" + Detail( comparison.Before, change.BeforeStart, "Original" ) + "\n" + Detail( comparison.After, change.AfterStart, "Revision" );
         if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
@@ -100,7 +100,7 @@ public sealed partial class StudioWindow
             var leader = ActiveSyncPane;
             var visible = VisibleSyncPanes;
             var linked = State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && State.EffectiveSyncGroup.HasFlag( leader );
-            var targets = ( leader | ( linked ? State.EffectiveSyncGroup:0 ) ) & visible;
+            var targets = ( leader | ( linked ? State.EffectiveSyncGroup : 0 ) ) & visible;
             var map = await GetNavigationMapAsync( ct );
             ct.ThrowIfCancellationRequested();
             if ( _liveChange?.Fingerprint != change.Fingerprint || !ReferenceEquals( _liveComparison, comparison ) || leader != ActiveSyncPane )
@@ -119,7 +119,7 @@ public sealed partial class StudioWindow
 
                 foreach ( var side in Enum.GetValues<BookSide>() )
                 {
-                    var flag = side == BookSide.Original ? SyncPanes.Original:SyncPanes.Revision;
+                    var flag = side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
                     if ( !targets.HasFlag( flag ) )
                         continue;
                     if ( side == BookSide.Revision && Session.Buffers.Any( b => b.Side == side && b.Modified ) )
@@ -127,8 +127,8 @@ public sealed partial class StudioWindow
                         messages.Add( "Revision drafts retained; Apply/discard before locating committed changes" );
                         continue;
                     }
-                    var projection = side == BookSide.Original ? comparison.Before:comparison.After;
-                    var range = map.RangeAt( projection, side, side == BookSide.Original ? change.BeforeStart:change.AfterStart, side == BookSide.Original ? change.BeforeLength:change.AfterLength );
+                    var projection = side == BookSide.Original ? comparison.Before : comparison.After;
+                    var range = map.RangeAt( projection, side, side == BookSide.Original ? change.BeforeStart : change.AfterStart, side == BookSide.Original ? change.BeforeLength : change.AfterLength );
                     if ( range == null )
                     {
                         messages.Add( side + ": no visible text anchor" );
@@ -156,7 +156,7 @@ public sealed partial class StudioWindow
             if ( targets.HasFlag( SyncPanes.Pdf ) && Session.Project.PdfBytes != null )
             {
                 var marker = comparison.Before.PageAt( change.BeforeStart );
-                var page = marker == null ? null:Session.Project.PageMapping.Resolve( marker, _liveBaselinePages );
+                var page = marker == null ? null : Session.Project.PageMapping.Resolve( marker, _liveBaselinePages );
                 if ( page is >= 1 && page <= _livePdfCount )
                 {
                     if ( page != Session.Project.PdfPage )
@@ -172,7 +172,7 @@ public sealed partial class StudioWindow
             }
             if ( ct.IsCancellationRequested )
                 return;
-            var result = messages.Count == 0 ? "Selected change located · " + ( linked ? "Locked group":"active pane only" ):string.Join( " · ", messages );
+            var result = messages.Count == 0 ? "Selected change located · " + ( linked ? "Locked group" : "active pane only" ) : string.Join( " · ", messages );
             UpdateSelectedChangeDetails( result );
             UpdateDocumentStatus();
             GlobalStatus.Text = result;
@@ -214,7 +214,7 @@ public sealed partial class StudioWindow
         if ( location.BlockIndex is not { } block || !Views[ location.Side ].DesignBlocks.TryGetValue( ( location.Path, block ), out var target ) )
             return;
         var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
-        var end = range.End.BlockIndex == block ? range.End.TextOffset:display?.Text?.Length ?? location.TextOffset;
+        var end = range.End.BlockIndex == block ? range.End.TextOffset : display?.Text?.Length ?? location.TextOffset;
         if ( display != null )
         {
             display.SelectionStart = location.TextOffset;

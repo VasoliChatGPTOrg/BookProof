@@ -72,7 +72,7 @@ internal sealed partial class GuiSuite
                     var control = studio.Commands[ "view-" + candidate.ToString().ToLowerInvariant() ].OfType<Button>().Single();
                     ToolTip.SetTip( control, null );
                     var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( control )!;
-                    Check( peer.GetName() == candidate + " view" + ( candidate == view ? " (active)":"" ) && peer.GetHelpText().Contains( "preserve drafts" ) && peer.GetHelpText().Contains( "Active view." ) == ( candidate == view ) );
+                    Check( peer.GetName() == candidate + " view" + ( candidate == view ? " (active)" : "" ) && peer.GetHelpText().Contains( "preserve drafts" ) && peer.GetHelpText().Contains( "Active view." ) == ( candidate == view ) );
                 }
                 if ( view != EditorView.Design )
                 {
@@ -208,7 +208,7 @@ internal sealed partial class GuiSuite
                 studio.InvalidateVisual();
                 Dispatcher.UIThread.RunJobs();
                 studio.UpdateLayout();
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
                     studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "document-states-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -425,7 +425,7 @@ internal sealed partial class GuiSuite
                     Check( role.IsEffectivelyVisible && role.Bounds.Width > 35 && role.Bounds.Height > 10, "Read-only/editable role was clipped at minimum width" );
                 }
 
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
                     studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "source-identities-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -461,7 +461,7 @@ internal sealed partial class GuiSuite
             {
                 studio.ActivateBookSource( BookSide.Revision, resource );
                 Pump( studio.RefreshLiveAsync( false ) );
-                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text == resource && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == ( resource == book.PackagePath ? "Read-only":"Editable" ) );
+                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text == resource && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == ( resource == book.PackagePath ? "Read-only" : "Editable" ) );
             }
             studio.CloseTestSession();
         } );
@@ -617,7 +617,7 @@ internal sealed partial class GuiSuite
                 color.Text = "not-a-color";
                 Dispatcher.UIThread.RunJobs();
                 Check( dialog.Candidate == null && !apply.IsEnabled && !string.IsNullOrWhiteSpace( error.Text ) && Brush( error.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Danger" )! ) );
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
                     dialog.UpdateLayout();

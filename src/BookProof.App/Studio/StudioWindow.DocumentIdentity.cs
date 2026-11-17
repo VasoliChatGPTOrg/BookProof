@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
         {
             if ( Session?.BookFor( side ) is not { } book )
                 continue;
-            var path = side == State.ActiveSide ? State.ActivePath:State.ActiveResources.GetValueOrDefault( side );
+            var path = side == State.ActiveSide ? State.ActivePath : State.ActiveResources.GetValueOrDefault( side );
             if ( path == null || !book.Resources.ContainsKey( path ) )
             {
                 path = book.Documents.FirstOrDefault()?.Path;
@@ -47,19 +47,19 @@ public sealed partial class StudioWindow
             var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || book.AllDocuments.All( document => document.Path != path ) );
             if ( header.Icon.Child is Avalonia.Controls.Shapes.Path icon )
             {
-                icon.Data = IconGeometries[ readOnly ? "lock":"edit" ];
+                icon.Data = IconGeometries[ readOnly ? "lock" : "edit" ];
             }
 
             SetChromeText( header.File, path );
-            SetChromeText( header.Role, readOnly ? "Read-only":"Editable" );
+            SetChromeText( header.Role, readOnly ? "Read-only" : "Editable" );
             header.Heading.Classes.Set( "studio-active-source", !_pdfFocused && State.ActiveSide == side );
             header.Heading.Classes.Set( "studio-read-only", readOnly );
             var identity = $"{side} · {book.Name} · {path} · {header.Role.Text}";
             header.Heading.Tag = new DocumentLocation( side, path );
             ToolTip.SetTip( header.Heading, identity );
             AutomationProperties.SetName( header.Heading, identity );
-            var state = ( !_pdfFocused && State.ActiveSide == side ? "Active source. ":"" ) + ( buffer?.Modified == true ? buffer.Error != null ? "Invalid unapplied draft. ":"Unapplied draft. ":"" );
-            AutomationProperties.SetHelpText( header.Heading, state + ( readOnly ? "Select and copy text. This source cannot be changed.":"Edits change the revision draft. Apply, Save and Export never overwrite the original source." ) );
+            var state = ( !_pdfFocused && State.ActiveSide == side ? "Active source. " : "" ) + ( buffer?.Modified == true ? buffer.Error != null ? "Invalid unapplied draft. " : "Unapplied draft. " : "" );
+            AutomationProperties.SetHelpText( header.Heading, state + ( readOnly ? "Select and copy text. This source cannot be changed." : "Edits change the revision draft. Apply, Save and Export never overwrite the original source." ) );
         }
     }
 
@@ -80,11 +80,11 @@ public sealed partial class StudioWindow
         tab.Classes.Set( "studio-read-only", readOnly );
         if ( tab.Header is TextBlock label )
         {
-            SetChromeText( label, System.IO.Path.GetFileName( location.Path ) + ( draft ? " ●":"" ) );
+            SetChromeText( label, System.IO.Path.GetFileName( location.Path ) + ( draft ? " ●" : "" ) );
         }
 
-        var state = readOnly ? "Read-only. Select and copy text.":invalid ? "Invalid unapplied draft. Fix the source before Apply, Save or Export.":draft ? "Unapplied draft. Apply updates the book; Save also persists the project.":"Editable. No unapplied draft.";
-        AutomationProperties.SetHelpText( tab, ( tab.IsSelected ? "Active document. ":"" ) + state );
+        var state = readOnly ? "Read-only. Select and copy text." : invalid ? "Invalid unapplied draft. Fix the source before Apply, Save or Export." : draft ? "Unapplied draft. Apply updates the book; Save also persists the project." : "Editable. No unapplied draft.";
+        AutomationProperties.SetHelpText( tab, ( tab.IsSelected ? "Active document. " : "" ) + state );
     }
     private void UpdateDocumentTabStates()
     {
@@ -132,7 +132,7 @@ public sealed partial class StudioWindow
         var tab = new TabItem
         {
             Classes = { "studio-document-tab" },
-            Header = ChromeText( System.IO.Path.GetFileName( path ), maxWidth:190 ),
+            Header = ChromeText( System.IO.Path.GetFileName( path ), maxWidth: 190 ),
             MaxWidth = 230,
             Tag = new DocumentLocation( side, path )
         };
@@ -179,7 +179,7 @@ new Binding( "Bounds.Width" )
     private TextBlock ResourceBoundary( SourceBuffer buffer, bool design = false )
     {
         var inSpine = Session.BookFor( buffer.Side )!.Documents.Any( document => document.Path == buffer.Path );
-        var caption = inSpine ? design ? " · Chapter boundary":" · Source document":" · Auxiliary HTML · outside the spine";
+        var caption = inSpine ? design ? " · Chapter boundary" : " · Source document" : " · Auxiliary HTML · outside the spine";
         var label = ChromeText( buffer.Path + caption, "muted" );
         if ( design )
         {

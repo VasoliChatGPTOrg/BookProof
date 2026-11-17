@@ -8,16 +8,16 @@ public sealed partial class StudioWindow
     private string? _livePdfIdentity;
     private int _livePdfRenderedPage;
     internal Func<PdfReferenceRegion, Task<PdfReferenceRegion?>>? PdfRegionDialogOverride;
-    private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfBytes == null ? "Show the original PDF in three-way Compare first.":
-        _livePdfRendering || _livePdfRenderError != null || _livePdfBitmap == null || _livePdfRenderedPage != Session.Project.PdfPage || _livePdfIdentity == null ? "Wait for the selected PDF page to render successfully.":null;
+    private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfBytes == null ? "Show the original PDF in three-way Compare first." :
+        _livePdfRendering || _livePdfRenderError != null || _livePdfBitmap == null || _livePdfRenderedPage != Session.Project.PdfPage || _livePdfIdentity == null ? "Wait for the selected PDF page to render successfully." : null;
     private void UpdatePdfReferenceRegion()
     {
         UpdatePdfInspector();
         if ( _livePdfImage is not PdfReferenceImage image )
             return;
         image.Region = Session.Project.PdfRegions.LastOrDefault( r => r.IsValid( _livePdfCount ) && r.Page == Session.Project.PdfPage && string.Equals( r.SourceHash, _livePdfIdentity, StringComparison.OrdinalIgnoreCase ) );
-        var help = $"Read-only PDF page {Session.Project.PdfPage}. " + ( image.Region == null ? "No coordinate-backed reference region.":"Manual reference rectangle. This does not mark any change verified." );
-        help += State.PdfView.NightColors ? " Night colors (display only; turn off to inspect original scan colors).":" Original scan colors.";
+        var help = $"Read-only PDF page {Session.Project.PdfPage}. " + ( image.Region == null ? "No coordinate-backed reference region." : "Manual reference rectangle. This does not mark any change verified." );
+        help += State.PdfView.NightColors ? " Night colors (display only; turn off to inspect original scan colors)." : " Original scan colors.";
         Describe( image, help, help );
     }
     private async Task EditPdfRegionAsync( bool clear )
@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
             return;
         }
         var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( _livePdfCount ) ) ?? new( hash, page, .1, .1, .2, .2 );
-        var candidate = PdfRegionDialogOverride != null ? await PdfRegionDialogOverride( current ):await new PdfRegionDialog( current, _livePdfCount ).ShowDialog<PdfReferenceRegion?>( this );
+        var candidate = PdfRegionDialogOverride != null ? await PdfRegionDialogOverride( current ) : await new PdfRegionDialog( current, _livePdfCount ).ShowDialog<PdfReferenceRegion?>( this );
         if ( candidate == null || _closed )
             return;
         if ( _livePdfIdentity != hash || Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( _livePdfCount ) )
@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
         if ( change == null || comparison == null || _livePdfIdentity == null || page < 1 || page > _livePdfCount || !_analysis.IsComparisonCurrent( Session.Project ) )
             return null;
         var marker = comparison.Before.PageAt( change.BeforeStart );
-        var mapping = marker == null ? null:Session.Project.PageMapping.Describe( marker, _liveBaselinePages );
+        var mapping = marker == null ? null : Session.Project.PageMapping.Describe( marker, _liveBaselinePages );
         if ( mapping?.PdfPage is { } resolved && resolved != page )
             return null;
         var signature = JsonSerializer.Serialize( new
@@ -114,12 +114,12 @@ comparison.Options.Scope );
             return unavailable;
         if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
             return "Apply or discard revision drafts before recording PDF verification.";
-        return VerificationContext( Session.Project.PdfPage ) == null ? "Show the selected change's resolved physical PDF page, or calibrate its page anchor first.":null;
+        return VerificationContext( Session.Project.PdfPage ) == null ? "Show the selected change's resolved physical PDF page, or calibrate its page anchor first." : null;
     }
     private void UpdatePdfVerificationControls()
     {
         var proof = CurrentPdfVerification();
-        var label = proof == null ? "Verify selected change against PDF":"Clear PDF verification";
+        var label = proof == null ? "Verify selected change against PDF" : "Clear PDF verification";
         foreach ( var control in Commands.GetValueOrDefault( "verify-pdf" ) ?? [] )
         {
             var reason = PdfVerificationUnavailable();
@@ -130,7 +130,7 @@ comparison.Options.Scope );
             }
 
             AutomationProperties.SetName( control, label );
-            ToolTip.SetTip( control, reason ?? ( proof == null ? "Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.":$"Remove the manual verification against PDF page {proof.Page}." ) );
+            ToolTip.SetTip( control, reason ?? ( proof == null ? "Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision." : $"Remove the manual verification against PDF page {proof.Page}." ) );
         }
     }
     private void TogglePdfVerification()
@@ -235,7 +235,7 @@ comparison.Options.Scope );
         var ready = loaded && !_livePdfRendering && _livePdfRenderError == null && _livePdfBitmap != null && _livePdfRenderedPage == Session!.Project.PdfPage;
         // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
         var visible = ready && _pdfInspector.IsExpanded;
-        _pdfInspectorImage.Source = visible ? _livePdfBitmap:null;
+        _pdfInspectorImage.Source = visible ? _livePdfBitmap : null;
         _pdfInspectorImage.IsVisible = visible;
         _pdfInspectorPreview!.IsVisible = visible;
         if ( visible )
@@ -243,13 +243,13 @@ comparison.Options.Scope );
             _pdfInspectorImage.Width = _livePdfBitmap!.Size.Width;
             _pdfInspectorImage.Height = _livePdfBitmap.Size.Height;
         }
-        _pdfInspectorImage.Region = visible ? Session!.Project.PdfRegions.LastOrDefault( r => r.IsValid( _livePdfCount ) && r.Page == Session.Project.PdfPage && string.Equals( r.SourceHash, _livePdfIdentity, StringComparison.OrdinalIgnoreCase ) ):null;
-        var appearance = State.PdfView.NightColors ? "Night colors (display only)":"Original scan colors";
-        var status = !loaded ? "No PDF loaded. Open the source scan for a read-only reference.":
-            _livePdfRendering ? $"Rendering PDF page {Session!.Project.PdfPage}…":_livePdfRenderError ?? $"{Session!.Project.PdfName} · PDF page {Session.Project.PdfPage} of {_livePdfCount} · {appearance}";
+        _pdfInspectorImage.Region = visible ? Session!.Project.PdfRegions.LastOrDefault( r => r.IsValid( _livePdfCount ) && r.Page == Session.Project.PdfPage && string.Equals( r.SourceHash, _livePdfIdentity, StringComparison.OrdinalIgnoreCase ) ) : null;
+        var appearance = State.PdfView.NightColors ? "Night colors (display only)" : "Original scan colors";
+        var status = !loaded ? "No PDF loaded. Open the source scan for a read-only reference." :
+            _livePdfRendering ? $"Rendering PDF page {Session!.Project.PdfPage}…" : _livePdfRenderError ?? $"{Session!.Project.PdfName} · PDF page {Session.Project.PdfPage} of {_livePdfCount} · {appearance}";
         _pdfInspectorStatus.Text = status;
         Describe( _pdfInspectorStatus, status );
-        var help = loaded ? $"Read-only PDF preview · physical page {Session!.Project.PdfPage} of {_livePdfCount}. {appearance}. " + ( _pdfInspectorImage.Region == null ? "No reference rectangle.":"Manual reference rectangle; no review verification recorded." ):"No PDF preview available.";
+        var help = loaded ? $"Read-only PDF preview · physical page {Session!.Project.PdfPage} of {_livePdfCount}. {appearance}. " + ( _pdfInspectorImage.Region == null ? "No reference rectangle." : "Manual reference rectangle; no review verification recorded." ) : "No PDF preview available.";
         Describe( _pdfInspectorImage, help, help );
         _pdfInspectorPrevious!.IsEnabled = loaded && Session!.Project.PdfPage > 1;
         _pdfInspectorNext!.IsEnabled = loaded && Session!.Project.PdfPage < _livePdfCount;
@@ -285,7 +285,7 @@ comparison.Options.Scope );
         Session.Touch();
         UpdatePdfAppearanceControls();
         await RenderLivePdfAsync();
-        GlobalStatus.Text = State.PdfView.NightColors ? "PDF night colors · display only · original PDF unchanged":"PDF original colors restored · original PDF unchanged";
+        GlobalStatus.Text = State.PdfView.NightColors ? "PDF night colors · display only · original PDF unchanged" : "PDF original colors restored · original PDF unchanged";
     }
     private void UpdatePdfAppearanceControls()
     {
@@ -295,10 +295,10 @@ comparison.Options.Scope );
             item.IsChecked = State.PdfView.NightColors;
         }
 
-        var appearance = State.PdfView.NightColors ? "Night colors (display only; turn off to inspect original scan colors)":"Original scan colors";
+        var appearance = State.PdfView.NightColors ? "Night colors (display only; turn off to inspect original scan colors)" : "Original scan colors";
         if ( _livePdfZoomLabel != null )
         {
-            _livePdfZoomLabel.Text = ( _pdfFitPage ? "Fit page":_pdfFitWidth ? "Fit width":$"{_livePdfZoom:P0}" ) + ( State.PdfView.NightColors ? " · Night colors (display only)":"" );
+            _livePdfZoomLabel.Text = ( _pdfFitPage ? "Fit page" : _pdfFitWidth ? "Fit width" : $"{_livePdfZoom:P0}" ) + ( State.PdfView.NightColors ? " · Night colors (display only)" : "" );
             Explain( _livePdfZoomLabel, appearance );
         }
         if ( _livePdfImage != null )

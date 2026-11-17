@@ -1,6 +1,6 @@
 namespace BookProof.App;
 
-internal sealed class PdfReferenceImage:Image
+internal sealed class PdfReferenceImage : Image
 {
     public static readonly StyledProperty<IBrush?> RegionBrushProperty = AvaloniaProperty.Register<PdfReferenceImage, IBrush?>( nameof( RegionBrush ) );
     public IBrush? RegionBrush
@@ -17,7 +17,7 @@ internal sealed class PdfReferenceImage:Image
             _overlay.InvalidateVisual();
         }
     }
-    internal Rect RegionBounds => _region is { } r ? new( r.X * Bounds.Width, r.Y * Bounds.Height, r.Width * Bounds.Width, r.Height * Bounds.Height ):default;
+    internal Rect RegionBounds => _region is { } r ? new( r.X * Bounds.Width, r.Y * Bounds.Height, r.Width * Bounds.Width, r.Height * Bounds.Height ) : default;
     internal PdfReferenceImage()
     {
         _overlay = new( this )
@@ -39,13 +39,13 @@ internal sealed class PdfReferenceImage:Image
             _overlay?.InvalidateVisual();
         }
     }
-    private sealed class RegionOverlay( PdfReferenceImage owner ):Control
+    private sealed class RegionOverlay( PdfReferenceImage owner ) : Control
     {
         public override void Render( DrawingContext context )
         {
             if ( owner.Region == null || owner.RegionBrush == null )
                 return;
-            IBrush fill = owner.RegionBrush is ISolidColorBrush brush ? new SolidColorBrush( brush.Color, .15 ):Brushes.Transparent;
+            IBrush fill = owner.RegionBrush is ISolidColorBrush brush ? new SolidColorBrush( brush.Color, .15 ) : Brushes.Transparent;
             context.DrawRectangle( fill, new Pen( owner.RegionBrush, 2 ), owner.RegionBounds );
         }
     }

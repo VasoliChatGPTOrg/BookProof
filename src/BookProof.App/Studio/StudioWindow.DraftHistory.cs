@@ -4,7 +4,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SourceBuffer? ActiveDraftBuffer => _pdfFocused || State.ActivePath == null ? null:Session.Buffers.FirstOrDefault( buffer => buffer.Side == State.ActiveSide && buffer.Path == State.ActivePath && !buffer.ReadOnly );
+    private SourceBuffer? ActiveDraftBuffer => _pdfFocused || State.ActivePath == null ? null : Session.Buffers.FirstOrDefault( buffer => buffer.Side == State.ActiveSide && buffer.Path == State.ActivePath && !buffer.ReadOnly );
     private void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer )
     {
         control.AddHandler( KeyDownEvent,
@@ -19,7 +19,7 @@ async ( _, e ) =>
                 return;
             }
             ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-            await ExecuteAsync( e.Key == Key.Y || e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "redo":"undo" );
+            await ExecuteAsync( e.Key == Key.Y || e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "redo" : "undo" );
         },
 Avalonia.Interactivity.RoutingStrategies.Tunnel,
 true );
@@ -30,9 +30,9 @@ true );
         {
             var item = new MenuItem
             {
-                Header = id == "undo" ? "Undo document draft edit":"Redo document draft edit"
+                Header = id == "undo" ? "Undo document draft edit" : "Redo document draft edit"
             };
-            bool Available() => Session.Buffers.Contains( buffer ) && ( id == "undo" ? buffer.CanUndo:buffer.CanRedo );
+            bool Available() => Session.Buffers.Contains( buffer ) && ( id == "undo" ? buffer.CanUndo : buffer.CanRedo );
             menu.Opening += ( _, _ ) => item.IsEnabled = Available();
             item.Click += async ( _, _ ) =>
             {
@@ -84,13 +84,13 @@ true );
     }
     private async Task UndoOrRedoAsync( bool redo )
     {
-        if ( CommandUnavailable( redo ? "redo":"undo" ) is { } reason )
+        if ( CommandUnavailable( redo ? "redo" : "undo" ) is { } reason )
         {
             GlobalStatus.Text = reason;
             return;
         }
         var buffer = ActiveDraftBuffer;
-        if ( buffer != null && ( redo ? buffer.CanRedo:buffer.CanUndo ) )
+        if ( buffer != null && ( redo ? buffer.CanRedo : buffer.CanUndo ) )
         {
             ActiveSourceCompletion?.Close();
             CaptureWorkspaceReading();
@@ -119,7 +119,7 @@ true );
                 UpdateDocumentStatus();
                 UpdateFileCommands();
             }
-            GlobalStatus.Text = $"{( redo ? "Redid":"Undid" )} {buffer.Path} draft edit · shared Code/Design history · committed book unchanged";
+            GlobalStatus.Text = $"{( redo ? "Redid" : "Undid" )} {buffer.Path} draft edit · shared Code/Design history · committed book unchanged";
             return;
         }
         if ( redo )
@@ -140,8 +140,8 @@ true );
         foreach ( var id in new[] { "undo", "redo" } )
         {
             var reason = CommandUnavailable( id );
-            var draft = ActiveDraftBuffer is { } buffer && ( id == "undo" ? buffer.CanUndo:buffer.CanRedo );
-            var help = reason ?? ( draft ? $"{id} the active resource draft edit · one history shared by Code and Design.":$"{id} the latest committed book transaction." );
+            var draft = ActiveDraftBuffer is { } buffer && ( id == "undo" ? buffer.CanUndo : buffer.CanRedo );
+            var help = reason ?? ( draft ? $"{id} the active resource draft edit · one history shared by Code and Design." : $"{id} the latest committed book transaction." );
             if ( !draft )
             {
                 help += $" Retained committed history: {Session.HistoryCount} snapshots, {Session.HistoryBytes / 1024 / 1024} MiB; {Session.TrimmedHistoryCount} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.";

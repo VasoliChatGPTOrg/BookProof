@@ -61,7 +61,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "sync-now" );
             Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml", studio.GlobalStatus.Text! );
             Check( ReferenceEquals( leader, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && leader.IsKeyboardFocusWithin && leader.CaretOffset == offset, "Leader was replaced or lost focus" );
-            Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is { ElementId:"target-paragraph", TextOffset:2 } );
+            Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is { ElementId: "target-paragraph", TextOffset: 2 } );
             var original = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position;
             leader.CaretOffset = leader.Text.IndexOf( "Paragraph 10", StringComparison.Ordinal );
             Pump( studio.SynchronizationTask );
@@ -116,14 +116,14 @@ internal sealed partial class GuiSuite
         ( "sync-pdf-original", BookSide.Original, BookSide.Revision )
             } )
             {
-                studio.ActivateBookSource( excludedSide, excludedSide == BookSide.Original ? "original.html":"book.xhtml" );
+                studio.ActivateBookSource( excludedSide, excludedSide == BookSide.Original ? "original.html" : "book.xhtml" );
                 Execute( studio, "view-code" );
-                studio.ActivateBookSource( leaderSide, leaderSide == BookSide.Original ? "original.html":"book.xhtml" );
+                studio.ActivateBookSource( leaderSide, leaderSide == BookSide.Original ? "original.html" : "book.xhtml" );
                 Execute( studio, "view-code" );
                 Pump( studio.ExecuteAsync( group ) );
-                var excluded = studio.Views[ excludedSide ].Editors[ excludedSide == BookSide.Original ? "original.html":"book.xhtml" ];
+                var excluded = studio.Views[ excludedSide ].Editors[ excludedSide == BookSide.Original ? "original.html" : "book.xhtml" ];
                 var before = studio.State.ViewFor( excludedSide, ( ( DocumentLocation ) excluded.Tag! ).Path ).Position;
-                var leader = studio.Views[ leaderSide ].Editors[ leaderSide == BookSide.Original ? "original.html":"book.xhtml" ];
+                var leader = studio.Views[ leaderSide ].Editors[ leaderSide == BookSide.Original ? "original.html" : "book.xhtml" ];
                 leader.TextArea.Focus();
                 leader.CaretOffset = leader.Text.IndexOf( "The original contains", StringComparison.Ordinal ) + 4;
                 studio.Session.Project.PdfPage = 1;
@@ -184,7 +184,7 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( flow ) );
                 studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
                 studio.UpdateLayout();
-                var leader = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side:BookSide.Revision, Path:"second.xhtml" } && c.Children.OfType<SelectableTextBlock>().Any( t => t.Text?.StartsWith( "Paragraph 20:" ) == true || t.Inlines?.OfType<Run>().Any( r => r.Text?.StartsWith( "Paragraph 20:" ) == true ) == true ) );
+                var leader = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } && c.Children.OfType<SelectableTextBlock>().Any( t => t.Text?.StartsWith( "Paragraph 20:" ) == true || t.Inlines?.OfType<Run>().Any( r => r.Text?.StartsWith( "Paragraph 20:" ) == true ) == true ) );
                 var scroll = leader.GetVisualAncestors().OfType<ScrollViewer>().First();
                 scroll.Offset = new( 0, leader.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y + leader.Bounds.Height * .3 );
                 studio.UpdateLayout();
@@ -202,12 +202,12 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-pdf-revision", "sync-locked" );
-            var original = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side:BookSide.Original } );
+            var original = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side: BookSide.Original } );
             var before = studio.State.ViewFor( BookSide.Original, "original.html" ).Position;
             var pdfBytes = studio.Session.Project.PdfBytes!.ToArray();
             Execute( studio, "pdf-previous" );
             Pump( studio.SynchronizationTask );
-            Check( studio.Session.Project.PdfPage == 1 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position is { BlockIndex:1 },
+            Check( studio.Session.Project.PdfPage == 1 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position is { BlockIndex: 1 },
         $"{studio.GlobalStatus.Text}; PDF={studio.Session.Project.PdfPage}; position={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position}" );
             Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position == before && original.GetVisualAncestors().Any() );
             Execute( studio, "sync-manual", "pdf-next" );
@@ -218,7 +218,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 2 && studio.State.PdfFocused, studio.GlobalStatus.Text! );
             Check( studio.Commands[ "sync-manual" ].OfType<MenuItem>().Single().IsChecked && studio.Commands[ "sync-pdf-revision" ].OfType<MenuItem>().Single().IsChecked );
             Check( pdfBytes.SequenceEqual( studio.Session.Project.PdfBytes ) && !studio.Session.HasDrafts );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 Execute( studio, "sync" );
@@ -286,12 +286,12 @@ internal sealed partial class GuiSuite
                     studio.UpdateLayout();
                     Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "second.xhtml", studio.GlobalStatus.Text! );
                     var flows = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().ToArray();
-                    Check( flows.Length == 2 && flows.All( f => f.SelectedChangeBlock?.Tag is DocumentLocation { Path:"second.xhtml" } ), studio.GlobalStatus.Text! );
+                    Check( flows.Length == 2 && flows.All( f => f.SelectedChangeBlock?.Tag is DocumentLocation { Path: "second.xhtml" } ), studio.GlobalStatus.Text! );
                     Check( flows.All( f => f.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y > 0 ) );
                 }
             }
 
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "selected-change-navigation.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -354,8 +354,8 @@ studio.GlobalStatus.Text! );
             Pump( studio.SelectedChangeTask );
             Check( studio.Views[ BookSide.Original ].Editors.TryGetValue( "second.xhtml", out var original ) && original.IsReadOnly, studio.GlobalStatus.Text! );
             Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision.IsKeyboardFocusWithin && revision.SelectedText == "twenty", studio.GlobalStatus.Text! );
-            Check( studio.DocumentTabs.SelectedItem is TabItem { Tag:DocumentLocation { Side:BookSide.Revision, Path:"second.xhtml" } } );
-            Check( studio.StyleSelection is { Side:BookSide.Revision, Path:"second.xhtml" } && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
+            Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } } );
+            Check( studio.StyleSelection is { Side: BookSide.Revision, Path: "second.xhtml" } && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
             studio.CloseTestSession();
         } );
 
@@ -401,7 +401,7 @@ studio.GlobalStatus.Text! );
                         list.SelectedIndex = 0;
                         Dispatcher.UIThread.RunJobs();
                         Pump( studio.SelectedChangeTask );
-                        Check( studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub:BookViewScope.CurrentHtml ) && studio.State.ActiveResources[ BookSide.Original ] == "nav.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml",
+                        Check( studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml ) && studio.State.ActiveResources[ BookSide.Original ] == "nav.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml",
         $"{editor}/{flow}/{scope}: {studio.GlobalStatus.Text}; original={studio.State.ActiveResources[ BookSide.Original ]}, revision={studio.State.ActiveResources[ BookSide.Revision ]}" );
                         Check( studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Selection?.Active.BlockIndex == 0 );
                         if ( editor != EditorView.Code && scope == "entire-epub" )
@@ -495,7 +495,7 @@ studio.GlobalStatus.Text! );
             code.CaretOffset = start;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            var cell = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side:BookSide.Revision, ElementId:"target-paragraph" } );
+            var cell = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Revision, ElementId: "target-paragraph" } );
             var flow = cell.GetVisualAncestors().OfType<DocumentFlowPanel>().First();
             var display = cell.Children.OfType<SelectableTextBlock>().Single();
             Check( flow.SelectedElementBlock == cell && code.IsKeyboardFocusWithin );
@@ -519,7 +519,7 @@ studio.GlobalStatus.Text! );
             var view = code.TextArea.TextView;
             var caret = view.TranslatePoint( view.GetVisualPosition( code.TextArea.Caret.Position, AvaloniaEdit.Rendering.VisualYPosition.LineMiddle ) - view.ScrollOffset, outer )!.Value;
             Check( caret.X >= 0 && caret.X <= outer.Bounds.Width && caret.Y >= 0 && caret.Y <= outer.Bounds.Height, "The mapped source caret is clipped outside its viewport" );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "linked-element-selection.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -547,14 +547,14 @@ studio.GlobalStatus.Text! );
             code.Text = code.Text.Replace( "Target <span", "Draft target <span" );
             code.CaretOffset = code.Text.IndexOf( "Draft target", StringComparison.Ordinal ) + 2;
             Settle( studio );
-            var target = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side:BookSide.Revision, ElementId:"target-paragraph" } );
+            var target = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Revision, ElementId: "target-paragraph" } );
             Check( target.GetVisualAncestors().OfType<DocumentFlowPanel>().First().SelectedElementBlock == target && code.IsKeyboardFocusWithin && buffer.Modified && buffer.Error == null );
             Check( !studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ).Contains( "Draft target" ) );
             code.Text = "<html";
             code.CaretOffset = 2;
             Settle( studio );
             var caret = code.CaretOffset;
-            var preview = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Single( c => c.Tag is DocumentLocation { Side:BookSide.Revision, ElementId:"target-paragraph" } );
+            var preview = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Revision, ElementId: "target-paragraph" } );
             preview.SelectionStart = 0;
             preview.SelectionEnd = 4;
             Dispatcher.UIThread.RunJobs();
@@ -575,7 +575,7 @@ studio.GlobalStatus.Text! );
             code.TextArea.Focus();
             code.CaretOffset = code.Text.IndexOf( "inline anchor</span>", StringComparison.Ordinal ) + 3;
             Dispatcher.UIThread.RunJobs();
-            var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Single( c => c.Tag is DocumentLocation { Side:BookSide.Original, ElementId:"target-paragraph" } );
+            var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Original, ElementId: "target-paragraph" } );
             Check( code.IsReadOnly && display.GetVisualAncestors().OfType<DocumentFlowPanel>().First().SelectedElementBlock == display );
             display.SelectionStart = display.SelectionEnd = 0;
             display.SelectionStart = 7;
@@ -605,7 +605,7 @@ studio.GlobalStatus.Text! );
                 code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
                 code.TextArea.Focus();
                 Settle( studio );
-                var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { ElementId:"target-paragraph" } );
+                var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { ElementId: "target-paragraph" } );
                 var scroll = block.GetVisualAncestors().OfType<ScrollViewer>().First();
                 var line = code.Document.GetLineByOffset( code.Text.IndexOf( "Paragraph 15:", StringComparison.Ordinal ) ).LineNumber;
                 ScrollSource( code, ( line - 1 ) * code.TextArea.TextView.DefaultLineHeight );
@@ -615,7 +615,7 @@ studio.GlobalStatus.Text! );
         $"{flowName}: y={scroll.Offset.Y}, code={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}, design={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).DesignReading}, mode={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview}, offset={code.VerticalOffset}/{code.TextArea.TextView.ScrollOffset.Y}, bounds={code.Bounds}, lines={code.Document.LineCount}, same={ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] )}, height={code.TextArea.TextView.DefaultLineHeight}" );
                 Check( code.IsKeyboardFocusWithin && code.CaretOffset == caret && code.SelectionLength == selection && !studio.Session.HasDrafts );
                 studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview = EditorView.Design;
-                var candidate = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Path:"second.xhtml" } && c.Children.OfType<TextBox>().Any( t => t.Text?.StartsWith( "Paragraph 25:" ) == true ) );
+                var candidate = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Path: "second.xhtml" } && c.Children.OfType<TextBox>().Any( t => t.Text?.StartsWith( "Paragraph 25:" ) == true ) );
                 scroll.Offset = new( 0, candidate.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y );
                 studio.UpdateLayout();
                 Dispatcher.UIThread.RunJobs();
@@ -647,7 +647,7 @@ studio.GlobalStatus.Text! );
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Paragraph 1:", "Pending paragraph 1:" ) );
             Settle( studio );
-            var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { ElementId:"target-paragraph" } );
+            var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { ElementId: "target-paragraph" } );
             var scroll = block.GetVisualAncestors().OfType<ScrollViewer>().First();
             var initial = scroll.Offset.Y;
             ScrollSource( code, code.TextArea.TextView.DefaultLineHeight * 15 );
@@ -655,7 +655,7 @@ studio.GlobalStatus.Text! );
             Dispatcher.UIThread.RunJobs();
             Check( Math.Abs( scroll.Offset.Y - initial ) < 1 );
             studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview = EditorView.Design;
-            var candidate = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Path:"second.xhtml" } && c.Children.OfType<TextBox>().Any( t => t.Text?.StartsWith( "Paragraph 25:" ) == true ) );
+            var candidate = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Path: "second.xhtml" } && c.Children.OfType<TextBox>().Any( t => t.Text?.StartsWith( "Paragraph 25:" ) == true ) );
             scroll.Offset = new( 0, candidate.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y );
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
@@ -689,7 +689,7 @@ studio.GlobalStatus.Text! );
             Check( studio.State.Editor == EditorView.Split && studio.State.ActivePath == "second.xhtml",
         $"Actual {studio.State.Editor}/{studio.State.ActivePath}; focus={code.IsKeyboardFocusWithin}; document={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Editor}" );
             var outer = code.GetVisualAncestors().OfType<ScrollViewer>().First( s => s.Content is StackPanel );
-            var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { ElementId:"target-paragraph" } );
+            var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { ElementId: "target-paragraph" } );
             var scroll = block.GetVisualAncestors().OfType<ScrollViewer>().First();
             outer.Offset = new( 0, code.TranslatePoint( default, ( Control ) outer.Content! )!.Value.Y + code.TextArea.TextView.DefaultLineHeight * 22 );
             studio.UpdateLayout();
@@ -719,7 +719,7 @@ studio.GlobalStatus.Text! );
             Execute( studio, "view-split" );
             var original = studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ];
             var revision = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            var originalFlow = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side:BookSide.Original } ) );
+            var originalFlow = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side: BookSide.Original } ) );
             var originalScroll = originalFlow.GetVisualAncestors().OfType<ScrollViewer>().First();
             original.TextArea.Focus();
             Execute( studio, "split-scroll-link" );
@@ -735,7 +735,7 @@ studio.GlobalStatus.Text! );
             ScrollSource( revision, revision.TextArea.TextView.DefaultLineHeight * 15 );
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
-            var revised = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side:BookSide.Revision } ) );
+            var revised = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side: BookSide.Revision } ) );
             Check( revised.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y > 0 && Math.Abs( original.VerticalOffset - originalY ) < 1 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );

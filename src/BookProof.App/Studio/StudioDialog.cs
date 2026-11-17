@@ -2,7 +2,7 @@ using Avalonia.Automation;
 
 namespace BookProof.App;
 
-internal class StudioDialog:Window
+internal class StudioDialog : Window
 {
     private readonly NameScope _names = new();
 
@@ -13,7 +13,7 @@ internal class StudioDialog:Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
     }
 
-    protected T Register<T>( string name, T control, string? label = null ) where T:Control
+    protected T Register<T>( string name, T control, string? label = null ) where T : Control
     {
         control.Name = name;
         _names.Register( name, control );

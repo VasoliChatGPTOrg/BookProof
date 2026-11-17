@@ -3,7 +3,7 @@ using Avalonia.Markup.Xaml;
 
 namespace BookProof.App;
 
-public partial class App:Application
+public partial class App : Application
 {
     // Text presenters can request $Default before inheriting a control's font.
     // Always resolve that request to a bundled font, including on font-minimal desktops.
@@ -22,7 +22,7 @@ public partial class App:Application
     {
         var preview = Array.IndexOf( args, "--mockup" );
         if ( preview >= 0 )
-            return new StudioWindow( preview + 1 < args.Length ? args[ preview + 1 ]:"compare" );
+            return new StudioWindow( preview + 1 < args.Length ? args[ preview + 1 ] : "compare" );
         var window = new StudioWindow( "compare", false );
         if ( args.Contains( "--demo" ) )
         {

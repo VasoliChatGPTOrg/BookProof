@@ -4,7 +4,7 @@ using Avalonia.Input;
 
 namespace BookProof.App;
 
-internal sealed class ProblemsPanel:ToolPanel
+internal sealed class ProblemsPanel : ToolPanel
 {
     private readonly ListBox _list;
     private readonly ComboBox _filter;
@@ -19,7 +19,7 @@ internal sealed class ProblemsPanel:ToolPanel
         _ => "Suggestion"
     };
 
-    internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate ):base( names )
+    internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate ) : base( names )
     {
         RowDefinitions = new( "Auto,*" );
         MinHeight = 130;
@@ -40,7 +40,7 @@ new ListBox
                     Margin = new Thickness( 8 ),
                     Children =
                     {
-                        Row( glyph( severity == "Error" ? "error":severity == "Warning" ? "warning":"info", severity == "Error" ? "danger":severity == "Warning" ? "warning":null ), Text( severity, "strong" ) ),
+                        Row( glyph( severity == "Error" ? "error" : severity == "Warning" ? "warning" : "info", severity == "Error" ? "danger" : severity == "Warning" ? "warning" : null ), Text( severity, "strong" ) ),
                 new TextBlock
                         {
                             Text = row.Value,
@@ -124,7 +124,7 @@ new ListBox
         {
             if ( !_setting )
             {
-                _open.IsEnabled = _list.SelectedItem is InspectionRow { Source:not null };
+                _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
             }
         };
         _counts = Named( "StudioProblemCounts", new TextBlock
@@ -169,8 +169,8 @@ new ListBox
             _list.SelectedItem = null;
             _list.ItemsSource = rows;
             _list.SelectedItem = rows.FirstOrDefault( row => row == selected );
-            _open.IsEnabled = _list.SelectedItem is InspectionRow { Source:not null };
-            _counts.Text = _check.Failure != null ? "Validation failed · results unavailable":!_hasRevision ? "No revision validated":_check.Version < 0 ? "Validation pending":
+            _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
+            _counts.Text = _check.Failure != null ? "Validation failed · results unavailable" : !_hasRevision ? "No revision validated" : _check.Version < 0 ? "Validation pending" :
                 $"{groups[ "Error" ].Count()} errors · {groups[ "Warning" ].Count()} warnings · {groups[ "Suggestion" ].Count()} suggestions";
             AutomationProperties.SetName( _counts, _counts.Text );
         }

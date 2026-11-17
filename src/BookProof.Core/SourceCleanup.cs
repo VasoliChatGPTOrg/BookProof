@@ -44,8 +44,8 @@ public static class SourceCleanup
             {
                 var start = Offset();
                 var name = reader.Name;
-                var local = reader.LocalName == "b" ? "strong":"em";
-                var renamed = reader.Prefix.Length > 0 ? reader.Prefix + ":" + local:local;
+                var local = reader.LocalName == "b" ? "strong" : "em";
+                var renamed = reader.Prefix.Length > 0 ? reader.Prefix + ":" + local : local;
                 if ( !source.AsSpan( start ).StartsWith( name, StringComparison.Ordinal ) )
                 {
                     throw new InvalidDataException( "Cannot locate the exact source tag; cleanup was cancelled." );
@@ -76,8 +76,8 @@ public static class SourceCleanup
 
                 var end = source.IndexOf( source[ quote ], quote + 1 ) + 1;
                 var old = source[ start .. end ];
-                var replacement = empty ? "":"class=" + source[ quote ] + string.Join( " ", unique ) + source[ quote ];
-                changes.Add( new( start, end - start, old, replacement, empty ? "Remove empty class attribute (attribute selectors may change)":"Remove repeated class tokens (exact-value selectors may change)" ) );
+                var replacement = empty ? "" : "class=" + source[ quote ] + string.Join( " ", unique ) + source[ quote ];
+                changes.Add( new( start, end - start, old, replacement, empty ? "Remove empty class attribute (attribute selectors may change)" : "Remove repeated class tokens (exact-value selectors may change)" ) );
             }
             reader.MoveToElement();
         }

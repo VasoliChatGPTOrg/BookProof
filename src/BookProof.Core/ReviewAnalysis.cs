@@ -55,8 +55,8 @@ book?.Metadata.ToArray() ?? [] );
         var validate = booksChanged || profile != _profile || forceValidation;
         if ( !compare && !validate )
             return true;
-        var original = project.Before is { } left ? BookSnapshot.Capture( left, ct ):null;
-        var revision = project.After is { } right ? BookSnapshot.Capture( right, ct ):null;
+        var original = project.Before is { } left ? BookSnapshot.Capture( left, ct ) : null;
+        var revision = project.After is { } right ? BookSnapshot.Capture( right, ct ) : null;
         if ( original == null && revision == null )
         {
             Comparison = null;
@@ -79,8 +79,8 @@ book?.Metadata.ToArray() ?? [] );
                 return false;
             computed = await Task.Run( async () =>
             {
-                var left = original == null ? null:await original.RestoreAsync( ct ).ConfigureAwait( false );
-                var right = revision == null ? null:await revision.RestoreAsync( ct ).ConfigureAwait( false );
+                var left = original == null ? null : await original.RestoreAsync( ct ).ConfigureAwait( false );
+                var right = revision == null ? null : await revision.RestoreAsync( ct ).ConfigureAwait( false );
                 var frozen = new ReviewProject
                 {
                     Before = left,
@@ -88,10 +88,10 @@ book?.Metadata.ToArray() ?? [] );
                     Profile = ValidationProfile.FromJson( profile ),
                     Options = options
                 };
-                var comparison = compare ? ( left == null || right == null ? null:prior == null ? ComparisonEngine.Compare( left, right, options, ct ):ComparisonEngine.Update( prior, left, right, options, ct ) ):prior;
+                var comparison = compare ? ( left == null || right == null ? null : prior == null ? ComparisonEngine.Compare( left, right, options, ct ) : ComparisonEngine.Update( prior, left, right, options, ct ) ) : prior;
                 if ( booksChanged )
                 {
-                    pages = left == null ? []:TextProjection.Build( left, new() ).Pages;
+                    pages = left == null ? [] : TextProjection.Build( left, new() ).Pages;
                 }
 
                 if ( validate )
@@ -113,7 +113,7 @@ book?.Metadata.ToArray() ?? [] );
                         validation = new( after.Book,
 before.Book,
 profile,
-failure == null ? version:- 1,
+failure == null ? version : - 1,
 issues,
 failure,
                             ValidationReportSnapshot.Capture( right, left, frozen.Profile, version, issues, failure, time ) );
@@ -152,6 +152,6 @@ ct );
     public static IEnumerable<InspectionRow> Inspect( ReviewProject project )
     {
         var findings = Inspector.Inspect( project.After!, project.Profile ).Where( row => row.Category == "Issues" );
-        return project.Before == null ? findings:findings.Concat( Inspector.CompareSemantics( project.Before, project.After! ).Where( row => row.Severity != "Info" ) );
+        return project.Before == null ? findings : findings.Concat( Inspector.CompareSemantics( project.Before, project.After! ).Where( row => row.Severity != "Info" ) );
     }
 }

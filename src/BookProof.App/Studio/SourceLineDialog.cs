@@ -1,7 +1,7 @@
 namespace BookProof.App;
 
 internal sealed record SourceLineChoice( int Line, int Column );
-internal sealed class SourceLineDialog:StudioDialog
+internal sealed class SourceLineDialog : StudioDialog
 {
     internal SourceLineDialog( string path, int[] lengths, SourceLineChoice current )
     {

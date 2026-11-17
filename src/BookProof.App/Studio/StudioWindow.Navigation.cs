@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
 
             if ( buffer.Revision != landmark.Revision )
             {
-                var matches = Book.GetSourceOutline( buffer.ValidPreview ).Where( m => location.ElementId != null ? m.Id == location.ElementId:m.Label == landmark.Label ).ToArray();
+                var matches = Book.GetSourceOutline( buffer.ValidPreview ).Where( m => location.ElementId != null ? m.Id == location.ElementId : m.Label == landmark.Label ).ToArray();
                 if ( matches.Length != 1 )
                 {
                     RefreshBookOutline();
@@ -97,7 +97,7 @@ public sealed partial class StudioWindow
             StoreReading( new( reading ) );
         }
 
-        GlobalStatus.Text = found ? $"{location.Side} · {location.Path}" + ( location.ElementId != null ? " #" + location.ElementId:"" ) + " · location selected":
+        GlobalStatus.Text = found ? $"{location.Side} · {location.Path}" + ( location.ElementId != null ? " #" + location.ElementId : "" ) + " · location selected" :
                     "This element has no visible Design block. Use Code to inspect its source.";
         NavigationChanged( location.Side, false, true );
         QueuePositionStatus();

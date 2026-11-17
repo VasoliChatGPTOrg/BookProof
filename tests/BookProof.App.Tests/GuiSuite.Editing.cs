@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( Find<NumericUpDown>( dialog, "PresentationWidth" ).Value == 740 && Find<NumericUpDown>( dialog, "PresentationZoom" ).Value == 100 && Find<CheckBox>( dialog, "PresentationFit" ).IsChecked == true );
             Check( paper.Width == 960 && paper.Left == 40 && !paper.FitToPane );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 dialog.UpdateLayout();
@@ -54,18 +54,18 @@ internal sealed partial class GuiSuite
             }, 1.4 ) );
             Execute( studio, "document-view-preferences" );
             studio.UpdateLayout();
-            var flow = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side:BookSide.Revision } ) );
-            Check( flow.Presentation is { Width:960, FitToPane:false } && Math.Abs( flow.FirstTextBounds.Width - 830 ) < 2 && flow.Bounds.Width >= 960 );
+            var flow = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side: BookSide.Revision } ) );
+            Check( flow.Presentation is { Width: 960, FitToPane: false } && Math.Abs( flow.FirstTextBounds.Width - 830 ) < 2 && flow.Bounds.Width >= 960 );
             Check( studio.State.PresentationFor( BookSide.Original ).Width == 740 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.4 && buffer.Modified && buffer.Draft == draft );
             Execute( studio, "continuous" );
             Check( studio.State.PresentationFor( BookSide.Revision ).Left == 60 );
             var path = Path.Combine( temp, "document-geometry.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
-            Check( studio.State.PresentationFor( BookSide.Revision ) is { Width:960, Bottom:50, FitToPane:false } );
+            Check( studio.State.PresentationFor( BookSide.Revision ) is { Width: 960, Bottom: 50, FitToPane: false } );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "reset-document-view" );
-            Check( studio.State.PresentationFor( BookSide.Revision ) is { Width:740, Left:25, FitToPane:true } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1 );
+            Check( studio.State.PresentationFor( BookSide.Revision ) is { Width: 740, Left: 25, FitToPane: true } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1 );
             Check( original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && studio.Session.Project.PdfPage == page );
             studio.ActivatePdfSource();
             Check( studio.SearchCommandsFor( "Document view preferences" ).Single().DisabledReason != null );
@@ -100,7 +100,7 @@ internal sealed partial class GuiSuite
             var path = Path.Combine( temp, "stacked-code.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
-            Check( studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ) is { SourceFontSize:19, SourceZoom:1.25 } && studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).RowDefinitions.Count == 3 );
+            Check( studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ) is { SourceFontSize: 19, SourceZoom: 1.25 } && studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).RowDefinitions.Count == 3 );
             studio.SourceViewDialogOverride = current => Task.FromResult<SourceViewChoice?>( new( 13, 1, false ) );
             Execute( studio, "source-view-preferences" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).ColumnDefinitions.Count == 3 );
@@ -214,14 +214,14 @@ internal sealed partial class GuiSuite
             Execute( studio, "pdf-reference-region" );
             studio.UpdateLayout();
             var region = image.Region!;
-            Check( region is { X:.2, Y:.3, Width:.25, Height:.2 } && Math.Abs( image.RegionBounds.Width - image.Bounds.Width * .25 ) < .01 && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
+            Check( region is { X: .2, Y: .3, Width: .25, Height: .2 } && Math.Abs( image.RegionBounds.Width - image.Bounds.Width * .25 ) < .01 && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
             studio.ZoomSlider.Value = 200;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             Check( image.Region == region && Math.Abs( image.RegionBounds.Y - image.Bounds.Height * .3 ) < .01 );
             Execute( studio, "pdf-fit" );
             studio.UpdateLayout();
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-reference-rectangle.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -237,7 +237,7 @@ internal sealed partial class GuiSuite
             Check( image.Region == region && studio.Session.Project.Reviewed.SequenceEqual( reviewed ) );
             Execute( studio, "pdf-clear-region" );
             Check( image.Region == null );
-            var foreignHash = ( region.SourceHash[ 0 ] == 'A' ? "B":"A" ) + region.SourceHash[ 1 .. ];
+            var foreignHash = ( region.SourceHash[ 0 ] == 'A' ? "B" : "A" ) + region.SourceHash[ 1 .. ];
             studio.Session.Project.PdfRegions.Add( region with
             {
                 SourceHash = foreignHash
@@ -594,7 +594,7 @@ internal sealed partial class GuiSuite
         "disabled"
             } )
             {
-                var icon = ( Viewbox ) studio.Glyph( "document", role == "normal" ? null:role );
+                var icon = ( Viewbox ) studio.Glyph( "document", role == "normal" ? null : role );
                 paths[ role ] = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
                 panel.Children.Add( icon );
             }
@@ -621,7 +621,7 @@ internal sealed partial class GuiSuite
                 var theme = tokens.RootElement.GetProperty( key );
                 foreach ( var ( role, path ) in paths )
                 {
-                    var token = role == "normal" ? "foreground":role == "selected" ? "accent":role;
+                    var token = role == "normal" ? "foreground" : role == "selected" ? "accent" : role;
                     Check( ( ( Avalonia.Media.ISolidColorBrush ) path.Stroke! ).Color == Avalonia.Media.Color.Parse( theme.GetProperty( token ).GetString()! ),
         key + " " + role );
                 }
@@ -684,7 +684,7 @@ internal sealed partial class GuiSuite
                         }
                         if ( view != "view-code" )
                         {
-                            var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side:BookSide.Original, Path:"book.xhtml" } && t.Inlines!.OfType<Run>().Sum( r => r.Text?.Length ?? 0 ) > 20 );
+                            var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side: BookSide.Original, Path: "book.xhtml" } && t.Inlines!.OfType<Run>().Sum( r => r.Text?.Length ?? 0 ) > 20 );
                             display.Focus();
                             display.SelectAll();
                             var selected = display.SelectedText;

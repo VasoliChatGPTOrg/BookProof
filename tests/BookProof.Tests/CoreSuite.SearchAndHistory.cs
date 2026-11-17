@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
             var rendered = SourceSearch.FindRendered( new[] { input }, "A bold & čĆ", resources );
             var hit = rendered.Matches.Single();
             Check( hit.Line == 2 && source.Substring( hit.Offset, hit.Length ) == "A <em>bold</em> &amp; čĆ" && hit.Excerpt.Contains( "A bold & čĆ" ) );
-            Check( hit.Selection is { Anchor.BlockIndex:{ }, Active.BlockIndex:{ } } selection && selection.Active.TextOffset - selection.Anchor.TextOffset == 11 && selection.Anchor.SourceOffset == hit.Offset && selection.Active.SourceOffset == hit.Offset + hit.Length );
+            Check( hit.Selection is { Anchor.BlockIndex: { }, Active.BlockIndex: { } } selection && selection.Active.TextOffset - selection.Anchor.TextOffset == 11 && selection.Anchor.SourceOffset == hit.Offset && selection.Active.SourceOffset == hit.Offset + hit.Length );
             foreach ( var query in new[]
             {
                 "AttributeNeedle",
@@ -43,7 +43,7 @@ query );
             }
 
             Check( SourceSearch.FindRendered( new[] { input }, "NoteNeedle", resources ).Matches.Count == 1 );
-            var limited = SourceSearch.FindRendered( new[] { input }, "Needle", resources, limit:1 );
+            var limited = SourceSearch.FindRendered( new[] { input }, "Needle", resources, limit: 1 );
             Check( limited.Truncated && limited.Matches.Count == 1 );
             var broken = input with
             {
@@ -84,7 +84,7 @@ query );
             cancel.Cancel();
             try
             {
-                SourceSearch.FindRendered( new[] { input }, "Needle", resources, ct:cancel.Token );
+                SourceSearch.FindRendered( new[] { input }, "Needle", resources, ct: cancel.Token );
                 throw new Exception( "Ignored search cancellation" );
             }
             catch ( OperationCanceledException )
@@ -97,15 +97,15 @@ query );
         {
             var text = "Čaj čaj čajnik čaj_2 čaj2 čaj-čaj ć c\u0301 Жж жж";
             var input = new SourceSearchInput( BookSide.Revision, "source.txt", text, false );
-            int Count( string query, SourceSearchOptions? options = null ) => SourceSearch.Find( new[] { input }, query, options:options ).Matches.Count;
-            Check( Count( "čaj" ) == 7 && Count( "čaj", new( MatchCase:true ) ) == 6 && Count( "čaj", new( WholeWord:true ) ) == 4 && Count( "čaj", new( true, true ) ) == 3 );
-            Check( Count( "ć" ) == 1 && Count( "c", new( WholeWord:true ) ) == 0 && Count( "жж" ) == 2 && Count( "жж", new( MatchCase:true ) ) == 1 );
-            Check( Count( "čaj(?:nik|_2|2)", new( UseRegex:true ) ) == 3 && Count( "čaj", new( WholeWord:true, UseRegex:true ) ) == 4 );
-            var zero = SourceSearch.Find( new[] { input }, "(?=čaj)", options:new( UseRegex:true ) );
+            int Count( string query, SourceSearchOptions? options = null ) => SourceSearch.Find( new[] { input }, query, options: options ).Matches.Count;
+            Check( Count( "čaj" ) == 7 && Count( "čaj", new( MatchCase: true ) ) == 6 && Count( "čaj", new( WholeWord: true ) ) == 4 && Count( "čaj", new( true, true ) ) == 3 );
+            Check( Count( "ć" ) == 1 && Count( "c", new( WholeWord: true ) ) == 0 && Count( "жж" ) == 2 && Count( "жж", new( MatchCase: true ) ) == 1 );
+            Check( Count( "čaj(?:nik|_2|2)", new( UseRegex: true ) ) == 3 && Count( "čaj", new( WholeWord: true, UseRegex: true ) ) == 4 );
+            var zero = SourceSearch.Find( new[] { input }, "(?=čaj)", options: new( UseRegex: true ) );
             Check( zero.Matches.Count == 7 && zero.Matches.All( m => m.Length == 0 ) );
             try
             {
-                Count( "[", new( WholeWord:true, UseRegex:true ) );
+                Count( "[", new( WholeWord: true, UseRegex: true ) );
                 throw new Exception( "Invalid regex accepted" );
             }
             catch ( ArgumentException )
@@ -117,7 +117,7 @@ query );
             };
             try
             {
-                SourceSearch.Find( new[] { slow }, "^(a+)+$", options:new( UseRegex:true ) );
+                SourceSearch.Find( new[] { slow }, "^(a+)+$", options: new( UseRegex: true ) );
                 throw new Exception( "Unbounded regex completed" );
             }
             catch ( System.Text.RegularExpressions.RegexMatchTimeoutException )
@@ -130,9 +130,9 @@ query );
                 RequireXhtml = true
             };
             var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>();
-            var rendered = SourceSearch.FindRendered( new[] { html }, "čaj", resources, options:new( WholeWord:true ) );
+            var rendered = SourceSearch.FindRendered( new[] { html }, "čaj", resources, options: new( WholeWord: true ) );
             Check( rendered.Matches.Count == 1 && rendered.Matches[ 0 ].Length > 3 );
-            var caret = SourceSearch.FindRendered( new[] { html }, "(?=Čaj)", resources, options:new( MatchCase:true, UseRegex:true ) );
+            var caret = SourceSearch.FindRendered( new[] { html }, "(?=Čaj)", resources, options: new( MatchCase: true, UseRegex: true ) );
             Check( caret.Matches.Count == 1 && caret.Matches[ 0 ].Length == 0 && html.Source[ caret.Matches[ 0 ].Offset ] == 'Č' );
             return Task.CompletedTask;
         } );
@@ -252,9 +252,9 @@ async () =>
             SourceSearchResult Find( string query, SourceSearchOptions? settings = null ) => SourceSearch.FindRendered( [ new( BookSide.Revision, buffer.Path, buffer.Draft, false )
             {
                 RequireXhtml = true
-            } ], query, resources, options:settings );
+            } ], query, resources, options: settings );
             var hit = Find( "A bold & Čć end" ).Matches.Single();
-            Check( hit.TextRanges is { Count:5 }, "Expected individual visible text contributions" );
+            Check( hit.TextRanges is { Count: 5 }, "Expected individual visible text contributions" );
             var replacement = "New <&> 😀";
             var plan = session.PreviewReplacement( [ hit ], replacement );
             var expectedBody = "<p id='p' data-keep='x > y'>" + System.Net.WebUtility.HtmlEncode( replacement ) + "<em id='e'><strong></strong></em><span hidden='hidden'>SECRET</span><a id='page12' role='doc-pagebreak' aria-label='12'>12</a><a id='ref' href='#note' epub:type='noteref'>1</a></p>";
@@ -295,7 +295,7 @@ async () =>
             {
                 RequireXhtml = true
             };
-            SourceSearchResult Rendered( string query, SourceSearchOptions? options = null ) => SourceSearch.FindRendered( [ Input() ], query, resources, options:options );
+            SourceSearchResult Rendered( string query, SourceSearchOptions? options = null ) => SourceSearch.FindRendered( [ Input() ], query, resources, options: options );
             void Reject( IReadOnlyList<SourceSearchMatch> hits, string replacement, string message )
             {
                 try
@@ -310,12 +310,12 @@ async () =>
                 Check( buffer.Draft == source );
             }
             Reject( Rendered( "😀\nNext" ).Matches, "X", "generated separator" );
-            var partial = Rendered( "\uD83D", new( UseRegex:true ) ).Matches.Where( m => m.TextRanges == null ).ToArray();
+            var partial = Rendered( "\uD83D", new( UseRegex: true ) ).Matches.Where( m => m.TextRanges == null ).ToArray();
             Check( partial.Length == 1 );
             Reject( partial, "X", "partial text boundary" );
-            var split = SourceSearch.Find( [ Input() ], "\uD83D", options:new( UseRegex:true ) ).Matches;
+            var split = SourceSearch.Find( [ Input() ], "\uD83D", options: new( UseRegex: true ) ).Matches;
             Reject( split, "X", "Unicode scalar" );
-            var regex = SourceSearch.Find( [ Input() ], "Needle", options:new( UseRegex:true ) ).Matches;
+            var regex = SourceSearch.Find( [ Input() ], "Needle", options: new( UseRegex: true ) ).Matches;
             foreach ( var replacement in new[]
             {
                 "$1",
@@ -345,8 +345,8 @@ async () =>
                 }
             };
             Reject( [ across ], "X", "file boundaries" );
-            var caret = Rendered( "(?=😀)", new( UseRegex:true ) ).Matches;
-            Check( caret.Count == 2 && caret.All( hit => hit.TextRanges is { Count:1 } ) );
+            var caret = Rendered( "(?=😀)", new( UseRegex: true ) ).Matches;
+            Check( caret.Count == 2 && caret.All( hit => hit.TextRanges is { Count: 1 } ) );
             var undo = session.ApplyReplacement( session.PreviewReplacement( caret, "X" ) );
             Check( buffer.Draft.Contains( "X&#x1F600; X😀" ) );
             session.ApplyReplacement( undo );

@@ -35,7 +35,7 @@ public sealed partial class NavigationMap
             if ( segment.Document.Path != path )
                 return null;
             var a = LocationAtProjection( source.Projection, side, start )?.Location;
-            var b = LocationAtProjection( source.Projection, side, end, preferPrevious:true )?.Location;
+            var b = LocationAtProjection( source.Projection, side, end, preferPrevious: true )?.Location;
             var html = segment.Document.OriginalHtml;
             if ( a?.Path != path || b?.Path != path || a.SourceOffset is not { } first || b.SourceOffset is not { } last || first < 0 || last < first || last > html.Length )
                 return null;
@@ -48,6 +48,6 @@ public sealed partial class NavigationMap
             ranges.Add( new( first, last - first ) );
             covered += end - start;
         }
-        return covered == length && ranges.Count > 0 ? Array.AsReadOnly( ranges.ToArray() ):null;
+        return covered == length && ranges.Count > 0 ? Array.AsReadOnly( ranges.ToArray() ) : null;
     }
 }

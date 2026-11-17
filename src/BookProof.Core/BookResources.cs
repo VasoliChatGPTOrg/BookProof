@@ -33,7 +33,7 @@ public sealed partial class Book
         }
 
         var content = AllDocuments.ToDictionary( d => d.Path, StringComparer.Ordinal );
-        var order = Documents.Select( ( d, i ) => ( d.Path, Index:i + 1 ) ).ToDictionary( d => d.Path, d => d.Index, StringComparer.Ordinal );
+        var order = Documents.Select( ( d, i ) => ( d.Path, Index: i + 1 ) ).ToDictionary( d => d.Path, d => d.Index, StringComparer.Ordinal );
         return Resources.Select( resource =>
         {
             var path = resource.Key;
@@ -58,13 +58,13 @@ public sealed partial class Book
                 _ => "application/octet-stream"
             } );
             var isContent = content.TryGetValue( path, out var document );
-            var group = isContent ? ResourceGroup.Text:media == "text/css" ? ResourceGroup.Styles:
-                media.StartsWith( "image/", StringComparison.OrdinalIgnoreCase ) ? ResourceGroup.Images:
-                media.StartsWith( "font/", StringComparison.OrdinalIgnoreCase ) || media.Contains( "font", StringComparison.OrdinalIgnoreCase ) ? ResourceGroup.Fonts:
-                path == PackagePath || path == "mimetype" || path.StartsWith( "META-INF/", StringComparison.Ordinal ) || extension is ".opf" or ".ncx" or ".xml" ? ResourceGroup.Package:ResourceGroup.Other;
-            var length = document?.Dirty == true ? Encoding.UTF8.GetByteCount( document.Serialize() ):resource.Value.Length;
+            var group = isContent ? ResourceGroup.Text : media == "text/css" ? ResourceGroup.Styles :
+                media.StartsWith( "image/", StringComparison.OrdinalIgnoreCase ) ? ResourceGroup.Images :
+                media.StartsWith( "font/", StringComparison.OrdinalIgnoreCase ) || media.Contains( "font", StringComparison.OrdinalIgnoreCase ) ? ResourceGroup.Fonts :
+                path == PackagePath || path == "mimetype" || path.StartsWith( "META-INF/", StringComparison.Ordinal ) || extension is ".opf" or ".ncx" or ".xml" ? ResourceGroup.Package : ResourceGroup.Other;
+            var length = document?.Dirty == true ? Encoding.UTF8.GetByteCount( document.Serialize() ) : resource.Value.Length;
             var isText = isContent || media.StartsWith( "text/", StringComparison.OrdinalIgnoreCase ) || media.EndsWith( "+xml", StringComparison.OrdinalIgnoreCase ) || media == "application/xml";
-            return new BookResource( path, group, media, length, order.TryGetValue( path, out var index ) ? index:null, isText, isContent );
+            return new BookResource( path, group, media, length, order.TryGetValue( path, out var index ) ? index : null, isText, isContent );
         } ).OrderBy( r => r.Group ).ThenBy( r => r.SpineIndex ?? int.MaxValue ).ThenBy( r => r.Path, StringComparer.Ordinal ).ToArray();
     }
 }

@@ -3,7 +3,7 @@ using System.Globalization;
 namespace BookProof.App;
 
 /// <summary>View-only paper geometry: source documents never acquire pagination markup.</summary>
-public sealed class DocumentFlowPanel:Panel
+public sealed class DocumentFlowPanel : Panel
 {
     public static readonly StyledProperty<IBrush?> PaperProperty = AvaloniaProperty.Register<DocumentFlowPanel, IBrush?>( nameof( Paper ) );
     public static readonly StyledProperty<IBrush?> EdgeProperty = AvaloniaProperty.Register<DocumentFlowPanel, IBrush?>( nameof( Edge ) );
@@ -51,7 +51,7 @@ public sealed class DocumentFlowPanel:Panel
     private readonly List<Rect> _papers = [];
     private readonly List<Rect> _positions = [];
     public int PageCount => _papers.Count;
-    internal int? SheetAt( double y ) => Flow == DocumentFlow.Pages && _papers.Count > 0 ? Math.Clamp( _papers.FindLastIndex( p => p.Top <= y ) + 1, 1, _papers.Count ):null;
+    internal int? SheetAt( double y ) => Flow == DocumentFlow.Pages && _papers.Count > 0 ? Math.Clamp( _papers.FindLastIndex( p => p.Top <= y ) + 1, 1, _papers.Count ) : null;
     internal Rect FirstTextBounds => _positions.FirstOrDefault();
     private const double Gap = 18;
     protected override Size MeasureOverride( Size availableSize )
@@ -59,8 +59,8 @@ public sealed class DocumentFlowPanel:Panel
         _papers.Clear();
         _positions.Clear();
         var settings = DocumentPresentation.Normalize( Presentation );
-        var width = settings.FitToPane ? Math.Min( settings.Width, Math.Max( 180, double.IsFinite( availableSize.Width ) ? availableSize.Width - 16:settings.Width ) ):settings.Width;
-        var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + 16, availableSize.Width ):width + 16;
+        var width = settings.FitToPane ? Math.Min( settings.Width, Math.Max( 180, double.IsFinite( availableSize.Width ) ? availableSize.Width - 16 : settings.Width ) ) : settings.Width;
+        var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + 16, availableSize.Width ) : width + 16;
         var left = ( viewport - width ) / 2;
         var pageHeight = width * settings.Height / settings.Width;
         var insetTop = Math.Min( settings.Top, pageHeight * .3 );
@@ -91,7 +91,7 @@ public sealed class DocumentFlowPanel:Panel
             _positions.Add( new Rect( left + insetLeft, cursor, width - insetLeft - insetRight, h ) );
             cursor += h + 12;
         }
-        var lastHeight = Flow == DocumentFlow.Pages ? currentHeight:Math.Max( 100, cursor - start + insetBottom );
+        var lastHeight = Flow == DocumentFlow.Pages ? currentHeight : Math.Max( 100, cursor - start + insetBottom );
         _papers.Add( new Rect( left, start, width, lastHeight ) );
         return new Size( viewport, start + lastHeight + 8 );
     }
@@ -114,7 +114,7 @@ public sealed class DocumentFlowPanel:Panel
             _backdrop?.InvalidateVisual();
         }
     }
-    private sealed class PageBackdrop( DocumentFlowPanel owner ):Control
+    private sealed class PageBackdrop( DocumentFlowPanel owner ) : Control
     {
         public override void Render( DrawingContext context ) => owner.DrawPaper( context );
     }
@@ -123,19 +123,19 @@ public sealed class DocumentFlowPanel:Panel
         for ( var i = 0; i < _papers.Count; i ++ )
         {
             var p = _papers[ i ];
-            context.DrawRectangle( Paper, Edge == null ? null:new Pen( Edge, 1 ), p, 3, 3 );
+            context.DrawRectangle( Paper, Edge == null ? null : new Pen( Edge, 1 ), p, 3, 3 );
             if ( Flow != DocumentFlow.Pages )
                 continue;
             var number = new FormattedText( ( i + 1 ).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, 11, Ink );
             context.DrawText( number, new Point( p.X + ( p.Width - number.Width ) / 2, p.Bottom - 22 ) );
         }
-        var selected = SelectedChangeBlock == null ? - 1:Children.IndexOf( SelectedChangeBlock ) - 1;
+        var selected = SelectedChangeBlock == null ? - 1 : Children.IndexOf( SelectedChangeBlock ) - 1;
         if ( selected >= 0 && selected < _positions.Count && ChangeAccent != null )
         {
             var bounds = _positions[ selected ];
             context.DrawRectangle( ChangeAccent, null, new Rect( bounds.X - 10, bounds.Y, 3, Math.Max( 12, bounds.Height ) ), 1, 1 );
         }
-        var element = SelectedElementBlock == null ? - 1:Children.IndexOf( SelectedElementBlock ) - 1;
+        var element = SelectedElementBlock == null ? - 1 : Children.IndexOf( SelectedElementBlock ) - 1;
         if ( element >= 0 && element < _positions.Count && ChangeAccent != null )
         {
             context.DrawRectangle( null, new Pen( ChangeAccent, 1 ), _positions[ element ].Inflate( 4 ), 2, 2 );

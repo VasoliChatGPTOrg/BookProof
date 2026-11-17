@@ -14,7 +14,7 @@ async () =>
         new( "Issues", "Unapproved class", "custom", "book.xhtml · p", "Warning" ),
         new( "Structure", "p", "view-only detail", "book.xhtml", "Info", "decorated UI must not be serialized" )
             };
-            var snapshot = ValidationReportSnapshot.Capture( book, book, profile, 42, rows, validatedAt:DateTimeOffset.Parse( "2026-11-16T00:00:00+01:00" ) );
+            var snapshot = ValidationReportSnapshot.Capture( book, book, profile, 42, rows, validatedAt: DateTimeOffset.Parse( "2026-11-16T00:00:00+01:00" ) );
             rows.Clear();
             profile.AllowedClasses.Clear();
             var buffer = new SourceBuffer( BookSide.Revision, "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body/></html>", false );

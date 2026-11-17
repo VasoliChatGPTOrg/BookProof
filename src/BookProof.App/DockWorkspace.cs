@@ -34,7 +34,7 @@ public sealed partial class DockWorkspace
     public bool IsHidden( string id ) => _panes[ id ].Tab == null && _panes[ id ].Floating == null;
     public Window? FloatingWindow( string id ) => _panes[ id ].Floating;
     public bool IsSelected( string id ) => _panes[ id ].Floating?.IsVisible == true || _panes[ id ].Tab != null && _regions[ _panes[ id ].Region ].SelectedItem == _panes[ id ].Tab;
-    public string? SelectedId( DockRegion region ) => _regions.GetValueOrDefault( region )?.SelectedItem is TabItem tab ? tab.Tag as string:null;
+    public string? SelectedId( DockRegion region ) => _regions.GetValueOrDefault( region )?.SelectedItem is TabItem tab ? tab.Tag as string : null;
     public int Count( DockRegion region ) => _regions.GetValueOrDefault( region )?.Items.OfType<TabItem>().Count( tab => tab.IsVisible ) ?? 0;
     public event EventHandler<KeyEventArgs>? FloatingKeyDown;
 
@@ -374,8 +374,8 @@ public sealed partial class DockWorkspace
         if ( pane.Region != region || index.HasValue || !order.Contains( pane.Id ) )
         {
             LogicalOrderFor( pane.Region ).Remove( pane.Id );
-            var before = index is { } requested ? visible.ElementAtOrDefault( Math.Clamp( requested, 0, visible.Length ) )?.Tag as string:null;
-            var position = before == null ? order.Count:Math.Max( 0, order.IndexOf( before ) );
+            var before = index is { } requested ? visible.ElementAtOrDefault( Math.Clamp( requested, 0, visible.Length ) )?.Tag as string : null;
+            var position = before == null ? order.Count : Math.Max( 0, order.IndexOf( before ) );
             order.Insert( position, pane.Id );
         }
         Detach( pane );

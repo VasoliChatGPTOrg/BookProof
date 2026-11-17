@@ -1,8 +1,8 @@
 namespace BookProof.App;
 
-internal abstract class ToolPanel( NameScope names ):Grid
+internal abstract class ToolPanel( NameScope names ) : Grid
 {
-    protected T Named<T>( string name, T control ) where T:Control
+    protected T Named<T>( string name, T control ) where T : Control
     {
         control.Name = name;
         names.Register( name, control );

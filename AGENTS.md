@@ -31,7 +31,9 @@
 - Put spaces inside nonempty parentheses and square brackets; empty pairs are
   `()` and `[]`. Space binary/assignment/ternary operators and lambda/expression
   arrows. Logical negation and null-forgiving `!` attach to their operand.
-  Member-access dots, pointer arrows and colons remain unspaced.
+  Member-access dots, pointer arrows and namespace alias separators `::` remain
+  unspaced. Both `?` and `:` in conditional expressions have surrounding spaces;
+  other colons follow normal C# formatting (for example, `name: value`).
 - Name behavioral limits, retention budgets and timing policies; keep them with
   the component that owns the policy. Use shared constants for shared limits.
 - Prefer guard clauses and shallow nesting. Choose descriptive domain names;

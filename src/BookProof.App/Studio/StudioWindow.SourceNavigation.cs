@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
     internal Func<SourceLineChoice, Task<SourceLineChoice?>>? SourceLineDialogOverride;
     private sealed record SourceContext( EditingSession Session, Book Book, SourceBuffer Buffer, NativeCodeEditor Editor, string Text, int Revision, int Caret, int Start, int Length )
     {
-        internal int Anchor => Length == 0 ? Caret:Caret <= Start ? Start + Length:Start;
+        internal int Anchor => Length == 0 ? Caret : Caret <= Start ? Start + Length : Start;
     }
     private string? SourceNavigationUnavailable( string command )
     {
@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
             {
                 var current = new SourceLineChoice( context.Editor.TextArea.Caret.Line, context.Editor.TextArea.Caret.Column );
                 var lengths = context.Editor.Document.Lines.Select( line => line.Length ).ToArray();
-                var choice = SourceLineDialogOverride != null ? await SourceLineDialogOverride( current ):await new SourceLineDialog( context.Buffer.Path, lengths, current ).ShowDialog<SourceLineChoice?>( this );
+                var choice = SourceLineDialogOverride != null ? await SourceLineDialogOverride( current ) : await new SourceLineDialog( context.Buffer.Path, lengths, current ).ShowDialog<SourceLineChoice?>( this );
                 if ( choice == null )
                     return;
                 if ( !CurrentSourceContext( context ) )
@@ -68,17 +68,17 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = $"{context.Buffer.Side} · {context.Buffer.Path} · source {target.Line}:{target.Column}";
                 return;
             }
-            GlobalStatus.Text = command is "source-match-tag" or "source-match-bracket" ? "Finding the paired source tag or bracket…":"Resolving a local source reference…";
+            GlobalStatus.Text = command is "source-match-tag" or "source-match-bracket" ? "Finding the paired source tag or bracket…" : "Resolving a local source reference…";
             if ( command is "source-match-tag" or "source-match-bracket" )
             {
                 var css = context.Book.GetResourceCatalog().First( item => item.Path == context.Buffer.Path ).Group == ResourceGroup.Styles;
-                var caret = context.Length > 0 ? context.Start:context.Caret;
+                var caret = context.Length > 0 ? context.Start : context.Caret;
                 var target = await Task.Run( () =>
                 {
                     if ( !css )
                         return BookProof.Core.SourceNavigation.MatchingTag( context.Text, caret, token );
                     var layout = SourceLayout.Analyze( context.Text, true, token );
-                    return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? "CSS bracket indexing reached its region limit. Use explicit source coordinates.":"Place the caret on a paired CSS delimiter." ), "CSS bracket", false );
+                    return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? "CSS bracket indexing reached its region limit. Use explicit source coordinates." : "Place the caret on a paired CSS delimiter." ), "CSS bracket", false );
                 },
 token );
                 if ( !CurrentSourceContext( context ) )
@@ -87,7 +87,7 @@ token );
                     return;
                 }
                 SelectSourceRange( context.Editor, context.Buffer, target.Range );
-                GlobalStatus.Text = target.Empty ? "Self-closing tag · no separate closing tag":css ? "Paired CSS bracket":$"Paired XML tag · {target.Name}";
+                GlobalStatus.Text = target.Empty ? "Self-closing tag · no separate closing tag" : css ? "Paired CSS bracket" : $"Paired XML tag · {target.Name}";
                 return;
             }
             var resource = context.Book.GetResourceCatalog().First( item => item.Path == context.Buffer.Path );
@@ -132,7 +132,7 @@ token );
             if ( _closed || !ReferenceEquals( Session, context.Session ) || !ReferenceEquals( Session.BookFor( context.Buffer.Side ), context.Book ) || targetBuffer.Revision != targetRevision || targetBuffer.Draft != targetText || State.ActiveSide != context.Buffer.Side || State.ActivePath != destination.Path || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
                 return;
             SelectSourceRange( targetEditor, targetBuffer, range );
-            GlobalStatus.Text = $"{context.Buffer.Side} · {destination.Path}" + ( destination.Fragment == null ? "":" #" + destination.Fragment ) + " · local reference opened";
+            GlobalStatus.Text = $"{context.Buffer.Side} · {destination.Path}" + ( destination.Fragment == null ? "" : " #" + destination.Fragment ) + " · local reference opened";
         }
         catch ( OperationCanceledException )
         {
@@ -170,7 +170,7 @@ token );
     }
     private async Task FindSourceAsync( bool replace )
     {
-        if ( SourceNavigationUnavailable( replace ? "source-replace":"source-find" ) is { } reason )
+        if ( SourceNavigationUnavailable( replace ? "source-replace" : "source-find" ) is { } reason )
         {
             GlobalStatus.Text = reason;
             return;

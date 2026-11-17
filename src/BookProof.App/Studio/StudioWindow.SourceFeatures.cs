@@ -10,7 +10,7 @@ internal sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, 
 {
     public BookSide Side => Buffer.Side;
     public string Path => Buffer.Path;
-    public override string ToString() => $"{( IsDraft ? "Draft":"Committed source" )} · {Side} · {Path} · {Diagnostic.Line}:{Diagnostic.Column} · {Diagnostic.Rule} · {Diagnostic.Message}";
+    public override string ToString() => $"{( IsDraft ? "Draft" : "Committed source" )} · {Side} · {Path} · {Diagnostic.Line}:{Diagnostic.Column} · {Diagnostic.Rule} · {Diagnostic.Message}";
 }
 
 public sealed partial class StudioWindow
@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
         var feature = new SourceEditorFeatures( this,
 editor,
 State.ViewFor( buffer.Side, buffer.Path ),
-syntax == null ? null:syntax == "CSS",
+syntax == null ? null : syntax == "CSS",
 () => !_closed && Session.Buffers.Contains( buffer ) && Views.IsCurrent( buffer, editor ),
 () => UpdateSourceFeatureContext( editor ) );
         SourceFeatures.Add( editor, feature );
@@ -48,7 +48,7 @@ syntax == null ? null:syntax == "CSS",
             return "Enable folding in Code and Split preferences for this XML/CSS resource.";
         if ( feature.AnalysisError != null )
             return feature.AnalysisError;
-        return !feature.HasCurrentAnalysis ? "Source folding is refreshing; retry shortly.":!feature.Manager.AllFoldings.Any() ? "This source has no complete multiline foldable regions.":null;
+        return !feature.HasCurrentAnalysis ? "Source folding is refreshing; retry shortly." : !feature.Manager.AllFoldings.Any() ? "This source has no complete multiline foldable regions." : null;
     }
     private void ChangeSourceFolding( string command )
     {
@@ -59,7 +59,7 @@ syntax == null ? null:syntax == "CSS",
         }
         var feature = SourceFeatures[ Views[ State.ActiveSide ].Editors[ State.ActivePath! ] ];
         feature.Fold( command );
-        GlobalStatus.Text = "Source folding updated · book text and draft history unchanged" + ( feature.Truncated ? $" · limited to {SourceLayout.MaximumRegions} regions":"" );
+        GlobalStatus.Text = "Source folding updated · book text and draft history unchanged" + ( feature.Truncated ? $" · limited to {SourceLayout.MaximumRegions} regions" : "" );
     }
 
     private Control LiveCodeSurface( SourceBuffer buffer )
@@ -214,7 +214,7 @@ new ListBox
                 return;
             }
             var palette = SourceSyntax.Roles.ToDictionary( role => role, role =>
-                this.FindResource( ActualThemeVariant, "Studio.Syntax." + role ) is ISolidColorBrush brush ? brush.Color:throw new InvalidDataException( "Missing source syntax color: " + role ) );
+                this.FindResource( ActualThemeVariant, "Studio.Syntax." + role ) is ISolidColorBrush brush ? brush.Color : throw new InvalidDataException( "Missing source syntax color: " + role ) );
             editor.SyntaxHighlighting = SourceSyntax.Get( language, palette );
         }
         void ThemeChanged( object? sender, EventArgs args ) => UpdateSyntax();

@@ -75,7 +75,7 @@ internal sealed partial class GuiSuite
             foreach ( var invalid in new[] { false, true } )
             {
                 var retired = studio.Views[ buffer.Side ].Editors[ buffer.Path ];
-                var draft = invalid ? "<html":buffer.Draft + "<!-- active draft -->";
+                var draft = invalid ? "<html" : buffer.Draft + "<!-- active draft -->";
                 studio.Session.UpdateDraft( buffer, draft );
                 retired.Select( 1, 3 );
                 Execute( studio, "view-split" );
@@ -97,7 +97,7 @@ internal sealed partial class GuiSuite
         () =>
         {
             var studio = StartupDemo();
-            var retired = studio.EditorHost.GetVisualDescendants().OfType<TextBox>().First( editor => editor.Parent is Grid { Tag:DocumentLocation { Side:BookSide.Revision, Path:"book.xhtml" } } );
+            var retired = studio.EditorHost.GetVisualDescendants().OfType<TextBox>().First( editor => editor.Parent is Grid { Tag: DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" } } );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, "<html" );

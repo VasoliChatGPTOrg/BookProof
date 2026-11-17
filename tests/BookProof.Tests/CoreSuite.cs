@@ -27,7 +27,7 @@ async () =>
                 Check( inspection.Count( x => x.Category == "Footnotes" ) == 80 );
                 Check( inspection.Count( x => x.Category == "Pages" ) == 393 );
                 Check( !inspection.Any( x => x.Name == "Broken footnote reference" ) );
-                Check( ComparisonEngine.Compare( book, book, new CompareOptions( Scope:TextScope.All ) ).Changes.Count == 0 );
+                Check( ComparisonEngine.Compare( book, book, new CompareOptions( Scope: TextScope.All ) ).Changes.Count == 0 );
                 var bytes = await book.ExportBytesAsync();
                 var reload = await Book.LoadBytesAsync( "roundtrip.epub", bytes );
                 Check( book.Resources.All( x => reload.Resources.TryGetValue( x.Key, out var y ) && x.Value.SequenceEqual( y ) ), "Changed an unedited resource" );
@@ -36,7 +36,7 @@ async () =>
         }
 
         Console.WriteLine( $"\n{passed} passed; {failed} failed." );
-        return failed == 0 ? 0:1;
+        return failed == 0 ? 0 : 1;
     }
 
     async Task Test( string name, Func<Task> body )
@@ -61,5 +61,5 @@ async () =>
         }
     }
     Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
-    Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope:scope ) );
+    Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 }

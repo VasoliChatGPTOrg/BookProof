@@ -114,7 +114,7 @@ async () =>
                     var loaded = await ReviewProject.LoadAsync( path );
                     Check( loaded.After!.GetDocumentSource( "book.xhtml" ) == project.After.GetDocumentSource( "book.xhtml" ) && loaded.Reviewed.Contains( "retained" ) );
                     Check( loaded.Workspace.Mode == WorkMode.Edit && loaded.Workspace.ActiveSide == BookSide.Revision && loaded.Workspace.ActivePath == "book.xhtml" );
-                    Check( loaded.LoadWarnings.Count == ( kind == "legacy" ? 0:2 ) && loaded.RequiresCompatibilityCopy == ( kind != "legacy" ) );
+                    Check( loaded.LoadWarnings.Count == ( kind == "legacy" ? 0 : 2 ) && loaded.RequiresCompatibilityCopy == ( kind != "legacy" ) );
                 }
                 finally
                 {
@@ -154,7 +154,7 @@ async () =>
             var clean = restored.ViewFor( BookSide.Revision, "book.xhtml" );
             Check( restored.Mode == WorkMode.Edit && restored.ActiveSide == BookSide.Revision && restored.ActivePath == "book.xhtml" && !restored.PdfFocused );
             Check( clean.SelectionStart == 0 && clean.SelectionEnd == after.GetDocumentSource( "book.xhtml" ).Length && clean.SourceFontSize == 13 && clean.Zoom == 1 && clean.SplitRatio == .5 );
-            Check( clean.Position is { Side:BookSide.Revision, Path:"book.xhtml", ElementId:null } && restored.Documents.Count == 1 );
+            Check( clean.Position is { Side: BookSide.Revision, Path: "book.xhtml", ElementId: null } && restored.Documents.Count == 1 );
             Check( view.SelectionEnd == int.MaxValue && double.IsNaN( view.SourceFontSize ), "Restoration mutated live state" );
             return;
         } );
@@ -565,10 +565,10 @@ async () =>
             var catalog = book.GetResourceCatalog();
             Check( catalog.Count == book.Resources.Count && catalog.Select( r => r.Path ).Distinct().Count() == catalog.Count );
             Check( catalog.Where( r => r.SpineIndex != null ).Select( r => r.Path ).SequenceEqual( new[] { "OPS/b.xhtml", "OPS/a.xhtml" } ) );
-            Check( catalog.Single( r => r.Path == "OPS/nav.xhtml" ) is { Group:ResourceGroup.Text, IsContent:true, SpineIndex:null } );
-            Check( catalog.Single( r => r.Path == "OPS/strange-style" ) is { Group:ResourceGroup.Styles, IsText:true } );
-            Check( catalog.Single( r => r.Path == "OPS/strange-image" ) is { Group:ResourceGroup.Images, IsText:false, ByteLength:3 } );
-            Check( catalog.Single( r => r.Path == "OPS/strange-font" ) is { Group:ResourceGroup.Fonts, IsText:false } );
+            Check( catalog.Single( r => r.Path == "OPS/nav.xhtml" ) is { Group: ResourceGroup.Text, IsContent: true, SpineIndex: null } );
+            Check( catalog.Single( r => r.Path == "OPS/strange-style" ) is { Group: ResourceGroup.Styles, IsText: true } );
+            Check( catalog.Single( r => r.Path == "OPS/strange-image" ) is { Group: ResourceGroup.Images, IsText: false, ByteLength: 3 } );
+            Check( catalog.Single( r => r.Path == "OPS/strange-font" ) is { Group: ResourceGroup.Fonts, IsText: false } );
             Check( catalog.Single( r => r.Path == "OPS/unknown.bin" ).Group == ResourceGroup.Other );
             Check( WorkspaceState.IsTextResource( book, "OPS/strange-style" ) && !WorkspaceState.IsTextResource( book, "OPS/strange-image" ) );
             var session = new EditingSession( new ReviewProject

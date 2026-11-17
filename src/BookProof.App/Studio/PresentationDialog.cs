@@ -4,7 +4,7 @@ using Avalonia.Layout;
 namespace BookProof.App;
 
 internal sealed record PresentationChoice( DocumentPresentation Paper, double Zoom );
-internal sealed class PresentationDialog:StudioDialog
+internal sealed class PresentationDialog : StudioDialog
 {
     private readonly Dictionary<string, NumericUpDown> _fields = [];
     private readonly CheckBox _fit;
@@ -139,6 +139,6 @@ Value( "Zoom" ) / 100 );
     {
         var ready = _fields.Values.All( v => v.Value != null ) && Value( "Top" ) <= Value( "Height" ) * .3 && Value( "Bottom" ) <= Value( "Height" ) * .3 && Value( "Left" ) <= Value( "Width" ) * .3 && Value( "Right" ) <= Value( "Width" ) * .3;
         _apply.IsEnabled = ready;
-        _error.Text = ready ? "":"Each margin must be at most 30% of its paper dimension.";
+        _error.Text = ready ? "" : "Each margin must be at most 30% of its paper dimension.";
     }
 }

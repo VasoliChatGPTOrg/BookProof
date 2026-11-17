@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
         {
             var blocked = false;
             var calls = 0;
-            var router = new CommandRouter( _ => blocked ? "Blocked":null );
+            var router = new CommandRouter( _ => blocked ? "Blocked" : null );
             router.Register( [ "action" ], _ =>
                     {
                         calls ++;
@@ -96,7 +96,7 @@ internal sealed partial class GuiSuite
         {
             Check( typeof( StudioWindow ).Assembly.GetType( "BookProof.App.MainWindow" ) == null );
             Check( !Avalonia.Platform.AssetLoader.Exists( new Uri( "avares://BookProof/MainWindow.axaml" ) ) );
-            Check( Track( BookProof.App.App.CreateMainWindow( [] ) ) is StudioWindow { Mockup:false } );
+            Check( Track( BookProof.App.App.CreateMainWindow( [] ) ) is StudioWindow { Mockup: false } );
         } );
         Test( "Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources",
 () =>
@@ -168,7 +168,7 @@ internal sealed partial class GuiSuite
                         Check( label.Bounds.Width <= tree.Bounds.Width && label.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( node )!.ToString()!.Contains( path ) );
                     }
                     Check( buffer.Draft == draft && Preserved( book, baseline ) );
-                    if ( width == 1480 && Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                    if ( width == 1480 && Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                     {
                         Directory.CreateDirectory( captures );
                         studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "long-chrome-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -279,7 +279,7 @@ internal sealed partial class GuiSuite
         {
             Execute( window, "view-code" );
             var tree = Find<TreeView>( "StudioBookTree" );
-            var file = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Side:BookSide.Revision, Path:"book.xhtml", SourceOffset:null } );
+            var file = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml", SourceOffset: null } );
             var heading = ( TreeViewItem ) file.Items[ 0 ]!;
             tree.SelectedItem = heading;
             Dispatcher.UIThread.RunJobs();
@@ -395,7 +395,7 @@ internal sealed partial class GuiSuite
                 Check( preview.FindControl<Control>( "StudioEditorContent" ) != null );
                 Check( preview.FindControl<TextBlock>( "StudioDocumentStatus" ) != null );
                 Check( Find<TextBlock>( preview, "StudioStatus" ).Text!.Contains( "no book actions" ) );
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length:> 0 } captures )
+                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
                     preview.CaptureRenderedFrame()?.Save( Path.Combine( captures, screen + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );

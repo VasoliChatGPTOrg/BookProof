@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
     private string? _liveProjectPath;
     private void AttachActions()
     {
-        Session = new EditingSession( workspace:State );
+        Session = new EditingSession( workspace: State );
         ObserveFileSession();
         _inputGate.Changed += UpdateFileCommands;
         StudioAppearance.Load();
@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
         AttachRibbonActions();
         DocumentTabs.SelectionChanged += async ( _, _ ) =>
         {
-            if ( _rendering || DocumentTabs.SelectedItem is not TabItem { Tag:DocumentLocation location } )
+            if ( _rendering || DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
                 return;
             if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
                 return;
@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         };
         this.FindControl<TreeView>( "StudioBookTree" )!.SelectionChanged += async ( _, _ ) =>
         {
-            if ( !_rendering && this.FindControl<TreeView>( "StudioBookTree" )!.SelectedItem is TreeViewItem { Tag:ExplorerResource resource } )
+            if ( !_rendering && this.FindControl<TreeView>( "StudioBookTree" )!.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
             {
                 ShowResourceInspection( resource );
                 return;
@@ -152,7 +152,7 @@ async ( _, e ) =>
             if ( e.Source is Control origin && ( origin is ComboBox || origin.GetVisualAncestors().OfType<ComboBox>().Any() ) )
                 return;
             e.Handled = true;
-            ChangeShortcutTask = ExecuteAsync( e.Key == Key.Down ? "next":"previous" );
+            ChangeShortcutTask = ExecuteAsync( e.Key == Key.Down ? "next" : "previous" );
             await ChangeShortcutTask;
         },
 Avalonia.Interactivity.RoutingStrategies.Tunnel,
@@ -228,7 +228,7 @@ true );
     {
         if ( FileWriteInProgress || _inputGate.IsLocked )
         {
-            GlobalStatus.Text = FileWriteInProgress ? "A file write is in progress. New edits remain unsaved.":"Wait for the document change to finish.";
+            GlobalStatus.Text = FileWriteInProgress ? "A file write is in progress. New edits remain unsaved." : "Wait for the document change to finish.";
             return;
         }
         if ( id == "command-search" )
@@ -316,7 +316,7 @@ true );
         _commandRouter.Register( [ "theme-light", "theme-dark", "theme-system" ],
 id =>
         {
-            var theme = id == "theme-light" ? AppearancePreference.Light:id == "theme-dark" ? AppearancePreference.Dark:AppearancePreference.System;
+            var theme = id == "theme-light" ? AppearancePreference.Light : id == "theme-dark" ? AppearancePreference.Dark : AppearancePreference.System;
             StudioAppearance.Apply( theme );
             UpdateAppearanceStatus();
             GlobalStatus.Text = $"Appearance: {theme} · local processing";
@@ -326,13 +326,13 @@ id =>
         {
             State.DarkPaper = !State.DarkPaper;
             await RefreshLiveAsync();
-            GlobalStatus.Text = State.DarkPaper ? "Dark document paper":"Light document paper";
+            GlobalStatus.Text = State.DarkPaper ? "Dark document paper" : "Light document paper";
         } );
         _commandRouter.Register( [ "open-original", "open-revision" ],
 async id =>
         {
-            var side = id == "open-original" ? BookSide.Original:BookSide.Revision;
-            var input = await PickLiveAsync( side + " book", side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ]:[ "*.epub" ] );
+            var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
+            var input = await PickLiveAsync( side + " book", side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ] : [ "*.epub" ] );
             if ( input != null )
             {
                 await OpenBookFromPathAsync( side, input );
@@ -384,7 +384,7 @@ id =>
         {
             _pdfFitPage = false;
             _pdfFitWidth = false;
-            _livePdfZoom = Math.Clamp( _livePdfZoom + ( id == "pdf-zoom-in" ? .25:- .25 ), .1, 4 );
+            _livePdfZoom = Math.Clamp( _livePdfZoom + ( id == "pdf-zoom-in" ? .25 : - .25 ), .1, 4 );
             ApplyLivePdfZoom();
         } );
         _commandRouter.Register( [ "set-anchor", "remove-anchor" ],
@@ -509,7 +509,7 @@ async id =>
         {
             if ( !_pdfFocused && State.ActivePath is { } moving )
             {
-                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1:1 );
+                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 );
             }
         } );
         _commandRouter.Register( [ "close-document" ],
@@ -531,7 +531,7 @@ async id =>
             var path = await PickLiveAsync( "Open project", [ "*.bookproof" ] );
             if ( path == null )
                 return;
-            await LoadProjectLiveAsync( path, confirmReplacement:true );
+            await LoadProjectLiveAsync( path, confirmReplacement: true );
         } );
         _commandRouter.Register( [ "stylesheet" ],
 async id =>
@@ -565,7 +565,7 @@ async id =>
         {
             if ( _liveChange == null || _liveComparison == null )
                 return;
-            var replacement = id == "restore" ? _liveChange.BeforeText:this.FindControl<TextBox>( "StudioAfterChange" )!.Text ?? "";
+            var replacement = id == "restore" ? _liveChange.BeforeText : this.FindControl<TextBox>( "StudioAfterChange" )!.Text ?? "";
             var originalAnchor = _liveChange.BeforeStart;
             await Session.ReplaceChangeAsync( _liveComparison, _liveChange, replacement );
             await RefreshLiveAsync();
@@ -686,7 +686,7 @@ async id =>
         return picked.FirstOrDefault()?.TryGetLocalPath();
     }
     private async Task<string?> SaveLivePathAsync( string name, string pattern )
-        => SavePathOverride != null ? await SavePathOverride( name, pattern ):( await StorageProvider.SaveFilePickerAsync( new FilePickerSaveOptions
+        => SavePathOverride != null ? await SavePathOverride( name, pattern ) : ( await StorageProvider.SaveFilePickerAsync( new FilePickerSaveOptions
         {
             SuggestedFileName = name,
             ShowOverwritePrompt = true,
@@ -698,7 +698,7 @@ async id =>
     private async Task SaveLiveAsync()
     {
         var session = Session;
-        var path = _liveProjectPath ?? await SaveLivePathAsync( Session.Project.RequiresCompatibilityCopy ? "review-compatibility-copy.bookproof":"review.bookproof", "*.bookproof" );
+        var path = _liveProjectPath ?? await SaveLivePathAsync( Session.Project.RequiresCompatibilityCopy ? "review-compatibility-copy.bookproof" : "review.bookproof", "*.bookproof" );
         if ( path == null || !ReplacementSessionCurrent( session ) )
             return;
         await SaveProjectToAsync( path );
@@ -717,7 +717,7 @@ async id =>
     {
         await LoadBookAsync( BookSide.Original, await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ) );
         await LoadBookAsync( BookSide.Revision, await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ) );
-        await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty:false );
+        await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty: false );
         Session.MarkSaved();
         await RefreshLiveAsync();
         SaveLabel.Text = "Demo";
@@ -732,7 +732,7 @@ async id =>
         var version = session.ChangeVersion;
         if ( !session.Dirty && !session.HasDrafts )
             return true;
-        var result = ConfirmChoiceOverride != null ? await ConfirmChoiceOverride():await ShowUnsavedDialogAsync();
+        var result = ConfirmChoiceOverride != null ? await ConfirmChoiceOverride() : await ShowUnsavedDialogAsync();
         if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
         {
             GlobalStatus.Text = "Project changed while the confirmation was open. Repeat the operation.";

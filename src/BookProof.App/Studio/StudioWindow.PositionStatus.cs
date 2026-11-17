@@ -36,10 +36,10 @@ public sealed partial class StudioWindow
         }
         PositionStatusTask = ResolvePositionStatusAsync( _positionWork.Begin() );
     }
-    private string PdfIndex() => Session.Project.PdfBytes == null ? "PDF not loaded":$"PDF page {Session.Project.PdfPage}/{_livePdfCount}";
+    private string PdfIndex() => Session.Project.PdfBytes == null ? "PDF not loaded" : $"PDF page {Session.Project.PdfPage}/{_livePdfCount}";
     private void SetPositionText( string text, string detail )
     {
-        PositionStatus.MaxWidth = Bounds.Width < 1100 ? 240:570;
+        PositionStatus.MaxWidth = Bounds.Width < 1100 ? 240 : 570;
         PositionStatus.Text = text;
         PositionStatus.IsVisible = text.Length > 0;
         Describe( PositionStatus, text, detail );
@@ -61,14 +61,14 @@ public sealed partial class StudioWindow
                 path = readingPath;
             }
 
-            var view = path == null ? null:State.ViewFor( side, path );
-            var location = reading ? view?.Reading?.Location:view?.Position ?? view?.Reading?.Location;
+            var view = path == null ? null : State.ViewFor( side, path );
+            var location = reading ? view?.Reading?.Location : view?.Position ?? view?.Reading?.Location;
             if ( !pdfFocused && ( location == null || path == null ) )
             {
                 SetPositionText( "EPUB position unknown", "Select text or navigate to a supported paragraph." );
                 return;
             }
-            var buffer = pdfFocused ? null:Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == path );
+            var buffer = pdfFocused ? null : Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == path );
             if ( buffer?.Error != null && ReadingInput( side ) == EditorView.Code )
             {
                 SetPositionText( "EPUB position unavailable · invalid Code", "The source draft is invalid. Printed-page positions are not guessed from its last-valid preview." );
@@ -82,15 +82,15 @@ public sealed partial class StudioWindow
             {
                 var markers = map.OriginalPages.Where( p => Session.Project.PageMapping.Resolve( p, map.OriginalPages ) == physical ).ToArray();
                 var target = map.FromPdf( physical, Session.Project.PageMapping, BookSide.Original )?.Location;
-                var printed = markers.Length == 1 ? "EPUB p. " + markers[ 0 ].Label:markers.Length == 0 ? "EPUB p. unmapped":"EPUB p. ambiguous";
+                var printed = markers.Length == 1 ? "EPUB p. " + markers[ 0 ].Label : markers.Length == 0 ? "EPUB p. unmapped" : "EPUB p. ambiguous";
                 var text = PdfIndex() + " · " + printed;
                 if ( target != null )
                 {
                     text += " · ¶" + ( target.BlockIndex + 1 );
                 }
 
-                var detail = "Physical PDF index: " + physical + " of " + _livePdfCount + ". " + ( markers.Length == 1 ? "Printed original EPUB label: " + markers[ 0 ].Label + "; source: " + markers[ 0 ].Document + "; marker: " + markers[ 0 ].Key:
-                                    markers.Length == 0 ? "No original EPUB marker resolves to this physical page.":"More than one original EPUB marker resolves to this physical page; no unique source location is claimed." );
+                var detail = "Physical PDF index: " + physical + " of " + _livePdfCount + ". " + ( markers.Length == 1 ? "Printed original EPUB label: " + markers[ 0 ].Label + "; source: " + markers[ 0 ].Document + "; marker: " + markers[ 0 ].Key :
+                                    markers.Length == 0 ? "No original EPUB marker resolves to this physical page." : "More than one original EPUB marker resolves to this physical page; no unique source location is claimed." );
                 if ( target != null )
                 {
                     detail += "\nOriginal source: " + target.Path + "; supported paragraph/block: " + ( target.BlockIndex + 1 ) + ".";
@@ -101,17 +101,17 @@ public sealed partial class StudioWindow
             }
             var normalized = map.Map( location!, side )?.Location ?? location!;
             var marker = map.SourcePageAt( location! );
-            var paragraph = normalized.BlockIndex is { } block ? "¶" + ( block + 1 ):"Paragraph unknown";
-            var result = ( reading ? "Reading ":"" ) + paragraph + " · EPUB p. " + ( marker?.Label ?? "unknown" );
+            var paragraph = normalized.BlockIndex is { } block ? "¶" + ( block + 1 ) : "Paragraph unknown";
+            var result = ( reading ? "Reading " : "" ) + paragraph + " · EPUB p. " + ( marker?.Label ?? "unknown" );
             if ( State.Mode == WorkMode.Compare && State.ThreeWay && Session.Project.PdfBytes != null )
             {
                 result += " · " + PdfIndex();
             }
 
-            var info = $"{side} source: {location!.Path}. " + ( marker == null ? "No printed EPUB page marker at this location.":"Printed EPUB label: " + marker.Label + "; marker: " + marker.Key + "." );
+            var info = $"{side} source: {location!.Path}. " + ( marker == null ? "No printed EPUB page marker at this location." : "Printed EPUB label: " + marker.Label + "; marker: " + marker.Key + "." );
             if ( normalized.BlockIndex is { } index && Views[ side ].DesignBlocks.TryGetValue( ( normalized.Path, index ), out var targetBlock ) && targetBlock.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault() is { } flow )
             {
-                var y = reading ? targetBlock.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault()?.Offset.Y ?? 0:targetBlock.TranslatePoint( default, flow )?.Y ?? 0;
+                var y = reading ? targetBlock.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault()?.Offset.Y ?? 0 : targetBlock.TranslatePoint( default, flow )?.Y ?? 0;
                 if ( flow.SheetAt( y ) is { } sheet )
                 {
                     result += $" · Editor sheet {sheet}/{flow.PageCount}";

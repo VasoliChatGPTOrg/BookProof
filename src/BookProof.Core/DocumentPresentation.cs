@@ -12,7 +12,7 @@ public sealed class DocumentPresentation
     public bool FitToPane { get; set; } = true;
     public static DocumentPresentation Normalize( DocumentPresentation? value )
     {
-        static double Number( double? value, double min, double max, double fallback ) => value is { } n && double.IsFinite( n ) ? Math.Clamp( n, min, max ):fallback;
+        static double Number( double? value, double min, double max, double fallback ) => value is { } n && double.IsFinite( n ) ? Math.Clamp( n, min, max ) : fallback;
         var width = Number( value?.Width, 240, 2400, 740 );
         var height = Number( value?.Height, 240, 3600, 740 * 1.4142 );
         return new()

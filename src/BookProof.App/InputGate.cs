@@ -16,7 +16,7 @@ internal sealed class InputGate
         Changed?.Invoke();
         return new Lease( this, controls );
     }
-    private sealed class Lease( InputGate owner, Control[] controls ):IDisposable
+    private sealed class Lease( InputGate owner, Control[] controls ) : IDisposable
     {
         private InputGate? _owner = owner;
         public void Dispose()

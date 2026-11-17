@@ -91,7 +91,7 @@ internal sealed class CommandRouter( Func<string, string?> unavailable )
             var chord = definition.Shortcut!;
             if ( chord.Contains( " in ", StringComparison.Ordinal ) )
                 continue;
-            var modifier = chord.Contains( "Ctrl/Cmd", StringComparison.Ordinal ) ? command:chord.Contains( "Alt+", StringComparison.Ordinal ) ? key.KeyModifiers.HasFlag( KeyModifiers.Alt ):key.KeyModifiers == KeyModifiers.None;
+            var modifier = chord.Contains( "Ctrl/Cmd", StringComparison.Ordinal ) ? command : chord.Contains( "Alt+", StringComparison.Ordinal ) ? key.KeyModifiers.HasFlag( KeyModifiers.Alt ) : key.KeyModifiers == KeyModifiers.None;
             if ( !modifier || chord.Contains( "Shift+", StringComparison.Ordinal ) != key.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
                 continue;
             if ( command && key.KeyModifiers.HasFlag( KeyModifiers.Alt ) )

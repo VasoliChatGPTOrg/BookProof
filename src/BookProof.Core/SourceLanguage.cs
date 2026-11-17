@@ -7,7 +7,7 @@ public enum LanguageMode
     Tag, Inherit, Unknown
 }
 public sealed record LanguageSetting( LanguageMode Mode, string? Tag = null );
-public sealed record SourceLanguageTarget( [ property:JsonIgnore ] string Source,
+public sealed record SourceLanguageTarget( [ property: JsonIgnore ] string Source,
 int Offset,
 int End,
 string Name,
@@ -35,7 +35,7 @@ public static class SourceLanguage
         }
 
         var elements = Read( source, ct );
-        var target = document ? elements.Single( element => element.Depth == 0 ):SourceXml.At( elements, anchor, active );
+        var target = document ? elements.Single( element => element.Depth == 0 ) : SourceXml.At( elements, anchor, active );
         if ( target == null || target.Namespace != Xhtml )
         {
             throw new InvalidDataException( "Choose an XHTML element or the current XHTML document." );
@@ -67,7 +67,7 @@ target.Id );
             throw new InvalidDataException( "Choose Tag, Inherit or Unknown language." );
         }
 
-        var value = setting.Mode == LanguageMode.Inherit ? null:setting.Mode == LanguageMode.Unknown ? "":LanguageTag.Normalize( setting.Tag ?? "" );
+        var value = setting.Mode == LanguageMode.Inherit ? null : setting.Mode == LanguageMode.Unknown ? "" : LanguageTag.Normalize( setting.Tag ?? "" );
         var elements = Read( source, ct );
         var element = elements.SingleOrDefault( element => element.Start == target.Offset && element.End == target.End && element.Name == target.Name && element.Namespace == Xhtml ) ?? throw new InvalidDataException( "The language target is no longer available." );
         if ( target.Document && element.Start != elements.Min( item => item.Start ) )
@@ -94,13 +94,13 @@ target.Id );
 
                 continue;
             }
-            var start = value == null ? attribute.Start:attribute.ValueStart;
-            var length = value == null ? attribute.End - attribute.Start:attribute.ValueLength;
+            var start = value == null ? attribute.Start : attribute.ValueStart;
+            var length = value == null ? attribute.End - attribute.Start : attribute.ValueLength;
             var before = source.Substring( start, length );
             var after = value ?? "";
             if ( before != after )
             {
-                changes.Add( new( start, length, before, after, value == null ? "Inherit language":"Set language" ) );
+                changes.Add( new( start, length, before, after, value == null ? "Inherit language" : "Set language" ) );
             }
         }
         if ( missing.Count > 0 )

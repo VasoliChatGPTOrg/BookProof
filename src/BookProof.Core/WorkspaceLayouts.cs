@@ -23,7 +23,7 @@ public sealed class WorkspaceToolLayout
         InspectorTab = Math.Clamp( value?.InspectorTab ?? 0, 0, 2 ),
         ToolTab = Math.Clamp( value?.ToolTab ?? 0, 0, 3 )
     };
-    private static double Bound( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ):fallback;
+    private static double Bound( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ) : fallback;
 }
 public sealed class WorkspaceSourceLayout
 {
@@ -48,15 +48,15 @@ public sealed class WorkspaceLayoutPreset
 }
 public static class WorkspaceLayouts
 {
-    public static WorkspaceLayoutKind Current( WorkspaceState state ) => state.Mode == WorkMode.Edit ? WorkspaceLayoutKind.Edit:state.ThreeWay ? WorkspaceLayoutKind.PdfCompare:WorkspaceLayoutKind.Compare;
+    public static WorkspaceLayoutKind Current( WorkspaceState state ) => state.Mode == WorkMode.Edit ? WorkspaceLayoutKind.Edit : state.ThreeWay ? WorkspaceLayoutKind.PdfCompare : WorkspaceLayoutKind.Compare;
     public static WorkspaceLayoutPreset Default( WorkspaceLayoutKind kind ) => new()
     {
-        RibbonTab = kind == WorkspaceLayoutKind.Edit ? 1:3,
+        RibbonTab = kind == WorkspaceLayoutKind.Edit ? 1 : 3,
         InspectorHidden = kind == WorkspaceLayoutKind.PdfCompare,
         Tools = new()
         {
-            NavigatorTab = kind == WorkspaceLayoutKind.Edit ? 1:0,
-            ToolTab = kind == WorkspaceLayoutKind.Edit ? 1:0,
+            NavigatorTab = kind == WorkspaceLayoutKind.Edit ? 1 : 0,
+            ToolTab = kind == WorkspaceLayoutKind.Edit ? 1 : 0,
             BottomVisible = kind != WorkspaceLayoutKind.Edit
         },
         Sources = Enum.GetValues<BookSide>().ToDictionary( side => side, side => new WorkspaceSourceLayout() )
@@ -72,7 +72,7 @@ public static class WorkspaceLayouts
         };
         var result = new WorkspaceLayoutPreset
         {
-            Docking = value.Docking == null ? null:WorkspaceDockingState.Normalize( value.Docking ),
+            Docking = value.Docking == null ? null : WorkspaceDockingState.Normalize( value.Docking ),
             NavigatorPinned = value.NavigatorPinned,
             InspectorPinned = value.InspectorPinned,
             InspectorHidden = value.InspectorHidden,
@@ -87,9 +87,9 @@ public static class WorkspaceLayouts
             var source = value.Sources?.GetValueOrDefault( side );
             result.Sources[ side ] = new()
             {
-                Editor = source != null && Enum.IsDefined( source.Editor ) ? source.Editor:EditorView.Design,
+                Editor = source != null && Enum.IsDefined( source.Editor ) ? source.Editor : EditorView.Design,
                 Stacked = source?.Stacked ?? false,
-                SplitRatio = source != null && double.IsFinite( source.SplitRatio ) ? Math.Clamp( source.SplitRatio, .15, .85 ):.5
+                SplitRatio = source != null && double.IsFinite( source.SplitRatio ) ? Math.Clamp( source.SplitRatio, .15, .85 ) : .5
             };
         }
         return result;

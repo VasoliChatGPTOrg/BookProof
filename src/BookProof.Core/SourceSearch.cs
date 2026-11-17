@@ -48,7 +48,7 @@ public static partial class SourceSearch
 
                 var excerptStart = Math.Max( 0, offset - 30 );
                 var excerptLength = Math.Min( source.Length - excerptStart, 100 );
-                var excerpt = new string( source.AsSpan( excerptStart, excerptLength ).ToArray().Select( c => char.IsControl( c ) ? ' ':c ).ToArray() );
+                var excerpt = new string( source.AsSpan( excerptStart, excerptLength ).ToArray().Select( c => char.IsControl( c ) ? ' ' : c ).ToArray() );
                 matches.Add( new( document, offset, length, line + 1, offset - starts[ line ] + 1, excerpt )
                 {
                     UsesRegex = settings.UseRegex

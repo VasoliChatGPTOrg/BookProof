@@ -34,7 +34,7 @@ Dictionary<string, Summary> Measure( string? revision )
         ? new[] { "src", "tests" }.Where( folder => Directory.Exists( Path.Combine( root, folder ) ) )
             .SelectMany( folder => Directory.GetFiles( Path.Combine( root, folder ), "*", SearchOption.AllDirectories ) )
             .Select( path => Path.GetRelativePath( root, path ).Replace( '\\', '/' ) )
-        :Git( "ls-tree", "-rz", "--name-only", revision, "--", "src", "tests" ).Split( '\0', StringSplitOptions.RemoveEmptyEntries );
+        : Git( "ls-tree", "-rz", "--name-only", revision, "--", "src", "tests" ).Split( '\0', StringSplitOptions.RemoveEmptyEntries );
     var groups = new Dictionary<string, List<FileMetrics>>
     {
         {
@@ -53,8 +53,8 @@ Dictionary<string, Summary> Measure( string? revision )
         var extension = Path.GetExtension( path );
         if ( extension != ".cs" && ( extension != ".axaml" || !path.StartsWith( "src/", StringComparison.Ordinal ) ) )
             continue;
-        var text = ( revision == null ? File.ReadAllText( Path.Combine( root, path ) ):Git( "show", revision + ":" + path ) ).TrimStart( '\uFEFF' );
-        groups[ path.StartsWith( "src/", StringComparison.Ordinal ) ? "application":"tests" ].Add( Count( text, extension ) );
+        var text = ( revision == null ? File.ReadAllText( Path.Combine( root, path ) ) : Git( "show", revision + ":" + path ) ).TrimStart( '\uFEFF' );
+        groups[ path.StartsWith( "src/", StringComparison.Ordinal ) ? "application" : "tests" ].Add( Count( text, extension ) );
     }
     return groups.ToDictionary( pair => pair.Key, pair => Summarize( pair.Value ) );
 }
@@ -69,7 +69,7 @@ csharp + markup,
 csharp,
 markup,
 lines.Length,
-        lines.Length == 0 ? 0:lines[ ( int ) Math.Ceiling( lines.Length * .95 ) - 1 ],
+        lines.Length == 0 ? 0 : lines[ ( int ) Math.Ceiling( lines.Length * .95 ) - 1 ],
         lines.LastOrDefault(),
 lines.Count( count => count > limit ),
 limit );
@@ -111,7 +111,7 @@ static FileMetrics Count( string text, string extension )
             Add( name - 1 );
             Add( name );
             var end = TagEnd( text, name );
-            Add( reader.IsEmptyElement ? end - 1:end );
+            Add( reader.IsEmptyElement ? end - 1 : end );
             for ( var index = 0; index < reader.AttributeCount; index ++ )
             {
                 reader.MoveToAttribute( index );

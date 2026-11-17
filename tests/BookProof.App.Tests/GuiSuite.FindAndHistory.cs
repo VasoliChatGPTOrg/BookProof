@@ -237,16 +237,16 @@ internal sealed partial class GuiSuite
                         foreach ( var editorView in new[] { EditorView.Code, EditorView.Design, EditorView.Split } )
                         {
                             var context = $"{side}/{scope}/{flow}/{editorView}";
-                            var path = side == BookSide.Revision ? "book.xhtml":"second.xhtml";
+                            var path = side == BookSide.Revision ? "book.xhtml" : "second.xhtml";
                             studio.ActivateBookSource( side, path );
                             studio.State.Scope = scope;
                             studio.State.Flow = flow;
                             Pump( studio.ExecuteAsync( "view-" + editorView.ToString().ToLowerInvariant() ) );
                             var target = studio.State.ViewFor( side, "second.xhtml" );
                             target.Editor = editorView;
-                            target.ActiveSubview = flow == DocumentFlow.Pages ? EditorView.Code:EditorView.Design;
-                            var query = side == BookSide.Revision ? "Shared title revised":"Shared title";
-                            RunFind( studio, query, side == BookSide.Revision ? 1:0 );
+                            target.ActiveSubview = flow == DocumentFlow.Pages ? EditorView.Code : EditorView.Design;
+                            var query = side == BookSide.Revision ? "Shared title revised" : "Shared title";
+                            RunFind( studio, query, side == BookSide.Revision ? 1 : 0 );
                             var results = Find<ListBox>( studio, "StudioFindResults" );
                             Check( results.ItemCount == 2, context + " results" );
                             Execute( studio, "find-next" );
@@ -285,7 +285,7 @@ internal sealed partial class GuiSuite
             Find<MenuItem>( studio, "StudioFindRegex" ).IsChecked = true;
             RunFind( studio, "(?=inline anchor)", 0 );
             Execute( studio, "find-next" );
-            Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection!.Direction == SelectionDirection.None && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( t => t.Tag is DocumentLocation { Side:BookSide.Revision, Path:"second.xhtml" } ).All( t => string.IsNullOrEmpty( t.SelectedText ) ),
+            Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection!.Direction == SelectionDirection.None && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( t => t.Tag is DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } ).All( t => string.IsNullOrEmpty( t.SelectedText ) ),
         "Zero-length rendered match expanded to its inline element" );
             Check( Preserved( original, before ) && Preserved( revision, after ) );
             studio.CloseTestSession();

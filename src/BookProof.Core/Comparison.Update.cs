@@ -93,6 +93,6 @@ public static partial class ComparisonEngine
         if ( previous.Before.Text != current.Before.Text || previous.Options != current.Options )
             return null;
         var anchors = current.Changes.Where( c => c.BeforeStart == selected.BeforeStart && c.BeforeLength == selected.BeforeLength && c.BeforeText == selected.BeforeText ).ToArray();
-        return anchors.Length == 1 ? anchors[ 0 ]:null;
+        return anchors.Length == 1 ? anchors[ 0 ] : null;
     }
 }

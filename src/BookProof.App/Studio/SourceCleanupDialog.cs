@@ -2,7 +2,7 @@ using Avalonia.Automation;
 
 namespace BookProof.App;
 
-internal sealed class SourceCleanupDialog:StudioDialog
+internal sealed class SourceCleanupDialog : StudioDialog
 {
     internal SourceCleanupDialog( string source )
     {

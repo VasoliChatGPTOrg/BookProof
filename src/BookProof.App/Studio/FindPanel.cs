@@ -9,7 +9,7 @@ internal sealed record FindPanelResult( string Excerpt, string Location, object 
     public override string ToString() => Location + " · " + Excerpt;
 }
 
-internal sealed class FindPanel:ToolPanel
+internal sealed class FindPanel : ToolPanel
 {
     private readonly TextBox _query, _replacement;
     private readonly ComboBox _scope, _representation;
@@ -29,7 +29,7 @@ internal sealed class FindPanel:ToolPanel
     internal bool Rendered => _representation.SelectedIndex == 1;
     internal SourceSearchOptions Settings => new( _options[ 0 ].IsChecked, _options[ 1 ].IsChecked, _options[ 2 ].IsChecked );
 
-    internal FindPanel( NameScope names, Func<string, string, string?, Button> command, Func<string, string, string, Button> icon ):base( names )
+    internal FindPanel( NameScope names, Func<string, string, string?, Button> command, Func<string, string, string, Button> icon ) : base( names )
     {
         RowDefinitions = new( "Auto,Auto,*,Auto" );
         Margin = new Thickness( 8 );
@@ -154,7 +154,7 @@ internal sealed class FindPanel:ToolPanel
         }
 
         UpdateLayout();
-        ( replace ? _replacement:_query ).Focus();
+        ( replace ? _replacement : _query ).Focus();
     }
     internal void ShowResults( FindPanelResult[] results, string status, string? detail = null )
     {
@@ -180,7 +180,7 @@ internal sealed class FindPanel:ToolPanel
         _settingResults = true;
         try
         {
-            Results.SelectedIndex = Results.SelectedIndex < 0 ? ( direction < 0 ? Results.ItemCount - 1:0 ):( Results.SelectedIndex + direction + Results.ItemCount ) % Results.ItemCount;
+            Results.SelectedIndex = Results.SelectedIndex < 0 ? ( direction < 0 ? Results.ItemCount - 1 : 0 ) : ( Results.SelectedIndex + direction + Results.ItemCount ) % Results.ItemCount;
         }
         finally
         {

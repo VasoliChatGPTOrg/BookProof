@@ -51,7 +51,7 @@ public static class BookStyles
         var managed = ReadManaged( book ).Styles;
         var result = Defaults.Select( s => managed.FirstOrDefault( m => m.Id == s.Id ) ?? Copy( s ) ).ToList();
         result.AddRange( managed.Where( s => result.All( r => r.Id != s.Id ) ) );
-        var classes = book.AllDocuments.SelectMany( d => DesignDocument.GetBlocks( d.Dom ) ).SelectMany( e => e.ClassList.Select( token => ( Token:token, Tag:e.LocalName ) ) ).GroupBy( x => x.Token, StringComparer.Ordinal ).OrderBy( g => g.Key, StringComparer.Ordinal );
+        var classes = book.AllDocuments.SelectMany( d => DesignDocument.GetBlocks( d.Dom ) ).SelectMany( e => e.ClassList.Select( token => ( Token: token, Tag: e.LocalName ) ) ).GroupBy( x => x.Token, StringComparer.Ordinal ).OrderBy( g => g.Key, StringComparer.Ordinal );
         var rules = ReadSimpleRules( book );
         foreach ( var group in classes )
         {
@@ -59,7 +59,7 @@ public static class BookStyles
             if ( result.Any( s => s.ClassName == token ) )
                 continue;
             var tags = group.Select( x => x.Tag ).Distinct( StringComparer.Ordinal ).ToArray();
-            var tag = tags.Length == 1 && Tags.Contains( tags[ 0 ] ) ? tags[ 0 ]:null;
+            var tag = tags.Length == 1 && Tags.Contains( tags[ 0 ] ) ? tags[ 0 ] : null;
             var style = new NamedStyle( "class:" + token, token, tag, token, [] );
             foreach ( var selector in new[] { "." + NamedStyle.CssIdentifier( token ), style.Selector }.Distinct() )
             {
@@ -280,7 +280,7 @@ public static class BookStyles
         {
             var css = Encoding.UTF8.GetString( bytes.AsSpan() );
             var legacy = css.StartsWith( LegacyHeader, StringComparison.Ordinal );
-            var header = legacy ? LegacyHeader:Header;
+            var header = legacy ? LegacyHeader : Header;
             if ( !css.StartsWith( header, StringComparison.Ordinal ) )
                 continue;
             var end = css.IndexOf( "\n*/", header.Length, StringComparison.Ordinal );
@@ -316,12 +316,12 @@ public static class BookStyles
         {
             Properties = s.Properties.OrderBy( p => p.Key, StringComparer.Ordinal ).ToDictionary()
         } ) ).Replace( "/", "\\u002F" );
-        return ( legacy ? LegacyHeader:Header ) + metadata + "\n*/\n\n" + string.Join( "\n\n", styles.Select( s => legacy ? s.Rule( "." + NamedStyle.CssIdentifier( s.ClassName ) ):s.Css ) ) + "\n";
+        return ( legacy ? LegacyHeader : Header ) + metadata + "\n*/\n\n" + string.Join( "\n\n", styles.Select( s => legacy ? s.Rule( "." + NamedStyle.CssIdentifier( s.ClassName ) ) : s.Css ) ) + "\n";
     }
 
     private static string NewPath( Book book )
     {
-        var directory = book.PackagePath!.Contains( '/' ) ? book.PackagePath[ .. ( book.PackagePath.LastIndexOf( '/' ) + 1 ) ]:"";
+        var directory = book.PackagePath!.Contains( '/' ) ? book.PackagePath[ .. ( book.PackagePath.LastIndexOf( '/' ) + 1 ) ] : "";
         var path = directory + "Styles/bookproof.css";
         var suffix = 1;
         while ( book.Resources.ContainsKey( path ) )

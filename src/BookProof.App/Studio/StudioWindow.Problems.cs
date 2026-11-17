@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
             }
             var book = Session.BookFor( source.Side );
             var document = book?.AllDocuments.FirstOrDefault( d => d.Path == source.Path );
-            var currentSource = document?.Serialize() ?? ( book?.Resources.TryGetValue( source.Path, out var bytes ) == true ? Book.Decode( bytes ):null );
+            var currentSource = document?.Serialize() ?? ( book?.Resources.TryGetValue( source.Path, out var bytes ) == true ? Book.Decode( bytes ) : null );
             if ( currentSource != source.Text )
             {
                 GlobalStatus.Text = "Validation source changed; run Validation before navigating this finding.";
@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
             editor.CaretOffset = offset + source.Length;
             editor.TextArea.Focus();
             RevealCodeCaret( source.Side, editor );
-            GlobalStatus.Text = source.Location + ( source.Offset.HasValue ? " · checked source selected":" · resource opened; no exact range reported" );
+            GlobalStatus.Text = source.Location + ( source.Offset.HasValue ? " · checked source selected" : " · resource opened; no exact range reported" );
         }
         catch ( Exception ex )
         {

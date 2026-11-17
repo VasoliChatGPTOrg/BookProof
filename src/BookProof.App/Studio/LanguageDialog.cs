@@ -2,18 +2,18 @@ using Avalonia.Layout;
 
 namespace BookProof.App;
 
-internal sealed class LanguageDialog:StudioDialog
+internal sealed class LanguageDialog : StudioDialog
 {
     internal LanguageDialog( string path, SourceLanguageTarget target, bool canSet )
     {
         Name = "StudioLanguageDialog";
-        Title = target.Document ? "Current HTML document language":"Element language";
+        Title = target.Document ? "Current HTML document language" : "Element language";
         Width = 540;
         Height = 460;
         MinWidth = 440;
         MinHeight = 380;
         var current = target.Language ?? target.XmlLanguage;
-        var initial = current == null ? LanguageMode.Inherit:current.Length == 0 ? LanguageMode.Unknown:LanguageMode.Tag;
+        var initial = current == null ? LanguageMode.Inherit : current.Length == 0 ? LanguageMode.Unknown : LanguageMode.Tag;
         var setting = Register( "LanguageMode", new ComboBox
         {
             ItemsSource = new[] { "Language tag", "Inherit from parent", "Unknown language (empty attributes)" },
@@ -55,7 +55,7 @@ internal sealed class LanguageDialog:StudioDialog
             var mode = ( LanguageMode ) setting.SelectedIndex;
             tag.IsEnabled = mode == LanguageMode.Tag;
             error.IsVisible = false;
-            summary.Text = mode == LanguageMode.Inherit ? "Remove this target's language attributes and use its inherited language.":mode == LanguageMode.Unknown ? "Set both language attributes to empty, explicitly marking this target's language as unknown.":"Set both lang and xml:lang on this target. Language tag casing is normalized.";
+            summary.Text = mode == LanguageMode.Inherit ? "Remove this target's language attributes and use its inherited language." : mode == LanguageMode.Unknown ? "Set both language attributes to empty, explicitly marking this target's language as unknown." : "Set both lang and xml:lang on this target. Language tag casing is normalized.";
         }
         setting.SelectionChanged += ( _, _ ) => Refresh();
         tag.PropertyChanged += ( _, args ) =>
@@ -88,7 +88,7 @@ internal sealed class LanguageDialog:StudioDialog
                     throw new InvalidDataException( "The active profile does not permit language attributes here. Inherit can remove them." );
                 }
 
-                Close( new LanguageSetting( mode, mode == LanguageMode.Tag ? BookProof.Core.LanguageTag.Normalize( ( tag.Text ?? "" ).Trim() ):null ) );
+                Close( new LanguageSetting( mode, mode == LanguageMode.Tag ? BookProof.Core.LanguageTag.Normalize( ( tag.Text ?? "" ).Trim() ) : null ) );
             }
             catch ( InvalidDataException ex )
             {
@@ -101,7 +101,7 @@ internal sealed class LanguageDialog:StudioDialog
         };
         var targetLabel = new TextBlock
         {
-            Text = ( target.Document ? "Current HTML file":"Element <" + target.Name + ">" ) + ( target.Id == null ? "":" #" + target.Id ) + $" · source {target.Line}:{target.Column}",
+            Text = ( target.Document ? "Current HTML file" : "Element <" + target.Name + ">" ) + ( target.Id == null ? "" : " #" + target.Id ) + $" · source {target.Line}:{target.Column}",
             TextTrimming = TextTrimming.CharacterEllipsis
         };
         Describe( targetLabel, targetLabel.Text );
@@ -114,7 +114,7 @@ internal sealed class LanguageDialog:StudioDialog
         Describe( file, path );
         var inherited = new TextBlock
         {
-            Text = "Inherited XHTML language: " + ( target.InheritedLanguage == null ? "none declared":target.InheritedLanguage.Length == 0 ? "unknown":target.InheritedLanguage ),
+            Text = "Inherited XHTML language: " + ( target.InheritedLanguage == null ? "none declared" : target.InheritedLanguage.Length == 0 ? "unknown" : target.InheritedLanguage ),
             TextWrapping = TextWrapping.Wrap,
             Classes = { "studio-muted" }
         };

@@ -7,9 +7,9 @@ namespace BookProof.Core;
 public sealed record TextChange( int Number, int BeforeStart, int BeforeLength, int AfterStart, int AfterLength,
     string BeforeText, string AfterText, string Fingerprint )
 {
-    public string Kind => BeforeLength == 0 ? "Added":AfterLength == 0 ? "Removed":"Changed";
-    public string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText:BeforeText );
-    private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is var t && t.Length > 68 ? t[ .. 68 ] + "…":t;
+    public string Kind => BeforeLength == 0 ? "Added" : AfterLength == 0 ? "Removed" : "Changed";
+    public string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText : BeforeText );
+    private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is var t && t.Length > 68 ? t[ .. 68 ] + "…" : t;
     public override string ToString() => Summary;
 }
 public sealed record TokenHunk( int BeforeIndex, int BeforeCount, int AfterIndex, int AfterCount );
@@ -42,7 +42,7 @@ public static partial class ComparisonEngine
         string Region( TextProjection projection, int start, int count )
         {
             var ( offset, length ) = Range( projection, start, count );
-            return count == 0 ? "":projection.Text.Substring( offset, length );
+            return count == 0 ? "" : projection.Text.Substring( offset, length );
         }
         var diffs = new Differ().CreateCustomDiffs( Region( left, l, lc ),
 Region( right, r, rc ),
@@ -92,7 +92,7 @@ text => TextProjection.Tokenize( text, options ).Select( t => t.Key ).ToArray() 
     private static ( int Start, int Length ) Range( TextProjection p, int index, int count )
     {
         if ( count == 0 )
-            return ( index < p.Tokens.Count ? p.Tokens[ index ].Start:p.Text.Length, 0 );
+            return ( index < p.Tokens.Count ? p.Tokens[ index ].Start : p.Text.Length, 0 );
         var start = p.Tokens[ index ].Start;
         return ( start, p.Tokens[ index + count - 1 ].End - start );
     }
@@ -152,7 +152,7 @@ public static class TextEditor
         {
             var a = Math.Max( 0, start - segment.Start );
             var b = Math.Min( segment.Length, start + length - segment.Start );
-            segment.Node.Data = segment.Node.Data[ .. a ] + ( first ? replacement:"" ) + segment.Node.Data[ b .. ];
+            segment.Node.Data = segment.Node.Data[ .. a ] + ( first ? replacement : "" ) + segment.Node.Data[ b .. ];
             segment.Document.Dirty = true;
             first = false;
         }

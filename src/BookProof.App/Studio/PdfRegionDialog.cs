@@ -1,6 +1,6 @@
 namespace BookProof.App;
 
-internal sealed class PdfRegionDialog:StudioDialog
+internal sealed class PdfRegionDialog : StudioDialog
 {
     internal PdfRegionDialog( PdfReferenceRegion current, int pages )
     {
@@ -69,7 +69,7 @@ internal sealed class PdfRegionDialog:StudioDialog
         {
             var valid = fields.Values.All( f => f.Value != null ) && Candidate().IsValid( pages );
             apply.IsEnabled = valid;
-            error.Text = valid ? "":"Use a nonempty rectangle completely inside the page.";
+            error.Text = valid ? "" : "Use a nonempty rectangle completely inside the page.";
         }
         var cancel = CancelButton();
         apply.Click += ( _, _ ) =>

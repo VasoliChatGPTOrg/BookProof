@@ -41,14 +41,14 @@ public sealed partial class StudioWindow
         {
             var errors = _analysis.Validation.Issues.Count( i => i.Severity == "Error" );
             var warnings = _analysis.Validation.Issues.Count( i => i.Severity == "Warning" );
-            var scope = _analysis.Validation.Original == null ? "Committed revision":"Committed revision + original semantic audit";
+            var scope = _analysis.Validation.Original == null ? "Committed revision" : "Committed revision + original semantic audit";
             text = $"{scope} · project version {_analysis.Validation.Version} · {errors} errors · {warnings} warnings";
             shortText = $"{errors} errors · {warnings} warnings";
             var pending = Session.Buffers.Where( b => b.Modified ).ToArray();
             if ( pending.Length > 0 )
             {
                 var invalid = pending.Count( b => b.Error != null );
-                text += $" · Drafts not validated ({pending.Length} pending" + ( invalid > 0 ? $", {invalid} invalid":"" ) + ")";
+                text += $" · Drafts not validated ({pending.Length} pending" + ( invalid > 0 ? $", {invalid} invalid" : "" ) + ")";
                 shortText = "Drafts not validated · last committed check: " + shortText;
                 stale = true;
             }
@@ -72,7 +72,7 @@ public sealed partial class StudioWindow
         AutomationProperties.SetName( summary, shortText );
         caption.Classes.Set( "studio-validation-stale", stale );
         summary.Classes.Set( "studio-validation-stale", stale );
-        var global = Session.Project.After == null ? "Validation: no revision":_analysis.Validation.Failure != null ? "Validation failed":_analysis.Validation.Version < 0 ? "Validation pending":Session.HasDrafts ? "Drafts unvalidated":stale ? "Validation stale":shortText;
+        var global = Session.Project.After == null ? "Validation: no revision" : _analysis.Validation.Failure != null ? "Validation failed" : _analysis.Validation.Version < 0 ? "Validation pending" : Session.HasDrafts ? "Drafts unvalidated" : stale ? "Validation stale" : shortText;
         _globalValidationText.Text = global;
         _globalValidationText.Classes.Set( "studio-validation-stale", stale );
         var help = text + ". Activate to validate committed content and open Validation. Pending drafts are retained and are not included in this check.";

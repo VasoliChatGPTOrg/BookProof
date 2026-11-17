@@ -26,12 +26,12 @@ view.SourceTabsToSpaces,
 view.SourceFolding,
 view.SourceIndentationGuides,
 view.SourceMatchBrackets );
-        var choice = SourceViewDialogOverride != null ? await SourceViewDialogOverride( current ):await new SourceViewDialog( current ).ShowDialog<SourceViewChoice?>( this );
+        var choice = SourceViewDialogOverride != null ? await SourceViewDialogOverride( current ) : await new SourceViewDialog( current ).ShowDialog<SourceViewChoice?>( this );
         if ( choice == null || _closed )
             return;
         CaptureWorkspaceReading();
-        view.SourceFontSize = double.IsFinite( choice.FontSize ) ? Math.Clamp( choice.FontSize, 8, 72 ):13;
-        view.SourceZoom = double.IsFinite( choice.Zoom ) ? Math.Clamp( choice.Zoom, .1, 5 ):1;
+        view.SourceFontSize = double.IsFinite( choice.FontSize ) ? Math.Clamp( choice.FontSize, 8, 72 ) : 13;
+        view.SourceZoom = double.IsFinite( choice.Zoom ) ? Math.Clamp( choice.Zoom, .1, 5 ) : 1;
         view.ShowSourceOverview = choice.Overview;
         view.SourceWordWrap = choice.WordWrap;
         view.SourceIndentationSize = Math.Clamp( choice.IndentationSize, 2, 8 );
@@ -55,18 +55,18 @@ view.SourceMatchBrackets );
         var side = State.ActiveSide;
         var paper = DocumentPresentation.Normalize( State.PresentationFor( side ) );
         var zoom = State.ViewFor( side, State.ActivePath! ).Zoom;
-        var choice = reset ? new PresentationChoice( new(), 1 ):PresentationDialogOverride != null ? await PresentationDialogOverride( paper, zoom ):await new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( this );
+        var choice = reset ? new PresentationChoice( new(), 1 ) : PresentationDialogOverride != null ? await PresentationDialogOverride( paper, zoom ) : await new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( this );
         if ( choice == null || _closed )
             return;
         CaptureWorkspaceReading();
         State.Presentations[ side ] = DocumentPresentation.Normalize( choice.Paper );
         foreach ( var resource in Session.BookFor( side )!.GetResourceCatalog().Where( r => r.IsText ) )
         {
-            State.ViewFor( side, resource.Path ).Zoom = double.IsFinite( choice.Zoom ) ? Math.Clamp( choice.Zoom, .1, 5 ):1;
+            State.ViewFor( side, resource.Path ).Zoom = double.IsFinite( choice.Zoom ) ? Math.Clamp( choice.Zoom, .1, 5 ) : 1;
         }
 
         await RefreshLiveAsync( false );
-        GlobalStatus.Text = reset ? "Document paper and zoom reset":"Document view preferences updated · EPUB content unchanged";
+        GlobalStatus.Text = reset ? "Document paper and zoom reset" : "Document view preferences updated · EPUB content unchanged";
     }
 
     private bool _updatingZoom;
@@ -87,13 +87,13 @@ view.SourceMatchBrackets );
         _updatingZoom = true;
         try
         {
-            var available = State.PdfFocused ? Session.Project.PdfBytes != null:State.ActivePath != null && Session.BookFor( State.ActiveSide ) != null;
-            var zoom = State.PdfFocused ? _livePdfZoom:State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Zoom:1;
+            var available = State.PdfFocused ? Session.Project.PdfBytes != null : State.ActivePath != null && Session.BookFor( State.ActiveSide ) != null;
+            var zoom = State.PdfFocused ? _livePdfZoom : State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
             ZoomSlider.IsEnabled = available && !FileWriteInProgress;
-            ZoomSlider.Maximum = Math.Max( State.PdfFocused ? 400:500, Math.Ceiling( zoom * 100 ) );
+            ZoomSlider.Maximum = Math.Max( State.PdfFocused ? 400 : 500, Math.Ceiling( zoom * 100 ) );
             ZoomSlider.Value = zoom * 100;
             ZoomLabel.Text = Math.Round( zoom * 100 ).ToString( CultureInfo.InvariantCulture ) + "%";
-            var label = ( State.PdfFocused ? "PDF":State.ActiveSide.ToString() ) + " zoom · " + ZoomLabel.Text;
+            var label = ( State.PdfFocused ? "PDF" : State.ActiveSide.ToString() ) + " zoom · " + ZoomLabel.Text;
             Describe( ZoomSlider, label );
             AutomationProperties.SetName( ZoomLabel, label );
         }

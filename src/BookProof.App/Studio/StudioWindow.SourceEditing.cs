@@ -48,7 +48,7 @@ public sealed partial class StudioWindow
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         var source = buffer.Draft;
         var revision = buffer.Revision;
-        var preview = CleanupDialogOverride != null ? await CleanupDialogOverride( source ):await new SourceCleanupDialog( source ).ShowDialog<SourceCleanupPreview?>( this );
+        var preview = CleanupDialogOverride != null ? await CleanupDialogOverride( source ) : await new SourceCleanupDialog( source ).ShowDialog<SourceCleanupPreview?>( this );
         if ( preview == null || _closed )
             return;
         if ( !ReferenceEquals( session, Session ) || buffer.Revision != revision || State.ActiveSide != BookSide.Revision || State.ActivePath != buffer.Path || _pdfFocused || FileWriteInProgress )
@@ -86,7 +86,7 @@ public sealed partial class StudioWindow
         if ( command != "source-unwrap" )
         {
             var wrap = command == "source-wrap";
-            tag = SourceTagDialogOverride != null ? await SourceTagDialogOverride( wrap ):await new SourceTagDialog( wrap ).ShowDialog<string?>( this );
+            tag = SourceTagDialogOverride != null ? await SourceTagDialogOverride( wrap ) : await new SourceTagDialog( wrap ).ShowDialog<string?>( this );
             if ( tag == null || _closed )
                 return;
         }
@@ -132,7 +132,7 @@ public sealed partial class StudioWindow
         foreach ( var ( title, id ) in new[]
         {
             ( "Go to line and column…", "source-go-line" ),
-            ( css ? "Go to matching CSS bracket":"Go to matching XML tag", css ? "source-match-bracket":"source-match-tag" ),
+            ( css ? "Go to matching CSS bracket" : "Go to matching XML tag", css ? "source-match-bracket" : "source-match-tag" ),
             ( "Open local reference", "source-open-reference" ),
             ( "Find in current source…", "source-find" ),
             ( "Replace in current source…", "source-replace" )
@@ -194,7 +194,7 @@ public sealed partial class StudioWindow
     }
 
     internal CompletionWindow? ActiveSourceCompletion { get; private set; }
-    private sealed class SourceCompletionData( SourceCompletionEntry entry, Action<ISegment, SourceCompletionEntry> insert ):ICompletionData
+    private sealed class SourceCompletionData( SourceCompletionEntry entry, Action<ISegment, SourceCompletionEntry> insert ) : ICompletionData
     {
         public IImage? Image => null;
         public string Text => entry.Text;
@@ -264,7 +264,7 @@ public sealed partial class StudioWindow
         };
         editor.TextArea.Focus();
         window.Show();
-        GlobalStatus.Text = result.Context + " · " + result.Entries.Count + " local suggestions" + ( result.Total > result.Entries.Count ? $" of {result.Total}; type more to narrow":"" ) + " · Enter/Tab inserts, Escape cancels";
+        GlobalStatus.Text = result.Context + " · " + result.Entries.Count + " local suggestions" + ( result.Total > result.Entries.Count ? $" of {result.Total}; type more to narrow" : "" ) + " · Enter/Tab inserts, Escape cancels";
     }
     private void AttachSourceCompletion( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
     {
@@ -302,7 +302,7 @@ ParagraphSelection? Paragraph );
     {
         if ( Mockup || Session == null )
             return "Open a live revision XHTML resource first.";
-        if ( _pdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub:true } book || !book.AllDocuments.Any( item => item.Path == State.ActivePath ) )
+        if ( _pdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub: true } book || !book.AllDocuments.Any( item => item.Path == State.ActivePath ) )
             return "Select a writable revision XHTML resource first.";
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         if ( buffer.Error != null )
@@ -315,7 +315,7 @@ ParagraphSelection? Paragraph );
         {
             return ex.Message;
         }
-        if ( !document && !LanguageUsesCode && ( StyleSelection is not { Side:BookSide.Revision } selection || selection.Path != buffer.Path || selection.Revision != buffer.Revision ) )
+        if ( !document && !LanguageUsesCode && ( StyleSelection is not { Side: BookSide.Revision } selection || selection.Path != buffer.Path || selection.Revision != buffer.Revision ) )
             return "Select a revision paragraph in Design, or place the Code caret in an element.";
         return null;
     }
@@ -342,7 +342,7 @@ ParagraphSelection? Paragraph );
         return button;
     }
     private bool CurrentLanguageContext( LanguageContext context, bool document ) => !_closed && !FileWriteInProgress && !_pdfFocused && ReferenceEquals( Session, context.Session ) && ReferenceEquals( Session.Project.After, context.Book ) && State.ActiveSide == BookSide.Revision && State.ActivePath == context.Buffer.Path && State.Editor == context.Editor && context.Buffer.Revision == context.Revision && context.Buffer.Draft == context.Text && ValidationProfileKey() == context.Profile &&
-        ( document || ( context.Code != null ? LanguageUsesCode && Views.IsCurrent( context.Buffer, context.Code ) && context.Code.CaretOffset == context.Caret && context.Code.SelectionStart == context.Start && context.Code.SelectionLength == context.Length:!LanguageUsesCode && StyleSelection == context.Paragraph ) );
+        ( document || ( context.Code != null ? LanguageUsesCode && Views.IsCurrent( context.Buffer, context.Code ) && context.Code.CaretOffset == context.Caret && context.Code.SelectionStart == context.Start && context.Code.SelectionLength == context.Length : !LanguageUsesCode && StyleSelection == context.Paragraph ) );
     private async Task EditLanguageAsync( bool document )
     {
         if ( LanguageUnavailable( document ) is { } reason )
@@ -352,8 +352,8 @@ ParagraphSelection? Paragraph );
         }
         CancelSynchronization();
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
-        var code = LanguageUsesCode ? Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path ):null;
-        var selection = code == null ? default:SourceSelection.Capture( code );
+        var code = LanguageUsesCode ? Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path ) : null;
+        var selection = code == null ? default : SourceSelection.Capture( code );
         var anchor = selection.Anchor;
         var active = selection.Active;
         var paragraph = StyleSelection;
@@ -393,7 +393,7 @@ paragraph );
         }
         var profile = ValidationProfile.FromJson( context.Profile );
         var canSet = profile.AllowedElements.Contains( target.LocalName ) && profile.AllowedAttributes.Contains( "lang" ) && profile.AllowedAttributes.Contains( "xml:lang" );
-        var choice = LanguageDialogOverride != null ? await LanguageDialogOverride( target ):await new LanguageDialog( buffer.Path, target, canSet ).ShowDialog<LanguageSetting?>( this );
+        var choice = LanguageDialogOverride != null ? await LanguageDialogOverride( target ) : await new LanguageDialog( buffer.Path, target, canSet ).ShowDialog<LanguageSetting?>( this );
         if ( choice == null )
         {
             GlobalStatus.Text = "Language edit canceled.";
@@ -431,6 +431,6 @@ paragraph );
 
         UpdateDocumentStatus();
         UpdateStyleInspector();
-        GlobalStatus.Text = ( document ? "Current HTML document":"Element <" + target.Name + ">" ) + " language updated in the active draft · Undo restores it";
+        GlobalStatus.Text = ( document ? "Current HTML document" : "Element <" + target.Name + ">" ) + " language updated in the active draft · Undo restores it";
     }
 }

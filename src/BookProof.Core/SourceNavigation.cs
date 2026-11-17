@@ -20,7 +20,7 @@ public static class SourceNavigation
         }
 
         var start = lines[ line - 1 ];
-        var end = line < lines.Length ? lines[ line ]:source.Length;
+        var end = line < lines.Length ? lines[ line ] : source.Length;
         while ( end > start && source[ end - 1 ] is '\r' or '\n' )
         {
             end --;
@@ -60,8 +60,8 @@ public static class SourceNavigation
                 continue;
             var closing = caret >= element.CloseStart && caret < element.End;
             var tag = closing || caret >= element.Start && caret < element.OpenEnd;
-            Choose( new( closing ? new( element.Start, element.OpenEnd - element.Start ):new( element.CloseStart, element.End - element.CloseStart ), element.Name, false ),
-tag ? 0:1,
+            Choose( new( closing ? new( element.Start, element.OpenEnd - element.Start ) : new( element.CloseStart, element.End - element.CloseStart ), element.Name, false ),
+tag ? 0 : 1,
 element.End - element.Start );
         }
         return result ?? throw new InvalidDataException( "Place the caret inside an XML element or tag." );
@@ -121,13 +121,13 @@ element.End - element.Start );
 
         var parts = reference.Split( '#', 2 );
         var raw = parts[ 0 ].Split( '?', 2 )[ 0 ];
-        var path = raw.Length == 0 ? from:Book.ResolvePath( from, parts[ 0 ] );
+        var path = raw.Length == 0 ? from : Book.ResolvePath( from, parts[ 0 ] );
         if ( !book.Resources.ContainsKey( path ) )
         {
             throw new InvalidDataException( "Reference target is not a resource in this loaded book: " + path );
         }
 
-        var fragment = parts.Length == 2 && parts[ 1 ].Length > 0 ? Uri.UnescapeDataString( parts[ 1 ] ):null;
+        var fragment = parts.Length == 2 && parts[ 1 ].Length > 0 ? Uri.UnescapeDataString( parts[ 1 ] ) : null;
         return new( path, fragment );
     }
     public static SourceSpan FindId( string source, string id, bool html = false, CancellationToken ct = default )
@@ -149,7 +149,7 @@ element.End - element.Start );
         ct.ThrowIfCancellationRequested();
         if ( matches.Count != 1 )
         {
-            throw new InvalidDataException( matches.Count == 0 ? "The fragment ID is missing in the current target source: " + id:"The fragment ID is ambiguous in the current target source: " + id );
+            throw new InvalidDataException( matches.Count == 0 ? "The fragment ID is missing in the current target source: " + id : "The fragment ID is ambiguous in the current target source: " + id );
         }
 
         var start = matches[ 0 ];
@@ -221,9 +221,9 @@ element.End - element.Start );
                     index ++;
                 }
 
-                var quote = index < end && source[ index ] is '\'' or '"' ? source[ index ++ ]:'\0';
+                var quote = index < end && source[ index ] is '\'' or '"' ? source[ index ++ ] : '\0';
                 var start = index;
-                while ( index < end && ( quote != '\0' ? source[ index ] != quote:!char.IsWhiteSpace( source[ index ] ) && source[ index ] != '>' ) )
+                while ( index < end && ( quote != '\0' ? source[ index ] != quote : !char.IsWhiteSpace( source[ index ] ) && source[ index ] != '>' ) )
                 {
                     index ++;
                 }
@@ -271,7 +271,7 @@ name );
             if ( source.AsSpan( index ).StartsWith( "/*" ) )
             {
                 var commentEnd = source.IndexOf( "*/", index + 2, StringComparison.Ordinal );
-                index = commentEnd < 0 ? source.Length:commentEnd + 2;
+                index = commentEnd < 0 ? source.Length : commentEnd + 2;
                 continue;
             }
             if ( source[ index ] is '\'' or '"' )
@@ -286,7 +286,7 @@ name );
                 index ++;
                 continue;
             }
-            index += import ? 7:4;
+            index += import ? 7 : 4;
             while ( index < source.Length && char.IsWhiteSpace( source[ index ] ) )
             {
                 index ++;
@@ -294,10 +294,10 @@ name );
 
             if ( import && ( index >= source.Length || source[ index ] is not ( '\'' or '"' ) ) )
                 continue;
-            var quote = index < source.Length && source[ index ] is '\'' or '"' ? source[ index ++ ]:'\0';
+            var quote = index < source.Length && source[ index ] is '\'' or '"' ? source[ index ++ ] : '\0';
             var start = index;
             var escaped = false;
-            while ( index < source.Length && ( quote != '\0' ? source[ index ] != quote:source[ index ] != ')' && !char.IsWhiteSpace( source[ index ] ) ) )
+            while ( index < source.Length && ( quote != '\0' ? source[ index ] != quote : source[ index ] != ')' && !char.IsWhiteSpace( source[ index ] ) ) )
             {
                 if ( source[ index ] == '\\' )
                 {
@@ -336,7 +336,7 @@ name );
                     throw new InvalidDataException( "CSS-escaped URLs require explicit resource navigation in Book." );
                 }
 
-                return new( source[ start .. end ], new( start, end - start ), import ? "CSS import":"CSS URL" );
+                return new( source[ start .. end ], new( start, end - start ), import ? "CSS import" : "CSS URL" );
             }
         }
         throw new InvalidDataException( "Place the caret inside a complete CSS url(...) or quoted @import reference." );

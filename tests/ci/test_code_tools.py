@@ -142,6 +142,25 @@ get; set;
             if line.strip() in ('Children =', 'Classes ='):
                 self.assertEqual(len(line) - len(line.lstrip()), len(lines[index + 1]) - len(lines[index + 1].lstrip()))
 
+    def test_ternary_colons_are_spaced_without_changing_namespace_or_named_separators(self):
+        path = self.baseline('''class Sample:Base {
+global::System.String Caption(bool original,bool invalid)=>original?invalid?"Read-only · Invalid source":"Read-only":"Editable";
+void Call(){Run(name: "value");}
+string Literal = "line:column";
+}''')
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = path.read_text()
+        self.assertIn('original ? invalid ? "Read-only · Invalid source" : "Read-only" : "Editable"', text)
+        self.assertIn('global::System.String', text)
+        self.assertIn('class Sample : Base', text)
+        self.assertIn('Run( name: "value" )', text)
+        self.assertIn('"line:column"', text)
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        result = self.style()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
     def test_short_collections_stay_inline_without_flattening_comments_or_control_bodies(self):
         path = self.baseline('''class Sample {
 List<int> Lines = new List<int>

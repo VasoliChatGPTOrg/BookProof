@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
             return EditorView.Design;
         if ( !Views[ side ].Editors.ContainsKey( path ) )
             return EditorView.Design;
-        return !HasSplit( side, path ) ? EditorView.Code:State.ViewFor( side, path ).ActiveSubview;
+        return !HasSplit( side, path ) ? EditorView.Code : State.ViewFor( side, path ).ActiveSubview;
     }
     private void ActivateRenderedSubview( BookSide side, string path, EditorView renderer )
     {
@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         if ( _rendering || _restoringLocations )
             return;
         _bookRevealReads.Remove( side );
-        view.Editor = HasSplit( side, path ) ? EditorView.Split:renderer;
+        view.Editor = HasSplit( side, path ) ? EditorView.Split : renderer;
         ActivateBookSource( side, path );
         UpdateActiveDocumentTabs();
     }
@@ -47,9 +47,9 @@ public sealed partial class StudioWindow
         }
         State.SplitScrollLinks[ State.ActiveSide ] = !State.IsSplitScrollLinked( State.ActiveSide );
         UpdateSyncControls();
-        GlobalStatus.Text = State.IsSplitScrollLinked( State.ActiveSide ) ? "Code and Design scrolling linked for this source":"Code and Design scroll independently for this source";
+        GlobalStatus.Text = State.IsSplitScrollLinked( State.ActiveSide ) ? "Code and Design scrolling linked for this source" : "Code and Design scroll independently for this source";
     }
-    private string? SplitScrollingUnavailable() => _pdfFocused || State.ActivePath is not { } path || !HasSplit( State.ActiveSide, path ) ? "Use Split in a book source to link its Code and Design viewports.":null;
+    private string? SplitScrollingUnavailable() => _pdfFocused || State.ActivePath is not { } path || !HasSplit( State.ActiveSide, path ) ? "Use Split in a book source to link its Code and Design viewports." : null;
 
     private void FollowSplitViewport( ReadingPosition reading, EditorView from )
     {
@@ -121,13 +121,13 @@ false );
                 UpdateLayout();
                 var textView = code.TextArea.TextView;
                 var point = textView.GetVisualPosition( new TextViewPosition( position.Line, position.Column ), VisualYPosition.LineTop );
-                if ( Views[ side ].CodeScroll is { Content:Control content } outer && textView.TranslatePoint( point - textView.ScrollOffset, content ) is { } translated )
+                if ( Views[ side ].CodeScroll is { Content: Control content } outer && textView.TranslatePoint( point - textView.ScrollOffset, content ) is { } translated )
                 {
                     outer.Offset = new( Math.Max( 0, translated.X - outer.Viewport.Width / 2 ), Math.Max( 0, translated.Y + fraction * textView.DefaultLineHeight ) );
                 }
                 else
                 {
-                    SetSourceViewport( code, y:point.Y + fraction * textView.DefaultLineHeight );
+                    SetSourceViewport( code, y: point.Y + fraction * textView.DefaultLineHeight );
                 }
 
                 StoreRendererReading( new( SourceLocation( buffer, raw.Value ), fraction ), EditorView.Code, false );
@@ -148,9 +148,9 @@ false );
         var line = code.Document.GetLineByOffset( offset ).LineNumber;
         var y = ( line - 1 + reading.Fraction ) * code.TextArea.TextView.DefaultLineHeight;
         var x = State.ViewFor( side, reading.Location.Path ).SourceHorizontalOffset;
-        if ( Views[ side ].CodeScroll is { Content:Control content } outer )
+        if ( Views[ side ].CodeScroll is { Content: Control content } outer )
         {
-            SetSourceViewport( code, x:0 );
+            SetSourceViewport( code, x: 0 );
             outer.Offset = new( x, ( code.TranslatePoint( default, content )?.Y ?? 0 ) + y );
         }
         else
@@ -164,7 +164,7 @@ false );
             return;
         var location = reading.Location;
         var view = State.ViewFor( side, location.Path );
-        var semantic = location.BlockIndex == null && location.ElementId == null && view.Position is { BlockIndex:not null } caret ? caret:location;
+        var semantic = location.BlockIndex == null && location.ElementId == null && view.Position is { BlockIndex: not null } caret ? caret : location;
         var index = semantic.BlockIndex;
         if ( index == null && Session.Open( side, location.Path ).Error == null )
         {

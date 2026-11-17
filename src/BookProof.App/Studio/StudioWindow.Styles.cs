@@ -28,11 +28,11 @@ public sealed partial class StudioWindow
                 {
                     new TextBlock
                     {
-                        Text = style.Id == "heading-1" ? "AaBb":"AaBbCc",
+                        Text = style.Id == "heading-1" ? "AaBb" : "AaBbCc",
                         FontFamily = StylePresentation.Font( style.Properties.GetValueOrDefault( "font-family" ) ),
                         FontSize = Math.Clamp( StylePresentation.Length( style.Properties.GetValueOrDefault( "font-size" ), 14 ), 12, 21 ),
-                        FontWeight = style.Properties.GetValueOrDefault( "font-weight" ) == "bold" ? FontWeight.Bold:FontWeight.Normal,
-                        FontStyle = style.Properties.GetValueOrDefault( "font-style" ) == "italic" ? FontStyle.Italic:FontStyle.Normal
+                        FontWeight = style.Properties.GetValueOrDefault( "font-weight" ) == "bold" ? FontWeight.Bold : FontWeight.Normal,
+                        FontStyle = style.Properties.GetValueOrDefault( "font-style" ) == "italic" ? FontStyle.Italic : FontStyle.Normal
                     },
                     new TextBlock
                     {
@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
 
     private void UpdateStyleCatalog()
     {
-        var catalog = Session.Project.After is { } book ? BookStyles.Catalog( book ):BookStyles.Defaults;
+        var catalog = Session.Project.After is { } book ? BookStyles.Catalog( book ) : BookStyles.Defaults;
         UpdateStyleInspector();
         this.FindControl<ContentControl>( "StudioStyleGallery" )!.Content = StyleGalleryContent( catalog );
     }
@@ -168,12 +168,12 @@ public sealed partial class StudioWindow
             }
 
             var choice = this.FindControl<ComboBox>( "StudioInspectorStyle" )!;
-            var catalog = Session.Project.After is { } revision ? BookStyles.Catalog( revision ):BookStyles.Defaults;
+            var catalog = Session.Project.After is { } revision ? BookStyles.Catalog( revision ) : BookStyles.Defaults;
             choice.ItemsSource = catalog;
             choice.SelectedItem = null;
             choice.IsEnabled = false;
             var selection = StyleSelection;
-            var buffer = selection == null ? null:Session.Buffers.FirstOrDefault( b => b.Side == selection.Side && b.Path == selection.Path );
+            var buffer = selection == null ? null : Session.Buffers.FirstOrDefault( b => b.Side == selection.Side && b.Path == selection.Path );
             if ( selection == null || buffer == null || buffer.Revision != selection.Revision || _pdfFocused || State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
             {
                 this.FindControl<TextBlock>( "StudioParagraphSelection" )!.Text = "Select a paragraph in Design or place the Code caret inside one.";
@@ -198,15 +198,15 @@ public sealed partial class StudioWindow
             var element = model.Blocks[ selection.Index ];
             var formatting = model.Formatting( element );
             var location = State.ViewFor( selection.Side, selection.Path ).Position;
-            var inspectedOffset = location == null ? null:location.SourceOffset ?? model.SourceOffsetAtLocation( location, State.ViewFor( selection.Side, selection.Path ).Selection?.Direction == SelectionDirection.Forward );
-            var inspected = inspectedOffset is { } offset ? model.ElementAtSourceOffset( offset ):null;
+            var inspectedOffset = location == null ? null : location.SourceOffset ?? model.SourceOffsetAtLocation( location, State.ViewFor( selection.Side, selection.Path ).Selection?.Direction == SelectionDirection.Forward );
+            var inspected = inspectedOffset is { } offset ? model.ElementAtSourceOffset( offset ) : null;
             if ( inspected == null || inspected != element && !inspected.Ancestors<IElement>().Contains( element ) )
             {
                 inspected = element;
             }
 
             var style = catalog.FirstOrDefault( s => element.ClassList.Contains( s.ClassName ) );
-            _selectedStyleId = style?.Id ?? ( element.LocalName is "h1" or "h2" or "h3" or "h4" or "h5" or "h6" ? "heading-" + element.LocalName[ 1 ]:element.LocalName == "blockquote" ? "quote":"body" );
+            _selectedStyleId = style?.Id ?? ( element.LocalName is "h1" or "h2" or "h3" or "h4" or "h5" or "h6" ? "heading-" + element.LocalName[ 1 ] : element.LocalName == "blockquote" ? "quote" : "body" );
             foreach ( var control in Commands.GetValueOrDefault( "apply-style-choice" ) ?? [] )
             {
                 if ( control is ComboBox all )
@@ -217,7 +217,7 @@ public sealed partial class StudioWindow
 
             choice.SelectedItem = catalog.FirstOrDefault( s => s.Id == _selectedStyleId );
             choice.IsEnabled = selection.Side == BookSide.Revision && buffer.Error == null;
-            this.FindControl<TextBlock>( "StudioParagraphSelection" )!.Text = $"{selection.Side} · paragraph {selection.Index + 1}" + ( style == null ? " · no named class":"" ) + ( inspected != element ? " · element " + inspected.LocalName:"" );
+            this.FindControl<TextBlock>( "StudioParagraphSelection" )!.Text = $"{selection.Side} · paragraph {selection.Index + 1}" + ( style == null ? " · no named class" : "" ) + ( inspected != element ? " · element " + inspected.LocalName : "" );
             this.FindControl<TextBlock>( "StudioParagraphFont" )!.Text = formatting.GetValueOrDefault( "font-family" ) ?? "Inherited";
             this.FindControl<TextBlock>( "StudioParagraphSize" )!.Text = formatting.GetValueOrDefault( "font-size" ) ?? "Inherited";
             this.FindControl<TextBlock>( "StudioParagraphSpacing" )!.Text = formatting.GetValueOrDefault( "line-height" ) ?? "Inherited";
@@ -238,7 +238,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private bool CanApplyNamedStyle() => Session != null && !_pdfFocused && StyleSelection is { Side:BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error == null );
+    private bool CanApplyNamedStyle() => Session != null && !_pdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error == null );
 
     private async Task ApplySelectedStyleAsync( string id )
     {
@@ -278,7 +278,7 @@ public sealed partial class StudioWindow
                 Tag = style.Tag ?? "p"
             };
         }
-        var selected = StyleDialogOverride != null ? await StyleDialogOverride( style ):await new StyleEditorDialog( style, create ).ShowDialog<NamedStyle?>( this );
+        var selected = StyleDialogOverride != null ? await StyleDialogOverride( style ) : await new StyleEditorDialog( style, create ).ShowDialog<NamedStyle?>( this );
         if ( selected == null )
             return;
         var selection = StyleSelection;

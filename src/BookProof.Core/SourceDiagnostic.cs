@@ -38,7 +38,7 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
         }
 
         var index = Math.Clamp( line - 1, 0, starts.Count - 1 );
-        var end = index + 1 < starts.Count ? starts[ index + 1 ]:source.Length;
+        var end = index + 1 < starts.Count ? starts[ index + 1 ] : source.Length;
         while ( end > starts[ index ] && source[ end - 1 ] is '\r' or '\n' )
         {
             end --;
@@ -58,7 +58,7 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
 
         if ( finish == offset && offset < source.Length )
         {
-            finish = offset + ( char.IsHighSurrogate( source[ offset ] ) && offset + 1 < source.Length && char.IsLowSurrogate( source[ offset + 1 ] ) ? 2:1 );
+            finish = offset + ( char.IsHighSurrogate( source[ offset ] ) && offset + 1 < source.Length && char.IsLowSurrogate( source[ offset + 1 ] ) ? 2 : 1 );
         }
 
         return new( offset, finish - offset, index + 1, offset - starts[ index ] + 1, rule, message );

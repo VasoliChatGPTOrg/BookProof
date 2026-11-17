@@ -13,7 +13,7 @@ bool TabsToSpaces = true,
 bool Folding = false,
 bool Guides = false,
 bool MatchBrackets = true );
-internal sealed class SourceViewDialog:StudioDialog
+internal sealed class SourceViewDialog : StudioDialog
 {
     internal SourceViewDialog( SourceViewChoice current )
     {
@@ -22,10 +22,10 @@ internal sealed class SourceViewDialog:StudioDialog
         Height = 650;
         MinHeight = 420;
         MinWidth = 420;
-        T Field<T>( string name, T field ) where T:Control
+        T Field<T>( string name, T field ) where T : Control
         {
             Register( name, field );
-            AutomationProperties.SetName( field, field is ContentControl { Content:string label } ? label:name switch
+            AutomationProperties.SetName( field, field is ContentControl { Content: string label } ? label : name switch
             {
                 "SourceFontSize" => "Code font size",
                 "SourceZoom" => "Code scale percent",
@@ -50,7 +50,7 @@ internal sealed class SourceViewDialog:StudioDialog
         var layout = Field( "SourceLayout", new ComboBox
         {
             ItemsSource = new[] { "Code beside Design", "Code above Design" },
-            SelectedIndex = current.Stacked ? 1:0,
+            SelectedIndex = current.Stacked ? 1 : 0,
             HorizontalAlignment = HorizontalAlignment.Stretch
         } );
         var overview = Field( "SourceOverview", new CheckBox
@@ -109,7 +109,7 @@ new ComboBox
                 layout.SelectedIndex == 1,
                 overview.IsChecked == true,
                 wrap.IsChecked == true,
-                indent.SelectedItem is int size ? size:4,
+                indent.SelectedItem is int size ? size : 4,
                 spaces.IsChecked == true,
                 folding.IsChecked == true,
                 guides.IsChecked == true,

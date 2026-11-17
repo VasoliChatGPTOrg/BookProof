@@ -8,7 +8,7 @@ using System.Text.Json;
 namespace BookProof.App;
 
 /// <summary>The new native workspace. The mockup entry point has no book actions.</summary>
-public sealed partial class StudioWindow:Window
+public sealed partial class StudioWindow : Window
 {
     internal readonly Dictionary<string, List<Control>> Commands = new( StringComparer.Ordinal );
     private readonly NameScope _names = new();
@@ -48,7 +48,7 @@ public sealed partial class StudioWindow:Window
         State = WorkspaceState.ForPreview( screen );
         Mockup = mockup;
         NameScope.SetNameScope( this, _names );
-        Title = mockup ? "BookProof · Design preview":"BookProof";
+        Title = mockup ? "BookProof · Design preview" : "BookProof";
         Width = 1480;
         Height = 960;
         MinWidth = 980;
@@ -153,7 +153,7 @@ Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus =
 
     private void UpdateAppearanceStatus()
     {
-        AppearanceStatus.Text = ActualThemeVariant == ThemeVariant.Dark ? "Dark":"Light";
+        AppearanceStatus.Text = ActualThemeVariant == ThemeVariant.Dark ? "Dark" : "Light";
         ToolTip.SetTip( AppearanceStatus, "App appearance: " + StudioAppearance.Current );
     }
 
@@ -314,7 +314,7 @@ new StackPanel
             Header = "Book",
             Content = tree
         } );
-        tabs.SelectedIndex = State.Mode == WorkMode.Edit ? 1:0;
+        tabs.SelectedIndex = State.Mode == WorkMode.Edit ? 1 : 0;
         return Surface( tabs );
     }
 
@@ -557,7 +557,7 @@ new ScrollViewer
             Header = "PDF alignment",
             Content = BuildPdfAlignmentPanel()
         } );
-        tabs.SelectedIndex = State.Mode == WorkMode.Edit ? 1:0;
+        tabs.SelectedIndex = State.Mode == WorkMode.Edit ? 1 : 0;
         return tabs;
     }
 
@@ -638,7 +638,7 @@ new ScrollViewer
     }
     private Control CodePreview( bool original = false ) => new TextBox
     {
-        Text = original ? SampleSource.Replace( Preview.RevisedWord, Preview.OriginalWord ):SampleSource,
+        Text = original ? SampleSource.Replace( Preview.RevisedWord, Preview.OriginalWord ) : SampleSource,
         IsReadOnly = true,
         AcceptsReturn = true,
         AcceptsTab = true,
@@ -672,7 +672,7 @@ new ScrollViewer
         {
             ColumnDefinitions = new( "Auto,*,Auto" )
         };
-        var sourceIcon = Glyph( title.Contains( "ORIGINAL" ) ? "lock":title == "HTML SOURCE" ? "code":"edit" );
+        var sourceIcon = Glyph( title.Contains( "ORIGINAL" ) ? "lock" : title == "HTML SOURCE" ? "code" : "edit" );
         header.Children.Add( Row( sourceIcon, Text( title, "strong" ) ) );
         var file = ChromeText( filename, "muted" );
         file.Classes.Add( "studio-source-filename" );
@@ -723,7 +723,7 @@ new ScrollViewer
         Place( grid, content, 1 );
         return Surface( grid );
     }
-    internal T Named<T>( string name, T control ) where T:Control
+    internal T Named<T>( string name, T control ) where T : Control
     {
         control.Name = name;
         _names.Register( name, control );
@@ -745,7 +745,7 @@ new ScrollViewer
             Padding = new Thickness( 8, 5 ),
             MinHeight = 30,
             VerticalAlignment = VerticalAlignment.Center,
-            Classes = { primary ? "studio-primary":"studio-command" }
+            Classes = { primary ? "studio-primary" : "studio-command" }
         };
         if ( id is "open-revision" or "previous" or "next" or "reviewed" )
         {
@@ -762,7 +762,7 @@ new ScrollViewer
             button.Classes.Add( "studio-danger-command" );
         }
 
-        button.Content = icon == null ? Text( label ):Row( Glyph( icon ), Text( label ) );
+        button.Content = icon == null ? Text( label ) : Row( Glyph( icon ), Text( label ) );
         Describe( button, label );
         Track( id, button );
         if ( _actionsAttached )

@@ -204,7 +204,7 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
     {
         var context = BrowsingContext.New( Configuration.Default.WithCss() ); // No loader: never performs network requests.
         var dom = await context.OpenAsync( r => r.Content( html ).Header( "Content-Type", "text/html; charset=utf-8" ).Address( "https://bookproof.invalid/" + path ), ct );
-        ( inSpine ? Documents:AuxiliaryDocuments ).Add( new ContentDocument
+        ( inSpine ? Documents : AuxiliaryDocuments ).Add( new ContentDocument
         {
             Path = path,
             OriginalHtml = html,
@@ -247,7 +247,7 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
         var root = System.IO.Path.GetDirectoryName( System.IO.Path.GetFullPath( sourcePath ) )!;
         foreach ( var element in Documents[ 0 ].Dom.QuerySelectorAll( "link[href],img[src]" ) )
         {
-            var href = element.GetAttribute( element.LocalName == "link" ? "href":"src" ) ?? "";
+            var href = element.GetAttribute( element.LocalName == "link" ? "href" : "src" ) ?? "";
             if ( IsRemote( href ) || href.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) )
                 continue;
             var key = ResolvePath( Name, href );
@@ -261,7 +261,7 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
         }
     }
 
-    public Task<byte[]> ExportBytesAsync( CancellationToken ct = default ) => BookSnapshot.Capture( this, ct:ct ).ExportAsync( ct );
+    public Task<byte[]> ExportBytesAsync( CancellationToken ct = default ) => BookSnapshot.Capture( this, ct: ct ).ExportAsync( ct );
 
     // These readers never expose or mutate immutable backing storage.
     private static byte[] Storage( ImmutableArray<byte> bytes ) => ImmutableCollectionsMarshal.AsArray( bytes )
@@ -295,14 +295,14 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
         Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
         var header = Encoding.Latin1.GetString( bytes.AsSpan( 0, Math.Min( 4096, bytes.Length ) ) );
         var declaration = Regex.Match( header, "(?:encoding\\s*=\\s*['\"]|charset\\s*=\\s*['\"]?)([a-zA-Z0-9_-]+)", RegexOptions.IgnoreCase );
-        var encoding = declaration.Success ? Encoding.GetEncoding( declaration.Groups[ 1 ].Value, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback ):new UTF8Encoding( false, true );
+        var encoding = declaration.Success ? Encoding.GetEncoding( declaration.Groups[ 1 ].Value, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback ) : new UTF8Encoding( false, true );
         return new StreamReader( new MemoryStream( bytes ), encoding, true );
     }
     public static bool IsRemote( string value ) => value.StartsWith( "//" ) || ( Uri.TryCreate( value, UriKind.Absolute, out var uri ) && uri.Scheme is not "data" );
     public static string ResolvePath( string from, string href )
     {
         var path = Uri.UnescapeDataString( href.Split( '#' )[ 0 ].Split( '?' )[ 0 ] );
-        return NormalizePath( ( from.Contains( '/' ) ? from[ .. ( from.LastIndexOf( '/' ) + 1 ) ]:"" ) + path );
+        return NormalizePath( ( from.Contains( '/' ) ? from[ .. ( from.LastIndexOf( '/' ) + 1 ) ] : "" ) + path );
     }
     public static string NormalizePath( string path )
     {
@@ -336,5 +336,5 @@ string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}
 
 public sealed record MetadataItem( string Name, string Value, string Attributes, string? Property = null )
 {
-    public string Key => Property == null ? Name:Name + ":" + Property;
+    public string Key => Property == null ? Name : Name + ":" + Property;
 }

@@ -254,7 +254,7 @@ public static class Inspector
         private int noteNumber, pageNumber;
         private void Issue( string name, string message, string location, string severity = "Warning", InspectionSource? source = null ) => rows.Add( new InspectionRow( "Issues", name, message, location, severity )
         {
-            Source = source ?? issueSource ?? ( issueDocument != null && issueElement != null ? sourceIndex.Element( issueDocument, issueElement ):null )
+            Source = source ?? issueSource ?? ( issueDocument != null && issueElement != null ? sourceIndex.Element( issueDocument, issueElement ) : null )
         } );
         internal List<InspectionRow> Run()
         {
@@ -279,10 +279,10 @@ public static class Inspector
             issueDocument = doc;
             var ids = new HashSet<string>();
             rows.Add( new InspectionRow( "Structure",
-book.Documents.Contains( doc ) ? "Spine document":"Auxiliary document",
+book.Documents.Contains( doc ) ? "Spine document" : "Auxiliary document",
 doc.Title,
 doc.Path,
-Detail:$"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters" ) );
+Detail: $"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters" ) );
             foreach ( var element in doc.Dom.All )
             {
                 InspectElement( doc, element, ids );
@@ -296,7 +296,7 @@ Detail:$"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters"
             if ( e.HasAttribute( "data-bookproof-injected" ) )
                 return;
             issueElement = e;
-            var location = doc.Path + ( !string.IsNullOrEmpty( e.Id ) ? "#" + e.Id:" · " + e.LocalName );
+            var location = doc.Path + ( !string.IsNullOrEmpty( e.Id ) ? "#" + e.Id : " · " + e.LocalName );
             elements[ e.LocalName ] = elements.GetValueOrDefault( e.LocalName ) + 1;
             foreach ( var c in e.ClassList )
             {
@@ -315,7 +315,7 @@ Detail:$"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters"
 
             if ( !profile.AllowedElements.Contains( e.LocalName ) )
             {
-                Issue( "Unapproved element", "<" + e.LocalName + ">", location, e.LocalName is "script" or "iframe" or "object" or "embed" ? "Error":"Warning" );
+                Issue( "Unapproved element", "<" + e.LocalName + ">", location, e.LocalName is "script" or "iframe" or "object" or "embed" ? "Error" : "Warning" );
             }
 
             if ( !string.IsNullOrEmpty( e.Id ) && !ids.Add( e.Id ) )
@@ -379,14 +379,14 @@ Detail:$"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters"
             }
             if ( e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
             {
-                rows.Add( new InspectionRow( "Structure", e.LocalName, Clip( e.TextContent ), location, Detail:e.OuterHtml ) );
+                rows.Add( new InspectionRow( "Structure", e.LocalName, Clip( e.TextContent ), location, Detail: e.OuterHtml ) );
             }
 
             if ( Semantics.IsPage( e ) )
             {
                 var label = Semantics.PageLabel( e );
                 pageLabels[ label ] = pageLabels.GetValueOrDefault( label ) + 1;
-                rows.Add( new InspectionRow( "Pages", $"{++ pageNumber:000} · {label}", e.Id ?? "", location, Detail:e.OuterHtml ) );
+                rows.Add( new InspectionRow( "Pages", $"{++ pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
                 if ( string.IsNullOrWhiteSpace( label ) )
                 {
                     Issue( "Page label missing", "Add aria-label or title to the page marker.", location, "Error" );
@@ -426,7 +426,7 @@ Detail:$"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters"
 $"{++ noteNumber:000} · {e.TextContent.Trim()}",
 e.GetAttribute( "href" ) ?? "",
 location,
-                    target == null ? "Error":"Info",
+                    target == null ? "Error" : "Info",
 $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
             }
             if ( e.HasAttribute( "hidden" ) )
@@ -440,7 +440,7 @@ $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.Ou
             {
                 if ( !referenceTargets.Contains( note ) )
                 {
-                    Issue( "Unreferenced footnote", note.Id ?? "(no ID)", doc.Path + "#" + note.Id, source:sourceIndex.Element( doc, note ) );
+                    Issue( "Unreferenced footnote", note.Id ?? "(no ID)", doc.Path + "#" + note.Id, source: sourceIndex.Element( doc, note ) );
                 }
             }
 
@@ -462,8 +462,8 @@ $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.Ou
 "." + name,
 count.ToString(),
 book.Name,
-profile.AllowedClasses.Contains( name ) ? "Info":"Warning",
-profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile.":"Not present in AllowedClasses." ) );
+profile.AllowedClasses.Contains( name ) ? "Info" : "Warning",
+profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile." : "Not present in AllowedClasses." ) );
             }
 
             foreach ( var name in classes.Keys.Where( x => !profile.AllowedClasses.Contains( x ) ) )
@@ -481,10 +481,10 @@ profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile.":"Not 
             foreach ( var m in book.Metadata )
             {
                 var approved = profile.AllowedMetadata.Contains( m.Name ) && ( m.Property == null || profile.AllowedMetadataProperties.Contains( m.Property ) );
-                rows.Add( new InspectionRow( "Metadata", m.Key, Clip( m.Value ), book.PackagePath ?? book.Name, approved ? "Info":"Warning", m.Value + "\n\n" + m.Attributes ) );
+                rows.Add( new InspectionRow( "Metadata", m.Key, Clip( m.Value ), book.PackagePath ?? book.Name, approved ? "Info" : "Warning", m.Value + "\n\n" + m.Attributes ) );
                 if ( !approved )
                 {
-                    Issue( "Unapproved metadata", m.Key, book.PackagePath ?? book.Name, source:book.PackagePath is { } package ? sourceIndex.Resource( package ):null );
+                    Issue( "Unapproved metadata", m.Key, book.PackagePath ?? book.Name, source: book.PackagePath is { } package ? sourceIndex.Resource( package ) : null );
                 }
             }
         }
@@ -521,7 +521,7 @@ profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile.":"Not 
             {
                 if ( item is ICssStyleRule rule )
                 {
-                    rows.Add( new InspectionRow( "Styles", rule.SelectorText, rule.Style.CssText, source, Detail:rule.CssText ) );
+                    rows.Add( new InspectionRow( "Styles", rule.SelectorText, rule.Style.CssText, source, Detail: rule.CssText ) );
                     foreach ( var name in rule.Style )
                     {
                         if ( !profile.AllowedCssProperties.Contains( name.Name ) )
@@ -542,7 +542,7 @@ profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile.":"Not 
                 }
                 else if ( item is ICssRule otherRule )
                 {
-                    rows.Add( new InspectionRow( "Styles", item.GetType().Name, otherRule.CssText, source, Detail:otherRule.CssText ) );
+                    rows.Add( new InspectionRow( "Styles", item.GetType().Name, otherRule.CssText, source, Detail: otherRule.CssText ) );
                 }
 
                 var nested = item?.GetType().GetProperty( "Rules" )?.GetValue( item ) as IEnumerable;
@@ -611,10 +611,10 @@ profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile.":"Not 
         var afterRefs = after.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNoteRef ) );
         var beforeNotes = before.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
         var afterNotes = after.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
-        rows.Add( new InspectionRow( "Changes", "Footnote references", $"{beforeRefs} → {afterRefs}", "Whole book", beforeRefs == afterRefs ? "Info":"Error" ) );
-        rows.Add( new InspectionRow( "Changes", "Footnote bodies", $"{beforeNotes} → {afterNotes}", "Whole book", beforeNotes == afterNotes ? "Info":"Error" ) );
-        var sourceRefs = before.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc:d, Element:e ) ) ).ToList();
-        var resultRefs = after.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc:d, Element:e ) ) ).ToList();
+        rows.Add( new InspectionRow( "Changes", "Footnote references", $"{beforeRefs} → {afterRefs}", "Whole book", beforeRefs == afterRefs ? "Info" : "Error" ) );
+        rows.Add( new InspectionRow( "Changes", "Footnote bodies", $"{beforeNotes} → {afterNotes}", "Whole book", beforeNotes == afterNotes ? "Info" : "Error" ) );
+        var sourceRefs = before.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc: d, Element: e ) ) ).ToList();
+        var resultRefs = after.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc: d, Element: e ) ) ).ToList();
         for ( var i = 0; i < Math.Min( sourceRefs.Count, resultRefs.Count ); i ++ )
         {
             var a = sourceRefs[ i ];
@@ -660,7 +660,7 @@ profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile.":"Not 
             {
                 rows.Add( new InspectionRow( "Changes", "Metadata: " + key, "Changed", "Package metadata", "Warning", "BEFORE\n" + a + "\n\nAFTER\n" + b )
                 {
-                    Source = after.PackagePath is { } package ? afterSource.Resource( package ):null
+                    Source = after.PackagePath is { } package ? afterSource.Resource( package ) : null
                 } );
             }
         }
@@ -676,6 +676,6 @@ profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile.":"Not 
 
         return string.Join( " ", p.Tokens.Skip( Math.Max( 0, index - 5 ) ).Take( 10 ).Select( x => x.Key ) );
     }
-    private static string Clip( string value ) => Regex.Replace( value, @"\s+", " " ).Trim() is var t && t.Length > 180 ? t[ .. 180 ] + "…":t;
+    private static string Clip( string value ) => Regex.Replace( value, @"\s+", " " ).Trim() is var t && t.Length > 180 ? t[ .. 180 ] + "…" : t;
     private static string Normalize( string value ) => Regex.Replace( value, @"\s+", " " ).Trim().Normalize();
 }

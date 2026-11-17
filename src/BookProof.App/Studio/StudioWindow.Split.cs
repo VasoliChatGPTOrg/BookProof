@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
         var book = Session.BookFor( side )!;
         var path = State.ResourceFor( side, book ) ?? buffers[ 0 ].Path;
         var view = State.ViewFor( side, path );
-        var ratio = double.IsFinite( view.SplitRatio ) ? Math.Clamp( view.SplitRatio, .15, .85 ):.5;
+        var ratio = double.IsFinite( view.SplitRatio ) ? Math.Clamp( view.SplitRatio, .15, .85 ) : .5;
         var stacked = State.StackedSplits.GetValueOrDefault( side );
         var grid = new Grid
         {
@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
             design = last;
             grid.SizeChanged += ( _, _ ) => first.MinWidth = last.MinWidth = Math.Max( 96, ( grid.Bounds.Width - 5 ) * .15 );
         }
-        GridLength Length( AvaloniaObject definition ) => stacked ? ( ( RowDefinition ) definition ).Height:( ( ColumnDefinition ) definition ).Width;
+        GridLength Length( AvaloniaObject definition ) => stacked ? ( ( RowDefinition ) definition ).Height : ( ( ColumnDefinition ) definition ).Width;
         void SetLength( AvaloniaObject definition, double value )
         {
             if ( stacked )
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
         }
         var divider = new GridSplitter
         {
-            ResizeDirection = stacked ? GridResizeDirection.Rows:GridResizeDirection.Columns,
+            ResizeDirection = stacked ? GridResizeDirection.Rows : GridResizeDirection.Columns,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext,
             Focusable = true,
             KeyboardIncrement = 16,
@@ -75,11 +75,11 @@ public sealed partial class StudioWindow
             Classes = { "studio-linked-divider" }
         };
         AutomationProperties.SetName( divider, "Resize Code and Design panes" );
-        var help = stacked ? "Drag or use Up/Down arrow keys to resize. Home or double-click balances the panes.":"Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.";
+        var help = stacked ? "Drag or use Up/Down arrow keys to resize. Home or double-click balances the panes." : "Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.";
         Explain( divider, help );
         void Remember( object? sender, AvaloniaPropertyChangedEventArgs args )
         {
-            if ( args.Property != ( stacked ? RowDefinition.HeightProperty:ColumnDefinition.WidthProperty ) )
+            if ( args.Property != ( stacked ? RowDefinition.HeightProperty : ColumnDefinition.WidthProperty ) )
                 return;
             var first = Length( source );
             var last = Length( design );
@@ -116,8 +116,8 @@ public sealed partial class StudioWindow
             }
         };
         Place( grid, SourcePane( "HTML SOURCE", path, code ), 0, 0 );
-        Place( grid, divider, stacked ? 1:0, stacked ? 0:1 );
-        Place( grid, SourcePane( "DESIGN", buffers.All( b => b.ReadOnly ) ? "Read-only original":"Editable · shared draft", preview ), stacked ? 2:0, stacked ? 0:2 );
+        Place( grid, divider, stacked ? 1 : 0, stacked ? 0 : 1 );
+        Place( grid, SourcePane( "DESIGN", buffers.All( b => b.ReadOnly ) ? "Read-only original" : "Editable · shared draft", preview ), stacked ? 2 : 0, stacked ? 0 : 2 );
         return grid;
     }
 }
