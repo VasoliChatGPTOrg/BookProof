@@ -79,6 +79,18 @@ class CodeToolsTests(unittest.TestCase):
         self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
         self.assertEqual(1, after['syntax_files'])
 
+    def test_externalized_resources_and_configuration_remain_in_the_measured_scope(self):
+        self.baseline('class Sample { string Caption = "Readable label"; }')
+        localization = self.directory / 'src/UiText.resx'
+        localization.write_text('<root><data name="Caption"><value>Readable label</value></data></root>', encoding='utf-8')
+        settings = self.directory / 'src/appsettings.json'
+        settings.write_text('{"Delay": 180, "Mode": "Default"}', encoding='utf-8')
+        before, after = self.metrics()
+        self.assertGreater(after['syntax_tokens'], before['syntax_tokens'])
+        self.assertGreater(after['resource_tokens'], 0)
+        self.assertEqual(9, after['configuration_tokens'])
+        self.assertEqual(3, after['syntax_files'])
+
     def test_style_enforces_braces_spacing_and_stable_second_pass(self):
         path = self.baseline('class Sample{int Counter;int Read()=>Counter;void Work(){if(Counter>0)Counter++;if(Counter==0)return;}}')
         self.assertEqual(1, self.style().returncode)
@@ -183,6 +195,49 @@ void Work(){if(true){Call();}}
         self.assertRegex(text, r'Larger = new\(\)\s*\n\s*\{')
         self.assertRegex(text, r'if \( true \)\s*\n\s*\{\s*Call\(\);')
         self.assertIn('// Preserve this element comment.', text)
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        result = self.style()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
+    def test_custom_accessors_and_working_members_keep_readable_separation(self):
+        path = self.baseline('''class Sample {
+static object InkProperty;
+public object Ink {get=>GetValue(InkProperty);set=>SetValue(InkProperty,value);}
+public object Stored {get;set{field=value;}}
+public int Count {get;set;}
+public int Limit {get;set;}
+void Work(){Call();}
+void Finish(){Call();}
+}''')
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = path.read_text()
+        self.assertRegex(text, r'InkProperty;\n\n    public object Ink')
+        self.assertRegex(text, r'get => GetValue\( InkProperty \);\n\s+set => SetValue\( InkProperty, value \);')
+        self.assertIn('field = value;', text)
+        self.assertIn('public int Count { get; set; }\n    public int Limit { get; set; }', text)
+        self.assertRegex(text, r'\n    }\n\n    void Finish')
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        result = self.style()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
+    def test_wrapped_arguments_and_parameters_keep_continuation_indentation(self):
+        path = self.baseline('''class Sample {
+void Work(
+int first,
+int second) {
+var result = Format(
+first,
+second);
+}
+}''')
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = path.read_text()
+        self.assertIn('void Work(\n        int first,\n        int second )', text)
+        self.assertIn('var result = Format(\n            first,\n            second );', text)
         before, after = self.metrics()
         self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
         result = self.style()

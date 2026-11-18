@@ -1,0 +1,699 @@
+using System.Collections;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using AngleSharp.Dom;
+using AngleSharp.Css.Dom;
+using AngleSharp.Css.Parser;
+
+namespace BookProof.Core;
+
+public sealed class ValidationProfile
+{
+    public void ValidateConfiguration()
+    {
+        foreach ( var ( name, values ) in new[]
+        {
+            ( nameof( AllowedElements ), AllowedElements ),
+            ( nameof( AllowedClasses ), AllowedClasses ),
+            ( nameof( AllowedCssProperties ), AllowedCssProperties ),
+            ( nameof( AllowedMetadata ), AllowedMetadata ),
+            ( nameof( AllowedMetadataProperties ), AllowedMetadataProperties ),
+            ( nameof( AllowedAttributes ), AllowedAttributes )
+        } )
+        {
+            if ( values is null )
+            {
+                throw new InvalidDataException( "The validation profile is missing " + name + "." );
+            }
+        }
+    }
+
+    public HashSet<string> AllowedElements { get; set; } = [ "html",
+"head",
+"title",
+"meta",
+"link",
+"style",
+"body",
+"p",
+"div",
+"span",
+"section",
+"article",
+"header",
+"footer",
+"main",
+"nav",
+"aside",
+"h1",
+"h2",
+"h3",
+"h4",
+"h5",
+"h6",
+"a",
+"em",
+"i",
+"strong",
+"b",
+"small",
+"sup",
+"sub",
+"br",
+"hr",
+"blockquote",
+"cite",
+"q",
+"ol",
+"ul",
+"li",
+"dl",
+"dt",
+"dd",
+"figure",
+"figcaption",
+"img",
+"table",
+"thead",
+"tbody",
+"tfoot",
+"tr",
+"th",
+"td",
+"colgroup",
+"col",
+"pre",
+"code",
+"abbr",
+"s",
+"u",
+"ruby",
+"rt",
+"rp",
+"wbr" ];
+    public HashSet<string> AllowedClasses { get; set; } = [ "title",
+"subtitle",
+"author",
+"chapter",
+"section",
+"body-text",
+"first-paragraph",
+"quotation",
+"poetry",
+"verse",
+"footnote",
+"footnote-ref",
+"pagebreak",
+"caption",
+"center",
+"right",
+"small-caps",
+"indent",
+"no-indent",
+"epigraph",
+"reference",
+"keep-with-footnote",
+"label",
+"block" ];
+    public HashSet<string> AllowedCssProperties { get; set; } = [ "font-family",
+"font-size",
+"font-weight",
+"font-style",
+"font-variant",
+"font-variant-caps",
+"line-height",
+"text-align",
+"text-indent",
+"text-decoration",
+"text-transform",
+"letter-spacing",
+"word-spacing",
+"white-space",
+"vertical-align",
+"color",
+"background-color",
+"margin",
+"margin-top",
+"margin-bottom",
+"margin-left",
+"margin-right",
+"padding",
+"padding-top",
+"padding-bottom",
+"padding-left",
+"padding-right",
+"border",
+"border-top",
+"border-bottom",
+"border-left",
+"border-right",
+"border-collapse",
+"border-spacing",
+"border-color",
+"border-width",
+"border-style",
+"width",
+"height",
+"max-width",
+"max-height",
+"min-width",
+"display",
+"break-before",
+"break-after",
+"break-inside",
+"page-break-before",
+"page-break-after",
+"page-break-inside",
+"orphans",
+"widows",
+"list-style",
+"list-style-type",
+"list-style-position",
+"hyphens",
+"-epub-hyphens",
+"-webkit-hyphens",
+"counter-reset",
+"counter-increment",
+"content",
+"src" ];
+    public HashSet<string> AllowedMetadata { get; set; } = [ "title", "creator", "contributor", "language", "identifier", "publisher", "date", "description", "subject", "rights", "source", "type", "format", "relation", "coverage", "meta", "link" ];
+    public HashSet<string> AllowedMetadataProperties { get; set; } = [ "dcterms:modified", "title-type", "file-as", "role", "belongs-to-collection", "collection-type", "group-position", "rendition:layout", "rendition:orientation", "rendition:spread" ];
+    public HashSet<string> AllowedAttributes { get; set; } = [ "id",
+"class",
+"href",
+"src",
+"alt",
+"title",
+"lang",
+"xml:lang",
+"epub:type",
+"role",
+"aria-label",
+"aria-labelledby",
+"aria-describedby",
+"xmlns",
+"xmlns:epub",
+"type",
+"rel",
+"media",
+"charset",
+"content",
+"http-equiv",
+"name",
+"property",
+"refines",
+"prefix",
+"width",
+"height",
+"colspan",
+"rowspan",
+"scope",
+"abbr",
+"span",
+"start",
+"reversed",
+"value",
+"style",
+"hidden",
+"data-page" ];
+    public bool AllowInlineStyles { get; set; }
+    public bool BlockExportOnErrors { get; set; } = true;
+
+    public string ToJson() => JsonSerializer.Serialize( this, JsonOptions );
+
+    public static ValidationProfile FromJson( string json ) => JsonSerializer.Deserialize<ValidationProfile>( json, JsonOptions ) ?? throw new InvalidDataException( "Invalid profile." );
+
+    public static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true
+    };
+}
+
+public sealed record InspectionRow( string Category, string Name, string Value, string Location, string Severity = "Info", string Detail = "" )
+{
+    public InspectionSource? Source { get; init; }
+
+    public override string ToString() => $"{Severity,- 7}  {Name}   {Value}";
+}
+
+public static class Inspector
+{
+    public static List<InspectionRow> Inspect( Book book, ValidationProfile profile, BookSide side = BookSide.Revision )
+    {
+        ArgumentNullException.ThrowIfNull( profile );
+        profile.ValidateConfiguration();
+        return new BookInspection( book, profile, side ).Run();
+    }
+
+    private sealed class BookInspection( Book book, ValidationProfile profile, BookSide side )
+    {
+        private readonly List<InspectionRow> rows = [];
+        private readonly InspectionSourceIndex sourceIndex = new( book, side );
+        private InspectionSource? issueSource;
+        private ContentDocument? issueDocument;
+        private IElement? issueElement;
+        private readonly Dictionary<string, int> elements = [], classes = [], attributes = [], pageLabels = [];
+        private readonly Dictionary<string, ( string Css, InspectionSource? Source )> cssSources = [];
+        private readonly HashSet<IElement> referenceTargets = [];
+        private readonly List<( ContentDocument Doc, IElement Note )> allNotes = [];
+        private int noteNumber, pageNumber;
+
+        private void Issue( string name, string message, string location, string severity = "Warning", InspectionSource? source = null ) => rows.Add( new InspectionRow( "Issues", name, message, location, severity )
+        {
+            Source = source ?? issueSource ?? ( issueDocument is not null && issueElement is not null ? sourceIndex.Element( issueDocument, issueElement ) : null )
+        } );
+
+        internal List<InspectionRow> Run()
+        {
+            foreach ( var warning in book.ImportWarnings )
+            {
+                Issue( "Import", warning, book.Name, "Error" );
+            }
+
+            foreach ( var document in book.AllDocuments )
+            {
+                InspectDocument( document );
+            }
+
+            InspectCrossReferences();
+            ReportUsage();
+            InspectMetadata();
+            InspectStyles();
+            return rows;
+        }
+
+        private void InspectDocument( ContentDocument doc )
+        {
+            issueDocument = doc;
+            var ids = new HashSet<string>();
+            rows.Add( new InspectionRow( "Structure",
+                book.Documents.Contains( doc ) ? "Spine document" : "Auxiliary document",
+                doc.Title,
+                doc.Path,
+                Detail: $"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters" ) );
+            foreach ( var element in doc.Dom.All )
+            {
+                InspectElement( doc, element, ids );
+            }
+
+            issueDocument = null;
+            issueElement = null;
+        }
+
+        private void InspectElement( ContentDocument doc, IElement e, HashSet<string> ids )
+        {
+            if ( e.HasAttribute( "data-bookproof-injected" ) )
+                return;
+            issueElement = e;
+            var location = doc.Path + ( !string.IsNullOrEmpty( e.Id ) ? "#" + e.Id : " · " + e.LocalName );
+            elements[ e.LocalName ] = elements.GetValueOrDefault( e.LocalName ) + 1;
+            foreach ( var c in e.ClassList )
+            {
+                classes[ c ] = classes.GetValueOrDefault( c ) + 1;
+            }
+
+            foreach ( var a in e.Attributes )
+            {
+                attributes[ a.Name ] = attributes.GetValueOrDefault( a.Name ) + 1;
+            }
+
+            foreach ( var a in e.Attributes.Where( a => !profile.AllowedAttributes.Contains( a.Name ) ) )
+            {
+                Issue( "Unapproved attribute", a.Name, location );
+            }
+
+            if ( !profile.AllowedElements.Contains( e.LocalName ) )
+            {
+                Issue( "Unapproved element", "<" + e.LocalName + ">", location, e.LocalName is "script" or "iframe" or "object" or "embed" ? "Error" : "Warning" );
+            }
+
+            if ( !string.IsNullOrEmpty( e.Id ) && !ids.Add( e.Id ) )
+            {
+                Issue( "Duplicate ID", e.Id, location, "Error" );
+            }
+
+            if ( e.HasAttribute( "style" ) && !profile.AllowInlineStyles )
+            {
+                Issue( "Inline style", e.GetAttribute( "style" )!, location );
+            }
+
+            foreach ( var a in e.Attributes.Where( a => a.Name.StartsWith( "on", StringComparison.OrdinalIgnoreCase ) ) )
+            {
+                Issue( "Event handler", a.Name, location, "Error" );
+            }
+
+            foreach ( var name in new[] { "src", "href", "poster", "data" } )
+            {
+                var value = e.GetAttribute( name );
+                if ( value is null )
+                    continue;
+                if ( value.TrimStart().StartsWith( "javascript:", StringComparison.OrdinalIgnoreCase ) )
+                {
+                    Issue( "Executable URL", value, location, "Error" );
+                }
+                else if ( Book.IsRemote( value ) && ( name != "href" || e.LocalName == "link" ) )
+                {
+                    Issue( "External resource", value, location, "Error" );
+                }
+            }
+            if ( e.LocalName == "style" )
+            {
+                cssSources[ location ] = ( e.TextContent, sourceIndex.Element( doc, e ) );
+            }
+
+            if ( e.LocalName == "a" && e.GetAttribute( "href" ) is { } internalHref && internalHref.Contains( '#' ) && internalHref.Split( '#', 2 )[ 1 ].Length > 0 && !Book.IsRemote( internalHref ) )
+            {
+                var target = Semantics.ResolveLink( book, doc, internalHref, out _ );
+                if ( target is null )
+                {
+                    Issue( "Broken internal link", internalHref, location, "Error" );
+                }
+
+                if ( e.ParentElement?.Ancestors<IElement>().Any( x => Semantics.HasType( x, "page-list" ) ) == true && target is not null && !Semantics.IsPage( target ) )
+                {
+                    Issue( "Page-list target is not a page marker", internalHref, location );
+                }
+            }
+            if ( e.LocalName == "link" && ( e.GetAttribute( "rel" ) ?? "" ).Contains( "stylesheet" ) && e.GetAttribute( "href" ) is { } href && !Book.IsRemote( href ) )
+            {
+                var path = Book.ResolvePath( doc.Path, href );
+                if ( book.Resources.TryGetValue( path, out var bytes ) )
+                {
+                    cssSources[ path ] = ( Book.Decode( bytes ), sourceIndex.Resource( path ) );
+                }
+                else
+                {
+                    Issue( "Missing stylesheet", path, location, "Error" );
+                }
+            }
+            if ( e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
+            {
+                rows.Add( new InspectionRow( "Structure", e.LocalName, Clip( e.TextContent ), location, Detail: e.OuterHtml ) );
+            }
+
+            if ( Semantics.IsPage( e ) )
+            {
+                var label = Semantics.PageLabel( e );
+                pageLabels[ label ] = pageLabels.GetValueOrDefault( label ) + 1;
+                rows.Add( new InspectionRow( "Pages", $"{++ pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
+                if ( string.IsNullOrWhiteSpace( label ) )
+                {
+                    Issue( "Page label missing", "Add aria-label or title to the page marker.", location, "Error" );
+                }
+
+                if ( string.IsNullOrEmpty( e.Id ) )
+                {
+                    Issue( "Page ID missing", "The page cannot be linked by ID.", location );
+                }
+            }
+            if ( Semantics.IsNote( e ) )
+            {
+                allNotes.Add( ( doc, e ) );
+            }
+
+            if ( Semantics.IsNoteRef( e ) )
+            {
+                var target = Semantics.ResolveLink( book, doc, e.GetAttribute( "href" ) ?? "", out var targetDoc );
+                if ( target is null || !Semantics.IsNote( target ) )
+                {
+                    Issue( "Broken footnote reference", e.GetAttribute( "href" ) ?? "Missing href", location, "Error" );
+                }
+                else
+                {
+                    referenceTargets.Add( target );
+                    var backlinks = target.QuerySelectorAll( "a[href]" ).Where( a =>
+                    {
+                        var resolved = Semantics.ResolveLink( book, targetDoc!, a.GetAttribute( "href" )!, out _ );
+                        return resolved == e;
+                    } ).ToList();
+                    if ( backlinks.Count == 0 )
+                    {
+                        Issue( "Missing footnote backlink", "No link back to this reference.", location );
+                    }
+                }
+                rows.Add( new InspectionRow( "Footnotes",
+                    $"{++ noteNumber:000} · {e.TextContent.Trim()}",
+                    e.GetAttribute( "href" ) ?? "",
+                    location,
+                    target is null ? "Error" : "Info",
+                    $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
+            }
+            if ( e.HasAttribute( "hidden" ) )
+            {
+                Issue( "Hidden content", Clip( e.TextContent ), location );
+            }
+        }
+
+        private void InspectCrossReferences()
+        {
+            foreach ( var ( doc, note ) in allNotes )
+            {
+                if ( !referenceTargets.Contains( note ) )
+                {
+                    Issue( "Unreferenced footnote", note.Id ?? "(no ID)", doc.Path + "#" + note.Id, source: sourceIndex.Element( doc, note ) );
+                }
+            }
+
+            foreach ( var ( label, count ) in pageLabels.Where( x => x.Value > 1 ) )
+            {
+                Issue( "Repeated page label", $"{label}: {count} markers. Disambiguated by document and ID.", book.Name );
+            }
+        }
+
+        private void ReportUsage()
+        {
+            foreach ( var ( tag, count ) in elements.OrderBy( x => x.Key ) )
+            {
+                rows.Add( new InspectionRow( "Elements", "<" + tag + ">", count.ToString(), book.Name ) );
+            }
+
+            foreach ( var ( name, count ) in classes.OrderBy( x => x.Key ) )
+            {
+                rows.Add( new InspectionRow( "Classes",
+                    "." + name,
+                    count.ToString(),
+                    book.Name,
+                    profile.AllowedClasses.Contains( name ) ? "Info" : "Warning",
+                    profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile." : "Not present in AllowedClasses." ) );
+            }
+
+            foreach ( var name in classes.Keys.Where( x => !profile.AllowedClasses.Contains( x ) ) )
+            {
+                Issue( "Unapproved class", "." + name, book.Name );
+            }
+
+            foreach ( var ( name, count ) in attributes.OrderBy( x => x.Key ) )
+            {
+                rows.Add( new InspectionRow( "Attributes", name, count.ToString(), book.Name ) );
+            }
+        }
+
+        private void InspectMetadata()
+        {
+            foreach ( var m in book.Metadata )
+            {
+                var approved = profile.AllowedMetadata.Contains( m.Name ) && ( m.Property is null || profile.AllowedMetadataProperties.Contains( m.Property ) );
+                rows.Add( new InspectionRow( "Metadata", m.Key, Clip( m.Value ), book.PackagePath ?? book.Name, approved ? "Info" : "Warning", m.Value + "\n\n" + m.Attributes ) );
+                if ( !approved )
+                {
+                    Issue( "Unapproved metadata", m.Key, book.PackagePath ?? book.Name, source: book.PackagePath is { } package ? sourceIndex.Resource( package ) : null );
+                }
+            }
+        }
+
+        private void InspectStyles()
+        {
+            var parser = new CssParser();
+            foreach ( var ( source, entry ) in cssSources )
+            {
+                var css = entry.Css;
+                issueSource = entry.Source;
+                if ( Regex.IsMatch( css, @"@import\b", RegexOptions.IgnoreCase ) )
+                {
+                    Issue( "CSS import", "Imported stylesheets need explicit review; nested resources are not fetched.", source );
+                }
+
+                if ( Regex.IsMatch( css, "url\\(\\s*['\"]?\\s*(?:https?:|//|file:|javascript:)", RegexOptions.IgnoreCase ) )
+                {
+                    Issue( "External CSS resource", "A CSS URL points outside the book.", source, "Error" );
+                }
+
+                try
+                {
+                    WalkRules( parser.ParseStyleSheet( css ).Rules, source );
+                }
+                catch ( Exception e )
+                {
+                    Issue( "CSS parse", e.Message, source, "Error" );
+                }
+            }
+        }
+
+        private void WalkRules( IEnumerable ruleList, string source )
+        {
+            foreach ( var item in ruleList )
+            {
+                if ( item is ICssStyleRule rule )
+                {
+                    rows.Add( new InspectionRow( "Styles", rule.SelectorText, rule.Style.CssText, source, Detail: rule.CssText ) );
+                    foreach ( var name in rule.Style )
+                    {
+                        if ( !profile.AllowedCssProperties.Contains( name.Name ) )
+                        {
+                            Issue( "Unapproved CSS property", $"{rule.SelectorText}: {name.Name}", source );
+                        }
+                    }
+
+                    if ( rule.Style.GetPropertyValue( "display" ) == "none" || rule.Style.GetPropertyValue( "visibility" ) is "hidden" or "collapse" )
+                    {
+                        Issue( "CSS hides content", rule.SelectorText, source );
+                    }
+
+                    if ( rule.SelectorText.Contains( "::before" ) || rule.SelectorText.Contains( "::after" ) )
+                    {
+                        Issue( "Generated CSS content", rule.SelectorText + ": inspect content/counter rules separately from the lexical diff.", source );
+                    }
+                }
+                else if ( item is ICssRule otherRule )
+                {
+                    rows.Add( new InspectionRow( "Styles", item.GetType().Name, otherRule.CssText, source, Detail: otherRule.CssText ) );
+                }
+
+                var nested = item?.GetType().GetProperty( "Rules" )?.GetValue( item ) as IEnumerable;
+                if ( nested is not null )
+                {
+                    WalkRules( nested, source );
+                }
+            }
+        }
+    }
+
+    public static List<InspectionRow> CompareSemantics( Book before, Book after )
+    {
+        var rows = new List<InspectionRow>();
+        var beforeSource = new InspectionSourceIndex( before, BookSide.Original );
+        var afterSource = new InspectionSourceIndex( after, BookSide.Revision );
+        var left = TextProjection.Build( before, new CompareOptions() );
+        var right = TextProjection.Build( after, new CompareOptions() );
+        var rightByKey = right.Pages.GroupBy( x => x.Key ).ToDictionary( x => x.Key, x => new Queue<PageMarker>( x ) );
+        var used = new HashSet<PageMarker>();
+        foreach ( var page in left.Pages )
+        {
+            PageMarker? match = null;
+            if ( rightByKey.TryGetValue( page.Key, out var matches ) && matches.Count > 0 )
+            {
+                match = matches.Dequeue();
+            }
+
+            match ??= right.Pages.FirstOrDefault( p => p.Label == page.Label && !used.Contains( p ) );
+            if ( match is null )
+            {
+                rows.Add( new InspectionRow( "Changes", "Page marker removed", page.Label, page.Key, "Error" )
+                {
+                    Source = beforeSource.Page( page )
+                } );
+            }
+            else
+            {
+                used.Add( match );
+                if ( match.Label != page.Label )
+                {
+                    rows.Add( new InspectionRow( "Changes", "Page label changed", $"{page.Label} → {match.Label}", page.Key, "Error" )
+                    {
+                        Source = afterSource.Page( match )
+                    } );
+                }
+
+                if ( Context( left, page.Position ) != Context( right, match.Position ) )
+                {
+                    rows.Add( new InspectionRow( "Changes", "Page context changed", page.Label + " · verify marker position", page.Key, "Warning", "BEFORE\n" + Context( left, page.Position ) + "\n\nAFTER\n" + Context( right, match.Position ) )
+                    {
+                        Source = afterSource.Page( match )
+                    } );
+                }
+            }
+        }
+        foreach ( var page in right.Pages.Where( x => !used.Contains( x ) ) )
+        {
+            rows.Add( new InspectionRow( "Changes", "Page marker added", page.Label, page.Key, "Warning" )
+            {
+                Source = afterSource.Page( page )
+            } );
+        }
+
+        var beforeRefs = before.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNoteRef ) );
+        var afterRefs = after.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNoteRef ) );
+        var beforeNotes = before.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
+        var afterNotes = after.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
+        rows.Add( new InspectionRow( "Changes", "Footnote references", $"{beforeRefs} → {afterRefs}", "Whole book", beforeRefs == afterRefs ? "Info" : "Error" ) );
+        rows.Add( new InspectionRow( "Changes", "Footnote bodies", $"{beforeNotes} → {afterNotes}", "Whole book", beforeNotes == afterNotes ? "Info" : "Error" ) );
+        var sourceRefs = before.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc: d, Element: e ) ) ).ToList();
+        var resultRefs = after.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc: d, Element: e ) ) ).ToList();
+        for ( var i = 0; i < Math.Min( sourceRefs.Count, resultRefs.Count ); i ++ )
+        {
+            var a = sourceRefs[ i ];
+            var b = resultRefs.FirstOrDefault( x => Semantics.Key( x.Doc.Path, x.Element ) == Semantics.Key( a.Doc.Path, a.Element ) );
+            if ( b.Element is null )
+            {
+                b = resultRefs[ i ];
+            }
+
+            var location = Semantics.Key( a.Doc.Path, a.Element );
+            var referenceSource = afterSource.Element( b.Doc, b.Element );
+            if ( a.Element.TextContent.Trim() != b.Element.TextContent.Trim() )
+            {
+                rows.Add( new InspectionRow( "Changes", "Footnote label changed", $"{a.Element.TextContent.Trim()} → {b.Element.TextContent.Trim()}", location, "Warning" )
+                {
+                    Source = referenceSource
+                } );
+            }
+
+            var aNote = Semantics.ResolveLink( before, a.Doc, a.Element.GetAttribute( "href" ) ?? "", out _ );
+            var bNote = Semantics.ResolveLink( after, b.Doc, b.Element.GetAttribute( "href" ) ?? "", out _ );
+            if ( Normalize( aNote?.TextContent ?? "" ) != Normalize( bNote?.TextContent ?? "" ) )
+            {
+                rows.Add( new InspectionRow( "Changes", "Footnote text / association changed", a.Element.TextContent.Trim(), location, "Warning", "ORIGINAL NOTE\n" + aNote?.TextContent + "\n\nREVISION NOTE\n" + bNote?.TextContent )
+                {
+                    Source = referenceSource
+                } );
+            }
+
+            if ( left.ReferencePositions.TryGetValue( location, out var aPos ) && right.ReferencePositions.TryGetValue( Semantics.Key( b.Doc.Path, b.Element ), out var bPos ) && Context( left, aPos ) != Context( right, bPos ) )
+            {
+                rows.Add( new InspectionRow( "Changes", "Footnote anchor context changed", a.Element.TextContent.Trim(), location, "Warning", "BEFORE\n" + Context( left, aPos ) + "\n\nAFTER\n" + Context( right, bPos ) )
+                {
+                    Source = referenceSource
+                } );
+            }
+        }
+        foreach ( var key in before.Metadata.Select( x => x.Key ).Union( after.Metadata.Select( x => x.Key ) ) )
+        {
+            var a = string.Join( "\n", before.Metadata.Where( x => x.Key == key ).Select( x => x.Value + " " + x.Attributes ) );
+            var b = string.Join( "\n", after.Metadata.Where( x => x.Key == key ).Select( x => x.Value + " " + x.Attributes ) );
+            if ( a != b )
+            {
+                rows.Add( new InspectionRow( "Changes", "Metadata: " + key, "Changed", "Package metadata", "Warning", "BEFORE\n" + a + "\n\nAFTER\n" + b )
+                {
+                    Source = after.PackagePath is { } package ? afterSource.Resource( package ) : null
+                } );
+            }
+        }
+        return rows;
+    }
+
+    private static string Context( TextProjection p, int position )
+    {
+        var index = p.Tokens.FindIndex( t => t.End > position );
+        if ( index < 0 )
+        {
+            index = p.Tokens.Count;
+        }
+
+        return string.Join( " ", p.Tokens.Skip( Math.Max( 0, index - 5 ) ).Take( 10 ).Select( x => x.Key ) );
+    }
+
+    private static string Clip( string value ) => Regex.Replace( value, @"\s+", " " ).Trim() is var t && t.Length > 180 ? t[ .. 180 ] + "…" : t;
+
+    private static string Normalize( string value ) => Regex.Replace( value, @"\s+", " " ).Trim().Normalize();
+}

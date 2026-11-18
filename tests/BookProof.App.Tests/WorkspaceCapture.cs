@@ -112,6 +112,7 @@ internal static class WorkspaceCapture
             throw new TimeoutException( "The workspace did not settle before capture." );
         }
     }
+
     private static void Pump( Task task )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();

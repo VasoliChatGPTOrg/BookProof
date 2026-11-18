@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void ThemeAndPdf()
     {
         Test( "Source syntax selection caret and search colors switch live without changing drafts editor identity or shared grammars",
-() =>
+            () =>
         {
             var fixture = new EditingSession( new ReviewProject
             {
@@ -47,7 +47,7 @@ internal sealed partial class GuiSuite
                 Check( global.GetNamedColor( "AttributeValue" ).Foreground!.GetColor( null ) == globalColor, "Theme changed the shared library grammar" );
                 if ( theme == "theme-light" )
                 {
-                    if ( light != null )
+                    if ( light is not null )
                     {
                         Check( ReferenceEquals( light, xml.SyntaxHighlighting ) );
                     }
@@ -80,7 +80,7 @@ internal sealed partial class GuiSuite
                 foreach ( var color in editor.SyntaxHighlighting.NamedHighlightingColors )
                 {
                     Check( color.Foreground?.GetColor( null ) is { } foreground && foreground.A == 255 && Contrast( foreground, background ) >= 4.5,
-$"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.ActualThemeVariant}" );
+                        $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.ActualThemeVariant}" );
                 }
 
                 Check( Contrast( Color( editor.TextArea.SelectionForeground ), Color( editor.TextArea.SelectionBrush ) ) >= 4.5 && Contrast( Color( editor.TextArea.CaretBrush ), background ) >= 3 && Contrast( Color( editor.LineNumbersForeground ), background ) >= 4.5 );
@@ -101,7 +101,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             }
         } );
         Test( "Optional themed source overview samples large files navigates lines and persists without source mutation",
-() =>
+            () =>
         {
             var book = NavigationBook();
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body>\n" + string.Join( "\n", Enumerable.Range( 1, 1800 ).Select( index => $"<p>Source overview paragraph {index}.</p>" ) ) + "\n</body></html>";
@@ -123,13 +123,13 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( map.Tag is DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" } && map.Bounds.Width == 16 && map.Bounds.Height <= 320 && map.Bounds.Height > 0 );
             var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( map );
-            Check( peer != null && peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
+            Check( peer is not null && peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
             foreach ( var theme in new[] { "theme-dark", "theme-light" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
                 using var frame = studio.CaptureRenderedFrame();
-                Check( frame != null && map.SamplesDrawn > 0 && map.SamplesDrawn <= 512 );
+                Check( frame is not null && map.SamplesDrawn > 0 && map.SamplesDrawn <= 512 );
                 Check( map.Surface is Avalonia.Media.ISolidColorBrush && map.Density is Avalonia.Media.ISolidColorBrush && map.Accent is Avalonia.Media.ISolidColorBrush && map.Error is Avalonia.Media.ISolidColorBrush );
                 map.RaiseEvent( new KeyEventArgs
                 {
@@ -162,9 +162,9 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                 studio.DocumentHost.IsEnabled = true;
             }
             editor.Text += "<broken>";
-            Check( Avalonia.Automation.AutomationProperties.GetName( map )!.Contains( "syntax error at line" ) && buffer.Error != null );
+            Check( Avalonia.Automation.AutomationProperties.GetName( map )!.Contains( "syntax error at line" ) && buffer.Error is not null );
             editor.Text = source;
-            Check( buffer.Error == null && !buffer.Modified );
+            Check( buffer.Error is null && !buffer.Modified );
             var projectPath = Path.Combine( temp, "source-overview.bookproof" );
             Pump( studio.SaveProjectToAsync( projectPath ) );
             Pump( studio.LoadProjectLiveAsync( projectPath ) );
@@ -186,7 +186,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             studio.CloseTestSession();
         } );
         Test( "Themed diff text validation icons and read-only source overview retain semantic roles across theme changes",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "sync-manual" );
@@ -240,7 +240,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             studio.CloseTestSession();
         } );
         Test( "Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -248,10 +248,10 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             var expander = Find<Expander>( studio, "StudioInspectorPdf" );
             var preview = Find<PdfReferenceImage>( studio, "StudioInspectorPdfImage" );
             var status = Find<TextBlock>( studio, "StudioInspectorPdfStatus" );
-            Check( !expander.IsExpanded && preview.Source == null );
+            Check( !expander.IsExpanded && preview.Source is null );
             expander.IsExpanded = true;
             studio.UpdateLayout();
-            Check( preview.Source == null && status.Text!.Contains( "No PDF" ) && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
+            Check( preview.Source is null && status.Text!.Contains( "No PDF" ) && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- preview draft -->" );
             var draft = buffer.Draft;
@@ -267,10 +267,10 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             editor.Select( 15, 5 );
             editor.CaretOffset = 20;
             var raster = preview.Source;
-            Check( raster != null && status.Text!.Contains( "PDF page 1 of " + studio.LivePdfCount ) && calls == 1 );
+            Check( raster is not null && status.Text!.Contains( "PDF page 1 of " + studio.LivePdfCount ) && calls == 1 );
             var version = studio.Session.ChangeVersion;
             expander.IsExpanded = false;
-            Check( preview.Source == null );
+            Check( preview.Source is null );
             expander.IsExpanded = true;
             Check( ReferenceEquals( raster, preview.Source ) && calls == 1 && studio.Session.ChangeVersion == version && editor.SelectionLength == 5 );
             Find<Button>( studio, "StudioInspectorPdfNext" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -283,20 +283,20 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             Check( expander.IsExpanded && ReferenceEquals( full.Source, preview.Source ) );
             studio.PdfRegionDialogOverride = region => Task.FromResult<PdfReferenceRegion?>( region );
             Execute( studio, "pdf-reference-region" );
-            Check( preview.Region != null && preview.Region == full.Region && studio.Session.Project.PdfVerifications.Count == 0 );
+            Check( preview.Region is not null && preview.Region == full.Region && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "pdf-previous" );
-            Check( ReferenceEquals( preview.Source, full.Source ) && preview.Region == null );
+            Check( ReferenceEquals( preview.Source, full.Source ) && preview.Region is null );
             Execute( studio, "pdf-next" );
-            Check( preview.Region != null && preview.Region == full.Region );
+            Check( preview.Region is not null && preview.Region == full.Region );
             expander.IsExpanded = false;
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-split" );
-            Check( studio.State.Editor == EditorView.Split && !expander.IsExpanded && preview.Source == null && buffer.Draft == draft && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ) );
+            Check( studio.State.Editor == EditorView.Split && !expander.IsExpanded && preview.Source is null && buffer.Draft == draft && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ) );
             studio.CloseTestSession();
-            Check( preview.Source == null );
+            Check( preview.Source is null );
         } );
         Test( "Inspector PDF preview hides stale pages offers retry and clears when opening a project without a scan",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -321,17 +321,17 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                         return PdfPng( 70 + page );
                     } );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "preview-errors.pdf" ) );
-            Check( preview.Source != null );
+            Check( preview.Source is not null );
             var pending = studio.ExecuteAsync( "pdf-next" );
             WaitForUi( () => started.IsSet );
-            Check( preview.Source == null && !preview.IsVisible && status.Text!.Contains( "Rendering PDF page 2" ) );
+            Check( preview.Source is null && !preview.IsVisible && status.Text!.Contains( "Rendering PDF page 2" ) );
             release.Set();
             Pump( pending );
-            Check( preview.Source == null && status.Text!.Contains( "Preview render failure" ) && Find<Button>( studio, "StudioInspectorPdfRetry" ).IsVisible );
+            Check( preview.Source is null && status.Text!.Contains( "Preview render failure" ) && Find<Button>( studio, "StudioInspectorPdfRetry" ).IsVisible );
             block = false;
             Find<Button>( studio, "StudioInspectorPdfRetry" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.PdfRenderTask );
-            Check( preview.Source != null && !Find<Button>( studio, "StudioInspectorPdfRetry" ).IsVisible && status.Text!.Contains( "PDF page 2" ) );
+            Check( preview.Source is not null && !Find<Button>( studio, "StudioInspectorPdfRetry" ).IsVisible && status.Text!.Contains( "PDF page 2" ) );
             var withoutPdf = new ReviewProject
             {
                 After = NavigationBook()
@@ -339,11 +339,11 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             var path = Path.Combine( temp, "inspector-without-pdf.bookproof" );
             Pump( withoutPdf.SaveAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
-            Check( preview.Source == null && !preview.IsVisible && status.Text!.Contains( "No PDF" ) && expander.IsExpanded && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
+            Check( preview.Source is null && !preview.IsVisible && status.Text!.Contains( "No PDF" ) && expander.IsExpanded && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
             studio.CloseTestSession();
         } );
         Test( "PDF night display transforms a copy while original raster colors dimensions and cache input remain intact",
-() =>
+            () =>
         {
             var png = PdfColorPng();
             var copy = png.ToArray();
@@ -354,9 +354,9 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             var paper = PdfPixel( night, 1 );
             var ink = PdfPixel( night, 0 );
             Check( Math.Abs( paper.Red - 27 ) <= 1 && Math.Abs( paper.Green - 36 ) <= 1 && Math.Abs( paper.Blue - 43 ) <= 1,
-        $"Night paper was {paper}" );
+                $"Night paper was {paper}" );
             Check( Math.Abs( ink.Red - 217 ) <= 1 && Math.Abs( ink.Green - 227 ) <= 1 && Math.Abs( ink.Blue - 234 ) <= 1,
-        $"Night ink was {ink}" );
+                $"Night ink was {ink}" );
             using var restored = PdfDisplayBitmap.Create( png, false );
             for ( var x = 0; x < 4; x ++ )
             {
@@ -364,7 +364,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             }
         } );
         Test( "PDF night colors stay independent of app and EPUB paper themes retain drafts and reopen with the project",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
@@ -408,7 +408,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             Pump( studio.PdfRenderTask );
             Check( !studio.State.PdfView.NightColors, $"Menu did not disable night (enabled {item.IsEnabled}, effective {item.IsEffectivelyEnabled}): {studio.GlobalStatus.Text}" );
             Check( PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ) == SkiaSharp.SKColors.White,
-        $"Menu left night pixel: {PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 )}; {studio.GlobalStatus.Text}" );
+                $"Menu left night pixel: {PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 )}; {studio.GlobalStatus.Text}" );
             Check( calls == 1, $"Appearance requested {calls} native page renders" );
             Check( buffer.Draft == draft, "Menu changed the source draft" );
             Execute( studio, "pdf-night-colors" );
@@ -432,7 +432,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
             studio.CloseTestSession();
         } );
         Test( "PDF night display cannot be replaced by a late original-color page request",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
@@ -470,7 +470,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
         } );
 
         Test( "Brand logo uses an independent vector asset with live themed contrast at compact sizes",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var logo = Find<Border>( studio, "StudioBrandMark" );
@@ -502,8 +502,8 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
                 var background = ( Avalonia.Media.ISolidColorBrush ) logo.Background!;
                 var canvas = ( Avalonia.Media.ISolidColorBrush ) studio.Background!;
                 Check( ink.Opacity == 1 && background.Opacity == 1 && ink.Color.A == 255 && background.Color.A == 255 && Contrast( ink.Color, background.Color ) >= 4.5 && Contrast( background.Color, canvas.Color ) >= 3,
-        $"Brand contrast failed in {theme}" );
-                Check( ReferenceEquals( geometry, mark.Data ) && !mark.Classes.Contains( "studio-icon" ) && mark.Stroke == null && Avalonia.Automation.AutomationProperties.GetAccessibilityView( logo ) == Avalonia.Automation.AccessibilityView.Raw && !logo.GetVisualDescendants().OfType<TextBlock>().Any() );
+                    $"Brand contrast failed in {theme}" );
+                Check( ReferenceEquals( geometry, mark.Data ) && !mark.Classes.Contains( "studio-icon" ) && mark.Stroke is null && Avalonia.Automation.AutomationProperties.GetAccessibilityView( logo ) == Avalonia.Automation.AccessibilityView.Raw && !logo.GetVisualDescendants().OfType<TextBlock>().Any() );
                 if ( theme == "light" )
                 {
                     light = ink.Color;
@@ -530,7 +530,7 @@ $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.
         } );
 
         Test( "Appearance persists and native System restores OS tracking",
-() =>
+            () =>
         {
             StudioAppearance.SettingsPath = Path.Combine( temp, "appearance.json" );
             var studio = OpenStudio();

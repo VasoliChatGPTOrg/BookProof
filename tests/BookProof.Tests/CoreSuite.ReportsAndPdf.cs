@@ -3,7 +3,7 @@ internal sealed partial class CoreSuite
     private async Task ReportsAndPdf()
     {
         await Test( "Validation JSON freezes semantic findings profile scope versions and unvalidated draft metadata",
-async () =>
+            async () =>
         {
             var book = await Html( "<p id='p'>Text</p>" );
             var profile = new ValidationProfile();
@@ -34,7 +34,7 @@ async () =>
             Check( !failed.ValidationCompleted && failed.Failure == "Profile failed" && failed.Scope == "Committed revision" && failed.Findings.Count == 0 );
         } );
         await Test( "Validation JSON writes atomically protects known inputs and retains prior output on cancellation",
-async () =>
+            async () =>
         {
             var directory = Path.Combine( Path.GetTempPath(), "bookproof-report-" + Guid.NewGuid().ToString( "N" ) );
             Directory.CreateDirectory( directory );
@@ -98,7 +98,7 @@ async () =>
             }
         } );
         await Test( "PDF night colors persist as view preferences without changing book or PDF data and default off for older projects",
-async () =>
+            async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             var bytes = new byte[] { 1, 2, 3 };

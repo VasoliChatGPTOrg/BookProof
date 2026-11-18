@@ -3,19 +3,23 @@ internal sealed partial class GuiSuite : IDisposable
     private int passed, failed;
     private readonly string root, _tempRoot;
     private GuiCase? _case;
+
     private string temp => _case?.DirectoryPath ?? _tempRoot;
+
     private ReviewProject? _fixtureProject;
     private StudioWindow? _fixtureWindow;
+
     private ReviewProject project => _fixtureProject ??= new()
     {
         Before = Sample( "original.html" ),
         After = Sample( "revision.epub" )
     };
+
     private StudioWindow window
     {
         get
         {
-            if ( _fixtureWindow != null )
+            if ( _fixtureWindow is not null )
                 return _fixtureWindow;
             var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [] ) );
             studio.Show();
@@ -24,11 +28,13 @@ internal sealed partial class GuiSuite : IDisposable
             return _fixtureWindow = studio;
         }
     }
+
     internal GuiSuite( string root, string temp )
     {
         this.root = root;
         _tempRoot = temp;
     }
+
     private T Track<T>( T window ) where T : Window => _case?.Track( window ) ?? window;
 
     internal int Run()
@@ -38,6 +44,7 @@ internal sealed partial class GuiSuite : IDisposable
             Test( "Crash report captures " + scenario + " failures in a child process", () => CrashReportChecks.Check( scenario, temp ) );
         }
 
+        ConfigurationAndStatus();
         ShellAndSources();
         DocumentViewOwnership();
         ReviewAndPresentation();
@@ -95,8 +102,11 @@ internal sealed partial class GuiSuite : IDisposable
             }
         }, panes );
     }
+
     private Book Sample( string name ) => Task.Run( () => Book.LoadAsync( Path.Combine( root, "samples", name ) ) ).GetAwaiter().GetResult();
+
     private byte[] SampleBytes( string name ) => File.ReadAllBytes( Path.Combine( root, "samples", name ) );
+
     private StudioWindow OpenStudio( string screen = "compare" )
     {
         var studio = Track( new StudioWindow( screen, false ) );
@@ -111,15 +121,20 @@ internal sealed partial class GuiSuite : IDisposable
             Pump( studio.ExecuteAsync( command ) );
         }
     }
+
     private static T Find<T>( Control owner, string name ) where T : Control => owner.FindControl<T>( name ) ?? throw new Exception( "Missing control " + name );
+
     private static Dictionary<string, byte[]> Snapshot( Book book ) => book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
+
     private static bool Preserved( Book book, Dictionary<string, byte[]> snapshot ) => snapshot.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) );
+
     private static void KeyStroke( TopLevel owner, Key key, RawInputModifiers modifiers, PhysicalKey physical, string? text )
     {
         owner.KeyPress( key, modifiers, physical, text );
         owner.KeyRelease( key, modifiers, physical, text );
         Dispatcher.UIThread.RunJobs();
     }
+
     private StudioWindow StartupDemo()
     {
         var studio = ( StudioWindow ) Track( BookProof.App.App.CreateMainWindow( [ "--demo" ] ) );
@@ -128,7 +143,9 @@ internal sealed partial class GuiSuite : IDisposable
         Pump( studio.StartupTask );
         return studio;
     }
+
     T Find<T>( string name ) where T : Control => Find<T>( window, name );
+
     void Check( bool condition, string message = "Assertion failed" )
     {
         if ( !condition )
@@ -136,6 +153,7 @@ internal sealed partial class GuiSuite : IDisposable
             throw new Exception( message );
         }
     }
+
     IEnumerable<TreeViewItem> TreeNodes( ItemsControl parent )
     {
         foreach ( var node in parent.Items.OfType<TreeViewItem>() )
@@ -147,15 +165,16 @@ internal sealed partial class GuiSuite : IDisposable
             }
         }
     }
+
     Book NavigationBook() => Task.Run( async () =>
     {
         var book = await Book.LoadAsync( Path.Combine( root, "samples/revision.epub" ) );
         var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
         var ns = package.Root!.Name.Namespace;
         package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-new System.Xml.Linq.XAttribute( "id", "second" ),
-new System.Xml.Linq.XAttribute( "href", "second.xhtml" ),
-new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
+            new System.Xml.Linq.XAttribute( "id", "second" ),
+            new System.Xml.Linq.XAttribute( "href", "second.xhtml" ),
+            new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "second" ) ) );
         book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
         var paragraphs = string.Join( "\n", Enumerable.Range( 0, 45 ).Select( i => $"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>" ) );
@@ -163,6 +182,7 @@ new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" ) ];
         return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
     } ).GetAwaiter().GetResult();
+
     void PumpPosition( StudioWindow studio )
     {
         for ( var i = 0; i < 20; i ++ )
@@ -174,11 +194,13 @@ new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         }
         throw new Exception( "Position status did not settle after queued view updates." );
     }
+
     void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
     {
         var scroll = editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First( s => s.GetVisualAncestors().Contains( editor ) );
         scroll.Offset = new( scroll.Offset.X, y );
     }
+
     byte[] PdfPng( int width )
     {
         using var bitmap = new SkiaSharp.SKBitmap( width, 40 );
@@ -187,6 +209,7 @@ new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         using var encoded = bitmap.Encode( SkiaSharp.SKEncodedImageFormat.Png, 100 );
         return encoded.ToArray();
     }
+
     byte[] PdfColorPng()
     {
         using var bitmap = new SkiaSharp.SKBitmap( 4, 1 );
@@ -197,6 +220,7 @@ new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         using var data = bitmap.Encode( SkiaSharp.SKEncodedImageFormat.Png, 100 );
         return data.ToArray();
     }
+
     SkiaSharp.SKColor PdfPixel( Avalonia.Media.Imaging.Bitmap bitmap, int x )
     {
         using var stream = new MemoryStream();
@@ -204,6 +228,7 @@ new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         using var decoded = SkiaSharp.SKBitmap.Decode( stream.ToArray() );
         return decoded.GetPixel( x, 0 );
     }
+
     void RunFind( StudioWindow studio, string query, int scope )
     {
         Execute( studio, "find" );
@@ -212,6 +237,7 @@ new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         Dispatcher.UIThread.RunJobs();
         Execute( studio, "find-run" );
     }
+
     void Test( string name, Action body )
     {
         var filter = Environment.GetEnvironmentVariable( "BOOKPROOF_TEST_FILTER" );
@@ -239,6 +265,7 @@ new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
             _case = null;
         }
     }
+
     static void Pump( Task task )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -265,6 +292,7 @@ new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
         PumpPosition( studio );
         Dispatcher.UIThread.RunJobs();
     }
+
     void WaitForUi( Func<bool> ready )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();

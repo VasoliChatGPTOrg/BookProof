@@ -2,7 +2,9 @@ internal sealed partial class CoreSuite
 {
     private int passed, failed;
     private static readonly string samples = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
+
     private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( samples, name ) );
+
     private const string note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
     private const string reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
@@ -19,7 +21,7 @@ internal sealed partial class CoreSuite
         if ( args.Length > 0 )
         {
             await Test( "Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",
-async () =>
+                async () =>
             {
                 var watch = System.Diagnostics.Stopwatch.StartNew();
                 var book = await Book.LoadAsync( args[ 0 ] );
@@ -53,6 +55,7 @@ async () =>
             failed ++;
         }
     }
+
     void Check( bool condition, string message = "Assertion failed" )
     {
         if ( !condition )
@@ -60,6 +63,8 @@ async () =>
             throw new Exception( message );
         }
     }
+
     Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
+
     Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 }

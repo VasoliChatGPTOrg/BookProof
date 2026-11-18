@@ -13,10 +13,25 @@ class ArchitectureTests(unittest.TestCase):
         packages = [item.attrib['Include'] for item in project.findall('.//PackageReference')]
         for package in packages:
             self.assertFalse(any(name in package for name in ('Avalonia', 'Skia', 'PDFium', 'PDFtoImage')), package)
-        for source in (ROOT / 'src/BookProof.Core').glob('*.cs'):
+        for source in (ROOT / 'src/BookProof.Core').rglob('*.cs'):
+            if {'obj', 'bin'} & set(source.parts):
+                continue
             text = source.read_text(encoding='utf-8')
             self.assertNotIn('using BookProof.App', text, source.name)
             self.assertNotIn('using Avalonia', text, source.name)
+
+    def test_source_folders_group_components_without_collecting_unrelated_files(self):
+        maximum_source_files = 12
+        for root in (ROOT / 'src').iterdir():
+            directories = {source.parent for source in root.rglob('*.cs')
+                           if not {'obj', 'bin', 'Assets'} & set(source.parts)}
+            for directory in directories:
+                self.assertLessEqual(len(list(directory.glob('*.cs'))), maximum_source_files, directory)
+
+    def test_localization_accessors_match_the_neutral_resources(self):
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, str(ROOT / 'scripts/generate_ui_text.py'), '--check'], check=True)
 
 
 if __name__ == '__main__':

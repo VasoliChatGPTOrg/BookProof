@@ -20,6 +20,7 @@
     <EmbeddedResource Include="../../THIRD-PARTY-NOTICES.md" LogicalName="BookProof.Bundled.THIRD-PARTY-NOTICES.md" />
     <EmbeddedResource Include="Assets/Fonts/LICENSE.txt" LogicalName="BookProof.Bundled.FONT-LICENSE.txt" />
     <EmbeddedResource Include="Assets/Fonts/DejaVuSerif.ttf" LogicalName="BookProof.Bundled.DejaVuSerif.ttf" />
+    <EmbeddedResource Include="Configuration/appsettings.json" LogicalName="BookProof.Configuration.appsettings.json" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.Core/BookProof.Core.csproj" />
@@ -31,6 +32,9 @@
     <PackageReference Include="bblanchon.PDFium.Linux" Version="152.0.7961" />
     <PackageReference Include="bblanchon.PDFium.Win32" Version="152.0.7961" />
     <PackageReference Include="bblanchon.PDFium.macOS" Version="152.0.7961" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
   </ItemGroup>
   <ItemGroup><Content Include="../../samples/**" ExcludeFromSingleFile="true" Link="samples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><AvaloniaResource Include="Assets/**" /></ItemGroup>

@@ -3,7 +3,7 @@ internal sealed partial class CoreSuite
     private async Task SearchAndHistory()
     {
         await Test( "Rendered search separates visible text from raw markup hidden content and invalid source snapshots",
-() =>
+            () =>
         {
             var source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>HeadNeedle</title><link rel='stylesheet' href='../styles/site.css'/></head><body>\r\n<p id='p' title='AttributeNeedle'>A <em>bold</em> &amp; čĆ</p><p hidden='hidden'>HiddenNeedle</p><p class='concealed'>CssNeedle</p><!-- CommentNeedle --><script>ScriptNeedle</script><p>Second Needle</p><p>Third Needle</p><aside epub:type='footnote' id='note'><p>NoteNeedle</p></aside></body></html>";
             var input = new SourceSearchInput( BookSide.Revision, "Text/chapter.xhtml", source, false )
@@ -39,7 +39,7 @@ internal sealed partial class CoreSuite
             } )
             {
                 Check( SourceSearch.Find( new[] { input }, query ).Matches.Count == 1 && SourceSearch.FindRendered( new[] { input }, query, resources ).Matches.Count == 0,
-query );
+                    query );
             }
 
             Check( SourceSearch.FindRendered( new[] { input }, "NoteNeedle", resources ).Matches.Count == 1 );
@@ -93,7 +93,7 @@ query );
             return Task.CompletedTask;
         } );
         await Test( "Find options preserve Unicode distinctions and bound literal whole-word regex and zero-length matching",
-() =>
+            () =>
         {
             var text = "Čaj čaj čajnik čaj_2 čaj2 čaj-čaj ć c\u0301 Жж жж";
             var input = new SourceSearchInput( BookSide.Revision, "source.txt", text, false );
@@ -137,7 +137,7 @@ query );
             return Task.CompletedTask;
         } );
         await Test( "Replacement previews validate all files and undo a whole draft batch without touching committed content",
-async () =>
+            async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             var session = new EditingSession();
@@ -153,7 +153,7 @@ async () =>
                 new SourceSearchInput( BookSide.Revision, a.Path, a.Draft, false ),
         new SourceSearchInput( BookSide.Revision, b.Path, b.Draft, false )
             },
-        "Needle" ).Matches.ToArray();
+                "Needle" ).Matches.ToArray();
             var plan = session.PreviewReplacement( Hits(), "Čć" );
             Check( plan.Matches == 4 && plan.Edits.Count == 2 && a.Draft == body && b.Draft == body );
             var undo = session.ApplyReplacement( plan );
@@ -184,7 +184,7 @@ async () =>
             session.UpdateDraft( b, "<html" );
             plan = session.PreviewReplacement( Hits().Where( hit => hit.Document.Path == a.Path ).ToArray(), "Only" );
             undo = session.ApplyReplacement( plan );
-            Check( b.Draft == "<html" && b.Error != null );
+            Check( b.Draft == "<html" && b.Error is not null );
             session.ApplyReplacement( undo );
             Check( a.Draft == body && b.Draft == "<html" );
             var readOnly = new SourceSearchMatch( new( BookSide.Original, a.Path, body, true ), 0, 1, 1, 1, "original" );
@@ -203,9 +203,9 @@ async () =>
                 new SourceSearchInput( BookSide.Revision, a.Path, a.Draft, false )
             }, "wrong" ).Matches;
             undo = session.ApplyReplacement( session.PreviewReplacement( fix, "p" ) );
-            Check( a.Error == null );
+            Check( a.Error is null );
             session.ApplyReplacement( undo );
-            Check( a.Draft == malformed && a.Error != null );
+            Check( a.Draft == malformed && a.Error is not null );
             session.UpdateDraft( a, body );
             undo = session.ApplyReplacement( session.PreviewReplacement( Hits().Where( hit => hit.Document.Path == a.Path ).ToArray(), "Safe" ) );
             var changed = a.Draft;
@@ -221,7 +221,7 @@ async () =>
             Check( a.Draft.EndsWith( "<!-- typing -->" ) );
         } );
         await Test( "Projection tokenization retains supplementary scalars and never normalizes isolated surrogate halves",
-async () =>
+            async () =>
         {
             var raw = "Čaj 😀 𐐀 e\u0301";
             var tokens = TextProjection.Tokenize( raw, new() );
@@ -232,7 +232,7 @@ async () =>
             Check( Compare( await Html( "<p>Čaj 😀</p>" ), await Html( "<p>Čaj 😃</p>" ) ).Changes.Count == 1 );
         } );
         await Test( "Rendered replacement preserves inline markup hidden text entities and references byte for byte",
-async () =>
+            async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             var session = new EditingSession();
@@ -276,13 +276,13 @@ async () =>
             Check( buffer.Draft == repeated );
             session.UpdateDraft( buffer, source.Replace( body, "<p>First\r\n<em>second</em>&#13;last</p>" ) );
             hits = Find( "First\nsecond\rlast" ).Matches;
-            Check( hits.Count == 1 && hits[ 0 ].TextRanges != null );
+            Check( hits.Count == 1 && hits[ 0 ].TextRanges is not null );
             session.ApplyReplacement( session.PreviewReplacement( hits, "Line" ) );
             Check( buffer.Draft.Contains( "<p>Line<em></em></p>" ) );
             Check( committed.All( r => book.Resources[ r.Key ].SequenceEqual( r.Value ) ), "Replacement changed committed book bytes" );
         } );
         await Test( "Replacement refuses generated gaps cross-file ranges partial scalars and unsupported regex substitutions",
-async () =>
+            async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             var session = new EditingSession();
@@ -310,7 +310,7 @@ async () =>
                 Check( buffer.Draft == source );
             }
             Reject( Rendered( "😀\nNext" ).Matches, "X", "generated separator" );
-            var partial = Rendered( "\uD83D", new( UseRegex: true ) ).Matches.Where( m => m.TextRanges == null ).ToArray();
+            var partial = Rendered( "\uD83D", new( UseRegex: true ) ).Matches.Where( m => m.TextRanges is null ).ToArray();
             Check( partial.Length == 1 );
             Reject( partial, "X", "partial text boundary" );
             var split = SourceSearch.Find( [ Input() ], "\uD83D", options: new( UseRegex: true ) ).Matches;
@@ -360,7 +360,7 @@ async () =>
             Check( boundary.Matches.Count == 0 && boundary.Unmapped == 1 );
         } );
         await Test( "Shared draft history restores valid previews through invalid edits and clears redo only on a new branch",
-async () =>
+            async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             var session = new EditingSession();
@@ -375,8 +375,8 @@ async () =>
             session.UpdateDraft( buffer, "<html" );
             session.UpdateDraft( buffer, b );
             var revision = buffer.Revision;
-            Check( session.UndoDraft( buffer ) && buffer.Draft == "<html" && buffer.Error != null && buffer.ValidPreview == a && buffer.Revision > revision );
-            Check( session.UndoDraft( buffer ) && buffer.Draft == a && buffer.Error == null && buffer.ValidPreview == a );
+            Check( session.UndoDraft( buffer ) && buffer.Draft == "<html" && buffer.Error is not null && buffer.ValidPreview == a && buffer.Revision > revision );
+            Check( session.UndoDraft( buffer ) && buffer.Draft == a && buffer.Error is null && buffer.ValidPreview == a );
             Check( session.UndoDraft( buffer ) && buffer.Draft == baseline && !buffer.Modified && !buffer.CanUndo && buffer.CanRedo && other.Draft == "<html" );
             Check( session.RedoDraft( buffer ) && buffer.Draft == a );
             session.UpdateDraft( buffer, a );
@@ -410,7 +410,7 @@ async () =>
             }
         } );
         await Test( "Draft history forms a commit boundary and retains only unapplied concurrent text after Apply",
-async () =>
+            async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             var session = new EditingSession();
@@ -435,7 +435,7 @@ async () =>
             Check( session.RedoDraft( buffer ) && buffer.Draft.Contains( "Later typing" ) );
         } );
         await Test( "Shared draft history bounds retained edits without retaining whole valid document snapshots",
-async () =>
+            async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             var session = new EditingSession();

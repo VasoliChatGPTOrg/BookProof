@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void ValidationAndFind()
     {
         Test( "Find and problem panels own selection filtering and metadata without a Studio window",
-() =>
+            () =>
         {
             var names = new NameScope();
             var commands = new List<string>();
@@ -24,12 +24,12 @@ internal sealed partial class GuiSuite
             var first = new FindPanelResult( "First", "one.xhtml", 1 );
             var second = new FindPanelResult( "Second", "two.xhtml", 2 );
             find.ShowResults( [ first, second ], "Two matches", "Result details" );
-            Check( commands.Count == 0 && find.Selected == null );
+            Check( commands.Count == 0 && find.Selected is null );
             Check( find.MoveSelection( - 1 ) && find.Selected == second && commands.Count == 0 );
             find.Results.SelectedItem = first;
             Check( commands.SequenceEqual( new[] { "find-selected" } ) );
             find.ShowResults( [], "No matches" );
-            Check( find.Selected == null && commands.Count == 1 && !find.MoveSelection( 1 ) );
+            Check( find.Selected is null && commands.Count == 1 && !find.MoveSelection( 1 ) );
             ( ( ComboBox ) names.Find( "StudioFindScope" )! ).SelectedIndex = 2;
             find.UpdateOptions();
             Check( !( ( Button ) names.Find( "StudioFindOptions" )! ).IsEnabled );
@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
             list.SelectedItem = error;
             Check( open.IsEnabled );
             problems.Show( new( Version: 4, Findings: [ error, warning ] ), true );
-            Check( ReferenceEquals( list.SelectedItem, error ) && opened == null );
+            Check( ReferenceEquals( list.SelectedItem, error ) && opened is null );
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Check( ReferenceEquals( opened, error ) );
             ( ( ComboBox ) names.Find( "StudioProblemFilter" )! ).SelectedIndex = 2;
@@ -61,7 +61,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 0 && ( ( TextBlock ) names.Find( "StudioProblemCounts" )! ).Text == "Validation failed · results unavailable" );
         } );
         Test( "Background analysis protects replacement and leaves validation and draft editing responsive",
-() =>
+            () =>
         {
             using var entered = new ManualResetEventSlim();
             using var release = new ManualResetEventSlim();
@@ -121,7 +121,7 @@ internal sealed partial class GuiSuite
             Check( analysis.ValidationRuns == before + 1 && buffer.Modified && Preserved( studio.Session.Project.After!, original ) );
         } );
         Test( "Validation scope identifies the committed version and never treats pending drafts as validated",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -149,7 +149,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Validation problems filter severities and open exact duplicate source ranges while retaining other drafts",
-() =>
+            () =>
         {
             InspectionRow[]? injected = null;
             var analysis = new ReviewAnalysis( project => injected ?? ReviewAnalysis.Inspect( project ) );
@@ -163,9 +163,9 @@ internal sealed partial class GuiSuite
             var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
             var ns = package.Root!.Name.Namespace;
             package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-        new System.Xml.Linq.XAttribute( "id", "problem-css" ),
-        new System.Xml.Linq.XAttribute( "href", cssPath ),
-        new System.Xml.Linq.XAttribute( "media-type", "text/css" ) ) );
+                new System.Xml.Linq.XAttribute( "id", "problem-css" ),
+                new System.Xml.Linq.XAttribute( "href", cssPath ),
+                new System.Xml.Linq.XAttribute( "media-type", "text/css" ) ) );
             book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
             Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
@@ -216,7 +216,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Validation source navigation refuses changed drafts stale profiles and replaced snapshots and opens removed original markers read only",
-() =>
+            () =>
         {
             var original = NavigationBook();
             var revision = NavigationBook();
@@ -250,7 +250,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Validation failure clears result counters and a successful retry restores the real result",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             studio.Session.Project.Profile.AllowedElements = null!;
@@ -266,7 +266,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Validation includes original semantic audit and marks profile changes stale before retry",
-() =>
+            () =>
         {
             var original = Sample( "revision.epub" );
             var revision = Task.Run( () => Book.LoadBytesAsync( "changed.epub", original.OriginalBytes ) ).GetAwaiter().GetResult();
@@ -288,7 +288,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Find scopes distinguish the current original from complete revision drafts and open the actual source",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = NavigationBook();
@@ -302,7 +302,7 @@ internal sealed partial class GuiSuite
             Check( Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "Current document · Original · second.xhtml" ) );
             Execute( studio, "find-next" );
             Check( studio.Views[ BookSide.Original ].Editors.ContainsKey( "second.xhtml" ),
-        $"Find navigation: {studio.GlobalStatus.Text}; {studio.State.ActiveSide}/{studio.State.ActivePath}/{studio.State.Editor}; selected={results.SelectedIndex}" );
+                $"Find navigation: {studio.GlobalStatus.Text}; {studio.State.ActiveSide}/{studio.State.ActivePath}/{studio.State.Editor}; selected={results.SelectedIndex}" );
             var editor = studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ];
             Check( editor.IsReadOnly && editor.Text.Substring( editor.SelectionStart, editor.SelectionLength ) == "Shared title" );
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
@@ -326,7 +326,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Find Changes scope uses committed excerpts and the visible review filter",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             RunFind( studio, "error", 2 );
@@ -349,7 +349,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Find keeps only the newest query and searches malformed drafts without applying them",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -368,13 +368,13 @@ internal sealed partial class GuiSuite
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount == 1 );
             Execute( studio, "find-next" );
             Check( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "book.xhtml" ),
-$"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{studio.State.Editor}" );
+                $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{studio.State.Editor}" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( editor.Text.Substring( editor.SelectionStart, editor.SelectionLength ) == "needle draft" && buffer.Draft == "<html><broken>needle draft" && buffer.Error != null && buffer.Modified );
+            Check( editor.Text.Substring( editor.SelectionStart, editor.SelectionLength ) == "needle draft" && buffer.Draft == "<html><broken>needle draft" && buffer.Error is not null && buffer.Modified );
             studio.CloseTestSession();
         } );
         Test( "Find identifies PDF context and reports unreadable revision resources without losing valid results",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
@@ -388,7 +388,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
         } );
 
         Test( "Directional Code selections retain semantic and source locations through project reopen",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -401,7 +401,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             editor.CaretOffset = start;
             Dispatcher.UIThread.RunJobs();
             var view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
-            Check( view.Selection?.Direction == SelectionDirection.Backward && view.Selection.Anchor.SourceOffset == end && view.Selection.Active.SourceOffset == start && view.Position?.BlockIndex != null );
+            Check( view.Selection?.Direction == SelectionDirection.Backward && view.Selection.Anchor.SourceOffset == end && view.Selection.Active.SourceOffset == start && view.Position?.BlockIndex is not null );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- source update -->" );
             Check( editor.Document.GetOffset( editor.TextArea.Selection.StartPosition.Location ) == end && editor.CaretOffset == start, "A shared buffer update reversed the selection anchor" );
@@ -414,7 +414,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             studio.CloseTestSession();
         } );
         Test( "Design and read-only original selections record semantic anchors without editing book data",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -428,7 +428,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             edit.CaretIndex = 7;
             Dispatcher.UIThread.RunJobs();
             var selection = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
-            Check( selection?.Direction == SelectionDirection.Backward && selection.Anchor.BlockIndex != null && selection.Anchor.TextOffset == 18 && selection.Active.TextOffset == 7 && selection.Active.SourceOffset == null );
+            Check( selection?.Direction == SelectionDirection.Backward && selection.Anchor.BlockIndex is not null && selection.Anchor.TextOffset == 18 && selection.Active.TextOffset == 7 && selection.Active.SourceOffset is null );
             var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side: BookSide.Original } && t.Inlines!.OfType<Run>().Sum( r => r.Text?.Length ?? 0 ) > 20 );
             display.SelectionStart = 18;
             display.SelectionEnd = 7;
@@ -439,7 +439,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
         } );
 
         Test( "View continuity maps a reverse selection between Code Design and Split without applying its draft",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -470,7 +470,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             studio.CloseTestSession();
         } );
         Test( "View continuity retains the visible second resource through flow and scope changes",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -481,7 +481,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             studio.UpdateLayout();
             Execute( studio, "continuous" );
             studio.UpdateLayout();
-            Check( studio.State.ReadingResources[ BookSide.Revision ] == "second.xhtml" && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Reading?.Location.BlockIndex != null );
+            Check( studio.State.ReadingResources[ BookSide.Revision ] == "second.xhtml" && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Reading?.Location.BlockIndex is not null );
             Execute( studio, "current-html" );
             studio.UpdateLayout();
             Check( studio.State.ActivePath == "second.xhtml" );
@@ -494,7 +494,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             studio.CloseTestSession();
         } );
         Test( "View continuity preserves independent book zoom and PDF viewport across modes and project reopen",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             studio.State.FollowPdf = false;
@@ -546,7 +546,7 @@ $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{
             studio.CloseTestSession();
         } );
         Test( "View continuity enters Edit on the revision when the original was active",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );

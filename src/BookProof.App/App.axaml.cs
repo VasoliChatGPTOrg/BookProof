@@ -18,12 +18,27 @@ public partial class App : Application
         CrashReporting.InstallDispatcher();
         AvaloniaXamlLoader.Load( this );
     }
+
     internal static Window CreateMainWindow( string[] args )
+    {
+        var runtime = StudioRuntime.Create();
+        try
+        {
+            return CreateMainWindow( args, runtime );
+        }
+        catch
+        {
+            runtime.Dispose();
+            throw;
+        }
+    }
+
+    private static Window CreateMainWindow( string[] args, StudioRuntime runtime )
     {
         var preview = Array.IndexOf( args, "--mockup" );
         if ( preview >= 0 )
-            return new StudioWindow( preview + 1 < args.Length ? args[ preview + 1 ] : "compare" );
-        var window = new StudioWindow( "compare", false );
+            return new StudioWindow( runtime, preview + 1 < args.Length ? args[ preview + 1 ] : "compare" );
+        var window = new StudioWindow( runtime, "compare", false );
         if ( args.Contains( "--demo" ) )
         {
             window.Opened += async ( _, _ ) =>
@@ -35,7 +50,7 @@ public partial class App : Application
                 }
                 catch ( Exception ex )
                 {
-                    window.GlobalStatus.Text = "Demo could not be loaded: " + ex.Message;
+                    window.GlobalStatus.Text = UiText.Format( UiText.DemoLoadFailed, ex.Message );
                 }
             };
         }

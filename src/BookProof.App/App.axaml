@@ -2,6 +2,6 @@
   <Application.Styles>
     <FluentTheme />
     <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
-    <StyleInclude Source="avares://BookProof/Studio/StudioStyles.axaml" />
+    <StyleInclude Source="avares://BookProof/Themes/StudioStyles.axaml" />
   </Application.Styles>
 </Application>

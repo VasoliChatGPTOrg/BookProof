@@ -3,7 +3,7 @@ internal sealed partial class CoreSuite
     private async Task Persistence()
     {
         await Test( "Versioned projects restore independent workspace axes and source state",
-async () =>
+            async () =>
         {
             var project = new ReviewProject
             {
@@ -71,7 +71,7 @@ async () =>
             }
         } );
         await Test( "Legacy and malformed workspace settings retain books and use safe views",
-async () =>
+            async () =>
         {
             var project = new ReviewProject
             {
@@ -123,7 +123,7 @@ async () =>
             }
         } );
         await Test( "Workspace restoration rejects stale resources and bounds invalid view values without mutating live state",
-async () =>
+            async () =>
         {
             var after = await Sample( "revision.epub" );
             var raw = new WorkspaceState
@@ -159,7 +159,7 @@ async () =>
             return;
         } );
         await Test( "Workspace retains a different current resource for each source",
-async () =>
+            async () =>
         {
             var before = await Sample( "original.html" );
             var after = await Sample( "revision.epub" );
@@ -177,7 +177,7 @@ async () =>
             Check( restored.ResourceFor( BookSide.Revision, after ) == "nav.xhtml" && restored.ActivePath == "nav.xhtml" );
         } );
         await Test( "Source encoding metadata agrees with decoding declarations and byte-order marks",
-() =>
+            () =>
         {
             Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
             var legacy = Encoding.GetEncoding( 1250 ).GetBytes( "<html><head><meta charset='windows-1250'/></head><body>Encoding fixture</body></html>" );
@@ -189,7 +189,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Untouched standalone encodings survive export and portable projects byte-for-byte",
-async () =>
+            async () =>
         {
             Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
             foreach ( var encoding in new[] { Encoding.GetEncoding( 1250 ), Encoding.Unicode } )
@@ -221,7 +221,7 @@ async () =>
             }
         } );
         await Test( "Edited standalone HTML exports UTF8 and old main assets cannot overwrite edits",
-async () =>
+            async () =>
         {
             Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
             var original = "<html><head><meta charset='windows-1250'/></head><body><p>Old text.</p></body></html>";
@@ -269,7 +269,7 @@ async () =>
             }
         } );
         await Test( "Version one projects recover re-encoded unchanged HTML from preserved assets",
-async () =>
+            async () =>
         {
             Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
             foreach ( var encoding in new[] { Encoding.GetEncoding( 1250 ), Encoding.Unicode } )
@@ -321,7 +321,7 @@ async () =>
             }
         } );
         await Test( "Save acknowledgements only clear the captured version and cannot hide drafts",
-async () =>
+            async () =>
         {
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
@@ -335,7 +335,7 @@ async () =>
             Check( session.MarkSaved( session.ChangeVersion ) && !session.Dirty && !session.HasDrafts );
         } );
         await Test( "Applying captured drafts retains newer edits from buffer notifications",
-async () =>
+            async () =>
         {
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
@@ -359,7 +359,7 @@ async () =>
             Check( !session.MarkSaved( session.ChangeVersion ) );
         } );
         await Test( "Failed project serialization leaves the previous file and removes staging files",
-async () =>
+            async () =>
         {
             var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
             var project = new ReviewProject
@@ -394,7 +394,7 @@ async () =>
             }
         } );
         await Test( "Reviewed EPUB copy retains package resources, spine and required ZIP layout",
-async () =>
+            async () =>
         {
             var book = await Sample( "revision.epub" );
             var resources = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
@@ -427,7 +427,7 @@ async () =>
             }
         } );
         await Test( "EPUB export rejects input aliases and failed writes retain the destination",
-async () =>
+            async () =>
         {
             var directory = Path.Combine( Path.GetTempPath(), "bookproof-export-" + Guid.NewGuid().ToString( "N" ) );
             Directory.CreateDirectory( directory );
@@ -513,7 +513,7 @@ async () =>
             }
         } );
         await Test( "Revision input identity survives draft, style, correction and Undo transactions",
-async () =>
+            async () =>
         {
             var path = Path.Combine( samples, "revision.epub" );
             var session = new EditingSession( new ReviewProject
@@ -537,7 +537,7 @@ async () =>
             Check( session.Project.After.SourcePath == path );
         } );
         await Test( "Resource catalog uses manifest types and spine order without decoding binary assets",
-async () =>
+            async () =>
         {
             using var memory = new MemoryStream();
             using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
@@ -564,7 +564,7 @@ async () =>
             var book = await Book.LoadBytesAsync( "catalog.epub", memory.ToArray() );
             var catalog = book.GetResourceCatalog();
             Check( catalog.Count == book.Resources.Count && catalog.Select( r => r.Path ).Distinct().Count() == catalog.Count );
-            Check( catalog.Where( r => r.SpineIndex != null ).Select( r => r.Path ).SequenceEqual( new[] { "OPS/b.xhtml", "OPS/a.xhtml" } ) );
+            Check( catalog.Where( r => r.SpineIndex is not null ).Select( r => r.Path ).SequenceEqual( new[] { "OPS/b.xhtml", "OPS/a.xhtml" } ) );
             Check( catalog.Single( r => r.Path == "OPS/nav.xhtml" ) is { Group: ResourceGroup.Text, IsContent: true, SpineIndex: null } );
             Check( catalog.Single( r => r.Path == "OPS/strange-style" ) is { Group: ResourceGroup.Styles, IsText: true } );
             Check( catalog.Single( r => r.Path == "OPS/strange-image" ) is { Group: ResourceGroup.Images, IsText: false, ByteLength: 3 } );
@@ -581,7 +581,7 @@ async () =>
             Check( before.All( r => r.Value.SequenceEqual( book.Resources[ r.Key ] ) ) );
         } );
         await Test( "Resource catalog reports committed edited sizes and preserves standalone assets",
-async () =>
+            async () =>
         {
             var book = await Html( "<p>Short</p>" );
             book.Resources[ "image.png" ] = [ 0xff, 0x80 ];

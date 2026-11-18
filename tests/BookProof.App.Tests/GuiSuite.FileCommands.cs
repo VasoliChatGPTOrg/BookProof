@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void FileCommands()
     {
         Test( "Saving a snapshot cannot mark a later draft as saved and restores editor input",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -36,7 +36,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Failed save preserves the existing file and never displays Saved",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -67,7 +67,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Closing during a save waits for the completed atomic project",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -92,17 +92,17 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Command search opens by keyboard and explains unavailable commands",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             studio.KeyPress( Key.P, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.P, "P" );
             Dispatcher.UIThread.RunJobs();
             var palette = studio.ActiveCommandPalette;
-            Check( palette != null && palette.IsVisible );
+            Check( palette is not null && palette.IsVisible );
             palette!.Query.Text = "export";
             Dispatcher.UIThread.RunJobs();
             var result = palette.Results.Items.OfType<CommandMatch>().Single( c => c.Id == "export" );
-            Check( result.DisabledReason != null );
+            Check( result.DisabledReason is not null );
             palette.Results.SelectedItem = result;
             palette.RaiseEvent( new KeyEventArgs
             {
@@ -117,11 +117,11 @@ internal sealed partial class GuiSuite
                 Key = Key.Escape
             } );
             Dispatcher.UIThread.RunJobs();
-            Check( studio.ActiveCommandPalette == null && !studio.Session.Dirty );
+            Check( studio.ActiveCommandPalette is null && !studio.Session.Dirty );
             studio.CloseTestSession();
         } );
         Test( "Command search runs a real content command and navigates to Inspector without losing three sources",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -161,7 +161,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "EPUB export protects every live input before applying pending drafts",
-() =>
+            () =>
         {
             var directory = Path.Combine( temp, "export-inputs" );
             Directory.CreateDirectory( directory );
@@ -203,7 +203,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "EPUB export writes a revision copy and malformed drafts cannot reach the destination",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -231,7 +231,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "File commands follow live inputs, invalid drafts and export validation",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Check( studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
@@ -256,7 +256,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Blocked Save and Export navigate inactive invalid drafts without applying any source or writing files",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -295,7 +295,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-design", "export" );
             Check( studio.State.ActivePath == "second.xhtml" && studio.GlobalStatus.Text!.Contains( "exporting" ) && second.Draft == bad && saves == 0 && exports == 0 );
-            Check( studio.SearchCommandsFor( "blocking Save" ).Single().DisabledReason == null );
+            Check( studio.SearchCommandsFor( "blocking Save" ).Single().DisabledReason is null );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "show-blocking-error" );
             Check( studio.State.ActivePath == "second.xhtml" && first.Draft == pending && second.Draft == bad );
@@ -312,7 +312,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Blocked semantic Export navigates committed errors and profile failures without claiming a write",
-() =>
+            () =>
         {
             var book = NavigationBook();
             var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", "<p id='export-duplicate'>A</p><p id='export-duplicate'>B</p></body>" );
@@ -335,11 +335,11 @@ internal sealed partial class GuiSuite
                 BlockExportOnErrors = false
             };
             Execute( studio, "validation" );
-            Check( studio.SearchCommandsFor( "blocking Save" ).Single().DisabledReason != null );
+            Check( studio.SearchCommandsFor( "blocking Save" ).Single().DisabledReason is not null );
             studio.CloseTestSession();
         } );
         Test( "Busy export locks input and defers closing without losing a late draft",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -390,7 +390,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Export failure retains output and shows an accessible retry state until success",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -425,7 +425,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Book explorer lists every resource and exposes original roles and real source navigation",
-() =>
+            () =>
         {
             var book = Sample( "revision.epub" );
             book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
@@ -454,7 +454,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Book explorer binary inspection and failed text opening preserve the current editor and drafts",
-() =>
+            () =>
         {
             var book = Sample( "revision.epub" );
             book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
@@ -487,7 +487,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Explorer navigation reveals actual Design anchors in both flows and book scopes",
-() =>
+            () =>
         {
             foreach ( var flow in Enum.GetValues<DocumentFlow>() )
             {
@@ -508,14 +508,14 @@ internal sealed partial class GuiSuite
                     var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().First();
                     var y = target.TranslatePoint( default, scroll )!.Value.Y;
                     Check( scroll.Offset.Y > 0 && y >= - 2 && y < scroll.Bounds.Height,
-        $"Design anchor stayed outside {flow}/{scope}: offset={scroll.Offset.Y}, y={y}, viewport={scroll.Bounds.Height}" );
+                        $"Design anchor stayed outside {flow}/{scope}: offset={scroll.Offset.Y}, y={y}, viewport={scroll.Bounds.Height}" );
                     Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position?.ElementId == "target-heading" && !studio.Session.Dirty && !studio.Session.HasDrafts );
                     studio.CloseTestSession();
                 }
             }
         } );
         Test( "Explorer navigation resolves shifted draft anchors and refuses invalid source positions",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -543,7 +543,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Explorer navigation refreshes ambiguous draft headings before selecting a current source location",
-() =>
+            () =>
         {
             var book = NavigationBook();
             var draft = book.GetDocumentSource( "second.xhtml" ).Replace( "<h2 id='target-heading'>Shared title</h2>", "<h2>Duplicate</h2>\n<h2>Duplicate</h2>" );
@@ -568,7 +568,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Explorer navigation retains original bytes and opens auxiliary document anchors",
-() =>
+            () =>
         {
             var book = NavigationBook();
             var bytes = Snapshot( book );

@@ -1,0 +1,1598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Accept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="AcceptSelectedChange" xml:space="preserve">
+    <value>Accept selected change</value>
+  </data>
+  <data name="ActiveBookSourceOnlyViewPixelsControlReadingGeometry" xml:space="preserve">
+    <value>Active book source only. View pixels control reading geometry, not printed page labels or exported CSS.</value>
+  </data>
+  <data name="ActiveSourceZoom" xml:space="preserve">
+    <value>Active source zoom</value>
+  </data>
+  <data name="After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Align center</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Align left</value>
+  </data>
+  <data name="AllParagraphStyles" xml:space="preserve">
+    <value>All paragraph styles</value>
+  </data>
+  <data name="AppAppearance" xml:space="preserve">
+    <value>App appearance: </value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="ApplicationName" xml:space="preserve">
+    <value>BookProof</value>
+  </data>
+  <data name="AppliesToThisTargetAndItsDescendantsInThis" xml:space="preserve">
+    <value>Applies to this target and its descendants in this file. EPUB package language and other files remain unchanged.</value>
+  </data>
+  <data name="ApplyAllSourceDrafts" xml:space="preserve">
+    <value>Apply all source drafts</value>
+  </data>
+  <data name="ApplyCorrectionAndNext" xml:space="preserve">
+    <value>Apply correction and next</value>
+  </data>
+  <data name="ApplyDrafts" xml:space="preserve">
+    <value>Apply drafts</value>
+  </data>
+  <data name="ApplyNext" xml:space="preserve">
+    <value>Apply &amp; next</value>
+  </data>
+  <data name="ApplyToDrafts" xml:space="preserve">
+    <value>Apply to drafts</value>
+  </data>
+  <data name="ApplyToTarget" xml:space="preserve">
+    <value>Apply to target</value>
+  </data>
+  <data name="ApplyView" xml:space="preserve">
+    <value>Apply view</value>
+  </data>
+  <data name="AutomaticPanelLayout" xml:space="preserve">
+    <value>Automatic panel layout</value>
+  </data>
+  <data name="AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" xml:space="preserve">
+    <value>Automatic panel layout restored · use Panels or Search commands to reveal a tool</value>
+  </data>
+  <data name="BalanceSourceColumns" xml:space="preserve">
+    <value>Balance source columns</value>
+  </data>
+  <data name="Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="BlankFieldsInheritFromTheBookExistingInlineDeclarations" xml:space="preserve">
+    <value>Blank fields inherit from the book. Existing inline declarations and !important rules can override a named style.</value>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="BookContentIsProcessedLocally" xml:space="preserve">
+    <value>Book content is processed locally</value>
+  </data>
+  <data name="BookCss" xml:space="preserve">
+    <value>book.css</value>
+  </data>
+  <data name="BookDocumentStatus" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3} · {4}</value>
+  </data>
+  <data name="BookExplorerPanel" xml:space="preserve">
+    <value>Book explorer panel</value>
+  </data>
+  <data name="BookOutlineRefreshedFromCurrentDrafts" xml:space="preserve">
+    <value>Book outline refreshed from current drafts</value>
+  </data>
+  <data name="BookProofLicensesAndNotices" xml:space="preserve">
+    <value>BookProof licenses and notices</value>
+  </data>
+  <data name="CalibratePDFPageAnchor" xml:space="preserve">
+    <value>Calibrate PDF page anchor</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Center" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Change1Of24OCRCorrection" xml:space="preserve">
+    <value>Change 1 of 24 · OCR correction</value>
+  </data>
+  <data name="ChangeNavigationFailedMessage" xml:space="preserve">
+    <value>Change navigation failed: {0}</value>
+  </data>
+  <data name="Changes" xml:space="preserve">
+    <value>Changes</value>
+  </data>
+  <data name="ChangesPanel" xml:space="preserve">
+    <value>Changes panel</value>
+  </data>
+  <data name="ChooseADocument" xml:space="preserve">
+    <value>Choose a document</value>
+  </data>
+  <data name="ChooseALanguageSetting" xml:space="preserve">
+    <value>Choose a language setting.</value>
+  </data>
+  <data name="ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument" xml:space="preserve">
+    <value>Choose a printed EPUB marker without moving any document. Set / update anchors it to the current physical PDF page.</value>
+  </data>
+  <data name="CleanHTML" xml:space="preserve">
+    <value>Clean HTML</value>
+  </data>
+  <data name="CleanHTMLReviewBeforeChangingTheDraft" xml:space="preserve">
+    <value>Clean HTML · review before changing the draft</value>
+  </data>
+  <data name="ClearPDFReferenceRectangle" xml:space="preserve">
+    <value>Clear PDF reference rectangle</value>
+  </data>
+  <data name="Clipboard" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="CloseCurrentDocumentTab" xml:space="preserve">
+    <value>Close current document tab</value>
+  </data>
+  <data name="CloseDocument" xml:space="preserve">
+    <value>Close document</value>
+  </data>
+  <data name="CloseDocumentCanceled" xml:space="preserve">
+    <value>Close document canceled.</value>
+  </data>
+  <data name="CloseDocumentFailedMessage" xml:space="preserve">
+    <value>Close document failed: {0}</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="CodeAndSplitPreferences" xml:space="preserve">
+    <value>Code and Split preferences…</value>
+  </data>
+  <data name="CodeAndSplitPreferences2" xml:space="preserve">
+    <value>Code and Split preferences</value>
+  </data>
+  <data name="CodeAndSplitViewPreferencesUpdated" xml:space="preserve">
+    <value>Code and Split view preferences updated</value>
+  </data>
+  <data name="CodeComparisonHelp" xml:space="preserve">
+    <value>Raw source view. Semantic changes are named in Changes; use Design or Split for visual difference marks.</value>
+  </data>
+  <data name="CodeFontSizeActiveResource" xml:space="preserve">
+    <value>Code font size · active resource</value>
+  </data>
+  <data name="CodeScaleMultipliesDocumentZoom" xml:space="preserve">
+    <value>Code scale (%) · multiplies document zoom</value>
+  </data>
+  <data name="CodeViewHTMLXMLCSS" xml:space="preserve">
+    <value>Code view: HTML XML CSS</value>
+  </data>
+  <data name="CollapseOrExpandRibbon" xml:space="preserve">
+    <value>Collapse or expand ribbon</value>
+  </data>
+  <data name="CollapseRibbon" xml:space="preserve">
+    <value>Collapse ribbon</value>
+  </data>
+  <data name="CollapseSourceFolds" xml:space="preserve">
+    <value>Collapse source folds</value>
+  </data>
+  <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
+    <value>Collecting local XHTML suggestions…</value>
+  </data>
+  <data name="Column" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="Compare" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CompareFootnotesAndEndnotes" xml:space="preserve">
+    <value>Compare footnotes and endnotes</value>
+  </data>
+  <data name="CompareMainText" xml:space="preserve">
+    <value>Compare main text</value>
+  </data>
+  <data name="CompareMainTextAndFootnotes" xml:space="preserve">
+    <value>Compare main text and footnotes</value>
+  </data>
+  <data name="CompareMode" xml:space="preserve">
+    <value>Compare mode</value>
+  </data>
+  <data name="Comparison" xml:space="preserve">
+    <value>Comparison</value>
+  </data>
+  <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
+    <value>Comparison options updated · committed sources · drafts retained</value>
+  </data>
+  <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
+    <value>Complete XHTML names classes IDs links and resources</value>
+  </data>
+  <data name="ComputedPreview" xml:space="preserve">
+    <value>Computed preview</value>
+  </data>
+  <data name="Content" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="Continuous" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="ContinuousLayout" xml:space="preserve">
+    <value>Continuous layout</value>
+  </data>
+  <data name="ConvertBIToSemanticStrongEm" xml:space="preserve">
+    <value>Convert b/i to semantic strong/em</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CopySelectedSource" xml:space="preserve">
+    <value>Copy selected source</value>
+  </data>
+  <data name="CopySelectedText" xml:space="preserve">
+    <value>Copy selected text</value>
+  </data>
+  <data name="Correction" xml:space="preserve">
+    <value>Correction</value>
+  </data>
+  <data name="CorrectionPanel" xml:space="preserve">
+    <value>Correction panel</value>
+  </data>
+  <data name="CouldNotOpenResourceMessage" xml:space="preserve">
+    <value>Could not open resource: {0}</value>
+  </data>
+  <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
+    <value>Could not open source diagnostic: {0}</value>
+  </data>
+  <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
+    <value>Could not open validation problem: {0}</value>
+  </data>
+  <data name="CreateNamedStyle" xml:space="preserve">
+    <value>Create named style</value>
+  </data>
+  <data name="Css" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
+    <value>Current document · select an original/revision book source first. PDF is not a text search target.</value>
+  </data>
+  <data name="CurrentHTMLFile" xml:space="preserve">
+    <value>Current HTML file</value>
+  </data>
+  <data name="CurrentHtml" xml:space="preserve">
+    <value>Current HTML</value>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Cut</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="DarkDocumentPaper" xml:space="preserve">
+    <value>Dark document paper</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Dark theme</value>
+  </data>
+  <data name="Demo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="DemoLoadFailed" xml:space="preserve">
+    <value>Demo could not be loaded: {0}</value>
+  </data>
+  <data name="DemoLoadedLocalProcessing" xml:space="preserve">
+    <value>Demo loaded · local processing</value>
+  </data>
+  <data name="Design" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="DesignAndSplitAreAvailableForHTMLXHTMLDocuments" xml:space="preserve">
+    <value>Design and Split are available for HTML/XHTML documents. This resource uses Code.</value>
+  </data>
+  <data name="DesignComparisonHelp" xml:space="preserve">
+    <value>In Design, removed Original text is struck through and inserted Revision text is underlined. Color is an additional cue. Changes also names Added, Removed or Changed text.</value>
+  </data>
+  <data name="DesignViewWYSIWYG" xml:space="preserve">
+    <value>Design view: WYSIWYG</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DiscardActiveDraft" xml:space="preserve">
+    <value>Discard active draft</value>
+  </data>
+  <data name="DiscardDraft" xml:space="preserve">
+    <value>Discard draft</value>
+  </data>
+  <data name="DisplayDarkDocumentPaperWithoutChangingBookColorsOr" xml:space="preserve">
+    <value>Display dark document paper without changing book colors or the PDF scan.</value>
+  </data>
+  <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
+    <value>Dock float pin or hide workspace tools</value>
+  </data>
+  <data name="DockTools" xml:space="preserve">
+    <value>Dock tools…</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="DocumentChangedInAnotherViewReopenThisParagraphBefore" xml:space="preserve">
+    <value>Document changed in another view; reopen this paragraph before editing.</value>
+  </data>
+  <data name="DocumentRulerName" xml:space="preserve">
+    <value>Document view ruler in CSS pixels</value>
+  </data>
+  <data name="DocumentStatusWithError" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="DocumentViewPreferences" xml:space="preserve">
+    <value>Document view preferences…</value>
+  </data>
+  <data name="DocumentViewPreferences2" xml:space="preserve">
+    <value>Document view preferences</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="DoubleClickToEditThisParagraph" xml:space="preserve">
+    <value>Double-click to edit this paragraph</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="DraftComparisonHelp" xml:space="preserve">
+    <value>This edited pane shows its draft or last valid preview without committed difference marks. Comparison and Changes use committed sources.</value>
+  </data>
+  <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
+    <value>Drag to move this tab; drag outside the workspace to float.</value>
+  </data>
+  <data name="EPUB" xml:space="preserve">
+    <value>EPUB</value>
+  </data>
+  <data name="EPUBExportFailedMessage" xml:space="preserve">
+    <value>EPUB export failed: {0}</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="EditMode" xml:space="preserve">
+    <value>Edit mode</value>
+  </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Editable</value>
+  </data>
+  <data name="EnableXMLCSSFolding" xml:space="preserve">
+    <value>Enable XML/CSS folding</value>
+  </data>
+  <data name="EnterPercentagesOfTheScannedPageMeasuredFromIts" xml:space="preserve">
+    <value>Enter percentages of the scanned page measured from its top-left corner. This is a manual reference, not OCR or proof of textual equivalence.</value>
+  </data>
+  <data name="EnterRunsTheSelectedCommandEscCloses" xml:space="preserve">
+    <value>Enter runs the selected command · Esc closes</value>
+  </data>
+  <data name="EntireEPUBView" xml:space="preserve">
+    <value>Entire EPUB view</value>
+  </data>
+  <data name="EntireEpub" xml:space="preserve">
+    <value>Entire EPUB</value>
+  </data>
+  <data name="ExistingLangAndXmlLangDisagreeApplyingATag" xml:space="preserve">
+    <value>Existing lang and xml:lang disagree; applying a tag sets both to the chosen value.</value>
+  </data>
+  <data name="ExistingPDFCalibrationAnchors" xml:space="preserve">
+    <value>Existing PDF calibration anchors</value>
+  </data>
+  <data name="ExistingStylesKeepTheirSemanticTagCreateANew" xml:space="preserve">
+    <value>Existing styles keep their semantic tag. Create a new style to choose a different tag.</value>
+  </data>
+  <data name="ExpandRibbon" xml:space="preserve">
+    <value>Expand ribbon</value>
+  </data>
+  <data name="ExpandSourceFolds" xml:space="preserve">
+    <value>Expand source folds</value>
+  </data>
+  <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
+    <value>Export blocked: resolve validation errors or explicitly change the profile.</value>
+  </data>
+  <data name="ExportEPUB" xml:space="preserve">
+    <value>Export EPUB</value>
+  </data>
+  <data name="ExportReviewedEPUB" xml:space="preserve">
+    <value>Export reviewed EPUB</value>
+  </data>
+  <data name="ExportValidationJSONReport" xml:space="preserve">
+    <value>Export validation JSON report</value>
+  </data>
+  <data name="FallbackOffset" xml:space="preserve">
+    <value>Fallback offset</value>
+  </data>
+  <data name="FallbackOffsetForNumericEPUBLabels" xml:space="preserve">
+    <value>Fallback offset for numeric EPUB labels</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
+    <value>Filter validation problems by severity</value>
+  </data>
+  <data name="Find" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="Find2" xml:space="preserve">
+    <value>Find…</value>
+  </data>
+  <data name="FindInCurrentRawSource" xml:space="preserve">
+    <value>Find in current raw source</value>
+  </data>
+  <data name="FindInEPUB" xml:space="preserve">
+    <value>Find in EPUB</value>
+  </data>
+  <data name="FindInEPUBPanel" xml:space="preserve">
+    <value>Find in EPUB panel</value>
+  </data>
+  <data name="FindResults" xml:space="preserve">
+    <value>Find results</value>
+  </data>
+  <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
+    <value>Finishing the file write before closing…</value>
+  </data>
+  <data name="FitPDFPage" xml:space="preserve">
+    <value>Fit PDF page</value>
+  </data>
+  <data name="FitPDFWidth" xml:space="preserve">
+    <value>Fit PDF width</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>Fit width</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
+    <value>Fix or discard the invalid source draft before navigating to a heading. The outline describes the last valid preview.</value>
+  </data>
+  <data name="FloatInSeparateWindow" xml:space="preserve">
+    <value>Float in separate window</value>
+  </data>
+  <data name="Folding" xml:space="preserve">
+    <value>Folding</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="FontSize" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="Fonts" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="Footnote" xml:space="preserve">
+    <value>Footnote</value>
+  </data>
+  <data name="FormatSource" xml:space="preserve">
+    <value>Format source</value>
+  </data>
+  <data name="FormatXHTMLAttributesWithoutChangingText" xml:space="preserve">
+    <value>Format XHTML attributes without changing text</value>
+  </data>
+  <data name="GeneratedCSS" xml:space="preserve">
+    <value>Generated CSS</value>
+  </data>
+  <data name="GoToBlockingSaveOrExportError" xml:space="preserve">
+    <value>Go to blocking Save or Export error</value>
+  </data>
+  <data name="GoToLine" xml:space="preserve">
+    <value>Go to line</value>
+  </data>
+  <data name="GoToMatchingXMLTag" xml:space="preserve">
+    <value>Go to matching XML tag</value>
+  </data>
+  <data name="GoToMatchingXMLTagOrCSSBracket" xml:space="preserve">
+    <value>Go to matching XML tag or CSS bracket</value>
+  </data>
+  <data name="GoToSourceLine" xml:space="preserve">
+    <value>Go to source line</value>
+  </data>
+  <data name="GoToSourceLineAndColumn" xml:space="preserve">
+    <value>Go to source line and column</value>
+  </data>
+  <data name="GroupChangesByFile" xml:space="preserve">
+    <value>Group changes by file</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="HideInspector" xml:space="preserve">
+    <value>Hide Inspector</value>
+  </data>
+  <data name="HidePanel" xml:space="preserve">
+    <value>Hide panel</value>
+  </data>
+  <data name="HidePanelReopenFromView" xml:space="preserve">
+    <value>Hide panel (reopen from View)</value>
+  </data>
+  <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
+    <value>Highlight matching XML tags / CSS brackets</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Html" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Images" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="IncludePDFInSyncGroup" xml:space="preserve">
+    <value>Include PDF in sync group</value>
+  </data>
+  <data name="IndentationColumnsTabShiftTabEditTheDraft" xml:space="preserve">
+    <value>Indentation columns · Tab / Shift+Tab edit the draft</value>
+  </data>
+  <data name="IndentationSizeInColumns" xml:space="preserve">
+    <value>Indentation size in columns</value>
+  </data>
+  <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
+    <value>Input opening canceled because the current session changed or a file write started.</value>
+  </data>
+  <data name="Insert" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="Inspector" xml:space="preserve">
+    <value>Inspector</value>
+  </data>
+  <data name="InspectorHiddenPanelsOrSearchCommandsCanShowIt" xml:space="preserve">
+    <value>Inspector hidden · Panels or Search commands can show it again</value>
+  </data>
+  <data name="InspectorPanel" xml:space="preserve">
+    <value>Inspector panel</value>
+  </data>
+  <data name="InvalidConfiguration" xml:space="preserve">
+    <value>Invalid Studio configuration. Window dimensions, operation delays and PDF rendering/cache limits must be valid positive values; debounces may be zero.</value>
+  </data>
+  <data name="InvalidDraft" xml:space="preserve">
+    <value>Invalid draft</value>
+  </data>
+  <data name="InvalidSource" xml:space="preserve">
+    <value>Invalid source</value>
+  </data>
+  <data name="Italic" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="Justify" xml:space="preserve">
+    <value>Justify</value>
+  </data>
+  <data name="Label24Changes" xml:space="preserve">
+    <value>24 changes</value>
+  </data>
+  <data name="Label2Way" xml:space="preserve">
+    <value>2-way</value>
+  </data>
+  <data name="Label3Way" xml:space="preserve">
+    <value>3-way</value>
+  </data>
+  <data name="Label8Of24Reviewed" xml:space="preserve">
+    <value>8 of 24 reviewed</value>
+  </data>
+  <data name="Label8Reviewed" xml:space="preserve">
+    <value>8 reviewed</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Language2" xml:space="preserve">
+    <value>Language…</value>
+  </data>
+  <data name="LanguageEditCanceled" xml:space="preserve">
+    <value>Language edit canceled.</value>
+  </data>
+  <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
+    <value>Language target changed; select the current target and retry.</value>
+  </data>
+  <data name="Layouts" xml:space="preserve">
+    <value>Layouts</value>
+  </data>
+  <data name="LicensesAndThirdPartyNotices" xml:space="preserve">
+    <value>Licenses and third-party notices</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Light theme</value>
+  </data>
+  <data name="Line" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="Link" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="LinkCodeAndDesignScrolling" xml:space="preserve">
+    <value>Link Code and Design scrolling</value>
+  </data>
+  <data name="LinkViewportsInsideThisSourceChangingThisPreferenceRetains" xml:space="preserve">
+    <value>Link viewports inside this source. Changing this preference retains both positions.</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="LoadSavedCompareWorkspaceLayout" xml:space="preserve">
+    <value>Load saved Compare workspace layout</value>
+  </data>
+  <data name="LoadSavedEditWorkspaceLayout" xml:space="preserve">
+    <value>Load saved Edit workspace layout</value>
+  </data>
+  <data name="LoadSavedPDF3WayWorkspaceLayout" xml:space="preserve">
+    <value>Load saved PDF 3-way workspace layout</value>
+  </data>
+  <data name="LocalProcessing" xml:space="preserve">
+    <value>Local processing</value>
+  </data>
+  <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
+    <value>Locked synchronization: follow navigation</value>
+  </data>
+  <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
+    <value>Manual PDF reference rectangle set · no review verification recorded</value>
+  </data>
+  <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
+    <value>Manual synchronization: keep independent positions</value>
+  </data>
+  <data name="MarkReviewed" xml:space="preserve">
+    <value>Mark reviewed</value>
+  </data>
+  <data name="MatchingCommands" xml:space="preserve">
+    <value>Matching commands</value>
+  </data>
+  <data name="Metadata" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="Modify" xml:space="preserve">
+    <value>Modify…</value>
+  </data>
+  <data name="ModifyNamedStyle" xml:space="preserve">
+    <value>Modify named style</value>
+  </data>
+  <data name="ModifyStyle" xml:space="preserve">
+    <value>Modify style…</value>
+  </data>
+  <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
+    <value>Move current document tab left</value>
+  </data>
+  <data name="MoveCurrentDocumentTabRight" xml:space="preserve">
+    <value>Move current document tab right</value>
+  </data>
+  <data name="MoveFloatOrHidePanel" xml:space="preserve">
+    <value>Move, float or hide panel</value>
+  </data>
+  <data name="MoveTabLeft" xml:space="preserve">
+    <value>Move tab left</value>
+  </data>
+  <data name="MoveTabRight" xml:space="preserve">
+    <value>Move tab right</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>New…</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="NextChange" xml:space="preserve">
+    <value>Next change</value>
+  </data>
+  <data name="NextPDFPage" xml:space="preserve">
+    <value>Next PDF page</value>
+  </data>
+  <data name="NoBlockingSourceOrValidationErrorIsAvailable" xml:space="preserve">
+    <value>No blocking source or validation error is available.</value>
+  </data>
+  <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
+    <value>No changes match the current filters.</value>
+  </data>
+  <data name="NoCleanupChangesSelected" xml:space="preserve">
+    <value>No cleanup changes selected</value>
+  </data>
+  <data name="NoDocumentOpenChooseAResourceFromBook" xml:space="preserve">
+    <value>No document open. Choose a resource from Book.</value>
+  </data>
+  <data name="NoDocumentSelected" xml:space="preserve">
+    <value>No document selected</value>
+  </data>
+  <data name="NoLocalXHTMLCompletionsInThisSourceContext" xml:space="preserve">
+    <value>No local XHTML completions in this source context</value>
+  </data>
+  <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
+    <value>No PDF is bound to the renderer.</value>
+  </data>
+  <data name="NoPDFLoaded" xml:space="preserve">
+    <value>No PDF loaded.</value>
+  </data>
+  <data name="NoPDFLoaded2" xml:space="preserve">
+    <value>No PDF loaded</value>
+  </data>
+  <data name="NoParagraphSelected" xml:space="preserve">
+    <value>No paragraph selected.</value>
+  </data>
+  <data name="NoPdf" xml:space="preserve">
+    <value>No PDF</value>
+  </data>
+  <data name="NoRevisionValidated" xml:space="preserve">
+    <value>No revision validated.</value>
+  </data>
+  <data name="NoSelectedChange" xml:space="preserve">
+    <value>No selected change.</value>
+  </data>
+  <data name="NoSourcePageSelected" xml:space="preserve">
+    <value>No source page selected</value>
+  </data>
+  <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
+    <value>No validation snapshot is available. Run Validation first.</value>
+  </data>
+  <data name="OpenAPDFFirst" xml:space="preserve">
+    <value>Open a PDF first.</value>
+  </data>
+  <data name="OpenARevisionEPUBFirst" xml:space="preserve">
+    <value>Open a revision EPUB first.</value>
+  </data>
+  <data name="OpenARevisionEPUBToEditOrLoadAn" xml:space="preserve">
+    <value>Open a revision EPUB to edit, or load an original and revision to compare.</value>
+  </data>
+  <data name="OpenARevisionToValidateIt" xml:space="preserve">
+    <value>Open a revision to validate it.</value>
+  </data>
+  <data name="OpenLocalSourceReference" xml:space="preserve">
+    <value>Open local source reference</value>
+  </data>
+  <data name="OpenOriginalBook" xml:space="preserve">
+    <value>Open original book</value>
+  </data>
+  <data name="OpenOriginalPDF" xml:space="preserve">
+    <value>Open original PDF</value>
+  </data>
+  <data name="OpenPDF" xml:space="preserve">
+    <value>Open PDF</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Open project</value>
+  </data>
+  <data name="OpenRevisionEPUB" xml:space="preserve">
+    <value>Open revision EPUB</value>
+  </data>
+  <data name="OpenSelectedProblemSource" xml:space="preserve">
+    <value>Open selected problem source</value>
+  </data>
+  <data name="OpenSource" xml:space="preserve">
+    <value>Open source</value>
+  </data>
+  <data name="OpenStylesheet" xml:space="preserve">
+    <value>Open stylesheet</value>
+  </data>
+  <data name="OpenStylesheetSource" xml:space="preserve">
+    <value>Open stylesheet source</value>
+  </data>
+  <data name="OpenTheOriginalScannedPDFToCompareAllThree" xml:space="preserve">
+    <value>Open the original scanned PDF to compare all three sources.</value>
+  </data>
+  <data name="OptionalLineMapForThisResourceClickOrUse" xml:space="preserve">
+    <value>Optional line map for this resource. Click or use arrow keys to navigate source lines without changing text.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Options ▾</value>
+  </data>
+  <data name="Options2" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="OriginalEPUBMarkerForPDFCalibration" xml:space="preserve">
+    <value>Original EPUB marker for PDF calibration</value>
+  </data>
+  <data name="PDF" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="PDF3Way" xml:space="preserve">
+    <value>PDF 3-way</value>
+  </data>
+  <data name="PDFAlignment" xml:space="preserve">
+    <value>PDF alignment</value>
+  </data>
+  <data name="PDFAlignmentPanel" xml:space="preserve">
+    <value>PDF alignment panel</value>
+  </data>
+  <data name="PDFHasNoReadablePages" xml:space="preserve">
+    <value>PDF has no readable pages.</value>
+  </data>
+  <data name="PDFPage" xml:space="preserve">
+    <value>PDF page</value>
+  </data>
+  <data name="PDFReferenceRegion" xml:space="preserve">
+    <value>PDF reference region</value>
+  </data>
+  <data name="PDFRenderingFailedMessage" xml:space="preserve">
+    <value>PDF rendering failed: {0}</value>
+  </data>
+  <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
+    <value>PDF replaced · calibration reset for the new scan</value>
+  </data>
+  <data name="PDFSource" xml:space="preserve">
+    <value>PDF source</value>
+  </data>
+  <data name="PDFSourcePreview" xml:space="preserve">
+    <value>PDF source preview</value>
+  </data>
+  <data name="PDFVerificationCleared" xml:space="preserve">
+    <value>PDF verification cleared</value>
+  </data>
+  <data name="PDFZoom" xml:space="preserve">
+    <value>PDF zoom</value>
+  </data>
+  <data name="PackageOpf" xml:space="preserve">
+    <value>package.opf</value>
+  </data>
+  <data name="PageMarker" xml:space="preserve">
+    <value>Page marker</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Panels" xml:space="preserve">
+    <value>Panels</value>
+  </data>
+  <data name="Paragraph" xml:space="preserve">
+    <value>Paragraph</value>
+  </data>
+  <data name="ParagraphStyleAppliedReusableCSSUndoAvailable" xml:space="preserve">
+    <value>Paragraph style applied · reusable CSS · Undo available</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="PasteText" xml:space="preserve">
+    <value>Paste text</value>
+  </data>
+  <data name="PdfDocumentStatus" xml:space="preserve">
+    <value>PDF · {0} · Read-only · PDF page {1} of {2} · {3}</value>
+  </data>
+  <data name="PdfNightColors" xml:space="preserve">
+    <value>Night colors (display only)</value>
+  </data>
+  <data name="PdfOriginalColors" xml:space="preserve">
+    <value>Original scan colors</value>
+  </data>
+  <data name="PhysicalPDFPage" xml:space="preserve">
+    <value>Physical PDF page</value>
+  </data>
+  <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
+    <value>Physical PDF page for calibration</value>
+  </data>
+  <data name="PinPanel" xml:space="preserve">
+    <value>Pin panel</value>
+  </data>
+  <data name="Presentation" xml:space="preserve">
+    <value>Presentation</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="PreviewBookDataIsMissing" xml:space="preserve">
+    <value>Preview book data is missing.</value>
+  </data>
+  <data name="PreviewCleanHTML" xml:space="preserve">
+    <value>Preview Clean HTML</value>
+  </data>
+  <data name="PreviewCleanHTMLTransformations" xml:space="preserve">
+    <value>Preview Clean HTML transformations</value>
+  </data>
+  <data name="PreviewReplacement" xml:space="preserve">
+    <value>Preview replacement</value>
+  </data>
+  <data name="PreviewWindowTitle" xml:space="preserve">
+    <value>BookProof · Design preview</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="PreviousChange" xml:space="preserve">
+    <value>Previous change</value>
+  </data>
+  <data name="PreviousPDFPage" xml:space="preserve">
+    <value>Previous PDF page</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="ProjectChangedWhileConfirmingPDFReplacementOpenAgain" xml:space="preserve">
+    <value>Project changed while confirming PDF replacement. Open again.</value>
+  </data>
+  <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
+    <value>Project changed while the confirmation was open. Repeat the operation.</value>
+  </data>
+  <data name="ProjectSaveFailedMessage" xml:space="preserve">
+    <value>Project save failed: {0}</value>
+  </data>
+  <data name="Proofing" xml:space="preserve">
+    <value>Proofing</value>
+  </data>
+  <data name="RawSourceSearchesTagsAttributesAndExactSourceCharacters" xml:space="preserve">
+    <value>Raw source searches tags, attributes and exact source characters. Rendered text searches the visible proofreading projection, excluding hidden text, tags, scripts, page/ref labels; source navigation can include intervening markup.</value>
+  </data>
+  <data name="ReadOnly" xml:space="preserve">
+    <value>Read-only</value>
+  </data>
+  <data name="ReadOnlyInvalidSource" xml:space="preserve">
+    <value>Read-only · Invalid source</value>
+  </data>
+  <data name="ReadingEditingComparisonValidationAndPDFRenderingProcessBook" xml:space="preserve">
+    <value>Reading, editing, comparison, validation and PDF rendering process book content locally.</value>
+  </data>
+  <data name="ReadingTheLanguageTarget" xml:space="preserve">
+    <value>Reading the language target…</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
+    <value>Redo active draft or committed transaction</value>
+  </data>
+  <data name="ReflowPaperToPaneWidth" xml:space="preserve">
+    <value>Reflow paper to pane width</value>
+  </data>
+  <data name="ReflowWrapsTextWithinThePaneFixedPaperWidth" xml:space="preserve">
+    <value>Reflow wraps text within the pane. Fixed paper width allows horizontal scrolling. Code and PDF retain their own layouts.</value>
+  </data>
+  <data name="RefreshBookOutline" xml:space="preserve">
+    <value>Refresh Book outline</value>
+  </data>
+  <data name="RefreshOutline" xml:space="preserve">
+    <value>Refresh outline</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="RemoveAnchor" xml:space="preserve">
+    <value>Remove anchor</value>
+  </data>
+  <data name="RemoveEmptyClassAttributes" xml:space="preserve">
+    <value>Remove empty class attributes</value>
+  </data>
+  <data name="RemovePDFPageAnchor" xml:space="preserve">
+    <value>Remove PDF page anchor</value>
+  </data>
+  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
+    <value>Remove repeated class tokens</value>
+  </data>
+  <data name="RenameContainingSourceTag" xml:space="preserve">
+    <value>Rename containing source tag</value>
+  </data>
+  <data name="RenderThisPDFPageAgain" xml:space="preserve">
+    <value>Render this PDF page again</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace…</value>
+  </data>
+  <data name="ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources" xml:space="preserve">
+    <value>Replace all requires complete results without truncation, skipped resources or cross-file/unmapped matches. Narrow the search and retry.</value>
+  </data>
+  <data name="ReplaceInCurrentRawSource" xml:space="preserve">
+    <value>Replace in current raw source</value>
+  </data>
+  <data name="ReplaceSourcePDF" xml:space="preserve">
+    <value>Replace source PDF</value>
+  </data>
+  <data name="ReplacementBatchUndoneOtherDraftsRetained" xml:space="preserve">
+    <value>Replacement batch undone · other drafts retained</value>
+  </data>
+  <data name="ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre" xml:space="preserve">
+    <value>Replacement is literal text. Regex capture/context substitutions are unsupported. Rendered replacement preserves inline structure and escapes inserted text; raw source must remain valid XHTML.</value>
+  </data>
+  <data name="ReplacementTools" xml:space="preserve">
+    <value>Replacement tools</value>
+  </data>
+  <data name="ReportExportFailedMessage" xml:space="preserve">
+    <value>Report export failed: {0}</value>
+  </data>
+  <data name="ReportJSON" xml:space="preserve">
+    <value>Report JSON</value>
+  </data>
+  <data name="ResetAnchors" xml:space="preserve">
+    <value>Reset anchors</value>
+  </data>
+  <data name="ResetCurrentLayout" xml:space="preserve">
+    <value>Reset current layout</value>
+  </data>
+  <data name="ResetCurrentWorkspaceLayoutToDefaults" xml:space="preserve">
+    <value>Reset current workspace layout to defaults</value>
+  </data>
+  <data name="ResetDocumentPaperAndZoom" xml:space="preserve">
+    <value>Reset document paper and zoom</value>
+  </data>
+  <data name="ResetPDFPageAnchors" xml:space="preserve">
+    <value>Reset PDF page anchors</value>
+  </data>
+  <data name="ResetPaperAndZoom" xml:space="preserve">
+    <value>Reset paper and zoom</value>
+  </data>
+  <data name="ResetZoom" xml:space="preserve">
+    <value>Reset zoom</value>
+  </data>
+  <data name="ResizeCodeAndDesignPanes" xml:space="preserve">
+    <value>Resize Code and Design panes</value>
+  </data>
+  <data name="ResizeSourceColumns" xml:space="preserve">
+    <value>Resize source columns…</value>
+  </data>
+  <data name="ResizeSourceColumnsWithKeyboard" xml:space="preserve">
+    <value>Resize source columns with keyboard</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Restore original</value>
+  </data>
+  <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
+    <value>Restore original text for selected change</value>
+  </data>
+  <data name="RetryPage" xml:space="preserve">
+    <value>Retry page</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="ReviewFilter" xml:space="preserve">
+    <value>Review filter</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>Reviewed</value>
+  </data>
+  <data name="Revision" xml:space="preserve">
+    <value>Revision</value>
+  </data>
+  <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
+    <value>Revision EPUB · open a revision first.</value>
+  </data>
+  <data name="Ruler" xml:space="preserve">
+    <value>Ruler</value>
+  </data>
+  <data name="RunFindInTheCurrentSessionBeforeReplacing" xml:space="preserve">
+    <value>Run Find in the current session before replacing.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SaveCurrentLayout" xml:space="preserve">
+    <value>Save current layout</value>
+  </data>
+  <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
+    <value>Save current workspace layout in this project</value>
+  </data>
+  <data name="SaveProject" xml:space="preserve">
+    <value>Save project</value>
+  </data>
+  <data name="SaveTheCurrentProjectBeforeContinuingSaveIncludesAll" xml:space="preserve">
+    <value>Save the current project before continuing? Save includes all source drafts. Discard discards all unapplied source drafts across open and inactive files. Cancel keeps the current session.</value>
+  </data>
+  <data name="SaveTheCurrentProjectBeforeReplacingThePDFReplace" xml:space="preserve">
+    <value>Save the current project before replacing the PDF? Replace without saving retains all book drafts, but resets calibration and PDF verification for the new scan.</value>
+  </data>
+  <data name="SearchByCommandPanelOrStyle" xml:space="preserve">
+    <value>Search by command, panel or style…</value>
+  </data>
+  <data name="SearchChanges" xml:space="preserve">
+    <value>Search changes…</value>
+  </data>
+  <data name="SearchCommands" xml:space="preserve">
+    <value>Search commands…</value>
+  </data>
+  <data name="SearchCommands2" xml:space="preserve">
+    <value>Search commands</value>
+  </data>
+  <data name="SearchCommandsCtrlQOrCtrlCmdShiftP" xml:space="preserve">
+    <value>Search commands (Ctrl+Q or Ctrl/Cmd+Shift+P)</value>
+  </data>
+  <data name="SearchRepresentation" xml:space="preserve">
+    <value>Search representation</value>
+  </data>
+  <data name="SearchResultsChangedRunFindAgain" xml:space="preserve">
+    <value>Search results changed; run Find again.</value>
+  </data>
+  <data name="SearchTarget" xml:space="preserve">
+    <value>Search target</value>
+  </data>
+  <data name="SelectAParagraph" xml:space="preserve">
+    <value>Select a paragraph</value>
+  </data>
+  <data name="SelectAParagraphInDesignOrPlaceTheCode" xml:space="preserve">
+    <value>Select a paragraph in Design or place the Code caret inside one.</value>
+  </data>
+  <data name="SelectAParagraphInTheActiveSourceFirst" xml:space="preserve">
+    <value>Select a paragraph in the active source first.</value>
+  </data>
+  <data name="SelectAParagraphToInspectItsStructure" xml:space="preserve">
+    <value>Select a paragraph to inspect its structure.</value>
+  </data>
+  <data name="SelectAParagraphToInspectOrStyleIt" xml:space="preserve">
+    <value>Select a paragraph to inspect or style it.</value>
+  </data>
+  <data name="SelectARevisionParagraphInDesignOrCodeFirst" xml:space="preserve">
+    <value>Select a revision paragraph in Design or Code first.</value>
+  </data>
+  <data name="SelectASearchTargetAndEnterText" xml:space="preserve">
+    <value>Select a search target and enter text.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="SelectAnEPUBSourceToChangeItsEditorOr" xml:space="preserve">
+    <value>Select an EPUB source to change its editor or document presentation. PDF has its own page controls.</value>
+  </data>
+  <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
+    <value>Select an existing anchor to adjust or remove it. Selection retains all document positions.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToClose" xml:space="preserve">
+    <value>Select an open book document to close.</value>
+  </data>
+  <data name="SelectAnOriginalPageMarkerOrAChangeWith" xml:space="preserve">
+    <value>Select an original page marker or a change with a known source page first.</value>
+  </data>
+  <data name="SelectParagraph" xml:space="preserve">
+    <value>Select paragraph</value>
+  </data>
+  <data name="SelectResourceSource" xml:space="preserve">
+    <value>Select resource source</value>
+  </data>
+  <data name="SetCurrentHTMLDocumentLanguage" xml:space="preserve">
+    <value>Set current HTML document language</value>
+  </data>
+  <data name="SetPDFReferenceRectangle" xml:space="preserve">
+    <value>Set PDF reference rectangle</value>
+  </data>
+  <data name="SetReferenceRectangle" xml:space="preserve">
+    <value>Set reference rectangle</value>
+  </data>
+  <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
+    <value>Set selected XHTML element language</value>
+  </data>
+  <data name="SetUpdateAnchor" xml:space="preserve">
+    <value>Set / update anchor</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="ShowAtLeastTwoSourceColumnsFirst" xml:space="preserve">
+    <value>Show at least two source columns first.</value>
+  </data>
+  <data name="ShowIndentationGuides" xml:space="preserve">
+    <value>Show indentation guides</value>
+  </data>
+  <data name="ShowSourceOverview" xml:space="preserve">
+    <value>Show source overview</value>
+  </data>
+  <data name="ShowSourceOverviewLineMap" xml:space="preserve">
+    <value>Show source overview (line map)</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="SourceAnalysisFailed" xml:space="preserve">
+    <value>Source folding/matching unavailable: {0}</value>
+  </data>
+  <data name="SourceAnalysisUnavailableSuffix" xml:space="preserve">
+    <value> · folding/matching unavailable</value>
+  </data>
+  <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
+    <value>Source attributes are already formatted</value>
+  </data>
+  <data name="SourceColumnsBalanced" xml:space="preserve">
+    <value>Source columns balanced</value>
+  </data>
+  <data name="SourceContextChangedRequestCompletionAgain" xml:space="preserve">
+    <value>Source context changed; request completion again.</value>
+  </data>
+  <data name="SourceContextChangedWhileTheCleanupPreviewWasOpen" xml:space="preserve">
+    <value>Source/context changed while the cleanup preview was open; generate a new preview.</value>
+  </data>
+  <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
+    <value>Source diagnostic is stale; select the current error.</value>
+  </data>
+  <data name="SourceFolding" xml:space="preserve">
+    <value>SourceFolding</value>
+  </data>
+  <data name="SourceFontSize" xml:space="preserve">
+    <value>SourceFontSize</value>
+  </data>
+  <data name="SourceIndentationGuides" xml:space="preserve">
+    <value>SourceIndentationGuides</value>
+  </data>
+  <data name="SourceIndentationSize" xml:space="preserve">
+    <value>SourceIndentationSize</value>
+  </data>
+  <data name="SourceLayout" xml:space="preserve">
+    <value>SourceLayout</value>
+  </data>
+  <data name="SourceMatchBrackets" xml:space="preserve">
+    <value>SourceMatchBrackets</value>
+  </data>
+  <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
+    <value>Source navigation unavailable: {0}</value>
+  </data>
+  <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
+    <value>Source or caret changed; paired source navigation was not applied.</value>
+  </data>
+  <data name="SourceOrCaretChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Source or caret changed; reference navigation was not applied.</value>
+  </data>
+  <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
+    <value>Source or caret changed; retry Go to line from the current editor.</value>
+  </data>
+  <data name="SourceOrSelectionChangedRetryTheStructuralCommandFrom" xml:space="preserve">
+    <value>Source or selection changed; retry the structural command from the current selection.</value>
+  </data>
+  <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
+    <value>Source or target changed; reference navigation was not applied.</value>
+  </data>
+  <data name="SourceOverview" xml:space="preserve">
+    <value>SourceOverview</value>
+  </data>
+  <data name="SourcePosition" xml:space="preserve">
+    <value>{0} · {1} · Source {2}:{3}</value>
+  </data>
+  <data name="SourceProfileOrSelectionChangedTheLanguageEditWas" xml:space="preserve">
+    <value>Source, profile or selection changed; the language edit was not applied.</value>
+  </data>
+  <data name="SourceRegionLimitHelp" xml:space="preserve">
+    <value>
+Up to {0} fold regions and tag/bracket pairs are indexed.</value>
+  </data>
+  <data name="SourceRegionLimitSuffix" xml:space="preserve">
+    <value> · folding/highlight region limit reached</value>
+  </data>
+  <data name="SourceStructureIsUnchanged" xml:space="preserve">
+    <value>Source structure is unchanged</value>
+  </data>
+  <data name="SourceStructureUpdatedInTheActiveDraftCtrlCmd" xml:space="preserve">
+    <value>Source structure updated in the active draft · Ctrl/Cmd+Z undoes this edit</value>
+  </data>
+  <data name="SourceSyntaxDiagnostics" xml:space="preserve">
+    <value>Source syntax diagnostics</value>
+  </data>
+  <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
+    <value>Source syntax errors · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.</value>
+  </data>
+  <data name="SourceTabsToSpaces" xml:space="preserve">
+    <value>SourceTabsToSpaces</value>
+  </data>
+  <data name="SourceTagAttributesFormattedTextWhitespacePreservedCtrlCmd" xml:space="preserve">
+    <value>Source tag attributes formatted · text whitespace preserved · Ctrl/Cmd+Z undoes this edit</value>
+  </data>
+  <data name="SourceViewApply" xml:space="preserve">
+    <value>SourceViewApply</value>
+  </data>
+  <data name="SourceWordWrap" xml:space="preserve">
+    <value>SourceWordWrap</value>
+  </data>
+  <data name="SourceZoom" xml:space="preserve">
+    <value>SourceZoom</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="Spacing" xml:space="preserve">
+    <value>Spacing</value>
+  </data>
+  <data name="Split" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="SplitLayoutActiveBookSource" xml:space="preserve">
+    <value>Split layout · active book source</value>
+  </data>
+  <data name="SplitViewCodeAndDesign" xml:space="preserve">
+    <value>Split view: Code and Design</value>
+  </data>
+  <data name="SrLatnSrCyrlEnGB" xml:space="preserve">
+    <value>sr-Latn, sr-Cyrl, en-GB, …</value>
+  </data>
+  <data name="Structure" xml:space="preserve">
+    <value>Structure</value>
+  </data>
+  <data name="Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="StylePreview" xml:space="preserve">
+    <value>Style preview</value>
+  </data>
+  <data name="Styles" xml:space="preserve">
+    <value>Styles</value>
+  </data>
+  <data name="Stylesheet" xml:space="preserve">
+    <value>Stylesheet</value>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="SyncGroupOriginalRevision" xml:space="preserve">
+    <value>Sync group: Original + Revision</value>
+  </data>
+  <data name="SyncGroupPDFOriginal" xml:space="preserve">
+    <value>Sync group: PDF + Original</value>
+  </data>
+  <data name="SyncGroupPDFOriginalRevision" xml:space="preserve">
+    <value>Sync group: PDF + Original + Revision</value>
+  </data>
+  <data name="SyncGroupPDFRevision" xml:space="preserve">
+    <value>Sync group: PDF + Revision</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sync now</value>
+  </data>
+  <data name="SyncNowFromTheActiveSource" xml:space="preserve">
+    <value>Sync now from the active source</value>
+  </data>
+  <data name="SyncScrolling" xml:space="preserve">
+    <value>Sync scrolling</value>
+  </data>
+  <data name="Synchronization" xml:space="preserve">
+    <value>Synchronization</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>System theme</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="TargetLanguageIsUnchanged" xml:space="preserve">
+    <value>Target language is unchanged.</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="TextContent" xml:space="preserve">
+    <value>Text content</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitLanguageAttributesHere" xml:space="preserve">
+    <value>The active profile does not permit language attributes here. Inherit can remove them.</value>
+  </data>
+  <data name="TheBookChangedSinceRenderedSearchRunFindAgain" xml:space="preserve">
+    <value>The book changed since rendered search. Run Find again.</value>
+  </data>
+  <data name="TheBookProofMarkHasNoVectorPath" xml:space="preserve">
+    <value>The BookProof mark has no vector path.</value>
+  </data>
+  <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
+    <value>The BookProof mark must use its canonical 24-unit view box.</value>
+  </data>
+  <data name="TheCleanupPreviewDoesNotMatchThisDraft" xml:space="preserve">
+    <value>The cleanup preview does not match this draft.</value>
+  </data>
+  <data name="TheDocumentChangedWhileTheClosePromptWasOpen" xml:space="preserve">
+    <value>The document changed while the close prompt was open. Close canceled.</value>
+  </data>
+  <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
+    <value>The draft changed while opening its error. Retry Save or Export with the current source.</value>
+  </data>
+  <data name="TheJudgementOfTasteANamedStyleKeepsYour" xml:space="preserve">
+    <value>The judgement of taste
+A named style keeps your book consistent.</value>
+  </data>
+  <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
+    <value>The original is read only; it has no editable draft history.</value>
+  </data>
+  <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
+    <value>The PDF changed or the rectangle is invalid. Select the reference region again.</value>
+  </data>
+  <data name="ThePDFDisplayImageCannotBeAllocated" xml:space="preserve">
+    <value>The PDF display image cannot be allocated.</value>
+  </data>
+  <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
+    <value>The PDF page image cannot be decoded.</value>
+  </data>
+  <data name="TheProjectWasNotFullySavedTheDocumentRemains" xml:space="preserve">
+    <value>The project was not fully saved. The document remains open.</value>
+  </data>
+  <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
+    <value>The revision must be an EPUB. The current session has not been changed.</value>
+  </data>
+  <data name="TheRulerIsAvailableInDesignOrSplit" xml:space="preserve">
+    <value>The ruler is available in Design or Split.</value>
+  </data>
+  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
+    <value>The selected change no longer has a unique original anchor. Select a current change.</value>
+  </data>
+  <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
+    <value>The selected paragraph has no exact source target.</value>
+  </data>
+  <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
+    <value>The source changed since this search. Run Find again.</value>
+  </data>
+  <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
+    <value>The target source has an invalid draft. Fix it before navigating to a fragment.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="ThisFindingDescribesCommittedContentItsSourceHasA" xml:space="preserve">
+    <value>This finding describes committed content; its source has a pending draft. Apply or discard that draft and run Validation, or use its current source syntax diagnostics.</value>
+  </data>
+  <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
+    <value>This heading changed or is ambiguous in the current draft. The Book outline was refreshed; select the current heading again.</value>
+  </data>
+  <data name="ThisIsABookWideFindingWithoutOneSource" xml:space="preserve">
+    <value>This is a book-wide finding without one source location. Review its rule and details.</value>
+  </data>
+  <data name="ThreeWayPDFComparison" xml:space="preserve">
+    <value>Three-way PDF comparison</value>
+  </data>
+  <data name="ToggleChangesGroupingByFile" xml:space="preserve">
+    <value>Toggle Changes grouping by file</value>
+  </data>
+  <data name="ToggleCodeAndDesignLinkedScrolling" xml:space="preserve">
+    <value>Toggle Code and Design linked scrolling</value>
+  </data>
+  <data name="ToggleCurrentSourceFolding" xml:space="preserve">
+    <value>Toggle current source folding</value>
+  </data>
+  <data name="ToggleDarkDocumentPaper" xml:space="preserve">
+    <value>Toggle dark document paper</value>
+  </data>
+  <data name="ToggleDocumentRuler" xml:space="preserve">
+    <value>Toggle document ruler</value>
+  </data>
+  <data name="ToggleIgnoringSoftHyphensInComparison" xml:space="preserve">
+    <value>Toggle ignoring soft hyphens in comparison</value>
+  </data>
+  <data name="ToggleIgnoringWhitespaceInComparison" xml:space="preserve">
+    <value>Toggle ignoring whitespace in comparison</value>
+  </data>
+  <data name="ToggleIncludingHiddenTextInComparison" xml:space="preserve">
+    <value>Toggle including hidden text in comparison</value>
+  </data>
+  <data name="ToggleManualVerificationOfSelectedChangeAgainstPDF" xml:space="preserve">
+    <value>Toggle manual verification of selected change against PDF</value>
+  </data>
+  <data name="TogglePDFNightColorsDisplayOnly" xml:space="preserve">
+    <value>Toggle PDF night colors (display only)</value>
+  </data>
+  <data name="ToggleReviewedStatus" xml:space="preserve">
+    <value>Toggle reviewed status</value>
+  </data>
+  <data name="TwoWayComparison" xml:space="preserve">
+    <value>Two-way comparison</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
+    <value>Undo active draft or committed transaction</value>
+  </data>
+  <data name="UnicodeNoAccentStrippingOrNormalization" xml:space="preserve">
+    <value>Unicode · no accent stripping or normalization</value>
+  </data>
+  <data name="Unsaved" xml:space="preserve">
+    <value>● Unsaved</value>
+  </data>
+  <data name="UnsavedProject" xml:space="preserve">
+    <value>Unsaved project</value>
+  </data>
+  <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
+    <value>Unwrap containing source inline element</value>
+  </data>
+  <data name="UpdateEveryParagraphUsingThisStyleExportUsesA" xml:space="preserve">
+    <value>Update every paragraph using this style. Export uses a reusable CSS class.</value>
+  </data>
+  <data name="UsePreviewAsDraft" xml:space="preserve">
+    <value>Use preview as draft</value>
+  </data>
+  <data name="UseSpacesWhenIndenting" xml:space="preserve">
+    <value>Use spaces when indenting</value>
+  </data>
+  <data name="Utf8" xml:space="preserve">
+    <value>UTF-8</value>
+  </data>
+  <data name="Utf8OnApply" xml:space="preserve">
+    <value>UTF-8 on Apply</value>
+  </data>
+  <data name="ValidateCommittedRevision" xml:space="preserve">
+    <value>Validate committed revision</value>
+  </data>
+  <data name="Validation" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="ValidationPanel" xml:space="preserve">
+    <value>Validation panel</value>
+  </data>
+  <data name="ValidationPending" xml:space="preserve">
+    <value>Validation pending</value>
+  </data>
+  <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
+    <value>Validation problem is stale; run Validation and select the current finding.</value>
+  </data>
+  <data name="ValidationProblems" xml:space="preserve">
+    <value>Validation problems</value>
+  </data>
+  <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
+    <value>Validation source changed; run Validation before navigating this finding.</value>
+  </data>
+  <data name="VerifySelectedChange" xml:space="preserve">
+    <value>Verify selected change</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="ViewPixels" xml:space="preserve">
+    <value>View pixels</value>
+  </data>
+  <data name="WaitForTheCurrentDocumentOrFileOperation" xml:space="preserve">
+    <value>Wait for the current document or file operation.</value>
+  </data>
+  <data name="WaitForTheCurrentFileWriteBeforeExporting" xml:space="preserve">
+    <value>Wait for the current file write before exporting.</value>
+  </data>
+  <data name="WaitForTheEPUBExportBeforeSavingAProject" xml:space="preserve">
+    <value>Wait for the EPUB export before saving a project.</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
+    <value>Wait for the file write before opening another project.</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
+    <value>Wait for the file write before replacing a book.</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
+    <value>Wait for the file write before replacing the source PDF.</value>
+  </data>
+  <data name="WaitForTheReportExportBeforeSavingAProject" xml:space="preserve">
+    <value>Wait for the report export before saving a project.</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>Workspace</value>
+  </data>
+  <data name="WrapSourceLines" xml:space="preserve">
+    <value>Wrap source lines</value>
+  </data>
+  <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
+    <value>Wrap source selection in an inline tag</value>
+  </data>
+  <data name="XHTMLTag" xml:space="preserve">
+    <value>XHTML tag</value>
+  </data>
+  <data name="Xhtml" xml:space="preserve">
+    <value>XHTML</value>
+  </data>
+  <data name="ZoomInPDF" xml:space="preserve">
+    <value>Zoom in PDF</value>
+  </data>
+  <data name="ZoomOutPDF" xml:space="preserve">
+    <value>Zoom out PDF</value>
+  </data>
+</root>

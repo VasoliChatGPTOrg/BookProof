@@ -49,12 +49,15 @@ csharp_style_prefer_extended_property_pattern = true:suggestion
 csharp_style_prefer_labeled_jump_statements = true:suggestion
 dotnet_style_prefer_collection_expression = when_types_exactly_match:suggestion
 dotnet_style_prefer_auto_properties = true:suggestion
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
 dotnet_diagnostic.IDE0055.severity = warning
 
 # Rider/ReSharper: automatic properties stay inline; executable bodies keep braces.
 resharper_csharp_place_abstract_accessorholder_on_single_line = true
 resharper_csharp_place_simple_accessor_on_single_line = false
 resharper_csharp_place_simple_method_on_single_line = false
+resharper_csharp_blank_lines_around_method = 1
+resharper_csharp_blank_lines_around_property = 1
 resharper_csharp_space_before_ternary_colon = true
 resharper_csharp_space_after_ternary_colon = true
 resharper_csharp_space_before_ternary_quest = true

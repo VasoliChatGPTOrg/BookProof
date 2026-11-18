@@ -15,5 +15,6 @@ BookProof uses the following open-source components. Their licenses remain appli
 | HarfBuzzSharp | MIT; native HarfBuzz license | https://github.com/mono/SkiaSharp |
 | DejaVu Serif / DejaVu Sans Mono | Bitstream Vera / DejaVu license | https://dejavu-fonts.github.io/ |
 | Tmds.DBus.Protocol | MIT | https://github.com/tmds/Tmds.DBus |
+| Microsoft.Extensions configuration, dependency injection and options | MIT | https://github.com/dotnet/runtime |
 
 The DejaVu font license is included in `src/BookProof.App/Assets/Fonts/LICENSE.txt`. The binary distribution includes the license/readme files supplied in the restored NuGet packages under `licenses/`; those are authoritative for the bundled components and their native dependencies.

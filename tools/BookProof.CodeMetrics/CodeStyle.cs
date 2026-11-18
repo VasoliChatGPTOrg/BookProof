@@ -15,6 +15,7 @@ internal static class CodeStyle
     private const int MaximumInlineInitializerTokens = 16;
     private const int MaximumInlineInitializerWidth = 80;
     private const int IndentationSize = 4;
+
     internal static async Task<int> RunAsync( string[] args )
     {
         var root = Path.GetFullPath( args[ Array.IndexOf( args, "--root" ) + 1 ] );
@@ -117,12 +118,12 @@ internal static class CodeStyle
             var between = text.Substring( start, length );
             if ( between.Any( character => !char.IsWhiteSpace( character ) ) )
                 continue;
-            var gap = EmptyPair( left, right ) ? "" : InlineGap( left, right, between ) ?? BraceGap( left, right, source );
-            if ( gap == null && !between.Contains( '\n' ) && !between.Contains( '\r' ) )
+            var gap = EmptyPair( left, right ) ? "" : InlineGap( left, right, between ) ?? ContinuationGap( right, between, source ) ?? AccessorGap( left, right, source ) ?? MemberGap( left, right, source ) ?? BraceGap( left, right, source );
+            if ( gap is null && !between.Contains( '\n' ) && !between.Contains( '\r' ) )
             {
                 gap = Gap( left, right );
             }
-            if ( gap != null && gap != between )
+            if ( gap is not null && gap != between )
             {
                 edits.Add( ( start, length, gap ) );
             }
@@ -142,7 +143,7 @@ internal static class CodeStyle
         ( token.Parent is not InitializerExpressionSyntax initializer || !ShortInitializer( initializer ) );
 
     private static bool Automatic( AccessorListSyntax accessors ) => accessors.Parent is PropertyDeclarationSyntax &&
-        accessors.Accessors.All( accessor => accessor.Body == null && accessor.ExpressionBody == null && accessor.AttributeLists.Count == 0 ) &&
+        accessors.Accessors.All( accessor => accessor.Body is null && accessor.ExpressionBody is null && accessor.AttributeLists.Count == 0 ) &&
         accessors.DescendantTrivia().All( trivia => trivia.IsKind( SyntaxKind.WhitespaceTrivia ) || trivia.IsKind( SyntaxKind.EndOfLineTrivia ) );
 
     private static bool ShortInitializer( InitializerExpressionSyntax initializer ) =>
@@ -157,7 +158,7 @@ internal static class CodeStyle
     {
         var container = right.Parent?.AncestorsAndSelf().FirstOrDefault( node => node is AccessorListSyntax accessors && Automatic( accessors ) ||
             node is InitializerExpressionSyntax initializer && ShortInitializer( initializer ) );
-        if ( container == null || !( container.Span.Contains( left.Span ) || right.IsKind( SyntaxKind.OpenBraceToken ) ) )
+        if ( container is null || !( container.Span.Contains( left.Span ) || right.IsKind( SyntaxKind.OpenBraceToken ) ) )
             return null;
         if ( container is AccessorListSyntax )
             return right.IsKind( SyntaxKind.SemicolonToken ) ? "" : " ";
@@ -169,6 +170,41 @@ internal static class CodeStyle
     private static bool EmptyPair( SyntaxToken left, SyntaxToken right ) =>
         left.IsKind( SyntaxKind.OpenParenToken ) && right.IsKind( SyntaxKind.CloseParenToken ) ||
         left.IsKind( SyntaxKind.OpenBracketToken ) && right.IsKind( SyntaxKind.CloseBracketToken );
+
+    private static string? ContinuationGap( SyntaxToken right, string between, SourceText source )
+    {
+        if ( !between.Contains( '\n' ) )
+            return null;
+        var item = right.Parent?.AncestorsAndSelf().FirstOrDefault( node => node is ArgumentSyntax or ParameterSyntax && node.GetFirstToken() == right );
+        if ( item?.Parent is not ( ArgumentListSyntax or ParameterListSyntax ) )
+            return null;
+        var line = source.Lines.GetLineFromPosition( item.Parent.SpanStart );
+        var indentation = line.ToString().TakeWhile( char.IsWhiteSpace ).Count() + IndentationSize;
+        return "\n" + new string( ' ', indentation );
+    }
+
+    private static string? MemberGap( SyntaxToken left, SyntaxToken right, SourceText source )
+    {
+        var previous = left.Parent?.AncestorsAndSelf().OfType<MemberDeclarationSyntax>().FirstOrDefault( member => member.GetLastToken() == left );
+        var next = right.Parent?.AncestorsAndSelf().OfType<MemberDeclarationSyntax>().FirstOrDefault( member => member.GetFirstToken() == right );
+        if ( previous is null || next is null || previous.Parent != next.Parent || previous is FieldDeclarationSyntax && next is FieldDeclarationSyntax )
+            return null;
+        if ( previous is PropertyDeclarationSyntax { AccessorList: { } before } && Automatic( before ) && next is PropertyDeclarationSyntax { AccessorList: { } after } && Automatic( after ) )
+            return null;
+        var indentation = source.Lines.GetLineFromPosition( right.SpanStart ).ToString().TakeWhile( char.IsWhiteSpace ).Count();
+        return "\n\n" + new string( ' ', indentation );
+    }
+
+    private static string? AccessorGap( SyntaxToken left, SyntaxToken right, SourceText source )
+    {
+        var accessor = right.Parent?.AncestorsAndSelf().OfType<AccessorDeclarationSyntax>().FirstOrDefault( node => node.GetFirstToken() == right );
+        if ( accessor?.Parent is not AccessorListSyntax list || Automatic( list ) )
+            return null;
+        var index = list.Accessors.IndexOf( accessor );
+        if ( index == 0 || list.Accessors[ index - 1 ].GetLastToken() != left )
+            return null;
+        return "\n" + new string( ' ', BraceIndent( list.CloseBraceToken, source ) + IndentationSize );
+    }
 
     private static int BraceIndent( SyntaxToken token, SourceText text )
     {
@@ -248,21 +284,25 @@ internal static class CodeStyle
             return SyntaxFactory.SeparatedList<T>( items.GetWithSeparators().Select( item => item.IsToken
                 ? ( SyntaxNodeOrToken ) item.AsToken().WithTrailingTrivia( NewLine( item.AsToken().TrailingTrivia ) ) : item ) );
         }
+
         public override SyntaxNode? VisitArgumentList( ArgumentListSyntax node )
         {
             var visited = ( ArgumentListSyntax ) base.VisitArgumentList( node )!;
             return visited.WithArguments( Wrap( visited.Arguments ) );
         }
+
         public override SyntaxNode? VisitParameterList( ParameterListSyntax node )
         {
             var visited = ( ParameterListSyntax ) base.VisitParameterList( node )!;
             return visited.WithParameters( Wrap( visited.Parameters ) );
         }
+
         public override SyntaxNode? VisitInitializerExpression( InitializerExpressionSyntax node )
         {
             var visited = ( InitializerExpressionSyntax ) base.VisitInitializerExpression( node )!;
             return visited.WithExpressions( Wrap( visited.Expressions ) );
         }
+
         public override SyntaxNode? VisitCollectionExpression( CollectionExpressionSyntax node )
         {
             var visited = ( CollectionExpressionSyntax ) base.VisitCollectionExpression( node )!;
@@ -274,51 +314,61 @@ internal static class CodeStyle
     {
         private static StatementSyntax Body( StatementSyntax statement ) => statement is BlockSyntax or ReturnStatementSyntax or BreakStatementSyntax or ContinueStatementSyntax
             ? statement : SyntaxFactory.Block( statement.WithoutLeadingTrivia() ).WithLeadingTrivia( statement.GetLeadingTrivia() );
+
         public override SyntaxNode? VisitIfStatement( IfStatementSyntax node )
         {
             var visited = ( IfStatementSyntax ) base.VisitIfStatement( node )!;
             return visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitElseClause( ElseClauseSyntax node )
         {
             var visited = ( ElseClauseSyntax ) base.VisitElseClause( node )!;
             return visited.Statement is IfStatementSyntax ? visited : visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitForStatement( ForStatementSyntax node )
         {
             var visited = ( ForStatementSyntax ) base.VisitForStatement( node )!;
             return visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitForEachStatement( ForEachStatementSyntax node )
         {
             var visited = ( ForEachStatementSyntax ) base.VisitForEachStatement( node )!;
             return visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitForEachVariableStatement( ForEachVariableStatementSyntax node )
         {
             var visited = ( ForEachVariableStatementSyntax ) base.VisitForEachVariableStatement( node )!;
             return visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitWhileStatement( WhileStatementSyntax node )
         {
             var visited = ( WhileStatementSyntax ) base.VisitWhileStatement( node )!;
             return visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitDoStatement( DoStatementSyntax node )
         {
             var visited = ( DoStatementSyntax ) base.VisitDoStatement( node )!;
             return visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitUsingStatement( UsingStatementSyntax node )
         {
             var visited = ( UsingStatementSyntax ) base.VisitUsingStatement( node )!;
             return visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitLockStatement( LockStatementSyntax node )
         {
             var visited = ( LockStatementSyntax ) base.VisitLockStatement( node )!;
             return visited.WithStatement( Body( visited.Statement ) );
         }
+
         public override SyntaxNode? VisitFixedStatement( FixedStatementSyntax node )
         {
             var visited = ( FixedStatementSyntax ) base.VisitFixedStatement( node )!;

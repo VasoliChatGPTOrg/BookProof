@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void DocumentViewOwnership()
     {
         Test( "Rendered resources retire independently before attachment and failed construction cleans up",
-        () =>
+            () =>
         {
             var views = new DocumentViews();
             var releases = new List<BookSide>();
@@ -54,18 +54,18 @@ internal sealed partial class GuiSuite
                 failed = true;
             }
             revision.Update( "<html" );
-            Check( failed && updates == 0 && revision.Error != null && revision.Draft == "<html" );
-            Check( revisionHost.Content == null && releases.SequenceEqual( new[] { BookSide.Revision, BookSide.Revision } ) && workspaceReleases == 0 );
+            Check( failed && updates == 0 && revision.Error is not null && revision.Draft == "<html" );
+            Check( revisionHost.Content is null && releases.SequenceEqual( new[] { BookSide.Revision, BookSide.Revision } ) && workspaceReleases == 0 );
             Check( views[ BookSide.Original ].Host == originalHost && views.IsCurrent( original, originalEditor ) && ReferenceEquals( originalModel, views[ original.Side ].SourceModel( original, null ) ) );
-            Check( views[ BookSide.Revision ].Host == null && views[ BookSide.Revision ].CodeScroll == null && views[ BookSide.Revision ].Editors.Count == 0 && views[ BookSide.Revision ].DesignBlocks.Count == 0 && views[ BookSide.Revision ].DesignScrolls.Count == 0 && views[ BookSide.Revision ].DesignRevisions.Count == 0 );
+            Check( views[ BookSide.Revision ].Host is null && views[ BookSide.Revision ].CodeScroll is null && views[ BookSide.Revision ].Editors.Count == 0 && views[ BookSide.Revision ].DesignBlocks.Count == 0 && views[ BookSide.Revision ].DesignScrolls.Count == 0 && views[ BookSide.Revision ].DesignRevisions.Count == 0 );
             Check( !ReferenceEquals( revisionModel, views[ revision.Side ].SourceModel( revision, null ) ) );
             views.Clear();
             views.Clear();
-            Check( originalHost.Content == null && !views.Editors.Any() && releases.Count == 3 && releases[ 2 ] == BookSide.Original && workspaceReleases == 1 );
+            Check( originalHost.Content is null && !views.Editors.Any() && releases.Count == 3 && releases[ 2 ] == BookSide.Original && workspaceReleases == 1 );
         } );
 
         Test( "Retired Code controls cannot replace current valid or invalid drafts and no longer follow buffer changes",
-        () =>
+            () =>
         {
             var studio = StartupDemo();
             var originalBytes = Snapshot( studio.Session.Project.Before! );
@@ -86,7 +86,7 @@ internal sealed partial class GuiSuite
                 Check( current.Text == buffer.Draft && retired.Text == retainedText );
                 var version = studio.Session.ChangeVersion;
                 retired.Text = "<html>stale event</html>";
-                Check( buffer.Draft == draft + "<!-- current -->" && studio.Session.ChangeVersion == version && current.Text == buffer.Draft && ( buffer.Error != null ) == invalid );
+                Check( buffer.Draft == draft + "<!-- current -->" && studio.Session.ChangeVersion == version && current.Text == buffer.Draft && ( buffer.Error is not null ) == invalid );
                 Execute( studio, "view-code" );
             }
             Check( Preserved( studio.Session.Project.Before!, originalBytes ) );
@@ -94,7 +94,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Retired Design controls cannot replace an invalid Code draft after view replacement",
-        () =>
+            () =>
         {
             var studio = StartupDemo();
             var retired = studio.EditorHost.GetVisualDescendants().OfType<TextBox>().First( editor => editor.Parent is Grid { Tag: DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" } } );
@@ -104,12 +104,12 @@ internal sealed partial class GuiSuite
             var version = studio.Session.ChangeVersion;
             retired.Text = "Stale paragraph edit";
             Dispatcher.UIThread.RunJobs();
-            Check( buffer.Draft == "<html" && buffer.Error != null && studio.Session.ChangeVersion == version && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == "<html" );
+            Check( buffer.Draft == "<html" && buffer.Error is not null && studio.Session.ChangeVersion == version && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == "<html" );
             studio.CloseTestSession();
         } );
 
         Test( "Source folding analysis runs without StudioWindow and rejects superseded or disposed work",
-        () =>
+            () =>
         {
             var themeHost = new Border();
             var editor = new AvaloniaEdit.TextEditor()
@@ -123,19 +123,20 @@ internal sealed partial class GuiSuite
             };
             var current = true;
             var notifications = 0;
-            using var features = new SourceEditorFeatures( themeHost, editor, view, false, () => current, () => notifications ++ );
+            using var runtime = StudioRuntime.Create();
+            using var features = new SourceEditorFeatures( themeHost, editor, view, false, () => current, () => notifications ++, runtime.Options.Timing );
             Pump( features.UpdateNow() );
             Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Any() && notifications == 1 );
             var previous = features.UpdateNow();
             editor.Text = "<root><broken>";
             var latest = features.UpdateNow();
             Pump( Task.WhenAll( previous, latest ) );
-            Check( !features.HasCurrentAnalysis && features.AnalysisError != null && !features.Manager!.AllFoldings.Any() );
+            Check( !features.HasCurrentAnalysis && features.AnalysisError is not null && !features.Manager!.AllFoldings.Any() );
             current = false;
             editor.Text = "<root/>";
             var before = notifications;
             Pump( features.UpdateNow() );
-            Check( notifications == before && !features.HasCurrentAnalysis && features.AnalysisError == null );
+            Check( notifications == before && !features.HasCurrentAnalysis && features.AnalysisError is null );
             current = true;
             var pending = features.UpdateNow();
             before = notifications;

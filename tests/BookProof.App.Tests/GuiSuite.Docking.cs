@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void Docking()
     {
         Test( "Docking transactions retain multiple HTML CSS drafts selections zoom and viewport context through direct engine and menu mutations",
-() =>
+            () =>
         {
             var seed = new EditingSession( new ReviewProject
             {
@@ -56,7 +56,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Docking context transactions capture and restore reading once across nested region and visibility changes",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -79,7 +79,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Project and saved workspace layouts restore dock groups hidden pins and floating bounds with retained control instances",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
@@ -106,13 +106,13 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );
             Pump( reopened.LoadProjectLiveAsync( path ) );
-            Check( reopened.ToolDock!.IsFloating( "find" ) && reopened.ToolDock.IsHidden( "inspector" ) && reopened.ToolDock.IsPinned( "validation" ) && reopened.ToolDock.RegionFor( "validation" ) == DockRegion.Left && reopened.State.LayoutPresets[ WorkspaceLayoutKind.Compare ].Docking != null && original.All( r => reopened.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+            Check( reopened.ToolDock!.IsFloating( "find" ) && reopened.ToolDock.IsHidden( "inspector" ) && reopened.ToolDock.IsPinned( "validation" ) && reopened.ToolDock.RegionFor( "validation" ) == DockRegion.Left && reopened.State.LayoutPresets[ WorkspaceLayoutKind.Compare ].Docking is not null && original.All( r => reopened.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             var restored = reopened.ToolDock.FloatingWindow( "find" )!;
             Check( restored.Width <= 610 && restored.Height <= 410 && restored.Position.X >= 0 && restored.Position.Y >= 0 );
             reopened.CloseTestSession();
         } );
         Test( "Floating tools fit new monitor work areas and retain source data while multiple tool returns preserve logical group order",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
@@ -138,7 +138,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Closing floating production tools returns them to their original group slot once and retains live controls and draft selection",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
@@ -164,7 +164,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Canceled owner closing keeps floating tool redocking active and search exposes every pane action without pointer dragging",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -203,7 +203,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Docked hidden and floating Find keeps live draft search controls and result navigation connected",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = NavigationBook();
@@ -231,11 +231,11 @@ internal sealed partial class GuiSuite
             Execute( studio, "focus-find" );
             Pump( studio.FindTask );
             Check( results.ItemCount == 1 && buffer.Modified && buffer.Draft.Contains( "unique-floating-needle" ) && Preserved( original, bytes ),
-        $"Hidden Find result count {results.ItemCount}, {studio.State.ActiveSide}/{studio.State.ActivePath}, complete={studio.FindTask.IsCompleted}, status={Find<TextBlock>( studio, "StudioFindStatus" ).Text}" );
+                $"Hidden Find result count {results.ItemCount}, {studio.State.ActiveSide}/{studio.State.ActivePath}, complete={studio.FindTask.IsCompleted}, status={Find<TextBlock>( studio, "StudioFindStatus" ).Text}" );
             studio.CloseTestSession();
         } );
         Test( "Visible floating Find refreshes after project replacement with identical paths and unchanged session version",
-() =>
+            () =>
         {
             var first = NavigationBook();
             var second = NavigationBook();
@@ -275,7 +275,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Floating validation remains connected to profile findings and command shortcuts across project writes",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
@@ -302,7 +302,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Floating tool file-write locks block layout mutations and redocking close until the snapshot finishes",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -326,7 +326,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Production tool docking moves real panes keeps content instances and supports hiding pinning and floating without changing drafts",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
@@ -355,11 +355,11 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Production tool docking preserves default hierarchy and reveals hidden panes by their stable identities after region changes",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
-            Check( studio.ToolDock != null && studio.ToolDock.Count( DockRegion.Left ) == 2 && studio.ToolDock.RegionFor( "inspector" ) == DockRegion.Right );
+            Check( studio.ToolDock is not null && studio.ToolDock.Count( DockRegion.Left ) == 2 && studio.ToolDock.RegionFor( "inspector" ) == DockRegion.Right );
             var inspector = Find<TabControl>( studio, "StudioInspectorTabs" );
             var dock = studio.ToolDock!;
             foreach ( var id in new[]
@@ -384,7 +384,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Document tab reordering retains source editor identity selection focus and all valid or invalid drafts",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -417,7 +417,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Document tab title dragging changes order without changing the active document or applying content",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -437,7 +437,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Document tab opening restores cached selection keeps unrelated drafts and persists independent reordered groups",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
@@ -470,7 +470,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Document close controls retain full source identity and close inactive clean tabs without changing the active draft",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = NavigationBook();
@@ -498,7 +498,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Document close cancel discard save and failed save preserve unrelated drafts and never remove EPUB resources",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -538,7 +538,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Document close rejects a changed prompt context and supports keyboard closing the last tab without reopening it",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -559,11 +559,11 @@ internal sealed partial class GuiSuite
             studio.KeyPress( Key.W, RawInputModifiers.Control, PhysicalKey.W, "w" );
             studio.KeyRelease( Key.W, RawInputModifiers.Control, PhysicalKey.W, "w" );
             Pump( studio.DocumentTabActionTask );
-            Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath == null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
+            Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
             var path = Path.Combine( temp, "closed-document-view.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
-            Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath == null );
+            Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.DocumentTabs.Items.Count == 1 && studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "book.xhtml" } ) );

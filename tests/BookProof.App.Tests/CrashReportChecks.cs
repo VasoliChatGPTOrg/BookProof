@@ -30,13 +30,13 @@ internal static class CrashReportChecks
                 case "task":
                     AbandonFaultedTask();
                     var timer = Stopwatch.StartNew();
-                    while ( CrashReporting.LastReportPath == null && timer.Elapsed < TimeSpan.FromSeconds( 5 ) )
+                    while ( CrashReporting.LastReportPath is null && timer.Elapsed < TimeSpan.FromSeconds( 5 ) )
                     {
                         GC.Collect();
                         GC.WaitForPendingFinalizers();
                         Thread.Sleep( 10 );
                     }
-                    if ( CrashReporting.LastReportPath == null )
+                    if ( CrashReporting.LastReportPath is null )
                     {
                         throw new Exception( "Unobserved task was not reported." );
                     }

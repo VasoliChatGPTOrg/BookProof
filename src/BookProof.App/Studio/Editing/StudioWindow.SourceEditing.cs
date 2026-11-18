@@ -1,0 +1,455 @@
+using Avalonia.Input;
+using AvaloniaEdit.CodeCompletion;
+using AvaloniaEdit.Document;
+using AvaloniaEdit.Editing;
+using NativeEditor = AvaloniaEdit.TextEditor;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private async Task FormatSourceAsync()
+    {
+        if ( CommandUnavailable( "format-source" ) is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
+        var result = SourceFormatting.FormatXhtml( buffer.Draft );
+        if ( result.Edits.Count == 0 )
+        {
+            GlobalStatus.Text = UiText.SourceAttributesAreAlreadyFormatted;
+            return;
+        }
+        await ReplaceSourceAsync( buffer, result.Text, result.MapOffset );
+        GlobalStatus.Text = UiText.SourceTagAttributesFormattedTextWhitespacePreservedCtrlCmd;
+    }
+
+    private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
+    {
+        var editors = Views[ buffer.Side ].Editors;
+        if ( !editors.ContainsKey( buffer.Path ) )
+        {
+            await SetActiveEditorAsync( EditorView.Code );
+        }
+
+        SourceSelection.Replace( editors[ buffer.Path ], text, map );
+    }
+
+    internal Func<string, Task<SourceCleanupPreview?>>? CleanupDialogOverride;
+
+    private async Task CleanSourceAsync()
+    {
+        if ( CommandUnavailable( "clean-html" ) is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+        var session = Session;
+        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
+        var source = buffer.Draft;
+        var revision = buffer.Revision;
+        var preview = CleanupDialogOverride is not null ? await CleanupDialogOverride( source ) : await new SourceCleanupDialog( source ).ShowDialog<SourceCleanupPreview?>( this );
+        if ( preview is null || _closed )
+            return;
+        if ( !ReferenceEquals( session, Session ) || buffer.Revision != revision || State.ActiveSide != BookSide.Revision || State.ActivePath != buffer.Path || _pdfFocused || FileWriteInProgress )
+        {
+            GlobalStatus.Text = UiText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
+            return;
+        }
+        if ( preview.Before != source )
+        {
+            throw new InvalidDataException( UiText.TheCleanupPreviewDoesNotMatchThisDraft );
+        }
+
+        SourceBuffer.ValidateXhtml( preview.After );
+        if ( preview.Before == preview.After )
+        {
+            GlobalStatus.Text = UiText.NoCleanupChangesSelected;
+            return;
+        }
+        await ReplaceSourceAsync( buffer, preview.After, preview.MapOffset );
+        GlobalStatus.Text = $"{preview.Changes.Count} cleanup edits placed in the active draft · Ctrl/Cmd+Z undoes this edit";
+    }
+
+    internal Func<bool, Task<string?>>? SourceTagDialogOverride;
+
+    private async Task EditSourceStructureAsync( string command )
+    {
+        if ( CommandUnavailable( command ) is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+        var context = CaptureSourceContext();
+        var buffer = context.Buffer;
+        var editor = context.Editor;
+        string? tag = null;
+        if ( command != "source-unwrap" )
+        {
+            var wrap = command == "source-wrap";
+            tag = SourceTagDialogOverride is not null ? await SourceTagDialogOverride( wrap ) : await new SourceTagDialog( wrap ).ShowDialog<string?>( this );
+            if ( tag is null || _closed )
+                return;
+        }
+        if ( !CurrentSourceContext( context ) || CommandUnavailable( command ) is not null )
+        {
+            GlobalStatus.Text = UiText.SourceOrSelectionChangedRetryTheStructuralCommandFrom;
+            return;
+        }
+        var result = command switch
+        {
+            "source-wrap" => SourceStructure.Wrap( buffer.Draft, context.Anchor, context.Caret, tag! ),
+            "source-rename" => SourceStructure.Rename( buffer.Draft, context.Anchor, context.Caret, tag! ),
+            _ => SourceStructure.Unwrap( buffer.Draft, context.Anchor, context.Caret )
+        };
+        if ( result.Text == buffer.Draft )
+        {
+            GlobalStatus.Text = UiText.SourceStructureIsUnchanged;
+            return;
+        }
+        editor.Document.Replace( 0, editor.Document.TextLength, result.Text );
+        new SourceSelection( result.Anchor, result.Active ).Restore( editor, true );
+        GlobalStatus.Text = UiText.SourceStructureUpdatedInTheActiveDraftCtrlCmd;
+    }
+
+    private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
+    {
+        var menu = new ContextMenu();
+        AddDraftHistoryMenu( menu, buffer, EditorView.Code );
+        var copy = new MenuItem
+        {
+            Header = UiText.CopySelectedSource
+        };
+        var all = new MenuItem
+        {
+            Header = UiText.SelectResourceSource
+        };
+        copy.Click += ( _, _ ) => editor.Copy();
+        all.Click += ( _, _ ) => editor.SelectAll();
+        menu.Items.Add( copy );
+        menu.Items.Add( all );
+        menu.Items.Add( new Separator() );
+        menu.Opening += ( _, _ ) => copy.IsEnabled = editor.SelectionLength > 0;
+        var css = Session.BookFor( buffer.Side )!.GetResourceCatalog().First( resource => resource.Path == buffer.Path ).Group == ResourceGroup.Styles;
+        foreach ( var ( title, id ) in new[]
+        {
+            ( "Go to line and column…", "source-go-line" ),
+            ( css ? "Go to matching CSS bracket" : "Go to matching XML tag", css ? "source-match-bracket" : "source-match-tag" ),
+            ( "Open local reference", "source-open-reference" ),
+            ( "Find in current source…", "source-find" ),
+            ( "Replace in current source…", "source-replace" )
+        } )
+        {
+            Add( menu, title, id );
+        }
+
+        var folding = new MenuItem
+        {
+            Header = UiText.Folding
+        };
+        menu.Items.Add( folding );
+        foreach ( var ( title, id ) in new[]
+        {
+            ( "Toggle current fold", "source-toggle-fold" ),
+            ( "Collapse source folds", "source-collapse-folds" ),
+            ( "Expand source folds", "source-expand-folds" )
+        } )
+        {
+            Add( folding, title, id );
+        }
+
+        menu.Items.Add( new Separator() );
+        foreach ( var ( title, id ) in new[]
+        {
+            ( "Complete XHTML…", "source-complete" ),
+            ( "Format source attributes", "format-source" ),
+            ( "Preview Clean HTML…", "clean-html" ),
+            ( "Element language…", "element-language" ),
+            ( "Current HTML document language…", "document-language" ),
+            ( "Wrap selection…", "source-wrap" ),
+            ( "Unwrap containing inline element", "source-unwrap" ),
+            ( "Rename containing element…", "source-rename" )
+        } )
+        {
+            Add( menu, title, id );
+        }
+
+        void Add( ItemsControl parent, string title, string id )
+        {
+            var item = new MenuItem
+            {
+                Header = title
+            };
+            item.Click += async ( _, _ ) =>
+            {
+                ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
+                await ExecuteAsync( id );
+            };
+            menu.Opening += ( _, _ ) =>
+            {
+                ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
+                item.IsEnabled = CommandUnavailable( id ) is null;
+            };
+            parent.Items.Add( item );
+        }
+        editor.ContextMenu = menu;
+    }
+
+    internal CompletionWindow? ActiveSourceCompletion { get; private set; }
+
+    private sealed class SourceCompletionData( SourceCompletionEntry entry, Action<ISegment, SourceCompletionEntry> insert ) : ICompletionData
+    {
+        public IImage? Image => null;
+
+        public string Text => entry.Text;
+
+        public object Content => new TextBlock
+        {
+            Text = entry.Text
+        };
+
+        public object Description => entry.Description;
+
+        public double Priority => 0;
+
+        public void Complete( TextArea textArea, ISegment completionSegment, EventArgs args ) => insert( completionSegment, entry );
+    }
+
+    private async Task CompleteSourceAsync()
+    {
+        if ( CommandUnavailable( "source-complete" ) is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+        ActiveSourceCompletion?.Close();
+        var context = CaptureSourceContext();
+        var buffer = context.Buffer;
+        var path = buffer.Path;
+        var editor = context.Editor;
+        var source = context.Text;
+        var caret = context.Caret;
+        var book = context.Book;
+        var profile = ValidationProfileKey();
+        var catalog = SourceCompletionCatalog.Capture( book, Session.Project.Profile, path );
+        GlobalStatus.Text = UiText.CollectingLocalXHTMLSuggestions;
+        var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret ) );
+        if ( !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || buffer.Revision != context.Revision || editor.CaretOffset != caret || CommandUnavailable( "source-complete" ) is not null )
+            return;
+        if ( result is null || result.Entries.Count == 0 )
+        {
+            GlobalStatus.Text = UiText.NoLocalXHTMLCompletionsInThisSourceContext;
+            return;
+        }
+        var before = source[ .. result.Start ];
+        var after = source[ result.End .. ];
+        var window = new CompletionWindow( editor.TextArea )
+        {
+            StartOffset = result.Start,
+            EndOffset = result.End
+        };
+        ActiveSourceCompletion = window;
+        void Insert( ISegment segment, SourceCompletionEntry entry )
+        {
+            if ( !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || CommandUnavailable( "source-complete" ) is not null || segment.Offset < 0 || segment.EndOffset > buffer.Draft.Length || buffer.Draft[ .. segment.Offset ] != before || buffer.Draft[ segment.EndOffset .. ] != after )
+            {
+                GlobalStatus.Text = UiText.SourceContextChangedRequestCompletionAgain;
+                return;
+            }
+            editor.Document.Replace( segment.Offset, segment.Length, entry.Text );
+            editor.CaretOffset = segment.Offset + entry.Text.Length;
+        }
+        foreach ( var entry in result.Entries )
+        {
+            window.CompletionList.CompletionData.Add( new SourceCompletionData( entry, Insert ) );
+        }
+
+        window.Closed += ( _, _ ) =>
+        {
+            if ( ReferenceEquals( ActiveSourceCompletion, window ) )
+            {
+                ActiveSourceCompletion = null;
+            }
+        };
+        editor.TextArea.Focus();
+        window.Show();
+        GlobalStatus.Text = result.Context + " · " + result.Entries.Count + " local suggestions" + ( result.Total > result.Entries.Count ? $" of {result.Total}; type more to narrow" : "" ) + " · Enter/Tab inserts, Escape cancels";
+    }
+
+    private void AttachSourceCompletion( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
+    {
+        editor.AddHandler( KeyDownEvent,
+            async ( _, e ) =>
+        {
+            if ( e.Key != Key.Space || !( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) )
+                return;
+            e.Handled = true;
+            ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
+            await ExecuteAsync( "source-complete" );
+        },
+            Avalonia.Interactivity.RoutingStrategies.Tunnel,
+            true );
+    }
+
+    internal Func<SourceLanguageTarget, Task<LanguageSetting?>>? LanguageDialogOverride;
+
+    internal Task LanguageTask { get; private set; } = Task.CompletedTask;
+
+    private sealed record LanguageContext( EditingSession Session,
+        Book Book,
+        SourceBuffer Buffer,
+        string Text,
+        int Revision,
+        string Profile,
+        EditorView Editor,
+        int Anchor,
+        int Active,
+        NativeEditor? Code,
+        int Caret,
+        int Start,
+        int Length,
+        ParagraphSelection? Paragraph );
+
+    private bool LanguageUsesCode => State.Editor == EditorView.Code || State.Editor == EditorView.Split && State.ViewFor( State.ActiveSide, State.ActivePath! ).ActiveSubview == EditorView.Code;
+
+    private string? LanguageUnavailable( bool document )
+    {
+        if ( Mockup || Session is null )
+            return "Open a live revision XHTML resource first.";
+        if ( _pdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub: true } book || !book.AllDocuments.Any( item => item.Path == State.ActivePath ) )
+            return "Select a writable revision XHTML resource first.";
+        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
+        if ( buffer.Error is not null )
+            return "Fix the active XHTML draft before changing its language.";
+        try
+        {
+            Session.Project.Profile.ValidateConfiguration();
+        }
+        catch ( InvalidDataException ex )
+        {
+            return ex.Message;
+        }
+        if ( !document && !LanguageUsesCode && ( StyleSelection is not { Side: BookSide.Revision } selection || selection.Path != buffer.Path || selection.Revision != buffer.Revision ) )
+            return "Select a revision paragraph in Design, or place the Code caret in an element.";
+        return null;
+    }
+
+    private Control LanguageMenu()
+    {
+        var button = Cmd( "language", UiText.Language2, "typography" );
+        var menu = new ContextMenu();
+        foreach ( var ( title, id ) in new[]
+        {
+            ( "Selected element language…", "element-language" ),
+            ( "Current HTML document language…", "document-language" )
+        } )
+        {
+            var item = new MenuItem
+            {
+                Header = title,
+                Tag = id
+            };
+            Track( id, item );
+            menu.Items.Add( item );
+            menu.Opening += ( _, _ ) => item.IsEnabled = LanguageUnavailable( id == "document-language" ) is null;
+        }
+        button.ContextMenu = menu;
+        return button;
+    }
+
+    private bool CurrentLanguageContext( LanguageContext context, bool document ) => !_closed && !FileWriteInProgress && !_pdfFocused && ReferenceEquals( Session, context.Session ) && ReferenceEquals( Session.Project.After, context.Book ) && State.ActiveSide == BookSide.Revision && State.ActivePath == context.Buffer.Path && State.Editor == context.Editor && context.Buffer.Revision == context.Revision && context.Buffer.Draft == context.Text && ValidationProfileKey() == context.Profile &&
+        ( document || ( context.Code is not null ? LanguageUsesCode && Views.IsCurrent( context.Buffer, context.Code ) && context.Code.CaretOffset == context.Caret && context.Code.SelectionStart == context.Start && context.Code.SelectionLength == context.Length : !LanguageUsesCode && StyleSelection == context.Paragraph ) );
+
+    private async Task EditLanguageAsync( bool document )
+    {
+        if ( LanguageUnavailable( document ) is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+        CancelSynchronization();
+        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
+        var code = LanguageUsesCode ? Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path ) : null;
+        var selection = code is null ? default : SourceSelection.Capture( code );
+        var anchor = selection.Anchor;
+        var active = selection.Active;
+        var paragraph = StyleSelection;
+        var context = new LanguageContext( Session,
+            Session.Project.After!,
+            buffer,
+            buffer.Draft,
+            buffer.Revision,
+            ValidationProfileKey(),
+            State.Editor,
+            anchor,
+            active,
+            code,
+            code?.CaretOffset ?? 0,
+            code?.SelectionStart ?? 0,
+            code?.SelectionLength ?? 0,
+            paragraph );
+        GlobalStatus.Text = UiText.ReadingTheLanguageTarget;
+        var target = await Task.Run( () =>
+        {
+            if ( !document && context.Code is null )
+            {
+                using var model = new DesignDocument( context.Text );
+                if ( context.Paragraph is null || context.Paragraph.Index < 0 || context.Paragraph.Index >= model.Blocks.Count || model.Blocks[ context.Paragraph.Index ].SourceReference?.Position.Index is not { } offset || offset < 0 )
+                {
+                    throw new InvalidDataException( UiText.TheSelectedParagraphHasNoExactSourceTarget );
+                }
+
+                return SourceLanguage.Describe( context.Text, offset, offset );
+            }
+            return SourceLanguage.Describe( context.Text, context.Anchor, context.Active, document );
+        } );
+        if ( !CurrentLanguageContext( context, document ) )
+        {
+            GlobalStatus.Text = UiText.LanguageTargetChangedSelectTheCurrentTargetAndRetry;
+            return;
+        }
+        var profile = ValidationProfile.FromJson( context.Profile );
+        var canSet = profile.AllowedElements.Contains( target.LocalName ) && profile.AllowedAttributes.Contains( "lang" ) && profile.AllowedAttributes.Contains( "xml:lang" );
+        var choice = LanguageDialogOverride is not null ? await LanguageDialogOverride( target ) : await new LanguageDialog( buffer.Path, target, canSet ).ShowDialog<LanguageSetting?>( this );
+        if ( choice is null )
+        {
+            GlobalStatus.Text = UiText.LanguageEditCanceled;
+            return;
+        }
+        if ( !CurrentLanguageContext( context, document ) )
+        {
+            GlobalStatus.Text = UiText.SourceProfileOrSelectionChangedTheLanguageEditWas;
+            return;
+        }
+        var preview = await Task.Run( () => SourceLanguage.Preview( context.Text, target, choice, profile ) );
+        if ( !CurrentLanguageContext( context, document ) )
+        {
+            GlobalStatus.Text = UiText.SourceProfileOrSelectionChangedTheLanguageEditWas;
+            return;
+        }
+        if ( preview.Changes.Count == 0 )
+        {
+            GlobalStatus.Text = UiText.TargetLanguageIsUnchanged;
+            return;
+        }
+        Session.UpdateDraft( buffer, preview.After );
+        if ( context.Code is { } editor && Views.IsCurrent( buffer, editor ) )
+        {
+            new SourceSelection( preview.MapOffset( context.Anchor ), preview.MapOffset( context.Active ) ).Restore( editor, true );
+        }
+
+        if ( context.Paragraph is not null )
+        {
+            StyleSelection = context.Paragraph with
+            {
+                Revision = buffer.Revision
+            };
+        }
+
+        UpdateDocumentStatus();
+        UpdateStyleInspector();
+        GlobalStatus.Text = ( document ? "Current HTML document" : "Element <" + target.Name + ">" ) + " language updated in the active draft · Undo restores it";
+    }
+}

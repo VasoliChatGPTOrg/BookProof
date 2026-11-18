@@ -3,10 +3,10 @@ internal sealed partial class CoreSuite
     private async Task SourceTransforms()
     {
         await Test( "Incremental comparison reuses stable outer regions and retains a changed original anchor",
-async () =>
+            async () =>
         {
             var body = string.Join( "",
-Enumerable.Range( 0, 120 ).Select( i => $"<p id='p{i}'>Paragraph {i} alpha{i} beta{i} gamma{i} delta{i} epsilon{i} zeta{i} eta{i} theta{i} final{i}.</p>" ) );
+                Enumerable.Range( 0, 120 ).Select( i => $"<p id='p{i}'>Paragraph {i} alpha{i} beta{i} gamma{i} delta{i} epsilon{i} zeta{i} eta{i} theta{i} final{i}.</p>" ) );
             var before = await Html( body, name: "original.html" );
             var text = body.Replace( "gamma20", "changed20" ).Replace( "gamma80", "changed80" );
             var after = await Html( text, name: "revision.html" );
@@ -21,9 +21,9 @@ Enumerable.Range( 0, 120 ).Select( i => $"<p id='p{i}'>Paragraph {i} alpha{i} be
             var edited = await Html( text.Replace( "changed80", "revised80" ), name: "revision.html" );
             var next = ComparisonEngine.Update( previous, before, edited, new() );
             var retained = ComparisonEngine.RetainSelection( previous, selected, next );
-            Check( retained != null && retained.BeforeStart == selected.BeforeStart && retained.Fingerprint != selected.Fingerprint );
+            Check( retained is not null && retained.BeforeStart == selected.BeforeStart && retained.Fingerprint != selected.Fingerprint );
             var resolved = await Html( text.Replace( "changed80", "gamma80" ), name: "revision.html" );
-            Check( ComparisonEngine.RetainSelection( previous, selected, ComparisonEngine.Update( previous, before, resolved, new() ) ) == null );
+            Check( ComparisonEngine.RetainSelection( previous, selected, ComparisonEngine.Update( previous, before, resolved, new() ) ) is null );
             for ( var round = 0; round < 12; round ++ )
             {
                 var current = await Html( body.Replace( $"gamma{10 + round * 8}", $"updated{round} čćž" ), name: "revision.html" );
@@ -34,7 +34,7 @@ Enumerable.Range( 0, 120 ).Select( i => $"<p id='p{i}'>Paragraph {i} alpha{i} be
             }
         } );
         await Test( "Incremental comparison falls back for repeated anchors and invalidates changed options",
-async () =>
+            async () =>
         {
             var repeated = Enumerable.Repeat( "<p>The same repeated sentence has many common words and no unique textual anchor at all.</p>", 100 ).ToArray();
             var before = await Html( string.Concat( repeated ) );
@@ -59,7 +59,7 @@ async () =>
             }
         } );
         await Test( "PDF reference rectangles validate explicit coordinates and persist their exact source identity",
-async () =>
+            async () =>
         {
             var hash = new string( 'A', 64 );
             var region = new PdfReferenceRegion( hash, 2, .1, .2, .3, .4 );
@@ -94,7 +94,7 @@ async () =>
             }
         } );
         await Test( "PDF verification records exact change and source context and ignores only its display timestamp",
-async () =>
+            async () =>
         {
             var proof = new PdfVerification( "change", new string( 'A', 64 ), 2, 10, 3, 15, 4, "a.xhtml", "b.xhtml", "anchor", null, DateTimeOffset.UtcNow );
             Check( proof.Matches( proof with
@@ -133,7 +133,7 @@ async () =>
             }
         } );
         await Test( "Safe source formatting preserves mixed text opaque XML sections and selection offsets",
-() =>
+            () =>
         {
             var source = "<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Format</title></head><body><p id='p' class='body'>A <em title='1 > 0' data-x='yes'>word</em> &amp; text.</p><!-- <fake a='1' b='2'> --><c:box id='box' data-a='x'><![CDATA[<fake a='1' b='2'>]]></c:box></body></html>";
             var result = SourceFormatting.FormatXhtml( source );
@@ -155,7 +155,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Cleanup previews enumerate exact opt-in source edits without changing text or foreign markup",
-() =>
+            () =>
         {
             var source = "<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Clean</title></head><body><p class='  '>Čć <b class='x x y'>bold <i>italic</i></b> &amp; text.</p><c:b class='x x'>foreign</c:b><!-- <b class='x x'> --> <![CDATA[<b>raw</b>]]></body></html>";
             var none = SourceCleanup.Preview( source, new( false, false, false ) );
@@ -181,7 +181,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Source structural commands preserve ranges identities Unicode and reject unsafe boundaries",
-() =>
+            () =>
         {
             var source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Structure</title></head><body><p id='p'>Čć word <em id='mark' title='1 > 0'>nested</em> tail.</p><p>Second</p><c:box>foreign</c:box></body></html>";
             var start = source.IndexOf( "word", StringComparison.Ordinal );
@@ -231,7 +231,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "XHTML completion uses local profile context classes IDs resources namespaces and exact ranges",
-async () =>
+            async () =>
         {
             var profile = new ValidationProfile();
             var book = await Html( "<p class='book-class' id='other'>Book</p>" );
@@ -264,8 +264,8 @@ async () =>
             Check( At( "<img src='../Images/co|'/>" )!.Entries.Single().Text == "../Images/cover%20%26%20page.png" );
             Check( At( "<p id='item'/><p id='item|'>" )!.Entries.All( e => e.Text != "item" ) );
             Check( At( "<p id='label'/><p aria-labelledby='la|'>" )!.Entries.Single().Text == "label" );
-            Check( At( "<!-- <p cl| -->" ) == null && At( "<![CDATA[<p cl|]]>" ) == null && At( "<p>Plain |text" ) == null && At( "<p onclick='|'>" ) == null );
-            Check( At( "<p xmlns:c='urn:custom'><c:box cl|>" ) == null );
+            Check( At( "<!-- <p cl| -->" ) is null && At( "<![CDATA[<p cl|]]>" ) is null && At( "<p>Plain |text" ) is null && At( "<p onclick='|'>" ) is null );
+            Check( At( "<p xmlns:c='urn:custom'><c:box cl|>" ) is null );
             var qualified = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:st";
             Check( SourceCompletion.Suggest( catalog, qualified, "Text/chapter.xhtml", qualified.Length )!.Entries.Single().Text == "h:strong" );
             var many = catalog with
@@ -277,32 +277,32 @@ async () =>
             Check( bounded.Total == 250 && bounded.Entries.Count == 200 );
         } );
         await Test( "Source diagnostics retain exact CRLF Unicode EOF and root ranges and clear only with valid text",
-async () =>
+            async () =>
         {
             var valid = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Valid</p></body></html>";
             var buffer = new SourceBuffer( BookSide.Revision, "chapter.xhtml", valid, false );
             var bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body>\r\n<p>Čć 😀</wrong></body></html>";
             buffer.Update( bad );
             var error = buffer.Diagnostic!;
-            Check( buffer.Error != null && error.Line == 3 && bad.Substring( error.Offset, error.Length ) == "wrong" && buffer.ValidPreview == valid );
+            Check( buffer.Error is not null && error.Line == 3 && bad.Substring( error.Offset, error.Length ) == "wrong" && buffer.ValidPreview == valid );
             Check( error.Column == error.Offset - bad.LastIndexOf( '\n', error.Offset ) && buffer.Draft == bad );
             buffer.Update( "<html xmlns='http://www.w3.org/1999/xhtml'>" );
             Check( buffer.Diagnostic is { Length: 0 } eof && eof.Offset == buffer.Draft.Length );
             buffer.Update( "<?xml version='1.0'?>\r\n<html><head/><body/></html>" );
             Check( buffer.Diagnostic is { Rule: "XHTML root", Line: 2, Column: 1 } root && buffer.Draft.Substring( root.Offset, root.Length ) == "<html>" );
             buffer.Discard();
-            Check( buffer.Draft == valid && buffer.Error == null && buffer.Diagnostic == null );
+            Check( buffer.Draft == valid && buffer.Error is null && buffer.Diagnostic is null );
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             book.Resources[ "book.xhtml" ] = [ .. Encoding.UTF8.GetBytes( bad ) ];
             var imported = await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, imported );
             var baseline = session.Open( BookSide.Revision, "book.xhtml" );
-            Check( !baseline.Modified && baseline.Diagnostic != null );
+            Check( !baseline.Modified && baseline.Diagnostic is not null );
             baseline.Update( valid );
-            Check( baseline.Diagnostic == null );
+            Check( baseline.Diagnostic is null );
             baseline.Discard();
-            Check( !baseline.Modified && baseline.Diagnostic != null && baseline.Draft == bad );
+            Check( !baseline.Modified && baseline.Diagnostic is not null && baseline.Draft == bad );
         } );
     }
 }

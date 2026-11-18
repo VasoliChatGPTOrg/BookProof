@@ -38,8 +38,18 @@
   the component that owns the policy. Use shared constants for shared limits.
 - Prefer guard clauses and shallow nesting. Choose descriptive domain names;
   reasonable longer names are encouraged, not penalized by size metrics.
+- Prefer `is null`/`is not null` checks when they preserve semantics. Review
+  overloaded equality and dynamic operands before replacing existing comparisons.
 - Keep methods focused on one responsibility. Separate traversal, ordering and
   annotation policy; make shared mutable accumulation state an explicit small owner.
+- Separate logical work phases and nontrivial members with blank lines. Keep
+  automatic properties compact; put custom accessors on separate lines. Use `field`
+  for ordinary property storage where useful, never to bypass Avalonia styled properties.
+- Load application defaults through .NET configuration and inject application services
+  at the startup composition root. Put user-facing text in localization resources;
+  use typed options for adjustable policies and named constants for fixed contracts.
+- Group files by responsibility. StudioWindow partial declarations keep their common
+  namespace; other desktop components use the namespace of their owning module.
 - Apply .editorconfig and the repository style command before committing C#.
   IDE settings cover supported rules; the style command covers the remaining
   operator spacing and exact brace exceptions.

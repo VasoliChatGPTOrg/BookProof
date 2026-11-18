@@ -3,7 +3,7 @@ internal sealed partial class CoreSuite
     private async Task Editing()
     {
         await Test( "HTML source edits refresh projections and preserve all other EPUB resources",
-async () =>
+            async () =>
         {
             var dir = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
             var book = await Book.LoadAsync( Path.Combine( dir, "revision.epub" ) );
@@ -21,7 +21,7 @@ async () =>
             XDocument.Parse( book.GetDocumentSource( "book.xhtml" ) );
         } );
         await Test( "Malformed XHTML and non-content source edits are rejected atomically",
-async () =>
+            async () =>
         {
             var dir = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
             var book = await Book.LoadAsync( Path.Combine( dir, "revision.epub" ) );
@@ -58,7 +58,7 @@ async () =>
             Check( resourceRejected );
         } );
         await Test( "Source outline offsets target tags, including duplicate headings and CRLF",
-() =>
+            () =>
         {
             var source = "<!-- <h1>Fake</h1> -->\r\n<html><body><h1>Ćirilica</h1>\r\n<h1>Ćirilica</h1><p id='p2' title='a > b'>Text</p></body></html>";
             var outline = Book.GetSourceOutline( source );
@@ -70,7 +70,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Auxiliary XHTML source edits survive project save and export",
-async () =>
+            async () =>
         {
             var dir = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
             var book = await Book.LoadAsync( Path.Combine( dir, "revision.epub" ) );
@@ -94,7 +94,7 @@ async () =>
             }
         } );
         await Test( "HTML source edits normalize legacy encoding declarations for UTF-8 export",
-async () =>
+            async () =>
         {
             var book = await Html( "<p>Old</p>" );
             await book.ReplaceDocumentSourceAsync( "test.html", "<html><head><meta charset='windows-1250'></head><body><p>č ć ш</p></body></html>" );
@@ -102,7 +102,7 @@ async () =>
             Check( reloaded.Documents[ 0 ].Dom.Body!.TextContent == "č ć ш" );
         } );
         await Test( "Design edits preserve inline tags, links and page marker identities",
-() =>
+            () =>
         {
             using var design = new DesignDocument( "<html xmlns='http://www.w3.org/1999/xhtml'><body><p id='p1'>Ovo je <em>loš</em> tekst <a id='r1' href='#n1'>1</a><span id='pg7' role='doc-pagebreak'></span>.</p></body></html>" );
             design.ReplaceBlockText( design.Blocks[ 0 ], "Ovo je dobar tekst 1." );
@@ -114,18 +114,18 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Shared drafts are atomic, retain invalid source and support Undo/Redo",
-async () =>
+            async () =>
         {
             var book = await Sample( "revision.epub" );
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, book );
-            Check( session.Workspace.Mode == WorkMode.Edit && session.Project.Before == null );
+            Check( session.Workspace.Mode == WorkMode.Edit && session.Project.Before is null );
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             var nav = session.Open( BookSide.Revision, "nav.xhtml" );
             var original = buffer.Baseline;
             session.UpdateDraft( buffer, original.Replace( "OCR error", "Edited text" ) );
             session.UpdateDraft( nav, "<html><broken>" );
-            Check( nav.Error != null && nav.ValidPreview == nav.Baseline );
+            Check( nav.Error is not null && nav.ValidPreview == nav.Baseline );
             var rejected = false;
             try
             {
@@ -147,7 +147,7 @@ async () =>
             Check( book.Resources.Where( x => x.Key != "book.xhtml" ).All( x => x.Value.SequenceEqual( session.Project.After!.Resources[ x.Key ] ) ) );
         } );
         await Test( "Rejected correction leaves revision and Undo history unchanged",
-async () =>
+            async () =>
         {
             var before = await Sample( "original.html" );
             var after = await Sample( "revision.epub" );
@@ -170,7 +170,7 @@ async () =>
             Check( !after.AllDocuments.Any( d => d.Dirty ) );
         } );
         await Test( "PDF mapping never clamps invalid or overflowing indices into a plausible page",
-() =>
+            () =>
         {
             var first = new PageMarker( "a#one", "1", "a", 0, 0 );
             var second = new PageMarker( "a#two", "2", "a", 10, 1 );
@@ -179,15 +179,15 @@ async () =>
             {
                 Offset = - 4
             };
-            Check( map.Resolve( first, pages ) == null );
+            Check( map.Resolve( first, pages ) is null );
             map.Offset = int.MaxValue;
-            Check( map.Resolve( second, pages ) == null );
+            Check( map.Resolve( second, pages ) is null );
             map.Calibrate( first, int.MaxValue );
-            Check( map.Resolve( second, pages ) == null );
+            Check( map.Resolve( second, pages ) is null );
             return Task.CompletedTask;
         } );
         await Test( "Named styles export one clean reusable CSS rule and preserve imported resources",
-async () =>
+            async () =>
         {
             using var memory = new MemoryStream();
             using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
@@ -230,7 +230,7 @@ async () =>
             Check( BookStyles.Catalog( reloaded ).Single( s => s.Id == "body" ).Properties[ "color" ] == "#334455" );
             var xml = XDocument.Parse( reloaded.GetDocumentSource( "OPS/Text/main.xhtml" ) );
             Check( xml.Descendants().Count( e => e.Name.LocalName == "link" && ( string? ) e.Attribute( "href" ) == "../Styles/bookproof-1.css" ) == 1 );
-            Check( !xml.Descendants().Any( e => e.Attribute( "style" ) != null ) );
+            Check( !xml.Descendants().Any( e => e.Attribute( "style" ) is not null ) );
             var manifest = Book.ReadXml( reloaded.Resources[ reloaded.PackagePath! ] );
             Check( manifest.Descendants().Count( e => ( string? ) e.Attribute( "href" ) == "Styles/bookproof-1.css" ) == 1 );
             Check( BookStyles.Catalog( reloaded ).Any( s => s.Id == "class:prose" ) );
@@ -241,7 +241,7 @@ async () =>
             Check( BookStyles.Catalog( session.Project.After! ).Single( s => s.Id == "body" ).Properties[ "font-size" ] == "1.1em" );
         } );
         await Test( "Style transactions preserve drafts, reject invalid values atomically and retain text on Undo",
-async () =>
+            async () =>
         {
             var session = new EditingSession( new ReviewProject
             {
@@ -289,7 +289,7 @@ async () =>
             Check( rejected && ReferenceEquals( previous, session.Project.After ) && nav.Draft == "<html><broken>" );
         } );
         await Test( "Externally modified named stylesheets are preserved instead of regenerated",
-async () =>
+            async () =>
         {
             var session = new EditingSession( new ReviewProject
             {
@@ -317,7 +317,7 @@ async () =>
             Check( rejected && ReferenceEquals( book, session.Project.After ) && book.Resources[ path ].SequenceEqual( modified ) );
         } );
         await Test( "Paragraph styles preserve inline semantics and generate each named rule once",
-async () =>
+            async () =>
         {
             var book = await Sample( "revision.epub" );
             await book.ReplaceDocumentSourceAsync( "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styles</title><style>.prose { color:#234567; }</style></head><body><p id='target' class='prose keep' xml:lang='en'>Lead <em>text</em> <a href='#target'>reference</a><span role='doc-pagebreak' id='page7' aria-label='7'></span>.</p><ul><li id='item'>List content</li></ul><table><tbody><tr><td id='cell'>Cell content</td></tr></tbody></table></body></html>" );
@@ -336,9 +336,9 @@ async () =>
                 Check( target.Descendants().Any( e => ( string? ) e.Attribute( "href" ) == "#target" ) && target.Descendants().Any( e => ( string? ) e.Attribute( "id" ) == "page7" ) );
                 var classes = ( ( string? ) target.Attribute( "class" ) )!.Split( ' ' );
                 Check( classes.Contains( "prose" ) && classes.Contains( "keep" ) && classes.Count( c => c.StartsWith( "bp-" ) ) == 1 );
-                Check( !xml.Descendants().Any( e => e.Attribute( "style" ) != null ) );
+                Check( !xml.Descendants().Any( e => e.Attribute( "style" ) is not null ) );
                 Check( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text == text,
-        style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text ) );
+                    style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text ) );
             }
             var cssPath = session.Project.After!.Resources.Keys.Single( k => k.Contains( "bookproof" ) );
             var sheet = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( Encoding.UTF8.GetString( session.Project.After.Resources[ cssPath ].AsSpan() ) );
@@ -356,15 +356,15 @@ async () =>
             Check( !design.Source.Contains( "data-bookproof-injected" ) );
         } );
         await Test( "Paragraph style selection rejects originals and stale drafts and maps exact source ranges",
-async () =>
+            async () =>
         {
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head><title>Title</title></head><body>\r\n<p>First <em>sample</em></p>\r\n<p>Second</p></body></html>";
             using ( var design = new DesignDocument( source ) )
             {
                 Check( design.BlockAtSourceOffset( source.IndexOf( "sample", StringComparison.Ordinal ) ) == 0 );
                 Check( design.BlockAtSourceOffset( source.IndexOf( "Second", StringComparison.Ordinal ) ) == 1 );
-                Check( design.BlockAtSourceOffset( source.IndexOf( "Title", StringComparison.Ordinal ) ) == null );
-                Check( design.BlockAtSourceOffset( source.Length - 1 ) == null );
+                Check( design.BlockAtSourceOffset( source.IndexOf( "Title", StringComparison.Ordinal ) ) is null );
+                Check( design.BlockAtSourceOffset( source.Length - 1 ) is null );
             }
             var session = new EditingSession( new ReviewProject
             {
@@ -397,7 +397,7 @@ async () =>
             Check( rejected && buffer.Draft.Contains( "Pending text" ) && !session.CanUndo );
         } );
         await Test( "Imported paragraph styles keep common CSS specificity and legacy catalogs migrate safely",
-async () =>
+            async () =>
         {
             var book = await Sample( "revision.epub" );
             await book.ReplaceDocumentSourceAsync( "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Style specificity</title><style>p.prose { font-size: 12px; color: #123456; }</style></head><body><p class='prose'>Imported paragraph</p></body></html>" );

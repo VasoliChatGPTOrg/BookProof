@@ -5,8 +5,11 @@
 if ( args.Length == 4 && args[ 0 ] == "--crash-probe" ) return CrashReportChecks.Probe( args );
 
 var temp = Path.Combine( Path.GetTempPath(), "bookproof-ui-" + Guid.NewGuid().ToString( "N" ) );
+
 Directory.CreateDirectory( temp );
+
 Environment.SetEnvironmentVariable( "XDG_DATA_HOME", temp );
+
 try
 {
     BookProof.App.App.ConfigureFonts( AppBuilder.Configure<BookProof.App.App>().UseHeadless( new AvaloniaHeadlessPlatformOptions

@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void ReviewAndPresentation()
     {
         Test( "Visual differences decorate precise text without serializing review markup",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -17,7 +17,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Correction fields always refer to the same selected change",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -35,7 +35,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Reviewed toggles back to pending without editing either book",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -62,7 +62,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Apply and next is atomic and a blocked draft keeps the current change",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -85,7 +85,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Split refreshes valid source and keeps caret and invalid drafts intact",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -104,14 +104,14 @@ internal sealed partial class GuiSuite
             source.Text = "<html><broken>";
             Pump( studio.PreviewUpdateTask );
             studio.UpdateLayout();
-            Check( buffer.Draft == "<html><broken>" && buffer.Error != null && buffer.ValidPreview == lastValid );
+            Check( buffer.Draft == "<html><broken>" && buffer.Error is not null && buffer.ValidPreview == lastValid );
             Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t.Text?.Contains( "last valid XHTML" ) == true ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
             studio.CloseTestSession();
         } );
 
         Test( "Linked Split resizes by keyboard and mouse without replacing its shared editor or draft",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -146,7 +146,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Linked Split edits both views in one buffer and restores its divider from the project",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -199,7 +199,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Responsive workspace gives documents room without recreating the editor or losing pane sizes",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -233,7 +233,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Responsive workspace panels remain reachable from menus and retain explicit visibility in the project",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -260,7 +260,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Responsive workspace keeps three full sources usable at the minimum window width",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
@@ -281,19 +281,19 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Normal startup selects the new workspace and demo populates that same UI",
-() =>
+            () =>
         {
             var normal = Track( BookProof.App.App.CreateMainWindow( [] ) );
             Check( normal is StudioWindow { Mockup: false } );
             ( ( StudioWindow ) normal ).CloseTestSession();
             var demo = StartupDemo();
-            Check( !demo.Mockup && demo.Session.Project.Before != null && demo.Session.Project.After != null );
+            Check( !demo.Mockup && demo.Session.Project.Before is not null && demo.Session.Project.After is not null );
             Check( demo.Session.Project.PdfBytes?.Length > 0 );
             Check( Find<ListBox>( demo, "StudioChanges" ).ItemCount > 0 );
             demo.CloseTestSession();
         } );
         Test( "New workspace Cancel preserves a dirty document and Discard closes it",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -310,7 +310,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Code context disables page and ruler commands without altering the document",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -326,7 +326,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Three-way workspace renders a full PDF pane with independent controls",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Check( studio.LivePdfCount > 0 );
@@ -340,7 +340,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way" );
             studio.UpdateLayout();
             Check( studio.State.ThreeWay && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 && !studio.InspectorHost.IsVisible );
-            Check( studio.EditorHost.GetVisualDescendants().OfType<Image>().Any( i => i.Source != null && i.Bounds.Width > 100 ) );
+            Check( studio.EditorHost.GetVisualDescendants().OfType<Image>().Any( i => i.Source is not null && i.Bounds.Width > 100 ) );
             var headers = studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Select( t => t.Text ).ToArray();
             Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? "ORIGINAL EPUB" : "ORIGINAL HTML" ) && headers.Contains( "REVISED EPUB" ) );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
@@ -364,7 +364,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "PDF alignment follows page markers, offsets and calibrated anchors",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Check( studio.Session.Project.PdfPage == 2 );
@@ -384,7 +384,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Nonnumeric source pages remain unresolved until explicit calibration",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = File.ReadAllText( Path.Combine( root, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
@@ -400,7 +400,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "PDF page controls navigate and fit the source without changing its bytes",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
@@ -413,7 +413,7 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.PdfPage == page );
             Execute( studio, "pdf-fit-page" );
             studio.UpdateLayout();
-            var image = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( i => i.Source != null );
+            var image = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( i => i.Source is not null );
             var viewport = image.GetVisualAncestors().OfType<ScrollViewer>().First();
             Check( image.Bounds.Width <= viewport.Bounds.Width && image.Bounds.Height <= viewport.Bounds.Height );
             Check( bytes.SequenceEqual( studio.Session.Project.PdfBytes ) );
@@ -421,7 +421,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "PDF follow is optional and invalid mappings do not move to an invented page",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             var originalPage = studio.Session.Project.PdfPage;
@@ -441,7 +441,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Word-style dialog validates CSS, previews it and commits through the actual ribbon",
-() =>
+            () =>
         {
             var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
             var dialog = new StyleEditorDialog( style );
@@ -453,14 +453,14 @@ internal sealed partial class GuiSuite
             Check( Find<TextBox>( dialog, "StyleCssPreview" ).Text!.Contains( "font-size: 18pt;" ) );
             Find<TextBox>( dialog, "Style-color" ).Text = "red; background:url(x)";
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Candidate == null && !Find<Button>( dialog, "StyleApply" ).IsEnabled );
+            Check( dialog.Candidate is null && !Find<Button>( dialog, "StyleApply" ).IsEnabled );
             Find<TextBox>( dialog, "Style-color" ).Text = "#33445580";
             Dispatcher.UIThread.RunJobs();
             Check( ( ( Avalonia.Media.ISolidColorBrush ) Find<TextBlock>( dialog, "StyleVisualPreview" ).Foreground! ).Color == Avalonia.Media.Color.FromArgb( 128, 51, 68, 85 ),
-        "CSS RGBA color preview used native ARGB ordering" );
+                "CSS RGBA color preview used native ARGB ordering" );
             Find<TextBox>( dialog, "Style-color" ).Text = "#445566";
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Candidate != null );
+            Check( dialog.Candidate is not null );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
@@ -487,7 +487,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Design and Code paragraph selection apply semantic styles through the Home gallery",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -530,7 +530,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Document paper and ink switch independently of the app theme without changing EPUB or PDF",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "mode-edit" );
@@ -577,7 +577,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Opening a project restores editor mode, context, selection and ribbon preferences",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -603,7 +603,7 @@ internal sealed partial class GuiSuite
             restored.CloseTestSession();
         } );
         Test( "Project restores PDF focus and physical page without an initial follow jump",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
@@ -624,7 +624,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Optional ruler stays hidden by default, preserves drafts and returns with the saved project",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
@@ -637,6 +637,14 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var ruler = studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Single();
             Check( ruler.Bounds.Width > 100 && ruler.Bounds.Height == 20 );
+            var appearance = StudioAppearance.Current;
+            StudioAppearance.Apply( AppearancePreference.Light, false );
+            Dispatcher.UIThread.RunJobs();
+            var lightInk = ( ( Avalonia.Media.ISolidColorBrush ) ruler.Ink! ).Color;
+            StudioAppearance.Apply( AppearancePreference.Dark, false );
+            Dispatcher.UIThread.RunJobs();
+            Check( ( ( Avalonia.Media.ISolidColorBrush ) ruler.Ink! ).Color != lightInk, "Ruler ink must keep responding to Avalonia theme resources." );
+            StudioAppearance.Apply( appearance, false );
             Check( studio.State.ShowRuler && buffer.Modified && buffer.Draft == pending && studio.Session.Project.After.GetDocumentSource( buffer.Path ) == committed );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
@@ -659,7 +667,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Comparison content scope is independent of visible book scope and pending drafts",
-() =>
+            () =>
         {
             string Source( string main, string note ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Scope fixture</title></head><body><p>" + main + "<a id='r' role='doc-noteref' href='#n'>1</a></p><aside id='n' role='doc-footnote'><p>" + note + " <a role='doc-backlink' href='#r'>back</a></p></aside></body></html>";
             var before = Task.Run( () => Book.LoadBytesAsync( "original.html", System.Text.Encoding.UTF8.GetBytes( Source( "Alpha main.", "Old note." ) ) ) ).GetAwaiter().GetResult();
@@ -699,7 +707,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Code status reports actual caret, source type, encoding and pending UTF8 export",
-() =>
+            () =>
         {
             System.Text.Encoding.RegisterProvider( System.Text.CodePagesEncodingProvider.Instance );
             var original = Task.Run( () => Book.LoadBytesAsync( "legacy.html", System.Text.Encoding.GetEncoding( 1250 ).GetBytes( "<html><head><meta charset='windows-1250'/></head><body><p>Legacy source.</p></body></html>" ) ) ).GetAwaiter().GetResult();

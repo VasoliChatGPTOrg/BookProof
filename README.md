@@ -22,6 +22,17 @@ Short array/collection initializers may stay inline; prefer `List<int> lines = [
 when the target type is clear. Executable blocks retain the repository brace policy.
 Measure cleanup with `python3 scripts/measure_codebase.py --baseline 9c505b3`;
 syntax tokens and line density are primary, identifier length is not a size penalty.
+The measurement includes localization RESX and configuration JSON, including generated
+resource accessors; moving text out of C# receives no size-reduction credit.
+
+Application services use .NET dependency injection and validated options. The
+[default settings](src/BookProof.App/Configuration/appsettings.json) are embedded,
+so the standalone EXE needs no adjacent configuration file. An optional
+`appsettings.json` beside the executable overrides individual `Studio` settings
+on startup. These control window geometry, operation debounces and PDF cache/rendering
+limits; invalid values fail startup and produce the normal crash report.
+UI text lives in [English resources](src/BookProof.App/Localization/UiText.resx).
+After editing resource keys, run `python3 scripts/generate_ui_text.py`.
 
 Original accepts EPUB or HTML/XHTML; Revision accepts EPUB; source PDF is optional.
 The bundled demo uses synthetic books. `--mockup compare|edit|split|code|pdf` is a

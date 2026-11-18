@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void IdentityAndLayouts()
     {
         Test( "Versioned workspace restores independent open HTML CSS tabs and inactive selections then clears only replaced-book tabs",
-() =>
+            () =>
         {
             var seed = new EditingSession( new ReviewProject
             {
@@ -58,7 +58,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Accessible command names identify active Code Design and Split independently of tooltips and name focused source owners",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Check( new[] { "view-code", "view-design", "view-split" }.SelectMany( id => studio.Commands[ id ] ).All( control => !Avalonia.Automation.AutomationProperties.GetName( control )!.Contains( "(active)" ) ) );
@@ -93,7 +93,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Accessible icon commands retain meaningful automation peer names with tooltips removed across ribbon panels and live PDF controls",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
@@ -123,7 +123,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Document states expose active sources read-only roles and dirty invalid drafts without changing inputs or losing selection",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = NavigationBook();
@@ -148,7 +148,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( sibling, "<invalid" );
             TabItem Tab( string path ) => studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation location && location.Path == path );
             Check( Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) && Header( BookSide.Revision ).BorderThickness.Bottom == 2 && Header( BookSide.Revision ).Classes.Contains( "studio-read-only" ) == false,
-        $"Active revision classes {string.Join( ",", Header( BookSide.Revision ).Classes )}, border {Header( BookSide.Revision ).BorderThickness}" );
+                $"Active revision classes {string.Join( ",", Header( BookSide.Revision ).Classes )}, border {Header( BookSide.Revision ).BorderThickness}" );
             Check( Tab( "book.xhtml" ).Classes.Contains( "studio-draft" ) && ( ( TextBlock ) Tab( "book.xhtml" ).Header! ).Text!.EndsWith( " ●" ) && Avalonia.Automation.AutomationProperties.GetHelpText( Tab( "book.xhtml" ) )!.Contains( "Unapplied draft" ) );
             Check( Tab( "second.xhtml" ).Classes.Contains( "studio-draft" ) && Avalonia.Automation.AutomationProperties.GetHelpText( Tab( "second.xhtml" ) )!.Contains( "Invalid unapplied draft" ) );
             Execute( studio, "undo" );
@@ -163,7 +163,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Document states keep keyboard focus selected tabs and hover distinct in both themes",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -174,7 +174,7 @@ internal sealed partial class GuiSuite
                 {
                     foreach ( var run in text.Inlines?.OfType<Run>() ?? [] )
                     {
-                        if ( run.Background == null )
+                        if ( run.Background is null )
                         {
                             Check( Equals( run.Foreground, text.Foreground ), $"Paper text color changed under {theme}: run {run.Foreground}, paragraph {text.Foreground}" );
                         }
@@ -218,7 +218,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Comparison decorations remain view-only through source formatting semantic author markup Save and EPUB export",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var before = NavigationBook();
@@ -251,7 +251,7 @@ internal sealed partial class GuiSuite
             }
 
             Check( !studio.Session.HasDrafts && baseline.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && Preserved( before, original ),
-        "A view or review command serialized decorations" );
+                "A view or review command serialized decorations" );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var text = buffer.Draft;
@@ -288,14 +288,14 @@ internal sealed partial class GuiSuite
             Pump( reading );
             var exported = reading.GetAwaiter().GetResult();
             Check( applied.Count == restored.After!.Resources.Count && applied.Count == exported.Resources.Count && applied.All( r => restored.After.Resources[ r.Key ].SequenceEqual( r.Value ) && exported.Resources[ r.Key ].SequenceEqual( r.Value ) && studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ),
-        "Saved or exported book bytes contain view decorations" );
+                "Saved or exported book bytes contain view decorations" );
             Check( original.All( r => before.Resources[ r.Key ].SequenceEqual( r.Value ) && restored.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             Check( exported.GetDocumentSource( "book.xhtml" ).Contains( "text-decoration: underline" ) && exported.GetDocumentSource( "book.xhtml" ).Contains( "<s>author strike</s>" ) );
             studio.CloseTestSession();
         } );
 
         Test( "Comparison normalization options update checked states and actual committed diffs while preserving draft selections and source bytes",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var before = NavigationBook();
@@ -340,7 +340,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Comparison normalization hidden content and footnote scope stay explicit independent and portable",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var before = NavigationBook();
@@ -372,7 +372,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Comparison normalization unavailable inputs retain options without dirtying the empty workspace",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var expected = studio.Session.Project.Options;
@@ -386,7 +386,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Source pane identities show independent files and persistent readable roles across both sources renderers and PDF",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = NavigationBook();
@@ -435,7 +435,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Source pane revision metadata and CSS resources honestly remain read-only and identities survive repeated pane rebuilds",
-() =>
+            () =>
         {
             var seed = new EditingSession( new ReviewProject
             {
@@ -467,7 +467,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Workspace layouts preserve valid and invalid drafts selections source views and custom panel slots",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = NavigationBook();
@@ -503,7 +503,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "layout-save" );
             var saved = studio.State.LayoutPresets[ WorkspaceLayoutKind.Compare ];
             Check( saved.Tools.NavigatorWidth == 300 && saved.Tools.InspectorWidth == 280 && saved.Tools.BottomHeight == 220 && saved.Tools.ToolTab == 2 && saved.Sources[ BookSide.Original ].Editor == EditorView.Code && saved.Sources[ BookSide.Revision ].Editor == EditorView.Split,
-        $"Saved tools {saved.Tools.NavigatorWidth}/{saved.Tools.InspectorWidth}/{saved.Tools.BottomHeight}/tab{saved.Tools.ToolTab}, sources {saved.Sources[ BookSide.Original ].Editor}/{saved.Sources[ BookSide.Revision ].Editor}" );
+                $"Saved tools {saved.Tools.NavigatorWidth}/{saved.Tools.InspectorWidth}/{saved.Tools.BottomHeight}/tab{saved.Tools.ToolTab}, sources {saved.Sources[ BookSide.Original ].Editor}/{saved.Sources[ BookSide.Revision ].Editor}" );
             Execute( studio, "layout-edit" );
             Check( studio.State.Mode == WorkMode.Edit && !studio.BottomHost.IsVisible && host.RowDefinitions[ 4 ].Height.Value == 0 && host.RowDefinitions[ 3 ].Height.Value == 0 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
             Execute( studio, "layout-compare" );
@@ -519,7 +519,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Workspace layouts restore PDF slots reset without deleting presets and reopen saved tools without moving scan data",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
@@ -544,7 +544,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ThreeWay && studio.State.InspectorHidden && !studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Design && studio.State.LayoutPresets.ContainsKey( WorkspaceLayoutKind.PdfCompare ) );
             Execute( studio, "layout-pdf" );
             Check( !studio.State.InspectorHidden && studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ 4 ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ),
-        $"PDF restored hidden={studio.State.InspectorHidden}, pinned={studio.State.InspectorPinned}, source={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor}, weights={string.Join( ",", studio.State.ThreeWayPaneWeights )}, tools={host.RowDefinitions[ 4 ].Height.Value}, zoom={studio.State.PdfView.Zoom}, night={studio.State.PdfView.NightColors}, page={studio.Session.Project.PdfPage}/{page}" );
+                $"PDF restored hidden={studio.State.InspectorHidden}, pinned={studio.State.InspectorPinned}, source={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor}, weights={string.Join( ",", studio.State.ThreeWayPaneWeights )}, tools={host.RowDefinitions[ 4 ].Height.Value}, zoom={studio.State.PdfView.Zoom}, night={studio.State.PdfView.NightColors}, page={studio.Session.Project.PdfPage}/{page}" );
             var path = Path.Combine( temp, "saved-workspace-layout.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             studio.CloseTestSession();
@@ -559,7 +559,7 @@ internal sealed partial class GuiSuite
             reopened.CloseTestSession();
         } );
         Test( "Workspace layouts explain unavailable sources and keep empty and revision-only workspaces safe",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Execute( studio, "layout-pdf" );
@@ -573,7 +573,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Shared UI palette themes primary actions and style errors while preserving author colors preview paper and CSS",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -616,7 +616,7 @@ internal sealed partial class GuiSuite
                 Check( Brush( apply.Background ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.PrimaryBackground" )! ) && Brush( apply.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.OnPrimary" )! ) );
                 color.Text = "not-a-color";
                 Dispatcher.UIThread.RunJobs();
-                Check( dialog.Candidate == null && !apply.IsEnabled && !string.IsNullOrWhiteSpace( error.Text ) && Brush( error.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Danger" )! ) );
+                Check( dialog.Candidate is null && !apply.IsEnabled && !string.IsNullOrWhiteSpace( error.Text ) && Brush( error.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Danger" )! ) );
                 if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
@@ -634,7 +634,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Shared UI palette reaches detached docking headers and real unsaved-project dialogs through live theme changes",
-() =>
+            () =>
         {
             var host = Track( new Window
             {

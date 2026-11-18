@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void FindAndHistory()
     {
         Test( "Local XHTML completion opens by keyboard inserts with native Undo and rejects stale context",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
             var preserved = other.Draft;
             studio.KeyPress( Key.Space, RawInputModifiers.Control, PhysicalKey.Space, " " );
             studio.KeyRelease( Key.Space, RawInputModifiers.Control, PhysicalKey.Space, " " );
-            WaitForUi( () => studio.ActiveSourceCompletion != null );
+            WaitForUi( () => studio.ActiveSourceCompletion is not null );
             var popup = studio.ActiveSourceCompletion!;
             var item = popup.CompletionList.CompletionData.Single( d => d.Text == "body-text" );
             popup.CompletionList.SelectedItem = item;
@@ -34,7 +34,7 @@ internal sealed partial class GuiSuite
             editor.CaretOffset = source.IndexOf( "class='bo", StringComparison.Ordinal ) + 9;
             Execute( studio, "source-complete" );
             KeyStroke( studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
-            Check( studio.ActiveSourceCompletion == null && editor.Text == source );
+            Check( studio.ActiveSourceCompletion is null && editor.Text == source );
             Execute( studio, "source-complete" );
             studio.KeyTextInput( "d" );
             Dispatcher.UIThread.RunJobs();
@@ -57,7 +57,7 @@ internal sealed partial class GuiSuite
             editor.Text = baseline[ .. baseline.LastIndexOf( "</body>", StringComparison.Ordinal ) ] + "<st";
             editor.CaretOffset = editor.Text.Length;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            Check( buffer.Error != null );
+            Check( buffer.Error is not null );
             Execute( studio, "source-complete" );
             popup = studio.ActiveSourceCompletion ?? throw new Exception( "No completion popup for an incomplete tag" );
             item = popup.CompletionList.CompletionData.Single( d => d.Text == "strong" );
@@ -70,15 +70,15 @@ internal sealed partial class GuiSuite
             editor.Text = "<!-- incomplete";
             editor.CaretOffset = editor.Text.Length;
             Execute( studio, "source-complete" );
-            Check( studio.ActiveSourceCompletion == null && editor.Text == "<!-- incomplete" );
+            Check( studio.ActiveSourceCompletion is null && editor.Text == "<!-- incomplete" );
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code", "source-complete" );
-            Check( studio.ActiveSourceCompletion == null && other.Draft == preserved && studio.SearchCommandsFor( "Complete XHTML names" ).Single().DisabledReason != null );
+            Check( studio.ActiveSourceCompletion is null && other.Draft == preserved && studio.SearchCommandsFor( "Complete XHTML names" ).Single().DisabledReason is not null );
             studio.CloseTestSession();
         } );
 
         Test( "Source diagnostics navigate exact invalid draft ranges across resources without applying or guessing stale errors",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -119,7 +119,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Find representation separates rendered draft text from raw attributes hidden content and broken previews",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -150,7 +150,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "1 skipped resources" ) && buffer.Draft == "<html><broken>VisibleUnique" );
             representation.SelectedIndex = 0;
             RunFind( studio, "VisibleUnique", 0 );
-            Check( list.ItemCount == 1 && buffer.Error != null );
+            Check( list.ItemCount == 1 && buffer.Error is not null );
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
             Pump( studio.FindTask );
@@ -159,7 +159,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Find options expose case word and regex modes without normalizing text or claiming invalid regex success",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -190,7 +190,7 @@ internal sealed partial class GuiSuite
             RunFind( studio, "čaj(?:nik)?", 0 );
             Check( results.ItemCount == 3 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( ".NET regex" ) );
             RunFind( studio, "[", 0 );
-            Check( results.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.StartsWith( "Search failed:" ) && buffer.Draft == draft && buffer.Error == null );
+            Check( results.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.StartsWith( "Search failed:" ) && buffer.Draft == draft && buffer.Error is null );
             regex.IsChecked = false;
             whole.IsChecked = false;
             RunFind( studio, "ć", 0 );
@@ -211,7 +211,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Rendered Find Next Previous retains Code Design Split flow scope roles and draft selections",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = NavigationBook();
@@ -252,7 +252,7 @@ internal sealed partial class GuiSuite
                             Execute( studio, "find-next" );
                             studio.UpdateLayout();
                             Check( studio.State.ActiveSide == side && studio.State.ActivePath == "second.xhtml" && studio.State.Editor == editorView && studio.State.Scope == scope && studio.State.Flow == flow,
-        context + " presentation: " + studio.GlobalStatus.Text );
+                                context + " presentation: " + studio.GlobalStatus.Text );
                             var first = target.Selection!.Active.BlockIndex;
                             Check( target.Selection.Anchor.BlockIndex == first && target.Selection.Active.TextOffset - target.Selection.Anchor.TextOffset == query.Length, context + " semantic selection" );
                             if ( editorView != EditorView.Design )
@@ -274,7 +274,7 @@ internal sealed partial class GuiSuite
                             Execute( studio, "find-previous" );
                             Check( target.Selection!.Active.BlockIndex == first, context + " previous" );
                             Check( pending.Draft == draft && other.Draft == preserved && studio.Session.Buffers.Where( b => b.Side == BookSide.Original ).All( b => b.ReadOnly && !b.Modified ),
-        context + " draft safety" );
+                                context + " draft safety" );
                         }
                     }
                 }
@@ -286,13 +286,13 @@ internal sealed partial class GuiSuite
             RunFind( studio, "(?=inline anchor)", 0 );
             Execute( studio, "find-next" );
             Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection!.Direction == SelectionDirection.None && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( t => t.Tag is DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } ).All( t => string.IsNullOrEmpty( t.SelectedText ) ),
-        "Zero-length rendered match expanded to its inline element" );
+                "Zero-length rendered match expanded to its inline element" );
             Check( Preserved( original, before ) && Preserved( revision, after ) );
             studio.CloseTestSession();
         } );
 
         Test( "Replacement preview cancellation application and batch undo retain other drafts and original data",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -335,7 +335,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Structured replacement preserves markup and draft ownership through Code Design Split preview and Undo",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -383,7 +383,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Shared draft history spans Code Design Split view rebuilds keyboard Undo Redo and commit boundaries",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -432,7 +432,7 @@ internal sealed partial class GuiSuite
             source.Text = "<html";
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "undo" );
-            Check( buffer.Error == null && buffer.Draft.Contains( "Design edit" ) );
+            Check( buffer.Error is null && buffer.Draft.Contains( "Design edit" ) );
             Check( Preserved( book, committed ) );
             other.Discard();
             Execute( studio, "apply-drafts" );
@@ -452,10 +452,10 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Validation JSON report exports captured scope and failure state without applying drafts or acknowledging Save",
-() =>
+            () =>
         {
             var studio = OpenStudio();
-            Check( studio.SearchCommandsFor( "validation JSON" ).Single().DisabledReason != null );
+            Check( studio.SearchCommandsFor( "validation JSON" ).Single().DisabledReason is not null );
             var book = NavigationBook();
             Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
@@ -497,7 +497,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Validation JSON report write failures restore controls and concurrent edits do not change the exported snapshot",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -511,7 +511,7 @@ internal sealed partial class GuiSuite
                         return done.Task;
                     };
             var pending = studio.ExportValidationReportToAsync( path );
-            Check( captured != null && !studio.DocumentHost.IsEnabled && studio.Commands[ "report" ].All( control => !control.IsEnabled ) );
+            Check( captured is not null && !studio.DocumentHost.IsEnabled && studio.Commands[ "report" ].All( control => !control.IsEnabled ) );
             try
             {
                 Pump( studio.SaveProjectToAsync( Path.Combine( temp, "blocked-during-report.bookproof" ) ) );
@@ -537,7 +537,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Design difference and review marks stay outside clipboard XHTML CSS and EPUB when invalid drafts use the last valid preview",
-() =>
+            () =>
         {
             var before = NavigationBook();
             var after = NavigationBook();
@@ -563,7 +563,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- unclosed" );
             Pump( studio.RefreshLiveAsync() );
-            Check( buffer.Error != null && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( block => block.Tag is DocumentLocation location && location.Side == BookSide.Revision ).SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).All( run => run.TextDecorations != Avalonia.Media.TextDecorations.Underline && run.TextDecorations != Avalonia.Media.TextDecorations.Strikethrough ) );
+            Check( buffer.Error is not null && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( block => block.Tag is DocumentLocation location && location.Side == BookSide.Revision ).SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).All( run => run.TextDecorations != Avalonia.Media.TextDecorations.Underline && run.TextDecorations != Avalonia.Media.TextDecorations.Strikethrough ) );
             Check( Preserved( after, revisionBytes ) && Preserved( before, originalBytes ) && studio.Session.Project.Reviewed.Contains( change.Fingerprint ) );
             buffer.Discard();
             Pump( studio.RefreshLiveAsync() );
@@ -582,7 +582,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Difference shape cues and accessible legend remain explicit across themes Code and edited Design without changing book markup",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -607,7 +607,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Input opening picker cancellation invalid candidates and stale confirmation preserve every current draft and source",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -650,7 +650,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "Book input replacement honors Save picker cancellation Cancel and explicit scoped Discard after validation",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -671,7 +671,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
         Test( "PDF replacement validates before prompting and retains unrelated valid or invalid book drafts on unsaved replacement",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );

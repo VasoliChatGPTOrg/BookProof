@@ -3,7 +3,7 @@ internal sealed partial class CoreSuite
     private async Task Projections()
     {
         await Test( "Projection phases preserve offsets styles pages and referenced-first note order across every option",
-async () =>
+            async () =>
         {
             var book = await Html( "<p><strong>A\u0301</strong>😀<span id='pg' role='doc-pagebreak' aria-label='7'></span>B<a id='r2' epub:type='noteref' href='#n2'>[2]</a>C<a id='r1' epub:type='noteref' href='#n1'>[1]</a></p>" +
                 "<p class='gone'>Hidden</p>" +
@@ -48,7 +48,7 @@ async () =>
             }
         } );
         await Test( "Negation, punctuation, case and numbers remain significant",
-async () =>
+            async () =>
         {
             foreach ( var pair in new[]
             {
@@ -63,7 +63,7 @@ async () =>
             }
         } );
         await Test( "Soft hyphens are configurable",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>filo\u00adzofija</p>" );
             var b = await Html( "<p>filozofija</p>" );
@@ -71,7 +71,7 @@ async () =>
             Check( ComparisonEngine.Compare( a, b, new CompareOptions( IgnoreSoftHyphens: false ) ).Changes.Count > 0 );
         } );
         await Test( "Page marker inside a word neither inserts space nor loses identity",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>filo<a id='page12' role='doc-pagebreak' aria-label='12'></a>zofija</p>" );
             var b = await Html( "<p>filozofija</p>" );
@@ -82,7 +82,7 @@ async () =>
             Check( Inspector.CompareSemantics( a, b ).Any( x => x.Name == "Page marker removed" && x.Severity == "Error" ) );
         } );
         await Test( "Moving footnote bodies leaves main and note text unchanged",
-async () =>
+            async () =>
         {
             var a = await Html( $"<p>Prvo{reference}.</p>{note}<p>Drugo.</p>" );
             var b = await Html( $"<p>Prvo{reference}.</p><p>Drugo.</p>{note}" );
@@ -91,7 +91,7 @@ async () =>
             Check( Compare( a, b, TextScope.All ).Changes.Count == 0 );
         } );
         await Test( "Footnote body correction is isolated from main text",
-async () =>
+            async () =>
         {
             var a = await Html( $"<p>Prvo{reference}.</p>{note}" );
             var b = await Html( $"<p>Prvo{reference}.</p>{note.Replace( "Tekst", "Sadržaj" )}" );
@@ -99,7 +99,7 @@ async () =>
             Check( Compare( a, b, TextScope.Footnotes ).Changes.Count == 1 );
         } );
         await Test( "Broken references, missing backlinks and orphan notes are reported",
-async () =>
+            async () =>
         {
             var a = await Html( "<p><a epub:type='noteref' href='#absent'>1</a></p>" + note );
             var rows = Inspector.Inspect( a, new ValidationProfile() );
@@ -109,21 +109,21 @@ async () =>
             Check( Inspector.Inspect( b, new ValidationProfile() ).Any( x => x.Name == "Missing footnote backlink" ) );
         } );
         await Test( "CSS-hidden content can be explicitly included",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>Vidljivo</p><p class='gone'>Sakriveno</p>", "<style>.gone{display:none}</style>" );
             Check( !TextProjection.Build( a, new CompareOptions() ).Text.Contains( "Sakriveno" ) );
             Check( TextProjection.Build( a, new CompareOptions( IncludeHidden: true ) ).Text.Contains( "Sakriveno" ) );
         } );
         await Test( "Script content is excluded and flagged",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>Text</p><script>alert('junk')</script>" );
             Check( !TextProjection.Build( a, new CompareOptions() ).Text.Contains( "alert" ) );
             Check( Inspector.Inspect( a, new ValidationProfile() ).Any( x => x.Severity == "Error" && x.Name == "Unapproved element" ) );
         } );
         await Test( "Replacing a diff preserves inline elements",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>Ovo je <i>dobar</i> tekst.</p>" );
             var b = await Html( "<p>Ovo je <i>loš</i> tekst.</p>" );
@@ -135,7 +135,7 @@ async () =>
             XDocument.Parse( b.Documents[ 0 ].Serialize() );
         } );
         await Test( "Restoring deleted words retains spaces",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>We have two books.</p>" );
             var b = await Html( "<p>We have books.</p>" );
@@ -145,7 +145,7 @@ async () =>
             Check( Compare( a, b ).Changes.Count == 0, b.Documents[ 0 ].Dom.Body!.TextContent );
         } );
         await Test( "PDF mapping supports offsets, repeated labels and piecewise anchors",
-() =>
+            () =>
         {
             var pages = new List<PageMarker>
             {
@@ -167,7 +167,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Archive traversal is rejected",
-async () =>
+            async () =>
         {
             using var stream = new MemoryStream();
             using ( var zip = new ZipArchive( stream, ZipArchiveMode.Create, true ) )
@@ -186,7 +186,7 @@ async () =>
             }
         } );
         await Test( "Review project round-trip keeps books, review state and mapping",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>Before</p>" );
             var b = await Html( "<p>After</p>" );
@@ -215,7 +215,7 @@ async () =>
             }
         } );
         await Test( "Randomized word edits preserve the unchanged-book invariant",
-async () =>
+            async () =>
         {
             var random = new Random( 42 );
             for ( var n = 0; n < 80; n ++ )
@@ -237,14 +237,14 @@ async () =>
         } );
 
         await Test( "Footnotes retain source page mapping",
-async () =>
+            async () =>
         {
             var a = await Html( "<p><a id='p5' role='doc-pagebreak' aria-label='5'></a>Text" + reference + ".</p>" + note );
             var p = TextProjection.Build( a, new CompareOptions( Scope: TextScope.Footnotes ) );
             Check( p.PageAt( 1 )?.Label == "5" );
         } );
         await Test( "Moving a page marker is reported even with identical text",
-async () =>
+            async () =>
         {
             var marker = "<a id='p1' role='doc-pagebreak' aria-label='1'></a>";
             var a = await Html( "<p>one " + marker + "two three four five six seven eight nine ten eleven twelve</p>" );
@@ -253,14 +253,14 @@ async () =>
             Check( Inspector.CompareSemantics( a, b ).Any( x => x.Name == "Page context changed" ) );
         } );
         await Test( "Changed note associations are audited outside lexical comparison",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>Text" + reference + ".</p>" + note );
             var b = await Html( "<p>Text" + reference + ".</p>" + note.Replace( "Tekst", "Drugi tekst" ) );
             Check( Inspector.CompareSemantics( a, b ).Any( x => x.Name == "Footnote text / association changed" ) );
         } );
         await Test( "Declared legacy encodings are decoded without mojibake",
-async () =>
+            async () =>
         {
             Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
             var bytes = Encoding.GetEncoding( 1250 ).GetBytes( "<html><head><meta charset='windows-1250'></head><body><p>č ć š ž đ</p></body></html>" );
@@ -268,7 +268,7 @@ async () =>
             Check( TextProjection.Build( b, new CompareOptions() ).Text.Contains( "č ć š ž đ" ) );
         } );
         await Test( "Edited EPUB remains XML and preserves unedited resources",
-async () =>
+            async () =>
         {
             var dir = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
             var b = await Book.LoadAsync( Path.Combine( dir, "revision.epub" ) );
@@ -284,7 +284,7 @@ async () =>
             Check( !Book.Decode( loaded.Resources[ "book.xhtml" ] ).Contains( "data-bookproof-injected" ) );
         } );
         await Test( "HTML linked stylesheet survives a portable project",
-async () =>
+            async () =>
         {
             var dir = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString( "N" ) );
             Directory.CreateDirectory( dir );
@@ -309,7 +309,7 @@ async () =>
             }
         } );
         await Test( "Footnotes outside the spine are inspected, compared and exportable",
-async () =>
+            async () =>
         {
             using var memory = new MemoryStream();
             using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )

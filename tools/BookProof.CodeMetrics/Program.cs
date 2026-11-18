@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 using System.Text.Json;
 using System.Xml;
 using Microsoft.CodeAnalysis;
@@ -6,16 +7,22 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 
 if ( args.FirstOrDefault() == "style" ) return await CodeStyle.RunAsync( args[ 1 .. ] );
+
 var options = args.Chunk( 2 ).ToDictionary( pair => pair[ 0 ], pair => pair[ 1 ] );
+
 var root = Path.GetFullPath( options[ "--root" ] );
+
 var limit = int.Parse( options.GetValueOrDefault( "--line-limit", "40" ) );
+
 if ( limit < 1 )
 {
     throw new ArgumentOutOfRangeException( nameof( limit ) );
 }
 
 var before = Measure( options[ "--baseline" ] );
+
 var after = Measure( null );
+
 Console.WriteLine( JsonSerializer.Serialize( new
 {
     Before = before,
@@ -26,11 +33,12 @@ Console.WriteLine( JsonSerializer.Serialize( new
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
         WriteIndented = true
     } ) );
+
 return 0;
 
 Dictionary<string, Summary> Measure( string? revision )
 {
-    var paths = revision == null
+    var paths = revision is null
         ? new[] { "src", "tests" }.Where( folder => Directory.Exists( Path.Combine( root, folder ) ) )
             .SelectMany( folder => Directory.GetFiles( Path.Combine( root, folder ), "*", SearchOption.AllDirectories ) )
             .Select( path => Path.GetRelativePath( root, path ).Replace( '\\', '/' ) )
@@ -51,9 +59,9 @@ Dictionary<string, Summary> Measure( string? revision )
         if ( path.Split( '/' ).Any( part => part is "Assets" or "bin" or "obj" or "__pycache__" ) )
             continue;
         var extension = Path.GetExtension( path );
-        if ( extension != ".cs" && ( extension != ".axaml" || !path.StartsWith( "src/", StringComparison.Ordinal ) ) )
+        if ( extension != ".cs" && ( !path.StartsWith( "src/", StringComparison.Ordinal ) || extension is not ( ".axaml" or ".resx" or ".json" ) ) )
             continue;
-        var text = ( revision == null ? File.ReadAllText( Path.Combine( root, path ) ) : Git( "show", revision + ":" + path ) ).TrimStart( '\uFEFF' );
+        var text = ( revision is null ? File.ReadAllText( Path.Combine( root, path ) ) : Git( "show", revision + ":" + path ) ).TrimStart( '\uFEFF' );
         groups[ path.StartsWith( "src/", StringComparison.Ordinal ) ? "application" : "tests" ].Add( Count( text, extension ) );
     }
     return groups.ToDictionary( pair => pair.Key, pair => Summarize( pair.Value ) );
@@ -61,18 +69,23 @@ Dictionary<string, Summary> Measure( string? revision )
 
 Summary Summarize( List<FileMetrics> files )
 {
-    var lines = files.SelectMany( file => file.Lines ).Where( count => count > 0 ).Order().ToArray();
-    var csharp = files.Where( file => file.CSharp ).Sum( file => file.Lines.Sum() );
-    var markup = files.Where( file => !file.CSharp ).Sum( file => file.Lines.Sum() );
+    var lines = files.Where( file => file.Extension is ".cs" or ".axaml" ).SelectMany( file => file.Lines ).Where( count => count > 0 ).Order().ToArray();
+    int Tokens( string extension ) => files.Where( file => file.Extension == extension ).Sum( file => file.Lines.Sum() );
+    var csharp = Tokens( ".cs" );
+    var markup = Tokens( ".axaml" );
+    var resources = Tokens( ".resx" );
+    var configuration = Tokens( ".json" );
     return new( files.Count,
-csharp + markup,
-csharp,
-markup,
-lines.Length,
+        csharp + markup + resources + configuration,
+        csharp,
+        markup,
+        resources,
+        configuration,
+        lines.Length,
         lines.Length == 0 ? 0 : lines[ ( int ) Math.Ceiling( lines.Length * .95 ) - 1 ],
         lines.LastOrDefault(),
-lines.Count( count => count > limit ),
-limit );
+        lines.Count( count => count > limit ),
+        limit );
 }
 
 static FileMetrics Count( string text, string extension )
@@ -91,7 +104,31 @@ static FileMetrics Count( string text, string extension )
             }
         }
 
-        return new( true, counts );
+        return new( extension, counts );
+    }
+    if ( extension == ".json" )
+    {
+        var bytes = Encoding.UTF8.GetBytes( text );
+        var json = new Utf8JsonReader( bytes );
+        var consumed = 0;
+        while ( json.Read() )
+        {
+            var start = checked( ( int ) json.TokenStartIndex );
+            for ( var position = consumed; position < start; position ++ )
+            {
+                if ( bytes[ position ] == ',' )
+                {
+                    Add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, position ) ) );
+                }
+            }
+            Add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, start ) ) );
+            consumed = checked( ( int ) json.BytesConsumed );
+            if ( json.TokenType == JsonTokenType.PropertyName )
+            {
+                Add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, consumed - 1 ) ) );
+            }
+        }
+        return new( extension, counts );
     }
     using var reader = XmlReader.Create( new StringReader( text ), new XmlReaderSettings
     {
@@ -141,7 +178,7 @@ static FileMetrics Count( string text, string extension )
             Add( Position() );
         }
     }
-    return new( false, counts );
+    return new( extension, counts );
 }
 
 static int TagEnd( string text, int start )
@@ -193,6 +230,7 @@ string Git( params string[] arguments )
     return output;
 }
 
-sealed record FileMetrics( bool CSharp, int[] Lines );
-sealed record Summary( int SyntaxFiles, int SyntaxTokens, int CsharpTokens, int MarkupTokens, int CodeLines,
+sealed record FileMetrics( string Extension, int[] Lines );
+
+sealed record Summary( int SyntaxFiles, int SyntaxTokens, int CsharpTokens, int MarkupTokens, int ResourceTokens, int ConfigurationTokens, int CodeLines,
     int P95TokensPerLine, int MaxTokensPerLine, int LinesAboveLimit, int LineLimit );

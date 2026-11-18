@@ -5,3 +5,4 @@ using System.Runtime.Versioning;
 [ assembly: SupportedOSPlatform( "macos" ) ]
 
 [ assembly: System.Runtime.CompilerServices.InternalsVisibleTo( "BookProof.App.Tests" ) ]
+[ assembly: System.Resources.NeutralResourcesLanguage( "en" ) ]

@@ -14,7 +14,7 @@ def scope(path):
     parts = path.parts
     if set(parts) & {'Assets', 'bin', 'obj', '__pycache__'}:
         return None
-    if parts[0] == 'src' and path.suffix in {'.cs', '.axaml'}:
+    if parts[0] == 'src' and path.suffix in {'.cs', '.axaml', '.resx', '.json'}:
         return 'application'
     if parts[0] == 'docs' and path.suffix == '.md':
         return 'documentation'

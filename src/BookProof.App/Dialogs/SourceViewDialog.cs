@@ -1,0 +1,167 @@
+using Avalonia.Automation;
+using Avalonia.Layout;
+
+namespace BookProof.App.Dialogs;
+
+internal sealed record SourceViewChoice( double FontSize,
+    double Zoom,
+    bool Stacked,
+    bool Overview = false,
+    bool WordWrap = false,
+    int IndentationSize = 4,
+    bool TabsToSpaces = true,
+    bool Folding = false,
+    bool Guides = false,
+    bool MatchBrackets = true );
+
+internal sealed class SourceViewDialog : StudioDialog
+{
+    internal SourceViewDialog( SourceViewChoice current )
+    {
+        Title = UiText.CodeAndSplitPreferences2;
+        Width = 500;
+        Height = 650;
+        MinHeight = 420;
+        MinWidth = 420;
+        T Field<T>( string name, T field ) where T : Control
+        {
+            Register( name, field );
+            AutomationProperties.SetName( field, field is ContentControl { Content: string label } ? label : name switch
+            {
+                "SourceFontSize" => "Code font size",
+                "SourceZoom" => "Code scale percent",
+                "SourceLayout" => "Split layout",
+                "SourceIndentationSize" => "Indentation size in columns",
+                _ => name
+            } );
+            return field;
+        }
+        var font = Field( UiText.SourceFontSize, new NumericUpDown
+        {
+            Minimum = 8,
+            Maximum = 72,
+            Value = ( decimal ) current.FontSize
+        } );
+        var zoom = Field( UiText.SourceZoom, new NumericUpDown
+        {
+            Minimum = 10,
+            Maximum = 500,
+            Value = ( decimal ) ( current.Zoom * 100 )
+        } );
+        var layout = Field( UiText.SourceLayout, new ComboBox
+        {
+            ItemsSource = new[] { "Code beside Design", "Code above Design" },
+            SelectedIndex = current.Stacked ? 1 : 0,
+            HorizontalAlignment = HorizontalAlignment.Stretch
+        } );
+        var overview = Field( UiText.SourceOverview, new CheckBox
+        {
+            Content = UiText.ShowSourceOverviewLineMap,
+            IsChecked = current.Overview
+        } );
+        AutomationProperties.SetName( overview, UiText.ShowSourceOverview );
+        ToolTip.SetTip( overview, UiText.OptionalLineMapForThisResourceClickOrUse );
+        var wrap = Field( UiText.SourceWordWrap, new CheckBox
+        {
+            Content = UiText.WrapSourceLines,
+            IsChecked = current.WordWrap
+        } );
+        var indent = Field( UiText.SourceIndentationSize,
+            new ComboBox
+            {
+                ItemsSource = Enumerable.Range( 2, 7 ).ToArray(),
+                SelectedItem = Math.Clamp( current.IndentationSize, 2, 8 ),
+                HorizontalAlignment = HorizontalAlignment.Stretch
+            } );
+        AutomationProperties.SetName( indent, UiText.IndentationSizeInColumns );
+        var spaces = Field( UiText.SourceTabsToSpaces, new CheckBox
+        {
+            Content = UiText.UseSpacesWhenIndenting,
+            IsChecked = current.TabsToSpaces
+        } );
+        var folding = Field( UiText.SourceFolding, new CheckBox
+        {
+            Content = UiText.EnableXMLCSSFolding,
+            IsChecked = current.Folding
+        } );
+        var guides = Field( UiText.SourceIndentationGuides, new CheckBox
+        {
+            Content = UiText.ShowIndentationGuides,
+            IsChecked = current.Guides
+        } );
+        var matching = Field( UiText.SourceMatchBrackets, new CheckBox
+        {
+            Content = UiText.HighlightMatchingXMLTagsCSSBrackets,
+            IsChecked = current.MatchBrackets
+        } );
+        var apply = Field( UiText.SourceViewApply, new Button
+        {
+            Content = UiText.ApplyView,
+            IsDefault = true,
+            Classes = { "studio-primary" }
+        } );
+        var cancel = CancelButton();
+        apply.Click += ( _, _ ) =>
+        {
+            if ( font.Value is not null && zoom.Value is not null )
+            {
+                Close( new SourceViewChoice( ( double ) font.Value.Value,
+                    ( double ) zoom.Value.Value / 100,
+                    layout.SelectedIndex == 1,
+                    overview.IsChecked == true,
+                    wrap.IsChecked == true,
+                    indent.SelectedItem is int size ? size : 4,
+                    spaces.IsChecked == true,
+                    folding.IsChecked == true,
+                    guides.IsChecked == true,
+                    matching.IsChecked == true ) );
+            }
+        };
+        var fields = new ScrollViewer
+        {
+            Content = new StackPanel
+            {
+                Margin = new Thickness( 24, 20 ),
+                Spacing = 8,
+                Children =
+                {
+                    new TextBlock
+                    {
+                        Text = UiText.CodeFontSizeActiveResource
+                    },
+                    font,
+                    new TextBlock
+                    {
+                        Text = UiText.CodeScaleMultipliesDocumentZoom
+                    },
+                    zoom,
+                    new TextBlock
+                    {
+                        Text = UiText.SplitLayoutActiveBookSource
+                    },
+                    layout,
+                    wrap,
+                    new TextBlock
+                    {
+                        Text = UiText.IndentationColumnsTabShiftTabEditTheDraft
+                    },
+                    indent,
+                    spaces,
+                    folding,
+                    guides,
+                    matching,
+                    overview
+                }
+            }
+        };
+        var actions = StudioControls.Row( cancel, apply );
+        actions.Margin = new Thickness( 24, 8, 24, 20 );
+        actions.HorizontalAlignment = HorizontalAlignment.Right;
+        Grid.SetRow( actions, 1 );
+        Content = new Grid
+        {
+            RowDefinitions = new( "*,Auto" ),
+            Children = { fields, actions }
+        };
+    }
+}

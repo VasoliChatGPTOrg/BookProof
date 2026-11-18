@@ -3,7 +3,7 @@ internal sealed partial class GuiSuite
     private void Editing()
     {
         Test( "Document view dialog validates margins and resets its working copy",
-() =>
+            () =>
         {
             var paper = new DocumentPresentation
             {
@@ -30,7 +30,7 @@ internal sealed partial class GuiSuite
             dialog.Close();
         } );
         Test( "Document view preferences reflow one source preserve drafts and reset independently of PDF",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
@@ -68,12 +68,12 @@ internal sealed partial class GuiSuite
             Check( studio.State.PresentationFor( BookSide.Revision ) is { Width: 740, Left: 25, FitToPane: true } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1 );
             Check( original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && studio.Session.Project.PdfPage == page );
             studio.ActivatePdfSource();
-            Check( studio.SearchCommandsFor( "Document view preferences" ).Single().DisabledReason != null );
+            Check( studio.SearchCommandsFor( "Document view preferences" ).Single().DisabledReason is not null );
             studio.CloseTestSession();
         } );
 
         Test( "Stacked Split resizes vertically and persists Code appearance without changing the shared draft",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
@@ -108,7 +108,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "File grouping and review filters retain a visible change and search full resource paths",
-() =>
+            () =>
         {
             var original = NavigationBook();
             var revision = Task.Run( async () =>
@@ -158,7 +158,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Comparison update retains the original change anchor marks pending drafts and clears resolved selection",
-() =>
+            () =>
         {
             var original = NavigationBook();
             var revision = Task.Run( async () =>
@@ -189,13 +189,13 @@ internal sealed partial class GuiSuite
             buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Paragraph thirty:", "Paragraph 20:" ) );
             Execute( studio, "apply-drafts" );
-            Check( list.ItemCount == 1 && list.SelectedItem == null && Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text == "No selected change", studio.GlobalStatus.Text! );
+            Check( list.ItemCount == 1 && list.SelectedItem is null && Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text == "No selected change", studio.GlobalStatus.Text! );
             Check( bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             studio.CloseTestSession();
         } );
 
         Test( "PDF reference rectangles require explicit coordinates follow zoom and never imply verification",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
@@ -203,7 +203,7 @@ internal sealed partial class GuiSuite
             var bytes = studio.Session.Project.PdfBytes!.ToArray();
             var reviewed = studio.Session.Project.Reviewed.ToArray();
             var image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
-            Check( image.Region == null && studio.Session.Project.PdfRegions.Count == 0 );
+            Check( image.Region is null && studio.Session.Project.PdfRegions.Count == 0 );
             studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current with
             {
                 X = .2,
@@ -227,7 +227,7 @@ internal sealed partial class GuiSuite
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-reference-rectangle.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
             }
             Execute( studio, "pdf-next" );
-            Check( image.Region == null );
+            Check( image.Region is null );
             Execute( studio, "pdf-previous" );
             Check( image.Region == region );
             var path = Path.Combine( temp, "pdf-regions.bookproof" );
@@ -236,7 +236,7 @@ internal sealed partial class GuiSuite
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( image.Region == region && studio.Session.Project.Reviewed.SequenceEqual( reviewed ) );
             Execute( studio, "pdf-clear-region" );
-            Check( image.Region == null );
+            Check( image.Region is null );
             var foreignHash = ( region.SourceHash[ 0 ] == 'A' ? "B" : "A" ) + region.SourceHash[ 1 .. ];
             studio.Session.Project.PdfRegions.Add( region with
             {
@@ -244,7 +244,7 @@ internal sealed partial class GuiSuite
             } );
             Pump( studio.RefreshLiveAsync() );
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
-            Check( image.Region == null );
+            Check( image.Region is null );
             studio.Session.Project.PdfRegions.Clear();
             studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current with
             {
@@ -252,17 +252,17 @@ internal sealed partial class GuiSuite
                 Width = .5
             } );
             Execute( studio, "pdf-reference-region" );
-            Check( image.Region == null && studio.Session.Project.PdfRegions.Count == 0 );
+            Check( image.Region is null && studio.Session.Project.PdfRegions.Count == 0 );
             studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current );
             Execute( studio, "pdf-reference-region" );
-            Check( image.Region != null );
+            Check( image.Region is not null );
             Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
             Check( studio.Session.Project.PdfRegions.Count == 0 && bytes.SequenceEqual( studio.Session.Project.PdfBytes ) );
             studio.CloseTestSession();
         } );
 
         Test( "PDF region dialog rejects empty and out-of-page coordinates",
-() =>
+            () =>
         {
             var dialog = new PdfRegionDialog( new( new string( 'A', 64 ), 1, .1, .1, .2, .2 ), 3 );
             dialog.Show();
@@ -279,37 +279,37 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "PDF verification is an explicit page-bound user action independent of Reviewed and survives project reopen",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
             var pdf = studio.Session.Project.PdfBytes!.ToArray();
             var reviewed = studio.Session.Project.Reviewed.ToArray();
-            Check( studio.CurrentPdfVerification() == null && studio.Session.Project.PdfVerifications.Count == 0 );
+            Check( studio.CurrentPdfVerification() is null && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "verify-pdf" );
             var proof = studio.CurrentPdfVerification();
-            Check( proof != null && proof.Page == studio.Session.Project.PdfPage && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
+            Check( proof is not null && proof.Page == studio.Session.Project.PdfPage && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
             Check( Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified against PDF page" ) );
             Execute( studio, "pdf-next" );
             Check( studio.CurrentPdfVerification() == proof );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification() == null && studio.Session.Project.PdfVerifications.Count == 0 );
+            Check( studio.CurrentPdfVerification() is null && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification() == null && studio.GlobalStatus.Text!.Contains( "resolved physical PDF page" ) );
+            Check( studio.CurrentPdfVerification() is null && studio.GlobalStatus.Text!.Contains( "resolved physical PDF page" ) );
             Execute( studio, "pdf-previous", "verify-pdf" );
             proof = studio.CurrentPdfVerification();
-            Check( proof != null );
+            Check( proof is not null );
             var path = Path.Combine( temp, "pdf-verification.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
             Pump( studio.LoadLivePdfAsync( pdf.ToArray(), "replacement.pdf" ) );
-            Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.CurrentPdfVerification() == null && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
+            Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
             studio.CloseTestSession();
         } );
 
         Test( "PDF verification becomes stale after moved edited recalibrated or reselected-region change context",
-() =>
+            () =>
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual", "view-code", "verify-pdf" );
@@ -318,13 +318,13 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "The judgement", "Additional opening words. The judgement" ) );
             Execute( studio, "apply-drafts" );
-            Check( studio.CurrentPdfVerification() == null && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "verification is stale" ) );
+            Check( studio.CurrentPdfVerification() is null && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "verification is stale" ) );
             Check( ( ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem! ).Fingerprint == proof.Fingerprint, "An unrelated prefix changed the stable original hunk identity." );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification() != null && studio.Session.Project.PdfVerifications.Count == 1 );
+            Check( studio.CurrentPdfVerification() is not null && studio.Session.Project.PdfVerifications.Count == 1 );
             Find<NumericUpDown>( studio, "StudioPdfOffset" ).Value = 1;
             Dispatcher.UIThread.RunJobs();
-            Check( studio.CurrentPdfVerification() == null );
+            Check( studio.CurrentPdfVerification() is null );
             Find<NumericUpDown>( studio, "StudioPdfOffset" ).Value = 0;
             Dispatcher.UIThread.RunJobs();
             studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current with
@@ -335,14 +335,14 @@ internal sealed partial class GuiSuite
                 Height = .3
             } );
             Execute( studio, "pdf-reference-region" );
-            Check( studio.CurrentPdfVerification() == null );
+            Check( studio.CurrentPdfVerification() is null );
             Execute( studio, "verify-pdf" );
-            Check( studio.CurrentPdfVerification()?.Region != null );
+            Check( studio.CurrentPdfVerification()?.Region is not null );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "OCR mistake" ) );
             Execute( studio, "apply-drafts" );
-            Check( studio.CurrentPdfVerification() == null && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "verification is stale" ) );
+            Check( studio.CurrentPdfVerification() is null && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "verification is stale" ) );
             var selected = ( ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem! ).Fingerprint;
             var path = Path.Combine( temp, "stale-pdf-verification.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
@@ -351,12 +351,12 @@ internal sealed partial class GuiSuite
             list.SelectedItem = list.Items.OfType<TextChange>().Single( c => c.Fingerprint == selected );
             Dispatcher.UIThread.RunJobs();
             Pump( studio.SelectedChangeTask );
-            Check( studio.CurrentPdfVerification() == null && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.Reviewed.Count == 0 );
+            Check( studio.CurrentPdfVerification() is null && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.Reviewed.Count == 0 );
             studio.CloseTestSession();
         } );
 
         Test( "Format source is one native undoable draft edit and never applies other resources",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -382,7 +382,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Clean HTML requires an exact preview and preserves cancellation concurrent drafts and native Undo",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -428,12 +428,12 @@ internal sealed partial class GuiSuite
             Execute( studio, "clean-html" );
             Check( buffer.Draft == "<html" && studio.GlobalStatus.Text!.Contains( "invalid" ) );
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
-            Check( studio.SearchCommandsFor( "Clean HTML" ).Single().DisabledReason != null );
+            Check( studio.SearchCommandsFor( "Clean HTML" ).Single().DisabledReason is not null );
             studio.CloseTestSession();
         } );
 
         Test( "Source structural commands retain reverse selections native Undo and unrelated drafts",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
@@ -472,12 +472,12 @@ internal sealed partial class GuiSuite
             Check( editor.Text == "<html" && studio.GlobalStatus.Text!.Contains( "invalid" ) );
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code" );
-            Check( studio.SearchCommandsFor( "Unwrap containing" ).Single().DisabledReason != null );
+            Check( studio.SearchCommandsFor( "Unwrap containing" ).Single().DisabledReason is not null );
             studio.CloseTestSession();
         } );
 
         Test( "Global status retains validation local processing position and zoom independently of messages",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var label = Find<TextBlock>( studio, "StudioValidationStatusText" );
@@ -519,7 +519,7 @@ internal sealed partial class GuiSuite
             {
                 var point = control.TranslatePoint( default, studio )!.Value;
                 Check( control.Bounds.Width > 15 && point.X >= 0 && point.X + control.Bounds.Width <= studio.Bounds.Width && point.Y + control.Bounds.Height <= studio.Bounds.Height,
-        "Status cell clipped: " + control.Name );
+                    "Status cell clipped: " + control.Name );
             }
             Check( studio.GlobalStatus.Bounds.Width > 40 && studio.PositionStatus.Text!.Length > 0 && studio.ZoomSlider.IsEnabled );
             Execute( studio, "theme-dark" );
@@ -529,7 +529,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "All action icons share cached native geometry and recolor live without dark artwork",
-() =>
+            () =>
         {
             using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
             var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( i => i.GetProperty( "id" ).GetString()! ).ToArray();
@@ -545,7 +545,7 @@ internal sealed partial class GuiSuite
                     icon.Width = icon.Height = size;
                     var path = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
                     var second = ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) studio.Glyph( id ) ).Child!;
-                    Check( path.Data is Avalonia.Media.StreamGeometry && ReferenceEquals( path.Data, second.Data ) && path.Fill == null && path.StrokeThickness == 1.75 );
+                    Check( path.Data is Avalonia.Media.StreamGeometry && ReferenceEquals( path.Data, second.Data ) && path.Fill is null && path.StrokeThickness == 1.75 );
                     paths.Add( path );
                     panel.Children.Add( icon );
                 }
@@ -570,14 +570,14 @@ internal sealed partial class GuiSuite
             gallery.UpdateLayout();
             Check( paths.Select( ( p, i ) => ReferenceEquals( p.Data, data[ i ] ) && ( ( Avalonia.Media.ISolidColorBrush ) p.Stroke! ).Color == Avalonia.Media.Color.Parse( "#E4E8EF" ) ).All( v => v ) );
             Check( ReferenceEquals( ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) studio.Glyph( "unknown-icon" ) ).Child! ).Data,
-        ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) studio.Glyph( "document" ) ).Child! ).Data ) );
+                ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) studio.Glyph( "document" ) ).Child! ).Data ) );
             gallery.Close();
             StudioAppearance.Apply( AppearancePreference.Light, false );
             studio.CloseTestSession();
         } );
 
         Test( "Semantic icon brushes match the shared light dark tokens and disabled command state",
-() =>
+            () =>
         {
             using var tokens = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/themes.json" ) ) );
             var studio = Track( new StudioWindow( "edit", true ) );
@@ -623,7 +623,7 @@ internal sealed partial class GuiSuite
                 {
                     var token = role == "normal" ? "foreground" : role == "selected" ? "accent" : role;
                     Check( ( ( Avalonia.Media.ISolidColorBrush ) path.Stroke! ).Color == Avalonia.Media.Color.Parse( theme.GetProperty( token ).GetString()! ),
-        key + " " + role );
+                        key + " " + role );
                 }
                 var disabled = button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
                 Check( ( ( Avalonia.Media.ISolidColorBrush ) disabled.Stroke! ).Color == Avalonia.Media.Color.Parse( theme.GetProperty( "disabled" ).GetString()! ) );
@@ -638,7 +638,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Original reading copies real selections in every view and blocks keyboard and source write paths",
-() =>
+            () =>
         {
             var studio = OpenStudio();
             var original = NavigationBook();
@@ -716,7 +716,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "EPUB export excludes theme paper ruler source fonts and all document presentation preferences",
-() =>
+            () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();

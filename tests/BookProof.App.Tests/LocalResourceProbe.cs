@@ -9,14 +9,18 @@ internal sealed class LocalResourceProbe : IDisposable
     private readonly CancellationTokenSource _stop = new();
     private readonly Task _accepting;
     private int _connections;
+
     internal string Address { get; }
+
     internal int Connections => Volatile.Read( ref _connections );
+
     internal LocalResourceProbe()
     {
         _listener.Start();
         Address = $"http://127.0.0.1:{( ( IPEndPoint ) _listener.LocalEndpoint ).Port}/";
         _accepting = Task.Run( AcceptAsync );
     }
+
     private async Task AcceptAsync()
     {
         var response = Encoding.ASCII.GetBytes( "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Type: text/css\r\nConnection: close\r\n\r\n  " );
@@ -45,6 +49,7 @@ internal sealed class LocalResourceProbe : IDisposable
         {
         }
     }
+
     public void Dispose()
     {
         _stop.Cancel();

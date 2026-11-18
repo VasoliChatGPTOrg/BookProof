@@ -3,7 +3,7 @@ internal sealed partial class CoreSuite
     private async Task WorkspaceAndSource()
     {
         await Test( "Analysis snapshots stay immutable and superseded results cannot publish",
-async () =>
+            async () =>
         {
             using var entered = new ManualResetEventSlim();
             using var release = new ManualResetEventSlim();
@@ -35,7 +35,7 @@ async () =>
             Check( !await old && await current && firstSource == source && analysis.Validation.Version == 2 );
         } );
         await Test( "Resources expose immutable content and revisions track observable changes across every read path",
-() =>
+            () =>
         {
             var resources = new ResourceMap();
             byte[] input = [ 1, 2, 3 ];
@@ -81,7 +81,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Immutable resource versions freeze navigation inputs and invalidate comparison only on replacement",
-async () =>
+            async () =>
         {
             var project = new ReviewProject
             {
@@ -106,7 +106,7 @@ async () =>
             Check( analysis.IsComparisonCurrent( project ) && analysis.ComparisonRuns == 2 && analysis.ValidationRuns == 2 );
         } );
         await Test( "Committed snapshots share unchanged assets and retain independent bytes after caller mutation",
-async () =>
+            async () =>
         {
             var book = await Sample( "revision.epub" );
             var asset = new byte[ 1024 * 1024 ];
@@ -130,7 +130,7 @@ async () =>
             Check( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
         } );
         await Test( "Review analysis caches content work across view changes and invalidates tracked resources documents and profiles",
-async () =>
+            async () =>
         {
             var project = new ReviewProject
             {
@@ -159,10 +159,10 @@ async () =>
             await analysis.PrepareAsync( project, 6, true );
             Check( analysis.ValidationRuns == 5 && analysis.Validation.Version == 6 );
             analysis.Clear();
-            Check( analysis.Comparison == null && analysis.Validation.Report == null );
+            Check( analysis.Comparison is null && analysis.Validation.Report is null );
         } );
         await Test( "Committed history enforces shared entry and byte budgets while retaining the nearest snapshot",
-async () =>
+            async () =>
         {
             var session = new EditingSession( historyLimit: 2 );
             session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
@@ -215,7 +215,7 @@ async () =>
             Check( invalid );
         } );
         await Test( "Session tracks direct buffer discard and exposes a read-only buffer collection",
-async () =>
+            async () =>
         {
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
@@ -234,7 +234,7 @@ async () =>
             Check( session.ChangeVersion == detachedVersion && !session.HasDrafts );
         } );
         await Test( "Docking state normalizes clones and preserves logical groups hidden floating pins and selected identities",
-() =>
+            () =>
         {
             var state = WorkspaceDockingState.Normalize( null );
             state.Panes[ "find" ] = new()
@@ -267,7 +267,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Floating tool bounds remain reachable after monitor removal negative origins and DPI changes without mutating saved coordinates",
-() =>
+            () =>
         {
             var saved = new FloatingToolBounds
             {
@@ -288,7 +288,7 @@ async () =>
                 Width = 600,
                 Height = 400
             },
-        [ new( 0, 0, 1920, 1080 ), new( - 1280, 0, 1280, 1024 ) ] );
+                [ new( 0, 0, 1920, 1080 ), new( - 1280, 0, 1280, 1024 ) ] );
             Check( left.X == - 1200 && left.Y == 20 );
             var fallback = WorkspaceDockingState.KeepReachable( new()
             {
@@ -299,7 +299,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Future docking versions retain protected original project bytes and restore safe tool defaults",
-async () =>
+            async () =>
         {
             var project = new ReviewProject();
             project.Workspace.Docking = WorkspaceDockingState.Normalize( null );
@@ -342,7 +342,7 @@ async () =>
         } );
 
         await Test( "Explicit empty document lists preserve closed views while retaining resources and inactive editor context",
-async () =>
+            async () =>
         {
             var book = await Html( "<p>Retained book.</p>", name: "closed.html" );
             var state = new WorkspaceState
@@ -363,7 +363,7 @@ async () =>
                     Workspace = state
                 }.SaveAsync( path );
                 var loaded = await ReviewProject.LoadAsync( path );
-                Check( loaded.Workspace.ActivePath == null && loaded.Workspace.OpenDocuments[ BookSide.Original ].Count == 0 && loaded.Workspace.ResourceFor( BookSide.Original, loaded.Before! ) == null && loaded.Workspace.ViewFor( BookSide.Original, "closed.html" ).SelectionStart == 4 && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
+                Check( loaded.Workspace.ActivePath is null && loaded.Workspace.OpenDocuments[ BookSide.Original ].Count == 0 && loaded.Workspace.ResourceFor( BookSide.Original, loaded.Before! ) is null && loaded.Workspace.ViewFor( BookSide.Original, "closed.html" ).SelectionStart == 4 && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
                 loaded.Workspace.ActivePath = "closed.html";
                 Check( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[] { "closed.html" } ) );
             }
@@ -374,7 +374,7 @@ async () =>
         } );
 
         await Test( "Versioned project manifests retain review proof calibration profile and independent editor locations together",
-async () =>
+            async () =>
         {
             var before = await Sample( "original.html" );
             var after = await Sample( "revision.epub" );
@@ -385,18 +385,18 @@ async () =>
             var marker = comparison.Before.Pages.First();
             var region = new PdfReferenceRegion( Convert.ToHexString( System.Security.Cryptography.SHA256.HashData( pdf ) ), 2, .1, .2, .3, .4 );
             var proof = new PdfVerification( change.Fingerprint,
-        region.SourceHash,
-        2,
-        change.BeforeStart,
-        change.BeforeLength,
-        change.AfterStart,
-        change.AfterLength,
-        "original.html",
-        "book.xhtml",
-        "versioned-calibration",
-        region,
-        DateTimeOffset.Parse( "2026-11-16T12:00:00Z" ),
-        TextScope.All );
+                region.SourceHash,
+                2,
+                change.BeforeStart,
+                change.BeforeLength,
+                change.AfterStart,
+                change.AfterLength,
+                "original.html",
+                "book.xhtml",
+                "versioned-calibration",
+                region,
+                DateTimeOffset.Parse( "2026-11-16T12:00:00Z" ),
+                TextScope.All );
             var project = new ReviewProject
             {
                 Before = before,
@@ -473,7 +473,7 @@ async () =>
             }
         } );
         await Test( "Versioned review state rejects invalid profile collections calibration entries and comparison scope before changing files",
-async () =>
+            async () =>
         {
             foreach ( var field in new[]
             {
@@ -537,7 +537,7 @@ async () =>
         } );
 
         await Test( "Workspace layout slots normalize and isolate sizes tabs source renderers and defaults without touching document state",
-async () =>
+            async () =>
         {
             var state = new WorkspaceState
             {
@@ -601,7 +601,7 @@ async () =>
             }
         } );
         await Test( "Future saved layout versions recover safely and protect the unmodified original project",
-async () =>
+            async () =>
         {
             var project = new ReviewProject
             {
@@ -646,7 +646,7 @@ async () =>
             }
         } );
         await Test( "Language tags normalize BCP 47 scripts regions extensions and grandfathered forms without changing culture",
-() =>
+            () =>
         {
             var culture = System.Globalization.CultureInfo.CurrentCulture;
             var ui = System.Globalization.CultureInfo.CurrentUICulture;
@@ -704,12 +704,12 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Element language patches preserve IDs references comments bytes and exact Unicode selection while retaining inherited language",
-() =>
+            () =>
         {
             var source = "<h:html xmlns:h='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'>\r\n<h:head/><h:body><h:p id='p' class='body-text' lang = 'de' xml:lang=\"de\"><h:span id='s'>word 😀 &amp; text</h:span><h:a href='#s'>back</h:a></h:p><!-- <fake lang='pl'/> --></h:body></h:html>";
             var offset = source.IndexOf( "😀", StringComparison.Ordinal );
             var target = SourceLanguage.Describe( source, offset + 2, offset );
-            Check( target.Name == "h:span" && target.Id == "s" && target.Language == null && target.InheritedLanguage == "de" && !target.Document && target.Line == 2 );
+            Check( target.Name == "h:span" && target.Id == "s" && target.Language is null && target.InheritedLanguage == "de" && !target.Document && target.Line == 2 );
             var preview = SourceLanguage.Preview( source, target, new( LanguageMode.Tag, "SR-latn" ), new() );
             var opening = "<h:span id='s' lang=\"sr-Latn\" xml:lang=\"sr-Latn\">";
             Check( preview.After == source.Replace( "<h:span id='s'>", opening ) && preview.Changes.Count == 1 && preview.After.Substring( preview.MapOffset( offset ), 2 ) == "😀" );
@@ -717,13 +717,13 @@ async () =>
             Check( changed.Language == "sr-Latn" && changed.XmlLanguage == "sr-Latn" && changed.InheritedLanguage == "de" );
             var inherited = SourceLanguage.Preview( preview.After, changed, new( LanguageMode.Inherit ), new() );
             var inheritedTarget = SourceLanguage.Describe( inherited.After, inherited.MapOffset( preview.MapOffset( offset ) ), inherited.MapOffset( preview.MapOffset( offset ) ) );
-            Check( inheritedTarget.Language == null && inheritedTarget.XmlLanguage == null && inheritedTarget.InheritedLanguage == "de" && inherited.After.Contains( "id='s'" ) && inherited.After.Contains( "<!-- <fake lang='pl'/> -->" ) );
+            Check( inheritedTarget.Language is null && inheritedTarget.XmlLanguage is null && inheritedTarget.InheritedLanguage == "de" && inherited.After.Contains( "id='s'" ) && inherited.After.Contains( "<!-- <fake lang='pl'/> -->" ) );
             using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( target ) );
             Check( !json.RootElement.TryGetProperty( "Source", out _ ) );
             return Task.CompletedTask;
         } );
         await Test( "Document unknown and inherit language scopes preserve child overrides and active profile and stale-source guards",
-() =>
+            () =>
         {
             var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'><head/><body><p id='p' lang='de' xml:lang='de'>text</p><img id='image' src='image.png' alt='Image'/></body></html>";
             var root = SourceLanguage.Describe( source, 0, 0, true );
@@ -774,7 +774,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Source layout maps multiline XML folds and exact paired names through quotes namespaces comments and CRLF",
-() =>
+            () =>
         {
             var text = "<r xmlns:q='urn:q'>\r\n<q:p a='>'>\n<!-- <fake/> -->text<![CDATA[<fake>]]></q:p>\r<x/>\n</r>";
             var result = SourceLayout.Analyze( text );
@@ -782,7 +782,7 @@ async () =>
             var start = text.IndexOf( "<q:p", StringComparison.Ordinal ) + 1;
             var close = text.IndexOf( "</q:p>", StringComparison.Ordinal ) + 2;
             Check( result.MatchAt( start ) == new SourceSpan( close, 3 ) && result.MatchAt( close ) == new SourceSpan( start, 3 ) );
-            Check( result.PairAt( text.IndexOf( "fake", StringComparison.Ordinal ) ) == null );
+            Check( result.PairAt( text.IndexOf( "fake", StringComparison.Ordinal ) ) is null );
             var fold = result.Folds.Single( fold => fold.Label == "q:p" );
             Check( text.Substring( fold.Offset, fold.Length ) == "\n<!-- <fake/> -->text<![CDATA[<fake>]]>" && result.Folds.All( fold => fold.Offset >= 0 && fold.Offset + fold.Length <= text.Length ) );
             var rejected = false;
@@ -798,15 +798,15 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Source layout CSS delimiters exclude escaped text comments strings and URL payloads and avoid mismatched pairs",
-() =>
+            () =>
         {
             var css = "/* { ignored } */\n.x {\n content:'{} [()]';\n color:rgb(1,2,3);\n &[data='('] { x:y; }\n background:url(images/a{b}[c].png);\n escaped\\{name:1;\n}";
             var result = SourceLayout.Analyze( css, true );
             Check( result.Pairs.Count == 5 && result.Folds.Count == 1, "CSS pairs: " + result.Pairs.Count );
             var start = css.IndexOf( ".x {", StringComparison.Ordinal ) + 3;
             Check( result.MatchAt( start ) == new SourceSpan( css.LastIndexOf( '}' ), 1 ) );
-            Check( result.PairAt( css.IndexOf( "{b}", StringComparison.Ordinal ) ) == null );
-            Check( result.PairAt( css.IndexOf( "{}", StringComparison.Ordinal ) ) == null );
+            Check( result.PairAt( css.IndexOf( "{b}", StringComparison.Ordinal ) ) is null );
+            Check( result.PairAt( css.IndexOf( "{}", StringComparison.Ordinal ) ) is null );
             Check( SourceLayout.Analyze( ".x{[)}", true ).Pairs.Count == 0 );
             Check( SourceLayout.Analyze( ".x{ content:'unclosed {}", true ).Pairs.Count == 0 );
             Check( SourceLayout.Analyze( ".x{ /* unclosed {}", true ).Pairs.Count == 0 );
@@ -815,7 +815,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Source layout bounds region storage cancels work and restores resource-local editing preferences",
-async () =>
+            async () =>
         {
             var large = "<r>" + string.Concat( Enumerable.Repeat( "<p>\ntext\n</p>", SourceLayout.MaximumRegions + 5 ) ) + "</r>";
             var result = SourceLayout.Analyze( large );
@@ -863,7 +863,7 @@ async () =>
             }
         } );
         await Test( "Portable projects reopen moved HTML EPUB optional PDF and Edit-only sessions after all input files are removed",
-async () =>
+            async () =>
         {
             var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
             var inputs = Path.Combine( directory, "inputs" );
@@ -905,7 +905,7 @@ async () =>
                         PdfName = hasPdf ? "scan.pdf" : null,
                         Workspace = new()
                         {
-                            Mode = before == null ? WorkMode.Edit : WorkMode.Compare,
+                            Mode = before is null ? WorkMode.Edit : WorkMode.Compare,
                             ActiveSide = hasRevision ? BookSide.Revision : BookSide.Original
                         },
                         Reviewed = [ "proof-state" ]
@@ -926,26 +926,26 @@ async () =>
                 ( project.After, loaded.After )
                     } )
                     {
-                        Check( ( pair.Item1 == null ) == ( pair.Item2 == null ), name );
-                        if ( pair.Item1 == null )
+                        Check( ( pair.Item1 is null ) == ( pair.Item2 is null ), name );
+                        if ( pair.Item1 is null )
                             continue;
-                        Check( pair.Item2!.Name == pair.Item1.Name && pair.Item2.IsEpub == pair.Item1.IsEpub && pair.Item2.SourcePath == null && pair.Item1.Resources.Count == pair.Item2.Resources.Count && pair.Item1.Resources.All( r => pair.Item2.Resources[ r.Key ].SequenceEqual( r.Value ) ),
-        name + " resource bytes" );
+                        Check( pair.Item2!.Name == pair.Item1.Name && pair.Item2.IsEpub == pair.Item1.IsEpub && pair.Item2.SourcePath is null && pair.Item1.Resources.Count == pair.Item2.Resources.Count && pair.Item1.Resources.All( r => pair.Item2.Resources[ r.Key ].SequenceEqual( r.Value ) ),
+                            name + " resource bytes" );
                     }
-                    Check( project.PdfBytes == null ? loaded.PdfBytes == null : loaded.PdfBytes!.SequenceEqual( pdf ) && loaded.PdfName == "scan.pdf", name + " PDF" );
+                    Check( project.PdfBytes is null ? loaded.PdfBytes is null : loaded.PdfBytes!.SequenceEqual( pdf ) && loaded.PdfName == "scan.pdf", name + " PDF" );
                     if ( project.Before == html )
                     {
                         Check( !TextProjection.Build( loaded.Before!, new CompareOptions() ).Text.Contains( "Hidden original" ) && loaded.Before!.Resources.ContainsKey( "assets/pixel.png" ) );
                     }
 
-                    if ( project.Before == null )
+                    if ( project.Before is null )
                     {
-                        Check( loaded.Workspace.Mode == WorkMode.Edit && loaded.Workspace.ActiveSide == BookSide.Revision && loaded.Before == null );
+                        Check( loaded.Workspace.Mode == WorkMode.Edit && loaded.Workspace.ActiveSide == BookSide.Revision && loaded.Before is null );
                     }
 
                     using var zip = ZipFile.OpenRead( path );
-                    Check( ( zip.GetEntry( "before.bin" ) != null ) == ( project.Before != null ) && ( zip.GetEntry( "after.bin" ) != null ) == ( project.After != null ) && ( zip.GetEntry( "source.pdf" ) != null ) == ( project.PdfBytes != null ),
-        name + " payloads" );
+                    Check( ( zip.GetEntry( "before.bin" ) is not null ) == ( project.Before is not null ) && ( zip.GetEntry( "after.bin" ) is not null ) == ( project.After is not null ) && ( zip.GetEntry( "source.pdf" ) is not null ) == ( project.PdfBytes is not null ),
+                        name + " payloads" );
                 }
             }
             finally
@@ -954,7 +954,7 @@ async () =>
             }
         } );
         await Test( "Project compatibility rejects unsupported ambiguous and malformed manifests without changing files",
-async () =>
+            async () =>
         {
             var project = new ReviewProject
             {
@@ -1061,7 +1061,7 @@ async () =>
             }
         } );
         await Test( "Project compatibility retains unknown top-level settings and attachments through repeated saves",
-async () =>
+            async () =>
         {
             var project = new ReviewProject
             {
@@ -1121,7 +1121,7 @@ async () =>
             }
         } );
         await Test( "Project compatibility recovery protects its input and symlink aliases while allowing an explicit copy",
-async () =>
+            async () =>
         {
             var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString() );
             Directory.CreateDirectory( directory );
@@ -1186,7 +1186,7 @@ async () =>
             }
         } );
         await Test( "Source navigation resolves exact lines Unicode and paired XML tags without modifying source",
-() =>
+            () =>
         {
             var text = "<r>\r\n<p title='>'>😀<b>text</b></p>\r<x/>\n</r>";
             Check( SourceNavigation.AtLine( text, 2, 1 ).Offset == 5 );
@@ -1243,7 +1243,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Source navigation parses XML HTML and CSS references rather than comment or string lookalikes",
-() =>
+            () =>
         {
             var xml = "<r>\r\n<a href = 'next.xhtml?x=1&amp;y=2#n' title='>'>go</a><!-- href='fake' --></r>";
             var link = SourceNavigation.ReferenceAt( xml, xml.IndexOf( "next", StringComparison.Ordinal ) );
@@ -1276,7 +1276,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Source navigation resolves only loaded book resources and unambiguous current IDs",
-async () =>
+            async () =>
         {
             var book = await Html( "<p id='a'>Text</p>" );
             var path = book.AllDocuments.Single().Path;
@@ -1327,7 +1327,7 @@ async () =>
             }
         } );
         await Test( "Workspace axes and source locations stay independent",
-() =>
+            () =>
         {
             var state = WorkspaceState.ForPreview( "pdf" );
             var original = state.ViewFor( BookSide.Original, "a.xhtml" );
@@ -1345,7 +1345,7 @@ async () =>
             return Task.CompletedTask;
         } );
         await Test( "Markup and chapter splits do not create lexical changes",
-async () =>
+            async () =>
         {
             var a = await Html( "<p>Ovo je <i>isti</i> tekst.</p>" );
             var b = await Html( "<section class='chapter'><h1>Ovo je <em>isti</em> tekst.</h1></section>" );
