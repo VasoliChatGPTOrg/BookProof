@@ -51,7 +51,7 @@ run and fix the full suite after ten features. Next feature checkpoint: **141**.
 
 ## Verification
 
-The local Release build passes with zero warnings/errors: 135 Core, 234 native GUI,
+Verified source: `e167bdd`. The local Release build passes with zero warnings/errors: 135 Core, 234 native GUI,
 23 CI policy/measurement/style and 4 packaging checks pass. Source/CI references
 are in the checkpoint. The seven new native cases cover embedded defaults,
 partial overrides, invalid configuration, independent service lifetimes, neutral resource
@@ -88,7 +88,7 @@ BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implement
 
 Track CI by source SHA; a push is not remote test evidence. Last confirmed remote
 test source: `437b68e`, with passing publishing/EXE checks and quota-only upload failure.
-Source `d76ec3f`, run `44147893220`, failed prepare with zero steps; test, desktop
+Source `e167bdd`, run `44204353445`, failed prepare with zero steps; test, desktop
 and release jobs were skipped. Inspect current runs through connector GET fetch
 when gh is blocked.
 

@@ -3,12 +3,12 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed; 60 remain; next mandatory checkpoint 141 |
-| Verified source | Configuration, localization and presentation cleanup, in this checkpoint's source commit |
+| Verified source | `e167bdd`: configuration, localization and presentation cleanup |
 | Compiler | SDK 11.0.100/C# 15; app/test runtime net10.0; nullable enabled; warnings are errors |
 | Release build | Zero warnings/errors |
 | Tests | 135 Core, 234 native GUI, 4 packaging, 23 CI policy/measurement/style checks passed |
 | Other checks | Formatter, typed resource generation, runner manifest/parser, actionlint, icons and generated checklist passed |
-| Remote CI | No remote verification for this source yet; last confirmed remote test source remains `437b68e` |
+| Remote CI | Source `e167bdd` fails prepare before any step; last confirmed remote test source remains `437b68e` |
 | Active phase | Technical-debt cleanup; 0/10 new features |
 
 [Architecture review](../ARCHITECTURE-REVIEW.md) records implemented boundaries,
@@ -57,8 +57,8 @@ This is local Linux execution evidence, not a new Windows execution result. The 
 comparisons against `ae92b36`; the committed scope/offset regression still passes.
 All 498 local Markdown links resolve. Supporting checks retain 92 icons and all 191 feature IDs; cleanup completes no feature ID.
 
-Last observed hosted source `d76ec3f`,
-[run `44147893220`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44147893220),
+Hosted source `e167bdd`,
+[run `44204353445`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44204353445),
 failed prepare with zero steps; test/desktop/release jobs were skipped. Local results
 do not establish remote verification. Enable self-hosted mode only when both VMware
 guest runners are ready. Never install a runner on the host.
