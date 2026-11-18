@@ -2,27 +2,27 @@
 
 ## Current status
 
-Verified source `dbd1a52`. The per-file inventory below describes `22f5344`.
+Verified source `ac9132e`. The per-file inventory below describes `22f5344`.
 See the [verification checkpoint](docs/design/LOOP-STATUS.md) for current
 test counts, packages and GitHub Actions status.
 
 | ID | Status | Result and remaining work |
 | --- | --- | --- |
-| TD-01 | Reduced | Shared file-write lifetime and confirmation UI replace parallel implementations. Reading restoration and synchronization use the same pane viewport. StudioWindow still coordinates command and view workflows. |
-| TD-02 | Reduced | Production controls use typed references with zero runtime `FindControl<T>` calls. Changes and Find use typed choices. Shortcuts and dock pane defaults have shared owners. Command placements and availability still repeat some stable IDs. |
+| TD-01 | Reduced | File-write lifetime, reading viewport and PDF page navigation have shared implementations. PDF controls use the persisted viewport state directly. StudioWindow still coordinates command and view workflows. |
+| TD-02 | Reduced | Source-pane roles are typed and drive header icons and styling independently of localized captions. Editor controls and command search share availability rules. Some placements and dispatch still use stable command IDs. |
 | TD-03 | Addressed | StudioRuntime owns workspace configuration and service lifetimes. The window receives validated settings, analysis, search, file input and PDF cache dependencies. Avalonia and the process-wide crash handler own their lifecycles. |
 | TD-04 | Reduced | Archive and index work can cancel. Each dirty document revision serializes and encodes once, and later snapshots reuse the resulting bytes. First capture is still on the DOM owner thread, and in-flight native PDF calls may finish. |
 | TD-05 | Reduced | File-write captions, retry help, confirmations, position summaries and findings use neutral RESX. Report fields retain invariant names and values. Some composed messages and informational inspection rows still use inline text. |
 | TD-06 | Reduced | Shared HTML structures, CSS traversal/visibility, stylesheet selectors and canonical property lookups replace repeated logic. Some specialized EPUB and style paths still use inline protocol vocabulary. |
-| TD-07 | Reduced | Primary workspace metrics and confirmation layouts use named theme resources. Saved and explicit sizes take precedence. Some secondary form and dock controls still use inline geometry. |
-| TD-08 | Reduced | The PDF cache uses one typed JSON policy. Paper and source view bounds, fingerprint context, and floating recovery defaults have named owners. Some display and navigation limits remain local. |
+| TD-07 | Reduced | Primary workspace metrics, source headers, empty source panes and confirmation layouts use named theme resources. Saved and explicit sizes take precedence. Some secondary form and dock controls still use inline geometry. |
+| TD-08 | Reduced | PDF cache defaults use typed JSON. PDF zoom bounds belong to PdfViewState and apply to both commands and recovery. Paper/source view bounds, fingerprint context and floating fallbacks have named owners. Some display and navigation limits remain local. |
 | TD-09 | Reduced | BookProof detects direct tree mutations on loaded AngleSharp documents. Changes invalidate comparison currency and the serialized resource cache. Live DOM and workspace DTO APIs remain available, and callers still own parsing and editing lifetimes. |
 | TD-10 | Addressed | Archive IO, manifest schema and recovery have distinct responsibilities. Snapshots restore without recompression. Workspace restore reconciles settings and safe locations per side. Existing archive and reopen regressions pass. |
 | TD-11 | Addressed | Exact XML source consumers share an index and patch application. Tolerant incomplete input and rendered offsets have their own parsing contracts. UTF-16, CRLF, namespace and invalid-draft regressions pass. |
-| TD-12 | Reduced | The tighter ribbon has one Panels menu per tab. Code/Split/Design remains in the contextual status row. Five production captures per theme cover Edit, Split, two-way and PDF three-way. Visual parity remains subject to review. |
-| TD-13 | Open | 210,050 syntax tokens against the 129,988 target. Since `0d5a014`, the C# count changed by -231 and the full count by +281 with AXAML, RESX and generated accessors included. 198 code lines exceed 40 tokens. |
+| TD-12 | Reduced | All ten Light and Dark workspace captures match `bd9c094` pixel for pixel. This covers Edit, Split, two-way and three-way comparison, including PDF night colors. Review against the approved mockup remains open. |
+| TD-13 | Open | 210,058 syntax tokens against the 129,988 target. Since `bd9c094`, the C# count changed by -143 and the full count by +8, including AXAML, RESX and generated accessors. 196 code lines exceed 40 tokens. |
 | TD-14 | Reduced | The formatter wraps long LINQ chains one step per line. C# 15, nullable and IDE style checks pass. Source folding and matching share one range lookup. Larger remaining workflows fall under TD-01. |
-| TD-15 | Blocked | Local build and tests pass. GitHub Actions [run 44307193637](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44307193637) stopped in prepare before the first step. Standalone Linux execution and Windows x64 cross-publishing were verified at `16f66cf`. Native Windows execution remains pending. |
+| TD-15 | Blocked | Local build and tests pass. GitHub Actions [run 44309370763](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44309370763) stopped in prepare before the first step. Standalone Linux execution and Windows x64 cross-publishing were verified at `16f66cf`. Native Windows execution remains pending. |
 
 ## Audit at `22f5344`
 
