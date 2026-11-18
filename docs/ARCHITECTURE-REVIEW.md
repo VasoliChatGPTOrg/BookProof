@@ -6,27 +6,29 @@ StudioWindow still coordinates multiple lifecycles across partials.
 | Area | Current boundary |
 |---|---|
 | Storage | Immutable source, scan and resource bytes. Cancellable archive reads and atomic writes. Separate archive IO, manifest and recovery. |
-| Editing | Sessions own draft versions and transactions. Snapshots share bytes, restore without recompression, and retain independent valid or invalid drafts. |
+| Editing | Sessions own draft versions and transactions. Native tree changes invalidate document revisions. Snapshots reuse unchanged encoded markup and retain independent valid or invalid drafts. |
 | Analysis | Privately owned worker inputs, cancellation and stale-result guards. Shared exact XML indexing and patch application. |
-| UI | Shared router and shortcut catalog. Panels retain typed controls. Rendered documents own their model and draft revision. |
+| UI | Shared router and shortcut catalog. Panels retain typed controls. Rendered documents own their model and draft revision. Each book pane owns its Code and Design scrolling. File writes share lock and completion handling. |
 | Appearance | Themes own the primary workspace metrics. Native Design uses canonical CSS properties. Comparison decoration remains in the view. |
 | Diagnostics | Localized findings preserve invariant JSON fields. Crash reporting retains application-directory and user-data fallback paths. |
 
 ## Measurements
 
-| Application metric | Original `9c505b3` | Audit `0b0510e` | Current |
+| Application metric | Original `9c505b3` | Prior `0d5a014` | Current |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 195,769 | 209,769 |
-| Nonblank source/data lines | 10,537 | 26,195 | 28,043 |
+| Syntax tokens | 162,485 | 209,769 | 210,050 |
+| C# syntax tokens | 159,342 | 183,203 | 182,972 |
+| Nonblank source/data lines | 10,537 | 28,043 | 28,099 |
 | 95th percentile tokens per code line | 46 | 24 | 24 |
-| Code lines above 40 tokens | 769 | 235 | 224 |
+| Code lines above 40 tokens | 769 | 224 | 198 |
 
-The total is 29.10% above the original baseline. The reduction goal
-requires at most 129,988 tokens. Localized accessors and themes add measured
-source/data even where they centralize duplicated rules. Measure again with
-`python3 scripts/measure_codebase.py --baseline 9c505b3`.
+This pass changes the C# count by -231 tokens and the full count by
++281 tokens. The full count includes theme resources, localized messages
+and generated getters. Line wrapping reduces density without changing token
+count. The total is 29.27% above the original baseline and the 129,988
+target remains open. Rerun `python3 scripts/measure_codebase.py --baseline 0d5a014`.
 [CLEANUP.md](CLEANUP.md)
 
-The main open risks are synchronous live DOM capture, live DOM and DTO
+The main open risks are first-time DOM serialization, live DOM and DTO
 compatibility APIs, and command and view orchestration across the shell.
 [Debt register](../TECHNICAL-DEBT.md) · [Verification](design/LOOP-STATUS.md)
