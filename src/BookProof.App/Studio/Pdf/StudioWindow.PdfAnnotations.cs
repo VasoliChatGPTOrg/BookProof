@@ -12,14 +12,17 @@ public sealed partial class StudioWindow
     private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfContent.IsDefault ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
         _livePdfRendering || _livePdfRenderError is not null || _livePdfBitmap is null || _livePdfRenderedPage != Session.Project.PdfPage || _livePdfIdentity is null ? UiText.WaitForTheSelectedPDFPageToRenderSuccessfully : null;
 
+    private PdfReferenceRegion? DisplayedPdfRegion => Session.Project.PdfRegions.LastOrDefault( region =>
+        region.Page == Session.Project.PdfPage && region.IsValid( _livePdfCount ) && string.Equals( region.SourceHash, _livePdfIdentity, StringComparison.OrdinalIgnoreCase ) );
+
     private void UpdatePdfReferenceRegion()
     {
         UpdatePdfInspector();
         if ( _livePdfImage is not PdfReferenceImage image )
             return;
-        image.Region = Session.Project.PdfRegions.LastOrDefault( r => r.IsValid( _livePdfCount ) && r.Page == Session.Project.PdfPage && string.Equals( r.SourceHash, _livePdfIdentity, StringComparison.OrdinalIgnoreCase ) );
-        var help = $"Read-only PDF page {Session.Project.PdfPage}. " + ( image.Region is null ? "No coordinate-backed reference region." : "Manual reference rectangle. This does not mark any change verified." );
-        help += State.PdfView.NightColors ? " Night colors (display only; turn off to inspect original scan colors)." : " Original scan colors.";
+        image.Region = DisplayedPdfRegion;
+        var help = UiText.Format( UiText.ReadOnlyPdfPageHelp, Session.Project.PdfPage ) + ( image.Region is null ? UiText.NoPdfRegionHelp : UiText.PdfRegionHelp );
+        help += UiText.Format( UiText.PdfAppearanceHelpSuffix, State.PdfView.NightColors ? UiText.PdfNightColorsHelp : UiText.PdfOriginalColors );
         Describe( image, help, help );
     }
 
@@ -126,10 +129,10 @@ public sealed partial class StudioWindow
     private void UpdatePdfVerificationControls()
     {
         var proof = CurrentPdfVerification();
-        var label = proof is null ? "Verify selected change against PDF" : "Clear PDF verification";
+        var label = proof is null ? UiText.VerifyAgainstPdfCaption : UiText.ClearPdfVerificationCaption;
+        var reason = CommandUnavailable( "verify-pdf" );
         foreach ( var control in Commands.GetValueOrDefault( "verify-pdf" ) ?? [] )
         {
-            var reason = PdfVerificationUnavailable();
             control.IsEnabled = reason is null;
             if ( control is Button button )
             {
@@ -137,7 +140,7 @@ public sealed partial class StudioWindow
             }
 
             AutomationProperties.SetName( control, label );
-            ToolTip.SetTip( control, reason ?? ( proof is null ? "Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision." : $"Remove the manual verification against PDF page {proof.Page}." ) );
+            ToolTip.SetTip( control, reason ?? ( proof is null ? UiText.CreatePdfVerificationHelp : UiText.Format( UiText.ClearPdfVerificationHelp, proof.Page ) ) );
         }
     }
 
@@ -253,13 +256,13 @@ public sealed partial class StudioWindow
             _pdfInspectorImage.Width = _livePdfBitmap!.Size.Width;
             _pdfInspectorImage.Height = _livePdfBitmap.Size.Height;
         }
-        _pdfInspectorImage.Region = visible ? Session!.Project.PdfRegions.LastOrDefault( r => r.IsValid( _livePdfCount ) && r.Page == Session.Project.PdfPage && string.Equals( r.SourceHash, _livePdfIdentity, StringComparison.OrdinalIgnoreCase ) ) : null;
-        var appearance = State.PdfView.NightColors ? "Night colors (display only)" : "Original scan colors";
-        var status = !loaded ? "No PDF loaded. Open the source scan for a read-only reference." :
-            _livePdfRendering ? $"Rendering PDF page {Session!.Project.PdfPage}…" : _livePdfRenderError ?? $"{Session!.Project.PdfName} · PDF page {Session.Project.PdfPage} of {_livePdfCount} · {appearance}";
+        _pdfInspectorImage.Region = visible ? DisplayedPdfRegion : null;
+        var appearance = State.PdfView.NightColors ? UiText.PdfNightColors : UiText.PdfOriginalColors;
+        var status = !loaded ? UiText.PdfInspectorEmpty :
+            _livePdfRendering ? UiText.Format( UiText.RenderingPDFPage, Session!.Project.PdfPage ) : _livePdfRenderError ?? UiText.Format( UiText.PdfInspectorStatus, Session!.Project.PdfName, Session.Project.PdfPage, _livePdfCount, appearance );
         _pdfInspectorStatus.Text = status;
         Describe( _pdfInspectorStatus, status );
-        var help = loaded ? $"Read-only PDF preview · physical page {Session!.Project.PdfPage} of {_livePdfCount}. {appearance}. " + ( _pdfInspectorImage.Region is null ? "No reference rectangle." : "Manual reference rectangle; no review verification recorded." ) : "No PDF preview available.";
+        var help = loaded ? UiText.Format( UiText.PdfInspectorHelp, Session!.Project.PdfPage, _livePdfCount, appearance ) + ( _pdfInspectorImage.Region is null ? UiText.PdfInspectorNoRegion : UiText.PdfInspectorRegion ) : UiText.PdfInspectorUnavailable;
         Describe( _pdfInspectorImage, help, help );
         _pdfInspectorPrevious!.IsEnabled = loaded && Session!.Project.PdfPage > 1;
         _pdfInspectorNext!.IsEnabled = loaded && Session!.Project.PdfPage < _livePdfCount;
@@ -302,21 +305,18 @@ public sealed partial class StudioWindow
 
     private void UpdatePdfAppearanceControls()
     {
-        UpdatePdfInspector();
         foreach ( var item in ( Commands.GetValueOrDefault( "pdf-night-colors" ) ?? [] ).OfType<MenuItem>() )
         {
             item.IsChecked = State.PdfView.NightColors;
         }
 
-        var appearance = State.PdfView.NightColors ? "Night colors (display only; turn off to inspect original scan colors)" : "Original scan colors";
+        var appearance = State.PdfView.NightColors ? UiText.PdfNightColorsHelp : UiText.PdfOriginalColors;
         if ( _livePdfZoomLabel is not null )
         {
-            _livePdfZoomLabel.Text = ( State.PdfView.FitPage ? UiText.FitPage : State.PdfView.FitWidth ? UiText.FitWidth : $"{State.PdfView.Zoom:P0}" ) + ( State.PdfView.NightColors ? " · Night colors (display only)" : "" );
+            var zoom = State.PdfView.FitPage ? UiText.FitPage : State.PdfView.FitWidth ? UiText.FitWidth : $"{State.PdfView.Zoom:P0}";
+            _livePdfZoomLabel.Text = State.PdfView.NightColors ? UiText.Format( UiText.CombinedPositions, zoom, UiText.PdfNightColors ) : zoom;
             Explain( _livePdfZoomLabel, appearance );
         }
-        if ( _livePdfImage is not null )
-        {
-            UpdatePdfReferenceRegion();
-        }
+        UpdatePdfReferenceRegion();
     }
 }

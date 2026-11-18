@@ -6,14 +6,6 @@ namespace BookProof.App.Review;
 
 internal sealed class ProblemsPanel : ToolPanel
 {
-    private const int MinimumPanelHeight = 130;
-    private const int MaximumPanelHeight = 320;
-    private const int MinimumListHeight = 80;
-    private const int MaximumListHeight = 260;
-    private const int FindingSpacing = 4;
-    private const int RowInset = 8;
-    private const int FilterWidth = 145;
-    private const int CounterTopInset = 7;
     private const string ErrorIcon = "error", WarningIcon = "warning", InformationIcon = "info";
     private const string DangerTone = "danger", WarningTone = "warning";
     private readonly ListBox _list;
@@ -31,13 +23,11 @@ internal sealed class ProblemsPanel : ToolPanel
     internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate ) : base( names )
     {
         RowDefinitions = new( "Auto,*" );
-        MinHeight = MinimumPanelHeight;
-        MaxHeight = MaximumPanelHeight;
+        Classes.Add( "studio-problems" );
         _list = Named( "StudioProblems",
             new ListBox
             {
-                MinHeight = MinimumListHeight,
-                MaxHeight = MaximumListHeight,
+                Classes = { "studio-problems-list" },
                 ItemTemplate = new FuncDataTemplate<InspectionRow>( ( row, _ ) => row is null ? new TextBlock() : ProblemRow( row, glyph ) )
             } );
         Describe( _list, UiText.ValidationProblems, UiText.ValidationProblemsHelp );
@@ -50,14 +40,13 @@ internal sealed class ProblemsPanel : ToolPanel
         AutomationProperties.SetName( _open, UiText.OpenSelectedProblemSource );
         _counts = Named( "StudioProblemCounts", new TextBlock
         {
-            Margin = new Thickness( RowInset, CounterTopInset, 0, 0 ),
-            Classes = { "studio-muted" }
+            Classes = { "studio-muted", "studio-problems-counts" }
         } );
         AttachNavigation( navigate );
         Children.Add( new WrapPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Margin = new Thickness( RowInset, 0, RowInset, FindingSpacing ),
+            Classes = { "studio-problems-toolbar" },
             Children = { _filter, _open, _counts }
         } );
         Place( this, _list, 1 );
@@ -75,7 +64,7 @@ internal sealed class ProblemsPanel : ToolPanel
         {
             ItemsSource = filters,
             SelectedIndex = 0,
-            Width = FilterWidth
+            Classes = { "studio-problems-filter" }
         } );
         AutomationProperties.SetName( filter, UiText.FilterValidationProblemsBySeverity );
         filter.SelectionChanged += ( _, _ ) =>
@@ -130,8 +119,7 @@ internal sealed class ProblemsPanel : ToolPanel
         };
         var panel = new StackPanel
         {
-            Spacing = FindingSpacing,
-            Margin = new Thickness( RowInset ),
+            Classes = { "studio-problems-row" },
             Children =
             {
                 Row( glyph( icon, tone ), Text( label, "strong" ) ),

@@ -175,11 +175,11 @@ public sealed partial class StudioWindow
             }
 
             var markers = _pdfMarkersControl;
-            var choices = new List<PdfMarkerChoice> { new( null, "From current original location / selected change" ) };
-            choices.AddRange( _liveBaselinePages.Select( p => new PdfMarkerChoice( p, $"EPUB p. {p.Label} · {p.Key}" ) ) );
+            var choices = new List<PdfMarkerChoice> { new( null, UiText.PdfAnchorFollowSelection ) };
+            choices.AddRange( _liveBaselinePages.Select( p => new PdfMarkerChoice( p, UiText.Format( UiText.PdfMarkerLabel, p.Label, p.Key ) ) ) );
             if ( _pdfCalibrationKey is not null && choices.All( c => c.Marker?.Key != _pdfCalibrationKey ) )
             {
-                choices.Add( new( null, "Missing marker · " + _pdfCalibrationKey ) );
+                choices.Add( new( null, UiText.Format( UiText.PdfMarkerMissing, _pdfCalibrationKey ) ) );
             }
 
             markers.ItemsSource = choices;
@@ -189,8 +189,8 @@ public sealed partial class StudioWindow
             var rows = Session.Project.PageMapping.Anchors.Select( a =>
             {
                 var matches = _liveBaselinePages.Where( p => p.Key == a.MarkerKey ).ToArray();
-                var issue = matches.Length == 0 ? " · missing marker" : matches.Length > 1 ? " · ambiguous marker" : a.PdfPage < 1 || a.PdfPage > _livePdfCount ? " · outside PDF" : "";
-                return new PdfAnchorChoice( a, $"EPUB p. {( matches.Length == 1 ? matches[ 0 ].Label : "?" )} → PDF {a.PdfPage} · {a.MarkerKey}{issue}" );
+                var issue = matches.Length == 0 ? UiText.PdfAnchorMarkerMissing : matches.Length > 1 ? UiText.PdfAnchorMarkerAmbiguous : a.PdfPage < 1 || a.PdfPage > _livePdfCount ? UiText.PdfAnchorPageOutOfRange : "";
+                return new PdfAnchorChoice( a, UiText.Format( UiText.PdfAnchorLabel, matches is [ var marker ] ? marker.Label : "?", a.PdfPage, a.MarkerKey, issue ) );
             } ).ToArray();
             anchors.ItemsSource = rows;
             anchors.SelectedItem = rows.FirstOrDefault( r => r.Anchor == _pdfSelectedAnchor );
@@ -201,7 +201,7 @@ public sealed partial class StudioWindow
                 {
                     var reason = PdfAnchorUnavailable( id );
                     control.IsEnabled = reason is null;
-                    ToolTip.SetTip( control, reason ?? ( id == "set-anchor" ? "Link the selected EPUB marker to the current physical PDF page." : id == "remove-anchor" ? "Remove this explicit calibration; fallback mapping may apply." : "Remove all explicit calibrations; retain the numeric fallback offset." ) );
+                    ToolTip.SetTip( control, reason ?? ( id == "set-anchor" ? UiText.PdfAnchorSetHelp : id == "remove-anchor" ? UiText.PdfAnchorRemoveHelp : UiText.PdfAnchorResetHelp ) );
                 }
             }
         }
@@ -229,19 +229,19 @@ public sealed partial class StudioWindow
 
     private string MappingDescription( PageMarker marker, PageMappingResolution mapping )
     {
-        var text = $"EPUB p. {marker.Label} · {marker.Key}\n";
-        text += mapping.PdfPage is { } page ? $"→ Physical PDF page {page}" + ( page > _livePdfCount ? " · outside the loaded PDF" : "" ) : "→ calibration required";
+        var text = UiText.Format( UiText.PdfMarkerLabel, marker.Label, marker.Key ) + "\n";
+        text += mapping.PdfPage is { } page ? UiText.Format( UiText.PdfMappingPhysicalPage, page ) + ( page > _livePdfCount ? UiText.PdfMappingOutOfRange : "" ) : UiText.PdfMappingNeedsCalibration;
         text += "\n" + ( mapping.Basis switch
         {
-            PageMappingBasis.Offset => $"Numeric EPUB label + fallback offset {Session.Project.PageMapping.Offset:+0;-0;0}.",
-            PageMappingBasis.ExplicitAnchor => "Direct calibrated anchor.",
-            PageMappingBasis.NumericFromAnchor => "Numeric label difference from calibrated anchor.",
-            PageMappingBasis.OrdinalFromAnchor => "Marker-order continuation from calibrated anchor; printed labels are nonnumeric.",
-            _ => "No unambiguous effective mapping."
+            PageMappingBasis.Offset => UiText.Format( UiText.PdfMappingOffset, Session.Project.PageMapping.Offset ),
+            PageMappingBasis.ExplicitAnchor => UiText.PdfMappingExplicit,
+            PageMappingBasis.NumericFromAnchor => UiText.PdfMappingNumeric,
+            PageMappingBasis.OrdinalFromAnchor => UiText.PdfMappingOrdinal,
+            _ => UiText.PdfMappingUnresolved
         } );
         if ( mapping.Anchor is { } anchor && mapping.AnchorMarker is { } source )
         {
-            text += $"\nBased on EPUB p. {source.Label} · {source.Key} → PDF {anchor.PdfPage}.";
+            text += "\n" + UiText.Format( UiText.PdfMappingBasedOnAnchor, source.Label, source.Key, anchor.PdfPage );
         }
 
         if ( mapping.Problem is not null )

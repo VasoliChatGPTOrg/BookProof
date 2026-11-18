@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
         var file = SourceHeaderLabel( filename, "studio-source-filename" );
         var header = new Grid
         {
-            ColumnDefinitions = new( "Auto,*,Auto" ),
+            ColumnDefinitions = StudioLayout.Columns( "SourcePane.HeaderColumns" ),
             Children = { Row( icon, Text( title, "strong" ) ) }
         };
         Place( header, file, 0, 1 );
@@ -150,12 +150,12 @@ public sealed partial class StudioWindow
             SetChromeText( header.Role, readOnly ? UiText.ReadOnly : UiText.Editable );
             header.Heading.Classes.Set( "studio-active-source", !_pdfFocused && State.ActiveSide == side );
             header.Heading.Classes.Set( "studio-read-only", readOnly );
-            var identity = $"{side} · {book.Name} · {path} · {header.Role.Text}";
+            var identity = UiText.Format( UiText.BookSourceIdentity, SideCaption( side ), book.Name, path, header.Role.Text );
             header.Heading.Tag = new DocumentLocation( side, path );
             ToolTip.SetTip( header.Heading, identity );
             AutomationProperties.SetName( header.Heading, identity );
-            var state = ( !_pdfFocused && State.ActiveSide == side ? "Active source. " : "" ) + ( buffer?.Modified == true ? buffer.Error is not null ? "Invalid unapplied draft. " : "Unapplied draft. " : "" );
-            AutomationProperties.SetHelpText( header.Heading, state + ( readOnly ? "Select and copy text. This source cannot be changed." : "Edits change the revision draft. Apply, Save and Export never overwrite the original source." ) );
+            var state = ( !_pdfFocused && State.ActiveSide == side ? UiText.ActiveSourceHelpPrefix : "" ) + ( buffer?.Modified == true ? buffer.Error is not null ? UiText.InvalidDraftHelpPrefix : UiText.DraftHelpPrefix : "" );
+            AutomationProperties.SetHelpText( header.Heading, state + ( readOnly ? UiText.ReadOnlySourceHeaderHelp : UiText.WritableSourceHeaderHelp ) );
         }
     }
 
@@ -180,8 +180,8 @@ public sealed partial class StudioWindow
             SetChromeText( label, System.IO.Path.GetFileName( location.Path ) + ( draft ? " ●" : "" ) );
         }
 
-        var state = readOnly ? "Read-only. Select and copy text." : invalid ? "Invalid unapplied draft. Fix the source before Apply, Save or Export." : draft ? "Unapplied draft. Apply updates the book; Save also persists the project." : "Editable. No unapplied draft.";
-        AutomationProperties.SetHelpText( tab, ( tab.IsSelected ? "Active document. " : "" ) + state );
+        var state = readOnly ? UiText.ReadOnlyTabHelp : invalid ? UiText.InvalidDraftTabHelp : draft ? UiText.UnappliedDraftTabHelp : UiText.WritableTabHelp;
+        AutomationProperties.SetHelpText( tab, ( tab.IsSelected ? UiText.ActiveDocumentHelpPrefix : "" ) + state );
     }
 
     private void UpdateDocumentTabStates()
@@ -200,14 +200,13 @@ public sealed partial class StudioWindow
         }
     }
 
-    private static TextBlock ChromeText( string value, string? kind = null, double maxWidth = double.PositiveInfinity )
+    private static TextBlock ChromeText( string value, string? kind = null )
     {
         var text = Text( value, kind );
         text.TextTrimming = TextTrimming.CharacterEllipsis;
         text.TextWrapping = TextWrapping.NoWrap;
         text.MaxLines = 1;
         text.MinWidth = 0;
-        text.MaxWidth = maxWidth;
         text.ClipToBounds = true;
         text.PropertyChanged += ( _, e ) =>
         {
@@ -229,14 +228,14 @@ public sealed partial class StudioWindow
 
     private TabItem DocumentTab( BookSide side, string path )
     {
+        var header = ChromeText( System.IO.Path.GetFileName( path ), "document-tab-title" );
         var tab = new TabItem
         {
             Classes = { "studio-document-tab" },
-            Header = ChromeText( System.IO.Path.GetFileName( path ), maxWidth: 190 ),
-            MaxWidth = 230,
+            Header = header,
             Tag = new DocumentLocation( side, path )
         };
-        var label = $"{side} · {path}";
+        var label = UiText.Format( UiText.BookTabIdentity, SideCaption( side ), path );
         Describe( tab, label );
         UpdateDocumentTabState( tab );
         AttachDocumentTab( tab, new( side, path ) );
@@ -276,22 +275,20 @@ public sealed partial class StudioWindow
         display.ContextMenu = menu;
     }
 
-    private const string ResourceEditingHelp = "Each HTML resource has its own editor and draft. Selection, typing, paste and paragraph edits stay within that file. Joining or splitting EPUB files requires a separate structural command and is not available here.";
-
     private TextBlock ResourceBoundary( SourceBuffer buffer, bool design = false )
     {
         var inSpine = Session.BookFor( buffer.Side )!.Documents.Any( document => document.Path == buffer.Path );
-        var caption = inSpine ? design ? " · Chapter boundary" : " · Source document" : " · Auxiliary HTML · outside the spine";
+        var caption = inSpine ? design ? UiText.ChapterBoundarySuffix : UiText.SourceDocumentSuffix : UiText.AuxiliaryDocumentSuffix;
         var label = ChromeText( buffer.Path + caption, "muted" );
         if ( design )
         {
-            label.Margin = new Avalonia.Thickness( 0, 12, 0, 4 );
+            label.Classes.Add( "studio-design-resource-boundary" );
         }
 
         label.Tag = new DocumentLocation( buffer.Side, buffer.Path );
         AutomationProperties.SetName( label, UiText.Format( UiText.ResourceBoundary, buffer.Side, buffer.Path ) );
-        AutomationProperties.SetHelpText( label, ResourceEditingHelp );
-        ToolTip.SetTip( label, buffer.Path + "\n" + ResourceEditingHelp );
+        AutomationProperties.SetHelpText( label, UiText.ResourceEditingHelp );
+        ToolTip.SetTip( label, buffer.Path + "\n" + UiText.ResourceEditingHelp );
         return label;
     }
 }

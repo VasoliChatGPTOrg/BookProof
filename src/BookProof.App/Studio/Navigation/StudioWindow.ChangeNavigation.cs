@@ -70,21 +70,24 @@ public sealed partial class StudioWindow
         {
             var block = projection.BlockAt( start );
             var page = projection.PageAt( start );
-            return role + ": " + ( block?.Document ?? "No text anchor" ) + ( page is null ? "" : " · EPUB p. " + page.Label );
+            var source = UiText.Format( UiText.ChangeSourceAnchor, role, block?.Document ?? UiText.NoChangeTextAnchor );
+            return page is null ? source : JoinPosition( source, UiText.Format( UiText.PdfPositionLabel, page.Label ) );
         }
-        var text = $"Change {change.Number} · {change.Kind} · Committed\n" + Detail( comparison.Before, change.BeforeStart, "Original" ) + "\n" + Detail( comparison.After, change.AfterStart, "Revision" );
+        var text = UiText.Format( UiText.CommittedChangeHeader, change.Number, ChangesPanel.KindLabel( change.Category ) )
+            + "\n" + Detail( comparison.Before, change.BeforeStart, UiText.Original )
+            + "\n" + Detail( comparison.After, change.AfterStart, UiText.Revision );
         if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
         {
-            text += "\nCommitted comparison · revision drafts not located";
+            text += "\n" + UiText.CommittedChangeDraftsExcluded;
         }
 
         if ( CurrentPdfVerification() is { } verification )
         {
-            text += $"\nManually verified against PDF page {verification.Page} · {verification.RecordedAt:yyyy-MM-dd HH:mm} UTC";
+            text += "\n" + UiText.Format( UiText.ChangePdfVerificationDetails, verification.Page, verification.RecordedAt );
         }
         else if ( HasStalePdfVerification() )
         {
-            text += "\nPrevious PDF verification is stale for this change/context. Verify again after checking the scan.";
+            text += "\n" + UiText.ChangePdfVerificationStale;
         }
 
         if ( navigation is not null )
@@ -130,14 +133,14 @@ public sealed partial class StudioWindow
                         continue;
                     if ( side == BookSide.Revision && Session.Buffers.Any( b => b.Side == side && b.Modified ) )
                     {
-                        messages.Add( "Revision drafts retained; Apply/discard before locating committed changes" );
+                        messages.Add( UiText.ChangeNavigationDraftsRetained );
                         continue;
                     }
                     var projection = side == BookSide.Original ? comparison.Before : comparison.After;
                     var range = map.RangeAt( projection, side, side == BookSide.Original ? change.BeforeStart : change.AfterStart, side == BookSide.Original ? change.BeforeLength : change.AfterLength );
                     if ( range is null )
                     {
-                        messages.Add( side + ": no visible text anchor" );
+                        messages.Add( UiText.Format( UiText.ChangeNavigationNoAnchor, SideCaption( side ) ) );
                         continue;
                     }
                     if ( SynchronizedLocationUnavailable( range.Start ) is { } unavailable )
@@ -149,7 +152,7 @@ public sealed partial class StudioWindow
                     SelectChangeRange( range, leader == flag && codeFocused?.Side == side, designFocused && State.ActiveSide == side && !_pdfFocused );
                     if ( range.Truncated )
                     {
-                        messages.Add( side + ": selection continues beyond this source range" );
+                        messages.Add( UiText.Format( UiText.ChangeNavigationTruncated, SideCaption( side ) ) );
                     }
                 }
                 UpdateLayout();
@@ -173,12 +176,13 @@ public sealed partial class StudioWindow
                 }
                 else
                 {
-                    messages.Add( "PDF: no resolved page anchor for this change" );
+                    messages.Add( UiText.ChangeNavigationPdfUnmapped );
                 }
             }
             if ( ct.IsCancellationRequested )
                 return;
-            var result = messages.Count == 0 ? "Selected change located · " + ( linked ? "Locked group" : "active pane only" ) : string.Join( " · ", messages );
+            var result = messages.Count > 0 ? string.Join( " · ", messages ) :
+                linked ? UiText.ChangeLocatedInGroup : UiText.ChangeLocatedInActivePane;
             UpdateSelectedChangeDetails( result );
             UpdateDocumentStatus();
             GlobalStatus.Text = result;

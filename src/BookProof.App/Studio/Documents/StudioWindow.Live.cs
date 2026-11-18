@@ -275,7 +275,7 @@ public sealed partial class StudioWindow
         var sourceName = $"{buffer.Side} source code · {buffer.Path} · {( buffer.ReadOnly ? "Read-only" : "Editable draft" )}";
         Avalonia.Automation.AutomationProperties.SetName( source, sourceName );
         Avalonia.Automation.AutomationProperties.SetName( source.TextArea, sourceName );
-        Avalonia.Automation.AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? "Read-only source. Select and copy text; book content cannot be edited here. " : "" ) + ResourceEditingHelp );
+        Avalonia.Automation.AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? UiText.ReadOnlyCodeHelpPrefix : "" ) + UiText.ResourceEditingHelp );
         RestoreCodeSelection( buffer, source, state );
         Views[ buffer.Side ].Editors[ buffer.Path ] = source;
         var syncing = false;

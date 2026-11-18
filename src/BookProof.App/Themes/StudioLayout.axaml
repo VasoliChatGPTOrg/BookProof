@@ -146,6 +146,19 @@
       <x:Double x:Key="Studio.Layout.StyleEditor.PaperPreview.MinHeight">190</x:Double>
       <x:Double x:Key="Studio.Layout.SourceTag.TagChoice.MinWidth">150</x:Double>
       <x:Double x:Key="Studio.Layout.PdfRegion.Label.Width">90</x:Double>
+      <x:String x:Key="Studio.Layout.SourcePane.HeaderColumns">Auto,*,Auto</x:String>
+      <x:Double x:Key="Studio.Layout.DocumentTab.MaxWidth">230</x:Double>
+      <x:Double x:Key="Studio.Layout.DocumentTab.TitleMaxWidth">190</x:Double>
+      <Thickness x:Key="Studio.Layout.ResourceBoundary.DesignInset">0,12,0,4</Thickness>
+      <x:Double x:Key="Studio.Layout.Problems.MinHeight">130</x:Double>
+      <x:Double x:Key="Studio.Layout.Problems.MaxHeight">320</x:Double>
+      <x:Double x:Key="Studio.Layout.Problems.ListMinHeight">80</x:Double>
+      <x:Double x:Key="Studio.Layout.Problems.ListMaxHeight">260</x:Double>
+      <x:Double x:Key="Studio.Layout.Problems.FilterWidth">145</x:Double>
+      <x:Double x:Key="Studio.Layout.Problems.RowSpacing">4</x:Double>
+      <Thickness x:Key="Studio.Layout.Problems.RowInset">8</Thickness>
+      <Thickness x:Key="Studio.Layout.Problems.ToolbarInset">8,0,8,4</Thickness>
+      <Thickness x:Key="Studio.Layout.Problems.CountsInset">8,7,0,0</Thickness>
     </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio-language-dialog">
@@ -372,5 +385,35 @@
   <Style Selector="Window.studio StackPanel.studio-source-placeholder">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.EmptyInset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.SourcePane.EmptyGap}" />
+  </Style>
+  <Style Selector="Window.studio TabItem.studio-document-tab">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.DocumentTab.MaxWidth}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-document-tab-title">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.DocumentTab.TitleMaxWidth}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-design-resource-boundary">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ResourceBoundary.DesignInset}" />
+  </Style>
+  <Style Selector="Window.studio :is(Grid).studio-problems">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Problems.MinHeight}" />
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.Problems.MaxHeight}" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-problems-list">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Problems.ListMinHeight}" />
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.Problems.ListMaxHeight}" />
+  </Style>
+  <Style Selector="Window.studio ComboBox.studio-problems-filter">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Problems.FilterWidth}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-problems-row">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Problems.RowSpacing}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Problems.RowInset}" />
+  </Style>
+  <Style Selector="Window.studio WrapPanel.studio-problems-toolbar">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Problems.ToolbarInset}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-problems-counts">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Problems.CountsInset}" />
   </Style>
 </Styles>

@@ -21,8 +21,14 @@
   <data name="ActiveBookSourceOnlyViewPixelsControlReadingGeometry" xml:space="preserve">
     <value>Active book source only. View pixels control reading geometry, not printed page labels or exported CSS.</value>
   </data>
+  <data name="ActiveDocumentHelpPrefix" xml:space="preserve">
+    <value>Active document. </value>
+  </data>
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Active source draft is invalid; fix it before aligning from Code.</value>
+  </data>
+  <data name="ActiveSourceHelpPrefix" xml:space="preserve">
+    <value>Active source. </value>
   </data>
   <data name="ActiveSourceZoom" xml:space="preserve">
     <value>Active source zoom</value>
@@ -102,6 +108,9 @@
   <data name="AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" xml:space="preserve">
     <value>Automatic panel layout restored · use Panels or Search commands to reveal a tool</value>
   </data>
+  <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
+    <value> · Auxiliary HTML · outside the spine</value>
+  </data>
   <data name="AvailableInDesignOrSplitViewSourceCodeIs" xml:space="preserve">
     <value>Available in Design or Split view; source code is continuous.</value>
   </data>
@@ -156,8 +165,14 @@
   <data name="BookProofLicensesAndNotices" xml:space="preserve">
     <value>BookProof licenses and notices</value>
   </data>
+  <data name="BookSourceIdentity" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
   <data name="BookSourcePositionDetail" xml:space="preserve">
     <value>{0} source: {1}. {2}</value>
+  </data>
+  <data name="BookTabIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
   </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Bundled books did not produce their expected editorial differences.</value>
@@ -195,14 +210,41 @@
   <data name="ChangeGroupOne" xml:space="preserve">
     <value>{0} · {1} change</value>
   </data>
+  <data name="ChangeLocatedInActivePane" xml:space="preserve">
+    <value>Selected change located · active pane only</value>
+  </data>
+  <data name="ChangeLocatedInGroup" xml:space="preserve">
+    <value>Selected change located · Locked group</value>
+  </data>
+  <data name="ChangeNavigationDraftsRetained" xml:space="preserve">
+    <value>Revision drafts retained; Apply/discard before locating committed changes</value>
+  </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Change navigation failed: {0}</value>
+  </data>
+  <data name="ChangeNavigationNoAnchor" xml:space="preserve">
+    <value>{0}: no visible text anchor</value>
+  </data>
+  <data name="ChangeNavigationPdfUnmapped" xml:space="preserve">
+    <value>PDF: no resolved page anchor for this change</value>
+  </data>
+  <data name="ChangeNavigationTruncated" xml:space="preserve">
+    <value>{0}: selection continues beyond this source range</value>
   </data>
   <data name="ChangeOf" xml:space="preserve">
     <value>Change {0} of {1} · {2} · {3} · {4}</value>
   </data>
+  <data name="ChangePdfVerificationDetails" xml:space="preserve">
+    <value>Manually verified against PDF page {0} · {1:yyyy-MM-dd HH:mm} UTC</value>
+  </data>
+  <data name="ChangePdfVerificationStale" xml:space="preserve">
+    <value>Previous PDF verification is stale for this change/context. Verify again after checking the scan.</value>
+  </data>
   <data name="ChangeRemoved" xml:space="preserve">
     <value>Removed</value>
+  </data>
+  <data name="ChangeSourceAnchor" xml:space="preserve">
+    <value>{0}: {1}</value>
   </data>
   <data name="ChangeUnknownResource" xml:space="preserve">
     <value>Unknown resource</value>
@@ -215,6 +257,9 @@
   </data>
   <data name="ChangesPanel" xml:space="preserve">
     <value>Changes panel</value>
+  </data>
+  <data name="ChapterBoundarySuffix" xml:space="preserve">
+    <value> · Chapter boundary</value>
   </data>
   <data name="ChooseADocument" xml:space="preserve">
     <value>Choose a document</value>
@@ -239,6 +284,12 @@
   </data>
   <data name="ClearPDFReferenceRectangle" xml:space="preserve">
     <value>Clear PDF reference rectangle</value>
+  </data>
+  <data name="ClearPdfVerificationCaption" xml:space="preserve">
+    <value>Clear PDF verification</value>
+  </data>
+  <data name="ClearPdfVerificationHelp" xml:space="preserve">
+    <value>Remove the manual verification against PDF page {0}.</value>
   </data>
   <data name="ClickToSelectASourceLineUpDownPage" xml:space="preserve">
     <value>Click to select a source line. Up/Down, Page Up/Page Down, Home and End navigate lines. The map is not a printed-page or PDF map.</value>
@@ -335,6 +386,12 @@
 
 Read-only resource metadata
 Preview and replacement unavailable.</value>
+  </data>
+  <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
+    <value>Committed comparison · revision drafts not located</value>
+  </data>
+  <data name="CommittedChangeHeader" xml:space="preserve">
+    <value>Change {0} · {1} · Committed</value>
   </data>
   <data name="CommittedRevision" xml:space="preserve">
     <value>Committed revision</value>
@@ -443,6 +500,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="CreateNamedStyle" xml:space="preserve">
     <value>Create named style</value>
+  </data>
+  <data name="CreatePdfVerificationHelp" xml:space="preserve">
+    <value>Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.</value>
   </data>
   <data name="CreateStyle" xml:space="preserve">
     <value>Create style</value>
@@ -581,6 +641,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
     <value>{0} {1} draft edit · shared Code/Design history · committed book unchanged</value>
+  </data>
+  <data name="DraftHelpPrefix" xml:space="preserve">
+    <value>Unapplied draft. </value>
   </data>
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Drag to move this tab; drag outside the workspace to float.</value>
@@ -906,6 +969,12 @@ Class: {2}</value>
   <data name="InvalidDraftDesignHelp" xml:space="preserve">
     <value>The invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.</value>
   </data>
+  <data name="InvalidDraftHelpPrefix" xml:space="preserve">
+    <value>Invalid unapplied draft. </value>
+  </data>
+  <data name="InvalidDraftTabHelp" xml:space="preserve">
+    <value>Invalid unapplied draft. Fix the source before Apply, Save or Export.</value>
+  </data>
   <data name="InvalidLayoutMetric" xml:space="preserve">
     <value>The layout resource must be a finite positive number: {0}</value>
   </data>
@@ -1129,6 +1198,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NoBookPosition" xml:space="preserve">
     <value>No book position.</value>
   </data>
+  <data name="NoChangeTextAnchor" xml:space="preserve">
+    <value>No text anchor</value>
+  </data>
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>No changes match the current filters.</value>
   </data>
@@ -1176,6 +1248,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NoPdf" xml:space="preserve">
     <value>No PDF</value>
+  </data>
+  <data name="NoPdfRegionHelp" xml:space="preserve">
+    <value>No coordinate-backed reference region.</value>
   </data>
   <data name="NoRevisionValidated" xml:space="preserve">
     <value>No revision validated.</value>
@@ -1414,11 +1489,92 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="PasteText" xml:space="preserve">
     <value>Paste text</value>
   </data>
+  <data name="PdfAnchorFollowSelection" xml:space="preserve">
+    <value>From current original location / selected change</value>
+  </data>
+  <data name="PdfAnchorLabel" xml:space="preserve">
+    <value>EPUB p. {0} → PDF {1} · {2}{3}</value>
+  </data>
+  <data name="PdfAnchorMarkerAmbiguous" xml:space="preserve">
+    <value> · ambiguous marker</value>
+  </data>
+  <data name="PdfAnchorMarkerMissing" xml:space="preserve">
+    <value> · missing marker</value>
+  </data>
+  <data name="PdfAnchorPageOutOfRange" xml:space="preserve">
+    <value> · outside PDF</value>
+  </data>
+  <data name="PdfAnchorRemoveHelp" xml:space="preserve">
+    <value>Remove this explicit calibration; fallback mapping may apply.</value>
+  </data>
+  <data name="PdfAnchorResetHelp" xml:space="preserve">
+    <value>Remove all explicit calibrations; retain the numeric fallback offset.</value>
+  </data>
+  <data name="PdfAnchorSetHelp" xml:space="preserve">
+    <value>Link the selected EPUB marker to the current physical PDF page.</value>
+  </data>
+  <data name="PdfAppearanceHelpSuffix" xml:space="preserve">
+    <value> {0}.</value>
+  </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Read-only · PDF page {1} of {2} · {3}</value>
   </data>
+  <data name="PdfInspectorEmpty" xml:space="preserve">
+    <value>No PDF loaded. Open the source scan for a read-only reference.</value>
+  </data>
+  <data name="PdfInspectorHelp" xml:space="preserve">
+    <value>Read-only PDF preview · physical page {0} of {1}. {2}. </value>
+  </data>
+  <data name="PdfInspectorNoRegion" xml:space="preserve">
+    <value>No reference rectangle.</value>
+  </data>
+  <data name="PdfInspectorRegion" xml:space="preserve">
+    <value>Manual reference rectangle; no review verification recorded.</value>
+  </data>
+  <data name="PdfInspectorStatus" xml:space="preserve">
+    <value>{0} · PDF page {1} of {2} · {3}</value>
+  </data>
+  <data name="PdfInspectorUnavailable" xml:space="preserve">
+    <value>No PDF preview available.</value>
+  </data>
+  <data name="PdfMappingBasedOnAnchor" xml:space="preserve">
+    <value>Based on EPUB p. {0} · {1} → PDF {2}.</value>
+  </data>
+  <data name="PdfMappingExplicit" xml:space="preserve">
+    <value>Direct calibrated anchor.</value>
+  </data>
+  <data name="PdfMappingNeedsCalibration" xml:space="preserve">
+    <value>→ calibration required</value>
+  </data>
+  <data name="PdfMappingNumeric" xml:space="preserve">
+    <value>Numeric label difference from calibrated anchor.</value>
+  </data>
+  <data name="PdfMappingOffset" xml:space="preserve">
+    <value>Numeric EPUB label + fallback offset {0:+0;-0;0}.</value>
+  </data>
+  <data name="PdfMappingOrdinal" xml:space="preserve">
+    <value>Marker-order continuation from calibrated anchor; printed labels are nonnumeric.</value>
+  </data>
+  <data name="PdfMappingOutOfRange" xml:space="preserve">
+    <value> · outside the loaded PDF</value>
+  </data>
+  <data name="PdfMappingPhysicalPage" xml:space="preserve">
+    <value>→ Physical PDF page {0}</value>
+  </data>
+  <data name="PdfMappingUnresolved" xml:space="preserve">
+    <value>No unambiguous effective mapping.</value>
+  </data>
+  <data name="PdfMarkerLabel" xml:space="preserve">
+    <value>EPUB p. {0} · {1}</value>
+  </data>
+  <data name="PdfMarkerMissing" xml:space="preserve">
+    <value>Missing marker · {0}</value>
+  </data>
   <data name="PdfNightColors" xml:space="preserve">
     <value>Night colors (display only)</value>
+  </data>
+  <data name="PdfNightColorsHelp" xml:space="preserve">
+    <value>Night colors (display only; turn off to inspect original scan colors)</value>
   </data>
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Original scan colors</value>
@@ -1434,6 +1590,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PdfPositionUnmapped" xml:space="preserve">
     <value>EPUB p. unmapped</value>
+  </data>
+  <data name="PdfRegionHelp" xml:space="preserve">
+    <value>Manual reference rectangle. This does not mark any change verified.</value>
   </data>
   <data name="PendingChangesFilter" xml:space="preserve">
     <value>Pending</value>
@@ -1550,6 +1709,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReadOnly" xml:space="preserve">
     <value>Read-only</value>
   </data>
+  <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
+    <value>Read-only source. Select and copy text; book content cannot be edited here. </value>
+  </data>
   <data name="ReadOnlyInvalidSource" xml:space="preserve">
     <value>Read-only · Invalid source</value>
   </data>
@@ -1559,8 +1721,17 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReadOnlyOriginalSelectTextToCopyWithCtrl" xml:space="preserve">
     <value>Read-only original · {0}. Select text to copy with Ctrl/Cmd+C or the context menu. Book content cannot be edited here.</value>
   </data>
+  <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
+    <value>Read-only PDF page {0}. </value>
+  </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · read-only resource metadata</value>
+  </data>
+  <data name="ReadOnlySourceHeaderHelp" xml:space="preserve">
+    <value>Select and copy text. This source cannot be changed.</value>
+  </data>
+  <data name="ReadOnlyTabHelp" xml:space="preserve">
+    <value>Read-only. Select and copy text.</value>
   </data>
   <data name="ReadingEditingComparisonValidationAndPDFRenderingProcessBook" xml:space="preserve">
     <value>Reading, editing, comparison, validation and PDF rendering process book content locally.</value>
@@ -1720,6 +1891,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="ResourceBoundary" xml:space="preserve">
     <value>{0} resource boundary: {1}</value>
+  </data>
+  <data name="ResourceEditingHelp" xml:space="preserve">
+    <value>Each HTML resource has its own editor and draft. Selection, typing, paste and paragraph edits stay within that file. Joining or splitting EPUB files requires a separate structural command and is not available here.</value>
   </data>
   <data name="ResourceMetadataInInspector" xml:space="preserve">
     <value>{0} · {1} · resource metadata in Inspector</value>
@@ -2038,6 +2212,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Source diagnostic is stale; select the current error.</value>
+  </data>
+  <data name="SourceDocumentSuffix" xml:space="preserve">
+    <value> · Source document</value>
   </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · source error {2}:{3}</value>
@@ -2449,6 +2626,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Two-way comparison</value>
   </data>
+  <data name="UnappliedDraftTabHelp" xml:space="preserve">
+    <value>Unapplied draft. Apply updates the book; Save also persists the project.</value>
+  </data>
   <data name="Underline" xml:space="preserve">
     <value>Underline</value>
   </data>
@@ -2602,6 +2782,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Validation: {0}</value>
   </data>
+  <data name="VerifyAgainstPdfCaption" xml:space="preserve">
+    <value>Verify selected change against PDF</value>
+  </data>
   <data name="VerifySelectedChange" xml:space="preserve">
     <value>Verify selected change</value>
   </data>
@@ -2685,6 +2868,12 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
     <value>Wrap source selection in an inline tag</value>
+  </data>
+  <data name="WritableSourceHeaderHelp" xml:space="preserve">
+    <value>Edits change the revision draft. Apply, Save and Export never overwrite the original source.</value>
+  </data>
+  <data name="WritableTabHelp" xml:space="preserve">
+    <value>Editable. No unapplied draft.</value>
   </data>
   <data name="XHTMLTag" xml:space="preserve">
     <value>XHTML tag</value>
