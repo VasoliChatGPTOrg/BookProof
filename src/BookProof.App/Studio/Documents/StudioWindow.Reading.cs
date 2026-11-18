@@ -216,16 +216,10 @@ public sealed partial class StudioWindow
     {
         if ( _rendering || _restoringLocations || _restoringPdf || _livePdfRendering || _livePdfRenderError is not null || _livePdfViewport is null || _livePdfImage is null || !double.IsFinite( _livePdfImage.Width ) || !double.IsFinite( _livePdfImage.Height ) || _livePdfImage.Width <= 0 || _livePdfImage.Height <= 0 )
             return;
-        State.PdfView = new()
-        {
-            NightColors = State.PdfView.NightColors,
-            Zoom = _livePdfZoom,
-            FitWidth = _pdfFitWidth,
-            FitPage = _pdfFitPage,
-            Page = Session.Project.PdfPage,
-            ViewportX = Math.Clamp( _livePdfViewport.Offset.X / _livePdfImage.Width, 0, 1 ),
-            ViewportY = Math.Clamp( _livePdfViewport.Offset.Y / _livePdfImage.Height, 0, 1 )
-        };
+        var view = State.PdfView;
+        view.Page = Session.Project.PdfPage;
+        view.ViewportX = Math.Clamp( _livePdfViewport.Offset.X / _livePdfImage.Width, 0, 1 );
+        view.ViewportY = Math.Clamp( _livePdfViewport.Offset.Y / _livePdfImage.Height, 0, 1 );
     }
 
     private void RestoreWorkspaceReading()

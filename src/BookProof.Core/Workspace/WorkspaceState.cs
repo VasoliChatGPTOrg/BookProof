@@ -68,6 +68,9 @@ public sealed record ReadingPosition( DocumentLocation Location, double Fraction
 
 public sealed class PdfViewState
 {
+    public const double MinimumZoom = .1;
+    public const double MaximumZoom = 4;
+
     public bool NightColors { get; set; }
     public double Zoom { get; set; } = 1;
     public bool FitWidth { get; set; } = true;

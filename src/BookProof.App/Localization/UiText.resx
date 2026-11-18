@@ -747,6 +747,9 @@ Preview and replacement unavailable.</value>
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Fit PDF width</value>
   </data>
+  <data name="FitPage" xml:space="preserve">
+    <value>Fit page</value>
+  </data>
   <data name="FitWidth" xml:space="preserve">
     <value>Fit width</value>
   </data>

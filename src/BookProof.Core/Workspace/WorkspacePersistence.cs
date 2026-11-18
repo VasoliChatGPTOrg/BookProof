@@ -64,7 +64,7 @@ public sealed partial class WorkspaceState
         state.PdfView = new()
         {
             NightColors = hasPdf && ( pdf?.NightColors ?? false ),
-            Zoom = Finite( pdf?.Zoom ?? 1, .1, 4, 1 ),
+            Zoom = Finite( pdf?.Zoom ?? 1, PdfViewState.MinimumZoom, PdfViewState.MaximumZoom, 1 ),
             FitWidth = pdf?.FitPage != true && ( pdf?.FitWidth ?? true ),
             FitPage = pdf?.FitPage ?? false,
             ViewportX = Finite( pdf?.ViewportX ?? 0, 0, 1, 0 ),

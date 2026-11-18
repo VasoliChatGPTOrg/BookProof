@@ -19,8 +19,8 @@ public sealed partial class StudioWindow
     private string? _livePdfRenderError;
     private int _livePdfCount;
     private readonly LatestOperation _pdfDisplayOperation = new();
-    private double _livePdfZoom = 1;
-    private bool _pdfFitWidth = true, _pdfFitPage, _pdfRetired, _restoringPdf;
+    private const double PdfZoomStep = .25;
+    private bool _pdfRetired, _restoringPdf;
     private string? _livePdfSourcePath;
 
     private bool _pdfFocused
@@ -69,9 +69,6 @@ public sealed partial class StudioWindow
             State.PdfView = new();
         }
 
-        _livePdfZoom = State.PdfView.Zoom;
-        _pdfFitWidth = State.PdfView.FitWidth;
-        _pdfFitPage = State.PdfView.FitPage;
         if ( markDirty )
         {
             Session.Touch();
@@ -119,15 +116,12 @@ public sealed partial class StudioWindow
                         Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" )
                     }
                 } );
-        _livePdfZoom = State.PdfView.Zoom;
-        _pdfFitWidth = State.PdfView.FitWidth;
-        _pdfFitPage = State.PdfView.FitPage;
         var toolbar = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
             Margin = new Thickness( 4 )
         };
-        _livePdfPageInput = new NumericUpDown
+        var pageInput = _livePdfPageInput = new NumericUpDown
         {
             Minimum = 1,
             Maximum = Math.Max( 1, _livePdfCount ),
@@ -137,21 +131,11 @@ public sealed partial class StudioWindow
             ShowButtonSpinner = false
         };
         Avalonia.Automation.AutomationProperties.SetName( _livePdfPageInput, UiText.PDFPage );
-        _livePdfPageInput.ValueChanged += async ( _, _ ) =>
+        pageInput.ValueChanged += async ( _, _ ) =>
         {
-            var page = Math.Clamp( ( int ) ( _livePdfPageInput.Value ?? 1 ), 1, Math.Max( 1, _livePdfCount ) );
-            if ( page == Session.Project.PdfPage )
-                return;
-            Session.Project.PdfPage = page;
-            Session.Touch();
-            PdfNavigationChanged();
-            try
+            if ( ReferenceEquals( _livePdfPageInput, pageInput ) )
             {
-                await RenderLivePdfAsync();
-            }
-            catch ( Exception ex )
-            {
-                GlobalStatus.Text = ex.Message;
+                await SetLivePdfPageAsync( ( int ) ( pageInput.Value ?? 1 ), synchronize: true );
             }
         };
         _livePdfZoomLabel = Text( UiText.FitWidth, "muted" );
@@ -424,44 +408,59 @@ public sealed partial class StudioWindow
     {
         if ( _livePdfImage is null || _livePdfBitmap is null )
             return;
-        var fallbackWidth = StudioLayout.Number( "PdfViewport.FallbackWidth" );
-        var minimumFit = StudioLayout.Number( "PdfViewport.MinimumFit" );
-        var inset = StudioLayout.Number( "PdfViewport.FitInset" );
-        var available = _livePdfViewport?.Bounds.Width ?? fallbackWidth;
-        if ( _pdfFitWidth || _pdfFitPage )
+        var view = State.PdfView;
+        if ( view.FitWidth || view.FitPage )
         {
-            _livePdfZoom = Math.Max( minimumFit, available - inset ) / _livePdfBitmap.Size.Width;
+            var minimum = StudioLayout.Number( "PdfViewport.MinimumFit" );
+            var inset = StudioLayout.Number( "PdfViewport.FitInset" );
+            double Fit( double viewport, double image ) => Math.Max( minimum, viewport - inset ) / image;
+            view.Zoom = Fit( _livePdfViewport?.Bounds.Width ?? StudioLayout.Number( "PdfViewport.FallbackWidth" ), _livePdfBitmap.Size.Width );
+            if ( view.FitPage )
+            {
+                var height = _livePdfViewport?.Bounds.Height ?? StudioLayout.Number( "PdfViewport.FallbackHeight" );
+                view.Zoom = Math.Min( view.Zoom, Fit( height, _livePdfBitmap.Size.Height ) );
+            }
         }
 
-        if ( _pdfFitPage )
-        {
-            _livePdfZoom = Math.Min( _livePdfZoom, Math.Max( minimumFit, ( _livePdfViewport?.Bounds.Height ?? StudioLayout.Number( "PdfViewport.FallbackHeight" ) ) - inset ) / _livePdfBitmap.Size.Height );
-        }
-
-        _livePdfImage.Width = _livePdfBitmap.Size.Width * _livePdfZoom;
-        _livePdfImage.Height = _livePdfBitmap.Size.Height * _livePdfZoom;
-        State.PdfView.Zoom = _livePdfZoom;
-        State.PdfView.FitWidth = _pdfFitWidth;
-        State.PdfView.FitPage = _pdfFitPage;
+        _livePdfImage.Width = _livePdfBitmap.Size.Width * view.Zoom;
+        _livePdfImage.Height = _livePdfBitmap.Size.Height * view.Zoom;
         UpdatePdfAppearanceControls();
         UpdateZoomStatus();
     }
 
-    private async Task MoveLivePdfAsync( int delta )
+    private Task MoveLivePdfAsync( int delta ) =>
+        SetLivePdfPageAsync( Session.Project.PdfPage + delta, State.ThreeWay && State.Mode == WorkMode.Compare );
+
+    private async Task SetLivePdfPageAsync( int requested, bool synchronize )
     {
         if ( _livePdfCount == 0 )
             return;
-        var page = Math.Clamp( Session.Project.PdfPage + delta, 1, _livePdfCount );
+        var page = Math.Clamp( requested, 1, _livePdfCount );
         if ( page == Session.Project.PdfPage )
             return;
         Session.Project.PdfPage = page;
         Session.Touch();
-        if ( State.ThreeWay && State.Mode == WorkMode.Compare )
+        if ( synchronize )
         {
             PdfNavigationChanged();
         }
 
-        await RenderLivePdfAsync();
+        try
+        {
+            await RenderLivePdfAsync();
+        }
+        catch ( Exception error )
+        {
+            GlobalStatus.Text = error.Message;
+        }
+    }
+
+    private void SetManualPdfZoom( double zoom )
+    {
+        var view = State.PdfView;
+        view.FitWidth = view.FitPage = false;
+        view.Zoom = Math.Clamp( zoom, PdfViewState.MinimumZoom, PdfViewState.MaximumZoom );
+        ApplyLivePdfZoom();
     }
 
     private bool _settingPdfAlignment;
@@ -616,26 +615,15 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "pdf-clear-region", () => EditPdfRegionAsync( true ) );
         _commandRouter.Register( "pdf-retry", () => RenderLivePdfAsync() );
         _commandRouter.Register( "pdf-night-colors", () => TogglePdfNightColorsAsync() );
-        _commandRouter.Register( "pdf-fit", () =>
+        _commandRouter.Register( [ "pdf-fit", "pdf-fit-page" ], id =>
         {
-            _pdfFitPage = false;
-            _pdfFitWidth = true;
-            ApplyLivePdfZoom();
-        } );
-        _commandRouter.Register( "pdf-fit-page", () =>
-        {
-            _pdfFitPage = true;
-            _pdfFitWidth = false;
+            var view = State.PdfView;
+            view.FitPage = id == "pdf-fit-page";
+            view.FitWidth = !view.FitPage;
             ApplyLivePdfZoom();
         } );
         _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
-            id =>
-        {
-            _pdfFitPage = false;
-            _pdfFitWidth = false;
-            _livePdfZoom = Math.Clamp( _livePdfZoom + ( id == "pdf-zoom-in" ? .25 : - .25 ), .1, 4 );
-            ApplyLivePdfZoom();
-        } );
+            id => SetManualPdfZoom( State.PdfView.Zoom + ( id == "pdf-zoom-in" ? PdfZoomStep : - PdfZoomStep ) ) );
         _commandRouter.Register( [ "set-anchor", "remove-anchor" ],
             async id =>
         {

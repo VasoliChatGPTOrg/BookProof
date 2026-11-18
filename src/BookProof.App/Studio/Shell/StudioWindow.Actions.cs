@@ -119,20 +119,9 @@ public sealed partial class StudioWindow
     {
         _pdfAlignmentPageControl.ValueChanged += async ( _, _ ) =>
         {
-            if ( _settingPdfAlignment || _livePdfCount == 0 )
-                return;
-            var page = Math.Clamp( ( int ) ( _pdfAlignmentPageControl.Value ?? 1 ), 1, _livePdfCount );
-            if ( page == Session.Project.PdfPage )
-                return;
-            Session.Project.PdfPage = page;
-            Session.Touch();
-            try
+            if ( !_settingPdfAlignment )
             {
-                await RenderLivePdfAsync();
-            }
-            catch ( Exception ex )
-            {
-                GlobalStatus.Text = ex.Message;
+                await SetLivePdfPageAsync( ( int ) ( _pdfAlignmentPageControl.Value ?? 1 ), synchronize: false );
             }
         };
         _pdfOffsetControl.ValueChanged += async ( _, _ ) =>

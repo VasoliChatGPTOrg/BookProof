@@ -92,7 +92,7 @@ public sealed partial class StudioWindow
         try
         {
             var available = State.PdfFocused ? !Session.Project.PdfContent.IsDefault : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;
-            var zoom = State.PdfFocused ? _livePdfZoom : State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
+            var zoom = State.PdfFocused ? State.PdfView.Zoom : State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
             ZoomSlider.IsEnabled = available && !FileWriteInProgress;
             ZoomSlider.Maximum = Math.Max( State.PdfFocused ? 400 : 500, Math.Ceiling( zoom * DocumentViewState.PercentScale ) );
             ZoomSlider.Value = zoom * DocumentViewState.PercentScale;
@@ -112,9 +112,7 @@ public sealed partial class StudioWindow
         CaptureWorkspaceReading();
         if ( State.PdfFocused )
         {
-            _pdfFitWidth = _pdfFitPage = false;
-            _livePdfZoom = Math.Clamp( zoom, .1, 4 );
-            ApplyLivePdfZoom();
+            SetManualPdfZoom( zoom );
             RestorePdfReading();
         }
         else if ( State.ActivePath is { } path && Session.BookFor( State.ActiveSide ) is { } book )

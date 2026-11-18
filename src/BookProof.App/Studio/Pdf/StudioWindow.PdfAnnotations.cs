@@ -311,7 +311,7 @@ public sealed partial class StudioWindow
         var appearance = State.PdfView.NightColors ? "Night colors (display only; turn off to inspect original scan colors)" : "Original scan colors";
         if ( _livePdfZoomLabel is not null )
         {
-            _livePdfZoomLabel.Text = ( _pdfFitPage ? "Fit page" : _pdfFitWidth ? "Fit width" : $"{_livePdfZoom:P0}" ) + ( State.PdfView.NightColors ? " · Night colors (display only)" : "" );
+            _livePdfZoomLabel.Text = ( State.PdfView.FitPage ? UiText.FitPage : State.PdfView.FitWidth ? UiText.FitWidth : $"{State.PdfView.Zoom:P0}" ) + ( State.PdfView.NightColors ? " · Night colors (display only)" : "" );
             Explain( _livePdfZoomLabel, appearance );
         }
         if ( _livePdfImage is not null )

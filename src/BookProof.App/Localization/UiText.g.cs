@@ -491,6 +491,8 @@ internal static partial class UiText
 
     internal static string FitPDFWidth => Get();
 
+    internal static string FitPage => Get();
+
     internal static string FitWidth => Get();
 
     internal static string FixOrDiscardTheInvalidDraftInBefore => Get();
