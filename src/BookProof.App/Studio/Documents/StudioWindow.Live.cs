@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
             }
             var after = Session.Project.After;
             var before = Session.Project.Before;
-            SetChromeText( ProjectLabel, after?.Title ?? before?.Title ?? UiText.StartOpenBook );
+            ProjectLabel.Text = after?.Title ?? before?.Title ?? UiText.StartOpenBook;
             _liveBaselinePages = _analysis.OriginalPages;
             _liveChange = _liveComparison is null ? null : previousComparison is null ? _liveComparison.Changes.FirstOrDefault() : ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison );
             var selectionLost = previousChange is not null && _liveChange is null && previousComparison?.Options == Session.Project.Options && ReferenceEquals( previousOriginal, before );

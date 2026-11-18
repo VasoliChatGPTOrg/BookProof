@@ -31,7 +31,6 @@ public sealed partial class StudioWindow : Window
 
     internal readonly Dictionary<string, List<Control>> Commands = new( StringComparer.Ordinal );
     private readonly NameScope _names = new();
-    private static readonly IReadOnlyDictionary<string, StreamGeometry> IconGeometries = ReadIcons();
     internal Grid Shell = null!, Body = null!;
     internal ContentControl LeftHost = null!, DocumentHost = null!, InspectorHost = null!, BottomHost = null!, EditorHost = null!;
     internal TabControl DocumentTabs = null!;
@@ -646,42 +645,5 @@ public sealed partial class StudioWindow : Window
         }
 
         list.Add( control );
-    }
-
-    internal Viewbox Glyph( string id, string? role = null )
-    {
-        if ( role is not null && role is not ( "muted" or "selected" or "success" or "danger" or "warning" or "disabled" ) )
-        {
-            throw new ArgumentOutOfRangeException( nameof( role ) );
-        }
-
-        var path = new Avalonia.Controls.Shapes.Path
-        {
-            Width = 24,
-            Height = 24,
-            Data = IconGeometries.GetValueOrDefault( id, IconGeometries[ "document" ] ),
-            StrokeThickness = 1.75,
-            StrokeLineCap = PenLineCap.Round,
-            StrokeJoin = PenLineJoin.Round,
-            Classes = { "studio-icon" }
-        };
-        if ( role is not null )
-        {
-            path.Classes.Add( "studio-icon-" + role );
-        }
-
-        return new Viewbox
-        {
-            Classes = { "studio-glyph" },
-            Child = path
-        };
-    }
-
-    private static IReadOnlyDictionary<string, StreamGeometry> ReadIcons()
-    {
-        using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Icons/icons.json" ) );
-        using var json = JsonDocument.Parse( stream );
-        return json.RootElement.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,
-            i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
     }
 }

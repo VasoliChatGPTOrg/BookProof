@@ -46,14 +46,21 @@ public sealed partial class StudioWindow
             Place( header, roleText, 0, 2 );
             if ( bookSide is { } side )
             {
-                AttachBookSourceHeader( side, heading, file, roleText, icon );
+                heading.Name = $"Studio{side}SourceHeader";
+                file.Name = $"Studio{side}SourceFile";
+                roleText.Name = $"Studio{side}SourceRole";
+                Views[ side ].Header = new( heading, file, roleText, icon.Child as Avalonia.Controls.Shapes.Path );
+                Views.UpdateHeaders( Session, _pdfFocused );
             }
             else
             {
                 Describe( heading, $"{title} · {filename} · {role}" );
                 if ( kind == SourcePaneKind.Pdf )
                 {
-                    AttachPdfSourceHeader( heading );
+                    heading.Name = "StudioPdfSourceHeader";
+                    heading.Classes.Add( "studio-read-only" );
+                    heading.Classes.Set( "studio-active-source", _pdfFocused );
+                    Views.PdfHeader = heading;
                 }
             }
         }
@@ -73,21 +80,6 @@ public sealed partial class StudioWindow
         return label;
     }
 
-    private void AttachPdfSourceHeader( Border heading )
-    {
-        _pdfSourceHeader = heading;
-        heading.Name = "StudioPdfSourceHeader";
-        heading.Classes.Add( "studio-read-only" );
-        heading.Classes.Set( "studio-active-source", _pdfFocused );
-        Views.Register( () =>
-        {
-            if ( ReferenceEquals( _pdfSourceHeader, heading ) )
-            {
-                _pdfSourceHeader = null;
-            }
-        } );
-    }
-
     private static StackPanel SourcePlaceholder( string message, Button action ) => new()
     {
         Classes = { "studio-source-placeholder" },
@@ -102,63 +94,6 @@ public sealed partial class StudioWindow
         }
     };
 
-    private sealed record BookSourceHeader( Border Heading, TextBlock File, TextBlock Role, Viewbox Icon );
-
-    private Border? _pdfSourceHeader;
-    private readonly Dictionary<BookSide, BookSourceHeader> _sourceHeaders = [];
-
-    private void AttachBookSourceHeader( BookSide side, Border heading, TextBlock file, TextBlock role, Viewbox icon )
-    {
-        var header = new BookSourceHeader( heading, file, role, icon );
-        _sourceHeaders[ side ] = header;
-        heading.Name = $"Studio{side}SourceHeader";
-        file.Name = $"Studio{side}SourceFile";
-        role.Name = $"Studio{side}SourceRole";
-        Views.Register( () =>
-        {
-            if ( _sourceHeaders.GetValueOrDefault( side ) == header )
-            {
-                _sourceHeaders.Remove( side );
-            }
-        } );
-        UpdateBookSourceHeaders();
-    }
-
-    private void UpdateBookSourceHeaders()
-    {
-        _pdfSourceHeader?.Classes.Set( "studio-active-source", _pdfFocused );
-        foreach ( var ( side, header ) in _sourceHeaders )
-        {
-            if ( Session?.BookFor( side ) is not { } book )
-                continue;
-            var path = side == State.ActiveSide ? State.ActivePath : State.ActiveResources.GetValueOrDefault( side );
-            if ( path is null || !book.Resources.ContainsKey( path ) )
-            {
-                path = book.Documents.FirstOrDefault()?.Path;
-            }
-
-            if ( path is null )
-                continue;
-            var buffer = Session.FindBuffer( side, path );
-            var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || book.FindDocument( path ) is null );
-            if ( header.Icon.Child is Avalonia.Controls.Shapes.Path icon )
-            {
-                icon.Data = IconGeometries[ readOnly ? "lock" : "edit" ];
-            }
-
-            SetChromeText( header.File, path );
-            SetChromeText( header.Role, readOnly ? UiText.ReadOnly : UiText.Editable );
-            header.Heading.Classes.Set( "studio-active-source", !_pdfFocused && State.ActiveSide == side );
-            header.Heading.Classes.Set( "studio-read-only", readOnly );
-            var identity = UiText.Format( UiText.BookSourceIdentity, SideCaption( side ), book.Name, path, header.Role.Text );
-            header.Heading.Tag = new DocumentLocation( side, path );
-            ToolTip.SetTip( header.Heading, identity );
-            AutomationProperties.SetName( header.Heading, identity );
-            var state = ( !_pdfFocused && State.ActiveSide == side ? UiText.ActiveSourceHelpPrefix : "" ) + ( buffer?.Modified == true ? buffer.Error is not null ? UiText.InvalidDraftHelpPrefix : UiText.DraftHelpPrefix : "" );
-            AutomationProperties.SetHelpText( header.Heading, state + ( readOnly ? UiText.ReadOnlySourceHeaderHelp : UiText.WritableSourceHeaderHelp ) );
-        }
-    }
-
     private static void UpdateDocumentTabState( TabItem tab, SourceBuffer? buffer, bool readOnly )
     {
         var location = ( DocumentLocation ) tab.Tag!;
@@ -168,7 +103,7 @@ public sealed partial class StudioWindow
         tab.Classes.Set( "studio-read-only", readOnly );
         if ( tab.Header is TextBlock label )
         {
-            SetChromeText( label, System.IO.Path.GetFileName( location.Path ) + ( draft ? " ●" : "" ) );
+            label.Text = System.IO.Path.GetFileName( location.Path ) + ( draft ? " ●" : "" );
         }
 
         var state = readOnly ? UiText.ReadOnlyTabHelp : invalid ? UiText.InvalidDraftTabHelp : draft ? UiText.UnappliedDraftTabHelp : UiText.WritableTabHelp;
@@ -189,32 +124,6 @@ public sealed partial class StudioWindow
                 UpdateDocumentTabState( tab, buffer, buffer?.ReadOnly ?? ( location.Side == BookSide.Original || !editable.Contains( location.Path ) ) );
             }
         }
-    }
-
-    private static TextBlock ChromeText( string value, string? kind = null )
-    {
-        var text = Text( value, kind );
-        text.TextTrimming = TextTrimming.CharacterEllipsis;
-        text.TextWrapping = TextWrapping.NoWrap;
-        text.MaxLines = 1;
-        text.MinWidth = 0;
-        text.ClipToBounds = true;
-        text.PropertyChanged += ( _, e ) =>
-        {
-            if ( e.Property == TextBlock.TextProperty )
-            {
-                ToolTip.SetTip( text, text.Text );
-                AutomationProperties.SetName( text, text.Text ?? "" );
-            }
-        };
-        SetChromeText( text, value );
-        return text;
-    }
-
-    private static void SetChromeText( TextBlock text, string value )
-    {
-        text.Text = value;
-        Describe( text, value );
     }
 
     private TabItem DocumentTab( DocumentLocation location )

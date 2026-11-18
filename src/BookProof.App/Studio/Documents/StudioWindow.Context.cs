@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
 
     private void RefreshDocumentCommands()
     {
-        UpdateBookSourceHeaders();
+        Views.UpdateHeaders( Session, _pdfFocused );
         UpdateDocumentTabStates();
         UpdateSourceDiagnostics();
         UpdateHistoryCommands();

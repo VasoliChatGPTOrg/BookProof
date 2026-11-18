@@ -2,6 +2,8 @@ global using static BookProof.App.Shell.StudioControls;
 
 using Avalonia.Automation;
 using Avalonia.Layout;
+using Avalonia.Platform;
+using System.Text.Json;
 
 namespace BookProof.App.Shell;
 
@@ -12,6 +14,10 @@ internal sealed record ViewChoice<T>( T Value, string Caption )
 
 internal static class StudioControls
 {
+    private static readonly Lazy<IReadOnlyDictionary<string, StreamGeometry>> IconGeometries = new( ReadIcons );
+
+    internal static string SideCaption( BookSide side ) => side == BookSide.Original ? UiText.Original : UiText.Revision;
+
     internal static void Describe( Control control, string? name )
     {
         AutomationProperties.SetName( control, name );
@@ -47,6 +53,25 @@ internal static class StudioControls
         }
 
         return c;
+    }
+
+    internal static TextBlock ChromeText( string value, string? kind = null )
+    {
+        var text = Text( value, kind );
+        text.TextTrimming = TextTrimming.CharacterEllipsis;
+        text.TextWrapping = TextWrapping.NoWrap;
+        text.MaxLines = 1;
+        text.MinWidth = 0;
+        text.ClipToBounds = true;
+        text.PropertyChanged += ( _, e ) =>
+        {
+            if ( e.Property == TextBlock.TextProperty )
+            {
+                Describe( text, text.Text ?? "" );
+            }
+        };
+        Describe( text, value );
+        return text;
     }
 
     internal static TextBlock Heading( string text ) => new()
@@ -170,4 +195,43 @@ internal static class StudioControls
     }
 
     internal static void Place( Grid grid, Control control, int row, int col = 0 ) => grid.Children.Add( At( control, row, col ) );
+
+    internal static Viewbox Glyph( string id, string? role = null )
+    {
+        if ( role is not null && role is not ( "muted" or "selected" or "success" or "danger" or "warning" or "disabled" ) )
+        {
+            throw new ArgumentOutOfRangeException( nameof( role ) );
+        }
+
+        var path = new Avalonia.Controls.Shapes.Path
+        {
+            Width = 24,
+            Height = 24,
+            Data = IconGeometry( id ),
+            StrokeThickness = 1.75,
+            StrokeLineCap = PenLineCap.Round,
+            StrokeJoin = PenLineJoin.Round,
+            Classes = { "studio-icon" }
+        };
+        if ( role is not null )
+        {
+            path.Classes.Add( "studio-icon-" + role );
+        }
+
+        return new Viewbox
+        {
+            Classes = { "studio-glyph" },
+            Child = path
+        };
+    }
+
+    internal static StreamGeometry IconGeometry( string id ) => IconGeometries.Value.GetValueOrDefault( id, IconGeometries.Value[ "document" ] );
+
+    private static IReadOnlyDictionary<string, StreamGeometry> ReadIcons()
+    {
+        using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Icons/icons.json" ) );
+        using var json = JsonDocument.Parse( stream );
+        return json.RootElement.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,
+            i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
+    }
 }

@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
             }
         }
 
-        UpdateBookSourceHeaders();
+        Views.UpdateHeaders( Session, _pdfFocused );
         UpdateDocumentTabStates();
         UpdateZoomStatus();
         UpdateHistoryCommands();

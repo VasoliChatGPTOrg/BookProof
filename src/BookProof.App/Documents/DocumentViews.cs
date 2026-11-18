@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Avalonia.Automation;
 using Avalonia.VisualTree;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -12,6 +13,8 @@ internal sealed class DocumentViews
     private BookPaneViews? _buildingPane;
 
     internal BookPaneViews this[ BookSide side ] => _panes[ side ];
+
+    internal Border? PdfHeader { get; set; }
 
     internal IEnumerable<TextEditor> Editors => _panes.Values.SelectMany( pane => pane.Editors.Values );
 
@@ -46,6 +49,31 @@ internal sealed class DocumentViews
         }
     }
 
+    internal void UpdateHeaders( EditingSession? session, bool pdfFocused )
+    {
+        PdfHeader?.Classes.Set( "studio-active-source", pdfFocused );
+        if ( session is null )
+            return;
+
+        var workspace = session.Workspace;
+        foreach ( var ( side, pane ) in _panes )
+        {
+            if ( pane.Header is not { } header || session.BookFor( side ) is not { } book )
+                continue;
+
+            var path = side == workspace.ActiveSide ? workspace.ActivePath : workspace.ActiveResources.GetValueOrDefault( side );
+            if ( path is null || !book.Resources.ContainsKey( path ) )
+            {
+                path = book.Documents.FirstOrDefault()?.Path;
+            }
+            if ( path is null )
+                continue;
+
+            var buffer = session.FindBuffer( side, path );
+            header.Show( book, side, path, !pdfFocused && workspace.ActiveSide == side, buffer );
+        }
+    }
+
     internal void Clear()
     {
         foreach ( var pane in _panes.Values )
@@ -58,6 +86,7 @@ internal sealed class DocumentViews
             cleanup();
         }
         _workspaceCleanup.Clear();
+        PdfHeader = null;
     }
 }
 
@@ -80,6 +109,8 @@ internal sealed class BookPaneViews
     internal Book? Book;
 
     internal ContentControl? Host { get; private set; }
+
+    internal BookPaneHeader? Header { get; set; }
 
     internal ContentControl Render( Func<Control> build )
     {
@@ -184,6 +215,7 @@ internal sealed class BookPaneViews
         _cleanup.Clear();
         var host = Host;
         Host = null;
+        Header = null;
         if ( host is not null )
         {
             host.Content = null;
@@ -203,5 +235,29 @@ internal sealed class BookPaneViews
         _designDocuments.Clear();
         _currentDesign.Clear();
         return host;
+    }
+}
+
+internal sealed record BookPaneHeader( Border Heading, TextBlock File, TextBlock Role, Avalonia.Controls.Shapes.Path? Icon )
+{
+    internal void Show( Book book, BookSide side, string path, bool active, SourceBuffer? buffer )
+    {
+        var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || book.FindDocument( path ) is null );
+        if ( Icon is not null )
+        {
+            Icon.Data = IconGeometry( readOnly ? "lock" : "edit" );
+        }
+
+        var role = readOnly ? UiText.ReadOnly : UiText.Editable;
+        File.Text = path;
+        Role.Text = role;
+        Heading.Classes.Set( "studio-active-source", active );
+        Heading.Classes.Set( "studio-read-only", readOnly );
+        Heading.Tag = new DocumentLocation( side, path );
+        Describe( Heading, UiText.Format( UiText.BookSourceIdentity, SideCaption( side ), book.Name, path, role ) );
+        var help = ( active ? UiText.ActiveSourceHelpPrefix : "" ) +
+            ( buffer?.Modified == true ? buffer.Error is not null ? UiText.InvalidDraftHelpPrefix : UiText.DraftHelpPrefix : "" ) +
+            ( readOnly ? UiText.ReadOnlySourceHeaderHelp : UiText.WritableSourceHeaderHelp );
+        AutomationProperties.SetHelpText( Heading, help );
     }
 }

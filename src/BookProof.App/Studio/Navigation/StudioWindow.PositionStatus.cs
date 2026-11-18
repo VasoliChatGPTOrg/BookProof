@@ -181,6 +181,4 @@ public sealed partial class StudioWindow
     }
 
     private static string JoinPosition( string first, string second ) => UiText.Format( UiText.CombinedPositions, first, second );
-
-    private static string SideCaption( BookSide side ) => side == BookSide.Original ? UiText.Original : UiText.Revision;
 }
