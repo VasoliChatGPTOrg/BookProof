@@ -45,7 +45,7 @@ public sealed class ContentDocument
             ObserveDom();
             return field;
         }
-        set
+        private set
         {
             field = value;
             _observedMutation = NativeMutation;

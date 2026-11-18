@@ -150,7 +150,7 @@ internal sealed partial class CoreSuite
             Check( analysis.ComparisonRuns == 2 && analysis.ValidationRuns == 2 );
             var paragraph = project.After.Documents[ 0 ].Dom.QuerySelector( "p" )!;
             paragraph.TextContent += " changed";
-            project.After.Documents[ 0 ].Dirty = true;
+            Check( project.After.Documents[ 0 ].Dirty );
             await analysis.PrepareAsync( project, 4 );
             Check( analysis.ComparisonRuns == 3 && analysis.ValidationRuns == 3 );
             project.Profile.AllowInlineStyles = !project.Profile.AllowInlineStyles;

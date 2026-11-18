@@ -1,3 +1,5 @@
+using BookProof.Core.Localization;
+
 internal sealed partial class CoreSuite
 {
     private async Task SearchAndHistory()
@@ -434,6 +436,48 @@ internal sealed partial class CoreSuite
             Check( !buffer.CanUndo && buffer.CanRedo );
             Check( session.RedoDraft( buffer ) && buffer.Draft.Contains( "Later typing" ) );
         } );
+        await Test( "Apply rejects a stale staged book and retains both the draft and the newer resource",
+            async () =>
+        {
+            var book = await Sample( "revision.epub" );
+            var session = new EditingSession( new ReviewProject
+            {
+                After = book
+            } );
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            var draft = buffer.Draft.Replace( "OCR error", "Pending edit" );
+            session.UpdateDraft( buffer, draft );
+
+            var context = new DeferredContinuation();
+            var previous = SynchronizationContext.Current;
+            Task apply;
+            try
+            {
+                SynchronizationContext.SetSynchronizationContext( context );
+                apply = session.ApplyDraftsAsync();
+            }
+            finally
+            {
+                SynchronizationContext.SetSynchronizationContext( previous );
+            }
+            var resume = await context.Pending.Task.WaitAsync( TimeSpan.FromSeconds( 10 ) );
+            book.Resources[ "updated.txt" ] = [ 1, 2, 3 ];
+            resume();
+            try
+            {
+                await apply;
+                throw new Exception( "Apply replaced the newer committed book." );
+            }
+            catch ( InvalidOperationException error )
+            {
+                Check( error.Message == ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
+            }
+
+            Check( ReferenceEquals( session.Project.After, book ) && book.Resources.ContainsKey( "updated.txt" ) );
+            Check( buffer.Draft == draft && buffer.Modified && !session.CanUndo );
+            await session.ApplyDraftsAsync();
+            Check( session.Project.After!.Resources.ContainsKey( "updated.txt" ) && !buffer.Modified && session.CanUndo );
+        } );
         await Test( "Shared draft history bounds retained edits without retaining whole valid document snapshots",
             async () =>
         {
@@ -459,5 +503,12 @@ internal sealed partial class CoreSuite
             }
             Check( buffer.Draft == baseline + "<!-- 299 -->" );
         } );
+    }
+
+    private sealed class DeferredContinuation : SynchronizationContext
+    {
+        internal TaskCompletionSource<Action> Pending { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+
+        public override void Post( SendOrPostCallback callback, object? state ) => Pending.SetResult( () => callback( state ) );
     }
 }

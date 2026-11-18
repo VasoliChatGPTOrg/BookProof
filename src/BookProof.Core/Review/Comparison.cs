@@ -162,19 +162,21 @@ public static class TextEditor
             throw new InvalidOperationException( ErrorText.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe );
         }
 
-        if ( affected.Select( x => x.Document ).Distinct().Count() > 1 )
+        var document = affected[ 0 ].Document;
+        if ( affected.Any( segment => !ReferenceEquals( segment.Document, document ) ) )
         {
             throw new InvalidOperationException( ErrorText.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected );
         }
 
-        var first = true;
-        foreach ( var segment in affected )
+        document.Edit( _ =>
         {
-            var a = Math.Max( 0, start - segment.Start );
-            var b = Math.Min( segment.Length, start + length - segment.Start );
-            segment.Node.Data = segment.Node.Data[ .. a ] + ( first ? replacement : "" ) + segment.Node.Data[ b .. ];
-            segment.Document.Dirty = true;
-            first = false;
-        }
+            foreach ( var segment in affected )
+            {
+                var from = Math.Max( 0, start - segment.Start );
+                var to = Math.Min( segment.Length, start + length - segment.Start );
+                segment.Node.Data = segment.Node.Data[ .. from ] + replacement + segment.Node.Data[ to .. ];
+                replacement = "";
+            }
+        } );
     }
 }

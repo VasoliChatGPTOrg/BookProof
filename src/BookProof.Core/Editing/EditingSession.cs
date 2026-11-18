@@ -259,26 +259,35 @@ public sealed partial class EditingSession
         if ( modified.Length == 0 )
             return;
         var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
+        var revision = BookRevision.Capture( after );
         var snapshot = Capture( after, ct );
-        var staged = await snapshot.Book.RestoreAsync( ct );
-        foreach ( var buffer in modified )
+        var inputs = modified.Select( entry =>
+            ( Path: entry.Buffer.Path, entry.Draft, MatchesBaseline: after.GetDocumentSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
+        var staged = await Task.Run( async () =>
         {
-            if ( after.GetDocumentSource( buffer.Buffer.Path ) != buffer.Baseline )
+            var book = await snapshot.Book.RestoreAsync( ct ).ConfigureAwait( false );
+            foreach ( var ( path, source, matchesBaseline ) in inputs )
             {
-                throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictInReloadOrDiscardTheDraft, buffer.Buffer.Path ) );
+                if ( !matchesBaseline )
+                {
+                    throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictInReloadOrDiscardTheDraft, path ) );
+                }
+                try
+                {
+                    await book.ReplaceDocumentSourceAsync( path, source, ct ).ConfigureAwait( false );
+                }
+                catch ( Exception ex ) when ( ex is XmlException or InvalidDataException )
+                {
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.Message, path, ex.Message ), ex );
+                }
             }
 
-            try
-            {
-                await staged.ReplaceDocumentSourceAsync( buffer.Buffer.Path, buffer.Draft, ct );
-            }
-            catch ( Exception ex ) when ( ex is XmlException or InvalidDataException )
-            {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.Message, buffer.Buffer.Path, ex.Message ), ex );
-            }
-        }
+            return book;
+        },
+            ct ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding );
+
         ct.ThrowIfCancellationRequested();
-        if ( !ReferenceEquals( Project.After, after ) )
+        if ( !revision.MatchesCurrent( Project.After ) )
         {
             throw new InvalidOperationException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
         }
@@ -306,9 +315,12 @@ public sealed partial class EditingSession
 
         var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
         var version = ChangeVersion;
+        var original = BookRevision.Capture( Project.Before );
+        var options = Project.Options;
+        var revision = BookRevision.Capture( after );
         var snapshot = Capture( after, ct );
         var staged = await snapshot.Book.RestoreAsync( ct );
-        var fresh = ComparisonEngine.Compare( Project.Before!, staged, Project.Options, ct );
+        var fresh = ComparisonEngine.Compare( original.Book!, staged, options, ct );
         var selected = fresh.Changes.FirstOrDefault( c => c.Fingerprint == change.Fingerprint )
             ?? throw new InvalidOperationException( ErrorText.ThisChangeIsStaleCompareAgain );
         TextEditor.Replace( fresh.After, selected.AfterStart, selected.AfterLength, replacement );
@@ -321,7 +333,8 @@ public sealed partial class EditingSession
         }
 
         ct.ThrowIfCancellationRequested();
-        if ( !ReferenceEquals( Project.After, after ) || version != ChangeVersion || HasDrafts )
+        if ( !revision.MatchesCurrent( Project.After ) || !original.MatchesCurrent( Project.Before ) ||
+            options != Project.Options || version != ChangeVersion || HasDrafts )
         {
             throw new InvalidOperationException( ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
         }
@@ -384,15 +397,15 @@ public sealed partial class EditingSession
         var previous = _history.Peek( redo );
         var after = Project.After;
         var version = ChangeVersion;
+        var revision = BookRevision.Capture( after );
         var staged = await previous.Book.RestoreAsync( ct );
-        var current = Capture( after, ct );
         ct.ThrowIfCancellationRequested();
-        if ( !ReferenceEquals( after, Project.After ) || version != ChangeVersion || HasDrafts )
+        if ( !revision.MatchesCurrent( Project.After ) || version != ChangeVersion || HasDrafts )
         {
             throw new InvalidOperationException( ErrorText.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
         }
 
-        _history.Move( current, redo );
+        _history.Move( Capture( after, ct ), redo );
         Project.After = staged;
         Project.Reviewed = new( previous.Reviewed );
         Touch();

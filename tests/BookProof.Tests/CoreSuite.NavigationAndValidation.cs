@@ -30,7 +30,7 @@ internal sealed partial class CoreSuite
             Check( Inspector.Inspect( book, new ValidationProfile(), BookSide.Original ).Single( row => row.Name == "Duplicate ID" ).Source!.Side == BookSide.Original );
             var doc = book.Documents[ 0 ];
             doc.Dom.QuerySelector( "p" )!.SetAttribute( "data-dirty", "yes" );
-            doc.Dirty = true;
+            Check( doc.Dirty );
             duplicate = Inspector.Inspect( book, new ValidationProfile() ).Single( row => row.Name == "Duplicate ID" ).Source!;
             source = doc.Serialize();
             Check( duplicate.Text == source && duplicate.Offset == source.IndexOf( "<p id=\"same\" data-special", StringComparison.Ordinal ) && !source.Contains( "data-bookproof-injected" ) );

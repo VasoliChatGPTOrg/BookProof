@@ -4,26 +4,9 @@ namespace BookProof.Core;
 
 public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null )
 {
-    private sealed record BookStamp( Book? Book, long Resources, ( ContentDocument Document, long Revision )[] Documents, ImmutableArray<MetadataItem> Metadata )
-    {
-        internal static BookStamp Capture( Book? book ) => new( book,
-            book?.Resources.Revision ?? 0,
-            book?.AllDocuments.Select( document => ( document, document.Revision ) ).ToArray() ?? [],
-            book?.Metadata ?? [] );
+    private static readonly CompareOptions PrintedPageOptions = new();
 
-        internal bool Matches( BookStamp? other ) => other is not null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
-
-        internal bool MatchesCurrent( Book? book )
-        {
-            if ( !ReferenceEquals( Book, book ) )
-                return false;
-            if ( book is null )
-                return true;
-            return Resources == book.Resources.Revision && Documents.SequenceEqual( book.AllDocuments.Select( document => ( document, document.Revision ) ) ) && Metadata.SequenceEqual( book.Metadata );
-        }
-    }
-
-    private BookStamp? _original, _revision;
+    private BookRevision? _original, _revision;
     private CompareOptions? _options;
     private string? _profile;
     private long _generation;
@@ -71,11 +54,12 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     {
         ct.ThrowIfCancellationRequested();
         var generation = ++ _generation;
-        var before = BookStamp.Capture( project.Before );
-        var after = BookStamp.Capture( project.After );
+        var before = BookRevision.Capture( project.Before );
+        var after = BookRevision.Capture( project.After );
         var profile = project.Profile.ToJson();
         var options = project.Options;
-        var booksChanged = !before.Matches( _original ) || !after.Matches( _revision );
+        var originalChanged = !before.Matches( _original );
+        var booksChanged = originalChanged || !after.Matches( _revision );
         var compare = booksChanged || options != _options;
         var validate = booksChanged || profile != _profile || forceValidation;
         if ( !compare && !validate )
@@ -93,7 +77,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             _options = options;
             return true;
         }
-        var input = new AnalysisInput( original, revision, before.Book, after.Book, options, profile, version, booksChanged, compare, validate,
+        var input = new AnalysisInput( original, revision, before.Book, after.Book, options, profile, version, originalChanged, compare, validate,
             Comparison, Validation, OriginalPages );
         await _worker.WaitAsync( ct );
         AnalysisOutput computed;
@@ -137,7 +121,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         CompareOptions Options,
         string Profile,
         long Version,
-        bool BooksChanged,
+        bool OriginalChanged,
         bool Compare,
         bool Validate,
         Comparison? PriorComparison,
@@ -158,7 +142,9 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
                 : ComparisonEngine.Update( comparison, before, after, input.Options, cancellationToken );
         }
 
-        var pages = input.BooksChanged ? before is null ? [] : TextProjection.Build( before, new(), cancellationToken ).Pages : input.PriorPages;
+        var pages = !input.OriginalChanged ? input.PriorPages : before is null ? [] :
+            input.Options == PrintedPageOptions && comparison is not null ? comparison.Before.Pages :
+            TextProjection.Build( before, PrintedPageOptions, cancellationToken ).Pages;
         var validation = input.Validate ? after is null ? new() : Validate( input, before, after, cancellationToken ) : input.PriorValidation;
         return new( comparison, validation, pages );
     }

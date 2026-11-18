@@ -43,7 +43,7 @@ internal sealed partial class GuiSuite
             var book = studio.Session.Project.After!;
             var document = book.Documents.Single();
             document.Dom.Body!.QuerySelector( "p" )!.TextContent += " committed edit";
-            document.Dirty = true;
+            Check( document.Dirty );
             studio.Session.Touch();
             Check( scope.Text!.Contains( "Stale results" ) && Find<TextBlock>( studio, "StudioValidationStatusText" ).Text == "Validation stale" );
             var report = studio.CreateValidationReport();

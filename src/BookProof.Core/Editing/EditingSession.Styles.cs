@@ -36,6 +36,7 @@ public sealed partial class EditingSession
     {
         var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionEPUBFirst );
         var version = ChangeVersion;
+        var revision = BookRevision.Capture( after );
         var buffered = Buffers.Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline, Modified: b.Modified ) ).ToArray();
         var before = Capture( after, ct );
         var staged = await before.Book.RestoreAsync( ct );
@@ -59,7 +60,7 @@ public sealed partial class EditingSession
 
         var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct );
         ct.ThrowIfCancellationRequested();
-        if ( !ReferenceEquals( Project.After, after ) || version != ChangeVersion || Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
+        if ( !revision.MatchesCurrent( Project.After ) || version != ChangeVersion || Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
         {
             throw new InvalidOperationException( ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts );
         }

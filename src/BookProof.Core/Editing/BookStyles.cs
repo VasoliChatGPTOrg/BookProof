@@ -212,20 +212,21 @@ public static class BookStyles
         }
         foreach ( var document in book.AllDocuments )
         {
-            if ( document.Dom.Head is null )
+            if ( document.Dom.Head is not { } head )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.NeedsAnXHTMLHeadForItsStylesheetLink, document.Path ) );
             }
+            if ( Book.LocalStylesheetPaths( document.Dom, document.Path ).Contains( path, StringComparer.Ordinal ) )
+                continue;
 
-            if ( !Book.LocalStylesheetPaths( document.Dom, document.Path ).Contains( path, StringComparer.Ordinal ) )
+            document.Edit( dom =>
             {
-                var link = document.Dom.CreateElement( HtmlTags.Link );
+                var link = dom.CreateElement( HtmlTags.Link );
                 link.SetAttribute( MarkupAttributes.Rel, HtmlGrammar.StylesheetRelation );
                 link.SetAttribute( MarkupAttributes.Type, EpubFormat.Css );
                 link.SetAttribute( MarkupAttributes.Href, Relative( document.Path, path ) );
-                document.Dom.Head.AppendChild( link );
-                document.Dirty = true;
-            }
+                head.AppendChild( link );
+            } );
         }
         return path;
     }
@@ -239,53 +240,55 @@ public static class BookStyles
             throw new InvalidDataException( ErrorText.TheSelectedParagraphNoLongerExists );
         }
 
-        var element = blocks[ index ];
-        if ( style.Tag is not null && element.LocalName != style.Tag )
-        {
-            var replacement = document.Dom.CreateElement( style.Tag );
-            if ( element.LocalName is HtmlTags.ListItem or HtmlTags.TableCell or HtmlTags.TableHeader or HtmlTags.FigureCaption )
-            {
-                // Retain list/table/caption containers and their identities; style their paragraph content.
-                while ( element.FirstChild is not null )
-                {
-                    replacement.AppendChild( element.FirstChild );
-                }
-
-                element.AppendChild( replacement );
-                element = replacement;
-            }
-            else
-            {
-                foreach ( var attribute in element.Attributes )
-                {
-                    replacement.SetAttribute( attribute.Name, attribute.Value );
-                }
-
-                while ( element.FirstChild is not null )
-                {
-                    replacement.AppendChild( element.FirstChild );
-                }
-
-                element.Replace( replacement );
-                element = replacement;
-            }
-        }
         var owned = ReadManaged( book ).Styles
-            .Select( s => s.ClassName )
-            .Concat( Defaults.Select( s => s.ClassName ) )
-            .Where( c => c.StartsWith( "bp-", StringComparison.Ordinal ) )
+            .Select( entry => entry.ClassName )
+            .Concat( Defaults.Select( entry => entry.ClassName ) )
+            .Where( token => token.StartsWith( "bp-", StringComparison.Ordinal ) )
             .ToArray();
-        foreach ( var token in owned )
+        document.Edit( dom =>
         {
-            element.ClassList.Remove( token );
-        }
+            var element = RetagStyledBlock( dom, blocks[ index ], style.Tag );
+            foreach ( var token in owned )
+            {
+                element.ClassList.Remove( token );
+            }
 
-        element.ClassList.Add( style.ClassName );
-        document.Dirty = true;
+            element.ClassList.Add( style.ClassName );
+        } );
         if ( style.Properties.Count > 0 || !style.Id.StartsWith( "class:", StringComparison.Ordinal ) )
         {
             Save( book, style );
         }
+    }
+
+    private static IElement RetagStyledBlock( IDocument dom, IElement element, string? tag )
+    {
+        if ( tag is null || element.LocalName == tag )
+            return element;
+
+        var paragraph = dom.CreateElement( tag );
+        var retainContainer = element.LocalName is HtmlTags.ListItem or HtmlTags.TableCell or HtmlTags.TableHeader or HtmlTags.FigureCaption;
+        if ( !retainContainer )
+        {
+            foreach ( var attribute in element.Attributes )
+            {
+                paragraph.SetAttribute( attribute.Name, attribute.Value );
+            }
+        }
+        while ( element.FirstChild is { } child )
+        {
+            paragraph.AppendChild( child );
+        }
+
+        if ( retainContainer )
+        {
+            element.AppendChild( paragraph );
+        }
+        else
+        {
+            element.Replace( paragraph );
+        }
+        return paragraph;
     }
 
     private static ( string? Path, List<NamedStyle> Styles ) ReadManaged( Book book )
