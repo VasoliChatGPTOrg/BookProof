@@ -9,8 +9,8 @@ public sealed partial class StudioWindow
     private int _livePdfRenderedPage;
     internal Func<PdfReferenceRegion, Task<PdfReferenceRegion?>>? PdfRegionDialogOverride;
 
-    private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfBytes is null ? "Show the original PDF in three-way Compare first." :
-        _livePdfRendering || _livePdfRenderError is not null || _livePdfBitmap is null || _livePdfRenderedPage != Session.Project.PdfPage || _livePdfIdentity is null ? "Wait for the selected PDF page to render successfully." : null;
+    private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfBytes is null ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
+        _livePdfRendering || _livePdfRenderError is not null || _livePdfBitmap is null || _livePdfRenderedPage != Session.Project.PdfPage || _livePdfIdentity is null ? UiText.WaitForTheSelectedPDFPageToRenderSuccessfully : null;
 
     private void UpdatePdfReferenceRegion()
     {
@@ -113,14 +113,14 @@ public sealed partial class StudioWindow
     private string? PdfVerificationUnavailable()
     {
         if ( _liveChange is null )
-            return "Select a committed change first.";
+            return UiText.SelectACommittedChangeFirst;
         if ( CurrentPdfVerification() is not null )
             return null;
         if ( PdfRegionUnavailable() is { } unavailable )
             return unavailable;
         if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
-            return "Apply or discard revision drafts before recording PDF verification.";
-        return VerificationContext( Session.Project.PdfPage ) is null ? "Show the selected change's resolved physical PDF page, or calibrate its page anchor first." : null;
+            return UiText.ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification;
+        return VerificationContext( Session.Project.PdfPage ) is null ? UiText.ShowTheSelectedChangeSResolvedPhysicalPDFPage : null;
     }
 
     private void UpdatePdfVerificationControls()
@@ -159,7 +159,7 @@ public sealed partial class StudioWindow
         Session.Project.PdfVerifications.RemoveAll( v => v.Fingerprint == context.Fingerprint || v.Scope == context.Scope && v.BeforeStart == context.BeforeStart && v.BeforeLength == context.BeforeLength && v.BeforePath == context.BeforePath );
         Session.Project.PdfVerifications.Add( context );
         Session.Touch();
-        GlobalStatus.Text = $"Manual PDF verification recorded for change {_liveChange!.Number} · physical PDF page {context.Page}";
+        GlobalStatus.Text = UiText.Format( UiText.ManualPDFVerificationRecordedForChangePhysicalPDFPage, _liveChange!.Number, context.Page );
     }
 
     private Expander? _pdfInspector;
@@ -297,7 +297,7 @@ public sealed partial class StudioWindow
         Session.Touch();
         UpdatePdfAppearanceControls();
         await RenderLivePdfAsync();
-        GlobalStatus.Text = State.PdfView.NightColors ? "PDF night colors · display only · original PDF unchanged" : "PDF original colors restored · original PDF unchanged";
+        GlobalStatus.Text = State.PdfView.NightColors ? UiText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged : UiText.PDFOriginalColorsRestoredOriginalPDFUnchanged;
     }
 
     private void UpdatePdfAppearanceControls()

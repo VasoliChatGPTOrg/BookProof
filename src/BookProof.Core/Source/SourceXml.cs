@@ -22,7 +22,7 @@ internal sealed record SourceElement( int Start,
 {
     internal string? Language => Attribute( "lang", "" );
 
-    internal string? XmlLanguage => Attribute( "lang", SourceXml.Xml );
+    internal string? XmlLanguage => Attribute( "lang", XmlNamespaces.Xml );
 
     internal string? Effective => Language ?? XmlLanguage ?? Inherited;
 
@@ -35,8 +35,6 @@ internal sealed record SourceElement( int Start,
 
 internal static class SourceXml
 {
-    internal const string Xhtml = "http://www.w3.org/1999/xhtml", Xml = "http://www.w3.org/XML/1998/namespace";
-
     internal static SourceElement? At( IEnumerable<SourceElement> elements, int anchor, int active )
     {
         var start = Math.Min( anchor, active );
@@ -91,7 +89,7 @@ internal static class SourceXml
                     end,
                     end,
                     reader.IsEmptyElement,
-                    parent?.InBody == true || parent is { Local: "body", Namespace: Xhtml },
+                    parent?.InBody == true || parent is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml },
                     reader.Depth,
                     line,
                     column,

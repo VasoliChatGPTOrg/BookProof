@@ -16,11 +16,11 @@ public sealed partial class TextProjection
         private readonly Dictionary<string, int> _referencePositions = [];
         private readonly List<InlineAnnotation> _annotations = [];
         private int _blockStart;
-        private string _blockKind = "p", _blockLabel = "";
+        private string _blockKind = HtmlTags.Paragraph, _blockLabel = "";
         private ContentDocument? _document;
         private bool _readingNotes;
 
-        private ContentDocument Document => _document ?? throw new InvalidOperationException( "Projection traversal requires a document." );
+        private ContentDocument Document => _document ?? throw new InvalidOperationException( ErrorText.ProjectionTraversalRequiresADocument );
 
         internal TextProjection Create()
         {
@@ -95,7 +95,7 @@ public sealed partial class TextProjection
             {
                 foreach ( var reference in document.Dom.All.Where( Semantics.IsNoteRef ) )
                 {
-                    var note = Semantics.ResolveLink( book, document, reference.GetAttribute( "href" ) ?? "", out var targetDocument );
+                    var note = Semantics.ResolveLink( book, document, reference.GetAttribute( MarkupAttributes.Href ) ?? "", out var targetDocument );
                     if ( note is not null && targetDocument is not null && Semantics.IsNote( note ) && seen.Add( note ) )
                     {
                         yield return ( targetDocument, note, reference.TextContent.Trim(), _referencePages.GetValueOrDefault( Semantics.Key( document.Path, reference ) ) );
@@ -130,23 +130,23 @@ public sealed partial class TextProjection
 
         private void VisitElement( IElement element, TextStyle inherited, IElement? root )
         {
-            var isBlock = BlockTags.Contains( element.LocalName );
+            var isBlock = HtmlGrammar.ProjectionBlocks.Contains( element.LocalName );
             var previousKind = _blockKind;
             if ( isBlock )
             {
                 Flush();
                 _blockKind = element.LocalName;
             }
-            if ( element.LocalName == "br" )
+            if ( element.LocalName == HtmlTags.LineBreak )
             {
                 _text.Append( '\n' );
             }
             var style = inherited with
             {
-                Bold = inherited.Bold || element.LocalName is "b" or "strong",
-                Italic = inherited.Italic || element.LocalName is "i" or "em" or "cite",
-                Superscript = inherited.Superscript || element.LocalName == "sup",
-                Subscript = inherited.Subscript || element.LocalName == "sub"
+                Bold = inherited.Bold || HtmlGrammar.BoldElements.Contains( element.LocalName ),
+                Italic = inherited.Italic || HtmlGrammar.ItalicElements.Contains( element.LocalName ),
+                Superscript = inherited.Superscript || element.LocalName == HtmlTags.Superscript,
+                Subscript = inherited.Subscript || element.LocalName == HtmlTags.Subscript
             };
             foreach ( var child in element.ChildNodes )
             {
@@ -166,7 +166,7 @@ public sealed partial class TextProjection
                 AppendPage( element );
                 return true;
             }
-            if ( element.LocalName is "script" or "style" or "template" or "head" or "noscript" || !_readingNotes && Semantics.IsNote( element ) )
+            if ( HtmlGrammar.ProjectionExcludedContainers.Contains( element.LocalName ) || !_readingNotes && Semantics.IsNote( element ) )
                 return true;
             if ( Semantics.IsNoteRef( element ) )
             {
@@ -175,9 +175,9 @@ public sealed partial class TextProjection
             }
             if ( _readingNotes && element != root && Semantics.IsNote( element ) )
                 return true;
-            if ( _readingNotes && element.LocalName == "a" )
+            if ( _readingNotes && element.LocalName == HtmlTags.Anchor )
             {
-                var target = Semantics.ResolveLink( book, Document, element.GetAttribute( "href" ) ?? "", out _ );
+                var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
                 if ( Semantics.IsBacklink( element ) || target is not null && Semantics.IsNoteRef( target ) )
                     return true;
             }
@@ -201,7 +201,7 @@ public sealed partial class TextProjection
             var key = Semantics.Key( Document.Path, element );
             _referencePages[ key ] = _pages.LastOrDefault();
             _referencePositions[ key ] = _text.Length;
-            var target = Semantics.ResolveLink( book, Document, element.GetAttribute( "href" ) ?? "", out _ );
+            var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
             _annotations.Add( new InlineAnnotation( _text.Length, "Footnote", element.TextContent.Trim(), key, target?.TextContent ?? "Broken footnote reference" ) );
         }
 
@@ -211,11 +211,11 @@ public sealed partial class TextProjection
                 return false;
             if ( _hidden.TryGetValue( element, out var result ) )
                 return result;
-            result = element.HasAttribute( "hidden" );
+            result = element.HasAttribute( MarkupAttributes.Hidden );
             try
             {
                 var style = element.Owner?.DefaultView?.GetComputedStyle( element );
-                result |= style?.GetPropertyValue( "display" ) == "none" || style?.GetPropertyValue( "visibility" ) is "hidden" or "collapse";
+                result |= style?.GetPropertyValue( CssProperties.Display ) == "none" || style?.GetPropertyValue( CssProperties.Visibility ) is "hidden" or "collapse";
             }
             catch
             {

@@ -509,11 +509,11 @@ internal sealed partial class GuiSuite
             var controls = new Control[]
             {
                 studio.ValidationStatus,
-        studio.GlobalStatus,
-        Find<TextBlock>( studio, "StudioLocalProcessing" ),
-        studio.PositionStatus,
-        studio.ZoomLabel,
-        studio.ZoomSlider
+                studio.GlobalStatus,
+                Find<TextBlock>( studio, "StudioLocalProcessing" ),
+                studio.PositionStatus,
+                studio.ZoomLabel,
+                studio.ZoomSlider
             };
             foreach ( var control in controls )
             {
@@ -586,12 +586,12 @@ internal sealed partial class GuiSuite
             foreach ( var role in new[]
             {
                 "normal",
-        "muted",
-        "selected",
-        "success",
-        "danger",
-        "warning",
-        "disabled"
+                "muted",
+                "selected",
+                "success",
+                "danger",
+                "warning",
+                "disabled"
             } )
             {
                 var icon = ( Viewbox ) studio.Glyph( "document", role == "normal" ? null : role );
@@ -612,7 +612,7 @@ internal sealed partial class GuiSuite
             foreach ( var ( preference, key ) in new[]
             {
                 ( AppearancePreference.Light, "light" ),
-        ( AppearancePreference.Dark, "dark" )
+                ( AppearancePreference.Dark, "dark" )
             } )
             {
                 StudioAppearance.Apply( preference, false );

@@ -103,7 +103,7 @@ public static class SourceFormatting
         SourceBuffer.ValidateXhtml( result );
         if ( !Equivalent( source, result ) )
         {
-            throw new InvalidDataException( "Formatting would change XML content; source was retained." );
+            throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained );
         }
 
         return new( result, edits );
@@ -152,7 +152,7 @@ public static class SourceFormatting
             else if ( c == '>' && brackets == 0 )
                 return i + 1;
         }
-        throw new InvalidDataException( "An XML tag is incomplete." );
+        throw new InvalidDataException( ErrorText.AnXMLTagIsIncomplete );
     }
 
     private static bool Equivalent( string before, string after )

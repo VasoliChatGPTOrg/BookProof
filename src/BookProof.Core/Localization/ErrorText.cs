@@ -1,0 +1,17 @@
+using System.Globalization;
+using System.Resources;
+using System.Runtime.CompilerServices;
+
+[ assembly: NeutralResourcesLanguage( "en" ) ]
+
+namespace BookProof.Core.Localization;
+
+public static partial class ErrorText
+{
+    public static ResourceManager Resources { get; } = new( "BookProof.Core.Localization.ErrorText", typeof( ErrorText ).Assembly );
+
+    private static string Get( [ CallerMemberName ] string key = "" ) => Resources.GetString( key, CultureInfo.CurrentUICulture )
+        ?? throw new MissingManifestResourceException( key );
+
+    public static string Format( string template, params object?[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, arguments );
+}

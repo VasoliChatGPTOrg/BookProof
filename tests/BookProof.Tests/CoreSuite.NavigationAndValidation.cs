@@ -120,7 +120,7 @@ internal sealed partial class CoreSuite
             var inputs = new[]
             {
                 new SourceSearchInput( BookSide.Revision, "one.xhtml", "first needle needle", false ),
-        new SourceSearchInput( BookSide.Revision, "two.xhtml", "second needle", false )
+                new SourceSearchInput( BookSide.Revision, "two.xhtml", "second needle", false )
             };
             Check( SourceSearch.Find( inputs, "first needle needle second" ).Matches.Count == 0 );
             var limited = SourceSearch.Find( inputs, "needle", 2 );
@@ -257,9 +257,9 @@ internal sealed partial class CoreSuite
                 foreach ( var group in new[]
                 {
                     SyncPanes.Books,
-            SyncPanes.Pdf | SyncPanes.Original,
-            SyncPanes.Pdf | SyncPanes.Revision,
-            SyncPanes.All
+                    SyncPanes.Pdf | SyncPanes.Original,
+                    SyncPanes.Pdf | SyncPanes.Revision,
+                    SyncPanes.All
                 } )
                 {
                     var project = new ReviewProject
@@ -483,8 +483,8 @@ internal sealed partial class CoreSuite
             var pages = new[]
             {
                 new PageMarker( "a#first", "10", "a", 0, 0 ),
-        new PageMarker( "a#second", "12", "a", 20, 1 ),
-        new PageMarker( "b#roman", "iv", "b", 40, 2 )
+                new PageMarker( "a#second", "12", "a", 20, 1 ),
+                new PageMarker( "b#roman", "iv", "b", 40, 2 )
             };
             var mapping = new PageMapping
             {
@@ -512,7 +512,7 @@ internal sealed partial class CoreSuite
             var duplicates = new[]
             {
                 pages[ 0 ],
-        pages[ 0 ] with
+                pages[ 0 ] with
                 {
                     Order = 1
                 }

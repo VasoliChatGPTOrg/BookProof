@@ -478,13 +478,13 @@ internal sealed partial class CoreSuite
             foreach ( var field in new[]
             {
                 "AllowedElements",
-        "AllowedAttributes",
-        "AllowedClasses",
-        "AllowedCssProperties",
-        "AllowedMetadata",
-        "AllowedMetadataProperties",
-        "null-anchor",
-        "unknown-scope"
+                "AllowedAttributes",
+                "AllowedClasses",
+                "AllowedCssProperties",
+                "AllowedMetadata",
+                "AllowedMetadataProperties",
+                "null-anchor",
+                "unknown-scope"
             } )
             {
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
@@ -653,15 +653,15 @@ internal sealed partial class CoreSuite
             foreach ( var ( input, expected ) in new[]
             {
                 ( "SR-latn-rs", "sr-Latn-RS" ),
-        ( "sr-CYRL", "sr-Cyrl" ),
-        ( "zh-hant-tw", "zh-Hant-TW" ),
-        ( "es-419", "es-419" ),
-        ( "sl-rozaj-biske-1994", "sl-rozaj-biske-1994" ),
-        ( "EN-us-U-CA-gregory-X-PROOF", "en-US-u-ca-gregory-x-proof" ),
-        ( "x-Editor", "x-editor" ),
-        ( "I-KLINGON", "i-klingon" ),
-        ( "SGN-be-fr", "sgn-BE-FR" ),
-        ( "de-CH-1901", "de-CH-1901" )
+                ( "sr-CYRL", "sr-Cyrl" ),
+                ( "zh-hant-tw", "zh-Hant-TW" ),
+                ( "es-419", "es-419" ),
+                ( "sl-rozaj-biske-1994", "sl-rozaj-biske-1994" ),
+                ( "EN-us-U-CA-gregory-X-PROOF", "en-US-u-ca-gregory-x-proof" ),
+                ( "x-Editor", "x-editor" ),
+                ( "I-KLINGON", "i-klingon" ),
+                ( "SGN-be-fr", "sgn-BE-FR" ),
+                ( "de-CH-1901", "de-CH-1901" )
             } )
             {
                 Check( LanguageTag.Normalize( input ) == expected, input );
@@ -670,23 +670,23 @@ internal sealed partial class CoreSuite
             foreach ( var input in new[]
             {
                 "",
-        "sr_RS",
-        "sr--Latn",
-        "en-",
-        " sr-Latn",
-        "sr-Latn ",
-        "en-ＵＳ",
-        "e",
-        "x",
-        "en-u",
-        "en-u-ca-u-nu",
-        "sl-rozaj-ROZAJ",
-        "en-x",
-        "x-editorial",
-        "en-x-editorial",
-        "en-a-1",
-        "en-US-a-foo-a-bar",
-        new string( 'a', 256 )
+                "sr_RS",
+                "sr--Latn",
+                "en-",
+                " sr-Latn",
+                "sr-Latn ",
+                "en-ＵＳ",
+                "e",
+                "x",
+                "en-u",
+                "en-u-ca-u-nu",
+                "sl-rozaj-ROZAJ",
+                "en-x",
+                "x-editorial",
+                "en-x-editorial",
+                "en-a-1",
+                "en-US-a-foo-a-bar",
+                new string( 'a', 256 )
             } )
             {
                 var rejected = false;
@@ -887,12 +887,12 @@ internal sealed partial class CoreSuite
                 var cases = new[]
                 {
                     ( "html-compare", html, true, false ),
-            ( "html-pdf", html, true, true ),
-            ( "epub-compare", epub, true, false ),
-            ( "epub-pdf", epub, true, true ),
-            ( "edit-only", ( Book? ) null, true, false ),
-            ( "edit-pdf", ( Book? ) null, true, true ),
-            ( "original-only", html, false, false )
+                    ( "html-pdf", html, true, true ),
+                    ( "epub-compare", epub, true, false ),
+                    ( "epub-pdf", epub, true, true ),
+                    ( "edit-only", ( Book? ) null, true, false ),
+                    ( "edit-pdf", ( Book? ) null, true, true ),
+                    ( "original-only", html, false, false )
                 };
                 var expected = new Dictionary<string, ReviewProject>();
                 foreach ( var ( name, before, hasRevision, hasPdf ) in cases )
@@ -923,7 +923,7 @@ internal sealed partial class CoreSuite
                     foreach ( var pair in new[]
                     {
                         ( project.Before, loaded.Before ),
-                ( project.After, loaded.After )
+                        ( project.After, loaded.After )
                     } )
                     {
                         Check( ( pair.Item1 is null ) == ( pair.Item2 is null ), name );
@@ -966,16 +966,16 @@ internal sealed partial class CoreSuite
                 foreach ( var kind in new[]
                 {
                     "future",
-            "zero",
-            "missing",
-            "string",
-            "null-state",
-            "unknown-state",
-            "malformed",
-            "duplicate-field",
-            "duplicate-nested",
-            "duplicate-entry",
-            "unsafe-entry"
+                    "zero",
+                    "missing",
+                    "string",
+                    "null-state",
+                    "unknown-state",
+                    "malformed",
+                    "duplicate-field",
+                    "duplicate-nested",
+                    "duplicate-entry",
+                    "unsafe-entry"
                 } )
                 {
                     await project.SaveAsync( path );
@@ -1155,7 +1155,7 @@ internal sealed partial class CoreSuite
                 var destinations = new List<string>
                 {
                     path,
-            Path.Combine( directory, ".", Path.GetFileName( path ) )
+                    Path.Combine( directory, ".", Path.GetFileName( path ) )
                 };
                 if ( !OperatingSystem.IsWindows() )
                 {
@@ -1195,8 +1195,8 @@ internal sealed partial class CoreSuite
             foreach ( var position in new[]
             {
                 ( 0, 1 ),
-        ( 5, 1 ),
-        ( 1, 99 )
+                ( 5, 1 ),
+                ( 1, 99 )
             } )
             {
                 var rejected = false;
@@ -1256,10 +1256,10 @@ internal sealed partial class CoreSuite
             foreach ( var tuple in new[]
             {
                 ( "<r xml:base='other/'><a href='next'/></r>", "next", false, false ),
-        ( "<a href='one' href='two'>x", "one", false, true ),
-        ( css, "fake", true, false ),
-        ( html, "fake", false, true ),
-        ( "a{background:url(a\\20 b.png)}", "a\\20", true, false )
+                ( "<a href='one' href='two'>x", "one", false, true ),
+                ( css, "fake", true, false ),
+                ( html, "fake", false, true ),
+                ( "a{background:url(a\\20 b.png)}", "a\\20", true, false )
             } )
             {
                 var rejected = false;
@@ -1286,15 +1286,15 @@ internal sealed partial class CoreSuite
             foreach ( var value in new[]
             {
                 "https://example.com/",
-        "//example.com/x",
-        "data:text/plain,x",
-        "javascript:alert(1)",
-        "file:///tmp/a",
-        "../escape.xhtml",
-        "/root.xhtml",
-        "missing.xhtml",
-        " #a",
-        "folder%2F..%2F..%2Fescape"
+                "//example.com/x",
+                "data:text/plain,x",
+                "javascript:alert(1)",
+                "file:///tmp/a",
+                "../escape.xhtml",
+                "/root.xhtml",
+                "missing.xhtml",
+                " #a",
+                "folder%2F..%2F..%2Fescape"
             } )
             {
                 var rejected = false;

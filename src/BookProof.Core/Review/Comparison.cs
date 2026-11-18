@@ -55,7 +55,7 @@ public static partial class ComparisonEngine
         var diffs = new Differ().CreateCustomDiffs( Region( left, l, lc ),
             Region( right, r, rc ),
             false,
-text => TextProjection.Tokenize( text, options ).Select( t => t.Key ).ToArray() );
+            text => TextProjection.Tokenize( text, options ).Select( t => t.Key ).ToArray() );
         return diffs.DiffBlocks.Select( b => new TokenHunk( l + b.DeleteStartA, b.DeleteCountA, r + b.InsertStartB, b.InsertCountB ) ).ToList();
     }
 
@@ -125,7 +125,7 @@ public static class TextEditor
             if ( anchor is null )
             {
                 var doc = projection.Book.Documents.First();
-                var p = doc.Dom.CreateElement( "p" );
+                var p = doc.Dom.CreateElement( HtmlTags.Paragraph );
                 p.TextContent = replacement;
                 doc.Dom.Body!.AppendChild( p );
                 doc.Dirty = true;
@@ -149,12 +149,12 @@ public static class TextEditor
         }
         if ( affected.Count == 0 )
         {
-            throw new InvalidOperationException( "This change only affects generated block separators. Edit the surrounding text instead." );
+            throw new InvalidOperationException( ErrorText.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe );
         }
 
         if ( affected.Select( x => x.Document ).Distinct().Count() > 1 )
         {
-            throw new InvalidOperationException( "This change crosses XHTML document boundaries. Edit the affected documents separately." );
+            throw new InvalidOperationException( ErrorText.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected );
         }
 
         var first = true;

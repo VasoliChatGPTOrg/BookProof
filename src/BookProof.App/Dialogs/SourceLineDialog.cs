@@ -6,9 +6,8 @@ internal sealed class SourceLineDialog : StudioDialog
 {
     internal SourceLineDialog( string path, int[] lengths, SourceLineChoice current )
     {
+        Classes.Add( "studio-source-line-dialog" );
         Title = UiText.GoToSourceLine;
-        Width = 430;
-        Height = 360;
         var line = new NumericUpDown
         {
             Name = "SourceGoLine",

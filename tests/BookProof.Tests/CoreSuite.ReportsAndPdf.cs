@@ -10,9 +10,9 @@ internal sealed partial class CoreSuite
             var rows = new List<InspectionRow>
             {
                 new( "Issues", "Broken internal link", "missing", "book.xhtml#ref", "Error", "Real <s>content</s>" ),
-        new( "Changes", "Page marker removed", "12", "original.html#p12", "Error" ),
-        new( "Issues", "Unapproved class", "custom", "book.xhtml · p", "Warning" ),
-        new( "Structure", "p", "view-only detail", "book.xhtml", "Info", "decorated UI must not be serialized" )
+                new( "Changes", "Page marker removed", "12", "original.html#p12", "Error" ),
+                new( "Issues", "Unapproved class", "custom", "book.xhtml · p", "Warning" ),
+                new( "Structure", "p", "view-only detail", "book.xhtml", "Info", "decorated UI must not be serialized" )
             };
             var snapshot = ValidationReportSnapshot.Capture( book, book, profile, 42, rows, validatedAt: DateTimeOffset.Parse( "2026-11-16T00:00:00+01:00" ) );
             rows.Clear();

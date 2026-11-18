@@ -4,37 +4,37 @@ namespace BookProof.Core;
 public static class LanguageTag
 {
     private static readonly string[] Grandfathered = [ "en-GB-oed",
-"i-ami",
-"i-bnn",
-"i-default",
-"i-enochian",
-"i-hak",
-"i-klingon",
-"i-lux",
-"i-mingo",
-"i-navajo",
-"i-pwn",
-"i-tao",
-"i-tay",
-"i-tsu",
-"sgn-BE-FR",
-"sgn-BE-NL",
-"sgn-CH-DE",
-"art-lojban",
-"cel-gaulish",
-"no-bok",
-"no-nyn",
-"zh-guoyu",
-"zh-hakka",
-"zh-min",
-"zh-min-nan",
-"zh-xiang" ];
+        "i-ami",
+        "i-bnn",
+        "i-default",
+        "i-enochian",
+        "i-hak",
+        "i-klingon",
+        "i-lux",
+        "i-mingo",
+        "i-navajo",
+        "i-pwn",
+        "i-tao",
+        "i-tay",
+        "i-tsu",
+        "sgn-BE-FR",
+        "sgn-BE-NL",
+        "sgn-CH-DE",
+        "art-lojban",
+        "cel-gaulish",
+        "no-bok",
+        "no-nyn",
+        "zh-guoyu",
+        "zh-hakka",
+        "zh-min",
+        "zh-min-nan",
+        "zh-xiang" ];
 
     public static string Normalize( string value )
     {
         if ( value.Length > 255 )
         {
-            throw new InvalidDataException( "Language tags are limited to 255 characters." );
+            throw new InvalidDataException( ErrorText.LanguageTagsAreLimitedTo255Characters );
         }
 
         if ( value.Length < 1 || value != value.Trim() )
@@ -140,5 +140,5 @@ public static class LanguageTag
 
     private static bool AsciiAlphanumeric( char value ) => AsciiLetter( value ) || char.IsAsciiDigit( value );
 
-    private static InvalidDataException Invalid() => new( "Enter a well-formed BCP 47 language tag, such as sr-Latn, sr-Cyrl or en-GB. Use Inherit or Unknown for an empty language setting." );
+    private static InvalidDataException Invalid() => new( ErrorText.InvalidLanguageTag );
 }

@@ -8,21 +8,21 @@ public sealed partial class EditingSession
     {
         if ( selection.Side != BookSide.Revision )
         {
-            throw new InvalidOperationException( "The original is read only." );
+            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
         }
 
         var buffer = Open( selection.Side, selection.Path );
         if ( buffer.Revision != selection.Revision )
         {
-            throw new InvalidOperationException( "The paragraph selection is stale; select it again." );
+            throw new InvalidOperationException( ErrorText.TheParagraphSelectionIsStaleSelectItAgain );
         }
 
         if ( buffer.Error is not null )
         {
-            throw new InvalidDataException( "Fix the XHTML draft before applying a paragraph style." );
+            throw new InvalidDataException( ErrorText.FixTheXHTMLDraftBeforeApplyingAParagraphStyle );
         }
 
-        var style = BookStyles.Catalog( Project.After! ).FirstOrDefault( s => s.Id == styleId ) ?? throw new InvalidDataException( "The named style no longer exists." );
+        var style = BookStyles.Catalog( Project.After! ).FirstOrDefault( s => s.Id == styleId ) ?? throw new InvalidDataException( ErrorText.TheNamedStyleNoLongerExists );
         return StyleTransactionAsync( book => BookStyles.Apply( book, selection.Path, selection.Index, style ), ct );
     }
 
@@ -34,7 +34,7 @@ public sealed partial class EditingSession
 
     private async Task StyleTransactionAsync( Action<Book> edit, CancellationToken ct )
     {
-        var after = Project.After ?? throw new InvalidOperationException( "Open a revision EPUB first." );
+        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionEPUBFirst );
         var version = ChangeVersion;
         var buffered = Buffers.Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline, Modified: b.Modified ) ).ToArray();
         var before = Capture( after, ct );
@@ -44,7 +44,7 @@ public sealed partial class EditingSession
         {
             if ( after.GetDocumentSource( buffer.Buffer.Path ) != buffer.Baseline )
             {
-                throw new InvalidOperationException( "Draft conflict in " + buffer.Buffer.Path );
+                throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictIn, buffer.Buffer.Path ) );
             }
 
             await staged.ReplaceDocumentSourceAsync( buffer.Buffer.Path, buffer.Draft, ct );
@@ -62,7 +62,7 @@ public sealed partial class EditingSession
         ct.ThrowIfCancellationRequested();
         if ( !ReferenceEquals( Project.After, after ) || version != ChangeVersion || Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
         {
-            throw new InvalidOperationException( "The document changed while applying the style. Your drafts are retained; select the paragraph and retry." );
+            throw new InvalidOperationException( ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts );
         }
 
         if ( modified.Length > 0 )

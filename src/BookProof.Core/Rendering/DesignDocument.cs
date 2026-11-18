@@ -39,25 +39,25 @@ public sealed class DesignDocument : IDisposable
         }
         if ( book is not null && path is not null )
         {
-            foreach ( var link in _document.QuerySelectorAll( "link[rel~='stylesheet'][href]" ) )
+            foreach ( var link in _document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ) )
             {
-                var href = link.GetAttribute( "href" )!;
+                var href = link.GetAttribute( MarkupAttributes.Href )!;
                 if ( Book.IsRemote( href ) )
                     continue;
                 var resource = Book.ResolvePath( path, href );
                 if ( !book.Resources.TryGetValue( resource, out var bytes ) )
                     continue;
-                var style = _document.CreateElement( "style" );
-                style.SetAttribute( "data-bookproof-injected", resource );
+                var style = _document.CreateElement( HtmlTags.Style );
+                style.SetAttribute( MarkupAttributes.DataBookproofInjected, resource );
                 style.TextContent = Book.Decode( bytes );
                 _document.Head?.AppendChild( style );
             }
         }
     }
 
-    internal static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( "h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption" )
-            .Where( e => !e.QuerySelectorAll( "h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption" ).Any() )
-            .Where( e => !e.Ancestors<IElement>().Any( a => a.LocalName is "script" or "style" or "template" || a.HasAttribute( "hidden" ) ) )
+    internal static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( HtmlGrammar.DesignBlockSelector )
+            .Where( e => !e.QuerySelectorAll( HtmlGrammar.DesignBlockSelector ).Any() )
+            .Where( e => !e.Ancestors<IElement>().Any( a => HtmlGrammar.DesignExcludedContainers.Contains( a.LocalName ) || a.HasAttribute( MarkupAttributes.Hidden ) ) )
             .ToList() ?? [];
 
     public IReadOnlyDictionary<string, string> Formatting( IElement element )

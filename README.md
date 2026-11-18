@@ -31,8 +31,14 @@ so the standalone EXE needs no adjacent configuration file. An optional
 `appsettings.json` beside the executable overrides individual `Studio` settings
 on startup. These control window geometry, operation debounces and PDF cache/rendering
 limits; invalid values fail startup and produce the normal crash report.
-UI text lives in [English resources](src/BookProof.App/Localization/UiText.resx).
-After editing resource keys, run `python3 scripts/generate_ui_text.py`.
+UI text lives in [English resources](src/BookProof.App/Localization/UiText.resx);
+domain errors and recovery warnings use [Core resources](src/BookProof.Core/Localization/ErrorText.resx).
+After editing either catalog, run `python3 scripts/generate_ui_text.py`.
+Dialog defaults and shared-control geometry live in
+[theme metrics](src/BookProof.App/Themes/StudioLayout.axaml). Theme definitions can
+override `Studio.Layout.*` resources without changing constructors. Constraints and
+control metrics update through DynamicResource; actual user/saved window sizes take
+priority. Light/Dark appearance remains independent of those dimensions.
 
 Original accepts EPUB or HTML/XHTML; Revision accepts EPUB; source PDF is optional.
 The bundled demo uses synthetic books. `--mockup compare|edit|split|code|pdf` is a

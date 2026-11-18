@@ -8,7 +8,7 @@ internal static class BundledAssets
 
     private static byte[] Read( string name )
     {
-        using var stream = typeof( App ).Assembly.GetManifestResourceStream( "BookProof.Bundled." + name ) ?? throw new InvalidDataException( "Missing bundled resource: " + name );
+        using var stream = typeof( App ).Assembly.GetManifestResourceStream( "BookProof.Bundled." + name ) ?? throw new InvalidDataException( UiText.Format( UiText.MissingBundledResource, name ) );
         using var bytes = new MemoryStream();
         stream.CopyTo( bytes );
         return bytes.ToArray();

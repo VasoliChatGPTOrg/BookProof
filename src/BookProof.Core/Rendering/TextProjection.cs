@@ -69,29 +69,4 @@ public sealed partial class TextProjection
     }
 
     private static readonly TimeSpan TokenizationTimeout = TimeSpan.FromSeconds( 5 );
-    private static readonly HashSet<string> BlockTags =
-    [
-"p",
-"div",
-"section",
-"article",
-"header",
-"footer",
-"h1",
-"h2",
-"h3",
-"h4",
-"h5",
-"h6",
-"blockquote",
-"aside",
-"li",
-"dt",
-"dd",
-"pre",
-"tr",
-"figcaption",
-"figure",
-"nav"
-    ];
 }

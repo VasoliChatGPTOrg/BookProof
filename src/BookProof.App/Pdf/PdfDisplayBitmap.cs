@@ -18,25 +18,25 @@ internal static class PdfDisplayBitmap
         // Map white paper to #1b242b and black ink to #d9e3ea, preserving antialiased contrast.
         using var filter = SKColorFilter.CreateColorMatrix( [
             - 190f / 255,
-0,
-0,
-0,
-217f / 255,
             0,
-- 191f / 255,
-0,
-0,
-227f / 255,
             0,
-0,
-- 191f / 255,
-0,
-234f / 255,
             0,
-0,
-0,
-1,
-0 ] );
+            217f / 255,
+            0,
+            - 191f / 255,
+            0,
+            0,
+            227f / 255,
+            0,
+            0,
+            - 191f / 255,
+            0,
+            234f / 255,
+            0,
+            0,
+            0,
+            1,
+            0 ] );
         using var paint = new SKPaint
         {
             ColorFilter = filter

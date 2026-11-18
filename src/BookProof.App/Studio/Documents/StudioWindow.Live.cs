@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
             UpdateLiveCorrection();
             UpdateEditorContext();
             UpdateStyleCatalog();
-            GlobalStatus.Text = State.Mode == WorkMode.Edit ? "Editing revision · local processing" : $"{_liveComparison?.Changes.Count ?? 0} changes · local processing";
+            GlobalStatus.Text = State.Mode == WorkMode.Edit ? UiText.EditingRevisionLocalProcessing : UiText.Format( UiText.ChangesLocalProcessing, _liveComparison?.Changes.Count ?? 0 );
             if ( selectionLost )
             {
                 GlobalStatus.Text = UiText.TheSelectedChangeNoLongerHasAUniqueOriginal;
@@ -202,9 +202,9 @@ public sealed partial class StudioWindow
                         new TextBlock
                 {
                     Text = UiText.NoDocumentOpenChooseAResourceFromBook,
-            TextWrapping = TextWrapping.Wrap
+                    TextWrapping = TextWrapping.Wrap
                 },
-        Cmd( "focus-book", UiText.ChooseADocument, "outline" )
+                        Cmd( "focus-book", UiText.ChooseADocument, "outline" )
                     }
                 },
                 role: side == BookSide.Original ? "Read-only" : "Editable" );
@@ -798,11 +798,11 @@ public sealed partial class StudioWindow
         }
         if ( node is IElement el )
         {
-            if ( el.LocalName is "script" or "style" or "template" )
+            if ( el.LocalName is HtmlTags.Script or HtmlTags.Style or HtmlTags.Template )
                 return;
-            bold |= el.LocalName is "b" or "strong";
-            italic |= el.LocalName is "i" or "em" or "cite";
-            if ( el.LocalName == "br" )
+            bold |= el.LocalName is HtmlTags.Bold or HtmlTags.Strong;
+            italic |= el.LocalName is HtmlTags.Italic or HtmlTags.Emphasis or HtmlTags.Cite;
+            if ( el.LocalName == HtmlTags.LineBreak )
             {
                 target.Add( new LineBreak() );
             }

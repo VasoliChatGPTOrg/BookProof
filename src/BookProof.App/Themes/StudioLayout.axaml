@@ -1,0 +1,166 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <x:Double x:Key="Studio.Layout.LanguageDialog.Width">540</x:Double>
+      <x:Double x:Key="Studio.Layout.LanguageDialog.Height">460</x:Double>
+      <x:Double x:Key="Studio.Layout.LanguageDialog.MinWidth">440</x:Double>
+      <x:Double x:Key="Studio.Layout.LanguageDialog.MinHeight">380</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceTagDialog.Width">490</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceViewDialog.Width">500</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceViewDialog.Height">650</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceViewDialog.MinHeight">420</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceViewDialog.MinWidth">420</x:Double>
+      <x:Double x:Key="Studio.Layout.PdfRegionDialog.Width">460</x:Double>
+      <x:Double x:Key="Studio.Layout.PdfRegionDialog.Height">500</x:Double>
+      <x:Double x:Key="Studio.Layout.PresentationDialog.Width">560</x:Double>
+      <x:Double x:Key="Studio.Layout.PresentationDialog.Height">640</x:Double>
+      <x:Double x:Key="Studio.Layout.PresentationDialog.MinHeight">480</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditorDialog.Width">960</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditorDialog.Height">740</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditorDialog.MinWidth">800</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditorDialog.MinHeight">640</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceLineDialog.Width">430</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceLineDialog.Height">360</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCleanupDialog.Width">1040</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCleanupDialog.Height">720</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCleanupDialog.MinWidth">680</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCleanupDialog.MinHeight">460</x:Double>
+      <x:Double x:Key="Studio.Layout.CommandPaletteWindow.Width">640</x:Double>
+      <x:Double x:Key="Studio.Layout.CommandPaletteWindow.Height">480</x:Double>
+      <x:Double x:Key="Studio.Layout.CommandPaletteWindow.MinWidth">420</x:Double>
+      <x:Double x:Key="Studio.Layout.CommandPaletteWindow.MinHeight">300</x:Double>
+      <x:Double x:Key="Studio.Layout.CloseDocumentDialog.Width">570</x:Double>
+      <x:Double x:Key="Studio.Layout.CloseDocumentDialog.Height">235</x:Double>
+      <x:Double x:Key="Studio.Layout.CloseDocumentDialog.MinWidth">470</x:Double>
+      <x:Double x:Key="Studio.Layout.CloseDocumentDialog.MinHeight">220</x:Double>
+      <x:Double x:Key="Studio.Layout.ReplacePdfDialog.Width">540</x:Double>
+      <x:Double x:Key="Studio.Layout.ReplacePreviewDialog.Width">900</x:Double>
+      <x:Double x:Key="Studio.Layout.ReplacePreviewDialog.Height">620</x:Double>
+      <x:Double x:Key="Studio.Layout.ReplacePreviewDialog.MinWidth">600</x:Double>
+      <x:Double x:Key="Studio.Layout.ReplacePreviewDialog.MinHeight">400</x:Double>
+      <x:Double x:Key="Studio.Layout.LicensesDialog.Width">820</x:Double>
+      <x:Double x:Key="Studio.Layout.LicensesDialog.Height">640</x:Double>
+      <x:Double x:Key="Studio.Layout.LicensesDialog.MinWidth">480</x:Double>
+      <x:Double x:Key="Studio.Layout.LicensesDialog.MinHeight">320</x:Double>
+      <x:Double x:Key="Studio.Layout.ConfirmChangesDialog.Width">460</x:Double>
+      <x:Double x:Key="Studio.Layout.FloatingToolWindow.Width">850</x:Double>
+      <x:Double x:Key="Studio.Layout.FloatingToolWindow.Height">650</x:Double>
+      <x:Double x:Key="Studio.Layout.FloatingToolWindow.MinWidth">340</x:Double>
+      <x:Double x:Key="Studio.Layout.FloatingToolWindow.MinHeight">250</x:Double>
+      <x:Double x:Key="Studio.Layout.Field.MinHeight">29</x:Double>
+      <x:Double x:Key="Studio.Layout.Choice.MinWidth">65</x:Double>
+      <x:Double x:Key="Studio.Layout.Choice.MinHeight">27</x:Double>
+      <x:Double x:Key="Studio.Layout.Command.MinHeight">30</x:Double>
+      <Thickness x:Key="Studio.Layout.Command.Padding">8,5</Thickness>
+      <x:Double x:Key="Studio.Layout.IconCommand.Width">28</x:Double>
+      <x:Double x:Key="Studio.Layout.IconCommand.MinHeight">25</x:Double>
+      <Thickness x:Key="Studio.Layout.IconCommand.Padding">4</Thickness>
+      <x:Double x:Key="Studio.Layout.EditorMode.MinHeight">20</x:Double>
+      <Thickness x:Key="Studio.Layout.EditorMode.Padding">4,0</Thickness>
+      <x:Double x:Key="Studio.Layout.EditorMode.FontSize">11</x:Double>
+      <x:Double x:Key="Studio.Layout.Glyph.Width">17</x:Double>
+      <x:Double x:Key="Studio.Layout.Glyph.Height">17</x:Double>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="Window.studio-language-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.LanguageDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.LanguageDialog.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.LanguageDialog.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.LanguageDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-source-tag-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceTagDialog.Width}" />
+  </Style>
+  <Style Selector="Window.studio-source-view-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceViewDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.SourceViewDialog.Height}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceViewDialog.MinHeight}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.SourceViewDialog.MinWidth}" />
+  </Style>
+  <Style Selector="Window.studio-pdf-region-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.PdfRegionDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.PdfRegionDialog.Height}" />
+  </Style>
+  <Style Selector="Window.studio-presentation-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.PresentationDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.PresentationDialog.Height}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PresentationDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-style-editor-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleEditorDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleEditorDialog.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.StyleEditorDialog.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.StyleEditorDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-source-line-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceLineDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.SourceLineDialog.Height}" />
+  </Style>
+  <Style Selector="Window.studio-source-cleanup-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceCleanupDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.SourceCleanupDialog.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.SourceCleanupDialog.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceCleanupDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-command-palette-window">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.CommandPaletteWindow.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.CommandPaletteWindow.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.CommandPaletteWindow.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.CommandPaletteWindow.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-close-document-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.CloseDocumentDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.CloseDocumentDialog.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.CloseDocumentDialog.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.CloseDocumentDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-replace-pdf-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ReplacePdfDialog.Width}" />
+  </Style>
+  <Style Selector="Window.studio-replace-preview-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ReplacePreviewDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ReplacePreviewDialog.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.ReplacePreviewDialog.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ReplacePreviewDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-licenses-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.LicensesDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.LicensesDialog.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.LicensesDialog.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.LicensesDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-confirm-changes-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ConfirmChangesDialog.Width}" />
+  </Style>
+  <Style Selector="Window.studio-floating-tool-window">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.FloatingToolWindow.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.FloatingToolWindow.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.FloatingToolWindow.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.FloatingToolWindow.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-field">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Field.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio ComboBox.studio-choice">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Choice.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Choice.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-command-surface">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Command.MinHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Command.Padding}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-icon-command">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.IconCommand.Width}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.IconCommand.MinHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.IconCommand.Padding}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-editor-mode">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.EditorMode.MinHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.EditorMode.Padding}" />
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.EditorMode.FontSize}" />
+  </Style>
+  <Style Selector="Window.studio Viewbox.studio-glyph">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Glyph.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Glyph.Height}" />
+  </Style>
+</Styles>

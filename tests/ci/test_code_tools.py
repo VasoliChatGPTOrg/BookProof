@@ -243,6 +243,21 @@ second);
         result = self.style()
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
+    def test_wrapped_collection_elements_keep_their_owning_initializer_indentation(self):
+        elements = ','.join(f'Names.Element{index}' for index in range(16))
+        path = self.baseline('class Sample{object First = new[]{' + elements + '};'
+                             'object[] Second = [' + elements + '];}')
+        result = self.style(write=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        element_lines = [line for line in path.read_text().splitlines() if 'Names.Element' in line]
+        self.assertGreater(len(element_lines), 16)
+        self.assertTrue(all(line.startswith('        Names.Element') for line in element_lines[1:16]))
+        self.assertTrue(all(line.startswith('        Names.Element') for line in element_lines[17:]))
+        before, after = self.metrics()
+        self.assertEqual(before['syntax_tokens'], after['syntax_tokens'])
+        result = self.style()
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -97,8 +97,8 @@ public sealed partial class StudioWindow
             StoreReading( new( reading ) );
         }
 
-        GlobalStatus.Text = found ? $"{location.Side} · {location.Path}" + ( location.ElementId is not null ? " #" + location.ElementId : "" ) + " · location selected" :
-                    "This element has no visible Design block. Use Code to inspect its source.";
+        GlobalStatus.Text = found ? UiText.Format( UiText.LocationSelected, location.Side, location.Path, ( location.ElementId is not null ? " #" + location.ElementId : "" ) ) :
+                    UiText.ThisElementHasNoVisibleDesignBlockUseCode;
         NavigationChanged( location.Side, false, true );
         QueuePositionStatus();
     }

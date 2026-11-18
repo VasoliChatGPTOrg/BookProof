@@ -67,9 +67,9 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         SeverityFilter[] filters = [
             new( UiText.AllSeverities, null ),
-new( UiText.ErrorsFilter, FindingLevel.Error ),
+            new( UiText.ErrorsFilter, FindingLevel.Error ),
             new( UiText.WarningsFilter, FindingLevel.Warning ),
-new( UiText.SuggestionsFilter, FindingLevel.Suggestion )
+            new( UiText.SuggestionsFilter, FindingLevel.Suggestion )
         ];
         var filter = Named( "StudioProblemFilter", new ComboBox
         {

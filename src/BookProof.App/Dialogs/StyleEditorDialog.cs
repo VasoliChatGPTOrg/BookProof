@@ -16,12 +16,9 @@ internal sealed class StyleEditorDialog : StudioDialog
 
     internal StyleEditorDialog( NamedStyle style, bool create = false )
     {
+        Classes.Add( "studio-style-editor-dialog" );
         _original = BookStyles.Copy( style );
         Title = create ? "Create style" : "Modify style";
-        Width = 960;
-        Height = 740;
-        MinWidth = 800;
-        MinHeight = 640;
         CanResize = true;
         var root = new Grid
         {
@@ -62,14 +59,14 @@ internal sealed class StyleEditorDialog : StudioDialog
                 ItemsSource = new[]
             {
                 "Keep existing tag",
-        "p",
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "blockquote"
+                "p",
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "blockquote"
             },
                 SelectedItem = style.Tag ?? "Keep existing tag",
                 HorizontalAlignment = HorizontalAlignment.Stretch,
@@ -77,12 +74,12 @@ internal sealed class StyleEditorDialog : StudioDialog
             } );
         ToolTip.SetTip( _tag, UiText.ExistingStylesKeepTheirSemanticTagCreateANew );
         form.Children.Add( Pair( "Name", _name, "Paragraph tag", _tag ) );
-        form.Children.Add( Pair( "Font family", Value( "font-family", "Georgia, serif" ), "Size (em, pt, px, %)", Value( "font-size", "1em" ) ) );
-        form.Children.Add( Pair( "Weight", Options( "font-weight", "normal", "bold", "400", "500", "600", "700" ), "Font style", Options( "font-style", "normal", "italic", "oblique" ) ) );
-        form.Children.Add( Pair( "Text color", Value( "color", "#202020" ), "Highlight", Value( "background-color", "transparent" ) ) );
-        form.Children.Add( Pair( "Alignment", Options( "text-align", "left", "center", "right", "justify", "start", "end" ), "Line spacing", Value( "line-height", "1.4" ) ) );
-        form.Children.Add( Pair( "Space before", Value( "margin-top", "0em" ), "Space after", Value( "margin-bottom", "0.5em" ) ) );
-        form.Children.Add( Pair( "First line indent", Value( "text-indent", "1.25em" ), "Decoration", Options( "text-decoration", "none", "underline", "line-through", "underline line-through" ) ) );
+        form.Children.Add( Pair( "Font family", Value( CssProperties.FontFamily, "Georgia, serif" ), "Size (em, pt, px, %)", Value( CssProperties.FontSize, "1em" ) ) );
+        form.Children.Add( Pair( "Weight", Options( CssProperties.FontWeight, "normal", "bold", "400", "500", "600", "700" ), "Font style", Options( CssProperties.FontStyle, "normal", "italic", "oblique" ) ) );
+        form.Children.Add( Pair( "Text color", Value( CssProperties.Color, "#202020" ), "Highlight", Value( CssProperties.BackgroundColor, "transparent" ) ) );
+        form.Children.Add( Pair( "Alignment", Options( CssProperties.TextAlign, "left", "center", "right", "justify", "start", "end" ), "Line spacing", Value( CssProperties.LineHeight, "1.4" ) ) );
+        form.Children.Add( Pair( "Space before", Value( CssProperties.MarginTop, "0em" ), "Space after", Value( CssProperties.MarginBottom, "0.5em" ) ) );
+        form.Children.Add( Pair( "First line indent", Value( CssProperties.TextIndent, "1.25em" ), "Decoration", Options( CssProperties.TextDecoration, "none", "underline", "line-through", "underline line-through" ) ) );
         _preview = Register( "StyleVisualPreview", new TextBlock
         {
             Text = UiText.TheJudgementOfTasteANamedStyleKeepsYour,
@@ -112,11 +109,11 @@ internal sealed class StyleEditorDialog : StudioDialog
                     new Border
                 {
                     Classes = { "studio-style-paper" },
-    BorderThickness = new Thickness( 1 ),
-    CornerRadius = new CornerRadius( 4 ),
-    Padding = new Thickness( 18 ),
-    MinHeight = 190,
-    Child = _preview
+                    BorderThickness = new Thickness( 1 ),
+                    CornerRadius = new CornerRadius( 4 ),
+                    Padding = new Thickness( 18 ),
+                    MinHeight = 190,
+                    Child = _preview
                 } ),
                 new TextBlock
                 {
@@ -238,15 +235,15 @@ internal sealed class StyleEditorDialog : StudioDialog
             _apply.IsEnabled = true;
             _error.Text = "";
             var p = Candidate.Properties;
-            _preview.FontSize = StylePresentation.Length( p.GetValueOrDefault( "font-size" ), 16 );
-            _preview.FontWeight = p.GetValueOrDefault( "font-weight" ) is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold : FontWeight.Normal;
-            _preview.FontStyle = p.GetValueOrDefault( "font-style" ) is "italic" or "oblique" ? FontStyle.Italic : FontStyle.Normal;
-            _preview.Foreground = StylePresentation.Brush( p.GetValueOrDefault( "color" ) ) ?? ( IBrush ) this.FindResource( "Studio.Document.LightInk" )!;
-            _preview.Background = StylePresentation.Brush( p.GetValueOrDefault( "background-color" ) );
-            _preview.TextAlignment = StylePresentation.Alignment( p.GetValueOrDefault( "text-align" ) );
-            _preview.LineHeight = StylePresentation.LineHeight( p.GetValueOrDefault( "line-height" ), _preview.FontSize );
-            _preview.FontFamily = StylePresentation.Font( p.GetValueOrDefault( "font-family" ) );
-            _preview.TextDecorations = StylePresentation.Decorations( p.GetValueOrDefault( "text-decoration" ) );
+            _preview.FontSize = StylePresentation.Length( p.GetValueOrDefault( CssProperties.FontSize ), 16 );
+            _preview.FontWeight = p.GetValueOrDefault( CssProperties.FontWeight ) is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold : FontWeight.Normal;
+            _preview.FontStyle = p.GetValueOrDefault( CssProperties.FontStyle ) is "italic" or "oblique" ? FontStyle.Italic : FontStyle.Normal;
+            _preview.Foreground = StylePresentation.Brush( p.GetValueOrDefault( CssProperties.Color ) ) ?? ( IBrush ) this.FindResource( "Studio.Document.LightInk" )!;
+            _preview.Background = StylePresentation.Brush( p.GetValueOrDefault( CssProperties.BackgroundColor ) );
+            _preview.TextAlignment = StylePresentation.Alignment( p.GetValueOrDefault( CssProperties.TextAlign ) );
+            _preview.LineHeight = StylePresentation.LineHeight( p.GetValueOrDefault( CssProperties.LineHeight ), _preview.FontSize );
+            _preview.FontFamily = StylePresentation.Font( p.GetValueOrDefault( CssProperties.FontFamily ) );
+            _preview.TextDecorations = StylePresentation.Decorations( p.GetValueOrDefault( CssProperties.TextDecoration ) );
         }
         catch ( InvalidDataException ex )
         {

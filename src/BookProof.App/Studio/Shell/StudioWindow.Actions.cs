@@ -233,7 +233,7 @@ public sealed partial class StudioWindow
     {
         if ( FileWriteInProgress || _inputGate.IsLocked )
         {
-            GlobalStatus.Text = FileWriteInProgress ? "A file write is in progress. New edits remain unsaved." : "Wait for the document change to finish.";
+            GlobalStatus.Text = FileWriteInProgress ? UiText.AFileWriteIsInProgressNewEditsRemain : UiText.WaitForTheDocumentChangeToFinish;
             return;
         }
         if ( id == "command-search" )
@@ -319,19 +319,19 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "compare-notes", () => SetComparisonContentAsync( TextScope.Footnotes ) );
         _commandRouter.Register( "compare-all", () => SetComparisonContentAsync( TextScope.All ) );
         _commandRouter.Register( [ "theme-light", "theme-dark", "theme-system" ],
-id =>
+            id =>
         {
             var theme = id == "theme-light" ? AppearancePreference.Light : id == "theme-dark" ? AppearancePreference.Dark : AppearancePreference.System;
             StudioAppearance.Apply( theme );
             UpdateAppearanceStatus();
-            GlobalStatus.Text = $"Appearance: {theme} · local processing";
+            GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
             return;
         } );
         _commandRouter.Register( [ "paper-theme" ], async id =>
         {
             State.DarkPaper = !State.DarkPaper;
             await RefreshLiveAsync();
-            GlobalStatus.Text = State.DarkPaper ? "Dark document paper" : "Light document paper";
+            GlobalStatus.Text = State.DarkPaper ? UiText.DarkDocumentPaper : UiText.LightDocumentPaper;
         } );
         _commandRouter.Register( [ "open-original", "open-revision" ],
             async id =>
@@ -385,7 +385,7 @@ id =>
             ApplyLivePdfZoom();
         } );
         _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
-id =>
+            id =>
         {
             _pdfFitPage = false;
             _pdfFitWidth = false;
@@ -555,7 +555,7 @@ id =>
         _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ) );
         _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ) );
         _commandRouter.Register( [ "accept", "reviewed" ],
-id =>
+            id =>
         {
             if ( _liveChange is not null )
             {
@@ -603,7 +603,7 @@ id =>
             await FocusToolAsync( "focus-validation" );
         } );
         _commandRouter.Register( [ "sync" ],
-id =>
+            id =>
         {
             var sync = Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
             sync.ContextMenu!.Open( sync );
@@ -769,9 +769,8 @@ id =>
         var dialog = new Window
         {
             Name = "StudioUnsavedDialog",
-            Classes = { "studio" },
+            Classes = { "studio", "studio-confirm-changes-dialog" },
             Title = UiText.UnsavedProject,
-            Width = 460,
             SizeToContent = SizeToContent.Height,
             WindowStartupLocation = WindowStartupLocation.CenterOwner
         };

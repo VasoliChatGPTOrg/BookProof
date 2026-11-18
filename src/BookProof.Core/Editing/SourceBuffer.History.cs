@@ -66,7 +66,7 @@ public sealed partial class SourceBuffer
     {
         if ( ReadOnly )
         {
-            throw new InvalidOperationException( "The original is read only." );
+            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
         }
 
         if ( redo ? !CanRedo : !CanUndo )
@@ -76,7 +76,7 @@ public sealed partial class SourceBuffer
         var replacement = redo ? edit.Inserted : edit.Removed;
         if ( edit.Offset > Draft.Length - expected.Length || !Draft.AsSpan( edit.Offset, expected.Length ).SequenceEqual( expected ) )
         {
-            throw new InvalidOperationException( "Draft history no longer matches the source." );
+            throw new InvalidOperationException( ErrorText.DraftHistoryNoLongerMatchesTheSource );
         }
 
         Draft = Draft.Remove( edit.Offset, expected.Length ).Insert( edit.Offset, replacement );
@@ -113,7 +113,7 @@ public sealed partial class EditingSession
     {
         if ( !Buffers.Contains( buffer ) )
         {
-            throw new InvalidOperationException( "Buffer belongs to another session." );
+            throw new InvalidOperationException( ErrorText.BufferBelongsToAnotherSession );
         }
 
         if ( !buffer.RestoreDraftHistory( redo ) )

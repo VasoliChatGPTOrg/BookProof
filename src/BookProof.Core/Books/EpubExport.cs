@@ -7,17 +7,17 @@ public static class EpubExport
     {
         if ( !revision.IsEpub )
         {
-            throw new InvalidOperationException( "Export EPUB requires a revision EPUB." );
+            throw new InvalidOperationException( ErrorText.ExportEPUBRequiresARevisionEPUB );
         }
 
         var full = Path.GetFullPath( destination );
         if ( !Path.GetExtension( full ).Equals( ".epub", StringComparison.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( "Choose an .epub destination for the reviewed copy." );
+            throw new InvalidDataException( ErrorText.ChooseAnEpubDestinationForTheReviewedCopy );
         }
 
         OutputFile.ProtectInputs( full, protectedPaths.Append( revision.SourcePath ),
-            "Export must create a separate reviewed copy. Choose a different path from the original, revision, PDF, or project input." );
+            ErrorText.ExportMustCreateASeparateReviewedCopyChooseA );
         return full;
     }
 

@@ -6,11 +6,8 @@ internal sealed class SourceCleanupDialog : StudioDialog
 {
     internal SourceCleanupDialog( string source )
     {
+        Classes.Add( "studio-source-cleanup-dialog" );
         Title = UiText.PreviewCleanHTML;
-        Width = 1040;
-        Height = 720;
-        MinWidth = 680;
-        MinHeight = 460;
         var empty = new CheckBox
         {
             Content = UiText.RemoveEmptyClassAttributes,

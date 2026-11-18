@@ -21,12 +21,12 @@ public sealed partial class StudioWindow
     {
         var book = Session.BookFor( State.ActiveSide );
         if ( _pdfFocused || book is null || State.ActivePath is null || State.Editor == EditorView.Design || !Views[ State.ActiveSide ].Editors.ContainsKey( State.ActivePath! ) )
-            return "Use Code or Split in a textual book resource first.";
+            return UiText.UseCodeOrSplitInATextualBookResource;
         var resource = book.GetResourceCatalog().First( item => item.Path == State.ActivePath );
         if ( ( command == "source-match-tag" || command == "source-match-bracket" && resource.Group != ResourceGroup.Styles ) && ( resource.Group == ResourceGroup.Styles || !resource.IsContent && !resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ) )
-            return "Matching tags requires XML or XHTML source.";
+            return UiText.MatchingTagsRequiresXMLOrXHTMLSource;
         if ( command == "source-replace" && Session.Open( State.ActiveSide, State.ActivePath ).ReadOnly )
-            return "This source is read-only. Use Find to inspect it; replacement requires writable revision XHTML.";
+            return UiText.ThisSourceIsReadOnlyUseFindToInspect;
         return null;
     }
 
@@ -74,10 +74,10 @@ public sealed partial class StudioWindow
                 }
                 var target = BookProof.Core.SourceNavigation.AtLine( context.Text, choice.Line, choice.Column );
                 SelectSourceRange( context.Editor, context.Buffer, new( target.Offset, 0 ) );
-                GlobalStatus.Text = $"{context.Buffer.Side} · {context.Buffer.Path} · source {target.Line}:{target.Column}";
+                GlobalStatus.Text = UiText.Format( UiText.Source2, context.Buffer.Side, context.Buffer.Path, target.Line, target.Column );
                 return;
             }
-            GlobalStatus.Text = command is "source-match-tag" or "source-match-bracket" ? "Finding the paired source tag or bracket…" : "Resolving a local source reference…";
+            GlobalStatus.Text = command is "source-match-tag" or "source-match-bracket" ? UiText.FindingThePairedSourceTagOrBracket : UiText.ResolvingALocalSourceReference;
             if ( command is "source-match-tag" or "source-match-bracket" )
             {
                 var css = context.Book.GetResourceCatalog().First( item => item.Path == context.Buffer.Path ).Group == ResourceGroup.Styles;
@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
                     if ( !css )
                         return BookProof.Core.SourceNavigation.MatchingTag( context.Text, caret, token );
                     var layout = SourceLayout.Analyze( context.Text, true, token );
-                    return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? "CSS bracket indexing reached its region limit. Use explicit source coordinates." : "Place the caret on a paired CSS delimiter." ), "CSS bracket", false );
+                    return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), "CSS bracket", false );
                 },
                     token );
                 if ( !CurrentSourceContext( context ) )
@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
                     return;
                 }
                 SelectSourceRange( context.Editor, context.Buffer, target.Range );
-                GlobalStatus.Text = target.Empty ? "Self-closing tag · no separate closing tag" : css ? "Paired CSS bracket" : $"Paired XML tag · {target.Name}";
+                GlobalStatus.Text = target.Empty ? UiText.SelfClosingTagNoSeparateClosingTag : css ? UiText.PairedCSSBracket : UiText.Format( UiText.PairedXMLTag, target.Name );
                 return;
             }
             var resource = context.Book.GetResourceCatalog().First( item => item.Path == context.Buffer.Path );
@@ -112,7 +112,7 @@ public sealed partial class StudioWindow
             if ( !targetResource.IsText )
             {
                 ShowResourceInspection( new( context.Buffer.Side, destination.Path ) );
-                GlobalStatus.Text = $"{context.Buffer.Side} · {destination.Path} · read-only resource metadata";
+                GlobalStatus.Text = UiText.Format( UiText.ReadOnlyResourceMetadata, context.Buffer.Side, destination.Path );
                 return;
             }
             var targetBuffer = Session.Open( context.Buffer.Side, destination.Path );
@@ -141,7 +141,7 @@ public sealed partial class StudioWindow
             if ( _closed || !ReferenceEquals( Session, context.Session ) || !ReferenceEquals( Session.BookFor( context.Buffer.Side ), context.Book ) || targetBuffer.Revision != targetRevision || targetBuffer.Draft != targetText || State.ActiveSide != context.Buffer.Side || State.ActivePath != destination.Path || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
                 return;
             SelectSourceRange( targetEditor, targetBuffer, range );
-            GlobalStatus.Text = $"{context.Buffer.Side} · {destination.Path}" + ( destination.Fragment is null ? "" : " #" + destination.Fragment ) + " · local reference opened";
+            GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, ( destination.Fragment is null ? "" : " #" + destination.Fragment ) );
         }
         catch ( OperationCanceledException )
         {

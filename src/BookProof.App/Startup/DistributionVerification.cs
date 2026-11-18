@@ -17,7 +17,7 @@ internal static class DistributionVerification
         var comparison = ComparisonEngine.Compare( original, revision, new() );
         if ( comparison.Changes.Count == 0 )
         {
-            throw new InvalidDataException( "Bundled books did not produce their expected editorial differences." );
+            throw new InvalidDataException( UiText.BundledBooksDidNotProduceTheirExpectedEditorialDifferences );
         }
 
         var pdfBytes = BundledAssets.Sample( "source.pdf" );
@@ -28,7 +28,7 @@ internal static class DistributionVerification
         using var typeface = SKTypeface.FromStream( new MemoryStream( BundledAssets.Font() ) );
         if ( pages < 1 || encoded.Size == 0 || typeface is null )
         {
-            throw new InvalidDataException( "Native PDF/image/font verification failed." );
+            throw new InvalidDataException( UiText.NativePDFImageFontVerificationFailed );
         }
 
         var licenses = BundledAssets.LicenseNames.Select( name => new
@@ -38,7 +38,7 @@ internal static class DistributionVerification
         } ).ToArray();
         if ( licenses.Any( license => license.Characters < 20 ) )
         {
-            throw new InvalidDataException( "A bundled license is missing." );
+            throw new InvalidDataException( UiText.ABundledLicenseIsMissing );
         }
 
         var assembly = typeof( App ).Assembly;

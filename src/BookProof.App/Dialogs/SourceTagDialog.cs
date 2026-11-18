@@ -6,8 +6,8 @@ internal sealed class SourceTagDialog : StudioDialog
 {
     internal SourceTagDialog( bool wrap )
     {
+        Classes.Add( "studio-source-tag-dialog" );
         Title = wrap ? "Wrap source selection" : "Rename source element";
-        Width = 490;
         SizeToContent = SizeToContent.Height;
         var tag = new ComboBox
         {

@@ -20,7 +20,7 @@ public static class SourceNavigation
         var lines = SourceText.LineStarts( source );
         if ( line < 1 || line > lines.Length )
         {
-            throw new InvalidDataException( "Choose a line within the current source." );
+            throw new InvalidDataException( ErrorText.ChooseALineWithinTheCurrentSource );
         }
 
         var start = lines[ line - 1 ];
@@ -32,7 +32,7 @@ public static class SourceNavigation
 
         if ( column < 1 || column > end - start + 1 )
         {
-            throw new InvalidDataException( "Choose a column within the selected source line." );
+            throw new InvalidDataException( ErrorText.ChooseAColumnWithinTheSelectedSourceLine );
         }
 
         var offset = start + column - 1;
@@ -69,7 +69,7 @@ public static class SourceNavigation
                 tag ? 0 : 1,
                 element.End - element.Start );
         }
-        return result ?? throw new InvalidDataException( "Place the caret inside an XML element or tag." );
+        return result ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXMLElementOrTag );
         void Choose( SourceTagTarget target, int candidatePriority, int candidateSize )
         {
             if ( candidatePriority < priority || candidatePriority == priority && candidateSize < size )
@@ -92,8 +92,8 @@ public static class SourceNavigation
         var hasBase = false;
         foreach ( var element in SourceXml.Read( source, ct ) )
         {
-            hasBase |= element.Attribute( "base", SourceXml.Xml ) is not null || element.Local == "base" && element.Attributes.Any( attribute => attribute.Name == "href" );
-            foreach ( var attribute in element.Attributes.Where( attribute => attribute.Local is "href" or "src" or "poster" or "data" ) )
+            hasBase |= element.Attribute( "base", XmlNamespaces.Xml ) is not null || element.Local == HtmlTags.Base && element.Attributes.Any( attribute => attribute.Name == MarkupAttributes.Href );
+            foreach ( var attribute in element.Attributes.Where( attribute => HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.Local ) ) )
             {
                 if ( caret >= attribute.ValueStart && caret <= attribute.ValueStart + attribute.ValueLength )
                 {
@@ -103,12 +103,12 @@ public static class SourceNavigation
         }
         if ( found is null )
         {
-            throw new InvalidDataException( "Place the caret inside a complete href, src, poster or data attribute value." );
+            throw new InvalidDataException( ErrorText.PlaceTheCaretInsideACompleteHrefSrcPoster );
         }
 
         if ( hasBase )
         {
-            throw new InvalidDataException( "This source declares a base URI. Use Book to navigate its resources; relative resolution is not assumed." );
+            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
         }
 
         return found;
@@ -118,12 +118,12 @@ public static class SourceNavigation
     {
         if ( reference.Length == 0 || reference != reference.Trim() )
         {
-            throw new InvalidDataException( "Use an explicit local reference without leading or trailing whitespace." );
+            throw new InvalidDataException( ErrorText.UseAnExplicitLocalReferenceWithoutLeadingOrTrailing );
         }
 
         if ( reference.StartsWith( "//", StringComparison.Ordinal ) || Uri.TryCreate( reference, UriKind.Absolute, out _ ) )
         {
-            throw new InvalidDataException( "Only references to resources in this loaded book can be opened here." );
+            throw new InvalidDataException( ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan );
         }
 
         var parts = reference.Split( '#', 2 );
@@ -131,7 +131,7 @@ public static class SourceNavigation
         var path = raw.Length == 0 ? from : Book.ResolvePath( from, parts[ 0 ] );
         if ( !book.Resources.ContainsKey( path ) )
         {
-            throw new InvalidDataException( "Reference target is not a resource in this loaded book: " + path );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.ReferenceTargetIsNotAResourceInThisLoaded, path ) );
         }
 
         var fragment = parts.Length == 2 && parts[ 1 ].Length > 0 ? Uri.UnescapeDataString( parts[ 1 ] ) : null;
@@ -157,7 +157,7 @@ public static class SourceNavigation
         ct.ThrowIfCancellationRequested();
         if ( matches.Count != 1 )
         {
-            throw new InvalidDataException( matches.Count == 0 ? "The fragment ID is missing in the current target source: " + id : "The fragment ID is ambiguous in the current target source: " + id );
+            throw new InvalidDataException( matches.Count == 0 ? ErrorText.Format( ErrorText.TheFragmentIDIsMissingInTheCurrentTarget, id ) : ErrorText.Format( ErrorText.TheFragmentIDIsAmbiguousInTheCurrentTarget, id ) );
         }
 
         var start = matches[ 0 ];
@@ -176,7 +176,7 @@ public static class SourceNavigation
         foreach ( var element in document.All )
         {
             ct.ThrowIfCancellationRequested();
-            hasBase |= element.LocalName == "base" && element.HasAttribute( "href" ) || element.HasAttribute( "xml:base" );
+            hasBase |= element.LocalName == HtmlTags.Base && element.HasAttribute( MarkupAttributes.Href ) || element.HasAttribute( MarkupAttributes.XmlBase );
             if ( element.SourceReference?.Position.Index is not { } opening || opening < 0 || opening >= source.Length || source[ opening ] != '<' )
                 continue;
             var end = SourceFormatting.TagEnd( source, opening );
@@ -243,7 +243,7 @@ public static class SourceNavigation
                     index ++;
                 }
 
-                if ( caret >= start && caret <= finish && name.Split( ':' ).Last().ToLowerInvariant() is "href" or "src" or "poster" or "data" )
+                if ( caret >= start && caret <= finish && HtmlGrammar.ResourceReferenceAttributes.Contains( name.Split( ':' ).Last().ToLowerInvariant() ) )
                 {
                     candidate = new( element.GetAttribute( name.ToLowerInvariant() ) ?? element.GetAttribute( name ) ?? System.Net.WebUtility.HtmlDecode( source[ start .. finish ] ),
                         new( start, finish - start ),
@@ -254,7 +254,7 @@ public static class SourceNavigation
             {
                 if ( duplicate.Contains( candidate.Kind ) )
                 {
-                    throw new InvalidDataException( "The reference attribute is duplicated; use an unambiguous reference." );
+                    throw new InvalidDataException( ErrorText.TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference );
                 }
 
                 found = candidate;
@@ -262,12 +262,12 @@ public static class SourceNavigation
         }
         if ( found is null )
         {
-            throw new InvalidDataException( "Place the caret inside a complete local resource reference value." );
+            throw new InvalidDataException( ErrorText.PlaceTheCaretInsideACompleteLocalResourceReference );
         }
 
         if ( hasBase )
         {
-            throw new InvalidDataException( "This source declares a base URI. Use Book to navigate its resources; relative resolution is not assumed." );
+            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
         }
 
         return found;
@@ -343,13 +343,13 @@ public static class SourceNavigation
             {
                 if ( escaped )
                 {
-                    throw new InvalidDataException( "CSS-escaped URLs require explicit resource navigation in Book." );
+                    throw new InvalidDataException( ErrorText.CSSEscapedURLsRequireExplicitResourceNavigationInBook );
                 }
 
                 return new( source[ start .. end ], new( start, end - start ), import ? "CSS import" : "CSS URL" );
             }
         }
-        throw new InvalidDataException( "Place the caret inside a complete CSS url(...) or quoted @import reference." );
+        throw new InvalidDataException( ErrorText.PlaceTheCaretInsideACompleteCSSUrlOr );
     }
 
     private static void SkipString( string source, ref int index )

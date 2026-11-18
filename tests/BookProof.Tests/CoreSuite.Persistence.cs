@@ -440,8 +440,8 @@ internal sealed partial class CoreSuite
                 foreach ( var path in new[]
                 {
                     input,
-            Path.Combine( directory, ".", "input.epub" ),
-            Path.Combine( directory, "output.pdf" )
+                    Path.Combine( directory, ".", "input.epub" ),
+                    Path.Combine( directory, "output.pdf" )
                 } )
                 {
                     var rejected = false;

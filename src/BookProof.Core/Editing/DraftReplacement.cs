@@ -26,10 +26,10 @@ public sealed partial class EditingSession
 {
     public DraftReplacementPlan PreviewReplacement( IReadOnlyList<SourceSearchMatch> matches, string replacement )
     {
-        var book = Project.After ?? throw new InvalidOperationException( "Open an editable revision EPUB first." );
+        var book = Project.After ?? throw new InvalidOperationException( ErrorText.OpenAnEditableRevisionEPUBFirst );
         if ( matches.Count == 0 )
         {
-            throw new InvalidOperationException( "Select a revision search result first." );
+            throw new InvalidOperationException( ErrorText.SelectARevisionSearchResultFirst );
         }
 
         var edits = new List<DraftReplacementEdit>();
@@ -37,18 +37,18 @@ public sealed partial class EditingSession
         {
             if ( group.Any( hit => hit.Document.ReadOnly || hit.Document.Side != BookSide.Revision ) )
             {
-                throw new InvalidOperationException( "Replacement is available only for editable revision content." );
+                throw new InvalidOperationException( ErrorText.ReplacementIsAvailableOnlyForEditableRevisionContent );
             }
 
             var buffer = Open( BookSide.Revision, group.Key );
             if ( buffer.ReadOnly )
             {
-                throw new InvalidOperationException( "This resource is read only: " + group.Key );
+                throw new InvalidOperationException( ErrorText.Format( ErrorText.ThisResourceIsReadOnly, group.Key ) );
             }
 
             if ( group.Any( hit => hit.Document.Source != buffer.Draft ) )
             {
-                throw new InvalidOperationException( "The source changed since search. Run Find again: " + group.Key );
+                throw new InvalidOperationException( ErrorText.Format( ErrorText.TheSourceChangedSinceSearchRunFindAgain, group.Key ) );
             }
 
             var source = buffer.Draft;
@@ -59,24 +59,24 @@ public sealed partial class EditingSession
             {
                 if ( hit.UsesRegex && HasRegexSubstitution( replacement ) )
                 {
-                    throw new InvalidOperationException( "Regex capture/context substitutions are not supported in replacement text. Use a literal replacement without $1, ${name}, $&, $$ or related substitution syntax." );
+                    throw new InvalidOperationException( ErrorText.RegexCaptureContextSubstitutionsAreNotSupportedInReplacement );
                 }
 
                 if ( hit.Offset < 0 || hit.Length < 0 || hit.Offset > source.Length - hit.Length || hit.Offset + hit.Length > end || !seen.Add( ( hit.Offset, hit.Length ) ) )
                 {
-                    throw new InvalidOperationException( "Overlapping or invalid replacement ranges in " + group.Key );
+                    throw new InvalidOperationException( ErrorText.Format( ErrorText.OverlappingOrInvalidReplacementRangesIn, group.Key ) );
                 }
 
                 if ( hit.Selection is { } selection )
                 {
                     if ( selection.Anchor.Path != group.Key || selection.Active.Path != group.Key )
                     {
-                        throw new InvalidOperationException( "A replacement cannot cross XHTML file boundaries. Replace each file separately." );
+                        throw new InvalidOperationException( ErrorText.AReplacementCannotCrossXHTMLFileBoundariesReplaceEach );
                     }
 
                     if ( hit.TextRanges is not { Count: > 0 } ranges )
                     {
-                        throw new InvalidOperationException( "This rendered match includes a generated separator or an unsupported/partial text boundary. Select complete text within a file and retry." );
+                        throw new InvalidOperationException( ErrorText.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn );
                     }
 
                     var first = true;
@@ -84,7 +84,7 @@ public sealed partial class EditingSession
                     {
                         if ( range.Offset < hit.Offset || range.Length < 0 || range.Offset > source.Length - range.Length || range.Offset + range.Length > hit.Offset + hit.Length || source.AsSpan( range.Offset, range.Length ).Contains( '<' ) )
                         {
-                            throw new InvalidOperationException( "The rendered text range is not safely mapped. Run Find again." );
+                            throw new InvalidOperationException( ErrorText.TheRenderedTextRangeIsNotSafelyMappedRun );
                         }
 
                         spans.Add( ( range.Offset, range.Length, first ? WebUtility.HtmlEncode( replacement ) : "" ) );
@@ -105,12 +105,12 @@ public sealed partial class EditingSession
             {
                 if ( span.Offset < cursor || !seen.Add( ( span.Offset, span.Length ) ) )
                 {
-                    throw new InvalidOperationException( "Overlapping rendered text ranges in " + group.Key );
+                    throw new InvalidOperationException( ErrorText.Format( ErrorText.OverlappingRenderedTextRangesIn, group.Key ) );
                 }
 
                 if ( SplitsScalar( source, span.Offset ) || SplitsScalar( source, span.Offset + span.Length ) )
                 {
-                    throw new InvalidOperationException( "Replacement cannot split a Unicode scalar. Adjust the regex to match complete characters." );
+                    throw new InvalidOperationException( ErrorText.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex );
                 }
 
                 builder.Append( source, cursor, span.Offset - cursor );
@@ -142,7 +142,7 @@ public sealed partial class EditingSession
     {
         if ( !ReferenceEquals( plan.Owner, this ) || !ReferenceEquals( plan.Book, Project.After ) )
         {
-            throw new InvalidOperationException( "The revision changed. Preview replacement again." );
+            throw new InvalidOperationException( ErrorText.TheRevisionChangedPreviewReplacementAgain );
         }
 
         var buffers = plan.Edits.Select( edit => ( Edit: edit, Buffer: Open( BookSide.Revision, edit.Path ) ) ).ToArray();
@@ -150,7 +150,7 @@ public sealed partial class EditingSession
         {
             if ( buffer.ReadOnly || buffer.Draft != edit.Before )
             {
-                throw new InvalidOperationException( "The source changed. Nothing was replaced; preview again: " + edit.Path );
+                throw new InvalidOperationException( ErrorText.Format( ErrorText.TheSourceChangedNothingWasReplacedPreviewAgain, edit.Path ) );
             }
         }
         foreach ( var ( edit, buffer ) in buffers )

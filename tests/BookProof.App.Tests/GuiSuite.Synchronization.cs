@@ -18,9 +18,9 @@ internal sealed partial class GuiSuite
             foreach ( var ( id, group ) in new[]
             {
                 ( "sync-books", SyncPanes.Books ),
-        ( "sync-pdf-original", SyncPanes.Pdf | SyncPanes.Original ),
-        ( "sync-pdf-revision", SyncPanes.Pdf | SyncPanes.Revision ),
-        ( "sync-all", SyncPanes.All )
+                ( "sync-pdf-original", SyncPanes.Pdf | SyncPanes.Original ),
+                ( "sync-pdf-revision", SyncPanes.Pdf | SyncPanes.Revision ),
+                ( "sync-all", SyncPanes.All )
             } )
             {
                 Pump( studio.ExecuteAsync( id ) );
@@ -113,7 +113,7 @@ internal sealed partial class GuiSuite
             foreach ( var ( group, leaderSide, excludedSide ) in new[]
             {
                 ( "sync-pdf-revision", BookSide.Revision, BookSide.Original ),
-        ( "sync-pdf-original", BookSide.Original, BookSide.Revision )
+                ( "sync-pdf-original", BookSide.Original, BookSide.Revision )
             } )
             {
                 studio.ActivateBookSource( excludedSide, excludedSide == BookSide.Original ? "original.html" : "book.xhtml" );

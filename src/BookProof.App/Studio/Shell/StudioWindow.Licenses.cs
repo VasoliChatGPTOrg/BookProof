@@ -24,12 +24,8 @@ public sealed partial class StudioWindow
         var dialog = new Window
         {
             Title = UiText.BookProofLicensesAndNotices,
-            Width = 820,
-            Height = 640,
-            MinWidth = 480,
-            MinHeight = 320,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes = { "studio" },
+            Classes = { "studio", "studio-licenses-dialog" },
             Content = tabs
         };
         await dialog.ShowDialog( this );

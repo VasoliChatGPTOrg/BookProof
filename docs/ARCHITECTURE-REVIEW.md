@@ -5,7 +5,7 @@ The original review judged domain boundaries stronger than
 UI ownership, with moderate overall health (approximately 6/10 by engineering
 judgment). Its historical assessment remains in that commit. This follow-up
 records implemented changes and remaining debt without completing backlog feature IDs.
-The current continuation starts from `7bde2ae`: validation ownership, currency and presentation.
+The current continuation starts from `4859801`: markup vocabulary, localized errors and theme geometry.
 **The requested 20% application-code reduction has not been achieved.**
 Explicit ownership, validation, localization resources and generated accessors add
 code/data. Removing duplication has not offset that addition. No feature removal, minification or source relocation
@@ -34,7 +34,9 @@ is counted as a reduction.
 | Configuration and DI | A per-workspace composition root injects analysis, search, native PDF cache and validated options. Embedded defaults support a standalone EXE; an optional adjacent JSON file overrides individual values. Startup rejects invalid dimensions, timing and render limits. |
 | Status presentation | DocumentStatusText and ValidationStatusText format localized identity/status data. Typed validation phases preserve missing/failed/pending/draft/stale priority; the Window only updates its owned controls. Problem filtering and icons depend on typed severity, never translated labels. |
 | Validation ownership | ValidationCheck freezes one findings enumeration and caches counts. A shared export-blocking rule and first-error selection replace repeated queries and the mutable export-block flag. Analysis currency checks resource, document and metadata revisions for both navigation and JSON reports, including same-instance edits. Live checks stream against captured stamps without allocating replacement arrays. |
-| Localization | 564 neutral English RESX entries supply static UI text, command metadata and status/error templates. Generated typed accessors are checked for drift. ResourceManager provides culture fallback; legacy dynamic messages remain open. |
+| Localization | App has 689 neutral English entries; Core has 142 error/recovery templates. Both use generated typed accessors, checked templates and ResourceManager fallback. Exception parameters and existing English output remain compatible. Inspection captions and nested status fragments remain open. |
+| Markup vocabulary | Canonical HTML/EPUB elements, attributes, XML namespaces and CSS names replace repeated literals. Frozen/immutable grammar groups compose shared classifications while preserving different editing, Design, projection, style and completion policies. |
+| Theme geometry | StudioLayout.axaml owns 46 window metrics across 15 roles plus shared control geometry. DynamicResource replaces constructor defaults; native actual/user/saved bounds retain priority. Floating placement reads theme defaults before monitor fitting. Main-window startup geometry still uses validated JSON. |
 | Source organization | App components use module namespaces; Window partials use seven functional subfolders. Core files are grouped by domain while preserving public namespaces. No source folder has more than ten C# files; CI guards a twelve-file maximum. Physical moves do not establish new architectural boundaries. |
 | Shared imports | Four UI framework/domain imports removed 187 repeated directives earlier. Module imports now expose the grouped desktop components; native editor aliases remain explicit. |
 | Modern C# | Semantic null-check modernization preserves supported equality behavior. Ordinary property storage already uses `field`; Avalonia styled-property accessors retain GetValue/SetValue for bindings and themes. Crash report construction uses raw interpolation with stable diagnostic field constants and preserves exact exception text. |
@@ -55,24 +57,23 @@ Run `python3 scripts/measure_codebase.py --baseline 9c505b3`; pass `--dotnet` or
 `BOOKPROOF_DOTNET` when required. Tests prove that descriptive names and minification
 do not reduce tokens, and externalized resources/configuration stay in scope.
 
-| Application metric | Original `9c505b3` | Previous `7bde2ae` | Current |
+| Application metric | Original `9c505b3` | Previous `4859801` | Current |
 |---|---:|---:|---:|
-| Total syntax tokens | 162,485 | 181,348 | 183,172 |
-| C#/AXAML tokens | 162,485 | 171,170 | 172,329 |
-| RESX/configuration tokens | 0 | 10,178 | 10,843 |
-| Nonblank source/data lines | 10,537 | 24,503 | 24,751 |
+| Total syntax tokens | 162,485 | 183,172 | 195,769 |
+| C#/AXAML tokens | 162,485 | 172,329 | 179,815 |
+| RESX/configuration tokens | 0 | 10,843 | 15,954 |
+| Nonblank source/data lines | 10,537 | 24,751 | 26,195 |
 | 95th-percentile tokens/code line | 46 | 24 | 24 |
 | Maximum tokens/code line | 141 | 97 | 97 |
-| Code lines above 40 tokens | 769 | 235 | 228 |
+| Code lines above 40 tokens | 769 | 228 | 235 |
 
-This continuation adds 1,824 tokens (1.01%): 1,159 C#/AXAML and 665 resource tokens.
-Immutable findings, typed validation phases and localized dynamic status templates
-add explicit code/data while removing duplicated checks, severity mapping and a
-mutable blocking flag. Shared input-path collection replaces duplicate export lists.
-The total is 12.73% above the original baseline. **The 20% reduction target remains
-unmet.** Better boundaries and a stale-result bug fix do not imply size reduction.
-No implementation is moved outside the measured scope, and formatting/identifier
-shortening receive no credit.
+This continuation adds 12,597 tokens (6.88%): 7,486 C#/AXAML and 5,111 resource/configuration
+tokens. Canonical protocol names, localization accessors/templates and
+dynamic theme setters add explicit code/data while removing duplicate classifications
+and hardcoded constructor metrics. The total is 20.48% above the original baseline.
+**The 20% reduction target remains unmet.** This round improves central ownership and
+skin/localization support; it does not reduce size. No implementation is moved outside
+the measured scope, and formatting/identifier shortening receive no credit.
 
 ## Style and toolchain
 
@@ -133,9 +134,12 @@ previous commits; they are not current benchmark guarantees.
 - [x] Unify validation phases, immutable finding counts, export blocking and source currency.
 - [x] Reject same-instance stale findings and mark their exported reports stale without altering drafts.
 - [x] Separate localized validation/problem presentation from raw severity contracts.
-- [ ] Finish the legacy literal/policy audit: dynamic validation/synchronization messages,
-  remaining domain diagnostics, command/control IDs and view/persistence geometry still need
-  localization, typed models or appropriately scoped named constants. Do not localize
+- [x] Centralize HTML/CSS/XML vocabulary and immutable structural groups.
+- [x] Move application exception messages and domain recovery warnings into localization catalogs.
+- [x] Move dialog/floating-window defaults and shared builder metrics into theme resources.
+- [ ] Finish the legacy literal/policy audit: inspection captions, nested status fragments,
+  remaining behavioral limits, command/control IDs, inner-control geometry and persisted-data
+  recovery defaults still need localization, typed models or appropriately scoped constants. Do not localize
   protocol tokens or move genuine book data into UI resources.
 - [ ] Reduce application syntax tokens by 20% from the original cleanup start (162,485 to 129,988 or fewer).
 - [ ] Decompose the document workspace further. `StudioWindow` still owns rendering,
@@ -157,12 +161,12 @@ preservation contracts, not the absence of all architectural debt.
 
 ## Verification
 
-The strict C# 15 Release build passes without warnings/errors: 138 Core, 236
-native GUI, 4 packaging and 23 CI policy/measurement/style checks pass, along with
+The strict C# 15 Release build passes without warnings/errors: 140 Core, 239
+native GUI, 4 packaging and 24 CI policy/measurement/style checks pass, along with
 the formatter, runner parser, actionlint, icons and generated checklist. An isolated
 compiler-policy probe rejects an intentional nullable dereference as CS8602
-in an isolated project importing the shared props. All 498 local Markdown links resolve after source moves.
-The earlier projection-only round also compared the `ae92b36` implementation in
+in an isolated project importing the shared props. All 500 local Markdown links resolve.
+This round also compared the `ae92b36` implementation in
 624 combinations: text, tokens, styled segments, blocks, pages, reference maps and
 annotations match. The committed regression exercises all 24 scope/option combinations.
 The preceding configuration round verified a self-contained Linux single-file publish from a

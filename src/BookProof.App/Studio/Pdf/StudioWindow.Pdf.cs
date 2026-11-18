@@ -110,9 +110,9 @@ public sealed partial class StudioWindow
                         new TextBlock
                 {
                     Text = UiText.OpenTheOriginalScannedPDFToCompareAllThree,
-            TextWrapping = TextWrapping.Wrap
+                    TextWrapping = TextWrapping.Wrap
                 },
-        Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" )
+                        Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" )
                     }
                 } );
         _livePdfZoom = State.PdfView.Zoom;
@@ -410,7 +410,7 @@ public sealed partial class StudioWindow
 
         if ( _livePdfRenderStatus is null )
             return;
-        _livePdfRenderStatus.Text = _livePdfRendering ? $"Rendering PDF page {Session.Project.PdfPage}…" : _livePdfRenderError;
+        _livePdfRenderStatus.Text = _livePdfRendering ? UiText.Format( UiText.RenderingPDFPage, Session.Project.PdfPage ) : _livePdfRenderError;
         _livePdfRenderStatus.IsVisible = _livePdfRendering || _livePdfRenderError is not null;
         Avalonia.Automation.AutomationProperties.SetName( _livePdfRenderStatus, _livePdfRenderStatus.Text ?? "" );
     }

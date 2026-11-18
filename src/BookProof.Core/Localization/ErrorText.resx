@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AReplacementCannotCrossXHTMLFileBoundariesReplaceEach" xml:space="preserve">
+    <value>A replacement cannot cross XHTML file boundaries. Replace each file separately.</value>
+  </data>
+  <data name="ARetainedProjectAttachmentConflictsWithACurrentEntry" xml:space="preserve">
+    <value>A retained project attachment conflicts with a current entry: {0}</value>
+  </data>
+  <data name="AStyleNeedsANameOfAtMost100" xml:space="preserve">
+    <value>A style needs a name of at most 100 characters and a stable ID.</value>
+  </data>
+  <data name="AStyleNeedsASingleValidClassToken" xml:space="preserve">
+    <value>A style needs a single valid class token.</value>
+  </data>
+  <data name="AnEPUBContentDocumentMustHaveAnHtmlRoot" xml:space="preserve">
+    <value>An EPUB content document must have an html root in the XHTML namespace.</value>
+  </data>
+  <data name="AnXMLTagIsIncomplete" xml:space="preserve">
+    <value>An XML tag is incomplete.</value>
+  </data>
+  <data name="AnotherNamedStyleAlreadyOwnsThisClass" xml:space="preserve">
+    <value>Another named style already owns this class.</value>
+  </data>
+  <data name="ApplyOrDiscardDraftsBeforeReplacingABook" xml:space="preserve">
+    <value>Apply or discard drafts before replacing a book.</value>
+  </data>
+  <data name="ApplyOrDiscardDraftsBeforeUndoRedo" xml:space="preserve">
+    <value>Apply or discard drafts before Undo/Redo.</value>
+  </data>
+  <data name="ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences" xml:space="preserve">
+    <value>Apply or discard source drafts before correcting differences.</value>
+  </data>
+  <data name="BufferBelongsToAnotherSession" xml:space="preserve">
+    <value>Buffer belongs to another session.</value>
+  </data>
+  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
+    <value>CSS-escaped URLs require explicit resource navigation in Book.</value>
+  </data>
+  <data name="CalibrationAnchorAmbiguous" xml:space="preserve">
+    <value>Calibration anchor identity is ambiguous.</value>
+  </data>
+  <data name="CannotLocateTheExactSourceTagCleanupWasCancelled" xml:space="preserve">
+    <value>Cannot locate the exact source tag; cleanup was cancelled.</value>
+  </data>
+  <data name="CannotResolveTheExportPath" xml:space="preserve">
+    <value>Cannot resolve the export path: {0}</value>
+  </data>
+  <data name="ChooseAColumnWithinTheSelectedSourceLine" xml:space="preserve">
+    <value>Choose a column within the selected source line.</value>
+  </data>
+  <data name="ChooseAJsonDestinationForTheValidationReport" xml:space="preserve">
+    <value>Choose a .json destination for the validation report.</value>
+  </data>
+  <data name="ChooseALineWithinTheCurrentSource" xml:space="preserve">
+    <value>Choose a line within the current source.</value>
+  </data>
+  <data name="ChooseANonemptySupportedInlineElementToUnwrap" xml:space="preserve">
+    <value>Choose a nonempty supported inline element to unwrap.</value>
+  </data>
+  <data name="ChooseASupportedInlineWrapper" xml:space="preserve">
+    <value>Choose a supported inline wrapper.</value>
+  </data>
+  <data name="ChooseAnEPUBHTMLOrXHTMLFile" xml:space="preserve">
+    <value>Choose an EPUB, HTML or XHTML file.</value>
+  </data>
+  <data name="ChooseAnEpubDestinationForTheReviewedCopy" xml:space="preserve">
+    <value>Choose an .epub destination for the reviewed copy.</value>
+  </data>
+  <data name="ChooseAnXHTMLElementOrTheCurrentXHTMLDocument" xml:space="preserve">
+    <value>Choose an XHTML element or the current XHTML document.</value>
+  </data>
+  <data name="ChooseTagInheritOrUnknownLanguage" xml:space="preserve">
+    <value>Choose Tag, Inherit or Unknown language.</value>
+  </data>
+  <data name="CleanupWouldChangeTextContentSourceWasRetained" xml:space="preserve">
+    <value>Cleanup would change text content; source was retained.</value>
+  </data>
+  <data name="CompatibilityCopyRequired" xml:space="preserve">
+    <value>Save a compatibility copy with a different filename. The original project is protected from overwrite.</value>
+  </data>
+  <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
+    <value>Document exceeds the 64 MiB limit.</value>
+  </data>
+  <data name="DraftConflictIn" xml:space="preserve">
+    <value>Draft conflict in {0}</value>
+  </data>
+  <data name="DraftConflictInReloadOrDiscardTheDraft" xml:space="preserve">
+    <value>Draft conflict in {0}; reload or discard the draft.</value>
+  </data>
+  <data name="DraftHistoryNoLongerMatchesTheSource" xml:space="preserve">
+    <value>Draft history no longer matches the source.</value>
+  </data>
+  <data name="DuplicateEPUBResource" xml:space="preserve">
+    <value>Duplicate EPUB resource: {0}</value>
+  </data>
+  <data name="DuplicateResource" xml:space="preserve">
+    <value>Duplicate resource: {0}</value>
+  </data>
+  <data name="EPUBExceedsTheDecompressedSizeLimit" xml:space="preserve">
+    <value>EPUB exceeds the decompressed size limit.</value>
+  </data>
+  <data name="EPUBHasNoReadableXHTMLDocumentsInItsSpine" xml:space="preserve">
+    <value>EPUB has no readable XHTML documents in its spine.</value>
+  </data>
+  <data name="EPUBIsMissingMETAINFContainerXml" xml:space="preserve">
+    <value>EPUB is missing META-INF/container.xml.</value>
+  </data>
+  <data name="EPUBPackageFileIsMissing" xml:space="preserve">
+    <value>EPUB package file is missing.</value>
+  </data>
+  <data name="EPUBPackagePathIsMissing" xml:space="preserve">
+    <value>EPUB package path is missing.</value>
+  </data>
+  <data name="EPUBSourceRequiresAnHtmlRootInTheXHTML" xml:space="preserve">
+    <value>EPUB source requires an html root in the XHTML namespace.</value>
+  </data>
+  <data name="ExportEPUBRequiresARevisionEPUB" xml:space="preserve">
+    <value>Export EPUB requires a revision EPUB.</value>
+  </data>
+  <data name="ExportMustCreateASeparateReviewedCopyChooseA" xml:space="preserve">
+    <value>Export must create a separate reviewed copy. Choose a different path from the original, revision, PDF, or project input.</value>
+  </data>
+  <data name="FileExceedsThe512MiBInputLimit" xml:space="preserve">
+    <value>File exceeds the 512 MiB input limit.</value>
+  </data>
+  <data name="FixTheXHTMLDraftBeforeApplyingAParagraphStyle" xml:space="preserve">
+    <value>Fix the XHTML draft before applying a paragraph style.</value>
+  </data>
+  <data name="FormattingWouldChangeXMLContentSourceWasRetained" xml:space="preserve">
+    <value>Formatting would change XML content; source was retained.</value>
+  </data>
+  <data name="InvalidAbsoluteEPUBPath" xml:space="preserve">
+    <value>Invalid absolute EPUB path.</value>
+  </data>
+  <data name="InvalidLanguageTag" xml:space="preserve">
+    <value>Enter a well-formed BCP 47 language tag, such as sr-Latn, sr-Cyrl or en-GB. Use Inherit or Unknown for an empty language setting.</value>
+  </data>
+  <data name="InvalidProfile" xml:space="preserve">
+    <value>Invalid profile.</value>
+  </data>
+  <data name="InvalidProjectManifest" xml:space="preserve">
+    <value>Invalid project manifest.</value>
+  </data>
+  <data name="InvalidWorkspaceSettings" xml:space="preserve">
+    <value>Invalid workspace settings; default views were restored.</value>
+  </data>
+  <data name="LanguageEditingRequiresOneXHTMLDocumentRoot" xml:space="preserve">
+    <value>Language editing requires one XHTML document root.</value>
+  </data>
+  <data name="LanguageTagsAreLimitedTo255Characters" xml:space="preserve">
+    <value>Language tags are limited to 255 characters.</value>
+  </data>
+  <data name="LineColumn" xml:space="preserve">
+    <value>Line {0}, column {1}: {2}</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="MissingBook" xml:space="preserve">
+    <value>Missing book: {0}</value>
+  </data>
+  <data name="MissingSpineDocument" xml:space="preserve">
+    <value>Missing spine document: {0}</value>
+  </data>
+  <data name="NamedStylesCanOnlyChangeTheRevisionEPUB" xml:space="preserve">
+    <value>Named styles can only change the revision EPUB.</value>
+  </data>
+  <data name="NeedsAnXHTMLHeadForItsStylesheetLink" xml:space="preserve">
+    <value>{0} needs an XHTML head for its stylesheet link.</value>
+  </data>
+  <data name="NonnumericLabelRequiresCalibration" xml:space="preserve">
+    <value>A nonnumeric printed label requires calibration.</value>
+  </data>
+  <data name="NotABookProofProject" xml:space="preserve">
+    <value>Not a BookProof project.</value>
+  </data>
+  <data name="OnlyHTMLXHTMLContentDocumentsCanBeEdited" xml:space="preserve">
+    <value>Only HTML/XHTML content documents can be edited.</value>
+  </data>
+  <data name="OnlyReferencesToResourcesInThisLoadedBookCan" xml:space="preserve">
+    <value>Only references to resources in this loaded book can be opened here.</value>
+  </data>
+  <data name="OpenABookFirst" xml:space="preserve">
+    <value>Open a book first.</value>
+  </data>
+  <data name="OpenARevisionEPUBFirst" xml:space="preserve">
+    <value>Open a revision EPUB first.</value>
+  </data>
+  <data name="OpenARevisionFirst" xml:space="preserve">
+    <value>Open a revision first.</value>
+  </data>
+  <data name="OpenAnEditableRevisionEPUBFirst" xml:space="preserve">
+    <value>Open an editable revision EPUB first.</value>
+  </data>
+  <data name="OverlappingOrInvalidReplacementRangesIn" xml:space="preserve">
+    <value>Overlapping or invalid replacement ranges in {0}</value>
+  </data>
+  <data name="OverlappingRenderedTextRangesIn" xml:space="preserve">
+    <value>Overlapping rendered text ranges in {0}</value>
+  </data>
+  <data name="PhysicalPdfIndexRequired" xml:space="preserve">
+    <value>The mapping does not produce a positive physical PDF index.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
+    <value>Place the caret inside a complete CSS url(...) or quoted @import reference.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
+    <value>Place the caret inside a complete href, src, poster or data attribute value.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
+    <value>Place the caret inside a complete local resource reference value.</value>
+  </data>
+  <data name="PlaceTheCaretInsideAnXHTMLElementOrSelect" xml:space="preserve">
+    <value>Place the caret inside an XHTML element or select its content.</value>
+  </data>
+  <data name="PlaceTheCaretInsideAnXMLElementOrTag" xml:space="preserve">
+    <value>Place the caret inside an XML element or tag.</value>
+  </data>
+  <data name="ProjectComparisonScopeIsUnsupportedTheProjectHasNot" xml:space="preserve">
+    <value>Project comparison scope is unsupported. The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectContainsADuplicateArchiveEntry" xml:space="preserve">
+    <value>Project contains a duplicate archive entry: {0}</value>
+  </data>
+  <data name="ProjectContainsANoncanonicalArchivePath" xml:space="preserve">
+    <value>Project contains a noncanonical archive path: {0}</value>
+  </data>
+  <data name="ProjectExceedsTheDecompressedSizeLimit" xml:space="preserve">
+    <value>Project exceeds the decompressed size limit.</value>
+  </data>
+  <data name="ProjectManifestContainsADuplicateField" xml:space="preserve">
+    <value>Project manifest contains a duplicate field: {0}</value>
+  </data>
+  <data name="ProjectManifestIsIncompatibleOrMalformedAtTheProject" xml:space="preserve">
+    <value>Project manifest is incompatible or malformed at {0}. The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectPageMappingContainsANullCalibrationAnchorThe" xml:space="preserve">
+    <value>Project page mapping contains a null calibration anchor. The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectReviewStateIsMissingOrInvalidOptionsProfile" xml:space="preserve">
+    <value>Project review state is missing or invalid (Options, Profile, Mapping or Reviewed). The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectValidationProfileIsInvalidTheProjectHasNot" xml:space="preserve">
+    <value>Project validation profile is invalid: {0} The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectVersionIsMissingOrInvalidBookProofSupportsProject" xml:space="preserve">
+    <value>Project version is missing or invalid. BookProof supports project versions 1 and 2.</value>
+  </data>
+  <data name="ProjectVersionIsUnsupportedThisBookProofSupportsVersions1" xml:space="preserve">
+    <value>Project version {0} is unsupported. This BookProof supports versions 1 and 2. Open it with a compatible BookProof version; the file and current workspace are unchanged.</value>
+  </data>
+  <data name="ProjectionTraversalRequiresADocument" xml:space="preserve">
+    <value>Projection traversal requires a document.</value>
+  </data>
+  <data name="ReferenceTargetIsNotAResourceInThisLoaded" xml:space="preserve">
+    <value>Reference target is not a resource in this loaded book: {0}</value>
+  </data>
+  <data name="RegexCaptureContextSubstitutionsAreNotSupportedInReplacement" xml:space="preserve">
+    <value>Regex capture/context substitutions are not supported in replacement text. Use a literal replacement without $1, ${{name}}, $&amp;, $$ or related substitution syntax.</value>
+  </data>
+  <data name="RenameWithinSupportedInlineTagsOrWithinParagraphHeading" xml:space="preserve">
+    <value>Rename within supported inline tags or within paragraph/heading tags. Structural containers and foreign elements require explicit source editing.</value>
+  </data>
+  <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
+    <value>Replacement cannot split a Unicode scalar. Adjust the regex to match complete characters.</value>
+  </data>
+  <data name="ReplacementIsAvailableOnlyForEditableRevisionContent" xml:space="preserve">
+    <value>Replacement is available only for editable revision content.</value>
+  </data>
+  <data name="ResourceContentMustBeInitialized" xml:space="preserve">
+    <value>Resource content must be initialized.</value>
+  </data>
+  <data name="ResourceNoLongerExists" xml:space="preserve">
+    <value>Resource no longer exists: {0}</value>
+  </data>
+  <data name="ResourcePathEscapesTheBook" xml:space="preserve">
+    <value>Resource path escapes the book.</value>
+  </data>
+  <data name="SelectARevisionSearchResultFirst" xml:space="preserve">
+    <value>Select a revision search result first.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLContentDocument" xml:space="preserve">
+    <value>Select an HTML/XHTML content document.</value>
+  </data>
+  <data name="SelectAnXHTMLParagraph" xml:space="preserve">
+    <value>Select an XHTML paragraph.</value>
+  </data>
+  <data name="SelectSourceContentToWrapFirst" xml:space="preserve">
+    <value>Select source content to wrap first.</value>
+  </data>
+  <data name="SourceMarkerAmbiguous" xml:space="preserve">
+    <value>Source marker identity is ambiguous.</value>
+  </data>
+  <data name="SourceMarkerMissing" xml:space="preserve">
+    <value>Source marker is missing.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitBothLanguageAttributes" xml:space="preserve">
+    <value>The active profile does not permit both language attributes on this element. Inherit can remove existing language attributes.</value>
+  </data>
+  <data name="TheDocumentChangedWhileApplyingTheStyleYourDrafts" xml:space="preserve">
+    <value>The document changed while applying the style. Your drafts are retained; select the paragraph and retry.</value>
+  </data>
+  <data name="TheDocumentLanguageTargetIsOutOfDate" xml:space="preserve">
+    <value>The document-language target is out of date.</value>
+  </data>
+  <data name="TheFragmentIDIsAmbiguousInTheCurrentTarget" xml:space="preserve">
+    <value>The fragment ID is ambiguous in the current target source: {0}</value>
+  </data>
+  <data name="TheFragmentIDIsMissingInTheCurrentTarget" xml:space="preserve">
+    <value>The fragment ID is missing in the current target source: {0}</value>
+  </data>
+  <data name="TheGeneratedNamedStylesheetWasChangedOutsideTheStyle" xml:space="preserve">
+    <value>The generated named stylesheet was changed outside the style editor; preserve and review it in source before editing styles: {0}</value>
+  </data>
+  <data name="TheLanguageTargetIsNoLongerAvailable" xml:space="preserve">
+    <value>The language target is no longer available.</value>
+  </data>
+  <data name="TheNamedStyleNoLongerExists" xml:space="preserve">
+    <value>The named style no longer exists.</value>
+  </data>
+  <data name="TheNamedStylesCatalogIsDamaged" xml:space="preserve">
+    <value>The named styles catalog is damaged: {0}</value>
+  </data>
+  <data name="TheOriginalIsReadOnly" xml:space="preserve">
+    <value>The original is read only.</value>
+  </data>
+  <data name="TheParagraphSelectionIsStaleSelectItAgain" xml:space="preserve">
+    <value>The paragraph selection is stale; select it again.</value>
+  </data>
+  <data name="TheProjectManifestMustBeAJSONObject" xml:space="preserve">
+    <value>The project manifest must be a JSON object.</value>
+  </data>
+  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
+    <value>The reference attribute is duplicated; use an unambiguous reference.</value>
+  </data>
+  <data name="TheRenderedTextRangeIsNotSafelyMappedRun" xml:space="preserve">
+    <value>The rendered text range is not safely mapped. Run Find again.</value>
+  </data>
+  <data name="TheReportMustUseADifferentPathFromThe" xml:space="preserve">
+    <value>The report must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
+  <data name="TheRevisionChangedPreviewReplacementAgain" xml:space="preserve">
+    <value>The revision changed. Preview replacement again.</value>
+  </data>
+  <data name="TheRevisionChangedWhileApplyingDraftsRetryWithThe" xml:space="preserve">
+    <value>The revision changed while applying drafts; retry with the current book.</value>
+  </data>
+  <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
+    <value>The revision must be an EPUB.</value>
+  </data>
+  <data name="TheSelectedParagraphNoLongerExists" xml:space="preserve">
+    <value>The selected paragraph no longer exists.</value>
+  </data>
+  <data name="TheSelectionSplitsAUnicodeCharacter" xml:space="preserve">
+    <value>The selection splits a Unicode character.</value>
+  </data>
+  <data name="TheSessionChangedWhileCorrectingTheDifferenceYourCurrent" xml:space="preserve">
+    <value>The session changed while correcting the difference. Your current work is retained; compare again.</value>
+  </data>
+  <data name="TheSessionChangedWhileRestoringHistoryYourCurrentWork" xml:space="preserve">
+    <value>The session changed while restoring history. Your current work is retained.</value>
+  </data>
+  <data name="TheSourceChangedNothingWasReplacedPreviewAgain" xml:space="preserve">
+    <value>The source changed. Nothing was replaced; preview again: {0}</value>
+  </data>
+  <data name="TheSourceChangedReopenTheLanguageDialogForThe" xml:space="preserve">
+    <value>The source changed. Reopen the language dialog for the current target.</value>
+  </data>
+  <data name="TheSourceChangedSinceSearchRunFindAgain" xml:space="preserve">
+    <value>The source changed since search. Run Find again: {0}</value>
+  </data>
+  <data name="TheSourceSelectionIsOutOfDate" xml:space="preserve">
+    <value>The source selection is out of date.</value>
+  </data>
+  <data name="TheValidationProfileIsMissing" xml:space="preserve">
+    <value>The validation profile is missing {0}.</value>
+  </data>
+  <data name="ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected" xml:space="preserve">
+    <value>This change crosses XHTML document boundaries. Edit the affected documents separately.</value>
+  </data>
+  <data name="ThisChangeIsStaleCompareAgain" xml:space="preserve">
+    <value>This change is stale; compare again.</value>
+  </data>
+  <data name="ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe" xml:space="preserve">
+    <value>This change only affects generated block separators. Edit the surrounding text instead.</value>
+  </data>
+  <data name="ThisElementContainsBlockOrUnsupportedContentRenameIt" xml:space="preserve">
+    <value>This element contains block or unsupported content; rename it explicitly in source.</value>
+  </data>
+  <data name="ThisRenderedMatchIncludesAGeneratedSeparatorOrAn" xml:space="preserve">
+    <value>This rendered match includes a generated separator or an unsupported/partial text boundary. Select complete text within a file and retry.</value>
+  </data>
+  <data name="ThisResourceIsReadOnly" xml:space="preserve">
+    <value>This resource is read only: {0}</value>
+  </data>
+  <data name="ThisSourceDeclaresABaseURIUseBookTo" xml:space="preserve">
+    <value>This source declares a base URI. Use Book to navigate its resources; relative resolution is not assumed.</value>
+  </data>
+  <data name="UnsupportedDockingSettings" xml:space="preserve">
+    <value>Unsupported docking settings; safe tool defaults were restored. Save a compatibility copy.</value>
+  </data>
+  <data name="UnsupportedParagraphStyleTag" xml:space="preserve">
+    <value>Unsupported paragraph style tag.</value>
+  </data>
+  <data name="UnsupportedSavedLayout" xml:space="preserve">
+    <value>Unsupported saved workspace layout; safe defaults were restored for that layout.</value>
+  </data>
+  <data name="UnsupportedValue" xml:space="preserve">
+    <value>Unsupported {0} value: {1}</value>
+  </data>
+  <data name="UnsupportedWorkspaceSettings" xml:space="preserve">
+    <value>Unsupported workspace settings version; default views were restored.</value>
+  </data>
+  <data name="UnwrapOnlySupportedPhrasingContentInACompatibleParent" xml:space="preserve">
+    <value>Unwrap only supported phrasing content in a compatible parent.</value>
+  </data>
+  <data name="UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses" xml:space="preserve">
+    <value>Unwrap would remove attributes such as IDs, language, classes or references. Edit these explicitly in source first.</value>
+  </data>
+  <data name="UseAnExplicitLocalReferenceWithoutLeadingOrTrailing" xml:space="preserve">
+    <value>Use an explicit local reference without leading or trailing whitespace.</value>
+  </data>
+  <data name="WorkspaceSettingsCouldNotBeFullyRestoredSaveA" xml:space="preserve">
+    <value>Workspace settings could not be fully restored. Save a compatibility copy with a different filename; the original project must remain unchanged.</value>
+  </data>
+  <data name="WrapOnlyCompletePhrasingContentInsideTheXHTMLBody" xml:space="preserve">
+    <value>Wrap only complete phrasing content inside the XHTML body; block or unsupported elements require explicit source editing.</value>
+  </data>
+</root>

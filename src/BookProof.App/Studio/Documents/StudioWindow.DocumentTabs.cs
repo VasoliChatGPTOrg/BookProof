@@ -148,7 +148,7 @@ public sealed partial class StudioWindow
 
             _focusRestoredDocument = true;
             await RefreshLiveAsync( false );
-            GlobalStatus.Text = "Closed " + location.Path + " · EPUB resource retained";
+            GlobalStatus.Text = UiText.Format( UiText.ClosedEPUBResourceRetained, location.Path );
         }
         catch ( Exception ex )
         {
@@ -166,13 +166,9 @@ public sealed partial class StudioWindow
         {
             Name = "StudioCloseDocumentDialog",
             Title = UiText.CloseDocument,
-            Width = 570,
-            Height = 235,
-            MinWidth = 470,
-            MinHeight = 220,
             CanResize = true,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes = { "studio" }
+            Classes = { "studio", "studio-close-document-dialog" }
         };
         var panel = new Grid
         {
@@ -234,7 +230,7 @@ public sealed partial class StudioWindow
         paths.Insert( index, location.Path );
         State.OpenDocuments[ location.Side ] = paths;
         UpdateActiveDocumentTabs();
-        GlobalStatus.Text = $"Moved {location.Path} to tab {index + 1} · drafts retained";
+        GlobalStatus.Text = UiText.Format( UiText.MovedToTabDraftsRetained, location.Path, index + 1 );
         return Task.CompletedTask;
     }
 

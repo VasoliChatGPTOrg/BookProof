@@ -28,20 +28,18 @@ public sealed record SourceLanguageTarget( [ property: JsonIgnore ] string Sourc
 /// <summary>Patch only the chosen XHTML element's language attributes, retaining all other source bytes.</summary>
 public static class SourceLanguage
 {
-    private const string Xhtml = "http://www.w3.org/1999/xhtml";
-
     public static SourceLanguageTarget Describe( string source, int anchor, int active, bool document = false, CancellationToken ct = default )
     {
         if ( anchor < 0 || active < 0 || anchor > source.Length || active > source.Length )
         {
-            throw new InvalidDataException( "The source selection is out of date." );
+            throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
         }
 
         var elements = Read( source, ct );
         var target = document ? elements.Single( element => element.Depth == 0 ) : SourceXml.At( elements, anchor, active );
-        if ( target is null || target.Namespace != Xhtml )
+        if ( target is null || target.Namespace != XmlNamespaces.Xhtml )
         {
-            throw new InvalidDataException( "Choose an XHTML element or the current XHTML document." );
+            throw new InvalidDataException( ErrorText.ChooseAnXHTMLElementOrTheCurrentXHTMLDocument );
         }
 
         return new( source,
@@ -62,26 +60,26 @@ public static class SourceLanguage
     {
         if ( source != target.Source )
         {
-            throw new InvalidOperationException( "The source changed. Reopen the language dialog for the current target." );
+            throw new InvalidOperationException( ErrorText.TheSourceChangedReopenTheLanguageDialogForThe );
         }
 
         profile.ValidateConfiguration();
         if ( !Enum.IsDefined( setting.Mode ) )
         {
-            throw new InvalidDataException( "Choose Tag, Inherit or Unknown language." );
+            throw new InvalidDataException( ErrorText.ChooseTagInheritOrUnknownLanguage );
         }
 
         var value = setting.Mode == LanguageMode.Inherit ? null : setting.Mode == LanguageMode.Unknown ? "" : LanguageTag.Normalize( setting.Tag ?? "" );
         var elements = Read( source, ct );
-        var element = elements.SingleOrDefault( element => element.Start == target.Offset && element.End == target.End && element.Name == target.Name && element.Namespace == Xhtml ) ?? throw new InvalidDataException( "The language target is no longer available." );
+        var element = elements.SingleOrDefault( element => element.Start == target.Offset && element.End == target.End && element.Name == target.Name && element.Namespace == XmlNamespaces.Xhtml ) ?? throw new InvalidDataException( ErrorText.TheLanguageTargetIsNoLongerAvailable );
         if ( target.Document && element.Start != elements.Min( item => item.Start ) )
         {
-            throw new InvalidDataException( "The document-language target is out of date." );
+            throw new InvalidDataException( ErrorText.TheDocumentLanguageTargetIsOutOfDate );
         }
 
         if ( value is not null && ( !profile.AllowedElements.Contains( element.Local ) || !profile.AllowedAttributes.Contains( "lang" ) || !profile.AllowedAttributes.Contains( "xml:lang" ) ) )
         {
-            throw new InvalidDataException( "The active profile does not permit both language attributes on this element. Inherit can remove existing language attributes." );
+            throw new InvalidDataException( ErrorText.TheActiveProfileDoesNotPermitBothLanguageAttributes );
         }
 
         var changes = new List<SourceCleanupChange>();
@@ -132,9 +130,9 @@ public static class SourceLanguage
     private static List<SourceElement> Read( string source, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).ToList();
-        if ( elements.Count( element => element.Depth == 0 && element.Local == "html" && element.Namespace == Xhtml ) != 1 )
+        if ( elements.Count( element => element.Depth == 0 && element.Local == HtmlTags.Html && element.Namespace == XmlNamespaces.Xhtml ) != 1 )
         {
-            throw new InvalidDataException( "Language editing requires one XHTML document root." );
+            throw new InvalidDataException( ErrorText.LanguageEditingRequiresOneXHTMLDocumentRoot );
         }
 
         return elements;

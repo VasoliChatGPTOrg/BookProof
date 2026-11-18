@@ -20,7 +20,7 @@ public sealed record SourceCompletionCatalog( string[] Elements, string[] Attrib
             profile.AllowedClasses.Concat( documents.SelectMany( d => d.Dom.All ).SelectMany( e => e.ClassList ) ).Distinct( StringComparer.Ordinal ).ToArray(),
             book.Resources.Keys.ToArray(),
             documents.SelectMany( d => d.Dom.All.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( d.Path, e.Id! ) ) ).ToArray(),
-            book.GetResourceCatalog().Where( r => r.Group == ResourceGroup.Styles ).Select( r => Book.Decode( book.Resources[ r.Path ] ) ).Concat( documents.SelectMany( d => d.Dom.All ).Where( e => e.LocalName == "style" ).Select( e => e.TextContent ) ).ToArray() );
+            book.GetResourceCatalog().Where( r => r.Group == ResourceGroup.Styles ).Select( r => Book.Decode( book.Resources[ r.Path ] ) ).Concat( documents.SelectMany( d => d.Dom.All ).Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) ).ToArray() );
     }
 }
 
@@ -37,31 +37,6 @@ public static class SourceCompletion
     private static readonly Regex ClassSelector = new( @"\.([\p{L}_\-][\p{L}\p{N}_\-]*)", RegexOptions.CultureInvariant, MatchTimeout );
 
     private sealed record Scope( string Name, Dictionary<string, string> Namespaces );
-
-    private const string Xhtml = "http://www.w3.org/1999/xhtml";
-    private static readonly HashSet<string> Restricted = new( new[]
-    {
-        "html",
-        "head",
-        "body",
-        "title",
-        "meta",
-        "link",
-        "style",
-        "li",
-        "dt",
-        "dd",
-        "caption",
-        "colgroup",
-        "col",
-        "thead",
-        "tbody",
-        "tfoot",
-        "tr",
-        "td",
-        "th"
-    },
-        StringComparer.Ordinal );
 
     public static SourceCompletionResult? Suggest( SourceCompletionCatalog catalog, string source, string path, int caret )
     {
@@ -138,11 +113,11 @@ public static class SourceCompletion
             else
             {
                 var parent = stack.LastOrDefault()?.Name.Split( ':' ).Last();
-                if ( stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != Xhtml )
+                if ( stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
                     return null;
-                names = catalog.Elements.Where( n => !n.Contains( ':' ) && ValidName( n ) ).Where( n => ChildAllowed( parent, n ) ).Where( n => n is not ( "script" or "iframe" or "object" or "embed" ) );
-                var alias = prefix.Contains( ':' ) ? prefix[ .. ( prefix.IndexOf( ':' ) + 1 ) ] : namespaces.GetValueOrDefault( "" ) == Xhtml || stack.Count == 0 ? "" : namespaces.FirstOrDefault( n => n.Value == Xhtml ).Key is { } key ? key + ":" : "";
-                if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != Xhtml )
+                names = catalog.Elements.Where( n => !n.Contains( ':' ) && ValidName( n ) ).Where( n => HtmlGrammar.CanCompleteChild( parent, n ) ).Where( n => n is not ( HtmlTags.Script or HtmlTags.Iframe or HtmlTags.Object or HtmlTags.Embed ) );
+                var alias = prefix.Contains( ':' ) ? prefix[ .. ( prefix.IndexOf( ':' ) + 1 ) ] : namespaces.GetValueOrDefault( "" ) == XmlNamespaces.Xhtml || stack.Count == 0 ? "" : namespaces.FirstOrDefault( n => n.Value == XmlNamespaces.Xhtml ).Key is { } key ? key + ":" : "";
+                if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != XmlNamespaces.Xhtml )
                     return null;
                 names = names.Select( n => alias + n );
             }
@@ -151,7 +126,7 @@ public static class SourceCompletion
         if ( closing )
             return null;
         var activeNamespaces = Namespaces( fragment, stack.LastOrDefault()?.Namespaces );
-        if ( stack.Count > 0 && Namespace( source[ nameStart .. nameEnd ], activeNamespaces ) != Xhtml )
+        if ( stack.Count > 0 && Namespace( source[ nameStart .. nameEnd ], activeNamespaces ) != XmlNamespaces.Xhtml )
             return null;
         var quote = '\0';
         var valueStart = - 1;
@@ -184,7 +159,7 @@ public static class SourceCompletion
         }
         if ( quote != '\0' )
         {
-            var list = attribute is "class" or "aria-labelledby" or "aria-describedby";
+            var list = attribute is MarkupAttributes.Class or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby;
             var replaceStart = valueStart;
             if ( list )
             {
@@ -212,26 +187,26 @@ public static class SourceCompletion
             string detail;
             switch ( attribute )
             {
-                case "class":
-                    values = catalog.Classes.Concat( elements.SelectMany( e => e.ClassList.Where( c => e.SourceReference?.Position.Index != start || c != System.Net.WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ) ) ) ).Concat( StyleClasses( catalog.Styles.Concat( elements.Where( e => e.LocalName == "style" ).Select( e => e.TextContent ) ) ) );
+                case MarkupAttributes.Class:
+                    values = catalog.Classes.Concat( elements.SelectMany( e => e.ClassList.Where( c => e.SourceReference?.Position.Index != start || c != System.Net.WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ) ) ) ).Concat( StyleClasses( catalog.Styles.Concat( elements.Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) ) ) );
                     detail = "Class from the active profile, book or stylesheet";
                     break;
-                case "href":
-                case "src":
+                case MarkupAttributes.Href:
+                case MarkupAttributes.Src:
                     values = catalog.Paths.Select( target => Relative( path, target ) );
-                    if ( attribute == "href" )
+                    if ( attribute == MarkupAttributes.Href )
                     {
                         values = values.Concat( catalog.Targets.Concat( elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( path, e.Id! ) ) ).Select( t => ( t.Path == path ? "" : Relative( path, t.Path ) ) + "#" + Uri.EscapeDataString( t.Id ) ) );
                     }
 
                     detail = "Local EPUB resource or fragment target";
                     break;
-                case "aria-labelledby":
-                case "aria-describedby":
+                case MarkupAttributes.AriaLabelledby:
+                case MarkupAttributes.AriaDescribedby:
                     values = elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => e.Id! );
                     detail = "ID in the current resource";
                     break;
-                case "id":
+                case MarkupAttributes.Id:
                     var used = elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => e.Id! ).ToHashSet( StringComparer.Ordinal );
                     var typed = source[ valueStart .. caret ];
                     var seed = ValidName( typed ) && !typed.Contains( ':' ) ? typed : "item";
@@ -305,23 +280,6 @@ public static class SourceCompletion
         return new( start, end, context, matches.Take( MaximumSuggestions ).Select( v => new SourceCompletionEntry( v, detail ) ).ToArray(), matches.Length );
     }
 
-    private static bool ChildAllowed( string? parent, string tag ) => parent switch
-    {
-        null => tag == "html",
-        "html" => tag is "head" or "body",
-        "head" => tag is "title" or "meta" or "link" or "style",
-        "ul" or "ol" => tag == "li",
-        "dl" => tag is "dt" or "dd",
-        "table" => tag is "caption" or "colgroup" or "thead" or "tbody" or "tfoot" or "tr",
-        "thead" or "tbody" or "tfoot" => tag == "tr",
-        "tr" => tag is "th" or "td",
-        "colgroup" => tag == "col",
-        "style" or "script" or "title" or "textarea" => false,
-        "a" => SourceStructure.IsPhrasing( tag ) && tag != "a",
-        _ when SourceStructure.IsPhrasing( parent ) || SourceStructure.ParagraphTags.Contains( parent ) => SourceStructure.IsPhrasing( tag ),
-        _ => !Restricted.Contains( tag )
-    };
-
     private static bool ValidName( string value )
     {
         try
@@ -341,7 +299,7 @@ public static class SourceCompletion
         {
             {
                 "xml",
-                "http://www.w3.org/XML/1998/namespace"
+                XmlNamespaces.Xml
             }
         } : new( inherited, StringComparer.Ordinal );
         foreach ( Match match in Regex.Matches( tag, @"(?:^|\s)xmlns(?::(?<prefix>[\p{L}_][\p{L}\p{N}_.\-]*))?\s*=\s*(?:""(?<value>[^""]*)""|'(?<value>[^']*)')", RegexOptions.CultureInvariant, MatchTimeout ) )

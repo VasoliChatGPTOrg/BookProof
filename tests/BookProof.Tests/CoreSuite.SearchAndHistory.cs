@@ -14,11 +14,11 @@ internal sealed partial class CoreSuite
             {
                 {
                     BookSide.Revision,
-            new Dictionary<string, ImmutableArray<byte>>
+                    new Dictionary<string, ImmutableArray<byte>>
                     {
                         {
                             "styles/site.css",
-                    [ .. Encoding.UTF8.GetBytes( ".concealed { display: none; }" ) ]
+                            [ .. Encoding.UTF8.GetBytes( ".concealed { display: none; }" ) ]
                         }
                     }
                 }
@@ -30,12 +30,12 @@ internal sealed partial class CoreSuite
             foreach ( var query in new[]
             {
                 "AttributeNeedle",
-        "HiddenNeedle",
-        "CssNeedle",
-        "CommentNeedle",
-        "ScriptNeedle",
-        "HeadNeedle",
-        "<em>"
+                "HiddenNeedle",
+                "CssNeedle",
+                "CommentNeedle",
+                "ScriptNeedle",
+                "HeadNeedle",
+                "<em>"
             } )
             {
                 Check( SourceSearch.Find( new[] { input }, query ).Matches.Count == 1 && SourceSearch.FindRendered( new[] { input }, query, resources ).Matches.Count == 0,
@@ -151,7 +151,7 @@ internal sealed partial class CoreSuite
             SourceSearchMatch[] Hits() => SourceSearch.Find( new[]
             {
                 new SourceSearchInput( BookSide.Revision, a.Path, a.Draft, false ),
-        new SourceSearchInput( BookSide.Revision, b.Path, b.Draft, false )
+                new SourceSearchInput( BookSide.Revision, b.Path, b.Draft, false )
             },
                 "Needle" ).Matches.ToArray();
             var plan = session.PreviewReplacement( Hits(), "Čć" );
@@ -246,7 +246,7 @@ internal sealed partial class CoreSuite
             {
                 {
                     BookSide.Revision,
-            book.Resources
+                    book.Resources
                 }
             };
             SourceSearchResult Find( string query, SourceSearchOptions? settings = null ) => SourceSearch.FindRendered( [ new( BookSide.Revision, buffer.Path, buffer.Draft, false )
@@ -319,13 +319,13 @@ internal sealed partial class CoreSuite
             foreach ( var replacement in new[]
             {
                 "$1",
-        "${name}",
-        "$&",
-        "$$",
-        "$`",
-        "$'",
-        "$+",
-        "$_"
+                "${name}",
+                "$&",
+                "$$",
+                "$`",
+                "$'",
+                "$+",
+                "$_"
             } )
             {
                 Reject( regex, replacement, "substitutions are not supported" );

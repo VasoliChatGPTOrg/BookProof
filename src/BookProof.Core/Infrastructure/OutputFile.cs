@@ -24,7 +24,7 @@ internal static class OutputFile
             var next = Path.Combine( resolved, part );
             FileSystemInfo info = Directory.Exists( next ) ? new DirectoryInfo( next ) : new FileInfo( next );
             resolved = info.LinkTarget is null ? next : info.ResolveLinkTarget( true )?.FullName
-                ?? throw new IOException( "Cannot resolve the export path: " + next );
+                ?? throw new IOException( ErrorText.Format( ErrorText.CannotResolveTheExportPath, next ) );
         }
         return resolved;
     }

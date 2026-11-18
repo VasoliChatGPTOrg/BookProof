@@ -30,7 +30,7 @@ public sealed class ContentDocument
         }
     }
 
-    public string Title => Dom.QuerySelector( "h1,h2,title" )?.TextContent.Trim() ?? Path;
+    public string Title => Dom.QuerySelector( HtmlGrammar.TitleSelector )?.TextContent.Trim() ?? Path;
 
     public string Serialize()
     {
@@ -44,14 +44,14 @@ public sealed class ContentDocument
 
         foreach ( var meta in clone.QuerySelectorAll( "meta[charset]" ) )
         {
-            meta.SetAttribute( "charset", "utf-8" );
+            meta.SetAttribute( MarkupAttributes.Charset, "utf-8" );
         }
 
         foreach ( var meta in clone.QuerySelectorAll( "meta[http-equiv]" ) )
         {
-            if ( string.Equals( meta.GetAttribute( "http-equiv" ), "content-type", StringComparison.OrdinalIgnoreCase ) )
+            if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
             {
-                meta.SetAttribute( "content", "application/xhtml+xml; charset=utf-8" );
+                meta.SetAttribute( MarkupAttributes.Content, "application/xhtml+xml; charset=utf-8" );
             }
         }
 
@@ -91,7 +91,7 @@ public sealed partial class Book
     {
         if ( bytes.LongLength > MaxTotalSize )
         {
-            throw new InvalidDataException( "File exceeds the 512 MiB input limit." );
+            throw new InvalidDataException( ErrorText.FileExceedsThe512MiBInputLimit );
         }
 
         var book = new Book
@@ -112,13 +112,13 @@ public sealed partial class Book
                     continue;
                 if ( entry.Length > MaxFileSize || ( total += entry.Length ) > MaxTotalSize )
                 {
-                    throw new InvalidDataException( "EPUB exceeds the decompressed size limit." );
+                    throw new InvalidDataException( ErrorText.EPUBExceedsTheDecompressedSizeLimit );
                 }
 
                 var key = NormalizePath( entry.FullName );
                 if ( book.Resources.ContainsKey( key ) )
                 {
-                    throw new InvalidDataException( $"Duplicate EPUB resource: {key}" );
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.DuplicateEPUBResource, key ) );
                 }
 
                 await using var input = entry.Open();
@@ -128,54 +128,54 @@ public sealed partial class Book
             }
             if ( !book.Resources.TryGetValue( "META-INF/container.xml", out var container ) )
             {
-                throw new InvalidDataException( "EPUB is missing META-INF/container.xml." );
+                throw new InvalidDataException( ErrorText.EPUBIsMissingMETAINFContainerXml );
             }
 
             var containerXml = ReadXml( container );
-            book.PackagePath = NormalizePath( containerXml.Descendants().FirstOrDefault( x => x.Name.LocalName == "rootfile" )?.Attribute( "full-path" )?.Value
-                ?? throw new InvalidDataException( "EPUB package path is missing." ) );
+            book.PackagePath = NormalizePath( containerXml.Descendants().FirstOrDefault( x => x.Name.LocalName == EpubElements.Rootfile )?.Attribute( MarkupAttributes.FullPath )?.Value
+                ?? throw new InvalidDataException( ErrorText.EPUBPackagePathIsMissing ) );
             if ( !book.Resources.TryGetValue( book.PackagePath, out var opf ) )
             {
-                throw new InvalidDataException( "EPUB package file is missing." );
+                throw new InvalidDataException( ErrorText.EPUBPackageFileIsMissing );
             }
 
             var package = ReadXml( opf );
-            var manifest = package.Descendants().Where( x => x.Name.LocalName == "manifest" ).Elements().ToDictionary( x => ( string? ) x.Attribute( "id" ) ?? Guid.NewGuid().ToString() );
-            foreach ( var item in package.Descendants().Where( x => x.Name.LocalName == "metadata" ).Elements() )
+            var manifest = package.Descendants().Where( x => x.Name.LocalName == EpubElements.Manifest ).Elements().ToDictionary( x => ( string? ) x.Attribute( MarkupAttributes.Id ) ?? Guid.NewGuid().ToString() );
+            foreach ( var item in package.Descendants().Where( x => x.Name.LocalName == EpubElements.Metadata ).Elements() )
             {
                 book.Metadata.Add( new MetadataItem( item.Name.LocalName,
                     item.Value.Trim(),
                     string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}" ) ),
-                    ( string? ) item.Attribute( "property" ) ?? ( string? ) item.Attribute( "name" ) ) );
+                    ( string? ) item.Attribute( MarkupAttributes.Property ) ?? ( string? ) item.Attribute( MarkupAttributes.Name ) ) );
             }
 
             var seen = new HashSet<string>();
-            foreach ( var item in package.Descendants().Where( x => x.Name.LocalName == "spine" ).Elements() )
+            foreach ( var item in package.Descendants().Where( x => x.Name.LocalName == EpubElements.Spine ).Elements() )
             {
-                if ( !manifest.TryGetValue( ( string? ) item.Attribute( "idref" ) ?? "", out var resource ) )
+                if ( !manifest.TryGetValue( ( string? ) item.Attribute( MarkupAttributes.Idref ) ?? "", out var resource ) )
                     continue;
-                var path = ResolvePath( book.PackagePath, ( string? ) resource.Attribute( "href" ) ?? "" );
+                var path = ResolvePath( book.PackagePath, ( string? ) resource.Attribute( MarkupAttributes.Href ) ?? "" );
                 if ( !seen.Add( path ) )
                     continue;
                 if ( !book.Resources.TryGetValue( path, out var content ) )
                 {
-                    book.ImportWarnings.Add( $"Missing spine document: {path}" );
+                    book.ImportWarnings.Add( ErrorText.Format( ErrorText.MissingSpineDocument, path ) );
                     continue;
                 }
-                if ( ( ( string? ) resource.Attribute( "media-type" ) ) is not ( "application/xhtml+xml" or "text/html" ) )
+                if ( ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) ) is not ( "application/xhtml+xml" or "text/html" ) )
                     continue;
                 await book.AddDocumentAsync( path, Decode( content ), ct );
             }
             if ( book.Documents.Count == 0 )
             {
-                throw new InvalidDataException( "EPUB has no readable XHTML documents in its spine." );
+                throw new InvalidDataException( ErrorText.EPUBHasNoReadableXHTMLDocumentsInItsSpine );
             }
 
             foreach ( var item in manifest.Values )
             {
-                if ( ( ( string? ) item.Attribute( "media-type" ) ) is not ( "application/xhtml+xml" or "text/html" ) )
+                if ( ( ( string? ) item.Attribute( MarkupAttributes.MediaType ) ) is not ( "application/xhtml+xml" or "text/html" ) )
                     continue;
-                var path = ResolvePath( book.PackagePath, ( string? ) item.Attribute( "href" ) ?? "" );
+                var path = ResolvePath( book.PackagePath, ( string? ) item.Attribute( MarkupAttributes.Href ) ?? "" );
                 if ( !seen.Add( path ) || !book.Resources.TryGetValue( path, out var content ) )
                     continue;
                 await book.AddDocumentAsync( path, Decode( content ), ct, false );
@@ -185,7 +185,7 @@ public sealed partial class Book
         {
             if ( !new[] { ".html", ".htm", ".xhtml" }.Contains( System.IO.Path.GetExtension( name ).ToLowerInvariant() ) )
             {
-                throw new InvalidDataException( "Choose an EPUB, HTML or XHTML file." );
+                throw new InvalidDataException( ErrorText.ChooseAnEPUBHTMLOrXHTMLFile );
             }
 
             book.Resources[ name ] = [ .. bytes ];
@@ -203,7 +203,7 @@ public sealed partial class Book
 
             foreach ( var meta in book.Documents[ 0 ].Dom.QuerySelectorAll( "meta[name]" ) )
             {
-                book.Metadata.Add( new MetadataItem( meta.GetAttribute( "name" )!, meta.GetAttribute( "content" ) ?? "", "HTML meta" ) );
+                book.Metadata.Add( new MetadataItem( meta.GetAttribute( MarkupAttributes.Name )!, meta.GetAttribute( MarkupAttributes.Content ) ?? "", "HTML meta" ) );
             }
         }
         book.AttachStyles( ct );
@@ -237,16 +237,16 @@ public sealed partial class Book
         foreach ( var link in document.Dom.QuerySelectorAll( "link[rel~='stylesheet'][href]" ) )
         {
             ct.ThrowIfCancellationRequested();
-            var href = link.GetAttribute( "href" )!;
+            var href = link.GetAttribute( MarkupAttributes.Href )!;
             if ( IsRemote( href ) )
                 continue;
             var path = ResolvePath( document.Path, href );
             if ( !resources.TryGetValue( path, out var bytes ) )
                 continue;
-            if ( document.Dom.QuerySelectorAll( "style[data-bookproof-injected]" ).Any( element => element.GetAttribute( "data-bookproof-injected" ) == path ) )
+            if ( document.Dom.QuerySelectorAll( "style[data-bookproof-injected]" ).Any( element => element.GetAttribute( MarkupAttributes.DataBookproofInjected ) == path ) )
                 continue;
-            var style = document.Dom.CreateElement( "style" );
-            style.SetAttribute( "data-bookproof-injected", path );
+            var style = document.Dom.CreateElement( HtmlTags.Style );
+            style.SetAttribute( MarkupAttributes.DataBookproofInjected, path );
             style.TextContent = Decode( bytes );
             document.Dom.Head?.AppendChild( style );
         }
@@ -257,7 +257,7 @@ public sealed partial class Book
         var root = System.IO.Path.GetDirectoryName( System.IO.Path.GetFullPath( sourcePath ) )!;
         foreach ( var element in Documents[ 0 ].Dom.QuerySelectorAll( "link[href],img[src]" ) )
         {
-            var href = element.GetAttribute( element.LocalName == "link" ? "href" : "src" ) ?? "";
+            var href = element.GetAttribute( element.LocalName == HtmlTags.Link ? "href" : "src" ) ?? "";
             if ( IsRemote( href ) || href.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) )
                 continue;
             var key = ResolvePath( Name, href );
@@ -275,7 +275,7 @@ public sealed partial class Book
 
     // These readers never expose or mutate immutable backing storage.
     private static byte[] Storage( ImmutableArray<byte> bytes ) => ImmutableCollectionsMarshal.AsArray( bytes )
-        ?? throw new ArgumentException( "Resource content must be initialized.", nameof( bytes ) );
+        ?? throw new ArgumentException( ErrorText.ResourceContentMustBeInitialized, nameof( bytes ) );
 
     public static XDocument ReadXml( ImmutableArray<byte> bytes ) => ReadXml( Storage( bytes ) );
 
@@ -327,7 +327,7 @@ public sealed partial class Book
     {
         if ( path.Contains( '\\' ) || path.StartsWith( '/' ) )
         {
-            throw new InvalidDataException( "Invalid absolute EPUB path." );
+            throw new InvalidDataException( ErrorText.InvalidAbsoluteEPUBPath );
         }
 
         var parts = new List<string>();
@@ -339,7 +339,7 @@ public sealed partial class Book
             {
                 if ( parts.Count == 0 )
                 {
-                    throw new InvalidDataException( "Resource path escapes the book." );
+                    throw new InvalidDataException( ErrorText.ResourcePathEscapesTheBook );
                 }
 
                 parts.RemoveAt( parts.Count - 1 );

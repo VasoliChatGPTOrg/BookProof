@@ -51,10 +51,10 @@ public sealed partial class StudioWindow
         var editor = Views[ State.ActiveSide ].Editors[ State.ActivePath! ];
         var feature = SourceFeatures.GetValueOrDefault( editor );
         if ( feature?.Manager is null )
-            return "Enable folding in Code and Split preferences for this XML/CSS resource.";
+            return UiText.EnableFoldingInCodeAndSplitPreferencesForThis;
         if ( feature.AnalysisError is not null )
             return feature.AnalysisError;
-        return !feature.HasCurrentAnalysis ? "Source folding is refreshing; retry shortly." : !feature.Manager.AllFoldings.Any() ? "This source has no complete multiline foldable regions." : null;
+        return !feature.HasCurrentAnalysis ? UiText.SourceFoldingIsRefreshingRetryShortly : !feature.Manager.AllFoldings.Any() ? UiText.ThisSourceHasNoCompleteMultilineFoldableRegions : null;
     }
 
     private void ChangeSourceFolding( string command )
@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
         }
         var feature = SourceFeatures[ Views[ State.ActiveSide ].Editors[ State.ActivePath! ] ];
         feature.Fold( command );
-        GlobalStatus.Text = "Source folding updated · book text and draft history unchanged" + ( feature.Truncated ? $" · limited to {SourceLayout.MaximumRegions} regions" : "" );
+        GlobalStatus.Text = UiText.Format( UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged, ( feature.Truncated ? $" · limited to {SourceLayout.MaximumRegions} regions" : "" ) );
     }
 
     private Control LiveCodeSurface( SourceBuffer buffer )
@@ -76,7 +76,7 @@ public sealed partial class StudioWindow
             return editor;
         var overview = new SourceOverview( editor,
             buffer,
-line =>
+            line =>
         {
             if ( _closed || _rendering || FileWriteInProgress || !Session.Buffers.Contains( buffer ) || !Views.IsCurrent( buffer, editor ) )
                 return;
@@ -86,7 +86,7 @@ line =>
             editor.CaretOffset = offset;
             editor.TextArea.Focus();
             RevealCodeCaret( buffer.Side, editor );
-            GlobalStatus.Text = $"{buffer.Side} · {buffer.Path} · source line {line} · overview navigation";
+            GlobalStatus.Text = UiText.Format( UiText.SourceLineOverviewNavigation, buffer.Side, buffer.Path, line );
         } );
         Views.Register( overview.Dispose );
         return new Grid
@@ -147,7 +147,7 @@ line =>
                     TextWrapping = TextWrapping.Wrap,
                     Margin = new Thickness( 8, 0 )
                 },
-                list
+                    list
                 }
             } );
     }
@@ -194,7 +194,7 @@ line =>
             editor.CaretOffset = row.Diagnostic.Offset + row.Diagnostic.Length;
             editor.TextArea.Focus();
             RevealCodeCaret( row.Side, editor );
-            GlobalStatus.Text = $"{row.Side} · {row.Path} · source error {row.Diagnostic.Line}:{row.Diagnostic.Column}";
+            GlobalStatus.Text = UiText.Format( UiText.SourceError, row.Side, row.Path, row.Diagnostic.Line, row.Diagnostic.Column );
         }
         catch ( Exception ex )
         {
@@ -226,7 +226,7 @@ line =>
                 return;
             }
             var palette = SourceSyntax.Roles.ToDictionary( role => role, role =>
-                this.FindResource( ActualThemeVariant, "Studio.Syntax." + role ) is ISolidColorBrush brush ? brush.Color : throw new InvalidDataException( "Missing source syntax color: " + role ) );
+                this.FindResource( ActualThemeVariant, "Studio.Syntax." + role ) is ISolidColorBrush brush ? brush.Color : throw new InvalidDataException( UiText.Format( UiText.MissingSourceSyntaxColor, role ) ) );
             editor.SyntaxHighlighting = SourceSyntax.Get( language, palette );
         }
         void ThemeChanged( object? sender, EventArgs args ) => UpdateSyntax();

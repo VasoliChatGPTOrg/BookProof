@@ -30,7 +30,7 @@ internal sealed partial class CoreSuite
             foreach ( var invalid in new[]
             {
                 "<html xmlns='http://www.w3.org/1999/xhtml'><body><p>Unclosed</body></html>",
-        "<html><body><p>Missing namespace</p></body></html>"
+                "<html><body><p>Missing namespace</p></body></html>"
             } )
             {
                 var rejected = false;

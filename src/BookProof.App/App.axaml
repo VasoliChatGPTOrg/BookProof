@@ -3,5 +3,6 @@
     <FluentTheme />
     <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
     <StyleInclude Source="avares://BookProof/Themes/StudioStyles.axaml" />
+    <StyleInclude Source="avares://BookProof/Themes/StudioLayout.axaml" />
   </Application.Styles>
 </Application>

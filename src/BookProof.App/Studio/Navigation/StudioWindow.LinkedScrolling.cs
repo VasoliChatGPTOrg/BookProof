@@ -51,10 +51,10 @@ public sealed partial class StudioWindow
         }
         State.SplitScrollLinks[ State.ActiveSide ] = !State.IsSplitScrollLinked( State.ActiveSide );
         UpdateSyncControls();
-        GlobalStatus.Text = State.IsSplitScrollLinked( State.ActiveSide ) ? "Code and Design scrolling linked for this source" : "Code and Design scroll independently for this source";
+        GlobalStatus.Text = State.IsSplitScrollLinked( State.ActiveSide ) ? UiText.CodeAndDesignScrollingLinkedForThisSource : UiText.CodeAndDesignScrollIndependentlyForThisSource;
     }
 
-    private string? SplitScrollingUnavailable() => _pdfFocused || State.ActivePath is not { } path || !HasSplit( State.ActiveSide, path ) ? "Use Split in a book source to link its Code and Design viewports." : null;
+    private string? SplitScrollingUnavailable() => _pdfFocused || State.ActivePath is not { } path || !HasSplit( State.ActiveSide, path ) ? UiText.UseSplitInABookSourceToLinkIts : null;
 
     private void FollowSplitViewport( ReadingPosition reading, EditorView from )
     {

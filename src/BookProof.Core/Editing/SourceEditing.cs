@@ -20,16 +20,16 @@ public sealed record SourceLandmark( string Label, string? Id, int Offset, int L
 public sealed partial class Book
 {
     public string GetDocumentSource( string path ) => AllDocuments.FirstOrDefault( x => x.Path == path )?.Serialize()
-        ?? throw new InvalidOperationException( "Select an HTML/XHTML content document." );
+        ?? throw new InvalidOperationException( ErrorText.SelectAnHTMLXHTMLContentDocument );
 
     /// <summary>Replace one document only after parsing succeeds. Other archive resources stay byte-identical.</summary>
     public async Task ReplaceDocumentSourceAsync( string path, string source, CancellationToken ct = default )
     {
         var previous = AllDocuments.FirstOrDefault( x => x.Path == path )
-            ?? throw new InvalidOperationException( "Only HTML/XHTML content documents can be edited." );
+            ?? throw new InvalidOperationException( ErrorText.OnlyHTMLXHTMLContentDocumentsCanBeEdited );
         if ( Encoding.UTF8.GetByteCount( source ) > MaxFileSize )
         {
-            throw new InvalidDataException( "Document exceeds the 64 MiB limit." );
+            throw new InvalidDataException( ErrorText.DocumentExceedsThe64MiBLimit );
         }
 
         if ( IsEpub )
@@ -37,9 +37,9 @@ public sealed partial class Book
             // Ignore external DTDs without fetching them, but require well-formed XHTML.
             using var reader = SourceText.ReadXml( source );
             var xml = XDocument.Load( reader );
-            if ( xml.Root?.Name != XName.Get( "html", "http://www.w3.org/1999/xhtml" ) )
+            if ( xml.Root?.Name != XName.Get( HtmlTags.Html, XmlNamespaces.Xhtml ) )
             {
-                throw new InvalidDataException( "An EPUB content document must have an html root in the XHTML namespace." );
+                throw new InvalidDataException( ErrorText.AnEPUBContentDocumentMustHaveAnHtmlRoot );
             }
         }
         // The editor buffer is Unicode; its exported bytes are always UTF-8.

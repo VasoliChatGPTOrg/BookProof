@@ -175,10 +175,11 @@ internal static class CodeStyle
     {
         if ( !between.Contains( '\n' ) )
             return null;
-        var item = right.Parent?.AncestorsAndSelf().FirstOrDefault( node => node is ArgumentSyntax or ParameterSyntax && node.GetFirstToken() == right );
-        if ( item?.Parent is not ( ArgumentListSyntax or ParameterListSyntax ) )
+        var item = right.Parent?.AncestorsAndSelf().FirstOrDefault( node => node.GetFirstToken() == right &&
+            node.Parent is ArgumentListSyntax or ParameterListSyntax or InitializerExpressionSyntax or CollectionExpressionSyntax );
+        if ( item?.Parent is not { } parent )
             return null;
-        var line = source.Lines.GetLineFromPosition( item.Parent.SpanStart );
+        var line = source.Lines.GetLineFromPosition( parent.SpanStart );
         var indentation = line.ToString().TakeWhile( char.IsWhiteSpace ).Count() + IndentationSize;
         return "\n" + new string( ' ', indentation );
     }

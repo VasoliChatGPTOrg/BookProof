@@ -25,7 +25,7 @@ internal static class SourceSyntax
                 "CSS" => "CSS-Mode",
                 _ => throw new ArgumentOutOfRangeException( nameof( language ) )
             };
-            using var stream = typeof( TextEditor ).Assembly.GetManifestResourceStream( "AvaloniaEdit.Highlighting.Resources." + resource + ".xshd" ) ?? throw new InvalidDataException( "Bundled source grammar is missing: " + language );
+            using var stream = typeof( TextEditor ).Assembly.GetManifestResourceStream( "AvaloniaEdit.Highlighting.Resources." + resource + ".xshd" ) ?? throw new InvalidDataException( UiText.Format( UiText.BundledSourceGrammarIsMissing, language ) );
             var document = XDocument.Load( stream, LoadOptions.PreserveWhitespace );
             XNamespace ns = "http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008";
             foreach ( var color in document.Root!.Elements( ns + "Color" ) )

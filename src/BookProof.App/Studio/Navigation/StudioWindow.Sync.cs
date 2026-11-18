@@ -72,7 +72,7 @@ public sealed partial class StudioWindow
         State.FollowPdf = group.HasFlag( SyncPanes.Pdf );
         UpdateSyncControls();
         UpdateLivePdfControls();
-        GlobalStatus.Text = "Sync group: " + SyncGroups.Single( g => g.Group == group ).Label + " · excluded panes remain independent";
+        GlobalStatus.Text = UiText.Format( UiText.SyncGroupExcludedPanesRemainIndependent, SyncGroups.Single( g => g.Group == group ).Label );
     }
 
     private void UpdateSyncControls()
@@ -124,7 +124,7 @@ public sealed partial class StudioWindow
         State.SyncScrolling = mode == SynchronizationMode.Locked;
         _syncDetail = mode == SynchronizationMode.Locked ? "Navigation in a selected source follows automatically." : "Positions remain independent until Sync now.";
         UpdateSyncControls();
-        GlobalStatus.Text = mode + " sync · " + _syncDetail;
+        GlobalStatus.Text = UiText.Format( UiText.Sync2, mode, _syncDetail );
     }
 
     private SyncPanes VisibleSyncPanes =>
@@ -135,7 +135,7 @@ public sealed partial class StudioWindow
     {
         var available = State.EffectiveSyncGroup & VisibleSyncPanes;
         if ( !available.HasFlag( ActiveSyncPane ) )
-            return "The active pane is outside the visible synchronization group.";
+            return UiText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup;
         foreach ( var ( side, pane ) in new[]
         {
             ( BookSide.Original, SyncPanes.Original ),
@@ -143,11 +143,11 @@ public sealed partial class StudioWindow
         } )
         {
             if ( available.HasFlag( pane ) && Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is null )
-                return "Open a document in each selected book source before synchronizing.";
+                return UiText.OpenADocumentInEachSelectedBookSourceBefore;
         }
 
         var count = Enum.GetValues<SyncPanes>().Where( v => v is SyncPanes.Original or SyncPanes.Revision or SyncPanes.Pdf ).Count( v => available.HasFlag( v ) );
-        return count < 2 ? "Show and load at least two selected sources to synchronize." : null;
+        return count < 2 ? UiText.ShowAndLoadAtLeastTwoSelectedSourcesTo : null;
     }
 
     private readonly LatestOperation _syncWork = new();
@@ -378,7 +378,7 @@ public sealed partial class StudioWindow
 
     private string? SynchronizedLocationUnavailable( DocumentLocation location ) =>
         Session.BookFor( location.Side )?.AllDocuments.Any( d => d.Path == location.Path ) != true ?
-            location.Side + ": HTML source is unavailable (" + location.Path + ")" : null;
+            UiText.Format( UiText.HTMLSourceIsUnavailable, location.Side, location.Path ) : null;
 
     private void PositionSynchronizedBook( DocumentLocation location, double fraction, bool selection )
     {

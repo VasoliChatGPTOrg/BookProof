@@ -18,11 +18,8 @@ internal sealed class SourceViewDialog : StudioDialog
 {
     internal SourceViewDialog( SourceViewChoice current )
     {
+        Classes.Add( "studio-source-view-dialog" );
         Title = UiText.CodeAndSplitPreferences2;
-        Width = 500;
-        Height = 650;
-        MinHeight = 420;
-        MinWidth = 420;
         T Field<T>( string name, T field ) where T : Control
         {
             Register( name, field );

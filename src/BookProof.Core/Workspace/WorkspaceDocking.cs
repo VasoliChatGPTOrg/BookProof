@@ -36,12 +36,12 @@ public sealed class WorkspaceDockingState
     public Dictionary<ToolDockRegion, string> Selected { get; set; } = [];
 
     public static readonly ( string Id, ToolDockRegion Region )[] Defaults = [ ( "changes", ToolDockRegion.Left ),
-( "book", ToolDockRegion.Left ),
-( "inspector", ToolDockRegion.Right ),
-( "correction", ToolDockRegion.Bottom ),
-( "validation", ToolDockRegion.Bottom ),
-( "find", ToolDockRegion.Bottom ),
-( "pdf-alignment", ToolDockRegion.Bottom ) ];
+        ( "book", ToolDockRegion.Left ),
+        ( "inspector", ToolDockRegion.Right ),
+        ( "correction", ToolDockRegion.Bottom ),
+        ( "validation", ToolDockRegion.Bottom ),
+        ( "find", ToolDockRegion.Bottom ),
+        ( "pdf-alignment", ToolDockRegion.Bottom ) ];
 
     public static bool KnownPane( string id ) => Defaults.Any( pane => pane.Id == id );
 

@@ -16,11 +16,8 @@ internal sealed class CommandPaletteWindow : StudioDialog
 
     internal CommandPaletteWindow( Func<string, IReadOnlyList<CommandMatch>> search )
     {
+        Classes.Add( "studio-command-palette-window" );
         Title = UiText.SearchCommands2;
-        Width = 640;
-        Height = 480;
-        MinWidth = 420;
-        MinHeight = 300;
 
         Query = Register( "CommandQuery", new TextBox
         {

@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
             return;
         }
         await ReplaceSourceAsync( buffer, preview.After, preview.MapOffset );
-        GlobalStatus.Text = $"{preview.Changes.Count} cleanup edits placed in the active draft · Ctrl/Cmd+Z undoes this edit";
+        GlobalStatus.Text = UiText.Format( UiText.CleanupEditsPlacedInTheActiveDraftCtrlCmd, preview.Changes.Count );
     }
 
     internal Func<bool, Task<string?>>? SourceTagDialogOverride;
@@ -275,7 +275,7 @@ public sealed partial class StudioWindow
         };
         editor.TextArea.Focus();
         window.Show();
-        GlobalStatus.Text = result.Context + " · " + result.Entries.Count + " local suggestions" + ( result.Total > result.Entries.Count ? $" of {result.Total}; type more to narrow" : "" ) + " · Enter/Tab inserts, Escape cancels";
+        GlobalStatus.Text = UiText.Format( UiText.LocalSuggestionsEnterTabInsertsEscapeCancels, result.Context, result.Entries.Count, ( result.Total > result.Entries.Count ? $" of {result.Total}; type more to narrow" : "" ) );
     }
 
     private void AttachSourceCompletion( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
@@ -317,12 +317,12 @@ public sealed partial class StudioWindow
     private string? LanguageUnavailable( bool document )
     {
         if ( Mockup || Session is null )
-            return "Open a live revision XHTML resource first.";
+            return UiText.OpenALiveRevisionXHTMLResourceFirst;
         if ( _pdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub: true } book || !book.AllDocuments.Any( item => item.Path == State.ActivePath ) )
-            return "Select a writable revision XHTML resource first.";
+            return UiText.SelectAWritableRevisionXHTMLResourceFirst;
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         if ( buffer.Error is not null )
-            return "Fix the active XHTML draft before changing its language.";
+            return UiText.FixTheActiveXHTMLDraftBeforeChangingItsLanguage;
         try
         {
             Session.Project.Profile.ValidateConfiguration();
@@ -332,7 +332,7 @@ public sealed partial class StudioWindow
             return ex.Message;
         }
         if ( !document && !LanguageUsesCode && ( StyleSelection is not { Side: BookSide.Revision } selection || selection.Path != buffer.Path || selection.Revision != buffer.Revision ) )
-            return "Select a revision paragraph in Design, or place the Code caret in an element.";
+            return UiText.SelectARevisionParagraphInDesignOrPlaceThe;
         return null;
     }
 
@@ -450,6 +450,6 @@ public sealed partial class StudioWindow
 
         UpdateDocumentStatus();
         UpdateStyleInspector();
-        GlobalStatus.Text = ( document ? "Current HTML document" : "Element <" + target.Name + ">" ) + " language updated in the active draft · Undo restores it";
+        GlobalStatus.Text = UiText.Format( UiText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, ( document ? "Current HTML document" : "Element <" + target.Name + ">" ) );
     }
 }

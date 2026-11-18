@@ -29,7 +29,7 @@ internal sealed class CommandRouter( Func<string, string?> unavailable )
         {
             if ( !_handlers.TryAdd( id, action ) )
             {
-                throw new InvalidOperationException( "Duplicate command: " + id );
+                throw new InvalidOperationException( UiText.Format( UiText.DuplicateCommand, id ) );
             }
         }
     }
@@ -43,7 +43,7 @@ internal sealed class CommandRouter( Func<string, string?> unavailable )
         var missing = StudioCommandCatalog.Definitions.Where( definition => !HasHandler( definition.Id ) ).Select( definition => definition.Id ).ToArray();
         if ( missing.Length > 0 )
         {
-            throw new InvalidOperationException( "Commands lack handlers: " + string.Join( ", ", missing ) );
+            throw new InvalidOperationException( UiText.Format( UiText.CommandsLackHandlers, string.Join( ", ", missing ) ) );
         }
     }
 

@@ -208,7 +208,7 @@ public sealed partial class StudioWindow
             }
 
             var style = catalog.FirstOrDefault( s => element.ClassList.Contains( s.ClassName ) );
-            _selectedStyleId = style?.Id ?? ( element.LocalName is "h1" or "h2" or "h3" or "h4" or "h5" or "h6" ? "heading-" + element.LocalName[ 1 ] : element.LocalName == "blockquote" ? "quote" : "body" );
+            _selectedStyleId = style?.Id ?? ( element.LocalName is HtmlTags.Heading1 or HtmlTags.Heading2 or HtmlTags.Heading3 or HtmlTags.Heading4 or HtmlTags.Heading5 or HtmlTags.Heading6 ? "heading-" + element.LocalName[ 1 ] : element.LocalName == HtmlTags.Blockquote ? "quote" : "body" );
             foreach ( var control in Commands.GetValueOrDefault( "apply-style-choice" ) ?? [] )
             {
                 if ( control is ComboBox all )
@@ -296,6 +296,6 @@ public sealed partial class StudioWindow
         }
 
         await RefreshLiveAsync();
-        GlobalStatus.Text = $"Saved style: {selected.Name} · {selected.Selector} · reusable CSS";
+        GlobalStatus.Text = UiText.Format( UiText.SavedStyleReusableCSS, selected.Name, selected.Selector );
     }
 }

@@ -8,31 +8,35 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current task
 
-Continue technical-debt cleanup. The current round starts at `7bde2ae`.
-ValidationCheck owns immutable findings and cached typed counts. ReviewAnalysis
-produces validation phases and checks current book/document/resource/metadata stamps
-without copying stamp arrays during live currency checks. Same-instance committed
-changes now stale the status, findings navigation and exported JSON report.
-ValidationStatusText owns localized presentation; problem filters/icons use typed
-severity while JSON severity strings remain compatible. The duplicate export-block
-flag and repeated protected-input path lists are removed.
+Continue technical-debt cleanup. This round starts at `4859801`.
+Core/Markup owns canonical HTML tags, EPUB elements, XML namespaces, attributes and
+CSS property names. Immutable structural groups compose shared classifications while
+preserving different Design, projection, style and completion boundaries. SourceStructure
+and completion no longer own duplicate phrasing rules or namespace definitions.
 
-StudioRuntime remains the per-workspace .NET DI/lifetime root. Validated options
-bind embedded defaults plus optional adjacent appsettings.json overrides. The
-standalone EXE needs no sidecar. Localization/UiText.resx has 564 English entries;
-run `python3 scripts/generate_ui_text.py` after key changes. App components use module
-namespaces; StudioWindow partials use functional folders. Core public namespaces
-remain compatible. The largest source folder now contains ten C# files.
+Core/Localization/ErrorText.resx contains 142 neutral English error/recovery templates;
+App/Localization/UiText.resx contains 689 entries. The shared generator checks both
+catalogs. Exception parameters/inner exceptions and existing English messages remain
+compatible. Inspection diagnostic captions and several nested status fragments still
+need localization; stable report codes/protocol tokens must not be translated.
 
-Remaining work includes other legacy literals/policies, Window rendering/workflow
-coupling, long loaders, mutable DOMs, OriginalBytes/PdfBytes and persistence DTOs.
-Grouping files does not remove those limits. Resource bytes/maps and validation
-findings are immutable; their book provenance references remain live identities.
-Direct DOM changes still require the Dirty marker to advance the revision.
+Themes/StudioLayout.axaml owns 46 window metrics for 15 roles and shared-control
+geometry. Constructors apply semantic classes instead of local dimension literals.
+DynamicResource supplies defaults/constraints; native actual/user/saved window sizes
+have priority. Floating placement reads theme defaults before monitor fitting and
+preserves saved bounds. The main window still uses validated JSON options through
+StudioRuntime, the per-workspace .NET DI/lifetime root. Embedded defaults need no
+sidecar; optional adjacent appsettings.json overrides individual settings.
+
+Remaining work includes inner-control geometry, inspection captions, other legacy
+policies, Window rendering/workflow coupling, long loaders and mutable DOM/byte-array/
+persistence compatibility surfaces. Direct DOM edits still need the Dirty marker.
+Source folders have at most ten C# files. Keep current validation ownership/currency
+and draft/original/PDF preservation contracts intact.
 
 Measure all application source/data, including generated accessors, RESX and non-asset
-JSON. Current: 183,172 tokens (172,329 C#/AXAML + 10,843 resource/configuration),
-24,751 nonblank source/data lines. This is 1.01% above `7bde2ae` and 12.73% above
+JSON. Current: 195,769 tokens (179,815 C#/AXAML + 15,954 resource/configuration),
+26,195 nonblank source/data lines. This is 6.88% above this round's baseline and 20.48% above
 original `9c505b3` (162,485 tokens). The 20% reduction target remains unmet.
 Identifier/literal length and formatting compression receive no reduction credit.
 
@@ -53,13 +57,14 @@ run and fix the full suite after ten features. Next feature checkpoint: **141**.
 
 ## Verification
 
-Verified source: `a869759`. The local Release build passes with zero warnings/errors: 138 Core, 236 native GUI,
-23 CI policy/measurement/style and 4 packaging checks pass. Source/CI references
-are in the checkpoint. New regressions cover one-time
-finding capture, immutable cached counts, every validation phase, view-only changes,
-same-instance DOM/resource/metadata edits, finding identity and stale JSON reports.
-The prior configuration round verified an isolated self-contained Linux executable;
-that historical evidence is not new Windows execution verification.
+Verified source: this markup/theme/error cleanup; SHA is recorded in the checkpoint.
+The local Release build passes with zero warnings/errors: 140 Core, 239 native GUI,
+24 CI policy/measurement/style and 4 packaging checks pass. Regression coverage includes
+immutable grammar boundaries, resource fallback/templates, skin overrides across nine
+specialized dialogs, live constraints, dark appearance, explicit/saved sizing and floating
+tools. A differential harness also passes 624 projection cases against `ae92b36`.
+The earlier isolated Linux single-file execution remains historical packaging evidence,
+not new Windows verification.
 
 ```bash
 dotnet build BookProof.slnx -c Release -m:1 --no-restore --nologo

@@ -14,10 +14,8 @@ internal sealed class PresentationDialog : StudioDialog
 
     internal PresentationDialog( DocumentPresentation paper, double zoom )
     {
+        Classes.Add( "studio-presentation-dialog" );
         Title = UiText.DocumentViewPreferences2;
-        Width = 560;
-        Height = 640;
-        MinHeight = 480;
         CanResize = true;
         var form = new StackPanel
         {
@@ -145,6 +143,6 @@ internal sealed class PresentationDialog : StudioDialog
     {
         var ready = _fields.Values.All( v => v.Value is not null ) && Value( "Top" ) <= Value( "Height" ) * .3 && Value( "Bottom" ) <= Value( "Height" ) * .3 && Value( "Left" ) <= Value( "Width" ) * .3 && Value( "Right" ) <= Value( "Width" ) * .3;
         _apply.IsEnabled = ready;
-        _error.Text = ready ? "" : "Each margin must be at most 30% of its paper dimension.";
+        _error.Text = ready ? "" : UiText.EachMarginMustBeAtMost30OfIts;
     }
 }

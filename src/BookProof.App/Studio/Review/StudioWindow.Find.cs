@@ -244,7 +244,7 @@ public sealed partial class StudioWindow
             editor.Select( hit.Offset, hit.Length );
             editor.TextArea.Focus();
             RevealCodeCaret( hit.Document.Side, editor );
-            GlobalStatus.Text = $"{hit.Document.Side} · {hit.Document.Path} · source match {hit.Line}:{hit.Column}";
+            GlobalStatus.Text = UiText.Format( UiText.SourceMatch, hit.Document.Side, hit.Document.Path, hit.Line, hit.Column );
         }
         finally
         {
@@ -308,7 +308,7 @@ public sealed partial class StudioWindow
         SuppressBookRevealReads( side );
         NavigationChanged( side, false, true );
         UpdateDocumentStatus();
-        GlobalStatus.Text = $"{side} · {path} · rendered text match · {view.Editor} · source {hit.Line}:{hit.Column}";
+        GlobalStatus.Text = UiText.Format( UiText.RenderedTextMatchSource, side, path, view.Editor, hit.Line, hit.Column );
     }
 
     private bool _findReplacementComplete => _search.Current?.Complete == true;
@@ -335,12 +335,8 @@ public sealed partial class StudioWindow
         {
             Name = "StudioReplacementPreview",
             Title = UiText.PreviewReplacement,
-            Width = 900,
-            Height = 620,
-            MinWidth = 600,
-            MinHeight = 400,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes = { "studio" }
+            Classes = { "studio", "studio-replace-preview-dialog" }
         };
         var names = new NameScope();
         NameScope.SetNameScope( dialog, names );
@@ -434,7 +430,7 @@ public sealed partial class StudioWindow
         UpdateReplacementUndo();
         await RefreshLiveAsync();
         QueueFind( true );
-        GlobalStatus.Text = $"Replaced {plan.Matches} matches in {plan.Edits.Count} revision draft files · Undo replacement restores the batch";
+        GlobalStatus.Text = UiText.Format( UiText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores, plan.Matches, plan.Edits.Count );
     }
 
     private async Task UndoFindReplacementAsync()

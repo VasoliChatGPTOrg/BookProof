@@ -26,7 +26,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     {
         if ( ReadOnly )
         {
-            throw new InvalidOperationException( "The original is read only." );
+            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
         }
 
         if ( value == Draft )
@@ -63,7 +63,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         }
         catch ( XmlException ex )
         {
-            Error = $"Line {ex.LineNumber}, column {ex.LinePosition}: {ex.Message}";
+            Error = ErrorText.Format( ErrorText.LineColumn, ex.LineNumber, ex.LinePosition, ex.Message );
             Diagnostic = SourceDiagnostic.Syntax( Draft, ex );
         }
         catch ( InvalidDataException ex )
@@ -111,9 +111,9 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     {
         using var reader = SourceText.ReadXml( source );
         var document = XDocument.Load( reader );
-        if ( document.Root?.Name != XName.Get( "html", "http://www.w3.org/1999/xhtml" ) )
+        if ( document.Root?.Name != XName.Get( HtmlTags.Html, XmlNamespaces.Xhtml ) )
         {
-            throw new InvalidDataException( "EPUB source requires an html root in the XHTML namespace." );
+            throw new InvalidDataException( ErrorText.EPUBSourceRequiresAnHtmlRootInTheXHTML );
         }
     }
 }
@@ -165,12 +165,12 @@ public sealed partial class EditingSession
     {
         if ( HasDrafts )
         {
-            throw new InvalidOperationException( "Apply or discard drafts before replacing a book." );
+            throw new InvalidOperationException( ErrorText.ApplyOrDiscardDraftsBeforeReplacingABook );
         }
 
         if ( side == BookSide.Revision && !book.IsEpub )
         {
-            throw new InvalidDataException( "The revision must be an EPUB." );
+            throw new InvalidDataException( ErrorText.TheRevisionMustBeAnEPUB );
         }
 
         if ( BookFor( side ) is not null )
@@ -214,10 +214,10 @@ public sealed partial class EditingSession
         var existing = Buffers.FirstOrDefault( b => b.Side == side && b.Path == path );
         if ( existing is not null )
             return existing;
-        var book = BookFor( side ) ?? throw new InvalidOperationException( "Open a book first." );
+        var book = BookFor( side ) ?? throw new InvalidOperationException( ErrorText.OpenABookFirst );
         if ( !book.Resources.TryGetValue( path, out var bytes ) )
         {
-            throw new InvalidDataException( "Resource no longer exists: " + path );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.ResourceNoLongerExists, path ) );
         }
 
         var document = book.AllDocuments.FirstOrDefault( d => d.Path == path );
@@ -241,7 +241,7 @@ public sealed partial class EditingSession
     {
         if ( !Buffers.Contains( buffer ) )
         {
-            throw new InvalidOperationException( "Buffer belongs to another session." );
+            throw new InvalidOperationException( ErrorText.BufferBelongsToAnotherSession );
         }
 
         buffer.Update( source, BookFor( buffer.Side )?.IsEpub == true );
@@ -252,14 +252,14 @@ public sealed partial class EditingSession
         var modified = Buffers.Where( b => b.Modified ).Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline ) ).ToArray();
         if ( modified.Length == 0 )
             return;
-        var after = Project.After ?? throw new InvalidOperationException( "Open a revision first." );
+        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
         var snapshot = Capture( after, ct );
         var staged = await snapshot.Book.RestoreAsync( ct );
         foreach ( var buffer in modified )
         {
             if ( after.GetDocumentSource( buffer.Buffer.Path ) != buffer.Baseline )
             {
-                throw new InvalidOperationException( "Draft conflict in " + buffer.Buffer.Path + "; reload or discard the draft." );
+                throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictInReloadOrDiscardTheDraft, buffer.Buffer.Path ) );
             }
 
             try
@@ -268,13 +268,13 @@ public sealed partial class EditingSession
             }
             catch ( Exception ex ) when ( ex is XmlException or InvalidDataException )
             {
-                throw new InvalidDataException( buffer.Buffer.Path + ": " + ex.Message, ex );
+                throw new InvalidDataException( ErrorText.Format( ErrorText.Message, buffer.Buffer.Path, ex.Message ), ex );
             }
         }
         ct.ThrowIfCancellationRequested();
         if ( !ReferenceEquals( Project.After, after ) )
         {
-            throw new InvalidOperationException( "The revision changed while applying drafts; retry with the current book." );
+            throw new InvalidOperationException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
         }
 
         _history.Push( snapshot );
@@ -295,16 +295,16 @@ public sealed partial class EditingSession
     {
         if ( HasDrafts )
         {
-            throw new InvalidOperationException( "Apply or discard source drafts before correcting differences." );
+            throw new InvalidOperationException( ErrorText.ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences );
         }
 
-        var after = Project.After ?? throw new InvalidOperationException( "Open a revision first." );
+        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
         var version = ChangeVersion;
         var snapshot = Capture( after, ct );
         var staged = await snapshot.Book.RestoreAsync( ct );
         var fresh = ComparisonEngine.Compare( Project.Before!, staged, Project.Options, ct );
         var selected = fresh.Changes.FirstOrDefault( c => c.Fingerprint == change.Fingerprint )
-            ?? throw new InvalidOperationException( "This change is stale; compare again." );
+            ?? throw new InvalidOperationException( ErrorText.ThisChangeIsStaleCompareAgain );
         TextEditor.Replace( fresh.After, selected.AfterStart, selected.AfterLength, replacement );
         if ( staged.IsEpub )
         {
@@ -317,7 +317,7 @@ public sealed partial class EditingSession
         ct.ThrowIfCancellationRequested();
         if ( !ReferenceEquals( Project.After, after ) || version != ChangeVersion || HasDrafts )
         {
-            throw new InvalidOperationException( "The session changed while correcting the difference. Your current work is retained; compare again." );
+            throw new InvalidOperationException( ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
         }
 
         _history.Push( snapshot );
@@ -370,7 +370,7 @@ public sealed partial class EditingSession
     {
         if ( HasDrafts )
         {
-            throw new InvalidOperationException( "Apply or discard drafts before Undo/Redo." );
+            throw new InvalidOperationException( ErrorText.ApplyOrDiscardDraftsBeforeUndoRedo );
         }
 
         if ( !( redo ? CanRedo : CanUndo ) || Project.After is null )
@@ -383,7 +383,7 @@ public sealed partial class EditingSession
         ct.ThrowIfCancellationRequested();
         if ( !ReferenceEquals( after, Project.After ) || version != ChangeVersion || HasDrafts )
         {
-            throw new InvalidOperationException( "The session changed while restoring history. Your current work is retained." );
+            throw new InvalidOperationException( ErrorText.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
         }
 
         _history.Move( current, redo );

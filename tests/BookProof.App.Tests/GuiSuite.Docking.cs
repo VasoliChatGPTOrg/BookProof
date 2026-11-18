@@ -174,12 +174,12 @@ internal sealed partial class GuiSuite
             foreach ( var action in new[]
             {
                 "show",
-        "left",
-        "right",
-        "bottom",
-        "float",
-        "pin",
-        "hide"
+                "left",
+                "right",
+                "bottom",
+                "float",
+                "pin",
+                "hide"
             } )
             {
                 Check( studio.SearchCommandsFor( action + " find" ).Any( match => match.Id == "tool:" + action + ":find" ) );
@@ -243,7 +243,7 @@ internal sealed partial class GuiSuite
             var paths = new[]
             {
                 Path.Combine( temp, "find-first-project.bookproof" ),
-        Path.Combine( temp, "find-second-project.bookproof" )
+                Path.Combine( temp, "find-second-project.bookproof" )
             };
             for ( var index = 0; index < paths.Length; index ++ )
             {
@@ -365,11 +365,11 @@ internal sealed partial class GuiSuite
             foreach ( var id in new[]
             {
                 "changes",
-        "book",
-        "inspector",
-        "validation",
-        "find",
-        "pdf-alignment"
+                "book",
+                "inspector",
+                "validation",
+                "find",
+                "pdf-alignment"
             } )
             {
                 Pump( studio.ChangeToolDockAsync( "hide", id ) );

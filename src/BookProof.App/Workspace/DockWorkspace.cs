@@ -77,7 +77,7 @@ public sealed partial class DockWorkspace
         {
             if ( tab.Content is not Control content )
             {
-                throw new ArgumentException( "Docked tools require control content." );
+                throw new ArgumentException( UiText.DockedToolsRequireControlContent );
             }
 
             tab.Content = null;
@@ -426,12 +426,8 @@ public sealed partial class DockWorkspace
         var window = new Window
         {
             Title = pane.Title + " · BookProof",
-            Width = 850,
-            Height = 650,
-            MinWidth = 340,
-            MinHeight = 250,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes = { "studio" }
+            Classes = { "studio", "studio-floating-tool-window" }
         };
         var panel = new DockPanel();
         var header = new Border

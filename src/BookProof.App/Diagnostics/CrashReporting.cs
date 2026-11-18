@@ -50,7 +50,7 @@ internal static class CrashReporting
         if ( Interlocked.Exchange( ref _installed, 1 ) != 0 )
             return;
         AppDomain.CurrentDomain.UnhandledException += ( _, args ) => Record(
-            args.ExceptionObject as Exception ?? new Exception( "Unhandled non-Exception object: " + args.ExceptionObject ),
+            args.ExceptionObject as Exception ?? new Exception( UiText.Format( UiText.UnhandledNonExceptionObject, args.ExceptionObject ) ),
             "AppDomain unhandled exception", args.IsTerminating );
         TaskScheduler.UnobservedTaskException += ( _, args ) => Record( args.Exception, "Unobserved task exception", false );
     }

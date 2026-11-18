@@ -25,7 +25,7 @@ public sealed class ReviewProject
         if ( CompatibilitySourcePath is not null )
         {
             OutputFile.ProtectInputs( full, [ CompatibilitySourcePath ],
-                "Workspace settings could not be fully restored. Save a compatibility copy with a different filename; the original project must remain unchanged." );
+                ErrorText.WorkspaceSettingsCouldNotBeFullyRestoredSaveA );
         }
 
         return full;
@@ -99,7 +99,7 @@ public sealed class ReviewProject
             {
                 if ( !written.Add( name ) )
                 {
-                    throw new InvalidDataException( "A retained project attachment conflicts with a current entry: " + name );
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.ARetainedProjectAttachmentConflictsWithACurrentEntry, name ) );
                 }
 
                 var entry = zip.CreateEntry( name, name == "project.json" ? CompressionLevel.Optimal : CompressionLevel.NoCompression );
@@ -115,7 +115,7 @@ public sealed class ReviewProject
         using var zip = ZipFile.OpenRead( path );
         if ( zip.Entries.Sum( x => x.Length ) > 1536L * 1024 * 1024 )
         {
-            throw new InvalidDataException( "Project exceeds the decompressed size limit." );
+            throw new InvalidDataException( ErrorText.ProjectExceedsTheDecompressedSizeLimit );
         }
 
         var consumed = new HashSet<string>( StringComparer.Ordinal );
@@ -124,15 +124,15 @@ public sealed class ReviewProject
         {
             if ( !names.Add( entry.FullName ) )
             {
-                throw new InvalidDataException( "Project contains a duplicate archive entry: " + entry.FullName );
+                throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectContainsADuplicateArchiveEntry, entry.FullName ) );
             }
 
             if ( Book.NormalizePath( entry.FullName ) != entry.FullName.TrimEnd( '/' ) )
             {
-                throw new InvalidDataException( "Project contains a noncanonical archive path: " + entry.FullName );
+                throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectContainsANoncanonicalArchivePath, entry.FullName ) );
             }
         }
-        var json = await Read( "project.json" ) ?? throw new InvalidDataException( "Not a BookProof project." );
+        var json = await Read( "project.json" ) ?? throw new InvalidDataException( ErrorText.NotABookProofProject );
         ProjectManifest manifest;
         try
         {
@@ -143,7 +143,7 @@ public sealed class ReviewProject
             var root = document.RootElement;
             if ( root.ValueKind != JsonValueKind.Object )
             {
-                throw new InvalidDataException( "The project manifest must be a JSON object." );
+                throw new InvalidDataException( ErrorText.TheProjectManifestMustBeAJSONObject );
             }
 
             var members = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
@@ -152,7 +152,7 @@ public sealed class ReviewProject
             {
                 if ( !members.Add( member.Name ) )
                 {
-                    throw new InvalidDataException( "Project manifest contains a duplicate field: " + member.Name );
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestContainsADuplicateField, member.Name ) );
                 }
 
                 if ( member.Name.Equals( "Version", StringComparison.OrdinalIgnoreCase ) )
@@ -162,33 +162,33 @@ public sealed class ReviewProject
             }
             if ( version.ValueKind != JsonValueKind.Number || !version.TryGetInt32( out var number ) )
             {
-                throw new InvalidDataException( "Project version is missing or invalid. BookProof supports project versions 1 and 2." );
+                throw new InvalidDataException( ErrorText.ProjectVersionIsMissingOrInvalidBookProofSupportsProject );
             }
 
             if ( number is not ( 1 or CurrentVersion ) )
             {
-                throw new InvalidDataException( $"Project version {number} is unsupported. This BookProof supports versions 1 and 2. Open it with a compatible BookProof version; the file and current workspace are unchanged." );
+                throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1, number ) );
             }
 
-            manifest = JsonSerializer.Deserialize<ProjectManifest>( json, ProjectReadOptions ) ?? throw new InvalidDataException( "Invalid project manifest." );
+            manifest = JsonSerializer.Deserialize<ProjectManifest>( json, ProjectReadOptions ) ?? throw new InvalidDataException( ErrorText.InvalidProjectManifest );
         }
         catch ( JsonException ex )
         {
-            throw new InvalidDataException( "Project manifest is incompatible or malformed at " + ( ex.Path ?? "$" ) + ". The project has not been opened or changed.", ex );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestIsIncompatibleOrMalformedAtTheProject, ( ex.Path ?? "$" ) ), ex );
         }
         if ( manifest.Options is null || manifest.Profile is null || manifest.Mapping?.Anchors is null || manifest.Reviewed is null || manifest.Reviewed.Any( item => item is null ) )
         {
-            throw new InvalidDataException( "Project review state is missing or invalid (Options, Profile, Mapping or Reviewed). The project has not been opened or changed." );
+            throw new InvalidDataException( ErrorText.ProjectReviewStateIsMissingOrInvalidOptionsProfile );
         }
 
         if ( !Enum.IsDefined( manifest.Options.Scope ) )
         {
-            throw new InvalidDataException( "Project comparison scope is unsupported. The project has not been opened or changed." );
+            throw new InvalidDataException( ErrorText.ProjectComparisonScopeIsUnsupportedTheProjectHasNot );
         }
 
         if ( manifest.Mapping.Anchors.Any( anchor => anchor is null ) )
         {
-            throw new InvalidDataException( "Project page mapping contains a null calibration anchor. The project has not been opened or changed." );
+            throw new InvalidDataException( ErrorText.ProjectPageMappingContainsANullCalibrationAnchorThe );
         }
 
         try
@@ -197,7 +197,7 @@ public sealed class ReviewProject
         }
         catch ( InvalidDataException ex )
         {
-            throw new InvalidDataException( "Project validation profile is invalid: " + ex.Message + " The project has not been opened or changed.", ex );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectValidationProfileIsInvalidTheProjectHasNot, ex.Message ), ex );
         }
         var project = new ReviewProject
         {
@@ -250,32 +250,32 @@ public sealed class ReviewProject
                 saved = settings.Deserialize<WorkspaceState>( ProjectReadOptions );
                 if ( saved?.Version != WorkspaceState.CurrentVersion )
                 {
-                    project.LoadWarnings.Add( "Unsupported workspace settings version; default views were restored." );
+                    project.LoadWarnings.Add( ErrorText.UnsupportedWorkspaceSettings );
                 }
                 else if ( saved.Docking is { } docking && ( docking.Version != WorkspaceDockingState.CurrentVersion || docking.Panes?.Any( pane => !WorkspaceDockingState.KnownPane( pane.Key ) ) == true ) )
                 {
-                    project.LoadWarnings.Add( "Unsupported docking settings; safe tool defaults were restored. Save a compatibility copy." );
+                    project.LoadWarnings.Add( ErrorText.UnsupportedDockingSettings );
                 }
                 else if ( saved.LayoutPresets?.Any( item => !Enum.IsDefined( item.Key ) || item.Value is null || item.Value.Version != WorkspaceLayoutPreset.CurrentVersion || item.Value.Docking is { } layoutDocking && layoutDocking.Version != WorkspaceDockingState.CurrentVersion ) == true )
                 {
-                    project.LoadWarnings.Add( "Unsupported saved workspace layout; safe defaults were restored for that layout." );
+                    project.LoadWarnings.Add( ErrorText.UnsupportedSavedLayout );
                 }
             }
             catch ( JsonException )
             {
-                project.LoadWarnings.Add( "Invalid workspace settings; default views were restored." );
+                project.LoadWarnings.Add( ErrorText.InvalidWorkspaceSettings );
             }
         }
         else if ( manifest.Workspace is { ValueKind: not JsonValueKind.Null } )
         {
-            project.LoadWarnings.Add( "Invalid workspace settings; default views were restored." );
+            project.LoadWarnings.Add( ErrorText.InvalidWorkspaceSettings );
         }
 
         project.Workspace = WorkspaceState.Restore( saved, project.Before, project.After, project.PdfBytes is not null );
         if ( project.LoadWarnings.Count > 0 )
         {
             project.CompatibilitySourcePath = OutputFile.ResolveLinks( Path.GetFullPath( path ) );
-            project.LoadWarnings.Add( "Save a compatibility copy with a different filename. The original project is protected from overwrite." );
+            project.LoadWarnings.Add( ErrorText.CompatibilityCopyRequired );
         }
         foreach ( var entry in zip.Entries.Where( entry => !entry.FullName.EndsWith( '/' ) && !consumed.Contains( entry.FullName ) ) )
         {
@@ -285,7 +285,7 @@ public sealed class ReviewProject
         return project;
         async Task<Book> LoadBook( string name, string binary, string assets )
         {
-            var bytes = await Read( binary ) ?? throw new InvalidDataException( "Missing book: " + name );
+            var bytes = await Read( binary ) ?? throw new InvalidDataException( ErrorText.Format( ErrorText.MissingBook, name ) );
             if ( manifest.Version == 1 && !name.EndsWith( ".epub", StringComparison.OrdinalIgnoreCase ) &&
                 await Read( assets + Book.NormalizePath( name ) ) is { } original )
             {

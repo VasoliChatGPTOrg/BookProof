@@ -238,13 +238,13 @@ internal sealed partial class GuiSuite
             foreach ( var command in new[]
             {
                 "theme-dark",
-        "paper-theme",
-        "view-split",
-        "view-code",
-        "view-design",
-        "reviewed",
-        "mode-edit",
-        "mode-compare"
+                "paper-theme",
+                "view-split",
+                "view-code",
+                "view-design",
+                "reviewed",
+                "mode-edit",
+                "mode-compare"
             } )
             {
                 Pump( studio.ExecuteAsync( command ) );
@@ -268,10 +268,10 @@ internal sealed partial class GuiSuite
             foreach ( var command in new[]
             {
                 "view-design",
-        "theme-light",
-        "paper-theme",
-        "reviewed",
-        "view-split"
+                "theme-light",
+                "paper-theme",
+                "reviewed",
+                "view-split"
             } )
             {
                 Pump( studio.ExecuteAsync( command ) );
@@ -603,7 +603,7 @@ internal sealed partial class GuiSuite
             foreach ( var ( preference, name ) in new[]
             {
                 ( AppearancePreference.Light, "light" ),
-        ( AppearancePreference.Dark, "dark" )
+                ( AppearancePreference.Dark, "dark" )
             } )
             {
                 StudioAppearance.Apply( preference, false );

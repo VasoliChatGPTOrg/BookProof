@@ -101,13 +101,13 @@ internal sealed partial class GuiSuite
             var cases = new[]
             {
                 ( true, false, true, "Read-only · Invalid source" ),
-( true, true, true, "Read-only · Invalid source" ),
+                ( true, true, true, "Read-only · Invalid source" ),
                 ( false, true, true, "Invalid draft" ),
-( false, false, true, "Invalid source" ),
+                ( false, false, true, "Invalid source" ),
                 ( false, true, false, "Draft" ),
-( true, true, false, "Draft" ),
+                ( true, true, false, "Draft" ),
                 ( true, false, false, "Read-only" ),
-( false, false, false, "Editable" )
+                ( false, false, false, "Editable" )
             };
             foreach ( var ( readOnly, modified, invalid, expected ) in cases )
             {

@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
     {
         if ( length > MaximumPdfInputBytes )
         {
-            throw new InvalidDataException( $"PDF exceeds the {MaximumPdfInputBytes / 1024 / 1024} MiB limit." );
+            throw new InvalidDataException( UiText.Format( UiText.PDFExceedsTheMiBLimit, MaximumPdfInputBytes / 1024 / 1024 ) );
         }
     }
 
@@ -80,13 +80,13 @@ public sealed partial class StudioWindow
     private string? FileCommandUnavailable( string id )
     {
         if ( FileWriteInProgress )
-            return _savingProject ? "Wait for the project save to finish." : _exportingRevision ? "Wait for the EPUB export to finish." : "Wait for the report export to finish.";
+            return _savingProject ? UiText.WaitForTheProjectSaveToFinish : _exportingRevision ? UiText.WaitForTheEPUBExportToFinish : UiText.WaitForTheReportExportToFinish;
         if ( id == "export" && Session.Project.After is not { IsEpub: true } )
-            return "Open a revision EPUB first.";
+            return UiText.OpenARevisionEPUBFirst;
         if ( id == "save" && Session.Project.Before is null && Session.Project.After is null && Session.Project.PdfBytes is null )
-            return "Open a book or source PDF before saving a project.";
+            return UiText.OpenABookOrSourcePDFBeforeSavingA;
         if ( Session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
-            return "Fix or discard the invalid draft in " + invalid.Path + " before " + ( id == "save" ? "saving." : "exporting." );
+            return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, ( id == "save" ? "saving." : "exporting." ) );
         if ( id == "export" && !Session.HasDrafts && _analysis.Validation.Failure is not null )
             return UiText.Format( UiText.ValidationExportRetryRequired, _analysis.Validation.Failure );
         if ( id == "export" && !Session.HasDrafts && _analysis.Validation.BlocksExport( Session.Project.Profile ) )
@@ -212,7 +212,7 @@ public sealed partial class StudioWindow
                 await EpubExport.WriteCopyAsync( book, path, protectedPaths );
             }
 
-            GlobalStatus.Text = version == Session.ChangeVersion ? "Reviewed EPUB exported · project save is separate" : "Reviewed EPUB snapshot exported; newer changes remain unsaved";
+            GlobalStatus.Text = version == Session.ChangeVersion ? UiText.ReviewedEPUBExportedProjectSaveIsSeparate : UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved;
         }
         catch ( Exception ex )
         {
@@ -302,7 +302,7 @@ public sealed partial class StudioWindow
                 return;
             await RefreshLiveAsync();
             SaveLabel.Text = current ? "✓ Saved" : "● Unsaved";
-            GlobalStatus.Text = current ? "Project saved" : "Project snapshot saved; newer changes remain unsaved";
+            GlobalStatus.Text = current ? UiText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
         }
     }
 
@@ -477,9 +477,8 @@ public sealed partial class StudioWindow
         var dialog = new Window
         {
             Name = "StudioReplacePdfDialog",
-            Classes = { "studio" },
+            Classes = { "studio", "studio-replace-pdf-dialog" },
             Title = UiText.ReplaceSourcePDF,
-            Width = 540,
             SizeToContent = SizeToContent.Height,
             WindowStartupLocation = WindowStartupLocation.CenterOwner
         };
@@ -540,7 +539,7 @@ public sealed partial class StudioWindow
                 await DiagnosticNavigationTask;
                 if ( ReferenceEquals( session, Session ) && invalid.Draft == source && invalid.Diagnostic == diagnostic )
                 {
-                    GlobalStatus.Text = reason + " " + GlobalStatus.Text + ". No files were written; all drafts remain pending.";
+                    GlobalStatus.Text = UiText.Format( UiText.NoFilesWereWrittenAllDraftsRemainPending, reason, GlobalStatus.Text );
                 }
                 else
                 {
@@ -555,11 +554,11 @@ public sealed partial class StudioWindow
                 {
                     ProblemNavigationTask = NavigateProblemAsync( problem );
                     await ProblemNavigationTask;
-                    GlobalStatus.Text = reason + " " + GlobalStatus.Text + ". No files were written.";
+                    GlobalStatus.Text = UiText.Format( UiText.NoFilesWereWritten, reason, GlobalStatus.Text );
                 }
                 else
                 {
-                    GlobalStatus.Text = reason + " Review the selected book-wide validation problem. No files were written.";
+                    GlobalStatus.Text = UiText.Format( UiText.ReviewTheSelectedBookWideValidationProblemNoFiles, reason );
                 }
             }
             else
@@ -569,7 +568,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            GlobalStatus.Text = reason + " Could not open the blocking error: " + ex.Message;
+            GlobalStatus.Text = UiText.Format( UiText.CouldNotOpenTheBlockingError, reason, ex.Message );
         }
         finally
         {
@@ -582,7 +581,7 @@ public sealed partial class StudioWindow
     internal Func<Task<string?>>? ReportPathOverride;
     internal Func<ValidationReportDocument, string, IEnumerable<string?>, Task>? ReportWriteOverride;
 
-    private string? ReportUnavailable() => FileWriteInProgress ? "Wait for the current file write to finish." : _analysis.Validation.Report is null ? "Open a revision and run Validation before exporting its report." : null;
+    private string? ReportUnavailable() => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : _analysis.Validation.Report is null ? UiText.OpenARevisionAndRunValidationBeforeExportingIts : null;
 
     internal ValidationReportDocument CreateValidationReport()
     {
@@ -634,7 +633,7 @@ public sealed partial class StudioWindow
                 await ValidationReportExport.WriteAsync( report, path, inputs );
             }
 
-            GlobalStatus.Text = $"Validation JSON report exported · {report.Scope} · captured project version {report.CapturedProjectVersion}" + ( report.AtExport.HasUnvalidatedDrafts ? " · drafts excluded" : "" ) + ( report.AtExport.CommittedResultsStale ? " · stale committed results identified" : "" );
+            GlobalStatus.Text = UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion, ( report.AtExport.HasUnvalidatedDrafts ? " · drafts excluded" : "" ), ( report.AtExport.CommittedResultsStale ? " · stale committed results identified" : "" ) );
         }
         catch ( Exception ex )
         {

@@ -6,12 +6,9 @@ internal sealed class LanguageDialog : StudioDialog
 {
     internal LanguageDialog( string path, SourceLanguageTarget target, bool canSet )
     {
+        Classes.Add( "studio-language-dialog" );
         Name = "StudioLanguageDialog";
         Title = target.Document ? "Current HTML document language" : "Element language";
-        Width = 540;
-        Height = 460;
-        MinWidth = 440;
-        MinHeight = 380;
         var current = target.Language ?? target.XmlLanguage;
         var initial = current is null ? LanguageMode.Inherit : current.Length == 0 ? LanguageMode.Unknown : LanguageMode.Tag;
         var setting = Register( "LanguageMode", new ComboBox

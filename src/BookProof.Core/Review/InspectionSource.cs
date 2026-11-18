@@ -80,11 +80,11 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side )
         return _documents[ doc.Path ] = ( resource, locations );
     }
 
-    private static bool Injected( IElement element ) => element.HasAttribute( "data-bookproof-injected" ) || element.Ancestors<IElement>().Any( e => e.HasAttribute( "data-bookproof-injected" ) );
+    private static bool Injected( IElement element ) => element.HasAttribute( MarkupAttributes.DataBookproofInjected ) || element.Ancestors<IElement>().Any( e => e.HasAttribute( MarkupAttributes.DataBookproofInjected ) );
 
     private static int ParentIndex( IElement element, Dictionary<IElement, int> order ) => element.ParentElement is { } parent ? order.GetValueOrDefault( parent, - 1 ) : - 1;
 
     private static IEnumerable<string> Attributes( IElement element ) => element.Attributes
-        .Where( a => !a.Name.StartsWith( "xmlns", StringComparison.Ordinal ) && !( element.LocalName == "meta" && ( a.Name == "charset" || a.Name == "content" && element.HasAttribute( "http-equiv" ) ) ) )
+        .Where( a => !a.Name.StartsWith( "xmlns", StringComparison.Ordinal ) && !( element.LocalName == HtmlTags.Meta && ( a.Name == "charset" || a.Name == "content" && element.HasAttribute( MarkupAttributes.HttpEquiv ) ) ) )
         .Select( a => a.Name + "=" + a.Value ).Order( StringComparer.Ordinal );
 }

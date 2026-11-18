@@ -167,7 +167,7 @@ public sealed partial class StudioWindow
         State.InspectorPinned = true;
         ApplyResponsiveWorkspace();
         this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex = 1;
-        GlobalStatus.Text = $"{selected.Side} · {resource.Path} · resource metadata in Inspector";
+        GlobalStatus.Text = UiText.Format( UiText.ResourceMetadataInInspector, selected.Side, resource.Path );
     }
 
     private void ClearResourceInspection()

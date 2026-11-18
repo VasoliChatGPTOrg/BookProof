@@ -51,15 +51,15 @@ public sealed partial class StudioWindow
         {
             {
                 DockRegion.Left,
-        navigation
+                navigation
             },
             {
                 DockRegion.Right,
-        right
+                right
             },
             {
                 DockRegion.Bottom,
-        bottom
+                bottom
             }
         },
             panes.ToArray() );
@@ -240,7 +240,7 @@ public sealed partial class StudioWindow
             State.InspectorPinned = false;
         }
         UpdateDockRegions();
-        GlobalStatus.Text = id + " panel · " + action;
+        GlobalStatus.Text = UiText.Format( UiText.Panel, id, action );
     }
 
     private IEnumerable<CommandDefinition> ToolDockCommandDefinitions()
@@ -469,11 +469,11 @@ public sealed partial class StudioWindow
     private string? WorkspaceLayoutUnavailable( string command )
     {
         if ( command == "layout-edit" )
-            return Session.Project.After is null ? "Open a revision EPUB for the Edit layout." : null;
+            return Session.Project.After is null ? UiText.OpenARevisionEPUBForTheEditLayout : null;
         if ( command == "layout-pdf" )
-            return Session.Project.Before is null || Session.Project.After is null || Session.Project.PdfBytes is null ? "Open original, revision and PDF sources for the PDF 3-way layout." : null;
+            return Session.Project.Before is null || Session.Project.After is null || Session.Project.PdfBytes is null ? UiText.OpenOriginalRevisionAndPDFSourcesForThePDF : null;
         if ( command is "layout-compare" or "layout-save" )
-            return Session.Project.Before is null && Session.Project.After is null ? "Open a book source before using or saving a workspace layout." : null;
+            return Session.Project.Before is null && Session.Project.After is null ? UiText.OpenABookSourceBeforeUsingOrSavingA : null;
         return null;
     }
 
@@ -523,7 +523,7 @@ public sealed partial class StudioWindow
         {
             State.LayoutPresets[ current ] = CaptureLayoutPreset();
             Session.Touch();
-            GlobalStatus.Text = LayoutTitle( current ) + " layout stored in this project · Save project to persist it";
+            GlobalStatus.Text = UiText.Format( UiText.LayoutStoredInThisProjectSaveProjectToPersist, LayoutTitle( current ) );
             return;
         }
         var kind = command switch
@@ -580,7 +580,7 @@ public sealed partial class StudioWindow
         {
             _restoringToolLayout = false;
         }
-        GlobalStatus.Text = command == "layout-reset" ? LayoutTitle( kind ) + " default layout restored · saved slots retained" : LayoutTitle( kind ) + ( custom ? " saved" : " default" ) + " layout loaded · drafts and reading positions retained";
+        GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), ( custom ? " saved" : " default" ) );
     }
 
     private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch

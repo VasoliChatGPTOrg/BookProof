@@ -79,13 +79,15 @@ public sealed partial class DockWorkspace
         var bounds = WorkspaceDockingState.NormalizeBounds( saved );
         if ( !bounds.HasPosition )
         {
+            bounds.Width = StudioLayout.Floating( window, nameof( Window.Width ) );
+            bounds.Height = StudioLayout.Floating( window, nameof( Window.Height ) );
             bounds.X = _owner.Position.X + Math.Max( 0, ( _owner.Bounds.Width - bounds.Width ) / 2 ) * _owner.RenderScaling;
             bounds.Y = _owner.Position.Y + Math.Max( 0, ( _owner.Bounds.Height - bounds.Height ) / 2 ) * _owner.RenderScaling;
         }
         bounds = WorkspaceDockingState.KeepReachable( bounds, screens ?? WorkAreas() );
         window.WindowStartupLocation = WindowStartupLocation.Manual;
-        window.MinWidth = Math.Min( 340, bounds.Width );
-        window.MinHeight = Math.Min( 250, bounds.Height );
+        window.MinWidth = Math.Min( StudioLayout.Floating( window, nameof( Window.MinWidth ) ), bounds.Width );
+        window.MinHeight = Math.Min( StudioLayout.Floating( window, nameof( Window.MinHeight ) ), bounds.Height );
         window.Width = bounds.Width;
         window.Height = bounds.Height;
         window.Position = new( ( int ) Math.Round( bounds.X ), ( int ) Math.Round( bounds.Y ) );

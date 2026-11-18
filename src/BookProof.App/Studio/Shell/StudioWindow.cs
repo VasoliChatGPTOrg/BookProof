@@ -166,7 +166,7 @@ public sealed partial class StudioWindow : Window
 
     private void UpdateAppearanceStatus()
     {
-        AppearanceStatus.Text = ActualThemeVariant == ThemeVariant.Dark ? "Dark" : "Light";
+        AppearanceStatus.Text = ActualThemeVariant == ThemeVariant.Dark ? UiText.Dark : UiText.Light;
         ToolTip.SetTip( AppearanceStatus, UiText.AppAppearance + StudioAppearance.Current );
     }
 
@@ -227,12 +227,12 @@ public sealed partial class StudioWindow : Window
                     Children =
                     {
                         Text( title, "strong" ),
-        Text( "Predgovor.xhtml · ¶3 · p. 7", "muted" ),
-        new TextBlock
+                        Text( "Predgovor.xhtml · ¶3 · p. 7", "muted" ),
+                        new TextBlock
                     {
                         Text = excerpt,
-            TextWrapping = TextWrapping.Wrap,
-            MaxWidth = 165
+                        TextWrapping = TextWrapping.Wrap,
+                        MaxWidth = 165
                     }
                     }
                 } ) );
@@ -247,10 +247,10 @@ public sealed partial class StudioWindow : Window
                 Children =
                 {
                     Named( "StudioReviewProgressLabel", Text( UiText.Label8Of24Reviewed, "muted" ) ),
-        Named( "StudioReviewProgress", new ProgressBar
+                    Named( "StudioReviewProgress", new ProgressBar
                 {
                     Value = 33,
-            Height = 4
+                    Height = 4
                 } )
                 }
             },
@@ -732,9 +732,7 @@ public sealed partial class StudioWindow : Window
     private Button EditorModeButton( string id, string label )
     {
         var button = Cmd( id, label );
-        button.MinHeight = 20;
-        button.Padding = new Thickness( 4, 0 );
-        button.FontSize = 11;
+        button.Classes.Add( "studio-editor-mode" );
         return button;
     }
 
@@ -743,10 +741,8 @@ public sealed partial class StudioWindow : Window
         var button = new Button
         {
             Tag = id,
-            Padding = new Thickness( 8, 5 ),
-            MinHeight = 30,
             VerticalAlignment = VerticalAlignment.Center,
-            Classes = { primary ? "studio-primary" : "studio-command" }
+            Classes = { "studio-command-surface", primary ? "studio-primary" : "studio-command" }
         };
         if ( id is "open-revision" or "previous" or "next" or "reviewed" )
         {
@@ -831,8 +827,7 @@ public sealed partial class StudioWindow : Window
 
         return new Viewbox
         {
-            Width = 17,
-            Height = 17,
+            Classes = { "studio-glyph" },
             Child = path
         };
     }
@@ -842,6 +837,6 @@ public sealed partial class StudioWindow : Window
         using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Icons/icons.json" ) );
         using var json = JsonDocument.Parse( stream );
         return json.RootElement.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,
-i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
+            i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
     }
 }

@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
                     Children =
                     {
                         Row( Choice( UiText.Font, "Georgia", "Serif", "Sans" ), Choice( UiText.FontSize, "12", "14", "16" ) ),
-        Row( IconCommand( "bold", UiText.Bold, "bold" ), IconCommand( "italic", UiText.Italic, "italic" ), IconCommand( "underline", UiText.Underline, "underline" ) )
+                        Row( IconCommand( "bold", UiText.Bold, "bold" ), IconCommand( "italic", UiText.Italic, "italic" ), IconCommand( "underline", UiText.Underline, "underline" ) )
                     }
                 } ),
             Group( UiText.Paragraph,
@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
                     Children =
                     {
                         Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.Center, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ),
-        Row( IconCommand( "list", UiText.List, "list" ), Cmd( "find", UiText.Find, "search" ) )
+                        Row( IconCommand( "list", UiText.List, "list" ), Cmd( "find", UiText.Find, "search" ) )
                     }
                 } ),
             Group( UiText.Styles, BuildStyleGallery() ) ) );
@@ -145,9 +145,7 @@ public sealed partial class StudioWindow
     {
         var button = Cmd( id, label, icon );
         button.Content = Glyph( icon );
-        button.Width = 28;
-        button.MinHeight = 25;
-        button.Padding = new Thickness( 4 );
+        button.Classes.Add( "studio-icon-command" );
         return button;
     }
 

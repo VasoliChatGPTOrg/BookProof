@@ -100,11 +100,11 @@ public static class ValidationReportExport
         var path = Path.GetFullPath( destination );
         if ( !Path.GetExtension( path ).Equals( ".json", StringComparison.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( "Choose a .json destination for the validation report." );
+            throw new InvalidDataException( ErrorText.ChooseAJsonDestinationForTheValidationReport );
         }
 
         OutputFile.ProtectInputs( path, protectedPaths,
-            "The report must use a different path from the original, revision, PDF, or project input." );
+            ErrorText.TheReportMustUseADifferentPathFromThe );
         return path;
     }
 

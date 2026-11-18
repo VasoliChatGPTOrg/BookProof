@@ -40,17 +40,17 @@ public static class SourceCleanup
         }
         while ( reader.Read() )
         {
-            if ( reader.NamespaceURI != "http://www.w3.org/1999/xhtml" || reader.NodeType is not ( XmlNodeType.Element or XmlNodeType.EndElement ) )
+            if ( reader.NamespaceURI != XmlNamespaces.Xhtml || reader.NodeType is not ( XmlNodeType.Element or XmlNodeType.EndElement ) )
                 continue;
-            if ( options.SemanticEmphasis && reader.LocalName is "b" or "i" )
+            if ( options.SemanticEmphasis && reader.LocalName is HtmlTags.Bold or HtmlTags.Italic )
             {
                 var start = Offset();
                 var name = reader.Name;
-                var local = reader.LocalName == "b" ? "strong" : "em";
+                var local = reader.LocalName == HtmlTags.Bold ? "strong" : "em";
                 var renamed = reader.Prefix.Length > 0 ? reader.Prefix + ":" + local : local;
                 if ( !source.AsSpan( start ).StartsWith( name, StringComparison.Ordinal ) )
                 {
-                    throw new InvalidDataException( "Cannot locate the exact source tag; cleanup was cancelled." );
+                    throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled );
                 }
 
                 changes.Add( new( start, name.Length, name, renamed, "Rename " + name + " to " + renamed + " (semantic emphasis; CSS selectors may change)" ) );
@@ -94,7 +94,7 @@ public static class SourceCleanup
         SourceBuffer.ValidateXhtml( result );
         if ( !TextEvents( source ).SequenceEqual( TextEvents( result ) ) )
         {
-            throw new InvalidDataException( "Cleanup would change text content; source was retained." );
+            throw new InvalidDataException( ErrorText.CleanupWouldChangeTextContentSourceWasRetained );
         }
 
         return new( source, result, changes );

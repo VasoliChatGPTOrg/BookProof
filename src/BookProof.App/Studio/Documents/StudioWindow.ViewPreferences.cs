@@ -68,7 +68,7 @@ public sealed partial class StudioWindow
         }
 
         await RefreshLiveAsync( false );
-        GlobalStatus.Text = reset ? "Document paper and zoom reset" : "Document view preferences updated · EPUB content unchanged";
+        GlobalStatus.Text = reset ? UiText.DocumentPaperAndZoomReset : UiText.DocumentViewPreferencesUpdatedEPUBContentUnchanged;
     }
 
     private bool _updatingZoom;

@@ -24,205 +24,213 @@ public sealed class ValidationProfile
         {
             if ( values is null )
             {
-                throw new InvalidDataException( "The validation profile is missing " + name + "." );
+                throw new InvalidDataException( ErrorText.Format( ErrorText.TheValidationProfileIsMissing, name ) );
             }
         }
     }
 
-    public HashSet<string> AllowedElements { get; set; } = [ "html",
-"head",
-"title",
-"meta",
-"link",
-"style",
-"body",
-"p",
-"div",
-"span",
-"section",
-"article",
-"header",
-"footer",
-"main",
-"nav",
-"aside",
-"h1",
-"h2",
-"h3",
-"h4",
-"h5",
-"h6",
-"a",
-"em",
-"i",
-"strong",
-"b",
-"small",
-"sup",
-"sub",
-"br",
-"hr",
-"blockquote",
-"cite",
-"q",
-"ol",
-"ul",
-"li",
-"dl",
-"dt",
-"dd",
-"figure",
-"figcaption",
-"img",
-"table",
-"thead",
-"tbody",
-"tfoot",
-"tr",
-"th",
-"td",
-"colgroup",
-"col",
-"pre",
-"code",
-"abbr",
-"s",
-"u",
-"ruby",
-"rt",
-"rp",
-"wbr" ];
-    public HashSet<string> AllowedClasses { get; set; } = [ "title",
-"subtitle",
-"author",
-"chapter",
-"section",
-"body-text",
-"first-paragraph",
-"quotation",
-"poetry",
-"verse",
-"footnote",
-"footnote-ref",
-"pagebreak",
-"caption",
-"center",
-"right",
-"small-caps",
-"indent",
-"no-indent",
-"epigraph",
-"reference",
-"keep-with-footnote",
-"label",
-"block" ];
-    public HashSet<string> AllowedCssProperties { get; set; } = [ "font-family",
-"font-size",
-"font-weight",
-"font-style",
-"font-variant",
-"font-variant-caps",
-"line-height",
-"text-align",
-"text-indent",
-"text-decoration",
-"text-transform",
-"letter-spacing",
-"word-spacing",
-"white-space",
-"vertical-align",
-"color",
-"background-color",
-"margin",
-"margin-top",
-"margin-bottom",
-"margin-left",
-"margin-right",
-"padding",
-"padding-top",
-"padding-bottom",
-"padding-left",
-"padding-right",
-"border",
-"border-top",
-"border-bottom",
-"border-left",
-"border-right",
-"border-collapse",
-"border-spacing",
-"border-color",
-"border-width",
-"border-style",
-"width",
-"height",
-"max-width",
-"max-height",
-"min-width",
-"display",
-"break-before",
-"break-after",
-"break-inside",
-"page-break-before",
-"page-break-after",
-"page-break-inside",
-"orphans",
-"widows",
-"list-style",
-"list-style-type",
-"list-style-position",
-"hyphens",
-"-epub-hyphens",
-"-webkit-hyphens",
-"counter-reset",
-"counter-increment",
-"content",
-"src" ];
+    public HashSet<string> AllowedElements { get; set; } = [
+        HtmlTags.Html,
+        HtmlTags.Head,
+        HtmlTags.Title,
+        HtmlTags.Meta,
+        HtmlTags.Link,
+        HtmlTags.Style,
+        HtmlTags.Body,
+        HtmlTags.Paragraph,
+        HtmlTags.Div,
+        HtmlTags.Span,
+        HtmlTags.Section,
+        HtmlTags.Article,
+        HtmlTags.Header,
+        HtmlTags.Footer,
+        HtmlTags.Main,
+        HtmlTags.Nav,
+        HtmlTags.Aside,
+        HtmlTags.Heading1,
+        HtmlTags.Heading2,
+        HtmlTags.Heading3,
+        HtmlTags.Heading4,
+        HtmlTags.Heading5,
+        HtmlTags.Heading6,
+        HtmlTags.Anchor,
+        HtmlTags.Emphasis,
+        HtmlTags.Italic,
+        HtmlTags.Strong,
+        HtmlTags.Bold,
+        HtmlTags.Small,
+        HtmlTags.Superscript,
+        HtmlTags.Subscript,
+        HtmlTags.LineBreak,
+        HtmlTags.HorizontalRule,
+        HtmlTags.Blockquote,
+        HtmlTags.Cite,
+        HtmlTags.Quote,
+        HtmlTags.OrderedList,
+        HtmlTags.UnorderedList,
+        HtmlTags.ListItem,
+        HtmlTags.DescriptionList,
+        HtmlTags.DescriptionTerm,
+        HtmlTags.DescriptionDetail,
+        HtmlTags.Figure,
+        HtmlTags.FigureCaption,
+        HtmlTags.Image,
+        HtmlTags.Table,
+        HtmlTags.TableHead,
+        HtmlTags.TableBody,
+        HtmlTags.TableFoot,
+        HtmlTags.TableRow,
+        HtmlTags.TableHeader,
+        HtmlTags.TableCell,
+        HtmlTags.TableColumns,
+        HtmlTags.TableColumn,
+        HtmlTags.Preformatted,
+        HtmlTags.Code,
+        HtmlTags.Abbr,
+        HtmlTags.Strikethrough,
+        HtmlTags.Underline,
+        HtmlTags.Ruby,
+        HtmlTags.RubyText,
+        HtmlTags.RubyParenthesis,
+        HtmlTags.WordBreak
+    ];
+    public HashSet<string> AllowedClasses { get; set; } = [
+        "title",
+        "subtitle",
+        "author",
+        "chapter",
+        "section",
+        "body-text",
+        "first-paragraph",
+        "quotation",
+        "poetry",
+        "verse",
+        "footnote",
+        "footnote-ref",
+        "pagebreak",
+        "caption",
+        "center",
+        "right",
+        "small-caps",
+        "indent",
+        "no-indent",
+        "epigraph",
+        "reference",
+        "keep-with-footnote",
+        "label",
+        "block"
+    ];
+    public HashSet<string> AllowedCssProperties { get; set; } = [
+        CssProperties.FontFamily,
+        CssProperties.FontSize,
+        CssProperties.FontWeight,
+        CssProperties.FontStyle,
+        CssProperties.FontVariant,
+        CssProperties.FontVariantCaps,
+        CssProperties.LineHeight,
+        CssProperties.TextAlign,
+        CssProperties.TextIndent,
+        CssProperties.TextDecoration,
+        CssProperties.TextTransform,
+        CssProperties.LetterSpacing,
+        CssProperties.WordSpacing,
+        CssProperties.WhiteSpace,
+        CssProperties.VerticalAlign,
+        CssProperties.Color,
+        CssProperties.BackgroundColor,
+        CssProperties.Margin,
+        CssProperties.MarginTop,
+        CssProperties.MarginBottom,
+        CssProperties.MarginLeft,
+        CssProperties.MarginRight,
+        CssProperties.Padding,
+        CssProperties.PaddingTop,
+        CssProperties.PaddingBottom,
+        CssProperties.PaddingLeft,
+        CssProperties.PaddingRight,
+        CssProperties.Border,
+        CssProperties.BorderTop,
+        CssProperties.BorderBottom,
+        CssProperties.BorderLeft,
+        CssProperties.BorderRight,
+        CssProperties.BorderCollapse,
+        CssProperties.BorderSpacing,
+        CssProperties.BorderColor,
+        CssProperties.BorderWidth,
+        CssProperties.BorderStyle,
+        CssProperties.Width,
+        CssProperties.Height,
+        CssProperties.MaxWidth,
+        CssProperties.MaxHeight,
+        CssProperties.MinWidth,
+        CssProperties.Display,
+        CssProperties.BreakBefore,
+        CssProperties.BreakAfter,
+        CssProperties.BreakInside,
+        CssProperties.PageBreakBefore,
+        CssProperties.PageBreakAfter,
+        CssProperties.PageBreakInside,
+        CssProperties.Orphans,
+        CssProperties.Widows,
+        CssProperties.ListStyle,
+        CssProperties.ListStyleType,
+        CssProperties.ListStylePosition,
+        CssProperties.Hyphens,
+        CssProperties.EpubHyphens,
+        CssProperties.WebkitHyphens,
+        CssProperties.CounterReset,
+        CssProperties.CounterIncrement,
+        CssProperties.Content,
+        CssProperties.Src
+    ];
     public HashSet<string> AllowedMetadata { get; set; } = [ "title", "creator", "contributor", "language", "identifier", "publisher", "date", "description", "subject", "rights", "source", "type", "format", "relation", "coverage", "meta", "link" ];
     public HashSet<string> AllowedMetadataProperties { get; set; } = [ "dcterms:modified", "title-type", "file-as", "role", "belongs-to-collection", "collection-type", "group-position", "rendition:layout", "rendition:orientation", "rendition:spread" ];
-    public HashSet<string> AllowedAttributes { get; set; } = [ "id",
-"class",
-"href",
-"src",
-"alt",
-"title",
-"lang",
-"xml:lang",
-"epub:type",
-"role",
-"aria-label",
-"aria-labelledby",
-"aria-describedby",
-"xmlns",
-"xmlns:epub",
-"type",
-"rel",
-"media",
-"charset",
-"content",
-"http-equiv",
-"name",
-"property",
-"refines",
-"prefix",
-"width",
-"height",
-"colspan",
-"rowspan",
-"scope",
-"abbr",
-"span",
-"start",
-"reversed",
-"value",
-"style",
-"hidden",
-"data-page" ];
+    public HashSet<string> AllowedAttributes { get; set; } = [
+        MarkupAttributes.Id,
+        MarkupAttributes.Class,
+        MarkupAttributes.Href,
+        MarkupAttributes.Src,
+        MarkupAttributes.Alt,
+        MarkupAttributes.Title,
+        MarkupAttributes.Lang,
+        MarkupAttributes.XmlLang,
+        MarkupAttributes.EpubType,
+        MarkupAttributes.Role,
+        MarkupAttributes.AriaLabel,
+        MarkupAttributes.AriaLabelledby,
+        MarkupAttributes.AriaDescribedby,
+        MarkupAttributes.Xmlns,
+        MarkupAttributes.XmlnsEpub,
+        MarkupAttributes.Type,
+        MarkupAttributes.Rel,
+        MarkupAttributes.Media,
+        MarkupAttributes.Charset,
+        MarkupAttributes.Content,
+        MarkupAttributes.HttpEquiv,
+        MarkupAttributes.Name,
+        MarkupAttributes.Property,
+        MarkupAttributes.Refines,
+        MarkupAttributes.Prefix,
+        MarkupAttributes.Width,
+        MarkupAttributes.Height,
+        MarkupAttributes.Colspan,
+        MarkupAttributes.Rowspan,
+        MarkupAttributes.Scope,
+        MarkupAttributes.Abbr,
+        MarkupAttributes.Span,
+        MarkupAttributes.Start,
+        MarkupAttributes.Reversed,
+        MarkupAttributes.Value,
+        MarkupAttributes.Style,
+        MarkupAttributes.Hidden,
+        MarkupAttributes.DataPage
+    ];
     public bool AllowInlineStyles { get; set; }
     public bool BlockExportOnErrors { get; set; } = true;
 
     public string ToJson() => JsonSerializer.Serialize( this, JsonOptions );
 
-    public static ValidationProfile FromJson( string json ) => JsonSerializer.Deserialize<ValidationProfile>( json, JsonOptions ) ?? throw new InvalidDataException( "Invalid profile." );
+    public static ValidationProfile FromJson( string json ) => JsonSerializer.Deserialize<ValidationProfile>( json, JsonOptions ) ?? throw new InvalidDataException( ErrorText.InvalidProfile );
 
     public static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -322,7 +330,7 @@ public static class Inspector
 
         private void InspectElement( ContentDocument doc, IElement e, HashSet<string> ids )
         {
-            if ( e.HasAttribute( "data-bookproof-injected" ) )
+            if ( e.HasAttribute( MarkupAttributes.DataBookproofInjected ) )
                 return;
             issueElement = e;
             var location = doc.Path + ( !string.IsNullOrEmpty( e.Id ) ? "#" + e.Id : " · " + e.LocalName );
@@ -344,7 +352,7 @@ public static class Inspector
 
             if ( !profile.AllowedElements.Contains( e.LocalName ) )
             {
-                Issue( "Unapproved element", "<" + e.LocalName + ">", location, e.LocalName is "script" or "iframe" or "object" or "embed" ? ErrorSeverity : WarningSeverity );
+                Issue( "Unapproved element", "<" + e.LocalName + ">", location, e.LocalName is HtmlTags.Script or HtmlTags.Iframe or HtmlTags.Object or HtmlTags.Embed ? ErrorSeverity : WarningSeverity );
             }
 
             if ( !string.IsNullOrEmpty( e.Id ) && !ids.Add( e.Id ) )
@@ -352,9 +360,9 @@ public static class Inspector
                 Issue( "Duplicate ID", e.Id, location, ErrorSeverity );
             }
 
-            if ( e.HasAttribute( "style" ) && !profile.AllowInlineStyles )
+            if ( e.HasAttribute( MarkupAttributes.Style ) && !profile.AllowInlineStyles )
             {
-                Issue( "Inline style", e.GetAttribute( "style" )!, location );
+                Issue( "Inline style", e.GetAttribute( MarkupAttributes.Style )!, location );
             }
 
             foreach ( var a in e.Attributes.Where( a => a.Name.StartsWith( "on", StringComparison.OrdinalIgnoreCase ) ) )
@@ -362,7 +370,7 @@ public static class Inspector
                 Issue( "Event handler", a.Name, location, ErrorSeverity );
             }
 
-            foreach ( var name in new[] { "src", "href", "poster", "data" } )
+            foreach ( var name in HtmlGrammar.ResourceReferenceAttributes )
             {
                 var value = e.GetAttribute( name );
                 if ( value is null )
@@ -371,17 +379,17 @@ public static class Inspector
                 {
                     Issue( "Executable URL", value, location, ErrorSeverity );
                 }
-                else if ( Book.IsRemote( value ) && ( name != "href" || e.LocalName == "link" ) )
+                else if ( Book.IsRemote( value ) && ( name != MarkupAttributes.Href || e.LocalName == HtmlTags.Link ) )
                 {
                     Issue( "External resource", value, location, ErrorSeverity );
                 }
             }
-            if ( e.LocalName == "style" )
+            if ( e.LocalName == HtmlTags.Style )
             {
                 cssSources[ location ] = ( e.TextContent, sourceIndex.Element( doc, e ) );
             }
 
-            if ( e.LocalName == "a" && e.GetAttribute( "href" ) is { } internalHref && internalHref.Contains( '#' ) && internalHref.Split( '#', 2 )[ 1 ].Length > 0 && !Book.IsRemote( internalHref ) )
+            if ( e.LocalName == HtmlTags.Anchor && e.GetAttribute( MarkupAttributes.Href ) is { } internalHref && internalHref.Contains( '#' ) && internalHref.Split( '#', 2 )[ 1 ].Length > 0 && !Book.IsRemote( internalHref ) )
             {
                 var target = Semantics.ResolveLink( book, doc, internalHref, out _ );
                 if ( target is null )
@@ -394,7 +402,7 @@ public static class Inspector
                     Issue( "Page-list target is not a page marker", internalHref, location );
                 }
             }
-            if ( e.LocalName == "link" && ( e.GetAttribute( "rel" ) ?? "" ).Contains( "stylesheet" ) && e.GetAttribute( "href" ) is { } href && !Book.IsRemote( href ) )
+            if ( e.LocalName == HtmlTags.Link && ( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( "stylesheet" ) && e.GetAttribute( MarkupAttributes.Href ) is { } href && !Book.IsRemote( href ) )
             {
                 var path = Book.ResolvePath( doc.Path, href );
                 if ( book.Resources.TryGetValue( path, out var bytes ) )
@@ -433,17 +441,17 @@ public static class Inspector
 
             if ( Semantics.IsNoteRef( e ) )
             {
-                var target = Semantics.ResolveLink( book, doc, e.GetAttribute( "href" ) ?? "", out var targetDoc );
+                var target = Semantics.ResolveLink( book, doc, e.GetAttribute( MarkupAttributes.Href ) ?? "", out var targetDoc );
                 if ( target is null || !Semantics.IsNote( target ) )
                 {
-                    Issue( "Broken footnote reference", e.GetAttribute( "href" ) ?? "Missing href", location, ErrorSeverity );
+                    Issue( "Broken footnote reference", e.GetAttribute( MarkupAttributes.Href ) ?? "Missing href", location, ErrorSeverity );
                 }
                 else
                 {
                     referenceTargets.Add( target );
                     var backlinks = target.QuerySelectorAll( "a[href]" ).Where( a =>
                     {
-                        var resolved = Semantics.ResolveLink( book, targetDoc!, a.GetAttribute( "href" )!, out _ );
+                        var resolved = Semantics.ResolveLink( book, targetDoc!, a.GetAttribute( MarkupAttributes.Href )!, out _ );
                         return resolved == e;
                     } ).ToList();
                     if ( backlinks.Count == 0 )
@@ -453,12 +461,12 @@ public static class Inspector
                 }
                 rows.Add( new InspectionRow( "Footnotes",
                     $"{++ noteNumber:000} · {e.TextContent.Trim()}",
-                    e.GetAttribute( "href" ) ?? "",
+                    e.GetAttribute( MarkupAttributes.Href ) ?? "",
                     location,
                     target is null ? ErrorSeverity : InformationSeverity,
                     $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
             }
-            if ( e.HasAttribute( "hidden" ) )
+            if ( e.HasAttribute( MarkupAttributes.Hidden ) )
             {
                 Issue( "Hidden content", Clip( e.TextContent ), location );
             }
@@ -564,7 +572,7 @@ public static class Inspector
                         }
                     }
 
-                    if ( rule.Style.GetPropertyValue( "display" ) == "none" || rule.Style.GetPropertyValue( "visibility" ) is "hidden" or "collapse" )
+                    if ( rule.Style.GetPropertyValue( CssProperties.Display ) == "none" || rule.Style.GetPropertyValue( CssProperties.Visibility ) is "hidden" or "collapse" )
                     {
                         Issue( "CSS hides content", rule.SelectorText, source );
                     }
@@ -651,11 +659,13 @@ public static class Inspector
         var resultRefs = after.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc: d, Element: e ) ) ).ToList();
         for ( var i = 0; i < Math.Min( sourceRefs.Count, resultRefs.Count ); i ++ )
         {
-            var a = sourceRefs[ i ];
+            var a = sourceRefs[ i
+    ];
             var b = resultRefs.FirstOrDefault( x => Semantics.Key( x.Doc.Path, x.Element ) == Semantics.Key( a.Doc.Path, a.Element ) );
             if ( b.Element is null )
             {
-                b = resultRefs[ i ];
+                b = resultRefs[ i
+    ];
             }
 
             var location = Semantics.Key( a.Doc.Path, a.Element );
@@ -668,8 +678,8 @@ public static class Inspector
                 } );
             }
 
-            var aNote = Semantics.ResolveLink( before, a.Doc, a.Element.GetAttribute( "href" ) ?? "", out _ );
-            var bNote = Semantics.ResolveLink( after, b.Doc, b.Element.GetAttribute( "href" ) ?? "", out _ );
+            var aNote = Semantics.ResolveLink( before, a.Doc, a.Element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
+            var bNote = Semantics.ResolveLink( after, b.Doc, b.Element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
             if ( Normalize( aNote?.TextContent ?? "" ) != Normalize( bNote?.TextContent ?? "" ) )
             {
                 rows.Add( new InspectionRow( ChangeCategory, "Footnote text / association changed", a.Element.TextContent.Trim(), location, WarningSeverity, "ORIGINAL NOTE\n" + aNote?.TextContent + "\n\nREVISION NOTE\n" + bNote?.TextContent )

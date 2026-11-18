@@ -57,7 +57,7 @@ internal static class StudioControls
         {
             PlaceholderText = placeholder,
             Width = width,
-            MinHeight = 29
+            Classes = { "studio-field" }
         };
         AutomationProperties.SetName( t, placeholder );
         return t;
@@ -69,8 +69,7 @@ internal static class StudioControls
         {
             ItemsSource = values,
             SelectedIndex = 0,
-            MinWidth = 65,
-            MinHeight = 27
+            Classes = { "studio-choice" }
         };
         AutomationProperties.SetName( box, label );
         return box;

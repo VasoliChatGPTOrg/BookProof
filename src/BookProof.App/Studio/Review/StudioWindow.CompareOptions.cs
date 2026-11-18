@@ -147,7 +147,7 @@ public sealed partial class StudioWindow
         };
         Session.Touch();
         await RefreshLiveAsync();
-        GlobalStatus.Text = "Comparison content: " + ContentScopeLabel( scope ) + " · committed sources";
+        GlobalStatus.Text = UiText.Format( UiText.ComparisonContentCommittedSources, ContentScopeLabel( scope ) );
     }
 
     private async Task ToggleComparisonOptionAsync( string command )

@@ -61,10 +61,10 @@ internal sealed partial class GuiSuite
             foreach ( var ( key, modifiers, source, expected ) in new[]
             {
                 ( Key.S, KeyModifiers.Control, false, "save" ),
-        ( Key.F, KeyModifiers.Control, false, "focus-find" ),
-        ( Key.F, KeyModifiers.Control, true, "source-find" ),
-        ( Key.B, KeyModifiers.Control | KeyModifiers.Shift, true, "source-match-bracket" ),
-        ( Key.Y, KeyModifiers.Meta, false, "redo" )
+                ( Key.F, KeyModifiers.Control, false, "focus-find" ),
+                ( Key.F, KeyModifiers.Control, true, "source-find" ),
+                ( Key.B, KeyModifiers.Control | KeyModifiers.Shift, true, "source-match-bracket" ),
+                ( Key.Y, KeyModifiers.Meta, false, "redo" )
             } )
             {
                 Check( CommandRouter.Shortcut( new KeyEventArgs
@@ -261,11 +261,11 @@ internal sealed partial class GuiSuite
             foreach ( var tab in new[]
             {
                 0,
-        1,
-        2,
-        4,
-        5,
-        6
+                1,
+                2,
+                4,
+                5,
+                6
             } )
             {
                 window.Ribbon.SelectedIndex = tab;

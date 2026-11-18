@@ -53,10 +53,10 @@ internal sealed partial class CoreSuite
             foreach ( var pair in new[]
             {
                 ( "nije tačno", "jeste tačno" ),
-        ( "A, B", "A B" ),
-        ( "Kant", "kant" ),
-        ( "1790", "1791" ),
-        ( "č", "ć" )
+                ( "A, B", "A B" ),
+                ( "Kant", "kant" ),
+                ( "1790", "1791" ),
+                ( "č", "ć" )
             } )
             {
                 Check( Compare( await Html( "<p>" + pair.Item1 + "</p>" ), await Html( "<p>" + pair.Item2 + "</p>" ) ).Changes.Count > 0, pair.ToString() );
@@ -150,9 +150,9 @@ internal sealed partial class CoreSuite
             var pages = new List<PageMarker>
             {
                 new( "a#p1", "1", "a", 0, 0 ),
-        new( "b#p1", "1", "b", 10, 1 ),
-        new( "b#p2", "2", "b", 20, 2 ),
-        new( "b#p3", "3", "b", 30, 3 )
+                new( "b#p1", "1", "b", 10, 1 ),
+                new( "b#p2", "2", "b", 20, 2 ),
+                new( "b#p3", "3", "b", 30, 3 )
             };
             var map = new PageMapping
             {

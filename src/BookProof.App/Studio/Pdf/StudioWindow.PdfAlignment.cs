@@ -207,17 +207,17 @@ public sealed partial class StudioWindow
     private string? PdfAnchorUnavailable( string id )
     {
         if ( FileWriteInProgress )
-            return "Wait for the current file write to finish.";
+            return UiText.WaitForTheCurrentFileWriteToFinish;
         if ( Session.Project.PdfBytes is null )
-            return "Open an original PDF first.";
+            return UiText.OpenAnOriginalPDFFirst;
         if ( id == "reset-anchors" )
-            return Session.Project.PageMapping.Anchors.Count == 0 ? "No explicit anchors to reset." : null;
+            return Session.Project.PageMapping.Anchors.Count == 0 ? UiText.NoExplicitAnchorsToReset : null;
         if ( id == "remove-anchor" && _pdfSelectedAnchor is not null )
             return null;
         var marker = SelectedLiveSourceMarker();
         if ( marker is null )
-            return "Select an unambiguous original page marker first.";
-        return id == "remove-anchor" && !Session.Project.PageMapping.Anchors.Any( a => a.MarkerKey == marker.Key ) ? "This marker has no explicit anchor." : null;
+            return UiText.SelectAnUnambiguousOriginalPageMarkerFirst;
+        return id == "remove-anchor" && !Session.Project.PageMapping.Anchors.Any( a => a.MarkerKey == marker.Key ) ? UiText.ThisMarkerHasNoExplicitAnchor : null;
     }
 
     private string MappingDescription( PageMarker marker, PageMappingResolution mapping )

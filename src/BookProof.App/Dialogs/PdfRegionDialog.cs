@@ -4,9 +4,8 @@ internal sealed class PdfRegionDialog : StudioDialog
 {
     internal PdfRegionDialog( PdfReferenceRegion current, int pages )
     {
+        Classes.Add( "studio-pdf-region-dialog" );
         Title = UiText.PDFReferenceRegion;
-        Width = 460;
-        Height = 500;
         var fields = new Dictionary<string, NumericUpDown>();
         var form = new StackPanel
         {

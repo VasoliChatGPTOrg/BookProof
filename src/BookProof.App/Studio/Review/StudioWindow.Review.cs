@@ -78,15 +78,15 @@ public sealed partial class StudioWindow
                         Children =
                         {
                             Text( title, "strong" ),
-        Text( System.IO.Path.GetFileName( block?.Document ?? "" ) + " · " + ( string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? "Text" : block.Label ),
-            "muted" ),
-        new TextBlock
+                            Text( System.IO.Path.GetFileName( block?.Document ?? "" ) + " · " + ( string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? "Text" : block.Label ),
+                                "muted" ),
+                            new TextBlock
                         {
                             Text = text,
-            TextWrapping = TextWrapping.Wrap,
-            MaxWidth = 192,
-            MaxLines = 3,
-            TextTrimming = TextTrimming.CharacterEllipsis
+                            TextWrapping = TextWrapping.Wrap,
+                            MaxWidth = 192,
+                            MaxLines = 3,
+                            TextTrimming = TextTrimming.CharacterEllipsis
                         }
                         }
                     } )
@@ -289,7 +289,7 @@ public sealed partial class StudioWindow
         var next = list.SelectedIndex < 0 ? ( delta < 0 ? list.ItemCount - 1 : 0 ) : Math.Clamp( list.SelectedIndex + delta, 0, list.ItemCount - 1 );
         if ( next == list.SelectedIndex )
         {
-            GlobalStatus.Text = delta < 0 ? "First visible change" : "Last visible change";
+            GlobalStatus.Text = delta < 0 ? UiText.FirstVisibleChange : UiText.LastVisibleChange;
             return;
         }
         list.SelectedIndex = next;

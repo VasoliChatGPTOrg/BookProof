@@ -17,10 +17,10 @@ public sealed partial class Book
         var mediaTypes = new Dictionary<string, string>( StringComparer.Ordinal );
         if ( PackagePath is not null && Resources.TryGetValue( PackagePath, out var package ) )
         {
-            foreach ( var item in ReadXml( package ).Descendants().Where( e => e.Name.LocalName == "manifest" ).Elements() )
+            foreach ( var item in ReadXml( package ).Descendants().Where( e => e.Name.LocalName == EpubElements.Manifest ).Elements() )
             {
-                var href = ( string? ) item.Attribute( "href" );
-                var type = ( string? ) item.Attribute( "media-type" );
+                var href = ( string? ) item.Attribute( MarkupAttributes.Href );
+                var type = ( string? ) item.Attribute( MarkupAttributes.MediaType );
                 if ( string.IsNullOrWhiteSpace( href ) || string.IsNullOrWhiteSpace( type ) || IsRemote( href ) )
                     continue;
                 try
