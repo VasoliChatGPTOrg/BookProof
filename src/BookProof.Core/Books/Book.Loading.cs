@@ -109,13 +109,10 @@ public sealed partial class Book
 
         var package = ReadXml( opf );
         var manifest = EpubFormat.PackageChildren( package, EpubElements.Manifest ).ToDictionary( x => ( string? ) x.Attribute( MarkupAttributes.Id ) ?? Guid.NewGuid().ToString() );
-        foreach ( var item in EpubFormat.PackageChildren( package, EpubElements.Metadata ) )
-        {
-            Metadata.Add( new MetadataItem( item.Name.LocalName,
-                item.Value.Trim(),
-                string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}" ) ),
-                ( string? ) item.Attribute( MarkupAttributes.Property ) ?? ( string? ) item.Attribute( MarkupAttributes.Name ) ) );
-        }
+        ReplaceMetadata( EpubFormat.PackageChildren( package, EpubElements.Metadata ).Select( item => new MetadataItem( item.Name.LocalName,
+            item.Value.Trim(),
+            string.Join( "; ", item.Attributes().Select( attribute => $"{attribute.Name.LocalName}={attribute.Value}" ) ),
+            ( string? ) item.Attribute( MarkupAttributes.Property ) ?? ( string? ) item.Attribute( MarkupAttributes.Name ) ) ) );
 
         var seen = new HashSet<string>();
         foreach ( var item in EpubFormat.PackageChildren( package, EpubElements.Spine ) )
@@ -128,7 +125,7 @@ public sealed partial class Book
                 continue;
             if ( !Resources.TryGetValue( path, out var content ) )
             {
-                ImportWarnings.Add( ErrorText.Format( ErrorText.MissingSpineDocument, path ) );
+                _importWarnings.Add( ErrorText.Format( ErrorText.MissingSpineDocument, path ) );
                 continue;
             }
             if ( ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
@@ -154,16 +151,18 @@ public sealed partial class Book
 
     private void ReadStandaloneMetadata()
     {
+        var metadata = ImmutableArray.CreateBuilder<MetadataItem>();
         var title = Documents[ 0 ].Dom.Title;
         if ( !string.IsNullOrWhiteSpace( title ) )
         {
-            Metadata.Add( new MetadataItem( "title", title, "HTML title" ) );
+            metadata.Add( new MetadataItem( "title", title, "HTML title" ) );
         }
 
         foreach ( var meta in Documents[ 0 ].Dom.QuerySelectorAll( HtmlGrammar.NamedMetadata ) )
         {
-            Metadata.Add( new MetadataItem( meta.GetAttribute( MarkupAttributes.Name )!, meta.GetAttribute( MarkupAttributes.Content ) ?? "", "HTML meta" ) );
+            metadata.Add( new MetadataItem( meta.GetAttribute( MarkupAttributes.Name )!, meta.GetAttribute( MarkupAttributes.Content ) ?? "", "HTML meta" ) );
         }
+        Metadata = metadata.ToImmutable();
     }
 
     internal static async Task<Book> RestoreSnapshotAsync( string name, string? sourcePath, bool epub, string main,

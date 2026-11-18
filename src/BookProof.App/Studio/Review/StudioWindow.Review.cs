@@ -266,7 +266,7 @@ public sealed partial class StudioWindow
                     return;
                 RenderValidationState();
                 UpdateFileCommands();
-                await FocusToolAsync( "focus-validation" );
+                await FocusToolAsync( WorkspaceDockingState.ValidationPane );
             } );
         } );
     }

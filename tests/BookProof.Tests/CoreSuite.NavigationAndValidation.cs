@@ -1,3 +1,4 @@
+using System.IO.Compression;
 internal sealed partial class CoreSuite
 {
     private async Task NavigationAndValidation()
@@ -290,14 +291,13 @@ internal sealed partial class CoreSuite
             async () =>
         {
             var original = await Html( "<h1>Title</h1><p id='first'>Alpha <em>unchanged</em> text with old ending.</p><p id='last'>Gamma end.</p>", name: "original.html" );
-            var revision = await Html( "<h1>Title</h1>", name: "one.html" );
-            var second = await Html( "<p id='different'>Alpha&nbsp;  \n<strong>unchanged</strong> text with new ending.</p><p>Gamma end.</p>", name: "two.html" );
-            revision.Documents.Add( second.Documents[ 0 ] );
-            revision.Resources[ "two.html" ] = [ .. second.OriginalBytes ];
+            var revision = await MultiDocumentFixture(
+                ( "one.html", "<h1>Title</h1>" ),
+                ( "two.html", "<p id='different'>Alpha&#160;  \n<strong>unchanged</strong> text with new ending.</p><p>Gamma end.</p>" ) );
             using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
             var target = map.Map( new( BookSide.Original, "original.html", "first", 8 ), BookSide.Revision );
             Check( target is { Location: { Path: "two.html", ElementId: "different" }, Approximate: false } );
-            using var model = new DesignDocument( second.Documents[ 0 ].OriginalHtml );
+            using var model = new DesignDocument( revision.Documents[ 1 ].OriginalHtml );
             Check( model.LocationAtSource( BookSide.Revision, "two.html", target!.Location.SourceOffset!.Value ).TextOffset == target.Location.TextOffset );
             Check( map.Map( target.Location, BookSide.Original )?.Location is { Path: "original.html", TextOffset: 8 } );
             var comparison = map.Comparison!;
@@ -378,10 +378,7 @@ internal sealed partial class CoreSuite
             async () =>
         {
             var original = await Html( "<p>First old text</p><p>Second old text</p>", name: "original.html" );
-            var revision = await Html( "<p>First new text</p>", name: "first.html" );
-            var second = await Html( "<p>Second new text</p>", name: "second.html" );
-            revision.Documents.Add( second.Documents[ 0 ] );
-            revision.Resources[ "second.html" ] = [ .. second.OriginalBytes ];
+            var revision = await MultiDocumentFixture( ( "first.html", "<p>First new text</p>" ), ( "second.html", "<p>Second new text</p>" ) );
             using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
             var range = map.RangeAt( BookSide.Revision, 0, map.Comparison!.After.Text.Length )!;
             Check( range is { Start: { Path: "first.html" }, End: { Path: "first.html" }, Truncated: true } && range.End.SourceOffset > range.Start.SourceOffset );
@@ -652,5 +649,27 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+    }
+
+    private static Task<Book> MultiDocumentFixture( params ( string Path, string Body )[] chapters )
+    {
+        using var memory = new MemoryStream();
+        using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, leaveOpen: true ) )
+        {
+            void Entry( string path, string data )
+            {
+                using var writer = new StreamWriter( zip.CreateEntry( path ).Open() );
+                writer.Write( data );
+            }
+            Entry( "META-INF/container.xml", "<container><rootfile full-path='book.opf'/></container>" );
+            var manifest = string.Concat( chapters.Select( ( chapter, index ) => $"<item id='chapter{index}' href='{chapter.Path}' media-type='application/xhtml+xml'/>" ) );
+            var spine = string.Concat( chapters.Select( ( _, index ) => $"<itemref idref='chapter{index}'/>" ) );
+            Entry( "book.opf", $"<package><manifest>{manifest}</manifest><spine>{spine}</spine></package>" );
+            foreach ( var ( path, body ) in chapters )
+            {
+                Entry( path, $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Test</title></head><body>{body}</body></html>" );
+            }
+        }
+        return Book.LoadBytesAsync( "navigation.epub", memory.ToArray() );
     }
 }

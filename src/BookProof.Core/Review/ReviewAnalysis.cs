@@ -4,12 +4,12 @@ namespace BookProof.Core;
 
 public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null )
 {
-    private sealed record BookStamp( Book? Book, long Resources, ( ContentDocument Document, long Revision )[] Documents, MetadataItem[] Metadata )
+    private sealed record BookStamp( Book? Book, long Resources, ( ContentDocument Document, long Revision )[] Documents, ImmutableArray<MetadataItem> Metadata )
     {
         internal static BookStamp Capture( Book? book ) => new( book,
             book?.Resources.Revision ?? 0,
             book?.AllDocuments.Select( document => ( document, document.Revision ) ).ToArray() ?? [],
-            book?.Metadata.ToArray() ?? [] );
+            book?.Metadata ?? [] );
 
         internal bool Matches( BookStamp? other ) => other is not null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
 

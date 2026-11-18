@@ -217,7 +217,7 @@ public sealed partial class StudioWindow
                     GlobalStatus.Text = UiText.SearchResultsChangedRunFindAgain;
                     return;
                 }
-                await FocusToolAsync( "focus-changes" );
+                await FocusToolAsync( WorkspaceDockingState.ChangesPane );
                 _changesPanel.Results.SelectedItem = current;
                 return;
             }
@@ -459,7 +459,7 @@ public sealed partial class StudioWindow
 
     private void RegisterFindCommands()
     {
-        _commandRouter.Register( "find", () => FocusToolAsync( "focus-find" ) );
+        _commandRouter.Register( "find", () => FocusToolAsync( WorkspaceDockingState.FindPane ) );
         _commandRouter.Register( "find-run", async () =>
         {
             QueueFind( true );

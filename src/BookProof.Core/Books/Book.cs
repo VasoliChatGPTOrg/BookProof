@@ -5,58 +5,8 @@ using System.Xml;
 using System.Xml.Linq;
 using AngleSharp;
 using AngleSharp.Dom;
-using AngleSharp.Xhtml;
 
 namespace BookProof.Core;
-
-public sealed class ContentDocument
-{
-    // Explicit closing tags keep empty page-marker spans from swallowing following text on HTML reload.
-    internal static readonly XhtmlMarkupFormatter Formatter = new( false );
-
-    public required string Path { get; init; }
-    public required string OriginalHtml { get; init; }
-    public required IDocument Dom { get; init; }
-    public long Revision { get; private set; }
-
-    public bool Dirty
-    {
-        get;
-        set
-        {
-            field = value;
-            Revision ++;
-        }
-    }
-
-    public string Title => Dom.QuerySelector( HtmlGrammar.TitleSelector )?.TextContent.Trim() ?? Path;
-
-    public string Serialize()
-    {
-        if ( !Dirty )
-            return OriginalHtml;
-        using var clone = ( IDocument ) Dom.Clone( true );
-        foreach ( var item in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
-        {
-            item.Remove();
-        }
-
-        foreach ( var meta in clone.QuerySelectorAll( HtmlGrammar.CharsetMetadata ) )
-        {
-            meta.SetAttribute( MarkupAttributes.Charset, "utf-8" );
-        }
-
-        foreach ( var meta in clone.QuerySelectorAll( HtmlGrammar.HttpEquivMetadata ) )
-        {
-            if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
-            {
-                meta.SetAttribute( MarkupAttributes.Content, "application/xhtml+xml; charset=utf-8" );
-            }
-        }
-
-        return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + clone.DocumentElement!.ToHtml( Formatter );
-    }
-}
 
 public sealed partial class Book
 {
@@ -72,13 +22,33 @@ public sealed partial class Book
 
     public ImmutableArray<byte> OriginalContent { get; private init; } = [];
     public ResourceMap Resources { get; private init; } = new();
-    public List<ContentDocument> Documents { get; } = [];
-    public List<ContentDocument> AuxiliaryDocuments { get; } = [];
+
+    private readonly List<ContentDocument> _documents = [];
+    private readonly List<ContentDocument> _auxiliaryDocuments = [];
+    private readonly List<string> _importWarnings = [];
+
+    public Book()
+    {
+        Documents = _documents.AsReadOnly();
+        AuxiliaryDocuments = _auxiliaryDocuments.AsReadOnly();
+        ImportWarnings = _importWarnings.AsReadOnly();
+    }
+
+    public IReadOnlyList<ContentDocument> Documents { get; }
+    public IReadOnlyList<ContentDocument> AuxiliaryDocuments { get; }
 
     public IEnumerable<ContentDocument> AllDocuments => Documents.Concat( AuxiliaryDocuments );
 
-    public List<MetadataItem> Metadata { get; } = [];
-    public List<string> ImportWarnings { get; } = [];
+    public ImmutableArray<MetadataItem> Metadata { get; private set; } = [];
+    public IReadOnlyList<string> ImportWarnings { get; }
+
+    public void ReplaceMetadata( IEnumerable<MetadataItem> items ) => Metadata = [ .. items ];
+
+    internal void RestoreImportWarnings( IEnumerable<string> warnings )
+    {
+        _importWarnings.Clear();
+        _importWarnings.AddRange( warnings );
+    }
 
     public string Title => Metadata.FirstOrDefault( x => x.Name == "title" )?.Value ?? Documents.FirstOrDefault()?.Title ?? Name;
 
@@ -86,14 +56,26 @@ public sealed partial class Book
 
     private async Task AddDocumentAsync( string path, string html, CancellationToken ct, bool inSpine = true )
     {
-        var context = BrowsingContext.New( Configuration.Default.WithCss() ); // No loader: never performs network requests.
-        var dom = await context.OpenAsync( r => r.Content( html ).Header( "Content-Type", "text/html; charset=utf-8" ).Address( "https://bookproof.invalid/" + path ), ct );
-        ( inSpine ? Documents : AuxiliaryDocuments ).Add( new ContentDocument
+        var document = await ParseContentAsync( path, html, ct ).ConfigureAwait( false );
+        AddParsedDocument( document, inSpine );
+    }
+
+    internal void AddParsedDocument( ContentDocument document, bool inSpine ) => ( inSpine ? _documents : _auxiliaryDocuments ).Add( document );
+
+    private static async Task<ContentDocument> ParseContentAsync( string path, string source, CancellationToken ct )
+    {
+        const string contentTypeHeader = "Content-Type";
+        const string utf8Html = EpubFormat.Html + "; charset=utf-8";
+        const string documentBase = "https://bookproof.invalid/";
+        // No resource loader is installed. Resources are supplied by the book.
+        var context = BrowsingContext.New( Configuration.Default.WithCss() );
+        var dom = await context.OpenAsync( request => request.Content( source ).Header( contentTypeHeader, utf8Html ).Address( documentBase + path ), ct ).ConfigureAwait( false );
+        return new()
         {
             Path = path,
-            OriginalHtml = html,
+            OriginalHtml = source,
             Dom = dom
-        } );
+        };
     }
 
     public void AttachStyles( CancellationToken ct = default )

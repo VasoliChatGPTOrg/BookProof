@@ -1,7 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using AngleSharp;
 using AngleSharp.Html.Parser;
 
 namespace BookProof.Core;
@@ -45,20 +44,15 @@ public sealed partial class Book
         // The editor buffer is Unicode; its exported bytes are always UTF-8.
         source = Regex.Replace( source, @"(<\?xml\b[^>]*\bencoding\s*=\s*['""])[^'""]+", "${1}utf-8", RegexOptions.IgnoreCase );
         source = Regex.Replace( source, @"(<meta\b[^>]*\bcharset\s*=\s*['""]?)[a-zA-Z0-9_-]+", "${1}utf-8", RegexOptions.IgnoreCase );
-        var context = BrowsingContext.New( Configuration.Default.WithCss() );
-        var dom = await context.OpenAsync( r => r.Content( source ).Header( "Content-Type", "text/html; charset=utf-8" ).Address( "https://bookproof.invalid/" + path ), ct );
-        var replacement = new ContentDocument
-        {
-            Path = path,
-            OriginalHtml = source,
-            Dom = dom
-        };
+        var replacement = await ParseContentAsync( path, source, ct );
         AttachStyles( replacement, ct );
         ct.ThrowIfCancellationRequested();
-        var documents = Documents.Contains( previous ) ? Documents : AuxiliaryDocuments;
+        var documents = _documents.Contains( previous ) ? _documents : _auxiliaryDocuments;
         documents[ documents.IndexOf( previous ) ] = replacement;
         Resources[ path ] = [ .. Encoding.UTF8.GetBytes( source ) ];
     }
+
+    private const int OutlineExcerptLength = 80;
 
     /// <summary>Parse source references rather than searching for heading text or duplicate identifiers.</summary>
     public static IReadOnlyList<SourceLandmark> GetSourceOutline( string source )
@@ -67,7 +61,7 @@ public sealed partial class Book
         {
             IsKeepingSourceReferences = true
         } ).ParseDocument( source );
-        return dom.All.Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || Regex.IsMatch( e.LocalName, "^h[1-6]$" ) ) )
+        return dom.All.Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || HtmlGrammar.Headings.Contains( e.LocalName ) ) )
             .Select( e =>
             {
                 var text = Regex.Replace( e.TextContent, @"\s+", " " ).Trim();
@@ -80,12 +74,12 @@ public sealed partial class Book
                         Kind = SourceLandmarkKind.PrintedPage,
                         PrintedLabel = Semantics.PageLabel( e )
                     };
-                return new SourceLandmark( e.LocalName + ( !string.IsNullOrEmpty( e.Id ) ? " #" + e.Id : "" ) + " · " + text[ .. Math.Min( 80, text.Length ) ],
+                return new SourceLandmark( e.LocalName + ( !string.IsNullOrEmpty( e.Id ) ? " #" + e.Id : "" ) + " · " + text[ .. Math.Min( OutlineExcerptLength, text.Length ) ],
                     string.IsNullOrEmpty( e.Id ) ? null : e.Id,
                     e.SourceReference!.Position.Index,
                     e.SourceReference.Position.Line )
                 {
-                    Kind = Regex.IsMatch( e.LocalName, "^h[1-6]$" ) ? SourceLandmarkKind.Heading : SourceLandmarkKind.Element
+                    Kind = HtmlGrammar.Headings.Contains( e.LocalName ) ? SourceLandmarkKind.Heading : SourceLandmarkKind.Element
                 };
             } )
             .ToList();

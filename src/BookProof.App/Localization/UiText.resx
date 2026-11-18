@@ -507,8 +507,17 @@ Preview and replacement unavailable.</value>
   <data name="Dock" xml:space="preserve">
     <value>Dock {0}</value>
   </data>
+  <data name="DockBottom" xml:space="preserve">
+    <value>Dock bottom</value>
+  </data>
   <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
     <value>Dock float pin or hide workspace tools</value>
+  </data>
+  <data name="DockLeft" xml:space="preserve">
+    <value>Dock left</value>
+  </data>
+  <data name="DockRight" xml:space="preserve">
+    <value>Dock right</value>
   </data>
   <data name="DockTools" xml:space="preserve">
     <value>Dock tools…</value>
@@ -729,6 +738,9 @@ Preview and replacement unavailable.</value>
   <data name="FixTheInvalidSourceDraftBeforeTransformingIt" xml:space="preserve">
     <value>Fix the invalid source draft before transforming it.</value>
   </data>
+  <data name="Float" xml:space="preserve">
+    <value>Float</value>
+  </data>
   <data name="FloatInSeparateWindow" xml:space="preserve">
     <value>Float in separate window</value>
   </data>
@@ -782,6 +794,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="Help" xml:space="preserve">
     <value>Help</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Hide</value>
   </data>
   <data name="HideInspector" xml:space="preserve">
     <value>Hide Inspector</value>
@@ -1886,6 +1901,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ShortcutShiftPrefix" xml:space="preserve">
     <value>Shift+</value>
   </data>
+  <data name="Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Show and load at least two selected sources to synchronize.</value>
   </data>
@@ -2349,6 +2367,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ToggleReviewedStatus" xml:space="preserve">
     <value>Toggle reviewed status</value>
+  </data>
+  <data name="ToolPanelAction" xml:space="preserve">
+    <value>{0} {1} panel</value>
   </data>
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Two-way comparison</value>

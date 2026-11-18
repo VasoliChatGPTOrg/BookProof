@@ -37,6 +37,8 @@ public sealed record Comparison( TextProjection Before, TextProjection After, IR
 
 public static partial class ComparisonEngine
 {
+    private const int FingerprintContextLength = 80;
+
     public static Comparison Compare( Book before, Book after, CompareOptions options, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
@@ -87,8 +89,8 @@ public static partial class ComparisonEngine
             var ( rs, rl ) = Range( right, block.AfterIndex, block.AfterCount );
             var oldText = left.Text.Substring( ls, ll );
             var newText = right.Text.Substring( rs, rl );
-            var contextStart = Math.Max( 0, ls - 80 );
-            var context = left.Text[ contextStart .. Math.Min( left.Text.Length, ls + ll + 80 ) ];
+            var contextStart = Math.Max( 0, ls - FingerprintContextLength );
+            var context = left.Text[ contextStart .. Math.Min( left.Text.Length, ls + ll + FingerprintContextLength ) ];
             var fingerprint = Convert.ToHexString( SHA256.HashData( Encoding.UTF8.GetBytes( $"{options.Scope}|{ls}|{oldText}|{newText}|{context}" ) ) );
             changes.Add( new TextChange( changes.Count + 1, ls, ll, rs, rl, oldText, newText, fingerprint ) );
         }
@@ -132,10 +134,12 @@ public static class TextEditor
             if ( anchor is null )
             {
                 var doc = projection.Book.Documents.First();
-                var p = doc.Dom.CreateElement( HtmlTags.Paragraph );
-                p.TextContent = replacement;
-                doc.Dom.Body!.AppendChild( p );
-                doc.Dirty = true;
+                doc.Edit( dom =>
+                {
+                    var paragraph = dom.CreateElement( HtmlTags.Paragraph );
+                    paragraph.TextContent = replacement;
+                    dom.Body!.AppendChild( paragraph );
+                } );
                 return;
             }
             var offset = Math.Clamp( start - anchor.Start, 0, anchor.Node.Data.Length );
@@ -150,8 +154,7 @@ public static class TextEditor
                 replacement = " " + replacement;
             }
 
-            anchor.Node.Data = anchor.Node.Data.Insert( offset, replacement );
-            anchor.Document.Dirty = true;
+            anchor.Document.Edit( _ => anchor.Node.Data = anchor.Node.Data.Insert( offset, replacement ) );
             return;
         }
         if ( affected.Count == 0 )

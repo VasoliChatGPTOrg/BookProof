@@ -5,9 +5,9 @@ internal static class Program
     [ STAThread ]
     public static int Main( string[] args ) => CrashReporting.Run( () =>
     {
-        if ( args.FirstOrDefault() == "--verify-distribution" )
+        if ( args.FirstOrDefault() == DistributionVerification.Flag )
         {
-            DistributionVerification.Run( args.ElementAtOrDefault( 1 ) );
+            DistributionVerification.RunAsync( args.ElementAtOrDefault( 1 ) ).GetAwaiter().GetResult();
             return;
         }
         BuildAvaloniaApp().StartWithClassicDesktopLifetime( args );

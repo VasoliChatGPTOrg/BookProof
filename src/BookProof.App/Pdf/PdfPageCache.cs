@@ -6,10 +6,6 @@ namespace BookProof.App.Pdf;
 /// <summary>UI-owned bounded LRU; native rendering runs on workers and never owns controls.</summary>
 internal sealed class PdfPageCache : IDisposable
 {
-    private const int DefaultConcurrentRenders = 2;
-    private const int DefaultPageLimit = 4;
-    private const long DefaultByteLimit = 48L * 1024 * 1024;
-    private const int DefaultPreviewDpi = 110;
     private const int LosslessPngQuality = 100;
     private readonly Func<ImmutableArray<byte>, int, byte[]> _render;
     private readonly int _maxPages;
@@ -29,22 +25,12 @@ internal sealed class PdfPageCache : IDisposable
 
     internal int PendingPages => _pending.Count;
 
-    internal PdfPageCache( Func<ImmutableArray<byte>, int, byte[]>? render = null, int maxPages = DefaultPageLimit, long maxBytes = DefaultByteLimit,
-        int previewDpi = DefaultPreviewDpi, int concurrentRenders = DefaultConcurrentRenders )
+    internal PdfPageCache( PdfCacheOptions options, Func<ImmutableArray<byte>, int, byte[]>? render = null )
     {
-        if ( maxPages < 1 || maxBytes < 1 || previewDpi < 1 || concurrentRenders < 1 )
-        {
-            throw new ArgumentOutOfRangeException( nameof( maxPages ) );
-        }
-
-        _render = render ?? ( ( source, page ) => RenderPage( source, page, previewDpi ) );
-        _maxPages = maxPages;
-        _maxBytes = maxBytes;
-        _workers = new( concurrentRenders, concurrentRenders );
-    }
-
-    internal PdfPageCache( PdfCacheOptions options ) : this( maxPages: options.CachedPages, maxBytes: options.CacheBytes, previewDpi: options.PreviewDpi, concurrentRenders: options.ConcurrentRenders )
-    {
+        _render = render ?? ( ( source, page ) => RenderPage( source, page, options.PreviewDpi ) );
+        _maxPages = options.CachedPages;
+        _maxBytes = options.CacheBytes;
+        _workers = new( options.ConcurrentRenders, options.ConcurrentRenders );
     }
 
     internal void Bind( ImmutableArray<byte> source )

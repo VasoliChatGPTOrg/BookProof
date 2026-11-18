@@ -475,7 +475,7 @@ internal sealed partial class GuiSuite
                 var reading = Book.LoadAsync( input );
                 Pump( reading );
                 var studio = OpenStudio( "edit" );
-                studio.PdfRenderer = new PdfPageCache( ( _, _ ) => PdfPng( 60 ) );
+                studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, _ ) => PdfPng( 60 ) );
                 Pump( studio.LoadBookAsync( BookSide.Revision, reading.GetAwaiter().GetResult() ) );
                 byte[]? pdf = null;
                 if ( withPdf )
@@ -500,7 +500,7 @@ internal sealed partial class GuiSuite
                 File.Move( initial, moved );
                 Directory.Delete( inputs, true );
                 var restored = OpenStudio();
-                restored.PdfRenderer = new PdfPageCache( ( _, _ ) => PdfPng( 60 ) );
+                restored.PdfRenderer = new PdfPageCache( restored.Options.Pdf, ( _, _ ) => PdfPng( 60 ) );
                 Pump( restored.LoadProjectLiveAsync( moved ) );
                 Check( restored.State.Mode == WorkMode.Edit && restored.Session.Project.Before is null && restored.State.ActiveSide == BookSide.Revision && restored.State.ActivePath == "second.xhtml" && restored.State.Editor == EditorView.Code && !restored.Session.HasDrafts && !restored.Session.Dirty );
                 var reopened = restored.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];

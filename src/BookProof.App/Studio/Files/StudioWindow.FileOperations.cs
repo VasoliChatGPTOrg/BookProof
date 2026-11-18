@@ -510,7 +510,7 @@ public sealed partial class StudioWindow
         try
         {
             var invalid = Session.Buffers.FirstOrDefault( buffer => buffer.Modified && buffer.Diagnostic is not null );
-            await FocusToolAsync( "focus-validation" );
+            await FocusToolAsync( WorkspaceDockingState.ValidationPane );
             if ( invalid?.Diagnostic is { } diagnostic )
             {
                 var source = invalid.Draft;

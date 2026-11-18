@@ -177,7 +177,7 @@ internal sealed partial class GuiSuite
             }
 
             var pdfName = new string( 's', 220 ) + "-scan.pdf";
-            studio.PdfRenderer = new PdfPageCache( ( _, _ ) => PdfPng( 80 ) );
+            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, _ ) => PdfPng( 80 ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), pdfName ) );
             studio.State.ActiveResources[ BookSide.Original ] = path;
             studio.State.ViewFor( BookSide.Original, path ).Editor = EditorView.Code;

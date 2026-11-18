@@ -331,7 +331,13 @@ internal static partial class UiText
 
     internal static string Dock => Get();
 
+    internal static string DockBottom => Get();
+
     internal static string DockFloatPinOrHideWorkspaceTools => Get();
+
+    internal static string DockLeft => Get();
+
+    internal static string DockRight => Get();
 
     internal static string DockTools => Get();
 
@@ -479,6 +485,8 @@ internal static partial class UiText
 
     internal static string FixTheInvalidSourceDraftBeforeTransformingIt => Get();
 
+    internal static string Float => Get();
+
     internal static string FloatInSeparateWindow => Get();
 
     internal static string Folding => Get();
@@ -514,6 +522,8 @@ internal static partial class UiText
     internal static string HTMLSourceIsUnavailable => Get();
 
     internal static string Help => Get();
+
+    internal static string Hide => Get();
 
     internal static string HideInspector => Get();
 
@@ -1247,6 +1257,8 @@ internal static partial class UiText
 
     internal static string ShortcutShiftPrefix => Get();
 
+    internal static string Show => Get();
+
     internal static string ShowAndLoadAtLeastTwoSelectedSourcesTo => Get();
 
     internal static string ShowAtLeastTwoSourceColumnsFirst => Get();
@@ -1552,6 +1564,8 @@ internal static partial class UiText
     internal static string TogglePDFNightColorsDisplayOnly => Get();
 
     internal static string ToggleReviewedStatus => Get();
+
+    internal static string ToolPanelAction => Get();
 
     internal static string TwoWayComparison => Get();
 

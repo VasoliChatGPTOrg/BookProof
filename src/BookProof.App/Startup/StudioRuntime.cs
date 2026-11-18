@@ -1,4 +1,3 @@
-using BookProof.App.Configuration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -40,15 +39,8 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IConfiguration>( configuration );
         services.AddOptions<StudioOptions>().Bind( configuration.GetSection( StudioOptions.SectionName ) )
             .Validate( options => options.IsValid, UiText.InvalidConfiguration );
-        if ( analysis is null )
-        {
-            services.AddSingleton<ReviewAnalysis>();
-        }
-        else
-        {
-            services.AddSingleton( analysis );
-        }
-        services.AddSingleton( _ => new DocumentSearch() );
+        services.AddSingleton( _ => analysis ?? new ReviewAnalysis() );
+        services.AddSingleton<DocumentSearch>();
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton( provider => new WorkspaceFiles( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         ServiceProvider? provider = null;

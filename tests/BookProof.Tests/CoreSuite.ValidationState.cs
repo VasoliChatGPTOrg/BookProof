@@ -89,8 +89,7 @@ internal sealed partial class CoreSuite
 
             var book = project.After!;
             var document = book.Documents[ 0 ];
-            document.Dom.Body!.QuerySelector( "p" )!.TextContent += " committed edit";
-            document.Dirty = true;
+            document.Edit( dom => dom.Body!.QuerySelector( "p" )!.TextContent += " committed edit" );
             session.Touch();
             var state = analysis.StateFor( session );
             Check( state.Phase == ValidationPhase.Stale && state.ContentChanged && !state.ProfileChanged && !analysis.IsFindingCurrent( project, finding ) );
@@ -103,7 +102,7 @@ internal sealed partial class CoreSuite
             Check( await analysis.PrepareAsync( project, session.ChangeVersion ) );
             book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
             Check( analysis.IsContentCurrent( project ) );
-            book.Metadata.Clear();
+            book.ReplaceMetadata( [] );
             Check( !analysis.IsContentCurrent( project ) );
             Check( await analysis.PrepareAsync( project, session.ChangeVersion ) );
             project.After = await Sample( "revision.epub" );

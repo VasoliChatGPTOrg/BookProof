@@ -675,7 +675,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
-            studio.PdfRenderer = new PdfPageCache( ( _, page ) => PdfPng( 80 + page ) );
+            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             var pdf = SampleBytes( "source.pdf" );
             Pump( studio.LoadLivePdfAsync( pdf, "old-scan.pdf" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );

@@ -1,3 +1,4 @@
+using static BookProof.Core.WorkspaceDockingState;
 using Avalonia.Input;
 using Avalonia.Threading;
 
@@ -11,8 +12,22 @@ public sealed partial class StudioWindow
     private TabControl? _rightDockTabs;
     private bool _dockBottomCollapsed;
     private int _lastNavigatorTool, _lastBottomTool;
-    private static readonly string[] NavigatorToolIds = [ "changes", "book" ];
-    private static readonly string[] BottomToolIds = [ "correction", "validation", "find", "pdf-alignment" ];
+    private static readonly string[] NavigatorToolIds = ToolIds( ToolDockRegion.Left );
+    private static readonly string[] BottomToolIds = ToolIds( ToolDockRegion.Bottom );
+
+    private static string[] ToolIds( ToolDockRegion region ) => Defaults.Where( pane => pane.Region == region ).Select( pane => pane.Id ).ToArray();
+
+    private static string ToolTitle( string id ) => id switch
+    {
+        ChangesPane => UiText.Changes,
+        BookPane => UiText.Book,
+        InspectorPane => UiText.Inspector,
+        CorrectionPane => UiText.Correction,
+        ValidationPane => UiText.Validation,
+        FindPane => UiText.FindInEPUB,
+        PdfAlignmentPane => UiText.PDFAlignment,
+        _ => id
+    };
 
     private void InitializeToolDocking()
     {
@@ -36,13 +51,13 @@ public sealed partial class StudioWindow
         var panes = new List<( string Id, string Title, TabItem Tab, DockRegion Region )>();
         for ( var index = 0; index < navTabs.Length; index ++ )
         {
-            panes.Add( ( NavigatorToolIds[ index ], index == 0 ? "Changes" : "Book", navTabs[ index ], DockRegion.Left ) );
+            panes.Add( ( NavigatorToolIds[ index ], ToolTitle( NavigatorToolIds[ index ] ), navTabs[ index ], DockRegion.Left ) );
         }
 
-        panes.Add( ( "inspector", "Inspector", inspector, DockRegion.Right ) );
+        panes.Add( ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ) );
         for ( var index = 0; index < bottomTabs.Length; index ++ )
         {
-            panes.Add( ( BottomToolIds[ index ], bottomTabs[ index ].Header!.ToString()!, bottomTabs[ index ], DockRegion.Bottom ) );
+            panes.Add( ( BottomToolIds[ index ], ToolTitle( BottomToolIds[ index ] ), bottomTabs[ index ], DockRegion.Bottom ) );
         }
 
         ToolDock = new DockWorkspace( this,
@@ -67,7 +82,7 @@ public sealed partial class StudioWindow
         _lastNavigatorTool = State.Mode == WorkMode.Edit ? 1 : 0;
         _lastBottomTool = State.Mode == WorkMode.Edit ? 1 : 0;
         ToolDock.Show( NavigatorToolIds[ _lastNavigatorTool ], false );
-        ToolDock.Show( "inspector", false );
+        ToolDock.Show( InspectorPane, false );
         ToolDock.Show( BottomToolIds[ _lastBottomTool ], false );
         ToolDock.LayoutChanged += UpdateDockRegions;
         ToolDock.LayoutChanging += BeginDockReadingScope;
@@ -106,11 +121,11 @@ public sealed partial class StudioWindow
         StartDockScreenTracking();
     }
 
-    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == "find" && _toolTabsControl.SelectedIndex == 2 );
+    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && _toolTabsControl.SelectedIndex == 2 );
 
-    private void SelectNavigatorTool( int index ) => SelectToolPane( NavigatorToolIds[ Math.Clamp( index, 0, 1 ) ], false );
+    private void SelectNavigatorTool( int index ) => SelectToolPane( NavigatorToolIds[ Math.Clamp( index, 0, NavigatorToolIds.Length - 1 ) ], false );
 
-    private void SelectBottomTool( int index ) => SelectToolPane( BottomToolIds[ Math.Clamp( index, 0, 3 ) ], false );
+    private void SelectBottomTool( int index ) => SelectToolPane( BottomToolIds[ Math.Clamp( index, 0, BottomToolIds.Length - 1 ) ], false );
 
     private void SelectToolPane( string id, bool activate = true )
     {
@@ -169,7 +184,7 @@ public sealed partial class StudioWindow
             _lastBottomTool = tool;
         }
 
-        _rightDockTabs?.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( "inspector" ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
+        _rightDockTabs?.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
         var document = ( Grid ) DocumentHost.Content!;
         var hasBottom = ToolDock.Count( DockRegion.Bottom ) > 0;
         if ( !hasBottom && BottomHost.IsVisible )
@@ -194,7 +209,7 @@ public sealed partial class StudioWindow
 
         ApplyResponsiveWorkspace();
         CaptureToolDockState();
-        if ( !_rendering && !_closed && ToolPaneSelected( "find" ) )
+        if ( !_rendering && !_closed && ToolPaneSelected( FindPane ) )
         {
             QueueFind();
         }
@@ -204,7 +219,7 @@ public sealed partial class StudioWindow
     {
         if ( ToolDock is null || FileWriteInProgress )
             return;
-        if ( id == "correction" && action != "hide" && State.Mode != WorkMode.Compare )
+        if ( id == CorrectionPane && action != "hide" && State.Mode != WorkMode.Compare )
         {
             SetWorkMode( WorkMode.Compare );
             await RefreshLiveAsync();
@@ -234,7 +249,7 @@ public sealed partial class StudioWindow
                 SelectToolPane( id );
                 break;
         }
-        if ( id == "inspector" && action == "hide" && ToolDock.RegionFor( id ) == DockRegion.Right && ToolDock.Count( DockRegion.Right ) == 0 )
+        if ( id == InspectorPane && action == "hide" && ToolDock.RegionFor( id ) == DockRegion.Right && ToolDock.Count( DockRegion.Right ) == 0 )
         {
             State.InspectorHidden = true;
             State.InspectorPinned = false;
@@ -243,26 +258,25 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.Panel, id, action );
     }
 
-    private IEnumerable<CommandDefinition> ToolDockCommandDefinitions()
-    {
-        foreach ( var id in ToolDock?.PaneIds ?? [] )
-        {
-            foreach ( var action in new[]
-            {
-                "show",
-                "left",
-                "right",
-                "bottom",
-                "float",
-                "pin",
-                "hide"
-            } )
-            {
-                var verb = action is "left" or "right" or "bottom" ? "Dock " + action : char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ];
-                yield return new( "tool:" + action + ":" + id, verb + " " + id.Replace( '-', ' ' ) + " panel", "Panels" );
-            }
-        }
-    }
+    private const string ToolActionPrefix = "tool:";
+    private const string FocusPanelPrefix = "focus-";
+
+    private static ( string Id, string Label )[] ToolActions() => [
+        ( "show", UiText.Show ),
+        ( "left", UiText.DockLeft ),
+        ( "right", UiText.DockRight ),
+        ( "bottom", UiText.DockBottom ),
+        ( "float", UiText.Float ),
+        ( "pin", UiText.Pin ),
+        ( "hide", UiText.Hide )
+    ];
+
+    private IEnumerable<CommandDefinition> ToolDockCommandDefinitions() =>
+        from id in ToolDock?.PaneIds ?? []
+        from action in ToolActions()
+        select new CommandDefinition( $"{ToolActionPrefix}{action.Id}:{id}",
+            UiText.Format( UiText.ToolPanelAction, action.Label, ToolTitle( id ).ToLower( System.Globalization.CultureInfo.CurrentUICulture ) ),
+            UiText.Panels );
 
     private void OpenToolDockOptions()
     {
@@ -273,26 +287,13 @@ public sealed partial class StudioWindow
         {
             var parent = new MenuItem
             {
-                Header = id switch
-                {
-                    "pdf-alignment" => UiText.PDFAlignment,
-                    _ => char.ToUpperInvariant( id[ 0 ] ) + id[ 1 .. ]
-                }
+                Header = ToolTitle( id )
             };
-            foreach ( var action in new[]
-            {
-                "show",
-                "left",
-                "right",
-                "bottom",
-                "float",
-                "pin",
-                "hide"
-            } )
+            foreach ( var ( action, label ) in ToolActions() )
             {
                 var item = new MenuItem
                 {
-                    Header = action == "pin" ? ToolDock.IsPinned( id ) ? UiText.Unpin : UiText.Pin : char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ]
+                    Header = action == "pin" && ToolDock.IsPinned( id ) ? UiText.Unpin : label
                 };
                 item.Click += async ( _, _ ) => await ChangeToolDockAsync( action, id );
                 parent.Items.Add( item );
@@ -740,7 +741,7 @@ public sealed partial class StudioWindow
             RefreshBookOutline();
             GlobalStatus.Text = UiText.BookOutlineRefreshedFromCurrentDrafts;
         } );
-        _commandRouter.RegisterPrefix( "tool:",
+        _commandRouter.RegisterPrefix( ToolActionPrefix,
             async id =>
         {
             var parts = id.Split( ':', 3 );
@@ -749,6 +750,6 @@ public sealed partial class StudioWindow
                 await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] );
             }
         } );
-        _commandRouter.RegisterPrefix( "focus-", FocusToolAsync );
+        _commandRouter.RegisterPrefix( FocusPanelPrefix, id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
     }
 }

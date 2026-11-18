@@ -287,68 +287,8 @@ public sealed partial class StudioWindow
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
                 return;
-            var targets = new List<NavigationTarget>();
-            var messages = new List<string>();
-            int? pdfPage = null;
-            foreach ( var targetSide in Enum.GetValues<BookSide>() )
-            {
-                var flag = targetSide == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
-                if ( flag == leader || !group.HasFlag( flag ) )
-                    continue;
-                var target = leader == SyncPanes.Pdf ? map.FromPdf( Session.Project.PdfPage, Session.Project.PageMapping, targetSide ) : map.Map( location!, targetSide );
-                if ( target is null )
-                {
-                    messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( targetSide ) ) );
-                }
-                else
-                {
-                    targets.Add( target );
-                }
-            }
-            if ( leader != SyncPanes.Pdf && group.HasFlag( SyncPanes.Pdf ) )
-            {
-                var marker = map.PageFor( location! );
-                var resolved = marker is null ? null : Session.Project.PageMapping.Resolve( marker, map.OriginalPages );
-                if ( resolved is >= 1 && resolved <= _livePdfCount )
-                {
-                    pdfPage = resolved;
-                }
-                else
-                {
-                    messages.Add( marker is null ? UiText.SyncNoPdfMarker : UiText.SyncNeedsPdfCalibration );
-                }
-            }
-            _synchronizing = true;
-            _restoringLocations = true;
-            try
-            {
-                foreach ( var target in targets )
-                {
-                    if ( SynchronizedLocationUnavailable( target.Location ) is { } unavailableLocation )
-                    {
-                        messages.Add( unavailableLocation );
-                        continue;
-                    }
-                    var buffer = Session.Open( target.Location.Side, target.Location.Path );
-                    var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
-                    if ( buffer.Error is not null && ( targetView.Editor is EditorView.Code or EditorView.Split ) )
-                    {
-                        messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
-                        continue;
-                    }
-                    PositionSynchronizedBook( target.Location, fraction, !reading );
-                    if ( target.Approximate )
-                    {
-                        messages.Add( UiText.Format( UiText.SyncApproximateMatch, SideCaption( target.Location.Side ) ) );
-                    }
-                }
-                UpdateLayout();
-            }
-            finally
-            {
-                _restoringLocations = false;
-                _synchronizing = false;
-            }
+            var ( targets, pdfPage, messages ) = MapSyncTargets( map, leader, group, location );
+            ApplySyncTargets( targets, fraction, reading, messages );
             if ( pdfPage is { } page && page != Session.Project.PdfPage )
             {
                 Session.Project.PdfPage = page;
@@ -367,6 +307,78 @@ public sealed partial class StudioWindow
             {
                 SetSyncResult( UiText.Format( UiText.SynchronizationFailed, ex.Message ) );
             }
+        }
+    }
+
+    private ( List<NavigationTarget> Targets, int? PdfPage, List<string> Messages ) MapSyncTargets(
+        NavigationMap map, SyncPanes leader, SyncPanes group, DocumentLocation? location )
+    {
+        var targets = new List<NavigationTarget>();
+        var messages = new List<string>();
+        int? pdfPage = null;
+        foreach ( var targetSide in Enum.GetValues<BookSide>() )
+        {
+            var flag = targetSide == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
+            if ( flag == leader || !group.HasFlag( flag ) )
+                continue;
+            var target = leader == SyncPanes.Pdf ? map.FromPdf( Session.Project.PdfPage, Session.Project.PageMapping, targetSide ) : map.Map( location!, targetSide );
+            if ( target is null )
+            {
+                messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( targetSide ) ) );
+            }
+            else
+            {
+                targets.Add( target );
+            }
+        }
+        if ( leader != SyncPanes.Pdf && group.HasFlag( SyncPanes.Pdf ) )
+        {
+            var marker = map.PageFor( location! );
+            var resolved = marker is null ? null : Session.Project.PageMapping.Resolve( marker, map.OriginalPages );
+            if ( resolved is >= 1 && resolved <= _livePdfCount )
+            {
+                pdfPage = resolved;
+            }
+            else
+            {
+                messages.Add( marker is null ? UiText.SyncNoPdfMarker : UiText.SyncNeedsPdfCalibration );
+            }
+        }
+        return ( targets, pdfPage, messages );
+    }
+
+    private void ApplySyncTargets( List<NavigationTarget> targets, double fraction, bool reading, List<string> messages )
+    {
+        _synchronizing = true;
+        _restoringLocations = true;
+        try
+        {
+            foreach ( var target in targets )
+            {
+                if ( SynchronizedLocationUnavailable( target.Location ) is { } unavailableLocation )
+                {
+                    messages.Add( unavailableLocation );
+                    continue;
+                }
+                var buffer = Session.Open( target.Location.Side, target.Location.Path );
+                var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
+                if ( buffer.Error is not null && ( targetView.Editor is EditorView.Code or EditorView.Split ) )
+                {
+                    messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
+                    continue;
+                }
+                PositionSynchronizedBook( target.Location, fraction, !reading );
+                if ( target.Approximate )
+                {
+                    messages.Add( UiText.Format( UiText.SyncApproximateMatch, SideCaption( target.Location.Side ) ) );
+                }
+            }
+            UpdateLayout();
+        }
+        finally
+        {
+            _restoringLocations = false;
+            _synchronizing = false;
         }
     }
 

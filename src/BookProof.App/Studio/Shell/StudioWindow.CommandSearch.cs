@@ -1,3 +1,5 @@
+using static BookProof.Core.WorkspaceDockingState;
+
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
@@ -32,7 +34,7 @@ public sealed partial class StudioWindow
             return SourceNavigationUnavailable( id );
         if ( id is "language" or "element-language" or "document-language" )
             return LanguageUnavailable( id != "element-language" );
-        if ( id.StartsWith( "tool:", StringComparison.Ordinal ) )
+        if ( id.StartsWith( ToolActionPrefix, StringComparison.Ordinal ) )
             return ToolDock is null || _closingDocument ? UiText.WaitForTheCurrentToolOrDocumentOperation : null;
         if ( id.StartsWith( "layout-", StringComparison.Ordinal ) )
             return WorkspaceLayoutUnavailable( id );
@@ -70,7 +72,7 @@ public sealed partial class StudioWindow
             return Session.Project.PdfContent.IsDefault ? UiText.OpenAnOriginalPDFFirst : null;
         return id switch
         {
-            "export" or "modify-style" or "new-style" or "mode-edit" => after is null ? UiText.OpenARevisionEPUBFirst : null,
+            "modify-style" or "new-style" or "mode-edit" => after is null ? UiText.OpenARevisionEPUBFirst : null,
             "stylesheet" => after?.Resources.Keys.Any( p => p.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) ) != true ? UiText.ThisRevisionHasNoStylesheetResource : null,
             "compare-main" or "compare-notes" or "compare-all" or "ignore-whitespace" or "ignore-soft-hyphens" or "include-hidden" => !both ? UiText.OpenAnOriginalAndRevisionToCompareContent : null,
             "previous" or "next" => _changesPanel.Results.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null,
@@ -132,73 +134,26 @@ public sealed partial class StudioWindow
         }
     }
 
-    private async Task FocusToolAsync( string id )
+    private async Task FocusToolAsync( string pane )
     {
-        if ( ToolDock is not null )
-        {
-            if ( id == "focus-correction" && State.Mode != WorkMode.Compare )
-            {
-                SetWorkMode( WorkMode.Compare );
-                await RefreshLiveAsync();
-            }
-            var pane = id[ "focus-".Length .. ];
-            SelectToolPane( pane );
-            if ( pane == "find" )
-            {
-                EnsureFindPaneSpace();
-                _findPanel.FocusQuery();
-            }
-            if ( pane == "pdf-alignment" )
-            {
-                EnsurePdfAlignmentSpace();
-            }
-
-            GlobalStatus.Text = UiText.Format( UiText.Opened, pane );
+        if ( ToolDock is null || !KnownPane( pane ) )
             return;
-        }
-        TabControl tabs;
-        if ( id is "focus-changes" or "focus-book" )
+        if ( pane == CorrectionPane && State.Mode != WorkMode.Compare )
         {
-            State.NavigatorPinned = true;
-            ApplyResponsiveWorkspace();
-            tabs = _navigatorControl;
-            tabs.SelectedIndex = id == "focus-book" ? 1 : 0;
+            SetWorkMode( WorkMode.Compare );
+            await RefreshLiveAsync();
         }
-        else if ( id == "focus-inspector" )
-        {
-            State.InspectorHidden = false;
-            State.InspectorPinned = true;
-            ApplyResponsiveWorkspace();
-            tabs = _inspectorTabsControl;
-        }
-        else
-        {
-            if ( id == "focus-correction" && State.Mode != WorkMode.Compare )
-            {
-                SetWorkMode( WorkMode.Compare );
-                await RefreshLiveAsync();
-            }
-            ShowBottomTools();
-            tabs = _toolTabsControl;
-            tabs.SelectedIndex = id switch
-            {
-                "focus-correction" => 0,
-                "focus-validation" => 1,
-                "focus-find" => 2,
-                _ => 3
-            };
-        }
-        ( tabs.SelectedItem as Control )?.Focus();
-        if ( id == "focus-find" )
+        SelectToolPane( pane );
+        if ( pane == FindPane )
         {
             EnsureFindPaneSpace();
             _findPanel.FocusQuery();
         }
-        if ( id == "focus-pdf-alignment" )
+        if ( pane == PdfAlignmentPane )
         {
             EnsurePdfAlignmentSpace();
         }
 
-        GlobalStatus.Text = UiText.Format( UiText.Opened, ( tabs.SelectedItem as TabItem )?.Header );
+        GlobalStatus.Text = UiText.Format( UiText.Opened, pane );
     }
 }

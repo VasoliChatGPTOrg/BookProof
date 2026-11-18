@@ -33,6 +33,14 @@ public sealed class DockedToolState
 public sealed class WorkspaceDockingState
 {
     public const int CurrentVersion = 1;
+    public const string ChangesPane = "changes";
+    public const string BookPane = "book";
+    public const string InspectorPane = "inspector";
+    public const string CorrectionPane = "correction";
+    public const string ValidationPane = "validation";
+    public const string FindPane = "find";
+    public const string PdfAlignmentPane = "pdf-alignment";
+
     private const double MaximumCoordinate = 1e7;
     private const int MaximumPaneOrder = 100;
     private const double MinimumScale = .5;
@@ -47,13 +55,13 @@ public sealed class WorkspaceDockingState
     public Dictionary<string, DockedToolState> Panes { get; set; } = new( StringComparer.Ordinal );
     public Dictionary<ToolDockRegion, string> Selected { get; set; } = [];
 
-    public static readonly ( string Id, ToolDockRegion Region )[] Defaults = [ ( "changes", ToolDockRegion.Left ),
-        ( "book", ToolDockRegion.Left ),
-        ( "inspector", ToolDockRegion.Right ),
-        ( "correction", ToolDockRegion.Bottom ),
-        ( "validation", ToolDockRegion.Bottom ),
-        ( "find", ToolDockRegion.Bottom ),
-        ( "pdf-alignment", ToolDockRegion.Bottom ) ];
+    public static ImmutableArray<( string Id, ToolDockRegion Region )> Defaults { get; } = [ ( ChangesPane, ToolDockRegion.Left ),
+        ( BookPane, ToolDockRegion.Left ),
+        ( InspectorPane, ToolDockRegion.Right ),
+        ( CorrectionPane, ToolDockRegion.Bottom ),
+        ( ValidationPane, ToolDockRegion.Bottom ),
+        ( FindPane, ToolDockRegion.Bottom ),
+        ( PdfAlignmentPane, ToolDockRegion.Bottom ) ];
 
     public static bool KnownPane( string id ) => Defaults.Any( pane => pane.Id == id );
 

@@ -40,27 +40,6 @@ public sealed partial class WorkspaceState
             LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),
             RibbonTab = saved?.RibbonTab is >= 0 and <= 6 ? saved.RibbonTab : fallbackMode == WorkMode.Edit ? 1 : 3
         };
-        foreach ( var side in Enum.GetValues<BookSide>() )
-        {
-            state.Presentations[ side ] = DocumentPresentation.Normalize( saved?.Presentations?.GetValueOrDefault( side ) );
-        }
-
-        foreach ( var side in Enum.GetValues<BookSide>() )
-        {
-            if ( saved?.StackedSplits?.TryGetValue( side, out var stacked ) == true )
-            {
-                state.StackedSplits[ side ] = stacked;
-            }
-        }
-
-        foreach ( var side in Enum.GetValues<BookSide>() )
-        {
-            if ( saved?.SplitScrollLinks?.TryGetValue( side, out var linked ) == true )
-            {
-                state.SplitScrollLinks[ side ] = linked;
-            }
-        }
-
         if ( state.Mode == WorkMode.Edit && after is null )
         {
             state.Mode = WorkMode.Compare;
@@ -92,25 +71,6 @@ public sealed partial class WorkspaceState
             ViewportY = Finite( pdf?.ViewportY ?? 0, 0, 1, 0 ),
             Page = Math.Max( 1, pdf?.Page ?? 1 )
         };
-        foreach ( var ( side, book ) in new[]
-        {
-            ( BookSide.Original, before ),
-            ( BookSide.Revision, after )
-        } )
-        {
-            if ( book is null )
-                continue;
-            foreach ( var pair in saved?.Documents ?? [] )
-            {
-                var prefix = side + ":";
-                if ( !pair.Key.StartsWith( prefix, StringComparison.Ordinal ) || pair.Value is null )
-                    continue;
-                var path = pair.Key[ prefix.Length .. ];
-                if ( !IsTextResource( book, path ) )
-                    continue;
-                state.Documents[ pair.Key ] = RestoreDocumentView( pair.Value, side, book, path );
-            }
-        }
         var active = state.ActiveSide == BookSide.Original ? before : after;
         if ( active is null || !IsTextResource( active, state.ActivePath ) )
         {
@@ -123,31 +83,12 @@ public sealed partial class WorkspaceState
             ( BookSide.Revision, after )
         } )
         {
+            state.RestorePanePreferences( saved, side );
             if ( book is null )
                 continue;
-            if ( saved?.ActiveResources?.TryGetValue( side, out var path ) == true && IsTextResource( book, path ) )
-            {
-                state.ActiveResources[ side ] = path;
-            }
 
-            if ( saved?.ReadingResources?.TryGetValue( side, out var readingPath ) == true && IsTextResource( book, readingPath ) && state.ViewFor( side, readingPath ).Reading is not null )
-            {
-                state.ReadingResources[ side ] = readingPath;
-            }
-
-            if ( saved?.CodeReadingResources?.TryGetValue( side, out var codePath ) == true && IsTextResource( book, codePath ) && state.ViewFor( side, codePath ).CodeReading is not null )
-            {
-                state.CodeReadingResources[ side ] = codePath;
-            }
-
-            if ( saved?.DesignReadingResources?.TryGetValue( side, out var designPath ) == true && book.AllDocuments.Any( d => d.Path == designPath ) && state.ViewFor( side, designPath ).DesignReading is not null )
-            {
-                state.DesignReadingResources[ side ] = designPath;
-            }
-
-            state.OpenDocuments[ side ] = saved?.OpenDocuments?.GetValueOrDefault( side )?.ToList() ?? book.Documents.Select( document => document.Path ).ToList();
-            state.ResourceFor( side, book );
-            state.OpenDocumentPathsFor( side, book );
+            state.RestoreSavedDocuments( saved, side, book );
+            state.RestoreSelectedResources( saved, side, book );
         }
         if ( state.ActivePath is { } selected )
         {
@@ -157,6 +98,60 @@ public sealed partial class WorkspaceState
         }
         state.PdfFocused = saved?.PdfFocused == true && hasPdf && state.ThreeWay && state.Mode == WorkMode.Compare;
         return state;
+    }
+
+    private void RestorePanePreferences( WorkspaceState? saved, BookSide side )
+    {
+        Presentations[ side ] = DocumentPresentation.Normalize( saved?.Presentations?.GetValueOrDefault( side ) );
+        if ( saved?.StackedSplits?.TryGetValue( side, out var stacked ) == true )
+        {
+            StackedSplits[ side ] = stacked;
+        }
+        if ( saved?.SplitScrollLinks?.TryGetValue( side, out var linked ) == true )
+        {
+            SplitScrollLinks[ side ] = linked;
+        }
+    }
+
+    private void RestoreSavedDocuments( WorkspaceState? saved, BookSide side, Book book )
+    {
+        var prefix = side + ":";
+        foreach ( var pair in saved?.Documents ?? [] )
+        {
+            if ( !pair.Key.StartsWith( prefix, StringComparison.Ordinal ) || pair.Value is null )
+                continue;
+            var path = pair.Key[ prefix.Length .. ];
+            if ( !IsTextResource( book, path ) )
+                continue;
+            Documents[ pair.Key ] = RestoreDocumentView( pair.Value, side, book, path );
+        }
+    }
+
+    private void RestoreSelectedResources( WorkspaceState? saved, BookSide side, Book book )
+    {
+        if ( saved?.ActiveResources?.TryGetValue( side, out var path ) == true && IsTextResource( book, path ) )
+        {
+            ActiveResources[ side ] = path;
+        }
+
+        if ( saved?.ReadingResources?.TryGetValue( side, out var readingPath ) == true && IsTextResource( book, readingPath ) && ViewFor( side, readingPath ).Reading is not null )
+        {
+            ReadingResources[ side ] = readingPath;
+        }
+
+        if ( saved?.CodeReadingResources?.TryGetValue( side, out var codePath ) == true && IsTextResource( book, codePath ) && ViewFor( side, codePath ).CodeReading is not null )
+        {
+            CodeReadingResources[ side ] = codePath;
+        }
+
+        if ( saved?.DesignReadingResources?.TryGetValue( side, out var designPath ) == true && book.AllDocuments.Any( d => d.Path == designPath ) && ViewFor( side, designPath ).DesignReading is not null )
+        {
+            DesignReadingResources[ side ] = designPath;
+        }
+
+        OpenDocuments[ side ] = saved?.OpenDocuments?.GetValueOrDefault( side )?.ToList() ?? book.Documents.Select( document => document.Path ).ToList();
+        ResourceFor( side, book );
+        OpenDocumentPathsFor( side, book );
     }
 
     private static DocumentViewState RestoreDocumentView( DocumentViewState view, BookSide side, Book book, string path )

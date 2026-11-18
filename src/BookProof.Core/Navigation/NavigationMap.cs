@@ -55,7 +55,7 @@ public sealed partial class NavigationMap : IDisposable
                         OriginalHtml = document.Source,
                         Dom = model.Document
                     };
-                    ( document.InSpine ? Book.Documents : Book.AuxiliaryDocuments ).Add( content );
+                    Book.AddParsedDocument( content, document.InSpine );
                 }
             }
             catch

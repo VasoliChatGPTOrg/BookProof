@@ -8,12 +8,17 @@ namespace BookProof.App.Startup;
 /// <summary>Exercise the actual shipped binary without requiring a desktop or adjacent files.</summary>
 internal static class DistributionVerification
 {
-    internal static void Run( string? reportPath )
+    internal const string Flag = "--verify-distribution";
+    private const int ProbeDpi = 40;
+    private const int LosslessPngQuality = 100;
+    private const int MinimumLicenseCharacters = 20;
+
+    internal static async Task RunAsync( string? reportPath )
     {
         using var runtime = StudioRuntime.Create();
         var applicationName = UiText.ApplicationName;
-        var original = Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ).GetAwaiter().GetResult();
-        var revision = Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ).GetAwaiter().GetResult();
+        var original = await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) );
+        var revision = await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) );
         var comparison = ComparisonEngine.Compare( original, revision, new() );
         if ( comparison.Changes.Count == 0 )
         {
@@ -21,10 +26,11 @@ internal static class DistributionVerification
         }
 
         var pdfBytes = BundledAssets.Sample( "source.pdf" );
-        var pages = PDFtoImage.Conversion.GetPageCount( new MemoryStream( pdfBytes ) );
+        using var countStream = new MemoryStream( pdfBytes );
+        var pages = PDFtoImage.Conversion.GetPageCount( countStream );
         using var pdf = new MemoryStream( pdfBytes );
-        using var image = PDFtoImage.Conversion.ToImage( pdf, page: 0, options: new PDFtoImage.RenderOptions( Dpi: 40 ) );
-        using var encoded = image.Encode( SKEncodedImageFormat.Png, 100 );
+        using var image = PDFtoImage.Conversion.ToImage( pdf, page: 0, options: new PDFtoImage.RenderOptions( Dpi: ProbeDpi ) );
+        using var encoded = image.Encode( SKEncodedImageFormat.Png, LosslessPngQuality );
         using var typeface = SKTypeface.FromStream( new MemoryStream( BundledAssets.Font() ) );
         if ( pages < 1 || encoded.Size == 0 || typeface is null )
         {
@@ -36,7 +42,7 @@ internal static class DistributionVerification
             Name = name,
             Characters = BundledAssets.License( name ).Length
         } ).ToArray();
-        if ( licenses.Any( license => license.Characters < 20 ) )
+        if ( licenses.Any( license => license.Characters < MinimumLicenseCharacters ) )
         {
             throw new InvalidDataException( UiText.ABundledLicenseIsMissing );
         }
@@ -65,7 +71,7 @@ internal static class DistributionVerification
             } );
         if ( reportPath is not null )
         {
-            File.WriteAllText( reportPath, report );
+            await File.WriteAllTextAsync( reportPath, report );
         }
 
         Console.WriteLine( report );

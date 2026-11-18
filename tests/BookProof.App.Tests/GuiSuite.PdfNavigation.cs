@@ -308,7 +308,15 @@ internal sealed partial class GuiSuite
             using var gate = new ManualResetEventSlim();
             var blockedPage = 1;
             var ranOnUi = 0;
-            using var cache = new PdfPageCache( ( bytes, page ) =>
+            var limits = new PdfCacheOptions
+            {
+                CachedPages = 2,
+                CacheBytes = 18,
+                PreviewDpi = 110,
+                ConcurrentRenders = 2
+            };
+            using var cache = new PdfPageCache( limits,
+                ( bytes, page ) =>
                     {
                         if ( Dispatcher.UIThread.CheckAccess() )
                         {
@@ -327,9 +335,7 @@ internal sealed partial class GuiSuite
                         }
 
                         return Enumerable.Repeat( bytes[ 0 ], page == 4 ? 24 : 8 ).ToArray();
-                    },
-                maxPages: 2,
-                maxBytes: 18 );
+                    } );
             cache.Bind( [ 1 ] );
             var first = cache.GetAsync( 1 );
             Check( ReferenceEquals( first, cache.GetAsync( 1 ) ) );
@@ -392,7 +398,8 @@ internal sealed partial class GuiSuite
             var attempts = 0;
             var onUi = 0;
             studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( ( _, page ) =>
+            studio.PdfRenderer = new( studio.Options.Pdf,
+                ( _, page ) =>
                     {
                         if ( Dispatcher.UIThread.CheckAccess() )
                         {
@@ -457,7 +464,8 @@ internal sealed partial class GuiSuite
             var oldEntered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             var closeEntered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( ( bytes, page ) =>
+            studio.PdfRenderer = new( studio.Options.Pdf,
+                ( bytes, page ) =>
                     {
                         if ( page == 2 )
                         {

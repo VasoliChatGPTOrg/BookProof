@@ -136,17 +136,30 @@ public sealed partial class DockWorkspace
         UpdateRegions();
     }
 
-    private ContextMenu PaneContextMenu( Pane pane )
+    private IEnumerable<MenuItem> DockDestinations( Pane pane )
     {
-        var menu = new ContextMenu();
         foreach ( var region in _regions.Keys )
         {
             var item = new MenuItem
             {
-                Header = UiText.Format( UiText.Dock, region.ToString().ToLowerInvariant() )
+                Header = region switch
+                {
+                    DockRegion.Left => UiText.DockLeft,
+                    DockRegion.Right => UiText.DockRight,
+                    _ => UiText.DockBottom
+                }
             };
             item.Click += ( _, _ ) => Dock( pane, region );
-            menu.Items.Add( item );
+            yield return item;
+        }
+    }
+
+    private ContextMenu PaneContextMenu( Pane pane )
+    {
+        var menu = new ContextMenu();
+        foreach ( var destination in DockDestinations( pane ) )
+        {
+            menu.Items.Add( destination );
         }
         var floating = new MenuItem
         {
@@ -254,14 +267,9 @@ public sealed partial class DockWorkspace
         ToolTip.SetTip( menuButton, UiText.MoveFloatOrHidePanel );
         var menu = new MenuFlyout();
         AutomationProperties.SetName( menuButton, UiText.Format( UiText.PanelOptionsFor, pane.Title ) );
-        foreach ( var region in _regions.Keys )
+        foreach ( var destination in DockDestinations( pane ) )
         {
-            var item = new MenuItem
-            {
-                Header = UiText.Format( UiText.Dock, region.ToString().ToLowerInvariant() )
-            };
-            item.Click += ( _, _ ) => Dock( pane, region );
-            menu.Items.Add( item );
+            menu.Items.Add( destination );
         }
         var hide = new MenuItem
         {

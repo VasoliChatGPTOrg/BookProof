@@ -187,7 +187,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = reason;
             return;
         }
-        await FocusToolAsync( "focus-find" );
+        await FocusToolAsync( WorkspaceDockingState.FindPane );
         _findPanel.FocusSource( replace );
     }
 }

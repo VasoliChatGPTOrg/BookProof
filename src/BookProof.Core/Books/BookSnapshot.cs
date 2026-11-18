@@ -10,7 +10,7 @@ internal sealed class BookSnapshot
     private readonly bool _epub;
     private readonly ImmutableArray<byte> _original;
     private readonly ImmutableDictionary<string, ImmutableArray<byte>> _resources;
-    private readonly MetadataItem[] _metadata;
+    private readonly ImmutableArray<MetadataItem> _metadata;
     private readonly string[] _warnings;
 
     internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
@@ -25,7 +25,7 @@ internal sealed class BookSnapshot
         _original = book.OriginalContent;
         _main = book.IsEpub ? "" : book.Documents[ 0 ].Path;
         _resources = resources;
-        _metadata = book.Metadata.ToArray();
+        _metadata = book.Metadata;
         _warnings = book.ImportWarnings.ToArray();
     }
 
@@ -74,10 +74,8 @@ internal sealed class BookSnapshot
     internal async Task<Book> RestoreAsync( CancellationToken ct = default )
     {
         var book = await Book.RestoreSnapshotAsync( _name, _sourcePath, _epub, _main, _original, _resources, ct ).ConfigureAwait( false );
-        book.Metadata.Clear();
-        book.Metadata.AddRange( _metadata );
-        book.ImportWarnings.Clear();
-        book.ImportWarnings.AddRange( _warnings );
+        book.ReplaceMetadata( _metadata );
+        book.RestoreImportWarnings( _warnings );
         return book;
     }
 }

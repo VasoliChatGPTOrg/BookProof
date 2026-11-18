@@ -257,7 +257,7 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             var bytes = SampleBytes( "source.pdf" );
             var calls = 0;
-            studio.PdfRenderer = new PdfPageCache( ( _, page ) =>
+            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) =>
                     {
                         Interlocked.Increment( ref calls );
                         return PdfPng( 80 + page );
@@ -307,7 +307,8 @@ internal sealed partial class GuiSuite
             var release = new ManualResetEventSlim();
             var started = new ManualResetEventSlim();
             var block = true;
-            studio.PdfRenderer = new PdfPageCache( ( _, page ) =>
+            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf,
+                ( _, page ) =>
                     {
                         if ( page == 2 && block )
                         {
@@ -376,7 +377,7 @@ internal sealed partial class GuiSuite
             var calls = 0;
             var png = PdfColorPng();
             studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( ( _, _ ) =>
+            studio.PdfRenderer = new( studio.Options.Pdf, ( _, _ ) =>
                     {
                         Interlocked.Increment( ref calls );
                         return png;
@@ -440,7 +441,7 @@ internal sealed partial class GuiSuite
             using var gate = new ManualResetEventSlim();
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( ( _, page ) =>
+            studio.PdfRenderer = new( studio.Options.Pdf, ( _, page ) =>
                     {
                         if ( page == 2 )
                         {
