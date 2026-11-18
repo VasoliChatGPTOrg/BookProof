@@ -89,19 +89,21 @@ public sealed partial class StudioWindow : Window
         Classes.Add( "studio" );
         Shell = new Grid
         {
-            RowDefinitions = new( "40,Auto,*,26" )
+            RowDefinitions = StudioLayout.Rows( "Shell.Rows" )
         };
         Shell.Children.Add( BuildTitle() );
         Place( Shell, BuildRibbon(), 1 );
         Body = new Grid
         {
-            ColumnDefinitions = new( "260,5,*,5,250" ),
-            Margin = new Thickness( 6, 4 )
+            ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns" ),
+            Classes = { "studio-workspace-body" }
         };
+        _navigatorPanelWidth = Body.ColumnDefinitions[ 0 ].Width;
+        _inspectorPanelWidth = Body.ColumnDefinitions[ 4 ].Width;
         LeftHost = Named( "StudioLeft", new ContentControl
         {
             Content = BuildNavigation(),
-            Margin = new Thickness( 0, 34, 0, 0 )
+            Classes = { "studio-side-panel" }
         } );
         DocumentHost = Named( "StudioDocument", new ContentControl
         {
@@ -110,7 +112,7 @@ public sealed partial class StudioWindow : Window
         InspectorHost = Named( "StudioInspector", new ContentControl
         {
             Content = BuildInspector(),
-            Margin = new Thickness( 0, 34, 0, 0 )
+            Classes = { "studio-side-panel" }
         } );
         Place( Body, LeftHost, 0, 0 );
         Place( Body, Splitter(), 0, 1 );
@@ -118,11 +120,25 @@ public sealed partial class StudioWindow : Window
         Place( Body, Splitter(), 0, 3 );
         Place( Body, InspectorHost, 0, 4 );
         Place( Shell, Body, 2 );
+        Place( Shell, BuildGlobalStatus(), 3 );
+        Content = Shell;
+        ActualThemeVariantChanged += ( _, _ ) => UpdateAppearanceStatus();
+        UpdateAppearanceStatus();
+        SizeChanged += ( _, _ ) => ApplyResponsiveWorkspace();
+        ApplyResponsiveWorkspace();
+        if ( !Mockup )
+        {
+            AttachActions();
+        }
+        Closed += ( _, _ ) => _runtime.Dispose();
+    }
+
+    private Grid BuildGlobalStatus()
+    {
         var status = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
-            Classes = { "studio-status" },
-            Margin = new Thickness( 8, 0 )
+            Classes = { "studio-status" }
         };
         GlobalStatus = Named( "StudioStatus", ChromeText( "Design preview · no book actions · local processing", "muted" ) );
         _globalValidationText = Named( "StudioValidationStatusText", Text( UiText.ValidationPending, "muted" ) );
@@ -130,17 +146,13 @@ public sealed partial class StudioWindow : Window
         ValidationStatus = Named( "StudioValidationStatus", new Button
         {
             Content = _globalValidationText,
-            MaxWidth = 220,
-            Height = 24,
-            MinHeight = 24,
-            Padding = new Thickness( 4, 0 ),
             Classes = { "studio-status-action" }
         } );
         Track( "validation", ValidationStatus );
         var messages = new Grid
         {
             ColumnDefinitions = new( "Auto,*" ),
-            ColumnSpacing = 12
+            Classes = { "studio-status-messages" }
         };
         messages.Children.Add( ValidationStatus );
         Place( messages, GlobalStatus, 0, 1 );
@@ -148,10 +160,10 @@ public sealed partial class StudioWindow : Window
         ZoomLabel = Named( "StudioZoomLabel", Text( "100%" ) );
         ZoomSlider = Named( "StudioZoom", new Slider
         {
-            Minimum = 10,
-            Maximum = 500,
-            Value = 100,
-            Width = 90
+            Minimum = DocumentViewState.MinimumZoom * DocumentViewState.PercentScale,
+            Maximum = DocumentViewState.MaximumZoom * DocumentViewState.PercentScale,
+            Value = DocumentViewState.PercentScale,
+            Classes = { "studio-status-zoom" }
         } );
         AutomationProperties.SetName( ZoomSlider, UiText.ActiveSourceZoom );
         var resetZoom = new MenuItem
@@ -172,17 +184,7 @@ public sealed partial class StudioWindow : Window
             Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus = Named( "StudioAppearanceStatus", Text( UiText.Light ) ), Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
             0,
             1 );
-        Place( Shell, status, 3 );
-        Content = Shell;
-        ActualThemeVariantChanged += ( _, _ ) => UpdateAppearanceStatus();
-        UpdateAppearanceStatus();
-        SizeChanged += ( _, _ ) => ApplyResponsiveWorkspace();
-        ApplyResponsiveWorkspace();
-        if ( !Mockup )
-        {
-            AttachActions();
-        }
-        Closed += ( _, _ ) => _runtime.Dispose();
+        return status;
     }
 
     private void UpdateAppearanceStatus()
@@ -196,8 +198,7 @@ public sealed partial class StudioWindow : Window
         var header = new Grid
         {
             ColumnDefinitions = new( "Auto,*,Auto,Auto" ),
-            ColumnSpacing = 8,
-            Margin = new Thickness( 12, 4 )
+            Classes = { "studio-title-bar" }
         };
         var logo = Named( "StudioBrandMark", BrandMark.Create() );
         ProjectLabel = Named( "StudioProjectTitle", ChromeText( Preview.Title ) );
@@ -206,7 +207,7 @@ public sealed partial class StudioWindow : Window
         Place( header, ProjectLabel, 0, 1 );
         Place( header, SaveLabel, 0, 2 );
         var search = OutlineCommand( "command-search", UiText.SearchCommands, "search" );
-        search.Width = 250;
+        search.Classes.Add( "studio-command-search" );
         search.HorizontalContentAlignment = HorizontalAlignment.Left;
         ToolTip.SetTip( search, UiText.SearchCommandsCtrlQOrCtrlCmdShiftP );
         Place( header, Row( search, IconCommand( "settings", UiText.Settings, "settings" ) ), 0, 3 );
@@ -300,7 +301,7 @@ public sealed partial class StudioWindow : Window
     {
         var editor = new Grid
         {
-            RowDefinitions = new( "34,*,30,5,150" )
+            RowDefinitions = StudioLayout.Rows( "Document.Rows" )
         };
         var documents = DocumentTabs = Named( "StudioDocumentTabs", new TabControl
         {
@@ -331,14 +332,14 @@ public sealed partial class StudioWindow : Window
         var local = new Grid
         {
             ColumnDefinitions = new( "*,Auto,Auto" ),
-            Margin = new Thickness( 8, 0 )
+            Classes = { "studio-document-status" }
         };
         DocumentStatus = Named( "StudioDocumentStatus", Text( "Revision · Predgovor.xhtml", "muted" ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
         local.Children.Add( DocumentStatus );
         SourcePositionStatus = Named( "StudioSourcePosition", Text( "", "muted" ) );
         SourcePositionStatus.IsVisible = false;
-        SourcePositionStatus.Margin = new Thickness( 8, 0 );
+        SourcePositionStatus.Classes.Add( "studio-source-position" );
         Place( local, SourcePositionStatus, 0, 1 );
         Place( local, Row( EditorModeButton( "view-code", UiText.Code ), EditorModeButton( "view-split", UiText.Split ), EditorModeButton( "view-design", UiText.Design ), SyncControl() ), 0, 2 );
         Place( editor, local, 2 );

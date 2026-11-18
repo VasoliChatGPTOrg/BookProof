@@ -91,8 +91,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             IsReadOnly = true,
             AcceptsReturn = true,
             FontFamily = StudioControls.Mono,
-            FontSize = 12,
-            MinHeight = 150,
+            Classes = { "studio-style-editor-css-preview" },
             TextWrapping = TextWrapping.NoWrap
         } );
         var details = new StackPanel
@@ -108,11 +107,10 @@ internal sealed class StyleEditorDialog : StudioDialog
                 Register( "StylePreviewPaper",
                     new Border
                 {
-                    Classes = { "studio-style-paper" },
+                    Classes = { "studio-style-paper", "studio-style-editor-paper-preview" },
                     BorderThickness = new Thickness( 1 ),
                     CornerRadius = new CornerRadius( 4 ),
                     Padding = new Thickness( 18 ),
-                    MinHeight = 190,
                     Child = _preview
                 } ),
                 new TextBlock
@@ -129,7 +127,6 @@ internal sealed class StyleEditorDialog : StudioDialog
                 }
             }
         };
-        _css.Height = 240;
         var content = new Grid
         {
             ColumnDefinitions = new( "*,24,300" )

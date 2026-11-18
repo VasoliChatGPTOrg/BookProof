@@ -11,8 +11,11 @@ public sealed partial class StudioWindow
         var book = Session.BookFor( side )!;
         var path = State.ResourceFor( side, book ) ?? buffers[ 0 ].Path;
         var view = State.ViewFor( side, path );
-        var ratio = double.IsFinite( view.SplitRatio ) ? Math.Clamp( view.SplitRatio, .15, .85 ) : .5;
+        var ratio = DocumentViewState.NormalizeSplit( view.SplitRatio );
         var stacked = State.StackedSplits.GetValueOrDefault( side );
+        var dividerWidth = StudioLayout.Number( "Shell.Divider" );
+        var minimumHeight = StudioLayout.Number( "SourcePane.MinimumStackedHeight" );
+        var minimumWidth = StudioLayout.Number( "SourcePane.MinimumWidth" );
         var grid = new Grid
         {
             Tag = new DocumentLocation( side, path ),
@@ -23,35 +26,35 @@ public sealed partial class StudioWindow
         {
             var first = new RowDefinition( new GridLength( ratio, GridUnitType.Star ) )
             {
-                MinHeight = 72
+                MinHeight = minimumHeight
             };
             var last = new RowDefinition( new GridLength( 1 - ratio, GridUnitType.Star ) )
             {
-                MinHeight = 72
+                MinHeight = minimumHeight
             };
             grid.RowDefinitions.Add( first );
-            grid.RowDefinitions.Add( new RowDefinition( new GridLength( 5 ) ) );
+            grid.RowDefinitions.Add( new RowDefinition( new GridLength( dividerWidth ) ) );
             grid.RowDefinitions.Add( last );
             source = first;
             design = last;
-            grid.SizeChanged += ( _, _ ) => first.MinHeight = last.MinHeight = Math.Max( 72, ( grid.Bounds.Height - 5 ) * .15 );
+            grid.SizeChanged += ( _, _ ) => first.MinHeight = last.MinHeight = Math.Max( minimumHeight, ( grid.Bounds.Height - dividerWidth ) * DocumentViewState.MinimumSplitRatio );
         }
         else
         {
             var first = new ColumnDefinition( new GridLength( ratio, GridUnitType.Star ) )
             {
-                MinWidth = 96
+                MinWidth = minimumWidth
             };
             var last = new ColumnDefinition( new GridLength( 1 - ratio, GridUnitType.Star ) )
             {
-                MinWidth = 96
+                MinWidth = minimumWidth
             };
             grid.ColumnDefinitions.Add( first );
-            grid.ColumnDefinitions.Add( new ColumnDefinition( new GridLength( 5 ) ) );
+            grid.ColumnDefinitions.Add( new ColumnDefinition( new GridLength( dividerWidth ) ) );
             grid.ColumnDefinitions.Add( last );
             source = first;
             design = last;
-            grid.SizeChanged += ( _, _ ) => first.MinWidth = last.MinWidth = Math.Max( 96, ( grid.Bounds.Width - 5 ) * .15 );
+            grid.SizeChanged += ( _, _ ) => first.MinWidth = last.MinWidth = Math.Max( minimumWidth, ( grid.Bounds.Width - dividerWidth ) * DocumentViewState.MinimumSplitRatio );
         }
         GridLength Length( AvaloniaObject definition ) => stacked ? ( ( RowDefinition ) definition ).Height : ( ( ColumnDefinition ) definition ).Width;
         void SetLength( AvaloniaObject definition, double value )
@@ -86,7 +89,7 @@ public sealed partial class StudioWindow
             var total = first.Value + last.Value;
             if ( first.IsStar && last.IsStar && total > 0 )
             {
-                view.SplitRatio = Math.Clamp( first.Value / total, .15, .85 );
+                view.SplitRatio = DocumentViewState.NormalizeSplit( first.Value / total );
             }
         }
         void Balance()

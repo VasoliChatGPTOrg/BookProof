@@ -630,11 +630,10 @@ public sealed partial class StudioWindow
             return scroll;
         var ruled = new Grid
         {
-            RowDefinitions = new( "20,*" )
+            RowDefinitions = StudioLayout.Rows( "Ruler.Rows" )
         };
         ruled.Children.Add( new DocumentRuler( flow )
         {
-            Height = 20,
             IsHitTestVisible = false,
             ClipToBounds = true
         } );

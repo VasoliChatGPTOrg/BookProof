@@ -79,20 +79,36 @@ public sealed class PdfViewState
 
 public sealed class DocumentViewState
 {
+    public const int MinimumFontSize = 8;
+    public const int MaximumFontSize = 72;
+    public const int DefaultFontSize = 13;
+    public const int MinimumIndentation = 2;
+    public const int MaximumIndentation = 8;
+    public const int DefaultIndentation = 4;
+    public const double MinimumSplitRatio = .15;
+    public const double MaximumSplitRatio = .85;
+    public const double BalancedSplitRatio = .5;
+    public const double MinimumZoom = .1;
+    public const double MaximumZoom = 5;
+    public const int PercentScale = 100;
+
+    public static double NormalizeSplit( double ratio )
+        => double.IsFinite( ratio ) ? Math.Clamp( ratio, MinimumSplitRatio, MaximumSplitRatio ) : BalancedSplitRatio;
+
     public EditorView? Editor { get; set; }
     public int SelectionStart { get; set; }
     public int SelectionEnd { get; set; }
     public double SourceZoom { get; set; } = 1;
-    public double SourceFontSize { get; set; } = 13;
+    public double SourceFontSize { get; set; } = DefaultFontSize;
     public bool ShowSourceOverview { get; set; }
     public bool SourceWordWrap { get; set; }
-    public int SourceIndentationSize { get; set; } = 4;
+    public int SourceIndentationSize { get; set; } = DefaultIndentation;
     public bool SourceTabsToSpaces { get; set; } = true;
     public bool SourceFolding { get; set; }
     public bool SourceIndentationGuides { get; set; }
     public bool SourceMatchBrackets { get; set; } = true;
     public double Zoom { get; set; } = 1;
-    public double SplitRatio { get; set; } = .5;
+    public double SplitRatio { get; set; } = BalancedSplitRatio;
     public DocumentLocation? Position { get; set; }
     public DocumentSelection? Selection { get; set; }
     public ReadingPosition? Reading { get; set; }

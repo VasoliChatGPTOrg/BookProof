@@ -94,9 +94,9 @@ public sealed partial class StudioWindow
             var available = State.PdfFocused ? !Session.Project.PdfContent.IsDefault : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;
             var zoom = State.PdfFocused ? _livePdfZoom : State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
             ZoomSlider.IsEnabled = available && !FileWriteInProgress;
-            ZoomSlider.Maximum = Math.Max( State.PdfFocused ? 400 : 500, Math.Ceiling( zoom * 100 ) );
-            ZoomSlider.Value = zoom * 100;
-            ZoomLabel.Text = Math.Round( zoom * 100 ).ToString( CultureInfo.InvariantCulture ) + "%";
+            ZoomSlider.Maximum = Math.Max( State.PdfFocused ? 400 : 500, Math.Ceiling( zoom * DocumentViewState.PercentScale ) );
+            ZoomSlider.Value = zoom * DocumentViewState.PercentScale;
+            ZoomLabel.Text = Math.Round( zoom * DocumentViewState.PercentScale ).ToString( CultureInfo.InvariantCulture ) + "%";
             var label = ( State.PdfFocused ? "PDF" : State.ActiveSide.ToString() ) + " zoom · " + ZoomLabel.Text;
             Describe( ZoomSlider, label );
             AutomationProperties.SetName( ZoomLabel, label );
@@ -121,7 +121,7 @@ public sealed partial class StudioWindow
         {
             foreach ( var resource in book.GetResourceCatalog().Where( r => r.IsText ) )
             {
-                State.ViewFor( State.ActiveSide, resource.Path ).Zoom = Math.Clamp( zoom, .1, 5 );
+                State.ViewFor( State.ActiveSide, resource.Path ).Zoom = Math.Clamp( zoom, DocumentViewState.MinimumZoom, DocumentViewState.MaximumZoom );
             }
 
             await RefreshLiveAsync( false );
@@ -161,7 +161,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ) );
         _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ) );
         _commandRouter.Register( "split-scroll-link", () => ToggleSplitScrolling() );
-        _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / 100 ) );
+        _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ) );
         _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
     }
 }

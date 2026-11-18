@@ -8,7 +8,7 @@ internal sealed record SourceViewChoice( double FontSize,
     bool Stacked,
     bool Overview = false,
     bool WordWrap = false,
-    int IndentationSize = 4,
+    int IndentationSize = DocumentViewState.DefaultIndentation,
     bool TabsToSpaces = true,
     bool Folding = false,
     bool Guides = false,
@@ -35,16 +35,17 @@ internal sealed class SourceViewDialog : StudioDialog
         }
         var font = Field( UiText.SourceFontSize, new NumericUpDown
         {
-            Minimum = 8,
-            Maximum = 72,
+            Minimum = DocumentViewState.MinimumFontSize,
+            Maximum = DocumentViewState.MaximumFontSize,
             Value = ( decimal ) current.FontSize
         } );
-        var zoom = Field( UiText.SourceZoom, new NumericUpDown
-        {
-            Minimum = 10,
-            Maximum = 500,
-            Value = ( decimal ) ( current.Zoom * 100 )
-        } );
+        var zoom = Field( UiText.SourceZoom,
+            new NumericUpDown
+            {
+                Minimum = ( decimal ) DocumentViewState.MinimumZoom * DocumentViewState.PercentScale,
+                Maximum = ( decimal ) DocumentViewState.MaximumZoom * DocumentViewState.PercentScale,
+                Value = ( decimal ) ( current.Zoom * DocumentViewState.PercentScale )
+            } );
         var layout = Field( UiText.SourceLayout, new ComboBox
         {
             ItemsSource = new[] { "Code beside Design", "Code above Design" },
@@ -66,8 +67,8 @@ internal sealed class SourceViewDialog : StudioDialog
         var indent = Field( UiText.SourceIndentationSize,
             new ComboBox
             {
-                ItemsSource = Enumerable.Range( 2, 7 ).ToArray(),
-                SelectedItem = Math.Clamp( current.IndentationSize, 2, 8 ),
+                ItemsSource = Enumerable.Range( DocumentViewState.MinimumIndentation, DocumentViewState.MaximumIndentation - DocumentViewState.MinimumIndentation + 1 ).ToArray(),
+                SelectedItem = Math.Clamp( current.IndentationSize, DocumentViewState.MinimumIndentation, DocumentViewState.MaximumIndentation ),
                 HorizontalAlignment = HorizontalAlignment.Stretch
             } );
         AutomationProperties.SetName( indent, UiText.IndentationSizeInColumns );
@@ -103,11 +104,11 @@ internal sealed class SourceViewDialog : StudioDialog
             if ( font.Value is not null && zoom.Value is not null )
             {
                 Close( new SourceViewChoice( ( double ) font.Value.Value,
-                    ( double ) zoom.Value.Value / 100,
+                    ( double ) zoom.Value.Value / DocumentViewState.PercentScale,
                     layout.SelectedIndex == 1,
                     overview.IsChecked == true,
                     wrap.IsChecked == true,
-                    indent.SelectedItem is int size ? size : 4,
+                    indent.SelectedItem is int size ? size : DocumentViewState.DefaultIndentation,
                     spaces.IsChecked == true,
                     folding.IsChecked == true,
                     guides.IsChecked == true,

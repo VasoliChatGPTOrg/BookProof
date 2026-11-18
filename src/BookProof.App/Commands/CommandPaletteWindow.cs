@@ -22,7 +22,7 @@ internal sealed class CommandPaletteWindow : StudioDialog
         Query = Register( "CommandQuery", new TextBox
         {
             PlaceholderText = UiText.SearchByCommandPanelOrStyle,
-            MinHeight = 36
+            Classes = { "studio-command-palette-query" }
         } );
         AutomationProperties.SetName( Query, UiText.SearchCommands2 );
         Results = Register( "CommandResults", new ListBox

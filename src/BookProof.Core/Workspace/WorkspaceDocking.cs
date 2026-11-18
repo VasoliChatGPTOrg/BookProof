@@ -7,11 +7,14 @@ public enum ToolDockRegion
 
 public sealed class FloatingToolBounds
 {
+    internal const int LegacyWidth = 850;
+    internal const int LegacyHeight = 650;
+
     public bool HasPosition { get; set; }
     public double X { get; set; }
     public double Y { get; set; }
-    public double Width { get; set; } = 850;
-    public double Height { get; set; } = 650;
+    public double Width { get; set; } = LegacyWidth;
+    public double Height { get; set; } = LegacyHeight;
     public double Scale { get; set; } = 1;
 }
 
@@ -30,6 +33,15 @@ public sealed class DockedToolState
 public sealed class WorkspaceDockingState
 {
     public const int CurrentVersion = 1;
+    private const double MaximumCoordinate = 1e7;
+    private const int MaximumPaneOrder = 100;
+    private const double MinimumScale = .5;
+    private const double MaximumScale = 8;
+    private const int MinimumSavedWidth = 340;
+    private const int MinimumSavedHeight = 250;
+    private const int MaximumSavedWidth = 2400;
+    private const int MaximumSavedHeight = 1800;
+    private static readonly MonitorWorkArea DefaultWorkArea = new( 0, 0, 1920, 1080 );
 
     public int Version { get; set; } = CurrentVersion;
     public Dictionary<string, DockedToolState> Panes { get; set; } = new( StringComparer.Ordinal );
@@ -62,7 +74,7 @@ public sealed class WorkspaceDockingState
             result.Panes[ id ] = new()
             {
                 Region = source is not null && Enum.IsDefined( source.Region ) ? source.Region : region,
-                Order = Math.Clamp( source?.Order ?? order, 0, 100 ),
+                Order = Math.Clamp( source?.Order ?? order, 0, MaximumPaneOrder ),
                 Hidden = source?.Hidden ?? false,
                 Floating = source?.Hidden != true && ( source?.Floating ?? false ),
                 Pinned = source?.Pinned ?? false,
@@ -83,11 +95,11 @@ public sealed class WorkspaceDockingState
     public static FloatingToolBounds NormalizeBounds( FloatingToolBounds? value ) => new()
     {
         HasPosition = value?.HasPosition ?? false,
-        X = Bound( value?.X ?? 0, - 1e7, 1e7, 0 ),
-        Y = Bound( value?.Y ?? 0, - 1e7, 1e7, 0 ),
-        Width = Bound( value?.Width ?? 850, 340, 2400, 850 ),
-        Height = Bound( value?.Height ?? 650, 250, 1800, 650 ),
-        Scale = Bound( value?.Scale ?? 1, .5, 8, 1 )
+        X = Bound( value?.X ?? 0, - MaximumCoordinate, MaximumCoordinate, 0 ),
+        Y = Bound( value?.Y ?? 0, - MaximumCoordinate, MaximumCoordinate, 0 ),
+        Width = Bound( value?.Width ?? FloatingToolBounds.LegacyWidth, MinimumSavedWidth, MaximumSavedWidth, FloatingToolBounds.LegacyWidth ),
+        Height = Bound( value?.Height ?? FloatingToolBounds.LegacyHeight, MinimumSavedHeight, MaximumSavedHeight, FloatingToolBounds.LegacyHeight ),
+        Scale = Bound( value?.Scale ?? 1, MinimumScale, MaximumScale, 1 )
     };
 
     public static FloatingToolBounds KeepReachable( FloatingToolBounds? value, IReadOnlyList<MonitorWorkArea> screens )
@@ -103,7 +115,7 @@ public sealed class WorkspaceDockingState
         }.All( double.IsFinite ) && area.Width > 0 && area.Height > 0 && area.Scale > 0 ).ToArray();
         if ( areas.Length == 0 )
         {
-            areas = [ new( 0, 0, 1920, 1080 ) ];
+            areas = [ DefaultWorkArea ];
         }
 
         double Intersection( MonitorWorkArea area ) => Math.Max( 0, Math.Min( bounds.X + bounds.Width * bounds.Scale, area.X + area.Width ) - Math.Max( bounds.X, area.X ) ) * Math.Max( 0, Math.Min( bounds.Y + bounds.Height * bounds.Scale, area.Y + area.Height ) - Math.Max( bounds.Y, area.Y ) );

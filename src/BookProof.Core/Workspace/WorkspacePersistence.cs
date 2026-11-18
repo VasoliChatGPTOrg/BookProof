@@ -228,17 +228,17 @@ public sealed partial class WorkspaceState
             DesignReading = view.DesignReading?.Location is { } designReading ? new( NormalizeLocation( designReading )!, Finite( view.DesignReading.Fraction, 0, 1, 0 ) ) : null,
             SourceHorizontalOffset = Finite( view.SourceHorizontalOffset, 0, 1e9, 0 ),
             ActiveSubview = view.ActiveSubview == EditorView.Code ? EditorView.Code : EditorView.Design,
-            SourceZoom = Finite( view.SourceZoom, .1, 5, 1 ),
-            SourceFontSize = Finite( view.SourceFontSize, 8, 72, 13 ),
+            SourceZoom = Finite( view.SourceZoom, DocumentViewState.MinimumZoom, DocumentViewState.MaximumZoom, 1 ),
+            SourceFontSize = Finite( view.SourceFontSize, DocumentViewState.MinimumFontSize, DocumentViewState.MaximumFontSize, DocumentViewState.DefaultFontSize ),
             ShowSourceOverview = view.ShowSourceOverview,
             SourceWordWrap = view.SourceWordWrap,
-            SourceIndentationSize = Math.Clamp( view.SourceIndentationSize, 2, 8 ),
+            SourceIndentationSize = Math.Clamp( view.SourceIndentationSize, DocumentViewState.MinimumIndentation, DocumentViewState.MaximumIndentation ),
             SourceTabsToSpaces = view.SourceTabsToSpaces,
             SourceFolding = view.SourceFolding,
             SourceIndentationGuides = view.SourceIndentationGuides,
             SourceMatchBrackets = view.SourceMatchBrackets,
-            Zoom = Finite( view.Zoom, .1, 5, 1 ),
-            SplitRatio = Finite( view.SplitRatio, .15, .85, .5 ),
+            Zoom = Finite( view.Zoom, DocumentViewState.MinimumZoom, DocumentViewState.MaximumZoom, 1 ),
+            SplitRatio = DocumentViewState.NormalizeSplit( view.SplitRatio ),
             Position = position
         };
     }

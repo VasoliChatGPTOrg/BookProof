@@ -12,8 +12,10 @@ using BookProof.Core;
 /// <summary>Render reproducible documentation from the production workspace and bundled sample data.</summary>
 internal static class WorkspaceCapture
 {
-    internal static void Run( string destination )
+    internal static void Run( string destination, bool dark )
     {
+        var appearance = dark ? "dark" : "light";
+        var theme = dark ? ThemeVariant.Dark : ThemeVariant.Light;
         var directory = Path.GetFullPath( destination );
         Directory.CreateDirectory( directory );
         var studio = ( StudioWindow ) App.CreateMainWindow( [ "--demo" ] );
@@ -25,12 +27,12 @@ internal static class WorkspaceCapture
             var original = studio.Session.Project.Before!.OriginalBytes.ToArray();
             var pdf = studio.Session.Project.PdfBytes!.ToArray();
             var resources = studio.Session.Project.After!.Resources.ToDictionary( item => item.Key, item => item.Value.ToArray() );
-            Command( "theme-dark" );
+            Command( "theme-" + appearance );
             Command( "sync-manual" );
             studio.State.FollowPdf = false;
             Command( "mode-edit" );
             Command( "view-design" );
-            if ( !studio.State.DarkPaper )
+            if ( studio.State.DarkPaper != dark )
             {
                 Command( "paper-theme" );
             }
@@ -42,7 +44,7 @@ internal static class WorkspaceCapture
                 studio.MouseDown( point, MouseButton.Left );
                 studio.MouseUp( point, MouseButton.Left );
             }
-            Capture( "dark-edit-design.png" );
+            Capture( appearance + "-edit-design.png" );
             Command( "view-split" );
             studio.SourceViewDialogOverride = choice => Task.FromResult<SourceViewChoice?>( choice with
             {
@@ -52,23 +54,23 @@ internal static class WorkspaceCapture
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.CaretOffset = Math.Max( 0, editor.Text.IndexOf( "judgement", StringComparison.Ordinal ) );
             editor.TextArea.Focus();
-            Capture( "dark-edit-split.png" );
+            Capture( appearance + "-edit-split.png" );
             Command( "mode-compare" );
             Command( "two-way" );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Command( "view-design" );
-            Capture( "dark-compare-design.png" );
+            Capture( appearance + "-compare-design.png" );
             Command( "three-way" );
-            Capture( "dark-three-way.png" );
+            Capture( appearance + "-three-way.png" );
             Command( "pdf-night-colors" );
-            Capture( "dark-three-way-night.png" );
+            Capture( appearance + "-three-way-night.png" );
             if ( studio.Session.HasDrafts || !studio.Session.Project.Before.OriginalBytes.SequenceEqual( original ) || !studio.Session.Project.PdfBytes.SequenceEqual( pdf ) ||
                 resources.Count != studio.Session.Project.After.Resources.Count || resources.Any( item => !studio.Session.Project.After.Resources[ item.Key ].SequenceEqual( item.Value ) ) )
             {
                 throw new InvalidOperationException( "Capturing workspace views changed the sample content." );
             }
 
-            Console.WriteLine( "Rendered five dark production workspace captures; sample book/PDF bytes unchanged." );
+            Console.WriteLine( $"Rendered five {appearance} production workspace captures; sample book/PDF bytes unchanged." );
         }
         finally
         {
@@ -83,9 +85,9 @@ internal static class WorkspaceCapture
         void Capture( string name )
         {
             Settle();
-            if ( studio.Mockup || studio.ActualThemeVariant != ThemeVariant.Dark )
+            if ( studio.Mockup || studio.ActualThemeVariant != theme )
             {
-                throw new InvalidOperationException( "Capture must use the dark production UI." );
+                throw new InvalidOperationException( "Capture must use the requested production theme." );
             }
 
             using var frame = studio.CaptureRenderedFrame() ?? throw new InvalidOperationException( "The workspace did not produce a frame." );

@@ -53,7 +53,7 @@ internal static class StudioControls
     {
         Text = text,
         FontWeight = FontWeight.SemiBold,
-        Margin = new Thickness( 8 )
+        Classes = { "studio-panel-heading" }
     };
 
     internal static TextBox Field( string placeholder, double width = double.NaN )
@@ -88,8 +88,8 @@ internal static class StudioControls
     {
         var row = new Grid
         {
-            ColumnDefinitions = new( "62,*" ),
-            ColumnSpacing = 8
+            ColumnDefinitions = StudioLayout.Columns( "Panel.InspectorFields" ),
+            Classes = { "studio-inspector-field" }
         };
         row.Children.Add( Text( label ) );
         control.HorizontalAlignment = HorizontalAlignment.Stretch;
@@ -99,7 +99,7 @@ internal static class StudioControls
 
     internal static Control Labeled( string label, Control control ) => new StackPanel
     {
-        Spacing = 4,
+        Classes = { "studio-field-label" },
         Children = { Text( label, "muted" ), control }
     };
 
@@ -122,7 +122,7 @@ internal static class StudioControls
         var s = new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Spacing = 7,
+            Classes = { "studio-inline-row" },
             VerticalAlignment = VerticalAlignment.Center
         };
         foreach ( var c in controls )
@@ -136,8 +136,6 @@ internal static class StudioControls
     internal static Border Surface( Control control ) => new()
     {
         Classes = { "studio-surface" },
-        BorderThickness = new Thickness( 1 ),
-        CornerRadius = new CornerRadius( 4 ),
         Child = control
     };
 

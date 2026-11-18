@@ -73,22 +73,26 @@ public sealed class DocumentFlowPanel : Panel
 
     internal Rect FirstTextBounds => _positions.FirstOrDefault();
 
-    private const double Gap = 18;
-
     protected override Size MeasureOverride( Size availableSize )
     {
         _papers.Clear();
         _positions.Clear();
         var settings = DocumentPresentation.Normalize( Presentation );
-        var width = settings.FitToPane ? Math.Min( settings.Width, Math.Max( 180, double.IsFinite( availableSize.Width ) ? availableSize.Width - 16 : settings.Width ) ) : settings.Width;
-        var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + 16, availableSize.Width ) : width + 16;
+        var outerInset = StudioLayout.Number( "Paper.OuterInset", this );
+        var spreadInset = outerInset * 2;
+        var minimumFitWidth = StudioLayout.Number( "Paper.MinimumFitWidth", this );
+        var footer = StudioLayout.Number( "Paper.FooterHeight", this );
+        var paragraphGap = StudioLayout.Number( "Paper.ParagraphGap", this );
+        var pageGap = StudioLayout.Number( "Paper.SheetGap", this );
+        var width = settings.FitToPane ? Math.Min( settings.Width, Math.Max( minimumFitWidth, double.IsFinite( availableSize.Width ) ? availableSize.Width - spreadInset : settings.Width ) ) : settings.Width;
+        var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + spreadInset, availableSize.Width ) : width + spreadInset;
         var left = ( viewport - width ) / 2;
         var pageHeight = width * settings.Height / settings.Width;
-        var insetTop = Math.Min( settings.Top, pageHeight * .3 );
-        var insetBottom = Math.Min( settings.Bottom, pageHeight * .3 );
-        var insetLeft = Math.Min( settings.Left, width * .3 );
-        var insetRight = Math.Min( settings.Right, width * .3 );
-        var top = 8d;
+        var insetTop = Math.Min( settings.Top, pageHeight * DocumentPresentation.MaximumMarginFraction );
+        var insetBottom = Math.Min( settings.Bottom, pageHeight * DocumentPresentation.MaximumMarginFraction );
+        var insetLeft = Math.Min( settings.Left, width * DocumentPresentation.MaximumMarginFraction );
+        var insetRight = Math.Min( settings.Right, width * DocumentPresentation.MaximumMarginFraction );
+        var top = outerInset;
         var cursor = top + insetTop;
         var start = top;
         var currentHeight = pageHeight;
@@ -96,25 +100,25 @@ public sealed class DocumentFlowPanel : Panel
         {
             child.Measure( new Size( width - insetLeft - insetRight, double.PositiveInfinity ) );
             var h = child.DesiredSize.Height;
-            if ( Flow == DocumentFlow.Pages && cursor > start + insetTop && cursor + h > start + currentHeight - insetBottom - 22 )
+            if ( Flow == DocumentFlow.Pages && cursor > start + insetTop && cursor + h > start + currentHeight - insetBottom - footer )
             {
                 _papers.Add( new Rect( left, start, width, currentHeight ) );
-                start += currentHeight + Gap;
+                start += currentHeight + pageGap;
                 cursor = start + insetTop;
                 currentHeight = pageHeight;
             }
             // A nonbreaking table/paragraph can be taller than a normal sheet; retain its content.
             if ( Flow == DocumentFlow.Pages )
             {
-                currentHeight = Math.Max( currentHeight, h + insetTop + insetBottom + 22 );
+                currentHeight = Math.Max( currentHeight, h + insetTop + insetBottom + footer );
             }
 
             _positions.Add( new Rect( left + insetLeft, cursor, width - insetLeft - insetRight, h ) );
-            cursor += h + 12;
+            cursor += h + paragraphGap;
         }
-        var lastHeight = Flow == DocumentFlow.Pages ? currentHeight : Math.Max( 100, cursor - start + insetBottom );
+        var lastHeight = Flow == DocumentFlow.Pages ? currentHeight : Math.Max( StudioLayout.Number( "Paper.MinimumContinuousHeight", this ), cursor - start + insetBottom );
         _papers.Add( new Rect( left, start, width, lastHeight ) );
-        return new Size( viewport, start + lastHeight + 8 );
+        return new Size( viewport, start + lastHeight + outerInset );
     }
 
     protected override Size ArrangeOverride( Size finalSize )
@@ -145,14 +149,17 @@ public sealed class DocumentFlowPanel : Panel
 
     private void DrawPaper( DrawingContext context )
     {
+        var radius = StudioLayout.Number( "Paper.CornerRadius", this );
+        var footer = StudioLayout.Number( "Paper.FooterHeight", this );
+        var fontSize = StudioLayout.Number( "Paper.NumberSize", this );
         for ( var i = 0; i < _papers.Count; i ++ )
         {
             var p = _papers[ i ];
-            context.DrawRectangle( Paper, Edge is null ? null : new Pen( Edge, 1 ), p, 3, 3 );
+            context.DrawRectangle( Paper, Edge is null ? null : new Pen( Edge, 1 ), p, radius, radius );
             if ( Flow != DocumentFlow.Pages )
                 continue;
-            var number = new FormattedText( ( i + 1 ).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, 11, Ink );
-            context.DrawText( number, new Point( p.X + ( p.Width - number.Width ) / 2, p.Bottom - 22 ) );
+            var number = new FormattedText( ( i + 1 ).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, fontSize, Ink );
+            context.DrawText( number, new Point( p.X + ( p.Width - number.Width ) / 2, p.Bottom - footer ) );
         }
         var selected = SelectedChangeBlock is null ? - 1 : Children.IndexOf( SelectedChangeBlock ) - 1;
         if ( selected >= 0 && selected < _positions.Count && ChangeAccent is not null )

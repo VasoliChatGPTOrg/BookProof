@@ -98,7 +98,7 @@ public static class WorkspaceLayouts
             {
                 Editor = source is not null && Enum.IsDefined( source.Editor ) ? source.Editor : EditorView.Design,
                 Stacked = source?.Stacked ?? false,
-                SplitRatio = source is not null && double.IsFinite( source.SplitRatio ) ? Math.Clamp( source.SplitRatio, .15, .85 ) : .5
+                SplitRatio = DocumentViewState.NormalizeSplit( source?.SplitRatio ?? DocumentViewState.BalancedSplitRatio )
             };
         }
         return result;

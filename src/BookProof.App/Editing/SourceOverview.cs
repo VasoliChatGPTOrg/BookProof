@@ -51,8 +51,6 @@ internal sealed class SourceOverview : Control, IDisposable
         _buffer = buffer;
         _navigate = navigate;
         Focusable = true;
-        Width = 16;
-        MaxHeight = 320;
         ClipToBounds = true;
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
         Cursor = new Cursor( StandardCursorType.Hand );

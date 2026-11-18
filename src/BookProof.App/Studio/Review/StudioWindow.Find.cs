@@ -23,9 +23,10 @@ public sealed partial class StudioWindow
     {
         if ( ToolDock is not null && ( ToolDock.IsFloating( "find" ) || ToolDock.RegionFor( "find" ) != DockRegion.Bottom ) )
             return;
-        if ( DocumentHost.Content is Grid document && document.RowDefinitions[ 4 ].Height.Value < 240 )
+        var height = StudioLayout.Number( "Panel.FindMinimumHeight" );
+        if ( DocumentHost.Content is Grid document && document.RowDefinitions[ 4 ].Height.Value < height )
         {
-            document.RowDefinitions[ 4 ].Height = new GridLength( 240 );
+            document.RowDefinitions[ 4 ].Height = new GridLength( height );
         }
     }
 

@@ -19,8 +19,7 @@ internal sealed class PresentationDialog : StudioDialog
         CanResize = true;
         var form = new StackPanel
         {
-            Margin = new Thickness( 24 ),
-            Spacing = 12
+            Classes = { "studio-dialog-form" }
         };
         form.Children.Add( new TextBlock
         {
@@ -32,13 +31,33 @@ internal sealed class PresentationDialog : StudioDialog
             Text = UiText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry,
             TextWrapping = TextWrapping.Wrap
         } );
-        form.Children.Add( Pair( "Paper width", Number( "Width", 240, 2400 ), "Paper height", Number( "Height", 240, 3600 ), 16, 4 ) );
-        form.Children.Add( Pair( "Top margin", Number( "Top", 0, 1080 ), "Bottom margin", Number( "Bottom", 0, 1080 ), 16, 4 ) );
-        form.Children.Add( Pair( "Left margin", Number( "Left", 0, 720 ), "Right margin", Number( "Right", 0, 720 ), 16, 4 ) );
-        form.Children.Add( Pair( "Reading zoom (%)", Number( "Zoom", 10, 500 ), "Units", new TextBlock
-        {
-            Text = UiText.ViewPixels
-        }, 16, 4 ) );
+        form.Children.Add( Pair( "Paper width",
+            Number( nameof( DocumentPresentation.Width ), DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth ),
+            "Paper height",
+            Number( nameof( DocumentPresentation.Height ), DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumHeight ),
+            16,
+            4 ) );
+        form.Children.Add( Pair( "Top margin",
+            Number( nameof( DocumentPresentation.Top ), 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
+            "Bottom margin",
+            Number( nameof( DocumentPresentation.Bottom ), 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
+            16,
+            4 ) );
+        form.Children.Add( Pair( "Left margin",
+            Number( nameof( DocumentPresentation.Left ), 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
+            "Right margin",
+            Number( nameof( DocumentPresentation.Right ), 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
+            16,
+            4 ) );
+        form.Children.Add( Pair( "Reading zoom (%)",
+            Number( "Zoom", ( decimal ) DocumentViewState.MinimumZoom * DocumentViewState.PercentScale, ( decimal ) DocumentViewState.MaximumZoom * DocumentViewState.PercentScale ),
+            "Units",
+            new TextBlock
+            {
+                Text = UiText.ViewPixels
+            },
+            16,
+            4 ) );
         _fit = Register( "PresentationFit", new CheckBox
         {
             Content = UiText.ReflowPaperToPaneWidth
@@ -70,10 +89,8 @@ internal sealed class PresentationDialog : StudioDialog
         var root = new Grid
         {
             RowDefinitions = new( "*,Auto" ),
-            Margin = new Thickness( 24 ),
-            RowSpacing = 12
+            Classes = { "studio-dialog-content" }
         };
-        form.Margin = new Thickness( 0 );
         root.Children.Add( new ScrollViewer
         {
             Content = form,
@@ -108,27 +125,27 @@ internal sealed class PresentationDialog : StudioDialog
 
     private PresentationChoice Choice() => new( new()
     {
-        Width = Value( "Width" ),
-        Height = Value( "Height" ),
-        Top = Value( "Top" ),
-        Bottom = Value( "Bottom" ),
-        Left = Value( "Left" ),
-        Right = Value( "Right" ),
+        Width = Value( nameof( DocumentPresentation.Width ) ),
+        Height = Value( nameof( DocumentPresentation.Height ) ),
+        Top = Value( nameof( DocumentPresentation.Top ) ),
+        Bottom = Value( nameof( DocumentPresentation.Bottom ) ),
+        Left = Value( nameof( DocumentPresentation.Left ) ),
+        Right = Value( nameof( DocumentPresentation.Right ) ),
         FitToPane = _fit.IsChecked == true
     },
-        Value( "Zoom" ) / 100 );
+        Value( "Zoom" ) / DocumentViewState.PercentScale );
 
     private void Load( DocumentPresentation paper, double zoom )
     {
         var values = new Dictionary<string, double>
         {
-            [ "Width" ] = paper.Width,
-            [ "Height" ] = paper.Height,
-            [ "Top" ] = paper.Top,
-            [ "Bottom" ] = paper.Bottom,
-            [ "Left" ] = paper.Left,
-            [ "Right" ] = paper.Right,
-            [ "Zoom" ] = zoom * 100
+            [ nameof( DocumentPresentation.Width ) ] = paper.Width,
+            [ nameof( DocumentPresentation.Height ) ] = paper.Height,
+            [ nameof( DocumentPresentation.Top ) ] = paper.Top,
+            [ nameof( DocumentPresentation.Bottom ) ] = paper.Bottom,
+            [ nameof( DocumentPresentation.Left ) ] = paper.Left,
+            [ nameof( DocumentPresentation.Right ) ] = paper.Right,
+            [ "Zoom" ] = zoom * DocumentViewState.PercentScale
         };
         foreach ( var pair in values )
         {
@@ -141,7 +158,7 @@ internal sealed class PresentationDialog : StudioDialog
 
     private void Validate()
     {
-        var ready = _fields.Values.All( v => v.Value is not null ) && Value( "Top" ) <= Value( "Height" ) * .3 && Value( "Bottom" ) <= Value( "Height" ) * .3 && Value( "Left" ) <= Value( "Width" ) * .3 && Value( "Right" ) <= Value( "Width" ) * .3;
+        var ready = _fields.Values.All( v => v.Value is not null ) && Value( nameof( DocumentPresentation.Top ) ) <= Value( nameof( DocumentPresentation.Height ) ) * DocumentPresentation.MaximumMarginFraction && Value( nameof( DocumentPresentation.Bottom ) ) <= Value( nameof( DocumentPresentation.Height ) ) * DocumentPresentation.MaximumMarginFraction && Value( nameof( DocumentPresentation.Left ) ) <= Value( nameof( DocumentPresentation.Width ) ) * DocumentPresentation.MaximumMarginFraction && Value( nameof( DocumentPresentation.Right ) ) <= Value( nameof( DocumentPresentation.Width ) ) * DocumentPresentation.MaximumMarginFraction;
         _apply.IsEnabled = ready;
         _error.Text = ready ? "" : UiText.EachMarginMustBeAtMost30OfIts;
     }

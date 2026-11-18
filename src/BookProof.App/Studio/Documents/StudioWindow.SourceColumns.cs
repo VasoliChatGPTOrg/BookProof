@@ -10,6 +10,9 @@ public sealed partial class StudioWindow
     private Grid ComparisonColumns( IReadOnlyList<Control> panes )
     {
         var count = panes.Count;
+        var dividerWidth = StudioLayout.Number( "Shell.Divider" );
+        var minimumWidth = StudioLayout.Number( "SourcePane.MinimumWidth" );
+        var preferredMinimum = StudioLayout.Number( "SourcePane.PreferredMinimumWidth" );
         var weights = State.SourcePaneWeights( count );
         var balancing = false;
         var grid = new Grid
@@ -22,12 +25,12 @@ public sealed partial class StudioWindow
         {
             if ( i > 0 )
             {
-                grid.ColumnDefinitions.Add( new ColumnDefinition( new GridLength( 5 ) ) );
+                grid.ColumnDefinitions.Add( new ColumnDefinition( new GridLength( dividerWidth ) ) );
             }
 
             var column = new ColumnDefinition( new GridLength( weights[ i ], GridUnitType.Star ) )
             {
-                MinWidth = 96
+                MinWidth = minimumWidth
             };
             columns.Add( column );
             grid.ColumnDefinitions.Add( column );
@@ -82,7 +85,7 @@ public sealed partial class StudioWindow
         {
             foreach ( var column in columns )
             {
-                column.MinWidth = Math.Min( 180, Math.Max( 96, ( grid.Bounds.Width - 5 * ( count - 1 ) ) / count * .6 ) );
+                column.MinWidth = Math.Min( preferredMinimum, Math.Max( minimumWidth, ( grid.Bounds.Width - dividerWidth * ( count - 1 ) ) / count * .6 ) );
             }
         };
         for ( var i = 1; i < count; i ++ )

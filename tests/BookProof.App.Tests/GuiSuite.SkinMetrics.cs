@@ -1,7 +1,38 @@
+using Avalonia.VisualTree;
+
 internal sealed partial class GuiSuite
 {
     private void SkinMetrics()
     {
+        Test( "Workspace skin controls shell defaults and updates ribbon density in an open window",
+            () =>
+        {
+            const string workspace = "Studio.Layout.Shell.WorkspaceColumns";
+            const string ribbon = "Studio.Layout.Ribbon.CommandGap";
+            var resources = Application.Current!.Resources;
+            try
+            {
+                resources[ workspace ] = "280,5,*,5,260";
+                resources[ ribbon ] = 5d;
+                var studio = OpenStudio();
+                Dispatcher.UIThread.RunJobs();
+                studio.UpdateLayout();
+                Check( studio.Body.ColumnDefinitions[ 0 ].Width.Value == 280 );
+                var commands = studio.Ribbon.GetVisualDescendants().OfType<StackPanel>()
+                    .First( container => container.Classes.Contains( "studio-ribbon-commands" ) );
+                Check( commands.Spacing == 5 );
+                resources[ ribbon ] = 9d;
+                Dispatcher.UIThread.RunJobs();
+                Check( commands.Spacing == 9 && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 280 );
+                studio.CloseTestSession();
+            }
+            finally
+            {
+                resources.Remove( workspace );
+                resources.Remove( ribbon );
+            }
+        } );
+
         Test( "Skin resources set dialog defaults and live constraints while preserving user sizing and dark appearance",
             () =>
         {

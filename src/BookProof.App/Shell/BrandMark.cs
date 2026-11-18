@@ -18,9 +18,6 @@ internal static class BrandMark
         };
         var logo = new Border
         {
-            Width = 26,
-            Height = 26,
-            CornerRadius = new CornerRadius( 4 ),
             Classes = { "studio-logo" },
             Child = new Viewbox
             {

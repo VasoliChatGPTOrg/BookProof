@@ -27,8 +27,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
         };
         var changes = new ListBox
         {
-            MinHeight = 70,
-            MaxHeight = 150
+            Classes = { "studio-source-cleanup-edit-list" }
         };
         TextBox Source( string name, string value )
         {

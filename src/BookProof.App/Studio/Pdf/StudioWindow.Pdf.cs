@@ -424,15 +424,18 @@ public sealed partial class StudioWindow
     {
         if ( _livePdfImage is null || _livePdfBitmap is null )
             return;
-        var available = _livePdfViewport?.Bounds.Width ?? 300;
+        var fallbackWidth = StudioLayout.Number( "PdfViewport.FallbackWidth" );
+        var minimumFit = StudioLayout.Number( "PdfViewport.MinimumFit" );
+        var inset = StudioLayout.Number( "PdfViewport.FitInset" );
+        var available = _livePdfViewport?.Bounds.Width ?? fallbackWidth;
         if ( _pdfFitWidth || _pdfFitPage )
         {
-            _livePdfZoom = Math.Max( 100, available - 20 ) / _livePdfBitmap.Size.Width;
+            _livePdfZoom = Math.Max( minimumFit, available - inset ) / _livePdfBitmap.Size.Width;
         }
 
         if ( _pdfFitPage )
         {
-            _livePdfZoom = Math.Min( _livePdfZoom, Math.Max( 100, ( _livePdfViewport?.Bounds.Height ?? 600 ) - 20 ) / _livePdfBitmap.Size.Height );
+            _livePdfZoom = Math.Min( _livePdfZoom, Math.Max( minimumFit, ( _livePdfViewport?.Bounds.Height ?? StudioLayout.Number( "PdfViewport.FallbackHeight" ) ) - inset ) / _livePdfBitmap.Size.Height );
         }
 
         _livePdfImage.Width = _livePdfBitmap.Size.Width * _livePdfZoom;

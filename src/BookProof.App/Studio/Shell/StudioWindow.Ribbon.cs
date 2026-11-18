@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
             Group( UiText.Font,
                 new StackPanel
                 {
-                    Spacing = 3,
+                    Classes = { "studio-ribbon-stack" },
                     Children =
                     {
                         Row( Choice( UiText.Font, "Georgia", "Serif", "Sans" ), Choice( UiText.FontSize, "12", "14", "16" ) ),
@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
             Group( UiText.Paragraph,
                 new StackPanel
                 {
-                    Spacing = 3,
+                    Classes = { "studio-ribbon-stack" },
                     Children =
                     {
                         Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.Center, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ),
@@ -89,7 +89,6 @@ public sealed partial class StudioWindow
                 Menu( UiText.Mode, ( UiText.Edit, "mode-edit" ), ( UiText.Compare, "mode-compare" ) ),
                 Cmd( "sync", UiText.SyncScrolling, "sync" ) ),
             Group( UiText.Workspace,
-                PanelMenu(),
                 Cmd( "tool-docking", UiText.DockTools, "dock" ),
                 Menu( UiText.Layouts,
                     ( UiText.Edit, "layout-edit" ),
@@ -107,10 +106,9 @@ public sealed partial class StudioWindow
         host.Children.Add( new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Spacing = 8,
+            Classes = { "studio-ribbon-quick-actions" },
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Top,
-            Margin = new Thickness( 0, 1, 8, 0 ),
             Children =
             {
                 collapse,
@@ -163,22 +161,20 @@ public sealed partial class StudioWindow
     {
         var grid = new Grid
         {
-            RowDefinitions = new( "55,13" ),
-            Height = 68
+            RowDefinitions = StudioLayout.Rows( "Ribbon.GroupRows" )
         };
-        grid.Children.Add( Row( controls ) );
+        var commands = Row( controls );
+        commands.Classes.Add( "studio-ribbon-commands" );
+        grid.Children.Add( commands );
         Place( grid, new TextBlock
         {
             Text = label,
-            FontSize = 10,
             HorizontalAlignment = HorizontalAlignment.Center,
-            Classes = { "studio-muted" }
+            Classes = { "studio-muted", "studio-ribbon-group-label" }
         }, 1 );
         return new Border
         {
             Classes = { "studio-group" },
-            BorderThickness = new Thickness( 0, 0, 1, 0 ),
-            Padding = new Thickness( 12, 0 ),
             Child = grid
         };
     }
@@ -189,11 +185,13 @@ public sealed partial class StudioWindow
         {
             ColumnDefinitions = new( "*,Auto" )
         };
+        var strip = Row( groups );
+        strip.Classes.Add( "studio-ribbon-groups" );
         content.Children.Add( new ScrollViewer
         {
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Content = Row( groups )
+            Content = strip
         } );
         Place( content, PanelMenu(), 0, 1 );
         return new TabItem

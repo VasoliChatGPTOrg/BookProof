@@ -13,7 +13,7 @@ internal sealed class SourceTagDialog : StudioDialog
         {
             ItemsSource = wrap ? SourceStructure.InlineTags : SourceStructure.InlineTags.Concat( SourceStructure.ParagraphTags ).ToArray(),
             SelectedItem = wrap ? "span" : "strong",
-            MinWidth = 150
+            Classes = { "studio-source-tag-tag-choice" }
         };
         AutomationProperties.SetName( tag, UiText.XHTMLTag );
         var apply = new Button

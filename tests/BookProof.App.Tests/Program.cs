@@ -17,9 +17,9 @@ try
         UseHeadlessDrawing = false
     } ).UseSkia() ).SetupWithoutStarting();
     var root = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../" ) );
-    if ( args.Length == 2 && args[ 0 ] == "--capture-dark-workspaces" )
+    if ( args.Length == 2 && args[ 0 ] is "--capture-dark-workspaces" or "--capture-light-workspaces" )
     {
-        WorkspaceCapture.Run( args[ 1 ] );
+        WorkspaceCapture.Run( args[ 1 ], args[ 0 ] == "--capture-dark-workspaces" );
         return 0;
     }
     using var suite = new GuiSuite( root, temp );

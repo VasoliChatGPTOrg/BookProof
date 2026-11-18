@@ -42,7 +42,7 @@ internal sealed class PdfRegionDialog : StudioDialog
             form.Children.Add( StudioControls.Row( new TextBlock
             {
                 Text = key + " (%)",
-                Width = 90
+                Classes = { "studio-pdf-region-label" }
             }, field ) );
         }
         var error = new TextBlock
