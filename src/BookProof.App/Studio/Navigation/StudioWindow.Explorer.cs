@@ -151,7 +151,7 @@ public sealed partial class StudioWindow
     private void ShowResourceInspection( ExplorerResource selected, bool reveal = true )
     {
         var book = Session.BookFor( selected.Side );
-        var resource = book?.GetResourceCatalog().FirstOrDefault( r => r.Path == selected.Path );
+        var resource = book?.FindResource( selected.Path );
         if ( resource is null )
         {
             ClearResourceInspection();

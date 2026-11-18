@@ -68,6 +68,6 @@ internal static class DocumentStatusText
         var extension = Path.GetExtension( path ).TrimStart( '.' ).ToUpperInvariant();
         if ( extension.Length != 0 )
             return extension;
-        return book.GetResourceCatalog().First( resource => resource.Path == path ).Group == ResourceGroup.Styles ? UiText.Css : UiText.Text;
+        return book.GetResource( path ).Group == ResourceGroup.Styles ? UiText.Css : UiText.Text;
     }
 }

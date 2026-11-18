@@ -22,7 +22,9 @@ public sealed partial class StudioWindow
         var book = Session.BookFor( State.ActiveSide );
         if ( _pdfFocused || book is null || State.ActivePath is null || State.Editor == EditorView.Design || !Views[ State.ActiveSide ].Editors.ContainsKey( State.ActivePath! ) )
             return UiText.UseCodeOrSplitInATextualBookResource;
-        var resource = book.GetResourceCatalog().First( item => item.Path == State.ActivePath );
+        var resource = book.FindResource( State.ActivePath );
+        if ( resource is null )
+            return UiText.UseCodeOrSplitInATextualBookResource;
         if ( ( command == "source-match-tag" || command == "source-match-bracket" && resource.Group != ResourceGroup.Styles ) && ( resource.Group == ResourceGroup.Styles || !resource.IsContent && !resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ) )
             return UiText.MatchingTagsRequiresXMLOrXHTMLSource;
         if ( command == "source-replace" && Session.Open( State.ActiveSide, State.ActivePath ).ReadOnly )
@@ -80,7 +82,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = command is "source-match-tag" or "source-match-bracket" ? UiText.FindingThePairedSourceTagOrBracket : UiText.ResolvingALocalSourceReference;
             if ( command is "source-match-tag" or "source-match-bracket" )
             {
-                var css = context.Book.GetResourceCatalog().First( item => item.Path == context.Buffer.Path ).Group == ResourceGroup.Styles;
+                var css = context.Book.GetResource( context.Buffer.Path ).Group == ResourceGroup.Styles;
                 var caret = context.Length > 0 ? context.Start : context.Caret;
                 var target = await Task.Run( () =>
                 {
@@ -99,7 +101,7 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = target.Empty ? UiText.SelfClosingTagNoSeparateClosingTag : css ? UiText.PairedCSSBracket : UiText.Format( UiText.PairedXMLTag, target.Name );
                 return;
             }
-            var resource = context.Book.GetResourceCatalog().First( item => item.Path == context.Buffer.Path );
+            var resource = context.Book.GetResource( context.Buffer.Path );
             var html = !context.Book.IsEpub && resource.IsContent;
             var reference = await Task.Run( () => BookProof.Core.SourceNavigation.ReferenceAt( context.Text, context.Caret, resource.Group == ResourceGroup.Styles, html, token ), token );
             var destination = BookProof.Core.SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
@@ -108,7 +110,7 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.SourceOrCaretChangedReferenceNavigationWasNotApplied;
                 return;
             }
-            var targetResource = context.Book.GetResourceCatalog().First( item => item.Path == destination.Path );
+            var targetResource = context.Book.GetResource( destination.Path );
             if ( !targetResource.IsText )
             {
                 ShowResourceInspection( new( context.Buffer.Side, destination.Path ) );

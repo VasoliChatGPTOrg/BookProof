@@ -244,7 +244,7 @@ public sealed partial class StudioWindow
     private NativeCodeEditor LiveCode( SourceBuffer buffer )
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
-        var resource = Session.BookFor( buffer.Side )!.GetResourceCatalog().First( r => r.Path == buffer.Path );
+        var resource = Session.BookFor( buffer.Side )!.GetResource( buffer.Path );
         var syntax = resource.Group == ResourceGroup.Styles ? "CSS" : resource.IsContent || resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ? "XML" : null;
         var source = new NativeCodeEditor
         {

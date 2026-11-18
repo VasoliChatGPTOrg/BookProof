@@ -132,7 +132,7 @@ public sealed partial class StudioWindow
         menu.Items.Add( all );
         menu.Items.Add( new Separator() );
         menu.Opening += ( _, _ ) => copy.IsEnabled = editor.SelectionLength > 0;
-        var css = Session.BookFor( buffer.Side )!.GetResourceCatalog().First( resource => resource.Path == buffer.Path ).Group == ResourceGroup.Styles;
+        var css = Session.BookFor( buffer.Side )!.GetResource( buffer.Path ).Group == ResourceGroup.Styles;
         foreach ( var ( title, id ) in new[]
         {
             ( "Go to line and column…", "source-go-line" ),

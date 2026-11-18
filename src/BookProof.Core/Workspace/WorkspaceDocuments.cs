@@ -77,12 +77,6 @@ public sealed partial class WorkspaceState
     }
 
     public static bool IsTextResource( Book book, string? path ) => path is not null && book.Resources.ContainsKey( path ) &&
-        ( book.FindDocument( path ) is not null || new[]
-        {
-            ".css",
-            ".opf",
-            ".xml",
-            ".ncx",
-            ".svg"
-        }.Contains( Path.GetExtension( path ).ToLowerInvariant() ) || book.GetResourceCatalog().Any( r => r.Path == path && r.IsText ) );
+        ( book.FindDocument( path ) is not null || Path.GetExtension( path ).ToLowerInvariant() is EpubFormat.CssExtension or ".opf" or ".xml" or ".ncx" or ".svg" ||
+          book.FindResource( path )?.IsText == true );
 }

@@ -617,6 +617,7 @@ internal sealed partial class CoreSuite
             var book = await Book.LoadBytesAsync( "catalog.epub", memory.ToArray() );
             var catalog = book.GetResourceCatalog();
             Check( catalog.Count == book.Resources.Count && catalog.Select( r => r.Path ).Distinct().Count() == catalog.Count );
+            Check( catalog.All( resource => resource == book.GetResource( resource.Path ) ) && book.FindResource( "missing.txt" ) is null );
             Check( catalog.Where( r => r.SpineIndex is not null ).Select( r => r.Path ).SequenceEqual( new[] { "OPS/b.xhtml", "OPS/a.xhtml" } ) );
             Check( catalog.Single( r => r.Path == "OPS/nav.xhtml" ) is { Group: ResourceGroup.Text, IsContent: true, SpineIndex: null } );
             Check( catalog.Single( r => r.Path == "OPS/strange-style" ) is { Group: ResourceGroup.Styles, IsText: true } );
@@ -632,6 +633,14 @@ internal sealed partial class CoreSuite
             var before = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             book.GetResourceCatalog();
             Check( before.All( r => r.Value.SequenceEqual( book.Resources[ r.Key ] ) ) );
+
+            var packagePath = book.PackagePath!;
+            var package = Book.Decode( book.Resources[ packagePath ] );
+            book.Resources[ packagePath ] = [ .. Encoding.UTF8.GetBytes( package.Replace( "media-type='image/png'", "media-type='text/plain'", StringComparison.Ordinal ) ) ];
+            Check( book.GetResource( "OPS/strange-image" ) is { Group: ResourceGroup.Other, MediaType: "text/plain", IsText: true } );
+            Check( book.GetResourceCatalog().Contains( book.GetResource( "OPS/strange-image" ) ) );
+            book.Resources.Remove( "OPS/strange-image" );
+            Check( book.FindResource( "OPS/strange-image" ) is null );
         } );
         await Test( "Resource catalog reports committed edited sizes and preserves standalone assets",
             async () =>
@@ -644,6 +653,7 @@ internal sealed partial class CoreSuite
             TextEditor.Replace( projection, 0, 5, "Longer committed text" );
             var catalog = book.GetResourceCatalog();
             Check( catalog.Single( r => r.IsContent ).ByteLength == Encoding.UTF8.GetByteCount( book.Documents[ 0 ].Serialize() ) );
+            Check( book.GetResource( book.Documents[ 0 ].Path ) == catalog.Single( resource => resource.IsContent ) );
             Check( catalog.Single( r => r.Path == "image.png" ).Group == ResourceGroup.Images && catalog.Single( r => r.Path == "font.woff2" ).Group == ResourceGroup.Fonts && catalog.Single( r => r.Path == "main.css" ).Group == ResourceGroup.Styles );
         } );
     }
