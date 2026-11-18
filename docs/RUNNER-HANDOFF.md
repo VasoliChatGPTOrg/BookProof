@@ -57,7 +57,7 @@ run and fix the full suite after ten features. Next feature checkpoint: **141**.
 
 ## Verification
 
-Verified source: this markup/theme/error cleanup; SHA is recorded in the checkpoint.
+Verified source: `7230f37` (markup vocabulary, localized errors and theme geometry).
 The local Release build passes with zero warnings/errors: 140 Core, 239 native GUI,
 24 CI policy/measurement/style and 4 packaging checks pass. Regression coverage includes
 immutable grammar boundaries, resource fallback/templates, skin overrides across nine
@@ -92,7 +92,7 @@ BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implement
 
 Track CI by source SHA; a push is not remote test evidence. Last confirmed remote
 test source: `437b68e`, with passing publishing/EXE checks and quota-only upload failure.
-Source `a869759`, run `44211763062`, failed prepare with zero steps; test, desktop
+Source `7230f37`, run `44260687592`, failed prepare with zero steps; test, desktop
 and release jobs were skipped. Inspect current runs through connector GET fetch
 when gh is blocked.
 
