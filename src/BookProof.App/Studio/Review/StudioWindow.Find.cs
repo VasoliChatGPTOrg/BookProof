@@ -19,16 +19,7 @@ public sealed partial class StudioWindow
 
     internal Task FindTask { get; private set; } = Task.CompletedTask;
 
-    private void EnsureFindPaneSpace()
-    {
-        if ( ToolDock is not null && ( ToolDock.IsFloating( "find" ) || ToolDock.RegionFor( "find" ) != DockRegion.Bottom ) )
-            return;
-        var height = StudioLayout.Number( "Panel.FindMinimumHeight" );
-        if ( DocumentHost.Content is Grid document && document.RowDefinitions[ 4 ].Height.Value < height )
-        {
-            document.RowDefinitions[ 4 ].Height = new GridLength( height );
-        }
-    }
+    private void EnsureFindPaneSpace() => EnsureBottomToolSpace( WorkspaceDockingState.FindPane, "Panel.FindMinimumHeight" );
 
     private Control BuildFindPanel() => _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), IconCommand );
 

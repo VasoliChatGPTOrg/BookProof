@@ -409,7 +409,7 @@ public sealed partial class StudioWindow
         {
             NavigatorWidth = Width( 0, _navigatorPanelWidth, 260 ),
             InspectorWidth = Width( 4, _inspectorPanelWidth, 250 ),
-            BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value : State.ToolLayout?.BottomHeight ?? 150,
+            BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
             BottomVisible = BottomHost.IsVisible,
             NavigatorTab = ToolDock is null ? _navigatorControl.SelectedIndex : _lastNavigatorTool,
             InspectorTab = _inspectorTabsControl.SelectedIndex,
@@ -451,13 +451,25 @@ public sealed partial class StudioWindow
         UpdateLayout();
     }
 
+    private void EnsureBottomToolSpace( string pane, string minimumHeight )
+    {
+        if ( ToolDock is not null && ( ToolDock.IsFloating( pane ) || ToolDock.RegionFor( pane ) != DockRegion.Bottom ) )
+            return;
+
+        var height = StudioLayout.Number( minimumHeight, this );
+        if ( DocumentHost.Content is Grid document && document.RowDefinitions[ 4 ].Height.Value < height )
+        {
+            document.RowDefinitions[ 4 ].Height = new( height );
+        }
+    }
+
     private void ShowBottomTools()
     {
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = true;
-        if ( editor.RowDefinitions[ 4 ].Height.Value < 90 )
+        if ( editor.RowDefinitions[ 4 ].Height.Value < WorkspaceToolLayout.MinimumBottomHeight )
         {
-            editor.RowDefinitions[ 4 ].Height = new( State.ToolLayout?.BottomHeight ?? 150 );
+            editor.RowDefinitions[ 4 ].Height = new( State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight );
         }
 
         editor.RowDefinitions[ 3 ].Height = new( 5 );

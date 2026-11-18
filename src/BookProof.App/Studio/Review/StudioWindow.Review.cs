@@ -1,9 +1,38 @@
 using Avalonia.Automation;
+using Avalonia.Layout;
 
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private Grid BuildCorrection()
+    {
+        var correction = new Grid
+        {
+            RowDefinitions = StudioLayout.Rows( "Correction.Rows" ),
+            ColumnDefinitions = StudioLayout.Columns( "Correction.Columns" ),
+            Classes = { "studio-correction" }
+        };
+        var caption = _correctionCaptionControl = Named( "StudioCorrectionCaption", Text( Mockup ? UiText.Change1Of24OCRCorrection : UiText.NoSelectedChange, "muted" ) );
+        Grid.SetColumnSpan( caption, 3 );
+        correction.Children.Add( caption );
+        Place( correction, Labeled( UiText.Original, _beforeChangeControl = Named( "StudioBeforeChange", new TextBox
+        {
+            Text = Mockup ? Preview.OriginalSnippet : "",
+            IsReadOnly = true
+        } ) ), 1 );
+        Place( correction, Labeled( UiText.Revision, _afterChangeControl = Named( "StudioAfterChange", new TextBox
+        {
+            Text = Mockup ? Preview.RevisionSnippet : ""
+        } ) ), 1, 1 );
+        var actions = Row( Cmd( "restore", UiText.Restore, "restore" ),
+            Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ),
+            Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) );
+        actions.VerticalAlignment = VerticalAlignment.Bottom;
+        Place( correction, actions, 1, 2 );
+        return correction;
+    }
+
     private void SetWorkMode( WorkMode mode )
     {
         State.Mode = mode;

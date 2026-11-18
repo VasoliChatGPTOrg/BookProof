@@ -7,9 +7,18 @@ public enum WorkspaceLayoutKind
 
 public sealed class WorkspaceToolLayout
 {
-    public double NavigatorWidth { get; set; } = 260;
-    public double InspectorWidth { get; set; } = 250;
-    public double BottomHeight { get; set; } = 150;
+    private const double DefaultNavigatorWidth = 260;
+    private const double MinimumNavigatorWidth = 160;
+    private const double DefaultInspectorWidth = 250;
+    private const double MinimumInspectorWidth = 180;
+    private const double MaximumSideWidth = 520;
+    public const double DefaultBottomHeight = 150;
+    public const double MinimumBottomHeight = 90;
+    private const double MaximumBottomHeight = 400;
+
+    public double NavigatorWidth { get; set; } = DefaultNavigatorWidth;
+    public double InspectorWidth { get; set; } = DefaultInspectorWidth;
+    public double BottomHeight { get; set; } = DefaultBottomHeight;
     public bool BottomVisible { get; set; } = true;
     public int NavigatorTab { get; set; }
     public int InspectorTab { get; set; }
@@ -17,16 +26,17 @@ public sealed class WorkspaceToolLayout
 
     public static WorkspaceToolLayout Normalize( WorkspaceToolLayout? value ) => new()
     {
-        NavigatorWidth = Bound( value?.NavigatorWidth ?? 260, 160, 520, 260 ),
-        InspectorWidth = Bound( value?.InspectorWidth ?? 250, 180, 520, 250 ),
-        BottomHeight = Bound( value?.BottomHeight ?? 150, 90, 400, 150 ),
+        NavigatorWidth = Bound( value?.NavigatorWidth, MinimumNavigatorWidth, MaximumSideWidth, DefaultNavigatorWidth ),
+        InspectorWidth = Bound( value?.InspectorWidth, MinimumInspectorWidth, MaximumSideWidth, DefaultInspectorWidth ),
+        BottomHeight = Bound( value?.BottomHeight, MinimumBottomHeight, MaximumBottomHeight, DefaultBottomHeight ),
         BottomVisible = value?.BottomVisible ?? true,
         NavigatorTab = Math.Clamp( value?.NavigatorTab ?? 0, 0, 1 ),
         InspectorTab = Math.Clamp( value?.InspectorTab ?? 0, 0, 2 ),
         ToolTab = Math.Clamp( value?.ToolTab ?? 0, 0, 3 )
     };
 
-    private static double Bound( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ) : fallback;
+    private static double Bound( double? value, double min, double max, double fallback ) =>
+        value is { } size && double.IsFinite( size ) ? Math.Clamp( size, min, max ) : fallback;
 }
 
 public sealed class WorkspaceSourceLayout

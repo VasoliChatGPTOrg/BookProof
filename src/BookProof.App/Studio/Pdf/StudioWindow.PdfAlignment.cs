@@ -148,15 +148,7 @@ public sealed partial class StudioWindow
         };
     }
 
-    private void EnsurePdfAlignmentSpace()
-    {
-        if ( ToolDock is not null && ( ToolDock.IsFloating( "pdf-alignment" ) || ToolDock.RegionFor( "pdf-alignment" ) != DockRegion.Bottom ) )
-            return;
-        if ( DocumentHost.Content is Grid document && document.RowDefinitions[ 4 ].Height.Value < 240 )
-        {
-            document.RowDefinitions[ 4 ].Height = new GridLength( 240 );
-        }
-    }
+    private void EnsurePdfAlignmentSpace() => EnsureBottomToolSpace( WorkspaceDockingState.PdfAlignmentPane, "Panel.PdfAlignmentMinimumHeight" );
 
     private void RefreshPdfAnchorChoices()
     {

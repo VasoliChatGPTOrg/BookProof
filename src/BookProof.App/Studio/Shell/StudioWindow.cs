@@ -440,33 +440,10 @@ public sealed partial class StudioWindow : Window
         {
             Classes = { "studio-tool-tabs" }
         } );
-        var correction = new Grid
-        {
-            RowDefinitions = new( "28,*" ),
-            ColumnDefinitions = new( "*,*,Auto" ),
-            ColumnSpacing = 8,
-            Margin = new Thickness( 8, 0, 8, 8 )
-        };
-        var caption = _correctionCaptionControl = Named( "StudioCorrectionCaption", Text( Mockup ? UiText.Change1Of24OCRCorrection : UiText.NoSelectedChange, "muted" ) );
-        Grid.SetColumnSpan( caption, 3 );
-        correction.Children.Add( caption );
-        Place( correction, Labeled( UiText.Original, _beforeChangeControl = Named( "StudioBeforeChange", new TextBox
-        {
-            Text = Mockup ? Preview.OriginalSnippet : "",
-            IsReadOnly = true
-        } ) ), 1 );
-        Place( correction, Labeled( UiText.Revision, _afterChangeControl = Named( "StudioAfterChange", new TextBox
-        {
-            Text = Mockup ? Preview.RevisionSnippet : ""
-        } ) ), 1, 1 );
-        Place( correction,
-            Row( Cmd( "restore", UiText.Restore, "restore" ), Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ), Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ),
-            1,
-            2 );
         tabs.Items.Add( _correctionTabControl = Named( "StudioCorrectionTab", new TabItem
         {
             Header = UiText.Correction,
-            Content = correction,
+            Content = BuildCorrection(),
             IsVisible = State.Mode == WorkMode.Compare
         } ) );
         var problems = BuildProblems();
