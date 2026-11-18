@@ -21,6 +21,11 @@ internal sealed partial class CoreSuite
             book.AttachStyles();
             var source = book.Documents[ 0 ].Serialize();
             var rows = Inspector.Inspect( book, new ValidationProfile() );
+            var liveFindings = ReviewAnalysis.Inspect( new ReviewProject
+            {
+                After = book
+            } ).ToArray();
+            Check( liveFindings.Length < rows.Count && liveFindings.SequenceEqual( rows.Where( row => row.Category == InspectionRow.IssueCategory ) ) );
             var duplicate = rows.Single( row => row.Name == "Duplicate ID" ).Source!;
             var expected = source.IndexOf( "<p id='same' data-special", StringComparison.Ordinal );
             Check( duplicate.Offset == expected && duplicate.Text == source && duplicate.Side == BookSide.Revision && duplicate.Line == 2 && source.Substring( expected, duplicate.Length ) == "<p id='same' data-special='x>y'>" );
@@ -45,6 +50,12 @@ internal sealed partial class CoreSuite
             var added = rows.Single( row => row.Name == "Page marker added" ).Source!;
             Check( removed.Side == BookSide.Original && removed.Text.Substring( removed.Offset!.Value, removed.Length ).Contains( "id='old'" ) );
             Check( added.Side == BookSide.Revision && added.Text.Substring( added.Offset!.Value, added.Length ).Contains( "id='new'" ) );
+            var revisedContext = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Changed text</p>" );
+            var context = Inspector.CompareSemantics( before, revisedContext ).Single( row => row.Name == "Page context changed" );
+            Check( context.DisplayDetail == context.Detail && context.Detail.Contains( "BEFORE" ) && context.Detail.Contains( "AFTER" ) );
+            using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( context ) );
+            Check( json.RootElement.GetProperty( nameof( InspectionRow.Detail ) ).GetString() == context.Detail &&
+                !json.RootElement.TryGetProperty( nameof( InspectionRow.DisplayDetail ), out _ ) );
             var duplicate = await Html( "<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>" );
             Check( Inspector.CompareSemantics( await Html( "<p>No pages</p>" ), duplicate ).Where( row => row.Name == "Page marker added" ).All( row => row.Source is { Offset: null } ) );
         } );

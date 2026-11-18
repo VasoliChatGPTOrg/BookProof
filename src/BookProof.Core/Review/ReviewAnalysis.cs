@@ -184,7 +184,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
 
     private static IEnumerable<InspectionRow> Inspect( ReviewProject project, CancellationToken cancellationToken )
     {
-        var findings = Inspector.Inspect( project.After!, project.Profile, cancellationToken: cancellationToken ).Where( row => row.Category == IssueCategory );
+        var findings = Inspector.InspectIssues( project.After!, project.Profile, cancellationToken );
         return project.Before is null ? findings : findings.Concat( Inspector.CompareSemantics( project.Before, project.After!, cancellationToken ).Where( row => row.Severity != InformationSeverity ) );
     }
 }

@@ -9,13 +9,19 @@ namespace BookProof.Core;
 public static partial class Inspector
 {
     public static List<InspectionRow> Inspect( Book book, ValidationProfile profile, BookSide side = BookSide.Revision, CancellationToken cancellationToken = default )
+        => Inspect( book, profile, side, includeInventory: true, cancellationToken );
+
+    internal static List<InspectionRow> InspectIssues( Book book, ValidationProfile profile, CancellationToken cancellationToken )
+        => Inspect( book, profile, BookSide.Revision, includeInventory: false, cancellationToken );
+
+    private static List<InspectionRow> Inspect( Book book, ValidationProfile profile, BookSide side, bool includeInventory, CancellationToken cancellationToken )
     {
         ArgumentNullException.ThrowIfNull( profile );
         profile.ValidateConfiguration();
-        return new BookInspection( book, profile, side, cancellationToken ).Run();
+        return new BookInspection( book, profile, side, includeInventory, cancellationToken ).Run();
     }
 
-    private sealed class BookInspection( Book book, ValidationProfile profile, BookSide side, CancellationToken cancellationToken )
+    private sealed class BookInspection( Book book, ValidationProfile profile, BookSide side, bool includeInventory, CancellationToken cancellationToken )
     {
         private readonly List<InspectionRow> rows = [];
         private readonly InspectionSourceIndex sourceIndex = new( book, side, cancellationToken );
@@ -65,11 +71,15 @@ public static partial class Inspector
         {
             issueDocument = doc;
             var ids = new HashSet<string>();
-            rows.Add( new InspectionRow( "Structure",
-                book.Documents.Contains( doc ) ? "Spine document" : "Auxiliary document",
-                doc.Title,
-                doc.Path,
-                Detail: $"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters" ) );
+            if ( includeInventory )
+            {
+                rows.Add( new InspectionRow( "Structure",
+                    book.Documents.Contains( doc ) ? "Spine document" : "Auxiliary document",
+                    doc.Title,
+                    doc.Path,
+                    Detail: $"{doc.Path}\n{doc.Dom.Body?.TextContent.Length ?? 0:N0} body characters" ) );
+            }
+
             foreach ( var element in doc.Dom.All )
             {
                 InspectElement( doc, element, ids );
@@ -86,7 +96,11 @@ public static partial class Inspector
             cancellationToken.ThrowIfCancellationRequested();
             issueElement = e;
             var location = doc.Path + ( !string.IsNullOrEmpty( e.Id ) ? "#" + e.Id : " · " + e.LocalName );
-            elements[ e.LocalName ] = elements.GetValueOrDefault( e.LocalName ) + 1;
+            if ( includeInventory )
+            {
+                elements[ e.LocalName ] = elements.GetValueOrDefault( e.LocalName ) + 1;
+            }
+
             foreach ( var c in e.ClassList )
             {
                 classes[ c ] = classes.GetValueOrDefault( c ) + 1;
@@ -94,12 +108,14 @@ public static partial class Inspector
 
             foreach ( var a in e.Attributes )
             {
-                attributes[ a.Name ] = attributes.GetValueOrDefault( a.Name ) + 1;
-            }
-
-            foreach ( var a in e.Attributes.Where( a => !profile.AllowedAttributes.Contains( a.Name ) ) )
-            {
-                Issue( InspectionRule.UnapprovedAttribute, a.Name, location );
+                if ( includeInventory )
+                {
+                    attributes[ a.Name ] = attributes.GetValueOrDefault( a.Name ) + 1;
+                }
+                if ( !profile.AllowedAttributes.Contains( a.Name ) )
+                {
+                    Issue( InspectionRule.UnapprovedAttribute, a.Name, location );
+                }
             }
 
             if ( !profile.AllowedElements.Contains( e.LocalName ) )
@@ -129,7 +145,7 @@ public static partial class Inspector
             }
 
             InspectLinks( doc, e, location );
-            if ( e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
+            if ( includeInventory && e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
             {
                 rows.Add( new InspectionRow( "Structure", e.LocalName, Clip( e.TextContent ), location, Detail: e.OuterHtml ) );
             }
@@ -200,7 +216,10 @@ public static partial class Inspector
             {
                 var label = Semantics.PageLabel( e );
                 pageLabels[ label ] = pageLabels.GetValueOrDefault( label ) + 1;
-                rows.Add( new InspectionRow( "Pages", $"{++ pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
+                if ( includeInventory )
+                {
+                    rows.Add( new InspectionRow( "Pages", $"{++ pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
+                }
                 if ( string.IsNullOrWhiteSpace( label ) )
                 {
                     Issue( InspectionRule.PageLabelMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageLabelHelp ) ), location, ErrorSeverity );
@@ -242,12 +261,15 @@ public static partial class Inspector
                         Issue( InspectionRule.MissingFootnoteBacklink, new InspectionMessage( nameof( ErrorText.InspectionMissingFootnoteBacklinkHelp ) ), location );
                     }
                 }
-                rows.Add( new InspectionRow( "Footnotes",
-                    $"{++ noteNumber:000} · {e.TextContent.Trim()}",
-                    e.GetAttribute( MarkupAttributes.Href ) ?? "",
-                    location,
-                    target is null ? ErrorSeverity : InformationSeverity,
-                    $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
+                if ( includeInventory )
+                {
+                    rows.Add( new InspectionRow( "Footnotes",
+                        $"{++ noteNumber:000} · {e.TextContent.Trim()}",
+                        e.GetAttribute( MarkupAttributes.Href ) ?? "",
+                        location,
+                        target is null ? ErrorSeverity : InformationSeverity,
+                        $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
+                }
             }
         }
 
@@ -274,19 +296,20 @@ public static partial class Inspector
 
         private void ReportUsage()
         {
-            foreach ( var ( tag, count ) in elements.OrderBy( x => x.Key ) )
+            if ( includeInventory )
             {
-                rows.Add( new InspectionRow( "Elements", "<" + tag + ">", count.ToString(), book.Name ) );
-            }
+                foreach ( var ( tag, count ) in elements.OrderBy( x => x.Key ) )
+                {
+                    rows.Add( new InspectionRow( "Elements", "<" + tag + ">", count.ToString(), book.Name ) );
+                }
 
-            foreach ( var ( name, count ) in classes.OrderBy( x => x.Key ) )
-            {
-                rows.Add( new InspectionRow( "Classes",
-                    "." + name,
-                    count.ToString(),
-                    book.Name,
-                    profile.AllowedClasses.Contains( name ) ? InformationSeverity : WarningSeverity,
-                    profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile." : "Not present in AllowedClasses." ) );
+                foreach ( var ( name, count ) in classes.OrderBy( x => x.Key ) )
+                {
+                    var approved = profile.AllowedClasses.Contains( name );
+                    rows.Add( new InspectionRow( "Classes", "." + name, count.ToString(), book.Name,
+                        approved ? InformationSeverity : WarningSeverity,
+                        approved ? "Allowed by the active profile." : "Not present in AllowedClasses." ) );
+                }
             }
 
             foreach ( var name in classes.Keys.Where( x => !profile.AllowedClasses.Contains( x ) ) )
@@ -294,6 +317,8 @@ public static partial class Inspector
                 Issue( InspectionRule.UnapprovedClass, "." + name, book.Name );
             }
 
+            if ( !includeInventory )
+                return;
             foreach ( var ( name, count ) in attributes.OrderBy( x => x.Key ) )
             {
                 rows.Add( new InspectionRow( "Attributes", name, count.ToString(), book.Name ) );
@@ -305,7 +330,10 @@ public static partial class Inspector
             foreach ( var m in book.Metadata )
             {
                 var approved = profile.AllowedMetadata.Contains( m.Name ) && ( m.Property is null || profile.AllowedMetadataProperties.Contains( m.Property ) );
-                rows.Add( new InspectionRow( "Metadata", m.Key, Clip( m.Value ), book.PackagePath ?? book.Name, approved ? InformationSeverity : WarningSeverity, m.Value + "\n\n" + m.Attributes ) );
+                if ( includeInventory )
+                {
+                    rows.Add( new InspectionRow( "Metadata", m.Key, Clip( m.Value ), book.PackagePath ?? book.Name, approved ? InformationSeverity : WarningSeverity, m.Value + "\n\n" + m.Attributes ) );
+                }
                 if ( !approved )
                 {
                     Issue( InspectionRule.UnapprovedMetadata, m.Key, book.PackagePath ?? book.Name, source: book.PackagePath is { } package ? sourceIndex.Resource( package ) : null );
@@ -347,7 +375,10 @@ public static partial class Inspector
             {
                 if ( item is ICssStyleRule rule )
                 {
-                    rows.Add( new InspectionRow( "Styles", rule.SelectorText, rule.Style.CssText, source, Detail: rule.CssText ) );
+                    if ( includeInventory )
+                    {
+                        rows.Add( new InspectionRow( "Styles", rule.SelectorText, rule.Style.CssText, source, Detail: rule.CssText ) );
+                    }
                     foreach ( var name in rule.Style )
                     {
                         if ( !profile.AllowedCssProperties.Contains( name.Name ) )
@@ -366,7 +397,7 @@ public static partial class Inspector
                         Issue( InspectionRule.GeneratedCSSContent, new InspectionMessage( nameof( ErrorText.InspectionGeneratedCssHelp ), rule.SelectorText ), source );
                     }
                 }
-                else
+                else if ( includeInventory )
                 {
                     rows.Add( new InspectionRow( "Styles", item.GetType().Name, item.CssText, source, Detail: item.CssText ) );
                 }

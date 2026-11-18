@@ -128,14 +128,15 @@ internal sealed class ProblemsPanel : ToolPanel
                 Wrapped( row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.Location ), true )
             }
         };
-        if ( row.Detail.Length > 0 )
+        var detail = row.DisplayDetail;
+        if ( detail.Length > 0 )
         {
             panel.Children.Add( new Expander
             {
                 Header = UiText.Details,
                 Content = new SelectableTextBlock
                 {
-                    Text = row.Detail,
+                    Text = detail,
                     TextWrapping = TextWrapping.Wrap
                 }
             } );
