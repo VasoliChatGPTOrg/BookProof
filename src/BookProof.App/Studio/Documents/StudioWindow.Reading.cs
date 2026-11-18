@@ -38,9 +38,9 @@ public sealed partial class StudioWindow
             {
                 CaptureCodeReading( side );
             }
-            else if ( Views[ side ].DesignScrolls.Values.FirstOrDefault() is { } scroll )
+            else
             {
-                CaptureDesignReading( side, scroll );
+                CaptureDesignReading( side );
             }
         },
             DispatcherPriority.Background );
@@ -89,15 +89,8 @@ public sealed partial class StudioWindow
                 var path = State.ResourceFor( side, book );
                 if ( path is null )
                     continue;
-                if ( Views[ side ].Editors.Count > 0 )
-                {
-                    CaptureCodeReading( side );
-                }
-
-                if ( Views[ side ].DesignScrolls.Values.FirstOrDefault() is { } scroll )
-                {
-                    CaptureDesignReading( side, scroll );
-                }
+                CaptureCodeReading( side );
+                CaptureDesignReading( side );
             }
             CapturePdfReading();
         }
@@ -109,9 +102,7 @@ public sealed partial class StudioWindow
 
     private void StoreReading( ReadingPosition reading )
     {
-        State.ViewFor( reading.Location.Side, reading.Location.Path ).Reading = reading;
-        State.ReadingResources[ reading.Location.Side ] = reading.Location.Path;
-        StoreRendererReading( reading, EditorView.Code, false );
+        StoreRendererReading( reading, EditorView.Code, true );
         StoreRendererReading( reading, EditorView.Design, false );
     }
 
@@ -137,13 +128,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void CaptureDesignReading( BookSide side, ScrollViewer scroll )
+    private void CaptureDesignReading( BookSide side )
     {
-        if ( _rendering || _restoringLocations || scroll.Content is not DocumentFlowPanel flow || scroll.Bounds.Height <= 0 )
+        if ( _rendering || _restoringLocations ||
+             Views[ side ].DesignScroll is not { Content: DocumentFlowPanel flow } scroll || scroll.Bounds.Height <= 0 )
             return;
-        var candidates = Views[ side ].DesignBlocks.Where( p => p.Value.GetVisualAncestors().Contains( flow ) )
-            .Select( p => ( p.Key, Control: p.Value, Top: p.Value.TranslatePoint( default, flow )?.Y ?? 0 ) ).OrderBy( p => p.Top ).ToArray();
-        var target = candidates.FirstOrDefault( p => p.Top + p.Control.Bounds.Height >= scroll.Offset.Y );
+        var target = Views[ side ].DesignBlocks.Where( entry => entry.Value.GetVisualAncestors().Contains( flow ) )
+            .Select( entry => ( entry.Key, Control: entry.Value, Top: entry.Value.TranslatePoint( default, flow )?.Y ?? 0 ) )
+            .Where( entry => entry.Top + entry.Control.Bounds.Height >= scroll.Offset.Y ).OrderBy( entry => entry.Top ).FirstOrDefault();
         if ( target.Control is null )
             return;
         var location = ( DocumentLocation ) target.Control.Tag!;
@@ -153,17 +145,7 @@ public sealed partial class StudioWindow
             SourceOffset = null
         },
             Math.Clamp( ( scroll.Offset.Y - target.Top ) / Math.Max( 1, target.Control.Bounds.Height ), 0, 1 ) );
-        var active = ReadingInput( side ) == EditorView.Design;
-        StoreRendererReading( reading, EditorView.Design, active );
-        if ( active )
-        {
-            FollowSplitViewport( reading, EditorView.Design );
-            NavigationChanged( side, true );
-            if ( !_capturingWorkspaceReading )
-            {
-                QueuePositionStatus();
-            }
-        }
+        PublishReading( reading, EditorView.Design );
     }
 
     private void CaptureCodeReading( BookSide side )
@@ -213,17 +195,19 @@ public sealed partial class StudioWindow
             }
         }
         var reading = new ReadingPosition( sourceLocation, ( offset % height ) / height );
-        var active = ReadingInput( side ) == EditorView.Code;
-        StoreRendererReading( reading, EditorView.Code, active );
-        if ( active )
-        {
-            FollowSplitViewport( reading, EditorView.Code );
-            NavigationChanged( side, true );
-            if ( !_capturingWorkspaceReading )
-            {
-                QueuePositionStatus();
-            }
-        }
+        PublishReading( reading, EditorView.Code );
+    }
+
+    private void PublishReading( ReadingPosition reading, EditorView renderer )
+    {
+        var side = reading.Location.Side;
+        var active = ReadingInput( side ) == renderer;
+        StoreRendererReading( reading, renderer, active );
+        if ( !active )
+            return;
+        FollowSplitViewport( reading, renderer );
+        NavigationChanged( side, true );
+        QueuePositionStatus();
     }
 
     private void CapturePdfReading()
@@ -253,7 +237,10 @@ public sealed partial class StudioWindow
             var active = State.ResourceFor( side, book );
             if ( active is null )
                 continue;
-            var path = State.Scope == BookViewScope.EntireEpub && State.ReadingResources.TryGetValue( side, out var remembered ) && book.AllDocuments.Any( d => d.Path == remembered ) ? remembered : active;
+            string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
+                State.Scope == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
+                book.AllDocuments.Any( document => document.Path == remembered ) ? remembered : active;
+            var path = ReadingResource( State.ReadingResources );
             var view = State.ViewFor( side, path );
             var reading = view.Reading ?? ( view.Position is null ? null : new ReadingPosition( view.Position ) );
             var independent = HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
@@ -262,8 +249,7 @@ public sealed partial class StudioWindow
                 if ( !independent )
                     return reading;
                 var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
-                var resource = State.Scope == BookViewScope.EntireEpub && resources.TryGetValue( side, out var saved ) && book.AllDocuments.Any( d => d.Path == saved ) ? saved : active;
-                var preference = State.ViewFor( side, resource );
+                var preference = State.ViewFor( side, ReadingResource( resources ) );
                 return ( renderer == EditorView.Code ? preference.CodeReading : preference.DesignReading ) ?? reading;
             }
             RestoreCodeViewport( side, RendererReading( EditorView.Code ) );
@@ -282,20 +268,15 @@ public sealed partial class StudioWindow
                 continue;
             if ( selection.Anchor.BlockIndex != key.Index || selection.Active.BlockIndex != key.Index )
                 continue;
-            var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
+            var display = EditableDesignParagraph.DisplayOf( target );
             if ( display is null )
                 continue;
             display.SelectionStart = selection.Anchor.TextOffset;
             display.SelectionEnd = selection.Active.TextOffset;
             var designFocused = State.Editor == EditorView.Design || State.Editor == EditorView.Split && State.ViewFor( key.Side, key.Path ).ActiveSubview == EditorView.Design;
-            if ( _focusRestoredDocument && State.ActiveSide == key.Side && State.ActivePath == key.Path && designFocused && target is Grid cell && cell.Children.OfType<TextBox>().FirstOrDefault() is { } edit )
+            if ( _focusRestoredDocument && State.ActiveSide == key.Side && State.ActivePath == key.Path && designFocused && target is EditableDesignParagraph cell )
             {
-                display.IsVisible = false;
-                edit.IsVisible = true;
-                edit.Focus();
-                edit.SelectionStart = selection.Anchor.TextOffset;
-                edit.SelectionEnd = selection.Active.TextOffset;
-                edit.CaretIndex = selection.Active.TextOffset;
+                cell.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset );
             }
         }
         if ( _focusRestoredDocument && State.ActivePath is { } selected && ( State.Editor == EditorView.Code || State.Editor == EditorView.Split && State.ViewFor( State.ActiveSide, selected ).ActiveSubview == EditorView.Code ) && Views[ State.ActiveSide ].Editors.TryGetValue( selected, out var activeCode ) )

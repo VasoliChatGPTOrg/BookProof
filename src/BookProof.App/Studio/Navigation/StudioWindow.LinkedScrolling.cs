@@ -1,23 +1,11 @@
 using Avalonia.VisualTree;
 using AvaloniaEdit;
 using AvaloniaEdit.Rendering;
-using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    // AvaloniaEdit 12's offset methods only apply its template. Use the actual viewport.
-    private static void SetSourceViewport( NativeCodeEditor editor, double? x = null, double? y = null )
-    {
-        editor.ApplyTemplate();
-        var scroll = editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault( s => s.GetVisualAncestors().Contains( editor ) );
-        if ( scroll is not null )
-        {
-            scroll.Offset = new( x ?? scroll.Offset.X, y ?? scroll.Offset.Y );
-        }
-    }
-
     private bool HasSplit( BookSide side, string path ) => Views[ side ].Editors.ContainsKey( path ) && Views[ side ].HasDesign( path );
 
     private EditorView ReadingInput( BookSide side )
@@ -72,7 +60,7 @@ public sealed partial class StudioWindow
         var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault();
         if ( scroll?.Content is not Control surface )
             return;
-        var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
+        var display = EditableDesignParagraph.DisplayOf( target );
         var model = SourceLocationModel( buffer );
         var length = model.Blocks[ block ].TextContent.Length;
         _restoringLocations = true;
@@ -132,7 +120,7 @@ public sealed partial class StudioWindow
                 }
                 else
                 {
-                    SetSourceViewport( code, y: point.Y + fraction * textView.DefaultLineHeight );
+                    BookPaneViews.ScrollNativeCode( code, y: point.Y + fraction * textView.DefaultLineHeight );
                 }
 
                 StoreRendererReading( new( SourceLocation( buffer, raw.Value ), fraction ), EditorView.Code, false );
@@ -151,18 +139,8 @@ public sealed partial class StudioWindow
             return;
         var buffer = Session.Open( side, reading.Location.Path );
         var offset = ResolveSourceOffset( buffer, reading.Location, 0 );
-        var line = code.Document.GetLineByOffset( offset ).LineNumber;
-        var y = ( line - 1 + reading.Fraction ) * code.TextArea.TextView.DefaultLineHeight;
         var x = State.ViewFor( side, reading.Location.Path ).SourceHorizontalOffset;
-        if ( Views[ side ].CodeScroll is { Content: Control content } outer )
-        {
-            SetSourceViewport( code, x: 0 );
-            outer.Offset = new( x, ( code.TranslatePoint( default, content )?.Y ?? 0 ) + y );
-        }
-        else
-        {
-            SetSourceViewport( code, x, y );
-        }
+        Views[ side ].ScrollCodeLine( code, offset, reading.Fraction, x );
     }
 
     private void RestoreDesignViewport( BookSide side, ReadingPosition? reading )
@@ -178,9 +156,9 @@ public sealed partial class StudioWindow
             index = SourceLocationModel( Session.Open( side, location.Path ) ).BlockAtAnchor( semantic.ElementId, semantic.SourceOffset );
         }
 
-        if ( index is { } block && Views[ side ].TryGetDesignBlock( ( location.Path, block ), out var target ) && target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is { } scroll && scroll.Content is Control surface )
+        if ( index is { } block )
         {
-            scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, surface )?.Y ?? 0 ) + reading.Fraction * target.Bounds.Height );
+            Views[ side ].ScrollDesignBlock( location.Path, block, reading.Fraction );
         }
     }
 }

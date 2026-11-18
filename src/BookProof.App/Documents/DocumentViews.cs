@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Avalonia.VisualTree;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App.Documents;
@@ -63,7 +64,6 @@ internal sealed class DocumentViews
 internal sealed class BookPaneViews
 {
     internal readonly Dictionary<string, TextEditor> Editors = [];
-    internal readonly Dictionary<string, ScrollViewer> DesignScrolls = [];
     private readonly Dictionary<string, RenderedDesignDocument> _currentDesign = [];
     private readonly HashSet<RenderedDesignDocument> _designDocuments = [];
 
@@ -73,6 +73,10 @@ internal sealed class BookPaneViews
     private readonly Dictionary<SourceBuffer, ( int Revision, DesignDocument Model )> _sourceModels = [];
     private readonly List<Action> _cleanup = [];
     internal ScrollViewer? CodeScroll;
+    internal ScrollViewer? DesignScroll;
+
+    internal DocumentFlowPanel? DesignFlow => DesignScroll?.Content as DocumentFlowPanel;
+
     internal Book? Book;
 
     internal ContentControl? Host { get; private set; }
@@ -113,6 +117,42 @@ internal sealed class BookPaneViews
         return block is not null;
     }
 
+    internal void ScrollCodeLine( TextEditor editor, int offset, double fraction, double? horizontal = null )
+    {
+        var line = editor.Document.GetLineByOffset( offset ).LineNumber;
+        var y = ( line - 1 + fraction ) * editor.TextArea.TextView.DefaultLineHeight;
+        if ( CodeScroll is not { Content: Control surface } scroll )
+        {
+            ScrollNativeCode( editor, horizontal, y );
+            return;
+        }
+        if ( horizontal is not null )
+        {
+            ScrollNativeCode( editor, x: 0 );
+        }
+        scroll.Offset = new( horizontal ?? scroll.Offset.X, ( editor.TranslatePoint( default, surface )?.Y ?? 0 ) + y );
+    }
+
+    // AvaloniaEdit's offset methods only apply its template. Move the actual viewport.
+    internal static void ScrollNativeCode( TextEditor editor, double? x = null, double? y = null )
+    {
+        editor.ApplyTemplate();
+        var scroll = editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault( s => s.GetVisualAncestors().Contains( editor ) );
+        if ( scroll is not null )
+        {
+            scroll.Offset = new( x ?? scroll.Offset.X, y ?? scroll.Offset.Y );
+        }
+    }
+
+    internal Control? ScrollDesignBlock( string path, int index, double fraction )
+    {
+        if ( DesignScroll is not { Content: DocumentFlowPanel flow } scroll ||
+             !TryGetDesignBlock( ( path, index ), out var target ) || !target.GetVisualAncestors().Contains( flow ) )
+            return null;
+        scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, flow )?.Y ?? 0 ) + fraction * target.Bounds.Height );
+        return target;
+    }
+
     internal void ReleaseDesign( RenderedDesignDocument document )
     {
         if ( !_designDocuments.Remove( document ) )
@@ -149,17 +189,19 @@ internal sealed class BookPaneViews
             host.Content = null;
         }
         Editors.Clear();
-        DesignScrolls.Clear();
+        DesignScroll = null;
         CodeScroll = null;
         foreach ( var cached in _sourceModels.Values )
         {
             cached.Model.Dispose();
         }
         _sourceModels.Clear();
-        foreach ( var document in _designDocuments.ToArray() )
+        foreach ( var document in _designDocuments )
         {
-            ReleaseDesign( document );
+            document.Dispose();
         }
+        _designDocuments.Clear();
+        _currentDesign.Clear();
         return host;
     }
 }

@@ -1,4 +1,3 @@
-using Avalonia.VisualTree;
 using AngleSharp.Dom;
 using AvaloniaEdit.Rendering;
 
@@ -27,14 +26,11 @@ public sealed partial class StudioWindow
         _restoringLocations = true;
         try
         {
-            foreach ( var flow in Views[ buffer.Side ].DesignBlocks.Select( p => p.Value.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault() ).OfType<DocumentFlowPanel>().Distinct() )
-            {
-                flow.SelectElementBlock( null );
-            }
-
-            if ( selection.Active.BlockIndex is not { } active || !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, active ), out var target ) )
+            var pane = Views[ buffer.Side ];
+            pane.DesignFlow?.SelectElementBlock( null );
+            if ( selection.Active.BlockIndex is not { } active || !pane.TryGetDesignBlock( ( buffer.Path, active ), out var target ) )
                 return;
-            target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectElementBlock( target );
+            pane.DesignFlow?.SelectElementBlock( target );
             var model = SourceLocationModel( buffer );
             var anchor = selection.Anchor.BlockIndex ?? active;
             var first = Math.Min( anchor, active );
@@ -44,7 +40,7 @@ public sealed partial class StudioWindow
             var end = backward ? selection.Anchor : selection.Active;
             foreach ( var ( key, control ) in Views[ buffer.Side ].DesignBlocks.Where( p => p.Key.Path == buffer.Path ) )
             {
-                var display = control as SelectableTextBlock ?? ( control as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
+                var display = EditableDesignParagraph.DisplayOf( control );
                 if ( display is null )
                     continue;
                 if ( key.Index < first || key.Index > last )
@@ -60,7 +56,7 @@ public sealed partial class StudioWindow
             if ( expandCaretElement && selection.Direction == SelectionDirection.None && selection.Active.SourceOffset is { } offset && model.ElementAtSourceOffset( offset ) is { } inline &&
                 inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && inline.SourceReference?.Position.Index is { } opening )
             {
-                var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
+                var display = EditableDesignParagraph.DisplayOf( target );
                 var begin = model.LocationAtSource( buffer.Side, buffer.Path, opening ).TextOffset;
                 if ( display is not null )
                 {
@@ -119,7 +115,7 @@ public sealed partial class StudioWindow
             }
             if ( selection.Active.BlockIndex is { } block && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, block ), out var target ) )
             {
-                target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectElementBlock( target );
+                Views[ buffer.Side ].DesignFlow?.SelectElementBlock( target );
             }
 
             UpdateLayout();

@@ -220,7 +220,7 @@ public sealed partial class StudioWindow
         }
         if ( location.BlockIndex is not { } block || !Views[ location.Side ].TryGetDesignBlock( ( location.Path, block ), out var target ) )
             return;
-        var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
+        var display = EditableDesignParagraph.DisplayOf( target );
         var end = range.End.BlockIndex == block ? range.End.TextOffset : display?.Text?.Length ?? location.TextOffset;
         if ( display is not null )
         {
@@ -228,14 +228,9 @@ public sealed partial class StudioWindow
             display.SelectionEnd = end;
         }
         target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectChangeBlock( target );
-        if ( focusDesign && target is Grid cell && cell.Children.OfType<TextBox>().FirstOrDefault() is { } edit && display is not null )
+        if ( focusDesign && target is EditableDesignParagraph cell )
         {
-            display.IsVisible = false;
-            edit.IsVisible = true;
-            edit.Focus();
-            edit.SelectionStart = location.TextOffset;
-            edit.SelectionEnd = end;
-            edit.CaretIndex = end;
+            cell.OpenEditor( location.TextOffset, end );
         }
     }
 }

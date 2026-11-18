@@ -43,10 +43,7 @@ public sealed partial class StudioWindow
             State.DesignReadingResources.GetValueOrDefault( side, firstPath ), EditorView.Design );
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
-        foreach ( var buffer in buffers )
-        {
-            pane.DesignScrolls[ buffer.Path ] = scroll;
-        }
+        pane.DesignScroll = scroll;
 
         if ( !State.ShowRuler )
             return scroll;
@@ -156,19 +153,13 @@ public sealed partial class StudioWindow
         };
         AttachDraftHistory( edit, buffer, EditorView.Design );
         AttachDesignDraftMenu( edit, buffer );
-        var cell = new Grid
-        {
-            Tag = display.Tag,
-            Children = { display, edit }
-        };
+        var cell = new EditableDesignParagraph( display, edit );
         display.AddHandler( PointerPressedEvent,
             ( _, args ) =>
         {
             if ( args.ClickCount != 2 || !document.IsOpen )
                 return;
-            display.IsVisible = false;
-            edit.IsVisible = true;
-            edit.Focus();
+            cell.OpenEditor();
             edit.CaretIndex = edit.Text?.Length ?? 0;
             args.Handled = true;
         },

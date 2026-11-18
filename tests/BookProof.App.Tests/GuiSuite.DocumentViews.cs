@@ -20,7 +20,7 @@ internal sealed partial class GuiSuite
                 views[ buffer.Side ].Editors[ buffer.Path ] = editor;
                 var design = views[ buffer.Side ].OpenDesign( buffer, null );
                 design.Blocks.Add( 0, new TextBlock() );
-                views[ buffer.Side ].DesignScrolls[ buffer.Path ] = new ScrollViewer();
+                views[ buffer.Side ].DesignScroll = new ScrollViewer();
                 views[ buffer.Side ].CodeScroll = new ScrollViewer();
                 void Changed( object? sender, EventArgs args ) => updates ++;
                 buffer.Changed += Changed;
@@ -61,7 +61,7 @@ internal sealed partial class GuiSuite
             Check( failed && !replacement.IsOpen && updates == 0 && revision.Error is not null && revision.Draft == "<html" );
             Check( revisionHost.Content is null && releases.SequenceEqual( new[] { BookSide.Revision, BookSide.Revision } ) && workspaceReleases == 0 );
             Check( views[ BookSide.Original ].Host == originalHost && views.IsCurrent( original, originalEditor ) && ReferenceEquals( originalModel, views[ original.Side ].SourceModel( original, null ) ) );
-            Check( views[ BookSide.Revision ].Host is null && views[ BookSide.Revision ].CodeScroll is null && views[ BookSide.Revision ].Editors.Count == 0 && !views[ BookSide.Revision ].DesignBlocks.Any() && views[ BookSide.Revision ].DesignScrolls.Count == 0 && !views[ BookSide.Revision ].HasDesign( revision.Path ) );
+            Check( views[ BookSide.Revision ].Host is null && views[ BookSide.Revision ].CodeScroll is null && views[ BookSide.Revision ].Editors.Count == 0 && !views[ BookSide.Revision ].DesignBlocks.Any() && views[ BookSide.Revision ].DesignScroll is null && !views[ BookSide.Revision ].HasDesign( revision.Path ) );
             Check( !ReferenceEquals( revisionModel, views[ revision.Side ].SourceModel( revision, null ) ) );
             views.Clear();
             views.Clear();

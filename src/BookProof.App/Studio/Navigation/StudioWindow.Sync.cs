@@ -433,32 +433,19 @@ public sealed partial class StudioWindow
         if ( Views[ side ].Editors.TryGetValue( path, out var code ) )
         {
             var offset = ResolveSourceOffset( buffer, location, 0 );
-            var line = code.Document.GetLineByOffset( offset ).LineNumber;
             if ( selection )
             {
                 code.Select( offset, 0 );
                 code.CaretOffset = offset;
             }
-            var y = ( line - 1 + fraction ) * code.TextArea.TextView.DefaultLineHeight;
-            if ( Views[ side ].CodeScroll is { Content: Control content } outer )
-            {
-                outer.Offset = new( outer.Offset.X, ( code.TranslatePoint( default, content )?.Y ?? 0 ) + y );
-            }
-            else
-            {
-                SetSourceViewport( code, y: y );
-            }
+            Views[ side ].ScrollCodeLine( code, offset, fraction );
         }
-        if ( location.BlockIndex is { } block && Views[ side ].TryGetDesignBlock( ( path, block ), out var target ) && target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is { } scroll && scroll.Content is Control surface )
+        if ( location.BlockIndex is { } block )
         {
-            scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, surface )?.Y ?? 0 ) + fraction * target.Bounds.Height );
-            if ( selection )
+            var target = Views[ side ].ScrollDesignBlock( path, block, fraction );
+            if ( selection && EditableDesignParagraph.DisplayOf( target ) is { } display )
             {
-                var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
-                if ( display is not null )
-                {
-                    display.SelectionStart = display.SelectionEnd = location.TextOffset;
-                }
+                display.SelectionStart = display.SelectionEnd = location.TextOffset;
             }
         }
     }

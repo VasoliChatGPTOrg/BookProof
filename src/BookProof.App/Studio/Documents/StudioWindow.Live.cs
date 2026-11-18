@@ -301,16 +301,7 @@ public sealed partial class StudioWindow
         {
             if ( syncing || _rendering || _restoringLocations || !Views.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
                 return;
-            CaptureCodeSelection( buffer, source, state );
-            if ( source.IsKeyboardFocusWithin )
-            {
-                SelectCodeParagraph( buffer, source.CaretOffset );
-            }
-
-            if ( State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
-            {
-                UpdateDocumentStatus();
-            }
+            PublishSourceSelection();
         }
         source.TextArea.SelectionChanged += SelectionChanged;
         source.TextArea.Caret.PositionChanged += SelectionChanged;
@@ -339,6 +330,10 @@ public sealed partial class StudioWindow
             if ( _rendering || !Views.IsCurrent( buffer, source ) || buffer.ReadOnly || source.Text == buffer.Draft )
                 return;
             Session.UpdateDraft( buffer, source.Text );
+            PublishSourceSelection();
+        };
+        void PublishSourceSelection()
+        {
             CaptureCodeSelection( buffer, source, state );
             if ( source.IsKeyboardFocusWithin )
             {
@@ -349,7 +344,7 @@ public sealed partial class StudioWindow
             {
                 UpdateDocumentStatus();
             }
-        };
+        }
         return source;
     }
 
@@ -406,11 +401,13 @@ public sealed partial class StudioWindow
             var stale = buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) );
             validity.Text = invalid.Length > 0 ? UiText.Format( UiText.DesignShowsLastValidXHTMLInvalidCode, string.Join( ", ", invalid.Select( b => b.Path ) ) ) : stale ? UiText.UpdatingDesignPreview : "";
             validity.IsVisible = invalid.Length > 0 || stale;
-            foreach ( var buffer in buffers.Where( b => b.Error is not null || !Views[ b.Side ].HasCurrentDesign( b ) ) )
+            var disabledPaths = buffers.Where( buffer => buffer.Error is not null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
+                .Select( buffer => buffer.Path ).ToHashSet( StringComparer.Ordinal );
+            foreach ( var paragraph in preview.GetVisualDescendants().OfType<EditableDesignParagraph>() )
             {
-                foreach ( var editor in preview.GetVisualDescendants().OfType<TextBox>().Where( e => e.Parent is Grid { Tag: DocumentLocation location } && location.Path == buffer.Path ) )
+                if ( paragraph.Tag is DocumentLocation location && disabledPaths.Contains( location.Path ) )
                 {
-                    editor.IsReadOnly = true;
+                    paragraph.Editor.IsReadOnly = true;
                 }
             }
 

@@ -295,7 +295,7 @@ public sealed partial class StudioWindow
             HighlightDesignSelection( buffer, true, expandCaretElement: false );
             if ( renderer == EditorView.Design && selection.Active.BlockIndex is { } active && Views[ side ].TryGetDesignBlock( ( path, active ), out var target ) )
             {
-                var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
+                var display = EditableDesignParagraph.DisplayOf( target );
                 display?.Focus();
             }
         }

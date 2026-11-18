@@ -24,3 +24,35 @@ internal sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) 
         Model.Dispose();
     }
 }
+
+internal sealed class EditableDesignParagraph : Grid
+{
+    internal SelectableTextBlock Display { get; }
+    internal TextBox Editor { get; }
+
+    internal EditableDesignParagraph( SelectableTextBlock display, TextBox editor )
+    {
+        Display = display;
+        Editor = editor;
+        Tag = display.Tag;
+        Children.Add( display );
+        Children.Add( editor );
+    }
+
+    internal static SelectableTextBlock? DisplayOf( Control? target ) => target is EditableDesignParagraph editable ? editable.Display : target as SelectableTextBlock;
+
+    internal void OpenEditor()
+    {
+        Display.IsVisible = false;
+        Editor.IsVisible = true;
+        Editor.Focus();
+    }
+
+    internal void OpenEditor( int anchor, int caret )
+    {
+        OpenEditor();
+        Editor.SelectionStart = anchor;
+        Editor.SelectionEnd = caret;
+        Editor.CaretIndex = caret;
+    }
+}
