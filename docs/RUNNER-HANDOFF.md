@@ -8,7 +8,7 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `dcbb346` passed the strict Release build and 142 Core plus 241 GUI
+Source `ce90ade` passed the strict Release build and 142 Core plus 241 GUI
 checks. See the [debt register](../TECHNICAL-DEBT.md) for outstanding
 architecture and size goals. The feature ledger retains 131 completed items
 and 60 remaining. The next full feature checkpoint is **141**. Implement,
@@ -37,12 +37,13 @@ Installed executables: /workspace/work/dotnet/dotnet,
 /workspace/work/powershell-check/pwsh, /workspace/work/actionlint/actionlint.
 Set BOOKPROOF_DOTNET to the dotnet path for Python commands when it is not on PATH.
 Never run builds concurrently, including the SDK build inside code_tools.py.
-Do not use stale binaries after a failed build. GUI filtering:
+Do not use stale binaries after a failed build. If an interrupted build leaves an invalid assembly, use `dotnet build -t:Rebuild`.
+GUI filtering:
 BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implementation.
 
 ## GitHub and VMware runners
 
-Track each source SHA in Actions. [Run 44387308119](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44387308119)
+Track each source SHA in Actions. [Run 44391283650](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44391283650)
 failed in prepare before any step. Last confirmed remote test source
 `437b68e` reached packaging and encountered an upload quota failure.
 Source `dcbb346` passed Linux single-file execution and Windows x64
