@@ -54,6 +54,16 @@ public sealed partial class StudioWindow
         AttachCommandSearch();
         AttachDocumentTabActions();
         AttachRibbonActions();
+        AttachDocumentAndReviewEvents();
+        AttachPdfInputEvents();
+        AttachWorkspaceShortcuts();
+        AttachProjectLifecycle();
+        InitializeToolDocking();
+        _ = RefreshLiveAsync();
+    }
+
+    private void AttachDocumentAndReviewEvents()
+    {
         DocumentTabs.SelectionChanged += async ( _, _ ) =>
         {
             if ( _rendering || DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
@@ -63,9 +73,9 @@ public sealed partial class StudioWindow
             ActivateBookSource( location.Side, location.Path );
             await RefreshLiveAsync();
         };
-        this.FindControl<TreeView>( "StudioBookTree" )!.SelectionChanged += async ( _, _ ) =>
+        _bookTreeControl.SelectionChanged += async ( _, _ ) =>
         {
-            if ( !_rendering && this.FindControl<TreeView>( "StudioBookTree" )!.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
+            if ( !_rendering && _bookTreeControl.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
             {
                 ShowResourceInspection( resource );
                 return;
@@ -74,40 +84,44 @@ public sealed partial class StudioWindow
                 return;
             try
             {
-                await OpenExplorerLocationAsync( ( this.FindControl<TreeView>( "StudioBookTree" )!.SelectedItem as TreeViewItem )?.Tag );
+                await OpenExplorerLocationAsync( ( _bookTreeControl.SelectedItem as TreeViewItem )?.Tag );
             }
             catch ( Exception ex )
             {
                 GlobalStatus.Text = UiText.Format( UiText.CouldNotOpenResourceMessage, ex.Message );
             }
         };
-        this.FindControl<ListBox>( "StudioChanges" )!.SelectionChanged += ( _, _ ) =>
+        _changesPanel.Results.SelectionChanged += ( _, _ ) =>
         {
             if ( _rendering )
                 return;
-            _liveChange = this.FindControl<ListBox>( "StudioChanges" )!.SelectedItem as TextChange;
+            _liveChange = _changesPanel.Results.SelectedItem as TextChange;
             UpdateLiveCorrection();
             QueueSelectedChange();
         };
-        this.FindControl<TextBox>( "StudioChangeSearch" )!.TextChanged += ( _, _ ) =>
+        _changesPanel.Query.TextChanged += ( _, _ ) =>
         {
             if ( !_rendering )
             {
                 FilterLiveChanges();
             }
         };
-        this.FindControl<ComboBox>( "StudioReviewFilter" )!.SelectionChanged += ( _, _ ) =>
+        _changesPanel.Filter.SelectionChanged += ( _, _ ) =>
         {
             if ( !_rendering )
             {
                 FilterLiveChanges();
             }
         };
-        this.FindControl<NumericUpDown>( "StudioPdfAlignmentPage" )!.ValueChanged += async ( _, _ ) =>
+    }
+
+    private void AttachPdfInputEvents()
+    {
+        _pdfAlignmentPageControl.ValueChanged += async ( _, _ ) =>
         {
             if ( _settingPdfAlignment || _livePdfCount == 0 )
                 return;
-            var page = Math.Clamp( ( int ) ( this.FindControl<NumericUpDown>( "StudioPdfAlignmentPage" )!.Value ?? 1 ), 1, _livePdfCount );
+            var page = Math.Clamp( ( int ) ( _pdfAlignmentPageControl.Value ?? 1 ), 1, _livePdfCount );
             if ( page == Session.Project.PdfPage )
                 return;
             Session.Project.PdfPage = page;
@@ -121,11 +135,11 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = ex.Message;
             }
         };
-        this.FindControl<NumericUpDown>( "StudioPdfOffset" )!.ValueChanged += async ( _, _ ) =>
+        _pdfOffsetControl.ValueChanged += async ( _, _ ) =>
         {
             if ( _settingPdfAlignment )
                 return;
-            var offset = ( int ) ( this.FindControl<NumericUpDown>( "StudioPdfOffset" )!.Value ?? 0 );
+            var offset = ( int ) ( _pdfOffsetControl.Value ?? 0 );
             if ( offset == Session.Project.PageMapping.Offset )
                 return;
             CancelSynchronization();
@@ -134,11 +148,11 @@ public sealed partial class StudioWindow
             SaveLabel.Text = UiText.Unsaved;
             await FollowLivePdfAsync();
         };
-        this.FindControl<CheckBox>( "StudioPdfFollow" )!.IsCheckedChanged += ( _, _ ) =>
+        _pdfFollowControl.IsCheckedChanged += ( _, _ ) =>
         {
             if ( _settingPdfAlignment )
                 return;
-            State.FollowPdf = this.FindControl<CheckBox>( "StudioPdfFollow" )!.IsChecked == true;
+            State.FollowPdf = _pdfFollowControl.IsChecked == true;
             if ( !State.FollowPdf )
             {
                 SelectSyncGroup( SyncPanes.Books );
@@ -148,6 +162,10 @@ public sealed partial class StudioWindow
                 SelectSyncGroup( State.EffectiveSyncGroup | SyncPanes.Pdf );
             }
         };
+    }
+
+    private void AttachWorkspaceShortcuts()
+    {
         AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
@@ -163,7 +181,7 @@ public sealed partial class StudioWindow
             true );
         KeyDown += async ( _, e ) =>
         {
-            if ( e.Key == Key.F5 && this.FindControl<TreeView>( "StudioBookTree" )!.IsKeyboardFocusWithin )
+            if ( e.Key == Key.F5 && _bookTreeControl.IsKeyboardFocusWithin )
             {
                 e.Handled = true;
                 await ExecuteAsync( "refresh-outline" );
@@ -178,6 +196,10 @@ public sealed partial class StudioWindow
                 await ExecuteAsync( id );
             }
         };
+    }
+
+    private void AttachProjectLifecycle()
+    {
         Closing += async ( _, e ) =>
         {
             if ( FileWriteInProgress )
@@ -226,8 +248,6 @@ public sealed partial class StudioWindow
             CleanupLiveViews();
             DisposeLivePdf();
         };
-        InitializeToolDocking();
-        _ = RefreshLiveAsync();
     }
 
     internal async Task ExecuteAsync( string id )
@@ -277,385 +297,16 @@ public sealed partial class StudioWindow
 
     private void RegisterCommands()
     {
-        _commandRouter.Register( [ "show-blocking-error" ], async id =>
-        {
-            if ( BlockingFileIssue() is { } block )
-            {
-                await ShowFileBlockAsync( block );
-            }
-            else
-            {
-                GlobalStatus.Text = UiText.NoBlockingSourceOrValidationErrorIsAvailable;
-            }
-        } );
-        _commandRouter.Register( [ "language" ], id =>
-        {
-            var languages = Commands[ "language" ].OfType<Button>().Single();
-            languages.ContextMenu!.Open( languages );
-        } );
-        _commandRouter.Register( [ "element-language", "document-language" ], async id =>
-        {
-            LanguageTask = EditLanguageAsync( id == "document-language" );
-            await LanguageTask;
-        } );
-        _commandRouter.Register( [ "layout-edit", "layout-compare", "layout-pdf", "layout-save", "layout-reset" ], async id =>
-        {
-            await ChangeWorkspaceLayoutAsync( id );
-        } );
+        RegisterFileCommands();
+        RegisterSourceCommands();
+        RegisterWorkspaceCommands();
+        RegisterPdfCommands();
+        RegisterDocumentViewCommands();
+        RegisterComparisonCommands();
+        RegisterStyleCommands();
+        RegisterFindCommands();
+        RegisterSynchronizationCommands();
         _commandRouter.Register( "licenses", () => ShowLicensesAsync() );
-        _commandRouter.Register( [ "modify-style", "new-style" ], async id =>
-        {
-            await EditNamedStyleAsync( id == "new-style" );
-        } );
-        _commandRouter.Register( [ "group-changes-file" ], id =>
-        {
-            State.GroupChangesByFile = !State.GroupChangesByFile;
-            FilterLiveChanges();
-        } );
-        _commandRouter.Register( [ "ignore-whitespace", "ignore-soft-hyphens", "include-hidden" ], async id =>
-        {
-            await ToggleComparisonOptionAsync( id );
-        } );
-        _commandRouter.Register( "compare-main", () => SetComparisonContentAsync( TextScope.MainText ) );
-        _commandRouter.Register( "compare-notes", () => SetComparisonContentAsync( TextScope.Footnotes ) );
-        _commandRouter.Register( "compare-all", () => SetComparisonContentAsync( TextScope.All ) );
-        _commandRouter.Register( [ "theme-light", "theme-dark", "theme-system" ],
-            id =>
-        {
-            var theme = id == "theme-light" ? AppearancePreference.Light : id == "theme-dark" ? AppearancePreference.Dark : AppearancePreference.System;
-            StudioAppearance.Apply( theme );
-            UpdateAppearanceStatus();
-            GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
-            return;
-        } );
-        _commandRouter.Register( [ "paper-theme" ], async id =>
-        {
-            State.DarkPaper = !State.DarkPaper;
-            await RefreshLiveAsync();
-            GlobalStatus.Text = State.DarkPaper ? UiText.DarkDocumentPaper : UiText.LightDocumentPaper;
-        } );
-        _commandRouter.Register( [ "open-original", "open-revision" ],
-            async id =>
-        {
-            var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
-            var input = await PickLiveAsync( side + " book", side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ] : [ "*.epub" ] );
-            if ( input is not null )
-            {
-                await OpenBookFromPathAsync( side, input );
-            }
-        } );
-        _commandRouter.Register( [ "open-pdf" ], async id =>
-        {
-            var pdfPath = await PickLiveAsync( "Original PDF", [ "*.pdf" ] );
-            if ( pdfPath is null )
-                return;
-            await OpenPdfFromPathAsync( pdfPath );
-        } );
-        _commandRouter.Register( [ "three-way" ], async id =>
-        {
-            State.ThreeWay = true;
-            SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( [ "two-way" ], async id =>
-        {
-            State.ThreeWay = false;
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( "pdf-previous", () => MoveLivePdfAsync( - 1 ) );
-        _commandRouter.Register( "pdf-next", () => MoveLivePdfAsync( 1 ) );
-        _commandRouter.Register( [ "verify-pdf" ], id =>
-        {
-            TogglePdfVerification();
-            UpdateSelectedChangeDetails();
-        } );
-        _commandRouter.Register( "pdf-reference-region", () => EditPdfRegionAsync( false ) );
-        _commandRouter.Register( "pdf-clear-region", () => EditPdfRegionAsync( true ) );
-        _commandRouter.Register( "pdf-retry", () => RenderLivePdfAsync() );
-        _commandRouter.Register( "pdf-night-colors", () => TogglePdfNightColorsAsync() );
-        _commandRouter.Register( [ "pdf-fit" ], id =>
-        {
-            _pdfFitPage = false;
-            _pdfFitWidth = true;
-            ApplyLivePdfZoom();
-        } );
-        _commandRouter.Register( [ "pdf-fit-page" ], id =>
-        {
-            _pdfFitPage = true;
-            _pdfFitWidth = false;
-            ApplyLivePdfZoom();
-        } );
-        _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
-            id =>
-        {
-            _pdfFitPage = false;
-            _pdfFitWidth = false;
-            _livePdfZoom = Math.Clamp( _livePdfZoom + ( id == "pdf-zoom-in" ? .25 : - .25 ), .1, 4 );
-            ApplyLivePdfZoom();
-        } );
-        _commandRouter.Register( [ "set-anchor", "remove-anchor" ],
-            async id =>
-        {
-            if ( PdfAnchorUnavailable( id ) is { } anchorReason )
-            {
-                GlobalStatus.Text = anchorReason;
-                return;
-            }
-            CancelSynchronization();
-            var marker = SelectedLiveSourceMarker();
-            if ( id == "remove-anchor" && _pdfSelectedAnchor is { } selectedAnchor )
-            {
-                Session.Project.PageMapping.Anchors.Remove( selectedAnchor );
-                _pdfSelectedAnchor = null;
-                Session.Touch();
-                SaveLabel.Text = UiText.Unsaved;
-                await FollowLivePdfAsync();
-                return;
-            }
-            if ( marker is null || Session.Project.PdfContent.IsDefault )
-            {
-                GlobalStatus.Text = UiText.SelectAnOriginalPageMarkerOrAChangeWith;
-                return;
-            }
-            if ( id == "set-anchor" )
-            {
-                Session.Project.PageMapping.Calibrate( marker, Session.Project.PdfPage );
-            }
-            else
-            {
-                Session.Project.PageMapping.Anchors.RemoveAll( a => a.MarkerKey == marker.Key );
-            }
-
-            Session.Touch();
-            SaveLabel.Text = UiText.Unsaved;
-            await FollowLivePdfAsync();
-        } );
-        _commandRouter.Register( [ "reset-anchors" ],
-            async id =>
-        {
-            CancelSynchronization();
-            Session.Project.PageMapping.Anchors.Clear();
-            Session.Touch();
-            SaveLabel.Text = UiText.Unsaved;
-            await FollowLivePdfAsync();
-        } );
-        _commandRouter.Register( [ "mode-edit" ], async id =>
-        {
-            SetWorkMode( WorkMode.Edit );
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( [ "mode-compare" ], async id =>
-        {
-            SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ) );
-        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ) );
-        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ) );
-        _commandRouter.Register( "format-source", () => FormatSourceAsync() );
-        _commandRouter.Register( "clean-html", () => CleanSourceAsync() );
-        _commandRouter.Register( [ "source-toggle-fold", "source-collapse-folds", "source-expand-folds" ], id =>
-        {
-            ChangeSourceFolding( id );
-        } );
-        _commandRouter.Register( [ "source-go-line", "source-match-bracket", "source-match-tag", "source-open-reference" ], async id =>
-        {
-            SourceNavigationTask = NavigateSourceAsync( id );
-            await SourceNavigationTask;
-        } );
-        _commandRouter.Register( "source-find", () => FindSourceAsync( false ) );
-        _commandRouter.Register( "source-replace", () => FindSourceAsync( true ) );
-        _commandRouter.Register( "source-complete", () => CompleteSourceAsync() );
-        _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], async id =>
-        {
-            await EditSourceStructureAsync( id );
-        } );
-        _commandRouter.Register( "source-view-preferences", () => EditSourceViewAsync() );
-        _commandRouter.Register( "document-view-preferences", () => EditPresentationAsync( false ) );
-        _commandRouter.Register( "reset-document-view", () => EditPresentationAsync( true ) );
-        _commandRouter.Register( [ "pages" ], async id =>
-        {
-            State.Flow = DocumentFlow.Pages;
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( [ "continuous" ], async id =>
-        {
-            State.Flow = DocumentFlow.Continuous;
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( [ "ruler" ],
-            async id =>
-        {
-            if ( State.Editor == EditorView.Code )
-            {
-                GlobalStatus.Text = UiText.TheRulerIsAvailableInDesignOrSplit;
-                return;
-            }
-            State.ShowRuler = !State.ShowRuler;
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ) );
-        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ) );
-        _commandRouter.Register( [ "apply-drafts" ], async id =>
-        {
-            await Session.ApplyDraftsAsync();
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( [ "discard-draft" ],
-            async id =>
-        {
-            var current = Session.Buffers.FirstOrDefault( b => b.Side == State.ActiveSide && b.Path == State.ActivePath );
-            current?.Discard();
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( "undo", () => UndoOrRedoAsync( false ) );
-        _commandRouter.Register( "redo", () => UndoOrRedoAsync( true ) );
-        _commandRouter.Register( [ "move-tab-left", "move-tab-right" ],
-            async id =>
-        {
-            if ( !_pdfFocused && State.ActivePath is { } moving )
-            {
-                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 );
-            }
-        } );
-        _commandRouter.Register( [ "close-document" ],
-            async id =>
-        {
-            if ( !_pdfFocused && State.ActivePath is { } closing )
-            {
-                await CloseDocumentTabAsync( new( State.ActiveSide, closing ) );
-            }
-            else
-            {
-                GlobalStatus.Text = UiText.SelectAnOpenBookDocumentToClose;
-            }
-        } );
-        _commandRouter.Register( "save", () => SaveLiveAsync() );
-        _commandRouter.Register( "export", () => ExportLiveAsync() );
-        _commandRouter.Register( [ "open-project" ], async id =>
-        {
-            var path = await PickLiveAsync( "Open project", [ "*.bookproof" ] );
-            if ( path is null )
-                return;
-            await LoadProjectLiveAsync( path, confirmReplacement: true );
-        } );
-        _commandRouter.Register( [ "stylesheet" ],
-            async id =>
-        {
-            var css = Session.Project.After?.Resources.Keys.FirstOrDefault( p => p.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
-            if ( css is not null )
-            {
-                State.ActiveSide = BookSide.Revision;
-                State.ActivePath = css;
-                State.Scope = BookViewScope.CurrentHtml;
-                State.ViewFor( BookSide.Revision, css ).Editor = EditorView.Code;
-                State.Editor = EditorView.Code;
-                await RefreshLiveAsync();
-            }
-        } );
-        _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ) );
-        _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ) );
-        _commandRouter.Register( [ "accept", "reviewed" ],
-            id =>
-        {
-            if ( _liveChange is not null )
-            {
-                Session.MarkReviewed( _liveChange, id == "accept" || !Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) );
-                FilterLiveChanges();
-                UpdateLiveCorrection();
-                SaveLabel.Text = UiText.Unsaved;
-            }
-        } );
-        _commandRouter.Register( [ "restore", "apply-next" ],
-            async id =>
-        {
-            if ( _liveChange is null || _liveComparison is null )
-                return;
-            var replacement = id == "restore" ? _liveChange.BeforeText : this.FindControl<TextBox>( "StudioAfterChange" )!.Text ?? "";
-            var originalAnchor = _liveChange.BeforeStart;
-            await Session.ReplaceChangeAsync( _liveComparison, _liveChange, replacement );
-            await RefreshLiveAsync();
-            if ( _liveChange is null )
-            {
-                var queue = this.FindControl<ListBox>( "StudioChanges" )!;
-                var items = queue.Items.OfType<TextChange>().ToArray();
-                queue.SelectedItem = items.Where( c => c.BeforeStart >= originalAnchor ).OrderBy( c => c.BeforeStart ).FirstOrDefault() ?? items.LastOrDefault();
-                await SelectedChangeTask;
-            }
-        } );
-        _commandRouter.Register( "find", () => FocusToolAsync( "focus-find" ) );
-        _commandRouter.Register( [ "find-run" ], async id =>
-        {
-            QueueFind( true );
-            await FindTask;
-        } );
-        _commandRouter.Register( "find-next", () => MoveFindAsync( 1 ) );
-        _commandRouter.Register( "find-previous", () => MoveFindAsync( - 1 ) );
-        _commandRouter.Register( "find-selected", () => NavigateFindResultAsync() );
-        _commandRouter.Register( "replace", () => PreviewFindReplacementAsync( false ) );
-        _commandRouter.Register( "replace-all", () => PreviewFindReplacementAsync( true ) );
-        _commandRouter.Register( "undo-replacement", () => UndoFindReplacementAsync() );
-        _commandRouter.Register( "report", () => ExportValidationReportAsync() );
-        _commandRouter.Register( [ "validation" ],
-            async id =>
-        {
-            await _reviewRefresh.RunAsync( async work =>
-            {
-                if ( !await _analysis.PrepareAsync( Session.Project, Session.ChangeVersion, true, work.Token ) || !work.IsCurrent )
-                    return;
-                RenderValidationState();
-                UpdateFileCommands();
-                await FocusToolAsync( "focus-validation" );
-            } );
-        } );
-        _commandRouter.Register( [ "sync" ],
-            id =>
-        {
-            var sync = Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
-            sync.ContextMenu!.Open( sync );
-        } );
-        _commandRouter.Register( [ "sync-books", "sync-pdf-original", "sync-pdf-revision", "sync-all" ], id =>
-        {
-            SelectSyncGroup( SyncGroups.Single( g => g.Id == id ).Group );
-        } );
-        _commandRouter.Register( "sync-locked", () => SetSyncMode( SynchronizationMode.Locked ) );
-        _commandRouter.Register( "sync-manual", () => SetSyncMode( SynchronizationMode.Manual ) );
-        _commandRouter.Register( "sync-now", () => StartSynchronization( true ) );
-        _commandRouter.Register( "split-scroll-link", () => ToggleSplitScrolling() );
-        _commandRouter.Register( "collapse-ribbon", () => SetRibbonCollapsed( !State.RibbonCollapsed ) );
-        _commandRouter.Register( "auto-panels", () => RestoreAutomaticPanels() );
-        _commandRouter.Register( "tool-docking", () => OpenToolDockOptions() );
-        _commandRouter.Register( [ "hide-inspector" ], async id =>
-        {
-            if ( ToolDock is not null )
-            {
-                await ChangeToolDockAsync( "hide", "inspector" );
-            }
-            else
-            {
-                HideInspector();
-            }
-        } );
-        _commandRouter.Register( "balance-source-columns", () => BalanceSourceColumns() );
-        _commandRouter.Register( "focus-source-divider", () => FocusSourceDivider() );
-        _commandRouter.Register( [ "refresh-outline" ], id =>
-        {
-            RefreshBookOutline();
-            GlobalStatus.Text = UiText.BookOutlineRefreshedFromCurrentDrafts;
-        } );
-        _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / 100 ) );
-        _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
-        _commandRouter.RegisterPrefix( "tool:",
-            async id =>
-        {
-            var parts = id.Split( ':', 3 );
-            if ( parts.Length == 3 && ToolDock?.PaneIds.Contains( parts[ 2 ] ) == true )
-            {
-                await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] );
-            }
-        } );
-        _commandRouter.RegisterPrefix( "select-style:", id => ApplySelectedStyleAsync( id[ 13 .. ] ) );
-        _commandRouter.RegisterPrefix( "focus-", FocusToolAsync );
         _commandRouter.VerifyCatalog();
     }
 

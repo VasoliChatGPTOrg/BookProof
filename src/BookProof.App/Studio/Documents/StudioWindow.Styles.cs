@@ -91,16 +91,16 @@ public sealed partial class StudioWindow
     {
         var catalog = Session.Project.After is { } book ? BookStyles.Catalog( book ) : BookStyles.Defaults;
         UpdateStyleInspector();
-        this.FindControl<ContentControl>( "StudioStyleGallery" )!.Content = StyleGalleryContent( catalog );
+        _styleGalleryControl.Content = StyleGalleryContent( catalog );
     }
 
     private void AttachStyleActions()
     {
-        this.FindControl<ComboBox>( "StudioInspectorStyle" )!.SelectionChanged += async ( _, _ ) =>
+        _inspectorStyleControl.SelectionChanged += async ( _, _ ) =>
         {
             if ( _rendering || _updatingStyleControls )
                 return;
-            if ( this.FindControl<ComboBox>( "StudioInspectorStyle" )!.SelectedItem is NamedStyle style )
+            if ( _inspectorStyleControl.SelectedItem is NamedStyle style )
             {
                 await ExecuteAsync( "select-style:" + style.Id );
             }
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow
                 }
             }
 
-            var choice = this.FindControl<ComboBox>( "StudioInspectorStyle" )!;
+            var choice = _inspectorStyleControl;
             var catalog = Session.Project.After is { } revision ? BookStyles.Catalog( revision ) : BookStyles.Defaults;
             choice.ItemsSource = catalog;
             choice.SelectedItem = null;
@@ -178,20 +178,11 @@ public sealed partial class StudioWindow
             var buffer = selection is null ? null : Session.Buffers.FirstOrDefault( b => b.Side == selection.Side && b.Path == selection.Path );
             if ( selection is null || buffer is null || buffer.Revision != selection.Revision || _pdfFocused || State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
             {
-                this.FindControl<TextBlock>( "StudioParagraphSelection" )!.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
-                foreach ( var name in new[]
-                {
-                    "StudioParagraphFont",
-                    "StudioParagraphSize",
-                    "StudioParagraphSpacing",
-                    "StudioParagraphTag"
-                } )
-                {
-                    this.FindControl<TextBlock>( name )!.Text = "—";
-                }
+                _paragraphSelectionControl.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
+                _paragraphFontControl.Text = _paragraphSizeControl.Text = _paragraphSpacingControl.Text = _paragraphTagControl.Text = "—";
 
-                this.FindControl<TextBlock>( "StudioParagraphStructure" )!.Text = UiText.NoParagraphSelected;
-                this.FindControl<TextBox>( "StudioParagraphCss" )!.Text = "";
+                _paragraphStructureControl.Text = UiText.NoParagraphSelected;
+                _paragraphCssControl.Text = "";
                 return;
             }
             var model = SourceLocationModel( buffer );
@@ -219,13 +210,13 @@ public sealed partial class StudioWindow
 
             choice.SelectedItem = catalog.FirstOrDefault( s => s.Id == _selectedStyleId );
             choice.IsEnabled = selection.Side == BookSide.Revision && buffer.Error is null;
-            this.FindControl<TextBlock>( "StudioParagraphSelection" )!.Text = $"{selection.Side} · paragraph {selection.Index + 1}" + ( style is null ? " · no named class" : "" ) + ( inspected != element ? " · element " + inspected.LocalName : "" );
-            this.FindControl<TextBlock>( "StudioParagraphFont" )!.Text = formatting.GetValueOrDefault( "font-family" ) ?? "Inherited";
-            this.FindControl<TextBlock>( "StudioParagraphSize" )!.Text = formatting.GetValueOrDefault( "font-size" ) ?? "Inherited";
-            this.FindControl<TextBlock>( "StudioParagraphSpacing" )!.Text = formatting.GetValueOrDefault( "line-height" ) ?? "Inherited";
-            this.FindControl<TextBlock>( "StudioParagraphTag" )!.Text = element.LocalName;
-            this.FindControl<TextBlock>( "StudioParagraphStructure" )!.Text = string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ) + "\n\nID: " + ( inspected.Id ?? "—" ) + "\nClass: " + inspected.ClassName;
-            this.FindControl<TextBox>( "StudioParagraphCss" )!.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
+            _paragraphSelectionControl.Text = $"{selection.Side} · paragraph {selection.Index + 1}" + ( style is null ? " · no named class" : "" ) + ( inspected != element ? " · element " + inspected.LocalName : "" );
+            _paragraphFontControl.Text = formatting.GetValueOrDefault( "font-family" ) ?? "Inherited";
+            _paragraphSizeControl.Text = formatting.GetValueOrDefault( "font-size" ) ?? "Inherited";
+            _paragraphSpacingControl.Text = formatting.GetValueOrDefault( "line-height" ) ?? "Inherited";
+            _paragraphTagControl.Text = element.LocalName;
+            _paragraphStructureControl.Text = string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ) + "\n\nID: " + ( inspected.Id ?? "—" ) + "\nClass: " + inspected.ClassName;
+            _paragraphCssControl.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
             foreach ( var ( id, view ) in Commands.Where( p => p.Key.StartsWith( "select-style:", StringComparison.Ordinal ) ) )
             {
                 foreach ( var control in view )
@@ -297,5 +288,16 @@ public sealed partial class StudioWindow
 
         await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.SavedStyleReusableCSS, selected.Name, selected.Selector );
+    }
+
+    private const string SelectStylePrefix = "select-style:";
+
+    private void RegisterStyleCommands()
+    {
+        _commandRouter.Register( [ "modify-style", "new-style" ], async id =>
+        {
+            await EditNamedStyleAsync( id == "new-style" );
+        } );
+        _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ) );
     }
 }

@@ -6,6 +6,13 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private NumericUpDown _pdfAlignmentPageControl = null!;
+    private NumericUpDown _pdfOffsetControl = null!;
+    private CheckBox _pdfFollowControl = null!;
+    private ComboBox _pdfMarkersControl = null!;
+    private ListBox _pdfAnchorsControl = null!;
+    private TextBlock _pdfMappingControl = null!;
+
     private sealed record PdfMarkerChoice( PageMarker? Marker, string Label )
     {
         public override string ToString() => Label;
@@ -32,7 +39,7 @@ public sealed partial class StudioWindow
             Margin = new Thickness( 8 )
         };
         var actions = Wrap( Text( UiText.PhysicalPDFPage ),
-            Named( "StudioPdfAlignmentPage", new NumericUpDown
+            _pdfAlignmentPageControl = Named( "StudioPdfAlignmentPage", new NumericUpDown
             {
                 Minimum = 1,
                 Maximum = 1,
@@ -41,7 +48,7 @@ public sealed partial class StudioWindow
                 ShowButtonSpinner = false
             } ),
             Text( UiText.FallbackOffset ),
-            Named( "StudioPdfOffset", new NumericUpDown
+            _pdfOffsetControl = Named( "StudioPdfOffset", new NumericUpDown
             {
                 Minimum = - 10000,
                 Maximum = 10000,
@@ -59,7 +66,7 @@ public sealed partial class StudioWindow
             RowDefinitions = new( "Auto,*" ),
             RowSpacing = 4
         };
-        var markers = Named( "StudioPdfMarkers", new ComboBox
+        var markers = _pdfMarkersControl = Named( "StudioPdfMarkers", new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch,
             MinHeight = 28
@@ -67,7 +74,7 @@ public sealed partial class StudioWindow
         AutomationProperties.SetName( markers, UiText.OriginalEPUBMarkerForPDFCalibration );
         ToolTip.SetTip( markers, UiText.ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument );
         sources.Children.Add( markers );
-        var anchors = Named( "StudioPdfAnchors",
+        var anchors = _pdfAnchorsControl = Named( "StudioPdfAnchors",
             new ListBox
             {
                 MinHeight = 35,
@@ -88,13 +95,13 @@ public sealed partial class StudioWindow
             Spacing = 5,
             Children =
             {
-                Named( "StudioPdfMapping", new TextBlock
+                ( _pdfMappingControl = Named( "StudioPdfMapping", new TextBlock
                 {
                     Text = UiText.NoSourcePageSelected,
                     TextWrapping = TextWrapping.Wrap,
                     FontSize = 12
-                } ),
-                Wrap( Named( "StudioPdfFollow", new CheckBox
+                } ) ),
+                Wrap( _pdfFollowControl = Named( "StudioPdfFollow", new CheckBox
                 {
                     Content = UiText.IncludePDFInSyncGroup,
                     IsChecked = true
@@ -111,7 +118,7 @@ public sealed partial class StudioWindow
 
     private void AttachPdfAlignmentActions()
     {
-        var tabs = this.FindControl<TabControl>( "StudioToolTabs" )!;
+        var tabs = _toolTabsControl;
         tabs.SelectionChanged += ( _, e ) =>
         {
             if ( ReferenceEquals( e.Source, tabs ) && ToolPaneSelected( "pdf-alignment" ) )
@@ -119,20 +126,20 @@ public sealed partial class StudioWindow
                 EnsurePdfAlignmentSpace();
             }
         };
-        AutomationProperties.SetName( this.FindControl<NumericUpDown>( "StudioPdfAlignmentPage" )!, UiText.PhysicalPDFPageForCalibration );
-        AutomationProperties.SetName( this.FindControl<NumericUpDown>( "StudioPdfOffset" )!, UiText.FallbackOffsetForNumericEPUBLabels );
-        this.FindControl<ComboBox>( "StudioPdfMarkers" )!.SelectionChanged += async ( _, _ ) =>
+        AutomationProperties.SetName( _pdfAlignmentPageControl, UiText.PhysicalPDFPageForCalibration );
+        AutomationProperties.SetName( _pdfOffsetControl, UiText.FallbackOffsetForNumericEPUBLabels );
+        _pdfMarkersControl.SelectionChanged += async ( _, _ ) =>
         {
             if ( _updatingPdfMarkers )
                 return;
-            _pdfCalibrationKey = ( this.FindControl<ComboBox>( "StudioPdfMarkers" )!.SelectedItem as PdfMarkerChoice )?.Marker?.Key;
+            _pdfCalibrationKey = ( _pdfMarkersControl.SelectedItem as PdfMarkerChoice )?.Marker?.Key;
             _pdfSelectedAnchor = null;
             RefreshPdfAnchorChoices();
             await FollowLivePdfAsync( false );
         };
-        this.FindControl<ListBox>( "StudioPdfAnchors" )!.SelectionChanged += async ( _, _ ) =>
+        _pdfAnchorsControl.SelectionChanged += async ( _, _ ) =>
         {
-            if ( _updatingPdfMarkers || this.FindControl<ListBox>( "StudioPdfAnchors" )!.SelectedItem is not PdfAnchorChoice choice )
+            if ( _updatingPdfMarkers || _pdfAnchorsControl.SelectedItem is not PdfAnchorChoice choice )
                 return;
             _pdfSelectedAnchor = choice.Anchor;
             _pdfCalibrationKey = choice.Anchor.MarkerKey;
@@ -167,7 +174,7 @@ public sealed partial class StudioWindow
                 _pdfSelectedAnchor = null;
             }
 
-            var markers = this.FindControl<ComboBox>( "StudioPdfMarkers" )!;
+            var markers = _pdfMarkersControl;
             var choices = new List<PdfMarkerChoice> { new( null, "From current original location / selected change" ) };
             choices.AddRange( _liveBaselinePages.Select( p => new PdfMarkerChoice( p, $"EPUB p. {p.Label} · {p.Key}" ) ) );
             if ( _pdfCalibrationKey is not null && choices.All( c => c.Marker?.Key != _pdfCalibrationKey ) )
@@ -178,7 +185,7 @@ public sealed partial class StudioWindow
             markers.ItemsSource = choices;
             markers.SelectedItem = choices.FirstOrDefault( c => c.Marker?.Key == _pdfCalibrationKey ) ?? choices[ ^ 1 ];
             markers.IsEnabled = _liveBaselinePages.Count > 0 && _livePdfCount > 0;
-            var anchors = this.FindControl<ListBox>( "StudioPdfAnchors" )!;
+            var anchors = _pdfAnchorsControl;
             var rows = Session.Project.PageMapping.Anchors.Select( a =>
             {
                 var matches = _liveBaselinePages.Where( p => p.Key == a.MarkerKey ).ToArray();

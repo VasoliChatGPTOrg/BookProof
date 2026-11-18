@@ -9,6 +9,16 @@ internal sealed record FindPanelResult( string Excerpt, string Location, object 
     public override string ToString() => Location + " · " + Excerpt;
 }
 
+internal enum FindScope
+{
+    CurrentDocument, Revision, Changes
+}
+
+internal enum FindRepresentation
+{
+    Raw, Rendered
+}
+
 internal sealed class FindPanel : ToolPanel
 {
     private readonly TextBox _query, _replacement;
@@ -31,9 +41,9 @@ internal sealed class FindPanel : ToolPanel
 
     internal string Replacement => _replacement.Text ?? "";
 
-    internal int Scope => _scope.SelectedIndex;
+    internal FindScope Scope => ( _scope.SelectedItem as ViewChoice<FindScope> )?.Value ?? FindScope.CurrentDocument;
 
-    internal bool Rendered => _representation.SelectedIndex == 1;
+    internal bool Rendered => _representation.SelectedItem is ViewChoice<FindRepresentation> { Value: FindRepresentation.Rendered };
 
     internal SourceSearchOptions Settings => new( _options[ 0 ].IsChecked, _options[ 1 ].IsChecked, _options[ 2 ].IsChecked );
 
@@ -41,20 +51,13 @@ internal sealed class FindPanel : ToolPanel
     {
         RowDefinitions = new( "Auto,Auto,*,Auto" );
         Margin = new Thickness( 8 );
-        _scope = Named( "StudioFindScope", new ComboBox
-        {
-            ItemsSource = new[] { "Current document", "Revision EPUB", "Changes" },
-            SelectedIndex = 0,
-            Width = 155
-        } );
-        AutomationProperties.SetName( _scope, UiText.SearchTarget );
-        _representation = Named( "StudioFindRepresentation", new ComboBox
-        {
-            ItemsSource = new[] { "Raw source", "Rendered text" },
-            SelectedIndex = 0,
-            Width = 140
-        } );
-        AutomationProperties.SetName( _representation, UiText.SearchRepresentation );
+        _scope = Named( "StudioFindScope",
+            Choice( UiText.SearchTarget,
+                new ViewChoice<FindScope>( FindScope.CurrentDocument, UiText.FindCurrentDocument ),
+                new( FindScope.Revision, UiText.FindRevisionEpub ), new( FindScope.Changes, UiText.Changes ) ) );
+        _representation = Named( "StudioFindRepresentation", Choice( UiText.SearchRepresentation,
+            new ViewChoice<FindRepresentation>( FindRepresentation.Raw, UiText.FindRawSource ),
+            new( FindRepresentation.Rendered, UiText.FindRenderedText ) ) );
         ToolTip.SetTip( _representation, UiText.RawSourceSearchesTagsAttributesAndExactSourceCharacters );
         _query = Named( "StudioFind", Field( UiText.Find2, 170 ) );
         _replacement = Named( "StudioReplace", Field( UiText.Replace, 170 ) );
@@ -151,14 +154,14 @@ internal sealed class FindPanel : ToolPanel
         };
     }
 
-    internal void UpdateOptions() => _representation.IsEnabled = _optionsButton.IsEnabled = Scope != 2;
+    internal void UpdateOptions() => _representation.IsEnabled = _optionsButton.IsEnabled = Scope != FindScope.Changes;
 
     internal void FocusQuery() => _query.Focus();
 
     internal void FocusSource( bool replace )
     {
-        _scope.SelectedIndex = 0;
-        _representation.SelectedIndex = 0;
+        _scope.SelectedItem = _scope.Items.OfType<ViewChoice<FindScope>>().Single( choice => choice.Value == FindScope.CurrentDocument );
+        _representation.SelectedItem = _representation.Items.OfType<ViewChoice<FindRepresentation>>().Single( choice => choice.Value == FindRepresentation.Raw );
         if ( replace )
         {
             _replacementTools.IsExpanded = true;

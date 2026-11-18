@@ -502,14 +502,14 @@ public sealed partial class StudioWindow
         _settingPdfAlignment = true;
         try
         {
-            var page = this.FindControl<NumericUpDown>( "StudioPdfAlignmentPage" )!;
+            var page = _pdfAlignmentPageControl;
             page.Maximum = Math.Max( 1, _livePdfCount );
             page.Value = Session.Project.PdfPage;
             page.IsEnabled = _livePdfCount > 0;
-            var offset = this.FindControl<NumericUpDown>( "StudioPdfOffset" )!;
+            var offset = _pdfOffsetControl;
             offset.Value = Session.Project.PageMapping.Offset;
             offset.IsEnabled = _livePdfCount > 0;
-            var follow = this.FindControl<CheckBox>( "StudioPdfFollow" )!;
+            var follow = _pdfFollowControl;
             follow.IsChecked = State.FollowPdf;
             follow.IsEnabled = _livePdfCount > 0;
         }
@@ -527,7 +527,7 @@ public sealed partial class StudioWindow
         if ( _pdfRetired )
             return;
         RefreshPdfAnchorChoices();
-        var label = this.FindControl<TextBlock>( "StudioPdfMapping" )!;
+        var label = _pdfMappingControl;
         var marker = SelectedLiveSourceMarker();
         if ( Session.Project.PdfContent.IsDefault )
         {
@@ -598,5 +598,86 @@ public sealed partial class StudioWindow
         _livePdfBitmap?.Dispose();
         _livePdfBitmap = null;
         PdfRenderer.Dispose();
+    }
+
+    private void RegisterPdfCommands()
+    {
+        _commandRouter.Register( "pdf-previous", () => MoveLivePdfAsync( - 1 ) );
+        _commandRouter.Register( "pdf-next", () => MoveLivePdfAsync( 1 ) );
+        _commandRouter.Register( "verify-pdf", () =>
+        {
+            TogglePdfVerification();
+            UpdateSelectedChangeDetails();
+        } );
+        _commandRouter.Register( "pdf-reference-region", () => EditPdfRegionAsync( false ) );
+        _commandRouter.Register( "pdf-clear-region", () => EditPdfRegionAsync( true ) );
+        _commandRouter.Register( "pdf-retry", () => RenderLivePdfAsync() );
+        _commandRouter.Register( "pdf-night-colors", () => TogglePdfNightColorsAsync() );
+        _commandRouter.Register( "pdf-fit", () =>
+        {
+            _pdfFitPage = false;
+            _pdfFitWidth = true;
+            ApplyLivePdfZoom();
+        } );
+        _commandRouter.Register( "pdf-fit-page", () =>
+        {
+            _pdfFitPage = true;
+            _pdfFitWidth = false;
+            ApplyLivePdfZoom();
+        } );
+        _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
+            id =>
+        {
+            _pdfFitPage = false;
+            _pdfFitWidth = false;
+            _livePdfZoom = Math.Clamp( _livePdfZoom + ( id == "pdf-zoom-in" ? .25 : - .25 ), .1, 4 );
+            ApplyLivePdfZoom();
+        } );
+        _commandRouter.Register( [ "set-anchor", "remove-anchor" ],
+            async id =>
+        {
+            if ( PdfAnchorUnavailable( id ) is { } anchorReason )
+            {
+                GlobalStatus.Text = anchorReason;
+                return;
+            }
+            CancelSynchronization();
+            var marker = SelectedLiveSourceMarker();
+            if ( id == "remove-anchor" && _pdfSelectedAnchor is { } selectedAnchor )
+            {
+                Session.Project.PageMapping.Anchors.Remove( selectedAnchor );
+                _pdfSelectedAnchor = null;
+                Session.Touch();
+                SaveLabel.Text = UiText.Unsaved;
+                await FollowLivePdfAsync();
+                return;
+            }
+            if ( marker is null || Session.Project.PdfContent.IsDefault )
+            {
+                GlobalStatus.Text = UiText.SelectAnOriginalPageMarkerOrAChangeWith;
+                return;
+            }
+            if ( id == "set-anchor" )
+            {
+                Session.Project.PageMapping.Calibrate( marker, Session.Project.PdfPage );
+            }
+            else
+            {
+                Session.Project.PageMapping.Anchors.RemoveAll( a => a.MarkerKey == marker.Key );
+            }
+
+            Session.Touch();
+            SaveLabel.Text = UiText.Unsaved;
+            await FollowLivePdfAsync();
+        } );
+        _commandRouter.Register( "reset-anchors",
+            async () =>
+        {
+            CancelSynchronization();
+            Session.Project.PageMapping.Anchors.Clear();
+            Session.Touch();
+            SaveLabel.Text = UiText.Unsaved;
+            await FollowLivePdfAsync();
+        } );
     }
 }

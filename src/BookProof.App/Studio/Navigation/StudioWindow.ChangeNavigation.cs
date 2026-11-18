@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
     private void UpdateSelectedChangeDetails( string? navigation = null )
     {
         UpdatePdfVerificationControls();
-        var label = this.FindControl<TextBlock>( "StudioSelectedChangeDetails" )!;
+        var label = _selectedChangeDetailsControl;
         var change = _liveChange;
         var comparison = _liveComparison;
         if ( change is null || comparison is null )

@@ -449,4 +449,21 @@ public sealed partial class StudioWindow
             }
         }
     }
+
+    private void RegisterSynchronizationCommands()
+    {
+        _commandRouter.Register( "sync",
+            () =>
+        {
+            var sync = Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
+            sync.ContextMenu!.Open( sync );
+        } );
+        _commandRouter.Register( [ "sync-books", "sync-pdf-original", "sync-pdf-revision", "sync-all" ], id =>
+        {
+            SelectSyncGroup( SyncGroups.Single( g => g.Id == id ).Group );
+        } );
+        _commandRouter.Register( "sync-locked", () => SetSyncMode( SynchronizationMode.Locked ) );
+        _commandRouter.Register( "sync-manual", () => SetSyncMode( SynchronizationMode.Manual ) );
+        _commandRouter.Register( "sync-now", () => StartSynchronization( true ) );
+    }
 }

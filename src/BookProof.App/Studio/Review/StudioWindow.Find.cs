@@ -9,7 +9,10 @@ public sealed partial class StudioWindow
     private readonly DocumentSearch _search;
     private FindPanel _findPanel = null!;
     private bool _navigatingFind, _syncingChangeSearch;
-    private string? _findContext;
+
+    private readonly record struct SearchContext( long Version, BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings );
+
+    private SearchContext? _findContext;
     private string? _findAppliedChangeQuery;
 
     private EditingSession? _findSession => _search.Current?.Session;
@@ -31,7 +34,7 @@ public sealed partial class StudioWindow
     private void AttachFindActions()
     {
         _findPanel.Attach( () => QueueFind( true ), ExecuteAsync );
-        var tabs = this.FindControl<TabControl>( "StudioToolTabs" )!;
+        var tabs = _toolTabsControl;
         tabs.SelectionChanged += ( _, e ) =>
         {
             if ( ReferenceEquals( e.Source, tabs ) && ToolPaneSelected( "find" ) )
@@ -40,17 +43,17 @@ public sealed partial class StudioWindow
                 QueueFind( true );
             }
         };
-        this.FindControl<ComboBox>( "StudioReviewFilter" )!.SelectionChanged += ( _, _ ) =>
+        _changesPanel.Filter.SelectionChanged += ( _, _ ) =>
         {
-            if ( _findPanel.Scope == 2 )
+            if ( _findPanel.Scope == FindScope.Changes )
             {
                 QueueFind( true );
             }
         };
-        this.FindControl<TextBox>( "StudioChangeSearch" )!.TextChanged += ( _, _ ) =>
+        _changesPanel.Query.TextChanged += ( _, _ ) =>
         {
-            var text = this.FindControl<TextBox>( "StudioChangeSearch" )!.Text ?? "";
-            if ( _findPanel.Scope != 2 || _syncingChangeSearch || text == _findAppliedChangeQuery )
+            var text = _changesPanel.Query.Text ?? "";
+            if ( _findPanel.Scope != FindScope.Changes || _syncingChangeSearch || text == _findAppliedChangeQuery )
                 return;
             _findAppliedChangeQuery = text;
             _findPanel.Query = text;
@@ -67,7 +70,7 @@ public sealed partial class StudioWindow
             true );
     }
 
-    private string FindContext => Session.ChangeVersion + ":" + State.ActiveSide + ":" + State.ActivePath + ":" + State.PdfFocused + ":" + _findPanel.Scope + ":" + _findPanel.Rendered + ":" + _findPanel.Settings;
+    private SearchContext FindContext => new( Session.ChangeVersion, State.ActiveSide, State.ActivePath, State.PdfFocused, _findPanel.Scope, _findPanel.Rendered, _findPanel.Settings );
 
     private void CancelFind()
     => _findWork.Cancel();
@@ -95,13 +98,13 @@ public sealed partial class StudioWindow
             var query = _findPanel.Query;
             if ( query.Length == 0 )
             {
-                if ( _findPanel.Scope == 2 )
+                if ( _findPanel.Scope == FindScope.Changes )
                 {
                     _findAppliedChangeQuery = "";
                     _syncingChangeSearch = true;
                     try
                     {
-                        this.FindControl<TextBox>( "StudioChangeSearch" )!.Text = "";
+                        _changesPanel.Query.Text = "";
                         FilterLiveChanges();
                     }
                     finally
@@ -109,9 +112,9 @@ public sealed partial class StudioWindow
                         _syncingChangeSearch = false;
                     }
                 }
-                var targetCaption = _findPanel.Scope == 2 ? "Changes" : _findPanel.Scope == 1 ? "Revision EPUB" : "Current document · " + State.ActiveSide + " · " + ( State.ActivePath ?? "no book selected" );
+                var targetCaption = _findPanel.Scope == FindScope.Changes ? "Changes" : _findPanel.Scope == FindScope.Revision ? "Revision EPUB" : "Current document · " + State.ActiveSide + " · " + ( State.ActivePath ?? "no book selected" );
                 _findPanel.ShowResults( [],
-                    targetCaption + " · enter text. " + ( _findPanel.Scope == 2 ? "Committed change excerpt" : _findPanel.Rendered ? "Rendered proofreading text" : "Raw-source" ) + " search · " + ( _findPanel.Scope == 2 ? "Ignore case" : _findPanel.Settings.Description ) );
+                    targetCaption + " · enter text. " + ( _findPanel.Scope == FindScope.Changes ? "Committed change excerpt" : _findPanel.Rendered ? "Rendered proofreading text" : "Raw-source" ) + " search · " + ( _findPanel.Scope == FindScope.Changes ? "Ignore case" : _findPanel.Settings.Description ) );
                 return;
             }
             await Task.Delay( Options.Timing.FindMilliseconds, ct );
@@ -119,7 +122,7 @@ public sealed partial class StudioWindow
             var scope = _findPanel.Scope;
             var rendered = _findPanel.Rendered;
             var settings = _findPanel.Settings;
-            if ( scope == 2 )
+            if ( scope == FindScope.Changes )
             {
                 if ( _liveComparison is null )
                 {
@@ -130,16 +133,16 @@ public sealed partial class StudioWindow
                 _syncingChangeSearch = true;
                 try
                 {
-                    this.FindControl<TextBox>( "StudioChangeSearch" )!.Text = query;
+                    _changesPanel.Query.Text = query;
                     FilterLiveChanges();
                 }
                 finally
                 {
                     _syncingChangeSearch = false;
                 }
-                var changes = this.FindControl<ListBox>( "StudioChanges" )!.Items.OfType<TextChange>().Select( c =>
+                var changes = _changesPanel.Results.Items.OfType<TextChange>().Select( c =>
                     new FindPanelResult( c.BeforeText + " → " + c.AfterText, $"Change {c.Number} · {c.Kind} · {ContentScopeLabel( Session.Project.Options.Scope )}", c ) ).ToArray();
-                var filter = this.FindControl<ComboBox>( "StudioReviewFilter" )!.SelectedItem;
+                var filter = _changesPanel.Filter.SelectedItem;
                 ct.ThrowIfCancellationRequested();
                 _search.Current = new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), "Changes", [] );
                 _findPanel.ShowResults( changes, $"Changes · {filter} filter · {changes.Length} results · excerpts from committed comparison" );
@@ -206,7 +209,7 @@ public sealed partial class StudioWindow
         {
             if ( result.Target is TextChange change )
             {
-                var current = this.FindControl<ListBox>( "StudioChanges" )!.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
+                var current = _changesPanel.Results.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
                 if ( current is null )
                 {
                     QueueFind( true );
@@ -214,7 +217,7 @@ public sealed partial class StudioWindow
                     return;
                 }
                 await FocusToolAsync( "focus-changes" );
-                this.FindControl<ListBox>( "StudioChanges" )!.SelectedItem = current;
+                _changesPanel.Results.SelectedItem = current;
                 return;
             }
             if ( result.Target is not SourceSearchMatch hit )
@@ -451,5 +454,21 @@ public sealed partial class StudioWindow
         {
             control.IsEnabled = _replacementUndo is not null;
         }
+    }
+
+    private void RegisterFindCommands()
+    {
+        _commandRouter.Register( "find", () => FocusToolAsync( "focus-find" ) );
+        _commandRouter.Register( "find-run", async () =>
+        {
+            QueueFind( true );
+            await FindTask;
+        } );
+        _commandRouter.Register( "find-next", () => MoveFindAsync( 1 ) );
+        _commandRouter.Register( "find-previous", () => MoveFindAsync( - 1 ) );
+        _commandRouter.Register( "find-selected", () => NavigateFindResultAsync() );
+        _commandRouter.Register( "replace", () => PreviewFindReplacementAsync( false ) );
+        _commandRouter.Register( "replace-all", () => PreviewFindReplacementAsync( true ) );
+        _commandRouter.Register( "undo-replacement", () => UndoFindReplacementAsync() );
     }
 }

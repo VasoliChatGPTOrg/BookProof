@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
             "export" or "modify-style" or "new-style" or "mode-edit" => after is null ? UiText.OpenARevisionEPUBFirst : null,
             "stylesheet" => after?.Resources.Keys.Any( p => p.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) ) != true ? UiText.ThisRevisionHasNoStylesheetResource : null,
             "compare-main" or "compare-notes" or "compare-all" or "ignore-whitespace" or "ignore-soft-hyphens" or "include-hidden" => !both ? UiText.OpenAnOriginalAndRevisionToCompareContent : null,
-            "previous" or "next" => this.FindControl<ListBox>( "StudioChanges" )!.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null,
+            "previous" or "next" => _changesPanel.Results.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null,
             "accept" or "restore" or "apply-next" or "reviewed" => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null,
             "view-code" or "continuous" or "current-html" or "entire-epub" => _pdfFocused || book is null ? UiText.SelectABookSourceFirst : null,
             "source-view-preferences" => _pdfFocused || book is null || !WorkspaceState.IsTextResource( book, State.ActivePath ) ? UiText.SelectATextualBookResourceFirst : null,
@@ -161,7 +161,7 @@ public sealed partial class StudioWindow
         {
             State.NavigatorPinned = true;
             ApplyResponsiveWorkspace();
-            tabs = this.FindControl<TabControl>( "StudioNavigator" )!;
+            tabs = _navigatorControl;
             tabs.SelectedIndex = id == "focus-book" ? 1 : 0;
         }
         else if ( id == "focus-inspector" )
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow
             State.InspectorHidden = false;
             State.InspectorPinned = true;
             ApplyResponsiveWorkspace();
-            tabs = this.FindControl<TabControl>( "StudioInspectorTabs" )!;
+            tabs = _inspectorTabsControl;
         }
         else
         {
@@ -179,7 +179,7 @@ public sealed partial class StudioWindow
                 await RefreshLiveAsync();
             }
             ShowBottomTools();
-            tabs = this.FindControl<TabControl>( "StudioToolTabs" )!;
+            tabs = _toolTabsControl;
             tabs.SelectedIndex = id switch
             {
                 "focus-correction" => 0,

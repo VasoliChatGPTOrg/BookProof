@@ -9,6 +9,8 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private ContentControl _styleGalleryControl = null!;
+
     private Control BuildRibbon()
     {
         Ribbon = Named( "StudioRibbon", new TabControl
@@ -123,7 +125,7 @@ public sealed partial class StudioWindow
 
     private Control BuildStyleGallery()
     {
-        var gallery = Named( "StudioStyleGallery", new ContentControl() );
+        var gallery = _styleGalleryControl = Named( "StudioStyleGallery", new ContentControl() );
         gallery.Content = StyleGalleryContent( BookStyles.Defaults );
         return gallery;
     }

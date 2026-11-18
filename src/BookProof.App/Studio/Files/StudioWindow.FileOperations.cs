@@ -527,8 +527,7 @@ public sealed partial class StudioWindow
             }
             else if ( _analysis.Validation.FirstError is { } problem )
             {
-                this.FindControl<ComboBox>( "StudioProblemFilter" )!.SelectedIndex = 1;
-                this.FindControl<ListBox>( "StudioProblems" )!.SelectedItem = problem;
+                _problems.SelectError( problem );
                 if ( problem.Source is not null )
                 {
                     ProblemNavigationTask = NavigateProblemAsync( problem );
@@ -637,5 +636,47 @@ public sealed partial class StudioWindow
             control.Classes.Set( "studio-file-error", _reportFailure is not null );
             Describe( control, "Export validation JSON report", help );
         }
+    }
+
+    private void RegisterFileCommands()
+    {
+        _commandRouter.Register( "show-blocking-error", async () =>
+        {
+            if ( BlockingFileIssue() is { } block )
+            {
+                await ShowFileBlockAsync( block );
+            }
+            else
+            {
+                GlobalStatus.Text = UiText.NoBlockingSourceOrValidationErrorIsAvailable;
+            }
+        } );
+        _commandRouter.Register( [ "open-original", "open-revision" ],
+            async id =>
+        {
+            var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
+            var input = await PickLiveAsync( side + " book", side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ] : [ "*.epub" ] );
+            if ( input is not null )
+            {
+                await OpenBookFromPathAsync( side, input );
+            }
+        } );
+        _commandRouter.Register( "open-pdf", async () =>
+        {
+            var pdfPath = await PickLiveAsync( "Original PDF", [ "*.pdf" ] );
+            if ( pdfPath is null )
+                return;
+            await OpenPdfFromPathAsync( pdfPath );
+        } );
+        _commandRouter.Register( "save", () => SaveLiveAsync() );
+        _commandRouter.Register( "export", () => ExportLiveAsync() );
+        _commandRouter.Register( "open-project", async () =>
+        {
+            var path = await PickLiveAsync( "Open project", [ "*.bookproof" ] );
+            if ( path is null )
+                return;
+            await LoadProjectLiveAsync( path, confirmReplacement: true );
+        } );
+        _commandRouter.Register( "report", () => ExportValidationReportAsync() );
     }
 }

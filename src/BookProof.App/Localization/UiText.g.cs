@@ -21,6 +21,8 @@ internal static partial class UiText
 
     internal static string AlignLeft => Get();
 
+    internal static string AllChangesFilter => Get();
+
     internal static string AllParagraphStyles => Get();
 
     internal static string AllSeverities => Get();
@@ -91,7 +93,21 @@ internal static partial class UiText
 
     internal static string Change1Of24OCRCorrection => Get();
 
+    internal static string ChangeAdded => Get();
+
+    internal static string ChangeChanged => Get();
+
+    internal static string ChangeFileCaption => Get();
+
+    internal static string ChangeGroupMany => Get();
+
+    internal static string ChangeGroupOne => Get();
+
     internal static string ChangeNavigationFailedMessage => Get();
+
+    internal static string ChangeRemoved => Get();
+
+    internal static string ChangeUnknownResource => Get();
 
     internal static string Changes => Get();
 
@@ -175,7 +191,17 @@ internal static partial class UiText
 
     internal static string ComparisonContentCommittedSources => Get();
 
+    internal static string ComparisonCurrentHelp => Get();
+
+    internal static string ComparisonDraftsPendingHelp => Get();
+
+    internal static string ComparisonDraftsPendingSuffix => Get();
+
     internal static string ComparisonOptionsUpdatedCommittedSourcesDraftsRetained => Get();
+
+    internal static string ComparisonStaleHelp => Get();
+
+    internal static string ComparisonStaleSuffix => Get();
 
     internal static string CompleteXHTMLNamesClassesIDsLinksAndResources => Get();
 
@@ -347,13 +373,21 @@ internal static partial class UiText
 
     internal static string Find2 => Get();
 
+    internal static string FindCurrentDocument => Get();
+
     internal static string FindInCurrentRawSource => Get();
 
     internal static string FindInEPUB => Get();
 
     internal static string FindInEPUBPanel => Get();
 
+    internal static string FindRawSource => Get();
+
+    internal static string FindRenderedText => Get();
+
     internal static string FindResults => Get();
+
+    internal static string FindRevisionEpub => Get();
 
     internal static string FindingThePairedSourceTagOrBracket => Get();
 
@@ -735,6 +769,8 @@ internal static partial class UiText
 
     internal static string PdfOriginalColors => Get();
 
+    internal static string PendingChangesFilter => Get();
+
     internal static string PhysicalPDFPage => Get();
 
     internal static string PhysicalPDFPageForCalibration => Get();
@@ -879,9 +915,15 @@ internal static partial class UiText
 
     internal static string Reviewed => Get();
 
+    internal static string ReviewedChangesFilter => Get();
+
+    internal static string ReviewedCount => Get();
+
     internal static string ReviewedEPUBExportedProjectSaveIsSeparate => Get();
 
     internal static string ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved => Get();
+
+    internal static string ReviewedProgress => Get();
 
     internal static string Revision => Get();
 
@@ -988,6 +1030,14 @@ internal static partial class UiText
     internal static string SetUpdateAnchor => Get();
 
     internal static string Settings => Get();
+
+    internal static string ShortcutAltPrefix => Get();
+
+    internal static string ShortcutCommandPrefix => Get();
+
+    internal static string ShortcutInBookSuffix => Get();
+
+    internal static string ShortcutShiftPrefix => Get();
 
     internal static string ShowAndLoadAtLeastTwoSelectedSourcesTo => Get();
 
@@ -1334,6 +1384,8 @@ internal static partial class UiText
     internal static string View => Get();
 
     internal static string ViewPixels => Get();
+
+    internal static string VisibleChangeCount => Get();
 
     internal static string WaitForTheCurrentDocumentOrFileOperation => Get();
 

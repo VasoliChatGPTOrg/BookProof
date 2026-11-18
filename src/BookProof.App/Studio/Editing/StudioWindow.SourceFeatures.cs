@@ -17,6 +17,9 @@ internal sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, 
 
 public sealed partial class StudioWindow
 {
+    private ListBox _sourceDiagnosticsControl = null!;
+    private StackPanel _sourceDiagnosticsPanelControl = null!;
+
     internal readonly Dictionary<TextEditor, SourceEditorFeatures> SourceFeatures = [];
 
     private void AttachSourceFeatures( TextEditor editor, SourceBuffer buffer, string? syntax )
@@ -107,7 +110,7 @@ public sealed partial class StudioWindow
 
     private Control BuildSourceDiagnostics()
     {
-        var list = Named( "StudioSourceDiagnostics",
+        var list = _sourceDiagnosticsControl = Named( "StudioSourceDiagnostics",
             new ListBox
             {
                 MaxHeight = 150,
@@ -135,7 +138,7 @@ public sealed partial class StudioWindow
                 DiagnosticNavigationTask = NavigateSourceDiagnosticAsync( row );
             }
         };
-        return Named( "StudioSourceDiagnosticsPanel",
+        return _sourceDiagnosticsPanelControl = Named( "StudioSourceDiagnosticsPanel",
             new StackPanel
             {
                 IsVisible = false,
@@ -154,7 +157,7 @@ public sealed partial class StudioWindow
 
     private void UpdateSourceDiagnostics()
     {
-        var list = this.FindControl<ListBox>( "StudioSourceDiagnostics" )!;
+        var list = _sourceDiagnosticsControl;
         var old = list.SelectedItem as SourceDiagnosticRow;
         var rows = Session.Buffers.Where( b => b.Diagnostic is not null ).OrderBy( b => b.Path, StringComparer.Ordinal ).Select( b => new SourceDiagnosticRow( b, b.Draft, b.Diagnostic!, b.Modified ) ).ToArray();
         _settingSourceDiagnostics = true;
@@ -167,7 +170,7 @@ public sealed partial class StudioWindow
         {
             _settingSourceDiagnostics = false;
         }
-        this.FindControl<StackPanel>( "StudioSourceDiagnosticsPanel" )!.IsVisible = rows.Length > 0;
+        _sourceDiagnosticsPanelControl.IsVisible = rows.Length > 0;
     }
 
     internal async Task NavigateSourceDiagnosticAsync( SourceDiagnosticRow row )

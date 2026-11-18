@@ -128,4 +128,40 @@ public sealed partial class StudioWindow
         }
         UpdateZoomStatus();
     }
+
+    private void RegisterDocumentViewCommands()
+    {
+        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ) );
+        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ) );
+        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ) );
+        _commandRouter.Register( "source-view-preferences", () => EditSourceViewAsync() );
+        _commandRouter.Register( "document-view-preferences", () => EditPresentationAsync( false ) );
+        _commandRouter.Register( "reset-document-view", () => EditPresentationAsync( true ) );
+        _commandRouter.Register( "pages", async () =>
+        {
+            State.Flow = DocumentFlow.Pages;
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "continuous", async () =>
+        {
+            State.Flow = DocumentFlow.Continuous;
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "ruler",
+            async () =>
+        {
+            if ( State.Editor == EditorView.Code )
+            {
+                GlobalStatus.Text = UiText.TheRulerIsAvailableInDesignOrSplit;
+                return;
+            }
+            State.ShowRuler = !State.ShowRuler;
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ) );
+        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ) );
+        _commandRouter.Register( "split-scroll-link", () => ToggleSplitScrolling() );
+        _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / 100 ) );
+        _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
+    }
 }

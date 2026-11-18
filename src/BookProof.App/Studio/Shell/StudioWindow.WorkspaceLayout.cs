@@ -16,8 +16,8 @@ public sealed partial class StudioWindow
 
     private void InitializeToolDocking()
     {
-        var navigation = this.FindControl<TabControl>( "StudioNavigator" )!;
-        var bottom = this.FindControl<TabControl>( "StudioToolTabs" )!;
+        var navigation = _navigatorControl;
+        var bottom = _toolTabsControl;
         var navTabs = navigation.Items.OfType<TabItem>().ToArray();
         var bottomTabs = bottom.Items.OfType<TabItem>().ToArray();
         var inspectorContent = InspectorHost.Content;
@@ -106,7 +106,7 @@ public sealed partial class StudioWindow
         StartDockScreenTracking();
     }
 
-    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == "find" && this.FindControl<TabControl>( "StudioToolTabs" )!.SelectedIndex == 2 );
+    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == "find" && _toolTabsControl.SelectedIndex == 2 );
 
     private void SelectNavigatorTool( int index ) => SelectToolPane( NavigatorToolIds[ Math.Clamp( index, 0, 1 ) ], false );
 
@@ -119,13 +119,13 @@ public sealed partial class StudioWindow
             var nav = Array.IndexOf( NavigatorToolIds, id );
             if ( nav >= 0 )
             {
-                this.FindControl<TabControl>( "StudioNavigator" )!.SelectedIndex = nav;
+                _navigatorControl.SelectedIndex = nav;
             }
 
             var bottom = Array.IndexOf( BottomToolIds, id );
             if ( bottom >= 0 )
             {
-                this.FindControl<TabControl>( "StudioToolTabs" )!.SelectedIndex = bottom;
+                _toolTabsControl.SelectedIndex = bottom;
             }
 
             return;
@@ -410,9 +410,9 @@ public sealed partial class StudioWindow
             InspectorWidth = Width( 4, _inspectorPanelWidth, 250 ),
             BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value : State.ToolLayout?.BottomHeight ?? 150,
             BottomVisible = BottomHost.IsVisible,
-            NavigatorTab = ToolDock is null ? this.FindControl<TabControl>( "StudioNavigator" )!.SelectedIndex : _lastNavigatorTool,
-            InspectorTab = this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex,
-            ToolTab = ToolDock is null ? this.FindControl<TabControl>( "StudioToolTabs" )!.SelectedIndex : _lastBottomTool
+            NavigatorTab = ToolDock is null ? _navigatorControl.SelectedIndex : _lastNavigatorTool,
+            InspectorTab = _inspectorTabsControl.SelectedIndex,
+            ToolTab = ToolDock is null ? _toolTabsControl.SelectedIndex : _lastBottomTool
         } );
         if ( !_restoringToolLayout )
         {
@@ -435,7 +435,7 @@ public sealed partial class StudioWindow
         Body.ColumnDefinitions[ 0 ].Width = _navigatorPanelWidth;
         Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
         SelectNavigatorTool( tools.NavigatorTab );
-        this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex = tools.InspectorTab;
+        _inspectorTabsControl.SelectedIndex = tools.InspectorTab;
         SelectBottomTool( State.Mode == WorkMode.Edit && tools.ToolTab == 0 ? 1 : tools.ToolTab );
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = tools.BottomVisible;
@@ -652,5 +652,100 @@ public sealed partial class StudioWindow
         State.NavigatorPinned = State.InspectorPinned = State.InspectorHidden = false;
         ApplyResponsiveWorkspace();
         GlobalStatus.Text = UiText.AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands;
+    }
+
+    private void RegisterWorkspaceCommands()
+    {
+        _commandRouter.Register( [ "layout-edit", "layout-compare", "layout-pdf", "layout-save", "layout-reset" ], async id =>
+        {
+            await ChangeWorkspaceLayoutAsync( id );
+        } );
+        _commandRouter.Register( [ "theme-light", "theme-dark", "theme-system" ],
+            id =>
+        {
+            var theme = id == "theme-light" ? AppearancePreference.Light : id == "theme-dark" ? AppearancePreference.Dark : AppearancePreference.System;
+            StudioAppearance.Apply( theme );
+            UpdateAppearanceStatus();
+            GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
+            return;
+        } );
+        _commandRouter.Register( "paper-theme", async () =>
+        {
+            State.DarkPaper = !State.DarkPaper;
+            await RefreshLiveAsync();
+            GlobalStatus.Text = State.DarkPaper ? UiText.DarkDocumentPaper : UiText.LightDocumentPaper;
+        } );
+        _commandRouter.Register( "three-way", async () =>
+        {
+            State.ThreeWay = true;
+            SetWorkMode( WorkMode.Compare );
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "two-way", async () =>
+        {
+            State.ThreeWay = false;
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "mode-edit", async () =>
+        {
+            SetWorkMode( WorkMode.Edit );
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "mode-compare", async () =>
+        {
+            SetWorkMode( WorkMode.Compare );
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( [ "move-tab-left", "move-tab-right" ],
+            async id =>
+        {
+            if ( !_pdfFocused && State.ActivePath is { } moving )
+            {
+                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 );
+            }
+        } );
+        _commandRouter.Register( "close-document",
+            async () =>
+        {
+            if ( !_pdfFocused && State.ActivePath is { } closing )
+            {
+                await CloseDocumentTabAsync( new( State.ActiveSide, closing ) );
+            }
+            else
+            {
+                GlobalStatus.Text = UiText.SelectAnOpenBookDocumentToClose;
+            }
+        } );
+        _commandRouter.Register( "collapse-ribbon", () => SetRibbonCollapsed( !State.RibbonCollapsed ) );
+        _commandRouter.Register( "auto-panels", () => RestoreAutomaticPanels() );
+        _commandRouter.Register( "tool-docking", () => OpenToolDockOptions() );
+        _commandRouter.Register( "hide-inspector", async () =>
+        {
+            if ( ToolDock is not null )
+            {
+                await ChangeToolDockAsync( "hide", "inspector" );
+            }
+            else
+            {
+                HideInspector();
+            }
+        } );
+        _commandRouter.Register( "balance-source-columns", () => BalanceSourceColumns() );
+        _commandRouter.Register( "focus-source-divider", () => FocusSourceDivider() );
+        _commandRouter.Register( "refresh-outline", () =>
+        {
+            RefreshBookOutline();
+            GlobalStatus.Text = UiText.BookOutlineRefreshedFromCurrentDrafts;
+        } );
+        _commandRouter.RegisterPrefix( "tool:",
+            async id =>
+        {
+            var parts = id.Split( ':', 3 );
+            if ( parts.Length == 3 && ToolDock?.PaneIds.Contains( parts[ 2 ] ) == true )
+            {
+                await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] );
+            }
+        } );
+        _commandRouter.RegisterPrefix( "focus-", FocusToolAsync );
     }
 }

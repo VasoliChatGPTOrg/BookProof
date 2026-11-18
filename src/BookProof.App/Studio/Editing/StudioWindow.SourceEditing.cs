@@ -465,4 +465,64 @@ public sealed partial class StudioWindow
         UpdateStyleInspector();
         GlobalStatus.Text = UiText.Format( UiText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, ( document ? "Current HTML document" : "Element <" + target.Name + ">" ) );
     }
+
+    private void RegisterSourceCommands()
+    {
+        _commandRouter.Register( "language", () =>
+        {
+            var languages = Commands[ "language" ].OfType<Button>().Single();
+            languages.ContextMenu!.Open( languages );
+        } );
+        _commandRouter.Register( [ "element-language", "document-language" ], async id =>
+        {
+            LanguageTask = EditLanguageAsync( id == "document-language" );
+            await LanguageTask;
+        } );
+        _commandRouter.Register( "format-source", () => FormatSourceAsync() );
+        _commandRouter.Register( "clean-html", () => CleanSourceAsync() );
+        _commandRouter.Register( [ "source-toggle-fold", "source-collapse-folds", "source-expand-folds" ], id =>
+        {
+            ChangeSourceFolding( id );
+        } );
+        _commandRouter.Register( [ "source-go-line", "source-match-bracket", "source-match-tag", "source-open-reference" ], async id =>
+        {
+            SourceNavigationTask = NavigateSourceAsync( id );
+            await SourceNavigationTask;
+        } );
+        _commandRouter.Register( "source-find", () => FindSourceAsync( false ) );
+        _commandRouter.Register( "source-replace", () => FindSourceAsync( true ) );
+        _commandRouter.Register( "source-complete", () => CompleteSourceAsync() );
+        _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], async id =>
+        {
+            await EditSourceStructureAsync( id );
+        } );
+        _commandRouter.Register( "apply-drafts", async () =>
+        {
+            await Session.ApplyDraftsAsync();
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "discard-draft",
+            async () =>
+        {
+            var current = Session.Buffers.FirstOrDefault( b => b.Side == State.ActiveSide && b.Path == State.ActivePath );
+            current?.Discard();
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "undo", () => UndoOrRedoAsync( false ) );
+        _commandRouter.Register( "redo", () => UndoOrRedoAsync( true ) );
+        _commandRouter.Register( "stylesheet",
+            async () =>
+        {
+            var css = Session.Project.After?.Resources.Keys.FirstOrDefault( p => p.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
+            if ( css is not null )
+            {
+                State.ActiveSide = BookSide.Revision;
+                State.ActivePath = css;
+                State.Scope = BookViewScope.CurrentHtml;
+                State.ViewFor( BookSide.Revision, css ).Editor = EditorView.Code;
+                State.Editor = EditorView.Code;
+                await RefreshLiveAsync();
+            }
+        } );
+    }
 }

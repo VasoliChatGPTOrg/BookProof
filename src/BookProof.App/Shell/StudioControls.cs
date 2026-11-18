@@ -5,6 +5,11 @@ using Avalonia.Layout;
 
 namespace BookProof.App.Shell;
 
+internal sealed record ViewChoice<T>( T Value, string Caption )
+{
+    public override string ToString() => Caption;
+}
+
 internal static class StudioControls
 {
     internal static void Describe( Control control, string? name )
@@ -63,7 +68,11 @@ internal static class StudioControls
         return t;
     }
 
-    internal static ComboBox Choice( string label, params string[] values )
+    internal static ComboBox Choice( string label, params string[] values ) => ChoiceItems( label, values );
+
+    internal static ComboBox Choice<T>( string label, params ViewChoice<T>[] values ) => ChoiceItems( label, values );
+
+    private static ComboBox ChoiceItems( string label, System.Collections.IEnumerable values )
     {
         var box = new ComboBox
         {

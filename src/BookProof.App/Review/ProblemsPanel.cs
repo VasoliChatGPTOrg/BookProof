@@ -170,6 +170,12 @@ internal sealed class ProblemsPanel : ToolPanel
         return block;
     }
 
+    internal void SelectError( InspectionRow row )
+    {
+        _filter.SelectedItem = _filter.Items.OfType<SeverityFilter>().Single( filter => filter.Level == FindingLevel.Error );
+        _list.SelectedItem = row;
+    }
+
     internal void Show( ValidationCheck check, bool hasRevision )
     {
         _check = check;

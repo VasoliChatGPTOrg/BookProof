@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Controls.Templates;
 
 namespace BookProof.App;
 
@@ -23,93 +22,18 @@ public sealed partial class StudioWindow
 
     private void UpdateWorkModeControls()
     {
-        this.FindControl<TabItem>( "StudioCorrectionTab" )!.IsVisible = State.Mode == WorkMode.Compare;
-        var tools = this.FindControl<TabControl>( "StudioToolTabs" )!;
+        _correctionTabControl.IsVisible = State.Mode == WorkMode.Compare;
+        var tools = _toolTabsControl;
         if ( State.Mode == WorkMode.Edit && ( ToolDock?.IsSelected( "correction" ) ?? tools.SelectedIndex == 0 ) )
         {
             SelectBottomTool( 1 );
         }
     }
 
-    private readonly Dictionary<TextChange, string> _changeGroupHeaders = [];
-
-    private string ChangeFile( TextChange change )
-    {
-        var before = _liveComparison?.Before.BlockAt( change.BeforeStart )?.Document;
-        var after = _liveComparison?.After.BlockAt( change.AfterStart )?.Document;
-        return change.Kind == "Removed" ? "Original · " + ( before ?? "Unknown resource" ) : "Revision · " + ( after ?? before ?? "Unknown resource" );
-    }
+    private ChangesPanel _changesPanel = null!;
 
     private void FilterLiveChanges( bool selectFirst = true )
     {
-        var list = this.FindControl<ListBox>( "StudioChanges" )!;
-        list.ItemTemplate ??= new FuncDataTemplate<TextChange>( ( change, _ ) =>
-        {
-            if ( change is null )
-                return new TextBlock();
-            var block = change.Kind == "Removed" ? _liveComparison?.Before.BlockAt( change.BeforeStart ) : _liveComparison?.After.BlockAt( change.AfterStart ) ?? _liveComparison?.Before.BlockAt( change.BeforeStart );
-            var title = $"{change.Number:00}  {change.Kind}";
-            var groupLabel = ChangeFile( change );
-            var row = new StackPanel
-            {
-                Spacing = 4
-            };
-            if ( _changeGroupHeaders.TryGetValue( change, out var heading ) )
-            {
-                row.Children.Add( new TextBlock
-                {
-                    Text = heading,
-                    FontWeight = FontWeight.SemiBold,
-                    TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-change-group" }
-                } );
-            }
-
-            var text = change.Kind == "Added" ? change.AfterText : change.Kind == "Removed" ? change.BeforeText : change.BeforeText + " → " + change.AfterText;
-            var border = new Border
-            {
-                Padding = new Thickness( 4, 8 ),
-                BorderThickness = new Thickness( 0, 0, 0, 1 ),
-                BorderBrush = this.FindResource( "Studio.Border" ) as IBrush,
-                Child = Row( Glyph( change.Kind == "Added" ? "plus" : change.Kind == "Removed" ? "reject" : "edit" ),
-                    new StackPanel
-                    {
-                        Spacing = 4,
-                        Children =
-                        {
-                            Text( title, "strong" ),
-                            Text( System.IO.Path.GetFileName( block?.Document ?? "" ) + " · " + ( string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? "Text" : block.Label ),
-                                "muted" ),
-                            new TextBlock
-                        {
-                            Text = text,
-                            TextWrapping = TextWrapping.Wrap,
-                            MaxWidth = 192,
-                            MaxLines = 3,
-                            TextTrimming = TextTrimming.CharacterEllipsis
-                        }
-                        }
-                    } )
-            };
-            AutomationProperties.SetName( border, groupLabel + " · " + title + " · " + text );
-            ToolTip.SetTip( border, groupLabel );
-            row.Children.Add( border );
-            return row;
-        } );
-        var filter = this.FindControl<ComboBox>( "StudioReviewFilter" )!.SelectedIndex;
-        var query = this.FindControl<TextBox>( "StudioChangeSearch" )!.Text ?? "";
-        var all = _liveComparison?.Changes ?? [];
-        var visible = all.Where( c => filter == 0 || ( filter == 1 ? !Session.Project.Reviewed.Contains( c.Fingerprint ) : Session.Project.Reviewed.Contains( c.Fingerprint ) ) )
-            .Where( c => ( c.BeforeText + " " + c.AfterText + " " + c.Kind + " " + ChangeFile( c ) + " " + _liveComparison?.Before.BlockAt( c.BeforeStart )?.Document + " " + _liveComparison?.After.BlockAt( c.AfterStart )?.Document ).Contains( query, StringComparison.OrdinalIgnoreCase ) ).ToList();
-        _changeGroupHeaders.Clear();
-        if ( State.GroupChangesByFile )
-        {
-            visible = visible.OrderBy( ChangeFile, StringComparer.Ordinal ).ThenBy( c => c.Number ).ToList();
-            foreach ( var group in visible.GroupBy( ChangeFile ) )
-            {
-                _changeGroupHeaders[ group.First() ] = group.Key + " · " + group.Count() + ( group.Count() == 1 ? " change" : " changes" );
-            }
-        }
         foreach ( var menu in ( Commands.GetValueOrDefault( "group-changes-file" ) ?? [] ).OfType<MenuItem>() )
         {
             menu.IsChecked = State.GroupChangesByFile;
@@ -119,16 +43,7 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
-            list.ItemsSource = null;
-            list.Items.Clear();
-            list.ItemsSource = visible;
-            _liveChange = visible.FirstOrDefault( c => c.Fingerprint == _liveChange?.Fingerprint ) ?? ( selectFirst ? visible.FirstOrDefault() : null );
-            list.SelectedItem = _liveChange;
-            this.FindControl<TextBlock>( "StudioChangeCount" )!.Text = $"{visible.Count} of {all.Count} changes";
-            var reviewed = all.Count( c => Session.Project.Reviewed.Contains( c.Fingerprint ) );
-            this.FindControl<TextBlock>( "StudioReviewedCount" )!.Text = $"{reviewed} reviewed";
-            this.FindControl<TextBlock>( "StudioReviewProgressLabel" )!.Text = $"{reviewed} of {all.Count} reviewed";
-            this.FindControl<ProgressBar>( "StudioReviewProgress" )!.Value = all.Count == 0 ? 0 : 100d * reviewed / all.Count;
+            _liveChange = _changesPanel.Refresh( _liveComparison, Session.Project.Reviewed, State.GroupChangesByFile, _liveChange, selectFirst );
         }
         finally
         {
@@ -141,24 +56,16 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void UpdateComparisonFreshness()
-    {
-        var label = this.FindControl<TextBlock>( "StudioChangeCount" )!;
-        var count = this.FindControl<ListBox>( "StudioChanges" )!.ItemCount;
-        var total = _liveComparison?.Changes.Count ?? 0;
-        var draft = Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified );
-        var stale = _liveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project );
-        label.Text = $"{count} of {total} changes" + ( draft ? " · committed / drafts pending" : stale ? " · stale" : "" );
-        var help = draft ? "Comparison describes committed sources; revision drafts are pending and have not been compared." : stale ? "The committed source changed. Comparison will update on refresh." : "Comparison describes the current committed sources.";
-        Describe( label, label.Text, help );
-    }
+    private void UpdateComparisonFreshness() => _changesPanel.ShowCurrency( _liveComparison?.Changes.Count ?? 0,
+        Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Modified ),
+        _liveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ) );
 
     private void UpdateLiveCorrection()
     {
         UpdateSelectedChangeDetails();
-        this.FindControl<TextBox>( "StudioBeforeChange" )!.Text = _liveChange?.BeforeText ?? "";
-        this.FindControl<TextBox>( "StudioAfterChange" )!.Text = _liveChange?.AfterText ?? "";
-        this.FindControl<TextBlock>( "StudioCorrectionCaption" )!.Text = _liveChange is null ? "No selected change" : $"Change {_liveChange.Number} of {_liveComparison?.Changes.Count ?? 0} · {_liveChange.Kind} · {( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Reviewed" : "Pending" )} · {ContentScopeLabel( Session.Project.Options.Scope )}";
+        _beforeChangeControl.Text = _liveChange?.BeforeText ?? "";
+        _afterChangeControl.Text = _liveChange?.AfterText ?? "";
+        _correctionCaptionControl.Text = _liveChange is null ? "No selected change" : $"Change {_liveChange.Number} of {_liveComparison?.Changes.Count ?? 0} · {_liveChange.Kind} · {( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Reviewed" : "Pending" )} · {ContentScopeLabel( Session.Project.Options.Scope )}";
         foreach ( var button in ( Commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
         {
             var label = _liveChange is not null && Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Mark pending" : "Mark reviewed";
@@ -173,7 +80,7 @@ public sealed partial class StudioWindow
             }
         }
 
-        var list = this.FindControl<ListBox>( "StudioChanges" )!;
+        var list = _changesPanel.Results;
         foreach ( var id in new[] { "previous", "next" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
@@ -280,7 +187,7 @@ public sealed partial class StudioWindow
 
     private async Task MoveLiveChangeAsync( int delta )
     {
-        var list = this.FindControl<ListBox>( "StudioChanges" )!;
+        var list = _changesPanel.Results;
         if ( list.ItemCount == 0 )
         {
             GlobalStatus.Text = UiText.NoChangesMatchTheCurrentFilters;
@@ -299,5 +206,63 @@ public sealed partial class StudioWindow
         }
 
         await SelectedChangeTask;
+    }
+
+    private void RegisterComparisonCommands()
+    {
+        _commandRouter.Register( "group-changes-file", () =>
+        {
+            State.GroupChangesByFile = !State.GroupChangesByFile;
+            FilterLiveChanges();
+        } );
+        _commandRouter.Register( [ "ignore-whitespace", "ignore-soft-hyphens", "include-hidden" ], async id =>
+        {
+            await ToggleComparisonOptionAsync( id );
+        } );
+        _commandRouter.Register( "compare-main", () => SetComparisonContentAsync( TextScope.MainText ) );
+        _commandRouter.Register( "compare-notes", () => SetComparisonContentAsync( TextScope.Footnotes ) );
+        _commandRouter.Register( "compare-all", () => SetComparisonContentAsync( TextScope.All ) );
+        _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ) );
+        _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ) );
+        _commandRouter.Register( [ "accept", "reviewed" ],
+            id =>
+        {
+            if ( _liveChange is not null )
+            {
+                Session.MarkReviewed( _liveChange, id == "accept" || !Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) );
+                FilterLiveChanges();
+                UpdateLiveCorrection();
+                SaveLabel.Text = UiText.Unsaved;
+            }
+        } );
+        _commandRouter.Register( [ "restore", "apply-next" ],
+            async id =>
+        {
+            if ( _liveChange is null || _liveComparison is null )
+                return;
+            var replacement = id == "restore" ? _liveChange.BeforeText : _afterChangeControl.Text ?? "";
+            var originalAnchor = _liveChange.BeforeStart;
+            await Session.ReplaceChangeAsync( _liveComparison, _liveChange, replacement );
+            await RefreshLiveAsync();
+            if ( _liveChange is null )
+            {
+                var queue = _changesPanel.Results;
+                var items = queue.Items.OfType<TextChange>().ToArray();
+                queue.SelectedItem = items.Where( c => c.BeforeStart >= originalAnchor ).OrderBy( c => c.BeforeStart ).FirstOrDefault() ?? items.LastOrDefault();
+                await SelectedChangeTask;
+            }
+        } );
+        _commandRouter.Register( "validation",
+            async () =>
+        {
+            await _reviewRefresh.RunAsync( async work =>
+            {
+                if ( !await _analysis.PrepareAsync( Session.Project, Session.ChangeVersion, true, work.Token ) || !work.IsCurrent )
+                    return;
+                RenderValidationState();
+                UpdateFileCommands();
+                await FocusToolAsync( "focus-validation" );
+            } );
+        } );
     }
 }

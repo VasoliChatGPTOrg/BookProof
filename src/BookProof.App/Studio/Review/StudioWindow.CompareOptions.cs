@@ -4,9 +4,11 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private MenuItem _comparisonOptionsControl = null!;
+
     private Menu CompareOptionsMenu()
     {
-        var root = Named( "StudioComparisonOptions", new MenuItem
+        var root = _comparisonOptionsControl = Named( "StudioComparisonOptions", new MenuItem
         {
             Header = UiText.Options
         } );
@@ -98,7 +100,7 @@ public sealed partial class StudioWindow
             }
         }
 
-        var parent = this.FindControl<MenuItem>( "StudioComparisonOptions" )!;
+        var parent = _comparisonOptionsControl;
         var caption = scope == TextScope.MainText ? "Options" : scope == TextScope.Footnotes ? "Options · Notes" : "Options · All text";
         parent.Header = caption + ( !options.IgnoreWhitespace || !options.IgnoreSoftHyphens || options.IncludeHidden ? " · Custom ▾" : " ▾" );
         foreach ( var id in new[]

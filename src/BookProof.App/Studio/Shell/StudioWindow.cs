@@ -10,6 +10,25 @@ namespace BookProof.App;
 /// <summary>The new native workspace. The mockup entry point has no book actions.</summary>
 public sealed partial class StudioWindow : Window
 {
+    private ComboBox _inspectorStyleControl = null!;
+    private TextBlock _paragraphSelectionControl = null!;
+    private TextBlock _paragraphStructureControl = null!;
+    private TextBox _paragraphCssControl = null!;
+    private TextBlock _paragraphFontControl = null!;
+    private TextBlock _paragraphSizeControl = null!;
+    private TextBlock _paragraphSpacingControl = null!;
+    private TextBlock _paragraphTagControl = null!;
+    private TabControl _navigatorControl = null!;
+    private TabControl _toolTabsControl = null!;
+    private TabControl _inspectorTabsControl = null!;
+    private TreeView _bookTreeControl = null!;
+    private TextBox _afterChangeControl = null!;
+    private SelectableTextBlock _resourceDetailsControl = null!;
+    private TextBlock _selectedChangeDetailsControl = null!;
+    private TabItem _correctionTabControl = null!;
+    private TextBox _beforeChangeControl = null!;
+    private TextBlock _correctionCaptionControl = null!;
+
     internal readonly Dictionary<string, List<Control>> Commands = new( StringComparer.Ordinal );
     private readonly NameScope _names = new();
     private static readonly IReadOnlyDictionary<string, StreamGeometry> IconGeometries = ReadIcons();
@@ -196,73 +215,17 @@ public sealed partial class StudioWindow : Window
 
     private Control BuildNavigation()
     {
-        var tabs = Named( "StudioNavigator", new TabControl
+        var tabs = _navigatorControl = Named( "StudioNavigator", new TabControl
         {
             Classes = { "studio-tool-tabs" }
         } );
-        var changes = new Grid
-        {
-            RowDefinitions = new( "Auto,Auto,Auto,*,Auto" )
-        };
-        changes.Children.Add( Named( "StudioChangeCount", Heading( UiText.Label24Changes ) ) );
-        Place( changes, Named( "StudioChangeSearch", Field( UiText.SearchChanges ) ), 1 );
-        Place( changes, Row( Named( "StudioReviewFilter", Choice( UiText.ReviewFilter, "All", "Pending", "Reviewed" ) ), Named( "StudioReviewedCount", Text( UiText.Label8Reviewed, "muted" ) ) ), 2 );
-        var list = Named( "StudioChanges", new ListBox
-        {
-            SelectedIndex = 0,
-            Classes = { "studio-changes" }
-        } );
-        var entries = new[]
-        {
-            ( "OCR correction", Preview.Excerpts[ 0 ], "error" ),
-            ( "Punctuation", Preview.Excerpts[ 1 ], "warning" ),
-            ( "Missing word", Preview.Excerpts[ 2 ], "plus" ),
-            ( "Paragraph break", Preview.Excerpts[ 3 ], "paragraph" ),
-            ( "Italic style", Preview.Excerpts[ 4 ], "italic" )
-        };
-        foreach ( var ( title, excerpt, icon ) in entries )
-        {
-            list.Items.Add( Row( Glyph( icon ),
-                new StackPanel
-                {
-                    Spacing = 3,
-                    Children =
-                    {
-                        Text( title, "strong" ),
-                        Text( "Predgovor.xhtml · ¶3 · p. 7", "muted" ),
-                        new TextBlock
-                    {
-                        Text = excerpt,
-                        TextWrapping = TextWrapping.Wrap,
-                        MaxWidth = 165
-                    }
-                    }
-                } ) );
-        }
-
-        Place( changes, list, 3 );
-        Place( changes,
-            new StackPanel
-            {
-                Margin = new Thickness( 8 ),
-                Spacing = 5,
-                Children =
-                {
-                    Named( "StudioReviewProgressLabel", Text( UiText.Label8Of24Reviewed, "muted" ) ),
-                    Named( "StudioReviewProgress", new ProgressBar
-                {
-                    Value = 33,
-                    Height = 4
-                } )
-                }
-            },
-            4 );
+        _changesPanel = new( _names, icon => Glyph( icon ), Mockup, Preview.Excerpts );
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Changes,
-            Content = changes
+            Content = _changesPanel
         } );
-        var tree = Named( "StudioBookTree", new TreeView
+        var tree = _bookTreeControl = Named( "StudioBookTree", new TreeView
         {
             Margin = new Thickness( 5 ),
             ClipToBounds = true
@@ -402,13 +365,13 @@ public sealed partial class StudioWindow : Window
         header.Children.Add( Heading( UiText.Inspector ) );
         Place( header, IconCommand( "hide-inspector", UiText.HideInspector, "close" ), 0, 1 );
         stack.Children.Add( header );
-        stack.Children.Add( Named( "StudioSelectedChangeDetails", new TextBlock
+        stack.Children.Add( _selectedChangeDetailsControl = Named( "StudioSelectedChangeDetails", new TextBlock
         {
             Text = UiText.NoSelectedChange,
             TextWrapping = TextWrapping.Wrap,
             Classes = { "studio-muted" }
         } ) );
-        var tabs = Named( "StudioInspectorTabs", new TabControl
+        var tabs = _inspectorTabsControl = Named( "StudioInspectorTabs", new TabControl
         {
             Classes = { "studio-tool-tabs" }
         } );
@@ -417,22 +380,22 @@ public sealed partial class StudioWindow : Window
             Spacing = 10,
             Margin = new Thickness( 0, 8 )
         };
-        fields.Children.Add( Named( "StudioParagraphSelection", new TextBlock
+        fields.Children.Add( _paragraphSelectionControl = Named( "StudioParagraphSelection", new TextBlock
         {
             Text = UiText.SelectAParagraphToInspectOrStyleIt,
             TextWrapping = TextWrapping.Wrap,
             Classes = { "studio-muted" }
         } ) );
-        fields.Children.Add( InspectorField( UiText.Style, Named( "StudioInspectorStyle", new ComboBox
+        fields.Children.Add( InspectorField( UiText.Style, _inspectorStyleControl = Named( "StudioInspectorStyle", new ComboBox
         {
             ItemsSource = BookStyles.Defaults,
             PlaceholderText = UiText.SelectAParagraph,
             IsEnabled = false
         } ) ) );
-        fields.Children.Add( InspectorField( UiText.Font, Named( "StudioParagraphFont", Text( "—" ) ) ) );
-        fields.Children.Add( InspectorField( UiText.Size, Named( "StudioParagraphSize", Text( "—" ) ) ) );
-        fields.Children.Add( InspectorField( UiText.Spacing, Named( "StudioParagraphSpacing", Text( "—" ) ) ) );
-        fields.Children.Add( InspectorField( UiText.Tag, Named( "StudioParagraphTag", Text( "—" ) ) ) );
+        fields.Children.Add( InspectorField( UiText.Font, _paragraphFontControl = Named( "StudioParagraphFont", Text( "—" ) ) ) );
+        fields.Children.Add( InspectorField( UiText.Size, _paragraphSizeControl = Named( "StudioParagraphSize", Text( "—" ) ) ) );
+        fields.Children.Add( InspectorField( UiText.Spacing, _paragraphSpacingControl = Named( "StudioParagraphSpacing", Text( "—" ) ) ) );
+        fields.Children.Add( InspectorField( UiText.Tag, _paragraphTagControl = Named( "StudioParagraphTag", Text( "—" ) ) ) );
         fields.Children.Add( Cmd( "modify-style", UiText.ModifyStyle, "stylesheet" ) );
         fields.Children.Add( Row( IconCommand( "bold", UiText.Bold, "bold" ), IconCommand( "italic", UiText.Italic, "italic" ), IconCommand( "underline", UiText.Underline, "underline" ) ) );
         fields.Children.Add( Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ) );
@@ -449,16 +412,16 @@ public sealed partial class StudioWindow : Window
                 Margin = new Thickness( 0, 10 ),
                 Children =
                 {
-                    Named( "StudioParagraphStructure", new TextBlock
+                    ( _paragraphStructureControl = Named( "StudioParagraphStructure", new TextBlock
                     {
                         Text = UiText.SelectAParagraphToInspectItsStructure,
                         TextWrapping = TextWrapping.Wrap
-                    } ),
-                    Named( "StudioResourceDetails", new SelectableTextBlock
+                    } ) ),
+                    ( _resourceDetailsControl = Named( "StudioResourceDetails", new SelectableTextBlock
                     {
                         TextWrapping = TextWrapping.Wrap,
                         IsVisible = false
-                    } )
+                    } ) )
                 }
             }
         } );
@@ -472,7 +435,7 @@ public sealed partial class StudioWindow : Window
                 Children =
                 {
                     Text( UiText.ComputedPreview, "muted" ),
-                    Named( "StudioParagraphCss", new TextBox
+                    ( _paragraphCssControl = Named( "StudioParagraphCss", new TextBox
                     {
                         IsReadOnly = true,
                         AcceptsReturn = true,
@@ -480,7 +443,7 @@ public sealed partial class StudioWindow : Window
                         FontSize = 11,
                         TextWrapping = TextWrapping.Wrap,
                         MinHeight = 180
-                    } ),
+                    } ) ),
                     Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" )
                 }
             }
@@ -496,7 +459,7 @@ public sealed partial class StudioWindow : Window
 
     private TabControl BuildBottom()
     {
-        var tabs = Named( "StudioToolTabs", new TabControl
+        var tabs = _toolTabsControl = Named( "StudioToolTabs", new TabControl
         {
             Classes = { "studio-tool-tabs" }
         } );
@@ -507,15 +470,15 @@ public sealed partial class StudioWindow : Window
             ColumnSpacing = 8,
             Margin = new Thickness( 8, 0, 8, 8 )
         };
-        var caption = Named( "StudioCorrectionCaption", Text( UiText.Change1Of24OCRCorrection, "muted" ) );
+        var caption = _correctionCaptionControl = Named( "StudioCorrectionCaption", Text( UiText.Change1Of24OCRCorrection, "muted" ) );
         Grid.SetColumnSpan( caption, 3 );
         correction.Children.Add( caption );
-        Place( correction, Labeled( UiText.Original, Named( "StudioBeforeChange", new TextBox
+        Place( correction, Labeled( UiText.Original, _beforeChangeControl = Named( "StudioBeforeChange", new TextBox
         {
             Text = Preview.OriginalSnippet,
             IsReadOnly = true
         } ) ), 1 );
-        Place( correction, Labeled( UiText.Revision, Named( "StudioAfterChange", new TextBox
+        Place( correction, Labeled( UiText.Revision, _afterChangeControl = Named( "StudioAfterChange", new TextBox
         {
             Text = Preview.RevisionSnippet
         } ) ), 1, 1 );
@@ -523,7 +486,7 @@ public sealed partial class StudioWindow : Window
             Row( Cmd( "restore", UiText.Restore, "restore" ), Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ), Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ),
             1,
             2 );
-        tabs.Items.Add( Named( "StudioCorrectionTab", new TabItem
+        tabs.Items.Add( _correctionTabControl = Named( "StudioCorrectionTab", new TabItem
         {
             Header = UiText.Correction,
             Content = correction,

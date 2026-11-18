@@ -33,6 +33,9 @@
   <data name="AlignLeft" xml:space="preserve">
     <value>Align left</value>
   </data>
+  <data name="AllChangesFilter" xml:space="preserve">
+    <value>All</value>
+  </data>
   <data name="AllParagraphStyles" xml:space="preserve">
     <value>All paragraph styles</value>
   </data>
@@ -138,8 +141,29 @@
   <data name="Change1Of24OCRCorrection" xml:space="preserve">
     <value>Change 1 of 24 · OCR correction</value>
   </data>
+  <data name="ChangeAdded" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="ChangeChanged" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="ChangeFileCaption" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ChangeGroupMany" xml:space="preserve">
+    <value>{0} · {1} changes</value>
+  </data>
+  <data name="ChangeGroupOne" xml:space="preserve">
+    <value>{0} · {1} change</value>
+  </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Change navigation failed: {0}</value>
+  </data>
+  <data name="ChangeRemoved" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="ChangeUnknownResource" xml:space="preserve">
+    <value>Unknown resource</value>
   </data>
   <data name="Changes" xml:space="preserve">
     <value>Changes</value>
@@ -264,8 +288,23 @@
   <data name="ComparisonContentCommittedSources" xml:space="preserve">
     <value>Comparison content: {0} · committed sources</value>
   </data>
+  <data name="ComparisonCurrentHelp" xml:space="preserve">
+    <value>Comparison describes the current committed sources.</value>
+  </data>
+  <data name="ComparisonDraftsPendingHelp" xml:space="preserve">
+    <value>Comparison describes committed sources; revision drafts are pending and have not been compared.</value>
+  </data>
+  <data name="ComparisonDraftsPendingSuffix" xml:space="preserve">
+    <value> · committed / drafts pending</value>
+  </data>
   <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
     <value>Comparison options updated · committed sources · drafts retained</value>
+  </data>
+  <data name="ComparisonStaleHelp" xml:space="preserve">
+    <value>The committed source changed. Comparison will update on refresh.</value>
+  </data>
+  <data name="ComparisonStaleSuffix" xml:space="preserve">
+    <value> · stale</value>
   </data>
   <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
     <value>Complete XHTML names classes IDs links and resources</value>
@@ -522,6 +561,9 @@
   <data name="Find2" xml:space="preserve">
     <value>Find…</value>
   </data>
+  <data name="FindCurrentDocument" xml:space="preserve">
+    <value>Current document</value>
+  </data>
   <data name="FindInCurrentRawSource" xml:space="preserve">
     <value>Find in current raw source</value>
   </data>
@@ -531,8 +573,17 @@
   <data name="FindInEPUBPanel" xml:space="preserve">
     <value>Find in EPUB panel</value>
   </data>
+  <data name="FindRawSource" xml:space="preserve">
+    <value>Raw source</value>
+  </data>
+  <data name="FindRenderedText" xml:space="preserve">
+    <value>Rendered text</value>
+  </data>
   <data name="FindResults" xml:space="preserve">
     <value>Find results</value>
+  </data>
+  <data name="FindRevisionEpub" xml:space="preserve">
+    <value>Revision EPUB</value>
   </data>
   <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
     <value>Finding the paired source tag or bracket…</value>
@@ -1104,6 +1155,9 @@
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Original scan colors</value>
   </data>
+  <data name="PendingChangesFilter" xml:space="preserve">
+    <value>Pending</value>
+  </data>
   <data name="PhysicalPDFPage" xml:space="preserve">
     <value>Physical PDF page</value>
   </data>
@@ -1320,11 +1374,20 @@
   <data name="Reviewed" xml:space="preserve">
     <value>Reviewed</value>
   </data>
+  <data name="ReviewedChangesFilter" xml:space="preserve">
+    <value>Reviewed</value>
+  </data>
+  <data name="ReviewedCount" xml:space="preserve">
+    <value>{0} reviewed</value>
+  </data>
   <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
     <value>Reviewed EPUB exported · project save is separate</value>
   </data>
   <data name="ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Reviewed EPUB snapshot exported; newer changes remain unsaved</value>
+  </data>
+  <data name="ReviewedProgress" xml:space="preserve">
+    <value>{0} of {1} reviewed</value>
   </data>
   <data name="Revision" xml:space="preserve">
     <value>Revision</value>
@@ -1484,6 +1547,18 @@
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
+  </data>
+  <data name="ShortcutAltPrefix" xml:space="preserve">
+    <value>Alt+</value>
+  </data>
+  <data name="ShortcutCommandPrefix" xml:space="preserve">
+    <value>Ctrl/Cmd+</value>
+  </data>
+  <data name="ShortcutInBookSuffix" xml:space="preserve">
+    <value> in Book</value>
+  </data>
+  <data name="ShortcutShiftPrefix" xml:space="preserve">
+    <value>Shift+</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Show and load at least two selected sources to synchronize.</value>
@@ -2005,6 +2080,9 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="ViewPixels" xml:space="preserve">
     <value>View pixels</value>
+  </data>
+  <data name="VisibleChangeCount" xml:space="preserve">
+    <value>{0} of {1} changes{2}</value>
   </data>
   <data name="WaitForTheCurrentDocumentOrFileOperation" xml:space="preserve">
     <value>Wait for the current document or file operation.</value>

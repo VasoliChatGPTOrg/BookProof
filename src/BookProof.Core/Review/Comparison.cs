@@ -4,10 +4,17 @@ using DiffPlex;
 
 namespace BookProof.Core;
 
+public enum ChangeKind
+{
+    Added, Removed, Changed
+}
+
 public sealed record TextChange( int Number, int BeforeStart, int BeforeLength, int AfterStart, int AfterLength,
     string BeforeText, string AfterText, string Fingerprint )
 {
-    public string Kind => BeforeLength == 0 ? "Added" : AfterLength == 0 ? "Removed" : "Changed";
+    public ChangeKind Category => BeforeLength == 0 ? ChangeKind.Added : AfterLength == 0 ? ChangeKind.Removed : ChangeKind.Changed;
+
+    public string Kind => Category.ToString();
 
     public string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText : BeforeText );
 

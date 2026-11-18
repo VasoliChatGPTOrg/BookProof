@@ -1,8 +1,6 @@
-using System.Collections.Immutable;
-
 namespace BookProof.App.Search;
 
-internal sealed record SearchRequest( BookSide Side, string? Path, bool Pdf, int Scope, bool Rendered, SourceSearchOptions Settings, string Query );
+internal sealed record SearchRequest( BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings, string Query );
 
 internal sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictionary<BookSide, Book> Books,
     SourceSearchResult Result, string Target, IReadOnlyList<string> Skipped )
@@ -50,7 +48,7 @@ internal sealed class DocumentSearch
             }
         }
         string target;
-        if ( request.Scope == 0 )
+        if ( request.Scope == FindScope.CurrentDocument )
         {
             var book = session.BookFor( request.Side );
             if ( request.Pdf || book is null || request.Path is null )

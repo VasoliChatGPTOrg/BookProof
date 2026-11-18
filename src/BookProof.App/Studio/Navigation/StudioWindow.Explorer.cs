@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
 
     private void RefreshBookExplorer()
     {
-        var tree = this.FindControl<TreeView>( "StudioBookTree" )!;
+        var tree = _bookTreeControl;
         var expanded = ExplorerNodes( tree ).Where( n => n.IsExpanded && n.Tag is not null ).Select( n => n.Tag! ).ToHashSet();
         var initial = tree.ItemCount == 0;
         var selected = ( tree.SelectedItem as TreeViewItem )?.Tag;
@@ -157,23 +157,23 @@ public sealed partial class StudioWindow
             return;
         }
         _inspectedResource = selected;
-        var details = this.FindControl<SelectableTextBlock>( "StudioResourceDetails" )!;
+        var details = _resourceDetailsControl;
         details.Text = $"{selected.Side} · {book!.Name}\n\n{resource.Path}\n\n{resource.Group}\n{resource.MediaType}\n{resource.ByteLength:N0} committed bytes\n\nRead-only resource metadata\nPreview and replacement unavailable.";
         details.IsVisible = true;
-        this.FindControl<TextBlock>( "StudioParagraphStructure" )!.IsVisible = false;
+        _paragraphStructureControl.IsVisible = false;
         if ( !reveal )
             return;
         State.InspectorHidden = false;
         State.InspectorPinned = true;
         ApplyResponsiveWorkspace();
-        this.FindControl<TabControl>( "StudioInspectorTabs" )!.SelectedIndex = 1;
+        _inspectorTabsControl.SelectedIndex = 1;
         GlobalStatus.Text = UiText.Format( UiText.ResourceMetadataInInspector, selected.Side, resource.Path );
     }
 
     private void ClearResourceInspection()
     {
         _inspectedResource = null;
-        this.FindControl<SelectableTextBlock>( "StudioResourceDetails" )!.IsVisible = false;
-        this.FindControl<TextBlock>( "StudioParagraphStructure" )!.IsVisible = true;
+        _resourceDetailsControl.IsVisible = false;
+        _paragraphStructureControl.IsVisible = true;
     }
 }
