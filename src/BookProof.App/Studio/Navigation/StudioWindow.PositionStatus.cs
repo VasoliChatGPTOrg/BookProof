@@ -16,30 +16,31 @@ public sealed partial class StudioWindow
         CancelPositionStatus();
         if ( !_pdfFocused && State.ActivePath is { } active && ReadingInput( State.ActiveSide ) == EditorView.Code && Session.Buffers.Any( b => b.Side == State.ActiveSide && b.Path == active && b.Error is not null ) )
         {
-            SetPositionText( "EPUB position unavailable · invalid Code", "The source draft is invalid. Printed-page positions are not guessed from its last-valid preview." );
+            SetPositionText( UiText.EPUBPositionUnavailableInvalidCode, UiText.TheSourceDraftIsInvalidPrintedPagePositionsAre );
             PositionStatusTask = Task.CompletedTask;
             return;
         }
         if ( _pdfFocused )
         {
-            SetPositionText( PdfIndex() + " · EPUB p. resolving", Session.Project.PdfName ?? "No PDF loaded" );
+            SetPositionText( UiText.Format( UiText.EPUBPResolving, PdfIndex() ), Session.Project.PdfName ?? UiText.NoPDFLoaded2 );
             if ( Session.Project.PdfContent.IsDefault )
             {
-                SetPositionText( "No PDF loaded", "Open a PDF reference." );
+                SetPositionText( UiText.NoPDFLoaded2, UiText.OpenAPDFReference );
                 PositionStatusTask = Task.CompletedTask;
                 return;
             }
         }
         else if ( State.ActivePath is null || Session.BookFor( State.ActiveSide ) is null )
         {
-            SetPositionText( "", "No book position." );
+            SetPositionText( "", UiText.NoBookPosition );
             PositionStatusTask = Task.CompletedTask;
             return;
         }
         PositionStatusTask = ResolvePositionStatusAsync( _positionWork.Begin() );
     }
 
-    private string PdfIndex() => Session.Project.PdfContent.IsDefault ? "PDF not loaded" : $"PDF page {Session.Project.PdfPage}/{_livePdfCount}";
+    private string PdfIndex() => Session.Project.PdfContent.IsDefault ? UiText.PdfPositionNotLoaded :
+        UiText.Format( UiText.PhysicalPdfIndex, Session.Project.PdfPage, _livePdfCount );
 
     private void SetPositionText( string text, string detail )
     {
@@ -66,17 +67,16 @@ public sealed partial class StudioWindow
                 path = readingPath;
             }
 
-            var view = path is null ? null : State.ViewFor( side, path );
-            var location = reading ? view?.Reading?.Location : view?.Position ?? view?.Reading?.Location;
+            var ( location, _ ) = NavigationPosition( side, path, reading );
             if ( !pdfFocused && ( location is null || path is null ) )
             {
-                SetPositionText( "EPUB position unknown", "Select text or navigate to a supported paragraph." );
+                SetPositionText( UiText.EPUBPositionUnknown, UiText.SelectTextOrNavigateToASupportedParagraph );
                 return;
             }
             var buffer = pdfFocused ? null : Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == path );
             if ( buffer?.Error is not null && ReadingInput( side ) == EditorView.Code )
             {
-                SetPositionText( "EPUB position unavailable · invalid Code", "The source draft is invalid. Printed-page positions are not guessed from its last-valid preview." );
+                SetPositionText( UiText.EPUBPositionUnavailableInvalidCode, UiText.TheSourceDraftIsInvalidPrintedPagePositionsAre );
                 return;
             }
             var map = await GetNavigationMapAsync( ct );
@@ -85,64 +85,12 @@ public sealed partial class StudioWindow
                 return;
             if ( pdfFocused )
             {
-                var markers = map.OriginalPages.Where( p => Session.Project.PageMapping.Resolve( p, map.OriginalPages ) == physical ).ToArray();
-                var target = map.FromPdf( physical, Session.Project.PageMapping, BookSide.Original )?.Location;
-                var printed = markers.Length == 1 ? "EPUB p. " + markers[ 0 ].Label : markers.Length == 0 ? "EPUB p. unmapped" : "EPUB p. ambiguous";
-                var text = PdfIndex() + " · " + printed;
-                if ( target is not null )
-                {
-                    text += " · ¶" + ( target.BlockIndex + 1 );
-                }
-
-                var detail = "Physical PDF index: " + physical + " of " + _livePdfCount + ". " + ( markers.Length == 1 ? "Printed original EPUB label: " + markers[ 0 ].Label + "; source: " + markers[ 0 ].Document + "; marker: " + markers[ 0 ].Key :
-                                    markers.Length == 0 ? "No original EPUB marker resolves to this physical page." : "More than one original EPUB marker resolves to this physical page; no unique source location is claimed." );
-                if ( target is not null )
-                {
-                    detail += "\nOriginal source: " + target.Path + "; supported paragraph/block: " + ( target.BlockIndex + 1 ) + ".";
-                }
-
-                SetPositionText( text, detail );
-                return;
+                ShowPdfPosition( map, physical );
             }
-            var normalized = map.Map( location!, side )?.Location ?? location!;
-            var marker = map.SourcePageAt( location! );
-            var paragraph = normalized.BlockIndex is { } block ? "¶" + ( block + 1 ) : "Paragraph unknown";
-            var result = ( reading ? "Reading " : "" ) + paragraph + " · EPUB p. " + ( marker?.Label ?? "unknown" );
-            if ( State.Mode == WorkMode.Compare && State.ThreeWay && !Session.Project.PdfContent.IsDefault )
+            else
             {
-                result += " · " + PdfIndex();
+                ShowBookPosition( map, location!, reading, path!, physical, buffer?.Error is not null );
             }
-
-            var info = $"{side} source: {location!.Path}. " + ( marker is null ? "No printed EPUB page marker at this location." : "Printed EPUB label: " + marker.Label + "; marker: " + marker.Key + "." );
-            if ( normalized.BlockIndex is { } index && Views[ side ].TryGetDesignBlock( ( normalized.Path, index ), out var targetBlock ) && targetBlock.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault() is { } flow )
-            {
-                var y = reading ? targetBlock.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault()?.Offset.Y ?? 0 : targetBlock.TranslatePoint( default, flow )?.Y ?? 0;
-                if ( flow.SheetAt( y ) is { } sheet )
-                {
-                    result += $" · Editor sheet {sheet}/{flow.PageCount}";
-                    info += $"\nRendered editor sheet: {sheet} of {flow.PageCount}; this is view-only pagination.";
-                }
-                else
-                {
-                    info += "\nContinuous editor flow has no rendered sheet number.";
-                }
-            }
-            if ( path != State.ActivePath )
-            {
-                result = System.IO.Path.GetFileName( path ) + " · " + result;
-            }
-
-            if ( buffer?.Error is not null )
-            {
-                info += "\nPosition describes the last-valid Design preview; its Code draft is invalid.";
-            }
-
-            if ( !Session.Project.PdfContent.IsDefault )
-            {
-                info += "\nSelected physical PDF page: " + physical + " of " + _livePdfCount + "; it can remain independent in Manual mode.";
-            }
-
-            SetPositionText( result, info );
         }
         catch ( OperationCanceledException )
         {
@@ -151,8 +99,89 @@ public sealed partial class StudioWindow
         {
             if ( !ct.IsCancellationRequested )
             {
-                SetPositionText( "Position unavailable", "Position lookup failed: " + ex.Message );
+                SetPositionText( UiText.PositionUnavailable, UiText.Format( UiText.PositionLookupFailed, ex.Message ) );
             }
         }
     }
+
+    private ( DocumentLocation? Location, double Fraction ) NavigationPosition( BookSide side, string? path, bool reading )
+    {
+        if ( path is null )
+            return default;
+        var view = State.ViewFor( side, path );
+        var viewport = view.Reading;
+        return reading ? ( viewport?.Location, viewport?.Fraction ?? 0 ) : ( view.Position ?? viewport?.Location, 0 );
+    }
+
+    private void ShowPdfPosition( NavigationMap map, int physical )
+    {
+        var mapping = Session.Project.PageMapping;
+        var markers = map.OriginalPages.Where( page => mapping.Resolve( page, map.OriginalPages ) == physical ).ToArray();
+        var target = map.FromPdf( physical, mapping, BookSide.Original )?.Location;
+        var ( printed, markerDetail ) = markers switch
+        {
+            [ var page ] => ( UiText.Format( UiText.PdfPositionLabel, page.Label ), UiText.Format( UiText.OriginalPrintedPageDetail, page.Label, page.Document, page.Key ) ),
+            [] => ( UiText.PdfPositionUnmapped, UiText.MissingOriginalPrintedPage ),
+            _ => ( UiText.PdfPositionAmbiguous, UiText.AmbiguousOriginalPrintedPage )
+        };
+        var text = JoinPosition( PdfIndex(), printed );
+        var detail = UiText.Format( UiText.PhysicalPdfIndexDetail, physical, _livePdfCount, markerDetail );
+        if ( target is not null )
+        {
+            text = JoinPosition( text, UiText.Format( UiText.ParagraphNumber, target.BlockIndex + 1 ) );
+            detail += "\n" + UiText.Format( UiText.OriginalSourcePositionDetail, target.Path, target.BlockIndex + 1 );
+        }
+        SetPositionText( text, detail );
+    }
+
+    private void ShowBookPosition( NavigationMap map, DocumentLocation location, bool reading, string path, int physical, bool invalidDraft )
+    {
+        var side = location.Side;
+        var normalized = map.Map( location, side )?.Location ?? location;
+        var marker = map.SourcePageAt( location );
+        var paragraph = normalized.BlockIndex is { } block ? UiText.Format( UiText.ParagraphNumber, block + 1 ) : UiText.ParagraphPositionUnknown;
+        var text = JoinPosition( reading ? UiText.Format( UiText.ReadingPosition, paragraph ) : paragraph,
+            UiText.Format( UiText.PdfPositionLabel, marker?.Label ?? UiText.PrintedLabelUnknown ) );
+
+        var hasPdf = !Session.Project.PdfContent.IsDefault;
+        if ( State.Mode == WorkMode.Compare && State.ThreeWay && hasPdf )
+        {
+            text = JoinPosition( text, PdfIndex() );
+        }
+
+        var detail = UiText.Format( UiText.BookSourcePositionDetail, SideCaption( side ), location.Path, marker is null
+            ? UiText.MissingPrintedPageAtPosition : UiText.Format( UiText.PrintedPageAtPosition, marker.Label, marker.Key ) );
+        var ( sheet, sheetDetail ) = RenderedSheet( normalized, reading );
+        if ( sheet is not null )
+        {
+            text = JoinPosition( text, sheet );
+        }
+        if ( path != State.ActivePath )
+        {
+            text = JoinPosition( System.IO.Path.GetFileName( path ), text );
+        }
+        SetPositionText( text,
+            string.Join( "\n",
+                new[]
+        {
+            detail, sheetDetail,
+            invalidDraft ? UiText.InvalidCodeDesignPositionDetail : null,
+            hasPdf ? UiText.Format( UiText.ManualPhysicalPageDetail, physical, _livePdfCount ) : null
+        }.OfType<string>() ) );
+    }
+
+    private ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading )
+    {
+        if ( location.BlockIndex is not { } index || !Views[ location.Side ].TryGetDesignBlock( ( location.Path, index ), out var target )
+            || target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault() is not { } flow )
+            return default;
+        var y = reading ? target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault()?.Offset.Y ?? 0 : target.TranslatePoint( default, flow )?.Y ?? 0;
+        return flow.SheetAt( y ) is { } sheet
+            ? ( UiText.Format( UiText.RenderedSheetPosition, sheet, flow.PageCount ), UiText.Format( UiText.RenderedSheetPositionDetail, sheet, flow.PageCount ) )
+            : ( null, UiText.ContinuousPositionDetail );
+    }
+
+    private static string JoinPosition( string first, string second ) => UiText.Format( UiText.CombinedPositions, first, second );
+
+    private static string SideCaption( BookSide side ) => side == BookSide.Original ? UiText.Original : UiText.Revision;
 }

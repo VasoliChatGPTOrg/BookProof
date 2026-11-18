@@ -143,7 +143,7 @@ public sealed partial class DockWorkspace
         {
             var item = new MenuItem
             {
-                Header = "Dock " + region.ToString().ToLowerInvariant()
+                Header = UiText.Format( UiText.Dock, region.ToString().ToLowerInvariant() )
             };
             item.Click += ( _, _ ) => Dock( pane, region );
             menu.Items.Add( item );
@@ -253,12 +253,12 @@ public sealed partial class DockWorkspace
         };
         ToolTip.SetTip( menuButton, UiText.MoveFloatOrHidePanel );
         var menu = new MenuFlyout();
-        AutomationProperties.SetName( menuButton, "Panel options for " + pane.Title );
+        AutomationProperties.SetName( menuButton, UiText.Format( UiText.PanelOptionsFor, pane.Title ) );
         foreach ( var region in _regions.Keys )
         {
             var item = new MenuItem
             {
-                Header = "Dock " + region.ToString().ToLowerInvariant()
+                Header = UiText.Format( UiText.Dock, region.ToString().ToLowerInvariant() )
             };
             item.Click += ( _, _ ) => Dock( pane, region );
             menu.Items.Add( item );
@@ -425,7 +425,7 @@ public sealed partial class DockWorkspace
         Detach( pane );
         var window = new Window
         {
-            Title = pane.Title + " · BookProof",
+            Title = UiText.Format( UiText.BookProof, pane.Title ),
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             Classes = { "studio", "studio-floating-tool-window" }
         };

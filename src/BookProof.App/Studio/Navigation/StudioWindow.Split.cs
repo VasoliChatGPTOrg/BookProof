@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
         };
         Place( grid, SourcePane( "HTML SOURCE", path, code ), 0, 0 );
         Place( grid, divider, stacked ? 1 : 0, stacked ? 0 : 1 );
-        Place( grid, SourcePane( "DESIGN", buffers.All( b => b.ReadOnly ) ? "Read-only original" : "Editable · shared draft", preview ), stacked ? 2 : 0, stacked ? 0 : 2 );
+        Place( grid, SourcePane( "DESIGN", buffers.All( b => b.ReadOnly ) ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, preview ), stacked ? 2 : 0, stacked ? 0 : 2 );
         return grid;
     }
 }

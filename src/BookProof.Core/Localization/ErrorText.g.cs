@@ -111,6 +111,104 @@ public static partial class ErrorText
 
     public static string InheritSourceLanguage => Get();
 
+    public static string InspectionCssImportHelp => Get();
+
+    public static string InspectionExternalCssResourceHelp => Get();
+
+    public static string InspectionGeneratedCssHelp => Get();
+
+    public static string InspectionMetadataChangedName => Get();
+
+    public static string InspectionMetadataChangedValue => Get();
+
+    public static string InspectionMissingFootnoteBacklinkHelp => Get();
+
+    public static string InspectionMissingHref => Get();
+
+    public static string InspectionMissingId => Get();
+
+    public static string InspectionMissingPageIdHelp => Get();
+
+    public static string InspectionMissingPageLabelHelp => Get();
+
+    public static string InspectionNoteContext => Get();
+
+    public static string InspectionPageContextHelp => Get();
+
+    public static string InspectionRepeatedPageLabelHelp => Get();
+
+    public static string InspectionRuleBrokenFootnoteReference => Get();
+
+    public static string InspectionRuleBrokenInternalLink => Get();
+
+    public static string InspectionRuleCSSHidesContent => Get();
+
+    public static string InspectionRuleCSSImport => Get();
+
+    public static string InspectionRuleCSSParse => Get();
+
+    public static string InspectionRuleDuplicateID => Get();
+
+    public static string InspectionRuleEventHandler => Get();
+
+    public static string InspectionRuleExecutableURL => Get();
+
+    public static string InspectionRuleExternalCSSResource => Get();
+
+    public static string InspectionRuleExternalResource => Get();
+
+    public static string InspectionRuleFootnoteAnchorContextChanged => Get();
+
+    public static string InspectionRuleFootnoteBodies => Get();
+
+    public static string InspectionRuleFootnoteLabelChanged => Get();
+
+    public static string InspectionRuleFootnoteReferences => Get();
+
+    public static string InspectionRuleFootnoteTextAssociationChanged => Get();
+
+    public static string InspectionRuleGeneratedCSSContent => Get();
+
+    public static string InspectionRuleHiddenContent => Get();
+
+    public static string InspectionRuleImport => Get();
+
+    public static string InspectionRuleInlineStyle => Get();
+
+    public static string InspectionRuleMissingFootnoteBacklink => Get();
+
+    public static string InspectionRuleMissingStylesheet => Get();
+
+    public static string InspectionRulePageContextChanged => Get();
+
+    public static string InspectionRulePageIDMissing => Get();
+
+    public static string InspectionRulePageLabelChanged => Get();
+
+    public static string InspectionRulePageLabelMissing => Get();
+
+    public static string InspectionRulePageListTargetIsNotAPageMarker => Get();
+
+    public static string InspectionRulePageMarkerAdded => Get();
+
+    public static string InspectionRulePageMarkerRemoved => Get();
+
+    public static string InspectionRuleRepeatedPageLabel => Get();
+
+    public static string InspectionRuleUnapprovedAttribute => Get();
+
+    public static string InspectionRuleUnapprovedCSSProperty => Get();
+
+    public static string InspectionRuleUnapprovedClass => Get();
+
+    public static string InspectionRuleUnapprovedElement => Get();
+
+    public static string InspectionRuleUnapprovedMetadata => Get();
+
+    public static string InspectionRuleUnreferencedFootnote => Get();
+
+    public static string InspectionSideBySideContext => Get();
+
     public static string InvalidAbsoluteEPUBPath => Get();
 
     public static string InvalidLanguageTag => Get();

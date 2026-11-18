@@ -85,7 +85,7 @@ internal sealed class SourceOverview : Control, IDisposable
     {
         var text = $"{_buffer.Side} · {_buffer.Path} · source overview · {_editor.Document.LineCount} lines · caret line {_editor.TextArea.Caret.Line}" + ( _buffer.Diagnostic is { } error ? $" · syntax error at line {error.Line}" : "" ) + ( _buffer.ReadOnly ? " · read-only" : "" );
         AutomationProperties.SetName( this, text );
-        AutomationProperties.SetHelpText( this, "Click to select a source line. Up/Down, Page Up/Page Down, Home and End navigate lines. The map is not a printed-page or PDF map." );
+        AutomationProperties.SetHelpText( this, UiText.ClickToSelectASourceLineUpDownPage );
         ToolTip.SetTip( this, text );
     }
 

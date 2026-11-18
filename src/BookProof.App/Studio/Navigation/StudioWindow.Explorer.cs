@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
             if ( book is null )
                 continue;
             var root = Branch( side + " · " + book.Name + ( side == BookSide.Original ? " · Read-only" : "" ), side + ":root", true, 1 );
-            AutomationProperties.SetName( root, side + " book " + book.Name + ( side == BookSide.Original ? ", read only" : "" ) );
+            AutomationProperties.SetName( root, UiText.Format( UiText.Book2, side, book.Name, ( side == BookSide.Original ? ", read only" : "" ) ) );
             var catalog = book.GetResourceCatalog();
             foreach ( var group in Enum.GetValues<ResourceGroup>() )
             {
@@ -109,10 +109,10 @@ public sealed partial class StudioWindow
                                     mark.Label,
                                     Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == resource.Path )?.Revision ?? 0 )
                             };
-                            AutomationProperties.SetName( heading, $"{side} · {resource.Path} · {mark.Label} · source line {mark.Line} · {role}" );
+                            AutomationProperties.SetName( heading, UiText.Format( UiText.SourceLine2, side, resource.Path, mark.Label, mark.Line, role ) );
                             file.Items.Add( heading );
                             ToolTip.SetTip( heading,
-                                mark.Kind == SourceLandmarkKind.PrintedPage ? $"Printed EPUB label: {mark.PrintedLabel}. This is not an editor sheet or physical PDF index.\n{resource.Path} · source line {mark.Line}" : $"{mark.Label}\n{resource.Path} · source line {mark.Line}" );
+                                mark.Kind == SourceLandmarkKind.PrintedPage ? UiText.Format( UiText.PrintedEPUBLabelThisIsNotAnEditorSheet, mark.PrintedLabel, resource.Path, mark.Line ) : UiText.Format( UiText.SourceLine3, mark.Label, resource.Path, mark.Line ) );
                         }
                     }
                     folder.Items.Add( file );
@@ -158,7 +158,7 @@ public sealed partial class StudioWindow
         }
         _inspectedResource = selected;
         var details = _resourceDetailsControl;
-        details.Text = $"{selected.Side} · {book!.Name}\n\n{resource.Path}\n\n{resource.Group}\n{resource.MediaType}\n{resource.ByteLength:N0} committed bytes\n\nRead-only resource metadata\nPreview and replacement unavailable.";
+        details.Text = UiText.Format( UiText.CommittedBytesReadOnlyResourceMetadataPreviewAndReplacement, selected.Side, book!.Name, resource.Path, resource.Group, resource.MediaType, resource.ByteLength );
         details.IsVisible = true;
         _paragraphStructureControl.IsVisible = false;
         if ( !reveal )

@@ -14,7 +14,7 @@ internal sealed class PdfRegionDialog : StudioDialog
         };
         form.Children.Add( new TextBlock
         {
-            Text = $"Reference rectangle · PDF page {current.Page}",
+            Text = UiText.Format( UiText.ReferenceRectanglePDFPage, current.Page ),
             FontSize = 20
         } );
         form.Children.Add( new TextBlock
@@ -68,7 +68,7 @@ internal sealed class PdfRegionDialog : StudioDialog
         {
             var valid = fields.Values.All( f => f.Value is not null ) && Candidate().IsValid( pages );
             apply.IsEnabled = valid;
-            error.Text = valid ? "" : "Use a nonempty rectangle completely inside the page.";
+            error.Text = valid ? "" : UiText.UseANonemptyRectangleCompletelyInsideThePage;
         }
         var cancel = CancelButton();
         apply.Click += ( _, _ ) =>

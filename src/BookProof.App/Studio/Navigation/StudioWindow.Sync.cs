@@ -5,10 +5,10 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private static readonly ( string Id, string Label, SyncPanes Group )[] SyncGroups = [
-        ( "sync-books","Original + Revision",SyncPanes.Books ),
-        ( "sync-pdf-original","PDF + Original",SyncPanes.Pdf | SyncPanes.Original ),
-        ( "sync-pdf-revision","PDF + Revision",SyncPanes.Pdf | SyncPanes.Revision ),
-        ( "sync-all","PDF + Original + Revision",SyncPanes.All ) ];
+        ( "sync-books",UiText.SyncBooksLabel,SyncPanes.Books ),
+        ( "sync-pdf-original",UiText.SyncPdfOriginalLabel,SyncPanes.Pdf | SyncPanes.Original ),
+        ( "sync-pdf-revision",UiText.SyncPdfRevisionLabel,SyncPanes.Pdf | SyncPanes.Revision ),
+        ( "sync-all",UiText.SyncAllLabel,SyncPanes.All ) ];
 
     private Control SyncControl()
     {
@@ -19,8 +19,8 @@ public sealed partial class StudioWindow
         };
         foreach ( var ( id, label ) in new[]
         {
-            ( "sync-locked", "Locked — follow navigation" ),
-            ( "sync-manual", "Manual — align on demand" )
+            ( "sync-locked", UiText.SyncLockedMenu ),
+            ( "sync-manual", UiText.SyncManualMenu )
         } )
         {
             var item = new MenuItem
@@ -108,23 +108,25 @@ public sealed partial class StudioWindow
         foreach ( var control in Commands.GetValueOrDefault( "sync-now" ) ?? [] )
         {
             control.IsEnabled = unavailable is null;
-            ToolTip.SetTip( control, unavailable ?? "Align the selected sources from the active pane." );
+            ToolTip.SetTip( control, unavailable ?? UiText.SyncNowHelp );
         }
-        var text = State.EffectiveSyncMode + " · " + SyncGroups.Single( g => g.Group == group ).Label + ". " + ( _syncDetail ?? unavailable ?? "Sync now aligns from the active pane. Excluded panes stay independent." );
+        var text = UiText.Format( UiText.SyncGroupHelp, SyncModeCaption( State.EffectiveSyncMode ), SyncGroups.Single( g => g.Group == group ).Label, _syncDetail ?? unavailable ?? UiText.SyncIndependenceHelp );
         foreach ( var control in Commands.GetValueOrDefault( "sync" ) ?? [] )
         {
-            Describe( control, "Synchronization options", text );
+            Describe( control, UiText.SynchronizationOptions, text );
         }
     }
+
+    private static string SyncModeCaption( SynchronizationMode mode ) => mode == SynchronizationMode.Locked ? UiText.SyncLocked : UiText.SyncManual;
 
     private void SetSyncMode( SynchronizationMode mode )
     {
         CancelSynchronization();
         State.SyncMode = mode;
         State.SyncScrolling = mode == SynchronizationMode.Locked;
-        _syncDetail = mode == SynchronizationMode.Locked ? "Navigation in a selected source follows automatically." : "Positions remain independent until Sync now.";
+        _syncDetail = mode == SynchronizationMode.Locked ? UiText.SyncAutomaticNavigation : UiText.SyncIndependentPositions;
         UpdateSyncControls();
-        GlobalStatus.Text = UiText.Format( UiText.Sync2, mode, _syncDetail );
+        GlobalStatus.Text = UiText.Format( UiText.Sync2, SyncModeCaption( mode ), _syncDetail );
     }
 
     private SyncPanes VisibleSyncPanes =>
@@ -265,21 +267,20 @@ public sealed partial class StudioWindow
             var group = State.EffectiveSyncGroup & VisibleSyncPanes;
             var path = leader == SyncPanes.Pdf ? null : State.ResourceFor( side, Session.BookFor( side )! );
             var reading = leader != SyncPanes.Pdf && _syncReading.GetValueOrDefault( side );
-            var view = path is null ? null : State.ViewFor( side, path );
             if ( reading && State.ReadingResources.TryGetValue( side, out var readingPath ) )
             {
-                view = State.ViewFor( side, readingPath );
+                path = readingPath;
             }
 
-            var location = reading ? view?.Reading?.Location : view?.Position ?? view?.Reading?.Location;
+            var ( location, fraction ) = NavigationPosition( side, path, reading );
             if ( leader != SyncPanes.Pdf && location is null )
             {
-                SetSyncResult( "No semantic location in the active document. Select text or scroll to a paragraph." );
+                SetSyncResult( UiText.NoSemanticLocationInTheActiveDocumentSelectText );
                 return;
             }
-            if ( leader != SyncPanes.Pdf && Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == location!.Path ) is { Error: not null } && ( !reading || view?.ActiveSubview == EditorView.Code ) )
+            if ( leader != SyncPanes.Pdf && Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == location!.Path ) is { Error: not null } && ( !reading || path is not null && State.ViewFor( side, path ).ActiveSubview == EditorView.Code ) )
             {
-                SetSyncResult( "Active source draft is invalid; fix it before aligning from Code." );
+                SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning );
                 return;
             }
             var map = await GetNavigationMapAsync( ct );
@@ -297,7 +298,7 @@ public sealed partial class StudioWindow
                 var target = leader == SyncPanes.Pdf ? map.FromPdf( Session.Project.PdfPage, Session.Project.PageMapping, targetSide ) : map.Map( location!, targetSide );
                 if ( target is null )
                 {
-                    messages.Add( targetSide + ": no unambiguous text/page anchor" );
+                    messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( targetSide ) ) );
                 }
                 else
                 {
@@ -314,7 +315,7 @@ public sealed partial class StudioWindow
                 }
                 else
                 {
-                    messages.Add( "PDF: " + ( marker is null ? "no source page marker" : "page calibration required" ) );
+                    messages.Add( marker is null ? UiText.SyncNoPdfMarker : UiText.SyncNeedsPdfCalibration );
                 }
             }
             _synchronizing = true;
@@ -332,13 +333,13 @@ public sealed partial class StudioWindow
                     var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
                     if ( buffer.Error is not null && ( targetView.Editor is EditorView.Code or EditorView.Split ) )
                     {
-                        messages.Add( target.Location.Side + ": invalid Code draft retained" );
+                        messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
                         continue;
                     }
-                    PositionSynchronizedBook( target.Location, reading ? view?.Reading?.Fraction ?? 0 : 0, !reading );
+                    PositionSynchronizedBook( target.Location, fraction, !reading );
                     if ( target.Approximate )
                     {
-                        messages.Add( target.Location.Side + ": nearest matched text boundary" );
+                        messages.Add( UiText.Format( UiText.SyncApproximateMatch, SideCaption( target.Location.Side ) ) );
                     }
                 }
                 UpdateLayout();
@@ -355,7 +356,7 @@ public sealed partial class StudioWindow
             }
             if ( ct.IsCancellationRequested || !operation.IsCurrent )
                 return;
-            SetSyncResult( messages.Count == 0 ? "Selected sources aligned · PDF linkage uses page anchors" : string.Join( " · ", messages ) );
+            SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ) );
         }
         catch ( OperationCanceledException )
         {
@@ -364,7 +365,7 @@ public sealed partial class StudioWindow
         {
             if ( !ct.IsCancellationRequested )
             {
-                SetSyncResult( "Synchronization failed: " + ex.Message );
+                SetSyncResult( UiText.Format( UiText.SynchronizationFailed, ex.Message ) );
             }
         }
     }

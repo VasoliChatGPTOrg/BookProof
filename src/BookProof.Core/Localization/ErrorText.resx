@@ -84,6 +84,36 @@
   <data name="CompatibilityCopyRequired" xml:space="preserve">
     <value>Save a compatibility copy with a different filename. The original project is protected from overwrite.</value>
   </data>
+  <data name="CompletionAttributeHelp" xml:space="preserve">
+    <value>Attribute allowed by the active profile; enter its value explicitly</value>
+  </data>
+  <data name="CompletionAttributeName" xml:space="preserve">
+    <value>Attribute name</value>
+  </data>
+  <data name="CompletionAttributeValue" xml:space="preserve">
+    <value>{0} value</value>
+  </data>
+  <data name="CompletionClassHelp" xml:space="preserve">
+    <value>Class from the active profile, book or stylesheet</value>
+  </data>
+  <data name="CompletionClosingTag" xml:space="preserve">
+    <value>Closing tag</value>
+  </data>
+  <data name="CompletionElementHelp" xml:space="preserve">
+    <value>XHTML tag name; complete the remaining tag syntax explicitly</value>
+  </data>
+  <data name="CompletionElementName" xml:space="preserve">
+    <value>Element name</value>
+  </data>
+  <data name="CompletionIdHelp" xml:space="preserve">
+    <value>ID in the current resource</value>
+  </data>
+  <data name="CompletionPathHelp" xml:space="preserve">
+    <value>Local EPUB resource or fragment target</value>
+  </data>
+  <data name="CompletionUnusedIdHelp" xml:space="preserve">
+    <value>Unused ID in the current resource</value>
+  </data>
   <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
     <value>Document exceeds the 64 MiB limit.</value>
   </data>
@@ -134,6 +164,164 @@
   </data>
   <data name="FormattingWouldChangeXMLContentSourceWasRetained" xml:space="preserve">
     <value>Formatting would change XML content; source was retained.</value>
+  </data>
+  <data name="InheritSourceLanguage" xml:space="preserve">
+    <value>Inherit language</value>
+  </data>
+  <data name="InspectionCssImportHelp" xml:space="preserve">
+    <value>Imported stylesheets need explicit review; nested resources are not fetched.</value>
+  </data>
+  <data name="InspectionExternalCssResourceHelp" xml:space="preserve">
+    <value>A CSS URL points outside the book.</value>
+  </data>
+  <data name="InspectionGeneratedCssHelp" xml:space="preserve">
+    <value>{0}: inspect content/counter rules separately from the lexical diff.</value>
+  </data>
+  <data name="InspectionMetadataChangedName" xml:space="preserve">
+    <value>Metadata: {0}</value>
+  </data>
+  <data name="InspectionMetadataChangedValue" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="InspectionMissingFootnoteBacklinkHelp" xml:space="preserve">
+    <value>No link back to this reference.</value>
+  </data>
+  <data name="InspectionMissingHref" xml:space="preserve">
+    <value>Missing href</value>
+  </data>
+  <data name="InspectionMissingId" xml:space="preserve">
+    <value>(no ID)</value>
+  </data>
+  <data name="InspectionMissingPageIdHelp" xml:space="preserve">
+    <value>The page cannot be linked by ID.</value>
+  </data>
+  <data name="InspectionMissingPageLabelHelp" xml:space="preserve">
+    <value>Add aria-label or title to the page marker.</value>
+  </data>
+  <data name="InspectionNoteContext" xml:space="preserve">
+    <value>ORIGINAL NOTE
+{0}
+
+REVISION NOTE
+{1}</value>
+  </data>
+  <data name="InspectionPageContextHelp" xml:space="preserve">
+    <value>{0} · verify marker position</value>
+  </data>
+  <data name="InspectionRepeatedPageLabelHelp" xml:space="preserve">
+    <value>{0}: {1} markers. Disambiguated by document and ID.</value>
+  </data>
+  <data name="InspectionRuleBrokenFootnoteReference" xml:space="preserve">
+    <value>Broken footnote reference</value>
+  </data>
+  <data name="InspectionRuleBrokenInternalLink" xml:space="preserve">
+    <value>Broken internal link</value>
+  </data>
+  <data name="InspectionRuleCSSHidesContent" xml:space="preserve">
+    <value>CSS hides content</value>
+  </data>
+  <data name="InspectionRuleCSSImport" xml:space="preserve">
+    <value>CSS import</value>
+  </data>
+  <data name="InspectionRuleCSSParse" xml:space="preserve">
+    <value>CSS parse</value>
+  </data>
+  <data name="InspectionRuleDuplicateID" xml:space="preserve">
+    <value>Duplicate ID</value>
+  </data>
+  <data name="InspectionRuleEventHandler" xml:space="preserve">
+    <value>Event handler</value>
+  </data>
+  <data name="InspectionRuleExecutableURL" xml:space="preserve">
+    <value>Executable URL</value>
+  </data>
+  <data name="InspectionRuleExternalCSSResource" xml:space="preserve">
+    <value>External CSS resource</value>
+  </data>
+  <data name="InspectionRuleExternalResource" xml:space="preserve">
+    <value>External resource</value>
+  </data>
+  <data name="InspectionRuleFootnoteAnchorContextChanged" xml:space="preserve">
+    <value>Footnote anchor context changed</value>
+  </data>
+  <data name="InspectionRuleFootnoteBodies" xml:space="preserve">
+    <value>Footnote bodies</value>
+  </data>
+  <data name="InspectionRuleFootnoteLabelChanged" xml:space="preserve">
+    <value>Footnote label changed</value>
+  </data>
+  <data name="InspectionRuleFootnoteReferences" xml:space="preserve">
+    <value>Footnote references</value>
+  </data>
+  <data name="InspectionRuleFootnoteTextAssociationChanged" xml:space="preserve">
+    <value>Footnote text / association changed</value>
+  </data>
+  <data name="InspectionRuleGeneratedCSSContent" xml:space="preserve">
+    <value>Generated CSS content</value>
+  </data>
+  <data name="InspectionRuleHiddenContent" xml:space="preserve">
+    <value>Hidden content</value>
+  </data>
+  <data name="InspectionRuleImport" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="InspectionRuleInlineStyle" xml:space="preserve">
+    <value>Inline style</value>
+  </data>
+  <data name="InspectionRuleMissingFootnoteBacklink" xml:space="preserve">
+    <value>Missing footnote backlink</value>
+  </data>
+  <data name="InspectionRuleMissingStylesheet" xml:space="preserve">
+    <value>Missing stylesheet</value>
+  </data>
+  <data name="InspectionRulePageContextChanged" xml:space="preserve">
+    <value>Page context changed</value>
+  </data>
+  <data name="InspectionRulePageIDMissing" xml:space="preserve">
+    <value>Page ID missing</value>
+  </data>
+  <data name="InspectionRulePageLabelChanged" xml:space="preserve">
+    <value>Page label changed</value>
+  </data>
+  <data name="InspectionRulePageLabelMissing" xml:space="preserve">
+    <value>Page label missing</value>
+  </data>
+  <data name="InspectionRulePageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>Page-list target is not a page marker</value>
+  </data>
+  <data name="InspectionRulePageMarkerAdded" xml:space="preserve">
+    <value>Page marker added</value>
+  </data>
+  <data name="InspectionRulePageMarkerRemoved" xml:space="preserve">
+    <value>Page marker removed</value>
+  </data>
+  <data name="InspectionRuleRepeatedPageLabel" xml:space="preserve">
+    <value>Repeated page label</value>
+  </data>
+  <data name="InspectionRuleUnapprovedAttribute" xml:space="preserve">
+    <value>Unapproved attribute</value>
+  </data>
+  <data name="InspectionRuleUnapprovedCSSProperty" xml:space="preserve">
+    <value>Unapproved CSS property</value>
+  </data>
+  <data name="InspectionRuleUnapprovedClass" xml:space="preserve">
+    <value>Unapproved class</value>
+  </data>
+  <data name="InspectionRuleUnapprovedElement" xml:space="preserve">
+    <value>Unapproved element</value>
+  </data>
+  <data name="InspectionRuleUnapprovedMetadata" xml:space="preserve">
+    <value>Unapproved metadata</value>
+  </data>
+  <data name="InspectionRuleUnreferencedFootnote" xml:space="preserve">
+    <value>Unreferenced footnote</value>
+  </data>
+  <data name="InspectionSideBySideContext" xml:space="preserve">
+    <value>BEFORE
+{0}
+
+AFTER
+{1}</value>
   </data>
   <data name="InvalidAbsoluteEPUBPath" xml:space="preserve">
     <value>Invalid absolute EPUB path.</value>
@@ -264,6 +452,24 @@
   <data name="RegexCaptureContextSubstitutionsAreNotSupportedInReplacement" xml:space="preserve">
     <value>Regex capture/context substitutions are not supported in replacement text. Use a literal replacement without $1, ${{name}}, $&amp;, $$ or related substitution syntax.</value>
   </data>
+  <data name="RemoveClosingTag" xml:space="preserve">
+    <value>Remove closing tag</value>
+  </data>
+  <data name="RemoveEmptyClass" xml:space="preserve">
+    <value>Remove empty class attribute (attribute selectors may change)</value>
+  </data>
+  <data name="RemoveOpeningTag" xml:space="preserve">
+    <value>Remove opening tag</value>
+  </data>
+  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
+    <value>Remove repeated class tokens (exact-value selectors may change)</value>
+  </data>
+  <data name="RenameClosingTag" xml:space="preserve">
+    <value>Rename closing tag</value>
+  </data>
+  <data name="RenameOpeningTag" xml:space="preserve">
+    <value>Rename opening tag</value>
+  </data>
   <data name="RenameWithinSupportedInlineTagsOrWithinParagraphHeading" xml:space="preserve">
     <value>Rename within supported inline tags or within paragraph/heading tags. Structural containers and foreign elements require explicit source editing.</value>
   </data>
@@ -293,6 +499,12 @@
   </data>
   <data name="SelectSourceContentToWrapFirst" xml:space="preserve">
     <value>Select source content to wrap first.</value>
+  </data>
+  <data name="SemanticEmphasisRename" xml:space="preserve">
+    <value>Rename {0} to {1} (semantic emphasis; CSS selectors may change)</value>
+  </data>
+  <data name="SetSourceLanguage" xml:space="preserve">
+    <value>Set language</value>
   </data>
   <data name="SourceMarkerAmbiguous" xml:space="preserve">
     <value>Source marker identity is ambiguous.</value>
@@ -431,62 +643,5 @@
   </data>
   <data name="WrapOnlyCompletePhrasingContentInsideTheXHTMLBody" xml:space="preserve">
     <value>Wrap only complete phrasing content inside the XHTML body; block or unsupported elements require explicit source editing.</value>
-  </data>
-  <data name="CompletionClosingTag" xml:space="preserve">
-    <value>Closing tag</value>
-  </data>
-  <data name="CompletionElementName" xml:space="preserve">
-    <value>Element name</value>
-  </data>
-  <data name="CompletionElementHelp" xml:space="preserve">
-    <value>XHTML tag name; complete the remaining tag syntax explicitly</value>
-  </data>
-  <data name="CompletionClassHelp" xml:space="preserve">
-    <value>Class from the active profile, book or stylesheet</value>
-  </data>
-  <data name="CompletionPathHelp" xml:space="preserve">
-    <value>Local EPUB resource or fragment target</value>
-  </data>
-  <data name="CompletionIdHelp" xml:space="preserve">
-    <value>ID in the current resource</value>
-  </data>
-  <data name="CompletionUnusedIdHelp" xml:space="preserve">
-    <value>Unused ID in the current resource</value>
-  </data>
-  <data name="CompletionAttributeName" xml:space="preserve">
-    <value>Attribute name</value>
-  </data>
-  <data name="CompletionAttributeHelp" xml:space="preserve">
-    <value>Attribute allowed by the active profile; enter its value explicitly</value>
-  </data>
-  <data name="SemanticEmphasisRename" xml:space="preserve">
-    <value>Rename {0} to {1} (semantic emphasis; CSS selectors may change)</value>
-  </data>
-  <data name="RemoveEmptyClass" xml:space="preserve">
-    <value>Remove empty class attribute (attribute selectors may change)</value>
-  </data>
-  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
-    <value>Remove repeated class tokens (exact-value selectors may change)</value>
-  </data>
-  <data name="InheritSourceLanguage" xml:space="preserve">
-    <value>Inherit language</value>
-  </data>
-  <data name="SetSourceLanguage" xml:space="preserve">
-    <value>Set language</value>
-  </data>
-  <data name="RemoveOpeningTag" xml:space="preserve">
-    <value>Remove opening tag</value>
-  </data>
-  <data name="RemoveClosingTag" xml:space="preserve">
-    <value>Remove closing tag</value>
-  </data>
-  <data name="RenameOpeningTag" xml:space="preserve">
-    <value>Rename opening tag</value>
-  </data>
-  <data name="RenameClosingTag" xml:space="preserve">
-    <value>Rename closing tag</value>
-  </data>
-  <data name="CompletionAttributeValue" xml:space="preserve">
-    <value>{0} value</value>
   </data>
 </root>

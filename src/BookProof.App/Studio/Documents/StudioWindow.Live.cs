@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
             }
             var after = Session.Project.After;
             var before = Session.Project.Before;
-            SetChromeText( ProjectLabel, after?.Title ?? before?.Title ?? "Open an EPUB to begin" );
+            SetChromeText( ProjectLabel, after?.Title ?? before?.Title ?? UiText.StartOpenBook );
             _liveBaselinePages = _analysis.OriginalPages;
             _liveChange = _liveComparison is null ? null : previousComparison is null ? _liveComparison.Changes.FirstOrDefault() : ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison );
             var selectionLost = previousChange is not null && _liveChange is null && previousComparison?.Options == Session.Project.Options && ReferenceEquals( previousOriginal, before );
@@ -179,12 +179,14 @@ public sealed partial class StudioWindow
     {
         var book = Session.BookFor( side );
         var title = State.ThreeWay && State.Mode == WorkMode.Compare
-            ? side == BookSide.Revision ? "REVISED EPUB" : book?.IsEpub != false ? "ORIGINAL EPUB" : "ORIGINAL HTML"
-            : side.ToString().ToUpperInvariant();
+            ? side == BookSide.Revision ? UiText.RevisedEpubSourceHeader : book?.IsEpub != false ? UiText.OriginalEpubSourceHeader : UiText.OriginalHtmlSourceHeader
+            : SideCaption( side ).ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
         if ( book is null )
         {
-            var source = side == BookSide.Original ? "original" : "revision";
-            return SourcePane( title, "No " + source + " loaded", Cmd( "open-" + source, "Open " + source, "document" ) );
+            var original = side == BookSide.Original;
+            var source = original ? UiText.OriginalSourceName : UiText.RevisionSourceName;
+            return SourcePane( title, UiText.Format( UiText.NoLoaded, source ),
+                Cmd( original ? "open-original" : "open-revision", UiText.Format( UiText.Open, source ), "document" ) );
         }
         return Views.Render( side, () => BuildBookPane( side, title ) );
     }
@@ -401,7 +403,7 @@ public sealed partial class StudioWindow
         {
             var invalid = buffers.Where( b => b.Error is not null ).ToArray();
             var stale = buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) );
-            validity.Text = invalid.Length > 0 ? "Design shows last valid XHTML · invalid Code: " + string.Join( ", ", invalid.Select( b => b.Path ) ) : stale ? "Updating Design preview…" : "";
+            validity.Text = invalid.Length > 0 ? UiText.Format( UiText.DesignShowsLastValidXHTMLInvalidCode, string.Join( ", ", invalid.Select( b => b.Path ) ) ) : stale ? UiText.UpdatingDesignPreview : "";
             validity.IsVisible = invalid.Length > 0 || stale;
             foreach ( var buffer in buffers.Where( b => b.Error is not null || !Views[ b.Side ].HasCurrentDesign( b ) ) )
             {
@@ -411,7 +413,7 @@ public sealed partial class StudioWindow
                 }
             }
 
-            var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b => b.Path + ": " + b.Error ) ) + "\nThe invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft." : validity.Text;
+            var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b => b.Path + ": " + b.Error ) ) + "\n" + UiText.InvalidDraftDesignHelp : validity.Text;
             Describe( validity, validity.Text, help );
         }
         UpdatePreviewStatus();

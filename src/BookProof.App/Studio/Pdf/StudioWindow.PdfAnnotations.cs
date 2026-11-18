@@ -224,7 +224,7 @@ public sealed partial class StudioWindow
             Content = content
         } );
         AutomationProperties.SetName( _pdfInspector, UiText.PDFSourcePreview );
-        AutomationProperties.SetHelpText( _pdfInspector, "Optional read-only preview of the current physical PDF page. Expand for a compact reference or use 3-way for the full source column." );
+        AutomationProperties.SetHelpText( _pdfInspector, UiText.OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF );
         _pdfInspector.PropertyChanged += ( _, e ) =>
         {
             if ( e.Property == Expander.IsExpandedProperty )

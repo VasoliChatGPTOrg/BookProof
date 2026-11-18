@@ -58,8 +58,8 @@ public sealed partial class StudioWindow
             if ( e.NameScope.Find( "CloseDocumentButton" ) is not Button button )
                 return;
             button.Content = Glyph( "close" );
-            AutomationProperties.SetName( button, $"Close {location.Side} document {location.Path}" );
-            ToolTip.SetTip( button, "Close " + location.Path );
+            AutomationProperties.SetName( button, UiText.Format( UiText.CloseDocument2, location.Side, location.Path ) );
+            ToolTip.SetTip( button, UiText.Format( UiText.Close, location.Path ) );
             button.Click += async ( _, args ) =>
             {
                 args.Handled = true;
@@ -178,7 +178,7 @@ public sealed partial class StudioWindow
         };
         panel.Children.Add( new TextBlock
         {
-            Text = $"{location.Side} · {location.Path}\n\nThis document has an unapplied draft. Save project includes all open drafts. Discard affects this draft only. Closing never removes the resource from the EPUB.",
+            Text = UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, location.Side, location.Path ),
             TextWrapping = Avalonia.Media.TextWrapping.Wrap
         } );
         var buttons = new StackPanel

@@ -135,8 +135,8 @@ internal sealed class ProblemsPanel : ToolPanel
             Children =
             {
                 Row( glyph( icon, tone ), Text( label, "strong" ) ),
-                Wrapped( row.Value ),
-                Wrapped( UiText.Format( UiText.ValidationRule, row.Name ) ),
+                Wrapped( row.DisplayValue ),
+                Wrapped( UiText.Format( UiText.ValidationRule, row.DisplayName ) ),
                 Wrapped( row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.Location ), true )
             }
         };
@@ -152,7 +152,7 @@ internal sealed class ProblemsPanel : ToolPanel
                 }
             } );
         }
-        Describe( panel, UiText.Format( UiText.ValidationProblemDescription, label, row.Value, row.Name, row.Source?.Location ?? row.Location ) );
+        Describe( panel, UiText.Format( UiText.ValidationProblemDescription, label, row.DisplayValue, row.DisplayName, row.Source?.Location ?? row.Location ) );
         return panel;
     }
 

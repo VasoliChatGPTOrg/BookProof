@@ -13,9 +13,13 @@ internal static partial class UiText
 
     internal static string ActiveBookSourceOnlyViewPixelsControlReadingGeometry => Get();
 
+    internal static string ActiveSourceDraftIsInvalidFixItBeforeAligning => Get();
+
     internal static string ActiveSourceZoom => Get();
 
     internal static string After => Get();
+
+    internal static string After2 => Get();
 
     internal static string AlignCenter => Get();
 
@@ -26,6 +30,8 @@ internal static partial class UiText
     internal static string AllParagraphStyles => Get();
 
     internal static string AllSeverities => Get();
+
+    internal static string AmbiguousOriginalPrintedPage => Get();
 
     internal static string AppAppearance => Get();
 
@@ -43,6 +49,10 @@ internal static partial class UiText
 
     internal static string ApplyDrafts => Get();
 
+    internal static string ApplyLanguageToTarget => Get();
+
+    internal static string ApplyNamedStyleCommand => Get();
+
     internal static string ApplyNext => Get();
 
     internal static string ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification => Get();
@@ -57,15 +67,23 @@ internal static partial class UiText
 
     internal static string AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands => Get();
 
+    internal static string AvailableInDesignOrSplitViewSourceCodeIs => Get();
+
+    internal static string BCP47LanguageTag => Get();
+
     internal static string BalanceSourceColumns => Get();
 
     internal static string Before => Get();
+
+    internal static string Before2 => Get();
 
     internal static string BlankFieldsInheritFromTheBookExistingInlineDeclarations => Get();
 
     internal static string Bold => Get();
 
     internal static string Book => Get();
+
+    internal static string Book2 => Get();
 
     internal static string BookContentIsProcessedLocally => Get();
 
@@ -77,7 +95,11 @@ internal static partial class UiText
 
     internal static string BookOutlineRefreshedFromCurrentDrafts => Get();
 
+    internal static string BookProof => Get();
+
     internal static string BookProofLicensesAndNotices => Get();
+
+    internal static string BookSourcePositionDetail => Get();
 
     internal static string BundledBooksDidNotProduceTheirExpectedEditorialDifferences => Get();
 
@@ -105,6 +127,8 @@ internal static partial class UiText
 
     internal static string ChangeNavigationFailedMessage => Get();
 
+    internal static string ChangeOf => Get();
+
     internal static string ChangeRemoved => Get();
 
     internal static string ChangeUnknownResource => Get();
@@ -129,11 +153,17 @@ internal static partial class UiText
 
     internal static string ClearPDFReferenceRectangle => Get();
 
+    internal static string ClickToSelectASourceLineUpDownPage => Get();
+
     internal static string Clipboard => Get();
+
+    internal static string Close => Get();
 
     internal static string CloseCurrentDocumentTab => Get();
 
     internal static string CloseDocument => Get();
+
+    internal static string CloseDocument2 => Get();
 
     internal static string CloseDocumentCanceled => Get();
 
@@ -155,9 +185,13 @@ internal static partial class UiText
 
     internal static string CodeComparisonHelp => Get();
 
+    internal static string CodeFontSize => Get();
+
     internal static string CodeFontSizeActiveResource => Get();
 
     internal static string CodeScaleMultipliesDocumentZoom => Get();
+
+    internal static string CodeScalePercent => Get();
 
     internal static string CodeViewHTMLXMLCSS => Get();
 
@@ -171,7 +205,11 @@ internal static partial class UiText
 
     internal static string Column => Get();
 
+    internal static string CombinedPositions => Get();
+
     internal static string CommandsLackHandlers => Get();
+
+    internal static string CommittedBytesReadOnlyResourceMetadataPreviewAndReplacement => Get();
 
     internal static string CommittedRevision => Get();
 
@@ -197,11 +235,15 @@ internal static partial class UiText
 
     internal static string ComparisonDraftsPendingSuffix => Get();
 
+    internal static string ComparisonOptions => Get();
+
     internal static string ComparisonOptionsUpdatedCommittedSourcesDraftsRetained => Get();
 
     internal static string ComparisonStaleHelp => Get();
 
     internal static string ComparisonStaleSuffix => Get();
+
+    internal static string CompatibilityCopy => Get();
 
     internal static string CompleteXHTMLNamesClassesIDsLinksAndResources => Get();
 
@@ -214,6 +256,8 @@ internal static partial class UiText
     internal static string Continuous => Get();
 
     internal static string ContinuousLayout => Get();
+
+    internal static string ContinuousPositionDetail => Get();
 
     internal static string ConvertBIToSemanticStrongEm => Get();
 
@@ -237,9 +281,15 @@ internal static partial class UiText
 
     internal static string CreateNamedStyle => Get();
 
+    internal static string CreateStyle => Get();
+
     internal static string Css => Get();
 
+    internal static string CtrlF1 => Get();
+
     internal static string CurrentDocumentSelectAnOriginalRevisionBookSourceFirst => Get();
+
+    internal static string CurrentHTMLDocumentLanguage => Get();
 
     internal static string CurrentHTMLFile => Get();
 
@@ -267,6 +317,8 @@ internal static partial class UiText
 
     internal static string DesignComparisonHelp => Get();
 
+    internal static string DesignShowsLastValidXHTMLInvalidCode => Get();
+
     internal static string DesignViewWYSIWYG => Get();
 
     internal static string Details => Get();
@@ -276,6 +328,8 @@ internal static partial class UiText
     internal static string DiscardDraft => Get();
 
     internal static string DisplayDarkDocumentPaperWithoutChangingBookColorsOr => Get();
+
+    internal static string Dock => Get();
 
     internal static string DockFloatPinOrHideWorkspaceTools => Get();
 
@@ -317,6 +371,12 @@ internal static partial class UiText
 
     internal static string EPUBExportFailedMessage => Get();
 
+    internal static string EPUBPResolving => Get();
+
+    internal static string EPUBPositionUnavailableInvalidCode => Get();
+
+    internal static string EPUBPositionUnknown => Get();
+
     internal static string EachMarginMustBeAtMost30OfIts => Get();
 
     internal static string Edit => Get();
@@ -325,7 +385,11 @@ internal static partial class UiText
 
     internal static string Editable => Get();
 
+    internal static string EditableSharedDraft => Get();
+
     internal static string EditingRevisionLocalProcessing => Get();
+
+    internal static string ElementLanguage => Get();
 
     internal static string EnableFoldingInCodeAndSplitPreferencesForThis => Get();
 
@@ -352,6 +416,8 @@ internal static partial class UiText
     internal static string ExpandRibbon => Get();
 
     internal static string ExpandSourceFolds => Get();
+
+    internal static string ExplicitAnchorsSelectARowToAdjustOrRemove => Get();
 
     internal static string ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe => Get();
 
@@ -380,6 +446,8 @@ internal static partial class UiText
     internal static string FindInEPUB => Get();
 
     internal static string FindInEPUBPanel => Get();
+
+    internal static string FindOptions => Get();
 
     internal static string FindRawSource => Get();
 
@@ -461,6 +529,8 @@ internal static partial class UiText
 
     internal static string Html => Get();
 
+    internal static string IDClass => Get();
+
     internal static string Image => Get();
 
     internal static string Images => Get();
@@ -470,6 +540,8 @@ internal static partial class UiText
     internal static string IndentationColumnsTabShiftTabEditTheDraft => Get();
 
     internal static string IndentationSizeInColumns => Get();
+
+    internal static string InheritedXHTMLLanguage => Get();
 
     internal static string InputOpeningCanceledBecauseTheCurrentSessionChangedOr => Get();
 
@@ -483,9 +555,13 @@ internal static partial class UiText
 
     internal static string InternalValidationSuffix => Get();
 
+    internal static string InvalidCodeDesignPositionDetail => Get();
+
     internal static string InvalidConfiguration => Get();
 
     internal static string InvalidDraft => Get();
+
+    internal static string InvalidDraftDesignHelp => Get();
 
     internal static string InvalidLayoutMetric => Get();
 
@@ -511,9 +587,13 @@ internal static partial class UiText
 
     internal static string LanguageEditCanceled => Get();
 
+    internal static string LanguageSetting => Get();
+
     internal static string LanguageTargetChangedSelectTheCurrentTargetAndRetry => Get();
 
     internal static string LanguageUpdatedInTheActiveDraftUndoRestoresIt => Get();
+
+    internal static string LanguageValidationError => Get();
 
     internal static string LastValidDesignPreview => Get();
 
@@ -541,6 +621,8 @@ internal static partial class UiText
 
     internal static string LinkViewportsInsideThisSourceChangingThisPreferenceRetains => Get();
 
+    internal static string LinkedPreviewEditable => Get();
+
     internal static string List => Get();
 
     internal static string LoadSavedCompareWorkspaceLayout => Get();
@@ -563,9 +645,13 @@ internal static partial class UiText
 
     internal static string ManualPDFVerificationRecordedForChangePhysicalPDFPage => Get();
 
+    internal static string ManualPhysicalPageDetail => Get();
+
     internal static string ManualSynchronizationKeepIndependentPositions => Get();
 
     internal static string MarkReviewed => Get();
+
+    internal static string MatchesFilesBeforeAfterLiteralReplacementTextNoRegex => Get();
 
     internal static string MatchingCommands => Get();
 
@@ -574,6 +660,12 @@ internal static partial class UiText
     internal static string Metadata => Get();
 
     internal static string MissingBundledResource => Get();
+
+    internal static string MissingOrAmbiguousOriginalMarker => Get();
+
+    internal static string MissingOriginalPrintedPage => Get();
+
+    internal static string MissingPrintedPageAtPosition => Get();
 
     internal static string MissingSourceSyntaxColor => Get();
 
@@ -584,6 +676,8 @@ internal static partial class UiText
     internal static string ModifyNamedStyle => Get();
 
     internal static string ModifyStyle => Get();
+
+    internal static string ModifyStyle2 => Get();
 
     internal static string MoveCurrentDocumentTabLeft => Get();
 
@@ -607,11 +701,15 @@ internal static partial class UiText
 
     internal static string NextPDFPage => Get();
 
+    internal static string NextVisibleChangeAltDown => Get();
+
     internal static string NoActiveDraftEditToRedoApplyDiscardDrafts => Get();
 
     internal static string NoActiveDraftEditToUndoApplyDiscardDrafts => Get();
 
     internal static string NoBlockingSourceOrValidationErrorIsAvailable => Get();
+
+    internal static string NoBookPosition => Get();
 
     internal static string NoChangesMatchTheCurrentFilters => Get();
 
@@ -621,13 +719,19 @@ internal static partial class UiText
 
     internal static string NoDocumentSelected => Get();
 
+    internal static string NoExplicitAnchorsNumericLabelsUseTheFallbackOffset => Get();
+
     internal static string NoExplicitAnchorsToReset => Get();
 
     internal static string NoFilesWereWritten => Get();
 
     internal static string NoFilesWereWrittenAllDraftsRemainPending => Get();
 
+    internal static string NoLoaded => Get();
+
     internal static string NoLocalXHTMLCompletionsInThisSourceContext => Get();
+
+    internal static string NoMatchingCommands => Get();
 
     internal static string NoPDFIsBoundToTheRenderer => Get();
 
@@ -645,9 +749,17 @@ internal static partial class UiText
 
     internal static string NoSelectedChange => Get();
 
+    internal static string NoSelectedChange2 => Get();
+
+    internal static string NoSemanticLocationInTheActiveDocumentSelectText => Get();
+
+    internal static string NoSourcePageMarkerAtThisLocationChangeChoose => Get();
+
     internal static string NoSourcePageSelected => Get();
 
     internal static string NoValidationSnapshotIsAvailableRunValidationFirst => Get();
+
+    internal static string Open => Get();
 
     internal static string OpenABookOrSourcePDFBeforeSavingA => Get();
 
@@ -658,6 +770,8 @@ internal static partial class UiText
     internal static string OpenALiveRevisionXHTMLResourceFirst => Get();
 
     internal static string OpenAPDFFirst => Get();
+
+    internal static string OpenAPDFReference => Get();
 
     internal static string OpenARevisionAndRunValidationBeforeExportingIts => Get();
 
@@ -701,6 +815,8 @@ internal static partial class UiText
 
     internal static string OptionalLineMapForThisResourceClickOrUse => Get();
 
+    internal static string OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF => Get();
+
     internal static string Options => Get();
 
     internal static string Options2 => Get();
@@ -708,6 +824,16 @@ internal static partial class UiText
     internal static string Original => Get();
 
     internal static string OriginalEPUBMarkerForPDFCalibration => Get();
+
+    internal static string OriginalEpubSourceHeader => Get();
+
+    internal static string OriginalHtmlSourceHeader => Get();
+
+    internal static string OriginalPrintedPageDetail => Get();
+
+    internal static string OriginalSourceName => Get();
+
+    internal static string OriginalSourcePositionDetail => Get();
 
     internal static string PDF => Get();
 
@@ -755,9 +881,17 @@ internal static partial class UiText
 
     internal static string Panel => Get();
 
+    internal static string PanelOptionsFor => Get();
+
     internal static string Panels => Get();
 
     internal static string Paragraph => Get();
+
+    internal static string Paragraph2 => Get();
+
+    internal static string ParagraphNumber => Get();
+
+    internal static string ParagraphPositionUnknown => Get();
 
     internal static string ParagraphStyleAppliedReusableCSSUndoAvailable => Get();
 
@@ -771,15 +905,33 @@ internal static partial class UiText
 
     internal static string PdfOriginalColors => Get();
 
+    internal static string PdfPositionAmbiguous => Get();
+
+    internal static string PdfPositionLabel => Get();
+
+    internal static string PdfPositionNotLoaded => Get();
+
+    internal static string PdfPositionUnmapped => Get();
+
     internal static string PendingChangesFilter => Get();
 
     internal static string PhysicalPDFPage => Get();
 
     internal static string PhysicalPDFPageForCalibration => Get();
 
+    internal static string PhysicalPdfIndex => Get();
+
+    internal static string PhysicalPdfIndexDetail => Get();
+
+    internal static string Pin => Get();
+
     internal static string PinPanel => Get();
 
     internal static string PlaceTheCaretOnAPairedCSSDelimiter => Get();
+
+    internal static string PositionLookupFailed => Get();
+
+    internal static string PositionUnavailable => Get();
 
     internal static string Presentation => Get();
 
@@ -801,6 +953,14 @@ internal static partial class UiText
 
     internal static string PreviousPDFPage => Get();
 
+    internal static string PreviousVisibleChangeAltUp => Get();
+
+    internal static string PrintedEPUBLabelThisIsNotAnEditorSheet => Get();
+
+    internal static string PrintedLabelUnknown => Get();
+
+    internal static string PrintedPageAtPosition => Get();
+
     internal static string Project => Get();
 
     internal static string ProjectChangedWhileConfirmingPDFReplacementOpenAgain => Get();
@@ -815,21 +975,33 @@ internal static partial class UiText
 
     internal static string Proofing => Get();
 
+    internal static string ProposedEditsTextNodesUnchangedNoElementsRemovedOr => Get();
+
     internal static string RawSourceSearchesTagsAttributesAndExactSourceCharacters => Get();
 
     internal static string ReadOnly => Get();
 
     internal static string ReadOnlyInvalidSource => Get();
 
+    internal static string ReadOnlyOriginal => Get();
+
+    internal static string ReadOnlyOriginalSelectTextToCopyWithCtrl => Get();
+
     internal static string ReadOnlyResourceMetadata => Get();
 
     internal static string ReadingEditingComparisonValidationAndPDFRenderingProcessBook => Get();
+
+    internal static string ReadingPosition => Get();
 
     internal static string ReadingTheLanguageTarget => Get();
 
     internal static string Redo => Get();
 
     internal static string RedoActiveDraftOrCommittedTransaction => Get();
+
+    internal static string RedoDocumentDraftEdit => Get();
+
+    internal static string ReferenceRectanglePDFPage => Get();
 
     internal static string ReflowPaperToPaneWidth => Get();
 
@@ -849,9 +1021,19 @@ internal static partial class UiText
 
     internal static string RemoveRepeatedClassTokens => Get();
 
+    internal static string RemoveThisTargetSLanguageAttributesAndUseIts => Get();
+
     internal static string RenameContainingSourceTag => Get();
 
+    internal static string RenameElement => Get();
+
+    internal static string RenameSourceElement => Get();
+
     internal static string RenderThisPDFPageAgain => Get();
+
+    internal static string RenderedSheetPosition => Get();
+
+    internal static string RenderedSheetPositionDetail => Get();
 
     internal static string RenderedTextMatchSource => Get();
 
@@ -891,6 +1073,8 @@ internal static partial class UiText
 
     internal static string ResetZoom => Get();
 
+    internal static string ResizeAndSourceColumns => Get();
+
     internal static string ResizeCodeAndDesignPanes => Get();
 
     internal static string ResizeSourceColumns => Get();
@@ -898,6 +1082,8 @@ internal static partial class UiText
     internal static string ResizeSourceColumnsWithKeyboard => Get();
 
     internal static string ResolvingALocalSourceReference => Get();
+
+    internal static string ResourceBoundary => Get();
 
     internal static string ResourceMetadataInInspector => Get();
 
@@ -927,11 +1113,15 @@ internal static partial class UiText
 
     internal static string ReviewedProgress => Get();
 
+    internal static string RevisedEpubSourceHeader => Get();
+
     internal static string Revision => Get();
 
     internal static string RevisionEPUBOpenARevisionFirst => Get();
 
     internal static string RevisionNotValidatedYet => Get();
+
+    internal static string RevisionSourceName => Get();
 
     internal static string Ruler => Get();
 
@@ -943,13 +1133,21 @@ internal static partial class UiText
 
     internal static string SaveCurrentWorkspaceLayoutInThisProject => Get();
 
+    internal static string SaveFailed => Get();
+
     internal static string SaveProject => Get();
+
+    internal static string SaveStyle => Get();
 
     internal static string SaveTheCurrentProjectBeforeContinuingSaveIncludesAll => Get();
 
     internal static string SaveTheCurrentProjectBeforeReplacingThePDFReplace => Get();
 
+    internal static string Saved => Get();
+
     internal static string SavedStyleReusableCSS => Get();
+
+    internal static string Saving => Get();
 
     internal static string SearchByCommandPanelOrStyle => Get();
 
@@ -1017,9 +1215,17 @@ internal static partial class UiText
 
     internal static string SelectResourceSource => Get();
 
+    internal static string SelectTextOrNavigateToASupportedParagraph => Get();
+
     internal static string SelectWritableRevisionXHTMLInCodeOrSplitFirst => Get();
 
+    internal static string SelectedSourcesAlignedPDFLinkageUsesPageAnchors => Get();
+
     internal static string SelfClosingTagNoSeparateClosingTag => Get();
+
+    internal static string SetBothLangAndXmlLangOnThisTarget => Get();
+
+    internal static string SetBothLanguageAttributesToEmptyExplicitlyMarkingThis => Get();
 
     internal static string SetCurrentHTMLDocumentLanguage => Get();
 
@@ -1045,11 +1251,15 @@ internal static partial class UiText
 
     internal static string ShowAtLeastTwoSourceColumnsFirst => Get();
 
+    internal static string ShowDocumentPages => Get();
+
     internal static string ShowIndentationGuides => Get();
 
     internal static string ShowSourceOverview => Get();
 
     internal static string ShowSourceOverviewLineMap => Get();
+
+    internal static string ShowTheOptionalRuler => Get();
 
     internal static string ShowTheOriginalPDFInThreeWayCompareFirst => Get();
 
@@ -1061,11 +1271,15 @@ internal static partial class UiText
 
     internal static string Source2 => Get();
 
+    internal static string Source3 => Get();
+
     internal static string SourceAnalysisFailed => Get();
 
     internal static string SourceAnalysisUnavailableSuffix => Get();
 
     internal static string SourceAttributesAreAlreadyFormatted => Get();
+
+    internal static string SourceColumn => Get();
 
     internal static string SourceColumnsBalanced => Get();
 
@@ -1090,6 +1304,12 @@ internal static partial class UiText
     internal static string SourceIndentationSize => Get();
 
     internal static string SourceLayout => Get();
+
+    internal static string SourceLine => Get();
+
+    internal static string SourceLine2 => Get();
+
+    internal static string SourceLine3 => Get();
 
     internal static string SourceLineOverviewNavigation => Get();
 
@@ -1143,11 +1363,15 @@ internal static partial class UiText
 
     internal static string Split => Get();
 
+    internal static string SplitLayout => Get();
+
     internal static string SplitLayoutActiveBookSource => Get();
 
     internal static string SplitViewCodeAndDesign => Get();
 
     internal static string SrLatnSrCyrlEnGB => Get();
+
+    internal static string StartOpenBook => Get();
 
     internal static string Structure => Get();
 
@@ -1167,7 +1391,17 @@ internal static partial class UiText
 
     internal static string Sync2 => Get();
 
+    internal static string SyncAllLabel => Get();
+
+    internal static string SyncApproximateMatch => Get();
+
+    internal static string SyncAutomaticNavigation => Get();
+
+    internal static string SyncBooksLabel => Get();
+
     internal static string SyncGroupExcludedPanesRemainIndependent => Get();
+
+    internal static string SyncGroupHelp => Get();
 
     internal static string SyncGroupOriginalRevision => Get();
 
@@ -1177,13 +1411,43 @@ internal static partial class UiText
 
     internal static string SyncGroupPDFRevision => Get();
 
+    internal static string SyncIndependenceHelp => Get();
+
+    internal static string SyncIndependentPositions => Get();
+
+    internal static string SyncLocked => Get();
+
+    internal static string SyncLockedMenu => Get();
+
+    internal static string SyncManual => Get();
+
+    internal static string SyncManualMenu => Get();
+
+    internal static string SyncNeedsPdfCalibration => Get();
+
+    internal static string SyncNoPdfMarker => Get();
+
+    internal static string SyncNoTargetAnchor => Get();
+
     internal static string SyncNow => Get();
 
     internal static string SyncNowFromTheActiveSource => Get();
 
+    internal static string SyncNowHelp => Get();
+
+    internal static string SyncPdfOriginalLabel => Get();
+
+    internal static string SyncPdfRevisionLabel => Get();
+
+    internal static string SyncRetainedInvalidDraft => Get();
+
     internal static string SyncScrolling => Get();
 
     internal static string Synchronization => Get();
+
+    internal static string SynchronizationFailed => Get();
+
+    internal static string SynchronizationOptions => Get();
 
     internal static string System => Get();
 
@@ -1239,11 +1503,15 @@ internal static partial class UiText
 
     internal static string TheSourceChangedSinceThisSearchRunFindAgain => Get();
 
+    internal static string TheSourceDraftIsInvalidPrintedPagePositionsAre => Get();
+
     internal static string TheTargetSourceHasAnInvalidDraftFixIt => Get();
 
     internal static string Theme => Get();
 
     internal static string ThereAreNoModifiedDrafts => Get();
+
+    internal static string ThisDocumentHasAnUnappliedDraftSaveProjectIncludes => Get();
 
     internal static string ThisElementHasNoVisibleDesignBlockUseCode => Get();
 
@@ -1293,9 +1561,13 @@ internal static partial class UiText
 
     internal static string UndoActiveDraftOrCommittedTransaction => Get();
 
+    internal static string UndoDocumentDraftEdit => Get();
+
     internal static string UnhandledNonExceptionObject => Get();
 
     internal static string UnicodeNoAccentStrippingOrNormalization => Get();
+
+    internal static string Unpin => Get();
 
     internal static string Unsaved => Get();
 
@@ -1304,6 +1576,10 @@ internal static partial class UiText
     internal static string UnwrapContainingSourceInlineElement => Get();
 
     internal static string UpdateEveryParagraphUsingThisStyleExportUsesA => Get();
+
+    internal static string UpdatingDesignPreview => Get();
+
+    internal static string UseANonemptyRectangleCompletelyInsideThePage => Get();
 
     internal static string UseCodeOrSplitInATextualBookResource => Get();
 
@@ -1385,7 +1661,13 @@ internal static partial class UiText
 
     internal static string View => Get();
 
+    internal static string View2 => Get();
+
+    internal static string ViewChangesPreserveDrafts => Get();
+
     internal static string ViewPixels => Get();
+
+    internal static string ViewPreference => Get();
 
     internal static string VisibleChangeCount => Get();
 
@@ -1423,7 +1705,11 @@ internal static partial class UiText
 
     internal static string Workspace => Get();
 
+    internal static string WrapSelection => Get();
+
     internal static string WrapSourceLines => Get();
+
+    internal static string WrapSourceSelection => Get();
 
     internal static string WrapSourceSelectionInAnInlineTag => Get();
 

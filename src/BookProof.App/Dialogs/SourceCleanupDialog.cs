@@ -66,7 +66,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
             preview = SourceCleanup.Preview( source, new( empty.IsChecked == true, duplicate.IsChecked == true, emphasis.IsChecked == true ) );
             after.Text = preview.After;
             changes.ItemsSource = preview.Changes.Select( c => $"Source offset {c.Start}: {c.Description} · {c.Before} → {c.After}" ).ToArray();
-            summary.Text = $"{preview.Changes.Count} proposed edits · text nodes unchanged · no elements removed or reordered. Class attributes and emphasis tags may change CSS matching, accessibility semantics and appearance. Review the exact source below. Committed EPUB stays unchanged until Apply drafts.";
+            summary.Text = UiText.Format( UiText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr, preview.Changes.Count );
             apply.IsEnabled = preview.Changes.Count > 0;
         }
         empty.IsCheckedChanged += ( _, _ ) => Refresh();

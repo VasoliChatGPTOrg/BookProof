@@ -94,7 +94,7 @@ internal sealed class FindPanel : ToolPanel
         } );
         _optionsButton.Click += ( _, _ ) => menu.Open( _optionsButton );
         var help = "Literal matching preserves exact Unicode characters. Whole word uses Unicode letters, marks, numbers and underscore as word characters. Regex uses culture-invariant .NET UTF-16 matching with multiline anchors, no implicit single-line dot, and a 250 ms timeout. No accent stripping or normalization is performed. Changes uses its own case-insensitive excerpt filter.";
-        Describe( _optionsButton, "Find options", help );
+        Describe( _optionsButton, UiText.FindOptions, help );
         _previous = icon( "find-previous", "Previous result", "previous" );
         _next = icon( "find-next", "Next result", "next" );
         Children.Add( Wrap( _query, _scope, _representation, _optionsButton, command( "find-run", "Find", "search" ), _previous, _next ) );

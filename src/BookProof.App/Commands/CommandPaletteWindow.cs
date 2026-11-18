@@ -50,7 +50,7 @@ internal sealed class CommandPaletteWindow : StudioDialog
         {
             Results.ItemsSource = search( Query.Text ?? "" );
             Results.SelectedIndex = Results.ItemCount > 0 ? 0 : - 1;
-            _hint.Text = Results.ItemCount == 0 ? "No matching commands" : "Enter runs the selected command · Esc closes";
+            _hint.Text = Results.ItemCount == 0 ? UiText.NoMatchingCommands : UiText.EnterRunsTheSelectedCommandEscCloses;
         }
         Query.TextChanged += ( _, _ ) => Refresh();
         KeyDown += ( _, e ) =>

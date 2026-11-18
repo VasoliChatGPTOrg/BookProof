@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
             }
 
             SetChromeText( header.File, path );
-            SetChromeText( header.Role, readOnly ? "Read-only" : "Editable" );
+            SetChromeText( header.Role, readOnly ? UiText.ReadOnly : UiText.Editable );
             header.Heading.Classes.Set( "studio-active-source", !_pdfFocused && State.ActiveSide == side );
             header.Heading.Classes.Set( "studio-read-only", readOnly );
             var identity = $"{side} · {book.Name} · {path} · {header.Role.Text}";
@@ -162,7 +162,7 @@ public sealed partial class StudioWindow
 
     private static void AttachOriginalReading( SelectableTextBlock display, SourceBuffer buffer )
     {
-        AutomationProperties.SetHelpText( display, $"Read-only original · {buffer.Path}. Select text to copy with Ctrl/Cmd+C or the context menu. Book content cannot be edited here." );
+        AutomationProperties.SetHelpText( display, UiText.Format( UiText.ReadOnlyOriginalSelectTextToCopyWithCtrl, buffer.Path ) );
         var copy = new MenuItem
         {
             Header = UiText.CopySelectedText
@@ -194,7 +194,7 @@ public sealed partial class StudioWindow
         }
 
         label.Tag = new DocumentLocation( buffer.Side, buffer.Path );
-        AutomationProperties.SetName( label, $"{buffer.Side} resource boundary: {buffer.Path}" );
+        AutomationProperties.SetName( label, UiText.Format( UiText.ResourceBoundary, buffer.Side, buffer.Path ) );
         AutomationProperties.SetHelpText( label, ResourceEditingHelp );
         ToolTip.SetTip( label, buffer.Path + "\n" + ResourceEditingHelp );
         return label;

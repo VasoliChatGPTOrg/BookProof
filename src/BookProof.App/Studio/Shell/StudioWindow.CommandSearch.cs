@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
         var extra = ToolDockCommandDefinitions();
         if ( Session.Project.After is { } book )
         {
-            extra = extra.Concat( BookStyles.Catalog( book ).Select( style => new CommandDefinition( "select-style:" + style.Id, "Apply style: " + style.Name, "Styles" ) ) );
+            extra = extra.Concat( BookStyles.Catalog( book ).Select( style => new CommandDefinition( SelectStylePrefix + style.Id, UiText.Format( UiText.ApplyNamedStyleCommand, style.Name ), UiText.Styles ) ) );
         }
 
         return _commandRouter.Search( query, extra );
@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
             return SplitScrollingUnavailable();
         if ( id is "save" or "export" )
             return FileCommandUnavailable( id );
-        if ( id.StartsWith( "select-style:", StringComparison.Ordinal ) )
+        if ( id.StartsWith( SelectStylePrefix, StringComparison.Ordinal ) )
             return CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst;
         if ( id is "set-anchor" or "remove-anchor" or "reset-anchors" )
             return PdfAnchorUnavailable( id );

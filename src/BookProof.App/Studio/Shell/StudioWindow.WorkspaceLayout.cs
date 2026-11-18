@@ -275,7 +275,7 @@ public sealed partial class StudioWindow
             {
                 Header = id switch
                 {
-                    "pdf-alignment" => "PDF alignment",
+                    "pdf-alignment" => UiText.PDFAlignment,
                     _ => char.ToUpperInvariant( id[ 0 ] ) + id[ 1 .. ]
                 }
             };
@@ -292,7 +292,7 @@ public sealed partial class StudioWindow
             {
                 var item = new MenuItem
                 {
-                    Header = action == "pin" ? ToolDock.IsPinned( id ) ? "Unpin" : "Pin" : char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ]
+                    Header = action == "pin" ? ToolDock.IsPinned( id ) ? UiText.Unpin : UiText.Pin : char.ToUpperInvariant( action[ 0 ] ) + action[ 1 .. ]
                 };
                 item.Click += async ( _, _ ) => await ChangeToolDockAsync( action, id );
                 parent.Items.Add( item );

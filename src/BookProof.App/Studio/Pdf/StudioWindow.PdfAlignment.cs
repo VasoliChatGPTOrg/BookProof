@@ -194,7 +194,7 @@ public sealed partial class StudioWindow
             } ).ToArray();
             anchors.ItemsSource = rows;
             anchors.SelectedItem = rows.FirstOrDefault( r => r.Anchor == _pdfSelectedAnchor );
-            AutomationProperties.SetHelpText( anchors, rows.Length == 0 ? "No explicit anchors. Numeric labels use the fallback offset." : $"{rows.Length} explicit anchors. Select a row to adjust or remove it." );
+            AutomationProperties.SetHelpText( anchors, rows.Length == 0 ? UiText.NoExplicitAnchorsNumericLabelsUseTheFallbackOffset : UiText.Format( UiText.ExplicitAnchorsSelectARowToAdjustOrRemove, rows.Length ) );
             foreach ( var id in new[] { "set-anchor", "remove-anchor", "reset-anchors" } )
             {
                 foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )

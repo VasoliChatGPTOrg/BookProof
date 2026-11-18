@@ -7,7 +7,7 @@ internal sealed class SourceTagDialog : StudioDialog
     internal SourceTagDialog( bool wrap )
     {
         Classes.Add( "studio-source-tag-dialog" );
-        Title = wrap ? "Wrap source selection" : "Rename source element";
+        Title = wrap ? UiText.WrapSourceSelection : UiText.RenameSourceElement;
         SizeToContent = SizeToContent.Height;
         var tag = new ComboBox
         {
@@ -18,7 +18,7 @@ internal sealed class SourceTagDialog : StudioDialog
         AutomationProperties.SetName( tag, UiText.XHTMLTag );
         var apply = new Button
         {
-            Content = wrap ? "Wrap selection" : "Rename element",
+            Content = wrap ? UiText.WrapSelection : UiText.RenameElement,
             IsDefault = true,
             Classes = { "studio-primary" }
         };

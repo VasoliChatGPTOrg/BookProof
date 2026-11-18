@@ -18,7 +18,7 @@ internal sealed class StyleEditorDialog : StudioDialog
     {
         Classes.Add( "studio-style-editor-dialog" );
         _original = BookStyles.Copy( style );
-        Title = create ? "Create style" : "Modify style";
+        Title = create ? UiText.CreateStyle : UiText.ModifyStyle2;
         CanResize = true;
         var root = new Grid
         {
@@ -149,7 +149,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         } );
         _apply = Register( "StyleApply", new Button
         {
-            Content = create ? "Create style" : "Save style",
+            Content = create ? UiText.CreateStyle : UiText.SaveStyle,
             Classes = { "studio-primary" },
             IsDefault = true,
             Padding = new Thickness( 16, 8 )

@@ -104,7 +104,7 @@ public sealed partial class StudioWindow
         };
         if ( Session.Project.PdfContent.IsDefault )
             return SourcePane( "ORIGINAL PDF",
-                "No PDF loaded",
+                UiText.NoPDFLoaded2,
                 new StackPanel
                 {
                     Margin = new Thickness( 20 ),
@@ -539,7 +539,7 @@ public sealed partial class StudioWindow
         }
         if ( marker is null )
         {
-            label.Text = _pdfCalibrationKey is null ? "No source page marker at this location/change. Choose an original EPUB marker." : "Missing or ambiguous original marker · " + _pdfCalibrationKey;
+            label.Text = _pdfCalibrationKey is null ? UiText.NoSourcePageMarkerAtThisLocationChangeChoose : UiText.Format( UiText.MissingOrAmbiguousOriginalMarker, _pdfCalibrationKey );
             return;
         }
         var mapping = Session.Project.PageMapping.Describe( marker, _liveBaselinePages );

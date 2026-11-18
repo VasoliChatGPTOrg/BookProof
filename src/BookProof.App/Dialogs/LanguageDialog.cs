@@ -8,7 +8,7 @@ internal sealed class LanguageDialog : StudioDialog
     {
         Classes.Add( "studio-language-dialog" );
         Name = "StudioLanguageDialog";
-        Title = target.Document ? "Current HTML document language" : "Element language";
+        Title = target.Document ? UiText.CurrentHTMLDocumentLanguage : UiText.ElementLanguage;
         var current = target.Language ?? target.XmlLanguage;
         var initial = current is null ? LanguageMode.Inherit : current.Length == 0 ? LanguageMode.Unknown : LanguageMode.Tag;
         var setting = Register( "LanguageMode", new ComboBox
@@ -16,12 +16,12 @@ internal sealed class LanguageDialog : StudioDialog
             ItemsSource = new[] { "Language tag", "Inherit from parent", "Unknown language (empty attributes)" },
             SelectedIndex = ( int ) initial,
             HorizontalAlignment = HorizontalAlignment.Stretch
-        }, "Language setting" );
+        }, UiText.LanguageSetting );
         var tag = Register( "LanguageTag", new TextBox
         {
             Text = current ?? "",
             PlaceholderText = UiText.SrLatnSrCyrlEnGB
-        }, "BCP 47 language tag" );
+        }, UiText.BCP47LanguageTag );
         var summary = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
@@ -32,7 +32,7 @@ internal sealed class LanguageDialog : StudioDialog
             TextWrapping = TextWrapping.Wrap,
             IsVisible = false,
             Classes = { "studio-file-error" }
-        }, "Language validation error" );
+        }, UiText.LanguageValidationError );
         var shortcuts = StudioControls.Row();
         foreach ( var ( label, value ) in new[] { ( "Serbian (Latin)", "sr-Latn" ), ( "Serbian (Cyrillic)", "sr-Cyrl" ) } )
         {
@@ -52,7 +52,7 @@ internal sealed class LanguageDialog : StudioDialog
             var mode = ( LanguageMode ) setting.SelectedIndex;
             tag.IsEnabled = mode == LanguageMode.Tag;
             error.IsVisible = false;
-            summary.Text = mode == LanguageMode.Inherit ? "Remove this target's language attributes and use its inherited language." : mode == LanguageMode.Unknown ? "Set both language attributes to empty, explicitly marking this target's language as unknown." : "Set both lang and xml:lang on this target. Language tag casing is normalized.";
+            summary.Text = mode == LanguageMode.Inherit ? UiText.RemoveThisTargetSLanguageAttributesAndUseIts : mode == LanguageMode.Unknown ? UiText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis : UiText.SetBothLangAndXmlLangOnThisTarget;
         }
         setting.SelectionChanged += ( _, _ ) => Refresh();
         tag.PropertyChanged += ( _, args ) =>
@@ -68,7 +68,7 @@ internal sealed class LanguageDialog : StudioDialog
             Content = UiText.ApplyToTarget,
             IsDefault = true,
             Classes = { "studio-primary" }
-        }, "Apply language to target" );
+        }, UiText.ApplyLanguageToTarget );
         var cancel = CancelButton();
         apply.Click += ( _, _ ) =>
         {
@@ -98,7 +98,11 @@ internal sealed class LanguageDialog : StudioDialog
         };
         var targetLabel = new TextBlock
         {
-            Text = ( target.Document ? "Current HTML file" : "Element <" + target.Name + ">" ) + ( target.Id is null ? "" : " #" + target.Id ) + $" · source {target.Line}:{target.Column}",
+            Text = UiText.Format( UiText.Source3,
+                ( target.Document ? "Current HTML file" : "Element <" + target.Name + ">" ),
+                ( target.Id is null ? "" : " #" + target.Id ),
+                target.Line,
+                target.Column ),
             TextTrimming = TextTrimming.CharacterEllipsis
         };
         Describe( targetLabel, targetLabel.Text );
@@ -111,7 +115,7 @@ internal sealed class LanguageDialog : StudioDialog
         Describe( file, path );
         var inherited = new TextBlock
         {
-            Text = "Inherited XHTML language: " + ( target.InheritedLanguage is null ? "none declared" : target.InheritedLanguage.Length == 0 ? "unknown" : target.InheritedLanguage ),
+            Text = UiText.Format( UiText.InheritedXHTMLLanguage, ( target.InheritedLanguage is null ? "none declared" : target.InheritedLanguage.Length == 0 ? "unknown" : target.InheritedLanguage ) ),
             TextWrapping = TextWrapping.Wrap,
             Classes = { "studio-muted" }
         };

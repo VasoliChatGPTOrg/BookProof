@@ -99,7 +99,7 @@ public sealed partial class StudioWindow
                 DragIncrement = 1,
                 Classes = { "studio-linked-divider" }
             };
-            AutomationProperties.SetName( divider, $"Resize {names[ i - 1 ]} and {names[ i ]} source columns" );
+            AutomationProperties.SetName( divider, UiText.Format( UiText.ResizeAndSourceColumns, names[ i - 1 ], names[ i ] ) );
             const string help = "Drag or use Left/Right arrow keys to resize. Home or double-click balances all source columns.";
             Explain( divider, help );
             divider.KeyDown += ( _, e ) =>

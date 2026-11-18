@@ -116,7 +116,7 @@ internal sealed class PresentationDialog : StudioDialog
             ShowButtonSpinner = true,
             HorizontalAlignment = HorizontalAlignment.Stretch
         } );
-        AutomationProperties.SetName( field, name + " view preference" );
+        AutomationProperties.SetName( field, UiText.Format( UiText.ViewPreference, name ) );
         _fields[ name ] = field;
         return field;
     }

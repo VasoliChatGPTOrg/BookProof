@@ -23,14 +23,15 @@ internal sealed class SourceViewDialog : StudioDialog
         T Field<T>( string name, T field ) where T : Control
         {
             Register( name, field );
-            AutomationProperties.SetName( field, field is ContentControl { Content: string label } ? label : name switch
-            {
-                "SourceFontSize" => "Code font size",
-                "SourceZoom" => "Code scale percent",
-                "SourceLayout" => "Split layout",
-                "SourceIndentationSize" => "Indentation size in columns",
-                _ => name
-            } );
+            AutomationProperties.SetName( field,
+                field is ContentControl { Content: string label } ? label : name switch
+                {
+                    "SourceFontSize" => UiText.CodeFontSize,
+                    "SourceZoom" => UiText.CodeScalePercent,
+                    "SourceLayout" => UiText.SplitLayout,
+                    "SourceIndentationSize" => UiText.IndentationSizeInColumns,
+                    _ => name
+                } );
             return field;
         }
         var font = Field( UiText.SourceFontSize, new NumericUpDown

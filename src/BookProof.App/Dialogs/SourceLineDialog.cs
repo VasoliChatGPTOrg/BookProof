@@ -16,7 +16,7 @@ internal sealed class SourceLineDialog : StudioDialog
             Value = current.Line,
             ShowButtonSpinner = true
         };
-        Register( line.Name!, line, "Source line" );
+        Register( line.Name!, line, UiText.SourceLine );
         var column = new NumericUpDown
         {
             Name = "SourceGoColumn",
@@ -24,7 +24,7 @@ internal sealed class SourceLineDialog : StudioDialog
             Maximum = lengths[ current.Line - 1 ] + 1,
             Value = current.Column
         };
-        Register( column.Name!, column, "Source column" );
+        Register( column.Name!, column, UiText.SourceColumn );
         line.ValueChanged += ( _, _ ) =>
         {
             column.Maximum = lengths[ Math.Clamp( ( int ) ( line.Value ?? 1 ), 1, lengths.Length ) - 1 ] + 1;

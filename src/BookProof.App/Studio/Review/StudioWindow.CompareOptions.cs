@@ -133,7 +133,7 @@ public sealed partial class StudioWindow
         }
 
         var summary = $"Comparison content: {ContentScopeLabel( scope )}. Ignore whitespace: {( options.IgnoreWhitespace ? "On" : "Off" )}. Ignore soft hyphens: {( options.IgnoreSoftHyphens ? "On" : "Off" )}. Hidden text: {( options.IncludeHidden ? "Included" : "Excluded" )}. Committed sources; pending drafts are not compared. Current HTML / Entire EPUB only controls the document view.";
-        Describe( parent, "Comparison options", summary );
+        Describe( parent, UiText.ComparisonOptions, summary );
     }
 
     private async Task SetComparisonContentAsync( TextScope scope )

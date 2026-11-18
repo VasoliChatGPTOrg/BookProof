@@ -210,12 +210,15 @@ public sealed partial class StudioWindow
 
             choice.SelectedItem = catalog.FirstOrDefault( s => s.Id == _selectedStyleId );
             choice.IsEnabled = selection.Side == BookSide.Revision && buffer.Error is null;
-            _paragraphSelectionControl.Text = $"{selection.Side} · paragraph {selection.Index + 1}" + ( style is null ? " · no named class" : "" ) + ( inspected != element ? " · element " + inspected.LocalName : "" );
+            _paragraphSelectionControl.Text = UiText.Format( UiText.Paragraph2, selection.Side, selection.Index + 1, ( style is null ? " · no named class" : "" ), ( inspected != element ? " · element " + inspected.LocalName : "" ) );
             _paragraphFontControl.Text = formatting.GetValueOrDefault( "font-family" ) ?? "Inherited";
             _paragraphSizeControl.Text = formatting.GetValueOrDefault( "font-size" ) ?? "Inherited";
             _paragraphSpacingControl.Text = formatting.GetValueOrDefault( "line-height" ) ?? "Inherited";
             _paragraphTagControl.Text = element.LocalName;
-            _paragraphStructureControl.Text = string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ) + "\n\nID: " + ( inspected.Id ?? "—" ) + "\nClass: " + inspected.ClassName;
+            _paragraphStructureControl.Text = UiText.Format( UiText.IDClass,
+                string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
+                ( inspected.Id ?? "—" ),
+                inspected.ClassName );
             _paragraphCssControl.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
             foreach ( var ( id, view ) in Commands.Where( p => p.Key.StartsWith( "select-style:", StringComparison.Ordinal ) ) )
             {

@@ -65,7 +65,12 @@ public sealed partial class StudioWindow
         UpdateSelectedChangeDetails();
         _beforeChangeControl.Text = _liveChange?.BeforeText ?? "";
         _afterChangeControl.Text = _liveChange?.AfterText ?? "";
-        _correctionCaptionControl.Text = _liveChange is null ? "No selected change" : $"Change {_liveChange.Number} of {_liveComparison?.Changes.Count ?? 0} · {_liveChange.Kind} · {( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Reviewed" : "Pending" )} · {ContentScopeLabel( Session.Project.Options.Scope )}";
+        _correctionCaptionControl.Text = _liveChange is null ? UiText.NoSelectedChange2 : UiText.Format( UiText.ChangeOf,
+            _liveChange.Number,
+            _liveComparison?.Changes.Count ?? 0,
+            _liveChange.Kind,
+            ( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Reviewed" : "Pending" ),
+            ContentScopeLabel( Session.Project.Options.Scope ) );
         foreach ( var button in ( Commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
         {
             var label = _liveChange is not null && Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Mark pending" : "Mark reviewed";
@@ -86,7 +91,7 @@ public sealed partial class StudioWindow
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = list.ItemCount > 0;
-                ToolTip.SetTip( control, id == "previous" ? "Previous visible change (Alt+Up)" : "Next visible change (Alt+Down)" );
+                ToolTip.SetTip( control, id == "previous" ? UiText.PreviousVisibleChangeAltUp : UiText.NextVisibleChangeAltDown );
             }
         }
     }
@@ -142,7 +147,7 @@ public sealed partial class StudioWindow
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = content && !code && !_pdfFocused;
-                ToolTip.SetTip( control, code ? "Available in Design or Split view; source code is continuous." : id == "pages" ? "Show document pages" : "Show the optional ruler" );
+                ToolTip.SetTip( control, code ? UiText.AvailableInDesignOrSplitViewSourceCodeIs : id == "pages" ? UiText.ShowDocumentPages : UiText.ShowTheOptionalRuler );
             }
         }
 
@@ -173,14 +178,14 @@ public sealed partial class StudioWindow
             {
                 var active = !_pdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true && State.Editor == view;
                 control.Classes.Set( "studio-editor-active", active );
-                AutomationProperties.SetName( control, view + " view" + ( active ? " (active)" : "" ) );
+                AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, ( active ? " (active)" : "" ) ) );
                 var description = view switch
                 {
                     EditorView.Code => "Show the current resource as source code.",
                     EditorView.Split => "Show linked Code and Design for the current HTML.",
                     _ => "Show the current HTML in Design."
                 };
-                AutomationProperties.SetHelpText( control, ( active ? "Active view. " : "" ) + description + " View changes preserve drafts." + ( control.IsEnabled ? "" : " Select an HTML resource first." ) );
+                AutomationProperties.SetHelpText( control, UiText.Format( UiText.ViewChangesPreserveDrafts, ( active ? "Active view. " : "" ), description, ( control.IsEnabled ? "" : " Select an HTML resource first." ) ) );
             }
         }
     }

@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
         {
             var item = new MenuItem
             {
-                Header = id == "undo" ? "Undo document draft edit" : "Redo document draft edit"
+                Header = id == "undo" ? UiText.UndoDocumentDraftEdit : UiText.RedoDocumentDraftEdit
             };
             bool Available() => Session.Buffers.Contains( buffer ) && ( id == "undo" ? buffer.CanUndo : buffer.CanRedo );
             menu.Opening += ( _, _ ) => item.IsEnabled = Available();

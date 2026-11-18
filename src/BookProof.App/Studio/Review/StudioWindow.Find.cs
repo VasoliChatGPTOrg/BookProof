@@ -361,7 +361,7 @@ public sealed partial class StudioWindow
                 PlaceholderText = UiText.Before,
                 Margin = new Thickness( 0, 0, 4, 0 )
             };
-            AutomationProperties.SetName( before, "Before · " + edit.Path );
+            AutomationProperties.SetName( before, UiText.Format( UiText.Before2, edit.Path ) );
             grid.Children.Add( before );
             var after = new TextBox
             {
@@ -372,7 +372,7 @@ public sealed partial class StudioWindow
                 PlaceholderText = UiText.After,
                 Margin = new Thickness( 4, 0, 0, 0 )
             };
-            AutomationProperties.SetName( after, "After · " + edit.Path );
+            AutomationProperties.SetName( after, UiText.Format( UiText.After2, edit.Path ) );
             Grid.SetColumn( after, 1 );
             grid.Children.Add( after );
             var first = 0;
@@ -412,7 +412,7 @@ public sealed partial class StudioWindow
         };
         layout.Children.Add( new TextBlock
         {
-            Text = $"{plan.Matches} matches · {plan.Edits.Count} files · Before / After · literal replacement text (no regex substitution)\nChanges remain source drafts. Undo replacement restores this entire batch; Apply drafts commits it.",
+            Text = UiText.Format( UiText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex, plan.Matches, plan.Edits.Count ),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness( 0, 0, 0, 8 )
         } );

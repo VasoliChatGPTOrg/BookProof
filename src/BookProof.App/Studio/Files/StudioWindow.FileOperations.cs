@@ -109,7 +109,7 @@ public sealed partial class StudioWindow
         UpdateZoomStatus();
         UpdateHistoryCommands();
         UpdateReportCommand();
-        SaveLabel.Text = _savingProject ? "Saving…" : _saveFailure is not null ? "Save failed" : Session.Dirty || Session.HasDrafts ? "● Unsaved" : Session.Project.RequiresCompatibilityCopy && _liveProjectPath is null ? "Compatibility copy" : "✓ Saved";
+        SaveLabel.Text = _savingProject ? UiText.Saving : _saveFailure is not null ? UiText.SaveFailed : Session.Dirty || Session.HasDrafts ? UiText.Unsaved : Session.Project.RequiresCompatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : UiText.Saved;
         SaveLabel.Classes.Set( "studio-file-error", _saveFailure is not null );
         ToolTip.SetTip( SaveLabel, _saveFailure ?? ( Session.Project.RequiresCompatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings ) : Session.Dirty || Session.HasDrafts ? "The project has unsaved changes." : "The project has no pending content changes." ) );
         foreach ( var id in new[] { "save", "export" } )
@@ -296,7 +296,7 @@ public sealed partial class StudioWindow
             if ( _closed )
                 return;
             await RefreshLiveAsync();
-            SaveLabel.Text = current ? "✓ Saved" : "● Unsaved";
+            SaveLabel.Text = current ? UiText.Saved : UiText.Unsaved;
             GlobalStatus.Text = current ? UiText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
         }
     }
@@ -634,7 +634,7 @@ public sealed partial class StudioWindow
         {
             control.IsEnabled = reason is null;
             control.Classes.Set( "studio-file-error", _reportFailure is not null );
-            Describe( control, "Export validation JSON report", help );
+            Describe( control, UiText.ExportValidationJSONReport, help );
         }
     }
 

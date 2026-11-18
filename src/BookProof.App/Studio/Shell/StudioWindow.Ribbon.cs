@@ -250,7 +250,7 @@ public sealed partial class StudioWindow
 
             button.Content = button.Classes.Contains( "studio-ribbon-toggle" ) ? icon : Row( icon, Text( label ) );
             AutomationProperties.SetName( button, label );
-            ToolTip.SetTip( button, label + " (Ctrl+F1)" );
+            ToolTip.SetTip( button, UiText.Format( UiText.CtrlF1, label ) );
         }
     }
 }
