@@ -3,27 +3,26 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed. 60 remain. Next full feature checkpoint 141. |
-| Verified source | `ce90ade` |
+| Verified source | `f798522` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
 | Tests | 142 Core, 241 GUI, four packaging and 25 CI policy, measurement and style checks passed |
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
 | Distribution | Source `dcbb346` passed standalone Linux execution and Windows x64 cross-publishing. Native Windows launch is pending. |
-| GitHub Actions | [Run 44391283650](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44391283650) failed in prepare before any step. Test, desktop and release were skipped. |
+| GitHub Actions | [Run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789) failed in prepare before any step. Test, desktop and release were skipped. Prepare logs returned 404. |
 | Feature batch | Technical-debt pass with zero new features |
 
-Document tabs share one refresh path and retain their controls. Closing
-a tab updates view state in Core. Rendered book panes and the PDF view
-own their headers. Source editors and navigation share a one-resource
-lookup with the EPUB catalog. Catalog tests cover changes to package
-media types and committed text lengths.
+Source search and diagnostics share line boundaries, surrogate checks
+and coordinate mapping. The editor uses one grammar choice for syntax
+highlighting, folding, menus and navigation. Source captions, draft
+history and finding details use localized resources.
 
-Six workspace captures matched `dcbb346` pixel for pixel. The other
-four dark captures differed by 2 to 79 pixels each at rendered edges.
-The capture harness verified that the book and PDF bytes stayed intact.
+Live validation skips the full inspection inventory. Regression checks
+compare its findings with the inventory's issue rows, validate exact
+source positions and verify the invariant JSON detail.
 
-Logs, captures and measurements are under
-`/workspace/work/bookproof-implementation/debt-document-lifecycle`.
+Logs and measurements are under
+`/workspace/work/bookproof-implementation/debt-source-presentation`.
 See the [debt register](../../TECHNICAL-DEBT.md),
 [architecture review](../ARCHITECTURE-REVIEW.md) and
 [runner handoff](../RUNNER-HANDOFF.md).

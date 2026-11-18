@@ -8,7 +8,7 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `ce90ade` passed the strict Release build and 142 Core plus 241 GUI
+Source `f798522` passed the strict Release build and 142 Core plus 241 GUI
 checks. See the [debt register](../TECHNICAL-DEBT.md) for outstanding
 architecture and size goals. The feature ledger retains 131 completed items
 and 60 remaining. The next full feature checkpoint is **141**. Implement,
@@ -43,7 +43,7 @@ BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implement
 
 ## GitHub and VMware runners
 
-Track each source SHA in Actions. [Run 44391283650](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44391283650)
+Track each source SHA in Actions. [Run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789)
 failed in prepare before any step. Last confirmed remote test source
 `437b68e` reached packaging and encountered an upload quota failure.
 Source `dcbb346` passed Linux single-file execution and Windows x64
