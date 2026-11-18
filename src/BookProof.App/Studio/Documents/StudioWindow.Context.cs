@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
         RefreshDocumentCommands();
 
         var path = State.ActivePath;
-        var buffer = path is null ? null : Session.Buffers.FirstOrDefault( candidate => candidate.Side == State.ActiveSide && candidate.Path == path );
+        var buffer = ActiveBuffer;
         var text = _pdfFocused
             ? DocumentStatusText.Pdf( Session.Project, _livePdfCount, State.PdfView.NightColors )
             : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, State.Scope );

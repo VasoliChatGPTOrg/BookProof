@@ -39,12 +39,8 @@ public sealed class DesignDocument : IDisposable
         }
         if ( book is not null && path is not null )
         {
-            foreach ( var link in _document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ) )
+            foreach ( var resource in Book.LocalStylesheetPaths( _document, path ) )
             {
-                var href = link.GetAttribute( MarkupAttributes.Href )!;
-                if ( Book.IsRemote( href ) )
-                    continue;
-                var resource = Book.ResolvePath( path, href );
                 if ( !book.Resources.TryGetValue( resource, out var bytes ) )
                     continue;
                 var style = _document.CreateElement( HtmlTags.Style );

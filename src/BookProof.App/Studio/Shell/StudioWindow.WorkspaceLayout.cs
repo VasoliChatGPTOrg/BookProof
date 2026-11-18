@@ -558,7 +558,7 @@ public sealed partial class StudioWindow
                 if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
                 {
                     var view = State.ViewFor( side, path );
-                    view.Editor = book.AllDocuments.Any( item => item.Path == path ) ? source.Editor : EditorView.Code;
+                    view.Editor = book.FindDocument( path ) is not null ? source.Editor : EditorView.Code;
                     view.SplitRatio = source.SplitRatio;
                     State.StackedSplits[ side ] = source.Stacked;
                 }

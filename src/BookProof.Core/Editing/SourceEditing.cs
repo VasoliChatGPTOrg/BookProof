@@ -18,13 +18,13 @@ public sealed record SourceLandmark( string Label, string? Id, int Offset, int L
 
 public sealed partial class Book
 {
-    public string GetDocumentSource( string path ) => AllDocuments.FirstOrDefault( x => x.Path == path )?.Serialize()
+    public string GetDocumentSource( string path ) => FindDocument( path )?.Serialize()
         ?? throw new InvalidOperationException( ErrorText.SelectAnHTMLXHTMLContentDocument );
 
     /// <summary>Replace one document only after parsing succeeds. Other archive resources stay byte-identical.</summary>
     public async Task ReplaceDocumentSourceAsync( string path, string source, CancellationToken ct = default )
     {
-        var previous = AllDocuments.FirstOrDefault( x => x.Path == path )
+        var previous = FindDocument( path )
             ?? throw new InvalidOperationException( ErrorText.OnlyHTMLXHTMLContentDocumentsCanBeEdited );
         if ( Encoding.UTF8.GetByteCount( source ) > MaximumResourceBytes )
         {

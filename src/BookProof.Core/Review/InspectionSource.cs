@@ -19,7 +19,7 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side, Cancellat
 
     public InspectionSource? Resource( string path )
     {
-        if ( book.AllDocuments.FirstOrDefault( d => d.Path == path ) is { } doc )
+        if ( book.FindDocument( path ) is { } doc )
             return Document( doc ).Resource;
         return book.Resources.TryGetValue( path, out var bytes ) ? new( side, path, Book.Decode( bytes ) ) : null;
     }
@@ -32,7 +32,7 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side, Cancellat
 
     public InspectionSource? Page( PageMarker page )
     {
-        var doc = book.AllDocuments.FirstOrDefault( d => d.Path == page.Document );
+        var doc = book.FindDocument( page.Document );
         if ( doc is null )
             return null;
         var matches = doc.Dom.All.Where( e => Semantics.IsPage( e ) && Semantics.Key( doc.Path, e ) == page.Key ).ToArray();

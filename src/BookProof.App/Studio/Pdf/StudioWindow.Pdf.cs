@@ -251,7 +251,7 @@ public sealed partial class StudioWindow
             path = State.ResourceFor( side, book ) ?? book.Documents.First().Path;
         }
 
-        if ( book.AllDocuments.All( d => d.Path != path ) )
+        if ( book.FindDocument( path ) is null )
         {
             State.Scope = BookViewScope.CurrentHtml;
         }
@@ -266,7 +266,7 @@ public sealed partial class StudioWindow
         State.ActivePath = path;
         State.ActiveResources[ side ] = path;
         var view = State.ViewFor( side, path );
-        view.Editor = book.AllDocuments.Any( d => d.Path == path ) ? view.Editor ?? EditorView.Design : EditorView.Code;
+        view.Editor = book.FindDocument( path ) is not null ? view.Editor ?? EditorView.Design : EditorView.Code;
         State.Editor = view.Editor.Value;
         UpdateDocumentStatus();
         UpdateEditorContext();

@@ -94,7 +94,8 @@ public sealed partial class StudioWindow
                     Describe( file, description );
                     if ( resource.IsContent )
                     {
-                        var source = Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == resource.Path )?.ValidPreview ?? book.GetDocumentSource( resource.Path );
+                        var buffer = Session.FindBuffer( side, resource.Path );
+                        var source = buffer?.ValidPreview ?? book.GetDocumentSource( resource.Path );
                         foreach ( var mark in Book.GetSourceOutline( source ) )
                         {
                             var heading = new TreeViewItem
@@ -107,7 +108,7 @@ public sealed partial class StudioWindow
                                     SourceOffset = mark.Offset
                                 },
                                     mark.Label,
-                                    Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == resource.Path )?.Revision ?? 0 )
+                                    buffer?.Revision ?? 0 )
                             };
                             AutomationProperties.SetName( heading, UiText.Format( UiText.SourceLine2, side, resource.Path, mark.Label, mark.Line, role ) );
                             file.Items.Add( heading );

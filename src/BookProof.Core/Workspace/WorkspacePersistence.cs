@@ -93,7 +93,7 @@ public sealed partial class WorkspaceState
         if ( state.ActivePath is { } selected )
         {
             var view = state.ViewFor( state.ActiveSide, selected );
-            view.Editor = active!.AllDocuments.Any( d => d.Path == selected ) ? view.Editor ?? state.Editor : EditorView.Code;
+            view.Editor = active!.FindDocument( selected ) is not null ? view.Editor ?? state.Editor : EditorView.Code;
             state.Editor = view.Editor.Value;
         }
         state.PdfFocused = saved?.PdfFocused == true && hasPdf && state.ThreeWay && state.Mode == WorkMode.Compare;
@@ -144,7 +144,7 @@ public sealed partial class WorkspaceState
             CodeReadingResources[ side ] = codePath;
         }
 
-        if ( saved?.DesignReadingResources?.TryGetValue( side, out var designPath ) == true && book.AllDocuments.Any( d => d.Path == designPath ) && ViewFor( side, designPath ).DesignReading is not null )
+        if ( saved?.DesignReadingResources?.TryGetValue( side, out var designPath ) == true && book.FindDocument( designPath ) is not null && ViewFor( side, designPath ).DesignReading is not null )
         {
             DesignReadingResources[ side ] = designPath;
         }
@@ -156,7 +156,7 @@ public sealed partial class WorkspaceState
 
     private static DocumentViewState RestoreDocumentView( DocumentViewState view, BookSide side, Book book, string path )
     {
-        var document = book.AllDocuments.FirstOrDefault( d => d.Path == path );
+        var document = book.FindDocument( path );
         var source = document?.Serialize() ?? Book.Decode( book.Resources[ path ] );
         var blocks = document is null ? [] : DesignDocument.GetBlocks( document.Dom );
         DocumentLocation? NormalizeLocation( DocumentLocation? value )
@@ -258,7 +258,7 @@ public sealed partial class WorkspaceState
 
     public string? ResourceFor( BookSide side, Book book )
     {
-        bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.AllDocuments.Any( d => d.Path == candidate ) : IsTextResource( book, candidate );
+        bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.FindDocument( candidate ) is not null : IsTextResource( book, candidate );
         if ( OpenDocuments.GetValueOrDefault( side ) is { Count: 0 } && ( side != ActiveSide || !Available( ActivePath ) ) )
         {
             ActiveResources.Remove( side );
@@ -284,7 +284,7 @@ public sealed partial class WorkspaceState
     }
 
     public static bool IsTextResource( Book book, string? path ) => path is not null && book.Resources.ContainsKey( path ) &&
-        ( book.AllDocuments.Any( d => d.Path == path ) || new[]
+        ( book.FindDocument( path ) is not null || new[]
         {
             ".css",
             ".opf",

@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
                 SetPositionText( UiText.EPUBPositionUnknown, UiText.SelectTextOrNavigateToASupportedParagraph );
                 return;
             }
-            var buffer = pdfFocused ? null : Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == path );
+            var buffer = pdfFocused ? null : Session.FindBuffer( side, path );
             if ( buffer?.Error is not null && ReadingInput( side ) == EditorView.Code )
             {
                 SetPositionText( UiText.EPUBPositionUnavailableInvalidCode, UiText.TheSourceDraftIsInvalidPrintedPagePositionsAre );

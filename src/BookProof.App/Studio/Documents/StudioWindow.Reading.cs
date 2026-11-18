@@ -171,7 +171,7 @@ public sealed partial class StudioWindow
             offset = editor.VerticalOffset;
         }
         var location = ( DocumentLocation ) editor.Tag!;
-        var buffer = Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == location.Path );
+        var buffer = Session.FindBuffer( side, location.Path );
         if ( buffer is null )
             return;
         var height = Math.Max( 1, editor.TextArea.TextView.DefaultLineHeight );
@@ -188,7 +188,7 @@ public sealed partial class StudioWindow
         var hit = editor.TextArea.TextView.GetPosition( new Point( x, offset + height * .1 ) );
         var raw = hit is { } position && position.Line == line ? editor.Document.GetOffset( position.Line, position.Column ) : sourceLine.Offset;
         var sourceLocation = SourceLocation( buffer, raw );
-        if ( sourceLocation.BlockIndex is null && buffer.Error is null && Session.BookFor( side )?.AllDocuments.Any( d => d.Path == buffer.Path ) == true )
+        if ( sourceLocation.BlockIndex is null && buffer.Error is null && Session.BookFor( side )?.FindDocument( buffer.Path ) is not null )
         {
             var opening = SourceLocationModel( buffer ).Blocks.Select( b => b.SourceReference?.Position.Index ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
             if ( opening is { } start )
@@ -235,7 +235,7 @@ public sealed partial class StudioWindow
                 continue;
             string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
                 State.Scope == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
-                book.AllDocuments.Any( document => document.Path == remembered ) ? remembered : active;
+                book.FindDocument( remembered ) is not null ? remembered : active;
             var path = ReadingResource( State.ReadingResources );
             var view = State.ViewFor( side, path );
             var reading = view.Reading ?? ( view.Position is null ? null : new ReadingPosition( view.Position ) );

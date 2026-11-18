@@ -45,7 +45,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     {
         if ( buffer.Modified || _projection is null || _changes.Length == 0 )
             return null;
-        var original = _projection.Book.AllDocuments.FirstOrDefault( document => document.Path == buffer.Path )?.Dom.Body;
+        var original = _projection.Book.FindDocument( buffer.Path )?.Dom.Body;
         var copy = model.Blocks.FirstOrDefault()?.Owner?.Body;
         if ( original is null || copy is null )
             return null;

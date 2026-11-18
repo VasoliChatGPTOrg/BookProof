@@ -12,6 +12,8 @@ public sealed record BookResource( string Path, ResourceGroup Group, string Medi
 
 public sealed partial class Book
 {
+    public IEnumerable<string> StylesheetPaths => Resources.Keys.Where( path => path.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) );
+
     public IReadOnlyList<BookResource> GetResourceCatalog()
     {
         var mediaTypes = new Dictionary<string, string>( StringComparer.Ordinal );
@@ -44,7 +46,7 @@ public sealed partial class Book
             {
                 ".html" or ".htm" => EpubFormat.Html,
                 ".xhtml" => EpubFormat.Xhtml,
-                ".css" => EpubFormat.Css,
+                EpubFormat.CssExtension => EpubFormat.Css,
                 ".svg" => "image/svg+xml",
                 ".png" => "image/png",
                 ".jpg" or ".jpeg" => "image/jpeg",

@@ -39,6 +39,9 @@ public sealed partial class Book
 
     public IEnumerable<ContentDocument> AllDocuments => Documents.Concat( AuxiliaryDocuments );
 
+    public ContentDocument? FindDocument( string? path ) =>
+        path is null ? null : AllDocuments.FirstOrDefault( document => document.Path == path );
+
     public ImmutableArray<MetadataItem> Metadata { get; private set; } = [];
     public IReadOnlyList<string> ImportWarnings { get; }
 
@@ -90,18 +93,26 @@ public sealed partial class Book
     private void AttachStyles( ContentDocument document, CancellationToken ct )
     {
         var resources = Resources.Snapshot();
-        foreach ( var link in document.Dom.QuerySelectorAll( HtmlGrammar.StylesheetLinks ) )
+        foreach ( var path in LocalStylesheetPaths( document.Dom, document.Path, ct ) )
         {
-            ct.ThrowIfCancellationRequested();
-            var href = link.GetAttribute( MarkupAttributes.Href )!;
-            if ( IsRemote( href ) )
-                continue;
-            var path = ResolvePath( document.Path, href );
             if ( !resources.TryGetValue( path, out var bytes ) )
                 continue;
             if ( document.Dom.QuerySelectorAll( HtmlGrammar.InjectedStyles ).Any( element => element.GetAttribute( MarkupAttributes.DataBookproofInjected ) == path ) )
                 continue;
             document.AddStylesheetDecoration( path, Decode( bytes ) );
+        }
+    }
+
+    internal static IEnumerable<string> LocalStylesheetPaths( IDocument document, string documentPath, CancellationToken ct = default )
+    {
+        foreach ( var link in document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ) )
+        {
+            ct.ThrowIfCancellationRequested();
+            var href = link.GetAttribute( MarkupAttributes.Href )!;
+            if ( !IsRemote( href ) )
+            {
+                yield return ResolvePath( documentPath, href );
+            }
         }
     }
 

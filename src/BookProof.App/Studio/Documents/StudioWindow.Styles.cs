@@ -131,7 +131,7 @@ public sealed partial class StudioWindow
 
     private void SelectCodeParagraph( SourceBuffer buffer, int offset )
     {
-        if ( Session.BookFor( buffer.Side )?.AllDocuments.Any( d => d.Path == buffer.Path ) != true )
+        if ( Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
         {
             StyleSelection = null;
             UpdateStyleInspector();
@@ -175,7 +175,7 @@ public sealed partial class StudioWindow
             choice.SelectedItem = null;
             choice.IsEnabled = false;
             var selection = StyleSelection;
-            var buffer = selection is null ? null : Session.Buffers.FirstOrDefault( b => b.Side == selection.Side && b.Path == selection.Path );
+            var buffer = selection is null ? null : Session.FindBuffer( selection.Side, selection.Path );
             if ( selection is null || buffer is null || buffer.Revision != selection.Revision || _pdfFocused || State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
             {
                 _paragraphSelectionControl.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;

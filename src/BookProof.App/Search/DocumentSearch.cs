@@ -25,8 +25,8 @@ internal sealed class DocumentSearch
             try
             {
                 books[ side ] = book;
-                var buffer = session.Buffers.FirstOrDefault( buffer => buffer.Side == side && buffer.Path == path );
-                var document = book.AllDocuments.FirstOrDefault( document => document.Path == path );
+                var buffer = session.FindBuffer( side, path );
+                var document = book.FindDocument( path );
                 if ( request.Rendered && ( document is null || buffer?.Error is not null ) )
                 {
                     skipped.Add( path + ": " + ( document is null ? "Rendered search requires HTML/XHTML content." : "Invalid source draft; rendered search is unavailable." ) );

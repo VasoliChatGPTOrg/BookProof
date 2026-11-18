@@ -184,7 +184,7 @@ public sealed partial class StudioWindow
         var session = Session;
         try
         {
-            var buffer = Session.Buffers.FirstOrDefault( b => b.Side == row.Side && b.Path == row.Path );
+            var buffer = Session.FindBuffer( row.Side, row.Path );
             if ( buffer is null || !ReferenceEquals( buffer, row.Buffer ) || buffer.Draft != row.Source || buffer.Diagnostic != row.Diagnostic )
             {
                 GlobalStatus.Text = UiText.SourceDiagnosticIsStaleSelectTheCurrentError;

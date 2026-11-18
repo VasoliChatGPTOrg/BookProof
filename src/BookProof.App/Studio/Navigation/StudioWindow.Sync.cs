@@ -267,7 +267,7 @@ public sealed partial class StudioWindow
                 SetSyncResult( UiText.NoSemanticLocationInTheActiveDocumentSelectText );
                 return;
             }
-            if ( leader != SyncPanes.Pdf && Session.Buffers.FirstOrDefault( b => b.Side == side && b.Path == location!.Path ) is { Error: not null } && ( !reading || path is not null && State.ViewFor( side, path ).ActiveSubview == EditorView.Code ) )
+            if ( leader != SyncPanes.Pdf && Session.FindBuffer( side, location!.Path ) is { Error: not null } && ( !reading || path is not null && State.ViewFor( side, path ).ActiveSubview == EditorView.Code ) )
             {
                 SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning );
                 return;
@@ -382,7 +382,7 @@ public sealed partial class StudioWindow
     }
 
     private string? SynchronizedLocationUnavailable( DocumentLocation location ) =>
-        Session.BookFor( location.Side )?.AllDocuments.Any( d => d.Path == location.Path ) != true ?
+        Session.BookFor( location.Side )?.FindDocument( location.Path ) is null ?
             UiText.Format( UiText.HTMLSourceIsUnavailable, location.Side, location.Path ) : null;
 
     private void PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection )

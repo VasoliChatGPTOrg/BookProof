@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
             CancelSynchronization();
             CancelSourceNavigation();
             ActiveSourceCompletion?.Close();
-            var buffer = session.Buffers.FirstOrDefault( item => item.Side == location.Side && item.Path == location.Path );
+            var buffer = session.FindBuffer( location.Side, location.Path );
             var revision = buffer?.Revision;
             var draft = buffer?.Draft;
             if ( buffer?.Modified == true )

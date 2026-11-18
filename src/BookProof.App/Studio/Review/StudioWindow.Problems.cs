@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
                 return;
             }
             var book = Session.BookFor( source.Side );
-            var document = book?.AllDocuments.FirstOrDefault( d => d.Path == source.Path );
+            var document = book?.FindDocument( source.Path );
             var currentSource = document?.Serialize() ?? ( book?.Resources.TryGetValue( source.Path, out var bytes ) == true ? Book.Decode( bytes ) : null );
             if ( currentSource != source.Text )
             {

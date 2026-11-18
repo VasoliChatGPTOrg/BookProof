@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private DocumentLocation SourceLocation( SourceBuffer buffer, int offset )
     {
-        if ( buffer.Error is not null || Session.BookFor( buffer.Side )?.AllDocuments.Any( d => d.Path == buffer.Path ) != true )
+        if ( buffer.Error is not null || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
             return new( buffer.Side, buffer.Path )
             {
                 SourceOffset = Math.Clamp( offset, 0, buffer.Draft.Length )
@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
     {
         if ( location is null )
             return Math.Clamp( fallback, 0, buffer.Draft.Length );
-        if ( buffer.Error is not null || Session.BookFor( buffer.Side )?.AllDocuments.Any( d => d.Path == buffer.Path ) != true )
+        if ( buffer.Error is not null || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
             return Math.Clamp( location.SourceOffset ?? fallback, 0, buffer.Draft.Length );
         return SourceLocationModel( buffer ).SourceOffsetAtLocation( location ) ?? Math.Clamp( location.SourceOffset ?? fallback, 0, buffer.Draft.Length );
     }

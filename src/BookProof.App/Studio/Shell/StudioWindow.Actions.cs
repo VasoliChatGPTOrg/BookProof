@@ -303,7 +303,7 @@ public sealed partial class StudioWindow
     {
         if ( State.ActivePath is null )
             return;
-        if ( editor != EditorView.Code && Session.BookFor( State.ActiveSide )?.AllDocuments.Any( d => d.Path == State.ActivePath ) != true )
+        if ( editor != EditorView.Code && Session.BookFor( State.ActiveSide )?.FindDocument( State.ActivePath ) is null )
         {
             GlobalStatus.Text = UiText.DesignAndSplitAreAvailableForHTMLXHTMLDocuments;
             return;

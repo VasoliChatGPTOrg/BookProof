@@ -139,8 +139,8 @@ public sealed partial class StudioWindow
 
             if ( path is null )
                 continue;
-            var buffer = Session.Buffers.FirstOrDefault( item => item.Side == side && item.Path == path );
-            var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || book.AllDocuments.All( document => document.Path != path ) );
+            var buffer = Session.FindBuffer( side, path );
+            var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || book.FindDocument( path ) is null );
             if ( header.Icon.Child is Avalonia.Controls.Shapes.Path icon )
             {
                 icon.Data = IconGeometries[ readOnly ? "lock" : "edit" ];
@@ -163,8 +163,8 @@ public sealed partial class StudioWindow
     {
         if ( tab.Tag is not DocumentLocation location || Session?.BookFor( location.Side ) is not { } book )
             return;
-        var buffer = Session.Buffers.FirstOrDefault( item => item.Side == location.Side && item.Path == location.Path );
-        var readOnly = buffer?.ReadOnly ?? ( location.Side == BookSide.Original || book.AllDocuments.All( document => document.Path != location.Path ) );
+        var buffer = Session.FindBuffer( location.Side, location.Path );
+        var readOnly = buffer?.ReadOnly ?? ( location.Side == BookSide.Original || book.FindDocument( location.Path ) is null );
         UpdateDocumentTabState( tab, buffer, readOnly );
     }
 

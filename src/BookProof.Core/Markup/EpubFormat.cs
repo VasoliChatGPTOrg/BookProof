@@ -11,6 +11,7 @@ internal static class EpubFormat
     internal const string Html = "text/html";
     internal const string Xhtml = "application/xhtml+xml";
     internal const string Css = "text/css";
+    internal const string CssExtension = ".css";
 
     internal static IEnumerable<XElement> PackageChildren( XDocument package, string section )
         => package.Descendants().Where( element => element.Name.LocalName == section ).Elements();

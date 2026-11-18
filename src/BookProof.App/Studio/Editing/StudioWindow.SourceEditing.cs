@@ -322,7 +322,7 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || Session is null )
             return UiText.OpenALiveRevisionXHTMLResourceFirst;
-        if ( _pdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub: true } book || !book.AllDocuments.Any( item => item.Path == State.ActivePath ) )
+        if ( _pdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub: true } book || book.FindDocument( State.ActivePath ) is null )
             return UiText.SelectAWritableRevisionXHTMLResourceFirst;
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         if ( buffer.Error is not null )
@@ -523,10 +523,10 @@ public sealed partial class StudioWindow
             () => FirstRevisionStylesheet is null ? UiText.ThisRevisionHasNoStylesheetResource : null );
     }
 
-    private SourceBuffer? ActiveBuffer => Session.Buffers.FirstOrDefault( buffer => buffer.Side == State.ActiveSide && buffer.Path == State.ActivePath );
+    private SourceBuffer? ActiveBuffer => Session.FindBuffer( State.ActiveSide, State.ActivePath );
 
     private string? FirstRevisionStylesheet =>
-        Session.Project.After?.Resources.Keys.FirstOrDefault( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
+        Session.Project.After?.StylesheetPaths.FirstOrDefault();
 
     private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && HtmlSourceSelected;
 

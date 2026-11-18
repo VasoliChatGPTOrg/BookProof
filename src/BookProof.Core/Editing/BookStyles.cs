@@ -217,7 +217,7 @@ public static class BookStyles
                 throw new InvalidDataException( ErrorText.Format( ErrorText.NeedsAnXHTMLHeadForItsStylesheetLink, document.Path ) );
             }
 
-            if ( !document.Dom.QuerySelectorAll( HtmlGrammar.StylesheetLinks ).Any( e => !Book.IsRemote( e.GetAttribute( MarkupAttributes.Href )! ) && Book.ResolvePath( document.Path, e.GetAttribute( MarkupAttributes.Href )! ) == path ) )
+            if ( !Book.LocalStylesheetPaths( document.Dom, document.Path ).Contains( path, StringComparer.Ordinal ) )
             {
                 var link = document.Dom.CreateElement( HtmlTags.Link );
                 link.SetAttribute( MarkupAttributes.Rel, HtmlGrammar.StylesheetRelation );
@@ -232,7 +232,7 @@ public static class BookStyles
 
     internal static void Apply( Book book, string path, int index, NamedStyle style )
     {
-        var document = book.AllDocuments.FirstOrDefault( d => d.Path == path ) ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
+        var document = book.FindDocument( path ) ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
         var blocks = DesignDocument.GetBlocks( document.Dom );
         if ( index < 0 || index >= blocks.Count )
         {
@@ -290,7 +290,7 @@ public static class BookStyles
 
     private static ( string? Path, List<NamedStyle> Styles ) ReadManaged( Book book )
     {
-        foreach ( var ( path, bytes ) in book.Resources.Where( r => r.Key.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) ) )
+        foreach ( var ( path, bytes ) in book.StylesheetPaths.Select( path => ( path, book.Resources[ path ] ) ) )
         {
             var css = Encoding.UTF8.GetString( bytes.AsSpan() );
             var legacy = css.StartsWith( LegacyHeader, StringComparison.Ordinal );

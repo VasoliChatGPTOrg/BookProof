@@ -161,6 +161,9 @@ public sealed partial class EditingSession
 
     public Book? BookFor( BookSide side ) => side == BookSide.Original ? Project.Before : Project.After;
 
+    public SourceBuffer? FindBuffer( BookSide side, string? path ) =>
+        path is null ? null : Buffers.FirstOrDefault( buffer => buffer.Side == side && buffer.Path == path );
+
     public void SetBook( BookSide side, Book book )
     {
         if ( HasDrafts )
@@ -211,7 +214,7 @@ public sealed partial class EditingSession
 
     public SourceBuffer Open( BookSide side, string path )
     {
-        var existing = Buffers.FirstOrDefault( b => b.Side == side && b.Path == path );
+        var existing = FindBuffer( side, path );
         if ( existing is not null )
             return existing;
         var book = BookFor( side ) ?? throw new InvalidOperationException( ErrorText.OpenABookFirst );
@@ -220,7 +223,7 @@ public sealed partial class EditingSession
             throw new InvalidDataException( ErrorText.Format( ErrorText.ResourceNoLongerExists, path ) );
         }
 
-        var document = book.AllDocuments.FirstOrDefault( d => d.Path == path );
+        var document = book.FindDocument( path );
         var editable = side == BookSide.Revision && document is not null;
         var buffer = new SourceBuffer( side, path, document?.Serialize() ?? Book.Decode( bytes ), !editable );
         buffer.Inspect( book.IsEpub && document is not null );
@@ -406,7 +409,7 @@ public sealed partial class EditingSession
             {
                 if ( Project.After?.Resources.TryGetValue( buffer.Path, out var bytes ) == true )
                 {
-                    buffer.Accept( Project.After.AllDocuments.Any( d => d.Path == buffer.Path ) ? Project.After.GetDocumentSource( buffer.Path ) : Book.Decode( bytes ) );
+                    buffer.Accept( Project.After.FindDocument( buffer.Path )?.Serialize() ?? Book.Decode( bytes ) );
                 }
             }
         } );
