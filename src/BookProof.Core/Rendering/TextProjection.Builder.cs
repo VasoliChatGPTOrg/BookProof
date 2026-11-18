@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Text;
 using AngleSharp.Dom;
 
@@ -5,7 +6,7 @@ namespace BookProof.Core;
 
 public sealed partial class TextProjection
 {
-    private sealed class Builder( Book book, CompareOptions options )
+    private sealed class Builder( Book book, CompareOptions options, CancellationToken cancellationToken )
     {
         private readonly StringBuilder _text = new();
         private readonly List<TextSegment> _segments = [];
@@ -24,9 +25,10 @@ public sealed partial class TextProjection
 
         internal TextProjection Create()
         {
+            cancellationToken.ThrowIfCancellationRequested();
             if ( options.Scope == TextScope.Footnotes )
             {
-                var main = new Builder( book, options );
+                var main = new Builder( book, options, cancellationToken );
                 main.AppendMainText();
                 _referencePages = main._referencePages;
             }
@@ -43,13 +45,13 @@ public sealed partial class TextProjection
             {
                 Book = book,
                 Text = raw,
-                Segments = _segments,
-                Blocks = _blocks,
-                Pages = _pages,
-                Tokens = Tokenize( raw, options ),
-                ReferencePages = _referencePages,
-                ReferencePositions = _referencePositions,
-                Annotations = _annotations
+                Segments = _segments.AsReadOnly(),
+                Blocks = _blocks.AsReadOnly(),
+                Pages = _pages.AsReadOnly(),
+                Tokens = Tokenize( raw, options, cancellationToken ).AsReadOnly(),
+                ReferencePages = new ReadOnlyDictionary<string, PageMarker?>( _referencePages ),
+                ReferencePositions = new ReadOnlyDictionary<string, int>( _referencePositions ),
+                Annotations = _annotations.AsReadOnly()
             };
         }
 
@@ -75,7 +77,7 @@ public sealed partial class TextProjection
                 Flush();
                 _document = document;
                 _blockLabel = "Footnote " + label;
-                _blockKind = "aside";
+                _blockKind = HtmlTags.Aside;
                 if ( page is not null )
                 {
                     _pages.Add( page with
@@ -93,6 +95,7 @@ public sealed partial class TextProjection
             var seen = new HashSet<IElement>();
             foreach ( var document in book.AllDocuments )
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 foreach ( var reference in document.Dom.All.Where( Semantics.IsNoteRef ) )
                 {
                     var note = Semantics.ResolveLink( book, document, reference.GetAttribute( MarkupAttributes.Href ) ?? "", out var targetDocument );
@@ -104,6 +107,7 @@ public sealed partial class TextProjection
             }
             foreach ( var document in book.AllDocuments )
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 foreach ( var note in document.Dom.All.Where( Semantics.IsNote ) )
                 {
                     if ( seen.Add( note ) )
@@ -116,6 +120,7 @@ public sealed partial class TextProjection
 
         private void Visit( INode node, TextStyle inherited, IElement? root = null )
         {
+            cancellationToken.ThrowIfCancellationRequested();
             switch ( node )
             {
                 case IText text when text.Data.Length > 0:
@@ -215,7 +220,7 @@ public sealed partial class TextProjection
             try
             {
                 var style = element.Owner?.DefaultView?.GetComputedStyle( element );
-                result |= style?.GetPropertyValue( CssProperties.Display ) == "none" || style?.GetPropertyValue( CssProperties.Visibility ) is "hidden" or "collapse";
+                result |= CssRules.HidesContent( style );
             }
             catch
             {

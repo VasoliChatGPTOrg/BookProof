@@ -77,14 +77,14 @@ public static class SourceLanguage
             throw new InvalidDataException( ErrorText.TheDocumentLanguageTargetIsOutOfDate );
         }
 
-        if ( value is not null && ( !profile.AllowedElements.Contains( element.Local ) || !profile.AllowedAttributes.Contains( "lang" ) || !profile.AllowedAttributes.Contains( "xml:lang" ) ) )
+        if ( value is not null && ( !profile.AllowedElements.Contains( element.Local ) || !AllowsAttributes( profile ) ) )
         {
             throw new InvalidDataException( ErrorText.TheActiveProfileDoesNotPermitBothLanguageAttributes );
         }
 
         var changes = new List<SourceCleanupChange>();
         var missing = new List<string>();
-        foreach ( var name in new[] { "lang", "xml:lang" } )
+        foreach ( var name in new[] { MarkupAttributes.Lang, MarkupAttributes.XmlLang } )
         {
             var attribute = element.Attributes.SingleOrDefault( attribute => attribute.Name == name );
             if ( attribute is null )
@@ -102,7 +102,7 @@ public static class SourceLanguage
             var after = value ?? "";
             if ( before != after )
             {
-                changes.Add( new( start, length, before, after, value is null ? "Inherit language" : "Set language" ) );
+                changes.Add( new( start, length, before, after, value is null ? ErrorText.InheritSourceLanguage : ErrorText.SetSourceLanguage ) );
             }
         }
         if ( missing.Count > 0 )
@@ -114,18 +114,13 @@ public static class SourceLanguage
             }
 
             var attributes = string.Concat( missing.Select( name => " " + name + "=\"" + value + "\"" ) );
-            changes.Add( new( position, 0, "", attributes, "Set language" ) );
+            changes.Add( new( position, 0, "", attributes, ErrorText.SetSourceLanguage ) );
         }
-        changes = changes.OrderBy( change => change.Start ).ToList();
-        var result = source;
-        foreach ( var change in changes.AsEnumerable().Reverse() )
-        {
-            ct.ThrowIfCancellationRequested();
-            result = result.Remove( change.Start, change.Length ).Insert( change.Start, change.After );
-        }
-        SourceBuffer.ValidateXhtml( result );
-        return new( source, result, changes );
+        return SourceCleanupPreview.Apply( source, changes, ct );
     }
+
+    public static bool AllowsAttributes( ValidationProfile profile ) =>
+        profile.AllowedAttributes.Contains( MarkupAttributes.Lang ) && profile.AllowedAttributes.Contains( MarkupAttributes.XmlLang );
 
     private static List<SourceElement> Read( string source, CancellationToken ct )
     {

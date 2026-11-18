@@ -55,6 +55,26 @@ public static partial class ErrorText
 
     public static string CompatibilityCopyRequired => Get();
 
+    public static string CompletionAttributeHelp => Get();
+
+    public static string CompletionAttributeName => Get();
+
+    public static string CompletionAttributeValue => Get();
+
+    public static string CompletionClassHelp => Get();
+
+    public static string CompletionClosingTag => Get();
+
+    public static string CompletionElementHelp => Get();
+
+    public static string CompletionElementName => Get();
+
+    public static string CompletionIdHelp => Get();
+
+    public static string CompletionPathHelp => Get();
+
+    public static string CompletionUnusedIdHelp => Get();
+
     public static string DocumentExceedsThe64MiBLimit => Get();
 
     public static string DraftConflictIn => Get();
@@ -88,6 +108,8 @@ public static partial class ErrorText
     public static string FixTheXHTMLDraftBeforeApplyingAParagraphStyle => Get();
 
     public static string FormattingWouldChangeXMLContentSourceWasRetained => Get();
+
+    public static string InheritSourceLanguage => Get();
 
     public static string InvalidAbsoluteEPUBPath => Get();
 
@@ -175,6 +197,18 @@ public static partial class ErrorText
 
     public static string RegexCaptureContextSubstitutionsAreNotSupportedInReplacement => Get();
 
+    public static string RemoveClosingTag => Get();
+
+    public static string RemoveEmptyClass => Get();
+
+    public static string RemoveOpeningTag => Get();
+
+    public static string RemoveRepeatedClassTokens => Get();
+
+    public static string RenameClosingTag => Get();
+
+    public static string RenameOpeningTag => Get();
+
     public static string RenameWithinSupportedInlineTagsOrWithinParagraphHeading => Get();
 
     public static string ReplacementCannotSplitAUnicodeScalarAdjustTheRegex => Get();
@@ -194,6 +228,10 @@ public static partial class ErrorText
     public static string SelectAnXHTMLParagraph => Get();
 
     public static string SelectSourceContentToWrapFirst => Get();
+
+    public static string SemanticEmphasisRename => Get();
+
+    public static string SetSourceLanguage => Get();
 
     public static string SourceMarkerAmbiguous => Get();
 

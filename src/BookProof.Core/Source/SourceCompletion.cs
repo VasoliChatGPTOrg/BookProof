@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
@@ -32,20 +31,22 @@ public sealed record SourceCompletionResult( int Start, int End, string Context,
 public static class SourceCompletion
 {
     private const int MaximumSuggestions = 200;
+    private const int IdCandidateLimit = 20;
     private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds( 2 );
     private static readonly Regex Name = new( @"^/?(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)", RegexOptions.CultureInvariant, MatchTimeout );
     private static readonly Regex ClassSelector = new( @"\.([\p{L}_\-][\p{L}\p{N}_\-]*)", RegexOptions.CultureInvariant, MatchTimeout );
 
     private sealed record Scope( string Name, Dictionary<string, string> Namespaces );
 
-    public static SourceCompletionResult? Suggest( SourceCompletionCatalog catalog, string source, string path, int caret )
+    public static SourceCompletionResult? Suggest( SourceCompletionCatalog catalog, string source, string path, int caret, CancellationToken cancellationToken = default )
     {
-        if ( caret < 0 || caret > source.Length || caret > 0 && caret < source.Length && char.IsHighSurrogate( source[ caret - 1 ] ) && char.IsLowSurrogate( source[ caret ] ) )
+        if ( caret < 0 || caret > source.Length || SourceText.SplitsSurrogate( source, caret ) )
             return null;
         var stack = new List<Scope>();
         var start = - 1;
         for ( var i = 0; i < caret; )
         {
+            cancellationToken.ThrowIfCancellationRequested();
             if ( source[ i ] != '<' )
             {
                 i ++;
@@ -115,13 +116,13 @@ public static class SourceCompletion
                 var parent = stack.LastOrDefault()?.Name.Split( ':' ).Last();
                 if ( stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
                     return null;
-                names = catalog.Elements.Where( n => !n.Contains( ':' ) && ValidName( n ) ).Where( n => HtmlGrammar.CanCompleteChild( parent, n ) ).Where( n => n is not ( HtmlTags.Script or HtmlTags.Iframe or HtmlTags.Object or HtmlTags.Embed ) );
+                names = catalog.Elements.Where( n => !n.Contains( ':' ) && ValidName( n ) ).Where( n => HtmlGrammar.CanCompleteChild( parent, n ) ).Where( n => !HtmlGrammar.IsExecutableElement( n ) );
                 var alias = prefix.Contains( ':' ) ? prefix[ .. ( prefix.IndexOf( ':' ) + 1 ) ] : namespaces.GetValueOrDefault( "" ) == XmlNamespaces.Xhtml || stack.Count == 0 ? "" : namespaces.FirstOrDefault( n => n.Value == XmlNamespaces.Xhtml ).Key is { } key ? key + ":" : "";
                 if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != XmlNamespaces.Xhtml )
                     return null;
                 names = names.Select( n => alias + n );
             }
-            return Result( nameStart, nameEnd, closing ? "Closing tag" : "Element name", prefix, names, "XHTML tag name; complete the remaining tag syntax explicitly" );
+            return Result( nameStart, nameEnd, closing ? ErrorText.CompletionClosingTag : ErrorText.CompletionElementName, prefix, names, ErrorText.CompletionElementHelp );
         }
         if ( closing )
             return null;
@@ -188,8 +189,8 @@ public static class SourceCompletion
             switch ( attribute )
             {
                 case MarkupAttributes.Class:
-                    values = catalog.Classes.Concat( elements.SelectMany( e => e.ClassList.Where( c => e.SourceReference?.Position.Index != start || c != System.Net.WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ) ) ) ).Concat( StyleClasses( catalog.Styles.Concat( elements.Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) ) ) );
-                    detail = "Class from the active profile, book or stylesheet";
+                    values = catalog.Classes.Concat( elements.SelectMany( e => e.ClassList.Where( c => e.SourceReference?.Position.Index != start || c != System.Net.WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ) ) ) ).Concat( StyleClasses( catalog.Styles.Concat( elements.Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) ), cancellationToken ) );
+                    detail = ErrorText.CompletionClassHelp;
                     break;
                 case MarkupAttributes.Href:
                 case MarkupAttributes.Src:
@@ -199,24 +200,24 @@ public static class SourceCompletion
                         values = values.Concat( catalog.Targets.Concat( elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( path, e.Id! ) ) ).Select( t => ( t.Path == path ? "" : Relative( path, t.Path ) ) + "#" + Uri.EscapeDataString( t.Id ) ) );
                     }
 
-                    detail = "Local EPUB resource or fragment target";
+                    detail = ErrorText.CompletionPathHelp;
                     break;
                 case MarkupAttributes.AriaLabelledby:
                 case MarkupAttributes.AriaDescribedby:
                     values = elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => e.Id! );
-                    detail = "ID in the current resource";
+                    detail = ErrorText.CompletionIdHelp;
                     break;
                 case MarkupAttributes.Id:
                     var used = elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => e.Id! ).ToHashSet( StringComparer.Ordinal );
                     var typed = source[ valueStart .. caret ];
                     var seed = ValidName( typed ) && !typed.Contains( ':' ) ? typed : "item";
-                    values = Enumerable.Range( 1, 20 ).Select( i => i == 1 ? seed : seed + "-" + i ).Where( id => !used.Contains( id ) );
-                    detail = "Unused ID in the current resource";
+                    values = Enumerable.Range( 1, IdCandidateLimit ).Select( i => i == 1 ? seed : seed + "-" + i ).Where( id => !used.Contains( id ) );
+                    detail = ErrorText.CompletionUnusedIdHelp;
                     break;
                 default:
                     return null;
             }
-            return Result( replaceStart, replaceEnd, attribute + " value", source[ replaceStart .. caret ], values.Select( Escape ), detail );
+            return Result( replaceStart, replaceEnd, ErrorText.Format( ErrorText.CompletionAttributeValue, attribute ), source[ replaceStart .. caret ], values.Select( Escape ), detail );
         }
         var word = caret;
         while ( word > nameEnd && NameCharacter( source[ word - 1 ] ) )
@@ -235,40 +236,26 @@ public static class SourceCompletion
         var existing = Regex.Matches( source[ nameEnd .. word ], @"(?:^|\s)([\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*(?:""[^""]*""|'[^']*')", RegexOptions.CultureInvariant, MatchTimeout ).Select( m => m.Groups[ 1 ].Value ).ToHashSet( StringComparer.Ordinal );
         return Result( word,
             wordEnd,
-            "Attribute name",
+            ErrorText.CompletionAttributeName,
             source[ word .. caret ],
             catalog.Attributes.Where( ValidName ).Where( a => !existing.Contains( a ) && !a.StartsWith( "on", StringComparison.OrdinalIgnoreCase ) && ( !a.Contains( ':' ) || a.StartsWith( "xmlns:", StringComparison.Ordinal ) || a.StartsWith( "xml:", StringComparison.Ordinal ) || activeNamespaces.ContainsKey( a[ .. a.IndexOf( ':' ) ] ) ) ),
-            "Attribute allowed by the active profile; enter its value explicitly" );
+            ErrorText.CompletionAttributeHelp );
     }
 
-    private static IEnumerable<string> StyleClasses( IEnumerable<string> sources )
+    private static IEnumerable<string> StyleClasses( IEnumerable<string> sources, CancellationToken cancellationToken )
     {
+        var parser = new CssParser();
         foreach ( var source in sources )
         {
-            foreach ( var name in Rules( new CssParser().ParseStyleSheet( source ).Rules ) )
+            cancellationToken.ThrowIfCancellationRequested();
+            foreach ( var rule in CssRules.Descendants( parser.ParseStyleSheet( source ).Rules, cancellationToken ).OfType<ICssStyleRule>() )
             {
-                yield return name;
-            }
-        }
-
-        static IEnumerable<string> Rules( IEnumerable rules )
-        {
-            foreach ( var item in rules )
-            {
-                if ( item is ICssStyleRule rule && !rule.SelectorText.Contains( '\\' ) )
+                if ( rule.SelectorText.Contains( '\\' ) )
+                    continue;
+                var selector = Regex.Replace( rule.SelectorText, @"""[^""]*""|'[^']*'", "", RegexOptions.CultureInvariant, MatchTimeout );
+                foreach ( Match match in ClassSelector.Matches( selector ) )
                 {
-                    var selector = Regex.Replace( rule.SelectorText, @"""[^""]*""|'[^']*'", "", RegexOptions.CultureInvariant, MatchTimeout );
-                    foreach ( Match match in ClassSelector.Matches( selector ) )
-                    {
-                        yield return match.Groups[ 1 ].Value;
-                    }
-                }
-                if ( item?.GetType().GetProperty( "Rules" )?.GetValue( item ) is IEnumerable nested )
-                {
-                    foreach ( var name in Rules( nested ) )
-                    {
-                        yield return name;
-                    }
+                    yield return match.Groups[ 1 ].Value;
                 }
             }
         }

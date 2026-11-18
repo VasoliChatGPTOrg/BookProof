@@ -98,7 +98,17 @@ public static class HtmlGrammar
 
     public static string TitleSelector { get; } = string.Join( ",", new[] { HtmlTags.Heading1, HtmlTags.Heading2, HtmlTags.Title } );
 
-    public const string StylesheetLinks = "link[rel~='stylesheet'][href]";
+    public const string StylesheetRelation = "stylesheet";
+    public const string StylesheetLinks = HtmlTags.Link + "[" + MarkupAttributes.Rel + "~='" + StylesheetRelation + "'][" + MarkupAttributes.Href + "]";
+    public const string InjectedDecoration = "[" + MarkupAttributes.DataBookproofInjected + "]";
+    internal const string InjectedStyles = HtmlTags.Style + InjectedDecoration;
+    internal const string NamedMetadata = HtmlTags.Meta + "[" + MarkupAttributes.Name + "]";
+    internal const string CharsetMetadata = HtmlTags.Meta + "[" + MarkupAttributes.Charset + "]";
+    internal const string HttpEquivMetadata = HtmlTags.Meta + "[" + MarkupAttributes.HttpEquiv + "]";
+    internal const string LocalLinks = HtmlTags.Anchor + "[" + MarkupAttributes.Href + "]";
+    internal const string StandaloneAssets = HtmlTags.Link + "[" + MarkupAttributes.Href + "]," + HtmlTags.Image + "[" + MarkupAttributes.Src + "]";
+
+    internal static bool IsExecutableElement( string tag ) => tag is HtmlTags.Script or HtmlTags.Iframe or HtmlTags.Object or HtmlTags.Embed;
 
     public static bool CanCompleteChild( string? parent, string tag ) => parent switch
     {

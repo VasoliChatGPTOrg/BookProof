@@ -148,7 +148,7 @@ public sealed partial class ReviewProject
                 return null;
 
             var bytes = await ReadAsync( entries.Content ).ConfigureAwait( false ) ?? throw new InvalidDataException( ErrorText.Format( ErrorText.MissingBook, name ) );
-            if ( version == LegacyVersion && !name.EndsWith( ".epub", StringComparison.OrdinalIgnoreCase ) &&
+            if ( version == LegacyVersion && !name.EndsWith( EpubFormat.Extension, StringComparison.OrdinalIgnoreCase ) &&
                 await ReadAsync( entries.Assets + Book.NormalizePath( name ) ).ConfigureAwait( false ) is { } original )
             {
                 bytes = RestoreLegacyEncoding( bytes, original );

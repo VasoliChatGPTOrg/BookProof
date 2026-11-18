@@ -11,7 +11,7 @@ public static class EpubExport
         }
 
         var full = Path.GetFullPath( destination );
-        if ( !Path.GetExtension( full ).Equals( ".epub", StringComparison.OrdinalIgnoreCase ) )
+        if ( !Path.GetExtension( full ).Equals( EpubFormat.Extension, StringComparison.OrdinalIgnoreCase ) )
         {
             throw new InvalidDataException( ErrorText.ChooseAnEpubDestinationForTheReviewedCopy );
         }

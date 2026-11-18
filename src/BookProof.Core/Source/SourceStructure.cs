@@ -59,8 +59,8 @@ public static class SourceStructure
 
         var changes = new[]
         {
-            new SourceCleanupChange( element.Start, element.OpenEnd - element.Start, source[ element.Start .. element.OpenEnd ], "", "Remove opening tag" ),
-            new SourceCleanupChange( element.CloseStart, element.End - element.CloseStart, source[ element.CloseStart .. element.End ], "", "Remove closing tag" )
+            new SourceCleanupChange( element.Start, element.OpenEnd - element.Start, source[ element.Start .. element.OpenEnd ], "", ErrorText.RemoveOpeningTag ),
+            new SourceCleanupChange( element.CloseStart, element.End - element.CloseStart, source[ element.CloseStart .. element.End ], "", ErrorText.RemoveClosingTag )
         };
         return Apply( source, anchor, active, changes );
     }
@@ -86,11 +86,11 @@ public static class SourceStructure
         var name = prefix + tag;
         var changes = new List<SourceCleanupChange>
         {
-            new( element.NameStart, element.Name.Length, element.Name, name, "Rename opening tag" )
+            new( element.NameStart, element.Name.Length, element.Name, name, ErrorText.RenameOpeningTag )
         };
         if ( !element.Empty )
         {
-            changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, "Rename closing tag" ) );
+            changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, ErrorText.RenameClosingTag ) );
         }
 
         return Apply( source, anchor, active, changes );
@@ -98,15 +98,8 @@ public static class SourceStructure
 
     private static SourceStructureResult Apply( string source, int anchor, int active, IReadOnlyList<SourceCleanupChange> changes )
     {
-        var result = source;
-        foreach ( var change in changes.Reverse() )
-        {
-            result = result.Remove( change.Start, change.Length ).Insert( change.Start, change.After );
-        }
-
-        SourceBuffer.ValidateXhtml( result );
-        var map = new SourceCleanupPreview( source, result, changes );
-        return new( result, map.MapOffset( anchor ), map.MapOffset( active ) );
+        var edit = SourceCleanupPreview.Apply( source, changes );
+        return new( edit.After, edit.MapOffset( anchor ), edit.MapOffset( active ) );
     }
 
     private static bool AllowsPhrasingParent( List<SourceElement> elements, SourceElement element )
@@ -125,7 +118,7 @@ public static class SourceStructure
 
         foreach ( var offset in new[] { anchor, active } )
         {
-            if ( offset > 0 && offset < source.Length && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] ) )
+            if ( SourceText.SplitsSurrogate( source, offset ) )
             {
                 throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
             }

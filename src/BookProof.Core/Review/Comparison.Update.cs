@@ -6,8 +6,8 @@ public static partial class ComparisonEngine
     public static Comparison Update( Comparison previous, Book before, Book after, CompareOptions options, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
-        var left = TextProjection.Build( before, options );
-        var right = TextProjection.Build( after, options );
+        var left = TextProjection.Build( before, options, ct );
+        var right = TextProjection.Build( after, options, ct );
         ct.ThrowIfCancellationRequested();
         if ( previous.Options != options || previous.Before.Text != left.Text || previous.Changes.Count != previous.TokenHunks.Count )
             return CompareProjected( left, right, options, ct );

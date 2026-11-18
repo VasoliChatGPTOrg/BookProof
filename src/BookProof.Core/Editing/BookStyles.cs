@@ -203,7 +203,7 @@ public static class BookStyles
             manifest.Add( new XElement( manifest.Name.Namespace + EpubElements.Item,
                 new XAttribute( MarkupAttributes.Id, id ),
                 new XAttribute( MarkupAttributes.Href, Relative( book.PackagePath!, path ) ),
-                new XAttribute( MarkupAttributes.MediaType, "text/css" ) ) );
+                new XAttribute( MarkupAttributes.MediaType, EpubFormat.Css ) ) );
             book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) ) ];
         }
         foreach ( var document in book.AllDocuments )
@@ -216,8 +216,8 @@ public static class BookStyles
             if ( !document.Dom.QuerySelectorAll( HtmlGrammar.StylesheetLinks ).Any( e => !Book.IsRemote( e.GetAttribute( MarkupAttributes.Href )! ) && Book.ResolvePath( document.Path, e.GetAttribute( MarkupAttributes.Href )! ) == path ) )
             {
                 var link = document.Dom.CreateElement( HtmlTags.Link );
-                link.SetAttribute( MarkupAttributes.Rel, "stylesheet" );
-                link.SetAttribute( MarkupAttributes.Type, "text/css" );
+                link.SetAttribute( MarkupAttributes.Rel, HtmlGrammar.StylesheetRelation );
+                link.SetAttribute( MarkupAttributes.Type, EpubFormat.Css );
                 link.SetAttribute( MarkupAttributes.Href, Relative( document.Path, path ) );
                 document.Dom.Head.AppendChild( link );
                 document.Dirty = true;
@@ -385,7 +385,7 @@ public static class BookStyles
         {
             styles.Add( new( "heading-" + i,
                 "Heading " + i,
-                "h" + i,
+                HtmlGrammar.Headings[ i - 1 ],
                 "bp-heading-" + i,
                 new()
                 {

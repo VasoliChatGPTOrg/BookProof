@@ -59,22 +59,10 @@ public sealed class ResourceMap : IReadOnlyDictionary<string, ImmutableArray<byt
         Revision ++;
     }
 
-    internal void ShareUnchanged( ImmutableDictionary<string, ImmutableArray<byte>> source )
+    internal static ResourceMap Restore( ImmutableDictionary<string, ImmutableArray<byte>> snapshot ) => new()
     {
-        var shared = source.ToBuilder();
-        foreach ( var ( path, bytes ) in _items )
-        {
-            if ( !source.TryGetValue( path, out var original ) || !original.AsSpan().SequenceEqual( bytes.AsSpan() ) )
-            {
-                shared[ path ] = bytes;
-            }
-        }
-        foreach ( var path in source.Keys.Where( path => !_items.ContainsKey( path ) ) )
-        {
-            shared.Remove( path );
-        }
-        _items = shared.ToImmutable();
-    }
+        _items = snapshot
+    };
 
     public bool ContainsKey( string key ) => _items.ContainsKey( key );
 

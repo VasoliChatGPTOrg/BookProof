@@ -20,7 +20,7 @@ public sealed record TokenHunk( int BeforeIndex, int BeforeCount, int AfterIndex
 
 public sealed record TokenMatchRun( int BeforeIndex, int AfterIndex, int Count );
 
-public sealed record Comparison( TextProjection Before, TextProjection After, List<TextChange> Changes )
+public sealed record Comparison( TextProjection Before, TextProjection After, IReadOnlyList<TextChange> Changes )
 {
     public CompareOptions Options { get; init; } = new();
     public IReadOnlyList<TokenHunk> TokenHunks { get; init; } = [];
@@ -33,8 +33,8 @@ public static partial class ComparisonEngine
     public static Comparison Compare( Book before, Book after, CompareOptions options, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
-        var left = TextProjection.Build( before, options );
-        var right = TextProjection.Build( after, options );
+        var left = TextProjection.Build( before, options, ct );
+        var right = TextProjection.Build( after, options, ct );
         return CompareProjected( left, right, options, ct );
     }
 
@@ -55,7 +55,7 @@ public static partial class ComparisonEngine
         var diffs = new Differ().CreateCustomDiffs( Region( left, l, lc ),
             Region( right, r, rc ),
             false,
-            text => TextProjection.Tokenize( text, options ).Select( t => t.Key ).ToArray() );
+            text => TextProjection.Tokenize( text, options, ct ).Select( t => t.Key ).ToArray() );
         return diffs.DiffBlocks.Select( b => new TokenHunk( l + b.DeleteStartA, b.DeleteCountA, r + b.InsertStartB, b.InsertCountB ) ).ToList();
     }
 
@@ -90,11 +90,11 @@ public static partial class ComparisonEngine
             matches.Add( new( beforeIndex, afterIndex, left.Tokens.Count - beforeIndex ) );
         }
 
-        return new Comparison( left, right, changes )
+        return new Comparison( left, right, changes.AsReadOnly() )
         {
-            Matches = matches,
+            Matches = matches.AsReadOnly(),
             Options = options,
-            TokenHunks = hunks,
+            TokenHunks = hunks.AsReadOnly(),
             RecomputedTokens = recomputed
         };
     }

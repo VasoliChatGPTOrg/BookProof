@@ -33,7 +33,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
 
     public Book? ComparedOriginal => _original?.Book;
 
-    public List<PageMarker> OriginalPages { get; private set; } = [];
+    public IReadOnlyList<PageMarker> OriginalPages { get; private set; } = [];
     public ValidationCheck Validation { get; private set; } = new();
     public int ComparisonRuns { get; private set; }
     public int ValidationRuns { get; private set; }
@@ -69,6 +69,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
 
     public async Task<bool> PrepareAsync( ReviewProject project, long version, bool forceValidation = false, CancellationToken ct = default )
     {
+        ct.ThrowIfCancellationRequested();
         var generation = ++ _generation;
         var before = BookStamp.Capture( project.Before );
         var after = BookStamp.Capture( project.After );
@@ -92,60 +93,15 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             _options = options;
             return true;
         }
-        var prior = Comparison;
-        var pages = OriginalPages;
-        var validation = Validation;
+        var input = new AnalysisInput( original, revision, before.Book, after.Book, options, profile, version, booksChanged, compare, validate,
+            Comparison, Validation, OriginalPages );
         await _worker.WaitAsync( ct );
-        ( Comparison? comparison, ValidationCheck validation, List<PageMarker> pages ) computed;
+        AnalysisOutput computed;
         try
         {
             if ( generation != _generation )
                 return false;
-            computed = await Task.Run( async () =>
-            {
-                var left = original is null ? null : await original.RestoreAsync( ct ).ConfigureAwait( false );
-                var right = revision is null ? null : await revision.RestoreAsync( ct ).ConfigureAwait( false );
-                var frozen = new ReviewProject
-                {
-                    Before = left,
-                    After = right,
-                    Profile = ValidationProfile.FromJson( profile ),
-                    Options = options
-                };
-                var comparison = compare ? ( left is null || right is null ? null : prior is null ? ComparisonEngine.Compare( left, right, options, ct ) : ComparisonEngine.Update( prior, left, right, options, ct ) ) : prior;
-                if ( booksChanged )
-                {
-                    pages = left is null ? [] : TextProjection.Build( left, new() ).Pages;
-                }
-
-                if ( validate )
-                {
-                    validation = new();
-                    if ( right is not null )
-                    {
-                        InspectionRow[] issues = [];
-                        string? failure = null;
-                        var time = DateTimeOffset.UtcNow;
-                        try
-                        {
-                            issues = ( inspect ?? Inspect )( frozen ).ToArray();
-                        }
-                        catch ( Exception error )
-                        {
-                            failure = error.Message;
-                        }
-                        validation = new( after.Book,
-                            before.Book,
-                            profile,
-                            failure is null ? version : - 1,
-                            issues,
-                            failure,
-                            ValidationReportSnapshot.Capture( right, left, frozen.Profile, version, issues, failure, time ) );
-                    }
-                }
-                return ( comparison, validation, pages );
-            },
-                ct );
+            computed = await Task.Run( () => AnalyzeAsync( input, ct ), ct );
         }
         finally
         {
@@ -154,9 +110,9 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         ct.ThrowIfCancellationRequested();
         if ( generation != _generation || !before.MatchesCurrent( project.Before ) || !after.MatchesCurrent( project.After ) || profile != project.Profile.ToJson() || options != project.Options )
             return false;
-        Comparison = computed.comparison;
-        Validation = computed.validation;
-        OriginalPages = computed.pages;
+        Comparison = computed.Comparison;
+        Validation = computed.Validation;
+        OriginalPages = computed.Pages;
         _original = before;
         _revision = after;
         _profile = profile;
@@ -174,9 +130,75 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         return true;
     }
 
-    public static IEnumerable<InspectionRow> Inspect( ReviewProject project )
+    private sealed record AnalysisInput( BookSnapshot? Original,
+        BookSnapshot? Revision,
+        Book? OriginalIdentity,
+        Book? RevisionIdentity,
+        CompareOptions Options,
+        string Profile,
+        long Version,
+        bool BooksChanged,
+        bool Compare,
+        bool Validate,
+        Comparison? PriorComparison,
+        ValidationCheck PriorValidation,
+        IReadOnlyList<PageMarker> PriorPages );
+
+    private sealed record AnalysisOutput( Comparison? Comparison, ValidationCheck Validation, IReadOnlyList<PageMarker> Pages );
+
+    private async Task<AnalysisOutput> AnalyzeAsync( AnalysisInput input, CancellationToken cancellationToken )
     {
-        var findings = Inspector.Inspect( project.After!, project.Profile ).Where( row => row.Category == IssueCategory );
-        return project.Before is null ? findings : findings.Concat( Inspector.CompareSemantics( project.Before, project.After! ).Where( row => row.Severity != InformationSeverity ) );
+        var before = input.Original is { } original ? await original.RestoreAsync( cancellationToken ).ConfigureAwait( false ) : null;
+        var after = input.Revision is { } revision ? await revision.RestoreAsync( cancellationToken ).ConfigureAwait( false ) : null;
+        var comparison = input.PriorComparison;
+        if ( input.Compare )
+        {
+            comparison = before is null || after is null ? null : comparison is null
+                ? ComparisonEngine.Compare( before, after, input.Options, cancellationToken )
+                : ComparisonEngine.Update( comparison, before, after, input.Options, cancellationToken );
+        }
+
+        var pages = input.BooksChanged ? before is null ? [] : TextProjection.Build( before, new(), cancellationToken ).Pages : input.PriorPages;
+        var validation = input.Validate ? after is null ? new() : Validate( input, before, after, cancellationToken ) : input.PriorValidation;
+        return new( comparison, validation, pages );
+    }
+
+    private ValidationCheck Validate( AnalysisInput input, Book? before, Book after, CancellationToken cancellationToken )
+    {
+        var frozen = new ReviewProject
+        {
+            Before = before,
+            After = after,
+            Profile = ValidationProfile.FromJson( input.Profile ),
+            Options = input.Options
+        };
+        InspectionRow[] issues = [];
+        string? failure = null;
+        var time = DateTimeOffset.UtcNow;
+        try
+        {
+            issues = ( inspect?.Invoke( frozen ) ?? Inspect( frozen, cancellationToken ) ).ToArray();
+        }
+        catch ( Exception error ) when ( error is not OperationCanceledException )
+        {
+            failure = error.Message;
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        return new( input.RevisionIdentity,
+            input.OriginalIdentity,
+            input.Profile,
+            failure is null ? input.Version : ValidationCheck.UnvalidatedVersion,
+            issues,
+            failure,
+            ValidationReportSnapshot.Capture( after, before, frozen.Profile, input.Version, issues, failure, time ) );
+    }
+
+    public static IEnumerable<InspectionRow> Inspect( ReviewProject project ) => Inspect( project, default );
+
+    private static IEnumerable<InspectionRow> Inspect( ReviewProject project, CancellationToken cancellationToken )
+    {
+        var findings = Inspector.Inspect( project.After!, project.Profile, cancellationToken: cancellationToken ).Where( row => row.Category == IssueCategory );
+        return project.Before is null ? findings : findings.Concat( Inspector.CompareSemantics( project.Before, project.After!, cancellationToken ).Where( row => row.Severity != InformationSeverity ) );
     }
 }

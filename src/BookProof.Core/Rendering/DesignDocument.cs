@@ -71,7 +71,7 @@ public sealed class DesignDocument : IDisposable
         get
         {
             using var clone = ( IDocument ) _document.Clone( true );
-            foreach ( var style in clone.QuerySelectorAll( "[data-bookproof-injected]" ) )
+            foreach ( var style in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
             {
                 style.Remove();
             }

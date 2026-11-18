@@ -1,0 +1,192 @@
+using System.IO.Compression;
+using System.Runtime.InteropServices;
+
+namespace BookProof.Core;
+
+public sealed partial class Book
+{
+    private const long MaximumBookBytes = 512L * 1024 * 1024;
+    private const long MaximumResourceBytes = 64L * 1024 * 1024;
+
+    public static async Task<Book> LoadAsync( string path, CancellationToken ct = default )
+    {
+        CheckInputSize( new FileInfo( path ).Length );
+        var bytes = await File.ReadAllBytesAsync( path, ct ).ConfigureAwait( false );
+        return await LoadOwnedAsync( Path.GetFileName( path ), ImmutableCollectionsMarshal.AsImmutableArray( bytes ), path, ct ).ConfigureAwait( false );
+    }
+
+    public static Task<Book> LoadBytesAsync( string name, byte[] bytes, string? sourcePath = null, CancellationToken ct = default )
+    {
+        ct.ThrowIfCancellationRequested();
+        CheckInputSize( bytes.LongLength );
+        return LoadOwnedAsync( name, [ .. bytes ], sourcePath, ct );
+    }
+
+    private static async Task<Book> LoadOwnedAsync( string name, ImmutableArray<byte> bytes, string? sourcePath, CancellationToken ct )
+    {
+        CheckInputSize( bytes.Length );
+        var book = new Book
+        {
+            Name = name,
+            OriginalContent = bytes,
+            SourcePath = sourcePath,
+            IsEpub = name.EndsWith( EpubFormat.Extension, StringComparison.OrdinalIgnoreCase )
+        };
+        if ( book.IsEpub )
+        {
+            await book.ReadArchiveAsync( ct ).ConfigureAwait( false );
+            await book.LoadPackageAsync( ct ).ConfigureAwait( false );
+        }
+        else
+        {
+            if ( Path.GetExtension( name ).ToLowerInvariant() is not ( ".html" or ".htm" or ".xhtml" ) )
+            {
+                throw new InvalidDataException( ErrorText.ChooseAnEPUBHTMLOrXHTMLFile );
+            }
+
+            book.Resources[ name ] = bytes;
+            await book.AddDocumentAsync( name, Decode( bytes ), ct ).ConfigureAwait( false );
+            if ( sourcePath is not null )
+            {
+                await book.LoadHtmlAssetsAsync( sourcePath, ct ).ConfigureAwait( false );
+            }
+
+            book.ReadStandaloneMetadata();
+        }
+        book.AttachStyles( ct );
+        return book;
+    }
+
+    private static void CheckInputSize( long length )
+    {
+        if ( length > MaximumBookBytes )
+        {
+            throw new InvalidDataException( ErrorText.FileExceedsThe512MiBInputLimit );
+        }
+    }
+
+    private async Task ReadArchiveAsync( CancellationToken ct )
+    {
+        using var archive = new ZipArchive( new MemoryStream( Storage( OriginalContent ), writable: false ), ZipArchiveMode.Read );
+        long total = 0;
+        foreach ( var entry in archive.Entries )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( entry.FullName.EndsWith( '/' ) )
+                continue;
+            if ( entry.Length > MaximumResourceBytes || ( total += entry.Length ) > MaximumBookBytes )
+            {
+                throw new InvalidDataException( ErrorText.EPUBExceedsTheDecompressedSizeLimit );
+            }
+
+            var key = NormalizePath( entry.FullName );
+            if ( Resources.ContainsKey( key ) )
+            {
+                throw new InvalidDataException( ErrorText.Format( ErrorText.DuplicateEPUBResource, key ) );
+            }
+
+            await using var input = entry.Open();
+            using var memory = new MemoryStream();
+            await input.CopyToAsync( memory, ct ).ConfigureAwait( false );
+            Resources[ key ] = ImmutableCollectionsMarshal.AsImmutableArray( memory.ToArray() );
+        }
+    }
+
+    private async Task LoadPackageAsync( CancellationToken ct )
+    {
+        if ( !Resources.TryGetValue( EpubFormat.ContainerPath, out var container ) )
+        {
+            throw new InvalidDataException( ErrorText.EPUBIsMissingMETAINFContainerXml );
+        }
+
+        var containerXml = ReadXml( container );
+        PackagePath = NormalizePath( containerXml.Descendants().FirstOrDefault( x => x.Name.LocalName == EpubElements.Rootfile )?.Attribute( MarkupAttributes.FullPath )?.Value
+            ?? throw new InvalidDataException( ErrorText.EPUBPackagePathIsMissing ) );
+        if ( !Resources.TryGetValue( PackagePath, out var opf ) )
+        {
+            throw new InvalidDataException( ErrorText.EPUBPackageFileIsMissing );
+        }
+
+        var package = ReadXml( opf );
+        var manifest = EpubFormat.PackageChildren( package, EpubElements.Manifest ).ToDictionary( x => ( string? ) x.Attribute( MarkupAttributes.Id ) ?? Guid.NewGuid().ToString() );
+        foreach ( var item in EpubFormat.PackageChildren( package, EpubElements.Metadata ) )
+        {
+            Metadata.Add( new MetadataItem( item.Name.LocalName,
+                item.Value.Trim(),
+                string.Join( "; ", item.Attributes().Select( x => $"{x.Name.LocalName}={x.Value}" ) ),
+                ( string? ) item.Attribute( MarkupAttributes.Property ) ?? ( string? ) item.Attribute( MarkupAttributes.Name ) ) );
+        }
+
+        var seen = new HashSet<string>();
+        foreach ( var item in EpubFormat.PackageChildren( package, EpubElements.Spine ) )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( !manifest.TryGetValue( ( string? ) item.Attribute( MarkupAttributes.Idref ) ?? "", out var resource ) )
+                continue;
+            var path = ResolvePath( PackagePath, ( string? ) resource.Attribute( MarkupAttributes.Href ) ?? "" );
+            if ( !seen.Add( path ) )
+                continue;
+            if ( !Resources.TryGetValue( path, out var content ) )
+            {
+                ImportWarnings.Add( ErrorText.Format( ErrorText.MissingSpineDocument, path ) );
+                continue;
+            }
+            if ( ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
+                continue;
+            await AddDocumentAsync( path, Decode( content ), ct ).ConfigureAwait( false );
+        }
+        if ( Documents.Count == 0 )
+        {
+            throw new InvalidDataException( ErrorText.EPUBHasNoReadableXHTMLDocumentsInItsSpine );
+        }
+
+        foreach ( var item in manifest.Values )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( ( ( string? ) item.Attribute( MarkupAttributes.MediaType ) ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
+                continue;
+            var path = ResolvePath( PackagePath, ( string? ) item.Attribute( MarkupAttributes.Href ) ?? "" );
+            if ( !seen.Add( path ) || !Resources.TryGetValue( path, out var content ) )
+                continue;
+            await AddDocumentAsync( path, Decode( content ), ct, false ).ConfigureAwait( false );
+        }
+    }
+
+    private void ReadStandaloneMetadata()
+    {
+        var title = Documents[ 0 ].Dom.Title;
+        if ( !string.IsNullOrWhiteSpace( title ) )
+        {
+            Metadata.Add( new MetadataItem( "title", title, "HTML title" ) );
+        }
+
+        foreach ( var meta in Documents[ 0 ].Dom.QuerySelectorAll( HtmlGrammar.NamedMetadata ) )
+        {
+            Metadata.Add( new MetadataItem( meta.GetAttribute( MarkupAttributes.Name )!, meta.GetAttribute( MarkupAttributes.Content ) ?? "", "HTML meta" ) );
+        }
+    }
+
+    internal static async Task<Book> RestoreSnapshotAsync( string name, string? sourcePath, bool epub, string main,
+        ImmutableArray<byte> original, ImmutableDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
+    {
+        ct.ThrowIfCancellationRequested();
+        var book = new Book
+        {
+            Name = name,
+            OriginalContent = original,
+            SourcePath = sourcePath,
+            IsEpub = epub,
+            Resources = ResourceMap.Restore( resources )
+        };
+        if ( epub )
+        {
+            await book.LoadPackageAsync( ct ).ConfigureAwait( false );
+        }
+        else
+        {
+            await book.AddDocumentAsync( main, Decode( resources[ main ] ), ct ).ConfigureAwait( false );
+        }
+        book.AttachStyles( ct );
+        return book;
+    }
+}

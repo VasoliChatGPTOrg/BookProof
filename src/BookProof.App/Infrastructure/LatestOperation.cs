@@ -1,11 +1,24 @@
 namespace BookProof.App.Infrastructure;
 
+// Callers own this coordinator on one dispatcher. Workers receive only the ticket's token.
 internal sealed class LatestOperation : IDisposable
 {
     private CancellationTokenSource? _source;
     private long _version;
 
     internal bool IsRunning => _source is { IsCancellationRequested: false };
+
+    internal async Task RunAsync( Func<Ticket, Task> operation )
+    {
+        using var ticket = Begin();
+        try
+        {
+            await operation( ticket );
+        }
+        catch ( OperationCanceledException ) when ( ticket.Token.IsCancellationRequested )
+        {
+        }
+    }
 
     internal Ticket Begin()
     {

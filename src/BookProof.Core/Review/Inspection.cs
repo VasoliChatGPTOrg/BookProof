@@ -1,5 +1,4 @@
 using static BookProof.Core.InspectionRow;
-using System.Collections;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
@@ -266,17 +265,17 @@ public sealed record InspectionRow( string Category, string Name, string Value, 
 
 public static class Inspector
 {
-    public static List<InspectionRow> Inspect( Book book, ValidationProfile profile, BookSide side = BookSide.Revision )
+    public static List<InspectionRow> Inspect( Book book, ValidationProfile profile, BookSide side = BookSide.Revision, CancellationToken cancellationToken = default )
     {
         ArgumentNullException.ThrowIfNull( profile );
         profile.ValidateConfiguration();
-        return new BookInspection( book, profile, side ).Run();
+        return new BookInspection( book, profile, side, cancellationToken ).Run();
     }
 
-    private sealed class BookInspection( Book book, ValidationProfile profile, BookSide side )
+    private sealed class BookInspection( Book book, ValidationProfile profile, BookSide side, CancellationToken cancellationToken )
     {
         private readonly List<InspectionRow> rows = [];
-        private readonly InspectionSourceIndex sourceIndex = new( book, side );
+        private readonly InspectionSourceIndex sourceIndex = new( book, side, cancellationToken );
         private InspectionSource? issueSource;
         private ContentDocument? issueDocument;
         private IElement? issueElement;
@@ -293,6 +292,7 @@ public static class Inspector
 
         internal List<InspectionRow> Run()
         {
+            cancellationToken.ThrowIfCancellationRequested();
             foreach ( var warning in book.ImportWarnings )
             {
                 Issue( "Import", warning, book.Name, ErrorSeverity );
@@ -332,6 +332,7 @@ public static class Inspector
         {
             if ( e.HasAttribute( MarkupAttributes.DataBookproofInjected ) )
                 return;
+            cancellationToken.ThrowIfCancellationRequested();
             issueElement = e;
             var location = doc.Path + ( !string.IsNullOrEmpty( e.Id ) ? "#" + e.Id : " · " + e.LocalName );
             elements[ e.LocalName ] = elements.GetValueOrDefault( e.LocalName ) + 1;
@@ -352,7 +353,7 @@ public static class Inspector
 
             if ( !profile.AllowedElements.Contains( e.LocalName ) )
             {
-                Issue( "Unapproved element", "<" + e.LocalName + ">", location, e.LocalName is HtmlTags.Script or HtmlTags.Iframe or HtmlTags.Object or HtmlTags.Embed ? ErrorSeverity : WarningSeverity );
+                Issue( "Unapproved element", "<" + e.LocalName + ">", location, HtmlGrammar.IsExecutableElement( e.LocalName ) ? ErrorSeverity : WarningSeverity );
             }
 
             if ( !string.IsNullOrEmpty( e.Id ) && !ids.Add( e.Id ) )
@@ -370,6 +371,33 @@ public static class Inspector
                 Issue( "Event handler", a.Name, location, ErrorSeverity );
             }
 
+            InspectResourceReferences( e, location );
+            if ( e.LocalName == HtmlTags.Style )
+            {
+                cssSources[ location ] = ( e.TextContent, sourceIndex.Element( doc, e ) );
+            }
+
+            InspectLinks( doc, e, location );
+            if ( e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
+            {
+                rows.Add( new InspectionRow( "Structure", e.LocalName, Clip( e.TextContent ), location, Detail: e.OuterHtml ) );
+            }
+
+            InspectPage( e, location );
+            if ( Semantics.IsNote( e ) )
+            {
+                allNotes.Add( ( doc, e ) );
+            }
+
+            InspectFootnote( doc, e, location );
+            if ( e.HasAttribute( MarkupAttributes.Hidden ) )
+            {
+                Issue( "Hidden content", Clip( e.TextContent ), location );
+            }
+        }
+
+        private void InspectResourceReferences( IElement e, string location )
+        {
             foreach ( var name in HtmlGrammar.ResourceReferenceAttributes )
             {
                 var value = e.GetAttribute( name );
@@ -384,11 +412,10 @@ public static class Inspector
                     Issue( "External resource", value, location, ErrorSeverity );
                 }
             }
-            if ( e.LocalName == HtmlTags.Style )
-            {
-                cssSources[ location ] = ( e.TextContent, sourceIndex.Element( doc, e ) );
-            }
+        }
 
+        private void InspectLinks( ContentDocument doc, IElement e, string location )
+        {
             if ( e.LocalName == HtmlTags.Anchor && e.GetAttribute( MarkupAttributes.Href ) is { } internalHref && internalHref.Contains( '#' ) && internalHref.Split( '#', 2 )[ 1 ].Length > 0 && !Book.IsRemote( internalHref ) )
             {
                 var target = Semantics.ResolveLink( book, doc, internalHref, out _ );
@@ -402,7 +429,7 @@ public static class Inspector
                     Issue( "Page-list target is not a page marker", internalHref, location );
                 }
             }
-            if ( e.LocalName == HtmlTags.Link && ( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( "stylesheet" ) && e.GetAttribute( MarkupAttributes.Href ) is { } href && !Book.IsRemote( href ) )
+            if ( e.LocalName == HtmlTags.Link && ( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( HtmlGrammar.StylesheetRelation ) && e.GetAttribute( MarkupAttributes.Href ) is { } href && !Book.IsRemote( href ) )
             {
                 var path = Book.ResolvePath( doc.Path, href );
                 if ( book.Resources.TryGetValue( path, out var bytes ) )
@@ -414,11 +441,10 @@ public static class Inspector
                     Issue( "Missing stylesheet", path, location, ErrorSeverity );
                 }
             }
-            if ( e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
-            {
-                rows.Add( new InspectionRow( "Structure", e.LocalName, Clip( e.TextContent ), location, Detail: e.OuterHtml ) );
-            }
+        }
 
+        private void InspectPage( IElement e, string location )
+        {
             if ( Semantics.IsPage( e ) )
             {
                 var label = Semantics.PageLabel( e );
@@ -434,11 +460,10 @@ public static class Inspector
                     Issue( "Page ID missing", "The page cannot be linked by ID.", location );
                 }
             }
-            if ( Semantics.IsNote( e ) )
-            {
-                allNotes.Add( ( doc, e ) );
-            }
+        }
 
+        private void InspectFootnote( ContentDocument doc, IElement e, string location )
+        {
             if ( Semantics.IsNoteRef( e ) )
             {
                 var target = Semantics.ResolveLink( book, doc, e.GetAttribute( MarkupAttributes.Href ) ?? "", out var targetDoc );
@@ -449,7 +474,7 @@ public static class Inspector
                 else
                 {
                     referenceTargets.Add( target );
-                    var backlinks = target.QuerySelectorAll( "a[href]" ).Where( a =>
+                    var backlinks = target.QuerySelectorAll( HtmlGrammar.LocalLinks ).Where( a =>
                     {
                         var resolved = Semantics.ResolveLink( book, targetDoc!, a.GetAttribute( MarkupAttributes.Href )!, out _ );
                         return resolved == e;
@@ -465,10 +490,6 @@ public static class Inspector
                     location,
                     target is null ? ErrorSeverity : InformationSeverity,
                     $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
-            }
-            if ( e.HasAttribute( MarkupAttributes.Hidden ) )
-            {
-                Issue( "Hidden content", Clip( e.TextContent ), location );
             }
         }
 
@@ -548,18 +569,18 @@ public static class Inspector
 
                 try
                 {
-                    WalkRules( parser.ParseStyleSheet( css ).Rules, source );
+                    InspectRules( CssRules.Descendants( parser.ParseStyleSheet( css ).Rules, cancellationToken ), source );
                 }
-                catch ( Exception e )
+                catch ( Exception e ) when ( e is not OperationCanceledException )
                 {
                     Issue( "CSS parse", e.Message, source, ErrorSeverity );
                 }
             }
         }
 
-        private void WalkRules( IEnumerable ruleList, string source )
+        private void InspectRules( IEnumerable<ICssRule> rules, string source )
         {
-            foreach ( var item in ruleList )
+            foreach ( var item in rules )
             {
                 if ( item is ICssStyleRule rule )
                 {
@@ -572,7 +593,7 @@ public static class Inspector
                         }
                     }
 
-                    if ( rule.Style.GetPropertyValue( CssProperties.Display ) == "none" || rule.Style.GetPropertyValue( CssProperties.Visibility ) is "hidden" or "collapse" )
+                    if ( CssRules.HidesContent( rule.Style ) )
                     {
                         Issue( "CSS hides content", rule.SelectorText, source );
                     }
@@ -582,27 +603,21 @@ public static class Inspector
                         Issue( "Generated CSS content", rule.SelectorText + ": inspect content/counter rules separately from the lexical diff.", source );
                     }
                 }
-                else if ( item is ICssRule otherRule )
+                else
                 {
-                    rows.Add( new InspectionRow( "Styles", item.GetType().Name, otherRule.CssText, source, Detail: otherRule.CssText ) );
-                }
-
-                var nested = item?.GetType().GetProperty( "Rules" )?.GetValue( item ) as IEnumerable;
-                if ( nested is not null )
-                {
-                    WalkRules( nested, source );
+                    rows.Add( new InspectionRow( "Styles", item.GetType().Name, item.CssText, source, Detail: item.CssText ) );
                 }
             }
         }
     }
 
-    public static List<InspectionRow> CompareSemantics( Book before, Book after )
+    public static List<InspectionRow> CompareSemantics( Book before, Book after, CancellationToken cancellationToken = default )
     {
         var rows = new List<InspectionRow>();
-        var beforeSource = new InspectionSourceIndex( before, BookSide.Original );
-        var afterSource = new InspectionSourceIndex( after, BookSide.Revision );
-        var left = TextProjection.Build( before, new CompareOptions() );
-        var right = TextProjection.Build( after, new CompareOptions() );
+        var beforeSource = new InspectionSourceIndex( before, BookSide.Original, cancellationToken );
+        var afterSource = new InspectionSourceIndex( after, BookSide.Revision, cancellationToken );
+        var left = TextProjection.Build( before, new(), cancellationToken );
+        var right = TextProjection.Build( after, new(), cancellationToken );
         var rightByKey = right.Pages.GroupBy( x => x.Key ).ToDictionary( x => x.Key, x => new Queue<PageMarker>( x ) );
         var used = new HashSet<PageMarker>();
         foreach ( var page in left.Pages )
@@ -713,13 +728,23 @@ public static class Inspector
 
     private static string Context( TextProjection p, int position )
     {
-        var index = p.Tokens.FindIndex( t => t.End > position );
-        if ( index < 0 )
+        const int ContextTokens = 5;
+        var low = 0;
+        var high = p.Tokens.Count;
+        while ( low < high )
         {
-            index = p.Tokens.Count;
+            var middle = low + ( high - low ) / 2;
+            if ( p.Tokens[ middle ].End <= position )
+            {
+                low = middle + 1;
+            }
+            else
+            {
+                high = middle;
+            }
         }
 
-        return string.Join( " ", p.Tokens.Skip( Math.Max( 0, index - 5 ) ).Take( 10 ).Select( x => x.Key ) );
+        return string.Join( " ", p.Tokens.Skip( Math.Max( 0, low - ContextTokens ) ).Take( ContextTokens * 2 ).Select( token => token.Key ) );
     }
 
     private static string Clip( string value ) => Regex.Replace( value, @"\s+", " " ).Trim() is var t && t.Length > 180 ? t[ .. 180 ] + "…" : t;

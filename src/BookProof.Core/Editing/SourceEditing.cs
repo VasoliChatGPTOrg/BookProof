@@ -27,7 +27,7 @@ public sealed partial class Book
     {
         var previous = AllDocuments.FirstOrDefault( x => x.Path == path )
             ?? throw new InvalidOperationException( ErrorText.OnlyHTMLXHTMLContentDocumentsCanBeEdited );
-        if ( Encoding.UTF8.GetByteCount( source ) > MaxFileSize )
+        if ( Encoding.UTF8.GetByteCount( source ) > MaximumResourceBytes )
         {
             throw new InvalidDataException( ErrorText.DocumentExceedsThe64MiBLimit );
         }

@@ -106,12 +106,12 @@ public sealed partial class NavigationMap : IDisposable
             {
                 if ( _before is not null )
                 {
-                    _before.Projection = TextProjection.Build( _before.Book, new( Scope: TextScope.All ) );
+                    _before.Projection = TextProjection.Build( _before.Book, new( Scope: TextScope.All ), ct );
                 }
 
                 if ( _after is not null )
                 {
-                    _after.Projection = TextProjection.Build( _after.Book, new( Scope: TextScope.All ) );
+                    _after.Projection = TextProjection.Build( _after.Book, new( Scope: TextScope.All ), ct );
                 }
             }
         }

@@ -20,13 +20,13 @@ internal sealed record SourceElement( int Start,
     SourceAttribute[] Attributes,
     string? Inherited )
 {
-    internal string? Language => Attribute( "lang", "" );
+    internal string? Language => Attribute( MarkupAttributes.Lang, "" );
 
-    internal string? XmlLanguage => Attribute( "lang", XmlNamespaces.Xml );
+    internal string? XmlLanguage => Attribute( MarkupAttributes.Lang, XmlNamespaces.Xml );
 
     internal string? Effective => Language ?? XmlLanguage ?? Inherited;
 
-    internal string? Id => Attribute( "id", "" );
+    internal string? Id => Attribute( MarkupAttributes.Id, "" );
 
     internal int AttributeCount => Attributes.Length;
 

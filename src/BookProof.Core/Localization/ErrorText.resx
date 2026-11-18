@@ -432,4 +432,61 @@
   <data name="WrapOnlyCompletePhrasingContentInsideTheXHTMLBody" xml:space="preserve">
     <value>Wrap only complete phrasing content inside the XHTML body; block or unsupported elements require explicit source editing.</value>
   </data>
+  <data name="CompletionClosingTag" xml:space="preserve">
+    <value>Closing tag</value>
+  </data>
+  <data name="CompletionElementName" xml:space="preserve">
+    <value>Element name</value>
+  </data>
+  <data name="CompletionElementHelp" xml:space="preserve">
+    <value>XHTML tag name; complete the remaining tag syntax explicitly</value>
+  </data>
+  <data name="CompletionClassHelp" xml:space="preserve">
+    <value>Class from the active profile, book or stylesheet</value>
+  </data>
+  <data name="CompletionPathHelp" xml:space="preserve">
+    <value>Local EPUB resource or fragment target</value>
+  </data>
+  <data name="CompletionIdHelp" xml:space="preserve">
+    <value>ID in the current resource</value>
+  </data>
+  <data name="CompletionUnusedIdHelp" xml:space="preserve">
+    <value>Unused ID in the current resource</value>
+  </data>
+  <data name="CompletionAttributeName" xml:space="preserve">
+    <value>Attribute name</value>
+  </data>
+  <data name="CompletionAttributeHelp" xml:space="preserve">
+    <value>Attribute allowed by the active profile; enter its value explicitly</value>
+  </data>
+  <data name="SemanticEmphasisRename" xml:space="preserve">
+    <value>Rename {0} to {1} (semantic emphasis; CSS selectors may change)</value>
+  </data>
+  <data name="RemoveEmptyClass" xml:space="preserve">
+    <value>Remove empty class attribute (attribute selectors may change)</value>
+  </data>
+  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
+    <value>Remove repeated class tokens (exact-value selectors may change)</value>
+  </data>
+  <data name="InheritSourceLanguage" xml:space="preserve">
+    <value>Inherit language</value>
+  </data>
+  <data name="SetSourceLanguage" xml:space="preserve">
+    <value>Set language</value>
+  </data>
+  <data name="RemoveOpeningTag" xml:space="preserve">
+    <value>Remove opening tag</value>
+  </data>
+  <data name="RemoveClosingTag" xml:space="preserve">
+    <value>Remove closing tag</value>
+  </data>
+  <data name="RenameOpeningTag" xml:space="preserve">
+    <value>Rename opening tag</value>
+  </data>
+  <data name="RenameClosingTag" xml:space="preserve">
+    <value>Rename closing tag</value>
+  </data>
+  <data name="CompletionAttributeValue" xml:space="preserve">
+    <value>{0} value</value>
+  </data>
 </root>

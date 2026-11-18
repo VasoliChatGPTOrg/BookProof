@@ -214,6 +214,7 @@ public sealed partial class StudioWindow
         {
             _closed = true;
             _inputReplacement.Dispose();
+            _reviewRefresh.Dispose();
             _analysis.Clear();
             CancelSourceNavigation();
             CancelFind();
@@ -595,12 +596,17 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "replace-all", () => PreviewFindReplacementAsync( true ) );
         _commandRouter.Register( "undo-replacement", () => UndoFindReplacementAsync() );
         _commandRouter.Register( "report", () => ExportValidationReportAsync() );
-        _commandRouter.Register( [ "validation" ], async id =>
+        _commandRouter.Register( [ "validation" ],
+            async id =>
         {
-            await _analysis.PrepareAsync( Session.Project, Session.ChangeVersion, true );
-            RenderValidationState();
-            UpdateFileCommands();
-            await FocusToolAsync( "focus-validation" );
+            await _reviewRefresh.RunAsync( async work =>
+            {
+                if ( !await _analysis.PrepareAsync( Session.Project, Session.ChangeVersion, true, work.Token ) || !work.IsCurrent )
+                    return;
+                RenderValidationState();
+                UpdateFileCommands();
+                await FocusToolAsync( "focus-validation" );
+            } );
         } );
         _commandRouter.Register( [ "sync" ],
             id =>

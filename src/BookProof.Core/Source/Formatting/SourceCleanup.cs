@@ -1,4 +1,3 @@
-using System.Text;
 using System.Xml;
 
 namespace BookProof.Core;
@@ -9,6 +8,13 @@ public sealed record SourceCleanupChange( int Start, int Length, string Before, 
 
 public sealed record SourceCleanupPreview( string Before, string After, IReadOnlyList<SourceCleanupChange> Changes )
 {
+    internal static SourceCleanupPreview Apply( string source, IEnumerable<SourceCleanupChange> edits, CancellationToken cancellationToken = default )
+    {
+        var changes = edits.OrderBy( edit => edit.Start ).ToImmutableArray();
+        var updated = SourceText.ApplyEdits( source, changes.Select( edit => ( edit.Start, edit.Length, edit.After ) ), cancellationToken );
+        return new( source, updated, changes );
+    }
+
     public int MapOffset( int offset )
     {
         var delta = 0;
@@ -27,77 +33,61 @@ public sealed record SourceCleanupPreview( string Before, string After, IReadOnl
 /// <summary>Propose opt-in lexical edits; preserve every byte outside the listed ranges.</summary>
 public static class SourceCleanup
 {
-    public static SourceCleanupPreview Preview( string source, SourceCleanupOptions options )
+    public static SourceCleanupPreview Preview( string source, SourceCleanupOptions options, CancellationToken cancellationToken = default )
     {
         SourceBuffer.ValidateXhtml( source );
-        var changes = new List<SourceCleanupChange>();
-        var lines = SourceText.LineStarts( source );
-        using var reader = SourceText.ReadXml( source );
-        int Offset()
-        {
-            var info = ( IXmlLineInfo ) reader;
-            return lines[ info.LineNumber - 1 ] + info.LinePosition - 1;
-        }
-        while ( reader.Read() )
-        {
-            if ( reader.NamespaceURI != XmlNamespaces.Xhtml || reader.NodeType is not ( XmlNodeType.Element or XmlNodeType.EndElement ) )
-                continue;
-            if ( options.SemanticEmphasis && reader.LocalName is HtmlTags.Bold or HtmlTags.Italic )
-            {
-                var start = Offset();
-                var name = reader.Name;
-                var local = reader.LocalName == HtmlTags.Bold ? "strong" : "em";
-                var renamed = reader.Prefix.Length > 0 ? reader.Prefix + ":" + local : local;
-                if ( !source.AsSpan( start ).StartsWith( name, StringComparison.Ordinal ) )
-                {
-                    throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled );
-                }
-
-                changes.Add( new( start, name.Length, name, renamed, "Rename " + name + " to " + renamed + " (semantic emphasis; CSS selectors may change)" ) );
-            }
-            if ( reader.NodeType != XmlNodeType.Element )
-                continue;
-            for ( var a = 0; a < reader.AttributeCount; a ++ )
-            {
-                reader.MoveToAttribute( a );
-                if ( reader.Name != "class" || reader.NamespaceURI.Length > 0 )
-                    continue;
-                var parts = reader.Value.Split( new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries );
-                var unique = parts.Distinct( StringComparer.Ordinal ).ToArray();
-                var empty = options.RemoveEmptyClasses && parts.Length == 0;
-                var duplicate = options.DeduplicateClasses && unique.Length < parts.Length;
-                if ( !empty && !duplicate )
-                    continue;
-                var start = Offset();
-                var equals = source.IndexOf( '=', start );
-                var quote = equals + 1;
-                while ( char.IsWhiteSpace( source[ quote ] ) )
-                {
-                    quote ++;
-                }
-
-                var end = source.IndexOf( source[ quote ], quote + 1 ) + 1;
-                var old = source[ start .. end ];
-                var replacement = empty ? "" : "class=" + source[ quote ] + string.Join( " ", unique ) + source[ quote ];
-                changes.Add( new( start, end - start, old, replacement, empty ? "Remove empty class attribute (attribute selectors may change)" : "Remove repeated class tokens (exact-value selectors may change)" ) );
-            }
-            reader.MoveToElement();
-        }
-        changes.Sort( ( a, b ) => a.Start.CompareTo( b.Start ) );
-        var output = new StringBuilder( source );
-        foreach ( var change in changes.AsEnumerable().Reverse() )
-        {
-            output.Remove( change.Start, change.Length ).Insert( change.Start, change.After );
-        }
-
-        var result = output.ToString();
-        SourceBuffer.ValidateXhtml( result );
-        if ( !TextEvents( source ).SequenceEqual( TextEvents( result ) ) )
+        var result = SourceCleanupPreview.Apply( source, Changes( source, options, cancellationToken ), cancellationToken );
+        if ( !TextEvents( source ).SequenceEqual( TextEvents( result.After ) ) )
         {
             throw new InvalidDataException( ErrorText.CleanupWouldChangeTextContentSourceWasRetained );
         }
 
-        return new( source, result, changes );
+        return result;
+    }
+
+    private static IEnumerable<SourceCleanupChange> Changes( string source, SourceCleanupOptions options, CancellationToken cancellationToken )
+    {
+        foreach ( var element in SourceXml.Read( source, cancellationToken ) )
+        {
+            if ( element.Namespace != XmlNamespaces.Xhtml )
+                continue;
+            if ( options.SemanticEmphasis && element.Local is HtmlTags.Bold or HtmlTags.Italic )
+            {
+                var semantic = element.Local == HtmlTags.Bold ? HtmlTags.Strong : HtmlTags.Emphasis;
+                var prefixEnd = element.Name.IndexOf( ':' ) + 1;
+                var renamed = element.Name[ .. prefixEnd ] + semantic;
+                var reason = ErrorText.Format( ErrorText.SemanticEmphasisRename, element.Name, renamed );
+                yield return RenameAt( element.NameStart );
+                if ( !element.Empty )
+                {
+                    yield return RenameAt( element.CloseStart + "</".Length );
+                }
+
+                SourceCleanupChange RenameAt( int start )
+                {
+                    if ( !source.AsSpan( start ).StartsWith( element.Name, StringComparison.Ordinal ) )
+                    {
+                        throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled );
+                    }
+                    return new( start, element.Name.Length, element.Name, renamed, reason );
+                }
+            }
+
+            var attribute = element.Attributes.FirstOrDefault( item => item.Name == MarkupAttributes.Class && item.Namespace.Length == 0 );
+            if ( attribute is null )
+                continue;
+            var parts = attribute.Value.Split( [ ' ', '\t', '\r', '\n' ], StringSplitOptions.RemoveEmptyEntries );
+            var unique = parts.Distinct( StringComparer.Ordinal ).ToArray();
+            var empty = options.RemoveEmptyClasses && parts.Length == 0;
+            var duplicate = options.DeduplicateClasses && unique.Length < parts.Length;
+            if ( !empty && !duplicate )
+                continue;
+
+            var quote = source[ attribute.ValueStart - 1 ];
+            var replacement = empty ? "" : $"{MarkupAttributes.Class}={quote}{string.Join( " ", unique )}{quote}";
+            yield return new( attribute.Start, attribute.End - attribute.Start, source[ attribute.Start .. attribute.End ], replacement,
+                empty ? ErrorText.RemoveEmptyClass : ErrorText.RemoveRepeatedClassTokens );
+        }
     }
 
     private static IEnumerable<( XmlNodeType, string )> TextEvents( string source )

@@ -217,7 +217,11 @@ public sealed partial class StudioWindow
         public void Complete( TextArea textArea, ISegment completionSegment, EventArgs args ) => insert( completionSegment, entry );
     }
 
-    private async Task CompleteSourceAsync()
+    private readonly LatestOperation _sourceEdits = new();
+
+    private Task CompleteSourceAsync() => _sourceEdits.RunAsync( CompleteSourceAsync );
+
+    private async Task CompleteSourceAsync( LatestOperation.Ticket work )
     {
         if ( CommandUnavailable( "source-complete" ) is { } reason )
         {
@@ -235,8 +239,8 @@ public sealed partial class StudioWindow
         var profile = ValidationProfileKey();
         var catalog = SourceCompletionCatalog.Capture( book, Session.Project.Profile, path );
         GlobalStatus.Text = UiText.CollectingLocalXHTMLSuggestions;
-        var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret ) );
-        if ( !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || buffer.Revision != context.Revision || editor.CaretOffset != caret || CommandUnavailable( "source-complete" ) is not null )
+        var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret, work.Token ), work.Token );
+        if ( !work.IsCurrent || !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || buffer.Revision != context.Revision || editor.CaretOffset != caret || CommandUnavailable( "source-complete" ) is not null )
             return;
         if ( result is null || result.Entries.Count == 0 )
         {
@@ -362,7 +366,9 @@ public sealed partial class StudioWindow
     private bool CurrentLanguageContext( LanguageContext context, bool document ) => !_closed && !FileWriteInProgress && !_pdfFocused && ReferenceEquals( Session, context.Session ) && ReferenceEquals( Session.Project.After, context.Book ) && State.ActiveSide == BookSide.Revision && State.ActivePath == context.Buffer.Path && State.Editor == context.Editor && context.Buffer.Revision == context.Revision && context.Buffer.Draft == context.Text && ValidationProfileKey() == context.Profile &&
         ( document || ( context.Code is not null ? LanguageUsesCode && Views.IsCurrent( context.Buffer, context.Code ) && context.Code.CaretOffset == context.Caret && context.Code.SelectionStart == context.Start && context.Code.SelectionLength == context.Length : !LanguageUsesCode && StyleSelection == context.Paragraph ) );
 
-    private async Task EditLanguageAsync( bool document )
+    private Task EditLanguageAsync( bool document ) => _sourceEdits.RunAsync( work => EditLanguageAsync( document, work ) );
+
+    private async Task EditLanguageAsync( bool document, LatestOperation.Ticket work )
     {
         if ( LanguageUnavailable( document ) is { } reason )
         {
@@ -401,29 +407,36 @@ public sealed partial class StudioWindow
                     throw new InvalidDataException( UiText.TheSelectedParagraphHasNoExactSourceTarget );
                 }
 
-                return SourceLanguage.Describe( context.Text, offset, offset );
+                return SourceLanguage.Describe( context.Text, offset, offset, ct: work.Token );
             }
-            return SourceLanguage.Describe( context.Text, context.Anchor, context.Active, document );
-        } );
+            return SourceLanguage.Describe( context.Text, context.Anchor, context.Active, document, work.Token );
+        },
+            work.Token );
+        if ( !work.IsCurrent )
+            return;
         if ( !CurrentLanguageContext( context, document ) )
         {
             GlobalStatus.Text = UiText.LanguageTargetChangedSelectTheCurrentTargetAndRetry;
             return;
         }
         var profile = ValidationProfile.FromJson( context.Profile );
-        var canSet = profile.AllowedElements.Contains( target.LocalName ) && profile.AllowedAttributes.Contains( "lang" ) && profile.AllowedAttributes.Contains( "xml:lang" );
+        var canSet = profile.AllowedElements.Contains( target.LocalName ) && SourceLanguage.AllowsAttributes( profile );
         var choice = LanguageDialogOverride is not null ? await LanguageDialogOverride( target ) : await new LanguageDialog( buffer.Path, target, canSet ).ShowDialog<LanguageSetting?>( this );
         if ( choice is null )
         {
             GlobalStatus.Text = UiText.LanguageEditCanceled;
             return;
         }
+        if ( !work.IsCurrent )
+            return;
         if ( !CurrentLanguageContext( context, document ) )
         {
             GlobalStatus.Text = UiText.SourceProfileOrSelectionChangedTheLanguageEditWas;
             return;
         }
-        var preview = await Task.Run( () => SourceLanguage.Preview( context.Text, target, choice, profile ) );
+        var preview = await Task.Run( () => SourceLanguage.Preview( context.Text, target, choice, profile, work.Token ), work.Token );
+        if ( !work.IsCurrent )
+            return;
         if ( !CurrentLanguageContext( context, document ) )
         {
             GlobalStatus.Text = UiText.SourceProfileOrSelectionChangedTheLanguageEditWas;

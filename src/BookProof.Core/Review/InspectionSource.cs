@@ -13,7 +13,7 @@ public sealed record InspectionSource( BookSide Side, string Path, [ property: J
 }
 
 /// <summary>Maps inspected DOM elements to serialized source without relying on unique IDs.</summary>
-internal sealed class InspectionSourceIndex( Book book, BookSide side )
+internal sealed class InspectionSourceIndex( Book book, BookSide side, CancellationToken cancellationToken = default )
 {
     private readonly Dictionary<string, ( InspectionSource Resource, Dictionary<IElement, InspectionSource> Elements )> _documents = [];
 
@@ -44,6 +44,7 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side )
     {
         if ( _documents.TryGetValue( doc.Path, out var cached ) )
             return cached;
+        cancellationToken.ThrowIfCancellationRequested();
         var source = doc.Serialize();
         var resource = new InspectionSource( side, doc.Path, source );
         var locations = new Dictionary<IElement, InspectionSource>();
@@ -63,6 +64,7 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side )
         {
             for ( var i = 0; i < original.Length; i ++ )
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 if ( reparsed[ i ].SourceReference?.Position is not { } position )
                     continue;
                 var offset = position.Index;
@@ -85,6 +87,6 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side )
     private static int ParentIndex( IElement element, Dictionary<IElement, int> order ) => element.ParentElement is { } parent ? order.GetValueOrDefault( parent, - 1 ) : - 1;
 
     private static IEnumerable<string> Attributes( IElement element ) => element.Attributes
-        .Where( a => !a.Name.StartsWith( "xmlns", StringComparison.Ordinal ) && !( element.LocalName == HtmlTags.Meta && ( a.Name == "charset" || a.Name == "content" && element.HasAttribute( MarkupAttributes.HttpEquiv ) ) ) )
+        .Where( a => !a.Name.StartsWith( MarkupAttributes.Xmlns, StringComparison.Ordinal ) && !( element.LocalName == HtmlTags.Meta && ( a.Name == MarkupAttributes.Charset || a.Name == MarkupAttributes.Content && element.HasAttribute( MarkupAttributes.HttpEquiv ) ) ) )
         .Select( a => a.Name + "=" + a.Value ).Order( StringComparer.Ordinal );
 }

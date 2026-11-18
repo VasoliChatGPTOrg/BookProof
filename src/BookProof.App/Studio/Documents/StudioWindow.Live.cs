@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     private Comparison? _liveComparison => _analysis.Comparison;
 
     private TextChange? _liveChange;
-    private List<PageMarker> _liveBaselinePages = [];
+    private IReadOnlyList<PageMarker> _liveBaselinePages = [];
     private bool _rendering;
     internal readonly DocumentViews Views = new();
     private SourceBuffer? _designChanging;
@@ -43,7 +43,12 @@ public sealed partial class StudioWindow
         await RefreshLiveAsync();
     }
 
-    internal async Task RefreshLiveAsync( bool captureLocations = true )
+    private readonly LatestOperation _reviewRefresh = new();
+
+    internal Task RefreshLiveAsync( bool captureLocations = true )
+        => _closed ? Task.CompletedTask : _reviewRefresh.RunAsync( work => RefreshWorkspaceAsync( captureLocations, work ) );
+
+    private async Task RefreshWorkspaceAsync( bool captureLocations, LatestOperation.Ticket work )
     {
         CancelPositionStatus();
         CancelSynchronization();
@@ -51,7 +56,7 @@ public sealed partial class StudioWindow
         var previousComparison = _liveComparison;
         var previousChange = _liveChange;
         var previousOriginal = _analysis.ComparedOriginal;
-        if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion ) || _closed || !ReferenceEquals( session, Session ) )
+        if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
         if ( captureLocations )
         {
@@ -720,6 +725,7 @@ public sealed partial class StudioWindow
 
     private void CleanupLiveViews()
     {
+        _sourceEdits.Cancel();
         _pendingViewportReads.Clear();
         Views.Clear();
     }

@@ -8,6 +8,7 @@ internal sealed class BookSnapshot
     private readonly string _name, _main;
     private readonly string? _sourcePath;
     private readonly bool _epub;
+    private readonly ImmutableArray<byte> _original;
     private readonly ImmutableDictionary<string, ImmutableArray<byte>> _resources;
     private readonly MetadataItem[] _metadata;
     private readonly string[] _warnings;
@@ -21,6 +22,7 @@ internal sealed class BookSnapshot
         _name = book.Name;
         _sourcePath = book.SourcePath;
         _epub = book.IsEpub;
+        _original = book.OriginalContent;
         _main = book.IsEpub ? "" : book.Documents[ 0 ].Path;
         _resources = resources;
         _metadata = book.Metadata.ToArray();
@@ -50,15 +52,15 @@ internal sealed class BookSnapshot
         using var memory = new MemoryStream();
         using ( var archive = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
         {
-            var mime = archive.CreateEntry( "mimetype", CompressionLevel.NoCompression );
+            var mime = archive.CreateEntry( EpubFormat.MimetypePath, CompressionLevel.NoCompression );
             await using ( var stream = mime.Open() )
             {
-                await stream.WriteAsync( Encoding.ASCII.GetBytes( "application/epub+zip" ), ct );
+                await stream.WriteAsync( Encoding.ASCII.GetBytes( EpubFormat.MimeType ), ct );
             }
 
             foreach ( var ( path, bytes ) in _resources )
             {
-                if ( path == "mimetype" )
+                if ( path == EpubFormat.MimetypePath )
                     continue;
                 var entry = archive.CreateEntry( path, CompressionLevel.Optimal );
                 await using var stream = entry.Open();
@@ -71,21 +73,7 @@ internal sealed class BookSnapshot
 
     internal async Task<Book> RestoreAsync( CancellationToken ct = default )
     {
-        var bytes = await ExportAsync( ct ).ConfigureAwait( false );
-        var book = await Book.LoadBytesAsync( _name, bytes, _sourcePath, false, ct ).ConfigureAwait( false );
-        if ( !_epub )
-        {
-            foreach ( var ( path, data ) in _resources )
-            {
-                if ( path != _main )
-                {
-                    book.Resources[ path ] = data;
-                }
-            }
-
-            book.AttachStyles( ct );
-        }
-        book.Resources.ShareUnchanged( _resources );
+        var book = await Book.RestoreSnapshotAsync( _name, _sourcePath, _epub, _main, _original, _resources, ct ).ConfigureAwait( false );
         book.Metadata.Clear();
         book.Metadata.AddRange( _metadata );
         book.ImportWarnings.Clear();

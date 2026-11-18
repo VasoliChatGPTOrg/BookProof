@@ -1,5 +1,4 @@
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace BookProof.Core;
 
@@ -37,76 +36,51 @@ public sealed record FormattedSource( string Text, IReadOnlyList<SourceFormatEdi
 /// <summary>Format tag attributes only. Text, mixed-content whitespace and opaque XML sections stay exact.</summary>
 public static class SourceFormatting
 {
-    private static readonly Regex Attributes = new( @"[^\s=]+\s*=\s*(?:""[^""]*""|'[^']*')", RegexOptions.CultureInvariant, TimeSpan.FromSeconds( 5 ) );
+    private const int MaximumIndentDepth = 24;
+    private const int AttributeIndentSize = 2;
 
     public static FormattedSource FormatXhtml( string source )
     {
         SourceBuffer.ValidateXhtml( source );
         var eol = source.Contains( "\r\n", StringComparison.Ordinal ) ? "\r\n" : "\n";
-        var output = new StringBuilder( source.Length );
         var edits = new List<SourceFormatEdit>();
-        var depth = 0;
-        for ( var i = 0; i < source.Length; )
+        foreach ( var element in SourceXml.Read( source ).OrderBy( element => element.Start ) )
         {
-            if ( source[ i ] != '<' )
+            var original = source[ element.Start .. element.OpenEnd ];
+            var edit = FormatOpeningTag( source, element, original, eol );
+            if ( original != edit.After )
             {
-                output.Append( source[ i ++ ] );
-                continue;
+                edits.Add( edit );
             }
-            var end = TagEnd( source, i );
-            var raw = source[ i .. end ];
-            if ( raw.StartsWith( "</", StringComparison.Ordinal ) )
-            {
-                depth = Math.Max( 0, depth - 1 );
-                output.Append( raw );
-            }
-            else if ( raw.StartsWith( "<!", StringComparison.Ordinal ) || raw.StartsWith( "<?", StringComparison.Ordinal ) )
-            {
-                output.Append( raw );
-            }
-            else
-            {
-                var nameEnd = 1;
-                while ( nameEnd < raw.Length && !char.IsWhiteSpace( raw[ nameEnd ] ) && raw[ nameEnd ] is not ( '/' or '>' ) )
-                {
-                    nameEnd ++;
-                }
-
-                var empty = raw.EndsWith( "/>", StringComparison.Ordinal );
-                var tail = empty ? "/>" : ">";
-                var formatted = new StringBuilder( raw[ .. nameEnd ] );
-                var tokens = new List<SourceFormatToken> { new( 0, 0, nameEnd ) };
-                var attributes = Attributes.Matches( raw[ nameEnd .. ] ).Cast<Match>().ToArray();
-                foreach ( var attribute in attributes )
-                {
-                    formatted.Append( attributes.Length > 1 ? eol + new string( ' ', Math.Min( depth + 1, 24 ) * 2 ) : " " );
-                    tokens.Add( new( nameEnd + attribute.Index, formatted.Length, attribute.Length ) );
-                    formatted.Append( attribute.Value );
-                }
-                tokens.Add( new( raw.Length - tail.Length, formatted.Length, tail.Length ) );
-                formatted.Append( tail );
-                var value = formatted.ToString();
-                output.Append( value );
-                if ( raw != value )
-                {
-                    edits.Add( new( i, raw, value, tokens ) );
-                }
-
-                if ( !empty )
-                {
-                    depth ++;
-                }
-            }
-            i = end;
         }
-        var result = output.ToString();
-        SourceBuffer.ValidateXhtml( result );
+
+        var result = SourceText.ApplyEdits( source, edits.Select( edit => ( edit.Start, edit.Before.Length, edit.After ) ) );
         if ( !Equivalent( source, result ) )
         {
             throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained );
         }
 
-        return new( result, edits );
+        return new( result, edits.AsReadOnly() );
+    }
+
+    private static SourceFormatEdit FormatOpeningTag( string source, SourceElement element, string original, string eol )
+    {
+        var nameEnd = element.Name.Length + 1;
+        var tail = element.Empty ? "/>" : ">";
+        var formatted = new StringBuilder( original[ .. nameEnd ] );
+        var tokens = new List<SourceFormatToken> { new( 0, 0, nameEnd ) };
+        var separator = element.Attributes.Length > 1
+            ? eol + new string( ' ', Math.Min( element.Depth + 1, MaximumIndentDepth ) * AttributeIndentSize ) : " ";
+        foreach ( var attribute in element.Attributes )
+        {
+            formatted.Append( separator );
+            var length = attribute.End - attribute.Start;
+            tokens.Add( new( attribute.Start - element.Start, formatted.Length, length ) );
+            formatted.Append( source.AsSpan( attribute.Start, length ) );
+        }
+
+        tokens.Add( new( original.Length - tail.Length, formatted.Length, tail.Length ) );
+        return new( element.Start, original, formatted.Append( tail ).ToString(), tokens.AsReadOnly() );
     }
 
     internal static int TagEnd( string source, int start )

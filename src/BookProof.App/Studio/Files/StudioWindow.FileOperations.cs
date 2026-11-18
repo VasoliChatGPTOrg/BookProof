@@ -6,19 +6,8 @@ public sealed partial class StudioWindow
 {
     private readonly LatestOperation _inputReplacement = new();
 
-    private async Task ReplaceInputAsync( Func<LatestOperation.Ticket, Task> replace )
-    {
-        if ( _closed )
-            return;
-        using var request = _inputReplacement.Begin();
-        try
-        {
-            await replace( request );
-        }
-        catch ( OperationCanceledException ) when ( request.Token.IsCancellationRequested )
-        {
-        }
-    }
+    private Task ReplaceInputAsync( Func<LatestOperation.Ticket, Task> replace )
+        => _closed ? Task.CompletedTask : _inputReplacement.RunAsync( replace );
 
     private EditingSession? _observedSession;
     private readonly InputGate _inputGate = new();

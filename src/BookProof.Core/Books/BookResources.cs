@@ -17,7 +17,7 @@ public sealed partial class Book
         var mediaTypes = new Dictionary<string, string>( StringComparer.Ordinal );
         if ( PackagePath is not null && Resources.TryGetValue( PackagePath, out var package ) )
         {
-            foreach ( var item in ReadXml( package ).Descendants().Where( e => e.Name.LocalName == EpubElements.Manifest ).Elements() )
+            foreach ( var item in EpubFormat.PackageChildren( ReadXml( package ), EpubElements.Manifest ) )
             {
                 var href = ( string? ) item.Attribute( MarkupAttributes.Href );
                 var type = ( string? ) item.Attribute( MarkupAttributes.MediaType );
@@ -41,9 +41,9 @@ public sealed partial class Book
             var extension = System.IO.Path.GetExtension( path ).ToLowerInvariant();
             var media = mediaTypes.GetValueOrDefault( path ) ?? ( extension switch
             {
-                ".html" or ".htm" => "text/html",
-                ".xhtml" => "application/xhtml+xml",
-                ".css" => "text/css",
+                ".html" or ".htm" => EpubFormat.Html,
+                ".xhtml" => EpubFormat.Xhtml,
+                ".css" => EpubFormat.Css,
                 ".svg" => "image/svg+xml",
                 ".png" => "image/png",
                 ".jpg" or ".jpeg" => "image/jpeg",
@@ -59,10 +59,10 @@ public sealed partial class Book
                 _ => "application/octet-stream"
             } );
             var isContent = content.TryGetValue( path, out var document );
-            var group = isContent ? ResourceGroup.Text : media == "text/css" ? ResourceGroup.Styles :
+            var group = isContent ? ResourceGroup.Text : media == EpubFormat.Css ? ResourceGroup.Styles :
                 media.StartsWith( "image/", StringComparison.OrdinalIgnoreCase ) ? ResourceGroup.Images :
                 media.StartsWith( "font/", StringComparison.OrdinalIgnoreCase ) || media.Contains( "font", StringComparison.OrdinalIgnoreCase ) ? ResourceGroup.Fonts :
-                path == PackagePath || path == "mimetype" || path.StartsWith( "META-INF/", StringComparison.Ordinal ) || extension is ".opf" or ".ncx" or ".xml" ? ResourceGroup.Package : ResourceGroup.Other;
+                path == PackagePath || path == EpubFormat.MimetypePath || path.StartsWith( "META-INF/", StringComparison.Ordinal ) || extension is ".opf" or ".ncx" or ".xml" ? ResourceGroup.Package : ResourceGroup.Other;
             var length = document?.Dirty == true ? Encoding.UTF8.GetByteCount( document.Serialize() ) : resource.Value.Length;
             var isText = isContent || media.StartsWith( "text/", StringComparison.OrdinalIgnoreCase ) || media.EndsWith( "+xml", StringComparison.OrdinalIgnoreCase ) || media == "application/xml";
             return new BookResource( path, group, media, length, order.TryGetValue( path, out var index ) ? index : null, isText, isContent );

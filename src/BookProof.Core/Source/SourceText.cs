@@ -1,9 +1,32 @@
+using System.Text;
 using System.Xml;
 
 namespace BookProof.Core;
 
 internal static class SourceText
 {
+    private const int CancellationPollMask = 4095;
+
+    internal static bool SplitsSurrogate( string source, int offset ) => offset > 0 && offset < source.Length
+        && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );
+
+    internal static string ApplyEdits( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var result = new StringBuilder( source.Length );
+        var consumed = 0;
+        foreach ( var ( start, length, text ) in ordered )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            result.Append( source.AsSpan( consumed, start - consumed ) ).Append( text );
+            consumed = start + length;
+        }
+        result.Append( source.AsSpan( consumed ) );
+        var updated = result.ToString();
+        SourceBuffer.ValidateXhtml( updated );
+        return updated;
+    }
+
     internal static XmlReader ReadXml( string source ) => XmlReader.Create( new StringReader( source ),
         new XmlReaderSettings
         {
@@ -16,7 +39,7 @@ internal static class SourceText
         List<int> lines = [ 0 ];
         for ( var index = 0; index < source.Length; index ++ )
         {
-            if ( ( index & 4095 ) == 0 )
+            if ( ( index & CancellationPollMask ) == 0 )
             {
                 ct.ThrowIfCancellationRequested();
             }
