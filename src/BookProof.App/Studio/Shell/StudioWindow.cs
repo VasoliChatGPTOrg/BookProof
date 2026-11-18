@@ -319,11 +319,13 @@ public sealed partial class StudioWindow : Window
 
     private Control PreviewDocument( string screen ) => screen switch
     {
-        "edit" => SourcePane( "REVISION", "Kant_revision.epub", Paper( false, true ) ),
-        "split" => Columns( SourcePane( "HTML SOURCE", "Predgovor.xhtml", CodePreview() ), SourcePane( "DESIGN", UiText.LinkedPreviewEditable, Paper( false, false ) ) ),
-        "code" => Columns( SourcePane( "ORIGINAL", "Kant_original.epub", CodePreview( true ) ), SourcePane( "REVISION", "Kant_revision.epub", CodePreview() ) ),
-        "pdf" => Columns( SourcePane( "ORIGINAL PDF", "Kant_scan.pdf", PdfPreview() ), SourcePane( "ORIGINAL EPUB", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISED EPUB", "Kant_revision.epub", Paper( false, false ) ) ),
-        _ => Columns( SourcePane( "ORIGINAL", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISION", "Kant_revision.epub", Paper( false, false ) ) )
+        "edit" => SourcePane( SourcePaneKind.Revision, "REVISION", "Kant_revision.epub", Paper( false, true ) ),
+        "split" => Columns( SourcePane( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", CodePreview() ), SourcePane( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Paper( false, false ) ) ),
+        "code" => Columns( SourcePane( SourcePaneKind.Original, "ORIGINAL", "Kant_original.epub", CodePreview( true ) ), SourcePane( SourcePaneKind.Revision, "REVISION", "Kant_revision.epub", CodePreview() ) ),
+        "pdf" => Columns( SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, "Kant_scan.pdf", PdfPreview() ),
+            SourcePane( SourcePaneKind.Original, "ORIGINAL EPUB", "Kant_original.epub", Paper( true, false ) ),
+            SourcePane( SourcePaneKind.Revision, "REVISED EPUB", "Kant_revision.epub", Paper( false, false ) ) ),
+        _ => Columns( SourcePane( SourcePaneKind.Original, "ORIGINAL", "Kant_original.epub", Paper( true, false ) ), SourcePane( SourcePaneKind.Revision, "REVISION", "Kant_revision.epub", Paper( false, false ) ) )
     };
 
     private Control BuildInspector()
@@ -588,68 +590,6 @@ public sealed partial class StudioWindow : Window
         }
     };
 
-    internal Control SourcePane( string title, string filename, Control content, BookSide? bookSide = null, string? role = null )
-    {
-        var grid = new Grid
-        {
-            RowDefinitions = new( "30,*" )
-        };
-        var header = new Grid
-        {
-            ColumnDefinitions = new( "Auto,*,Auto" )
-        };
-        var sourceIcon = Glyph( title.Contains( "ORIGINAL" ) ? "lock" : title == "HTML SOURCE" ? "code" : "edit" );
-        header.Children.Add( Row( sourceIcon, Text( title, "strong" ) ) );
-        var file = ChromeText( filename, "muted" );
-        file.Classes.Add( "studio-source-filename" );
-        file.Margin = new Thickness( 8, 0, 0, 0 );
-        Place( header, file, 0, 1 );
-        var heading = new Border
-        {
-            Classes = { "studio-source" },
-            Padding = new Thickness( 10, 5 ),
-            Child = header
-        };
-        if ( bookSide is not null || role is not null )
-        {
-            var roleText = ChromeText( role ?? "", "muted" );
-            roleText.Margin = new Thickness( 8, 0, 0, 0 );
-            roleText.Classes.Add( "studio-source-role" );
-            Place( header, roleText, 0, 2 );
-            if ( bookSide is { } side )
-            {
-                AttachBookSourceHeader( side, heading, file, roleText, ( Viewbox ) sourceIcon );
-            }
-            else
-            {
-                var identity = $"{title} · {filename} · {role}";
-                Describe( heading, identity );
-                if ( title == "ORIGINAL PDF" )
-                {
-                    _pdfSourceHeader = heading;
-                    heading.Name = "StudioPdfSourceHeader";
-                    heading.Classes.Add( "studio-read-only" );
-                    heading.Classes.Set( "studio-active-source", _pdfFocused );
-                    Views.Register( () =>
-                    {
-                        if ( ReferenceEquals( _pdfSourceHeader, heading ) )
-                        {
-                            _pdfSourceHeader = null;
-                        }
-                    } );
-                }
-            }
-        }
-        if ( title.Contains( "REVISION" ) || title.Contains( "REVISED" ) )
-        {
-            heading.Classes.Add( "studio-revision-header" );
-        }
-
-        grid.Children.Add( heading );
-        Place( grid, content, 1 );
-        return Surface( grid );
-    }
-
     internal T Named<T>( string name, T control ) where T : Control
     {
         control.Name = name;
@@ -731,7 +671,7 @@ public sealed partial class StudioWindow : Window
         list.Add( control );
     }
 
-    internal Control Glyph( string id, string? role = null )
+    internal Viewbox Glyph( string id, string? role = null )
     {
         if ( role is not null && role is not ( "muted" or "selected" or "success" or "danger" or "warning" or "disabled" ) )
         {

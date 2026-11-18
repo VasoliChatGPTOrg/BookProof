@@ -559,6 +559,8 @@ internal static partial class UiText
 
     internal static string Html => Get();
 
+    internal static string HtmlSourceHeading => Get();
+
     internal static string IDClass => Get();
 
     internal static string Image => Get();

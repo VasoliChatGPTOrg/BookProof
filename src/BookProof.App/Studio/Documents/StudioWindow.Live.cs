@@ -186,7 +186,7 @@ public sealed partial class StudioWindow
         {
             var original = side == BookSide.Original;
             var source = original ? UiText.OriginalSourceName : UiText.RevisionSourceName;
-            return SourcePane( title, UiText.Format( UiText.NoLoaded, source ),
+            return SourcePane( BookSourceKind( side ), title, UiText.Format( UiText.NoLoaded, source ),
                 Cmd( original ? "open-original" : "open-revision", UiText.Format( UiText.Open, source ), "document" ) );
         }
         return Views.Render( side, () => BuildBookPane( side, title ) );
@@ -197,23 +197,11 @@ public sealed partial class StudioWindow
         var book = Session.BookFor( side )!;
         var path = State.ResourceFor( side, book );
         if ( path is null )
-            return SourcePane( title,
+            return SourcePane( BookSourceKind( side ),
+                title,
                 book.Name,
-                new StackPanel
-                {
-                    Margin = new Thickness( 20 ),
-                    Spacing = 12,
-                    Children =
-                    {
-                        new TextBlock
-                {
-                    Text = UiText.NoDocumentOpenChooseAResourceFromBook,
-                    TextWrapping = TextWrapping.Wrap
-                },
-                        Cmd( "focus-book", UiText.ChooseADocument, "outline" )
-                    }
-                },
-                role: side == BookSide.Original ? "Read-only" : "Editable" );
+                SourcePlaceholder( UiText.NoDocumentOpenChooseAResourceFromBook, Cmd( "focus-book", UiText.ChooseADocument, "outline" ) ),
+                role: side == BookSide.Original ? UiText.ReadOnly : UiText.Editable );
         var buffers = State.Scope == BookViewScope.EntireEpub
             ? book.Documents
                 .Concat( book.AuxiliaryDocuments.Where( d => State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )
@@ -227,7 +215,7 @@ public sealed partial class StudioWindow
             EditorView.Split => LiveSplit( buffers ),
             _ => LiveDesignDocuments( buffers )
         };
-        var pane = SourcePane( title, path, view, bookSide: side );
+        var pane = SourcePane( BookSourceKind( side ), title, path, view, bookSide: side );
         pane.AddHandler( PointerPressedEvent,
             ( _, _ ) =>
         {

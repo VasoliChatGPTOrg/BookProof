@@ -78,6 +78,11 @@
       <x:Double x:Key="Studio.Layout.Paper.OuterInset">8</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.ParagraphGap">12</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.SheetGap">18</x:Double>
+      <x:String x:Key="Studio.Layout.SourcePane.Rows">30,*</x:String>
+      <Thickness x:Key="Studio.Layout.SourcePane.HeaderPadding">10,5</Thickness>
+      <Thickness x:Key="Studio.Layout.SourcePane.LabelInset">8,0,0,0</Thickness>
+      <Thickness x:Key="Studio.Layout.SourcePane.EmptyInset">20</Thickness>
+      <x:Double x:Key="Studio.Layout.SourcePane.EmptyGap">12</x:Double>
       <x:Double x:Key="Studio.Layout.PdfViewport.FallbackHeight">600</x:Double>
       <x:Double x:Key="Studio.Layout.PdfViewport.FallbackWidth">300</x:Double>
       <x:Double x:Key="Studio.Layout.PdfViewport.FitInset">20</x:Double>
@@ -357,5 +362,15 @@
   </Style>
   <Style Selector="Window.studio-close-document-dialog Grid.studio-confirmation-content">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Confirmation.DocumentCloseInset}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.SourcePane.HeaderPadding}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-filename, Window.studio TextBlock.studio-source-role">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.LabelInset}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-source-placeholder">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.EmptyInset}" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.SourcePane.EmptyGap}" />
   </Style>
 </Styles>

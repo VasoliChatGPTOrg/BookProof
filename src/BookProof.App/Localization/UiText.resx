@@ -849,6 +849,9 @@ Preview and replacement unavailable.</value>
   <data name="Html" xml:space="preserve">
     <value>HTML</value>
   </data>
+  <data name="HtmlSourceHeading" xml:space="preserve">
+    <value>HTML SOURCE</value>
+  </data>
   <data name="IDClass" xml:space="preserve">
     <value>{0}
 

@@ -21,11 +21,6 @@ public sealed partial class StudioWindow
 
     private string? GetCommandUnavailable( string id )
     {
-        var after = Session.Project.After;
-        var both = after is not null && Session.Project.Before is not null;
-        var book = Session.BookFor( State.ActiveSide );
-        var content = book?.AllDocuments.Any( d => d.Path == State.ActivePath ) == true;
-        var active = Session.Buffers.FirstOrDefault( b => b.Side == State.ActiveSide && b.Path == State.ActivePath );
         if ( FileWriteInProgress )
             return UiText.WaitForTheCurrentFileWriteToFinish;
         if ( id is "source-toggle-fold" or "source-collapse-folds" or "source-expand-folds" )
@@ -48,12 +43,6 @@ public sealed partial class StudioWindow
             return ReportUnavailable();
         if ( id == "verify-pdf" )
             return PdfVerificationUnavailable();
-        if ( id is "format-source" or "clean-html" )
-            return _pdfFocused || State.ActiveSide != BookSide.Revision || !content ? UiText.SelectAWritableRevisionXHTMLResourceFirst : active?.Error is not null ? UiText.FixTheInvalidSourceDraftBeforeTransformingIt : null;
-        if ( id == "source-complete" )
-            return _pdfFocused || State.ActiveSide != BookSide.Revision || !content || State.Editor == EditorView.Design || !Views[ BookSide.Revision ].Editors.ContainsKey( State.ActivePath! ) ? UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst : null;
-        if ( id is "source-wrap" or "source-unwrap" or "source-rename" )
-            return _pdfFocused || State.ActiveSide != BookSide.Revision || !content || State.Editor == EditorView.Design || !Views[ BookSide.Revision ].Editors.ContainsKey( State.ActivePath! ) ? UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst : active?.Error is not null ? UiText.FixTheInvalidSourceDraftBeforeChangingStructure : null;
         if ( id == "sync-now" )
             return SyncUnavailable();
         if ( id is "balance-source-columns" or "focus-source-divider" )
@@ -70,19 +59,38 @@ public sealed partial class StudioWindow
             return PdfRegionUnavailable();
         if ( id.StartsWith( "pdf-", StringComparison.Ordinal ) )
             return Session.Project.PdfContent.IsDefault ? UiText.OpenAnOriginalPDFFirst : null;
+        var path = State.ActivePath;
+        var side = State.ActiveSide;
+        var book = _pdfFocused ? null : Session.BookFor( side );
+        var html = book?.AllDocuments.Any( document => document.Path == path ) == true;
+        var after = Session.Project.After;
+        var active = Session.Buffers.FirstOrDefault( buffer => buffer.Side == side && buffer.Path == path );
+
+        if ( id is "format-source" or "clean-html" or "source-complete" or "source-wrap" or "source-unwrap" or "source-rename" )
+        {
+            var writableHtml = html && side == BookSide.Revision;
+            if ( id is "format-source" or "clean-html" )
+                return !writableHtml ? UiText.SelectAWritableRevisionXHTMLResourceFirst :
+                    active?.Error is not null ? UiText.FixTheInvalidSourceDraftBeforeTransformingIt : null;
+            if ( !writableHtml || path is null || State.Editor == EditorView.Design || !Views[ side ].Editors.ContainsKey( path ) )
+                return UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst;
+            return id != "source-complete" && active?.Error is not null ? UiText.FixTheInvalidSourceDraftBeforeChangingStructure : null;
+        }
+
         return id switch
         {
             "modify-style" or "new-style" or "mode-edit" => after is null ? UiText.OpenARevisionEPUBFirst : null,
             "stylesheet" => after?.Resources.Keys.Any( p => p.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) ) != true ? UiText.ThisRevisionHasNoStylesheetResource : null,
-            "compare-main" or "compare-notes" or "compare-all" or "ignore-whitespace" or "ignore-soft-hyphens" or "include-hidden" => !both ? UiText.OpenAnOriginalAndRevisionToCompareContent : null,
+            "compare-main" or "compare-notes" or "compare-all" or "ignore-whitespace" or "ignore-soft-hyphens" or "include-hidden" => after is null || Session.Project.Before is null ? UiText.OpenAnOriginalAndRevisionToCompareContent : null,
             "previous" or "next" => _changesPanel.Results.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null,
             "accept" or "restore" or "apply-next" or "reviewed" => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null,
-            "view-code" or "continuous" or "current-html" or "entire-epub" => _pdfFocused || book is null ? UiText.SelectABookSourceFirst : null,
-            "source-view-preferences" => _pdfFocused || book is null || !WorkspaceState.IsTextResource( book, State.ActivePath ) ? UiText.SelectATextualBookResourceFirst : null,
-            "document-view-preferences" or "reset-document-view" => _pdfFocused || !content ? UiText.SelectAnHTMLXHTMLBookSourceFirst : null,
-            "view-split" or "view-design" => _pdfFocused || !content ? UiText.SelectAnHTMLXHTMLBookDocumentFirst : null,
-            "pages" => _pdfFocused || !content ? UiText.UseDesignOrSplitInABookSource : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null,
-            "ruler" => _pdfFocused || !content || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null,
+            "view-code" => book is null || path is null ? UiText.SelectABookSourceFirst : null,
+            "continuous" or "current-html" or "entire-epub" => book is null ? UiText.SelectABookSourceFirst : null,
+            "source-view-preferences" => book is null || !WorkspaceState.IsTextResource( book, path ) ? UiText.SelectATextualBookResourceFirst : null,
+            "document-view-preferences" or "reset-document-view" => !html ? UiText.SelectAnHTMLXHTMLBookSourceFirst : null,
+            "view-split" or "view-design" => !html ? UiText.SelectAnHTMLXHTMLBookDocumentFirst : null,
+            "pages" => !html ? UiText.UseDesignOrSplitInABookSource : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null,
+            "ruler" => !html || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null,
             "undo" => active?.CanUndo == true && !_pdfFocused ? null : !Session.CanUndo || Session.HasDrafts ? UiText.NoActiveDraftEditToUndoApplyDiscardDrafts : null,
             "redo" => active?.CanRedo == true && !_pdfFocused ? null : !Session.CanRedo || Session.HasDrafts ? UiText.NoActiveDraftEditToRedoApplyDiscardDrafts : null,
             "apply-drafts" => !Session.HasDrafts ? UiText.ThereAreNoModifiedDrafts : null,

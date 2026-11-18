@@ -100,22 +100,8 @@ public sealed partial class StudioWindow
             RowDefinitions = new( "Auto,*" )
         };
         if ( Session.Project.PdfContent.IsDefault )
-            return SourcePane( "ORIGINAL PDF",
-                UiText.NoPDFLoaded2,
-                new StackPanel
-                {
-                    Margin = new Thickness( 20 ),
-                    Spacing = 12,
-                    Children =
-                    {
-                        new TextBlock
-                {
-                    Text = UiText.OpenTheOriginalScannedPDFToCompareAllThree,
-                    TextWrapping = TextWrapping.Wrap
-                },
-                        Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" )
-                    }
-                } );
+            return SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, UiText.NoPDFLoaded2,
+                SourcePlaceholder( UiText.OpenTheOriginalScannedPDFToCompareAllThree, Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ) ) );
         var toolbar = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
@@ -204,7 +190,7 @@ public sealed partial class StudioWindow
             Children = { _livePdfRenderStatus, _livePdfRetry }
         }, 1 );
         UpdatePdfRenderStatus();
-        var pane = SourcePane( "ORIGINAL PDF", Session.Project.PdfName ?? "PDF", grid, role: "Read-only" );
+        var pane = SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, Session.Project.PdfName ?? "PDF", grid, role: UiText.ReadOnly );
         pane.Tag = "pdf-reference";
         pane.AddHandler( PointerPressedEvent, ( _, _ ) =>
         {

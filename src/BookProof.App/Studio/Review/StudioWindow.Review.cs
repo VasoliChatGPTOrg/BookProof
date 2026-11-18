@@ -113,12 +113,16 @@ public sealed partial class StudioWindow
             "clean-html",
             "source-view-preferences",
             "document-view-preferences",
-            "reset-document-view"
+            "reset-document-view",
+            "current-html",
+            "entire-epub",
+            "continuous"
         } )
         {
+            var enabled = CommandUnavailable( id ) is null;
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
-                control.IsEnabled = CommandUnavailable( id ) is null;
+                control.IsEnabled = enabled;
             }
         }
 
@@ -128,45 +132,17 @@ public sealed partial class StudioWindow
             item.ToggleType = MenuItemToggleType.CheckBox;
             item.IsChecked = State.ShowRuler;
         }
-        var content = Session.BookFor( State.ActiveSide )?.AllDocuments.Any( d => d.Path == State.ActivePath ) == true;
-        foreach ( var control in Commands.GetValueOrDefault( "view-code" ) ?? [] )
-        {
-            control.IsEnabled = State.ActivePath is not null && !_pdfFocused;
-        }
-
-        foreach ( var id in new[] { "view-split", "view-design" } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = content && !_pdfFocused;
-            }
-        }
-
         foreach ( var id in new[] { "pages", "ruler" } )
         {
+            var reason = CommandUnavailable( id );
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
-                control.IsEnabled = content && !code && !_pdfFocused;
+                control.IsEnabled = reason is null;
                 ToolTip.SetTip( control, code ? UiText.AvailableInDesignOrSplitViewSourceCodeIs : id == "pages" ? UiText.ShowDocumentPages : UiText.ShowTheOptionalRuler );
             }
         }
 
-        foreach ( var id in new[] { "current-html", "entire-epub", "continuous" } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = !_pdfFocused;
-            }
-        }
-
-        foreach ( var id in new[] { "view-code", "view-split", "view-design" } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsVisible = !_pdfFocused;
-            }
-        }
-
+        var hasDocument = !_pdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true;
         foreach ( var ( id, view ) in new[]
         {
             ( "view-code", EditorView.Code ),
@@ -174,9 +150,12 @@ public sealed partial class StudioWindow
             ( "view-design", EditorView.Design )
         } )
         {
+            var enabled = CommandUnavailable( id ) is null;
+            var active = hasDocument && State.Editor == view;
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
-                var active = !_pdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true && State.Editor == view;
+                control.IsEnabled = enabled;
+                control.IsVisible = !_pdfFocused;
                 control.Classes.Set( "studio-editor-active", active );
                 AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, ( active ? " (active)" : "" ) ) );
                 var description = view switch

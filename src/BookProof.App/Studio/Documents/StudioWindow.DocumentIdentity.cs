@@ -7,6 +7,101 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private enum SourcePaneKind
+    {
+        Original, Revision, Pdf, Code, Design
+    }
+
+    private static SourcePaneKind BookSourceKind( BookSide side ) =>
+        side == BookSide.Original ? SourcePaneKind.Original : SourcePaneKind.Revision;
+
+    private static string PdfSourceCaption => UiText.OriginalPDF.ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+
+    private static string DesignSourceCaption => UiText.Design.ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+
+    private Control SourcePane( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null )
+    {
+        var icon = Glyph( kind switch
+        {
+            SourcePaneKind.Original or SourcePaneKind.Pdf => "lock",
+            SourcePaneKind.Code => "code",
+            _ => "edit"
+        } );
+        var file = SourceHeaderLabel( filename, "studio-source-filename" );
+        var header = new Grid
+        {
+            ColumnDefinitions = new( "Auto,*,Auto" ),
+            Children = { Row( icon, Text( title, "strong" ) ) }
+        };
+        Place( header, file, 0, 1 );
+        var heading = new Border
+        {
+            Classes = { "studio-source" },
+            Child = header
+        };
+        heading.Classes.Set( "studio-revision-header", kind == SourcePaneKind.Revision );
+        if ( bookSide is not null || role is not null )
+        {
+            var roleText = SourceHeaderLabel( role ?? "", "studio-source-role" );
+            Place( header, roleText, 0, 2 );
+            if ( bookSide is { } side )
+            {
+                AttachBookSourceHeader( side, heading, file, roleText, icon );
+            }
+            else
+            {
+                Describe( heading, $"{title} · {filename} · {role}" );
+                if ( kind == SourcePaneKind.Pdf )
+                {
+                    AttachPdfSourceHeader( heading );
+                }
+            }
+        }
+        var grid = new Grid
+        {
+            RowDefinitions = StudioLayout.Rows( "SourcePane.Rows" ),
+            Children = { heading }
+        };
+        Place( grid, content, 1 );
+        return Surface( grid );
+    }
+
+    private static TextBlock SourceHeaderLabel( string value, string role )
+    {
+        var label = ChromeText( value, "muted" );
+        label.Classes.Add( role );
+        return label;
+    }
+
+    private void AttachPdfSourceHeader( Border heading )
+    {
+        _pdfSourceHeader = heading;
+        heading.Name = "StudioPdfSourceHeader";
+        heading.Classes.Add( "studio-read-only" );
+        heading.Classes.Set( "studio-active-source", _pdfFocused );
+        Views.Register( () =>
+        {
+            if ( ReferenceEquals( _pdfSourceHeader, heading ) )
+            {
+                _pdfSourceHeader = null;
+            }
+        } );
+    }
+
+    private static StackPanel SourcePlaceholder( string message, Button action ) => new()
+    {
+        Classes = { "studio-source-placeholder" },
+        Children =
+        {
+            new TextBlock
+            {
+                Text = message,
+                TextWrapping = TextWrapping.Wrap
+            },
+            action
+        }
+    };
+
     private sealed record BookSourceHeader( Border Heading, TextBlock File, TextBlock Role, Viewbox Icon );
 
     private Border? _pdfSourceHeader;
