@@ -3,12 +3,12 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed; 60 remain; next mandatory checkpoint 141 |
-| Verified source | Validation ownership, currency and presentation, in this checkpoint's source commit |
+| Verified source | `a869759`: validation ownership, currency and presentation |
 | Compiler | SDK 11.0.100/C# 15; app/test runtime net10.0; nullable enabled; warnings are errors |
 | Release build | Zero warnings/errors |
 | Tests | 138 Core, 236 native GUI, 4 packaging, 23 CI policy/measurement/style checks passed |
 | Other checks | Formatter, typed resource generation, runner manifest/parser, actionlint, icons and generated checklist passed |
-| Remote CI | No remote verification for this source yet; last confirmed remote test source remains `437b68e` |
+| Remote CI | Source `a869759` fails prepare before any step; last confirmed remote test source remains `437b68e` |
 | Active phase | Technical-debt cleanup; 0/10 new features |
 
 [Architecture review](../ARCHITECTURE-REVIEW.md) records implemented boundaries,
@@ -50,8 +50,8 @@ The preceding configuration round executed a self-contained Linux binary from an
 isolated directory containing only its executable. That historical packaging evidence
 is not new Windows execution verification for this source.
 
-Last observed hosted source `e167bdd`,
-[run `44204353445`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44204353445),
+Hosted source `a869759`,
+[run `44211763062`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44211763062),
 failed prepare with zero steps; test/desktop/release jobs were skipped. Local results
 do not establish remote verification. Enable self-hosted mode only when both VMware
 guest runners are ready. Never install a runner on the host.
