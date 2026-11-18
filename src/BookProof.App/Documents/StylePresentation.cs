@@ -3,28 +3,41 @@ using System.Text.RegularExpressions;
 
 namespace BookProof.App.Documents;
 
-internal static class StylePresentation
+internal static partial class StylePresentation
 {
+    internal const double DefaultFontSize = 16;
+    private const double CssPixelsPerInch = 96;
+    private const double PointsPerInch = 72;
+    private const double MaximumPixels = 1000;
+    private const double DefaultLineHeight = 1.5;
+
+    [ GeneratedRegex( @"^(-?(?:\d+(?:\.\d+)?|\.\d+))(em|rem|pt|px|%)?$" ) ]
+    private static partial Regex CssLength();
+
+    internal static FontWeight Weight( string? css ) => css is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold : FontWeight.Normal;
+
+    internal static FontStyle Slant( string? css ) => css is "italic" or "oblique" ? FontStyle.Italic : FontStyle.Normal;
+
     internal static double Length( string? css, double basis )
     {
         if ( css is null )
             return basis;
-        var match = Regex.Match( css, @"^(-?(?:\d+(?:\.\d+)?|\.\d+))(em|rem|pt|px|%)?$" );
+        var match = CssLength().Match( css );
         if ( !match.Success || !double.TryParse( match.Groups[ 1 ].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var value ) )
             return basis;
         return Math.Clamp( value * ( match.Groups[ 2 ].Value switch
         {
             "em" => basis,
-            "rem" => 16,
-            "pt" => 96d / 72,
+            "rem" => DefaultFontSize,
+            "pt" => CssPixelsPerInch / PointsPerInch,
             "%" => basis / 100,
             _ => 1
         } ),
             0,
-            1000 );
+            MaximumPixels );
     }
 
-    internal static double LineHeight( string? css, double fontSize ) => css is null || css == "normal" ? fontSize * 1.5 : double.TryParse( css, NumberStyles.Float, CultureInfo.InvariantCulture, out var multiplier ) ? Math.Clamp( multiplier * fontSize, 1, 1000 ) : Math.Max( 1, Length( css, fontSize ) );
+    internal static double LineHeight( string? css, double fontSize ) => css is null || css == "normal" ? fontSize * DefaultLineHeight : double.TryParse( css, NumberStyles.Float, CultureInfo.InvariantCulture, out var multiplier ) ? Math.Clamp( multiplier * fontSize, 1, MaximumPixels ) : Math.Max( 1, Length( css, fontSize ) );
 
     internal static IBrush? Brush( string? value )
     {

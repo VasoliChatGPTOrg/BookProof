@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
                 flow.SelectElementBlock( null );
             }
 
-            if ( selection.Active.BlockIndex is not { } active || !Views[ buffer.Side ].DesignBlocks.TryGetValue( ( buffer.Path, active ), out var target ) )
+            if ( selection.Active.BlockIndex is not { } active || !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, active ), out var target ) )
                 return;
             target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectElementBlock( target );
             var model = SourceLocationModel( buffer );
@@ -117,7 +117,7 @@ public sealed partial class StudioWindow
             {
                 RevealCodeCaret( buffer.Side, code );
             }
-            if ( selection.Active.BlockIndex is { } block && Views[ buffer.Side ].DesignBlocks.TryGetValue( ( buffer.Path, block ), out var target ) )
+            if ( selection.Active.BlockIndex is { } block && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, block ), out var target ) )
             {
                 target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectElementBlock( target );
             }

@@ -5,8 +5,7 @@ namespace BookProof.Core.Markup;
 internal static class CssRules
 {
     internal static bool HidesContent( ICssStyleDeclaration? style )
-        => style?.GetPropertyValue( CssProperties.Display ) == "none" ||
-            style?.GetPropertyValue( CssProperties.Visibility ) is "hidden" or "collapse";
+        => CssProperties.HidesContent( style?.GetPropertyValue( CssProperties.Display ), style?.GetPropertyValue( CssProperties.Visibility ) );
 
     internal static IEnumerable<ICssRule> Descendants( IEnumerable<ICssRule> rules, CancellationToken cancellationToken = default )
     {

@@ -515,6 +515,8 @@ internal static partial class UiText
 
     internal static string LanguageUpdatedInTheActiveDraftUndoRestoresIt => Get();
 
+    internal static string LastValidDesignPreview => Get();
+
     internal static string LastVisibleChange => Get();
 
     internal static string LayoutLoadedDraftsAndReadingPositionsRetained => Get();

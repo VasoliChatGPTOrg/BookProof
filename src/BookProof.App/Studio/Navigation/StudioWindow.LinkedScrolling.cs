@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private bool HasSplit( BookSide side, string path ) => Views[ side ].Editors.ContainsKey( path ) && Views[ side ].DesignRevisions.ContainsKey( path );
+    private bool HasSplit( BookSide side, string path ) => Views[ side ].Editors.ContainsKey( path ) && Views[ side ].HasDesign( path );
 
     private EditorView ReadingInput( BookSide side )
     {
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
         if ( Session.Buffers.Any( b => b.Side == side && b.Path == State.ActiveResources.GetValueOrDefault( side ) && b.Error is not null ) )
             return;
         var buffer = Session.Open( side, location.Path );
-        if ( !CanLinkSelection( buffer ) || location.BlockIndex is not { } block || !Views[ side ].DesignBlocks.TryGetValue( ( location.Path, block ), out var target ) )
+        if ( !CanLinkSelection( buffer ) || location.BlockIndex is not { } block || !Views[ side ].TryGetDesignBlock( ( location.Path, block ), out var target ) )
             return;
         var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault();
         if ( scroll?.Content is not Control surface )
@@ -178,7 +178,7 @@ public sealed partial class StudioWindow
             index = SourceLocationModel( Session.Open( side, location.Path ) ).BlockAtAnchor( semantic.ElementId, semantic.SourceOffset );
         }
 
-        if ( index is { } block && Views[ side ].DesignBlocks.TryGetValue( ( location.Path, block ), out var target ) && target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is { } scroll && scroll.Content is Control surface )
+        if ( index is { } block && Views[ side ].TryGetDesignBlock( ( location.Path, block ), out var target ) && target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is { } scroll && scroll.Content is Control surface )
         {
             scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, surface )?.Y ?? 0 ) + reading.Fraction * target.Bounds.Height );
         }

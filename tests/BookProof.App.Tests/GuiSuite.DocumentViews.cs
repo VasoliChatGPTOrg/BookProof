@@ -18,11 +18,10 @@ internal sealed partial class GuiSuite
                     Text = buffer.Draft
                 };
                 views[ buffer.Side ].Editors[ buffer.Path ] = editor;
-                views[ buffer.Side ].DesignBlocks[ ( buffer.Path, 0 ) ] = new TextBlock();
-                views[ buffer.Side ].DesignRevisions[ buffer.Path ] = buffer.Revision;
+                var design = views[ buffer.Side ].OpenDesign( buffer, null );
+                design.Blocks.Add( 0, new TextBlock() );
                 views[ buffer.Side ].DesignScrolls[ buffer.Path ] = new ScrollViewer();
                 views[ buffer.Side ].CodeScroll = new ScrollViewer();
-                views[ buffer.Side ].OwnDesign( new DesignDocument( source ) );
                 void Changed( object? sender, EventArgs args ) => updates ++;
                 buffer.Changed += Changed;
                 views.Register( () =>
@@ -36,7 +35,12 @@ internal sealed partial class GuiSuite
             var originalEditor = views[ original.Side ].Editors[ original.Path ];
             var originalModel = views[ original.Side ].SourceModel( original, null );
             var revisionHost = views.Render( BookSide.Revision, () => Build( revision ) );
-            var revisionModel = views[ revision.Side ].SourceModel( revision, null );
+            var revisionPane = views[ revision.Side ];
+            var preview = revisionPane.OpenDesign( revision, null );
+            var replacement = revisionPane.OpenDesign( revision, null );
+            revisionPane.ReleaseDesign( preview );
+            Check( !preview.IsOpen && replacement.IsCurrent && revisionPane.HasCurrentDesign( revision ) );
+            var revisionModel = revisionPane.SourceModel( revision, null );
             Check( ReferenceEquals( revisionModel, views[ revision.Side ].SourceModel( revision, null ) ) );
             var workspaceReleases = 0;
             views.Register( () => workspaceReleases ++ );
@@ -54,10 +58,10 @@ internal sealed partial class GuiSuite
                 failed = true;
             }
             revision.Update( "<html" );
-            Check( failed && updates == 0 && revision.Error is not null && revision.Draft == "<html" );
+            Check( failed && !replacement.IsOpen && updates == 0 && revision.Error is not null && revision.Draft == "<html" );
             Check( revisionHost.Content is null && releases.SequenceEqual( new[] { BookSide.Revision, BookSide.Revision } ) && workspaceReleases == 0 );
             Check( views[ BookSide.Original ].Host == originalHost && views.IsCurrent( original, originalEditor ) && ReferenceEquals( originalModel, views[ original.Side ].SourceModel( original, null ) ) );
-            Check( views[ BookSide.Revision ].Host is null && views[ BookSide.Revision ].CodeScroll is null && views[ BookSide.Revision ].Editors.Count == 0 && views[ BookSide.Revision ].DesignBlocks.Count == 0 && views[ BookSide.Revision ].DesignScrolls.Count == 0 && views[ BookSide.Revision ].DesignRevisions.Count == 0 );
+            Check( views[ BookSide.Revision ].Host is null && views[ BookSide.Revision ].CodeScroll is null && views[ BookSide.Revision ].Editors.Count == 0 && !views[ BookSide.Revision ].DesignBlocks.Any() && views[ BookSide.Revision ].DesignScrolls.Count == 0 && !views[ BookSide.Revision ].HasDesign( revision.Path ) );
             Check( !ReferenceEquals( revisionModel, views[ revision.Side ].SourceModel( revision, null ) ) );
             views.Clear();
             views.Clear();

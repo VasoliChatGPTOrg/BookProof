@@ -2,6 +2,8 @@ namespace BookProof.Core.Markup;
 
 public static class CssProperties
 {
+    public static bool HidesContent( string? display, string? visibility ) => display == "none" || visibility is "hidden" or "collapse";
+
     public const string FontFamily = "font-family";
     public const string FontSize = "font-size";
     public const string FontWeight = "font-weight";

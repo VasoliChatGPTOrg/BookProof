@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace BookProof.App.Documents;
@@ -63,10 +64,13 @@ internal sealed class BookPaneViews
 {
     internal readonly Dictionary<string, TextEditor> Editors = [];
     internal readonly Dictionary<string, ScrollViewer> DesignScrolls = [];
-    internal readonly Dictionary<( string Path, int Index ), Control> DesignBlocks = [];
-    internal readonly Dictionary<string, int> DesignRevisions = [];
+    private readonly Dictionary<string, RenderedDesignDocument> _currentDesign = [];
+    private readonly HashSet<RenderedDesignDocument> _designDocuments = [];
+
+    internal IEnumerable<( ( string Path, int Index ) Key, Control Value )> DesignBlocks => _currentDesign
+        .SelectMany( entry => entry.Value.Blocks.Select( block => ( ( entry.Key, block.Key ), block.Value ) ) );
+
     private readonly Dictionary<SourceBuffer, ( int Revision, DesignDocument Model )> _sourceModels = [];
-    private readonly HashSet<DesignDocument> _designModels = [];
     private readonly List<Action> _cleanup = [];
     internal ScrollViewer? CodeScroll;
     internal Book? Book;
@@ -91,18 +95,33 @@ internal sealed class BookPaneViews
 
     internal void Register( Action cleanup ) => _cleanup.Add( cleanup );
 
-    internal void OwnDesign( DesignDocument model ) => _designModels.Add( model );
-
-    internal bool Owns( DesignDocument model ) => _designModels.Contains( model );
-
-    internal bool HasCurrentDesign( SourceBuffer buffer ) => DesignRevisions.GetValueOrDefault( buffer.Path, - 1 ) == buffer.Revision;
-
-    internal void ReleaseDesign( DesignDocument model )
+    internal RenderedDesignDocument OpenDesign( SourceBuffer buffer, Book? book )
     {
-        if ( _designModels.Remove( model ) )
+        var document = new RenderedDesignDocument( buffer, book );
+        _currentDesign[ buffer.Path ] = document;
+        _designDocuments.Add( document );
+        return document;
+    }
+
+    internal bool HasDesign( string path ) => _currentDesign.ContainsKey( path );
+
+    internal bool HasCurrentDesign( SourceBuffer buffer ) => _currentDesign.GetValueOrDefault( buffer.Path )?.IsCurrent == true;
+
+    internal bool TryGetDesignBlock( ( string Path, int Index ) location, [ NotNullWhen( true ) ] out Control? block )
+    {
+        block = _currentDesign.GetValueOrDefault( location.Path )?.Blocks.GetValueOrDefault( location.Index );
+        return block is not null;
+    }
+
+    internal void ReleaseDesign( RenderedDesignDocument document )
+    {
+        if ( !_designDocuments.Remove( document ) )
+            return;
+        if ( _currentDesign.GetValueOrDefault( document.Buffer.Path ) == document )
         {
-            model.Dispose();
+            _currentDesign.Remove( document.Buffer.Path );
         }
+        document.Dispose();
     }
 
     internal DesignDocument SourceModel( SourceBuffer buffer, Book? book )
@@ -131,17 +150,15 @@ internal sealed class BookPaneViews
         }
         Editors.Clear();
         DesignScrolls.Clear();
-        DesignBlocks.Clear();
-        DesignRevisions.Clear();
         CodeScroll = null;
         foreach ( var cached in _sourceModels.Values )
         {
             cached.Model.Dispose();
         }
         _sourceModels.Clear();
-        foreach ( var model in _designModels.ToArray() )
+        foreach ( var document in _designDocuments.ToArray() )
         {
-            ReleaseDesign( model );
+            ReleaseDesign( document );
         }
         return host;
     }

@@ -774,6 +774,9 @@
   <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
     <value>{0} language updated in the active draft · Undo restores it</value>
   </data>
+  <data name="LastValidDesignPreview" xml:space="preserve">
+    <value>{0} · Preview shows last valid XHTML. Fix source errors to resume Design editing.</value>
+  </data>
   <data name="LastVisibleChange" xml:space="preserve">
     <value>Last visible change</value>
   </data>

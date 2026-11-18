@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
         StyleSelection = selection;
         ActivateBookSource( buffer.Side, buffer.Path );
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        if ( view.Position?.BlockIndex != index && Views[ buffer.Side ].DesignBlocks.TryGetValue( ( buffer.Path, index ), out var target ) && target.Tag is DocumentLocation location )
+        if ( view.Position?.BlockIndex != index && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) && target.Tag is DocumentLocation location )
         {
             view.Position = location with
             {

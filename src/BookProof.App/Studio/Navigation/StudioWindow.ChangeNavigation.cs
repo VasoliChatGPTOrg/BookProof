@@ -218,7 +218,7 @@ public sealed partial class StudioWindow
                 code.TextArea.Focus();
             }
         }
-        if ( location.BlockIndex is not { } block || !Views[ location.Side ].DesignBlocks.TryGetValue( ( location.Path, block ), out var target ) )
+        if ( location.BlockIndex is not { } block || !Views[ location.Side ].TryGetDesignBlock( ( location.Path, block ), out var target ) )
             return;
         var display = target as SelectableTextBlock ?? ( target as Grid )?.Children.OfType<SelectableTextBlock>().FirstOrDefault();
         var end = range.End.BlockIndex == block ? range.End.TextOffset : display?.Text?.Length ?? location.TextOffset;

@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
             if ( State.Editor is EditorView.Design or EditorView.Split )
             {
                 using var model = new DesignDocument( buffer.ValidPreview, Session.BookFor( location.Side ), location.Path );
-                if ( model.BlockAtAnchor( location.ElementId, location.SourceOffset ) is { } index && Views[ location.Side ].DesignBlocks.TryGetValue( ( location.Path, index ), out var target ) )
+                if ( model.BlockAtAnchor( location.ElementId, location.SourceOffset ) is { } index && Views[ location.Side ].TryGetDesignBlock( ( location.Path, index ), out var target ) )
                 {
                     target.BringIntoView();
                     SelectParagraph( buffer, index );

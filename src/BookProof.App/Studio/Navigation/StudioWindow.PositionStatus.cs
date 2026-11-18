@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
             }
 
             var info = $"{side} source: {location!.Path}. " + ( marker is null ? "No printed EPUB page marker at this location." : "Printed EPUB label: " + marker.Label + "; marker: " + marker.Key + "." );
-            if ( normalized.BlockIndex is { } index && Views[ side ].DesignBlocks.TryGetValue( ( normalized.Path, index ), out var targetBlock ) && targetBlock.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault() is { } flow )
+            if ( normalized.BlockIndex is { } index && Views[ side ].TryGetDesignBlock( ( normalized.Path, index ), out var targetBlock ) && targetBlock.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault() is { } flow )
             {
                 var y = reading ? targetBlock.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault()?.Offset.Y ?? 0 : targetBlock.TranslatePoint( default, flow )?.Y ?? 0;
                 if ( flow.SheetAt( y ) is { } sheet )

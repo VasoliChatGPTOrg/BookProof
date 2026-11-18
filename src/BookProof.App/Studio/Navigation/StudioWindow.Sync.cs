@@ -404,7 +404,7 @@ public sealed partial class StudioWindow
 
             UpdateActiveDocumentTabs();
         }
-        var rendered = Views[ side ].Editors.ContainsKey( path ) || Views[ side ].DesignRevisions.ContainsKey( path );
+        var rendered = Views[ side ].Editors.ContainsKey( path ) || Views[ side ].HasDesign( path );
         if ( resourceChanged && State.Scope == BookViewScope.CurrentHtml || State.Scope == BookViewScope.EntireEpub && !rendered )
         {
             RebuildBookPane( side );
@@ -436,7 +436,7 @@ public sealed partial class StudioWindow
                 SetSourceViewport( code, y: y );
             }
         }
-        if ( location.BlockIndex is { } block && Views[ side ].DesignBlocks.TryGetValue( ( path, block ), out var target ) && target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is { } scroll && scroll.Content is Control surface )
+        if ( location.BlockIndex is { } block && Views[ side ].TryGetDesignBlock( ( path, block ), out var target ) && target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault() is { } scroll && scroll.Content is Control surface )
         {
             scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, surface )?.Y ?? 0 ) + fraction * target.Bounds.Height );
             if ( selection )
