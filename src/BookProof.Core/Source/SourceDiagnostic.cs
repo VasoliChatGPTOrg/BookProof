@@ -21,33 +21,12 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
 
     private static SourceDiagnostic At( string source, int line, int column, string rule, string message )
     {
-        List<int> starts = [ 0 ];
-        for ( var i = 0; i < source.Length; i ++ )
-        {
-            if ( source[ i ] == '\r' )
-            {
-                if ( i + 1 < source.Length && source[ i + 1 ] == '\n' )
-                {
-                    i ++;
-                }
-
-                starts.Add( i + 1 );
-            }
-            else if ( source[ i ] == '\n' )
-            {
-                starts.Add( i + 1 );
-            }
-        }
-
-        var index = Math.Clamp( line - 1, 0, starts.Count - 1 );
-        var end = index + 1 < starts.Count ? starts[ index + 1 ] : source.Length;
-        while ( end > starts[ index ] && source[ end - 1 ] is '\r' or '\n' )
-        {
-            end --;
-        }
-
-        var offset = Math.Clamp( starts[ index ] + Math.Max( 0, column - 1 ), starts[ index ], end );
-        if ( offset > starts[ index ] && offset < source.Length && char.IsLowSurrogate( source[ offset ] ) && char.IsHighSurrogate( source[ offset - 1 ] ) )
+        var starts = SourceText.LineStarts( source );
+        var index = Math.Clamp( line - 1, 0, starts.Length - 1 );
+        var start = starts[ index ];
+        var end = SourceText.LineEnd( source, starts, index );
+        var offset = start + Math.Clamp( column - 1, 0, end - start );
+        if ( offset > start && SourceText.SplitsSurrogate( source, offset ) )
         {
             offset --;
         }
@@ -60,9 +39,9 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
 
         if ( finish == offset && offset < source.Length )
         {
-            finish = offset + ( char.IsHighSurrogate( source[ offset ] ) && offset + 1 < source.Length && char.IsLowSurrogate( source[ offset + 1 ] ) ? 2 : 1 );
+            finish = offset + ( SourceText.SplitsSurrogate( source, offset + 1 ) ? 2 : 1 );
         }
 
-        return new( offset, finish - offset, index + 1, offset - starts[ index ] + 1, rule, message );
+        return new( offset, finish - offset, index + 1, offset - start + 1, rule, message );
     }
 }

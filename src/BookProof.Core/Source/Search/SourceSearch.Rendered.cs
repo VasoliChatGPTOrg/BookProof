@@ -58,17 +58,8 @@ public static partial class SourceSearch
                     unmapped ++;
                     continue;
                 }
-                var starts = lines[ document.Path ];
-                var line = Array.BinarySearch( starts, start );
-                if ( line < 0 )
-                {
-                    line = ~ line - 1;
-                }
-
-                var excerptStart = Math.Max( 0, offset - 30 );
-                var excerptLength = Math.Min( text.Length - excerptStart, length + 60 );
-                var excerpt = new string( text.AsSpan( excerptStart, excerptLength ).ToArray().Select( c => char.IsControl( c ) ? ' ' : c ).ToArray() );
-                matches.Add( new( document, start, end - start, line + 1, start - starts[ line ] + 1, excerpt )
+                var ( line, column ) = SourceText.CoordinatesAt( lines[ document.Path ], start );
+                matches.Add( new( document, start, end - start, line, column, Excerpt( text, offset, length + ExcerptLead * 2 ) )
                 {
                     Selection = new( range.Start, range.End ),
                     TextRanges = map.TextRangesAt( group.Key, offset, length, ct ),

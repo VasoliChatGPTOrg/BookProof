@@ -10,6 +10,28 @@ internal static class SourceText
     internal static bool SplitsSurrogate( string source, int offset ) => offset > 0 && offset < source.Length
         && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );
 
+    internal static int LineEnd( string source, int[] starts, int index )
+    {
+        var end = index + 1 < starts.Length ? starts[ index + 1 ] : source.Length;
+        while ( end > starts[ index ] && source[ end - 1 ] is '\r' or '\n' )
+        {
+            end --;
+        }
+
+        return end;
+    }
+
+    internal static ( int Line, int Column ) CoordinatesAt( int[] starts, int offset )
+    {
+        var index = Array.BinarySearch( starts, offset );
+        if ( index < 0 )
+        {
+            index = ~ index - 1;
+        }
+
+        return ( index + 1, offset - starts[ index ] + 1 );
+    }
+
     internal static string ApplyEdits( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
     {
         cancellationToken.ThrowIfCancellationRequested();

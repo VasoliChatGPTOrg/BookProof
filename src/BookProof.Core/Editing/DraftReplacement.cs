@@ -108,7 +108,7 @@ public sealed partial class EditingSession
                     throw new InvalidOperationException( ErrorText.Format( ErrorText.OverlappingRenderedTextRangesIn, group.Key ) );
                 }
 
-                if ( SplitsScalar( source, span.Offset ) || SplitsScalar( source, span.Offset + span.Length ) )
+                if ( SourceText.SplitsSurrogate( source, span.Offset ) || SourceText.SplitsSurrogate( source, span.Offset + span.Length ) )
                 {
                     throw new InvalidOperationException( ErrorText.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex );
                 }
@@ -124,8 +124,6 @@ public sealed partial class EditingSession
         }
         return new( this, book, edits );
     }
-
-    private static bool SplitsScalar( string source, int offset ) => offset > 0 && offset < source.Length && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );
 
     private static bool HasRegexSubstitution( string replacement )
     {

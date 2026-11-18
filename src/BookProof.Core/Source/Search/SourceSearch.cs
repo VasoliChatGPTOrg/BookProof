@@ -22,6 +22,9 @@ public sealed record SourceSearchResult( IReadOnlyList<SourceSearchMatch> Matche
 
 public static partial class SourceSearch
 {
+    private const int ExcerptLead = 30;
+    private const int RawExcerptLength = 100;
+
     public static SourceSearchResult Find( IReadOnlyList<SourceSearchInput> documents, string query, int limit = 1000, CancellationToken ct = default, SourceSearchOptions? options = null )
     {
         if ( limit < 1 )
@@ -43,21 +46,28 @@ public static partial class SourceSearch
             {
                 if ( matches.Count == limit )
                     return new( matches, true );
-                var line = Array.BinarySearch( starts, offset );
-                if ( line < 0 )
-                {
-                    line = ~ line - 1;
-                }
-
-                var excerptStart = Math.Max( 0, offset - 30 );
-                var excerptLength = Math.Min( source.Length - excerptStart, 100 );
-                var excerpt = new string( source.AsSpan( excerptStart, excerptLength ).ToArray().Select( c => char.IsControl( c ) ? ' ' : c ).ToArray() );
-                matches.Add( new( document, offset, length, line + 1, offset - starts[ line ] + 1, excerpt )
+                var ( line, column ) = SourceText.CoordinatesAt( starts, offset );
+                matches.Add( new( document, offset, length, line, column, Excerpt( source, offset, RawExcerptLength ) )
                 {
                     UsesRegex = settings.UseRegex
                 } );
             }
         }
         return new( matches, false );
+    }
+
+    private static string Excerpt( string text, int offset, int length )
+    {
+        var start = Math.Max( 0, offset - ExcerptLead );
+        return string.Create( Math.Min( text.Length - start, length ),
+            ( Text: text, Start: start ),
+            static ( target, excerpt ) =>
+        {
+            for ( var index = 0; index < target.Length; index ++ )
+            {
+                var character = excerpt.Text[ excerpt.Start + index ];
+                target[ index ] = char.IsControl( character ) ? ' ' : character;
+            }
+        } );
     }
 }

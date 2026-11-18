@@ -24,11 +24,7 @@ public static class SourceNavigation
         }
 
         var start = lines[ line - 1 ];
-        var end = line < lines.Length ? lines[ line ] : source.Length;
-        while ( end > start && source[ end - 1 ] is '\r' or '\n' )
-        {
-            end --;
-        }
+        var end = SourceText.LineEnd( source, lines, line - 1 );
 
         if ( column < 1 || column > end - start + 1 )
         {
@@ -36,7 +32,7 @@ public static class SourceNavigation
         }
 
         var offset = start + column - 1;
-        if ( offset > start && offset < source.Length && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] ) )
+        if ( offset > start && SourceText.SplitsSurrogate( source, offset ) )
         {
             offset --;
         }

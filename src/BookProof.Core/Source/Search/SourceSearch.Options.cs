@@ -50,7 +50,7 @@ public static partial class SourceSearch
     private static bool WholeWord( string source, int offset, int length )
     {
         var before = offset - 1;
-        if ( before > 0 && char.IsLowSurrogate( source[ before ] ) && char.IsHighSurrogate( source[ before - 1 ] ) )
+        if ( SourceText.SplitsSurrogate( source, before ) )
         {
             before --;
         }
