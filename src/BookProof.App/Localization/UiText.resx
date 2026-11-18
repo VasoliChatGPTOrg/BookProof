@@ -117,6 +117,12 @@
   <data name="Before2" xml:space="preserve">
     <value>Before · {0}</value>
   </data>
+  <data name="BeforeExportingFragment" xml:space="preserve">
+    <value>exporting.</value>
+  </data>
+  <data name="BeforeSavingFragment" xml:space="preserve">
+    <value>saving.</value>
+  </data>
   <data name="BlankFieldsInheritFromTheBookExistingInlineDeclarations" xml:space="preserve">
     <value>Blank fields inherit from the book. Existing inline declarations and !important rules can override a named style.</value>
   </data>
@@ -218,6 +224,9 @@
   </data>
   <data name="ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument" xml:space="preserve">
     <value>Choose a printed EPUB marker without moving any document. Set / update anchors it to the current physical PDF page.</value>
+  </data>
+  <data name="ChooseBookFileTitle" xml:space="preserve">
+    <value>{0} book</value>
   </data>
   <data name="CleanHTML" xml:space="preserve">
     <value>Clean HTML</value>
@@ -378,6 +387,9 @@ Preview and replacement unavailable.</value>
   <data name="CompatibilityCopy" xml:space="preserve">
     <value>Compatibility copy</value>
   </data>
+  <data name="CompatibilitySaveHelp" xml:space="preserve">
+    <value>Save a compatibility copy with a different filename. Original project settings are protected from overwrite.</value>
+  </data>
   <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
     <value>Complete XHTML names classes IDs links and resources</value>
   </data>
@@ -494,6 +506,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>Details</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Discard</value>
   </data>
   <data name="DiscardActiveDraft" xml:space="preserve">
     <value>Discard active draft</value>
@@ -624,6 +639,9 @@ Preview and replacement unavailable.</value>
   <data name="EntireEpub" xml:space="preserve">
     <value>Entire EPUB</value>
   </data>
+  <data name="EpubExportHelp" xml:space="preserve">
+    <value>Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.</value>
+  </data>
   <data name="ErrorLabel" xml:space="preserve">
     <value>Error</value>
   </data>
@@ -660,6 +678,9 @@ Preview and replacement unavailable.</value>
   <data name="ExportValidationJSONReport" xml:space="preserve">
     <value>Export validation JSON report</value>
   </data>
+  <data name="ExportingEPUB" xml:space="preserve">
+    <value>Exporting…</value>
+  </data>
   <data name="FallbackOffset" xml:space="preserve">
     <value>Fallback offset</value>
   </data>
@@ -668,6 +689,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>File</value>
+  </data>
+  <data name="FileWriteRetryHelp" xml:space="preserve">
+    <value>Last attempt failed: {0} Retry when ready.</value>
   </data>
   <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
     <value>Filter validation problems by severity</value>
@@ -1273,6 +1297,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="OriginalHtmlSourceHeader" xml:space="preserve">
     <value>ORIGINAL HTML</value>
   </data>
+  <data name="OriginalPDF" xml:space="preserve">
+    <value>Original PDF</value>
+  </data>
   <data name="OriginalPrintedPageDetail" xml:space="preserve">
     <value>Printed original EPUB label: {0}; source: {1}; marker: {2}</value>
   </data>
@@ -1481,14 +1508,26 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
     <value>Project changed while the confirmation was open. Repeat the operation.</value>
   </data>
+  <data name="ProjectSaveCommandName" xml:space="preserve">
+    <value>{0} project</value>
+  </data>
   <data name="ProjectSaveFailedMessage" xml:space="preserve">
     <value>Project save failed: {0}</value>
+  </data>
+  <data name="ProjectSaveHelp" xml:space="preserve">
+    <value>Save the portable project, applying valid drafts. Export is a separate action.</value>
   </data>
   <data name="ProjectSaved" xml:space="preserve">
     <value>Project saved</value>
   </data>
+  <data name="ProjectSavedHelp" xml:space="preserve">
+    <value>The project has no pending content changes.</value>
+  </data>
   <data name="ProjectSnapshotSavedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Project snapshot saved; newer changes remain unsaved</value>
+  </data>
+  <data name="ProjectUnsavedHelp" xml:space="preserve">
+    <value>The project has unsaved changes.</value>
   </data>
   <data name="Proofing" xml:space="preserve">
     <value>Proofing</value>
@@ -1598,6 +1637,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReplaceInCurrentRawSource" xml:space="preserve">
     <value>Replace in current raw source</value>
   </data>
+  <data name="ReplacePdfWithoutSaving" xml:space="preserve">
+    <value>Replace without saving</value>
+  </data>
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Replace source PDF</value>
   </data>
@@ -1613,11 +1655,23 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReplacementTools" xml:space="preserve">
     <value>Replacement tools</value>
   </data>
+  <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
+    <value> · drafts excluded</value>
+  </data>
   <data name="ReportExportFailedMessage" xml:space="preserve">
     <value>Report export failed: {0}</value>
   </data>
+  <data name="ReportExportHelp" xml:space="preserve">
+    <value>Export the captured validation snapshot as JSON; scope, version, locations, stale state and excluded drafts are explicit. This does not apply drafts or save the project.</value>
+  </data>
+  <data name="ReportExportRetryHelp" xml:space="preserve">
+    <value>Report export failed: {0} Retry when ready.</value>
+  </data>
   <data name="ReportJSON" xml:space="preserve">
     <value>Report JSON</value>
+  </data>
+  <data name="ReportStaleResultsSuffix" xml:space="preserve">
+    <value> · stale committed results identified</value>
   </data>
   <data name="ResetAnchors" xml:space="preserve">
     <value>Reset anchors</value>
@@ -1670,8 +1724,14 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
     <value>Restore original text for selected change</value>
   </data>
+  <data name="RetryEpubExport" xml:space="preserve">
+    <value>Retry export</value>
+  </data>
   <data name="RetryPage" xml:space="preserve">
     <value>Retry page</value>
+  </data>
+  <data name="RetryProjectSave" xml:space="preserve">
+    <value>Retry save</value>
   </data>
   <data name="Review" xml:space="preserve">
     <value>Review</value>
@@ -1852,6 +1912,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SelectResourceSource" xml:space="preserve">
     <value>Select resource source</value>
+  </data>
+  <data name="SelectSearchTarget" xml:space="preserve">
+    <value>Select a search target and enter text.</value>
   </data>
   <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
     <value>Select text or navigate to a supported paragraph.</value>

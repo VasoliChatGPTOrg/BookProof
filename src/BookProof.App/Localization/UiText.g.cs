@@ -77,6 +77,10 @@ internal static partial class UiText
 
     internal static string Before2 => Get();
 
+    internal static string BeforeExportingFragment => Get();
+
+    internal static string BeforeSavingFragment => Get();
+
     internal static string BlankFieldsInheritFromTheBookExistingInlineDeclarations => Get();
 
     internal static string Bold => Get();
@@ -144,6 +148,8 @@ internal static partial class UiText
     internal static string ChooseALanguageSetting => Get();
 
     internal static string ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument => Get();
+
+    internal static string ChooseBookFileTitle => Get();
 
     internal static string CleanHTML => Get();
 
@@ -245,6 +251,8 @@ internal static partial class UiText
 
     internal static string CompatibilityCopy => Get();
 
+    internal static string CompatibilitySaveHelp => Get();
+
     internal static string CompleteXHTMLNamesClassesIDsLinksAndResources => Get();
 
     internal static string ComputedPreview => Get();
@@ -322,6 +330,8 @@ internal static partial class UiText
     internal static string DesignViewWYSIWYG => Get();
 
     internal static string Details => Get();
+
+    internal static string Discard => Get();
 
     internal static string DiscardActiveDraft => Get();
 
@@ -409,6 +419,8 @@ internal static partial class UiText
 
     internal static string EntireEpub => Get();
 
+    internal static string EpubExportHelp => Get();
+
     internal static string ErrorLabel => Get();
 
     internal static string ErrorsFilter => Get();
@@ -433,11 +445,15 @@ internal static partial class UiText
 
     internal static string ExportValidationJSONReport => Get();
 
+    internal static string ExportingEPUB => Get();
+
     internal static string FallbackOffset => Get();
 
     internal static string FallbackOffsetForNumericEPUBLabels => Get();
 
     internal static string File => Get();
+
+    internal static string FileWriteRetryHelp => Get();
 
     internal static string FilterValidationProblemsBySeverity => Get();
 
@@ -839,6 +855,8 @@ internal static partial class UiText
 
     internal static string OriginalHtmlSourceHeader => Get();
 
+    internal static string OriginalPDF => Get();
+
     internal static string OriginalPrintedPageDetail => Get();
 
     internal static string OriginalSourceName => Get();
@@ -977,11 +995,19 @@ internal static partial class UiText
 
     internal static string ProjectChangedWhileTheConfirmationWasOpenRepeatThe => Get();
 
+    internal static string ProjectSaveCommandName => Get();
+
     internal static string ProjectSaveFailedMessage => Get();
+
+    internal static string ProjectSaveHelp => Get();
 
     internal static string ProjectSaved => Get();
 
+    internal static string ProjectSavedHelp => Get();
+
     internal static string ProjectSnapshotSavedNewerChangesRemainUnsaved => Get();
+
+    internal static string ProjectUnsavedHelp => Get();
 
     internal static string Proofing => Get();
 
@@ -1055,6 +1081,8 @@ internal static partial class UiText
 
     internal static string ReplaceInCurrentRawSource => Get();
 
+    internal static string ReplacePdfWithoutSaving => Get();
+
     internal static string ReplaceSourcePDF => Get();
 
     internal static string ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores => Get();
@@ -1065,9 +1093,17 @@ internal static partial class UiText
 
     internal static string ReplacementTools => Get();
 
+    internal static string ReportExcludedDraftsSuffix => Get();
+
     internal static string ReportExportFailedMessage => Get();
 
+    internal static string ReportExportHelp => Get();
+
+    internal static string ReportExportRetryHelp => Get();
+
     internal static string ReportJSON => Get();
+
+    internal static string ReportStaleResultsSuffix => Get();
 
     internal static string ResetAnchors => Get();
 
@@ -1103,7 +1139,11 @@ internal static partial class UiText
 
     internal static string RestoreOriginalTextForSelectedChange => Get();
 
+    internal static string RetryEpubExport => Get();
+
     internal static string RetryPage => Get();
+
+    internal static string RetryProjectSave => Get();
 
     internal static string Review => Get();
 
@@ -1224,6 +1264,8 @@ internal static partial class UiText
     internal static string SelectParagraph => Get();
 
     internal static string SelectResourceSource => Get();
+
+    internal static string SelectSearchTarget => Get();
 
     internal static string SelectTextOrNavigateToASupportedParagraph => Get();
 

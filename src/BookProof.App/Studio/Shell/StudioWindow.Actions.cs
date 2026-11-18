@@ -400,46 +400,8 @@ public sealed partial class StudioWindow
         return true;
     }
 
-    private async Task<string?> ShowUnsavedDialogAsync()
-    {
-        var dialog = new Window
-        {
-            Name = "StudioUnsavedDialog",
-            Classes = { "studio", "studio-confirm-changes-dialog" },
-            Title = UiText.UnsavedProject,
-            SizeToContent = SizeToContent.Height,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner
-        };
-        var panel = new StackPanel
-        {
-            Margin = new Thickness( 20 ),
-            Spacing = 16,
-            Children =
-            {
-                new TextBlock
-                {
-                    Text = UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
-                    TextWrapping = Avalonia.Media.TextWrapping.Wrap
-                }
-            }
-        };
-        var choices = Row();
-        foreach ( var ( label, value ) in new[]
-        {
-            ( "Save", "save" ),
-            ( "Discard", "discard" ),
-            ( "Cancel", "cancel" )
-        } )
-        {
-            var b = new Button
-            {
-                Content = label
-            };
-            b.Click += ( _, _ ) => dialog.Close( value );
-            choices.Children.Add( b );
-        }
-        panel.Children.Add( choices );
-        dialog.Content = panel;
-        return await dialog.ShowDialog<string>( this );
-    }
+    private Task<string> ShowUnsavedDialogAsync() =>
+        new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", UiText.UnsavedProject,
+            UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
+            ( UiText.Save, "save" ), ( UiText.Discard, "discard" ) ).ShowDialog<string>( this );
 }

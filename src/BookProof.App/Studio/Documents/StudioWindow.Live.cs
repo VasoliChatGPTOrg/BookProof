@@ -28,7 +28,8 @@ public sealed partial class StudioWindow
 
         CaptureWorkspaceReading();
         using var input = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-        _saveFailure = _exportFailure = null;
+        _writeFailures.Remove( FileWrite.Project );
+        _writeFailures.Remove( FileWrite.Revision );
         Session.SetBook( side, book );
         _bookRevealReads.Remove( side );
         _pdfFocused = false;

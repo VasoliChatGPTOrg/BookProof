@@ -21,6 +21,9 @@ internal sealed partial class GuiSuite
             var path = Path.Combine( temp, "save-snapshot.bookproof" );
             var saving = studio.SaveProjectToAsync( path );
             Pump( entered.Task );
+            var repeatedPath = Path.Combine( temp, "repeated-save.bookproof" );
+            var repeatedSave = studio.SaveProjectToAsync( repeatedPath );
+            Check( !repeatedSave.IsCompleted );
             Check( !studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => !c.IsEnabled ) );
             Check( studio.SaveLabel.Text == "Saving…" && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
             Check( studio.Commands[ "save" ].All( c => Avalonia.Automation.AutomationProperties.GetName( c ) == "Saving… project" ) );
@@ -28,7 +31,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "mode-compare" );
             Check( studio.State.Mode == WorkMode.Edit );
             release.SetResult();
-            Pump( saving );
+            Pump( Task.WhenAll( saving, repeatedSave ) );
+            Check( !File.Exists( repeatedPath ) );
             var saved = Task.Run( () => ReviewProject.LoadAsync( path ) ).GetAwaiter().GetResult();
             Check( saved.After!.GetDocumentSource( buffer.Path ).Contains( "Saved snapshot" ) && !saved.After.GetDocumentSource( buffer.Path ).Contains( "Newer unsaved draft" ) );
             Check( studio.Session.Dirty && buffer.Modified && buffer.Draft.Contains( "Newer unsaved draft" ) && studio.SaveLabel.Text != "✓ Saved" );

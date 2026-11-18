@@ -11,10 +11,18 @@ public sealed partial class StudioWindow
 
     private EditingSession? _observedSession;
     private readonly InputGate _inputGate = new();
-    private string? _saveFailure, _exportFailure;
-    private bool _exportingRevision;
 
-    private bool FileWriteInProgress => _savingProject || _exportingRevision || _exportingReport;
+    private enum FileWrite
+    {
+        Project, Revision, Report
+    }
+
+    private readonly Dictionary<FileWrite, string> _writeFailures = [];
+    private FileWrite? _activeWrite;
+    private Task? _pendingWrite;
+    private bool _closed, _closeAfterWrite;
+
+    private bool FileWriteInProgress => _activeWrite is not null;
 
     internal Func<Book, string, IEnumerable<string?>, Task>? RevisionExportOverride;
 
@@ -27,15 +35,14 @@ public sealed partial class StudioWindow
 
         _observedSession = Session;
         Session.Changed += OnFileSessionChanged;
-        _saveFailure = _exportFailure = null;
+        _writeFailures.Clear();
         _analysis.Clear();
-        _reportFailure = null;
         CancelSourceNavigation();
         CancelFind();
         _findContext = null;
         _search.Current = null;
         DisposeSynchronization();
-        _findPanel.ShowResults( [], "Select a search target and enter text." );
+        _findPanel.ShowResults( [], UiText.SelectSearchTarget );
         FindTask = Task.CompletedTask;
     }
 
@@ -74,14 +81,21 @@ public sealed partial class StudioWindow
 
     private string? FileCommandUnavailable( string id )
     {
-        if ( FileWriteInProgress )
-            return _savingProject ? UiText.WaitForTheProjectSaveToFinish : _exportingRevision ? UiText.WaitForTheEPUBExportToFinish : UiText.WaitForTheReportExportToFinish;
+        var writing = _activeWrite switch
+        {
+            FileWrite.Project => UiText.WaitForTheProjectSaveToFinish,
+            FileWrite.Revision => UiText.WaitForTheEPUBExportToFinish,
+            FileWrite.Report => UiText.WaitForTheReportExportToFinish,
+            _ => null
+        };
+        if ( writing is not null )
+            return writing;
         if ( id == "export" && Session.Project.After is not { IsEpub: true } )
             return UiText.OpenARevisionEPUBFirst;
         if ( id == "save" && Session.Project.Before is null && Session.Project.After is null && Session.Project.PdfContent.IsDefault )
             return UiText.OpenABookOrSourcePDFBeforeSavingA;
         if ( Session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
-            return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, ( id == "save" ? "saving." : "exporting." ) );
+            return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, id == "save" ? UiText.BeforeSavingFragment : UiText.BeforeExportingFragment );
         if ( id == "export" && !Session.HasDrafts && _analysis.Validation.Failure is not null )
             return UiText.Format( UiText.ValidationExportRetryRequired, _analysis.Validation.Failure );
         if ( id == "export" && !Session.HasDrafts && _analysis.Validation.BlocksExport( Session.Project.Profile ) )
@@ -109,32 +123,42 @@ public sealed partial class StudioWindow
         UpdateZoomStatus();
         UpdateHistoryCommands();
         UpdateReportCommand();
-        SaveLabel.Text = _savingProject ? UiText.Saving : _saveFailure is not null ? UiText.SaveFailed : Session.Dirty || Session.HasDrafts ? UiText.Unsaved : Session.Project.RequiresCompatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : UiText.Saved;
-        SaveLabel.Classes.Set( "studio-file-error", _saveFailure is not null );
-        ToolTip.SetTip( SaveLabel, _saveFailure ?? ( Session.Project.RequiresCompatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings ) : Session.Dirty || Session.HasDrafts ? "The project has unsaved changes." : "The project has no pending content changes." ) );
-        foreach ( var id in new[] { "save", "export" } )
+        var saveFailure = _writeFailures.GetValueOrDefault( FileWrite.Project );
+        var dirty = Session.Dirty || Session.HasDrafts;
+        var compatibilityCopy = Session.Project.RequiresCompatibilityCopy;
+        SaveLabel.Text = _activeWrite == FileWrite.Project ? UiText.Saving : saveFailure is not null ? UiText.SaveFailed
+            : dirty ? UiText.Unsaved : compatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : UiText.Saved;
+        SaveLabel.Classes.Set( "studio-file-error", saveFailure is not null );
+        ToolTip.SetTip( SaveLabel, saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )
+            : dirty ? UiText.ProjectUnsavedHelp : UiText.ProjectSavedHelp ) );
+        UpdateWriteButtons( "save", FileWrite.Project,
+            UiText.Save, UiText.Saving, UiText.RetryProjectSave,
+            compatibilityCopy ? UiText.CompatibilitySaveHelp : UiText.ProjectSaveHelp );
+        UpdateWriteButtons( "export", FileWrite.Revision, UiText.ExportEPUB, UiText.ExportingEPUB, UiText.RetryEpubExport, UiText.EpubExportHelp );
+    }
+
+    private void UpdateWriteButtons( string id, FileWrite kind, string ready, string writing, string retry, string instructions )
+    {
+        var reason = FileCommandUnavailable( id );
+        var error = _writeFailures.GetValueOrDefault( kind );
+        var busy = _activeWrite == kind;
+        var label = busy ? writing : error is not null ? retry : ready;
+        var help = reason ?? ( error is not null ? UiText.Format( UiText.FileWriteRetryHelp, error ) : instructions );
+        var name = kind == FileWrite.Project ? UiText.Format( UiText.ProjectSaveCommandName, label ) : label;
+        foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
         {
-            var reason = FileCommandUnavailable( id );
-            var error = id == "save" ? _saveFailure : _exportFailure;
-            var busy = id == "save" ? _savingProject : _exportingRevision;
-            var label = busy ? ( id == "save" ? "Saving…" : "Exporting…" ) : error is not null ? ( id == "save" ? "Retry save" : "Retry export" ) : ( id == "save" ? "Save" : "Export EPUB" );
-            var help = reason ?? ( error is not null ? "Last attempt failed: " + error + " Retry when ready." : id == "save" ? ( Session.Project.RequiresCompatibilityCopy ? "Save a compatibility copy with a different filename. Original project settings are protected from overwrite." : "Save the portable project, applying valid drafts. Export is a separate action." ) : "Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project." );
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
+            control.IsEnabled = reason is null;
+            control.Classes.Set( "studio-file-error", error is not null && !busy );
+            Describe( control, name, help );
+            var caption = ( control as Button )?.Content switch
             {
-                control.IsEnabled = reason is null;
-                control.Classes.Set( "studio-file-error", error is not null && !busy );
-                Describe( control, label + ( id == "save" ? " project" : "" ), help );
-                if ( control is Button button )
-                {
-                    if ( button.Content is TextBlock text )
-                    {
-                        text.Text = label;
-                    }
-                    else if ( button.Content is StackPanel row && row.Children.OfType<TextBlock>().LastOrDefault() is { } caption )
-                    {
-                        caption.Text = label;
-                    }
-                }
+                TextBlock text => text,
+                StackPanel row => row.Children.OfType<TextBlock>().LastOrDefault(),
+                _ => null
+            };
+            if ( caption is not null )
+            {
+                caption.Text = label;
             }
         }
     }
@@ -144,18 +168,9 @@ public sealed partial class StudioWindow
         _liveProjectPath, Session.Project.CompatibilitySourcePath
     ];
 
-    private IDisposable LockFileInputs()
-    {
-        CancelSynchronization();
-        var lease = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-        UpdateFileCommands();
-        return lease;
-    }
-
     private void RestoreFileInputs( IDisposable inputs )
     {
         inputs.Dispose();
-        UpdateFileCommands();
         if ( !_closed && !State.PdfFocused && ( State.Editor is EditorView.Code or EditorView.Split ) && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
         {
             editor.TextArea.Focus();
@@ -175,10 +190,8 @@ public sealed partial class StudioWindow
             throw new InvalidOperationException( UiText.WaitForTheCurrentFileWriteBeforeExporting );
         }
 
-        _exportingRevision = true;
-        _exportFailure = null;
-        var inputs = LockFileInputs();
-        try
+        await WriteFileAsync( FileWrite.Revision,
+            async () =>
         {
             var book = Session.Project.After ?? throw new InvalidOperationException( UiText.OpenARevisionEPUBFirst );
             var protectedPaths = ProtectedFileInputs();
@@ -198,95 +211,35 @@ public sealed partial class StudioWindow
             }
 
             var version = Session.ChangeVersion;
-            if ( RevisionExportOverride is not null )
-            {
-                await RevisionExportOverride( book, path, protectedPaths );
-            }
-            else
-            {
-                await EpubExport.WriteCopyAsync( book, path, protectedPaths );
-            }
-
+            await ( RevisionExportOverride?.Invoke( book, path, protectedPaths ) ?? EpubExport.WriteCopyAsync( book, path, protectedPaths ) );
             GlobalStatus.Text = version == Session.ChangeVersion ? UiText.ReviewedEPUBExportedProjectSaveIsSeparate : UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved;
-        }
-        catch ( Exception ex )
-        {
-            _exportFailure = ex.Message;
-            GlobalStatus.Text = UiText.Format( UiText.EPUBExportFailedMessage, ex.Message );
-            throw;
-        }
-        finally
-        {
-            _exportingRevision = false;
-            RestoreFileInputs( inputs );
-        }
+        } );
     }
 
-    private bool _savingProject, _closed, _closeAfterWrite;
-    private Task? _projectSaveTask;
     internal Func<ReviewProject, string, Task>? ProjectSaveOverride;
 
     internal async Task SaveProjectToAsync( string path )
     {
-        if ( _savingProject )
+        switch ( _activeWrite )
         {
-            if ( _projectSaveTask is not null )
-            {
-                await _projectSaveTask;
-            }
-
-            return;
-        }
-        if ( _exportingRevision )
-        {
-            throw new InvalidOperationException( UiText.WaitForTheEPUBExportBeforeSavingAProject );
-        }
-
-        if ( _exportingReport )
-        {
-            throw new InvalidOperationException( UiText.WaitForTheReportExportBeforeSavingAProject );
+            case FileWrite.Project:
+                await ( _pendingWrite ?? Task.CompletedTask );
+                return;
+            case FileWrite.Revision:
+                throw new InvalidOperationException( UiText.WaitForTheEPUBExportBeforeSavingAProject );
+            case FileWrite.Report:
+                throw new InvalidOperationException( UiText.WaitForTheReportExportBeforeSavingAProject );
         }
 
         Session.Project.ValidateSaveDestination( path );
         CaptureWorkspaceReading();
-        _savingProject = true;
-        _saveFailure = null;
         var session = Session;
-        var inputs = LockFileInputs();
-        try
-        {
-            _projectSaveTask = WriteAsync();
-            await _projectSaveTask;
-        }
-        catch ( Exception ex )
-        {
-            if ( !_closed )
-            {
-                _saveFailure = ex.Message;
-                await RefreshLiveAsync();
-                GlobalStatus.Text = UiText.Format( UiText.ProjectSaveFailedMessage, ex.Message );
-            }
-            throw;
-        }
-        finally
-        {
-            _savingProject = false;
-            _projectSaveTask = null;
-            RestoreFileInputs( inputs );
-        }
-        async Task WriteAsync()
+        await WriteFileAsync( FileWrite.Project,
+            async () =>
         {
             await session.ApplyDraftsAsync();
             var version = session.ChangeVersion;
-            if ( ProjectSaveOverride is not null )
-            {
-                await ProjectSaveOverride( session.Project, path );
-            }
-            else
-            {
-                await session.Project.SaveAsync( path );
-            }
-
+            await ( ProjectSaveOverride?.Invoke( session.Project, path ) ?? session.Project.SaveAsync( path ) );
             var current = ReferenceEquals( Session, session ) && session.MarkSaved( version );
             if ( ReferenceEquals( Session, session ) )
             {
@@ -298,6 +251,52 @@ public sealed partial class StudioWindow
             await RefreshLiveAsync();
             SaveLabel.Text = current ? UiText.Saved : UiText.Unsaved;
             GlobalStatus.Text = current ? UiText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
+        } );
+    }
+
+    private Task WriteFileAsync( FileWrite kind, Func<Task> write )
+    {
+        var started = new TaskCompletionSource<Task>( TaskCreationOptions.RunContinuationsAsynchronously );
+        var completion = _pendingWrite = started.Task.Unwrap();
+        _activeWrite = kind;
+        _writeFailures.Remove( kind );
+        started.SetResult( CompleteFileWriteAsync( kind, write ) );
+        return completion;
+    }
+
+    private async Task CompleteFileWriteAsync( FileWrite kind, Func<Task> write )
+    {
+        IDisposable? inputs = null;
+        try
+        {
+            CancelSynchronization();
+            inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
+            await write();
+        }
+        catch ( Exception error ) when ( kind != FileWrite.Project || !_closed )
+        {
+            _writeFailures[ kind ] = error.Message;
+            if ( kind == FileWrite.Project )
+            {
+                await RefreshLiveAsync();
+            }
+            var message = kind switch
+            {
+                FileWrite.Project => UiText.ProjectSaveFailedMessage,
+                FileWrite.Revision => UiText.EPUBExportFailedMessage,
+                _ => UiText.ReportExportFailedMessage
+            };
+            GlobalStatus.Text = UiText.Format( message, error.Message );
+            throw;
+        }
+        finally
+        {
+            _activeWrite = null;
+            _pendingWrite = null;
+            if ( inputs is not null )
+            {
+                RestoreFileInputs( inputs );
+            }
         }
     }
 
@@ -334,7 +333,6 @@ public sealed partial class StudioWindow
             _liveProjectPath = project.RequiresCompatibilityCopy ? null : path;
             ObserveFileSession();
             _liveChange = null;
-            _analysis.Clear();
             var ribbon = State.RibbonTab;
             var collapsed = State.RibbonCollapsed;
             var pdfFocus = State.PdfFocused;
@@ -451,45 +449,10 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task<string> ShowPdfReplacementDialogAsync()
-    {
-        var dialog = new Window
-        {
-            Name = "StudioReplacePdfDialog",
-            Classes = { "studio", "studio-replace-pdf-dialog" },
-            Title = UiText.ReplaceSourcePDF,
-            SizeToContent = SizeToContent.Height,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner
-        };
-        var panel = new StackPanel
-        {
-            Margin = new Thickness( 20 ),
-            Spacing = 16
-        };
-        panel.Children.Add( new TextBlock
-        {
-            Text = UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace,
-            TextWrapping = Avalonia.Media.TextWrapping.Wrap
-        } );
-        var choices = Row();
-        foreach ( var ( label, value ) in new[]
-        {
-            ( "Save project", "save" ),
-            ( "Replace without saving", "replace" ),
-            ( "Cancel", "cancel" )
-        } )
-        {
-            var button = new Button
-            {
-                Content = label
-            };
-            button.Click += ( _, _ ) => dialog.Close( value );
-            choices.Children.Add( button );
-        }
-        panel.Children.Add( choices );
-        dialog.Content = panel;
-        return dialog.ShowDialog<string>( this );
-    }
+    private Task<string> ShowPdfReplacementDialogAsync() =>
+        new ConfirmationDialog( "StudioReplacePdfDialog", "studio-replace-pdf-dialog", UiText.ReplaceSourcePDF,
+            UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace,
+            ( UiText.SaveProject, "save" ), ( UiText.ReplacePdfWithoutSaving, "replace" ) ).ShowDialog<string>( this );
 
     private bool _openingFileBlock;
 
@@ -554,8 +517,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    private bool _exportingReport;
-    private string? _reportFailure;
     internal Func<Task<string?>>? ReportPathOverride;
     internal Func<ValidationReportDocument, string, IEnumerable<string?>, Task>? ReportWriteOverride;
 
@@ -597,43 +558,25 @@ public sealed partial class StudioWindow
         var report = CreateValidationReport();
         var inputs = ProtectedFileInputs();
         ValidationReportExport.ValidateDestination( path, inputs );
-        _exportingReport = true;
-        _reportFailure = null;
-        var controls = LockFileInputs();
-        try
+        await WriteFileAsync( FileWrite.Report,
+            async () =>
         {
-            if ( ReportWriteOverride is not null )
-            {
-                await ReportWriteOverride( report, path, inputs );
-            }
-            else
-            {
-                await ValidationReportExport.WriteAsync( report, path, inputs );
-            }
-
-            GlobalStatus.Text = UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion, ( report.AtExport.HasUnvalidatedDrafts ? " · drafts excluded" : "" ), ( report.AtExport.CommittedResultsStale ? " · stale committed results identified" : "" ) );
-        }
-        catch ( Exception ex )
-        {
-            _reportFailure = ex.Message;
-            GlobalStatus.Text = UiText.Format( UiText.ReportExportFailedMessage, ex.Message );
-            throw;
-        }
-        finally
-        {
-            _exportingReport = false;
-            RestoreFileInputs( controls );
-        }
+            await ( ReportWriteOverride?.Invoke( report, path, inputs ) ?? ValidationReportExport.WriteAsync( report, path, inputs ) );
+            GlobalStatus.Text = UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion,
+                report.AtExport.HasUnvalidatedDrafts ? UiText.ReportExcludedDraftsSuffix : "",
+                report.AtExport.CommittedResultsStale ? UiText.ReportStaleResultsSuffix : "" );
+        } );
     }
 
     private void UpdateReportCommand()
     {
         var reason = ReportUnavailable();
-        var help = reason ?? ( _reportFailure is null ? "Export the captured validation snapshot as JSON; scope, version, locations, stale state and excluded drafts are explicit. This does not apply drafts or save the project." : "Report export failed: " + _reportFailure + " Retry when ready." );
+        var failure = _writeFailures.GetValueOrDefault( FileWrite.Report );
+        var help = reason ?? ( failure is null ? UiText.ReportExportHelp : UiText.Format( UiText.ReportExportRetryHelp, failure ) );
         foreach ( var control in Commands.GetValueOrDefault( "report" ) ?? [] )
         {
             control.IsEnabled = reason is null;
-            control.Classes.Set( "studio-file-error", _reportFailure is not null );
+            control.Classes.Set( "studio-file-error", failure is not null );
             Describe( control, UiText.ExportValidationJSONReport, help );
         }
     }
@@ -655,7 +598,7 @@ public sealed partial class StudioWindow
             async id =>
         {
             var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
-            var input = await PickLiveAsync( side + " book", side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ] : [ "*.epub" ] );
+            var input = await PickLiveAsync( UiText.Format( UiText.ChooseBookFileTitle, SideCaption( side ) ), side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ] : [ "*.epub" ] );
             if ( input is not null )
             {
                 await OpenBookFromPathAsync( side, input );
@@ -663,16 +606,17 @@ public sealed partial class StudioWindow
         } );
         _commandRouter.Register( "open-pdf", async () =>
         {
-            var pdfPath = await PickLiveAsync( "Original PDF", [ "*.pdf" ] );
+            var pdfPath = await PickLiveAsync( UiText.OriginalPDF, [ "*.pdf" ] );
             if ( pdfPath is null )
                 return;
             await OpenPdfFromPathAsync( pdfPath );
         } );
         _commandRouter.Register( "save", () => SaveLiveAsync() );
         _commandRouter.Register( "export", () => ExportLiveAsync() );
-        _commandRouter.Register( "open-project", async () =>
+        _commandRouter.Register( "open-project",
+            async () =>
         {
-            var path = await PickLiveAsync( "Open project", [ "*.bookproof" ] );
+            var path = await PickLiveAsync( UiText.OpenProject, [ "*.bookproof" ] );
             if ( path is null )
                 return;
             await LoadProjectLiveAsync( path, confirmReplacement: true );
