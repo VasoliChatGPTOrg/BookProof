@@ -2,6 +2,22 @@ internal sealed partial class GuiSuite
 {
     private void Docking()
     {
+        Test( "Inspector content renders in the single pane dock before and after redocking",
+            () =>
+        {
+            var studio = OpenStudio();
+            var dock = studio.ToolDock!;
+            var inspector = dock.ContentFor( "inspector" );
+            Execute( studio, "focus-inspector" );
+            studio.UpdateLayout();
+            Check( studio.GetVisualDescendants().Contains( inspector ) && inspector.IsEffectivelyVisible && inspector.Bounds.Height > 0 );
+
+            Pump( studio.ChangeToolDockAsync( "float", "inspector" ) );
+            Pump( studio.ChangeToolDockAsync( "right", "inspector" ) );
+            studio.UpdateLayout();
+            Check( studio.GetVisualDescendants().Contains( inspector ) && inspector.IsEffectivelyVisible && inspector.Bounds.Height > 0 );
+            studio.CloseTestSession();
+        } );
         Test( "Docking transactions retain multiple HTML CSS drafts selections zoom and viewport context through direct engine and menu mutations",
             () =>
         {

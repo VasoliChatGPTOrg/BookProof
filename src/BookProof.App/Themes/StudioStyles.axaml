@@ -179,12 +179,8 @@
   <Style Selector="Window.studio ComboBox">
     <Setter Property="Padding" Value="6,3" />
   </Style>
-  <Style Selector="Window.studio TabControl.studio-inspector-only-dock">
-    <Setter Property="Template">
-      <ControlTemplate>
-        <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-      </ControlTemplate>
-    </Setter>
+  <Style Selector="Window.studio TabControl.studio-inspector-only-dock /template/ ItemsPresenter#PART_ItemsPresenter">
+    <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Window.studio TabItem">
     <Setter Property="Padding" Value="9,4" />
