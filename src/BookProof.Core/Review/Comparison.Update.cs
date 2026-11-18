@@ -2,6 +2,8 @@ namespace BookProof.Core;
 
 public static partial class ComparisonEngine
 {
+    private const int UniqueAnchorTokens = 16;
+
     /// <summary>Reuse safe outer hunks; ambiguous repeated context falls back to a full diff.</summary>
     public static Comparison Update( Comparison previous, Book before, Book after, CompareOptions options, CancellationToken ct = default )
     {
@@ -24,6 +26,7 @@ public static partial class ComparisonEngine
         var suffix = 0;
         while ( suffix < old.Count - prefix && suffix < next.Count - prefix && old[ old.Count - 1 - suffix ].Key == next[ next.Count - 1 - suffix ].Key )
         {
+            ct.ThrowIfCancellationRequested();
             suffix ++;
         }
 
@@ -32,10 +35,10 @@ public static partial class ComparisonEngine
         foreach ( var run in previous.Matches.Reverse() )
         {
             var cut = Math.Min( prefix, run.AfterIndex + run.Count );
-            if ( cut < run.AfterIndex + 16 )
+            if ( cut < run.AfterIndex + UniqueAnchorTokens )
                 continue;
             var baseline = run.BeforeIndex + cut - run.AfterIndex;
-            if ( Unique( left.Tokens, baseline - 16, 16, ct ) && Unique( next, cut - 16, 16, ct ) )
+            if ( Unique( left.Tokens, baseline - UniqueAnchorTokens, UniqueAnchorTokens, ct ) && Unique( next, cut - UniqueAnchorTokens, UniqueAnchorTokens, ct ) )
             {
                 start = ( baseline, cut );
                 break;
@@ -44,10 +47,10 @@ public static partial class ComparisonEngine
         foreach ( var run in previous.Matches )
         {
             var cut = Math.Max( old.Count - suffix, run.AfterIndex );
-            if ( cut + 16 > run.AfterIndex + run.Count )
+            if ( cut + UniqueAnchorTokens > run.AfterIndex + run.Count )
                 continue;
             var baseline = run.BeforeIndex + cut - run.AfterIndex;
-            if ( Unique( left.Tokens, baseline, 16, ct ) && Unique( next, cut + delta, 16, ct ) )
+            if ( Unique( left.Tokens, baseline, UniqueAnchorTokens, ct ) && Unique( next, cut + delta, UniqueAnchorTokens, ct ) )
             {
                 end = ( baseline, cut );
                 break;

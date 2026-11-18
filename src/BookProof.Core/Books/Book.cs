@@ -101,10 +101,7 @@ public sealed partial class Book
                 continue;
             if ( document.Dom.QuerySelectorAll( HtmlGrammar.InjectedStyles ).Any( element => element.GetAttribute( MarkupAttributes.DataBookproofInjected ) == path ) )
                 continue;
-            var style = document.Dom.CreateElement( HtmlTags.Style );
-            style.SetAttribute( MarkupAttributes.DataBookproofInjected, path );
-            style.TextContent = Decode( bytes );
-            document.Dom.Head?.AppendChild( style );
+            document.AddStylesheetDecoration( path, Decode( bytes ) );
         }
     }
 

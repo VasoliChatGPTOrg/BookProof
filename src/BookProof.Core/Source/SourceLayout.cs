@@ -1,4 +1,3 @@
-
 namespace BookProof.Core;
 
 public sealed record SourceFoldRange( int Offset, int Length, string Label, int HeaderOffset );
@@ -7,34 +6,26 @@ public sealed record SourceBracketPair( SourceSpan Opening, SourceSpan Closing, 
 
 public sealed record SourceLayoutAnalysis( IReadOnlyList<SourceFoldRange> Folds, IReadOnlyList<SourceBracketPair> Pairs, bool Truncated )
 {
-    public SourceSpan? MatchAt( int caret )
+    public SourceSpan? MatchAt( int caret ) => Hit( caret ) is { } match
+        ? match.Opening ? match.Pair.Closing : match.Pair.Opening : null;
+
+    public SourceBracketPair? PairAt( int caret ) => Hit( caret )?.Pair;
+
+    private ( SourceBracketPair Pair, bool Opening )? Hit( int caret ) =>
+        HitAt( caret ) ?? ( caret > 0 ? HitAt( caret - 1 ) : null );
+
+    private ( SourceBracketPair Pair, bool Opening )? HitAt( int position )
     {
-        foreach ( var position in caret > 0 ? new[] { caret, caret - 1 } : new[] { caret } )
+        foreach ( var pair in Pairs )
         {
-            foreach ( var pair in Pairs )
-            {
-                if ( position >= pair.Opening.Offset && position < pair.Opening.Offset + pair.Opening.Length )
-                    return pair.Closing;
-                if ( position >= pair.Closing.Offset && position < pair.Closing.Offset + pair.Closing.Length )
-                    return pair.Opening;
-            }
+            if ( Inside( pair.Opening ) )
+                return ( pair, true );
+            if ( Inside( pair.Closing ) )
+                return ( pair, false );
         }
-
         return null;
-    }
 
-    public SourceBracketPair? PairAt( int caret )
-    {
-        foreach ( var position in caret > 0 ? new[] { caret, caret - 1 } : new[] { caret } )
-        {
-            foreach ( var pair in Pairs )
-            {
-                if ( position >= pair.Opening.Offset && position < pair.Opening.Offset + pair.Opening.Length || position >= pair.Closing.Offset && position < pair.Closing.Offset + pair.Closing.Length )
-                    return pair;
-            }
-        }
-
-        return null;
+        bool Inside( SourceSpan span ) => position >= span.Offset && position < span.Offset + span.Length;
     }
 }
 

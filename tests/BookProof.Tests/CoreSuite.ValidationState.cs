@@ -89,7 +89,14 @@ internal sealed partial class CoreSuite
 
             var book = project.After!;
             var document = book.Documents[ 0 ];
-            document.Edit( dom => dom.Body!.QuerySelector( "p" )!.TextContent += " committed edit" );
+            var originalRevision = document.Revision;
+            var paragraph = document.Dom.Body!.QuerySelector( "p" )!;
+            paragraph.TextContent += " committed edit";
+            Check( document.Dirty && document.Revision != originalRevision );
+            var serialized = document.Serialize();
+            Check( serialized.Contains( " committed edit" ) && ReferenceEquals( serialized, document.Serialize() ) );
+            paragraph.SetAttribute( "data-currency-probe", "changed" );
+            Check( document.Serialize().Contains( "data-currency-probe" ) );
             session.Touch();
             var state = analysis.StateFor( session );
             Check( state.Phase == ValidationPhase.Stale && state.ContentChanged && !state.ProfileChanged && !analysis.IsFindingCurrent( project, finding ) );

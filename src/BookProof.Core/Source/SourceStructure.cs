@@ -1,4 +1,3 @@
-
 namespace BookProof.Core;
 
 public sealed record SourceStructureResult( string Text, int Anchor, int Active );
@@ -29,7 +28,7 @@ public static class SourceStructure
         SourceBuffer.ValidateXhtml( result );
         var elements = Elements( result );
         var wrapper = elements.SingleOrDefault( e => e.Start == start && e.Local == tag && e.Namespace == XmlNamespaces.Xhtml );
-        if ( wrapper is null || !wrapper.InBody || !AllowsPhrasingParent( elements, wrapper ) || elements.Any( e => e.Start > wrapper.Start && e.End < wrapper.End && ( e.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.Phrasing.Contains( e.Local ) ) ) )
+        if ( wrapper is null || !wrapper.InBody || !AllowsPhrasingParent( elements, wrapper ) || HasUnsupportedDescendant( elements, wrapper ) )
         {
             throw new InvalidDataException( ErrorText.WrapOnlyCompletePhrasingContentInsideTheXHTMLBody );
         }
@@ -47,7 +46,7 @@ public static class SourceStructure
             throw new InvalidDataException( ErrorText.ChooseANonemptySupportedInlineElementToUnwrap );
         }
 
-        if ( !AllowsPhrasingParent( elements, element ) || elements.Any( e => e.Start > element.Start && e.End < element.End && ( e.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.Phrasing.Contains( e.Local ) ) ) )
+        if ( !AllowsPhrasingParent( elements, element ) || HasUnsupportedDescendant( elements, element ) )
         {
             throw new InvalidDataException( ErrorText.UnwrapOnlySupportedPhrasingContentInACompatibleParent );
         }
@@ -77,7 +76,7 @@ public static class SourceStructure
             throw new InvalidDataException( ErrorText.RenameWithinSupportedInlineTagsOrWithinParagraphHeading );
         }
 
-        if ( elements.Any( e => e.Start > element.Start && e.End < element.End && ( e.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.Phrasing.Contains( e.Local ) ) ) )
+        if ( HasUnsupportedDescendant( elements, element ) )
         {
             throw new InvalidDataException( ErrorText.ThisElementContainsBlockOrUnsupportedContentRenameIt );
         }
@@ -101,6 +100,10 @@ public static class SourceStructure
         var edit = SourceCleanupPreview.Apply( source, changes );
         return new( edit.After, edit.MapOffset( anchor ), edit.MapOffset( active ) );
     }
+
+    private static bool HasUnsupportedDescendant( List<SourceElement> elements, SourceElement parent ) =>
+        elements.Any( element => element.Start > parent.Start && element.End < parent.End &&
+            ( element.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.Phrasing.Contains( element.Local ) ) );
 
     private static bool AllowsPhrasingParent( List<SourceElement> elements, SourceElement element )
     {

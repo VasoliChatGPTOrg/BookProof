@@ -38,7 +38,7 @@ internal sealed class BookSnapshot
             ct.ThrowIfCancellationRequested();
             if ( resources.ContainsKey( document.Path ) )
             {
-                resources = resources.SetItem( document.Path, [ .. Encoding.UTF8.GetBytes( document.Serialize() ) ] );
+                resources = resources.SetItem( document.Path, document.SerializeUtf8() );
             }
         }
         return new( book, resources );

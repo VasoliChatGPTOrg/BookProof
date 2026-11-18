@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+using System.Text;
 using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Xhtml;
@@ -11,17 +13,67 @@ public sealed class ContentDocument
 
     public required string Path { get; init; }
     public required string OriginalHtml { get; init; }
-    public required IDocument Dom { get; init; }
-    public long Revision { get; private set; }
+
+    private long? _observedMutation;
+    private long _revision;
+    private string? _serialized;
+    private ImmutableArray<byte> _encoded;
+
+    public required IDocument Dom
+    {
+        get;
+        init
+        {
+            field = value;
+            _observedMutation = NativeMutation;
+        }
+    }
+
+    public long Revision
+    {
+        get
+        {
+            ObserveDom();
+            return _revision;
+        }
+    }
 
     public bool Dirty
     {
-        get;
+        get
+        {
+            ObserveDom();
+            return field;
+        }
         set
         {
             field = value;
-            Revision ++;
+            _observedMutation = NativeMutation;
+            _revision ++;
+            _serialized = null;
+            _encoded = default;
         }
+    }
+
+    private long? NativeMutation => ( Dom as Document )?.MutationVersion;
+
+    private void ObserveDom()
+    {
+        if ( NativeMutation != _observedMutation )
+        {
+            Dirty = true;
+        }
+    }
+
+    // Injected styles participate in viewing and analysis but are omitted from saved markup.
+    internal void AddStylesheetDecoration( string path, string css )
+    {
+        ObserveDom();
+        var style = Dom.CreateElement( HtmlTags.Style );
+        style.SetAttribute( MarkupAttributes.DataBookproofInjected, path );
+        style.TextContent = css;
+        Dom.Head?.AppendChild( style );
+        _observedMutation = NativeMutation;
     }
 
     public void Edit( Action<IDocument> update )
@@ -39,10 +91,20 @@ public sealed class ContentDocument
 
     public string Title => Dom.QuerySelector( HtmlGrammar.TitleSelector )?.TextContent.Trim() ?? Path;
 
-    public string Serialize()
+    public string Serialize() => Dirty ? _serialized ??= SerializeDom() : OriginalHtml;
+
+    internal ImmutableArray<byte> SerializeUtf8()
     {
-        if ( !Dirty )
-            return OriginalHtml;
+        var source = Serialize();
+        if ( _encoded.IsDefault )
+        {
+            _encoded = ImmutableCollectionsMarshal.AsImmutableArray( Encoding.UTF8.GetBytes( source ) );
+        }
+        return _encoded;
+    }
+
+    private string SerializeDom()
+    {
         using var clone = ( IDocument ) Dom.Clone( true );
         foreach ( var item in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
         {
