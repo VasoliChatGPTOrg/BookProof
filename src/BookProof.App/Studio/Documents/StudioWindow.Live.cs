@@ -89,7 +89,6 @@ public sealed partial class StudioWindow
             UpdateCompareScopeControls();
             RenderValidationState();
             RefreshBookExplorer();
-            DocumentTabs.Items.Clear();
             var activeBook = Session.BookFor( State.ActiveSide ) ?? after ?? before;
             if ( activeBook == after )
             {
@@ -103,12 +102,7 @@ public sealed partial class StudioWindow
 
             State.ActivePath = activeBook is null ? null : State.ResourceFor( State.ActiveSide, activeBook );
             State.Editor = State.ActivePath is null ? EditorView.Design : State.ViewFor( State.ActiveSide, State.ActivePath ).Editor ?? EditorView.Design;
-            foreach ( var path in activeBook is null ? [] : State.OpenDocumentPathsFor( State.ActiveSide, activeBook ) )
-            {
-                DocumentTabs.Items.Add( DocumentTab( State.ActiveSide, path ) );
-            }
-
-            DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault( t => ( ( DocumentLocation ) t.Tag! ).Path == State.ActivePath );
+            UpdateActiveDocumentTabs();
             var panes = new List<Control>();
             if ( triple )
             {

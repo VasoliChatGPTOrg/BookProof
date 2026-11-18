@@ -406,7 +406,9 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             var bytes = Snapshot( book );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var originalTabs = studio.DocumentTabs.Items.OfType<TabItem>().ToArray();
             Execute( studio, "current-html", "view-code" );
+            Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs ) );
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             source.Text += "<!-- reorder draft -->";
             source.Select( 18, 4 );
@@ -421,6 +423,7 @@ internal sealed partial class GuiSuite
                         return Task.FromResult( "cancel" );
                     };
             Pump( studio.MoveDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 1 ) );
+            Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs.Reverse() ) );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.SelectionStart == 18 && source.SelectionLength == 4 && source.IsKeyboardFocusWithin && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
             studio.KeyPress( Key.PageUp, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             studio.KeyRelease( Key.PageUp, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.PageUp, null );

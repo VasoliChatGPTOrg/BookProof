@@ -159,15 +159,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void UpdateDocumentTabState( TabItem tab )
-    {
-        if ( tab.Tag is not DocumentLocation location || Session?.BookFor( location.Side ) is not { } book )
-            return;
-        var buffer = Session.FindBuffer( location.Side, location.Path );
-        var readOnly = buffer?.ReadOnly ?? ( location.Side == BookSide.Original || book.FindDocument( location.Path ) is null );
-        UpdateDocumentTabState( tab, buffer, readOnly );
-    }
-
     private static void UpdateDocumentTabState( TabItem tab, SourceBuffer? buffer, bool readOnly )
     {
         var location = ( DocumentLocation ) tab.Tag!;
@@ -226,19 +217,18 @@ public sealed partial class StudioWindow
         Describe( text, value );
     }
 
-    private TabItem DocumentTab( BookSide side, string path )
+    private TabItem DocumentTab( DocumentLocation location )
     {
-        var header = ChromeText( System.IO.Path.GetFileName( path ), "document-tab-title" );
+        var header = ChromeText( System.IO.Path.GetFileName( location.Path ), "document-tab-title" );
         var tab = new TabItem
         {
             Classes = { "studio-document-tab" },
             Header = header,
-            Tag = new DocumentLocation( side, path )
+            Tag = location
         };
-        var label = UiText.Format( UiText.BookTabIdentity, SideCaption( side ), path );
+        var label = UiText.Format( UiText.BookTabIdentity, SideCaption( location.Side ), location.Path );
         Describe( tab, label );
-        UpdateDocumentTabState( tab );
-        AttachDocumentTab( tab, new( side, path ) );
+        AttachDocumentTab( tab, location );
         return tab;
     }
 

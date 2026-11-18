@@ -12,34 +12,6 @@ public sealed partial class StudioWindow
 
     private void CancelChangeNavigation() => _changeWork.Cancel();
 
-    private void UpdateActiveDocumentTabs()
-    {
-        var book = Session.BookFor( State.ActiveSide );
-        if ( book is null )
-            return;
-        var rendering = _rendering;
-        _rendering = true;
-        try
-        {
-            var documents = State.OpenDocumentPathsFor( State.ActiveSide, book );
-            var existing = DocumentTabs.Items.OfType<TabItem>().Select( t => t.Tag ).OfType<DocumentLocation>().ToArray();
-            if ( existing.Length != documents.Count || existing.Where( ( l, i ) => l.Side != State.ActiveSide || l.Path != documents[ i ] ).Any() )
-            {
-                DocumentTabs.Items.Clear();
-                foreach ( var path in documents )
-                {
-                    DocumentTabs.Items.Add( DocumentTab( State.ActiveSide, path ) );
-                }
-            }
-            DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault( t => t.Tag is DocumentLocation l && l.Path == State.ActivePath );
-        }
-        finally
-        {
-            _rendering = rendering;
-        }
-        UpdateDocumentTabStates();
-    }
-
     private void QueueSelectedChange()
     {
         CancelSynchronization();

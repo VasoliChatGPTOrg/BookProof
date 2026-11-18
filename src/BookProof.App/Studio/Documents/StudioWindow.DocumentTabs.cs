@@ -11,6 +11,37 @@ public sealed partial class StudioWindow
 
     internal Task DocumentTabActionTask { get; private set; } = Task.CompletedTask;
 
+    private void UpdateActiveDocumentTabs()
+    {
+        var side = State.ActiveSide;
+        var paths = Session.BookFor( side ) is { } book ? State.OpenDocumentPathsFor( side, book ) : [];
+        var existing = DocumentTabs.Items.OfType<TabItem>().ToArray();
+        var existingPaths = existing.Select( tab => tab.Tag is DocumentLocation location && location.Side == side ? location.Path : null );
+        var rendering = _rendering;
+        _rendering = true;
+        try
+        {
+            if ( !existingPaths.SequenceEqual( paths ) )
+            {
+                var byLocation = existing.Where( tab => tab.Tag is DocumentLocation ).ToDictionary( tab => ( DocumentLocation ) tab.Tag! );
+                DocumentTabs.Items.Clear();
+                foreach ( var path in paths )
+                {
+                    var location = new DocumentLocation( side, path );
+                    DocumentTabs.Items.Add( byLocation.GetValueOrDefault( location ) ?? DocumentTab( location ) );
+                }
+            }
+
+            DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault( tab =>
+                tab.Tag is DocumentLocation location && location.Side == side && location.Path == State.ActivePath );
+        }
+        finally
+        {
+            _rendering = rendering;
+        }
+        UpdateDocumentTabStates();
+    }
+
     private void AttachDocumentTabActions()
     {
         AddHandler( KeyDownEvent,
@@ -53,19 +84,26 @@ public sealed partial class StudioWindow
         };
         tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = !FileWriteInProgress && !_closingDocument;
         AttachDocumentTabOrdering( tab, location );
+        Button? closeButton = null;
+        async void CloseButtonClicked( object? sender, RoutedEventArgs args )
+        {
+            args.Handled = true;
+            DocumentTabActionTask = CloseDocumentTabAsync( location );
+            await DocumentTabActionTask;
+        }
         tab.TemplateApplied += ( _, e ) =>
         {
-            if ( e.NameScope.Find( "CloseDocumentButton" ) is not Button button )
+            if ( closeButton is not null )
+            {
+                closeButton.Click -= CloseButtonClicked;
+            }
+            closeButton = e.NameScope.Find( "CloseDocumentButton" ) as Button;
+            if ( closeButton is not { } button )
                 return;
             button.Content = Glyph( "close" );
             AutomationProperties.SetName( button, UiText.Format( UiText.CloseDocument2, location.Side, location.Path ) );
             ToolTip.SetTip( button, UiText.Format( UiText.Close, location.Path ) );
-            button.Click += async ( _, args ) =>
-            {
-                args.Handled = true;
-                DocumentTabActionTask = CloseDocumentTabAsync( location );
-                await DocumentTabActionTask;
-            };
+            button.Click += CloseButtonClicked;
         };
     }
 
@@ -117,34 +155,8 @@ public sealed partial class StudioWindow
                     return;
                 }
             }
-            var paths = State.OpenDocumentPathsFor( location.Side, book ).ToList();
-            var index = paths.IndexOf( location.Path );
-            if ( index < 0 )
+            if ( session.BookFor( location.Side ) is not { } current || !State.CloseOpenDocument( current, location ) )
                 return;
-            paths.RemoveAt( index );
-            State.OpenDocuments[ location.Side ] = paths;
-            if ( State.ActiveResources.GetValueOrDefault( location.Side ) == location.Path )
-            {
-                State.ActiveResources.Remove( location.Side );
-            }
-
-            foreach ( var readings in new[] { State.ReadingResources, State.CodeReadingResources, State.DesignReadingResources } )
-            {
-                if ( readings.GetValueOrDefault( location.Side ) == location.Path )
-                {
-                    readings.Remove( location.Side );
-                }
-            }
-
-            if ( State.ActiveSide == location.Side && State.ActivePath == location.Path )
-            {
-                State.ActivePath = paths.Count == 0 ? null : paths[ Math.Min( index, paths.Count - 1 ) ];
-            }
-
-            if ( State.ActiveSide == location.Side && State.ActivePath is { } next )
-            {
-                State.ActiveResources[ location.Side ] = next;
-            }
 
             _focusRestoredDocument = true;
             await RefreshLiveAsync( false );
@@ -169,20 +181,16 @@ public sealed partial class StudioWindow
             ( UiText.DiscardThisDraft, "discard" ),
             fixedHeight: true ).ShowDialog<string>( this );
 
-    internal Task MoveDocumentTabAsync( DocumentLocation location, int direction )
-    {
-        if ( Session.BookFor( location.Side ) is not { } book )
-            return Task.CompletedTask;
-        var paths = State.OpenDocumentPathsFor( location.Side, book );
-        return ReorderDocumentTabAsync( location, paths.ToList().IndexOf( location.Path ) + direction );
-    }
+    internal Task MoveDocumentTabAsync( DocumentLocation location, int direction ) =>
+        ReorderDocumentTabAsync( location, direction, relative: true );
 
-    internal Task ReorderDocumentTabAsync( DocumentLocation location, int index )
+    internal Task ReorderDocumentTabAsync( DocumentLocation location, int position, bool relative = false )
     {
         if ( FileWriteInProgress || _closingDocument || Session.BookFor( location.Side ) is not { } book )
             return Task.CompletedTask;
         var paths = State.OpenDocumentPathsFor( location.Side, book ).ToList();
         var old = paths.IndexOf( location.Path );
+        var index = relative ? old + position : position;
         if ( old < 0 || index < 0 || index >= paths.Count || old == index )
             return Task.CompletedTask;
         CaptureWorkspaceReading();
