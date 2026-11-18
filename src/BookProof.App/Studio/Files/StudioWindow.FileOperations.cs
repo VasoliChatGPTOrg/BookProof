@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
     private EditingSession? _observedSession;
     private readonly InputGate _inputGate = new();
     private string? _saveFailure, _exportFailure;
-    private bool _exportingRevision, _exportValidationBlocked;
+    private bool _exportingRevision;
 
     private bool FileWriteInProgress => _savingProject || _exportingRevision || _exportingReport;
 
@@ -33,7 +33,6 @@ public sealed partial class StudioWindow
         _observedSession = Session;
         Session.Changed += OnFileSessionChanged;
         _saveFailure = _exportFailure = null;
-        _exportValidationBlocked = false;
         _analysis.Clear();
         _reportFailure = null;
         CancelSourceNavigation();
@@ -89,9 +88,9 @@ public sealed partial class StudioWindow
         if ( Session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
             return "Fix or discard the invalid draft in " + invalid.Path + " before " + ( id == "save" ? "saving." : "exporting." );
         if ( id == "export" && !Session.HasDrafts && _analysis.Validation.Failure is not null )
-            return "Validation failed. Run Validation after correcting the profile/input: " + _analysis.Validation.Failure;
-        if ( id == "export" && !Session.HasDrafts && _exportValidationBlocked && Session.Project.Profile.BlockExportOnErrors )
-            return "Export blocked by validation errors. Open Validation to review the committed revision.";
+            return UiText.Format( UiText.ValidationExportRetryRequired, _analysis.Validation.Failure );
+        if ( id == "export" && !Session.HasDrafts && _analysis.Validation.BlocksExport( Session.Project.Profile ) )
+            return UiText.ValidationExportBlocked;
         return null;
     }
 
@@ -145,6 +144,11 @@ public sealed partial class StudioWindow
         }
     }
 
+    private string?[] ProtectedFileInputs() => [
+        Session.Project.Before?.SourcePath, Session.Project.After?.SourcePath, _livePdfSourcePath,
+        _liveProjectPath, Session.Project.CompatibilitySourcePath
+    ];
+
     private IDisposable LockFileInputs()
     {
         CancelSynchronization();
@@ -182,14 +186,7 @@ public sealed partial class StudioWindow
         try
         {
             var book = Session.Project.After ?? throw new InvalidOperationException( UiText.OpenARevisionEPUBFirst );
-            var protectedPaths = new[]
-            {
-                Session.Project.Before?.SourcePath,
-                book.SourcePath,
-                _livePdfSourcePath,
-                _liveProjectPath,
-                Session.Project.CompatibilitySourcePath
-            };
+            var protectedPaths = ProtectedFileInputs();
             EpubExport.ValidateDestination( book, path, protectedPaths );
             await Session.ApplyDraftsAsync();
             book = Session.Project.After!;
@@ -197,10 +194,10 @@ public sealed partial class StudioWindow
             var check = _analysis.Validation;
             if ( check.Failure is not null )
             {
-                throw new InvalidOperationException( "Validation failed: " + check.Failure );
+                throw new InvalidOperationException( UiText.Format( UiText.ValidationFailedError, check.Failure ) );
             }
 
-            if ( Session.Project.Profile.BlockExportOnErrors && check.Issues.Any( issue => issue.Severity == "Error" ) )
+            if ( check.BlocksExport( Session.Project.Profile ) )
             {
                 throw new InvalidOperationException( UiText.ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe );
             }
@@ -521,7 +518,7 @@ public sealed partial class StudioWindow
     internal Task FileBlockNavigationTask { get; private set; } = Task.CompletedTask;
 
     private string? BlockingFileIssue() => Session.Buffers.Any( buffer => buffer.Modified && buffer.Diagnostic is not null ) ? FileCommandUnavailable( "save" ) :
-        Session.Project.After is not null && !Session.HasDrafts && ( _analysis.Validation.Failure is not null || _exportValidationBlocked && Session.Project.Profile.BlockExportOnErrors ) ? FileCommandUnavailable( "export" ) : null;
+        Session.Project.After is not null && !Session.HasDrafts && _analysis.Validation.BlocksExport( Session.Project.Profile ) ? FileCommandUnavailable( "export" ) : null;
 
     private Task ShowFileBlockAsync( string reason ) => FileBlockNavigationTask = ShowFileBlockCoreAsync( reason );
 
@@ -550,7 +547,7 @@ public sealed partial class StudioWindow
                     GlobalStatus.Text = UiText.TheDraftChangedWhileOpeningItsErrorRetrySave;
                 }
             }
-            else if ( ( _analysis.Validation.Issues.FirstOrDefault( row => row.Severity == "Error" && row.Source is not null ) ?? _analysis.Validation.Issues.FirstOrDefault( row => row.Severity == "Error" ) ) is { } problem )
+            else if ( _analysis.Validation.FirstError is { } problem )
             {
                 this.FindControl<ComboBox>( "StudioProblemFilter" )!.SelectedIndex = 1;
                 this.FindControl<ListBox>( "StudioProblems" )!.SelectedItem = problem;
@@ -595,11 +592,8 @@ public sealed partial class StudioWindow
         }
 
         var version = typeof( App ).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? typeof( App ).Assembly.GetName().Version?.ToString() ?? "unknown";
-        return _analysis.Validation.Report.Export( version,
-            Session.ChangeVersion,
-            !ReferenceEquals( _analysis.Validation.Revision, Session.Project.After ) || !ReferenceEquals( _analysis.Validation.Original, Session.Project.Before ),
-            _analysis.Validation.Profile != ValidationProfileKey(),
-            Session.Buffers );
+        var state = _analysis.StateFor( Session );
+        return _analysis.Validation.Report.Export( version, Session.ChangeVersion, state.ContentChanged, state.ProfileChanged, Session.Buffers );
     }
 
     private async Task ExportValidationReportAsync()
@@ -624,14 +618,7 @@ public sealed partial class StudioWindow
         }
 
         var report = CreateValidationReport();
-        var inputs = new[]
-        {
-            Session.Project.Before?.SourcePath,
-            Session.Project.After?.SourcePath,
-            _livePdfSourcePath,
-            _liveProjectPath,
-            Session.Project.CompatibilitySourcePath
-        };
+        var inputs = ProtectedFileInputs();
         ValidationReportExport.ValidateDestination( path, inputs );
         _exportingReport = true;
         _reportFailure = null;

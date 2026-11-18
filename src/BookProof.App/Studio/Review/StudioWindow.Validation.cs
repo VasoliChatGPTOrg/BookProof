@@ -1,83 +1,55 @@
-using Avalonia.Automation;
-
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private const string ValidationStaleClass = "studio-validation-stale";
+    private const int ValidationScopeInset = 8;
     private readonly ReviewAnalysis _analysis;
+    private TextBlock _validationScope = null!;
+    private TextBlock _inspectorValidation = null!;
 
     private string ValidationProfileKey() => Session.Project.Profile.ToJson();
 
     private void RenderValidationState()
     {
         _problems.Show( _analysis.Validation, Session.Project.After is not null );
-        _exportValidationBlocked = _analysis.Validation.Failure is not null || _analysis.Validation.Issues.Any( issue => issue.Severity == "Error" );
         UpdateValidationStatus();
     }
 
     private void UpdateValidationStatus()
     {
         UpdateSourceDiagnostics();
-        var caption = this.FindControl<TextBlock>( "StudioValidationScope" )!;
-        var summary = this.FindControl<TextBlock>( "StudioInspectorValidation" )!;
-        string text, shortText;
-        var stale = false;
-        if ( Session.Project.After is null )
-        {
-            text = "No revision validated.";
-            shortText = "Open a revision to validate it.";
-        }
-        else if ( _analysis.Validation.Failure is not null )
-        {
-            text = "Validation failed · results unavailable · " + _analysis.Validation.Failure;
-            shortText = "Validation failed · results unavailable";
-            stale = true;
-        }
-        else if ( _analysis.Validation.Version < 0 )
-        {
-            text = "Revision not validated yet.";
-            shortText = "Validation pending";
-            stale = true;
-        }
-        else
-        {
-            var errors = _analysis.Validation.Issues.Count( i => i.Severity == "Error" );
-            var warnings = _analysis.Validation.Issues.Count( i => i.Severity == "Warning" );
-            var scope = _analysis.Validation.Original is null ? "Committed revision" : "Committed revision + original semantic audit";
-            text = $"{scope} · project version {_analysis.Validation.Version} · {errors} errors · {warnings} warnings";
-            shortText = $"{errors} errors · {warnings} warnings";
-            var pending = Session.Buffers.Where( b => b.Modified ).ToArray();
-            if ( pending.Length > 0 )
-            {
-                var invalid = pending.Count( b => b.Error is not null );
-                text += $" · Drafts not validated ({pending.Length} pending" + ( invalid > 0 ? $", {invalid} invalid" : "" ) + ")";
-                shortText = "Drafts not validated · last committed check: " + shortText;
-                stale = true;
-            }
-            else if ( !ReferenceEquals( _analysis.Validation.Revision, Session.Project.After ) || !ReferenceEquals( _analysis.Validation.Original, Session.Project.Before ) || _analysis.Validation.Profile != ValidationProfileKey() )
-            {
-                text += " · Stale results; run Validation";
-                shortText = "Stale results · run Validation";
-                stale = true;
-            }
-        }
-        if ( Session.Project.After is not null )
-        {
-            text += " · BookProof internal checks · EPUBCheck not run";
-        }
-
-        caption.Text = text;
-        summary.Text = shortText;
-        ToolTip.SetTip( caption, text );
-        ToolTip.SetTip( summary, text );
-        AutomationProperties.SetName( caption, text );
-        AutomationProperties.SetName( summary, shortText );
-        caption.Classes.Set( "studio-validation-stale", stale );
-        summary.Classes.Set( "studio-validation-stale", stale );
-        var global = Session.Project.After is null ? "Validation: no revision" : _analysis.Validation.Failure is not null ? "Validation failed" : _analysis.Validation.Version < 0 ? "Validation pending" : Session.HasDrafts ? "Drafts unvalidated" : stale ? "Validation stale" : shortText;
-        _globalValidationText.Text = global;
-        _globalValidationText.Classes.Set( "studio-validation-stale", stale );
-        var help = text + ". Activate to validate committed content and open Validation. Pending drafts are retained and are not included in this check.";
-        Describe( ValidationStatus, "Validation: " + global, help );
+        var status = ValidationStatusText.Describe( _analysis.StateFor( Session ) );
+        ApplyValidationLabel( _validationScope, status.Detail, status.Stale );
+        ApplyValidationLabel( _inspectorValidation, status.Summary, status.Stale );
+        ApplyValidationLabel( _globalValidationText, status.Global, status.Stale );
+        Describe( ValidationStatus, UiText.Format( UiText.ValidationStatusName, status.Global ), status.Help );
     }
+
+    private static void ApplyValidationLabel( TextBlock label, string text, bool stale )
+    {
+        label.Text = text;
+        Describe( label, text );
+        label.Classes.Set( ValidationStaleClass, stale );
+    }
+
+    private TextBlock BuildValidationScope() => _validationScope = Named( "StudioValidationScope", new TextBlock
+    {
+        Text = UiText.NoRevisionValidated,
+        TextWrapping = TextWrapping.Wrap,
+        Margin = new Thickness( ValidationScopeInset ),
+        Classes = { "studio-muted" }
+    } );
+
+    private Control BuildValidationInspector() => new Expander
+    {
+        Header = UiText.Validation,
+        IsExpanded = true,
+        Content = _inspectorValidation = Named( "StudioInspectorValidation", new TextBlock
+        {
+            Text = UiText.OpenARevisionToValidateIt,
+            TextWrapping = TextWrapping.Wrap,
+            Classes = { "studio-muted" }
+        } )
+    };
 }

@@ -484,17 +484,7 @@ public sealed partial class StudioWindow : Window
             }
         } );
         stack.Children.Add( tabs );
-        stack.Children.Add( new Expander
-        {
-            Header = UiText.Validation,
-            IsExpanded = true,
-            Content = Named( "StudioInspectorValidation", new TextBlock
-            {
-                Text = UiText.OpenARevisionToValidateIt,
-                TextWrapping = TextWrapping.Wrap,
-                Classes = { "studio-muted" }
-            } )
-        } );
+        stack.Children.Add( BuildValidationInspector() );
         stack.Children.Add( BuildPdfInspector() );
         return Surface( new ScrollViewer
         {
@@ -548,18 +538,7 @@ public sealed partial class StudioWindow : Window
                     VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                     Content = new StackPanel
                     {
-                        Children =
-                        {
-                            Named( "StudioValidationScope", new TextBlock
-                        {
-                            Text = UiText.NoRevisionValidated,
-                TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness( 8 ),
-                Classes = { "studio-muted" }
-                        } ),
-            BuildSourceDiagnostics(),
-            problems
-                        }
+                        Children = { BuildValidationScope(), BuildSourceDiagnostics(), problems }
                     }
                 } )
         } );

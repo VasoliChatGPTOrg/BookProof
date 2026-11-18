@@ -1,3 +1,4 @@
+using static BookProof.Core.InspectionRow;
 using System.Text.Json;
 
 namespace BookProof.Core;
@@ -34,6 +35,10 @@ public sealed record ValidationReportDocument( int SchemaVersion,
 /// <summary>Frozen semantic validation data, independent of controls and comparison decorations.</summary>
 public sealed class ValidationReportSnapshot
 {
+    private const int SchemaVersion = 1;
+    private const string EngineName = "BookProof internal checks";
+    private const string RevisionScope = "Committed revision";
+    private const string AuditedScope = "Committed revision + original semantic audit";
     private readonly string _revision, _scope;
     private readonly string? _original, _failure;
     private readonly long _version;
@@ -45,12 +50,12 @@ public sealed class ValidationReportSnapshot
     {
         _revision = revision.Name;
         _original = original?.Name;
-        _scope = original is null ? "Committed revision" : "Committed revision + original semantic audit";
+        _scope = original is null ? RevisionScope : AuditedScope;
         _version = version;
         _failure = failure;
         _validatedAt = validatedAt.ToUniversalTime();
         _profile = JsonSerializer.SerializeToElement( profile, ValidationProfile.JsonOptions );
-        _findings = Array.AsReadOnly( findings.Where( row => row.Category == "Issues" || row.Category == "Changes" && row.Severity != "Info" )
+        _findings = Array.AsReadOnly( findings.Where( row => row.Category == IssueCategory || row.Category == ChangeCategory && row.Severity != InformationSeverity )
             .Select( row => new ValidationReportFinding( row.Category, row.Name, row.Severity, row.Value, row.Location, row.Detail ) ).ToArray() );
     }
 
@@ -60,9 +65,9 @@ public sealed class ValidationReportSnapshot
     public ValidationReportDocument Export( string applicationVersion, long currentVersion, bool contentChanged, bool profileChanged, IEnumerable<SourceBuffer> buffers, DateTimeOffset? generatedAt = null )
     {
         var drafts = Array.AsReadOnly( buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).Select( buffer => new ValidationReportDraft( buffer.Path, buffer.Revision, buffer.Error is not null ) ).ToArray() );
-        return new( 1,
+        return new( SchemaVersion,
             applicationVersion,
-            "BookProof internal checks",
+            EngineName,
             false,
             _validatedAt,
             ( generatedAt ?? DateTimeOffset.UtcNow ).ToUniversalTime(),
@@ -73,8 +78,8 @@ public sealed class ValidationReportSnapshot
             _profile,
             _failure is null,
             _failure,
-            _findings.Count( finding => finding.Severity == "Error" ),
-            _findings.Count( finding => finding.Severity == "Warning" ),
+            _findings.Count( finding => finding.Severity == ErrorSeverity ),
+            _findings.Count( finding => finding.Severity == WarningSeverity ),
             new( currentVersion, contentChanged, profileChanged, drafts ),
             _findings );
     }

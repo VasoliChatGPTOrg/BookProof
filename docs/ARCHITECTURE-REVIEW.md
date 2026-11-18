@@ -5,7 +5,7 @@ The original review judged domain boundaries stronger than
 UI ownership, with moderate overall health (approximately 6/10 by engineering
 judgment). Its historical assessment remains in that commit. This follow-up
 records implemented changes and remaining debt without completing backlog feature IDs.
-The current continuation starts from `0a56041`: configuration, localization, status presentation and source organization.
+The current continuation starts from `7bde2ae`: validation ownership, currency and presentation.
 **The requested 20% application-code reduction has not been achieved.**
 Explicit ownership, validation, localization resources and generated accessors add
 code/data. Removing duplication has not offset that addition. No feature removal, minification or source relocation
@@ -32,9 +32,10 @@ is counted as a reduction.
 | Source analysis | Folding and matching accept a theme host and update callback instead of StudioWindow. LatestOperation replaces a second cancellation/generation implementation; superseded or disposed work cannot publish. |
 | Shared presentation | Basic control builders no longer depend on the Window. Shared helpers replace 31 repeated accessibility descriptions without changing their text. A semantic compiler scan removed 54 unused imports; explicit interface implementations were retained. |
 | Configuration and DI | A per-workspace composition root injects analysis, search, native PDF cache and validated options. Embedded defaults support a standalone EXE; an optional adjacent JSON file overrides individual values. Startup rejects invalid dimensions, timing and render limits. |
-| Status presentation | DocumentStatusText formats document/PDF identity, draft/read-only/error state, comparison guidance, encoding and caret/analysis status. The Window updates controls and command state; formatting never mutates source data. |
-| Localization | 529 neutral English RESX entries supply static UI text, command metadata and status/error templates. Generated typed accessors are checked for drift. ResourceManager provides culture fallback; legacy dynamic messages remain open. |
-| Source organization | App components use module namespaces; Window partials use seven functional subfolders. Core files are grouped by domain while preserving public namespaces. No source folder has more than nine C# files; CI guards a twelve-file maximum. Physical moves do not establish new architectural boundaries. |
+| Status presentation | DocumentStatusText and ValidationStatusText format localized identity/status data. Typed validation phases preserve missing/failed/pending/draft/stale priority; the Window only updates its owned controls. Problem filtering and icons depend on typed severity, never translated labels. |
+| Validation ownership | ValidationCheck freezes one findings enumeration and caches counts. A shared export-blocking rule and first-error selection replace repeated queries and the mutable export-block flag. Analysis currency checks resource, document and metadata revisions for both navigation and JSON reports, including same-instance edits. Live checks stream against captured stamps without allocating replacement arrays. |
+| Localization | 564 neutral English RESX entries supply static UI text, command metadata and status/error templates. Generated typed accessors are checked for drift. ResourceManager provides culture fallback; legacy dynamic messages remain open. |
+| Source organization | App components use module namespaces; Window partials use seven functional subfolders. Core files are grouped by domain while preserving public namespaces. No source folder has more than ten C# files; CI guards a twelve-file maximum. Physical moves do not establish new architectural boundaries. |
 | Shared imports | Four UI framework/domain imports removed 187 repeated directives earlier. Module imports now expose the grouped desktop components; native editor aliases remain explicit. |
 | Modern C# | Semantic null-check modernization preserves supported equality behavior. Ordinary property storage already uses `field`; Avalonia styled-property accessors retain GetValue/SetValue for bindings and themes. Crash report construction uses raw interpolation with stable diagnostic field constants and preserves exact exception text. |
 | Shared policy | Completion and structural edits share phrasing-element classification. Regex timeouts, suggestion limits, source-analysis bounds and PDF rendering/cache limits are named in their owning components. One PDF input-size check replaces three copies; policy values remain unchanged. |
@@ -54,22 +55,24 @@ Run `python3 scripts/measure_codebase.py --baseline 9c505b3`; pass `--dotnet` or
 `BOOKPROOF_DOTNET` when required. Tests prove that descriptive names and minification
 do not reduce tokens, and externalized resources/configuration stay in scope.
 
-| Application metric | Original `9c505b3` | Previous `0a56041` | Current |
+| Application metric | Original `9c505b3` | Previous `7bde2ae` | Current |
 |---|---:|---:|---:|
-| Total syntax tokens | 162,485 | 162,598 | 181,348 |
-| C#/AXAML tokens | 162,485 | 162,598 | 171,170 |
-| RESX/configuration tokens | 0 | 0 | 10,178 |
-| Nonblank source/data lines | 10,537 | 22,043 | 24,503 |
-| 95th-percentile tokens/code line | 46 | 25 | 24 |
+| Total syntax tokens | 162,485 | 181,348 | 183,172 |
+| C#/AXAML tokens | 162,485 | 171,170 | 172,329 |
+| RESX/configuration tokens | 0 | 10,178 | 10,843 |
+| Nonblank source/data lines | 10,537 | 24,503 | 24,751 |
+| 95th-percentile tokens/code line | 46 | 24 | 24 |
 | Maximum tokens/code line | 141 | 97 | 97 |
-| Code lines above 40 tokens | 769 | 227 | 235 |
+| Code lines above 40 tokens | 769 | 235 | 228 |
 
-This continuation adds 18,750 tokens (11.53%); 10,178 are the explicitly included
-localization/configuration definitions. C#/AXAML adds 8,572 tokens, including typed
-resource accessors and configuration/lifetime code. The total is 11.61% above the
-original baseline. **The 20% reduction target remains unmet.** Better boundaries
-and readability do not imply a size reduction. No implementation is moved outside
-the measured scope, and formatting/identifier shortening receive no credit.
+This continuation adds 1,824 tokens (1.01%): 1,159 C#/AXAML and 665 resource tokens.
+Immutable findings, typed validation phases and localized dynamic status templates
+add explicit code/data while removing duplicated checks, severity mapping and a
+mutable blocking flag. Shared input-path collection replaces duplicate export lists.
+The total is 12.73% above the original baseline. **The 20% reduction target remains
+unmet.** Better boundaries and a stale-result bug fix do not imply size reduction.
+No implementation is moved outside the measured scope, and formatting/identifier
+shortening receive no credit.
 
 ## Style and toolchain
 
@@ -102,8 +105,8 @@ inputs and cancellable asynchronous operations. C# 15 includes useful earlier
 features; language novelty alone is not a reason to rewrite a working abstraction.
 
 Find/Problems presentation state, primitive builders and document-view resource
-ownership are extracted from the Window. Runtime FindControl sites remain at 102
-(down from 137 before the panel extraction). Document rendering/workflow policy
+ownership are extracted from the Window. Runtime FindControl sites are reduced from 97 to 95 through owned validation
+labels; the earlier panel extraction had reduced them from 137 to 102. Document rendering/workflow policy
 and mutable compatibility APIs still need work.
 Previous clone measurements remain in the historical commits; formatting changes
 make physical-line comparisons to those snapshots unsuitable as size evidence.
@@ -127,6 +130,9 @@ previous commits; they are not current benchmark guarantees.
 - [x] Extract document-status formatting, localize the migrated UI text and preserve styled-property behavior.
 - [x] Distinguish ternary/namespace colons and separate working members/accessors in the formatter.
 - [x] Group source files by responsibility without moving implementation outside measurements.
+- [x] Unify validation phases, immutable finding counts, export blocking and source currency.
+- [x] Reject same-instance stale findings and mark their exported reports stale without altering drafts.
+- [x] Separate localized validation/problem presentation from raw severity contracts.
 - [ ] Finish the legacy literal/policy audit: dynamic validation/synchronization messages,
   remaining domain diagnostics, command/control IDs and view/persistence geometry still need
   localization, typed models or appropriately scoped named constants. Do not localize
@@ -141,7 +147,7 @@ previous commits; they are not current benchmark guarantees.
   captured maps are now immutable; document editing still uses the explicit replacement API.
 - [ ] Replace remaining runtime control-name wiring and private-reflection test
   access where a focused component boundary is introduced. This round does not
-  claim that the remaining 102 FindControl sites or all test internals have been removed.
+  claim that all remaining FindControl sites or all test internals have been removed.
 - [ ] Profile larger real-world books. Input capture still serializes dirty DOMs
   and copies changed resources synchronously before background analysis.
 
@@ -151,7 +157,7 @@ preservation contracts, not the absence of all architectural debt.
 
 ## Verification
 
-The strict C# 15 Release build passes without warnings/errors: 135 Core, 234
+The strict C# 15 Release build passes without warnings/errors: 138 Core, 236
 native GUI, 4 packaging and 23 CI policy/measurement/style checks pass, along with
 the formatter, runner parser, actionlint, icons and generated checklist. An isolated
 compiler-policy probe rejects an intentional nullable dereference as CS8602
@@ -159,7 +165,7 @@ in an isolated project importing the shared props. All 498 local Markdown links 
 The earlier projection-only round also compared the `ae92b36` implementation in
 624 combinations: text, tokens, styled segments, blocks, pages, reference maps and
 annotations match. The committed regression exercises all 24 scope/option combinations.
-A self-contained Linux single-file publish passes distribution verification from a
+The preceding configuration round verified a self-contained Linux single-file publish from a
 directory containing only the executable, including DI/defaults, UI resources,
 bundled samples/font/licenses and native PDF rendering. This does not establish
 Windows execution verification for this source. Source/CI references are in the checkpoint. Documentation remains

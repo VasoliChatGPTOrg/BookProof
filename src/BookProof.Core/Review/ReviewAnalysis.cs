@@ -1,15 +1,6 @@
-namespace BookProof.Core;
+using static BookProof.Core.InspectionRow;
 
-public sealed record ValidationCheck( Book? Revision = null,
-    Book? Original = null,
-    string? Profile = null,
-    long Version = - 1,
-    InspectionRow[]? Findings = null,
-    string? Failure = null,
-    ValidationReportSnapshot? Report = null )
-{
-    public InspectionRow[] Issues => Findings ?? [];
-}
+namespace BookProof.Core;
 
 public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null )
 {
@@ -21,6 +12,15 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             book?.Metadata.ToArray() ?? [] );
 
         internal bool Matches( BookStamp? other ) => other is not null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
+
+        internal bool MatchesCurrent( Book? book )
+        {
+            if ( !ReferenceEquals( Book, book ) )
+                return false;
+            if ( book is null )
+                return true;
+            return Resources == book.Resources.Revision && Documents.SequenceEqual( book.AllDocuments.Select( document => ( document, document.Revision ) ) ) && Metadata.SequenceEqual( book.Metadata );
+        }
     }
 
     private BookStamp? _original, _revision;
@@ -38,7 +38,23 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     public int ComparisonRuns { get; private set; }
     public int ValidationRuns { get; private set; }
 
-    public bool IsComparisonCurrent( ReviewProject project ) => Comparison is not null && project.Options == _options && BookStamp.Capture( project.Before ).Matches( _original ) && BookStamp.Capture( project.After ).Matches( _revision );
+    public bool IsComparisonCurrent( ReviewProject project ) => Comparison is not null && project.Options == _options && IsContentCurrent( project );
+
+    public bool IsContentCurrent( ReviewProject project ) => _original?.MatchesCurrent( project.Before ) == true && _revision?.MatchesCurrent( project.After ) == true;
+
+    public bool IsFindingCurrent( ReviewProject project, InspectionRow finding ) => IsContentCurrent( project ) &&
+        Validation.Profile == project.Profile.ToJson() && Validation.Issues.Any( current => ReferenceEquals( current, finding ) );
+
+    public ValidationState StateFor( EditingSession session )
+    {
+        var drafts = session.Buffers.Where( buffer => buffer.Modified ).ToArray();
+        return new( Validation,
+            session.Project.After is not null,
+            !IsContentCurrent( session.Project ),
+            Validation.Profile != session.Project.Profile.ToJson(),
+            drafts.Length,
+            drafts.Count( buffer => buffer.Error is not null ) );
+    }
 
     public void Clear()
     {
@@ -136,7 +152,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             _worker.Release();
         }
         ct.ThrowIfCancellationRequested();
-        if ( generation != _generation || !before.Matches( BookStamp.Capture( project.Before ) ) || !after.Matches( BookStamp.Capture( project.After ) ) || profile != project.Profile.ToJson() || options != project.Options )
+        if ( generation != _generation || !before.MatchesCurrent( project.Before ) || !after.MatchesCurrent( project.After ) || profile != project.Profile.ToJson() || options != project.Options )
             return false;
         Comparison = computed.comparison;
         Validation = computed.validation;
@@ -160,7 +176,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
 
     public static IEnumerable<InspectionRow> Inspect( ReviewProject project )
     {
-        var findings = Inspector.Inspect( project.After!, project.Profile ).Where( row => row.Category == "Issues" );
-        return project.Before is null ? findings : findings.Concat( Inspector.CompareSemantics( project.Before, project.After! ).Where( row => row.Severity != "Info" ) );
+        var findings = Inspector.Inspect( project.After!, project.Profile ).Where( row => row.Category == IssueCategory );
+        return project.Before is null ? findings : findings.Concat( Inspector.CompareSemantics( project.Before, project.After! ).Where( row => row.Severity != InformationSeverity ) );
     }
 }

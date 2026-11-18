@@ -19,6 +19,8 @@ internal static partial class UiText
 
     internal static string AllParagraphStyles => Get();
 
+    internal static string AllSeverities => Get();
+
     internal static string AppAppearance => Get();
 
     internal static string Appearance => Get();
@@ -128,6 +130,10 @@ internal static partial class UiText
     internal static string CollectingLocalXHTMLSuggestions => Get();
 
     internal static string Column => Get();
+
+    internal static string CommittedRevision => Get();
+
+    internal static string CommittedRevisionAudit => Get();
 
     internal static string Compare => Get();
 
@@ -259,6 +265,10 @@ internal static partial class UiText
 
     internal static string EntireEpub => Get();
 
+    internal static string ErrorLabel => Get();
+
+    internal static string ErrorsFilter => Get();
+
     internal static string ExistingLangAndXmlLangDisagreeApplyingATag => Get();
 
     internal static string ExistingPDFCalibrationAnchors => Get();
@@ -375,6 +385,8 @@ internal static partial class UiText
 
     internal static string InspectorPanel => Get();
 
+    internal static string InternalValidationSuffix => Get();
+
     internal static string InvalidConfiguration => Get();
 
     internal static string InvalidDraft => Get();
@@ -490,6 +502,8 @@ internal static partial class UiText
     internal static string NoPdf => Get();
 
     internal static string NoRevisionValidated => Get();
+
+    internal static string NoRevisionValidatedCounts => Get();
 
     internal static string NoSelectedChange => Get();
 
@@ -713,6 +727,8 @@ internal static partial class UiText
 
     internal static string RevisionEPUBOpenARevisionFirst => Get();
 
+    internal static string RevisionNotValidatedYet => Get();
+
     internal static string Ruler => Get();
 
     internal static string RunFindInTheCurrentSessionBeforeReplacing => Get();
@@ -885,6 +901,10 @@ internal static partial class UiText
 
     internal static string Stylesheet => Get();
 
+    internal static string SuggestionLabel => Get();
+
+    internal static string SuggestionsFilter => Get();
+
     internal static string Sync => Get();
 
     internal static string SyncGroupOriginalRevision => Get();
@@ -1017,15 +1037,61 @@ internal static partial class UiText
 
     internal static string Validation => Get();
 
+    internal static string ValidationActivationHelp => Get();
+
+    internal static string ValidationBookWideLocation => Get();
+
+    internal static string ValidationCommittedDetail => Get();
+
+    internal static string ValidationCounts => Get();
+
+    internal static string ValidationDraftSummary => Get();
+
+    internal static string ValidationDraftsUnvalidated => Get();
+
+    internal static string ValidationExportBlocked => Get();
+
+    internal static string ValidationExportRetryRequired => Get();
+
+    internal static string ValidationFailed => Get();
+
+    internal static string ValidationFailedDetail => Get();
+
+    internal static string ValidationFailedError => Get();
+
+    internal static string ValidationFailedSummary => Get();
+
+    internal static string ValidationInvalidDraftsSuffix => Get();
+
+    internal static string ValidationNoRevision => Get();
+
     internal static string ValidationPanel => Get();
 
     internal static string ValidationPending => Get();
+
+    internal static string ValidationPendingDraftsSuffix => Get();
+
+    internal static string ValidationProblemCounts => Get();
+
+    internal static string ValidationProblemDescription => Get();
 
     internal static string ValidationProblemIsStaleRunValidationAndSelectThe => Get();
 
     internal static string ValidationProblems => Get();
 
+    internal static string ValidationProblemsHelp => Get();
+
+    internal static string ValidationRule => Get();
+
     internal static string ValidationSourceChangedRunValidationBeforeNavigatingThisFinding => Get();
+
+    internal static string ValidationStale => Get();
+
+    internal static string ValidationStaleSuffix => Get();
+
+    internal static string ValidationStaleSummary => Get();
+
+    internal static string ValidationStatusName => Get();
 
     internal static string VerifySelectedChange => Get();
 
@@ -1046,6 +1112,10 @@ internal static partial class UiText
     internal static string WaitForTheFileWriteBeforeReplacingTheSource => Get();
 
     internal static string WaitForTheReportExportBeforeSavingAProject => Get();
+
+    internal static string WarningLabel => Get();
+
+    internal static string WarningsFilter => Get();
 
     internal static string Workspace => Get();
 

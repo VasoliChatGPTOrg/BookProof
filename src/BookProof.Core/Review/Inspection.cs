@@ -1,3 +1,4 @@
+using static BookProof.Core.InspectionRow;
 using System.Collections;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -230,8 +231,26 @@ public sealed class ValidationProfile
     };
 }
 
-public sealed record InspectionRow( string Category, string Name, string Value, string Location, string Severity = "Info", string Detail = "" )
+public enum FindingLevel
 {
+    Error, Warning, Suggestion
+}
+
+public sealed record InspectionRow( string Category, string Name, string Value, string Location, string Severity = InformationSeverity, string Detail = "" )
+{
+    public const string ErrorSeverity = "Error";
+    public const string WarningSeverity = "Warning";
+    public const string InformationSeverity = "Info";
+    public const string IssueCategory = "Issues";
+    public const string ChangeCategory = "Changes";
+
+    public FindingLevel Level => Severity switch
+    {
+        ErrorSeverity => FindingLevel.Error,
+        WarningSeverity => FindingLevel.Warning,
+        _ => FindingLevel.Suggestion
+    };
+
     public InspectionSource? Source { get; init; }
 
     public override string ToString() => $"{Severity,- 7}  {Name}   {Value}";
@@ -259,7 +278,7 @@ public static class Inspector
         private readonly List<( ContentDocument Doc, IElement Note )> allNotes = [];
         private int noteNumber, pageNumber;
 
-        private void Issue( string name, string message, string location, string severity = "Warning", InspectionSource? source = null ) => rows.Add( new InspectionRow( "Issues", name, message, location, severity )
+        private void Issue( string name, string message, string location, string severity = WarningSeverity, InspectionSource? source = null ) => rows.Add( new InspectionRow( IssueCategory, name, message, location, severity )
         {
             Source = source ?? issueSource ?? ( issueDocument is not null && issueElement is not null ? sourceIndex.Element( issueDocument, issueElement ) : null )
         } );
@@ -268,7 +287,7 @@ public static class Inspector
         {
             foreach ( var warning in book.ImportWarnings )
             {
-                Issue( "Import", warning, book.Name, "Error" );
+                Issue( "Import", warning, book.Name, ErrorSeverity );
             }
 
             foreach ( var document in book.AllDocuments )
@@ -325,12 +344,12 @@ public static class Inspector
 
             if ( !profile.AllowedElements.Contains( e.LocalName ) )
             {
-                Issue( "Unapproved element", "<" + e.LocalName + ">", location, e.LocalName is "script" or "iframe" or "object" or "embed" ? "Error" : "Warning" );
+                Issue( "Unapproved element", "<" + e.LocalName + ">", location, e.LocalName is "script" or "iframe" or "object" or "embed" ? ErrorSeverity : WarningSeverity );
             }
 
             if ( !string.IsNullOrEmpty( e.Id ) && !ids.Add( e.Id ) )
             {
-                Issue( "Duplicate ID", e.Id, location, "Error" );
+                Issue( "Duplicate ID", e.Id, location, ErrorSeverity );
             }
 
             if ( e.HasAttribute( "style" ) && !profile.AllowInlineStyles )
@@ -340,7 +359,7 @@ public static class Inspector
 
             foreach ( var a in e.Attributes.Where( a => a.Name.StartsWith( "on", StringComparison.OrdinalIgnoreCase ) ) )
             {
-                Issue( "Event handler", a.Name, location, "Error" );
+                Issue( "Event handler", a.Name, location, ErrorSeverity );
             }
 
             foreach ( var name in new[] { "src", "href", "poster", "data" } )
@@ -350,11 +369,11 @@ public static class Inspector
                     continue;
                 if ( value.TrimStart().StartsWith( "javascript:", StringComparison.OrdinalIgnoreCase ) )
                 {
-                    Issue( "Executable URL", value, location, "Error" );
+                    Issue( "Executable URL", value, location, ErrorSeverity );
                 }
                 else if ( Book.IsRemote( value ) && ( name != "href" || e.LocalName == "link" ) )
                 {
-                    Issue( "External resource", value, location, "Error" );
+                    Issue( "External resource", value, location, ErrorSeverity );
                 }
             }
             if ( e.LocalName == "style" )
@@ -367,7 +386,7 @@ public static class Inspector
                 var target = Semantics.ResolveLink( book, doc, internalHref, out _ );
                 if ( target is null )
                 {
-                    Issue( "Broken internal link", internalHref, location, "Error" );
+                    Issue( "Broken internal link", internalHref, location, ErrorSeverity );
                 }
 
                 if ( e.ParentElement?.Ancestors<IElement>().Any( x => Semantics.HasType( x, "page-list" ) ) == true && target is not null && !Semantics.IsPage( target ) )
@@ -384,7 +403,7 @@ public static class Inspector
                 }
                 else
                 {
-                    Issue( "Missing stylesheet", path, location, "Error" );
+                    Issue( "Missing stylesheet", path, location, ErrorSeverity );
                 }
             }
             if ( e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
@@ -399,7 +418,7 @@ public static class Inspector
                 rows.Add( new InspectionRow( "Pages", $"{++ pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
                 if ( string.IsNullOrWhiteSpace( label ) )
                 {
-                    Issue( "Page label missing", "Add aria-label or title to the page marker.", location, "Error" );
+                    Issue( "Page label missing", "Add aria-label or title to the page marker.", location, ErrorSeverity );
                 }
 
                 if ( string.IsNullOrEmpty( e.Id ) )
@@ -417,7 +436,7 @@ public static class Inspector
                 var target = Semantics.ResolveLink( book, doc, e.GetAttribute( "href" ) ?? "", out var targetDoc );
                 if ( target is null || !Semantics.IsNote( target ) )
                 {
-                    Issue( "Broken footnote reference", e.GetAttribute( "href" ) ?? "Missing href", location, "Error" );
+                    Issue( "Broken footnote reference", e.GetAttribute( "href" ) ?? "Missing href", location, ErrorSeverity );
                 }
                 else
                 {
@@ -436,7 +455,7 @@ public static class Inspector
                     $"{++ noteNumber:000} · {e.TextContent.Trim()}",
                     e.GetAttribute( "href" ) ?? "",
                     location,
-                    target is null ? "Error" : "Info",
+                    target is null ? ErrorSeverity : InformationSeverity,
                     $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
             }
             if ( e.HasAttribute( "hidden" ) )
@@ -474,7 +493,7 @@ public static class Inspector
                     "." + name,
                     count.ToString(),
                     book.Name,
-                    profile.AllowedClasses.Contains( name ) ? "Info" : "Warning",
+                    profile.AllowedClasses.Contains( name ) ? InformationSeverity : WarningSeverity,
                     profile.AllowedClasses.Contains( name ) ? "Allowed by the active profile." : "Not present in AllowedClasses." ) );
             }
 
@@ -494,7 +513,7 @@ public static class Inspector
             foreach ( var m in book.Metadata )
             {
                 var approved = profile.AllowedMetadata.Contains( m.Name ) && ( m.Property is null || profile.AllowedMetadataProperties.Contains( m.Property ) );
-                rows.Add( new InspectionRow( "Metadata", m.Key, Clip( m.Value ), book.PackagePath ?? book.Name, approved ? "Info" : "Warning", m.Value + "\n\n" + m.Attributes ) );
+                rows.Add( new InspectionRow( "Metadata", m.Key, Clip( m.Value ), book.PackagePath ?? book.Name, approved ? InformationSeverity : WarningSeverity, m.Value + "\n\n" + m.Attributes ) );
                 if ( !approved )
                 {
                     Issue( "Unapproved metadata", m.Key, book.PackagePath ?? book.Name, source: book.PackagePath is { } package ? sourceIndex.Resource( package ) : null );
@@ -516,7 +535,7 @@ public static class Inspector
 
                 if ( Regex.IsMatch( css, "url\\(\\s*['\"]?\\s*(?:https?:|//|file:|javascript:)", RegexOptions.IgnoreCase ) )
                 {
-                    Issue( "External CSS resource", "A CSS URL points outside the book.", source, "Error" );
+                    Issue( "External CSS resource", "A CSS URL points outside the book.", source, ErrorSeverity );
                 }
 
                 try
@@ -525,7 +544,7 @@ public static class Inspector
                 }
                 catch ( Exception e )
                 {
-                    Issue( "CSS parse", e.Message, source, "Error" );
+                    Issue( "CSS parse", e.Message, source, ErrorSeverity );
                 }
             }
         }
@@ -589,7 +608,7 @@ public static class Inspector
             match ??= right.Pages.FirstOrDefault( p => p.Label == page.Label && !used.Contains( p ) );
             if ( match is null )
             {
-                rows.Add( new InspectionRow( "Changes", "Page marker removed", page.Label, page.Key, "Error" )
+                rows.Add( new InspectionRow( ChangeCategory, "Page marker removed", page.Label, page.Key, ErrorSeverity )
                 {
                     Source = beforeSource.Page( page )
                 } );
@@ -599,7 +618,7 @@ public static class Inspector
                 used.Add( match );
                 if ( match.Label != page.Label )
                 {
-                    rows.Add( new InspectionRow( "Changes", "Page label changed", $"{page.Label} → {match.Label}", page.Key, "Error" )
+                    rows.Add( new InspectionRow( ChangeCategory, "Page label changed", $"{page.Label} → {match.Label}", page.Key, ErrorSeverity )
                     {
                         Source = afterSource.Page( match )
                     } );
@@ -607,7 +626,7 @@ public static class Inspector
 
                 if ( Context( left, page.Position ) != Context( right, match.Position ) )
                 {
-                    rows.Add( new InspectionRow( "Changes", "Page context changed", page.Label + " · verify marker position", page.Key, "Warning", "BEFORE\n" + Context( left, page.Position ) + "\n\nAFTER\n" + Context( right, match.Position ) )
+                    rows.Add( new InspectionRow( ChangeCategory, "Page context changed", page.Label + " · verify marker position", page.Key, WarningSeverity, "BEFORE\n" + Context( left, page.Position ) + "\n\nAFTER\n" + Context( right, match.Position ) )
                     {
                         Source = afterSource.Page( match )
                     } );
@@ -616,7 +635,7 @@ public static class Inspector
         }
         foreach ( var page in right.Pages.Where( x => !used.Contains( x ) ) )
         {
-            rows.Add( new InspectionRow( "Changes", "Page marker added", page.Label, page.Key, "Warning" )
+            rows.Add( new InspectionRow( ChangeCategory, "Page marker added", page.Label, page.Key, WarningSeverity )
             {
                 Source = afterSource.Page( page )
             } );
@@ -626,8 +645,8 @@ public static class Inspector
         var afterRefs = after.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNoteRef ) );
         var beforeNotes = before.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
         var afterNotes = after.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
-        rows.Add( new InspectionRow( "Changes", "Footnote references", $"{beforeRefs} → {afterRefs}", "Whole book", beforeRefs == afterRefs ? "Info" : "Error" ) );
-        rows.Add( new InspectionRow( "Changes", "Footnote bodies", $"{beforeNotes} → {afterNotes}", "Whole book", beforeNotes == afterNotes ? "Info" : "Error" ) );
+        rows.Add( new InspectionRow( ChangeCategory, "Footnote references", $"{beforeRefs} → {afterRefs}", "Whole book", beforeRefs == afterRefs ? InformationSeverity : ErrorSeverity ) );
+        rows.Add( new InspectionRow( ChangeCategory, "Footnote bodies", $"{beforeNotes} → {afterNotes}", "Whole book", beforeNotes == afterNotes ? InformationSeverity : ErrorSeverity ) );
         var sourceRefs = before.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc: d, Element: e ) ) ).ToList();
         var resultRefs = after.AllDocuments.SelectMany( d => d.Dom.All.Where( Semantics.IsNoteRef ).Select( e => ( Doc: d, Element: e ) ) ).ToList();
         for ( var i = 0; i < Math.Min( sourceRefs.Count, resultRefs.Count ); i ++ )
@@ -643,7 +662,7 @@ public static class Inspector
             var referenceSource = afterSource.Element( b.Doc, b.Element );
             if ( a.Element.TextContent.Trim() != b.Element.TextContent.Trim() )
             {
-                rows.Add( new InspectionRow( "Changes", "Footnote label changed", $"{a.Element.TextContent.Trim()} → {b.Element.TextContent.Trim()}", location, "Warning" )
+                rows.Add( new InspectionRow( ChangeCategory, "Footnote label changed", $"{a.Element.TextContent.Trim()} → {b.Element.TextContent.Trim()}", location, WarningSeverity )
                 {
                     Source = referenceSource
                 } );
@@ -653,7 +672,7 @@ public static class Inspector
             var bNote = Semantics.ResolveLink( after, b.Doc, b.Element.GetAttribute( "href" ) ?? "", out _ );
             if ( Normalize( aNote?.TextContent ?? "" ) != Normalize( bNote?.TextContent ?? "" ) )
             {
-                rows.Add( new InspectionRow( "Changes", "Footnote text / association changed", a.Element.TextContent.Trim(), location, "Warning", "ORIGINAL NOTE\n" + aNote?.TextContent + "\n\nREVISION NOTE\n" + bNote?.TextContent )
+                rows.Add( new InspectionRow( ChangeCategory, "Footnote text / association changed", a.Element.TextContent.Trim(), location, WarningSeverity, "ORIGINAL NOTE\n" + aNote?.TextContent + "\n\nREVISION NOTE\n" + bNote?.TextContent )
                 {
                     Source = referenceSource
                 } );
@@ -661,7 +680,7 @@ public static class Inspector
 
             if ( left.ReferencePositions.TryGetValue( location, out var aPos ) && right.ReferencePositions.TryGetValue( Semantics.Key( b.Doc.Path, b.Element ), out var bPos ) && Context( left, aPos ) != Context( right, bPos ) )
             {
-                rows.Add( new InspectionRow( "Changes", "Footnote anchor context changed", a.Element.TextContent.Trim(), location, "Warning", "BEFORE\n" + Context( left, aPos ) + "\n\nAFTER\n" + Context( right, bPos ) )
+                rows.Add( new InspectionRow( ChangeCategory, "Footnote anchor context changed", a.Element.TextContent.Trim(), location, WarningSeverity, "BEFORE\n" + Context( left, aPos ) + "\n\nAFTER\n" + Context( right, bPos ) )
                 {
                     Source = referenceSource
                 } );
@@ -673,7 +692,7 @@ public static class Inspector
             var b = string.Join( "\n", after.Metadata.Where( x => x.Key == key ).Select( x => x.Value + " " + x.Attributes ) );
             if ( a != b )
             {
-                rows.Add( new InspectionRow( "Changes", "Metadata: " + key, "Changed", "Package metadata", "Warning", "BEFORE\n" + a + "\n\nAFTER\n" + b )
+                rows.Add( new InspectionRow( ChangeCategory, "Metadata: " + key, "Changed", "Package metadata", WarningSeverity, "BEFORE\n" + a + "\n\nAFTER\n" + b )
                 {
                     Source = after.PackagePath is { } package ? afterSource.Resource( package ) : null
                 } );

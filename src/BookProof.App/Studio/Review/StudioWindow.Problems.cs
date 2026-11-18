@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
         var session = Session;
         try
         {
-            if ( !_analysis.Validation.Issues.Any( current => ReferenceEquals( current, row ) ) || !ReferenceEquals( _analysis.Validation.Revision, Session.Project.After ) || !ReferenceEquals( _analysis.Validation.Original, Session.Project.Before ) || _analysis.Validation.Profile != ValidationProfileKey() )
+            if ( !_analysis.IsFindingCurrent( Session.Project, row ) )
             {
                 GlobalStatus.Text = UiText.ValidationProblemIsStaleRunValidationAndSelectThe;
                 return;
@@ -44,7 +44,8 @@ public sealed partial class StudioWindow
             {
                 SourceOffset = source.Offset ?? 0
             } );
-            if ( _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, Session.BookFor( source.Side ) ) || buffer.Draft != source.Text || !Views[ source.Side ].Editors.TryGetValue( source.Path, out var editor ) )
+            if ( _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, Session.BookFor( source.Side ) ) ||
+                !_analysis.IsFindingCurrent( session.Project, row ) || buffer.Draft != source.Text || !Views[ source.Side ].Editors.TryGetValue( source.Path, out var editor ) )
                 return;
             var offset = source.Offset ?? 0;
             editor.Select( offset, source.Length );

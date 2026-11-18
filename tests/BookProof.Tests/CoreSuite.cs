@@ -11,6 +11,7 @@ internal sealed partial class CoreSuite
     internal async Task<int> Run( string[] args )
     {
         await WorkspaceAndSource();
+        await ValidationStateChecks();
         await Projections();
         await Editing();
         await Persistence();

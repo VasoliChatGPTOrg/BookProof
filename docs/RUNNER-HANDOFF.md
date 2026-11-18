@@ -8,29 +8,31 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current task
 
-Continue technical-debt cleanup. The current round starts at `0a56041`.
-StudioRuntime is the per-workspace .NET DI composition/lifetime root. Validated
-options bind embedded Configuration/appsettings.json defaults plus an optional
-appsettings.json beside the executable. Window size/status geometry, all UI
-debounces/polling and PDF rendering/cache limits use these options. No sidecar is
-required for the standalone EXE; malformed/invalid overrides fail startup.
+Continue technical-debt cleanup. The current round starts at `7bde2ae`.
+ValidationCheck owns immutable findings and cached typed counts. ReviewAnalysis
+produces validation phases and checks current book/document/resource/metadata stamps
+without copying stamp arrays during live currency checks. Same-instance committed
+changes now stale the status, findings navigation and exported JSON report.
+ValidationStatusText owns localized presentation; problem filters/icons use typed
+severity while JSON severity strings remain compatible. The duplicate export-block
+flag and repeated protected-input path lists are removed.
 
-DocumentStatusText owns localized document/PDF/source status presentation.
-Localization/UiText.resx has 529 English entries; regenerate typed accessors with
-`python3 scripts/generate_ui_text.py` after key changes. Crash report labels stay
-stable English constants, with raw interpolation and exact exception text.
-App components now use module namespaces; StudioWindow partials stay in BookProof.App
-and functional subfolders. Core files use domain folders with compatible public
-namespaces. Each source folder currently contains at most nine C# files.
+StudioRuntime remains the per-workspace .NET DI/lifetime root. Validated options
+bind embedded defaults plus optional adjacent appsettings.json overrides. The
+standalone EXE needs no sidecar. Localization/UiText.resx has 564 English entries;
+run `python3 scripts/generate_ui_text.py` after key changes. App components use module
+namespaces; StudioWindow partials use functional folders. Core public namespaces
+remain compatible. The largest source folder now contains ten C# files.
 
-Remaining work includes the legacy literal/policy inventory, Window rendering and
-workflow coupling, long loaders, mutable DOMs, OriginalBytes/PdfBytes and persistence
-DTOs. Grouping files does not remove these architectural limits. Resource bytes and
-map snapshots remain immutable; projection construction retains focused phases.
+Remaining work includes other legacy literals/policies, Window rendering/workflow
+coupling, long loaders, mutable DOMs, OriginalBytes/PdfBytes and persistence DTOs.
+Grouping files does not remove those limits. Resource bytes/maps and validation
+findings are immutable; their book provenance references remain live identities.
+Direct DOM changes still require the Dirty marker to advance the revision.
 
 Measure all application source/data, including generated accessors, RESX and non-asset
-JSON. Current: 181,348 tokens (171,170 C#/AXAML + 10,178 resource/configuration),
-24,503 nonblank source/data lines. This is 11.53% above `0a56041` and 11.61% above the
+JSON. Current: 183,172 tokens (172,329 C#/AXAML + 10,843 resource/configuration),
+24,751 nonblank source/data lines. This is 1.01% above `7bde2ae` and 12.73% above
 original `9c505b3` (162,485 tokens). The 20% reduction target remains unmet.
 Identifier/literal length and formatting compression receive no reduction credit.
 
@@ -51,16 +53,13 @@ run and fix the full suite after ten features. Next feature checkpoint: **141**.
 
 ## Verification
 
-Verified source: `e167bdd`. The local Release build passes with zero warnings/errors: 135 Core, 234 native GUI,
+The local Release build passes with zero warnings/errors: 138 Core, 236 native GUI,
 23 CI policy/measurement/style and 4 packaging checks pass. Source/CI references
-are in the checkpoint. The seven new native cases cover embedded defaults,
-partial overrides, invalid configuration, independent service lifetimes, neutral resource
-fallback, document/source status semantics and interpolated crash-report preservation.
-The distribution probe also loads DI/options and UI resources. A fresh self-contained
-Linux single-file publish passes from an isolated directory containing only its executable,
-with no adjacent configuration, samples, fonts or native libraries. This is Linux
-evidence; new Windows execution evidence remains dependent on CI/runners.
-The earlier projection-only round passed 624 comparisons against `ae92b36`.
+are in the checkpoint. New regressions cover one-time
+finding capture, immutable cached counts, every validation phase, view-only changes,
+same-instance DOM/resource/metadata edits, finding identity and stale JSON reports.
+The prior configuration round verified an isolated self-contained Linux executable;
+that historical evidence is not new Windows execution verification.
 
 ```bash
 dotnet build BookProof.slnx -c Release -m:1 --no-restore --nologo

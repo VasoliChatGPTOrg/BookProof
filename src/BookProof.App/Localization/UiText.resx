@@ -30,6 +30,9 @@
   <data name="AllParagraphStyles" xml:space="preserve">
     <value>All paragraph styles</value>
   </data>
+  <data name="AllSeverities" xml:space="preserve">
+    <value>All severities</value>
+  </data>
   <data name="AppAppearance" xml:space="preserve">
     <value>App appearance: </value>
   </data>
@@ -194,6 +197,12 @@
   </data>
   <data name="Column" xml:space="preserve">
     <value>Column</value>
+  </data>
+  <data name="CommittedRevision" xml:space="preserve">
+    <value>Committed revision</value>
+  </data>
+  <data name="CommittedRevisionAudit" xml:space="preserve">
+    <value>Committed revision + original semantic audit</value>
   </data>
   <data name="Compare" xml:space="preserve">
     <value>Compare</value>
@@ -390,6 +399,12 @@
   <data name="EntireEpub" xml:space="preserve">
     <value>Entire EPUB</value>
   </data>
+  <data name="ErrorLabel" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorsFilter" xml:space="preserve">
+    <value>Errors</value>
+  </data>
   <data name="ExistingLangAndXmlLangDisagreeApplyingATag" xml:space="preserve">
     <value>Existing lang and xml:lang disagree; applying a tag sets both to the chosen value.</value>
   </data>
@@ -564,6 +579,9 @@
   <data name="InspectorPanel" xml:space="preserve">
     <value>Inspector panel</value>
   </data>
+  <data name="InternalValidationSuffix" xml:space="preserve">
+    <value> · BookProof internal checks · EPUBCheck not run</value>
+  </data>
   <data name="InvalidConfiguration" xml:space="preserve">
     <value>Invalid Studio configuration. Window dimensions, operation delays and PDF rendering/cache limits must be valid positive values; debounces may be zero.</value>
   </data>
@@ -737,6 +755,9 @@
   </data>
   <data name="NoRevisionValidated" xml:space="preserve">
     <value>No revision validated.</value>
+  </data>
+  <data name="NoRevisionValidatedCounts" xml:space="preserve">
+    <value>No revision validated</value>
   </data>
   <data name="NoSelectedChange" xml:space="preserve">
     <value>No selected change.</value>
@@ -1071,6 +1092,9 @@
   <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
     <value>Revision EPUB · open a revision first.</value>
   </data>
+  <data name="RevisionNotValidatedYet" xml:space="preserve">
+    <value>Revision not validated yet.</value>
+  </data>
   <data name="Ruler" xml:space="preserve">
     <value>Ruler</value>
   </data>
@@ -1330,6 +1354,12 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="Stylesheet" xml:space="preserve">
     <value>Stylesheet</value>
   </data>
+  <data name="SuggestionLabel" xml:space="preserve">
+    <value>Suggestion</value>
+  </data>
+  <data name="SuggestionsFilter" xml:space="preserve">
+    <value>Suggestions</value>
+  </data>
   <data name="Sync" xml:space="preserve">
     <value>Sync</value>
   </data>
@@ -1529,11 +1559,62 @@ A named style keeps your book consistent.</value>
   <data name="Validation" xml:space="preserve">
     <value>Validation</value>
   </data>
+  <data name="ValidationActivationHelp" xml:space="preserve">
+    <value>{0}. Activate to validate committed content and open Validation. Pending drafts are retained and are not included in this check.</value>
+  </data>
+  <data name="ValidationBookWideLocation" xml:space="preserve">
+    <value>{0} · book-wide finding</value>
+  </data>
+  <data name="ValidationCommittedDetail" xml:space="preserve">
+    <value>{0} · project version {1} · {2} errors · {3} warnings</value>
+  </data>
+  <data name="ValidationCounts" xml:space="preserve">
+    <value>{0} errors · {1} warnings</value>
+  </data>
+  <data name="ValidationDraftSummary" xml:space="preserve">
+    <value>Drafts not validated · last committed check: {0}</value>
+  </data>
+  <data name="ValidationDraftsUnvalidated" xml:space="preserve">
+    <value>Drafts unvalidated</value>
+  </data>
+  <data name="ValidationExportBlocked" xml:space="preserve">
+    <value>Export blocked by validation errors. Open Validation to review the committed revision.</value>
+  </data>
+  <data name="ValidationExportRetryRequired" xml:space="preserve">
+    <value>Validation failed. Run Validation after correcting the profile/input: {0}</value>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>Validation failed</value>
+  </data>
+  <data name="ValidationFailedDetail" xml:space="preserve">
+    <value>Validation failed · results unavailable · {0}</value>
+  </data>
+  <data name="ValidationFailedError" xml:space="preserve">
+    <value>Validation failed: {0}</value>
+  </data>
+  <data name="ValidationFailedSummary" xml:space="preserve">
+    <value>Validation failed · results unavailable</value>
+  </data>
+  <data name="ValidationInvalidDraftsSuffix" xml:space="preserve">
+    <value> · Drafts not validated ({0} pending, {1} invalid)</value>
+  </data>
+  <data name="ValidationNoRevision" xml:space="preserve">
+    <value>Validation: no revision</value>
+  </data>
   <data name="ValidationPanel" xml:space="preserve">
     <value>Validation panel</value>
   </data>
   <data name="ValidationPending" xml:space="preserve">
     <value>Validation pending</value>
+  </data>
+  <data name="ValidationPendingDraftsSuffix" xml:space="preserve">
+    <value> · Drafts not validated ({0} pending)</value>
+  </data>
+  <data name="ValidationProblemCounts" xml:space="preserve">
+    <value>{0} errors · {1} warnings · {2} suggestions</value>
+  </data>
+  <data name="ValidationProblemDescription" xml:space="preserve">
+    <value>{0} · {1} · Rule: {2} · {3}</value>
   </data>
   <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
     <value>Validation problem is stale; run Validation and select the current finding.</value>
@@ -1541,8 +1622,26 @@ A named style keeps your book consistent.</value>
   <data name="ValidationProblems" xml:space="preserve">
     <value>Validation problems</value>
   </data>
+  <data name="ValidationProblemsHelp" xml:space="preserve">
+    <value>Errors, warnings and suggestions from committed content. Press Enter or double-click to open the checked source. Pending drafts are retained.</value>
+  </data>
+  <data name="ValidationRule" xml:space="preserve">
+    <value>Rule: {0}</value>
+  </data>
   <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
     <value>Validation source changed; run Validation before navigating this finding.</value>
+  </data>
+  <data name="ValidationStale" xml:space="preserve">
+    <value>Validation stale</value>
+  </data>
+  <data name="ValidationStaleSuffix" xml:space="preserve">
+    <value> · Stale results; run Validation</value>
+  </data>
+  <data name="ValidationStaleSummary" xml:space="preserve">
+    <value>Stale results · run Validation</value>
+  </data>
+  <data name="ValidationStatusName" xml:space="preserve">
+    <value>Validation: {0}</value>
   </data>
   <data name="VerifySelectedChange" xml:space="preserve">
     <value>Verify selected change</value>
@@ -1573,6 +1672,12 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="WaitForTheReportExportBeforeSavingAProject" xml:space="preserve">
     <value>Wait for the report export before saving a project.</value>
+  </data>
+  <data name="WarningLabel" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="WarningsFilter" xml:space="preserve">
+    <value>Warnings</value>
   </data>
   <data name="Workspace" xml:space="preserve">
     <value>Workspace</value>
