@@ -160,53 +160,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task<string> ShowCloseDocumentDialogAsync( DocumentLocation location )
-    {
-        var dialog = new Window
-        {
-            Name = "StudioCloseDocumentDialog",
-            Title = UiText.CloseDocument,
-            CanResize = true,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes = { "studio", "studio-close-document-dialog" }
-        };
-        var panel = new Grid
-        {
-            RowDefinitions = new( "*,Auto" ),
-            Margin = new Thickness( 18 ),
-            RowSpacing = 16
-        };
-        panel.Children.Add( new TextBlock
-        {
-            Text = UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, location.Side, location.Path ),
-            TextWrapping = Avalonia.Media.TextWrapping.Wrap
-        } );
-        var buttons = new StackPanel
-        {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
-            Spacing = 8
-        };
-        foreach ( var ( label, value ) in new[]
-        {
-            ( "Save project, then close", "save" ),
-            ( "Discard this draft", "discard" ),
-            ( "Cancel", "cancel" )
-        } )
-        {
-            var button = new Button
-            {
-                Content = label
-            };
-            AutomationProperties.SetName( button, label );
-            button.Click += ( _, _ ) => dialog.Close( value );
-            buttons.Children.Add( button );
-        }
-        Grid.SetRow( buttons, 1 );
-        panel.Children.Add( buttons );
-        dialog.Content = panel;
-        return dialog.ShowDialog<string>( this );
-    }
+    private Task<string> ShowCloseDocumentDialogAsync( DocumentLocation location ) =>
+        new ConfirmationDialog( "StudioCloseDocumentDialog",
+            "studio-close-document-dialog",
+            UiText.CloseDocument,
+            UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, SideCaption( location.Side ), location.Path ),
+            ( UiText.SaveProjectThenClose, "save" ),
+            ( UiText.DiscardThisDraft, "discard" ),
+            fixedHeight: true ).ShowDialog<string>( this );
 
     internal Task MoveDocumentTabAsync( DocumentLocation location, int direction )
     {

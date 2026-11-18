@@ -131,6 +131,7 @@
       <x:Double x:Key="Studio.Layout.Dialog.FormGap">12</x:Double>
       <Thickness x:Key="Studio.Layout.Confirmation.ContentInset">20</Thickness>
       <x:Double x:Key="Studio.Layout.Confirmation.MessageGap">16</x:Double>
+      <Thickness x:Key="Studio.Layout.Confirmation.DocumentCloseInset">18</Thickness>
       <x:Double x:Key="Studio.Layout.CommandPalette.Query.MinHeight">36</x:Double>
       <x:Double x:Key="Studio.Layout.SourceCleanup.EditList.MinHeight">70</x:Double>
       <x:Double x:Key="Studio.Layout.SourceCleanup.EditList.MaxHeight">150</x:Double>
@@ -350,8 +351,11 @@
   <Style Selector="Window.studio TextBlock.studio-pdf-region-label">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.PdfRegion.Label.Width}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-confirmation-content">
+  <Style Selector="Window.studio Grid.studio-confirmation-content">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Confirmation.ContentInset}" />
-    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Confirmation.MessageGap}" />
+    <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.Confirmation.MessageGap}" />
+  </Style>
+  <Style Selector="Window.studio-close-document-dialog Grid.studio-confirmation-content">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Confirmation.DocumentCloseInset}" />
   </Style>
 </Styles>

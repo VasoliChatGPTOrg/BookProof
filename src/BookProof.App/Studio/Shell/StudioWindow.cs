@@ -54,9 +54,9 @@ public sealed partial class StudioWindow : Window
 
     private sealed record PreviewBook( string Title, string Heading, string Subtitle, string NextHeading, string OriginalWord, string RevisedWord, string OriginalSnippet, string RevisionSnippet, string[] Excerpts, string[] Paragraphs, string Source );
 
-    private static readonly PreviewBook Preview = ReadPreviewBook();
-    internal static readonly string[] Paragraphs = Preview.Paragraphs;
-    internal static readonly string SampleSource = Preview.Source;
+    private static readonly Lazy<PreviewBook> PreviewAsset = new( ReadPreviewBook );
+
+    private static PreviewBook Preview => PreviewAsset.Value;
 
     private static PreviewBook ReadPreviewBook()
     {
@@ -140,7 +140,7 @@ public sealed partial class StudioWindow : Window
             ColumnDefinitions = new( "*,Auto" ),
             Classes = { "studio-status" }
         };
-        GlobalStatus = Named( "StudioStatus", ChromeText( "Design preview · no book actions · local processing", "muted" ) );
+        GlobalStatus = Named( "StudioStatus", ChromeText( Mockup ? UiText.StaticPreviewStatus : UiText.LocalProcessing, "muted" ) );
         _globalValidationText = Named( "StudioValidationStatusText", Text( UiText.ValidationPending, "muted" ) );
         _globalValidationText.TextTrimming = TextTrimming.CharacterEllipsis;
         ValidationStatus = Named( "StudioValidationStatus", new Button
@@ -201,8 +201,8 @@ public sealed partial class StudioWindow : Window
             Classes = { "studio-title-bar" }
         };
         var logo = Named( "StudioBrandMark", BrandMark.Create() );
-        ProjectLabel = Named( "StudioProjectTitle", ChromeText( Preview.Title ) );
-        SaveLabel = Named( "StudioSaveState", Text( UiText.Preview, "muted" ) );
+        ProjectLabel = Named( "StudioProjectTitle", ChromeText( Mockup ? Preview.Title : UiText.StartOpenBook ) );
+        SaveLabel = Named( "StudioSaveState", Text( Mockup ? UiText.Preview : UiText.Saved, "muted" ) );
         header.Children.Add( Row( logo, Text( UiText.ApplicationName, "brand" ), Text( "│", "muted" ) ) );
         Place( header, ProjectLabel, 0, 1 );
         Place( header, SaveLabel, 0, 2 );
@@ -220,7 +220,7 @@ public sealed partial class StudioWindow : Window
         {
             Classes = { "studio-tool-tabs" }
         } );
-        _changesPanel = new( _names, icon => Glyph( icon ), Mockup, Preview.Excerpts );
+        _changesPanel = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Changes,
@@ -241,53 +241,16 @@ public sealed partial class StudioWindow : Window
         {
             Items = { refresh }
         };
-        tree.Items.Add( new TreeViewItem
+        if ( Mockup )
         {
-            Header = Preview.Title + ".epub",
-            IsExpanded = true,
-            Items =
-            {
-                new TreeViewItem
-                {
-                    Header = UiText.Text,
-                    IsExpanded = true,
-                    Items =
-                    {
-                        new TreeViewItem
-                        {
-                            Header = "Predgovor.xhtml"
-                        },
-                        new TreeViewItem
-                        {
-                            Header = "Uvod.xhtml"
-                        }
-                    }
-                },
-                new TreeViewItem
-                {
-                    Header = UiText.Styles,
-                    Items =
-                    {
-                        new TreeViewItem
-                        {
-                            Header = UiText.BookCss
-                        }
-                    }
-                },
-                new TreeViewItem
-                {
-                    Header = UiText.Images
-                },
-                new TreeViewItem
-                {
-                    Header = UiText.Fonts
-                },
-                new TreeViewItem
-                {
-                    Header = UiText.PackageOpf
-                }
-            }
-        } );
+            tree.Items.Add( PreviewTree( Preview.Title + ".epub",
+                true,
+                PreviewTree( UiText.Text, true, PreviewTree( "Predgovor.xhtml" ), PreviewTree( "Uvod.xhtml" ) ),
+                PreviewTree( UiText.Styles, false, PreviewTree( UiText.BookCss ) ),
+                PreviewTree( UiText.Images ),
+                PreviewTree( UiText.Fonts ),
+                PreviewTree( UiText.PackageOpf ) ) );
+        }
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Book,
@@ -297,7 +260,14 @@ public sealed partial class StudioWindow : Window
         return Surface( tabs );
     }
 
-    internal Control BuildDocument( string screen )
+    private static TreeViewItem PreviewTree( string header, bool expanded = false, params TreeViewItem[] children ) => new()
+    {
+        Header = header,
+        IsExpanded = expanded,
+        ItemsSource = children
+    };
+
+    private Control BuildDocument( string screen )
     {
         var editor = new Grid
         {
@@ -308,33 +278,28 @@ public sealed partial class StudioWindow : Window
             SelectedIndex = 0,
             Classes = { "studio-documents" }
         } );
-        documents.Items.Add( new TabItem
+        if ( Mockup )
         {
-            Header = Row( Glyph( "document" ), Text( "Predgovor.xhtml" ), IconCommand( "close-tab", UiText.CloseDocument, "close" ) )
-        } );
-        documents.Items.Add( new TabItem
-        {
-            Header = "Uvod.xhtml"
-        } );
+            documents.Items.Add( new TabItem
+            {
+                Header = Row( Glyph( "document" ), Text( "Predgovor.xhtml" ), IconCommand( "close-tab", UiText.CloseDocument, "close" ) )
+            } );
+            documents.Items.Add( new TabItem
+            {
+                Header = "Uvod.xhtml"
+            } );
+        }
         editor.Children.Add( documents );
-        Control content = screen switch
-        {
-            "edit" => SourcePane( "REVISION", "Kant_revision.epub", Paper( false, true ) ),
-            "split" => Columns( SourcePane( "HTML SOURCE", "Predgovor.xhtml", CodePreview() ), SourcePane( "DESIGN", UiText.LinkedPreviewEditable, Paper( false, false ) ) ),
-            "code" => Columns( SourcePane( "ORIGINAL", "Kant_original.epub", CodePreview( true ) ), SourcePane( "REVISION", "Kant_revision.epub", CodePreview() ) ),
-            "pdf" => Columns( SourcePane( "ORIGINAL PDF", "Kant_scan.pdf", PdfPreview() ), SourcePane( "ORIGINAL EPUB", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISED EPUB", "Kant_revision.epub", Paper( false, false ) ) ),
-            _ => Columns( SourcePane( "ORIGINAL", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISION", "Kant_revision.epub", Paper( false, false ) ) )
-        };
         Place( editor, EditorHost = Named( "StudioEditorContent", new ContentControl
         {
-            Content = content
+            Content = Mockup ? PreviewDocument( screen ) : null
         } ), 1 );
         var local = new Grid
         {
             ColumnDefinitions = new( "*,Auto,Auto" ),
             Classes = { "studio-document-status" }
         };
-        DocumentStatus = Named( "StudioDocumentStatus", Text( "Revision · Predgovor.xhtml", "muted" ) );
+        DocumentStatus = Named( "StudioDocumentStatus", Text( Mockup ? "Revision · Predgovor.xhtml" : "", "muted" ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
         local.Children.Add( DocumentStatus );
         SourcePositionStatus = Named( "StudioSourcePosition", Text( "", "muted" ) );
@@ -351,6 +316,15 @@ public sealed partial class StudioWindow : Window
         Place( editor, BottomHost, 4 );
         return editor;
     }
+
+    private Control PreviewDocument( string screen ) => screen switch
+    {
+        "edit" => SourcePane( "REVISION", "Kant_revision.epub", Paper( false, true ) ),
+        "split" => Columns( SourcePane( "HTML SOURCE", "Predgovor.xhtml", CodePreview() ), SourcePane( "DESIGN", UiText.LinkedPreviewEditable, Paper( false, false ) ) ),
+        "code" => Columns( SourcePane( "ORIGINAL", "Kant_original.epub", CodePreview( true ) ), SourcePane( "REVISION", "Kant_revision.epub", CodePreview() ) ),
+        "pdf" => Columns( SourcePane( "ORIGINAL PDF", "Kant_scan.pdf", PdfPreview() ), SourcePane( "ORIGINAL EPUB", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISED EPUB", "Kant_revision.epub", Paper( false, false ) ) ),
+        _ => Columns( SourcePane( "ORIGINAL", "Kant_original.epub", Paper( true, false ) ), SourcePane( "REVISION", "Kant_revision.epub", Paper( false, false ) ) )
+    };
 
     private Control BuildInspector()
     {
@@ -471,17 +445,17 @@ public sealed partial class StudioWindow : Window
             ColumnSpacing = 8,
             Margin = new Thickness( 8, 0, 8, 8 )
         };
-        var caption = _correctionCaptionControl = Named( "StudioCorrectionCaption", Text( UiText.Change1Of24OCRCorrection, "muted" ) );
+        var caption = _correctionCaptionControl = Named( "StudioCorrectionCaption", Text( Mockup ? UiText.Change1Of24OCRCorrection : UiText.NoSelectedChange, "muted" ) );
         Grid.SetColumnSpan( caption, 3 );
         correction.Children.Add( caption );
         Place( correction, Labeled( UiText.Original, _beforeChangeControl = Named( "StudioBeforeChange", new TextBox
         {
-            Text = Preview.OriginalSnippet,
+            Text = Mockup ? Preview.OriginalSnippet : "",
             IsReadOnly = true
         } ) ), 1 );
         Place( correction, Labeled( UiText.Revision, _afterChangeControl = Named( "StudioAfterChange", new TextBox
         {
-            Text = Preview.RevisionSnippet
+            Text = Mockup ? Preview.RevisionSnippet : ""
         } ) ), 1, 1 );
         Place( correction,
             Row( Cmd( "restore", UiText.Restore, "restore" ), Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ), Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ),
@@ -522,7 +496,7 @@ public sealed partial class StudioWindow : Window
         return tabs;
     }
 
-    internal Control Paper( bool original, bool entire )
+    private Control Paper( bool original, bool entire )
     {
         var text = new StackPanel
         {
@@ -546,23 +520,9 @@ public sealed partial class StudioWindow : Window
             FontFamily = Serif,
             Margin = new Thickness( 0, 0, 0, 12 )
         } );
-        for ( var i = 0; i < Paragraphs.Length; i ++ )
+        foreach ( var paragraph in Preview.Paragraphs )
         {
-            var p = Paragraphs[ i ];
-            if ( original )
-            {
-                p = p.Replace( Preview.RevisedWord, Preview.OriginalWord );
-            }
-
-            var block = new SelectableTextBlock
-            {
-                Text = p,
-                TextWrapping = TextWrapping.Wrap,
-                FontSize = 16,
-                LineHeight = 25,
-                FontFamily = Serif
-            };
-            text.Children.Add( block );
+            text.Children.Add( PreviewParagraph( original ? paragraph.Replace( Preview.RevisedWord, Preview.OriginalWord ) : paragraph ) );
         }
         if ( entire )
         {
@@ -574,16 +534,9 @@ public sealed partial class StudioWindow : Window
                 FontSize = 25,
                 FontWeight = FontWeight.Bold
             } );
-            foreach ( var p in Paragraphs.Take( 3 ) )
+            foreach ( var paragraph in Preview.Paragraphs.Take( 3 ) )
             {
-                text.Children.Add( new SelectableTextBlock
-                {
-                    Text = p,
-                    TextWrapping = TextWrapping.Wrap,
-                    FontFamily = Serif,
-                    FontSize = 16,
-                    LineHeight = 25
-                } );
+                text.Children.Add( PreviewParagraph( paragraph ) );
             }
         }
         return new ScrollViewer
@@ -598,9 +551,18 @@ public sealed partial class StudioWindow : Window
         };
     }
 
+    private static SelectableTextBlock PreviewParagraph( string paragraph ) => new()
+    {
+        Text = paragraph,
+        TextWrapping = TextWrapping.Wrap,
+        FontSize = 16,
+        LineHeight = 25,
+        FontFamily = Serif
+    };
+
     private Control CodePreview( bool original = false ) => new TextBox
     {
-        Text = original ? SampleSource.Replace( Preview.RevisedWord, Preview.OriginalWord ) : SampleSource,
+        Text = original ? Preview.Source.Replace( Preview.RevisedWord, Preview.OriginalWord ) : Preview.Source,
         IsReadOnly = true,
         AcceptsReturn = true,
         AcceptsTab = true,

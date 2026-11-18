@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
         _findContext = null;
         _search.Current = null;
         DisposeSynchronization();
-        _findPanel.ShowResults( [], UiText.SelectSearchTarget );
+        _findPanel.ShowResults( [], UiText.SelectASearchTargetAndEnterText );
         FindTask = Task.CompletedTask;
     }
 
@@ -581,6 +581,14 @@ public sealed partial class StudioWindow
         }
     }
 
+    private async Task PickAndOpenAsync( string title, string[] patterns, Func<string, Task> open )
+    {
+        if ( await PickLiveAsync( title, patterns ) is { } path )
+        {
+            await open( path );
+        }
+    }
+
     private void RegisterFileCommands()
     {
         _commandRouter.Register( "show-blocking-error", async () =>
@@ -595,32 +603,18 @@ public sealed partial class StudioWindow
             }
         } );
         _commandRouter.Register( [ "open-original", "open-revision" ],
-            async id =>
+            id =>
         {
             var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
-            var input = await PickLiveAsync( UiText.Format( UiText.ChooseBookFileTitle, SideCaption( side ) ), side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ] : [ "*.epub" ] );
-            if ( input is not null )
-            {
-                await OpenBookFromPathAsync( side, input );
-            }
+            return PickAndOpenAsync( UiText.Format( UiText.ChooseBookFileTitle, SideCaption( side ) ),
+                side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ] : [ "*.epub" ],
+                path => OpenBookFromPathAsync( side, path ) );
         } );
-        _commandRouter.Register( "open-pdf", async () =>
-        {
-            var pdfPath = await PickLiveAsync( UiText.OriginalPDF, [ "*.pdf" ] );
-            if ( pdfPath is null )
-                return;
-            await OpenPdfFromPathAsync( pdfPath );
-        } );
+        _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ "*.pdf" ], OpenPdfFromPathAsync ) );
         _commandRouter.Register( "save", () => SaveLiveAsync() );
         _commandRouter.Register( "export", () => ExportLiveAsync() );
-        _commandRouter.Register( "open-project",
-            async () =>
-        {
-            var path = await PickLiveAsync( UiText.OpenProject, [ "*.bookproof" ] );
-            if ( path is null )
-                return;
-            await LoadProjectLiveAsync( path, confirmReplacement: true );
-        } );
+        _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ "*.bookproof" ],
+            path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );
         _commandRouter.Register( "report", () => ExportValidationReportAsync() );
     }
 }

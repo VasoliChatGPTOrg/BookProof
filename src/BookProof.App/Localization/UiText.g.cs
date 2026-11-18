@@ -337,6 +337,8 @@ internal static partial class UiText
 
     internal static string DiscardDraft => Get();
 
+    internal static string DiscardThisDraft => Get();
+
     internal static string DisplayDarkDocumentPaperWithoutChangingBookColorsOr => Get();
 
     internal static string Dock => Get();
@@ -1187,6 +1189,8 @@ internal static partial class UiText
 
     internal static string SaveProject => Get();
 
+    internal static string SaveProjectThenClose => Get();
+
     internal static string SaveStyle => Get();
 
     internal static string SaveTheCurrentProjectBeforeContinuingSaveIncludesAll => Get();
@@ -1264,8 +1268,6 @@ internal static partial class UiText
     internal static string SelectParagraph => Get();
 
     internal static string SelectResourceSource => Get();
-
-    internal static string SelectSearchTarget => Get();
 
     internal static string SelectTextOrNavigateToASupportedParagraph => Get();
 
@@ -1426,6 +1428,8 @@ internal static partial class UiText
     internal static string SrLatnSrCyrlEnGB => Get();
 
     internal static string StartOpenBook => Get();
+
+    internal static string StaticPreviewStatus => Get();
 
     internal static string Structure => Get();
 

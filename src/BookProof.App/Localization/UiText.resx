@@ -516,6 +516,9 @@ Preview and replacement unavailable.</value>
   <data name="DiscardDraft" xml:space="preserve">
     <value>Discard draft</value>
   </data>
+  <data name="DiscardThisDraft" xml:space="preserve">
+    <value>Discard this draft</value>
+  </data>
   <data name="DisplayDarkDocumentPaperWithoutChangingBookColorsOr" xml:space="preserve">
     <value>Display dark document paper without changing book colors or the PDF scan.</value>
   </data>
@@ -1796,6 +1799,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SaveProject" xml:space="preserve">
     <value>Save project</value>
   </data>
+  <data name="SaveProjectThenClose" xml:space="preserve">
+    <value>Save project, then close</value>
+  </data>
   <data name="SaveStyle" xml:space="preserve">
     <value>Save style</value>
   </data>
@@ -1912,9 +1918,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SelectResourceSource" xml:space="preserve">
     <value>Select resource source</value>
-  </data>
-  <data name="SelectSearchTarget" xml:space="preserve">
-    <value>Select a search target and enter text.</value>
   </data>
   <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
     <value>Select text or navigate to a supported paragraph.</value>
@@ -2157,6 +2160,9 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="StartOpenBook" xml:space="preserve">
     <value>Open an EPUB to begin</value>
+  </data>
+  <data name="StaticPreviewStatus" xml:space="preserve">
+    <value>Design preview · no book actions · local processing</value>
   </data>
   <data name="Structure" xml:space="preserve">
     <value>Structure</value>

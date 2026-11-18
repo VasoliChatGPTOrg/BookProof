@@ -20,8 +20,9 @@ internal sealed class ChangesPanel : ToolPanel
     internal ComboBox Filter { get; }
     internal ListBox Results { get; }
 
-    internal ChangesPanel( NameScope names, Func<string, Control> glyph, bool mockup, IReadOnlyList<string> excerpts ) : base( names )
+    internal ChangesPanel( NameScope names, Func<string, Control> glyph, IReadOnlyList<string>? excerpts ) : base( names )
     {
+        var mockup = excerpts is not null;
         _glyph = glyph;
         RowDefinitions = new( "Auto,Auto,Auto,*,Auto" );
         Children.Add( _count = Named( "StudioChangeCount", Heading( mockup ? UiText.Label24Changes : UiText.Changes ) ) );
@@ -36,9 +37,13 @@ internal sealed class ChangesPanel : ToolPanel
             SelectedIndex = 0,
             Classes = { "studio-changes" }
         } );
-        if ( mockup )
+        if ( excerpts is not null )
         {
             AddPreview( excerpts );
+        }
+        else
+        {
+            Results.ItemTemplate = new FuncDataTemplate<TextChange>( ( change, _ ) => RenderRow( change ) );
         }
         Place( this, Results, 3 );
         _progressText = Named( "StudioReviewProgressLabel", Text( mockup ? UiText.Label8Of24Reviewed : "", "muted" ) );
@@ -53,10 +58,6 @@ internal sealed class ChangesPanel : ToolPanel
             Spacing = 5,
             Children = { _progressText, _progress }
         }, 4 );
-        if ( !mockup )
-        {
-            Results.ItemTemplate = new FuncDataTemplate<TextChange>( ( change, _ ) => RenderRow( change ) );
-        }
     }
 
     private void AddPreview( IReadOnlyList<string> excerpts )
