@@ -19,7 +19,11 @@ public sealed record SourceCompletionCatalog( string[] Elements, string[] Attrib
             profile.AllowedClasses.Concat( documents.SelectMany( d => d.Dom.All ).SelectMany( e => e.ClassList ) ).Distinct( StringComparer.Ordinal ).ToArray(),
             book.Resources.Keys.ToArray(),
             documents.SelectMany( d => d.Dom.All.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( d.Path, e.Id! ) ) ).ToArray(),
-            book.GetResourceCatalog().Where( r => r.Group == ResourceGroup.Styles ).Select( r => Book.Decode( book.Resources[ r.Path ] ) ).Concat( documents.SelectMany( d => d.Dom.All ).Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) ).ToArray() );
+            book.GetResourceCatalog()
+                .Where( r => r.Group == ResourceGroup.Styles )
+                .Select( r => Book.Decode( book.Resources[ r.Path ] ) )
+                .Concat( documents.SelectMany( d => d.Dom.All ).Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) )
+                .ToArray() );
     }
 }
 
@@ -116,7 +120,10 @@ public static class SourceCompletion
                 var parent = stack.LastOrDefault()?.Name.Split( ':' ).Last();
                 if ( stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
                     return null;
-                names = catalog.Elements.Where( n => !n.Contains( ':' ) && ValidName( n ) ).Where( n => HtmlGrammar.CanCompleteChild( parent, n ) ).Where( n => !HtmlGrammar.IsExecutableElement( n ) );
+                names = catalog.Elements
+                    .Where( n => !n.Contains( ':' ) && ValidName( n ) )
+                    .Where( n => HtmlGrammar.CanCompleteChild( parent, n ) )
+                    .Where( n => !HtmlGrammar.IsExecutableElement( n ) );
                 var alias = prefix.Contains( ':' ) ? prefix[ .. ( prefix.IndexOf( ':' ) + 1 ) ] : namespaces.GetValueOrDefault( "" ) == XmlNamespaces.Xhtml || stack.Count == 0 ? "" : namespaces.FirstOrDefault( n => n.Value == XmlNamespaces.Xhtml ).Key is { } key ? key + ":" : "";
                 if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != XmlNamespaces.Xhtml )
                     return null;

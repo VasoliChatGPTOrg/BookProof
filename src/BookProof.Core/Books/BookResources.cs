@@ -35,7 +35,8 @@ public sealed partial class Book
 
         var content = AllDocuments.ToDictionary( d => d.Path, StringComparer.Ordinal );
         var order = Documents.Select( ( d, i ) => ( d.Path, Index: i + 1 ) ).ToDictionary( d => d.Path, d => d.Index, StringComparer.Ordinal );
-        return Resources.Select( resource =>
+        return Resources
+            .Select( resource =>
         {
             var path = resource.Key;
             var extension = System.IO.Path.GetExtension( path ).ToLowerInvariant();
@@ -66,6 +67,10 @@ public sealed partial class Book
             var length = document?.Dirty == true ? Encoding.UTF8.GetByteCount( document.Serialize() ) : resource.Value.Length;
             var isText = isContent || media.StartsWith( "text/", StringComparison.OrdinalIgnoreCase ) || media.EndsWith( "+xml", StringComparison.OrdinalIgnoreCase ) || media == "application/xml";
             return new BookResource( path, group, media, length, order.TryGetValue( path, out var index ) ? index : null, isText, isContent );
-        } ).OrderBy( r => r.Group ).ThenBy( r => r.SpineIndex ?? int.MaxValue ).ThenBy( r => r.Path, StringComparer.Ordinal ).ToArray();
+        } )
+            .OrderBy( r => r.Group )
+            .ThenBy( r => r.SpineIndex ?? int.MaxValue )
+            .ThenBy( r => r.Path, StringComparer.Ordinal )
+            .ToArray();
     }
 }

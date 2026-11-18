@@ -161,8 +161,10 @@ internal sealed class ChangesPanel : ToolPanel
         var filter = ( Filter.SelectedItem as ViewChoice<ChangeFilter> )?.Value ?? ChangeFilter.All;
         var query = Query.Text ?? "";
         var all = _comparison?.Changes ?? [];
-        var visible = all.Where( c => filter == ChangeFilter.All || reviewed.Contains( c.Fingerprint ) == ( filter == ChangeFilter.Reviewed ) )
-            .Where( c => ( c.BeforeText + " " + c.AfterText + " " + c.Kind + " " + ChangeFile( c ) + " " + _comparison?.Before.BlockAt( c.BeforeStart )?.Document + " " + _comparison?.After.BlockAt( c.AfterStart )?.Document ).Contains( query, StringComparison.OrdinalIgnoreCase ) ).ToList();
+        var visible = all
+            .Where( c => filter == ChangeFilter.All || reviewed.Contains( c.Fingerprint ) == ( filter == ChangeFilter.Reviewed ) )
+            .Where( c => ( c.BeforeText + " " + c.AfterText + " " + c.Kind + " " + ChangeFile( c ) + " " + _comparison?.Before.BlockAt( c.BeforeStart )?.Document + " " + _comparison?.After.BlockAt( c.AfterStart )?.Document ).Contains( query, StringComparison.OrdinalIgnoreCase ) )
+            .ToList();
         _changeGroupHeaders.Clear();
         if ( groupByFile )
         {

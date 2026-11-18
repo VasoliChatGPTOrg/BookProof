@@ -215,8 +215,10 @@ public sealed partial class StudioWindow
                 },
                 role: side == BookSide.Original ? "Read-only" : "Editable" );
         var buffers = State.Scope == BookViewScope.EntireEpub
-            ? book.Documents.Concat( book.AuxiliaryDocuments.Where( d => State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )
-                .Select( d => Session.Open( side, d.Path ) ).ToArray()
+            ? book.Documents
+                .Concat( book.AuxiliaryDocuments.Where( d => State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )
+                .Select( d => Session.Open( side, d.Path ) )
+                .ToArray()
             : [ Session.Open( side, path ) ];
         var presentation = State.ViewFor( side, path ).Editor ?? EditorView.Design;
         Control view = presentation switch
@@ -401,8 +403,10 @@ public sealed partial class StudioWindow
             var stale = buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) );
             validity.Text = invalid.Length > 0 ? UiText.Format( UiText.DesignShowsLastValidXHTMLInvalidCode, string.Join( ", ", invalid.Select( b => b.Path ) ) ) : stale ? UiText.UpdatingDesignPreview : "";
             validity.IsVisible = invalid.Length > 0 || stale;
-            var disabledPaths = buffers.Where( buffer => buffer.Error is not null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
-                .Select( buffer => buffer.Path ).ToHashSet( StringComparer.Ordinal );
+            var disabledPaths = buffers
+                .Where( buffer => buffer.Error is not null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
+                .Select( buffer => buffer.Path )
+                .ToHashSet( StringComparer.Ordinal );
             foreach ( var paragraph in preview.GetVisualDescendants().OfType<EditableDesignParagraph>() )
             {
                 if ( paragraph.Tag is DocumentLocation location && disabledPaths.Contains( location.Path ) )

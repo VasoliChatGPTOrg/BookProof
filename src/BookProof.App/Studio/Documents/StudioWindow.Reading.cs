@@ -133,9 +133,11 @@ public sealed partial class StudioWindow
         if ( _rendering || _restoringLocations ||
              Views[ side ].DesignScroll is not { Content: DocumentFlowPanel flow } scroll || scroll.Bounds.Height <= 0 )
             return;
-        var target = Views[ side ].DesignBlocks.Where( entry => entry.Value.GetVisualAncestors().Contains( flow ) )
+        var target = Views[ side ].DesignBlocks
+            .Where( entry => entry.Value.GetVisualAncestors().Contains( flow ) )
             .Select( entry => ( entry.Key, Control: entry.Value, Top: entry.Value.TranslatePoint( default, flow )?.Y ?? 0 ) )
-            .Where( entry => entry.Top + entry.Control.Bounds.Height >= scroll.Offset.Y ).OrderBy( entry => entry.Top ).FirstOrDefault();
+            .Where( entry => entry.Top + entry.Control.Bounds.Height >= scroll.Offset.Y )
+            .OrderBy( entry => entry.Top ).FirstOrDefault();
         if ( target.Control is null )
             return;
         var location = ( DocumentLocation ) target.Control.Tag!;

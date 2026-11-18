@@ -195,7 +195,10 @@ internal sealed partial class GuiSuite
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
-                var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( text => text.Inlines?.OfType<Run>() ?? [] ).Where( run => run.Background is Avalonia.Media.ISolidColorBrush ).ToArray();
+                var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
+                    .SelectMany( text => text.Inlines?.OfType<Run>() ?? [] )
+                    .Where( run => run.Background is Avalonia.Media.ISolidColorBrush )
+                    .ToArray();
                 Check( runs.Length > 0 && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
                 foreach ( var run in runs )
                 {

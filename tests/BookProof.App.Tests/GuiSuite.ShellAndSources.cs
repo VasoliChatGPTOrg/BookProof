@@ -579,7 +579,10 @@ internal sealed partial class GuiSuite
             Check( !studio.Session.HasDrafts );
             var paper = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single();
             Check( paper.PageCount > 0 );
-            var boundaries = paper.Children.OfType<TextBlock>().Where( t => t.Tag is DocumentLocation ).Select( t => ( ( DocumentLocation ) t.Tag! ).Path ).ToArray();
+            var boundaries = paper.Children.OfType<TextBlock>()
+                .Where( t => t.Tag is DocumentLocation )
+                .Select( t => ( ( DocumentLocation ) t.Tag! ).Path )
+                .ToArray();
             Check( boundaries.SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) );
             Execute( studio, "view-code" );
             Check( studio.Views.Editors.Count() == 2 );

@@ -249,7 +249,10 @@ public sealed partial class EditingSession
 
     public async Task ApplyDraftsAsync( CancellationToken ct = default )
     {
-        var modified = Buffers.Where( b => b.Modified ).Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline ) ).ToArray();
+        var modified = Buffers
+            .Where( b => b.Modified )
+            .Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline ) )
+            .ToArray();
         if ( modified.Length == 0 )
             return;
         var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );

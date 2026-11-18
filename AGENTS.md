@@ -55,6 +55,8 @@
   must yield to explicit user/saved sizes; main-window startup geometry uses typed options.
 - Group files by responsibility. StudioWindow partial declarations keep their common
   namespace; other desktop components use the namespace of their owning module.
+- Split long LINQ chains into one operation per line with one continuation indent.
+  Keep short chains inline when they are easy to read.
 - Apply .editorconfig and the repository style command before committing C#.
   IDE settings cover supported rules; the style command covers the remaining
   operator spacing and exact brace exceptions.

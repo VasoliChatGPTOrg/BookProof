@@ -104,6 +104,23 @@ class CodeToolsTests(unittest.TestCase):
         result = self.style()
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
+    def test_long_query_steps_each_start_on_a_continuation_line(self):
+        path = self.baseline(
+            'class Sample{void Read(){var groups=documents.SelectMany(d=>GetBlocks(d.Book)).'
+            'SelectMany(e=>e.Classes.Select(token=>(Token:token,Tag:e.Name))).'
+            'GroupBy(x=>x.Token,StringComparer.Ordinal).OrderBy(g=>g.Key,StringComparer.Ordinal);'
+            'var shortQuery=documents.Where(d=>d.Ready).Select(d=>d.Name).ToArray();}}'
+        )
+        self.assertEqual(1, self.style().returncode)
+        written = self.style(write=True)
+        self.assertEqual(0, written.returncode, written.stderr)
+        text = path.read_text()
+        for step in ('SelectMany', 'GroupBy', 'OrderBy'):
+            self.assertIn('\n            .' + step + '(', text)
+        self.assertIn('var shortQuery = documents.Where( d => d.Ready ).Select( d => d.Name ).ToArray();', text)
+        checked = self.style()
+        self.assertEqual(0, checked.returncode, checked.stderr)
+
     def test_style_preserves_literal_data_and_markup_content(self):
         literal = 'a+(b)=>c:[]{}'
         path = self.baseline('class Sample{string Value="' + literal + '";}')

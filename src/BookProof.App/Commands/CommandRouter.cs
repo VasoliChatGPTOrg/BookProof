@@ -120,10 +120,15 @@ internal sealed class CommandRouter( Func<string, string?> unavailable )
     {
         var terms = query.Split( ' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries );
         static string Compact( string value ) => new( value.Where( char.IsLetterOrDigit ).ToArray() );
-        return StudioCommandCatalog.Definitions.Concat( extra )
+        return StudioCommandCatalog.Definitions
+            .Concat( extra )
             .Where( definition => terms.All( term => ( definition.Title + " " + definition.Category + " " + definition.Id ).Contains( term, StringComparison.OrdinalIgnoreCase ) || Compact( definition.Title + definition.Id ).Contains( Compact( term ), StringComparison.OrdinalIgnoreCase ) ) )
-            .OrderByDescending( definition => definition.Title.StartsWith( query, StringComparison.OrdinalIgnoreCase ) ).ThenBy( definition => definition.Category, StringComparer.Ordinal ).ThenBy( definition => definition.Title, StringComparer.Ordinal )
-            .Take( MaximumResults ).Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category, definition.Shortcut?.ToString(), Unavailable( definition.Id ) ) ).ToArray();
+            .OrderByDescending( definition => definition.Title.StartsWith( query, StringComparison.OrdinalIgnoreCase ) )
+            .ThenBy( definition => definition.Category, StringComparer.Ordinal )
+            .ThenBy( definition => definition.Title, StringComparer.Ordinal )
+            .Take( MaximumResults )
+            .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category, definition.Shortcut?.ToString(), Unavailable( definition.Id ) ) )
+            .ToArray();
     }
 
     internal static string? Shortcut( KeyEventArgs key, bool source = false )

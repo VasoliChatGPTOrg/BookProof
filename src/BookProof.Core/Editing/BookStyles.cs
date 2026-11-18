@@ -54,7 +54,11 @@ public static class BookStyles
         var managed = ReadManaged( book ).Styles;
         var result = Defaults.Select( s => managed.FirstOrDefault( m => m.Id == s.Id ) ?? Copy( s ) ).ToList();
         result.AddRange( managed.Where( s => result.All( r => r.Id != s.Id ) ) );
-        var classes = book.AllDocuments.SelectMany( d => DesignDocument.GetBlocks( d.Dom ) ).SelectMany( e => e.ClassList.Select( token => ( Token: token, Tag: e.LocalName ) ) ).GroupBy( x => x.Token, StringComparer.Ordinal ).OrderBy( g => g.Key, StringComparer.Ordinal );
+        var classes = book.AllDocuments
+            .SelectMany( document => DesignDocument.GetBlocks( document.Dom ) )
+            .SelectMany( element => element.ClassList.Select( token => ( Token: token, Tag: element.LocalName ) ) )
+            .GroupBy( entry => entry.Token, StringComparer.Ordinal )
+            .OrderBy( group => group.Key, StringComparer.Ordinal );
         var rules = ReadSimpleRules( book );
         foreach ( var group in classes )
         {
@@ -266,7 +270,11 @@ public static class BookStyles
                 element = replacement;
             }
         }
-        var owned = ReadManaged( book ).Styles.Select( s => s.ClassName ).Concat( Defaults.Select( s => s.ClassName ) ).Where( c => c.StartsWith( "bp-", StringComparison.Ordinal ) ).ToArray();
+        var owned = ReadManaged( book ).Styles
+            .Select( s => s.ClassName )
+            .Concat( Defaults.Select( s => s.ClassName ) )
+            .Where( c => c.StartsWith( "bp-", StringComparison.Ordinal ) )
+            .ToArray();
         foreach ( var token in owned )
         {
             element.ClassList.Remove( token );

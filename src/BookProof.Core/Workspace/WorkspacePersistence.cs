@@ -242,7 +242,10 @@ public sealed partial class WorkspaceState
     {
         var html = book.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
         bool Available( string? path ) => path is not null && book.Resources.ContainsKey( path ) && ( html.Contains( path ) || IsTextResource( book, path ) );
-        var paths = ( OpenDocuments.GetValueOrDefault( side ) ?? book.Documents.Select( document => document.Path ).ToList() ).Where( Available ).Distinct( StringComparer.Ordinal ).ToList();
+        var paths = ( OpenDocuments.GetValueOrDefault( side ) ?? book.Documents.Select( document => document.Path ).ToList() )
+            .Where( Available )
+            .Distinct( StringComparer.Ordinal )
+            .ToList();
         var active = side == ActiveSide ? ActivePath : ActiveResources.GetValueOrDefault( side );
         if ( Available( active ) && !paths.Contains( active!, StringComparer.Ordinal ) )
         {

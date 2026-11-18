@@ -159,7 +159,11 @@ public sealed partial class StudioWindow
     {
         var list = _sourceDiagnosticsControl;
         var old = list.SelectedItem as SourceDiagnosticRow;
-        var rows = Session.Buffers.Where( b => b.Diagnostic is not null ).OrderBy( b => b.Path, StringComparer.Ordinal ).Select( b => new SourceDiagnosticRow( b, b.Draft, b.Diagnostic!, b.Modified ) ).ToArray();
+        var rows = Session.Buffers
+            .Where( b => b.Diagnostic is not null )
+            .OrderBy( b => b.Path, StringComparer.Ordinal )
+            .Select( b => new SourceDiagnosticRow( b, b.Draft, b.Diagnostic!, b.Modified ) )
+            .ToArray();
         _settingSourceDiagnostics = true;
         try
         {

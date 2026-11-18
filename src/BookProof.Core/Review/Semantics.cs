@@ -53,8 +53,10 @@ public sealed class PageMapping
         var identities = pages.Where( p => p.Key == marker.Key ).Select( p => p.Order ).Distinct().Count();
         if ( identities != 1 )
             return new( null, PageMappingBasis.Unresolved, null, null, identities == 0 ? ErrorText.SourceMarkerMissing : ErrorText.SourceMarkerAmbiguous );
-        var anchor = Anchors.Select( a => ( a, p: pages.FirstOrDefault( p => p.Key == a.MarkerKey ) ) )
-            .Where( x => x.p is not null && x.p.Order <= marker.Order ).OrderByDescending( x => x.p!.Order ).FirstOrDefault();
+        var anchor = Anchors
+            .Select( a => ( a, p: pages.FirstOrDefault( p => p.Key == a.MarkerKey ) ) )
+            .Where( x => x.p is not null && x.p.Order <= marker.Order )
+            .OrderByDescending( x => x.p!.Order ).FirstOrDefault();
         if ( anchor.p is not null )
         {
             if ( pages.Where( p => p.Key == anchor.p.Key ).Select( p => p.Order ).Distinct().Count() != 1 || Anchors.Count( a => a.MarkerKey == anchor.p.Key ) != 1 )

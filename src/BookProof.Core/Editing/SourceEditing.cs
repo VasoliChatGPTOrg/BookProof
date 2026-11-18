@@ -61,7 +61,8 @@ public sealed partial class Book
         {
             IsKeepingSourceReferences = true
         } ).ParseDocument( source );
-        return dom.All.Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || HtmlGrammar.Headings.Contains( e.LocalName ) ) )
+        return dom.All
+            .Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || HtmlGrammar.Headings.Contains( e.LocalName ) ) )
             .Select( e =>
             {
                 var text = Regex.Replace( e.TextContent, @"\s+", " " ).Trim();

@@ -56,9 +56,9 @@ public sealed class DesignDocument : IDisposable
     }
 
     internal static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( HtmlGrammar.DesignBlockSelector )
-            .Where( e => !e.QuerySelectorAll( HtmlGrammar.DesignBlockSelector ).Any() )
-            .Where( e => !e.Ancestors<IElement>().Any( a => HtmlGrammar.DesignExcludedContainers.Contains( a.LocalName ) || a.HasAttribute( MarkupAttributes.Hidden ) ) )
-            .ToList() ?? [];
+        .Where( e => !e.QuerySelectorAll( HtmlGrammar.DesignBlockSelector ).Any() )
+        .Where( e => !e.Ancestors<IElement>().Any( a => HtmlGrammar.DesignExcludedContainers.Contains( a.LocalName ) || a.HasAttribute( MarkupAttributes.Hidden ) ) )
+        .ToList() ?? [];
 
     public IReadOnlyDictionary<string, string> Formatting( IElement element )
     {

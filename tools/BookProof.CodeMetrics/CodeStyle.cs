@@ -10,7 +10,8 @@ using Microsoft.CodeAnalysis.Text;
 internal static class CodeStyle
 {
     private const int MaximumFormattingPasses = 8;
-    private const int MaximumListTokens = 40;
+    private const int MaximumInlineTokens = 40;
+    private const int MinimumQueryStepsToWrap = 3;
     private const int MaximumInlineInitializerItems = 4;
     private const int MaximumInlineInitializerTokens = 16;
     private const int MaximumInlineInitializerWidth = 80;
@@ -107,6 +108,7 @@ internal static class CodeStyle
     {
         var text = root.ToFullString();
         var source = SourceText.From( text );
+        var queryGaps = LongQueryGaps( root, source );
         var edits = new List<( int Start, int Length, string Value )>();
         var tokens = root.DescendantTokens().Where( token => token.Span.Length > 0 ).ToArray();
         for ( var index = 0; index + 1 < tokens.Length; index ++ )
@@ -118,7 +120,10 @@ internal static class CodeStyle
             var between = text.Substring( start, length );
             if ( between.Any( character => !char.IsWhiteSpace( character ) ) )
                 continue;
-            var gap = EmptyPair( left, right ) ? "" : InlineGap( left, right, between ) ?? ContinuationGap( right, between, source ) ?? AccessorGap( left, right, source ) ?? MemberGap( left, right, source ) ?? BraceGap( left, right, source );
+            var gap = queryGaps.GetValueOrDefault( right.SpanStart ) ??
+                ( EmptyPair( left, right ) ? "" : InlineGap( left, right, between ) ??
+                    ContinuationGap( right, between, source ) ?? AccessorGap( left, right, source ) ??
+                    MemberGap( left, right, source ) ?? BraceGap( left, right, source ) );
             if ( gap is null && !between.Contains( '\n' ) && !between.Contains( '\r' ) )
             {
                 gap = Gap( left, right );
@@ -135,6 +140,43 @@ internal static class CodeStyle
 
         return text;
     }
+
+    private static Dictionary<int, string> LongQueryGaps( SyntaxNode root, SourceText source )
+    {
+        var gaps = new Dictionary<int, string>();
+        foreach ( var call in root.DescendantNodes().OfType<InvocationExpressionSyntax>() )
+        {
+            if ( !IsQueryStep( call.Expression ) ||
+                 call.Parent is MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax } next && IsQueryStep( next ) )
+                continue;
+
+            var steps = new List<SyntaxToken>();
+            ExpressionSyntax receiver = call;
+            while ( receiver is InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member } && IsQueryStep( member ) )
+            {
+                steps.Add( member.OperatorToken );
+                receiver = member.Expression;
+            }
+            if ( steps.Count < MinimumQueryStepsToWrap || call.DescendantTokens().Take( MaximumInlineTokens + 1 ).Count() <= MaximumInlineTokens )
+                continue;
+            var line = source.Lines.GetLineFromPosition( receiver.SpanStart );
+            var indentation = line.ToString().TakeWhile( char.IsWhiteSpace ).Count() + IndentationSize;
+            var gap = "\n" + new string( ' ', indentation );
+            foreach ( var dot in steps )
+            {
+                gaps.Add( dot.SpanStart, gap );
+            }
+        }
+        return gaps;
+    }
+
+    private static bool IsQueryStep( ExpressionSyntax expression ) => expression is MemberAccessExpressionSyntax member &&
+        member.Name.Identifier.ValueText is nameof( Enumerable.Where ) or nameof( Enumerable.Select ) or nameof( Enumerable.SelectMany )
+            or nameof( Enumerable.GroupBy ) or nameof( Enumerable.OrderBy ) or nameof( Enumerable.OrderByDescending )
+            or nameof( Enumerable.ThenBy ) or nameof( Enumerable.ThenByDescending ) or nameof( Enumerable.Distinct )
+            or nameof( Enumerable.DistinctBy ) or nameof( Enumerable.Skip ) or nameof( Enumerable.Take ) or nameof( Enumerable.Concat )
+            or nameof( Enumerable.ToArray ) or nameof( Enumerable.ToList ) or nameof( Enumerable.ToDictionary )
+            or nameof( Enumerable.ToLookup ) or nameof( Enumerable.ToHashSet );
 
     private static bool LayoutBrace( SyntaxToken token ) =>
         ( token.Kind() is SyntaxKind.OpenBraceToken or SyntaxKind.CloseBraceToken ) &&
@@ -280,7 +322,7 @@ internal static class CodeStyle
 
         private static SeparatedSyntaxList<T> Wrap<T>( SeparatedSyntaxList<T> items ) where T : SyntaxNode
         {
-            if ( items.Sum( item => item.DescendantTokens().Count( token => token.Span.Length > 0 ) ) + items.SeparatorCount <= MaximumListTokens )
+            if ( items.Sum( item => item.DescendantTokens().Count( token => token.Span.Length > 0 ) ) + items.SeparatorCount <= MaximumInlineTokens )
                 return items;
             return SyntaxFactory.SeparatedList<T>( items.GetWithSeparators().Select( item => item.IsToken
                 ? ( SyntaxNodeOrToken ) item.AsToken().WithTrailingTrivia( NewLine( item.AsToken().TrailingTrivia ) ) : item ) );
