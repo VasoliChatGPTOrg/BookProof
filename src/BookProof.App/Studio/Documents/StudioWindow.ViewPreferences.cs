@@ -129,37 +129,48 @@ public sealed partial class StudioWindow
 
     private void RegisterDocumentViewCommands()
     {
-        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ) );
-        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ) );
-        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ) );
-        _commandRouter.Register( "source-view-preferences", () => EditSourceViewAsync() );
-        _commandRouter.Register( "document-view-preferences", () => EditPresentationAsync( false ) );
-        _commandRouter.Register( "reset-document-view", () => EditPresentationAsync( true ) );
-        _commandRouter.Register( "pages", async () =>
+        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ), () => BookSourceSelected && State.ActivePath is not null ? null : UiText.SelectABookSourceFirst );
+        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ), DesignViewUnavailable );
+        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ), DesignViewUnavailable );
+        _commandRouter.Register( "source-view-preferences", EditSourceViewAsync,
+            () => SelectedSourceBook is { } book && WorkspaceState.IsTextResource( book, State.ActivePath ) ? null : UiText.SelectATextualBookResourceFirst );
+        _commandRouter.Register( "document-view-preferences", () => EditPresentationAsync( false ), PresentationUnavailable );
+        _commandRouter.Register( "reset-document-view", () => EditPresentationAsync( true ), PresentationUnavailable );
+        _commandRouter.Register( "pages",
+            async () =>
         {
             State.Flow = DocumentFlow.Pages;
             await RefreshLiveAsync();
-        } );
+        },
+            () => !HtmlSourceSelected ? UiText.UseDesignOrSplitInABookSource : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null );
         _commandRouter.Register( "continuous", async () =>
         {
             State.Flow = DocumentFlow.Continuous;
             await RefreshLiveAsync();
-        } );
+        }, BookViewUnavailable );
         _commandRouter.Register( "ruler",
             async () =>
         {
-            if ( State.Editor == EditorView.Code )
-            {
-                GlobalStatus.Text = UiText.TheRulerIsAvailableInDesignOrSplit;
-                return;
-            }
             State.ShowRuler = !State.ShowRuler;
             await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ) );
-        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ) );
-        _commandRouter.Register( "split-scroll-link", () => ToggleSplitScrolling() );
+        },
+            () => !HtmlSourceSelected || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null );
+        _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ), BookViewUnavailable );
+        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ), BookViewUnavailable );
+        _commandRouter.Register( "split-scroll-link", ToggleSplitScrolling, SplitScrollingUnavailable );
         _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ) );
         _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
     }
+
+    private Book? SelectedSourceBook => _pdfFocused ? null : Session.BookFor( State.ActiveSide );
+
+    private bool BookSourceSelected => SelectedSourceBook is not null;
+
+    private bool HtmlSourceSelected => SelectedSourceBook?.AllDocuments.Any( document => document.Path == State.ActivePath ) == true;
+
+    private string? BookViewUnavailable() => BookSourceSelected ? null : UiText.SelectABookSourceFirst;
+
+    private string? DesignViewUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookDocumentFirst;
+
+    private string? PresentationUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookSourceFirst;
 }

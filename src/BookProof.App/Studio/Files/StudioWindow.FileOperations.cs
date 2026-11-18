@@ -591,7 +591,8 @@ public sealed partial class StudioWindow
 
     private void RegisterFileCommands()
     {
-        _commandRouter.Register( "show-blocking-error", async () =>
+        _commandRouter.Register( "show-blocking-error",
+            async () =>
         {
             if ( BlockingFileIssue() is { } block )
             {
@@ -601,7 +602,8 @@ public sealed partial class StudioWindow
             {
                 GlobalStatus.Text = UiText.NoBlockingSourceOrValidationErrorIsAvailable;
             }
-        } );
+        },
+            () => BlockingFileIssue() is null ? UiText.NoBlockingSourceOrValidationErrorIsAvailable : null );
         _commandRouter.Register( [ "open-original", "open-revision" ],
             id =>
         {
@@ -611,10 +613,10 @@ public sealed partial class StudioWindow
                 path => OpenBookFromPathAsync( side, path ) );
         } );
         _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ "*.pdf" ], OpenPdfFromPathAsync ) );
-        _commandRouter.Register( "save", () => SaveLiveAsync() );
-        _commandRouter.Register( "export", () => ExportLiveAsync() );
+        _commandRouter.Register( "save", () => SaveLiveAsync(), () => FileCommandUnavailable( "save" ) );
+        _commandRouter.Register( "export", () => ExportLiveAsync(), () => FileCommandUnavailable( "export" ) );
         _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ "*.bookproof" ],
             path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );
-        _commandRouter.Register( "report", () => ExportValidationReportAsync() );
+        _commandRouter.Register( "report", ExportValidationReportAsync, ReportUnavailable );
     }
 }

@@ -199,15 +199,12 @@ public sealed partial class StudioWindow
             State.GroupChangesByFile = !State.GroupChangesByFile;
             FilterLiveChanges();
         } );
-        _commandRouter.Register( [ "ignore-whitespace", "ignore-soft-hyphens", "include-hidden" ], async id =>
-        {
-            await ToggleComparisonOptionAsync( id );
-        } );
-        _commandRouter.Register( "compare-main", () => SetComparisonContentAsync( TextScope.MainText ) );
-        _commandRouter.Register( "compare-notes", () => SetComparisonContentAsync( TextScope.Footnotes ) );
-        _commandRouter.Register( "compare-all", () => SetComparisonContentAsync( TextScope.All ) );
-        _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ) );
-        _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ) );
+        _commandRouter.Register( [ "ignore-whitespace", "ignore-soft-hyphens", "include-hidden" ], ToggleComparisonOptionAsync, _ => ComparisonContentUnavailable() );
+        _commandRouter.Register( "compare-main", () => SetComparisonContentAsync( TextScope.MainText ), ComparisonContentUnavailable );
+        _commandRouter.Register( "compare-notes", () => SetComparisonContentAsync( TextScope.Footnotes ), ComparisonContentUnavailable );
+        _commandRouter.Register( "compare-all", () => SetComparisonContentAsync( TextScope.All ), ComparisonContentUnavailable );
+        _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ), ChangeQueueUnavailable );
+        _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( [ "accept", "reviewed" ],
             id =>
         {
@@ -218,7 +215,8 @@ public sealed partial class StudioWindow
                 UpdateLiveCorrection();
                 SaveLabel.Text = UiText.Unsaved;
             }
-        } );
+        },
+            _ => VisibleChangeUnavailable() );
         _commandRouter.Register( [ "restore", "apply-next" ],
             async id =>
         {
@@ -235,7 +233,8 @@ public sealed partial class StudioWindow
                 queue.SelectedItem = items.Where( c => c.BeforeStart >= originalAnchor ).OrderBy( c => c.BeforeStart ).FirstOrDefault() ?? items.LastOrDefault();
                 await SelectedChangeTask;
             }
-        } );
+        },
+            _ => VisibleChangeUnavailable() );
         _commandRouter.Register( "validation",
             async () =>
         {
@@ -249,4 +248,11 @@ public sealed partial class StudioWindow
             } );
         } );
     }
+
+    private string? ComparisonContentUnavailable() =>
+        Session.Project.After is null || Session.Project.Before is null ? UiText.OpenAnOriginalAndRevisionToCompareContent : null;
+
+    private string? ChangeQueueUnavailable() => _changesPanel.Results.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null;
+
+    private string? VisibleChangeUnavailable() => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null;
 }

@@ -25,7 +25,8 @@ internal sealed partial class GuiSuite
         {
             var blocked = false;
             var calls = 0;
-            var router = new CommandRouter( _ => blocked ? "Blocked" : null );
+            var router = new CommandRouter( () => blocked ? "Blocked" : null );
+            router.RegisterPrefix( "act", _ => Task.CompletedTask, () => "Prefix blocked" );
             router.Register( [ "action" ], _ =>
                     {
                         calls ++;
@@ -49,6 +50,14 @@ internal sealed partial class GuiSuite
             }
             Check( duplicate );
             blocked = false;
+            var localBlock = true;
+            router.Register( [ "compare-main" ], _ => Task.CompletedTask, id => localBlock ? id : null );
+            Check( router.Search( "compare-main", [] ).Single( match => match.Id == "compare-main" ).DisabledReason == "compare-main" );
+            var unavailable = router.ExecuteAsync( "compare-main" );
+            Pump( unavailable );
+            Check( unavailable.Result == "compare-main" && !router.IsExecuting );
+            localBlock = false;
+            Check( router.Unavailable( "compare-main" ) is null && router.Unavailable( "actor" ) == "Prefix blocked" );
             var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             router.Register( "pending", () => release.Task );
             var pending = router.ExecuteAsync( "pending" );

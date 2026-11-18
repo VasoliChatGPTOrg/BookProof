@@ -297,10 +297,7 @@ public sealed partial class StudioWindow
 
     private void RegisterStyleCommands()
     {
-        _commandRouter.Register( [ "modify-style", "new-style" ], async id =>
-        {
-            await EditNamedStyleAsync( id == "new-style" );
-        } );
-        _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ) );
+        _commandRouter.Register( [ "modify-style", "new-style" ], id => EditNamedStyleAsync( id == "new-style" ), _ => RevisionUnavailable() );
+        _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
     }
 }

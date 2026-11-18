@@ -660,10 +660,7 @@ public sealed partial class StudioWindow
 
     private void RegisterWorkspaceCommands()
     {
-        _commandRouter.Register( [ "layout-edit", "layout-compare", "layout-pdf", "layout-save", "layout-reset" ], async id =>
-        {
-            await ChangeWorkspaceLayoutAsync( id );
-        } );
+        _commandRouter.Register( [ "layout-edit", "layout-compare", "layout-pdf", "layout-save", "layout-reset" ], ChangeWorkspaceLayoutAsync, WorkspaceLayoutUnavailable );
         _commandRouter.Register( [ "theme-light", "theme-dark", "theme-system" ],
             id =>
         {
@@ -694,7 +691,7 @@ public sealed partial class StudioWindow
         {
             SetWorkMode( WorkMode.Edit );
             await RefreshLiveAsync();
-        } );
+        }, RevisionUnavailable );
         _commandRouter.Register( "mode-compare", async () =>
         {
             SetWorkMode( WorkMode.Compare );
@@ -707,7 +704,8 @@ public sealed partial class StudioWindow
             {
                 await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 );
             }
-        } );
+        },
+            _ => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToReorder );
         _commandRouter.Register( "close-document",
             async () =>
         {
@@ -715,11 +713,8 @@ public sealed partial class StudioWindow
             {
                 await CloseDocumentTabAsync( new( State.ActiveSide, closing ) );
             }
-            else
-            {
-                GlobalStatus.Text = UiText.SelectAnOpenBookDocumentToClose;
-            }
-        } );
+        },
+            () => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToClose );
         _commandRouter.Register( "collapse-ribbon", () => SetRibbonCollapsed( !State.RibbonCollapsed ) );
         _commandRouter.Register( "auto-panels", () => RestoreAutomaticPanels() );
         _commandRouter.Register( "tool-docking", () => OpenToolDockOptions() );
@@ -734,8 +729,8 @@ public sealed partial class StudioWindow
                 HideInspector();
             }
         } );
-        _commandRouter.Register( "balance-source-columns", () => BalanceSourceColumns() );
-        _commandRouter.Register( "focus-source-divider", () => FocusSourceDivider() );
+        _commandRouter.Register( "balance-source-columns", BalanceSourceColumns, SourceColumnsUnavailable );
+        _commandRouter.Register( "focus-source-divider", FocusSourceDivider, SourceColumnsUnavailable );
         _commandRouter.Register( "refresh-outline", () =>
         {
             RefreshBookOutline();
@@ -749,7 +744,14 @@ public sealed partial class StudioWindow
             {
                 await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] );
             }
-        } );
+        },
+            () => ToolDock is null || _closingDocument ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
         _commandRouter.RegisterPrefix( FocusPanelPrefix, id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
     }
+
+    private bool HasActiveBookTab => !_pdfFocused && State.ActivePath is not null;
+
+    private string? RevisionUnavailable() => Session.Project.After is null ? UiText.OpenARevisionEPUBFirst : null;
+
+    private string? SourceColumnsUnavailable() => ActiveSourceColumns is null ? UiText.ShowAtLeastTwoSourceColumnsFirst : null;
 }

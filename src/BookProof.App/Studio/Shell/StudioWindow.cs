@@ -76,7 +76,7 @@ public sealed partial class StudioWindow : Window
         _search = runtime.Search;
         _files = runtime.Files;
         PdfRenderer = runtime.Pdf;
-        _commandRouter = new( GetCommandUnavailable );
+        _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
         Screen = screen;
         State = WorkspaceState.ForPreview( screen );
         Mockup = mockup;

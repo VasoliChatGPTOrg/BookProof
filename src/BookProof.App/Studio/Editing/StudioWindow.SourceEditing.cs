@@ -468,53 +468,49 @@ public sealed partial class StudioWindow
 
     private void RegisterSourceCommands()
     {
-        _commandRouter.Register( "language", () =>
+        _commandRouter.Register( "language",
+            () =>
         {
             var languages = Commands[ "language" ].OfType<Button>().Single();
             languages.ContextMenu!.Open( languages );
-        } );
+        },
+            () => LanguageUnavailable( true ) );
         _commandRouter.Register( [ "element-language", "document-language" ], async id =>
         {
             LanguageTask = EditLanguageAsync( id == "document-language" );
             await LanguageTask;
-        } );
-        _commandRouter.Register( "format-source", () => FormatSourceAsync() );
-        _commandRouter.Register( "clean-html", () => CleanSourceAsync() );
-        _commandRouter.Register( [ "source-toggle-fold", "source-collapse-folds", "source-expand-folds" ], id =>
-        {
-            ChangeSourceFolding( id );
-        } );
+        }, id => LanguageUnavailable( id == "document-language" ) );
+        _commandRouter.Register( "format-source", FormatSourceAsync, SourceTransformUnavailable );
+        _commandRouter.Register( "clean-html", CleanSourceAsync, SourceTransformUnavailable );
+        _commandRouter.Register( [ "source-toggle-fold", "source-collapse-folds", "source-expand-folds" ], ChangeSourceFolding, _ => SourceFoldingUnavailable() );
         _commandRouter.Register( [ "source-go-line", "source-match-bracket", "source-match-tag", "source-open-reference" ], async id =>
         {
             SourceNavigationTask = NavigateSourceAsync( id );
             await SourceNavigationTask;
-        } );
-        _commandRouter.Register( "source-find", () => FindSourceAsync( false ) );
-        _commandRouter.Register( "source-replace", () => FindSourceAsync( true ) );
-        _commandRouter.Register( "source-complete", () => CompleteSourceAsync() );
-        _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], async id =>
-        {
-            await EditSourceStructureAsync( id );
-        } );
+        }, SourceNavigationUnavailable );
+        _commandRouter.Register( "source-find", () => FindSourceAsync( false ), () => SourceNavigationUnavailable( "source-find" ) );
+        _commandRouter.Register( "source-replace", () => FindSourceAsync( true ), () => SourceNavigationUnavailable( "source-replace" ) );
+        _commandRouter.Register( "source-complete", CompleteSourceAsync, () => SourceStructureUnavailable( false ) );
+        _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );
         _commandRouter.Register( "apply-drafts", async () =>
         {
             await Session.ApplyDraftsAsync();
             await RefreshLiveAsync();
-        } );
+        }, () => Session.HasDrafts ? null : UiText.ThereAreNoModifiedDrafts );
         _commandRouter.Register( "discard-draft",
             async () =>
         {
-            var current = Session.Buffers.FirstOrDefault( b => b.Side == State.ActiveSide && b.Path == State.ActivePath );
+            var current = ActiveBuffer;
             current?.Discard();
             await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( "undo", () => UndoOrRedoAsync( false ) );
-        _commandRouter.Register( "redo", () => UndoOrRedoAsync( true ) );
+        },
+            () => ActiveBuffer?.Modified == true ? null : UiText.TheActiveResourceHasNoDraftToDiscard );
+        _commandRouter.Register( "undo", () => UndoOrRedoAsync( false ), () => HistoryUnavailable( false ) );
+        _commandRouter.Register( "redo", () => UndoOrRedoAsync( true ), () => HistoryUnavailable( true ) );
         _commandRouter.Register( "stylesheet",
             async () =>
         {
-            var css = Session.Project.After?.Resources.Keys.FirstOrDefault( p => p.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
-            if ( css is not null )
+            if ( FirstRevisionStylesheet is { } css )
             {
                 State.ActiveSide = BookSide.Revision;
                 State.ActivePath = css;
@@ -523,6 +519,25 @@ public sealed partial class StudioWindow
                 State.Editor = EditorView.Code;
                 await RefreshLiveAsync();
             }
-        } );
+        },
+            () => FirstRevisionStylesheet is null ? UiText.ThisRevisionHasNoStylesheetResource : null );
+    }
+
+    private SourceBuffer? ActiveBuffer => Session.Buffers.FirstOrDefault( buffer => buffer.Side == State.ActiveSide && buffer.Path == State.ActivePath );
+
+    private string? FirstRevisionStylesheet =>
+        Session.Project.After?.Resources.Keys.FirstOrDefault( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
+
+    private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && HtmlSourceSelected;
+
+    private string? SourceTransformUnavailable() => !WritableHtmlSelected ? UiText.SelectAWritableRevisionXHTMLResourceFirst :
+        ActiveBuffer?.Error is not null ? UiText.FixTheInvalidSourceDraftBeforeTransformingIt : null;
+
+    private string? SourceStructureUnavailable( bool changesStructure )
+    {
+        if ( !WritableHtmlSelected || State.ActivePath is not { } path || State.Editor == EditorView.Design || !Views[ State.ActiveSide ].Editors.ContainsKey( path ) )
+            return UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst;
+
+        return changesStructure && ActiveBuffer?.Error is not null ? UiText.FixTheInvalidSourceDraftBeforeChangingStructure : null;
     }
 }

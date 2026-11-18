@@ -4,7 +4,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SourceBuffer? ActiveDraftBuffer => _pdfFocused || State.ActivePath is null ? null : Session.Buffers.FirstOrDefault( buffer => buffer.Side == State.ActiveSide && buffer.Path == State.ActivePath && !buffer.ReadOnly );
+    private SourceBuffer? ActiveDraftBuffer => !_pdfFocused && ActiveBuffer is { ReadOnly: false } buffer ? buffer : null;
 
     private void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer )
     {
@@ -158,5 +158,14 @@ public sealed partial class StudioWindow
                 Explain( control, help );
             }
         }
+    }
+
+    private string? HistoryUnavailable( bool redo )
+    {
+        var buffer = _pdfFocused ? null : ActiveBuffer;
+        if ( ( redo ? buffer?.CanRedo : buffer?.CanUndo ) == true || !Session.HasDrafts && ( redo ? Session.CanRedo : Session.CanUndo ) )
+            return null;
+
+        return redo ? UiText.NoActiveDraftEditToRedoApplyDiscardDrafts : UiText.NoActiveDraftEditToUndoApplyDiscardDrafts;
     }
 }

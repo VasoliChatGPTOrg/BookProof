@@ -39,41 +39,50 @@ internal sealed record CommandShortcut( Key Key, ShortcutKeys Modifiers = Shortc
         Key + ( Scope == ShortcutScope.Explorer ? UiText.ShortcutInBookSuffix : "" );
 }
 
-internal sealed class CommandRouter( Func<string, string?> unavailable )
+internal sealed class CommandRouter( Func<string?> unavailable )
 {
     private const int MaximumResults = 60;
 
-    private readonly Dictionary<string, Func<string, Task>> _handlers = new( StringComparer.Ordinal );
-    private readonly List<( string Prefix, Func<string, Task> Handler )> _prefixes = [];
+    private sealed record Binding( Func<string, Task> Execute, Func<string, string?>? Unavailable );
+
+    private readonly Dictionary<string, Binding> _handlers = new( StringComparer.Ordinal );
+    private readonly List<( string Prefix, Binding Binding )> _prefixes = [];
 
     internal bool IsExecuting { get; private set; }
     internal string? CurrentId { get; private set; }
     internal Task LastExecution { get; private set; } = Task.CompletedTask;
 
-    internal void Register( string id, Action action ) => Register( [ id ], _ => action() );
+    internal void Register( string id, Action action, Func<string?>? availability = null ) =>
+        Register( [ id ], _ => action(), availability is null ? null : _ => availability() );
 
-    internal void Register( string id, Func<Task> action ) => Register( [ id ], _ => action() );
+    internal void Register( string id, Func<Task> action, Func<string?>? availability = null ) =>
+        Register( [ id ], _ => action(), availability is null ? null : _ => availability() );
 
-    internal void Register( string[] ids, Action<string> action ) => Register( ids, id =>
+    internal void Register( string[] ids, Action<string> action, Func<string, string?>? availability = null ) => Register( ids, id =>
     {
         action( id );
         return Task.CompletedTask;
-    } );
+    }, availability );
 
-    internal void Register( string[] ids, Func<string, Task> action )
+    internal void Register( string[] ids, Func<string, Task> action, Func<string, string?>? availability = null )
     {
+        var binding = new Binding( action, availability );
         foreach ( var id in ids )
         {
-            if ( !_handlers.TryAdd( id, action ) )
+            if ( !_handlers.TryAdd( id, binding ) )
             {
                 throw new InvalidOperationException( UiText.Format( UiText.DuplicateCommand, id ) );
             }
         }
     }
 
-    internal void RegisterPrefix( string prefix, Func<string, Task> action ) => _prefixes.Add( ( prefix, action ) );
+    internal void RegisterPrefix( string prefix, Func<string, Task> action, Func<string?>? availability = null ) =>
+        _prefixes.Add( ( prefix, new( action, availability is null ? null : _ => availability() ) ) );
 
-    internal bool HasHandler( string id ) => _handlers.ContainsKey( id ) || _prefixes.Any( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) );
+    private Binding? Resolve( string id ) => _handlers.GetValueOrDefault( id ) ??
+        _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Binding;
+
+    internal bool HasHandler( string id ) => Resolve( id ) is not null;
 
     internal void VerifyCatalog()
     {
@@ -84,7 +93,7 @@ internal sealed class CommandRouter( Func<string, string?> unavailable )
         }
     }
 
-    internal string? Unavailable( string id ) => unavailable( id );
+    internal string? Unavailable( string id ) => unavailable() ?? Resolve( id )?.Unavailable?.Invoke( id );
 
     internal Task<string?> ExecuteAsync( string id )
     {
@@ -97,16 +106,16 @@ internal sealed class CommandRouter( Func<string, string?> unavailable )
 
     private async Task<string?> RunAsync( string id )
     {
-        if ( Unavailable( id ) is { } reason )
+        var binding = Resolve( id );
+        if ( ( unavailable() ?? binding?.Unavailable?.Invoke( id ) ) is { } reason )
             return reason;
-        var handler = _handlers.GetValueOrDefault( id ) ?? _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Handler;
-        if ( handler is null )
+        if ( binding is null )
             return null;
         IsExecuting = true;
         CurrentId = id;
         try
         {
-            await handler( id );
+            await binding.Execute( id );
             return null;
         }
         finally

@@ -590,34 +590,31 @@ public sealed partial class StudioWindow
 
     private void RegisterPdfCommands()
     {
-        _commandRouter.Register( "pdf-previous", () => MoveLivePdfAsync( - 1 ) );
-        _commandRouter.Register( "pdf-next", () => MoveLivePdfAsync( 1 ) );
+        _commandRouter.Register( "pdf-previous", () => MoveLivePdfAsync( - 1 ), PdfUnavailable );
+        _commandRouter.Register( "pdf-next", () => MoveLivePdfAsync( 1 ), PdfUnavailable );
         _commandRouter.Register( "verify-pdf", () =>
         {
             TogglePdfVerification();
             UpdateSelectedChangeDetails();
-        } );
-        _commandRouter.Register( "pdf-reference-region", () => EditPdfRegionAsync( false ) );
-        _commandRouter.Register( "pdf-clear-region", () => EditPdfRegionAsync( true ) );
-        _commandRouter.Register( "pdf-retry", () => RenderLivePdfAsync() );
-        _commandRouter.Register( "pdf-night-colors", () => TogglePdfNightColorsAsync() );
-        _commandRouter.Register( [ "pdf-fit", "pdf-fit-page" ], id =>
+        }, PdfVerificationUnavailable );
+        _commandRouter.Register( "pdf-reference-region", () => EditPdfRegionAsync( false ), PdfRegionUnavailable );
+        _commandRouter.Register( "pdf-clear-region", () => EditPdfRegionAsync( true ), PdfRegionUnavailable );
+        _commandRouter.Register( "pdf-retry", () => RenderLivePdfAsync(), PdfUnavailable );
+        _commandRouter.Register( "pdf-night-colors", TogglePdfNightColorsAsync, PdfUnavailable );
+        _commandRouter.Register( [ "pdf-fit", "pdf-fit-page" ],
+            id =>
         {
             var view = State.PdfView;
             view.FitPage = id == "pdf-fit-page";
             view.FitWidth = !view.FitPage;
             ApplyLivePdfZoom();
-        } );
+        },
+            _ => PdfUnavailable() );
         _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
-            id => SetManualPdfZoom( State.PdfView.Zoom + ( id == "pdf-zoom-in" ? PdfZoomStep : - PdfZoomStep ) ) );
+            id => SetManualPdfZoom( State.PdfView.Zoom + ( id == "pdf-zoom-in" ? PdfZoomStep : - PdfZoomStep ) ), _ => PdfUnavailable() );
         _commandRouter.Register( [ "set-anchor", "remove-anchor" ],
             async id =>
         {
-            if ( PdfAnchorUnavailable( id ) is { } anchorReason )
-            {
-                GlobalStatus.Text = anchorReason;
-                return;
-            }
             CancelSynchronization();
             var marker = SelectedLiveSourceMarker();
             if ( id == "remove-anchor" && _pdfSelectedAnchor is { } selectedAnchor )
@@ -646,7 +643,8 @@ public sealed partial class StudioWindow
             Session.Touch();
             SaveLabel.Text = UiText.Unsaved;
             await FollowLivePdfAsync();
-        } );
+        },
+            PdfAnchorUnavailable );
         _commandRouter.Register( "reset-anchors",
             async () =>
         {
@@ -655,6 +653,9 @@ public sealed partial class StudioWindow
             Session.Touch();
             SaveLabel.Text = UiText.Unsaved;
             await FollowLivePdfAsync();
-        } );
+        },
+            () => PdfAnchorUnavailable( "reset-anchors" ) );
     }
+
+    private string? PdfUnavailable() => Session.Project.PdfContent.IsDefault ? UiText.OpenAnOriginalPDFFirst : null;
 }

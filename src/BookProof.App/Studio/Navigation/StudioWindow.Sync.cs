@@ -464,6 +464,6 @@ public sealed partial class StudioWindow
         } );
         _commandRouter.Register( "sync-locked", () => SetSyncMode( SynchronizationMode.Locked ) );
         _commandRouter.Register( "sync-manual", () => SetSyncMode( SynchronizationMode.Manual ) );
-        _commandRouter.Register( "sync-now", () => StartSynchronization( true ) );
+        _commandRouter.Register( "sync-now", () => StartSynchronization( true ), SyncUnavailable );
     }
 }
