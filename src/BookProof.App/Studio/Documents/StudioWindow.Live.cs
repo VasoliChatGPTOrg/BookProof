@@ -245,7 +245,7 @@ public sealed partial class StudioWindow
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
         var resource = Session.BookFor( buffer.Side )!.GetResource( buffer.Path );
-        var syntax = resource.Group == ResourceGroup.Styles ? "CSS" : resource.IsContent || resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ? "XML" : null;
+        var syntax = SourceSyntax.GrammarFor( resource );
         var source = new NativeCodeEditor
         {
             Text = buffer.Draft,
@@ -262,11 +262,11 @@ public sealed partial class StudioWindow
         AttachDraftHistory( source, buffer, EditorView.Code );
         source.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         source.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        AttachSourceContextMenu( source, buffer );
+        AttachSourceContextMenu( source, buffer, syntax );
         AttachSourceCompletion( source, buffer );
         AttachSourceNavigation( source, buffer );
         source.Tag = new DocumentLocation( buffer.Side, buffer.Path );
-        var sourceName = $"{buffer.Side} source code · {buffer.Path} · {( buffer.ReadOnly ? "Read-only" : "Editable draft" )}";
+        var sourceName = UiText.Format( UiText.SourceEditorIdentity, SideCaption( buffer.Side ), buffer.Path, buffer.ReadOnly ? UiText.ReadOnly : UiText.EditableDraft );
         Avalonia.Automation.AutomationProperties.SetName( source, sourceName );
         Avalonia.Automation.AutomationProperties.SetName( source.TextArea, sourceName );
         Avalonia.Automation.AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? UiText.ReadOnlyCodeHelpPrefix : "" ) + UiText.ResourceEditingHelp );

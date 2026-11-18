@@ -393,11 +393,17 @@ Preview and replacement unavailable.</value>
   <data name="CommittedChangeHeader" xml:space="preserve">
     <value>Change {0} · {1} · Committed</value>
   </data>
+  <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
+    <value> Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.</value>
+  </data>
   <data name="CommittedRevision" xml:space="preserve">
     <value>Committed revision</value>
   </data>
   <data name="CommittedRevisionAudit" xml:space="preserve">
     <value>Committed revision + original semantic audit</value>
+  </data>
+  <data name="CommittedSource" xml:space="preserve">
+    <value>Committed source</value>
   </data>
   <data name="Compare" xml:space="preserve">
     <value>Compare</value>
@@ -677,6 +683,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="Editable" xml:space="preserve">
     <value>Editable</value>
+  </data>
+  <data name="EditableDraft" xml:space="preserve">
+    <value>Editable draft</value>
   </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Editable · shared draft</value>
@@ -1008,8 +1017,14 @@ Class: {2}</value>
   <data name="Language2" xml:space="preserve">
     <value>Language…</value>
   </data>
+  <data name="LanguageDocumentTarget" xml:space="preserve">
+    <value>Current HTML document</value>
+  </data>
   <data name="LanguageEditCanceled" xml:space="preserve">
     <value>Language edit canceled.</value>
+  </data>
+  <data name="LanguageElementTarget" xml:space="preserve">
+    <value>Element &lt;{0}&gt;</value>
   </data>
   <data name="LanguageSetting" xml:space="preserve">
     <value>Language setting</value>
@@ -1748,8 +1763,14 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
     <value>Redo active draft or committed transaction</value>
   </data>
+  <data name="RedoCommittedHistoryHelp" xml:space="preserve">
+    <value>redo the latest committed book transaction.</value>
+  </data>
   <data name="RedoDocumentDraftEdit" xml:space="preserve">
     <value>Redo document draft edit</value>
+  </data>
+  <data name="RedoDraftHistoryHelp" xml:space="preserve">
+    <value>redo the active resource draft edit · one history shared by Code and Design.</value>
   </data>
   <data name="ReferenceRectanglePDFPage" xml:space="preserve">
     <value>Reference rectangle · PDF page {0}</value>
@@ -2198,11 +2219,20 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
     <value>Source attributes are already formatted</value>
   </data>
+  <data name="SourceCleanHtmlMenu" xml:space="preserve">
+    <value>Preview Clean HTML…</value>
+  </data>
   <data name="SourceColumn" xml:space="preserve">
     <value>Source column</value>
   </data>
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Source columns balanced</value>
+  </data>
+  <data name="SourceCompleteXhtmlMenu" xml:space="preserve">
+    <value>Complete XHTML…</value>
+  </data>
+  <data name="SourceCompletionTruncated" xml:space="preserve">
+    <value> of {0}; type more to narrow</value>
   </data>
   <data name="SourceContextChangedRequestCompletionAgain" xml:space="preserve">
     <value>Source context changed; request completion again.</value>
@@ -2210,14 +2240,29 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceContextChangedWhileTheCleanupPreviewWasOpen" xml:space="preserve">
     <value>Source/context changed while the cleanup preview was open; generate a new preview.</value>
   </data>
+  <data name="SourceDiagnosticIdentity" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
+  </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Source diagnostic is stale; select the current error.</value>
+  </data>
+  <data name="SourceDocumentLanguageMenu" xml:space="preserve">
+    <value>Current HTML document language…</value>
   </data>
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Source document</value>
   </data>
+  <data name="SourceEditorIdentity" xml:space="preserve">
+    <value>{0} source code · {1} · {2}</value>
+  </data>
+  <data name="SourceElementLanguageMenu" xml:space="preserve">
+    <value>Element language…</value>
+  </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · source error {2}:{3}</value>
+  </data>
+  <data name="SourceFindMenu" xml:space="preserve">
+    <value>Find in current source…</value>
   </data>
   <data name="SourceFolding" xml:space="preserve">
     <value>SourceFolding</value>
@@ -2225,11 +2270,20 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
     <value>Source folding is refreshing; retry shortly.</value>
   </data>
+  <data name="SourceFoldingLimitSuffix" xml:space="preserve">
+    <value> · limited to {0} regions</value>
+  </data>
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Source folding updated · book text and draft history unchanged{0}</value>
   </data>
   <data name="SourceFontSize" xml:space="preserve">
     <value>SourceFontSize</value>
+  </data>
+  <data name="SourceFormatAttributesMenu" xml:space="preserve">
+    <value>Format source attributes</value>
+  </data>
+  <data name="SourceGoToLineMenu" xml:space="preserve">
+    <value>Go to line and column…</value>
   </data>
   <data name="SourceIndentationGuides" xml:space="preserve">
     <value>SourceIndentationGuides</value>
@@ -2259,8 +2313,14 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceMatchBrackets" xml:space="preserve">
     <value>SourceMatchBrackets</value>
   </data>
+  <data name="SourceMatchCssBracketMenu" xml:space="preserve">
+    <value>Go to matching CSS bracket</value>
+  </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Source navigation unavailable: {0}</value>
+  </data>
+  <data name="SourceOpenReferenceMenu" xml:space="preserve">
+    <value>Open local reference</value>
   </data>
   <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
     <value>Source or caret changed; paired source navigation was not applied.</value>
@@ -2293,6 +2353,15 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SourceRegionLimitSuffix" xml:space="preserve">
     <value> · folding/highlight region limit reached</value>
   </data>
+  <data name="SourceRenameMenu" xml:space="preserve">
+    <value>Rename containing element…</value>
+  </data>
+  <data name="SourceReplaceMenu" xml:space="preserve">
+    <value>Replace in current source…</value>
+  </data>
+  <data name="SourceSelectedLanguageMenu" xml:space="preserve">
+    <value>Selected element language…</value>
+  </data>
   <data name="SourceStructureIsUnchanged" xml:space="preserve">
     <value>Source structure is unchanged</value>
   </data>
@@ -2311,11 +2380,20 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SourceTagAttributesFormattedTextWhitespacePreservedCtrlCmd" xml:space="preserve">
     <value>Source tag attributes formatted · text whitespace preserved · Ctrl/Cmd+Z undoes this edit</value>
   </data>
+  <data name="SourceToggleFoldMenu" xml:space="preserve">
+    <value>Toggle current fold</value>
+  </data>
+  <data name="SourceUnwrapMenu" xml:space="preserve">
+    <value>Unwrap containing inline element</value>
+  </data>
   <data name="SourceViewApply" xml:space="preserve">
     <value>SourceViewApply</value>
   </data>
   <data name="SourceWordWrap" xml:space="preserve">
     <value>SourceWordWrap</value>
+  </data>
+  <data name="SourceWrapMenu" xml:space="preserve">
+    <value>Wrap selection…</value>
   </data>
   <data name="SourceZoom" xml:space="preserve">
     <value>SourceZoom</value>
@@ -2638,8 +2716,14 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
     <value>Undo active draft or committed transaction</value>
   </data>
+  <data name="UndoCommittedHistoryHelp" xml:space="preserve">
+    <value>undo the latest committed book transaction.</value>
+  </data>
   <data name="UndoDocumentDraftEdit" xml:space="preserve">
     <value>Undo document draft edit</value>
+  </data>
+  <data name="UndoDraftHistoryHelp" xml:space="preserve">
+    <value>undo the active resource draft edit · one history shared by Code and Design.</value>
   </data>
   <data name="UnhandledNonExceptionObject" xml:space="preserve">
     <value>Unhandled non-Exception object: {0}</value>

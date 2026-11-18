@@ -255,9 +255,13 @@ internal static partial class UiText
 
     internal static string CommittedChangeHeader => Get();
 
+    internal static string CommittedHistoryRetentionHelp => Get();
+
     internal static string CommittedRevision => Get();
 
     internal static string CommittedRevisionAudit => Get();
+
+    internal static string CommittedSource => Get();
 
     internal static string Compare => Get();
 
@@ -444,6 +448,8 @@ internal static partial class UiText
     internal static string EditMode => Get();
 
     internal static string Editable => Get();
+
+    internal static string EditableDraft => Get();
 
     internal static string EditableSharedDraft => Get();
 
@@ -663,7 +669,11 @@ internal static partial class UiText
 
     internal static string Language2 => Get();
 
+    internal static string LanguageDocumentTarget => Get();
+
     internal static string LanguageEditCanceled => Get();
+
+    internal static string LanguageElementTarget => Get();
 
     internal static string LanguageSetting => Get();
 
@@ -1155,7 +1165,11 @@ internal static partial class UiText
 
     internal static string RedoActiveDraftOrCommittedTransaction => Get();
 
+    internal static string RedoCommittedHistoryHelp => Get();
+
     internal static string RedoDocumentDraftEdit => Get();
+
+    internal static string RedoDraftHistoryHelp => Get();
 
     internal static string ReferenceRectanglePDFPage => Get();
 
@@ -1455,27 +1469,49 @@ internal static partial class UiText
 
     internal static string SourceAttributesAreAlreadyFormatted => Get();
 
+    internal static string SourceCleanHtmlMenu => Get();
+
     internal static string SourceColumn => Get();
 
     internal static string SourceColumnsBalanced => Get();
+
+    internal static string SourceCompleteXhtmlMenu => Get();
+
+    internal static string SourceCompletionTruncated => Get();
 
     internal static string SourceContextChangedRequestCompletionAgain => Get();
 
     internal static string SourceContextChangedWhileTheCleanupPreviewWasOpen => Get();
 
+    internal static string SourceDiagnosticIdentity => Get();
+
     internal static string SourceDiagnosticIsStaleSelectTheCurrentError => Get();
+
+    internal static string SourceDocumentLanguageMenu => Get();
 
     internal static string SourceDocumentSuffix => Get();
 
+    internal static string SourceEditorIdentity => Get();
+
+    internal static string SourceElementLanguageMenu => Get();
+
     internal static string SourceError => Get();
+
+    internal static string SourceFindMenu => Get();
 
     internal static string SourceFolding => Get();
 
     internal static string SourceFoldingIsRefreshingRetryShortly => Get();
 
+    internal static string SourceFoldingLimitSuffix => Get();
+
     internal static string SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged => Get();
 
     internal static string SourceFontSize => Get();
+
+    internal static string SourceFormatAttributesMenu => Get();
+
+    internal static string SourceGoToLineMenu => Get();
 
     internal static string SourceIndentationGuides => Get();
 
@@ -1495,7 +1531,11 @@ internal static partial class UiText
 
     internal static string SourceMatchBrackets => Get();
 
+    internal static string SourceMatchCssBracketMenu => Get();
+
     internal static string SourceNavigationUnavailableMessage => Get();
+
+    internal static string SourceOpenReferenceMenu => Get();
 
     internal static string SourceOrCaretChangedPairedSourceNavigationWasNot => Get();
 
@@ -1517,6 +1557,12 @@ internal static partial class UiText
 
     internal static string SourceRegionLimitSuffix => Get();
 
+    internal static string SourceRenameMenu => Get();
+
+    internal static string SourceReplaceMenu => Get();
+
+    internal static string SourceSelectedLanguageMenu => Get();
+
     internal static string SourceStructureIsUnchanged => Get();
 
     internal static string SourceStructureUpdatedInTheActiveDraftCtrlCmd => Get();
@@ -1529,9 +1575,15 @@ internal static partial class UiText
 
     internal static string SourceTagAttributesFormattedTextWhitespacePreservedCtrlCmd => Get();
 
+    internal static string SourceToggleFoldMenu => Get();
+
+    internal static string SourceUnwrapMenu => Get();
+
     internal static string SourceViewApply => Get();
 
     internal static string SourceWordWrap => Get();
+
+    internal static string SourceWrapMenu => Get();
 
     internal static string SourceZoom => Get();
 
@@ -1745,7 +1797,11 @@ internal static partial class UiText
 
     internal static string UndoActiveDraftOrCommittedTransaction => Get();
 
+    internal static string UndoCommittedHistoryHelp => Get();
+
     internal static string UndoDocumentDraftEdit => Get();
+
+    internal static string UndoDraftHistoryHelp => Get();
 
     internal static string UnhandledNonExceptionObject => Get();
 

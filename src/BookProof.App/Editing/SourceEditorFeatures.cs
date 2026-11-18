@@ -19,7 +19,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
     private readonly Action _updated;
     private readonly TextEditor _editor;
     private readonly DocumentViewState _view;
-    private readonly bool? _css;
+    private readonly SourceGrammar _grammar;
     private readonly Func<bool> _current;
     private readonly DispatcherTimer _timer;
     private readonly List<IDisposable> _bindings = [];
@@ -42,7 +42,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
 
     public KnownLayer Layer => KnownLayer.Selection;
 
-    internal SourceEditorFeatures( Control themeHost, TextEditor editor, DocumentViewState view, bool? css, Func<bool> current, Action updated, OperationTimingOptions timing )
+    internal SourceEditorFeatures( Control themeHost, TextEditor editor, DocumentViewState view, SourceGrammar grammar, Func<bool> current, Action updated, OperationTimingOptions timing )
     {
         _timer = new()
         {
@@ -52,13 +52,13 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         _updated = updated;
         _editor = editor;
         _view = view;
-        _css = css;
+        _grammar = grammar;
         _current = current;
         editor.WordWrap = view.SourceWordWrap;
         editor.Options.AcceptsTab = true;
         editor.Options.IndentationSize = view.SourceIndentationSize;
         editor.Options.ConvertTabsToSpaces = view.SourceTabsToSpaces;
-        if ( view.SourceFolding && css is not null )
+        if ( view.SourceFolding && grammar != SourceGrammar.PlainText )
         {
             Manager = FoldingManager.Install( editor.TextArea );
             var margin = editor.TextArea.LeftMargins.OfType<FoldingMargin>().Single();
@@ -122,7 +122,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
             Manager.Clear();
         }
         Invalidate();
-        if ( _css is not null && ( _view.SourceFolding || _view.SourceMatchBrackets ) )
+        if ( _grammar != SourceGrammar.PlainText && ( _view.SourceFolding || _view.SourceMatchBrackets ) )
         {
             _timer.Start();
         }
@@ -130,7 +130,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
 
     private async Task AnalyzeAsync()
     {
-        if ( _disposed || _css is null || !_current() )
+        if ( _disposed || _grammar == SourceGrammar.PlainText || !_current() )
             return;
         using var operation = _work.Begin();
         var token = operation.Token;
@@ -141,7 +141,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
             SourceLayoutAnalysis result;
             try
             {
-                result = await Task.Run( () => SourceLayout.Analyze( text, _css.Value, token ), token );
+                result = await Task.Run( () => SourceLayout.Analyze( text, _grammar == SourceGrammar.Css, token ), token );
             }
             finally
             {

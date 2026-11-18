@@ -142,14 +142,19 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || Session is null )
             return;
-        foreach ( var id in new[] { "undo", "redo" } )
+        const int BytesPerMebibyte = 1 << 20;
+        var buffer = ActiveDraftBuffer;
+        foreach ( var ( id, draft, draftHelp, committedHelp ) in new[]
+        {
+            ( "undo", buffer?.CanUndo == true, UiText.UndoDraftHistoryHelp, UiText.UndoCommittedHistoryHelp ),
+            ( "redo", buffer?.CanRedo == true, UiText.RedoDraftHistoryHelp, UiText.RedoCommittedHistoryHelp )
+        } )
         {
             var reason = CommandUnavailable( id );
-            var draft = ActiveDraftBuffer is { } buffer && ( id == "undo" ? buffer.CanUndo : buffer.CanRedo );
-            var help = reason ?? ( draft ? $"{id} the active resource draft edit · one history shared by Code and Design." : $"{id} the latest committed book transaction." );
+            var help = reason ?? ( draft ? draftHelp : committedHelp );
             if ( !draft )
             {
-                help += $" Retained committed history: {Session.HistoryCount} snapshots, {Session.HistoryBytes / 1024 / 1024} MiB; {Session.TrimmedHistoryCount} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.";
+                help += UiText.Format( UiText.CommittedHistoryRetentionHelp, Session.HistoryCount, Session.HistoryBytes / BytesPerMebibyte, Session.TrimmedHistoryCount );
             }
 
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )

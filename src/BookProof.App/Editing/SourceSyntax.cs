@@ -6,13 +6,21 @@ using AvaloniaEdit.Highlighting.Xshd;
 
 namespace BookProof.App.Editing;
 
+internal enum SourceGrammar
+{
+    PlainText, Xml, Css
+}
+
 /// <summary>Reuse the editor's bundled grammars with immutable, theme-specific token colors.</summary>
 internal static class SourceSyntax
 {
     private static readonly Dictionary<string, IHighlightingDefinition> Cache = [];
     internal static readonly string[] Roles = [ "Text", "Comment", "Keyword", "Tag", "Attribute", "String", "Entity", "Error", "Punctuation" ];
 
-    internal static IHighlightingDefinition Get( string language, IReadOnlyDictionary<string, Color> palette )
+    internal static SourceGrammar GrammarFor( BookResource resource ) => resource.Group == ResourceGroup.Styles ? SourceGrammar.Css :
+        resource.IsContent || resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ? SourceGrammar.Xml : SourceGrammar.PlainText;
+
+    internal static IHighlightingDefinition Get( SourceGrammar language, IReadOnlyDictionary<string, Color> palette )
     {
         var key = language + ":" + string.Join( ";", palette.OrderBy( item => item.Key, StringComparer.Ordinal ).Select( item => item.Key + "=" + item.Value ) );
         lock ( Cache )
@@ -21,11 +29,11 @@ internal static class SourceSyntax
                 return cached;
             var resource = language switch
             {
-                "XML" => "XML-Mode",
-                "CSS" => "CSS-Mode",
+                SourceGrammar.Xml => "XML-Mode",
+                SourceGrammar.Css => "CSS-Mode",
                 _ => throw new ArgumentOutOfRangeException( nameof( language ) )
             };
-            using var stream = typeof( TextEditor ).Assembly.GetManifestResourceStream( "AvaloniaEdit.Highlighting.Resources." + resource + ".xshd" ) ?? throw new InvalidDataException( UiText.Format( UiText.BundledSourceGrammarIsMissing, language ) );
+            using var stream = typeof( TextEditor ).Assembly.GetManifestResourceStream( "AvaloniaEdit.Highlighting.Resources." + resource + ".xshd" ) ?? throw new InvalidDataException( UiText.Format( UiText.BundledSourceGrammarIsMissing, language.ToString().ToUpperInvariant() ) );
             var document = XDocument.Load( stream, LoadOptions.PreserveWhitespace );
             XNamespace ns = "http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008";
             foreach ( var color in document.Root!.Elements( ns + "Color" ) )

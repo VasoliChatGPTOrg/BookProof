@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.SourceStructureUpdatedInTheActiveDraftCtrlCmd;
     }
 
-    private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
+    private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, SourceGrammar grammar )
     {
         var menu = new ContextMenu();
         AddDraftHistoryMenu( menu, buffer, EditorView.Code );
@@ -131,15 +131,24 @@ public sealed partial class StudioWindow
         menu.Items.Add( copy );
         menu.Items.Add( all );
         menu.Items.Add( new Separator() );
-        menu.Opening += ( _, _ ) => copy.IsEnabled = editor.SelectionLength > 0;
-        var css = Session.BookFor( buffer.Side )!.GetResource( buffer.Path ).Group == ResourceGroup.Styles;
+        var commands = new List<( MenuItem Item, string Id )>();
+        menu.Opening += ( _, _ ) =>
+        {
+            copy.IsEnabled = editor.SelectionLength > 0;
+            ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
+            foreach ( var ( item, id ) in commands )
+            {
+                item.IsEnabled = CommandUnavailable( id ) is null;
+            }
+        };
+        var css = grammar == SourceGrammar.Css;
         foreach ( var ( title, id ) in new[]
         {
-            ( "Go to line and column…", "source-go-line" ),
-            ( css ? "Go to matching CSS bracket" : "Go to matching XML tag", css ? "source-match-bracket" : "source-match-tag" ),
-            ( "Open local reference", "source-open-reference" ),
-            ( "Find in current source…", "source-find" ),
-            ( "Replace in current source…", "source-replace" )
+            ( UiText.SourceGoToLineMenu, "source-go-line" ),
+            ( css ? UiText.SourceMatchCssBracketMenu : UiText.GoToMatchingXMLTag, css ? "source-match-bracket" : "source-match-tag" ),
+            ( UiText.SourceOpenReferenceMenu, "source-open-reference" ),
+            ( UiText.SourceFindMenu, "source-find" ),
+            ( UiText.SourceReplaceMenu, "source-replace" )
         } )
         {
             Add( menu, title, id );
@@ -152,9 +161,9 @@ public sealed partial class StudioWindow
         menu.Items.Add( folding );
         foreach ( var ( title, id ) in new[]
         {
-            ( "Toggle current fold", "source-toggle-fold" ),
-            ( "Collapse source folds", "source-collapse-folds" ),
-            ( "Expand source folds", "source-expand-folds" )
+            ( UiText.SourceToggleFoldMenu, "source-toggle-fold" ),
+            ( UiText.CollapseSourceFolds, "source-collapse-folds" ),
+            ( UiText.ExpandSourceFolds, "source-expand-folds" )
         } )
         {
             Add( folding, title, id );
@@ -163,14 +172,14 @@ public sealed partial class StudioWindow
         menu.Items.Add( new Separator() );
         foreach ( var ( title, id ) in new[]
         {
-            ( "Complete XHTML…", "source-complete" ),
-            ( "Format source attributes", "format-source" ),
-            ( "Preview Clean HTML…", "clean-html" ),
-            ( "Element language…", "element-language" ),
-            ( "Current HTML document language…", "document-language" ),
-            ( "Wrap selection…", "source-wrap" ),
-            ( "Unwrap containing inline element", "source-unwrap" ),
-            ( "Rename containing element…", "source-rename" )
+            ( UiText.SourceCompleteXhtmlMenu, "source-complete" ),
+            ( UiText.SourceFormatAttributesMenu, "format-source" ),
+            ( UiText.SourceCleanHtmlMenu, "clean-html" ),
+            ( UiText.SourceElementLanguageMenu, "element-language" ),
+            ( UiText.SourceDocumentLanguageMenu, "document-language" ),
+            ( UiText.SourceWrapMenu, "source-wrap" ),
+            ( UiText.SourceUnwrapMenu, "source-unwrap" ),
+            ( UiText.SourceRenameMenu, "source-rename" )
         } )
         {
             Add( menu, title, id );
@@ -187,11 +196,7 @@ public sealed partial class StudioWindow
                 ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
                 await ExecuteAsync( id );
             };
-            menu.Opening += ( _, _ ) =>
-            {
-                ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
-                item.IsEnabled = CommandUnavailable( id ) is null;
-            };
+            commands.Add( ( item, id ) );
             parent.Items.Add( item );
         }
         editor.ContextMenu = menu;
@@ -279,7 +284,7 @@ public sealed partial class StudioWindow
         };
         editor.TextArea.Focus();
         window.Show();
-        GlobalStatus.Text = UiText.Format( UiText.LocalSuggestionsEnterTabInsertsEscapeCancels, result.Context, result.Entries.Count, ( result.Total > result.Entries.Count ? $" of {result.Total}; type more to narrow" : "" ) );
+        GlobalStatus.Text = UiText.Format( UiText.LocalSuggestionsEnterTabInsertsEscapeCancels, result.Context, result.Entries.Count, result.Total > result.Entries.Count ? UiText.Format( UiText.SourceCompletionTruncated, result.Total ) : "" );
     }
 
     private void AttachSourceCompletion( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
@@ -346,8 +351,8 @@ public sealed partial class StudioWindow
         var menu = new ContextMenu();
         foreach ( var ( title, id ) in new[]
         {
-            ( "Selected element language…", "element-language" ),
-            ( "Current HTML document language…", "document-language" )
+            ( UiText.SourceSelectedLanguageMenu, "element-language" ),
+            ( UiText.SourceDocumentLanguageMenu, "document-language" )
         } )
         {
             var item = new MenuItem
@@ -463,7 +468,7 @@ public sealed partial class StudioWindow
 
         UpdateDocumentStatus();
         UpdateStyleInspector();
-        GlobalStatus.Text = UiText.Format( UiText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, ( document ? "Current HTML document" : "Element <" + target.Name + ">" ) );
+        GlobalStatus.Text = UiText.Format( UiText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, document ? UiText.LanguageDocumentTarget : UiText.Format( UiText.LanguageElementTarget, target.Name ) );
     }
 
     private void RegisterSourceCommands()

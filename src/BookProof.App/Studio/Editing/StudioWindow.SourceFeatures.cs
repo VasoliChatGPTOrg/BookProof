@@ -12,7 +12,7 @@ internal sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, 
 
     public string Path => Buffer.Path;
 
-    public override string ToString() => $"{( IsDraft ? "Draft" : "Committed source" )} · {Side} · {Path} · {Diagnostic.Line}:{Diagnostic.Column} · {Diagnostic.Rule} · {Diagnostic.Message}";
+    public override string ToString() => UiText.Format( UiText.SourceDiagnosticIdentity, IsDraft ? UiText.Draft : UiText.CommittedSource, SideCaption( Side ), Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message );
 }
 
 public sealed partial class StudioWindow
@@ -22,12 +22,12 @@ public sealed partial class StudioWindow
 
     internal readonly Dictionary<TextEditor, SourceEditorFeatures> SourceFeatures = [];
 
-    private void AttachSourceFeatures( TextEditor editor, SourceBuffer buffer, string? syntax )
+    private void AttachSourceFeatures( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
     {
         var feature = new SourceEditorFeatures( this,
             editor,
             State.ViewFor( buffer.Side, buffer.Path ),
-            syntax is null ? null : syntax == "CSS",
+            syntax,
             () => !_closed && Session.Buffers.Contains( buffer ) && Views.IsCurrent( buffer, editor ),
             () => UpdateSourceFeatureContext( editor ),
             Options.Timing );
@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         }
         var feature = SourceFeatures[ Views[ State.ActiveSide ].Editors[ State.ActivePath! ] ];
         feature.Fold( command );
-        GlobalStatus.Text = UiText.Format( UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged, ( feature.Truncated ? $" · limited to {SourceLayout.MaximumRegions} regions" : "" ) );
+        GlobalStatus.Text = UiText.Format( UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged, feature.Truncated ? UiText.Format( UiText.SourceFoldingLimitSuffix, SourceLayout.MaximumRegions ) : "" );
     }
 
     private Control LiveCodeSurface( SourceBuffer buffer )
@@ -209,7 +209,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void ApplySourceTheme( TextEditor editor, string? language )
+    private void ApplySourceTheme( TextEditor editor, SourceGrammar language )
     {
         var bindings = new[]
         {
@@ -227,7 +227,7 @@ public sealed partial class StudioWindow
         };
         void UpdateSyntax()
         {
-            if ( language is null )
+            if ( language == SourceGrammar.PlainText )
             {
                 editor.SyntaxHighlighting = null;
                 return;
