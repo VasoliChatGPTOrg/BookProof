@@ -64,7 +64,14 @@ public sealed partial class Book
     public required string Name { get; init; }
     public string? SourcePath { get; init; }
     public bool IsEpub { get; init; }
-    public required byte[] OriginalBytes { get; init; }
+
+    public required byte[] OriginalBytes
+    {
+        get => OriginalContent.ToArray();
+        init => OriginalContent = [ .. value ];
+    }
+
+    public ImmutableArray<byte> OriginalContent { get; private init; }
     public ResourceMap Resources { get; } = new();
     public List<ContentDocument> Documents { get; } = [];
     public List<ContentDocument> AuxiliaryDocuments { get; } = [];
@@ -103,7 +110,7 @@ public sealed partial class Book
         };
         if ( book.IsEpub )
         {
-            using var archive = new ZipArchive( new MemoryStream( bytes ), ZipArchiveMode.Read );
+            using var archive = new ZipArchive( new MemoryStream( Storage( book.OriginalContent ), writable: false ), ZipArchiveMode.Read );
             long total = 0;
             foreach ( var entry in archive.Entries )
             {
@@ -188,8 +195,8 @@ public sealed partial class Book
                 throw new InvalidDataException( ErrorText.ChooseAnEPUBHTMLOrXHTMLFile );
             }
 
-            book.Resources[ name ] = [ .. bytes ];
-            await book.AddDocumentAsync( name, Decode( bytes ), ct );
+            book.Resources[ name ] = book.OriginalContent;
+            await book.AddDocumentAsync( name, Decode( book.OriginalContent ), ct );
             if ( loadLocalAssets && sourcePath is not null )
             {
                 await book.LoadHtmlAssetsAsync( sourcePath, ct );

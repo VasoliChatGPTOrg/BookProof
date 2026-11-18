@@ -2,6 +2,59 @@ internal sealed partial class CoreSuite
 {
     private async Task Persistence()
     {
+        await Test( "Project archives own source bytes and save the captured version despite later replacement",
+            async () =>
+        {
+            var path = Path.Combine( Path.GetTempPath(), $"bookproof-{Guid.NewGuid():N}.bookproof" );
+            try
+            {
+                var html = System.Text.Encoding.UTF8.GetBytes( "<html><body><p>Captured original</p></body></html>" );
+                var original = await Book.LoadBytesAsync( "original.html", html );
+                var pdf = new byte[] { 1, 2, 3 };
+                var project = new ReviewProject
+                {
+                    Before = original,
+                    PdfBytes = pdf
+                };
+                html[ 0 ] = 0;
+                pdf[ 0 ] = 0;
+                original.OriginalBytes[ 0 ] = 0;
+                project.PdfBytes![ 0 ] = 0;
+
+                var saving = project.SaveAsync( path );
+                project.Before = null;
+                project.PdfBytes = [ 4, 5, 6 ];
+                await saving;
+
+                var restored = await ReviewProject.LoadAsync( path );
+                Check( restored.Before is not null && restored.Before.OriginalContent[ 0 ] == ( byte ) '<' );
+                Check( restored.PdfContent.SequenceEqual( new byte[] { 1, 2, 3 } ) );
+
+                using var cancellation = new CancellationTokenSource();
+                cancellation.Cancel();
+                var saved = await File.ReadAllBytesAsync( path );
+                await ExpectCanceled( () => project.SaveAsync( path, cancellation.Token ) );
+                await ExpectCanceled( () => ReviewProject.LoadAsync( path, cancellation.Token ) );
+                Check( ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( saved ) );
+            }
+            finally
+            {
+                File.Delete( path );
+            }
+
+            static async Task ExpectCanceled( Func<Task> operation )
+            {
+                try
+                {
+                    await operation();
+                    throw new InvalidOperationException( "The archive operation ignored the cancellation request." );
+                }
+                catch ( OperationCanceledException )
+                {
+                }
+            }
+        } );
+
         await Test( "Versioned projects restore independent workspace axes and source state",
             async () =>
         {

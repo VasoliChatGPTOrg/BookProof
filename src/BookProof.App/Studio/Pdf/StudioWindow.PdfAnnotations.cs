@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private int _livePdfRenderedPage;
     internal Func<PdfReferenceRegion, Task<PdfReferenceRegion?>>? PdfRegionDialogOverride;
 
-    private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfBytes is null ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
+    private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfContent.IsDefault ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
         _livePdfRendering || _livePdfRenderError is not null || _livePdfBitmap is null || _livePdfRenderedPage != Session.Project.PdfPage || _livePdfIdentity is null ? UiText.WaitForTheSelectedPDFPageToRenderSuccessfully : null;
 
     private void UpdatePdfReferenceRegion()
@@ -241,7 +241,7 @@ public sealed partial class StudioWindow
     {
         if ( _pdfInspector is null || _pdfInspectorImage is null || _pdfInspectorStatus is null )
             return;
-        var loaded = !_pdfRetired && Session?.Project.PdfBytes is not null && _livePdfCount > 0;
+        var loaded = !_pdfRetired && Session?.Project.PdfContent.IsDefault == false && _livePdfCount > 0;
         var ready = loaded && !_livePdfRendering && _livePdfRenderError is null && _livePdfBitmap is not null && _livePdfRenderedPage == Session!.Project.PdfPage;
         // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
         var visible = ready && _pdfInspector.IsExpanded;
@@ -287,7 +287,7 @@ public sealed partial class StudioWindow
 
     private async Task TogglePdfNightColorsAsync()
     {
-        if ( Session.Project.PdfBytes is null )
+        if ( Session.Project.PdfContent.IsDefault )
         {
             GlobalStatus.Text = UiText.OpenAPDFFirst;
             return;

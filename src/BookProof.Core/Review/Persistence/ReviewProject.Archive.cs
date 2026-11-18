@@ -1,0 +1,207 @@
+using System.IO.Compression;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.Json;
+
+namespace BookProof.Core;
+
+public sealed partial class ReviewProject
+{
+    private const long MaximumArchiveBytes = 1536L * 1024 * 1024;
+    private const string ManifestEntry = "project.json";
+    private const string PdfEntry = "source.pdf";
+    private static readonly BookEntries OriginalEntries = new( "before.bin", "before-assets/" );
+    private static readonly BookEntries RevisionEntries = new( "after.bin", "after-assets/" );
+
+    private sealed record BookEntries( string Content, string Assets );
+
+    public Task SaveAsync( string path, CancellationToken cancellationToken = default )
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        path = ValidateSaveDestination( path );
+
+        var before = Before is { } original ? BookSnapshot.Capture( original, cancellationToken ) : null;
+        var after = After is { } revision ? BookSnapshot.Capture( revision, cancellationToken ) : null;
+        var pdf = PdfContent;
+        var workspace = WorkspaceState.Restore( Workspace, Before, After, !pdf.IsDefault );
+        var manifest = new ProjectManifest( CurrentVersion, Before?.Name, After?.Name, PdfName, PdfPage,
+            Options, Profile, PageMapping, Reviewed, JsonSerializer.SerializeToElement( workspace, ValidationProfile.JsonOptions ), PdfRegions, PdfVerifications )
+        {
+            AdditionalSettings = _additionalSettings
+        };
+        var json = JsonSerializer.SerializeToUtf8Bytes( manifest, ValidationProfile.JsonOptions );
+        var attachments = _additionalEntries.ToArray();
+
+        return OutputFile.WriteAsync( path,
+            async output =>
+        {
+            using var archive = new ZipArchive( output, ZipArchiveMode.Create, leaveOpen: true );
+            var writer = new ProjectWriter( archive, cancellationToken );
+            await writer.WriteAsync( ManifestEntry, json, CompressionLevel.Optimal ).ConfigureAwait( false );
+            await writer.WriteBookAsync( OriginalEntries, before ).ConfigureAwait( false );
+            await writer.WriteBookAsync( RevisionEntries, after ).ConfigureAwait( false );
+            if ( !pdf.IsDefault )
+            {
+                await writer.WriteAsync( PdfEntry, pdf.AsMemory() ).ConfigureAwait( false );
+            }
+
+            foreach ( var ( name, data ) in attachments )
+            {
+                await writer.WriteAsync( name, data.AsMemory() ).ConfigureAwait( false );
+            }
+        },
+            () => ValidateSaveDestination( path ),
+            cancellationToken );
+    }
+
+    public static async Task<ReviewProject> LoadAsync( string path, CancellationToken cancellationToken = default )
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        using var archive = ZipFile.OpenRead( path );
+        var reader = new ProjectReader( archive, cancellationToken );
+        reader.ValidateEntries();
+        var json = await reader.ReadAsync( ManifestEntry ).ConfigureAwait( false ) ?? throw new InvalidDataException( ErrorText.NotABookProofProject );
+        var manifest = ParseManifest( json );
+        var project = new ReviewProject
+        {
+            Options = manifest.Options,
+            Profile = manifest.Profile,
+            PdfVerifications = manifest.PdfVerifications?.Where( value => value is not null ).ToList() ?? [],
+            PdfRegions = manifest.PdfRegions?.Where( value => value is not null ).ToList() ?? [],
+            PageMapping = manifest.Mapping,
+            Reviewed = manifest.Reviewed,
+            PdfName = manifest.PdfName,
+            PdfPage = manifest.PdfPage,
+            _additionalSettings = manifest.AdditionalSettings,
+            Before = await reader.ReadBookAsync( manifest.BeforeName, OriginalEntries, manifest.Version ).ConfigureAwait( false ),
+            After = await reader.ReadBookAsync( manifest.AfterName, RevisionEntries, manifest.Version ).ConfigureAwait( false ),
+            PdfContent = ImmutableCollectionsMarshal.AsImmutableArray( await reader.ReadAsync( PdfEntry ).ConfigureAwait( false ) )
+        };
+        RestoreWorkspace( project, path, manifest.Workspace );
+        await reader.ReadAttachmentsAsync( project._additionalEntries ).ConfigureAwait( false );
+        cancellationToken.ThrowIfCancellationRequested();
+        return project;
+    }
+
+    private sealed class ProjectWriter( ZipArchive archive, CancellationToken cancellationToken )
+    {
+        private readonly HashSet<string> _written = new( StringComparer.Ordinal );
+
+        internal async Task WriteAsync( string name, ReadOnlyMemory<byte> data, CompressionLevel compression = CompressionLevel.NoCompression )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if ( !_written.Add( name ) )
+            {
+                throw new InvalidDataException( ErrorText.Format( ErrorText.ARetainedProjectAttachmentConflictsWithACurrentEntry, name ) );
+            }
+
+            await using var stream = archive.CreateEntry( name, compression ).Open();
+            await stream.WriteAsync( data, cancellationToken ).ConfigureAwait( false );
+        }
+
+        internal async Task WriteBookAsync( BookEntries entries, BookSnapshot? book )
+        {
+            if ( book is null )
+                return;
+
+            var content = await book.ExportAsync( cancellationToken ).ConfigureAwait( false );
+            await WriteAsync( entries.Content, content ).ConfigureAwait( false );
+            foreach ( var ( path, data ) in book.StandaloneAssets )
+            {
+                await WriteAsync( entries.Assets + path, data.AsMemory() ).ConfigureAwait( false );
+            }
+        }
+    }
+
+    private sealed class ProjectReader( ZipArchive archive, CancellationToken cancellationToken )
+    {
+        private readonly HashSet<string> _consumed = new( StringComparer.Ordinal );
+
+        internal void ValidateEntries()
+        {
+            var names = new HashSet<string>( StringComparer.Ordinal );
+            long remaining = MaximumArchiveBytes;
+            foreach ( var entry in archive.Entries )
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                remaining -= entry.Length;
+                if ( remaining < 0 )
+                {
+                    throw new InvalidDataException( ErrorText.ProjectExceedsTheDecompressedSizeLimit );
+                }
+
+                if ( !names.Add( entry.FullName ) )
+                {
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectContainsADuplicateArchiveEntry, entry.FullName ) );
+                }
+
+                if ( Book.NormalizePath( entry.FullName ) != entry.FullName.TrimEnd( '/' ) )
+                {
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectContainsANoncanonicalArchivePath, entry.FullName ) );
+                }
+            }
+        }
+
+        internal async Task<Book?> ReadBookAsync( string? name, BookEntries entries, int version )
+        {
+            if ( name is null )
+                return null;
+
+            var bytes = await ReadAsync( entries.Content ).ConfigureAwait( false ) ?? throw new InvalidDataException( ErrorText.Format( ErrorText.MissingBook, name ) );
+            if ( version == LegacyVersion && !name.EndsWith( ".epub", StringComparison.OrdinalIgnoreCase ) &&
+                await ReadAsync( entries.Assets + Book.NormalizePath( name ) ).ConfigureAwait( false ) is { } original )
+            {
+                bytes = RestoreLegacyEncoding( bytes, original );
+            }
+
+            var book = await Book.LoadBytesAsync( name, bytes, ct: cancellationToken ).ConfigureAwait( false );
+            if ( !book.IsEpub )
+            {
+                foreach ( var entry in archive.Entries.Where( entry => entry.FullName.StartsWith( entries.Assets ) && !entry.FullName.EndsWith( '/' ) ) )
+                {
+                    var resource = Book.NormalizePath( entry.FullName[ entries.Assets.Length .. ] );
+                    if ( resource != book.Documents[ 0 ].Path )
+                    {
+                        book.Resources[ resource ] = ImmutableCollectionsMarshal.AsImmutableArray( await ReadAsync( entry.FullName ).ConfigureAwait( false ) );
+                    }
+                }
+                book.AttachStyles( cancellationToken );
+            }
+            return book;
+        }
+
+        internal async Task<byte[]?> ReadAsync( string name )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if ( archive.GetEntry( name ) is not { } entry )
+                return null;
+
+            _consumed.Add( name );
+            await using var stream = entry.Open();
+            using var memory = new MemoryStream();
+            await stream.CopyToAsync( memory, cancellationToken ).ConfigureAwait( false );
+            return memory.ToArray();
+        }
+
+        internal async Task ReadAttachmentsAsync( Dictionary<string, ImmutableArray<byte>> attachments )
+        {
+            foreach ( var entry in archive.Entries.Where( entry => !entry.FullName.EndsWith( '/' ) && !_consumed.Contains( entry.FullName ) ) )
+            {
+                attachments.Add( entry.FullName, ImmutableCollectionsMarshal.AsImmutableArray( await ReadAsync( entry.FullName ).ConfigureAwait( false ) ) );
+            }
+        }
+
+        private static byte[] RestoreLegacyEncoding( byte[] content, byte[] original )
+        {
+            try
+            {
+                // Version one could re-encode untouched HTML without updating its declaration.
+                return new UTF8Encoding( false, true ).GetString( content ) == Book.Decode( original ) ? original : content;
+            }
+            catch ( ArgumentException )
+            {
+                return content;
+            }
+        }
+    }
+}

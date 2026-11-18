@@ -17,6 +17,7 @@ internal sealed class StudioRuntime : IDisposable
     internal ReviewAnalysis Analysis { get; }
     internal DocumentSearch Search { get; }
     internal PdfPageCache Pdf { get; }
+    internal WorkspaceFiles Files { get; }
 
     private StudioRuntime( ServiceProvider provider, IConfigurationRoot configuration )
     {
@@ -26,6 +27,7 @@ internal sealed class StudioRuntime : IDisposable
         Analysis = provider.GetRequiredService<ReviewAnalysis>();
         Search = provider.GetRequiredService<DocumentSearch>();
         Pdf = provider.GetRequiredService<PdfPageCache>();
+        Files = provider.GetRequiredService<WorkspaceFiles>();
     }
 
     internal static StudioRuntime Create( ReviewAnalysis? analysis = null, string? configurationDirectory = null )
@@ -48,18 +50,20 @@ internal sealed class StudioRuntime : IDisposable
         }
         services.AddSingleton( _ => new DocumentSearch() );
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
-        var provider = services.BuildServiceProvider( new ServiceProviderOptions
-        {
-            ValidateOnBuild = true,
-            ValidateScopes = true
-        } );
+        services.AddSingleton( provider => new WorkspaceFiles( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
+        ServiceProvider? provider = null;
         try
         {
+            provider = services.BuildServiceProvider( new ServiceProviderOptions
+            {
+                ValidateOnBuild = true,
+                ValidateScopes = true
+            } );
             return new( provider, configuration );
         }
         catch
         {
-            provider.Dispose();
+            provider?.Dispose();
             ( ( IDisposable ) configuration ).Dispose();
             throw;
         }

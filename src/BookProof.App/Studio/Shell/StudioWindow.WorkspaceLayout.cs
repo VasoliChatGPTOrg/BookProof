@@ -471,7 +471,7 @@ public sealed partial class StudioWindow
         if ( command == "layout-edit" )
             return Session.Project.After is null ? UiText.OpenARevisionEPUBForTheEditLayout : null;
         if ( command == "layout-pdf" )
-            return Session.Project.Before is null || Session.Project.After is null || Session.Project.PdfBytes is null ? UiText.OpenOriginalRevisionAndPDFSourcesForThePDF : null;
+            return Session.Project.Before is null || Session.Project.After is null || Session.Project.PdfContent.IsDefault ? UiText.OpenOriginalRevisionAndPDFSourcesForThePDF : null;
         if ( command is "layout-compare" or "layout-save" )
             return Session.Project.Before is null && Session.Project.After is null ? UiText.OpenABookSourceBeforeUsingOrSavingA : null;
         return null;

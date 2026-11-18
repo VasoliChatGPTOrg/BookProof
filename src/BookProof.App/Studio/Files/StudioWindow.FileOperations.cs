@@ -4,13 +4,19 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const long MaximumPdfInputBytes = 768L * 1024 * 1024;
+    private readonly LatestOperation _inputReplacement = new();
 
-    private static void ValidatePdfSize( long length )
+    private async Task ReplaceInputAsync( Func<LatestOperation.Ticket, Task> replace )
     {
-        if ( length > MaximumPdfInputBytes )
+        if ( _closed )
+            return;
+        using var request = _inputReplacement.Begin();
+        try
         {
-            throw new InvalidDataException( UiText.Format( UiText.PDFExceedsTheMiBLimit, MaximumPdfInputBytes / 1024 / 1024 ) );
+            await replace( request );
+        }
+        catch ( OperationCanceledException ) when ( request.Token.IsCancellationRequested )
+        {
         }
     }
 
@@ -83,7 +89,7 @@ public sealed partial class StudioWindow
             return _savingProject ? UiText.WaitForTheProjectSaveToFinish : _exportingRevision ? UiText.WaitForTheEPUBExportToFinish : UiText.WaitForTheReportExportToFinish;
         if ( id == "export" && Session.Project.After is not { IsEpub: true } )
             return UiText.OpenARevisionEPUBFirst;
-        if ( id == "save" && Session.Project.Before is null && Session.Project.After is null && Session.Project.PdfBytes is null )
+        if ( id == "save" && Session.Project.Before is null && Session.Project.After is null && Session.Project.PdfContent.IsDefault )
             return UiText.OpenABookOrSourcePDFBeforeSavingA;
         if ( Session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
             return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, ( id == "save" ? "saving." : "exporting." ) );
@@ -306,7 +312,10 @@ public sealed partial class StudioWindow
         }
     }
 
-    internal async Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )
+    internal Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )
+        => ReplaceInputAsync( request => LoadProjectAsync( path, confirmReplacement, request ) );
+
+    private async Task LoadProjectAsync( string path, bool confirmReplacement, LatestOperation.Ticket request )
     {
         if ( FileWriteInProgress )
         {
@@ -314,19 +323,12 @@ public sealed partial class StudioWindow
         }
 
         var currentSession = Session;
-        var project = await ReviewProject.LoadAsync( path );
-        if ( project.PdfBytes is { } bytes )
-        {
-            ValidatePdfSize( bytes.LongLength );
-
-            var count = await Task.Run( () => PDFtoImage.Conversion.GetPageCount( new MemoryStream( bytes ) ) );
-            if ( count < 1 )
-            {
-                throw new InvalidDataException( UiText.PDFHasNoReadablePages );
-            }
-        }
-        if ( !ReplacementSessionCurrent( currentSession ) || confirmReplacement && !await ConfirmLiveReplacementAsync() || !ReplacementSessionCurrent( currentSession ) )
+        var ( project, pdf ) = await _files.ReadProjectAsync( path, request.Token );
+        if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return;
+        if ( confirmReplacement && !await ConfirmLiveReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
+            return;
+
         using var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
         CleanupLiveViews();
         _bookRevealReads.Clear();
@@ -351,9 +353,9 @@ public sealed partial class StudioWindow
             State.FollowPdf = false;
             SetWorkMode( State.Mode );
             RestoreToolDockState( savedDocking );
-            if ( project.PdfBytes is not null )
+            if ( pdf is not null )
             {
-                await LoadLivePdfAsync( project.PdfBytes, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false );
+                await LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, prepared: pdf );
             }
             else
             {
@@ -404,55 +406,43 @@ public sealed partial class StudioWindow
         return false;
     }
 
-    internal async Task OpenBookFromPathAsync( BookSide side, string path )
+    internal Task OpenBookFromPathAsync( BookSide side, string path )
+        => ReplaceInputAsync( request => OpenBookAsync( side, path, request ) );
+
+    private async Task OpenBookAsync( BookSide side, string path, LatestOperation.Ticket request )
     {
         if ( FileWriteInProgress )
             return;
         var session = Session;
-        var candidate = await Task.Run( () => Book.LoadAsync( path ) );
+        var candidate = await _files.ReadBookAsync( path, request.Token );
+        if ( !request.IsCurrent )
+            return;
         if ( side == BookSide.Revision && !candidate.IsEpub )
         {
             throw new InvalidDataException( UiText.TheRevisionMustBeAnEPUBTheCurrentSession );
         }
 
-        if ( !ReplacementSessionCurrent( session ) || !await ConfirmLiveReplacementAsync() || !ReplacementSessionCurrent( session ) )
+        if ( !ReplacementSessionCurrent( session ) || !await ConfirmLiveReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( session ) )
             return;
         await LoadBookAsync( side, candidate );
     }
 
-    private static async Task<( int Count, string Identity )> PreparePdfAsync( byte[] bytes )
-    {
-        ValidatePdfSize( bytes.LongLength );
+    internal Task OpenPdfFromPathAsync( string path )
+        => ReplaceInputAsync( request => OpenPdfAsync( path, request ) );
 
-        var prepared = await Task.Run( () =>
-        {
-            using var stream = new MemoryStream( bytes );
-            return ( Count: PDFtoImage.Conversion.GetPageCount( stream ), Identity: Convert.ToHexString( System.Security.Cryptography.SHA256.HashData( bytes ) ) );
-        } );
-        if ( prepared.Count < 1 )
-        {
-            throw new InvalidDataException( UiText.PDFHasNoReadablePages );
-        }
-
-        return prepared;
-    }
-
-    internal async Task OpenPdfFromPathAsync( string path )
+    private async Task OpenPdfAsync( string path, LatestOperation.Ticket request )
     {
         if ( FileWriteInProgress )
             return;
         var session = Session;
-        ValidatePdfSize( new FileInfo( path ).Length );
-
-        var bytes = await File.ReadAllBytesAsync( path );
-        var prepared = await PreparePdfAsync( bytes );
-        if ( !ReplacementSessionCurrent( session ) )
+        var ( bytes, prepared ) = await _files.ReadPdfAsync( path, request.Token );
+        if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
             return;
-        if ( session.Project.PdfBytes is not null && ( session.Dirty || session.HasDrafts ) )
+        if ( !session.Project.PdfContent.IsDefault && ( session.Dirty || session.HasDrafts ) )
         {
             var version = session.ChangeVersion;
             var choice = PdfReplacementChoiceOverride is not null ? await PdfReplacementChoiceOverride() : await ShowPdfReplacementDialogAsync();
-            if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
+            if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
             {
                 GlobalStatus.Text = UiText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain;
                 return;
@@ -460,15 +450,15 @@ public sealed partial class StudioWindow
             if ( choice == "save" )
             {
                 await SaveLiveAsync();
-                if ( !ReplacementSessionCurrent( session ) || session.Dirty || session.HasDrafts )
+                if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.Dirty || session.HasDrafts )
                     return;
             }
             else if ( choice != "replace" )
                 return;
         }
-        if ( ReplacementSessionCurrent( session ) )
+        if ( request.IsCurrent && ReplacementSessionCurrent( session ) )
         {
-            await LoadLivePdfAsync( bytes, Path.GetFileName( path ), sourcePath: path, prepared: prepared );
+            await LoadLivePdfContentAsync( bytes, Path.GetFileName( path ), sourcePath: path, prepared: prepared );
         }
     }
 

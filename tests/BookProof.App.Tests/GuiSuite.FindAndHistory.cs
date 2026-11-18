@@ -700,7 +700,7 @@ internal sealed partial class GuiSuite
             {
                 rejected = true;
             }
-            Check( rejected && prompts == 0 && ReferenceEquals( pdf, studio.Session.Project.PdfBytes ) && buffer.Draft == draft && other.Draft == "<invalid" );
+            Check( rejected && prompts == 0 && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && buffer.Draft == draft && other.Draft == "<invalid" );
             studio.PdfReplacementChoiceOverride = () =>
                     {
                         prompts ++;

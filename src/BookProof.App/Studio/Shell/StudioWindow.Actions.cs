@@ -1,5 +1,4 @@
 using Avalonia.Input;
-using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 
 namespace BookProof.App;
@@ -214,6 +213,7 @@ public sealed partial class StudioWindow
         Closed += ( _, _ ) =>
         {
             _closed = true;
+            _inputReplacement.Dispose();
             _analysis.Clear();
             CancelSourceNavigation();
             CancelFind();
@@ -411,7 +411,7 @@ public sealed partial class StudioWindow
                 await FollowLivePdfAsync();
                 return;
             }
-            if ( marker is null || Session.Project.PdfBytes is null )
+            if ( marker is null || Session.Project.PdfContent.IsDefault )
             {
                 GlobalStatus.Text = UiText.SelectAnOriginalPageMarkerOrAChangeWith;
                 return;
@@ -675,32 +675,11 @@ public sealed partial class StudioWindow
         await RefreshLiveAsync( false );
     }
 
-    private async Task<string?> PickLiveAsync( string title, string[] patterns )
-    {
-        if ( OpenPathOverride is not null )
-            return await OpenPathOverride( title, patterns );
-        var picked = await StorageProvider.OpenFilePickerAsync( new FilePickerOpenOptions
-        {
-            Title = title,
-            AllowMultiple = false,
-            FileTypeFilter = [ new FilePickerFileType( title )
-            {
-                Patterns = patterns
-            } ]
-        } );
-        return picked.FirstOrDefault()?.TryGetLocalPath();
-    }
+    private Task<string?> PickLiveAsync( string title, string[] patterns )
+        => OpenPathOverride?.Invoke( title, patterns ) ?? _files.PickAsync( StorageProvider, title, patterns );
 
-    private async Task<string?> SaveLivePathAsync( string name, string pattern )
-        => SavePathOverride is not null ? await SavePathOverride( name, pattern ) : ( await StorageProvider.SaveFilePickerAsync( new FilePickerSaveOptions
-        {
-            SuggestedFileName = name,
-            ShowOverwritePrompt = true,
-            FileTypeChoices = [ new FilePickerFileType( pattern )
-            {
-                Patterns = [ pattern ]
-            } ]
-        } ) )?.TryGetLocalPath();
+    private Task<string?> SaveLivePathAsync( string name, string pattern )
+        => SavePathOverride?.Invoke( name, pattern ) ?? _files.SavePathAsync( StorageProvider, name, pattern );
 
     private async Task SaveLiveAsync()
     {

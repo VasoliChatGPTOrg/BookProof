@@ -381,7 +381,7 @@ internal sealed partial class GuiSuite
                         Interlocked.Increment( ref calls );
                         return png;
                     } );
-            studio.PdfRenderer.Bind( studio.Session.Project.PdfBytes );
+            studio.PdfRenderer.Bind( studio.Session.Project.PdfContent );
             Execute( studio, "pdf-retry" );
             var image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             var original = image.Source;
@@ -449,7 +449,7 @@ internal sealed partial class GuiSuite
                         }
                         return PdfColorPng();
                     } );
-            studio.PdfRenderer.Bind( studio.Session.Project.PdfBytes );
+            studio.PdfRenderer.Bind( studio.Session.Project.PdfContent );
             Execute( studio, "pdf-retry" );
             var input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
             input.Value = 2;

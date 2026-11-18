@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
         if ( id is "pdf-reference-region" or "pdf-clear-region" )
             return PdfRegionUnavailable();
         if ( id.StartsWith( "pdf-", StringComparison.Ordinal ) )
-            return Session.Project.PdfBytes is null ? UiText.OpenAnOriginalPDFFirst : null;
+            return Session.Project.PdfContent.IsDefault ? UiText.OpenAnOriginalPDFFirst : null;
         return id switch
         {
             "export" or "modify-style" or "new-style" or "mode-edit" => after is null ? UiText.OpenARevisionEPUBFirst : null,

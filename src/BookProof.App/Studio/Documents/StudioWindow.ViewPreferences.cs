@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
         _updatingZoom = true;
         try
         {
-            var available = State.PdfFocused ? Session.Project.PdfBytes is not null : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;
+            var available = State.PdfFocused ? !Session.Project.PdfContent.IsDefault : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;
             var zoom = State.PdfFocused ? _livePdfZoom : State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
             ZoomSlider.IsEnabled = available && !FileWriteInProgress;
             ZoomSlider.Maximum = Math.Max( State.PdfFocused ? 400 : 500, Math.Ceiling( zoom * 100 ) );

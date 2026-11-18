@@ -208,7 +208,7 @@ public sealed partial class StudioWindow
     {
         if ( FileWriteInProgress )
             return UiText.WaitForTheCurrentFileWriteToFinish;
-        if ( Session.Project.PdfBytes is null )
+        if ( Session.Project.PdfContent.IsDefault )
             return UiText.OpenAnOriginalPDFFirst;
         if ( id == "reset-anchors" )
             return Session.Project.PageMapping.Anchors.Count == 0 ? UiText.NoExplicitAnchorsToReset : null;

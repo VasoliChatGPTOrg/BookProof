@@ -51,11 +51,13 @@ internal sealed class PdfCacheOptions
 {
     private const int MaximumPreviewDpi = 600;
     private const int MaximumConcurrentRenders = 8;
+    private const int MaximumPermittedInputMiB = 768;
 
     public int CachedPages { get; init; }
     public long CacheBytes { get; init; }
     public int PreviewDpi { get; init; }
     public int ConcurrentRenders { get; init; }
+    public int MaximumInputMiB { get; init; }
 
-    internal bool IsValid => CachedPages > 0 && CacheBytes > 0 && PreviewDpi is > 0 and <= MaximumPreviewDpi && ConcurrentRenders is > 0 and <= MaximumConcurrentRenders;
+    internal bool IsValid => CachedPages > 0 && CacheBytes > 0 && PreviewDpi is > 0 and <= MaximumPreviewDpi && ConcurrentRenders is > 0 and <= MaximumConcurrentRenders && MaximumInputMiB is > 0 and <= MaximumPermittedInputMiB;
 }

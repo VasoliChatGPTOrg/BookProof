@@ -29,6 +29,7 @@ public sealed partial class StudioWindow : Window
     internal bool Mockup;
     private bool _actionsAttached;
     private readonly StudioRuntime _runtime;
+    private readonly WorkspaceFiles _files;
 
     internal StudioOptions Options => _runtime.Options;
 
@@ -54,6 +55,7 @@ public sealed partial class StudioWindow : Window
         _runtime = runtime;
         _analysis = runtime.Analysis;
         _search = runtime.Search;
+        _files = runtime.Files;
         PdfRenderer = runtime.Pdf;
         _commandRouter = new( GetCommandUnavailable );
         Screen = screen;

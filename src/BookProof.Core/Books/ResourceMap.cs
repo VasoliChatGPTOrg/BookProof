@@ -1,4 +1,3 @@
-global using System.Collections.Immutable;
 using System.Collections;
 
 namespace BookProof.Core;

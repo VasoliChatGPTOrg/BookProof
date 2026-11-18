@@ -1,3 +1,4 @@
+global using System.Collections.Immutable;
 global using Avalonia;
 global using Avalonia.Controls;
 global using Avalonia.Media;
@@ -18,3 +19,4 @@ global using BookProof.App.Shell;
 global using BookProof.App.Status;
 global using BookProof.App.Review;
 global using BookProof.Core.Markup;
+global using BookProof.App.Files;

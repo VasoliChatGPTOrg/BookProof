@@ -17,7 +17,8 @@ public sealed partial class StudioWindow
     private Button? _livePdfRetry;
     private bool _livePdfRendering;
     private string? _livePdfRenderError;
-    private int _livePdfCount, _livePdfGeneration;
+    private int _livePdfCount;
+    private readonly LatestOperation _pdfDisplayOperation = new();
     private double _livePdfZoom = 1;
     private bool _pdfFitWidth = true, _pdfFitPage, _pdfRetired, _restoringPdf;
     private string? _livePdfSourcePath;
@@ -30,27 +31,30 @@ public sealed partial class StudioWindow
 
     internal int LivePdfCount => _livePdfCount;
 
-    internal async Task LoadLivePdfAsync( byte[] bytes, string name, bool preserveMapping = false, bool markDirty = true, string? sourcePath = null, ( int Count, string Identity )? prepared = null )
+    internal Task LoadLivePdfAsync( byte[] bytes, string name, bool markDirty = true, string? sourcePath = null )
+        => LoadLivePdfContentAsync( [ .. bytes ], name, markDirty: markDirty, sourcePath: sourcePath );
+
+    private async Task LoadLivePdfContentAsync( ImmutableArray<byte> bytes, string name, bool preserveMapping = false, bool markDirty = true, string? sourcePath = null, PdfSourceInfo? prepared = null )
     {
         if ( FileWriteInProgress )
         {
             throw new InvalidOperationException( UiText.WaitForTheFileWriteBeforeReplacingTheSource );
         }
 
-        var ( count, identity ) = prepared ?? await PreparePdfAsync( bytes );
+        var ( count, identity ) = prepared ?? await _files.PreparePdfAsync( bytes, default );
         if ( _pdfRetired )
             return;
-        var replaced = Session.Project.PdfBytes is not null && !preserveMapping;
+        var replaced = !Session.Project.PdfContent.IsDefault && !preserveMapping;
         if ( !preserveMapping )
         {
             CaptureWorkspaceReading();
         }
 
-        _livePdfGeneration ++;
+        _pdfDisplayOperation.Cancel();
         PdfRenderer.Bind( bytes );
         _livePdfCount = count;
         _livePdfIdentity = identity;
-        Session.Project.PdfBytes = bytes;
+        Session.Project.PdfContent = bytes;
         Session.Project.PdfName = name;
         _livePdfSourcePath = sourcePath;
         Session.Project.PdfPage = preserveMapping ? Math.Clamp( Session.Project.PdfPage, 1, count ) : 1;
@@ -77,7 +81,7 @@ public sealed partial class StudioWindow
         try
         {
             await RenderLivePdfAsync();
-            if ( !_pdfRetired && ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+            if ( !_pdfRetired && ( bytes == Session.Project.PdfContent ) )
             {
                 await RefreshLiveAsync( false );
             }
@@ -98,7 +102,7 @@ public sealed partial class StudioWindow
         {
             RowDefinitions = new( "Auto,*" )
         };
-        if ( Session.Project.PdfBytes is null )
+        if ( Session.Project.PdfContent.IsDefault )
             return SourcePane( "ORIGINAL PDF",
                 "No PDF loaded",
                 new StackPanel
@@ -305,11 +309,12 @@ public sealed partial class StudioWindow
 
     private async Task RenderLivePdfCoreAsync()
     {
-        var bytes = Session.Project.PdfBytes;
-        if ( bytes is null || _livePdfCount == 0 )
+        var bytes = Session.Project.PdfContent;
+        if ( bytes.IsDefault || _livePdfCount == 0 )
             return;
         var page = Math.Clamp( Session.Project.PdfPage, 1, _livePdfCount );
-        var generation = ++ _livePdfGeneration;
+        using var display = _pdfDisplayOperation.Begin();
+        bool Current() => display.IsCurrent && !_pdfRetired && bytes == Session.Project.PdfContent;
         var night = State.PdfView.NightColors;
         if ( State.PdfView.Page != page )
         {
@@ -326,21 +331,21 @@ public sealed partial class StudioWindow
         try
         {
             var png = await PdfRenderer.GetAsync( page );
-            if ( generation != _livePdfGeneration || _pdfRetired || !ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+            if ( !Current() )
                 return;
             Bitmap image;
-            await _pdfDisplayGate.WaitAsync();
+            await _pdfDisplayGate.WaitAsync( display.Token );
             try
             {
-                if ( generation != _livePdfGeneration || _pdfRetired || !ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+                if ( !Current() )
                     return;
-                image = await Task.Run( () => PdfDisplayBitmap.Create( png, night ) );
+                image = await Task.Run( () => PdfDisplayBitmap.Create( png, night ), display.Token );
             }
             finally
             {
                 _pdfDisplayGate.Release();
             }
-            if ( generation != _livePdfGeneration || _pdfRetired || !ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+            if ( !Current() )
             {
                 image.Dispose();
                 return;
@@ -386,7 +391,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            if ( generation != _livePdfGeneration || _pdfRetired || !ReferenceEquals( bytes, Session.Project.PdfBytes ) )
+            if ( !Current() )
                 return;
             _livePdfRendering = false;
             _livePdfRenderError = $"PDF page {page} could not be rendered. Use Render this PDF page again to retry.\n{ex.Message}";
@@ -524,7 +529,7 @@ public sealed partial class StudioWindow
         RefreshPdfAnchorChoices();
         var label = this.FindControl<TextBlock>( "StudioPdfMapping" )!;
         var marker = SelectedLiveSourceMarker();
-        if ( Session.Project.PdfBytes is null )
+        if ( Session.Project.PdfContent.IsDefault )
         {
             label.Text = UiText.NoPDFLoaded2;
             return;
@@ -556,9 +561,9 @@ public sealed partial class StudioWindow
     {
         _livePdfIdentity = null;
         _livePdfRenderedPage = 0;
-        _livePdfGeneration ++;
+        _pdfDisplayOperation.Cancel();
         _livePdfCount = 0;
-        PdfRenderer.Bind( null );
+        PdfRenderer.Bind( default );
         _livePdfRendering = false;
         _livePdfRenderError = null;
         if ( _livePdfImage is not null )
@@ -579,7 +584,7 @@ public sealed partial class StudioWindow
     private void DisposeLivePdf()
     {
         _pdfRetired = true;
-        _livePdfGeneration ++;
+        _pdfDisplayOperation.Cancel();
         if ( _livePdfImage is not null )
         {
             _livePdfImage.Source = null;

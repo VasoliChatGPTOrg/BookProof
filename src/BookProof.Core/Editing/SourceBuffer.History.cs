@@ -116,8 +116,6 @@ public sealed partial class EditingSession
             throw new InvalidOperationException( ErrorText.BufferBelongsToAnotherSession );
         }
 
-        if ( !buffer.RestoreDraftHistory( redo ) )
-            return false;
-        return true;
+        return buffer.RestoreDraftHistory( redo );
     }
 }

@@ -31,16 +31,18 @@ internal static class OutputFile
 
     internal static async Task WriteAsync( string path, Func<Stream, Task> write, Action validate, CancellationToken ct = default )
     {
+        ct.ThrowIfCancellationRequested();
         var temporary = path + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";
         try
         {
             await using ( var output = new FileStream( temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true ) )
             {
-                await write( output );
-                await output.FlushAsync( ct );
+                await write( output ).ConfigureAwait( false );
+                await output.FlushAsync( ct ).ConfigureAwait( false );
             }
             ct.ThrowIfCancellationRequested();
             validate();
+            ct.ThrowIfCancellationRequested();
             File.Move( temporary, path, true );
         }
         finally

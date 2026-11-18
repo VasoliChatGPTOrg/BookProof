@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
         if ( _pdfFocused )
         {
             SetPositionText( PdfIndex() + " · EPUB p. resolving", Session.Project.PdfName ?? "No PDF loaded" );
-            if ( Session.Project.PdfBytes is null )
+            if ( Session.Project.PdfContent.IsDefault )
             {
                 SetPositionText( "No PDF loaded", "Open a PDF reference." );
                 PositionStatusTask = Task.CompletedTask;
@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         PositionStatusTask = ResolvePositionStatusAsync( _positionWork.Begin() );
     }
 
-    private string PdfIndex() => Session.Project.PdfBytes is null ? "PDF not loaded" : $"PDF page {Session.Project.PdfPage}/{_livePdfCount}";
+    private string PdfIndex() => Session.Project.PdfContent.IsDefault ? "PDF not loaded" : $"PDF page {Session.Project.PdfPage}/{_livePdfCount}";
 
     private void SetPositionText( string text, string detail )
     {
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
             var marker = map.SourcePageAt( location! );
             var paragraph = normalized.BlockIndex is { } block ? "¶" + ( block + 1 ) : "Paragraph unknown";
             var result = ( reading ? "Reading " : "" ) + paragraph + " · EPUB p. " + ( marker?.Label ?? "unknown" );
-            if ( State.Mode == WorkMode.Compare && State.ThreeWay && Session.Project.PdfBytes is not null )
+            if ( State.Mode == WorkMode.Compare && State.ThreeWay && !Session.Project.PdfContent.IsDefault )
             {
                 result += " · " + PdfIndex();
             }
@@ -137,7 +137,7 @@ public sealed partial class StudioWindow
                 info += "\nPosition describes the last-valid Design preview; its Code draft is invalid.";
             }
 
-            if ( Session.Project.PdfBytes is not null )
+            if ( !Session.Project.PdfContent.IsDefault )
             {
                 info += "\nSelected physical PDF page: " + physical + " of " + _livePdfCount + "; it can remain independent in Manual mode.";
             }

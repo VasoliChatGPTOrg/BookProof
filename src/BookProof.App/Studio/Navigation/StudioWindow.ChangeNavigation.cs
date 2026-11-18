@@ -159,7 +159,7 @@ public sealed partial class StudioWindow
                 _applyingChangeNavigation = false;
                 _restoringLocations = false;
             }
-            if ( targets.HasFlag( SyncPanes.Pdf ) && Session.Project.PdfBytes is not null )
+            if ( targets.HasFlag( SyncPanes.Pdf ) && !Session.Project.PdfContent.IsDefault )
             {
                 var marker = comparison.Before.PageAt( change.BeforeStart );
                 var page = marker is null ? null : Session.Project.PageMapping.Resolve( marker, _liveBaselinePages );

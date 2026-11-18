@@ -277,7 +277,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             viewport = studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
             Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.Zoom == 2 && Math.Abs( viewport.Offset.Y - y ) < 2 && Math.Abs( viewport.Offset.X - x ) < 2 && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && mapping.Offset == 4 && mapping.Anchors.Count == 1 );
-            var bytes = studio.Session.Project.PdfBytes!;
+            var bytes = studio.Session.Project.PdfContent;
             var name = studio.Session.Project.PdfName;
             var view = studio.State.PdfView;
             try
@@ -288,7 +288,7 @@ internal sealed partial class GuiSuite
             catch ( Exception ex ) when ( ex is not Exception { Message: "Accepted an invalid PDF" } )
             {
             }
-            Check( ReferenceEquals( bytes, studio.Session.Project.PdfBytes ) && studio.Session.Project.PdfName == name && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && studio.State.PdfView == view && Math.Abs( viewport.Offset.Y - y ) < 2 );
+            Check( bytes == studio.Session.Project.PdfContent && studio.Session.Project.PdfName == name && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && studio.State.PdfView == view && Math.Abs( viewport.Offset.Y - y ) < 2 );
             Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
             studio.UpdateLayout();
             viewport = studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
@@ -411,7 +411,7 @@ internal sealed partial class GuiSuite
 
                         return PdfPng( 20 + page );
                     } );
-            studio.PdfRenderer.Bind( studio.Session.Project.PdfBytes );
+            studio.PdfRenderer.Bind( studio.Session.Project.PdfContent );
             var input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
             input.Value = 3;
             Dispatcher.UIThread.RunJobs();
@@ -450,7 +450,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
-            var original = studio.Session.Project.PdfBytes!;
+            var original = studio.Session.Project.PdfContent;
             var replacement = original.ToArray();
             using var oldGate = new ManualResetEventSlim();
             using var closeGate = new ManualResetEventSlim();
@@ -461,7 +461,7 @@ internal sealed partial class GuiSuite
                     {
                         if ( page == 2 )
                         {
-                            if ( ReferenceEquals( bytes, original ) )
+                            if ( bytes == original )
                             {
                                 oldEntered.TrySetResult();
                                 oldGate.Wait();
@@ -472,7 +472,7 @@ internal sealed partial class GuiSuite
                                 closeGate.Wait();
                             }
                         }
-                        return PdfPng( ( ReferenceEquals( bytes, original ) ? 30 : 40 ) + page );
+                        return PdfPng( ( bytes == original ? 30 : 40 ) + page );
                     } );
             studio.PdfRenderer.Bind( original );
             var input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
