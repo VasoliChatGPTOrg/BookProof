@@ -4,11 +4,45 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly ( string Id, string Label, SyncPanes Group )[] SyncGroups = [
-        ( "sync-books",UiText.SyncBooksLabel,SyncPanes.Books ),
-        ( "sync-pdf-original",UiText.SyncPdfOriginalLabel,SyncPanes.Pdf | SyncPanes.Original ),
-        ( "sync-pdf-revision",UiText.SyncPdfRevisionLabel,SyncPanes.Pdf | SyncPanes.Revision ),
-        ( "sync-all",UiText.SyncAllLabel,SyncPanes.All ) ];
+    private static readonly ( string Id, string Label, SynchronizationMode Value )[] SyncModes = [
+        ( "sync-locked", UiText.SyncLockedMenu, SynchronizationMode.Locked ),
+        ( "sync-manual", UiText.SyncManualMenu, SynchronizationMode.Manual ) ];
+
+    private static readonly ( string Id, string Label, SyncPanes Value )[] SyncGroups = [
+        ( "sync-books", UiText.SyncBooksLabel, SyncPanes.Books ),
+        ( "sync-pdf-original", UiText.SyncPdfOriginalLabel, SyncPanes.Pdf | SyncPanes.Original ),
+        ( "sync-pdf-revision", UiText.SyncPdfRevisionLabel, SyncPanes.Pdf | SyncPanes.Revision ),
+        ( "sync-all", UiText.SyncAllLabel, SyncPanes.All ) ];
+
+    private static SyncPanes PaneFor( BookSide side ) => side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
+
+    private void AddSyncChoices<T>( ContextMenu menu, ( string Id, string Label, T Value )[] choices )
+    {
+        foreach ( var ( id, label, _ ) in choices )
+        {
+            var item = new MenuItem
+            {
+                Header = label,
+                Tag = id,
+                ToggleType = MenuItemToggleType.Radio
+            };
+            Track( id, item );
+            menu.Items.Add( item );
+        }
+
+        menu.Items.Add( new Separator() );
+    }
+
+    private void UpdateSyncChoices<T>( ( string Id, string Label, T Value )[] choices, T current ) where T : Enum
+    {
+        foreach ( var ( id, _, value ) in choices )
+        {
+            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
+            {
+                item.IsChecked = EqualityComparer<T>.Default.Equals( value, current );
+            }
+        }
+    }
 
     private Control SyncControl()
     {
@@ -17,34 +51,8 @@ public sealed partial class StudioWindow
         {
             Placement = PlacementMode.TopEdgeAlignedRight
         };
-        foreach ( var ( id, label ) in new[]
-        {
-            ( "sync-locked", UiText.SyncLockedMenu ),
-            ( "sync-manual", UiText.SyncManualMenu )
-        } )
-        {
-            var item = new MenuItem
-            {
-                Header = label,
-                Tag = id,
-                ToggleType = MenuItemToggleType.Radio
-            };
-            Track( id, item );
-            menu.Items.Add( item );
-        }
-        menu.Items.Add( new Separator() );
-        foreach ( var ( id, label, _ ) in SyncGroups )
-        {
-            var item = new MenuItem
-            {
-                Header = label,
-                Tag = id,
-                ToggleType = MenuItemToggleType.Radio
-            };
-            Track( id, item );
-            menu.Items.Add( item );
-        }
-        menu.Items.Add( new Separator() );
+        AddSyncChoices( menu, SyncModes );
+        AddSyncChoices( menu, SyncGroups );
         var now = new MenuItem
         {
             Header = UiText.SyncNow,
@@ -63,7 +71,7 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private SyncPanes ActiveSyncPane => _pdfFocused ? SyncPanes.Pdf : State.ActiveSide == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
+    private SyncPanes ActiveSyncPane => _pdfFocused ? SyncPanes.Pdf : PaneFor( State.ActiveSide );
 
     private void SelectSyncGroup( SyncPanes group )
     {
@@ -72,7 +80,7 @@ public sealed partial class StudioWindow
         State.FollowPdf = group.HasFlag( SyncPanes.Pdf );
         UpdateSyncControls();
         UpdateLivePdfControls();
-        GlobalStatus.Text = UiText.Format( UiText.SyncGroupExcludedPanesRemainIndependent, SyncGroups.Single( g => g.Group == group ).Label );
+        GlobalStatus.Text = UiText.Format( UiText.SyncGroupExcludedPanesRemainIndependent, SyncGroups.Single( choice => choice.Value == group ).Label );
     }
 
     private void UpdateSyncControls()
@@ -84,25 +92,8 @@ public sealed partial class StudioWindow
             item.IsChecked = State.IsSplitScrollLinked( State.ActiveSide );
             ToolTip.SetTip( item, UiText.LinkViewportsInsideThisSourceChangingThisPreferenceRetains );
         }
-        foreach ( var ( id, _, value ) in SyncGroups )
-        {
-            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
-            {
-                item.IsChecked = value == group;
-            }
-        }
-
-        foreach ( var ( id, mode ) in new[]
-        {
-            ( "sync-locked", SynchronizationMode.Locked ),
-            ( "sync-manual", SynchronizationMode.Manual )
-        } )
-        {
-            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
-            {
-                item.IsChecked = State.EffectiveSyncMode == mode;
-            }
-        }
+        UpdateSyncChoices( SyncGroups, group );
+        UpdateSyncChoices( SyncModes, State.EffectiveSyncMode );
 
         var unavailable = SyncUnavailable();
         foreach ( var control in Commands.GetValueOrDefault( "sync-now" ) ?? [] )
@@ -110,7 +101,7 @@ public sealed partial class StudioWindow
             control.IsEnabled = unavailable is null;
             ToolTip.SetTip( control, unavailable ?? UiText.SyncNowHelp );
         }
-        var text = UiText.Format( UiText.SyncGroupHelp, SyncModeCaption( State.EffectiveSyncMode ), SyncGroups.Single( g => g.Group == group ).Label, _syncDetail ?? unavailable ?? UiText.SyncIndependenceHelp );
+        var text = UiText.Format( UiText.SyncGroupHelp, SyncModeCaption( State.EffectiveSyncMode ), SyncGroups.Single( choice => choice.Value == group ).Label, _syncDetail ?? unavailable ?? UiText.SyncIndependenceHelp );
         foreach ( var control in Commands.GetValueOrDefault( "sync" ) ?? [] )
         {
             Describe( control, UiText.SynchronizationOptions, text );
@@ -138,13 +129,9 @@ public sealed partial class StudioWindow
         var available = State.EffectiveSyncGroup & VisibleSyncPanes;
         if ( !available.HasFlag( ActiveSyncPane ) )
             return UiText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup;
-        foreach ( var ( side, pane ) in new[]
+        foreach ( var side in Enum.GetValues<BookSide>() )
         {
-            ( BookSide.Original, SyncPanes.Original ),
-            ( BookSide.Revision, SyncPanes.Revision )
-        } )
-        {
-            if ( available.HasFlag( pane ) && Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is null )
+            if ( available.HasFlag( PaneFor( side ) ) && Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is null )
                 return UiText.OpenADocumentInEachSelectedBookSourceBefore;
         }
 
@@ -180,7 +167,7 @@ public sealed partial class StudioWindow
 
     private void NavigationChanged( BookSide side, bool reading, bool explicitReveal = false )
     {
-        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _synchronizing || _applyingChangeNavigation || _closed || FileWriteInProgress || ActiveSyncPane != ( side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision ) )
+        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _synchronizing || _applyingChangeNavigation || _closed || FileWriteInProgress || ActiveSyncPane != PaneFor( side ) )
             return;
         if ( !reading && !explicitReveal )
         {
@@ -195,10 +182,7 @@ public sealed partial class StudioWindow
             return;
         CancelChangeNavigation();
         _syncReading[ side ] = reading;
-        if ( State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && SyncUnavailable() is null )
-        {
-            StartSynchronization( false );
-        }
+        SynchronizeIfLocked();
     }
 
     private void PdfNavigationChanged()
@@ -207,6 +191,11 @@ public sealed partial class StudioWindow
             return;
         CancelChangeNavigation();
         ActivatePdfSource();
+        SynchronizeIfLocked();
+    }
+
+    private void SynchronizeIfLocked()
+    {
         if ( State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && SyncUnavailable() is null )
         {
             StartSynchronization( false );
@@ -316,12 +305,15 @@ public sealed partial class StudioWindow
         var targets = new List<NavigationTarget>();
         var messages = new List<string>();
         int? pdfPage = null;
+        var pdfMarker = leader == SyncPanes.Pdf && map.PrintedPagesOn( Session.Project.PdfPage, Session.Project.PageMapping ) is [ var markerOnScan ] ? markerOnScan : null;
         foreach ( var targetSide in Enum.GetValues<BookSide>() )
         {
-            var flag = targetSide == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
+            var flag = PaneFor( targetSide );
             if ( flag == leader || !group.HasFlag( flag ) )
                 continue;
-            var target = leader == SyncPanes.Pdf ? map.FromPdf( Session.Project.PdfPage, Session.Project.PageMapping, targetSide ) : map.Map( location!, targetSide );
+            var target = leader == SyncPanes.Pdf
+                ? pdfMarker is null ? null : map.FromPrintedPage( pdfMarker, targetSide )
+                : map.Map( location!, targetSide );
             if ( target is null )
             {
                 messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( targetSide ) ) );
@@ -367,7 +359,7 @@ public sealed partial class StudioWindow
                     messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
                     continue;
                 }
-                PositionSynchronizedBook( target.Location, fraction, !reading );
+                PositionSynchronizedBook( buffer, target.Location, fraction, !reading );
                 if ( target.Approximate )
                 {
                     messages.Add( UiText.Format( UiText.SyncApproximateMatch, SideCaption( target.Location.Side ) ) );
@@ -393,12 +385,11 @@ public sealed partial class StudioWindow
         Session.BookFor( location.Side )?.AllDocuments.Any( d => d.Path == location.Path ) != true ?
             UiText.Format( UiText.HTMLSourceIsUnavailable, location.Side, location.Path ) : null;
 
-    private void PositionSynchronizedBook( DocumentLocation location, double fraction, bool selection )
+    private void PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection )
     {
         var side = location.Side;
         var path = location.Path;
         var view = State.ViewFor( side, path );
-        var buffer = Session.Open( side, path );
         var previousPath = State.ActiveResources.GetValueOrDefault( side );
         var resourceChanged = previousPath != path;
         if ( resourceChanged && previousPath is not null )
@@ -458,12 +449,14 @@ public sealed partial class StudioWindow
             var sync = Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
             sync.ContextMenu!.Open( sync );
         } );
-        _commandRouter.Register( [ "sync-books", "sync-pdf-original", "sync-pdf-revision", "sync-all" ], id =>
+        foreach ( var ( id, _, group ) in SyncGroups )
         {
-            SelectSyncGroup( SyncGroups.Single( g => g.Id == id ).Group );
-        } );
-        _commandRouter.Register( "sync-locked", () => SetSyncMode( SynchronizationMode.Locked ) );
-        _commandRouter.Register( "sync-manual", () => SetSyncMode( SynchronizationMode.Manual ) );
+            _commandRouter.Register( id, () => SelectSyncGroup( group ) );
+        }
+        foreach ( var ( id, _, mode ) in SyncModes )
+        {
+            _commandRouter.Register( id, () => SetSyncMode( mode ) );
+        }
         _commandRouter.Register( "sync-now", () => StartSynchronization( true ), SyncUnavailable );
     }
 }

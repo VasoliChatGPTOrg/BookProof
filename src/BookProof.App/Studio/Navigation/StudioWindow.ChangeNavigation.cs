@@ -125,7 +125,7 @@ public sealed partial class StudioWindow
 
                 foreach ( var side in Enum.GetValues<BookSide>() )
                 {
-                    var flag = side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
+                    var flag = PaneFor( side );
                     if ( !targets.HasFlag( flag ) )
                         continue;
                     if ( side == BookSide.Revision && Session.Buffers.Any( b => b.Side == side && b.Modified ) )
@@ -145,7 +145,7 @@ public sealed partial class StudioWindow
                         messages.Add( unavailable );
                         continue;
                     }
-                    PositionSynchronizedBook( range.Start, 0, true );
+                    PositionSynchronizedBook( Session.Open( side, range.Start.Path ), range.Start, 0, true );
                     SelectChangeRange( range, leader == flag && codeFocused?.Side == side, designFocused && State.ActiveSide == side && !_pdfFocused );
                     if ( range.Truncated )
                     {

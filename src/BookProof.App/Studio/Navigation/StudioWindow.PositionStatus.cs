@@ -116,8 +116,7 @@ public sealed partial class StudioWindow
     private void ShowPdfPosition( NavigationMap map, int physical )
     {
         var mapping = Session.Project.PageMapping;
-        var markers = map.OriginalPages.Where( page => mapping.Resolve( page, map.OriginalPages ) == physical ).ToArray();
-        var target = map.FromPdf( physical, mapping, BookSide.Original )?.Location;
+        var markers = map.PrintedPagesOn( physical, mapping );
         var ( printed, markerDetail ) = markers switch
         {
             [ var page ] => ( UiText.Format( UiText.PdfPositionLabel, page.Label ), UiText.Format( UiText.OriginalPrintedPageDetail, page.Label, page.Document, page.Key ) ),
@@ -126,7 +125,7 @@ public sealed partial class StudioWindow
         };
         var text = JoinPosition( PdfIndex(), printed );
         var detail = UiText.Format( UiText.PhysicalPdfIndexDetail, physical, _livePdfCount, markerDetail );
-        if ( target is not null )
+        if ( markers is [ var marker ] && map.FromPrintedPage( marker, BookSide.Original )?.Location is { } target )
         {
             text = JoinPosition( text, UiText.Format( UiText.ParagraphNumber, target.BlockIndex + 1 ) );
             detail += "\n" + UiText.Format( UiText.OriginalSourcePositionDetail, target.Path, target.BlockIndex + 1 );
