@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using System.Runtime.CompilerServices;
 using Avalonia.Interactivity;
 
 namespace BookProof.App;
@@ -101,56 +102,53 @@ public sealed partial class StudioWindow
         DesignTextRenderer renderer, IReadOnlyDictionary<IText, int>? positions )
     {
         var buffer = document.Buffer;
-        var updatingDisplay = false;
-        bool CanRememberSelection() => document.IsCurrent && !_rendering && !_restoringLocations;
-        void Activate()
-        {
-            ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design );
-            SelectParagraph( buffer, blockIndex );
-        }
-        void RememberSelection( int anchor, int caret ) => CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, caret, element.TextContent.Length );
+        var refreshingDisplay = new StrongBox<bool>();
+        BindDesignDisplay( document, blockIndex, element, display, refreshingDisplay );
+        if ( buffer.ReadOnly || buffer.Error is not null )
+            return display;
+        return DesignParagraphEditor( document, blockIndex, element, display, renderer, positions, refreshingDisplay );
+    }
 
+    private bool CanRememberDesignSelection( RenderedDesignDocument document ) => document.IsCurrent && !_rendering && !_restoringLocations;
+
+    private void ActivateDesignParagraph( SourceBuffer buffer, int blockIndex )
+    {
+        ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design );
+        SelectParagraph( buffer, blockIndex );
+    }
+
+    /// <summary>Focus and pointer input activate the paragraph; selection changes are remembered unless the display is being refilled.</summary>
+    private void BindDesignDisplay( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display, StrongBox<bool> refreshingDisplay )
+    {
+        var buffer = document.Buffer;
         display.GotFocus += ( _, _ ) =>
         {
             if ( document.IsOpen && !_rendering && !_restoringLocations )
             {
-                Activate();
+                ActivateDesignParagraph( buffer, blockIndex );
             }
         };
         display.PropertyChanged += ( _, args ) =>
         {
-            if ( !updatingDisplay && CanRememberSelection() && ( args.Property == SelectableTextBlock.SelectionStartProperty || args.Property == SelectableTextBlock.SelectionEndProperty ) )
+            if ( !refreshingDisplay.Value && CanRememberDesignSelection( document ) && ( args.Property == SelectableTextBlock.SelectionStartProperty || args.Property == SelectableTextBlock.SelectionEndProperty ) )
             {
-                RememberSelection( display.SelectionStart, display.SelectionEnd );
+                CaptureDesignSelection( buffer, blockIndex, element.Id, display.SelectionStart, display.SelectionEnd, element.TextContent.Length );
             }
         };
-        display.AddHandler( PointerPressedEvent, ( _, _ ) => Activate(), RoutingStrategies.Tunnel, true );
+        display.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesignParagraph( buffer, blockIndex ), RoutingStrategies.Tunnel, true );
         AttachDraftHistory( display, buffer, EditorView.Design );
         if ( buffer.ReadOnly )
         {
             AttachOriginalReading( display, buffer );
         }
-        if ( buffer.ReadOnly || buffer.Error is not null )
-            return display;
+    }
 
-        var edit = new TextBox
-        {
-            IsUndoEnabled = false,
-            Text = element.TextContent,
-            FontFamily = display.FontFamily,
-            FontSize = display.FontSize,
-            FontWeight = display.FontWeight,
-            FontStyle = display.FontStyle,
-            Foreground = display.Foreground,
-            CaretBrush = display.Foreground,
-            TextAlignment = display.TextAlignment,
-            TextWrapping = TextWrapping.Wrap,
-            AcceptsReturn = true,
-            BorderThickness = new Thickness( 0 ),
-            Background = Brushes.Transparent,
-            Padding = new Thickness( 0 ),
-            IsVisible = false
-        };
+    /// <summary>An editable paragraph opens a plain-text editor on double-click and refills the rendered display when it closes.</summary>
+    private EditableDesignParagraph DesignParagraphEditor( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,
+        DesignTextRenderer renderer, IReadOnlyDictionary<IText, int>? positions, StrongBox<bool> refreshingDisplay )
+    {
+        var buffer = document.Buffer;
+        var edit = DesignParagraphTextBox( element, display );
         AttachDraftHistory( edit, buffer, EditorView.Design );
         AttachDesignDraftMenu( edit, buffer );
         var cell = new EditableDesignParagraph( display, edit );
@@ -168,12 +166,12 @@ public sealed partial class StudioWindow
 
         void RememberEditorSelection()
         {
-            if ( !CanRememberSelection() )
+            if ( !CanRememberDesignSelection( document ) )
                 return;
             var start = Math.Min( edit.SelectionStart, edit.SelectionEnd );
             var end = Math.Max( edit.SelectionStart, edit.SelectionEnd );
             var anchor = start == end ? edit.CaretIndex : edit.CaretIndex <= start ? end : start;
-            RememberSelection( anchor, edit.CaretIndex );
+            CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, edit.CaretIndex, element.TextContent.Length );
         }
         edit.PropertyChanged += ( _, args ) =>
         {
@@ -185,7 +183,7 @@ public sealed partial class StudioWindow
         edit.GotFocus += ( _, _ ) =>
         {
             _activeText = edit;
-            Activate();
+            ActivateDesignParagraph( buffer, blockIndex );
             RememberEditorSelection();
         };
         edit.TextChanged += ( _, _ ) => UpdateDesignDraft( document, element, edit, blockIndex, RememberEditorSelection );
@@ -194,7 +192,7 @@ public sealed partial class StudioWindow
             if ( !document.IsOpen )
                 return;
             RememberEditorSelection();
-            updatingDisplay = true;
+            refreshingDisplay.Value = true;
             try
             {
                 renderer.Fill( display, element, buffer.Modified ? null : positions );
@@ -203,12 +201,32 @@ public sealed partial class StudioWindow
             }
             finally
             {
-                updatingDisplay = false;
+                refreshingDisplay.Value = false;
             }
         };
         ToolTip.SetTip( cell, UiText.DoubleClickToEditThisParagraph );
         return cell;
     }
+
+    /// <summary>A borderless editor that matches the rendered paragraph typography.</summary>
+    private static TextBox DesignParagraphTextBox( IElement element, SelectableTextBlock display ) => new()
+    {
+        IsUndoEnabled = false,
+        Text = element.TextContent,
+        FontFamily = display.FontFamily,
+        FontSize = display.FontSize,
+        FontWeight = display.FontWeight,
+        FontStyle = display.FontStyle,
+        Foreground = display.Foreground,
+        CaretBrush = display.Foreground,
+        TextAlignment = display.TextAlignment,
+        TextWrapping = TextWrapping.Wrap,
+        AcceptsReturn = true,
+        BorderThickness = new Thickness( 0 ),
+        Background = Brushes.Transparent,
+        Padding = new Thickness( 0 ),
+        IsVisible = false
+    };
 
     private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, TextBox edit, int blockIndex, Action rememberSelection )
     {

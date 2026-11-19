@@ -28,8 +28,8 @@ public sealed partial class StudioWindow
 
         CaptureWorkspaceReading();
         using var input = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-        _writeFailures.Remove( FileWrite.Project );
-        _writeFailures.Remove( FileWrite.Revision );
+        _fileWrites.ClearFailure( FileWrite.Project );
+        _fileWrites.ClearFailure( FileWrite.Revision );
         Session.SetBook( side, book );
         _bookRevealReads.Remove( side );
         _pdfFocused = false;
@@ -89,66 +89,20 @@ public sealed partial class StudioWindow
             UpdateCompareScopeControls();
             RenderValidationState();
             RefreshBookExplorer();
-            var activeBook = Session.BookFor( State.ActiveSide ) ?? after ?? before;
-            if ( activeBook == after )
-            {
-                State.ActiveSide = BookSide.Revision;
-            }
-
-            if ( before is not null && activeBook == before )
-            {
-                State.ActiveSide = BookSide.Original;
-            }
-
-            State.ActivePath = activeBook is null ? null : State.ResourceFor( State.ActiveSide, activeBook );
-            State.Editor = State.ActivePath is null ? EditorView.Design : State.ViewFor( State.ActiveSide, State.ActivePath ).Editor ?? EditorView.Design;
+            ReconcileActiveDocument( before, after );
             UpdateActiveDocumentTabs();
-            var panes = new List<Control>();
-            if ( triple )
-            {
-                panes.Add( LivePdfPane() );
-            }
-            foreach ( var side in Enum.GetValues<BookSide>() )
-            {
-                if ( State.Mode == WorkMode.Edit && ( side == BookSide.Original || after is null ) )
-                    continue;
-                panes.Add( LivePane( side ) );
-            }
-            EditorHost.Content = panes.Count == 0 ? new StackPanel
-            {
-                Classes = { "studio-empty-workspace" },
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-                Children =
-                {
-                    Heading( UiText.EpubEditor ),
-                    Row( Cmd( "open-revision", UiText.OpenEpub, "open", true ), OutlineCommand( "open-project", UiText.OpenProject, "folder" ) )
-                }
-            } : ComparisonColumns( panes );
+            var panes = WorkspacePanes( triple, after is not null );
+            EditorHost.Content = panes.Count == 0 ? EmptyWorkspace() : ComparisonColumns( panes );
             UpdateDocumentStatus();
             UpdateLiveCorrection();
             UpdateEditorContext();
             UpdateStyleCatalog();
-            GlobalStatus.Text = State.Mode == WorkMode.Edit
-                ? after is null ? UiText.LocalProcessing : UiText.EditingEpubLocalProcessing
+            GlobalStatus.Text = selectionLost ? UiText.TheSelectedChangeNoLongerHasAUniqueOriginal
+                : State.Mode == WorkMode.Edit ? after is null ? UiText.LocalProcessing : UiText.EditingEpubLocalProcessing
                 : UiText.Format( UiText.ChangesLocalProcessing, _liveComparison?.Changes.Count ?? 0 );
-            if ( selectionLost )
-            {
-                GlobalStatus.Text = UiText.TheSelectedChangeNoLongerHasAUniqueOriginal;
-            }
-
             UpdateLivePdfControls();
             UpdateFileCommands();
-            if ( before is not null )
-            {
-                Views[ BookSide.Original ].Book = before;
-            }
-
-            if ( after is not null )
-            {
-                Views[ BookSide.Revision ].Book = after;
-            }
-
+            AttachLiveBooks( before, after );
             built = true;
         }
         finally
@@ -175,6 +129,66 @@ public sealed partial class StudioWindow
 
         QueuePositionStatus();
         await FollowLivePdfAsync();
+    }
+
+    /// <summary>Keeps the active side on a loaded book and restores its saved resource and editor.</summary>
+    private void ReconcileActiveDocument( Book? before, Book? after )
+    {
+        var activeBook = Session.BookFor( State.ActiveSide ) ?? after ?? before;
+        if ( activeBook == after )
+        {
+            State.ActiveSide = BookSide.Revision;
+        }
+
+        if ( before is not null && activeBook == before )
+        {
+            State.ActiveSide = BookSide.Original;
+        }
+
+        State.ActivePath = activeBook is null ? null : State.ResourceFor( State.ActiveSide, activeBook );
+        State.Editor = State.ActivePath is null ? EditorView.Design : State.ViewFor( State.ActiveSide, State.ActivePath ).Editor ?? EditorView.Design;
+    }
+
+    /// <summary>The PDF in three-way Compare, then each book side the mode shows; Edit shows only an open revision.</summary>
+    private List<Control> WorkspacePanes( bool triple, bool hasRevision )
+    {
+        var panes = new List<Control>();
+        if ( triple )
+        {
+            panes.Add( LivePdfPane() );
+        }
+        foreach ( var side in Enum.GetValues<BookSide>() )
+        {
+            if ( State.Mode == WorkMode.Edit && ( side == BookSide.Original || !hasRevision ) )
+                continue;
+            panes.Add( LivePane( side ) );
+        }
+        return panes;
+    }
+
+    private StackPanel EmptyWorkspace() => new()
+    {
+        Classes = { "studio-empty-workspace" },
+        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+        Children =
+        {
+            Heading( UiText.EpubEditor ),
+            Row( Cmd( "open-revision", UiText.OpenEpub, "open", true ), OutlineCommand( "open-project", UiText.OpenProject, "folder" ) )
+        }
+    };
+
+    private void AttachLiveBooks( Book? before, Book? after )
+    {
+        if ( before is not null )
+        {
+            Views[ BookSide.Original ].Book = before;
+        }
+
+        if ( after is not null )
+        {
+            Views[ BookSide.Revision ].Book = after;
+        }
     }
 
     private Control LivePane( BookSide side )

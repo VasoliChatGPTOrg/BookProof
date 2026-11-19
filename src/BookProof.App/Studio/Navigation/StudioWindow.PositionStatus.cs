@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
     }
 
     private string PdfIndex() => Session.Project.PdfContent.IsDefault ? UiText.PdfPositionNotLoaded :
-        UiText.Format( UiText.PhysicalPdfIndex, Session.Project.PdfPage, _livePdfCount );
+        UiText.Format( UiText.PhysicalPdfIndex, Session.Project.PdfPage, _scan.PageCount );
 
     private void SetPositionText( string text, string detail )
     {
@@ -124,7 +124,7 @@ public sealed partial class StudioWindow
             _ => ( UiText.PdfPositionAmbiguous, UiText.AmbiguousOriginalPrintedPage )
         };
         var text = JoinPosition( PdfIndex(), printed );
-        var detail = UiText.Format( UiText.PhysicalPdfIndexDetail, physical, _livePdfCount, markerDetail );
+        var detail = UiText.Format( UiText.PhysicalPdfIndexDetail, physical, _scan.PageCount, markerDetail );
         if ( markers is [ var marker ] && map.FromPrintedPage( marker, BookSide.Original )?.Location is { } target )
         {
             text = JoinPosition( text, UiText.Format( UiText.ParagraphNumber, target.BlockIndex + 1 ) );
@@ -165,7 +165,7 @@ public sealed partial class StudioWindow
         {
             detail, sheetDetail,
             invalidDraft ? UiText.InvalidCodeDesignPositionDetail : null,
-            hasPdf ? UiText.Format( UiText.ManualPhysicalPageDetail, physical, _livePdfCount ) : null
+            hasPdf ? UiText.Format( UiText.ManualPhysicalPageDetail, physical, _scan.PageCount ) : null
         }.OfType<string>() ) );
     }
 

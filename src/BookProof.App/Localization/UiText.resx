@@ -2640,6 +2640,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceColumn" xml:space="preserve">
     <value>Source column</value>
   </data>
+  <data name="SourceColumnDividerHelp" xml:space="preserve">
+    <value>Drag or use Left/Right arrow keys to resize. Home or double-click balances all source columns.</value>
+  </data>
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Source columns balanced</value>
   </data>

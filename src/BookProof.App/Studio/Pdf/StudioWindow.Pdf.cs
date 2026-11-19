@@ -5,7 +5,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Bitmap? _livePdfBitmap;
+    private readonly LivePdfScan _scan = new();
     private Image? _livePdfImage;
     private ScrollViewer? _livePdfViewport;
     private NumericUpDown? _livePdfPageInput;
@@ -15,13 +15,9 @@ public sealed partial class StudioWindow
 
     private TextBlock? _livePdfRenderStatus;
     private Button? _livePdfRetry;
-    private bool _livePdfRendering;
-    private string? _livePdfRenderError;
-    private int _livePdfCount;
     private readonly LatestOperation _pdfDisplayOperation = new();
     private const double PdfZoomStep = .25;
     private bool _pdfRetired, _restoringPdf;
-    private string? _livePdfSourcePath;
 
     private bool _pdfFocused
     {
@@ -29,7 +25,7 @@ public sealed partial class StudioWindow
         set => State.PdfFocused = value;
     }
 
-    internal int LivePdfCount => _livePdfCount;
+    internal int LivePdfCount => _scan.PageCount;
 
     internal Task LoadLivePdfAsync( byte[] bytes, string name, bool markDirty = true, string? sourcePath = null )
         => LoadLivePdfContentAsync( [ .. bytes ], name, markDirty: markDirty, sourcePath: sourcePath );
@@ -52,9 +48,7 @@ public sealed partial class StudioWindow
 
         _pdfDisplayOperation.Cancel();
         PdfRenderer.Bind( bytes );
-        _livePdfCount = count;
-        _livePdfIdentity = identity;
-        _livePdfSourcePath = sourcePath;
+        _scan.Bind( count, identity, sourcePath );
         if ( !preserveMapping )
         {
             State.PdfView = new();
@@ -83,13 +77,25 @@ public sealed partial class StudioWindow
 
     private Control LivePdfPane()
     {
+        if ( Session.Project.PdfContent.IsDefault )
+            return SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, UiText.NoPDFLoaded2,
+                SourcePlaceholder( UiText.OpenTheOriginalScannedPDFToCompareAllThree, Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ) ) );
         var grid = new Grid
         {
             RowDefinitions = new( "Auto,*" )
         };
-        if ( Session.Project.PdfContent.IsDefault )
-            return SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, UiText.NoPDFLoaded2,
-                SourcePlaceholder( UiText.OpenTheOriginalScannedPDFToCompareAllThree, Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ) ) );
+        grid.Children.Add( LivePdfToolbar() );
+        Place( grid, LivePdfViewport( LivePdfImage() ), 1 );
+        Place( grid, LivePdfRenderStatus(), 1 );
+        UpdatePdfRenderStatus();
+        var pane = SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, Session.Project.PdfName ?? UiText.PDF, grid, role: UiText.ReadOnly );
+        ActivateOnPdfInput( pane );
+        return pane;
+    }
+
+    /// <summary>Page navigation, fit and zoom commands with the page input and zoom label the window updates.</summary>
+    private WrapPanel LivePdfToolbar()
+    {
         var toolbar = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
@@ -98,7 +104,7 @@ public sealed partial class StudioWindow
         var pageInput = _livePdfPageInput = new NumericUpDown
         {
             Minimum = 1,
-            Maximum = Math.Max( 1, _livePdfCount ),
+            Maximum = Math.Max( 1, _scan.PageCount ),
             Value = Session.Project.PdfPage,
             Classes = { "studio-pdf-page-input" },
             ShowButtonSpinner = false
@@ -116,7 +122,7 @@ public sealed partial class StudioWindow
         {
             PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
             _livePdfPageInput,
-            Text( UiText.Format( UiText.PdfPageCount, _livePdfCount ), "muted" ),
+            Text( UiText.Format( UiText.PdfPageCount, _scan.PageCount ), "muted" ),
             PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ),
             PdfIconButton( "pdf-fit", UiText.FitWidth, "fit-width" ),
             PdfIconButton( "pdf-fit-page", UiText.FitPDFPage, "pages" ),
@@ -127,17 +133,22 @@ public sealed partial class StudioWindow
         {
             toolbar.Children.Add( control );
         }
-        grid.Children.Add( toolbar );
-        _livePdfImage = new PdfReferenceImage
+        return toolbar;
+    }
+
+    /// <summary>The page raster with its reference-rectangle and night-color context menu.</summary>
+    private PdfReferenceImage LivePdfImage()
+    {
+        var image = new PdfReferenceImage
         {
-            Source = _livePdfBitmap,
+            Source = _scan.Raster,
             Stretch = Stretch.Uniform,
             VerticalAlignment = VerticalAlignment.Top,
             HorizontalAlignment = HorizontalAlignment.Center,
             Classes = { "studio-pdf-image" },
-            IsVisible = !_livePdfRendering && _livePdfRenderError is null
+            IsVisible = !_scan.Rendering && _scan.RenderError is null
         };
-        ( ( PdfReferenceImage ) _livePdfImage ).Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
+        image.Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
         var regionMenu = new ContextMenu();
         foreach ( var ( id, label ) in new[]
         {
@@ -149,33 +160,47 @@ public sealed partial class StudioWindow
         }
         regionMenu.Items.Add( new Separator() );
         regionMenu.Items.Add( PdfMenuItem( "pdf-night-colors", UiText.PdfNightColors, true ) );
-        _livePdfImage.ContextMenu = regionMenu;
+        image.ContextMenu = regionMenu;
+        _livePdfImage = image;
         UpdatePdfReferenceRegion();
         UpdatePdfAppearanceControls();
+        return image;
+    }
+
+    private ScrollViewer LivePdfViewport( PdfReferenceImage image )
+    {
         var scroll = new ScrollViewer
         {
-            Content = _livePdfImage,
+            Content = image,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
         };
         _livePdfViewport = scroll;
-        Place( grid, scroll, 1 );
         scroll.SizeChanged += ( _, _ ) => ApplyLivePdfZoom();
         scroll.ScrollChanged += ( _, _ ) => CapturePdfReading();
+        return scroll;
+    }
+
+    /// <summary>Rendering and failure text with a page-specific retry over the viewport.</summary>
+    private StackPanel LivePdfRenderStatus()
+    {
         _livePdfRenderStatus = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap
         };
         _livePdfRetry = Cmd( "pdf-retry", UiText.RetryPage, "redo" );
         _livePdfRetry.HorizontalAlignment = HorizontalAlignment.Left;
-        Place( grid, new StackPanel
+        return new StackPanel
         {
             Classes = { "studio-pdf-render-status" },
             VerticalAlignment = VerticalAlignment.Top,
             Children = { _livePdfRenderStatus, _livePdfRetry }
-        }, 1 );
-        UpdatePdfRenderStatus();
-        var pane = SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, Session.Project.PdfName ?? UiText.PDF, grid, role: UiText.ReadOnly );
+        };
+    }
+
+    /// <summary>Pointer, wheel and focus input inside the scan make the PDF the active source.</summary>
+    private void ActivateOnPdfInput( Control pane )
+    {
         pane.Tag = "pdf-reference";
         pane.AddHandler( PointerPressedEvent, ( _, _ ) =>
         {
@@ -194,7 +219,6 @@ public sealed partial class StudioWindow
                 ActivatePdfSource();
             }
         };
-        return pane;
     }
 
     private Button PdfIconButton( string id, string label, string icon )
@@ -263,9 +287,9 @@ public sealed partial class StudioWindow
     private async Task RenderLivePdfCoreAsync()
     {
         var bytes = Session.Project.PdfContent;
-        if ( bytes.IsDefault || _livePdfCount == 0 )
+        if ( bytes.IsDefault || _scan.PageCount == 0 )
             return;
-        var page = Math.Clamp( Session.Project.PdfPage, 1, _livePdfCount );
+        var page = Math.Clamp( Session.Project.PdfPage, 1, _scan.PageCount );
         using var display = _pdfDisplayOperation.Begin();
         bool Current() => display.IsCurrent && !_pdfRetired && bytes == Session.Project.PdfContent;
         var night = State.PdfView.NightColors;
@@ -278,8 +302,7 @@ public sealed partial class StudioWindow
                 _livePdfViewport.Offset = default;
             }
         }
-        _livePdfRendering = true;
-        _livePdfRenderError = null;
+        _scan.BeginRender();
         UpdatePdfRenderStatus();
         try
         {
@@ -307,9 +330,7 @@ public sealed partial class StudioWindow
             _restoringPdf = true;
             try
             {
-                _livePdfRenderedPage = page;
-                var old = _livePdfBitmap;
-                _livePdfBitmap = image;
+                var old = _scan.Show( page, image );
                 if ( _livePdfImage is not null )
                 {
                     _livePdfImage.Source = image;
@@ -322,7 +343,7 @@ public sealed partial class StudioWindow
                     _livePdfPageInput.Value = page;
                 }
 
-                _livePdfRendering = false;
+                _scan.CompleteRender();
                 UpdatePdfRenderStatus();
                 ApplyLivePdfZoom();
                 UpdateLivePdfControls();
@@ -346,8 +367,7 @@ public sealed partial class StudioWindow
         {
             if ( !Current() )
                 return;
-            _livePdfRendering = false;
-            _livePdfRenderError = UiText.Format( UiText.PdfPageRenderFailed, page, ex.Message );
+            _scan.FailRender( UiText.Format( UiText.PdfPageRenderFailed, page, ex.Message ) );
             UpdatePdfRenderStatus();
             throw;
         }
@@ -358,24 +378,24 @@ public sealed partial class StudioWindow
         UpdatePdfInspector();
         if ( _livePdfImage is not null )
         {
-            _livePdfImage.IsVisible = !_livePdfRendering && _livePdfRenderError is null;
+            _livePdfImage.IsVisible = !_scan.Rendering && _scan.RenderError is null;
         }
 
         if ( _livePdfRetry is not null )
         {
-            _livePdfRetry.IsVisible = _livePdfRenderError is not null;
+            _livePdfRetry.IsVisible = _scan.RenderError is not null;
         }
 
         if ( _livePdfRenderStatus is null )
             return;
-        _livePdfRenderStatus.Text = _livePdfRendering ? UiText.Format( UiText.RenderingPDFPage, Session.Project.PdfPage ) : _livePdfRenderError;
-        _livePdfRenderStatus.IsVisible = _livePdfRendering || _livePdfRenderError is not null;
+        _livePdfRenderStatus.Text = _scan.Rendering ? UiText.Format( UiText.RenderingPDFPage, Session.Project.PdfPage ) : _scan.RenderError;
+        _livePdfRenderStatus.IsVisible = _scan.Rendering || _scan.RenderError is not null;
         Avalonia.Automation.AutomationProperties.SetName( _livePdfRenderStatus, _livePdfRenderStatus.Text ?? "" );
     }
 
     private void ApplyLivePdfZoom()
     {
-        if ( _livePdfImage is null || _livePdfBitmap is null )
+        if ( _livePdfImage is null || _scan.Raster is null )
             return;
         var view = State.PdfView;
         if ( view.FitWidth || view.FitPage )
@@ -383,16 +403,16 @@ public sealed partial class StudioWindow
             var minimum = StudioLayout.Number( "PdfViewport.MinimumFit" );
             var inset = StudioLayout.Number( "PdfViewport.FitInset" );
             double Fit( double viewport, double image ) => Math.Max( minimum, viewport - inset ) / image;
-            view.Zoom = Fit( _livePdfViewport?.Bounds.Width ?? StudioLayout.Number( "PdfViewport.FallbackWidth" ), _livePdfBitmap.Size.Width );
+            view.Zoom = Fit( _livePdfViewport?.Bounds.Width ?? StudioLayout.Number( "PdfViewport.FallbackWidth" ), _scan.Raster.Size.Width );
             if ( view.FitPage )
             {
                 var height = _livePdfViewport?.Bounds.Height ?? StudioLayout.Number( "PdfViewport.FallbackHeight" );
-                view.Zoom = Math.Min( view.Zoom, Fit( height, _livePdfBitmap.Size.Height ) );
+                view.Zoom = Math.Min( view.Zoom, Fit( height, _scan.Raster.Size.Height ) );
             }
         }
 
-        _livePdfImage.Width = _livePdfBitmap.Size.Width * view.Zoom;
-        _livePdfImage.Height = _livePdfBitmap.Size.Height * view.Zoom;
+        _livePdfImage.Width = _scan.Raster.Size.Width * view.Zoom;
+        _livePdfImage.Height = _scan.Raster.Size.Height * view.Zoom;
         UpdatePdfAppearanceControls();
         UpdateZoomStatus();
     }
@@ -402,9 +422,9 @@ public sealed partial class StudioWindow
 
     private async Task SetLivePdfPageAsync( int requested, bool synchronize )
     {
-        if ( _livePdfCount == 0 )
+        if ( _scan.PageCount == 0 )
             return;
-        var page = Math.Clamp( requested, 1, _livePdfCount );
+        var page = Math.Clamp( requested, 1, _scan.PageCount );
         if ( page == Session.Project.PdfPage )
             return;
         Session.ShowPdfPage( page );
@@ -474,15 +494,15 @@ public sealed partial class StudioWindow
         try
         {
             var page = _pdfAlignmentPageControl;
-            page.Maximum = Math.Max( 1, _livePdfCount );
+            page.Maximum = Math.Max( 1, _scan.PageCount );
             page.Value = Session.Project.PdfPage;
-            page.IsEnabled = _livePdfCount > 0;
+            page.IsEnabled = _scan.PageCount > 0;
             var offset = _pdfOffsetControl;
             offset.Value = Session.Project.PageMapping.Offset;
-            offset.IsEnabled = _livePdfCount > 0;
+            offset.IsEnabled = _scan.PageCount > 0;
             var follow = _pdfFollowControl;
             follow.IsChecked = State.FollowPdf;
-            follow.IsEnabled = _livePdfCount > 0;
+            follow.IsEnabled = _scan.PageCount > 0;
         }
         finally
         {
@@ -515,7 +535,7 @@ public sealed partial class StudioWindow
         label.Text = MappingDescription( marker, mapping );
         Describe( label, label.Text );
         QueuePositionStatus();
-        if ( !resolved.HasValue || resolved > _livePdfCount || !allowNavigation || _pdfCalibrationKey is not null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( ActiveSyncPane ) || _pdfFocused || Session.Project.PdfPage == resolved )
+        if ( !resolved.HasValue || resolved > _scan.PageCount || !allowNavigation || _pdfCalibrationKey is not null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( ActiveSyncPane ) || _pdfFocused || Session.Project.PdfPage == resolved )
             return;
         Session.ShowPdfPage( resolved.Value );
         try
@@ -530,13 +550,9 @@ public sealed partial class StudioWindow
 
     private void ClearLivePdfData()
     {
-        _livePdfIdentity = null;
-        _livePdfRenderedPage = 0;
+        _scan.Clear();
         _pdfDisplayOperation.Cancel();
-        _livePdfCount = 0;
         PdfRenderer.Bind( default );
-        _livePdfRendering = false;
-        _livePdfRenderError = null;
         if ( _livePdfImage is not null )
         {
             _livePdfImage.Source = null;
@@ -547,8 +563,7 @@ public sealed partial class StudioWindow
             _pdfInspectorImage.Source = null;
         }
 
-        _livePdfBitmap?.Dispose();
-        _livePdfBitmap = null;
+        _scan.ReleaseRaster();
         UpdatePdfInspector();
     }
 
@@ -566,8 +581,7 @@ public sealed partial class StudioWindow
             _pdfInspectorImage.Source = null;
         }
 
-        _livePdfBitmap?.Dispose();
-        _livePdfBitmap = null;
+        _scan.ReleaseRaster();
         PdfRenderer.Dispose();
     }
 

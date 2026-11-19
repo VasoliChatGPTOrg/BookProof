@@ -173,12 +173,12 @@ public sealed partial class StudioWindow
 
             markers.ItemsSource = choices;
             markers.SelectedItem = choices.FirstOrDefault( c => c.Marker?.Key == _pdfCalibrationKey ) ?? choices[ ^ 1 ];
-            markers.IsEnabled = _liveBaselinePages.Count > 0 && _livePdfCount > 0;
+            markers.IsEnabled = _liveBaselinePages.Count > 0 && _scan.PageCount > 0;
             var anchors = _pdfAnchorsControl;
             var rows = Session.Project.PageMapping.Anchors.Select( a =>
             {
                 var matches = _liveBaselinePages.Where( p => p.Key == a.MarkerKey ).ToArray();
-                var issue = matches.Length == 0 ? UiText.PdfAnchorMarkerMissing : matches.Length > 1 ? UiText.PdfAnchorMarkerAmbiguous : a.PdfPage < 1 || a.PdfPage > _livePdfCount ? UiText.PdfAnchorPageOutOfRange : "";
+                var issue = matches.Length == 0 ? UiText.PdfAnchorMarkerMissing : matches.Length > 1 ? UiText.PdfAnchorMarkerAmbiguous : a.PdfPage < 1 || a.PdfPage > _scan.PageCount ? UiText.PdfAnchorPageOutOfRange : "";
                 return new PdfAnchorChoice( a, UiText.Format( UiText.PdfAnchorLabel, matches is [ var marker ] ? marker.Label : "?", a.PdfPage, a.MarkerKey, issue ) );
             } ).ToArray();
             anchors.ItemsSource = rows;
@@ -219,7 +219,7 @@ public sealed partial class StudioWindow
     private string MappingDescription( PageMarker marker, PageMappingResolution mapping )
     {
         var text = UiText.Format( UiText.PdfMarkerLabel, marker.Label, marker.Key ) + "\n";
-        text += mapping.PdfPage is { } page ? UiText.Format( UiText.PdfMappingPhysicalPage, page ) + ( page > _livePdfCount ? UiText.PdfMappingOutOfRange : "" ) : UiText.PdfMappingNeedsCalibration;
+        text += mapping.PdfPage is { } page ? UiText.Format( UiText.PdfMappingPhysicalPage, page ) + ( page > _scan.PageCount ? UiText.PdfMappingOutOfRange : "" ) : UiText.PdfMappingNeedsCalibration;
         text += "\n" + ( mapping.Basis switch
         {
             PageMappingBasis.Offset => UiText.Format( UiText.PdfMappingOffset, Session.Project.PageMapping.Offset ),

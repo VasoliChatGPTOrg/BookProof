@@ -60,91 +60,23 @@ public sealed partial class StudioWindow
         }
         var context = CaptureSourceContext();
         using var operation = _sourceWork.Begin();
-        var token = operation.Token;
         try
         {
             if ( command == "source-go-line" )
             {
-                var current = new SourceLineChoice( context.Editor.TextArea.Caret.Line, context.Editor.TextArea.Caret.Column );
-                var lengths = context.Editor.Document.Lines.Select( line => line.Length ).ToArray();
-                var choice = SourceLineDialogOverride is not null ? await SourceLineDialogOverride( current ) : await new SourceLineDialog( context.Buffer.Path, lengths, current ).ShowDialog<SourceLineChoice?>( this );
-                if ( choice is null )
-                    return;
-                if ( !CurrentSourceContext( context ) )
-                {
-                    GlobalStatus.Text = UiText.SourceOrCaretChangedRetryGoToLineFrom;
-                    return;
-                }
-                var target = BookProof.Core.SourceNavigation.AtLine( context.Text, choice.Line, choice.Column );
-                SelectSourceRange( context.Editor, context.Buffer, new( target.Offset, 0 ) );
-                GlobalStatus.Text = UiText.Format( UiText.Source2, context.Buffer.Side, context.Buffer.Path, target.Line, target.Column );
+                await GoToSourceLineAsync( context );
                 return;
             }
             var resource = context.Book.GetResource( context.Buffer.Path );
             var css = SourceSyntax.GrammarFor( resource ) == SourceGrammar.Css;
-            GlobalStatus.Text = command is "source-match-tag" or "source-match-bracket" ? UiText.FindingThePairedSourceTagOrBracket : UiText.ResolvingALocalSourceReference;
             if ( command is "source-match-tag" or "source-match-bracket" )
             {
-                var caret = context.Length > 0 ? context.Start : context.Caret;
-                var target = await Task.Run( () =>
-                {
-                    if ( !css )
-                        return BookProof.Core.SourceNavigation.MatchingTag( context.Text, caret, token );
-                    var layout = SourceLayout.Analyze( context.Text, true, token );
-                    return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
-                },
-                    token );
-                if ( !CurrentSourceContext( context ) )
-                {
-                    GlobalStatus.Text = UiText.SourceOrCaretChangedPairedSourceNavigationWasNot;
-                    return;
-                }
-                SelectSourceRange( context.Editor, context.Buffer, target.Range );
-                GlobalStatus.Text = target.Empty ? UiText.SelfClosingTagNoSeparateClosingTag : css ? UiText.PairedCSSBracket : UiText.Format( UiText.PairedXMLTag, target.Name );
+                GlobalStatus.Text = UiText.FindingThePairedSourceTagOrBracket;
+                await MatchSourcePairAsync( context, css, operation.Token );
                 return;
             }
-            var html = !context.Book.IsEpub && resource.IsContent;
-            var reference = await Task.Run( () => BookProof.Core.SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
-            var destination = BookProof.Core.SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
-            if ( !CurrentSourceContext( context ) )
-            {
-                GlobalStatus.Text = UiText.SourceOrCaretChangedReferenceNavigationWasNotApplied;
-                return;
-            }
-            var targetResource = context.Book.GetResource( destination.Path );
-            if ( !targetResource.IsText )
-            {
-                ShowResourceInspection( new( context.Buffer.Side, destination.Path ) );
-                GlobalStatus.Text = UiText.Format( UiText.ReadOnlyResourceMetadata, context.Buffer.Side, destination.Path );
-                return;
-            }
-            var targetBuffer = Session.Open( context.Buffer.Side, destination.Path );
-            var targetText = targetBuffer.Draft;
-            var targetRevision = targetBuffer.Revision;
-            SourceSpan range = new( 0, 0 );
-            if ( destination.Fragment is { } id )
-            {
-                if ( targetBuffer.Error is not null )
-                {
-                    throw new InvalidDataException( UiText.TheTargetSourceHasAnInvalidDraftFixIt );
-                }
-
-                range = await Task.Run( () => BookProof.Core.SourceNavigation.FindId( targetText, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
-            }
-            if ( !CurrentSourceContext( context ) || targetBuffer.Revision != targetRevision || targetBuffer.Draft != targetText )
-            {
-                GlobalStatus.Text = UiText.SourceOrTargetChangedReferenceNavigationWasNotApplied;
-                return;
-            }
-            State.ViewFor( context.Buffer.Side, destination.Path ).Editor = EditorView.Code;
-            await OpenExplorerLocationAsync( new DocumentLocation( context.Buffer.Side, destination.Path )
-            {
-                SourceOffset = range.Offset
-            } );
-            if ( _closed || !ReferenceEquals( Session, context.Session ) || !ReferenceEquals( Session.BookFor( context.Buffer.Side ), context.Book ) || targetBuffer.Revision != targetRevision || targetBuffer.Draft != targetText || State.ActiveSide != context.Buffer.Side || State.ActivePath != destination.Path || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
-                return;
-            SelectSourceRange( targetEditor, targetBuffer, range );
-            GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, ( destination.Fragment is null ? "" : " #" + destination.Fragment ) );
+            GlobalStatus.Text = UiText.ResolvingALocalSourceReference;
+            await FollowSourceReferenceAsync( context, resource, css, operation.Token );
         }
         catch ( OperationCanceledException )
         {
@@ -156,6 +88,92 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.Format( UiText.SourceNavigationUnavailableMessage, ex.Message );
             }
         }
+    }
+
+    /// <summary>Moves the caret to a chosen line and column when the source and caret did not change while the dialog was open.</summary>
+    private async Task GoToSourceLineAsync( SourceContext context )
+    {
+        var current = new SourceLineChoice( context.Editor.TextArea.Caret.Line, context.Editor.TextArea.Caret.Column );
+        var lengths = context.Editor.Document.Lines.Select( line => line.Length ).ToArray();
+        var choice = SourceLineDialogOverride is not null ? await SourceLineDialogOverride( current ) : await new SourceLineDialog( context.Buffer.Path, lengths, current ).ShowDialog<SourceLineChoice?>( this );
+        if ( choice is null )
+            return;
+        if ( !CurrentSourceContext( context ) )
+        {
+            GlobalStatus.Text = UiText.SourceOrCaretChangedRetryGoToLineFrom;
+            return;
+        }
+        var target = BookProof.Core.SourceNavigation.AtLine( context.Text, choice.Line, choice.Column );
+        SelectSourceRange( context.Editor, context.Buffer, new( target.Offset, 0 ) );
+        GlobalStatus.Text = UiText.Format( UiText.Source2, context.Buffer.Side, context.Buffer.Path, target.Line, target.Column );
+    }
+
+    /// <summary>Selects the paired XML tag or CSS delimiter at the caret, found on a worker.</summary>
+    private async Task MatchSourcePairAsync( SourceContext context, bool css, CancellationToken token )
+    {
+        var caret = context.Length > 0 ? context.Start : context.Caret;
+        var target = await Task.Run( () =>
+        {
+            if ( !css )
+                return BookProof.Core.SourceNavigation.MatchingTag( context.Text, caret, token );
+            var layout = SourceLayout.Analyze( context.Text, true, token );
+            return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
+        },
+            token );
+        if ( !CurrentSourceContext( context ) )
+        {
+            GlobalStatus.Text = UiText.SourceOrCaretChangedPairedSourceNavigationWasNot;
+            return;
+        }
+        SelectSourceRange( context.Editor, context.Buffer, target.Range );
+        GlobalStatus.Text = target.Empty ? UiText.SelfClosingTagNoSeparateClosingTag : css ? UiText.PairedCSSBracket : UiText.Format( UiText.PairedXMLTag, target.Name );
+    }
+
+    /// <summary>Opens the local resource or fragment that the reference at the caret names; binary targets show their metadata.</summary>
+    private async Task FollowSourceReferenceAsync( SourceContext context, BookResource resource, bool css, CancellationToken token )
+    {
+        var html = !context.Book.IsEpub && resource.IsContent;
+        var reference = await Task.Run( () => BookProof.Core.SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
+        var destination = BookProof.Core.SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
+        if ( !CurrentSourceContext( context ) )
+        {
+            GlobalStatus.Text = UiText.SourceOrCaretChangedReferenceNavigationWasNotApplied;
+            return;
+        }
+        var targetResource = context.Book.GetResource( destination.Path );
+        if ( !targetResource.IsText )
+        {
+            ShowResourceInspection( new( context.Buffer.Side, destination.Path ) );
+            GlobalStatus.Text = UiText.Format( UiText.ReadOnlyResourceMetadata, context.Buffer.Side, destination.Path );
+            return;
+        }
+        var targetBuffer = Session.Open( context.Buffer.Side, destination.Path );
+        var targetText = targetBuffer.Draft;
+        var targetRevision = targetBuffer.Revision;
+        SourceSpan range = new( 0, 0 );
+        if ( destination.Fragment is { } id )
+        {
+            if ( targetBuffer.Error is not null )
+            {
+                throw new InvalidDataException( UiText.TheTargetSourceHasAnInvalidDraftFixIt );
+            }
+
+            range = await Task.Run( () => BookProof.Core.SourceNavigation.FindId( targetText, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
+        }
+        if ( !CurrentSourceContext( context ) || targetBuffer.Revision != targetRevision || targetBuffer.Draft != targetText )
+        {
+            GlobalStatus.Text = UiText.SourceOrTargetChangedReferenceNavigationWasNotApplied;
+            return;
+        }
+        State.ViewFor( context.Buffer.Side, destination.Path ).Editor = EditorView.Code;
+        await OpenExplorerLocationAsync( new DocumentLocation( context.Buffer.Side, destination.Path )
+        {
+            SourceOffset = range.Offset
+        } );
+        if ( _closed || !ReferenceEquals( Session, context.Session ) || !ReferenceEquals( Session.BookFor( context.Buffer.Side ), context.Book ) || targetBuffer.Revision != targetRevision || targetBuffer.Draft != targetText || State.ActiveSide != context.Buffer.Side || State.ActivePath != destination.Path || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
+            return;
+        SelectSourceRange( targetEditor, targetBuffer, range );
+        GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, ( destination.Fragment is null ? "" : " #" + destination.Fragment ) );
     }
 
     private void SelectSourceRange( NativeCodeEditor editor, SourceBuffer buffer, SourceSpan range )

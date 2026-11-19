@@ -1749,6 +1749,8 @@ internal static partial class UiText
 
     internal static string SourceColumn => Get();
 
+    internal static string SourceColumnDividerHelp => Get();
+
     internal static string SourceColumnsBalanced => Get();
 
     internal static string SourceCompleteXhtmlMenu => Get();

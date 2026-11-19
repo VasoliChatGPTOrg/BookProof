@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
         var path = State.ActivePath;
         var buffer = ActiveBuffer;
         var text = _pdfFocused
-            ? DocumentStatusText.Pdf( Session.Project, _livePdfCount, State.PdfView.NightColors )
+            ? DocumentStatusText.Pdf( Session.Project, _scan.PageCount, State.PdfView.NightColors )
             : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, State.Scope );
 
         DocumentStatus.Text = text;

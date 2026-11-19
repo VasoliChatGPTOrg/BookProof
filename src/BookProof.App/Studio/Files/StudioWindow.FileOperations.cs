@@ -12,17 +12,10 @@ public sealed partial class StudioWindow
     private EditingSession? _observedSession;
     private readonly InputGate _inputGate = new();
 
-    private enum FileWrite
-    {
-        Project, Revision, Report
-    }
-
-    private readonly Dictionary<FileWrite, string> _writeFailures = [];
-    private FileWrite? _activeWrite;
-    private Task? _pendingWrite;
+    private readonly FileWriteState _fileWrites = new();
     private bool _closed, _closeAfterWrite;
 
-    private bool FileWriteInProgress => _activeWrite is not null;
+    private bool FileWriteInProgress => _fileWrites.InProgress;
 
     internal Func<Book, string, IEnumerable<string?>, Task>? RevisionExportOverride;
 
@@ -35,7 +28,7 @@ public sealed partial class StudioWindow
 
         _observedSession = Session;
         Session.Changed += OnFileSessionChanged;
-        _writeFailures.Clear();
+        _fileWrites.ClearFailures();
         _analysis.Clear();
         CancelSourceNavigation();
         CancelFind();
@@ -81,7 +74,7 @@ public sealed partial class StudioWindow
 
     private string? FileCommandUnavailable( string id )
     {
-        var writing = _activeWrite switch
+        var writing = _fileWrites.Active switch
         {
             FileWrite.Project => UiText.WaitForTheProjectSaveToFinish,
             FileWrite.Revision => UiText.WaitForTheEPUBExportToFinish,
@@ -123,10 +116,10 @@ public sealed partial class StudioWindow
         UpdateZoomStatus();
         UpdateHistoryCommands();
         UpdateReportCommand();
-        var saveFailure = _writeFailures.GetValueOrDefault( FileWrite.Project );
+        var saveFailure = _fileWrites.FailureFor( FileWrite.Project );
         var dirty = Session.Dirty || Session.HasDrafts;
         var compatibilityCopy = Session.Project.RequiresCompatibilityCopy;
-        SaveLabel.Text = _activeWrite == FileWrite.Project ? UiText.Saving : saveFailure is not null ? UiText.SaveFailed
+        SaveLabel.Text = _fileWrites.Active == FileWrite.Project ? UiText.Saving : saveFailure is not null ? UiText.SaveFailed
             : dirty ? UiText.Unsaved : compatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : UiText.Saved;
         SaveLabel.Classes.Set( "studio-file-error", saveFailure is not null );
         ToolTip.SetTip( SaveLabel, saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )
@@ -140,8 +133,8 @@ public sealed partial class StudioWindow
     private void UpdateWriteButtons( string id, FileWrite kind, string ready, string writing, string retry, string instructions )
     {
         var reason = FileCommandUnavailable( id );
-        var error = _writeFailures.GetValueOrDefault( kind );
-        var busy = _activeWrite == kind;
+        var error = _fileWrites.FailureFor( kind );
+        var busy = _fileWrites.Active == kind;
         var label = busy ? writing : error is not null ? retry : ready;
         var help = reason ?? ( error is not null ? UiText.Format( UiText.FileWriteRetryHelp, error ) : instructions );
         var name = kind == FileWrite.Project ? UiText.Format( UiText.ProjectSaveCommandName, label ) : label;
@@ -164,7 +157,7 @@ public sealed partial class StudioWindow
     }
 
     private string?[] ProtectedFileInputs() => [
-        Session.Project.Before?.SourcePath, Session.Project.After?.SourcePath, _livePdfSourcePath,
+        Session.Project.Before?.SourcePath, Session.Project.After?.SourcePath, _scan.SourcePath,
         _liveProjectPath, Session.Project.CompatibilitySourcePath
     ];
 
@@ -220,10 +213,10 @@ public sealed partial class StudioWindow
 
     internal async Task SaveProjectToAsync( string path )
     {
-        switch ( _activeWrite )
+        switch ( _fileWrites.Active )
         {
             case FileWrite.Project:
-                await ( _pendingWrite ?? Task.CompletedTask );
+                await ( _fileWrites.Pending ?? Task.CompletedTask );
                 return;
             case FileWrite.Revision:
                 throw new InvalidOperationException( UiText.WaitForTheEPUBExportBeforeSavingAProject );
@@ -254,15 +247,7 @@ public sealed partial class StudioWindow
         } );
     }
 
-    private Task WriteFileAsync( FileWrite kind, Func<Task> write )
-    {
-        var started = new TaskCompletionSource<Task>( TaskCreationOptions.RunContinuationsAsynchronously );
-        var completion = _pendingWrite = started.Task.Unwrap();
-        _activeWrite = kind;
-        _writeFailures.Remove( kind );
-        started.SetResult( CompleteFileWriteAsync( kind, write ) );
-        return completion;
-    }
+    private Task WriteFileAsync( FileWrite kind, Func<Task> write ) => _fileWrites.Begin( kind, () => CompleteFileWriteAsync( kind, write ) );
 
     private async Task CompleteFileWriteAsync( FileWrite kind, Func<Task> write )
     {
@@ -275,7 +260,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( kind != FileWrite.Project || !_closed )
         {
-            _writeFailures[ kind ] = error.Message;
+            _fileWrites.RecordFailure( kind, error.Message );
             if ( kind == FileWrite.Project )
             {
                 await RefreshLiveAsync();
@@ -291,8 +276,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _activeWrite = null;
-            _pendingWrite = null;
+            _fileWrites.End();
             if ( inputs is not null )
             {
                 RestoreFileInputs( inputs );
@@ -322,7 +306,7 @@ public sealed partial class StudioWindow
         _bookRevealReads.Clear();
         ClearLivePdfData();
         StyleSelection = null;
-        _livePdfSourcePath = null;
+        _scan.SourcePath = null;
         var savedTools = project.Workspace.ToolLayout;
         var savedDocking = project.Workspace.Docking;
         _restoringToolLayout = true;
@@ -575,7 +559,7 @@ public sealed partial class StudioWindow
     private void UpdateReportCommand()
     {
         var reason = ReportUnavailable();
-        var failure = _writeFailures.GetValueOrDefault( FileWrite.Report );
+        var failure = _fileWrites.FailureFor( FileWrite.Report );
         var help = reason ?? ( failure is null ? UiText.ReportExportHelp : UiText.Format( UiText.ReportExportRetryHelp, failure ) );
         foreach ( var control in Commands.GetValueOrDefault( "report" ) ?? [] )
         {

@@ -1,4 +1,3 @@
-using Avalonia.Automation;
 using Avalonia.Input;
 
 namespace BookProof.App;
@@ -326,100 +325,7 @@ public sealed partial class StudioWindow
         var list = _findPanel.Results;
         var hits = ( all ? list.Items.OfType<FindPanelResult>() : list.SelectedItem is FindPanelResult selected ? [ selected ] : Array.Empty<FindPanelResult>() ).Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
         var plan = Session.PreviewReplacement( hits, _findPanel.Replacement );
-        var dialog = new Window
-        {
-            Name = "StudioReplacementPreview",
-            Title = UiText.PreviewReplacement,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes = { "studio", "studio-replace-preview-dialog" }
-        };
-        var names = new NameScope();
-        NameScope.SetNameScope( dialog, names );
-        var pages = new TabControl();
-        foreach ( var edit in plan.Edits )
-        {
-            var grid = new Grid
-            {
-                ColumnDefinitions = new( "*,*" ),
-                Classes = { "studio-replace-preview-page" }
-            };
-            var before = new TextBox
-            {
-                Text = edit.Before,
-                IsReadOnly = true,
-                AcceptsReturn = true,
-                TextWrapping = TextWrapping.Wrap,
-                PlaceholderText = UiText.Before,
-                Classes = { "studio-replace-preview-before" }
-            };
-            AutomationProperties.SetName( before, UiText.Format( UiText.Before2, edit.Path ) );
-            grid.Children.Add( before );
-            var after = new TextBox
-            {
-                Text = edit.After,
-                IsReadOnly = true,
-                AcceptsReturn = true,
-                TextWrapping = TextWrapping.Wrap,
-                PlaceholderText = UiText.After,
-                Classes = { "studio-replace-preview-after" }
-            };
-            AutomationProperties.SetName( after, UiText.Format( UiText.After2, edit.Path ) );
-            Grid.SetColumn( after, 1 );
-            grid.Children.Add( after );
-            var first = 0;
-            while ( first < edit.Before.Length && first < edit.After.Length && edit.Before[ first ] == edit.After[ first ] )
-            {
-                first ++;
-            }
-
-            before.CaretIndex = Math.Min( first, edit.Before.Length );
-            after.CaretIndex = Math.Min( first, edit.After.Length );
-            pages.Items.Add( new TabItem
-            {
-                Header = edit.Path + $" · {edit.Matches}",
-                Content = grid
-            } );
-        }
-        var apply = new Button
-        {
-            Name = "StudioConfirmReplacement",
-            Content = UiText.ApplyToDrafts,
-            IsDefault = true
-        };
-        var cancel = new Button
-        {
-            Name = "StudioCancelReplacement",
-            Content = UiText.Cancel,
-            IsCancel = true
-        };
-        names.Register( apply.Name!, apply );
-        names.Register( cancel.Name!, cancel );
-        apply.Click += ( _, _ ) => dialog.Close( true );
-        cancel.Click += ( _, _ ) => dialog.Close( false );
-        var layout = new Grid
-        {
-            RowDefinitions = new( "Auto,*,Auto" ),
-            Classes = { "studio-replace-preview-layout" }
-        };
-        layout.Children.Add( new TextBlock
-        {
-            Text = UiText.Format( UiText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex, plan.Matches, plan.Edits.Count ),
-            TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-replace-preview-summary" }
-        } );
-        Grid.SetRow( pages, 1 );
-        layout.Children.Add( pages );
-        var buttons = new StackPanel
-        {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Classes = { "studio-replace-preview-buttons" },
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
-            Children = { cancel, apply }
-        };
-        Grid.SetRow( buttons, 2 );
-        layout.Children.Add( buttons );
-        dialog.Content = layout;
-        if ( !await dialog.ShowDialog<bool>( this ) )
+        if ( !await new ReplacementPreviewDialog( plan ).ShowDialog<bool>( this ) )
             return;
         _replacementUndo = Session.ApplyReplacement( plan );
         UpdateReplacementUndo();

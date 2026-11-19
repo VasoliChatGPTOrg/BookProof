@@ -98,33 +98,13 @@ public sealed partial class StudioWindow
                     flow.SelectChangeBlock( null );
                 }
 
-                foreach ( var side in Enum.GetValues<BookSide>() )
+                foreach ( var side in Enum.GetValues<BookSide>().Where( side => targets.HasFlag( PaneFor( side ) ) ) )
                 {
-                    var flag = PaneFor( side );
-                    if ( !targets.HasFlag( flag ) )
-                        continue;
-                    if ( side == BookSide.Revision && Session.Buffers.Any( b => b.Side == side && b.Modified ) )
+                    var focusCode = leader == PaneFor( side ) && codeFocused?.Side == side;
+                    var focusDesign = designFocused && State.ActiveSide == side && !_pdfFocused;
+                    if ( LocateChangeInBook( comparison, change, map, side, focusCode, focusDesign ) is { } message )
                     {
-                        messages.Add( UiText.ChangeNavigationDraftsRetained );
-                        continue;
-                    }
-                    var projection = side == BookSide.Original ? comparison.Before : comparison.After;
-                    var range = map.RangeAt( projection, side, side == BookSide.Original ? change.BeforeStart : change.AfterStart, side == BookSide.Original ? change.BeforeLength : change.AfterLength );
-                    if ( range is null )
-                    {
-                        messages.Add( UiText.Format( UiText.ChangeNavigationNoAnchor, SideCaption( side ) ) );
-                        continue;
-                    }
-                    if ( SynchronizedLocationUnavailable( range.Start ) is { } unavailable )
-                    {
-                        messages.Add( unavailable );
-                        continue;
-                    }
-                    PositionSynchronizedBook( Session.Open( side, range.Start.Path ), range.Start, 0, true );
-                    SelectChangeRange( range, leader == flag && codeFocused?.Side == side, designFocused && State.ActiveSide == side && !_pdfFocused );
-                    if ( range.Truncated )
-                    {
-                        messages.Add( UiText.Format( UiText.ChangeNavigationTruncated, SideCaption( side ) ) );
+                        messages.Add( message );
                     }
                 }
                 UpdateLayout();
@@ -134,22 +114,9 @@ public sealed partial class StudioWindow
                 _applyingChangeNavigation = false;
                 _restoringLocations = false;
             }
-            if ( targets.HasFlag( SyncPanes.Pdf ) && !Session.Project.PdfContent.IsDefault )
+            if ( targets.HasFlag( SyncPanes.Pdf ) && !Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ) )
             {
-                var marker = comparison.Before.PageAt( change.BeforeStart );
-                var page = marker is null ? null : Session.Project.PageMapping.Resolve( marker, _liveBaselinePages );
-                if ( page is >= 1 && page <= _livePdfCount )
-                {
-                    if ( page != Session.Project.PdfPage )
-                    {
-                        Session.ShowPdfPage( page.Value );
-                        await RenderLivePdfAsync();
-                    }
-                }
-                else
-                {
-                    messages.Add( UiText.ChangeNavigationPdfUnmapped );
-                }
+                messages.Add( UiText.ChangeNavigationPdfUnmapped );
             }
             if ( ct.IsCancellationRequested )
                 return;
@@ -170,6 +137,38 @@ public sealed partial class StudioWindow
                 UpdateSelectedChangeDetails( GlobalStatus.Text );
             }
         }
+    }
+
+    /// <summary>Positions and selects the change in one book; returns why it could not, or a truncation note.</summary>
+    private string? LocateChangeInBook( Comparison comparison, TextChange change, NavigationMap map, BookSide side, bool focusCode, bool focusDesign )
+    {
+        if ( side == BookSide.Revision && Session.Buffers.Any( b => b.Side == side && b.Modified ) )
+            return UiText.ChangeNavigationDraftsRetained;
+        var original = side == BookSide.Original;
+        var range = map.RangeAt( original ? comparison.Before : comparison.After, side, original ? change.BeforeStart : change.AfterStart, original ? change.BeforeLength : change.AfterLength );
+        if ( range is null )
+            return UiText.Format( UiText.ChangeNavigationNoAnchor, SideCaption( side ) );
+        if ( SynchronizedLocationUnavailable( range.Start ) is { } unavailable )
+            return unavailable;
+        PositionSynchronizedBook( Session.Open( side, range.Start.Path ), range.Start, 0, true );
+        SelectChangeRange( range, focusCode, focusDesign );
+        return range.Truncated ? UiText.Format( UiText.ChangeNavigationTruncated, SideCaption( side ) ) : null;
+    }
+
+    /// <summary>Shows the scan page mapped from the change's printed page; false when the page does not map into the scan.</summary>
+    private async Task<bool> FollowChangeInPdfAsync( Comparison comparison, TextChange change )
+    {
+        var marker = comparison.Before.PageAt( change.BeforeStart );
+        var page = marker is null ? null : Session.Project.PageMapping.Resolve( marker, _liveBaselinePages );
+        if ( page is not ( >= 1 and var mapped ) || mapped > _scan.PageCount )
+            return false;
+        if ( mapped != Session.Project.PdfPage )
+        {
+            Session.ShowPdfPage( mapped );
+            await RenderLivePdfAsync();
+        }
+
+        return true;
     }
 
     private void SelectChangeRange( NavigationRange range, bool focusCode, bool focusDesign )

@@ -341,13 +341,7 @@ public sealed partial class StudioWindow : Window
         {
             Classes = { "studio-inspector-content" }
         };
-        var header = new Grid
-        {
-            ColumnDefinitions = new( "*,Auto" )
-        };
-        header.Children.Add( Heading( UiText.Inspector ) );
-        Place( header, IconCommand( "hide-inspector", UiText.HideInspector, "close" ), 0, 1 );
-        stack.Children.Add( header );
+        stack.Children.Add( InspectorHeader() );
         stack.Children.Add( _selectedChangeDetailsControl = Named( "StudioSelectedChangeDetails", new TextBlock
         {
             Text = UiText.NoSelectedChange,
@@ -358,6 +352,39 @@ public sealed partial class StudioWindow : Window
         {
             Classes = { "studio-tool-tabs" }
         } );
+        tabs.Items.Add( InspectorTabItem( UiText.Text, InspectorTab.Text, InspectorTextFields() ) );
+        tabs.Items.Add( InspectorTabItem( UiText.Structure, InspectorTab.Structure, InspectorStructure() ) );
+        tabs.Items.Add( InspectorTabItem( UiText.Css, InspectorTab.Css, InspectorCss() ) );
+        stack.Children.Add( tabs );
+        stack.Children.Add( BuildValidationInspector() );
+        stack.Children.Add( BuildPdfInspector() );
+        return Surface( new ScrollViewer
+        {
+            Content = stack
+        } );
+    }
+
+    private Grid InspectorHeader()
+    {
+        var header = new Grid
+        {
+            ColumnDefinitions = new( "*,Auto" )
+        };
+        header.Children.Add( Heading( UiText.Inspector ) );
+        Place( header, IconCommand( "hide-inspector", UiText.HideInspector, "close" ), 0, 1 );
+        return header;
+    }
+
+    private static TabItem InspectorTabItem( string header, InspectorTab tab, Control content ) => new()
+    {
+        Header = header,
+        Tag = tab,
+        Content = content
+    };
+
+    /// <summary>The selected paragraph's style, computed typography and formatting commands.</summary>
+    private StackPanel InspectorTextFields()
+    {
         var fields = new StackPanel
         {
             Classes = { "studio-inspector-text" }
@@ -381,64 +408,46 @@ public sealed partial class StudioWindow : Window
         fields.Children.Add( Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ) );
         fields.Children.Add( Row( IconCommand( "bold", UiText.Bold, "bold" ), IconCommand( "italic", UiText.Italic, "italic" ), IconCommand( "underline", UiText.Underline, "underline" ) ) );
         fields.Children.Add( Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ) );
-        tabs.Items.Add( new TabItem
-        {
-            Header = UiText.Text,
-            Tag = InspectorTab.Text,
-            Content = fields
-        } );
-        tabs.Items.Add( new TabItem
-        {
-            Header = UiText.Structure,
-            Tag = InspectorTab.Structure,
-            Content = new Grid
-            {
-                Classes = { "studio-inspector-detail" },
-                Children =
-                {
-                    ( _paragraphStructureControl = Named( "StudioParagraphStructure", new TextBlock
-                    {
-                        Text = UiText.SelectAParagraphToInspectItsStructure,
-                        TextWrapping = TextWrapping.Wrap
-                    } ) ),
-                    ( _resourceDetailsControl = Named( "StudioResourceDetails", new SelectableTextBlock
-                    {
-                        TextWrapping = TextWrapping.Wrap,
-                        IsVisible = false
-                    } ) )
-                }
-            }
-        } );
-        tabs.Items.Add( new TabItem
-        {
-            Header = UiText.Css,
-            Tag = InspectorTab.Css,
-            Content = new StackPanel
-            {
-                Classes = { "studio-inspector-detail", "studio-inspector-css" },
-                Children =
-                {
-                    Text( UiText.ComputedPreview, "muted" ),
-                    ( _paragraphCssControl = Named( "StudioParagraphCss", new TextBox
-                    {
-                        IsReadOnly = true,
-                        AcceptsReturn = true,
-                        FontFamily = Mono,
-                        TextWrapping = TextWrapping.Wrap,
-                        Classes = { "studio-inspector-css-preview" }
-                    } ) ),
-                    Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" )
-                }
-            }
-        } );
-        stack.Children.Add( tabs );
-        stack.Children.Add( BuildValidationInspector() );
-        stack.Children.Add( BuildPdfInspector() );
-        return Surface( new ScrollViewer
-        {
-            Content = stack
-        } );
+        return fields;
     }
+
+    /// <summary>The selected paragraph's element path, or a binary resource's metadata from the explorer.</summary>
+    private Grid InspectorStructure() => new()
+    {
+        Classes = { "studio-inspector-detail" },
+        Children =
+        {
+            ( _paragraphStructureControl = Named( "StudioParagraphStructure", new TextBlock
+            {
+                Text = UiText.SelectAParagraphToInspectItsStructure,
+                TextWrapping = TextWrapping.Wrap
+            } ) ),
+            ( _resourceDetailsControl = Named( "StudioResourceDetails", new SelectableTextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                IsVisible = false
+            } ) )
+        }
+    };
+
+    /// <summary>The computed CSS preview of the selected paragraph and a link to its stylesheet.</summary>
+    private StackPanel InspectorCss() => new()
+    {
+        Classes = { "studio-inspector-detail", "studio-inspector-css" },
+        Children =
+        {
+            Text( UiText.ComputedPreview, "muted" ),
+            ( _paragraphCssControl = Named( "StudioParagraphCss", new TextBox
+            {
+                IsReadOnly = true,
+                AcceptsReturn = true,
+                FontFamily = Mono,
+                TextWrapping = TextWrapping.Wrap,
+                Classes = { "studio-inspector-css-preview" }
+            } ) ),
+            Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" )
+        }
+    };
 
     private TabControl BuildBottom()
     {

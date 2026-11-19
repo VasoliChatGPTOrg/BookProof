@@ -122,7 +122,7 @@ public sealed partial class StudioWindow
 
     private SyncPanes VisibleSyncPanes =>
         ( Views[ BookSide.Original ].Host is not null ? SyncPanes.Original : 0 ) | ( Views[ BookSide.Revision ].Host is not null ? SyncPanes.Revision : 0 ) |
-        ( State.Mode == WorkMode.Compare && State.ThreeWay && _livePdfCount > 0 ? SyncPanes.Pdf : 0 );
+        ( State.Mode == WorkMode.Compare && State.ThreeWay && _scan.PageCount > 0 ? SyncPanes.Pdf : 0 );
 
     private string? SyncUnavailable()
     {
@@ -327,7 +327,7 @@ public sealed partial class StudioWindow
         {
             var marker = map.PageFor( location! );
             var resolved = marker is null ? null : Session.Project.PageMapping.Resolve( marker, map.OriginalPages );
-            if ( resolved is >= 1 && resolved <= _livePdfCount )
+            if ( resolved is >= 1 && resolved <= _scan.PageCount )
             {
                 pdfPage = resolved;
             }

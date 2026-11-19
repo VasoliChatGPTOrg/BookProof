@@ -217,7 +217,7 @@ public sealed partial class StudioWindow
 
     private void CapturePdfReading()
     {
-        if ( _rendering || _restoringLocations || _restoringPdf || _livePdfRendering || _livePdfRenderError is not null || _livePdfViewport is null || _livePdfImage is null || !double.IsFinite( _livePdfImage.Width ) || !double.IsFinite( _livePdfImage.Height ) || _livePdfImage.Width <= 0 || _livePdfImage.Height <= 0 )
+        if ( _rendering || _restoringLocations || _restoringPdf || _scan.Rendering || _scan.RenderError is not null || _livePdfViewport is null || _livePdfImage is null || !double.IsFinite( _livePdfImage.Width ) || !double.IsFinite( _livePdfImage.Height ) || _livePdfImage.Width <= 0 || _livePdfImage.Height <= 0 )
             return;
         var view = State.PdfView;
         view.Page = Session.Project.PdfPage;

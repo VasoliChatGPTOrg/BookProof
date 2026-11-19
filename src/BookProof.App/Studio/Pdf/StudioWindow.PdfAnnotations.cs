@@ -5,15 +5,13 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? _livePdfIdentity;
-    private int _livePdfRenderedPage;
     internal Func<PdfReferenceRegion, Task<PdfReferenceRegion?>>? PdfRegionDialogOverride;
 
     private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfContent.IsDefault ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
-        _livePdfRendering || _livePdfRenderError is not null || _livePdfBitmap is null || _livePdfRenderedPage != Session.Project.PdfPage || _livePdfIdentity is null ? UiText.WaitForTheSelectedPDFPageToRenderSuccessfully : null;
+        _scan.Rendering || _scan.RenderError is not null || _scan.Raster is null || _scan.RenderedPage != Session.Project.PdfPage || _scan.Identity is null ? UiText.WaitForTheSelectedPDFPageToRenderSuccessfully : null;
 
     private PdfReferenceRegion? DisplayedPdfRegion => Session.Project.PdfRegions.LastOrDefault( region =>
-        region.Page == Session.Project.PdfPage && region.IsValid( _livePdfCount ) && string.Equals( region.SourceHash, _livePdfIdentity, StringComparison.OrdinalIgnoreCase ) );
+        region.Page == Session.Project.PdfPage && region.IsValid( _scan.PageCount ) && string.Equals( region.SourceHash, _scan.Identity, StringComparison.OrdinalIgnoreCase ) );
 
     private void UpdatePdfReferenceRegion()
     {
@@ -34,7 +32,7 @@ public sealed partial class StudioWindow
             return;
         }
         ActivatePdfSource();
-        var hash = _livePdfIdentity!;
+        var hash = _scan.Identity!;
         var page = Session.Project.PdfPage;
         if ( clear )
         {
@@ -42,11 +40,11 @@ public sealed partial class StudioWindow
             UpdatePdfReferenceRegion();
             return;
         }
-        var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( _livePdfCount ) ) ?? PdfReferenceRegion.Default( hash, page );
-        var candidate = PdfRegionDialogOverride is not null ? await PdfRegionDialogOverride( current ) : await new PdfRegionDialog( current, _livePdfCount ).ShowDialog<PdfReferenceRegion?>( this );
+        var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( _scan.PageCount ) ) ?? PdfReferenceRegion.Default( hash, page );
+        var candidate = PdfRegionDialogOverride is not null ? await PdfRegionDialogOverride( current ) : await new PdfRegionDialog( current, _scan.PageCount ).ShowDialog<PdfReferenceRegion?>( this );
         if ( candidate is null || _closed )
             return;
-        if ( _livePdfIdentity != hash || Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( _livePdfCount ) )
+        if ( _scan.Identity != hash || Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( _scan.PageCount ) )
         {
             GlobalStatus.Text = UiText.ThePDFChangedOrTheRectangleIsInvalidSelect;
             return;
@@ -60,7 +58,7 @@ public sealed partial class StudioWindow
     {
         var change = _liveChange;
         var comparison = _liveComparison;
-        if ( change is null || comparison is null || _livePdfIdentity is null || page < 1 || page > _livePdfCount || !_analysis.IsComparisonCurrent( Session.Project ) )
+        if ( change is null || comparison is null || _scan.Identity is null || page < 1 || page > _scan.PageCount || !_analysis.IsComparisonCurrent( Session.Project ) )
             return null;
         var marker = comparison.Before.PageAt( change.BeforeStart );
         var mapping = marker is null ? null : Session.Project.PageMapping.Describe( marker, _liveBaselinePages );
@@ -76,9 +74,9 @@ public sealed partial class StudioWindow
             Session.Project.PageMapping.Offset
         },
             ValidationProfile.JsonOptions );
-        var region = Session.Project.PdfRegions.LastOrDefault( r => r.IsValid( _livePdfCount ) && r.SourceHash == _livePdfIdentity && r.Page == page );
+        var region = Session.Project.PdfRegions.LastOrDefault( r => r.IsValid( _scan.PageCount ) && r.SourceHash == _scan.Identity && r.Page == page );
         return new( change.Fingerprint,
-            _livePdfIdentity,
+            _scan.Identity,
             page,
             change.BeforeStart,
             change.BeforeLength,
@@ -229,29 +227,29 @@ public sealed partial class StudioWindow
     {
         if ( _pdfInspector is null || _pdfInspectorImage is null || _pdfInspectorStatus is null )
             return;
-        var loaded = !_pdfRetired && Session?.Project.PdfContent.IsDefault == false && _livePdfCount > 0;
-        var ready = loaded && !_livePdfRendering && _livePdfRenderError is null && _livePdfBitmap is not null && _livePdfRenderedPage == Session!.Project.PdfPage;
+        var loaded = !_pdfRetired && Session?.Project.PdfContent.IsDefault == false && _scan.PageCount > 0;
+        var ready = loaded && !_scan.Rendering && _scan.RenderError is null && _scan.Raster is not null && _scan.RenderedPage == Session!.Project.PdfPage;
         // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
         var visible = ready && _pdfInspector.IsExpanded;
-        _pdfInspectorImage.Source = visible ? _livePdfBitmap : null;
+        _pdfInspectorImage.Source = visible ? _scan.Raster : null;
         _pdfInspectorImage.IsVisible = visible;
         _pdfInspectorPreview!.IsVisible = visible;
         if ( visible )
         {
-            _pdfInspectorImage.Width = _livePdfBitmap!.Size.Width;
-            _pdfInspectorImage.Height = _livePdfBitmap.Size.Height;
+            _pdfInspectorImage.Width = _scan.Raster!.Size.Width;
+            _pdfInspectorImage.Height = _scan.Raster.Size.Height;
         }
         _pdfInspectorImage.Region = visible ? DisplayedPdfRegion : null;
         var appearance = State.PdfView.NightColors ? UiText.PdfNightColors : UiText.PdfOriginalColors;
         var status = !loaded ? UiText.PdfInspectorEmpty :
-            _livePdfRendering ? UiText.Format( UiText.RenderingPDFPage, Session!.Project.PdfPage ) : _livePdfRenderError ?? UiText.Format( UiText.PdfInspectorStatus, Session!.Project.PdfName, Session.Project.PdfPage, _livePdfCount, appearance );
+            _scan.Rendering ? UiText.Format( UiText.RenderingPDFPage, Session!.Project.PdfPage ) : _scan.RenderError ?? UiText.Format( UiText.PdfInspectorStatus, Session!.Project.PdfName, Session.Project.PdfPage, _scan.PageCount, appearance );
         _pdfInspectorStatus.Text = status;
         Describe( _pdfInspectorStatus, status );
-        var help = loaded ? UiText.Format( UiText.PdfInspectorHelp, Session!.Project.PdfPage, _livePdfCount, appearance ) + ( _pdfInspectorImage.Region is null ? UiText.PdfInspectorNoRegion : UiText.PdfInspectorRegion ) : UiText.PdfInspectorUnavailable;
+        var help = loaded ? UiText.Format( UiText.PdfInspectorHelp, Session!.Project.PdfPage, _scan.PageCount, appearance ) + ( _pdfInspectorImage.Region is null ? UiText.PdfInspectorNoRegion : UiText.PdfInspectorRegion ) : UiText.PdfInspectorUnavailable;
         Describe( _pdfInspectorImage, help, help );
         _pdfInspectorPrevious!.IsEnabled = loaded && Session!.Project.PdfPage > 1;
-        _pdfInspectorNext!.IsEnabled = loaded && Session!.Project.PdfPage < _livePdfCount;
-        _pdfInspectorRetry!.IsVisible = loaded && _livePdfRenderError is not null;
+        _pdfInspectorNext!.IsEnabled = loaded && Session!.Project.PdfPage < _scan.PageCount;
+        _pdfInspectorRetry!.IsVisible = loaded && _scan.RenderError is not null;
     }
 
     private readonly SemaphoreSlim _pdfDisplayGate = new( 1, 1 );

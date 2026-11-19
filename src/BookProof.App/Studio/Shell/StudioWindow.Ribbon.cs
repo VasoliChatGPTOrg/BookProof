@@ -17,90 +17,29 @@ public sealed partial class StudioWindow
         {
             Classes = { "studio-ribbon" }
         } );
-        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.File,
-            UiText.File,
-            Group( UiText.Book, Cmd( "open-revision", UiText.OpenEpub, "open", true ) ),
-            Group( UiText.Project, Cmd( "open-project", UiText.OpenProject, "folder" ), Cmd( "save", UiText.Save, "save" ), Cmd( "export", UiText.ExportEPUB, "export-epub", true ) ) ) );
-        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Home,
-            UiText.Home,
-            Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ) ),
-            Group( UiText.Clipboard, Cmd( "cut", UiText.Cut, "cut" ), Cmd( "copy", UiText.Copy, "copy" ), Cmd( "paste", UiText.Paste, "paste" ) ),
-            Group( UiText.Font,
-                new StackPanel
-                {
-                    Classes = { "studio-ribbon-stack" },
-                    Children =
-                    {
-                        Row( Choice( UiText.Font, "Georgia", UiText.SerifFontFamily, UiText.SansFontFamily ), Choice( UiText.FontSize, "12", "14", "16" ) ),
-                        Row( IconCommand( "bold", UiText.Bold, "bold" ), IconCommand( "italic", UiText.Italic, "italic" ), IconCommand( "underline", UiText.Underline, "underline" ) )
-                    }
-                } ),
-            Group( UiText.Paragraph,
-                new StackPanel
-                {
-                    Classes = { "studio-ribbon-stack" },
-                    Children =
-                    {
-                        Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.Center, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ),
-                        Row( IconCommand( "list", UiText.List, "list" ), Cmd( "find", UiText.Find, "search" ) )
-                    }
-                } ),
-            Group( UiText.Styles, BuildStyleGallery() ) ) );
-        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Insert,
-            UiText.Insert,
-            Group( UiText.Content,
-                Cmd( "insert-link", UiText.Link, "link" ),
-                Cmd( "insert-image", UiText.Image, "image" ),
-                Cmd( "insert-table", UiText.Table, "table" ),
-                Cmd( "insert-footnote", UiText.Footnote, "footnote" ),
-                Cmd( "insert-page", UiText.PageMarker, "page-anchor" ) ) ) );
-        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Epub,
-            UiText.EPUB,
-            Group( UiText.Source,
-                Cmd( "format-source", UiText.FormatSource, "format-source" ),
-                Cmd( "clean-html", UiText.CleanHTML, "clean-html" ),
-                Cmd( "apply-drafts", UiText.ApplyDrafts, "accept" ),
-                Cmd( "discard-draft", UiText.DiscardDraft, "restore" ) ),
-            Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ),
-            Group( UiText.Proofing, Cmd( "validation", UiText.Validation, "validation" ), Cmd( "report", UiText.ReportJSON, "report" ), LanguageMenu() ) ) );
-        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Compare,
-            UiText.Compare,
-            Group( UiText.Sources, Cmd( "open-original", UiText.Original, "open" ), Cmd( "open-revision", UiText.Revision, "document" ), Cmd( "open-pdf", UiText.PDFSource, "pdf-source" ) ),
-            Group( UiText.Comparison,
-                Cmd( "two-way", UiText.Label2Way, "compare" ),
-                Cmd( "three-way", UiText.Label3Way, "three-way" ),
-                CompareOptionsMenu() ),
-            Group( UiText.Changes, IconCommand( "previous", UiText.Previous, "previous" ), IconCommand( "next", UiText.Next, "next" ) ),
-            Group( UiText.Review, Cmd( "accept", UiText.Accept, "accept" ), Cmd( "restore", UiText.RestoreOriginal, "restore" ), Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ),
-            Group( UiText.Workspace, Cmd( "sync", UiText.SyncScrolling, "sync" ), Cmd( "mode-edit", UiText.ReturnToEditor, "edit" ) ) ) );
-        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.View,
-            UiText.View,
-            Group( UiText.Document,
-                Menu( UiText.Presentation,
-                    ( UiText.Pages, "pages" ),
-                    ( UiText.Continuous, "continuous" ),
-                    ( UiText.CurrentHtml, "current-html" ),
-                    ( UiText.EntireEpub, "entire-epub" ),
-                    ( UiText.Ruler, "ruler" ),
-                    ( UiText.DocumentViewPreferences, "document-view-preferences" ),
-                    ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
-                    ( UiText.ResetPaperAndZoom, "reset-document-view" ) ) ),
-            Group( UiText.Workspace,
-                Cmd( "tool-docking", UiText.DockTools, "dock" ),
-                Menu( UiText.Layouts,
-                    ( UiText.Edit, "layout-edit" ),
-                    ( UiText.Compare, "layout-compare" ),
-                    ( UiText.PDF3Way, "layout-pdf" ),
-                    ( UiText.SaveCurrentLayout, "layout-save" ),
-                    ( UiText.ResetCurrentLayout, "layout-reset" ) ),
-                Cmd( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" ) ),
-            Group( UiText.Appearance,
-                Menu( UiText.Theme, ( UiText.Light, "theme-light" ), ( UiText.Dark, "theme-dark" ), ( UiText.System, "theme-system" ), ( UiText.DarkDocumentPaper, "paper-theme" ) ) ) ) );
-        var host = new Grid();
-        host.Children.Add( Ribbon );
+        foreach ( var tab in new[]
+        {
+            FileRibbonTab(), HomeRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
+        } )
+        {
+            Ribbon.Items.Add( tab );
+        }
+
+        var host = new Grid
+        {
+            Children = { Ribbon, RibbonQuickActions() }
+        };
+        SelectRibbonTab( State.RibbonTab );
+        SetRibbonCollapsed( State.RibbonCollapsed );
+        return host;
+    }
+
+    /// <summary>Collapse, Save and Export stay reachable beside every ribbon tab.</summary>
+    private StackPanel RibbonQuickActions()
+    {
         var collapse = IconCommand( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" );
         collapse.Classes.Add( "studio-ribbon-toggle" );
-        host.Children.Add( new StackPanel
+        return new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Classes = { "studio-ribbon-quick-actions" },
@@ -112,11 +51,93 @@ public sealed partial class StudioWindow
                 OutlineCommand( "save", UiText.Save, "save" ),
                 Cmd( "export", UiText.ExportEPUB, "export-epub", true )
             }
-        } );
-        SelectRibbonTab( State.RibbonTab );
-        SetRibbonCollapsed( State.RibbonCollapsed );
-        return host;
+        };
     }
+
+    private Control FileRibbonTab() => RibbonTab( StudioRibbonTab.File,
+        UiText.File,
+        Group( UiText.Book, Cmd( "open-revision", UiText.OpenEpub, "open", true ) ),
+        Group( UiText.Project, Cmd( "open-project", UiText.OpenProject, "folder" ), Cmd( "save", UiText.Save, "save" ), Cmd( "export", UiText.ExportEPUB, "export-epub", true ) ) );
+
+    private Control HomeRibbonTab() => RibbonTab( StudioRibbonTab.Home,
+        UiText.Home,
+        Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ) ),
+        Group( UiText.Clipboard, Cmd( "cut", UiText.Cut, "cut" ), Cmd( "copy", UiText.Copy, "copy" ), Cmd( "paste", UiText.Paste, "paste" ) ),
+        Group( UiText.Font,
+            new StackPanel
+            {
+                Classes = { "studio-ribbon-stack" },
+                Children =
+                {
+                    Row( Choice( UiText.Font, "Georgia", UiText.SerifFontFamily, UiText.SansFontFamily ), Choice( UiText.FontSize, "12", "14", "16" ) ),
+                    Row( IconCommand( "bold", UiText.Bold, "bold" ), IconCommand( "italic", UiText.Italic, "italic" ), IconCommand( "underline", UiText.Underline, "underline" ) )
+                }
+            } ),
+        Group( UiText.Paragraph,
+            new StackPanel
+            {
+                Classes = { "studio-ribbon-stack" },
+                Children =
+                {
+                    Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.Center, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ),
+                    Row( IconCommand( "list", UiText.List, "list" ), Cmd( "find", UiText.Find, "search" ) )
+                }
+            } ),
+        Group( UiText.Styles, BuildStyleGallery() ) );
+
+    private Control InsertRibbonTab() => RibbonTab( StudioRibbonTab.Insert,
+        UiText.Insert,
+        Group( UiText.Content,
+            Cmd( "insert-link", UiText.Link, "link" ),
+            Cmd( "insert-image", UiText.Image, "image" ),
+            Cmd( "insert-table", UiText.Table, "table" ),
+            Cmd( "insert-footnote", UiText.Footnote, "footnote" ),
+            Cmd( "insert-page", UiText.PageMarker, "page-anchor" ) ) );
+
+    private Control EpubRibbonTab() => RibbonTab( StudioRibbonTab.Epub,
+        UiText.EPUB,
+        Group( UiText.Source,
+            Cmd( "format-source", UiText.FormatSource, "format-source" ),
+            Cmd( "clean-html", UiText.CleanHTML, "clean-html" ),
+            Cmd( "apply-drafts", UiText.ApplyDrafts, "accept" ),
+            Cmd( "discard-draft", UiText.DiscardDraft, "restore" ) ),
+        Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ),
+        Group( UiText.Proofing, Cmd( "validation", UiText.Validation, "validation" ), Cmd( "report", UiText.ReportJSON, "report" ), LanguageMenu() ) );
+
+    private Control CompareRibbonTab() => RibbonTab( StudioRibbonTab.Compare,
+        UiText.Compare,
+        Group( UiText.Sources, Cmd( "open-original", UiText.Original, "open" ), Cmd( "open-revision", UiText.Revision, "document" ), Cmd( "open-pdf", UiText.PDFSource, "pdf-source" ) ),
+        Group( UiText.Comparison,
+            Cmd( "two-way", UiText.Label2Way, "compare" ),
+            Cmd( "three-way", UiText.Label3Way, "three-way" ),
+            CompareOptionsMenu() ),
+        Group( UiText.Changes, IconCommand( "previous", UiText.Previous, "previous" ), IconCommand( "next", UiText.Next, "next" ) ),
+        Group( UiText.Review, Cmd( "accept", UiText.Accept, "accept" ), Cmd( "restore", UiText.RestoreOriginal, "restore" ), Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ),
+        Group( UiText.Workspace, Cmd( "sync", UiText.SyncScrolling, "sync" ), Cmd( "mode-edit", UiText.ReturnToEditor, "edit" ) ) );
+
+    private Control ViewRibbonTab() => RibbonTab( StudioRibbonTab.View,
+        UiText.View,
+        Group( UiText.Document,
+            Menu( UiText.Presentation,
+                ( UiText.Pages, "pages" ),
+                ( UiText.Continuous, "continuous" ),
+                ( UiText.CurrentHtml, "current-html" ),
+                ( UiText.EntireEpub, "entire-epub" ),
+                ( UiText.Ruler, "ruler" ),
+                ( UiText.DocumentViewPreferences, "document-view-preferences" ),
+                ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
+                ( UiText.ResetPaperAndZoom, "reset-document-view" ) ) ),
+        Group( UiText.Workspace,
+            Cmd( "tool-docking", UiText.DockTools, "dock" ),
+            Menu( UiText.Layouts,
+                ( UiText.Edit, "layout-edit" ),
+                ( UiText.Compare, "layout-compare" ),
+                ( UiText.PDF3Way, "layout-pdf" ),
+                ( UiText.SaveCurrentLayout, "layout-save" ),
+                ( UiText.ResetCurrentLayout, "layout-reset" ) ),
+            Cmd( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" ) ),
+        Group( UiText.Appearance,
+            Menu( UiText.Theme, ( UiText.Light, "theme-light" ), ( UiText.Dark, "theme-dark" ), ( UiText.System, "theme-system" ), ( UiText.DarkDocumentPaper, "paper-theme" ) ) ) );
 
     private Control BuildStyleGallery()
     {
