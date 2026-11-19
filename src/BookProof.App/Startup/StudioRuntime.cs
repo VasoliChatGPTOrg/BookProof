@@ -18,6 +18,7 @@ internal sealed class StudioRuntime : IDisposable
     internal PdfPageCache Pdf { get; }
     internal WorkspaceFiles Files { get; }
     internal IWorkspaceStorage Storage { get; }
+    internal IStudioChoices Choices { get; }
 
     private StudioRuntime( ServiceProvider provider, IConfigurationRoot configuration )
     {
@@ -29,6 +30,7 @@ internal sealed class StudioRuntime : IDisposable
         Pdf = provider.GetRequiredService<PdfPageCache>();
         Files = provider.GetRequiredService<WorkspaceFiles>();
         Storage = provider.GetRequiredService<IWorkspaceStorage>();
+        Choices = provider.GetRequiredService<IStudioChoices>();
     }
 
     /// <summary>Composes one workspace; <paramref name="configure"/> runs after the defaults so a test can substitute a service.</summary>
@@ -47,6 +49,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton( provider => new WorkspaceFiles( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton<IWorkspaceStorage, WorkspaceStorage>();
+        services.AddSingleton<IStudioChoices, StudioChoices>();
         configure?.Invoke( services );
         ServiceProvider? provider = null;
         try

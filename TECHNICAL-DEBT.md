@@ -16,7 +16,7 @@ later review by a person.
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,305 nonblank lines; no window method exceeds 81 nonblank lines. |
 | TD-13 | Open | 227,853 application syntax tokens at `f781f5f` against the target of at most 173,474, so 54,379 must be removed. |
-| TD-16 | Reduced | Pickers and writers are injected; eleven nullable `*Override` delegates on `StudioWindow` still stand in for choice and dialog services, and the appearance preference is static mutable state. |
+| TD-16 | Reduced | Pickers, writers and confirmation choices are injected; eight nullable `*Override` delegates on `StudioWindow` still stand in for dialog services, and the appearance preference is static mutable state. |
 
 ## Open findings
 
@@ -67,28 +67,26 @@ to resources and minification do not count. Reproduce with
 ### TD-16 Services bypass the composition root
 
 `Startup/StudioRuntime.cs` composes options, analysis, search, the PDF page
-cache, workspace files and workspace storage for one workspace; `StudioWindow`
-receives the whole runtime and copies its services. `IWorkspaceStorage` now
-owns the open and save pickers and the project, EPUB and report writers, and
-the test suite registers a scripted substitute through
-`StudioRuntime.Create( configure: … )`; the six path and writer delegates are
-gone. Eleven nullable delegates on the window still replace injected services
-as test seams:
+cache, workspace files, workspace storage and confirmation choices for one
+workspace; `StudioWindow` receives the whole runtime and copies its services.
+`IWorkspaceStorage` owns the open and save pickers and the project, EPUB and
+report writers, and `IStudioChoices` asks the unsaved-project, close-document
+and PDF replacement decisions with the requesting window as owner. The test
+suite registers scripted substitutes through
+`StudioRuntime.Create( configure: … )`, so the nine path, writer and choice
+delegates are gone. Eight nullable delegates on the window still replace an
+injected dialog service as test seams: `CleanupDialogOverride`,
+`SourceTagDialogOverride`, `LanguageDialogOverride`, `SourceLineDialogOverride`,
+`SourceViewDialogOverride`, `PresentationDialogOverride`, `StyleDialogOverride`
+and `PdfRegionDialogOverride`. Each call site branches between the delegate
+and the real dialog, and the tests assign them 41 times. `StudioAppearance`
+keeps the current preference and a settable settings path in static state.
 
-| Kind | Delegates |
-| --- | --- |
-| Choices | `ConfirmChoiceOverride`, `CloseDocumentChoiceOverride`, `PdfReplacementChoiceOverride` |
-| Dialogs | `CleanupDialogOverride`, `SourceTagDialogOverride`, `LanguageDialogOverride`, `SourceLineDialogOverride`, `SourceViewDialogOverride`, `PresentationDialogOverride`, `StyleDialogOverride`, `PdfRegionDialogOverride` |
-
-Each call site branches between the delegate and the real dialog, and the
-tests assign the remaining delegates 65 times. `StudioAppearance` keeps
-the current preference and a settable settings path in static state.
-
-Inject narrow services for choices and dialogs through `StudioRuntime` in the
-same way, and register test substitutes there instead of assigning window
-fields. Dialog and picker services take the owning window
-per call or are created in the window's scope, so no service keeps a stale
-owner. Appearance becomes an application-lifetime service because the theme
-applies to the whole application. Keep controls, visual trees and handlers that
-close over window state out of the container. Removing the delegate fields and
-their call-site branches also counts toward TD-13.
+Inject a narrow dialog service through `StudioRuntime` in the same way, and
+register test substitutes there instead of assigning window fields. Dialog and
+picker services take the owning window per call or are created in the
+window's scope, so no service keeps a stale owner. Appearance becomes an
+application-lifetime service because the theme applies to the whole
+application. Keep controls, visual trees and handlers that close over window
+state out of the container. Removing the delegate fields and their call-site
+branches also counts toward TD-13.

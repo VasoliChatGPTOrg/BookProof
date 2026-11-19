@@ -285,7 +285,7 @@ internal sealed partial class GuiSuite
         Test( "Normal startup opens a single EPUB from the editor and keeps its draft when entering Compare",
             () =>
         {
-            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [], ScriptedStorage.Register ) );
+            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [], ScriptedServices.Register ) );
             studio.Show();
             Pump( studio.RefreshLiveAsync() );
             Check( !studio.Mockup && studio.State.Mode == WorkMode.Edit && studio.State.RibbonTab == StudioRibbonTab.Home );
@@ -307,7 +307,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, "<invalid" );
             Execute( studio, "two-way" );
             Check( studio.State.Mode == WorkMode.Compare && studio.State.RibbonTab == StudioRibbonTab.Compare && !studio.State.ThreeWay );
-            studio.ConfirmChoiceOverride = () => throw new InvalidOperationException( "Attaching the first reference tried to discard the editable book's draft." );
+            studio.Answers.Unsaved = () => throw new InvalidOperationException( "Attaching the first reference tried to discard the editable book's draft." );
             Pump( studio.OpenBookFromPathAsync( BookSide.Original, Path.Combine( root, "samples", "original.html" ) ) );
             Check( studio.Session.Project.Before is not null && ReferenceEquals( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) ) );
             Execute( studio, "three-way", "mode-edit" );
@@ -332,11 +332,11 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( draft, draft.Draft + "<!--unsaved-->" );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Cancel );
+            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Cancel );
             studio.Close();
             Dispatcher.UIThread.RunJobs();
             Check( studio.IsVisible && draft.Modified );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Discard );
+            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
             studio.Close();
             Dispatcher.UIThread.RunJobs();
             Check( !studio.IsVisible && !studio.Session.HasDrafts );

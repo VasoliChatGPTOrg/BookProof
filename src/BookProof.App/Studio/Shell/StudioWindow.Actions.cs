@@ -12,7 +12,6 @@ public sealed partial class StudioWindow
     internal Task CommandTask => _commandRouter.LastExecution;
 
     private bool _liveClosingApproved, _confirmingClose;
-    internal Func<Task<ConfirmationChoice>>? ConfirmChoiceOverride;
     internal Task StartupTask = Task.CompletedTask;
 
     internal void CloseTestSession()
@@ -367,7 +366,7 @@ public sealed partial class StudioWindow
         var version = session.ChangeVersion;
         if ( !session.Dirty && !session.HasDrafts )
             return true;
-        var result = ConfirmChoiceOverride is not null ? await ConfirmChoiceOverride() : await ShowUnsavedDialogAsync();
+        var result = await Choices.UnsavedProjectAsync( this );
         if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
         {
             GlobalStatus.Text = UiText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe;
@@ -388,9 +387,4 @@ public sealed partial class StudioWindow
         session.MarkSaved();
         return true;
     }
-
-    private Task<ConfirmationChoice> ShowUnsavedDialogAsync() =>
-        new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", UiText.UnsavedProject,
-            UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
-            ( UiText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( this );
 }

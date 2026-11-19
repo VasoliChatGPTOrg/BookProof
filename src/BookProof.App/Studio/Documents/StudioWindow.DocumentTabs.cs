@@ -7,7 +7,6 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private bool _closingDocument;
-    internal Func<DocumentLocation, Task<ConfirmationChoice>>? CloseDocumentChoiceOverride;
 
     internal Task DocumentTabActionTask { get; private set; } = Task.CompletedTask;
 
@@ -130,7 +129,7 @@ public sealed partial class StudioWindow
             var draft = buffer?.Draft;
             if ( buffer?.Modified == true )
             {
-                var choice = CloseDocumentChoiceOverride is not null ? await CloseDocumentChoiceOverride( location ) : await ShowCloseDocumentDialogAsync( location );
+                var choice = await Choices.CloseDocumentAsync( this, location );
                 if ( _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, Session.BookFor( location.Side ) ) || buffer.Revision != revision || buffer.Draft != draft || FileWriteInProgress )
                 {
                     GlobalStatus.Text = UiText.TheDocumentChangedWhileTheClosePromptWasOpen;
@@ -171,15 +170,6 @@ public sealed partial class StudioWindow
             _closingDocument = false;
         }
     }
-
-    private Task<ConfirmationChoice> ShowCloseDocumentDialogAsync( DocumentLocation location ) =>
-        new ConfirmationDialog( "StudioCloseDocumentDialog",
-            "studio-close-document-dialog",
-            UiText.CloseDocument,
-            UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, SideCaption( location.Side ), location.Path ),
-            ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
-            ( UiText.DiscardThisDraft, ConfirmationChoice.Discard ),
-            fixedHeight: true ).ShowDialog<ConfirmationChoice>( this );
 
     internal Task MoveDocumentTabAsync( DocumentLocation location, int direction ) =>
         ReorderDocumentTabAsync( location, direction, relative: true );

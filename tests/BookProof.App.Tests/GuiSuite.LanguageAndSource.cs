@@ -594,7 +594,7 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Select( 8, 3 );
             var prompts = 0;
-            studio.ConfirmChoiceOverride = () =>
+            studio.Answers.Unsaved = () =>
                     {
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Discard );
@@ -687,14 +687,14 @@ internal sealed partial class GuiSuite
             }
             Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && buffer.Draft == draft );
             Pump( candidate.SaveAsync( path ) );
-            studio.ConfirmChoiceOverride = () =>
+            studio.Answers.Unsaved = () =>
                     {
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( prompts == 1 && ReferenceEquals( studio.Session, session ) && buffer.Draft == draft );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Discard );
+            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
             Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( !ReferenceEquals( studio.Session, session ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();

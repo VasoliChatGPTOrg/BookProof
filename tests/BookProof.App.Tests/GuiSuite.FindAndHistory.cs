@@ -626,7 +626,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( other, "<invalid" );
             var draft = buffer.Draft;
             var prompts = 0;
-            studio.ConfirmChoiceOverride = () =>
+            studio.Answers.Unsaved = () =>
                     {
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Discard );
@@ -646,7 +646,7 @@ internal sealed partial class GuiSuite
                 rejected = true;
             }
             Check( rejected && prompts == 0 && ReferenceEquals( book, studio.Session.Project.After ) && buffer.Draft == draft && other.Draft == "<invalid" );
-            studio.ConfirmChoiceOverride = () =>
+            studio.Answers.Unsaved = () =>
                     {
                         prompts ++;
                         studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- newer input -->" );
@@ -665,14 +665,14 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save picker canceled -->" );
             var draft = buffer.Draft;
-            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Save );
+            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Save );
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Modified && buffer.Draft == draft );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Cancel );
+            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Cancel );
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Draft == draft );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Discard );
+            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
             Check( !ReferenceEquals( before, studio.Session.Project.After ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();
@@ -691,7 +691,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( other, "<invalid" );
             var draft = buffer.Draft;
             var prompts = 0;
-            studio.PdfReplacementChoiceOverride = () =>
+            studio.Answers.ReplacePdf = () =>
                     {
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Replace );
@@ -708,14 +708,14 @@ internal sealed partial class GuiSuite
                 rejected = true;
             }
             Check( rejected && prompts == 0 && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && buffer.Draft == draft && other.Draft == "<invalid" );
-            studio.PdfReplacementChoiceOverride = () =>
+            studio.Answers.ReplacePdf = () =>
                     {
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             Pump( studio.OpenPdfFromPathAsync( Path.Combine( root, "samples/source.pdf" ) ) );
             Check( prompts == 1 && studio.Session.Project.PdfName == "old-scan.pdf" && buffer.Modified );
-            studio.PdfReplacementChoiceOverride = () =>
+            studio.Answers.ReplacePdf = () =>
                     {
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Replace );

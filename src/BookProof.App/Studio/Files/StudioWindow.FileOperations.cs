@@ -361,8 +361,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    internal Func<Task<ConfirmationChoice>>? PdfReplacementChoiceOverride;
-
     private bool ReplacementSessionCurrent( EditingSession session )
     {
         if ( !_closed && !FileWriteInProgress && ReferenceEquals( session, Session ) )
@@ -410,7 +408,7 @@ public sealed partial class StudioWindow
         if ( !session.Project.PdfContent.IsDefault && ( session.Dirty || session.HasDrafts ) )
         {
             var version = session.ChangeVersion;
-            var choice = PdfReplacementChoiceOverride is not null ? await PdfReplacementChoiceOverride() : await ShowPdfReplacementDialogAsync();
+            var choice = await Choices.ReplacePdfAsync( this );
             if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
             {
                 GlobalStatus.Text = UiText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain;
@@ -430,11 +428,6 @@ public sealed partial class StudioWindow
             await LoadLivePdfContentAsync( bytes, Path.GetFileName( path ), sourcePath: path, prepared: prepared );
         }
     }
-
-    private Task<ConfirmationChoice> ShowPdfReplacementDialogAsync() =>
-        new ConfirmationDialog( "StudioReplacePdfDialog", "studio-replace-pdf-dialog", UiText.ReplaceSourcePDF,
-            UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace,
-            ( UiText.SaveProject, ConfirmationChoice.Save ), ( UiText.ReplacePdfWithoutSaving, ConfirmationChoice.Replace ) ).ShowDialog<ConfirmationChoice>( this );
 
     private bool _openingFileBlock;
 

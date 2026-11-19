@@ -382,7 +382,7 @@ internal sealed partial class GuiSuite
             }
             Check( rejected );
             var confirms = 0;
-            studio.ConfirmChoiceOverride = () =>
+            studio.Answers.Unsaved = () =>
                     {
                         confirms ++;
                         return Task.FromResult( ConfirmationChoice.Cancel );
