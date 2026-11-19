@@ -13,9 +13,6 @@ public enum DockRegion
 /// <summary>A tabbed native workspace. Content instances survive moving, hiding and floating.</summary>
 public sealed partial class DockWorkspace
 {
-    private const double BottomDropFraction = .8;
-    private const double LeftDropFraction = .2;
-    private const double RightDropFraction = .7;
     private const double DraggingOpacity = .85;
     private readonly Window _owner;
     private readonly Grid _grid;
@@ -330,15 +327,8 @@ public sealed partial class DockWorkspace
                 Float( pane );
                 return;
             }
-            var region = RegionAt( point );
-            var target = _regions[ region ];
-            var index = target.Items.OfType<TabItem>().TakeWhile( tab =>
-            {
-                var header = tab.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault();
-                var origin = header?.TranslatePoint( default, _grid );
-                return origin is null || point.X > origin.Value.X + header!.Bounds.Width / 2;
-            } ).Count();
-            Dock( pane, region, index );
+            var region = DockDropTargets.RegionAt( point, _grid.Bounds.Size, VisibleStrips() );
+            Dock( pane, region, DockDropTargets.InsertionIndex( point.X, HeaderBounds( _regions[ region ] ) ) );
             e.Handled = true;
         };
         handle.PointerCaptureLost += ( _, _ ) =>
@@ -349,22 +339,22 @@ public sealed partial class DockWorkspace
         };
     }
 
-    private DockRegion RegionAt( Point point )
+    /// <summary>Bounds of each visible tab strip in workspace coordinates.</summary>
+    private IEnumerable<( DockRegion Region, Rect Bounds )> VisibleStrips()
     {
         foreach ( var ( region, tabs ) in _regions )
         {
-            var origin = tabs.TranslatePoint( default, _grid );
-            if ( tabs.IsVisible && origin is not null && new Rect( origin.Value, tabs.Bounds.Size ).Contains( point ) )
-                return region;
+            if ( tabs.IsVisible && tabs.TranslatePoint( default, _grid ) is { } origin )
+            {
+                yield return ( region, new Rect( origin, tabs.Bounds.Size ) );
+            }
         }
-        if ( point.Y > _grid.Bounds.Height * BottomDropFraction )
-            return DockRegion.Bottom;
-        if ( point.X < _grid.Bounds.Width * LeftDropFraction )
-            return DockRegion.Left;
-        if ( point.X > _grid.Bounds.Width * RightDropFraction )
-            return DockRegion.Right;
-        return DockRegion.Bottom;
     }
+
+    /// <summary>Each tab header's text bounds in workspace coordinates, or null while it has no position.</summary>
+    private IEnumerable<Rect?> HeaderBounds( TabControl tabs ) => tabs.Items
+        .OfType<TabItem>()
+        .Select( tab => tab.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault() is { } header && header.TranslatePoint( default, _grid ) is { } origin ? new Rect( origin, header.Bounds.Size ) : ( Rect? ) null );
 
     private void Detach( Pane pane )
     {
@@ -379,12 +369,7 @@ public sealed partial class DockWorkspace
             var window = pane.Floating;
             pane.Bounds = CaptureBounds( window );
             pane.Floating = null;
-            if ( window.Content is DockPanel panel )
-            {
-                panel.Children.Remove( pane.Content );
-            }
-
-            window.Content = null;
+            window.Release( pane.Content );
             window.Close();
         }
     }
@@ -431,22 +416,7 @@ public sealed partial class DockWorkspace
         }
         using var mutation = BeginLayoutChange();
         Detach( pane );
-        var window = new Window
-        {
-            Title = UiText.Format( UiText.BookProof, pane.Title ),
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes = { "studio", "studio-floating-tool-window" }
-        };
-        var panel = new DockPanel();
-        var header = new Border
-        {
-            Child = Header( pane ),
-            Classes = { "studio-source", "studio-floating-tool-header" }
-        };
-        DockPanel.SetDock( header, Avalonia.Controls.Dock.Top );
-        panel.Children.Add( header );
-        panel.Children.Add( pane.Content );
-        window.Content = panel;
+        var window = new FloatingToolWindow( pane.Title, Header( pane ), pane.Content );
         pane.Floating = window;
         window.Activated += ( _, _ ) =>
         {
@@ -465,8 +435,7 @@ public sealed partial class DockWorkspace
             }
             pane.Bounds = CaptureBounds( window );
             pane.Floating = null;
-            panel.Children.Remove( pane.Content );
-            window.Content = null;
+            window.Release( pane.Content );
             Dock( pane, pane.Region );
         };
         PlaceFloatingWindow( window, pane.Bounds );
@@ -494,6 +463,6 @@ public sealed partial class DockWorkspace
         public bool Pinned { get; set; }
         public required TabItem OriginalTab { get; init; }
         public TabItem? Tab { get; set; }
-        public Window? Floating { get; set; }
+        public FloatingToolWindow? Floating { get; set; }
     }
 }
