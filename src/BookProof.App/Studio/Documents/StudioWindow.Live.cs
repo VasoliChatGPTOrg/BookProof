@@ -67,42 +67,7 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
-            UpdateWorkModeControls();
-            CleanupLiveViews();
-            var triple = State.ThreeWay && State.Mode == WorkMode.Compare;
-            _pdfFocused &= triple;
-            ApplyResponsiveWorkspace();
-            if ( !triple )
-            {
-                _livePdfImage = null;
-                _livePdfPageInput = null;
-                _livePdfViewport = null;
-                _livePdfZoomLabel = null;
-            }
-            var after = Session.Project.After;
-            var before = Session.Project.Before;
-            ProjectLabel.Text = after?.Title ?? before?.Title ?? UiText.StartOpenBook;
-            _liveBaselinePages = _analysis.OriginalPages;
-            _liveChange = _liveComparison is null ? null : previousComparison is null ? _liveComparison.Changes.FirstOrDefault() : ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison );
-            var selectionLost = previousChange is not null && _liveChange is null && previousComparison?.Options == Session.Project.Options && ReferenceEquals( previousOriginal, before );
-            FilterLiveChanges( !selectionLost );
-            UpdateCompareScopeControls();
-            RenderValidationState();
-            RefreshBookExplorer();
-            ReconcileActiveDocument( before, after );
-            UpdateActiveDocumentTabs();
-            var panes = WorkspacePanes( triple, after is not null );
-            EditorHost.Content = panes.Count == 0 ? EmptyWorkspace() : ComparisonColumns( panes );
-            UpdateDocumentStatus();
-            UpdateLiveCorrection();
-            UpdateEditorContext();
-            UpdateStyleCatalog();
-            GlobalStatus.Text = selectionLost ? UiText.TheSelectedChangeNoLongerHasAUniqueOriginal
-                : State.Mode == WorkMode.Edit ? after is null ? UiText.LocalProcessing : UiText.EditingEpubLocalProcessing
-                : UiText.Format( UiText.ChangesLocalProcessing, _liveComparison?.Changes.Count ?? 0 );
-            UpdateLivePdfControls();
-            UpdateFileCommands();
-            AttachLiveBooks( before, after );
+            RebuildWorkspace( previousComparison, previousChange, previousOriginal );
             built = true;
         }
         finally
@@ -113,6 +78,70 @@ public sealed partial class StudioWindow
                 _restoringLocations = false;
             }
         }
+        RestoreRefreshedReading();
+        QueuePositionStatus();
+        await FollowLivePdfAsync();
+    }
+
+    /// <summary>Rebuilds panes, changes, explorer, tabs, status and commands for the prepared comparison.</summary>
+    private void RebuildWorkspace( Comparison? previousComparison, TextChange? previousChange, Book? previousOriginal )
+    {
+        UpdateWorkModeControls();
+        CleanupLiveViews();
+        var triple = State.ThreeWay && State.Mode == WorkMode.Compare;
+        _pdfFocused &= triple;
+        ApplyResponsiveWorkspace();
+        if ( !triple )
+        {
+            ReleaseLivePdfControls();
+        }
+
+        var after = Session.Project.After;
+        var before = Session.Project.Before;
+        ProjectLabel.Text = after?.Title ?? before?.Title ?? UiText.StartOpenBook;
+        _liveBaselinePages = _analysis.OriginalPages;
+        var selectionLost = RetainSelectedChange( previousComparison, previousChange, previousOriginal, before );
+        FilterLiveChanges( !selectionLost );
+        UpdateCompareScopeControls();
+        RenderValidationState();
+        RefreshBookExplorer();
+        ReconcileActiveDocument( before, after );
+        UpdateActiveDocumentTabs();
+        var panes = WorkspacePanes( triple, after is not null );
+        EditorHost.Content = panes.Count == 0 ? EmptyWorkspace() : ComparisonColumns( panes );
+        UpdateDocumentStatus();
+        UpdateLiveCorrection();
+        UpdateEditorContext();
+        UpdateStyleCatalog();
+        GlobalStatus.Text = RefreshStatus( selectionLost, after );
+        UpdateLivePdfControls();
+        UpdateFileCommands();
+        AttachLiveBooks( before, after );
+    }
+
+    /// <summary>Forgets the PDF pane controls of a layout without the scan column.</summary>
+    private void ReleaseLivePdfControls()
+    {
+        _livePdfImage = null;
+        _livePdfPageInput = null;
+        _livePdfViewport = null;
+        _livePdfZoomLabel = null;
+    }
+
+    /// <summary>Keeps the selected change in the new comparison; true when an unchanged comparison lost its unique original.</summary>
+    private bool RetainSelectedChange( Comparison? previousComparison, TextChange? previousChange, Book? previousOriginal, Book? before )
+    {
+        _liveChange = _liveComparison is null ? null : previousComparison is null ? _liveComparison.Changes.FirstOrDefault() : ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison );
+        return previousChange is not null && _liveChange is null && previousComparison?.Options == Session.Project.Options && ReferenceEquals( previousOriginal, before );
+    }
+
+    private string RefreshStatus( bool selectionLost, Book? after ) => selectionLost ? UiText.TheSelectedChangeNoLongerHasAUniqueOriginal
+        : State.Mode == WorkMode.Edit ? after is null ? UiText.LocalProcessing : UiText.EditingEpubLocalProcessing
+        : UiText.Format( UiText.ChangesLocalProcessing, _liveComparison?.Changes.Count ?? 0 );
+
+    /// <summary>Restores reading positions and linked selections, then ends the restore that the rebuild began.</summary>
+    private void RestoreRefreshedReading()
+    {
         try
         {
             RestoreWorkspaceReading();
@@ -126,9 +155,6 @@ public sealed partial class StudioWindow
         {
             RestoreLinkedSelection( buffer );
         }
-
-        QueuePositionStatus();
-        await FollowLivePdfAsync();
     }
 
     /// <summary>Keeps the active side on a loaded book and restores its saved resource and editor.</summary>
@@ -416,55 +442,44 @@ public sealed partial class StudioWindow
         };
         design.Children.Add( validity );
         Place( design, preview, 1 );
-        void UpdatePreviewStatus()
-        {
-            var invalid = buffers.Where( b => b.Error is not null ).ToArray();
-            var stale = buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) );
-            validity.Text = invalid.Length > 0 ? UiText.Format( UiText.DesignShowsLastValidXHTMLInvalidCode, string.Join( ", ", invalid.Select( b => b.Path ) ) ) : stale ? UiText.UpdatingDesignPreview : "";
-            validity.IsVisible = invalid.Length > 0 || stale;
-            var disabledPaths = buffers
-                .Where( buffer => buffer.Error is not null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
-                .Select( buffer => buffer.Path )
-                .ToHashSet( StringComparer.Ordinal );
-            foreach ( var paragraph in preview.GetVisualDescendants().OfType<EditableDesignParagraph>() )
-            {
-                if ( paragraph.Tag is DocumentLocation location && disabledPaths.Contains( location.Path ) )
-                {
-                    paragraph.Editor.IsReadOnly = true;
-                }
-            }
+        UpdateSplitPreviewStatus( buffers, preview, validity );
+        AttachSplitPreviewRefresh( buffers, preview, validity );
+        return LinkedSplitLayout( buffers, code, design );
+    }
 
-            var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b => b.Path + ": " + b.Error ) ) + "\n" + UiText.InvalidDraftDesignHelp : validity.Text;
-            Describe( validity, validity.Text, help );
-        }
-        UpdatePreviewStatus();
-        var work = new LatestOperation();
-        async Task RefreshPreviewAsync()
+    /// <summary>Names invalid or stale drafts above the Design preview and keeps their paragraphs read-only.</summary>
+    private void UpdateSplitPreviewStatus( SourceBuffer[] buffers, ContentControl preview, TextBlock validity )
+    {
+        var invalid = buffers.Where( b => b.Error is not null ).ToArray();
+        var stale = buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) );
+        validity.Text = invalid.Length > 0 ? UiText.Format( UiText.DesignShowsLastValidXHTMLInvalidCode, string.Join( ", ", invalid.Select( b => b.Path ) ) ) : stale ? UiText.UpdatingDesignPreview : "";
+        validity.IsVisible = invalid.Length > 0 || stale;
+        var disabledPaths = buffers
+            .Where( buffer => buffer.Error is not null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
+            .Select( buffer => buffer.Path )
+            .ToHashSet( StringComparer.Ordinal );
+        foreach ( var paragraph in preview.GetVisualDescendants().OfType<EditableDesignParagraph>() )
         {
-            using var operation = work.Begin();
-            try
+            if ( paragraph.Tag is DocumentLocation location && disabledPaths.Contains( location.Path ) )
             {
-                await Task.Delay( Options.Timing.DraftPreviewMilliseconds, operation.Token );
-                if ( !operation.IsCurrent )
-                    return;
-                preview.Content = LiveDesignDocuments( buffers, split: true );
-                UpdatePreviewStatus();
-                UpdateLayout();
-                foreach ( var buffer in buffers )
-                {
-                    RestoreLinkedSelection( buffer, true );
-                }
-            }
-            catch ( OperationCanceledException )
-            {
+                paragraph.Editor.IsReadOnly = true;
             }
         }
+
+        var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b => b.Path + ": " + b.Error ) ) + "\n" + UiText.InvalidDraftDesignHelp : validity.Text;
+        Describe( validity, validity.Text, help );
+    }
+
+    /// <summary>Rebuilds the Design preview after the draft preview delay whenever a draft changes outside Design.</summary>
+    private void AttachSplitPreviewRefresh( SourceBuffer[] buffers, ContentControl preview, TextBlock validity )
+    {
+        var work = new LatestOperation();
         void RefreshPreview( object? sender, EventArgs args )
         {
             if ( ReferenceEquals( sender, _designChanging ) )
                 return;
-            UpdatePreviewStatus();
-            PreviewUpdateTask = RefreshPreviewAsync();
+            UpdateSplitPreviewStatus( buffers, preview, validity );
+            PreviewUpdateTask = RefreshSplitPreviewAsync( buffers, preview, validity, work );
         }
         foreach ( var buffer in buffers )
         {
@@ -479,7 +494,27 @@ public sealed partial class StudioWindow
                 buffer.Changed -= RefreshPreview;
             }
         } );
-        return LinkedSplitLayout( buffers, code, design );
+    }
+
+    private async Task RefreshSplitPreviewAsync( SourceBuffer[] buffers, ContentControl preview, TextBlock validity, LatestOperation work )
+    {
+        using var operation = work.Begin();
+        try
+        {
+            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, operation.Token );
+            if ( !operation.IsCurrent )
+                return;
+            preview.Content = LiveDesignDocuments( buffers, split: true );
+            UpdateSplitPreviewStatus( buffers, preview, validity );
+            UpdateLayout();
+            foreach ( var buffer in buffers )
+            {
+                RestoreLinkedSelection( buffer, true );
+            }
+        }
+        catch ( OperationCanceledException )
+        {
+        }
     }
 
     private void CleanupLiveViews()
