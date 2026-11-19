@@ -25,7 +25,7 @@ open, and hosted delivery and native Windows are blocked.
 | TD-12 | Reduced | The Inspector and Correction fixes remain visible. Six captures matched pixel for pixel. The four remaining dark captures differed by 2 to 79 pixels per image. Full visual sign-off against M08 remains open. |
 | TD-13 | Open | 213,821 syntax tokens against the 129,988 target. The count changed by +1,014 since `ff636d4`: 634 C# tokens, including about 180 generated accessor tokens, and 380 resource tokens. Lines above 40 tokens moved from 181 to 180. |
 | TD-14 | Reduced | Formatter and C# 15 nullable checks pass. Local methods own lookup, retagging and correction layout behavior. Broader coordination remains in the desktop shell. |
-| TD-15 | Blocked | Local tests pass. GitHub Actions [run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789) failed in prepare before the first step. Its logs returned 404. Native Windows execution still requires a Windows machine or guest. |
+| TD-15 | Blocked | Local tests pass. GitHub Actions [run 44426058777](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44426058777) failed in prepare before the first step, as did [run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789). Their logs returned 404. Native Windows execution still requires a Windows machine or guest. |
 
 ## Audit at `22f5344`
 

@@ -9,7 +9,7 @@
 | Tests | 143 Core, 242 GUI, four packaging and 25 CI policy, measurement and style checks passed |
 | Other checks | Formatter, typed resources, icons and feature checklist passed. The runner parser and actionlint were not run because PowerShell and actionlint were unavailable; neither input changed. |
 | Distribution | Source `dcbb346` passed standalone Linux execution and Windows x64 cross-publishing. Native Windows launch is pending. |
-| GitHub Actions | [Run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789) failed in prepare before any step. Test, desktop and release were skipped. Prepare logs returned 404. |
+| GitHub Actions | [Run 44426058777](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44426058777) for `bdfb947` on `claude/focused-pascal-dhscce` failed in prepare after two seconds with no assigned runner and no steps. Test, desktop and release were skipped. Prepare logs returned 404, as for [run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789). |
 | Feature batch | Technical-debt pass with zero new features |
 
 Named styles have one identity owner in Core. The desktop gallery,
