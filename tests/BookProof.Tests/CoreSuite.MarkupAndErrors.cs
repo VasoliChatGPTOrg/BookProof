@@ -6,6 +6,13 @@ internal sealed partial class CoreSuite
 {
     private async Task MarkupAndErrors()
     {
+        await Test( "Every inspection rule resolves its composed caption from the domain catalog",
+            () =>
+        {
+            var rules = typeof( InspectionRow ).Assembly.GetType( "BookProof.Core.InspectionRule", throwOnError: true )!;
+            Check( Enum.GetNames( rules ).All( rule => ErrorText.Resources.GetString( "InspectionRule" + rule, CultureInfo.InvariantCulture ) is { Length: > 0 } ) );
+            return Task.CompletedTask;
+        } );
         await Test( "Shared markup policies retain distinct structural Design projection and completion boundaries",
             () =>
         {

@@ -291,9 +291,6 @@
   <data name="ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument" xml:space="preserve">
     <value>Choose a printed EPUB marker without moving any document. Set / update anchors it to the current physical PDF page.</value>
   </data>
-  <data name="ChooseBookFileTitle" xml:space="preserve">
-    <value>{0} book</value>
-  </data>
   <data name="CleanHTML" xml:space="preserve">
     <value>Clean HTML</value>
   </data>
