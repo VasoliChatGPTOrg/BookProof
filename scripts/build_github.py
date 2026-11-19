@@ -27,9 +27,14 @@ class GitHub:
 
     @staticmethod
     def send(request):
-        with urlopen(request, timeout=300) as response:
-            body = response.read()
-            return json.loads(body) if body else None
+        try:
+            with urlopen(request, timeout=300) as response:
+                body = response.read()
+                return json.loads(body) if body else None
+        except HTTPError as error:
+            # Keep GitHub's explanation (permissions, rulesets, rate limits) in the job log; the status code alone is ambiguous.
+            detail = error.read().decode('utf-8', 'replace').strip() if error.fp else ''
+            raise HTTPError(error.url, error.code, f'{error.reason}: {detail}' if detail else error.reason, error.headers, None) from error
 
     def pages(self, path, key=None):
         for page in range(1, 100_000):

@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 from clean_build_runs import candidates, clean, keep_ids
 from publish_release import asset_names, discard, prepare, publish, release_tag, upload
 from package import RUNTIMES
+from build_github import GitHub
 
 
 def run(number, *, status='completed', result='success', title='BookProof main'):
@@ -101,3 +102,15 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             discard(api, {'id': 13, 'draft': False, 'tag_name': 'build-0.2.0.16'})
         api.request.assert_not_called()
+
+
+class GitHubRequestTests(unittest.TestCase):
+    def test_refused_requests_report_github_explanation_and_keep_their_status(self):
+        from urllib.error import HTTPError
+        refusal = HTTPError('https://api.github.com/repos/o/r/releases', 403, 'Forbidden', {},
+                            io.BytesIO(b'{"message":"Resource not accessible by integration"}'))
+        with patch('build_github.urlopen', side_effect=refusal):
+            with self.assertRaises(HTTPError) as raised:
+                GitHub.send(Mock())
+        self.assertEqual(403, raised.exception.code)
+        self.assertIn('Resource not accessible by integration', str(raised.exception))
