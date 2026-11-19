@@ -38,19 +38,16 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "clean-html" ) )
             return;
-        var session = Session;
-        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
-        var source = buffer.Draft;
-        var revision = buffer.Revision;
-        var preview = await Dialogs.CleanupAsync( this, source );
+        var snapshot = CaptureSource( Session.Open( BookSide.Revision, State.ActivePath! ) );
+        var preview = await Dialogs.CleanupAsync( this, snapshot.Text );
         if ( preview is null || _closed )
             return;
-        if ( !ReferenceEquals( session, Session ) || buffer.Revision != revision || State.ActiveSide != BookSide.Revision || State.ActivePath != buffer.Path || _pdfFocused || FileWriteInProgress )
+        if ( !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
         {
             GlobalStatus.Text = UiText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
             return;
         }
-        if ( preview.Before != source )
+        if ( preview.Before != snapshot.Text )
         {
             throw new InvalidDataException( UiText.TheCleanupPreviewDoesNotMatchThisDraft );
         }
@@ -61,7 +58,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.NoCleanupChangesSelected;
             return;
         }
-        await ReplaceSourceAsync( buffer, preview.After, preview.MapOffset );
+        await ReplaceSourceAsync( snapshot.Buffer, preview.After, preview.MapOffset );
         GlobalStatus.Text = UiText.Format( UiText.CleanupEditsPlacedInTheActiveDraftCtrlCmd, preview.Changes.Count );
     }
 
@@ -149,7 +146,7 @@ public sealed partial class StudioWindow
         var catalog = SourceCompletionCatalog.Capture( book, Session.Project.Profile, path );
         GlobalStatus.Text = UiText.CollectingLocalXHTMLSuggestions;
         var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret, work.Token ), work.Token );
-        if ( !work.IsCurrent || !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || buffer.Revision != context.Revision || editor.CaretOffset != caret || CommandUnavailable( "source-complete" ) is not null )
+        if ( !work.IsCurrent || !CurrentSourceOwner( context ) || !context.DraftUnchanged || profile != ValidationProfileKey() || editor.CaretOffset != caret || CommandUnavailable( "source-complete" ) is not null )
             return;
         if ( result is null || result.Entries.Count == 0 )
         {
@@ -221,7 +218,7 @@ public sealed partial class StudioWindow
         int Caret,
         int Start,
         int Length,
-        ParagraphSelection? Paragraph );
+        ParagraphSelection? Paragraph ) : SourceSnapshot( Session, Book, Buffer, Text, Revision );
 
     private bool LanguageUsesCode => State.Editor == EditorView.Code || State.Editor == EditorView.Split && State.ViewFor( State.ActiveSide, State.ActivePath! ).ActiveSubview == EditorView.Code;
 
@@ -270,8 +267,8 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private bool CurrentLanguageContext( LanguageContext context, bool document ) => !_closed && !FileWriteInProgress && !_pdfFocused && ReferenceEquals( Session, context.Session ) && ReferenceEquals( Session.Project.After, context.Book ) && State.ActiveSide == BookSide.Revision && State.ActivePath == context.Buffer.Path && State.Editor == context.Editor && context.Buffer.Revision == context.Revision && context.Buffer.Draft == context.Text && ValidationProfileKey() == context.Profile &&
-        ( document || ( context.Code is not null ? LanguageUsesCode && Views.IsCurrent( context.Buffer, context.Code ) && context.Code.CaretOffset == context.Caret && context.Code.SelectionStart == context.Start && context.Code.SelectionLength == context.Length : !LanguageUsesCode && StyleSelection == context.Paragraph ) );
+    private bool CurrentLanguageContext( LanguageContext context, bool document ) => OwnsSource( context ) && context.DraftUnchanged && State.Editor == context.Editor && ValidationProfileKey() == context.Profile &&
+        ( document || ( context.Code is not null ? LanguageUsesCode && Views.IsCurrent( context.Buffer, context.Code ) && SameSelection( context.Code, context.Caret, context.Start, context.Length ) : !LanguageUsesCode && StyleSelection == context.Paragraph ) );
 
     private Task EditLanguageAsync( bool document ) => _sourceEdits.RunAsync( work => EditLanguageAsync( document, work ) );
 

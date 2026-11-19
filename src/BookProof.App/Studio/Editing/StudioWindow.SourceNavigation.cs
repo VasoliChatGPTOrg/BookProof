@@ -10,11 +10,6 @@ public sealed partial class StudioWindow
 
     internal Task SourceNavigationTask { get; private set; } = Task.CompletedTask;
 
-    private sealed record SourceContext( EditingSession Session, Book Book, SourceBuffer Buffer, NativeCodeEditor Editor, string Text, int Revision, int Caret, int Start, int Length )
-    {
-        internal int Anchor => Length == 0 ? Caret : Caret <= Start ? Start + Length : Start;
-    }
-
     private string? SourceNavigationUnavailable( string command )
     {
         var book = Session.BookFor( State.ActiveSide );
@@ -30,22 +25,6 @@ public sealed partial class StudioWindow
             return UiText.ThisSourceIsReadOnlyUseFindToInspect;
         return null;
     }
-
-    private SourceContext CaptureSourceContext()
-    {
-        CancelSynchronization();
-        CancelChangeNavigation();
-        var book = Session.BookFor( State.ActiveSide )!;
-        var buffer = Session.Open( State.ActiveSide, State.ActivePath! );
-        var editor = Views[ buffer.Side ].Editors[ buffer.Path ];
-        return new( Session, book, buffer, editor, buffer.Draft, buffer.Revision, editor.CaretOffset, editor.SelectionStart, editor.SelectionLength );
-    }
-
-    private bool CurrentSourceOwner( SourceContext context ) => !_closed && !FileWriteInProgress && !_pdfFocused && ReferenceEquals( Session, context.Session ) && ReferenceEquals( Session.BookFor( context.Buffer.Side ), context.Book ) &&
-        State.ActiveSide == context.Buffer.Side && State.ActivePath == context.Buffer.Path && Views.IsCurrent( context.Buffer, context.Editor );
-
-    private bool CurrentSourceContext( SourceContext context ) => CurrentSourceOwner( context ) && context.Buffer.Revision == context.Revision && context.Buffer.Draft == context.Text &&
-        context.Editor.CaretOffset == context.Caret && context.Editor.SelectionStart == context.Start && context.Editor.SelectionLength == context.Length;
 
     private void CancelSourceNavigation() => _sourceWork.Cancel();
 
@@ -142,20 +121,18 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.ReadOnlyResourceMetadata, context.Buffer.Side, destination.Path );
             return;
         }
-        var targetBuffer = Session.Open( context.Buffer.Side, destination.Path );
-        var targetText = targetBuffer.Draft;
-        var targetRevision = targetBuffer.Revision;
+        var target = CaptureSource( Session.Open( context.Buffer.Side, destination.Path ) );
         SourceSpan range = new( 0, 0 );
         if ( destination.Fragment is { } id )
         {
-            if ( targetBuffer.Error is not null )
+            if ( target.Buffer.Error is not null )
             {
                 throw new InvalidDataException( UiText.TheTargetSourceHasAnInvalidDraftFixIt );
             }
 
-            range = await Task.Run( () => BookProof.Core.SourceNavigation.FindId( targetText, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
+            range = await Task.Run( () => BookProof.Core.SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
         }
-        if ( !CurrentSourceContext( context ) || targetBuffer.Revision != targetRevision || targetBuffer.Draft != targetText )
+        if ( !CurrentSourceContext( context ) || !target.DraftUnchanged )
         {
             GlobalStatus.Text = UiText.SourceOrTargetChangedReferenceNavigationWasNotApplied;
             return;
@@ -165,9 +142,9 @@ public sealed partial class StudioWindow
         {
             SourceOffset = range.Offset
         } );
-        if ( _closed || !ReferenceEquals( Session, context.Session ) || !ReferenceEquals( Session.BookFor( context.Buffer.Side ), context.Book ) || targetBuffer.Revision != targetRevision || targetBuffer.Draft != targetText || State.ActiveSide != context.Buffer.Side || State.ActivePath != destination.Path || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
+        if ( !OwnsSource( target ) || !target.DraftUnchanged || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
             return;
-        SelectSourceRange( targetEditor, targetBuffer, range );
+        SelectSourceRange( targetEditor, target.Buffer, range );
         GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, ( destination.Fragment is null ? "" : " #" + destination.Fragment ) );
     }
 

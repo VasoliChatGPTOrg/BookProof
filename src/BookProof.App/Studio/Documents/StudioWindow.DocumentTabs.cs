@@ -125,12 +125,11 @@ public sealed partial class StudioWindow
             CancelSourceNavigation();
             ActiveSourceCompletion?.Close();
             var buffer = session.FindBuffer( location.Side, location.Path );
-            var revision = buffer?.Revision;
-            var draft = buffer?.Draft;
             if ( buffer?.Modified == true )
             {
+                var snapshot = CaptureSource( buffer );
                 var choice = await Choices.CloseDocumentAsync( this, location );
-                if ( _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, Session.BookFor( location.Side ) ) || buffer.Revision != revision || buffer.Draft != draft || FileWriteInProgress )
+                if ( !SourceLive( snapshot ) || !snapshot.DraftUnchanged )
                 {
                     GlobalStatus.Text = UiText.TheDocumentChangedWhileTheClosePromptWasOpen;
                     return;
