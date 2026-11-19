@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
+using AngleSharp.Dom;
 using AngleSharp.Css.Parser;
 using System.Xml;
 using AngleSharp.Html.Parser;
@@ -36,18 +37,49 @@ public static class SourceCompletion
 {
     private const int MaximumSuggestions = 200;
     private const int IdCandidateLimit = 20;
+    private const string DefaultIdSeed = "item";
+    private const string XmlnsPrefix = "xmlns:";
+    private const string XmlPrefix = "xml:";
     private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds( 2 );
     private static readonly Regex Name = new( @"^/?(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)", RegexOptions.CultureInvariant, MatchTimeout );
     private static readonly Regex ClassSelector = new( @"\.([\p{L}_\-][\p{L}\p{N}_\-]*)", RegexOptions.CultureInvariant, MatchTimeout );
+    private static readonly Regex AttributeAssignment = new( @"(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*$", RegexOptions.CultureInvariant, MatchTimeout );
+    private static readonly Regex ExistingAttribute = new( @"(?:^|\s)([\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*(?:""[^""]*""|'[^']*')", RegexOptions.CultureInvariant, MatchTimeout );
 
     private sealed record Scope( string Name, Dictionary<string, string> Namespaces );
+
+    /// <summary>The unfinished tag around the caret and the elements open before it.</summary>
+    private sealed record OpenTag( int Start, IReadOnlyList<Scope> Stack, string Fragment, bool Closing, int NameStart, int NameEnd )
+    {
+        internal Dictionary<string, string>? ParentNamespaces => Stack.LastOrDefault()?.Namespaces;
+    }
+
+    private sealed record QuotedValue( string Attribute, int ValueStart, char Quote );
 
     public static SourceCompletionResult? Suggest( SourceCompletionCatalog catalog, string source, string path, int caret, CancellationToken cancellationToken = default )
     {
         if ( caret < 0 || caret > source.Length || SourceText.SplitsSurrogate( source, caret ) )
             return null;
+        if ( TagAtCaret( source, caret, cancellationToken ) is not { } tag )
+            return null;
+        if ( caret <= tag.NameEnd )
+            return SuggestElementName( catalog, source, caret, tag );
+        if ( tag.Closing )
+            return null;
+        var namespaces = Namespaces( tag.Fragment, tag.ParentNamespaces );
+        if ( tag.Stack.Count > 0 && Namespace( source[ tag.NameStart .. tag.NameEnd ], namespaces ) != XmlNamespaces.Xhtml )
+            return null;
+        if ( !TryFindQuotedValue( source, tag.NameEnd, caret, out var quoted ) )
+            return null;
+        return quoted is null
+            ? SuggestAttributeName( catalog, source, caret, tag.NameEnd, namespaces )
+            : SuggestAttributeValue( catalog, source, path, caret, tag.Start, quoted, cancellationToken );
+    }
+
+    /// <summary>Walks complete tags before the caret; null when one is malformed, closes the wrong element or is opaque at the caret.</summary>
+    private static OpenTag? TagAtCaret( string source, int caret, CancellationToken cancellationToken )
+    {
         var stack = new List<Scope>();
-        var start = - 1;
         for ( var i = 0; i < caret; )
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -57,46 +89,54 @@ public static class SourceCompletion
                 continue;
             }
             var opaque = source.AsSpan( i ).StartsWith( XmlSyntax.DeclarationStart ) || source.AsSpan( i ).StartsWith( XmlSyntax.ProcessingInstructionStart );
-            int end;
-            try
-            {
-                end = SourceFormatting.TagEnd( source, i );
-            }
-            catch ( InvalidDataException )
-            {
-                end = source.Length + 1;
-            }
+            var end = TagEnd( source, i );
             if ( end <= i )
                 return null;
             if ( caret < end || end > source.Length )
-            {
-                if ( opaque )
-                    return null;
-                start = i;
-                break;
-            }
-            if ( !opaque )
-            {
-                var raw = source[ ( i + 1 ) .. end ];
-                var match = Name.Match( raw );
-                if ( !match.Success )
-                    return null;
-                var name = match.Groups[ "name" ].Value;
-                if ( raw.StartsWith( '/' ) )
-                {
-                    if ( stack.Count == 0 || stack[ ^ 1 ].Name != name )
-                        return null;
-                    stack.RemoveAt( stack.Count - 1 );
-                }
-                else if ( !raw.TrimEnd().EndsWith( "/>", StringComparison.Ordinal ) )
-                {
-                    stack.Add( new( name, Namespaces( raw, stack.LastOrDefault()?.Namespaces ) ) );
-                }
-            }
+                return opaque ? null : Unfinished( source, caret, i, stack );
+            if ( !opaque && !Track( stack, source[ ( i + 1 ) .. end ] ) )
+                return null;
             i = end;
         }
-        if ( start < 0 )
-            return null;
+        return null;
+    }
+
+    /// <summary>The end of a tag, or one past the source when the tag is unterminated.</summary>
+    private static int TagEnd( string source, int start )
+    {
+        try
+        {
+            return SourceFormatting.TagEnd( source, start );
+        }
+        catch ( InvalidDataException )
+        {
+            return source.Length + 1;
+        }
+    }
+
+    /// <summary>Applies one complete tag to the open-element stack; false when it is unnamed or closes another element.</summary>
+    private static bool Track( List<Scope> stack, string raw )
+    {
+        var match = Name.Match( raw );
+        if ( !match.Success )
+            return false;
+        var name = match.Groups[ "name" ].Value;
+        if ( raw.StartsWith( '/' ) )
+        {
+            if ( stack.Count == 0 || stack[ ^ 1 ].Name != name )
+                return false;
+            stack.RemoveAt( stack.Count - 1 );
+        }
+        else if ( !raw.TrimEnd().EndsWith( "/>", StringComparison.Ordinal ) )
+        {
+            stack.Add( new( name, Namespaces( raw, stack.LastOrDefault()?.Namespaces ) ) );
+        }
+
+        return true;
+    }
+
+    private static OpenTag Unfinished( string source, int caret, int start, List<Scope> stack )
+    {
         var fragment = source[ ( start + 1 ) .. caret ];
         var closing = fragment.StartsWith( '/' );
         var nameStart = start + 1 + ( closing ? 1 : 0 );
@@ -106,126 +146,137 @@ public static class SourceCompletion
             nameEnd ++;
         }
 
-        if ( caret <= nameEnd )
-        {
-            var prefix = source[ nameStart .. caret ];
-            var namespaces = Namespaces( fragment, stack.LastOrDefault()?.Namespaces );
-            IEnumerable<string> names;
-            if ( closing )
-            {
-                names = stack.TakeLast( 1 ).Select( s => s.Name );
-            }
-            else
-            {
-                var parent = stack.LastOrDefault()?.Name.Split( ':' ).Last();
-                if ( stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
-                    return null;
-                names = catalog.Elements
-                    .Where( n => !n.Contains( ':' ) && ValidName( n ) )
-                    .Where( n => HtmlGrammar.CanCompleteChild( parent, n ) )
-                    .Where( n => !HtmlGrammar.IsExecutableElement( n ) );
-                var alias = prefix.Contains( ':' ) ? prefix[ .. ( prefix.IndexOf( ':' ) + 1 ) ] : namespaces.GetValueOrDefault( "" ) == XmlNamespaces.Xhtml || stack.Count == 0 ? "" : namespaces.FirstOrDefault( n => n.Value == XmlNamespaces.Xhtml ).Key is { } key ? key + ":" : "";
-                if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != XmlNamespaces.Xhtml )
-                    return null;
-                names = names.Select( n => alias + n );
-            }
-            return Result( nameStart, nameEnd, closing ? ErrorText.CompletionClosingTag : ErrorText.CompletionElementName, prefix, names, ErrorText.CompletionElementHelp );
-        }
-        if ( closing )
+        return new( start, stack, fragment, closing, nameStart, nameEnd );
+    }
+
+    private static SourceCompletionResult? SuggestElementName( SourceCompletionCatalog catalog, string source, int caret, OpenTag tag )
+    {
+        var prefix = source[ tag.NameStart .. caret ];
+        if ( tag.Closing )
+            return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionClosingTag, prefix, tag.Stack.TakeLast( 1 ).Select( scope => scope.Name ), ErrorText.CompletionElementHelp );
+        if ( tag.Stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
             return null;
-        var activeNamespaces = Namespaces( fragment, stack.LastOrDefault()?.Namespaces );
-        if ( stack.Count > 0 && Namespace( source[ nameStart .. nameEnd ], activeNamespaces ) != XmlNamespaces.Xhtml )
+        var namespaces = Namespaces( tag.Fragment, tag.ParentNamespaces );
+        var alias = XhtmlAlias( prefix, namespaces, tag.Stack.Count == 0 );
+        if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != XmlNamespaces.Xhtml )
             return null;
-        var quote = '\0';
-        var valueStart = - 1;
-        var attribute = "";
-        var scan = nameEnd;
-        while ( scan < caret )
+        var parent = tag.Stack.LastOrDefault()?.Name.Split( ':' ).Last();
+        var names = catalog.Elements
+            .Where( name => !name.Contains( ':' ) && ValidName( name ) )
+            .Where( name => HtmlGrammar.CanCompleteChild( parent, name ) )
+            .Where( name => !HtmlGrammar.IsExecutableElement( name ) )
+            .Select( name => alias + name );
+        return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionElementName, prefix, names, ErrorText.CompletionElementHelp );
+    }
+
+    /// <summary>The prefix for XHTML element names here: the typed one, none by default or at the root, or the in-scope XHTML alias.</summary>
+    private static string XhtmlAlias( string prefix, Dictionary<string, string> namespaces, bool root )
+    {
+        if ( prefix.Contains( ':' ) )
+            return prefix[ .. ( prefix.IndexOf( ':' ) + 1 ) ];
+        if ( root || namespaces.GetValueOrDefault( "" ) == XmlNamespaces.Xhtml )
+            return "";
+        return namespaces.FirstOrDefault( entry => entry.Value == XmlNamespaces.Xhtml ).Key is { } key ? key + ":" : "";
+    }
+
+    /// <summary>Finds the quoted value around the caret, if any; false when a quote follows anything but an attribute assignment.</summary>
+    private static bool TryFindQuotedValue( string source, int nameEnd, int caret, out QuotedValue? quoted )
+    {
+        quoted = null;
+        for ( var scan = nameEnd; scan < caret; scan ++ )
         {
             var c = source[ scan ];
-            if ( quote != '\0' )
+            if ( quoted is not null )
             {
-                if ( c == quote )
+                if ( c == quoted.Quote )
                 {
-                    quote = '\0';
+                    quoted = null;
                 }
 
-                scan ++;
                 continue;
             }
-            if ( c is '\'' or '"' )
-            {
-                var before = source[ nameEnd .. scan ];
-                var match = Regex.Match( before, @"(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*$", RegexOptions.CultureInvariant, MatchTimeout );
-                if ( !match.Success )
-                    return null;
-                attribute = match.Groups[ "name" ].Value;
-                quote = c;
-                valueStart = scan + 1;
-            }
-            scan ++;
+            if ( c is not ( '\'' or '"' ) )
+                continue;
+            var assignment = AttributeAssignment.Match( source[ nameEnd .. scan ] );
+            if ( !assignment.Success )
+                return false;
+            quoted = new( assignment.Groups[ "name" ].Value, scan + 1, c );
         }
-        if ( quote != '\0' )
+        return true;
+    }
+
+    private static SourceCompletionResult? SuggestAttributeValue( SourceCompletionCatalog catalog, string source, string path, int caret, int tagStart, QuotedValue quoted, CancellationToken cancellationToken )
+    {
+        var attribute = quoted.Attribute;
+        if ( attribute is not ( MarkupAttributes.Class or MarkupAttributes.Href or MarkupAttributes.Src or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby or MarkupAttributes.Id ) )
+            return null;
+        var tokenList = attribute is MarkupAttributes.Class or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby;
+        var replaceStart = quoted.ValueStart;
+        for ( var i = quoted.ValueStart; tokenList && i < caret; i ++ )
         {
-            var list = attribute is MarkupAttributes.Class or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby;
-            var replaceStart = valueStart;
-            if ( list )
+            if ( XmlSpace( source[ i ] ) )
             {
-                for ( var i = valueStart; i < caret; i ++ )
-                {
-                    if ( XmlSpace( source[ i ] ) )
-                    {
-                        replaceStart = i + 1;
-                    }
-                }
+                replaceStart = i + 1;
             }
-
-            var replaceEnd = caret;
-            while ( replaceEnd < source.Length && source[ replaceEnd ] != quote && ( !list || !XmlSpace( source[ replaceEnd ] ) ) )
-            {
-                replaceEnd ++;
-            }
-
-            using var active = new HtmlParser( new HtmlParserOptions
-            {
-                IsKeepingSourceReferences = true
-            } ).ParseDocument( source );
-            var elements = active.All.ToArray();
-            IEnumerable<string> values;
-            string detail;
-            switch ( attribute )
-            {
-                case MarkupAttributes.Class:
-                    values = catalog.Classes.Concat( elements.SelectMany( e => e.ClassList.Where( c => e.SourceReference?.Position.Index != start || c != System.Net.WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ) ) ) ).Concat( StyleClasses( catalog.Styles.Concat( elements.Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) ), cancellationToken ) );
-                    detail = ErrorText.CompletionClassHelp;
-                    break;
-                case MarkupAttributes.Href:
-                case MarkupAttributes.Src:
-                    values = catalog.Paths.Select( target => Relative( path, target ) );
-                    if ( attribute == MarkupAttributes.Href )
-                    {
-                        values = values.Concat( catalog.Targets.Concat( elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( path, e.Id! ) ) ).Select( t => ( t.Path == path ? "" : Relative( path, t.Path ) ) + "#" + Uri.EscapeDataString( t.Id ) ) );
-                    }
-
-                    detail = ErrorText.CompletionPathHelp;
-                    break;
-                case MarkupAttributes.AriaLabelledby:
-                case MarkupAttributes.AriaDescribedby:
-                    values = elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => e.Id! );
-                    detail = ErrorText.CompletionIdHelp;
-                    break;
-                case MarkupAttributes.Id:
-                    var used = elements.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => e.Id! ).ToHashSet( StringComparer.Ordinal );
-                    var typed = source[ valueStart .. caret ];
-                    var seed = ValidName( typed ) && !typed.Contains( ':' ) ? typed : "item";
-                    values = Enumerable.Range( 1, IdCandidateLimit ).Select( i => i == 1 ? seed : seed + "-" + i ).Where( id => !used.Contains( id ) );
-                    detail = ErrorText.CompletionUnusedIdHelp;
-                    break;
-                default:
-                    return null;
-            }
-            return Result( replaceStart, replaceEnd, ErrorText.Format( ErrorText.CompletionAttributeValue, attribute ), source[ replaceStart .. caret ], values.Select( XmlSyntax.EscapeAttribute ), detail );
         }
+
+        var replaceEnd = caret;
+        while ( replaceEnd < source.Length && source[ replaceEnd ] != quoted.Quote && ( !tokenList || !XmlSpace( source[ replaceEnd ] ) ) )
+        {
+            replaceEnd ++;
+        }
+
+        using var active = new HtmlParser( new HtmlParserOptions
+        {
+            IsKeepingSourceReferences = true
+        } ).ParseDocument( source );
+        var elements = active.All.ToArray();
+        var ( values, detail ) = attribute switch
+        {
+            MarkupAttributes.Class => ( ClassValues( catalog, elements, tagStart, System.Net.WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ), cancellationToken ), ErrorText.CompletionClassHelp ),
+            MarkupAttributes.Href or MarkupAttributes.Src => ( PathValues( catalog, path, attribute == MarkupAttributes.Href, elements ), ErrorText.CompletionPathHelp ),
+            MarkupAttributes.Id => ( UnusedIds( elements, source[ quoted.ValueStart .. caret ] ), ErrorText.CompletionUnusedIdHelp ),
+            _ => ( ElementIds( elements ), ErrorText.CompletionIdHelp )
+        };
+        return Result( replaceStart, replaceEnd, ErrorText.Format( ErrorText.CompletionAttributeValue, attribute ), source[ replaceStart .. caret ], values.Select( XmlSyntax.EscapeAttribute ), detail );
+    }
+
+    /// <summary>Catalog, document and stylesheet classes, leaving out the class being typed in this tag.</summary>
+    private static IEnumerable<string> ClassValues( SourceCompletionCatalog catalog, IElement[] elements, int tagStart, string typed, CancellationToken cancellationToken )
+    {
+        var documentClasses = elements.SelectMany( element => element.ClassList.Where( name => element.SourceReference?.Position.Index != tagStart || name != typed ) );
+        var styleSources = catalog.Styles.Concat( elements.Where( element => element.LocalName == HtmlTags.Style ).Select( element => element.TextContent ) );
+        return catalog.Classes
+            .Concat( documentClasses )
+            .Concat( StyleClasses( styleSources, cancellationToken ) );
+    }
+
+    /// <summary>Relative resource paths, and for links also fragment targets in other documents and this one.</summary>
+    private static IEnumerable<string> PathValues( SourceCompletionCatalog catalog, string path, bool withFragments, IElement[] elements )
+    {
+        var paths = catalog.Paths.Select( target => Relative( path, target ) );
+        if ( !withFragments )
+            return paths;
+        var targets = catalog.Targets.Concat( ElementIds( elements ).Select( id => new CompletionTarget( path, id ) ) );
+        return paths.Concat( targets.Select( target => ( target.Path == path ? "" : Relative( path, target.Path ) ) + "#" + Uri.EscapeDataString( target.Id ) ) );
+    }
+
+    private static IEnumerable<string> ElementIds( IElement[] elements ) => elements
+        .Where( element => !string.IsNullOrEmpty( element.Id ) )
+        .Select( element => element.Id! );
+
+    /// <summary>Numbered IDs from the typed name, or a generic seed, that no element uses yet.</summary>
+    private static IEnumerable<string> UnusedIds( IElement[] elements, string typed )
+    {
+        var used = ElementIds( elements ).ToHashSet( StringComparer.Ordinal );
+        var seed = ValidName( typed ) && !typed.Contains( ':' ) ? typed : DefaultIdSeed;
+        return Enumerable.Range( 1, IdCandidateLimit )
+            .Select( number => number == 1 ? seed : seed + "-" + number )
+            .Where( id => !used.Contains( id ) );
+    }
+
+    private static SourceCompletionResult? SuggestAttributeName( SourceCompletionCatalog catalog, string source, int caret, int nameEnd, Dictionary<string, string> namespaces )
+    {
         var word = caret;
         while ( word > nameEnd && NameCharacter( source[ word - 1 ] ) )
         {
@@ -240,13 +291,12 @@ public static class SourceCompletion
             wordEnd ++;
         }
 
-        var existing = Regex.Matches( source[ nameEnd .. word ], @"(?:^|\s)([\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*(?:""[^""]*""|'[^']*')", RegexOptions.CultureInvariant, MatchTimeout ).Select( m => m.Groups[ 1 ].Value ).ToHashSet( StringComparer.Ordinal );
-        return Result( word,
-            wordEnd,
-            ErrorText.CompletionAttributeName,
-            source[ word .. caret ],
-            catalog.Attributes.Where( ValidName ).Where( a => !existing.Contains( a ) && !a.StartsWith( "on", StringComparison.OrdinalIgnoreCase ) && ( !a.Contains( ':' ) || a.StartsWith( "xmlns:", StringComparison.Ordinal ) || a.StartsWith( "xml:", StringComparison.Ordinal ) || activeNamespaces.ContainsKey( a[ .. a.IndexOf( ':' ) ] ) ) ),
-            ErrorText.CompletionAttributeHelp );
+        var existing = ExistingAttribute.Matches( source[ nameEnd .. word ] ).Select( match => match.Groups[ 1 ].Value ).ToHashSet( StringComparer.Ordinal );
+        var names = catalog.Attributes
+            .Where( ValidName )
+            .Where( name => !existing.Contains( name ) && !HtmlGrammar.IsEventHandlerAttribute( name ) )
+            .Where( name => !name.Contains( ':' ) || name.StartsWith( XmlnsPrefix, StringComparison.Ordinal ) || name.StartsWith( XmlPrefix, StringComparison.Ordinal ) || namespaces.ContainsKey( name[ .. name.IndexOf( ':' ) ] ) );
+        return Result( word, wordEnd, ErrorText.CompletionAttributeName, source[ word .. caret ], names, ErrorText.CompletionAttributeHelp );
     }
 
     private static IEnumerable<string> StyleClasses( IEnumerable<string> sources, CancellationToken cancellationToken )

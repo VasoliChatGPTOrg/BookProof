@@ -98,6 +98,7 @@ public static class HtmlGrammar
 
     public static string TitleSelector { get; } = string.Join( ",", new[] { HtmlTags.Heading1, HtmlTags.Heading2, HtmlTags.Title } );
 
+    private const string EventHandlerPrefix = "on";
     public const string StylesheetRelation = "stylesheet";
     public const string StylesheetLinks = HtmlTags.Link + "[" + MarkupAttributes.Rel + "~='" + StylesheetRelation + "'][" + MarkupAttributes.Href + "]";
     public const string InjectedDecoration = "[" + MarkupAttributes.DataBookproofInjected + "]";
@@ -109,6 +110,9 @@ public static class HtmlGrammar
     internal const string StandaloneAssets = HtmlTags.Link + "[" + MarkupAttributes.Href + "]," + HtmlTags.Image + "[" + MarkupAttributes.Src + "]";
 
     internal static bool IsExecutableElement( string tag ) => tag is HtmlTags.Script or HtmlTags.Iframe or HtmlTags.Object or HtmlTags.Embed;
+
+    /// <summary>Inline event handlers such as onclick run script, so profiles report them and completion never offers them.</summary>
+    internal static bool IsEventHandlerAttribute( string name ) => name.StartsWith( EventHandlerPrefix, StringComparison.OrdinalIgnoreCase );
 
     public static bool CanCompleteChild( string? parent, string tag ) => parent switch
     {

@@ -133,7 +133,7 @@ public static partial class Inspector
                 Issue( InspectionRule.InlineStyle, e.GetAttribute( MarkupAttributes.Style )!, location );
             }
 
-            foreach ( var a in e.Attributes.Where( a => a.Name.StartsWith( "on", StringComparison.OrdinalIgnoreCase ) ) )
+            foreach ( var a in e.Attributes.Where( a => HtmlGrammar.IsEventHandlerAttribute( a.Name ) ) )
             {
                 Issue( InspectionRule.EventHandler, a.Name, location, ErrorSeverity );
             }
