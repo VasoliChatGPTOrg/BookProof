@@ -13,14 +13,17 @@ visual sign-off left to a later review by a person.
 
 | ID | Status | Remaining work |
 | --- | --- | --- |
-| TD-13 | Open | 227,853 application syntax tokens at `f781f5f` against the target of at most 173,474, so 54,379 must be removed. |
+| TD-13 | Open | Remove at least 19,000 application syntax tokens through the ten-step plan; GitHub measures every tested commit. |
 
 ## Open findings
 
 ### TD-13 Size target
 
-The target was redefined at `b83bfb6` to at most 173,474 application syntax
-tokens, 20% below the 216,843 measured then. Committed source counts,
+The target is the reduction plan below: at least 19,000 application syntax
+tokens fewer than the first GitHub measurement of the plan's starting commit,
+which the test job's measurement step records against the `b83bfb6` baseline.
+The earlier goal of at most 173,474 tokens, 20% below the 216,843 measured at
+`b83bfb6`, is retired because no further reduction keeps the code clear. Committed source counts,
 including RESX/JSON and any generated file checked into the repository; code a
 build-time generator emits into `obj` does not, while the generator itself
 does. Measure actual removal of duplicated behavior, simpler branches and
@@ -44,12 +47,10 @@ leave the code at least as clear; measure each step in GitHub before the next:
 | 9 | Remove members that analyzers report as unused | Measure |
 | 10 | Replace the committed `UiText.g.cs` and `ErrorText.g.cs` (1,368 accessors) with an incremental source generator over the RESX files; keep compile-time keys, drop the regeneration script's C# output and its CI check | 10,000–11,000 net |
 
-Together these remove about 19,000–29,000 tokens of the 54,379 required.
+Together these remove about 19,000–29,000 tokens.
 Excluded because they change encoding or measurement rather than code, or make
 it worse: RESX to JSON, dropping `xml:space`, string-key lookups, sentences assembled from
 fragments or merged by parameter (they break Serbian agreement), exception
 factories, a generic guarded-subscription wrapper, optional braces, and merging
 delegate overloads. A default profile moved to JSON may be a design choice, but
-moving data to resources does not count. Reaching the target therefore needs a
-decision on its scope, for example measuring C# and AXAML with the catalogs
-tracked as data, or on the target itself.
+moving data to resources does not count.

@@ -79,6 +79,14 @@ jobs:
       - name: Run CI policy tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/ci -v
+      # TD-13 tracks application syntax tokens against the b83bfb6 baseline on every tested commit.
+      - name: Measure application syntax tokens
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          SIZE_BASELINE: b83bfb65741ae158a36837726394f63b516a12f3
+        run: |
+          git fetch --no-tags --depth=1 origin "$SIZE_BASELINE"
+          python3 scripts/measure_codebase.py --baseline "$SIZE_BASELINE"
 
   prepare-release:
     needs: [prepare, test]
