@@ -2,11 +2,11 @@
 #Requires -RunAsAdministrator
 [CmdletBinding()]
 param(
-    [string]$Root = 'C:\GitHub-Runner-VMs',
+    [string]$Root = 'D:\vmware',
     [ValidatePattern('^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')]
     [string]$RepositoryUrl = 'https://github.com/VasoliChatGPTOrg/BookProof',
-    [ValidateRange(4096,65536)][int]$WindowsMemoryMB = 6144,
-    [ValidateRange(2048,65536)][int]$LinuxMemoryMB = 4096,
+    [ValidateRange(4096,65536)][int]$WindowsMemoryMB = 24576,
+    [ValidateRange(2048,65536)][int]$LinuxMemoryMB = 24576,
     [ValidateRange(1,16)][int]$Processors = 2,
     [ValidateRange(40,512)][int]$DiskGB = 80,
     [ValidateRange(1,16)][int]$WindowsImageIndex = 2,
@@ -348,6 +348,19 @@ memsize = "$Memory"
 numvcpus = "$Processors"
 firmware = "efi"
 uefi.secureBoot.enabled = "FALSE"
+pciBridge0.present = "TRUE"
+pciBridge4.present = "TRUE"
+pciBridge4.virtualDev = "pcieRootPort"
+pciBridge4.functions = "8"
+pciBridge5.present = "TRUE"
+pciBridge5.virtualDev = "pcieRootPort"
+pciBridge5.functions = "8"
+pciBridge6.present = "TRUE"
+pciBridge6.virtualDev = "pcieRootPort"
+pciBridge6.functions = "8"
+pciBridge7.present = "TRUE"
+pciBridge7.virtualDev = "pcieRootPort"
+pciBridge7.functions = "8"
 ethernet0.present = "TRUE"
 ethernet0.connectionType = "nat"
 ethernet0.virtualDev = "e1000e"

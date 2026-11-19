@@ -31,4 +31,15 @@ try {
         if (-not $rejected) { throw 'Missing, duplicate, HTML or wrong-filename manifest was not rejected.' }
     }
     Write-Host 'PASS manifest parsing: byte-written UTF-8, binary/text markers, CRLF, tabs, BOM, ./ prefix, exact architecture/name, missing/duplicate/HTML rejection; provisioning script parses.'
+    # PCIe controllers (LSI SAS, e1000e, AHCI) need root ports; without them VMware reports "No PCIe slot available for SCSI0".
+    $vmxWriter = $ast.Find({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'New-RunnerVmx' },$false)
+    if (-not $vmxWriter) { throw 'VMX writer was not found.' }
+    $vmxTemplate = $vmxWriter.Extent.Text
+    foreach ($port in 4..7) {
+        foreach ($line in @("pciBridge$port.present = `"TRUE`"", "pciBridge$port.virtualDev = `"pcieRootPort`"", "pciBridge$port.functions = `"8`"")) {
+            if (-not $vmxTemplate.Contains($line)) { throw "VMX template lacks '$line'." }
+        }
+    }
+    if (-not $vmxTemplate.Contains('pciBridge0.present = "TRUE"')) { throw 'VMX template lacks the legacy PCI bridge.' }
+    Write-Host 'PASS VMX template: PCI bridge 0 and PCIe root ports 4-7 are present for SCSI, SATA and network controllers.'
 } finally { Remove-Item -LiteralPath $directory -Recurse -Force }

@@ -7,9 +7,10 @@ from an elevated PowerShell console. It creates two new guest VMs, not host runn
 - Windows Server 2025 Standard Evaluation with Desktop Experience (ISO index 2).
 - Ubuntu 24.04 LTS from Canonical's cloud VMDK, converted and expanded by VMware.
 
-Defaults: 6 GB RAM for Windows, 4 GB for Linux, two vCPUs each, and one growable
-80 GB disk per guest. Reserve at least 60 GB currently free, with further space
-for build caches/download history; 24 GB host RAM is comfortable. RAM, CPU, disk,
+Defaults: `D:\vmware` as the data root, 24 GB RAM per guest, two vCPUs each, and
+one growable 80 GB disk per guest. Reserve at least 60 GB currently free on that
+drive, with further space for build caches/download history; running both guests
+needs more than 48 GB host RAM plus headroom for the host. RAM, CPU, disk,
 root directory, repository URL, ISO URL/hash and Windows image index are parameters.
 Existing VM target directories are never overwritten. Workstation's vmrun and
 vmware-vdiskmanager must exist; Player is not supported by this script.
