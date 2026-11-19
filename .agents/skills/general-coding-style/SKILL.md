@@ -21,7 +21,8 @@ Use these rules as the base for any programming task. Apply the repository's ins
 - Find the existing owner of each piece of state and reuse its API where practical. Prefer explicit domain types and dependencies. Preserve relevant state across retries, cancellation, and view changes.
 - Use asynchronous operations for work that should not block its caller. Propagate cancellation where the operation can stop, and check that results still belong to the current request before applying them.
 - Put adjustable defaults and policies in the existing configuration system, user-visible labels and error messages in localization resources, and fixed domain or protocol values in named constants. Reuse vocabulary and structural groups where their semantics match. Keep ordinary literals such as an empty string or an initial index inline when their meaning is clear.
-- Wire dependencies at the application's composition root when the project uses dependency injection. Keep state and dependencies scoped to their actual lifetimes.
+- Use dependency injection wherever a component needs a service, a policy or an external effect such as dialogs, file access, clocks or rendering. Compose the graph at the application's composition root and pass dependencies through constructors. Avoid static mutable state, service locators and nullable test hooks; tests substitute dependencies through the same composition. Scope each registration to its actual lifetime, such as the application, one workspace or one window.
+- Introduce injection once a responsibility has its own owner. A container does not reduce coupling while a registered object still depends on its whole host. Keep per-call values, view elements and closures over host state out of the container.
 
 ## Review and verification
 
