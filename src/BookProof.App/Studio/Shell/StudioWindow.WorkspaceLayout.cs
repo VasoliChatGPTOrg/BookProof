@@ -530,48 +530,14 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.LayoutStoredInThisProjectSaveProjectToPersist, LayoutTitle( current ) );
             return;
         }
-        var kind = command switch
-        {
-            "layout-edit" => WorkspaceLayoutKind.Edit,
-            "layout-pdf" => WorkspaceLayoutKind.PdfCompare,
-            "layout-compare" => WorkspaceLayoutKind.Compare,
-            _ => current
-        };
-        if ( command == "layout-reset" && ( kind == WorkspaceLayoutKind.Edit && Session.Project.After is null || kind == WorkspaceLayoutKind.PdfCompare && WorkspaceLayoutUnavailable( "layout-pdf" ) is not null ) )
-        {
-            kind = WorkspaceLayoutKind.Compare;
-        }
-
+        var kind = LayoutTarget( command, current );
         var custom = command != "layout-reset" && State.LayoutPresets.TryGetValue( kind, out _ );
         var preset = custom ? WorkspaceLayouts.Normalize( State.LayoutPresets[ kind ], kind ) : WorkspaceLayouts.Default( kind );
         _restoringToolLayout = true;
         try
         {
-            _pdfFocused = false;
-            State.ThreeWay = kind == WorkspaceLayoutKind.PdfCompare;
-            SetWorkMode( kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );
-            State.NavigatorPinned = preset.NavigatorPinned;
-            State.InspectorPinned = preset.InspectorPinned;
-            State.InspectorHidden = preset.InspectorHidden;
-            State.TwoWayPaneWeights = [ .. preset.TwoWayWeights ];
-            State.ThreeWayPaneWeights = [ .. preset.ThreeWayWeights ];
-            RestoreToolDockState( preset.Docking );
-            foreach ( var ( side, source ) in preset.Sources )
-            {
-                if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
-                {
-                    var view = State.ViewFor( side, path );
-                    view.Editor = book.FindDocument( path ) is not null ? source.Editor : EditorView.Code;
-                    view.SplitRatio = source.SplitRatio;
-                    State.StackedSplits[ side ] = source.Stacked;
-                }
-            }
-
-            if ( State.ActivePath is { } active )
-            {
-                State.Editor = State.ViewFor( State.ActiveSide, active ).Editor ?? EditorView.Design;
-            }
-
+            ApplyLayoutPanels( kind, preset );
+            ApplyLayoutSources( preset );
             _focusRestoredDocument = true;
             await RefreshLiveAsync( false );
             ApplyToolLayout( preset.Tools );
@@ -585,6 +551,55 @@ public sealed partial class StudioWindow
             _restoringToolLayout = false;
         }
         GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
+    }
+
+    /// <summary>The layout a command opens; resetting a layout whose books or scan are missing falls back to Compare.</summary>
+    private WorkspaceLayoutKind LayoutTarget( string command, WorkspaceLayoutKind current )
+    {
+        var kind = command switch
+        {
+            "layout-edit" => WorkspaceLayoutKind.Edit,
+            "layout-pdf" => WorkspaceLayoutKind.PdfCompare,
+            "layout-compare" => WorkspaceLayoutKind.Compare,
+            _ => current
+        };
+        if ( command != "layout-reset" )
+            return kind;
+        return kind == WorkspaceLayoutKind.Edit && Session.Project.After is null || kind == WorkspaceLayoutKind.PdfCompare && WorkspaceLayoutUnavailable( "layout-pdf" ) is not null ? WorkspaceLayoutKind.Compare : kind;
+    }
+
+    /// <summary>Applies the preset's work mode, pins, Inspector visibility, pane weights and docking.</summary>
+    private void ApplyLayoutPanels( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
+    {
+        _pdfFocused = false;
+        State.ThreeWay = kind == WorkspaceLayoutKind.PdfCompare;
+        SetWorkMode( kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );
+        State.NavigatorPinned = preset.NavigatorPinned;
+        State.InspectorPinned = preset.InspectorPinned;
+        State.InspectorHidden = preset.InspectorHidden;
+        State.TwoWayPaneWeights = [ .. preset.TwoWayWeights ];
+        State.ThreeWayPaneWeights = [ .. preset.ThreeWayWeights ];
+        RestoreToolDockState( preset.Docking );
+    }
+
+    /// <summary>Applies each source's editor and split geometry to its current resource; resources without a document open in Code.</summary>
+    private void ApplyLayoutSources( WorkspaceLayoutPreset preset )
+    {
+        foreach ( var ( side, source ) in preset.Sources )
+        {
+            if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
+            {
+                var view = State.ViewFor( side, path );
+                view.Editor = book.FindDocument( path ) is not null ? source.Editor : EditorView.Code;
+                view.SplitRatio = source.SplitRatio;
+                State.StackedSplits[ side ] = source.Stacked;
+            }
+        }
+
+        if ( State.ActivePath is { } active )
+        {
+            State.Editor = State.ViewFor( State.ActiveSide, active ).Editor ?? EditorView.Design;
+        }
     }
 
     private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch
