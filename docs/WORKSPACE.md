@@ -7,7 +7,7 @@ reference sources, change review and synchronized navigation. Return to editor
 resumes work on the editable book with its drafts intact. Normal startup and `--demo` use StudioWindow;
 `--mockup compare|edit|split|code|pdf` uses the same shell with fixture data and no
 book actions. The [visual catalog](design/README.md) defines the intended design;
-[FEATURES](design/FEATURES.md) distinguishes implemented and remaining behavior.
+[design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic) track the work in each area.
 
 ## Documents and tools
 

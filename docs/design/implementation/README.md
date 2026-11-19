@@ -5,7 +5,7 @@ Headless with Skia and the repository's sample book. Original captures date from
 14 November 2026; the dark workspace set was refreshed on 16 November 2026. They
 document the implementation and do not replace [M08](../mockups/08-compare-contextual-status.png)
 as the design reference. Native OS window decorations are not part of these
-captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md).
+captures. Unimplemented commands remain tracked in [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign).
 
 | View | Capture |
 |---|---|
@@ -42,4 +42,4 @@ captures. Unimplemented commands remain tracked in [the backlog](../FEATURES.md)
 | Explicit Find target, readable results and exact source selection | [Find source scopes](find-source-scopes.png) |
 
 The current visual specification is [M08](../mockups/08-compare-contextual-status.png);
-behavior and remaining work are recorded in [FEATURES](../FEATURES.md).
+behavior and remaining work are recorded in [design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic).

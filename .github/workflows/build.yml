@@ -76,9 +76,6 @@ jobs:
       - name: Run packaging tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/packaging -v
-      - name: Check the feature checklist
-        if: ${{ !cancelled() }}
-        run: python3 scripts/build_feature_checklist.py --check
       - name: Run CI policy tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/ci -v

@@ -67,8 +67,7 @@ visual development fixture using the same shell, without book actions.
 See [workspace](docs/WORKSPACE.md), [editing/search/styles](docs/EDITING.md),
 [navigation/synchronization](docs/NAVIGATION.md), [PDF](docs/PDF-WORKSPACE.md),
 [review/validation](docs/VALIDATION.md) and [projects](docs/PROJECT-FORMAT.md).
-[FEATURES](docs/design/FEATURES.md) and its [full checkbox table](docs/design/CHECKLIST.md)
-track implemented/remaining work. Controls and screenshots do not certify completion.
+Browse the [design epics](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic), [open tasks](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign) and [completed work with verification](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aclosed+label%3Adesign).
 [Mockups](docs/design/README.md) define the visual direction; M08 is the latest
 preferred reference. [Icons](src/BookProof.App/Assets/Icons/README.md) share themeable
 paths. External [EPUBCheck](docs/EPUBCHECK.md) is separate from internal validation.
