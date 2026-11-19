@@ -132,8 +132,7 @@ public sealed partial class StudioWindow
             if ( offset == Session.Project.PageMapping.Offset )
                 return;
             CancelSynchronization();
-            Session.Project.PageMapping.Offset = offset;
-            Session.Touch();
+            Session.SetPdfPageOffset( offset );
             SaveLabel.Text = UiText.Unsaved;
             await FollowLivePdfAsync();
         };

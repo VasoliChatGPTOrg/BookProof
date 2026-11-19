@@ -194,7 +194,7 @@ public sealed partial class EditingSession
         if ( side == BookSide.Original )
         {
             Project.Before = book;
-            Project.PageMapping = new();
+            Project.ResetPageMapping();
         }
         else
         {
@@ -349,6 +349,8 @@ public sealed partial class EditingSession
         RefreshCleanBuffers();
     }
 
+    public bool ChangeComparisonOptions( CompareOptions options ) => TouchIf( Project.ChangeOptions( options ) );
+
     public void MarkReviewed( TextChange change, bool reviewed )
     {
         if ( reviewed )
@@ -368,6 +370,16 @@ public sealed partial class EditingSession
         ChangeVersion ++;
         Dirty = true;
         Changed?.Invoke( this, EventArgs.Empty );
+    }
+
+    private bool TouchIf( bool changed )
+    {
+        if ( changed )
+        {
+            Touch();
+        }
+
+        return changed;
     }
 
     public void MarkSaved()

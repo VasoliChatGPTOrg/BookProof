@@ -132,7 +132,7 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
-        await Test( "PDF rectangles verifications and anchors change only through the session and each change advances its version",
+        await Test( "PDF rectangles verifications anchors offset and comparison options change only through the session and each change advances its version",
             () =>
         {
             var hash = new string( 'A', 64 );
@@ -162,12 +162,18 @@ internal sealed partial class CoreSuite
             session.CalibratePdfPage( marker, 9 );
             Check( session.Project.PageMapping.Anchors.Single() == new PageCalibration( marker.Key, 9 ) && session.ChangeVersion == version + 5 );
             Check( session.RemovePdfAnchors( marker.Key ) && !session.RemovePdfAnchors( marker.Key ) && !session.ResetPdfAnchors() && session.ChangeVersion == version + 6 );
+            Check( session.SetPdfPageOffset( 2 ) && !session.SetPdfPageOffset( 2 ) && session.Project.PageMapping.Offset == 2 && session.ChangeVersion == version + 7 );
+            Check( !session.ChangeComparisonOptions( session.Project.Options ) && session.ChangeVersion == version + 7 );
+            Check( session.ChangeComparisonOptions( session.Project.Options with
+            {
+                Scope = TextScope.Footnotes
+            } ) && session.Project.Options.Scope == TextScope.Footnotes && session.ChangeVersion == version + 8 );
             session.SetPdfRegion( PdfReferenceRegion.Default( hash, 1 ) );
             session.RecordPdfVerification( proof );
             session.CalibratePdfPage( marker, 4 );
             version = session.ChangeVersion;
             session.ResetPdfAlignment();
-            Check( session.Project.PdfRegions.Count == 0 && session.Project.PdfVerifications.Count == 0 && session.Project.PageMapping.Anchors.Count == 0 && session.ChangeVersion == version );
+            Check( session.Project.PdfRegions.Count == 0 && session.Project.PdfVerifications.Count == 0 && session.Project.PageMapping is { Offset: 0, Anchors.Count: 0 } && session.ChangeVersion == version );
             return Task.CompletedTask;
         } );
         await Test( "Safe source formatting preserves mixed text opaque XML sections and selection offsets",

@@ -155,11 +155,10 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = reason;
             return;
         }
-        Session.Project.Options = Session.Project.Options with
+        Session.ChangeComparisonOptions( Session.Project.Options with
         {
             Scope = scope
-        };
-        Session.Touch();
+        } );
         await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.ComparisonContentCommittedSources, ContentScopeLabel( scope ) );
     }
@@ -197,8 +196,7 @@ public sealed partial class StudioWindow
             },
             _ => throw new ArgumentOutOfRangeException( nameof( command ) )
         };
-        Session.Project.Options = updated;
-        Session.Touch();
+        Session.ChangeComparisonOptions( updated );
         await RefreshLiveAsync();
         GlobalStatus.Text = UiText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained;
     }

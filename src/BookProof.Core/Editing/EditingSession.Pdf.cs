@@ -25,6 +25,15 @@ public sealed partial class EditingSession
         Touch();
     }
 
+    public bool SetPdfPageOffset( int offset )
+    {
+        if ( offset == Project.PageMapping.Offset )
+            return false;
+        Project.PageMapping.Offset = offset;
+        Touch();
+        return true;
+    }
+
     public bool RemovePdfAnchor( PageCalibration anchor ) => TouchIf( Project.PageMapping.Anchors.Remove( anchor ) );
 
     public bool RemovePdfAnchors( string markerKey ) => TouchIf( Project.PageMapping.RemoveAnchors( markerKey ) );
@@ -38,14 +47,4 @@ public sealed partial class EditingSession
 
     /// <summary>Drops calibration, rectangles and verifications of a replaced scan; the caller decides whether replacing it dirties the project.</summary>
     public void ResetPdfAlignment() => Project.ResetPdfAlignment();
-
-    private bool TouchIf( bool changed )
-    {
-        if ( changed )
-        {
-            Touch();
-        }
-
-        return changed;
-    }
 }

@@ -10,6 +10,8 @@ public sealed partial class ReviewProject
     private readonly Dictionary<string, ImmutableArray<byte>> _additionalEntries = new( StringComparer.Ordinal );
     private ImmutableArray<PdfVerification> _pdfVerifications = [];
     private ImmutableArray<PdfReferenceRegion> _pdfRegions = [];
+    private PageMapping _pageMapping = new();
+    private CompareOptions _options = new();
 
     public string? CompatibilitySourcePath { get; private set; }
 
@@ -47,8 +49,20 @@ public sealed partial class ReviewProject
 
     public string? PdfName { get; set; }
     public int PdfPage { get; set; } = 1;
-    public PageMapping PageMapping { get; set; } = new();
-    public CompareOptions Options { get; set; } = new();
+    /// <summary>PDF page calibration. EditingSession owns replacing it and changing its offset and anchors.</summary>
+    public PageMapping PageMapping
+    {
+        get => _pageMapping;
+        init => _pageMapping = value;
+    }
+
+    /// <summary>Comparison normalization. EditingSession owns changes because analysis currency depends on it.</summary>
+    public CompareOptions Options
+    {
+        get => _options;
+        init => _options = value;
+    }
+
     public ValidationProfile Profile { get; set; } = new();
     public HashSet<string> Reviewed { get; set; } = [];
     public WorkspaceState Workspace { get; set; } = new();
@@ -71,9 +85,19 @@ public sealed partial class ReviewProject
     /// <summary>A replaced scan invalidates its calibration, rectangles and verifications together.</summary>
     internal void ResetPdfAlignment()
     {
-        PageMapping = new();
+        ResetPageMapping();
         _pdfRegions = [];
         _pdfVerifications = [];
+    }
+
+    internal void ResetPageMapping() => _pageMapping = new();
+
+    internal bool ChangeOptions( CompareOptions options )
+    {
+        if ( options == _options )
+            return false;
+        _options = options;
+        return true;
     }
 
     private static bool Replace<T>( ref ImmutableArray<T> current, ImmutableArray<T> next )
