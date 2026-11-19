@@ -211,6 +211,10 @@ public sealed partial class StudioWindow
                     EditorView.Split => UiText.SplitViewHelp,
                     _ => UiText.DesignViewHelp
                 };
+                if ( view == EditorView.Design )
+                {
+                    ToolTip.SetTip( control, description );
+                }
                 AutomationProperties.SetHelpText( control, UiText.Format( UiText.ViewChangesPreserveDrafts, active ? UiText.ActiveViewPrefix : "", description, control.IsEnabled ? "" : UiText.SelectHtmlResourceFirstSuffix ) );
             }
         }

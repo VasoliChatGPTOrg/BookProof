@@ -1,3 +1,6 @@
+using Avalonia.Automation;
+using Avalonia.Media;
+
 internal sealed partial class GuiSuite
 {
     private void DesignStructure()
@@ -68,6 +71,39 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
             Check( editor.Text == source, "Rendering changed the XHTML source" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Design applies its CSS subset and offers Code help for preserved source",
+            () =>
+        {
+            const string path = "book.xhtml";
+            const string markup = """
+                <p id="css-subset" style="font-size: 24px; line-height: 1.5; text-align: right; font-weight: bold; font-style: italic; color: #345678; transform: rotate(12deg)">Preview keeps this text.</p>
+                <p id="css-hidden" style="display: none">Hidden paragraph</p>
+                <script>document.getElementById('css-subset').textContent = 'Altered text';</script>
+                """;
+            var revision = NavigationBook();
+            var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
+            Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            Execute( studio, "current-html", "view-design" );
+
+            var paragraphs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ToArray();
+            var shown = paragraphs.Single( paragraph => paragraph.Tag is DocumentLocation { ElementId: "css-subset" } );
+            Check( shown is { FontSize: 24, LineHeight: 36, TextAlignment: TextAlignment.Right }, "Design lost supported sizing or alignment" );
+            Check( shown is { FontStyle: FontStyle.Italic, FontWeight: FontWeight.Bold }, "Design lost the configured font emphasis" );
+            Check( shown.Foreground is ISolidColorBrush brush && brush.Color == Color.Parse( "#345678" ), "Design lost the book text color" );
+            Check( shown.Inlines!.OfType<Run>().Single().Text == "Preview keeps this text.", "Design changed the literal book content" );
+            Check( paragraphs.All( paragraph => paragraph.Tag is not DocumentLocation { ElementId: "css-hidden" } ), "Design showed a hidden paragraph" );
+
+            var mode = studio.Commands[ "view-design" ].Single( command => command.Classes.Contains( "studio-editor-active" ) );
+            Check( ToolTip.GetTip( mode ) as string == UiText.DesignViewHelp );
+            Check( AutomationProperties.GetHelpText( mode )?.Contains( UiText.DesignViewHelp, StringComparison.Ordinal ) == true );
+
+            Execute( studio, "view-code" );
+            Check( studio.Views[ BookSide.Revision ].Editors[ path ].Text == source, "Code lost source outside the CSS subset" );
             studio.CloseTestSession();
         } );
     }

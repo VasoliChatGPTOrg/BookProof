@@ -65,7 +65,7 @@ internal static class StudioCommandCatalog
         new( "three-way",UiText.ThreeWayPDFComparison,UiText.Compare ),
         new( "view-code",UiText.CodeViewHTMLXMLCSS,UiText.View ),
         new( "view-split",UiText.SplitViewCodeAndDesign,UiText.View ),
-        new( "view-design",UiText.DesignViewWYSIWYG,UiText.View ),
+        new( "view-design",UiText.DesignView,UiText.View ),
         new( "pages",UiText.Pages,UiText.View ),
         new( "continuous",UiText.ContinuousLayout,UiText.View ),
         new( "current-html",UiText.CurrentHTMLFile,UiText.View ),
