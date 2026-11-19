@@ -11,7 +11,7 @@ namespace BookProof.Localization.Generator;
 /// Emits one string accessor per entry of each RESX catalog listed as an additional file with catalog metadata,
 /// so a missing key fails compilation while the catalog stays the only source of the key list.
 /// </summary>
-[Generator( LanguageNames.CSharp )]
+[ Generator( LanguageNames.CSharp ) ]
 public sealed class CatalogAccessorGenerator : IIncrementalGenerator
 {
     private const string MetadataPrefix = "build_metadata.AdditionalFiles.";
