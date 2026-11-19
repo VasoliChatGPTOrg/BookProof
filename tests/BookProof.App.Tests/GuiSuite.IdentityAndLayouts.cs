@@ -233,7 +233,10 @@ internal sealed partial class GuiSuite
             var original = Snapshot( before );
             Pump( studio.LoadBookAsync( BookSide.Original, before ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, after ) );
-            studio.Session.Project.Profile.AllowInlineStyles = true;
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowInlineStyles = true
+            } );
             var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( text => text.Inlines?.OfType<Run>() ?? [] ).ToArray();
             Check( runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
             var baseline = Snapshot( after );

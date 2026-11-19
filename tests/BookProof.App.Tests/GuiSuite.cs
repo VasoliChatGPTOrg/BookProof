@@ -116,6 +116,12 @@ internal sealed partial class GuiSuite : IDisposable
         return studio;
     }
 
+    private static void ChangeProfile( StudioWindow studio, Func<ValidationProfile, ValidationProfile> change ) => studio.Session.ChangeValidationProfile( change( studio.Session.Project.Profile ) );
+
+    private static IReadOnlySet<string> Without( IReadOnlySet<string> names, string name ) => ValidationProfile.Set( names.Where( item => item != name ) );
+
+    private static IReadOnlySet<string> With( IReadOnlySet<string> names, string name ) => ValidationProfile.Set( names.Append( name ) );
+
     private static void Execute( StudioWindow studio, params string[] commands )
     {
         foreach ( var command in commands )

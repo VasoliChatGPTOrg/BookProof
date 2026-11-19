@@ -159,7 +159,7 @@ public sealed partial class EditingSession
         Buffers = _buffers.AsReadOnly();
         Project = project ?? new();
         Workspace = workspace ?? Project.Workspace;
-        Project.Workspace = Workspace;
+        Project.ReplaceWorkspace( Workspace );
     }
 
     public Book? BookFor( BookSide side ) => side == BookSide.Original ? Project.Before : Project.After;

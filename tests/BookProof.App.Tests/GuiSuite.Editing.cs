@@ -499,8 +499,10 @@ internal sealed partial class GuiSuite
             Pump( studio.CommandTask );
             Check( Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && buffer.Draft == "<html" && label.Text == "Drafts unvalidated" );
             studio.Session.UpdateDraft( buffer, source );
-            studio.Session.Project.Profile.AllowedElements.Remove( "p" );
-            studio.Session.Touch();
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = Without( profile.AllowedElements, "p" )
+            } );
             Check( label.Text == "Validation stale" );
             Execute( studio, "validation" );
             Check( label.Text!.Contains( "errors" ) && label.Text.Contains( "warnings" ) );

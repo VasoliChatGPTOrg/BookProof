@@ -235,8 +235,10 @@ internal sealed partial class GuiSuite
             Pump( studio.NavigateProblemAsync( duplicate ) );
             Check( studio.State.ActivePath == active && buffer.Draft == "<html>invalid pending problem draft" && studio.GlobalStatus.Text!.Contains( "pending draft" ) );
             studio.Session.UpdateDraft( buffer, source );
-            studio.Session.Project.Profile.AllowedElements.Remove( "p" );
-            studio.Session.Touch();
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = Without( profile.AllowedElements, "p" )
+            } );
             Pump( studio.NavigateProblemAsync( duplicate ) );
             Check( studio.GlobalStatus.Text!.Contains( "stale" ) );
             Execute( studio, "validation" );
@@ -253,7 +255,10 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            studio.Session.Project.Profile.AllowedElements = null!;
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = null!
+            } );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             var scope = Find<TextBlock>( studio, "StudioValidationScope" );
             var summary = Find<TextBlock>( studio, "StudioInspectorValidation" );
@@ -277,8 +282,10 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
             var scope = Find<TextBlock>( studio, "StudioValidationScope" );
             Check( scope.Text!.Contains( "original semantic audit" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r.Name == "Page marker removed" && r.Severity == "Error" ) );
-            studio.Session.Project.Profile.AllowedElements.Remove( "p" );
-            studio.Session.Touch();
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = Without( profile.AllowedElements, "p" )
+            } );
             Check( scope.Text!.Contains( "Stale results" ) && scope.Classes.Contains( "studio-validation-stale" ) );
             Execute( studio, "validation" );
             Check( !scope.Text!.Contains( "Stale results" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r.Name == "Unapproved element" && r.Value == "<p>" ) );

@@ -61,12 +61,18 @@ internal sealed partial class CoreSuite
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             var source = buffer.Draft;
             session.UpdateDraft( buffer, "<html" );
-            session.Project.Profile.AllowedElements.Remove( "p" );
+            session.ChangeValidationProfile( session.Project.Profile with
+            {
+                AllowedElements = ValidationProfile.Set( session.Project.Profile.AllowedElements.Where( name => name != "p" ) )
+            } );
             var draft = analysis.StateFor( session );
             Check( draft.Phase == ValidationPhase.Drafts && draft.PendingDrafts == 1 && draft.InvalidDrafts == 1 && draft.ProfileChanged && !draft.ContentChanged );
             session.UpdateDraft( buffer, source );
             Check( analysis.StateFor( session ).Phase == ValidationPhase.Stale );
-            session.Project.Profile.AllowedElements = null!;
+            session.ChangeValidationProfile( session.Project.Profile with
+            {
+                AllowedElements = null!
+            } );
             Check( await analysis.PrepareAsync( session.Project, session.ChangeVersion ) );
             Check( analysis.StateFor( session ).Phase == ValidationPhase.Failed && analysis.Validation.Counts == default );
         } );

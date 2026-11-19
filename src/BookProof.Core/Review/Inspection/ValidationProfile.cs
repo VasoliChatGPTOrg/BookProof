@@ -1,8 +1,11 @@
+using System.Collections.ObjectModel;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace BookProof.Core;
 
-public sealed class ValidationProfile
+/// <summary>An immutable validation profile; EditingSession replaces the whole profile so every change is versioned.</summary>
+public sealed record ValidationProfile
 {
     public void ValidateConfiguration()
     {
@@ -23,7 +26,7 @@ public sealed class ValidationProfile
         }
     }
 
-    public HashSet<string> AllowedElements { get; set; } = [
+    public IReadOnlySet<string> AllowedElements { get; init; } = Set( [
         HtmlTags.Html,
         HtmlTags.Head,
         HtmlTags.Title,
@@ -87,8 +90,8 @@ public sealed class ValidationProfile
         HtmlTags.RubyText,
         HtmlTags.RubyParenthesis,
         HtmlTags.WordBreak
-    ];
-    public HashSet<string> AllowedClasses { get; set; } = [
+    ] );
+    public IReadOnlySet<string> AllowedClasses { get; init; } = Set( [
         "title",
         "subtitle",
         "author",
@@ -113,8 +116,8 @@ public sealed class ValidationProfile
         "keep-with-footnote",
         "label",
         "block"
-    ];
-    public HashSet<string> AllowedCssProperties { get; set; } = [
+    ] );
+    public IReadOnlySet<string> AllowedCssProperties { get; init; } = Set( [
         CssProperties.FontFamily,
         CssProperties.FontSize,
         CssProperties.FontWeight,
@@ -176,10 +179,10 @@ public sealed class ValidationProfile
         CssProperties.CounterIncrement,
         CssProperties.Content,
         CssProperties.Src
-    ];
-    public HashSet<string> AllowedMetadata { get; set; } = [ "title", "creator", "contributor", "language", "identifier", "publisher", "date", "description", "subject", "rights", "source", "type", "format", "relation", "coverage", "meta", "link" ];
-    public HashSet<string> AllowedMetadataProperties { get; set; } = [ "dcterms:modified", "title-type", "file-as", "role", "belongs-to-collection", "collection-type", "group-position", "rendition:layout", "rendition:orientation", "rendition:spread" ];
-    public HashSet<string> AllowedAttributes { get; set; } = [
+    ] );
+    public IReadOnlySet<string> AllowedMetadata { get; init; } = Set( [ "title", "creator", "contributor", "language", "identifier", "publisher", "date", "description", "subject", "rights", "source", "type", "format", "relation", "coverage", "meta", "link" ] );
+    public IReadOnlySet<string> AllowedMetadataProperties { get; init; } = Set( [ "dcterms:modified", "title-type", "file-as", "role", "belongs-to-collection", "collection-type", "group-position", "rendition:layout", "rendition:orientation", "rendition:spread" ] );
+    public IReadOnlySet<string> AllowedAttributes { get; init; } = Set( [
         MarkupAttributes.Id,
         MarkupAttributes.Class,
         MarkupAttributes.Href,
@@ -218,9 +221,12 @@ public sealed class ValidationProfile
         MarkupAttributes.Style,
         MarkupAttributes.Hidden,
         MarkupAttributes.DataPage
-    ];
-    public bool AllowInlineStyles { get; set; }
-    public bool BlockExportOnErrors { get; set; } = true;
+    ] );
+    public bool AllowInlineStyles { get; init; }
+    public bool BlockExportOnErrors { get; init; } = true;
+
+    /// <summary>An ordinal name set that keeps its listed order for stable JSON and cannot be changed through the profile.</summary>
+    public static IReadOnlySet<string> Set( IEnumerable<string> names ) => new ReadOnlySet<string>( new HashSet<string>( names, StringComparer.Ordinal ) );
 
     public string ToJson() => JsonSerializer.Serialize( this, JsonOptions );
 
@@ -229,8 +235,19 @@ public sealed class ValidationProfile
     public static readonly JsonSerializerOptions JsonOptions = new()
     {
         WriteIndented = true,
-        PropertyNameCaseInsensitive = true
+        PropertyNameCaseInsensitive = true,
+        Converters = { new ProfileNameSetConverter() }
     };
+}
+
+/// <summary>Reads profile name sets as read-only ordinal sets and writes them in their listed order.</summary>
+internal sealed class ProfileNameSetConverter : JsonConverter<IReadOnlySet<string>>
+{
+    public override IReadOnlySet<string>? Read( ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options )
+        => JsonSerializer.Deserialize<string[]>( ref reader, options ) is { } names ? ValidationProfile.Set( names ) : null;
+
+    public override void Write( Utf8JsonWriter writer, IReadOnlySet<string> value, JsonSerializerOptions options )
+        => JsonSerializer.Serialize( writer, value.ToArray(), options );
 }
 
 public enum FindingLevel

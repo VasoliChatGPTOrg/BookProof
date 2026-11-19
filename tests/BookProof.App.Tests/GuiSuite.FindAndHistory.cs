@@ -49,8 +49,10 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-complete" );
             popup = studio.ActiveSourceCompletion!;
             item = popup.CompletionList.CompletionData.Single( d => d.Text == "body-text" );
-            studio.Session.Project.Profile.AllowedClasses.Add( "profile-changed" );
-            studio.Session.Touch();
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedClasses = With( profile.AllowedClasses, "profile-changed" )
+            } );
             item.Complete( editor.TextArea, new AvaloniaEdit.Document.SimpleSegment( editor.CaretOffset - 2, 2 ), EventArgs.Empty );
             Check( editor.Text == source && studio.GlobalStatus.Text!.Contains( "context changed" ) );
             studio.ActiveSourceCompletion?.Close();
@@ -480,10 +482,15 @@ internal sealed partial class GuiSuite
                 Check( value.GetProperty( "atExport" ).GetProperty( "hasUnvalidatedDrafts" ).GetBoolean() && value.GetProperty( "atExport" ).GetProperty( "unvalidatedDrafts" )[ 0 ].GetProperty( "hasSyntaxError" ).GetBoolean() && !File.ReadAllText( path ).Contains( "UNSAVED_REPORT_SECRET" ) );
             }
             Check( buffer.Draft == draft && studio.Session.ChangeVersion == version && studio.SaveLabel.Text == saveLabel && Preserved( book, baseline ) && studio.GlobalStatus.Text!.Contains( "drafts excluded" ) );
-            studio.Session.Project.Profile.AllowedClasses.Remove( "body-text" );
-            studio.Session.Touch();
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedClasses = Without( profile.AllowedClasses, "body-text" )
+            } );
             Check( studio.CreateValidationReport().AtExport.ProfileChanged && studio.CreateValidationReport().Profile.GetProperty( "AllowedClasses" ).EnumerateArray().Any( value => value.GetString() == "body-text" ) );
-            studio.Session.Project.Profile.AllowedElements = null!;
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = null!
+            } );
             Execute( studio, "validation" );
             var failed = studio.CreateValidationReport();
             Check( !failed.ValidationCompleted && failed.Failure!.Contains( "AllowedElements" ) && studio.Commands[ "report" ].All( control => control.IsEnabled ) );

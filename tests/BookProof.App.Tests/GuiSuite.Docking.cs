@@ -306,8 +306,10 @@ internal sealed partial class GuiSuite
             var problems = Find<ListBox>( studio, "StudioProblems" );
             var content = studio.ToolDock!.ContentFor( "validation" );
             Pump( studio.ChangeToolDockAsync( "float", "validation" ) );
-            studio.Session.Project.Profile.AllowedElements.Remove( "p" );
-            studio.Session.Touch();
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = Without( profile.AllowedElements, "p" )
+            } );
             Execute( studio, "validation" );
             Check( problems.ItemCount > 0 && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
             var path = Path.Combine( temp, "floating-shortcut-save.bookproof" );

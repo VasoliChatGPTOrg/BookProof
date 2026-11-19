@@ -16,7 +16,6 @@ internal sealed partial class CoreSuite
             };
             var snapshot = ValidationReportSnapshot.Capture( book, book, profile, 42, rows, validatedAt: DateTimeOffset.Parse( "2026-11-16T00:00:00+01:00" ) );
             rows.Clear();
-            profile.AllowedClasses.Clear();
             var buffer = new SourceBuffer( BookSide.Revision, "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body/></html>", false );
             buffer.Update( "<html>UNSAVED_SECRET" );
             var exported = snapshot.Export( "0.3.0.104", 43, true, true, [ buffer ], DateTimeOffset.Parse( "2026-11-16T01:00:00+01:00" ) );

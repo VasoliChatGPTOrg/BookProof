@@ -125,8 +125,10 @@ internal sealed partial class GuiSuite
                 }
                 else if ( change == "profile" )
                 {
-                    studio.Session.Project.Profile.AllowedAttributes.Add( "data-language-test" );
-                    studio.Session.Touch();
+                    ChangeProfile( studio, profile => profile with
+                    {
+                        AllowedAttributes = With( profile.AllowedAttributes, "data-language-test" )
+                    } );
                 }
                 else if ( change == "source" )
                 {
@@ -150,7 +152,10 @@ internal sealed partial class GuiSuite
             studio.LanguageDialogOverride = _ => Task.FromResult<LanguageSetting?>( null );
             Execute( studio, "element-language" );
             Check( buffer.Draft == source );
-            studio.Session.Project.Profile.AllowedAttributes.Remove( "xml:lang" );
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedAttributes = Without( profile.AllowedAttributes, "xml:lang" )
+            } );
             studio.LanguageDialogOverride = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-Latn" ) );
             Execute( studio, "element-language" );
             Check( buffer.Draft == source && studio.GlobalStatus.Text!.Contains( "profile" ) );
@@ -310,8 +315,10 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts", "undo", "redo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR corrected" ) );
             // The intentionally different baseline can produce semantic findings; this check exercises local output, not EPUB acceptance.
-            studio.Session.Project.Profile.BlockExportOnErrors = false;
-            studio.Session.Touch();
+            ChangeProfile( studio, profile => profile with
+            {
+                BlockExportOnErrors = false
+            } );
             Execute( studio, "validation" );
             var projectPath = Path.Combine( temp, "local-operations.bookproof" );
             var exportPath = Path.Combine( temp, "local-operations.epub" );

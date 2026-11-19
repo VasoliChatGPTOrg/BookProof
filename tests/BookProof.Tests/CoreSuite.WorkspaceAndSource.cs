@@ -220,7 +220,10 @@ internal sealed partial class CoreSuite
             Check( project.After.Documents[ 0 ].Dirty );
             await analysis.PrepareAsync( project, 4 );
             Check( analysis.ComparisonRuns == 3 && analysis.ValidationRuns == 3 );
-            project.Profile.AllowInlineStyles = !project.Profile.AllowInlineStyles;
+            new EditingSession( project ).ChangeValidationProfile( project.Profile with
+            {
+                AllowInlineStyles = !project.Profile.AllowInlineStyles
+            } );
             await analysis.PrepareAsync( project, 5 );
             Check( analysis.ValidationRuns == 4 );
             await analysis.PrepareAsync( project, 6, true );
@@ -464,6 +467,7 @@ internal sealed partial class CoreSuite
                 region,
                 DateTimeOffset.Parse( "2026-11-16T12:00:00Z" ),
                 TextScope.All );
+            var defaults = new ValidationProfile();
             var project = new ReviewProject
             {
                 Before = before,
@@ -479,11 +483,14 @@ internal sealed partial class CoreSuite
                 {
                     Offset = 3,
                     Anchors = [ new( marker.Key, 2 ) ]
+                },
+                Profile = defaults with
+                {
+                    AllowedClasses = ValidationProfile.Set( defaults.AllowedClasses.Append( "editorial-note" ) ),
+                    AllowedCssProperties = ValidationProfile.Set( defaults.AllowedCssProperties.Where( name => name != "letter-spacing" ) ),
+                    AllowInlineStyles = true
                 }
             };
-            project.Profile.AllowedClasses.Add( "editorial-note" );
-            project.Profile.AllowedCssProperties.Remove( "letter-spacing" );
-            project.Profile.AllowInlineStyles = true;
             var state = project.Workspace;
             state.Mode = WorkMode.Compare;
             state.ThreeWay = true;
@@ -808,8 +815,11 @@ internal sealed partial class CoreSuite
             var unknown = SourceLanguage.Preview( source, image, new( LanguageMode.Unknown ), new() );
             Check( unknown.After.Contains( "alt='Image' lang=\"\" xml:lang=\"\"/>" ) && XDocument.Parse( unknown.After ).Descendants( ns + "img" ).Single().Attribute( "lang" )!.Value == "" );
             var paragraph = SourceLanguage.Describe( source, source.IndexOf( "text", StringComparison.Ordinal ), source.IndexOf( "text", StringComparison.Ordinal ) );
-            var profile = new ValidationProfile();
-            profile.AllowedAttributes.Remove( "xml:lang" );
+            var baseline = new ValidationProfile();
+            var profile = baseline with
+            {
+                AllowedAttributes = ValidationProfile.Set( baseline.AllowedAttributes.Where( name => name != "xml:lang" ) )
+            };
             var rejected = false;
             try
             {

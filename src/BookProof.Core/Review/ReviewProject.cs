@@ -18,6 +18,7 @@ public sealed partial class ReviewProject
     private ImmutableHashSet<string> _reviewed = [];
     private Book? _before, _after;
     private ValidationProfile _profile = new();
+    private WorkspaceState _workspace = new();
 
     public string? CompatibilitySourcePath { get; private set; }
 
@@ -112,7 +113,13 @@ public sealed partial class ReviewProject
         init => _reviewed = value;
     }
 
-    public WorkspaceState Workspace { get; set; } = new();
+    /// <summary>Saved workspace state, replaced only when a session adopts its own state or a project restores saved settings.</summary>
+    public WorkspaceState Workspace
+    {
+        get => _workspace;
+        init => _workspace = value;
+    }
+
     public List<string> LoadWarnings { get; } = [];
 
     internal bool RemovePdfRegion( string sourceHash, int page ) => Replace( ref _pdfRegions, _pdfRegions.RemoveAll( region => region.SourceHash == sourceHash && region.Page == page ) );
@@ -152,6 +159,8 @@ public sealed partial class ReviewProject
     }
 
     internal void ReplaceProfile( ValidationProfile profile ) => _profile = profile;
+
+    internal void ReplaceWorkspace( WorkspaceState workspace ) => _workspace = workspace;
 
     internal void ReplacePdf( ImmutableArray<byte> content, string? name, int page )
     {

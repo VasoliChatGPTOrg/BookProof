@@ -327,11 +327,16 @@ internal sealed partial class GuiSuite
             Execute( studio, "export" );
             Check( studio.State.ActivePath == "second.xhtml" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "<p id='export-duplicate'>" && studio.GlobalStatus.Text!.Contains( "Export blocked" ) && studio.GlobalStatus.Text.Contains( "No files were written" ) );
             Check( Find<ComboBox>( studio, "StudioProblemFilter" ).SelectedIndex == 1 && Find<ListBox>( studio, "StudioProblems" ).SelectedItem is InspectionRow { Severity: "Error" } );
-            studio.Session.Project.Profile.AllowedElements.Remove( "p" );
-            studio.Session.Touch();
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = Without( profile.AllowedElements, "p" )
+            } );
             Execute( studio, "export" );
             Check( studio.GlobalStatus.Text!.Contains( "stale" ) && studio.GlobalStatus.Text.Contains( "No files were written" ) );
-            studio.Session.Project.Profile.AllowedElements = null!;
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = null!
+            } );
             Execute( studio, "validation", "export" );
             Check( studio.GlobalStatus.Text!.Contains( "Validation failed" ) && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && !studio.Session.HasDrafts );
             studio.Session.ChangeValidationProfile( new ValidationProfile

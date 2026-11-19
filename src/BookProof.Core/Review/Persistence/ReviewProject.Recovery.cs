@@ -35,7 +35,7 @@ public sealed partial class ReviewProject
             project.LoadWarnings.Add( ErrorText.InvalidWorkspaceSettings );
         }
 
-        project.Workspace = WorkspaceState.Restore( saved, project.Before, project.After, !project.PdfContent.IsDefault );
+        project.ReplaceWorkspace( WorkspaceState.Restore( saved, project.Before, project.After, !project.PdfContent.IsDefault ) );
         if ( project.LoadWarnings.Count > 0 )
         {
             project.CompatibilitySourcePath = OutputFile.ResolveLinks( Path.GetFullPath( path ) );
