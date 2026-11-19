@@ -2,7 +2,7 @@
 
 | Item | Current state |
 |---|---|
-| Features | At the GitHub migration, 132 of 192 design tasks were complete. The [epics](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic) track live progress. Next checkpoint 141. |
+| Features | At the GitHub migration, 132 of 192 design tasks were complete. GitHub [verified all 192 parent links](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44548785395/job/135646523773). The [epics](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic) track live progress. Next checkpoint 141. |
 | Verified source | `d91f737` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
