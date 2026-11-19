@@ -189,7 +189,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = StartupDemo();
-            Execute( studio, "sync-manual" );
+            Execute( studio, "mode-compare", "sync-manual" );
             Avalonia.Media.Color? previousBackground = null;
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
