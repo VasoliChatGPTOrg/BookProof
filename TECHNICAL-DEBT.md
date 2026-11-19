@@ -47,14 +47,14 @@ coordinates owners. Each step is marked when its commit passes GitHub:
 
 | Step | Owner to extract | State |
 | --- | --- | --- |
-| Core | `SourceBuffer` in its own file and the undo/redo snapshot history out of `EditingSession` | Open |
-| PDF | Fit-width, fit-page and manual zoom policy out of the window | Open |
-| Shell | Region hit-testing and floating windows out of `DockWorkspace` | Open |
-| Navigation | Sync target choice and mapping out of `SynchronizeAsync` | Open |
-| Files | Save, export and replacement availability and blocking-issue rules | Open |
-| Review | Find result rows and status composition | Open |
-| Editing | Code context menu construction and enabling | Open |
-| Documents | Named stages for the context update fan-out | Open |
+| Core | `SourceBuffer` in its own file; drafts and undo/redo in their own session parts sharing one revision commit; the session stays the single mutation boundary | `689197b`, verification pending |
+| PDF | `PdfZoom` owns fit-width, fit-page and manual zoom steps | `0b12b64`, verification pending |
+| Shell | `DockDropTargets` owns drop regions and insertion; `FloatingToolWindow` owns a floating pane | `850b122`, verification pending |
+| Navigation | `SyncPlanner` maps the leader to the group and the PDF page | `a25b719`, verification pending |
+| Files | `FileCommandRules` owns Save, Export and report availability and the blocking issue | `c1d174b`, verification pending |
+| Review | `FindResults` owns result rows, locations and status lines | `cdcfcca`, verification pending |
+| Editing | `SourceContextMenu` owns the Code menu, its enabling and command dispatch | `dee1118`, verification pending |
+| Documents | Already a named coordinator: `RefreshDocumentCommands` lists the dependent updates and `DocumentStatusText` owns the status text | No change needed |
 
 | Area | Files | Open coupling |
 | --- | --- | --- |
