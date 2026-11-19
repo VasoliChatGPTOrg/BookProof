@@ -11,24 +11,26 @@ StudioWindow still coordinates multiple lifecycles across partials.
 | UI | A command binding owns execution and availability; startup verification checks every catalog entry and placed command control. Workspace tabs are selected by identity, not position. Pane headers share their renderer lifetime. Document tabs retain their UI controls across refreshes and reordering. The PDF pane uses the project viewport state. File writes share lock and completion handling. |
 | Appearance | Themes own the primary workspace and Inspector metrics. Native Design uses canonical CSS properties. Comparison decoration remains in the view. |
 | Diagnostics | Localized finding details use the same resource templates as invariant JSON fields. Crash reporting retains application-directory and user-data fallback paths. |
+| Organization | Core folders group files by responsibility inside one `BookProof.Core` domain namespace; only Markup and Localization have their own. This is deliberate: namespaces do not change accessibility, `Book` declares its editing members in the Editing folder, and the desktop would import every folder namespace again. Long Core routines are split into completion, layout, comparison, reference, replacement, location and restore phases. |
 
 ## Measurements
 
 | Application metric | Original `9c505b3` | Target baseline `b83bfb6` | Current |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 216,843 | 224,699 |
-| C# syntax tokens | 159,342 | 185,423 | 188,815 |
-| Nonblank source/data lines | 10,537 | 29,038 | 30,155 |
+| Syntax tokens | 162,485 | 216,843 | 225,996 |
+| C# syntax tokens | 159,342 | 185,423 | 190,112 |
+| Nonblank source/data lines | 10,537 | 29,038 | 30,294 |
 | Tokens per nonblank line | 15.42 | 7.47 | 7.47 |
 | 95th percentile tokens per code line | 46 | 24 | 23 |
-| Code lines above 40 tokens | 769 | 177 | 173 |
+| Code lines above 40 tokens | 769 | 177 | 170 |
 
 The size target is at most 173,474 syntax tokens, 20% below the
 `b83bfb6` measurement. Compared with `8e6b107`, typed tab identities,
 confirmation choices, command placement verification, PDF request
 cancellation, session-owned PDF annotations, options, review state and scan
-replacement, named language tag rules and the split language dialog added
-1,107 C# and 19 resource tokens, 1,126 in total, and 253 nonblank lines. Rerun
+replacement, named language tag rules, the split language dialog and seven
+split Core routines added 2,404 C# and 19 resource tokens, 2,423 in total,
+and 392 nonblank lines. Rerun
 `python3 scripts/measure_codebase.py --baseline 8e6b107` to reproduce the
 pass comparison.
 [CLEANUP.md](CLEANUP.md)

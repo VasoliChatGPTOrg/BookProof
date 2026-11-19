@@ -2,21 +2,20 @@
 
 ## Current status
 
-Verified source `b842f5e`. This register lists only open debt. Resolved items
+Verified source `18692ba`. This register lists only open debt. Resolved items
 and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
 
-Five of the original 15 items remain: four are reduced and the size target is
-open. TD-02 through TD-08, TD-10, TD-11 and TD-15 are resolved.
+Four of the original 15 items remain: three are reduced and the size target
+is open. TD-02 through TD-08, TD-10, TD-11, TD-14 and TD-15 are resolved.
 
 | ID | Status | Remaining work |
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,444 nonblank lines. |
 | TD-09 | Reduced | Live DOM, the settable books and validation profile on ReviewProject, and the mutable persisted workspace records remain. |
 | TD-12 | Reduced | Full visual sign-off against M08 needs a person; four dark captures still differ by 2 to 79 pixels per image. |
-| TD-13 | Open | 224,699 application syntax tokens at `b842f5e` against the target of at most 173,474, so 51,225 must be removed. |
-| TD-14 | Reduced | Four long Core methods still combine several grammar or comparison cases, and most Core files share one namespace. |
+| TD-13 | Open | 225,996 application syntax tokens at `18692ba` against the target of at most 173,474, so 52,522 must be removed. |
 
 ## Open findings
 
@@ -69,10 +68,3 @@ count. Measure actual removal of duplicated behavior, simpler branches and
 methods split along responsibility boundaries; identifier length, moving data
 to resources and minification do not count. Reproduce with
 `python3 scripts/measure_codebase.py --baseline b83bfb6`.
-
-### TD-14 Language and organization cleanup
-
-| Finding | Location |
-| --- | --- |
-| `Suggest` (206 lines), `Analyze` (151), `CompareSemantics` (128) and `HtmlReference` (108) combine several grammar or comparison cases each. | [SourceCompletion](src/BookProof.Core/Source/SourceCompletion.cs), [SourceLayout](src/BookProof.Core/Source/SourceLayout.cs), [Inspector.Comparison](src/BookProof.Core/Review/Inspection/Inspector.Comparison.cs), [SourceNavigation](src/BookProof.Core/Source/SourceNavigation.cs) |
-| Core folders are grouped physically, but 60 Core files share the `BookProof.Core` namespace; only Markup and Localization have their own. | [src/BookProof.Core](src/BookProof.Core) |
