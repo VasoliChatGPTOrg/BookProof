@@ -252,7 +252,7 @@ internal sealed record BookPaneHeader( Border Heading, TextBlock File, TextBlock
 {
     internal void Show( Book book, BookSide side, string path, bool active, SourceBuffer? buffer )
     {
-        var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || book.FindDocument( path ) is null );
+        var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || !book.CanEditSource( path ) );
         if ( Icon is not null )
         {
             Icon.Data = IconGeometry( readOnly ? "lock" : "edit" );

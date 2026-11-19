@@ -80,7 +80,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             Validation,
             OriginalPages )
         {
-            Drafts = [ .. buffers.Select( buffer => new DraftSource( buffer.Path, buffer.Draft ) ) ]
+            Drafts = [ .. buffers.Select( buffer => new TextResourceEdit( buffer.Path, buffer.Draft ) ) ]
         };
         await _worker.WaitAsync( ct );
         AnalysisOutput output;
@@ -101,8 +101,6 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             return null;
         return new( version, output.Comparison, output.Validation );
     }
-
-    private sealed record DraftSource( string Path, string Source );
 
     public async Task<bool> PrepareAsync( ReviewProject project, long version, bool forceValidation = false, CancellationToken ct = default )
     {
@@ -180,7 +178,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         ValidationCheck PriorValidation,
         IReadOnlyList<PageMarker> PriorPages )
     {
-        internal ImmutableArray<DraftSource> Drafts { get; init; } = [];
+        internal ImmutableArray<TextResourceEdit> Drafts { get; init; } = [];
     }
 
     private sealed record AnalysisOutput( Comparison? Comparison, ValidationCheck Validation, IReadOnlyList<PageMarker> Pages );
@@ -191,10 +189,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         var after = input.Revision is { } revision ? await revision.RestoreAsync( cancellationToken ).ConfigureAwait( false ) : null;
         if ( after is not null )
         {
-            foreach ( var draft in input.Drafts )
-            {
-                await after.ReplaceDocumentSourceAsync( draft.Path, draft.Source, cancellationToken ).ConfigureAwait( false );
-            }
+            after = await after.ApplyTextSourcesAsync( input.Drafts, cancellationToken ).ConfigureAwait( false );
         }
         var comparison = input.PriorComparison;
         if ( input.Compare )

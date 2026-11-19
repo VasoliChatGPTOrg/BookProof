@@ -13,6 +13,8 @@ public sealed partial class Book
 {
     public IEnumerable<string> StylesheetPaths => Resources.Keys.Where( path => path.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) );
 
+    public bool CanEditSource( string path ) => FindResource( path ) is { } resource && ( resource.IsContent || IsEpub && resource.IsText );
+
     private sealed record ManifestCatalog( string Path, ImmutableArray<byte> Package, ImmutableDictionary<string, string> Types );
 
     private ManifestCatalog? _manifestCatalog;

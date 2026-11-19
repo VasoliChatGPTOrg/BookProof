@@ -60,6 +60,7 @@ internal sealed partial class GuiSuite : IDisposable
         Synchronization();
         PdfNavigation();
         Editing();
+        ResourceEditing();
         FindAndHistory();
         Docking();
         IdentityAndLayouts();

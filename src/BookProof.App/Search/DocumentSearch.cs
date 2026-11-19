@@ -37,7 +37,7 @@ internal sealed class DocumentSearch
                     resources[ side ] = book.Resources.Snapshot();
                 }
 
-                inputs.Add( new( side, path, buffer?.Draft ?? document?.Serialize() ?? Book.Decode( book.Resources[ path ] ), side == BookSide.Original || document is null )
+                inputs.Add( new( side, path, buffer?.Draft ?? book.GetResourceSource( path ), !session.CanEditSource( side, path ) )
                 {
                     RequireXhtml = book.IsEpub && document is not null
                 } );

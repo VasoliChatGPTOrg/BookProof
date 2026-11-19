@@ -21,6 +21,49 @@ public sealed partial class Book
     public string GetDocumentSource( string path ) => FindDocument( path )?.Serialize()
         ?? throw new InvalidOperationException( ErrorText.SelectAnHTMLXHTMLContentDocument );
 
+    public string GetResourceSource( string path ) => FindDocument( path )?.Serialize() ?? Decode( Resources[ path ] );
+
+    internal async Task<Book> ApplyTextSourcesAsync( IEnumerable<TextResourceEdit> edits, CancellationToken ct )
+    {
+        var reload = false;
+        var reloadMetadata = false;
+        foreach ( var edit in edits )
+        {
+            ct.ThrowIfCancellationRequested();
+            try
+            {
+                if ( FindDocument( edit.Path ) is not null )
+                {
+                    await ReplaceDocumentSourceAsync( edit.Path, edit.Source, ct ).ConfigureAwait( false );
+                    continue;
+                }
+                var resource = GetResource( edit.Path );
+                if ( !IsEpub || !resource.IsText )
+                {
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.ThisResourceIsReadOnly, edit.Path ) );
+                }
+                var syntax = ResourceSource.SyntaxFor( resource );
+                if ( ResourceSource.Diagnose( edit.Source, syntax ) is { } diagnostic )
+                {
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message ) );
+                }
+                var source = syntax == ResourceSyntax.Xml ? XmlSyntax.NormalizeEncoding( edit.Source ) : edit.Source;
+                if ( Encoding.UTF8.GetByteCount( source ) > MaximumResourceBytes )
+                {
+                    throw new InvalidDataException( ErrorText.DocumentExceedsThe64MiBLimit );
+                }
+                Resources[ edit.Path ] = [ .. Encoding.UTF8.GetBytes( source ) ];
+                reload = true;
+                reloadMetadata |= edit.Path == PackagePath || edit.Path == EpubFormat.ContainerPath;
+            }
+            catch ( Exception error ) when ( error is System.Xml.XmlException or InvalidDataException )
+            {
+                throw new InvalidDataException( ErrorText.Format( ErrorText.Message, edit.Path, error.Message ), error );
+            }
+        }
+        return reload ? await BookSnapshot.Capture( this, ct ).RestoreAsync( ct, preserveMetadata: !reloadMetadata ).ConfigureAwait( false ) : this;
+    }
+
     /// <summary>Replace one document only after parsing succeeds. Other archive resources stay byte-identical.</summary>
     public async Task ReplaceDocumentSourceAsync( string path, string source, CancellationToken ct = default )
     {
@@ -42,7 +85,7 @@ public sealed partial class Book
             }
         }
         // The editor buffer is Unicode; its exported bytes are always UTF-8.
-        source = Regex.Replace( source, @"(<\?xml\b[^>]*\bencoding\s*=\s*['""])[^'""]+", "${1}utf-8", RegexOptions.IgnoreCase );
+        source = XmlSyntax.NormalizeEncoding( source );
         source = Regex.Replace( source, @"(<meta\b[^>]*\bcharset\s*=\s*['""]?)[a-zA-Z0-9_-]+", "${1}utf-8", RegexOptions.IgnoreCase );
         var replacement = await ParseContentAsync( path, source, ct );
         AttachStyles( replacement, ct );

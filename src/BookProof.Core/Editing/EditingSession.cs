@@ -42,6 +42,8 @@ public sealed partial class EditingSession
     public SourceBuffer? FindBuffer( BookSide side, string? path ) =>
         path is null ? null : Buffers.FirstOrDefault( buffer => buffer.Side == side && buffer.Path == path );
 
+    public bool CanEditSource( BookSide side, string path ) => side == BookSide.Revision && BookFor( side )?.CanEditSource( path ) == true;
+
     public void SetBook( BookSide side, Book book )
     {
         if ( HasDrafts && !CanAttachWithoutReplacement( side ) )
@@ -109,9 +111,13 @@ public sealed partial class EditingSession
         }
 
         var document = book.FindDocument( path );
-        var editable = side == BookSide.Revision && document is not null;
-        var buffer = new SourceBuffer( side, path, document?.Serialize() ?? Book.Decode( bytes ), !editable );
+        var resource = book.GetResource( path );
+        var buffer = new SourceBuffer( side, path, document?.Serialize() ?? Book.Decode( bytes ), !CanEditSource( side, path ) );
         buffer.Inspect( book.IsEpub && document is not null );
+        if ( document is null && resource.IsText )
+        {
+            buffer.InspectResource( resource );
+        }
         _buffers.Add( buffer );
         buffer.Changed += OnBufferChanged;
         return buffer;

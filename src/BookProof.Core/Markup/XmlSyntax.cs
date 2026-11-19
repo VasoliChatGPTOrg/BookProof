@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace BookProof.Core.Markup;
 
 /// <summary>Lexical XML markers shared by tolerant source scanners; parsers keep their own exact rules.</summary>
@@ -11,6 +13,9 @@ internal static class XmlSyntax
     internal const string ProcessingInstructionEnd = "?>";
     internal const string DeclarationStart = "<!";
     internal const string Utf8Declaration = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
+
+    internal static string NormalizeEncoding( string source ) => Regex.Replace( source,
+        @"(<\?xml\b[^>]*\bencoding\s*=\s*['""])[^'""]+", "${1}utf-8", RegexOptions.IgnoreCase );
 
     internal static string EscapeText( string value ) => value
         .Replace( "&", "&amp;", StringComparison.Ordinal )

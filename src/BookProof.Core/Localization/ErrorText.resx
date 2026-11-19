@@ -120,6 +120,15 @@
   <data name="DesignMarkupRequiresCodeEditing" xml:space="preserve">
     <value>Edit this paragraph in Code to preserve its XHTML markup.</value>
   </data>
+  <data name="CssSyntaxRule" xml:space="preserve">
+    <value>CSS syntax</value>
+  </data>
+  <data name="InvalidCssSyntax" xml:space="preserve">
+    <value>Invalid CSS syntax.</value>
+  </data>
+  <data name="XmlSyntaxRule" xml:space="preserve">
+    <value>XML syntax</value>
+  </data>
   <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
     <value>Document exceeds the 64 MiB limit.</value>
   </data>

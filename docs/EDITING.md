@@ -3,9 +3,12 @@
 ## Source and Design
 
 Code uses AvaloniaEdit; Design edits linked book paragraphs. Split shares one
-draft and Undo history. Original sources and non-content resources are read-only;
-writable revision XHTML can be edited. Invalid drafts retain exact source and the
-last valid preview. Ctrl/Cmd+Enter applies valid drafts; view changes do not apply
+draft and Undo history. Revision XHTML, CSS and textual EPUB resources can be
+edited. Original sources and binary resources remain read-only. XML requires
+well-formed syntax, CSS reports parser diagnostics, and applying package edits
+must successfully reload the EPUB. Applying resource drafts refreshes linked
+styles and package metadata in one Undo transaction. Invalid drafts retain exact
+source and the last valid preview. Ctrl/Cmd+Enter applies valid drafts; view changes do not apply
 them. Undo/Redo targets the active draft first; committed transactions require
 pending drafts to be resolved. Cross-file Find replacement is one transaction.
 
@@ -102,7 +105,7 @@ source ownership, focus, drafts and directional selections.
 
 Changes search respects the visible review filter. Source results navigate exact
 UTF-16 ranges in Code; rendered results use semantic locations and map only exact
-supported source ranges. Replacement previews captured matches, validates XHTML
+supported source ranges. Replacement previews captured matches, validates resource syntax
 and rejects stale contexts; read-only originals are never replacement targets.
 Replace all remains bounded, atomic and undoable. Hidden/floating Find refreshes
 on source changes and project replacement, including identical paths/version counts.

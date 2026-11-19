@@ -1,0 +1,56 @@
+using System.Xml;
+using System.Xml.Linq;
+using AngleSharp.Css.Parser;
+
+namespace BookProof.Core;
+
+internal enum ResourceSyntax
+{
+    PlainText, Xml, Css
+}
+
+internal sealed record TextResourceEdit( string Path, string Source );
+
+/// <summary>Validates editable non-content resources while retaining their exact source.</summary>
+internal static class ResourceSource
+{
+    internal static ResourceSyntax SyntaxFor( BookResource resource ) => resource.Group == ResourceGroup.Styles ? ResourceSyntax.Css :
+        resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ? ResourceSyntax.Xml : ResourceSyntax.PlainText;
+
+    internal static SourceDiagnostic? Diagnose( string source, ResourceSyntax syntax )
+    {
+        if ( syntax == ResourceSyntax.Css )
+            return CssDiagnostic( source );
+        if ( syntax == ResourceSyntax.Xml )
+        {
+            try
+            {
+                using var reader = SourceText.ReadXml( source );
+                XDocument.Load( reader );
+            }
+            catch ( XmlException error )
+            {
+                return SourceDiagnostic.At( source, error.LineNumber, error.LinePosition, ErrorText.XmlSyntaxRule, error.Message );
+            }
+        }
+        return null;
+    }
+
+    private static SourceDiagnostic? CssDiagnostic( string source )
+    {
+        SourceDiagnostic? diagnostic = null;
+        var parser = new CssParser( new CssParserOptions
+        {
+            IsIncludingUnknownDeclarations = true,
+            IsIncludingUnknownRules = true
+        } );
+        parser.Error += ( _, error ) =>
+        {
+            if ( diagnostic is not null || error.Code is CssParseError.UnknownAtRule or CssParseError.UnknownDeclarationName or CssParseError.InvalidValue )
+                return;
+            diagnostic = SourceDiagnostic.At( source, error.Position.Line, error.Position.Column, ErrorText.CssSyntaxRule, ErrorText.InvalidCssSyntax );
+        };
+        parser.ParseStyleSheet( source );
+        return diagnostic;
+    }
+}

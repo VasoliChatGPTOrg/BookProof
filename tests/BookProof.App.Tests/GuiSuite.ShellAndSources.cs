@@ -329,11 +329,12 @@ internal sealed partial class GuiSuite
             nav.Discard();
             main.Discard();
         } );
-        Test( "Original and non-content resources open read only",
+        Test( "Original and binary sources stay read only while Revision package XML is editable",
             () =>
         {
             Check( window.Session.Open( BookSide.Original, "original.html" ).ReadOnly );
-            Check( window.Session.Open( BookSide.Revision, "book.opf" ).ReadOnly );
+            Check( !window.Session.Open( BookSide.Revision, "book.opf" ).ReadOnly );
+            Check( window.Session.Open( BookSide.Revision, "mimetype" ).ReadOnly );
         } );
         Test( "Docking component preserves editor content and forwards shortcuts",
             () =>

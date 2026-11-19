@@ -1,5 +1,3 @@
-using System.Xml;
-
 namespace BookProof.Core;
 
 /// <summary>Draft updates, draft application and change correction as revision transactions.</summary>
@@ -27,27 +25,18 @@ public sealed partial class EditingSession
         var revision = BookRevision.Capture( after );
         var snapshot = Capture( after, ct );
         var inputs = modified.Select( entry =>
-            ( Path: entry.Buffer.Path, entry.Draft, MatchesBaseline: after.GetDocumentSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
+            ( Path: entry.Buffer.Path, entry.Draft, MatchesBaseline: after.Resources.ContainsKey( entry.Buffer.Path ) && after.GetResourceSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
         var staged = await Task.Run( async () =>
         {
             var book = await snapshot.Book.RestoreAsync( ct ).ConfigureAwait( false );
-            foreach ( var ( path, source, matchesBaseline ) in inputs )
+            foreach ( var input in inputs )
             {
-                if ( !matchesBaseline )
+                if ( !input.MatchesBaseline )
                 {
-                    throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictInReloadOrDiscardTheDraft, path ) );
-                }
-                try
-                {
-                    await book.ReplaceDocumentSourceAsync( path, source, ct ).ConfigureAwait( false );
-                }
-                catch ( Exception ex ) when ( ex is XmlException or InvalidDataException )
-                {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.Message, path, ex.Message ), ex );
+                    throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictInReloadOrDiscardTheDraft, input.Path ) );
                 }
             }
-
-            return book;
+            return await book.ApplyTextSourcesAsync( inputs.Select( input => new TextResourceEdit( input.Path, input.Draft ) ), ct ).ConfigureAwait( false );
         },
             ct ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding );
 
@@ -61,7 +50,7 @@ public sealed partial class EditingSession
         {
             foreach ( var buffer in modified )
             {
-                buffer.Buffer.CommitBaseline( staged.GetDocumentSource( buffer.Buffer.Path ), buffer.Revision );
+                buffer.Buffer.CommitBaseline( staged.GetResourceSource( buffer.Buffer.Path ), buffer.Revision );
             }
         } );
     }
@@ -123,9 +112,9 @@ public sealed partial class EditingSession
         {
             foreach ( var buffer in Buffers.Where( b => !b.Modified && b.Side == BookSide.Revision ) )
             {
-                if ( Project.After?.Resources.TryGetValue( buffer.Path, out var bytes ) == true )
+                if ( Project.After?.FindResource( buffer.Path ) is { IsText: true } )
                 {
-                    buffer.Accept( Project.After.FindDocument( buffer.Path )?.Serialize() ?? Book.Decode( bytes ) );
+                    buffer.Accept( Project.After.GetResourceSource( buffer.Path ) );
                 }
             }
         } );
