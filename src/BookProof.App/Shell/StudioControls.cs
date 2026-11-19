@@ -14,7 +14,12 @@ internal sealed record ViewChoice<T>( T Value, string Caption )
 
 internal static class StudioControls
 {
+    /// <summary>Pointer travel, in device-independent pixels, before a press becomes a drag.</summary>
+    private const double DragThreshold = 8;
+
     private static readonly Lazy<IReadOnlyDictionary<string, StreamGeometry>> IconGeometries = new( ReadIcons );
+
+    internal static bool ExceedsDragThreshold( Point origin, Point current ) => Math.Abs( current.X - origin.X ) + Math.Abs( current.Y - origin.Y ) > DragThreshold;
 
     internal static string SideCaption( BookSide side ) => side == BookSide.Original ? UiText.Original : UiText.Revision;
 

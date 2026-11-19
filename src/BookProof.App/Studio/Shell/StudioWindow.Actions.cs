@@ -356,7 +356,7 @@ public sealed partial class StudioWindow
         await RefreshLiveAsync();
         SaveLabel.Text = UiText.Demo;
         GlobalStatus.Text = UiText.DemoLoadedLocalProcessing;
-        Ribbon.SelectedIndex = 3;
+        SelectRibbonTab( StudioRibbonTab.Compare );
     }
 
     private async Task<bool> ConfirmLiveReplacementAsync()

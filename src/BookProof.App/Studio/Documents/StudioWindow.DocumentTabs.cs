@@ -265,7 +265,7 @@ public sealed partial class StudioWindow
             if ( start is not { } origin )
                 return;
             var point = e.GetPosition( DocumentTabs );
-            dragging |= Math.Abs( point.X - origin.X ) + Math.Abs( point.Y - origin.Y ) > 8;
+            dragging |= ExceedsDragThreshold( origin, point );
             tab.Classes.Set( "studio-tab-dragging", dragging );
         };
         handle.PointerReleased += async ( _, e ) =>

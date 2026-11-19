@@ -6,6 +6,9 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    /// <summary>Reading probes sit slightly below the top edge so a partly hidden first line is skipped.</summary>
+    private const double ReadingProbeFraction = .1;
+
     private bool _restoringLocations, _focusRestoredDocument, _capturingWorkspaceReading;
     private readonly Dictionary<( BookSide Side, EditorView Renderer ), int> _pendingViewportReads = [];
     private readonly HashSet<BookSide> _bookRevealReads = [];
@@ -185,7 +188,7 @@ public sealed partial class StudioWindow
             x += Math.Max( 0, outer.Offset.X - origin.X );
         }
 
-        var hit = editor.TextArea.TextView.GetPosition( new Point( x, offset + height * .1 ) );
+        var hit = editor.TextArea.TextView.GetPosition( new Point( x, offset + height * ReadingProbeFraction ) );
         var raw = hit is { } position && position.Line == line ? editor.Document.GetOffset( position.Line, position.Column ) : sourceLine.Offset;
         var sourceLocation = SourceLocation( buffer, raw );
         if ( sourceLocation.BlockIndex is null && buffer.Error is null && Session.BookFor( side )?.FindDocument( buffer.Path ) is not null )

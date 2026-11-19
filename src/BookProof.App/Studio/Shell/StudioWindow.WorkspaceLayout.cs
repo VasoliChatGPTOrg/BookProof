@@ -11,11 +11,8 @@ public sealed partial class StudioWindow
 
     private TabControl? _rightDockTabs;
     private bool _dockBottomCollapsed;
-    private int _lastNavigatorTool, _lastBottomTool;
-    private static readonly string[] NavigatorToolIds = ToolIds( ToolDockRegion.Left );
-    private static readonly string[] BottomToolIds = ToolIds( ToolDockRegion.Bottom );
-
-    private static string[] ToolIds( ToolDockRegion region ) => Defaults.Where( pane => pane.Region == region ).Select( pane => pane.Id ).ToArray();
+    private NavigatorTool _lastNavigatorTool;
+    private BottomTool _lastBottomTool;
 
     private static string ToolTitle( string id ) => id switch
     {
@@ -51,13 +48,15 @@ public sealed partial class StudioWindow
         var panes = new List<( string Id, string Title, TabItem Tab, DockRegion Region )>();
         for ( var index = 0; index < navTabs.Length; index ++ )
         {
-            panes.Add( ( NavigatorToolIds[ index ], ToolTitle( NavigatorToolIds[ index ] ), navTabs[ index ], DockRegion.Left ) );
+            var id = WorkspaceTabs.PaneId( ( NavigatorTool ) index );
+            panes.Add( ( id, ToolTitle( id ), navTabs[ index ], DockRegion.Left ) );
         }
 
         panes.Add( ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ) );
         for ( var index = 0; index < bottomTabs.Length; index ++ )
         {
-            panes.Add( ( BottomToolIds[ index ], ToolTitle( BottomToolIds[ index ] ), bottomTabs[ index ], DockRegion.Bottom ) );
+            var id = WorkspaceTabs.PaneId( ( BottomTool ) index );
+            panes.Add( ( id, ToolTitle( id ), bottomTabs[ index ], DockRegion.Bottom ) );
         }
 
         ToolDock = new DockWorkspace( this,
@@ -79,11 +78,11 @@ public sealed partial class StudioWindow
         },
             panes.ToArray() );
         ToolDock.CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument;
-        _lastNavigatorTool = State.Mode == WorkMode.Edit ? 1 : 0;
-        _lastBottomTool = State.Mode == WorkMode.Edit ? 1 : 0;
-        ToolDock.Show( NavigatorToolIds[ _lastNavigatorTool ], false );
+        _lastNavigatorTool = WorkspaceTabs.DefaultNavigator( State.Mode );
+        _lastBottomTool = WorkspaceTabs.DefaultBottom( State.Mode );
+        ToolDock.Show( WorkspaceTabs.PaneId( _lastNavigatorTool ), false );
         ToolDock.Show( InspectorPane, false );
-        ToolDock.Show( BottomToolIds[ _lastBottomTool ], false );
+        ToolDock.Show( WorkspaceTabs.PaneId( _lastBottomTool ), false );
         ToolDock.LayoutChanged += UpdateDockRegions;
         ToolDock.LayoutChanging += BeginDockReadingScope;
         ToolDock.LayoutMutationCompleted += EndDockReadingScope;
@@ -121,26 +120,24 @@ public sealed partial class StudioWindow
         StartDockScreenTracking();
     }
 
-    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && _toolTabsControl.SelectedIndex == 2 );
+    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && _toolTabsControl.SelectedIndex == ( int ) BottomTool.Find );
 
-    private void SelectNavigatorTool( int index ) => SelectToolPane( NavigatorToolIds[ Math.Clamp( index, 0, NavigatorToolIds.Length - 1 ) ], false );
+    private void SelectNavigatorTool( NavigatorTool tool ) => SelectToolPane( WorkspaceTabs.PaneId( tool ), false );
 
-    private void SelectBottomTool( int index ) => SelectToolPane( BottomToolIds[ Math.Clamp( index, 0, BottomToolIds.Length - 1 ) ], false );
+    private void SelectBottomTool( BottomTool tool ) => SelectToolPane( WorkspaceTabs.PaneId( tool ), false );
 
     private void SelectToolPane( string id, bool activate = true )
     {
         if ( ToolDock is null )
         {
-            var nav = Array.IndexOf( NavigatorToolIds, id );
-            if ( nav >= 0 )
+            if ( WorkspaceTabs.NavigatorFor( id ) is { } navigator )
             {
-                _navigatorControl.SelectedIndex = nav;
+                _navigatorControl.SelectedIndex = ( int ) navigator;
             }
 
-            var bottom = Array.IndexOf( BottomToolIds, id );
-            if ( bottom >= 0 )
+            if ( WorkspaceTabs.BottomFor( id ) is { } bottom )
             {
-                _toolTabsControl.SelectedIndex = bottom;
+                _toolTabsControl.SelectedIndex = ( int ) bottom;
             }
 
             return;
@@ -172,16 +169,14 @@ public sealed partial class StudioWindow
         if ( ToolDock is null || _restoringDockLayout )
             return;
         var selected = ToolDock.LastSelectedId;
-        var nav = Array.IndexOf( NavigatorToolIds, selected );
-        var tool = Array.IndexOf( BottomToolIds, selected );
-        if ( nav >= 0 )
+        if ( WorkspaceTabs.NavigatorFor( selected ) is { } navigator )
         {
-            _lastNavigatorTool = nav;
+            _lastNavigatorTool = navigator;
         }
 
-        if ( tool >= 0 )
+        if ( WorkspaceTabs.BottomFor( selected ) is { } bottom )
         {
-            _lastBottomTool = tool;
+            _lastBottomTool = bottom;
         }
 
         _rightDockTabs?.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
@@ -407,13 +402,13 @@ public sealed partial class StudioWindow
         double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
         var result = WorkspaceToolLayout.Normalize( new()
         {
-            NavigatorWidth = Width( 0, _navigatorPanelWidth, 260 ),
-            InspectorWidth = Width( 4, _inspectorPanelWidth, 250 ),
+            NavigatorWidth = Width( 0, _navigatorPanelWidth, WorkspaceToolLayout.DefaultNavigatorWidth ),
+            InspectorWidth = Width( 4, _inspectorPanelWidth, WorkspaceToolLayout.DefaultInspectorWidth ),
             BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
             BottomVisible = BottomHost.IsVisible,
-            NavigatorTab = ToolDock is null ? _navigatorControl.SelectedIndex : _lastNavigatorTool,
-            InspectorTab = _inspectorTabsControl.SelectedIndex,
-            ToolTab = ToolDock is null ? _toolTabsControl.SelectedIndex : _lastBottomTool
+            NavigatorTab = ToolDock is null ? ( NavigatorTool ) _navigatorControl.SelectedIndex : _lastNavigatorTool,
+            InspectorTab = ( InspectorTab ) _inspectorTabsControl.SelectedIndex,
+            ToolTab = ToolDock is null ? ( BottomTool ) _toolTabsControl.SelectedIndex : _lastBottomTool
         } );
         if ( !_restoringToolLayout )
         {
@@ -427,8 +422,8 @@ public sealed partial class StudioWindow
     {
         var tools = WorkspaceToolLayout.Normalize( saved ?? new()
         {
-            NavigatorTab = State.Mode == WorkMode.Edit ? 1 : 0,
-            ToolTab = State.Mode == WorkMode.Edit ? 1 : 0
+            NavigatorTab = WorkspaceTabs.DefaultNavigator( State.Mode ),
+            ToolTab = WorkspaceTabs.DefaultBottom( State.Mode )
         } );
         State.ToolLayout = tools;
         _navigatorPanelWidth = new( tools.NavigatorWidth );
@@ -436,8 +431,8 @@ public sealed partial class StudioWindow
         Body.ColumnDefinitions[ 0 ].Width = _navigatorPanelWidth;
         Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
         SelectNavigatorTool( tools.NavigatorTab );
-        _inspectorTabsControl.SelectedIndex = tools.InspectorTab;
-        SelectBottomTool( State.Mode == WorkMode.Edit && tools.ToolTab == 0 ? 1 : tools.ToolTab );
+        _inspectorTabsControl.SelectedIndex = ( int ) tools.InspectorTab;
+        SelectBottomTool( WorkspaceTabs.Available( tools.ToolTab, State.Mode ) );
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = tools.BottomVisible;
         editor.RowDefinitions[ 4 ].Height = new( tools.BottomVisible ? tools.BottomHeight : 0 );
@@ -499,7 +494,7 @@ public sealed partial class StudioWindow
             InspectorPinned = State.InspectorPinned,
             InspectorHidden = State.InspectorHidden,
             RibbonCollapsed = State.RibbonCollapsed,
-            RibbonTab = Ribbon.SelectedIndex,
+            RibbonTab = SelectedRibbonTab,
             TwoWayWeights = State.SourcePaneWeights( 2 ).ToList(),
             ThreeWayWeights = State.SourcePaneWeights( 3 ).ToList(),
             Tools = CaptureToolLayout()
@@ -586,7 +581,7 @@ public sealed partial class StudioWindow
             ApplyToolLayout( preset.Tools );
             ToolDock?.RestoreProjectSelections( preset.Docking );
             RestoreDockReading();
-            Ribbon.SelectedIndex = preset.RibbonTab;
+            SelectRibbonTab( preset.RibbonTab );
             SetRibbonCollapsed( preset.RibbonCollapsed );
         }
         finally

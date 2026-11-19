@@ -5,6 +5,9 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    /// <summary>A source column may shrink to this share of an even split before its preferred minimum applies.</summary>
+    private const double SourceColumnMinimumShare = .6;
+
     private Action? _balanceSourceColumns;
 
     private Grid ComparisonColumns( IReadOnlyList<Control> panes )
@@ -85,7 +88,7 @@ public sealed partial class StudioWindow
         {
             foreach ( var column in columns )
             {
-                column.MinWidth = Math.Min( preferredMinimum, Math.Max( minimumWidth, ( grid.Bounds.Width - dividerWidth * ( count - 1 ) ) / count * .6 ) );
+                column.MinWidth = Math.Min( preferredMinimum, Math.Max( minimumWidth, ( grid.Bounds.Width - dividerWidth * ( count - 1 ) ) / count * SourceColumnMinimumShare ) );
             }
         };
         for ( var i = 1; i < count; i ++ )

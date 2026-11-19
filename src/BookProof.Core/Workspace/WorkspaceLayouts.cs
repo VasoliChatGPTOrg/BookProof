@@ -7,9 +7,9 @@ public enum WorkspaceLayoutKind
 
 public sealed class WorkspaceToolLayout
 {
-    private const double DefaultNavigatorWidth = 260;
+    public const double DefaultNavigatorWidth = 260;
     private const double MinimumNavigatorWidth = 160;
-    private const double DefaultInspectorWidth = 250;
+    public const double DefaultInspectorWidth = 250;
     private const double MinimumInspectorWidth = 180;
     private const double MaximumSideWidth = 520;
     public const double DefaultBottomHeight = 150;
@@ -20,9 +20,9 @@ public sealed class WorkspaceToolLayout
     public double InspectorWidth { get; set; } = DefaultInspectorWidth;
     public double BottomHeight { get; set; } = DefaultBottomHeight;
     public bool BottomVisible { get; set; } = true;
-    public int NavigatorTab { get; set; }
-    public int InspectorTab { get; set; }
-    public int ToolTab { get; set; }
+    public NavigatorTool NavigatorTab { get; set; }
+    public InspectorTab InspectorTab { get; set; }
+    public BottomTool ToolTab { get; set; }
 
     public static WorkspaceToolLayout Normalize( WorkspaceToolLayout? value ) => new()
     {
@@ -30,9 +30,9 @@ public sealed class WorkspaceToolLayout
         InspectorWidth = Bound( value?.InspectorWidth, MinimumInspectorWidth, MaximumSideWidth, DefaultInspectorWidth ),
         BottomHeight = Bound( value?.BottomHeight, MinimumBottomHeight, MaximumBottomHeight, DefaultBottomHeight ),
         BottomVisible = value?.BottomVisible ?? true,
-        NavigatorTab = Math.Clamp( value?.NavigatorTab ?? 0, 0, 1 ),
-        InspectorTab = Math.Clamp( value?.InspectorTab ?? 0, 0, 2 ),
-        ToolTab = Math.Clamp( value?.ToolTab ?? 0, 0, 3 )
+        NavigatorTab = WorkspaceTabs.Clamp( value?.NavigatorTab ?? default ),
+        InspectorTab = WorkspaceTabs.Clamp( value?.InspectorTab ?? default ),
+        ToolTab = WorkspaceTabs.Clamp( value?.ToolTab ?? default )
     };
 
     private static double Bound( double? value, double min, double max, double fallback ) =>
@@ -55,7 +55,7 @@ public sealed class WorkspaceLayoutPreset
     public bool InspectorPinned { get; set; }
     public bool InspectorHidden { get; set; }
     public bool RibbonCollapsed { get; set; }
-    public int RibbonTab { get; set; } = 3;
+    public StudioRibbonTab RibbonTab { get; set; } = StudioRibbonTab.Compare;
     public List<double> TwoWayWeights { get; set; } = [ .5, .5 ];
     public List<double> ThreeWayWeights { get; set; } = [ 1d / 3, 1d / 3, 1d / 3 ];
     public WorkspaceDockingState? Docking { get; set; }
@@ -65,16 +65,18 @@ public sealed class WorkspaceLayoutPreset
 
 public static class WorkspaceLayouts
 {
+    private static WorkMode Mode( WorkspaceLayoutKind kind ) => kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare;
+
     public static WorkspaceLayoutKind Current( WorkspaceState state ) => state.Mode == WorkMode.Edit ? WorkspaceLayoutKind.Edit : state.ThreeWay ? WorkspaceLayoutKind.PdfCompare : WorkspaceLayoutKind.Compare;
 
     public static WorkspaceLayoutPreset Default( WorkspaceLayoutKind kind ) => new()
     {
-        RibbonTab = kind == WorkspaceLayoutKind.Edit ? 1 : 3,
+        RibbonTab = WorkspaceTabs.DefaultRibbon( Mode( kind ) ),
         InspectorHidden = kind == WorkspaceLayoutKind.PdfCompare,
         Tools = new()
         {
-            NavigatorTab = kind == WorkspaceLayoutKind.Edit ? 1 : 0,
-            ToolTab = kind == WorkspaceLayoutKind.Edit ? 1 : 0,
+            NavigatorTab = WorkspaceTabs.DefaultNavigator( Mode( kind ) ),
+            ToolTab = WorkspaceTabs.DefaultBottom( Mode( kind ) ),
             BottomVisible = kind != WorkspaceLayoutKind.Edit
         },
         Sources = Enum.GetValues<BookSide>().ToDictionary( side => side, side => new WorkspaceSourceLayout() )
@@ -96,7 +98,7 @@ public static class WorkspaceLayouts
             InspectorPinned = value.InspectorPinned,
             InspectorHidden = value.InspectorHidden,
             RibbonCollapsed = value.RibbonCollapsed,
-            RibbonTab = Math.Clamp( value.RibbonTab, 0, 6 ),
+            RibbonTab = WorkspaceTabs.Clamp( value.RibbonTab ),
             Tools = WorkspaceToolLayout.Normalize( value.Tools ),
             TwoWayWeights = weights.SourcePaneWeights( 2 ).ToList(),
             ThreeWayWeights = weights.SourcePaneWeights( 3 ).ToList()

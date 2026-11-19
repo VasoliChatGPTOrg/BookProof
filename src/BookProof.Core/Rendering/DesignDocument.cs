@@ -8,6 +8,9 @@ namespace BookProof.Core;
 /// <summary>Local XHTML editing surface. Text operations retain existing inline nodes and IDs.</summary>
 public sealed class DesignDocument : IDisposable
 {
+    /// <summary>Longest character reference scanned for a terminating semicolon.</summary>
+    private const int MaximumEntityLength = 40;
+
     private readonly IDocument _document;
     private readonly Dictionary<int, int> _sourceEnds;
     private readonly string _source;
@@ -198,7 +201,7 @@ public sealed class DesignDocument : IDisposable
             var characters = 1;
             if ( _source[ i ] == '&' )
             {
-                var semicolon = _source.IndexOf( ';', i + 1, Math.Min( 40, end - i - 1 ) );
+                var semicolon = _source.IndexOf( ';', i + 1, Math.Min( MaximumEntityLength, end - i - 1 ) );
                 if ( semicolon >= 0 )
                 {
                     var entity = _source[ i .. ( semicolon + 1 ) ];

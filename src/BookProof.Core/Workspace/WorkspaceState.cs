@@ -70,9 +70,12 @@ public sealed class PdfViewState
 {
     public const double MinimumZoom = .1;
     public const double MaximumZoom = 4;
+    public const double DefaultZoom = 1;
+
+    public static double NormalizeZoom( double zoom ) => double.IsFinite( zoom ) ? Math.Clamp( zoom, MinimumZoom, MaximumZoom ) : DefaultZoom;
 
     public bool NightColors { get; set; }
-    public double Zoom { get; set; } = 1;
+    public double Zoom { get; set; } = DefaultZoom;
     public bool FitWidth { get; set; } = true;
     public bool FitPage { get; set; }
     public double ViewportX { get; set; }
@@ -93,15 +96,22 @@ public sealed class DocumentViewState
     public const double BalancedSplitRatio = .5;
     public const double MinimumZoom = .1;
     public const double MaximumZoom = 5;
+    public const double DefaultZoom = 1;
     public const int PercentScale = 100;
 
     public static double NormalizeSplit( double ratio )
         => double.IsFinite( ratio ) ? Math.Clamp( ratio, MinimumSplitRatio, MaximumSplitRatio ) : BalancedSplitRatio;
 
+    public static double NormalizeZoom( double zoom ) => double.IsFinite( zoom ) ? Math.Clamp( zoom, MinimumZoom, MaximumZoom ) : DefaultZoom;
+
+    public static double NormalizeFontSize( double size ) => double.IsFinite( size ) ? Math.Clamp( size, MinimumFontSize, MaximumFontSize ) : DefaultFontSize;
+
+    public static int NormalizeIndentation( int size ) => Math.Clamp( size, MinimumIndentation, MaximumIndentation );
+
     public EditorView? Editor { get; set; }
     public int SelectionStart { get; set; }
     public int SelectionEnd { get; set; }
-    public double SourceZoom { get; set; } = 1;
+    public double SourceZoom { get; set; } = DefaultZoom;
     public double SourceFontSize { get; set; } = DefaultFontSize;
     public bool ShowSourceOverview { get; set; }
     public bool SourceWordWrap { get; set; }
@@ -110,7 +120,7 @@ public sealed class DocumentViewState
     public bool SourceFolding { get; set; }
     public bool SourceIndentationGuides { get; set; }
     public bool SourceMatchBrackets { get; set; } = true;
-    public double Zoom { get; set; } = 1;
+    public double Zoom { get; set; } = DefaultZoom;
     public double SplitRatio { get; set; } = BalancedSplitRatio;
     public DocumentLocation? Position { get; set; }
     public DocumentSelection? Selection { get; set; }
@@ -149,7 +159,7 @@ public sealed partial class WorkspaceState
     public bool ShowRuler { get; set; }
     public bool DarkPaper { get; set; }
     public bool RibbonCollapsed { get; set; }
-    public int RibbonTab { get; set; } = 3;
+    public StudioRibbonTab RibbonTab { get; set; } = StudioRibbonTab.Compare;
     public bool PdfFocused { get; set; }
     public bool InspectorPinned { get; set; }
     public bool InspectorHidden { get; set; }
@@ -198,9 +208,11 @@ public sealed partial class WorkspaceState
         return view;
     }
 
+    public static WorkMode PreviewMode( string screen ) => screen is "edit" or "split" ? WorkMode.Edit : WorkMode.Compare;
+
     public static WorkspaceState ForPreview( string screen ) => new()
     {
-        Mode = screen is "edit" or "split" ? WorkMode.Edit : WorkMode.Compare,
+        Mode = PreviewMode( screen ),
         Editor = screen switch
         {
             "split" => EditorView.Split,
@@ -210,6 +222,6 @@ public sealed partial class WorkspaceState
         Flow = screen is "edit" or "code" or "pdf" ? DocumentFlow.Continuous : DocumentFlow.Pages,
         Scope = screen is "edit" or "code" or "pdf" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml,
         ThreeWay = screen == "pdf",
-        RibbonTab = screen is "edit" or "split" ? 1 : 3
+        RibbonTab = WorkspaceTabs.DefaultRibbon( PreviewMode( screen ) )
     };
 }

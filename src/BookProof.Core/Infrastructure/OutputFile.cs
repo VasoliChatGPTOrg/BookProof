@@ -2,6 +2,8 @@ namespace BookProof.Core;
 
 internal static class OutputFile
 {
+    private const int WriteBufferBytes = 81920;
+
     internal static void ProtectInputs( string path, IEnumerable<string?> inputs, string message )
     {
         var comparison = OperatingSystem.IsWindows() || OperatingSystem.IsMacOS()
@@ -35,7 +37,7 @@ internal static class OutputFile
         var temporary = path + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";
         try
         {
-            await using ( var output = new FileStream( temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true ) )
+            await using ( var output = new FileStream( temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, WriteBufferBytes, true ) )
             {
                 await write( output ).ConfigureAwait( false );
                 await output.FlushAsync( ct ).ConfigureAwait( false );

@@ -554,7 +554,7 @@ internal sealed partial class GuiSuite
             host.RowDefinitions[ 4 ].Height = new( 220 );
             Execute( studio, "layout-save" );
             var saved = studio.State.LayoutPresets[ WorkspaceLayoutKind.Compare ];
-            Check( saved.Tools.NavigatorWidth == 300 && saved.Tools.InspectorWidth == 280 && saved.Tools.BottomHeight == 220 && saved.Tools.ToolTab == 2 && saved.Sources[ BookSide.Original ].Editor == EditorView.Code && saved.Sources[ BookSide.Revision ].Editor == EditorView.Split,
+            Check( saved.Tools.NavigatorWidth == 300 && saved.Tools.InspectorWidth == 280 && saved.Tools.BottomHeight == 220 && saved.Tools.ToolTab == BottomTool.Find && saved.RibbonTab == StudioRibbonTab.Review && saved.Sources[ BookSide.Original ].Editor == EditorView.Code && saved.Sources[ BookSide.Revision ].Editor == EditorView.Split,
                 $"Saved tools {saved.Tools.NavigatorWidth}/{saved.Tools.InspectorWidth}/{saved.Tools.BottomHeight}/tab{saved.Tools.ToolTab}, sources {saved.Sources[ BookSide.Original ].Editor}/{saved.Sources[ BookSide.Revision ].Editor}" );
             Execute( studio, "layout-edit" );
             Check( studio.State.Mode == WorkMode.Edit && !studio.BottomHost.IsVisible && host.RowDefinitions[ 4 ].Height.Value == 0 && host.RowDefinitions[ 3 ].Height.Value == 0 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );

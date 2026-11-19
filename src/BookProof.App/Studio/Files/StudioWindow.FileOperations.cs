@@ -357,7 +357,7 @@ public sealed partial class StudioWindow
                 ActivatePdfSource();
             }
 
-            Ribbon.SelectedIndex = ribbon;
+            SelectRibbonTab( WorkspaceTabs.Clamp( ribbon ) );
             SetRibbonCollapsed( collapsed );
             ApplyToolLayout( savedTools );
             ToolDock?.RestoreProjectSelections( savedDocking );

@@ -50,8 +50,8 @@ public sealed partial class StudioWindow
             Text( UiText.FallbackOffset ),
             _pdfOffsetControl = Named( "StudioPdfOffset", new NumericUpDown
             {
-                Minimum = - 10000,
-                Maximum = 10000,
+                Minimum = - PageMapping.MaximumOffset,
+                Maximum = PageMapping.MaximumOffset,
                 Value = 0,
                 Width = 70,
                 ShowButtonSpinner = false

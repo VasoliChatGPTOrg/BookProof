@@ -79,7 +79,7 @@ internal sealed partial class CoreSuite
                 ShowRuler = true,
                 DarkPaper = true,
                 RibbonCollapsed = true,
-                RibbonTab = 5,
+                RibbonTab = StudioRibbonTab.Epub,
                 InspectorPinned = true,
                 NavigatorPinned = true
             };
@@ -109,7 +109,7 @@ internal sealed partial class CoreSuite
                 var restored = loaded.Workspace;
                 Check( restored.Mode == WorkMode.Compare && restored.Editor == EditorView.Code && restored.Flow == DocumentFlow.Continuous && restored.Scope == BookViewScope.EntireEpub );
                 Check( restored.ActiveSide == BookSide.Original && restored.ActivePath == "original.html" && restored.ThreeWay && restored.PdfFocused );
-                Check( !restored.FollowPdf && !restored.SyncScrolling && restored.ShowRuler && restored.DarkPaper && restored.RibbonCollapsed && restored.RibbonTab == 5 && restored.InspectorPinned && restored.NavigatorPinned );
+                Check( !restored.FollowPdf && !restored.SyncScrolling && restored.ShowRuler && restored.DarkPaper && restored.RibbonCollapsed && restored.RibbonTab == StudioRibbonTab.Epub && restored.InspectorPinned && restored.NavigatorPinned );
                 var view = restored.ViewFor( BookSide.Original, "original.html" );
                 Check( view.SelectionStart == 10 && view.SelectionEnd == 15 && view.SourceFontSize == 21 && view.Zoom == 1.4 && view.Position?.SourceOffset == 12 );
                 Check( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SelectionStart == 20 && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .62 );
@@ -189,7 +189,7 @@ internal sealed partial class CoreSuite
                 ActivePath = "missing.xhtml",
                 PdfFocused = true,
                 ThreeWay = true,
-                RibbonTab = 99
+                RibbonTab = ( StudioRibbonTab ) 99
             };
             var view = raw.ViewFor( BookSide.Revision, "book.xhtml" );
             view.Editor = ( EditorView ) 99;

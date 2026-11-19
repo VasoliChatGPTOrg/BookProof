@@ -69,7 +69,7 @@ internal sealed class SourceViewDialog : StudioDialog
             new ComboBox
             {
                 ItemsSource = Enumerable.Range( DocumentViewState.MinimumIndentation, DocumentViewState.MaximumIndentation - DocumentViewState.MinimumIndentation + 1 ).ToArray(),
-                SelectedItem = Math.Clamp( current.IndentationSize, DocumentViewState.MinimumIndentation, DocumentViewState.MaximumIndentation ),
+                SelectedItem = DocumentViewState.NormalizeIndentation( current.IndentationSize ),
                 HorizontalAlignment = HorizontalAlignment.Stretch
             } );
         AutomationProperties.SetName( indent, UiText.IndentationSizeInColumns );

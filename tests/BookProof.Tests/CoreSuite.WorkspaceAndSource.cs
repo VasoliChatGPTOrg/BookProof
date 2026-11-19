@@ -2,6 +2,67 @@ internal sealed partial class CoreSuite
 {
     private async Task WorkspaceAndSource()
     {
+        await Test( "Workspace tabs, view preferences and named limits keep one owner and the persisted numeric format",
+            async () =>
+        {
+            foreach ( var ( region, panes ) in new[]
+            {
+                ( ToolDockRegion.Left, Enum.GetValues<NavigatorTool>().Select( WorkspaceTabs.PaneId ).ToArray() ),
+                ( ToolDockRegion.Bottom, Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ).ToArray() )
+            } )
+            {
+                Check( WorkspaceDockingState.Defaults.Where( pane => pane.Region == region ).Select( pane => pane.Id ).SequenceEqual( panes ), region + " tool order diverged from the dock defaults" );
+            }
+
+            Check( Enum.GetValues<NavigatorTool>().All( tool => WorkspaceTabs.NavigatorFor( WorkspaceTabs.PaneId( tool ) ) == tool ) && WorkspaceTabs.NavigatorFor( WorkspaceDockingState.FindPane ) is null );
+            Check( Enum.GetValues<BottomTool>().All( tool => WorkspaceTabs.BottomFor( WorkspaceTabs.PaneId( tool ) ) == tool ) && WorkspaceTabs.BottomFor( WorkspaceDockingState.BookPane ) is null );
+            Check( WorkspaceTabs.DefaultRibbon( WorkMode.Edit ) == StudioRibbonTab.Home && WorkspaceTabs.DefaultRibbon( WorkMode.Compare ) == StudioRibbonTab.Compare );
+            Check( WorkspaceTabs.DefaultNavigator( WorkMode.Edit ) == NavigatorTool.Book && WorkspaceTabs.DefaultBottom( WorkMode.Compare ) == BottomTool.Correction );
+            Check( WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Edit ) == BottomTool.Validation && WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Compare ) == BottomTool.Correction );
+            Check( WorkspaceTabs.Clamp( ( BottomTool ) 99 ) == BottomTool.PdfAlignment && WorkspaceTabs.Clamp( ( StudioRibbonTab ) ( - 3 ) ) == StudioRibbonTab.File );
+            Check( WorkspaceState.ForPreview( "split" ).RibbonTab == StudioRibbonTab.Home && WorkspaceState.ForPreview( "pdf" ).RibbonTab == StudioRibbonTab.Compare );
+
+            var json = System.Text.Json.JsonSerializer.Serialize( new WorkspaceState
+            {
+                RibbonTab = StudioRibbonTab.Epub,
+                ToolLayout = new()
+                {
+                    NavigatorTab = NavigatorTool.Book,
+                    InspectorTab = InspectorTab.Css,
+                    ToolTab = BottomTool.Find
+                }
+            }, ValidationProfile.JsonOptions );
+            Check( json.Contains( "\"RibbonTab\": 5", StringComparison.Ordinal ) && json.Contains( "\"NavigatorTab\": 1", StringComparison.Ordinal ) && json.Contains( "\"InspectorTab\": 2", StringComparison.Ordinal ) && json.Contains( "\"ToolTab\": 2", StringComparison.Ordinal ),
+                "Typed tabs changed the persisted numeric workspace format: " + json );
+            var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", ValidationProfile.JsonOptions )!;
+            Check( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
+
+            Check( DocumentViewState.NormalizeZoom( double.NaN ) == DocumentViewState.DefaultZoom && DocumentViewState.NormalizeZoom( 9 ) == DocumentViewState.MaximumZoom && PdfViewState.NormalizeZoom( 9 ) == PdfViewState.MaximumZoom );
+            Check( DocumentViewState.NormalizeFontSize( 1 ) == DocumentViewState.MinimumFontSize && DocumentViewState.NormalizeFontSize( double.PositiveInfinity ) == DocumentViewState.DefaultFontSize );
+            Check( DocumentViewState.NormalizeIndentation( 99 ) == DocumentViewState.MaximumIndentation && DocumentViewState.NormalizeIndentation( 0 ) == DocumentViewState.MinimumIndentation );
+            Check( PdfReferenceRegion.Default( new string( 'a', 64 ), 3 ).IsValid( 3 ) && !PdfReferenceRegion.Default( new string( 'a', 64 ), 4 ).IsValid( 3 ) );
+
+            string Rejection( Action action )
+            {
+                try
+                {
+                    action();
+                }
+                catch ( InvalidDataException error )
+                {
+                    return error.Message;
+                }
+
+                return "";
+            }
+
+            Check( Rejection( () => LanguageTag.Normalize( new string( 'a', 256 ) ) ).Contains( "255", StringComparison.Ordinal ) );
+            Check( Rejection( () => BookStyles.Validate( BookStyles.Defaults[ 0 ] with
+            {
+                Name = new string( 'n', 101 )
+            } ) ).Contains( "100", StringComparison.Ordinal ) );
+            await Task.CompletedTask;
+        } );
         await Test( "Analysis snapshots stay immutable and superseded results cannot publish",
             async () =>
         {
@@ -550,7 +611,7 @@ internal sealed partial class CoreSuite
             preset.Tools.NavigatorWidth = 999;
             preset.Tools.InspectorWidth = double.NaN;
             preset.Tools.BottomHeight = - 5;
-            preset.Tools.ToolTab = 99;
+            preset.Tools.ToolTab = ( BottomTool ) 99;
             preset.TwoWayWeights = [ 1, 3 ];
             preset.Sources[ BookSide.Revision ] = new()
             {
@@ -561,11 +622,11 @@ internal sealed partial class CoreSuite
             state.LayoutPresets[ WorkspaceLayoutKind.Compare ] = preset;
             var normal = WorkspaceLayouts.NormalizePresets( state.LayoutPresets );
             var copy = normal[ WorkspaceLayoutKind.Compare ];
-            Check( copy.Tools.NavigatorWidth == 520 && copy.Tools.InspectorWidth == 250 && copy.Tools.BottomHeight == 90 && copy.Tools.ToolTab == 3 && copy.TwoWayWeights.SequenceEqual( new[] { .25, .75 } ) && copy.Sources[ BookSide.Revision ].SplitRatio == .85 );
+            Check( copy.Tools.NavigatorWidth == 520 && copy.Tools.InspectorWidth == 250 && copy.Tools.BottomHeight == 90 && copy.Tools.ToolTab == BottomTool.PdfAlignment && copy.TwoWayWeights.SequenceEqual( new[] { .25, .75 } ) && copy.Sources[ BookSide.Revision ].SplitRatio == .85 );
             copy.Tools.NavigatorWidth = 200;
             copy.Sources[ BookSide.Revision ].Editor = EditorView.Code;
             Check( preset.Tools.NavigatorWidth == 999 && preset.Sources[ BookSide.Revision ].Editor == EditorView.Split );
-            Check( !WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).Tools.BottomVisible && WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).Tools.NavigatorTab == 1 && WorkspaceLayouts.Default( WorkspaceLayoutKind.PdfCompare ).InspectorHidden && WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.Compare );
+            Check( !WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).Tools.BottomVisible && WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ).Tools.NavigatorTab == NavigatorTool.Book && WorkspaceLayouts.Default( WorkspaceLayoutKind.PdfCompare ).InspectorHidden && WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.Compare );
             state.ThreeWay = true;
             Check( WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.PdfCompare );
             state.Mode = WorkMode.Edit;
@@ -577,9 +638,9 @@ internal sealed partial class CoreSuite
                 NavigatorWidth = 310,
                 InspectorWidth = 280,
                 BottomHeight = 230,
-                NavigatorTab = 1,
-                InspectorTab = 2,
-                ToolTab = 2
+                NavigatorTab = NavigatorTool.Book,
+                InspectorTab = InspectorTab.Css,
+                ToolTab = BottomTool.Find
             };
             state.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom = 1.7;
             var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
@@ -593,7 +654,7 @@ internal sealed partial class CoreSuite
                     Workspace = state
                 }.SaveAsync( path );
                 var loaded = await ReviewProject.LoadAsync( path );
-                Check( !loaded.RequiresCompatibilityCopy && loaded.Workspace.ToolLayout!.NavigatorWidth == 310 && loaded.Workspace.ToolLayout.ToolTab == 2 && loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Compare ].Sources[ BookSide.Revision ].Stacked && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.7 && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+                Check( !loaded.RequiresCompatibilityCopy && loaded.Workspace.ToolLayout!.NavigatorWidth == 310 && loaded.Workspace.ToolLayout.ToolTab == BottomTool.Find && loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Compare ].Sources[ BookSide.Revision ].Stacked && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.7 && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             }
             finally
             {

@@ -445,7 +445,7 @@ public sealed partial class StudioWindow
     {
         var view = State.PdfView;
         view.FitWidth = view.FitPage = false;
-        view.Zoom = Math.Clamp( zoom, PdfViewState.MinimumZoom, PdfViewState.MaximumZoom );
+        view.Zoom = PdfViewState.NormalizeZoom( zoom );
         ApplyLivePdfZoom();
     }
 

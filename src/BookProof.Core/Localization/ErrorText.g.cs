@@ -7,8 +7,6 @@ public static partial class ErrorText
 
     public static string ARetainedProjectAttachmentConflictsWithACurrentEntry => Get();
 
-    public static string AStyleNeedsANameOfAtMost100 => Get();
-
     public static string AStyleNeedsASingleValidClassToken => Get();
 
     public static string AnEPUBContentDocumentMustHaveAnHtmlRoot => Get();
@@ -221,7 +219,7 @@ public static partial class ErrorText
 
     public static string LanguageEditingRequiresOneXHTMLDocumentRoot => Get();
 
-    public static string LanguageTagsAreLimitedTo255Characters => Get();
+    public static string LanguageTagLengthLimit => Get();
 
     public static string LineColumn => Get();
 
@@ -334,6 +332,8 @@ public static partial class ErrorText
     public static string SourceMarkerAmbiguous => Get();
 
     public static string SourceMarkerMissing => Get();
+
+    public static string StyleNameAndIdLimits => Get();
 
     public static string TheActiveProfileDoesNotPermitBothLanguageAttributes => Get();
 

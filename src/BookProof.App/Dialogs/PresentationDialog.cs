@@ -86,7 +86,7 @@ internal sealed class PresentationDialog : StudioDialog
             Content = UiText.ResetPaperAndZoom
         } );
         var cancel = CancelButton();
-        reset.Click += ( _, _ ) => Load( new(), 1 );
+        reset.Click += ( _, _ ) => Load( new(), DocumentViewState.DefaultZoom );
         _apply.Click += ( _, _ ) => Close( Choice() );
         var root = new Grid
         {

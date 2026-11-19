@@ -13,6 +13,10 @@ public enum DockRegion
 /// <summary>A tabbed native workspace. Content instances survive moving, hiding and floating.</summary>
 public sealed partial class DockWorkspace
 {
+    private const double BottomDropFraction = .8;
+    private const double LeftDropFraction = .2;
+    private const double RightDropFraction = .7;
+    private const double DraggingOpacity = .85;
     private readonly Window _owner;
     private readonly Grid _grid;
     private readonly Dictionary<DockRegion, TabControl> _regions = [];
@@ -309,10 +313,10 @@ public sealed partial class DockWorkspace
             if ( start is not { } p )
                 return;
             var current = e.GetPosition( _grid );
-            moved |= Math.Abs( current.X - p.X ) + Math.Abs( current.Y - p.Y ) > 8;
+            moved |= StudioControls.ExceedsDragThreshold( p, current );
             if ( moved )
             {
-                _grid.Opacity = .85;
+                _grid.Opacity = DraggingOpacity;
             }
         };
         handle.PointerReleased += ( _, e ) =>
@@ -357,11 +361,11 @@ public sealed partial class DockWorkspace
             if ( tabs.IsVisible && origin is not null && new Rect( origin.Value, tabs.Bounds.Size ).Contains( point ) )
                 return region;
         }
-        if ( point.Y > _grid.Bounds.Height * .8 )
+        if ( point.Y > _grid.Bounds.Height * BottomDropFraction )
             return DockRegion.Bottom;
-        if ( point.X < _grid.Bounds.Width * .2 )
+        if ( point.X < _grid.Bounds.Width * LeftDropFraction )
             return DockRegion.Left;
-        if ( point.X > _grid.Bounds.Width * .7 )
+        if ( point.X > _grid.Bounds.Width * RightDropFraction )
             return DockRegion.Right;
         return DockRegion.Bottom;
     }

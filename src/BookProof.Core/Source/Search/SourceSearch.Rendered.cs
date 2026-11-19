@@ -2,7 +2,7 @@ namespace BookProof.Core;
 
 public static partial class SourceSearch
 {
-    public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = 1000, CancellationToken ct = default, SourceSearchOptions? options = null )
+    public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = DefaultMatchLimit, CancellationToken ct = default, SourceSearchOptions? options = null )
     {
         if ( limit < 1 )
         {

@@ -12,9 +12,6 @@
   <data name="ARetainedProjectAttachmentConflictsWithACurrentEntry" xml:space="preserve">
     <value>A retained project attachment conflicts with a current entry: {0}</value>
   </data>
-  <data name="AStyleNeedsANameOfAtMost100" xml:space="preserve">
-    <value>A style needs a name of at most 100 characters and a stable ID.</value>
-  </data>
   <data name="AStyleNeedsASingleValidClassToken" xml:space="preserve">
     <value>A style needs a single valid class token.</value>
   </data>
@@ -341,8 +338,8 @@ AFTER
   <data name="LanguageEditingRequiresOneXHTMLDocumentRoot" xml:space="preserve">
     <value>Language editing requires one XHTML document root.</value>
   </data>
-  <data name="LanguageTagsAreLimitedTo255Characters" xml:space="preserve">
-    <value>Language tags are limited to 255 characters.</value>
+  <data name="LanguageTagLengthLimit" xml:space="preserve">
+    <value>Language tags are limited to {0} characters.</value>
   </data>
   <data name="LineColumn" xml:space="preserve">
     <value>Line {0}, column {1}: {2}</value>
@@ -511,6 +508,9 @@ AFTER
   </data>
   <data name="SourceMarkerMissing" xml:space="preserve">
     <value>Source marker is missing.</value>
+  </data>
+  <data name="StyleNameAndIdLimits" xml:space="preserve">
+    <value>A style needs a name of at most {0} characters and a stable ID.</value>
   </data>
   <data name="TheActiveProfileDoesNotPermitBothLanguageAttributes" xml:space="preserve">
     <value>The active profile does not permit both language attributes on this element. Inherit can remove existing language attributes.</value>

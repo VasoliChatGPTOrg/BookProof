@@ -43,6 +43,9 @@ public sealed record PageMappingResolution( int? PdfPage, PageMappingBasis Basis
 
 public sealed class PageMapping
 {
+    /// <summary>Largest fallback page offset the alignment controls accept in either direction.</summary>
+    public const int MaximumOffset = 10_000;
+
     public int Offset { get; set; }
     public List<PageCalibration> Anchors { get; set; } = [];
 

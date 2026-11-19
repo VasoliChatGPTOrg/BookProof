@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
             UpdatePdfReferenceRegion();
             return;
         }
-        var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( _livePdfCount ) ) ?? new( hash, page, .1, .1, .2, .2 );
+        var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( _livePdfCount ) ) ?? PdfReferenceRegion.Default( hash, page );
         var candidate = PdfRegionDialogOverride is not null ? await PdfRegionDialogOverride( current ) : await new PdfRegionDialog( current, _livePdfCount ).ShowDialog<PdfReferenceRegion?>( this );
         if ( candidate is null || _closed )
             return;

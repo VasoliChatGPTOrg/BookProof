@@ -38,7 +38,7 @@ public sealed partial class WorkspaceState
             Docking = saved?.Docking is null ? null : WorkspaceDockingState.Normalize( saved.Docking ),
             ToolLayout = saved?.ToolLayout is null ? null : WorkspaceToolLayout.Normalize( saved.ToolLayout ),
             LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),
-            RibbonTab = saved?.RibbonTab is >= 0 and <= 6 ? saved.RibbonTab : fallbackMode == WorkMode.Edit ? 1 : 3
+            RibbonTab = saved is not null && Enum.IsDefined( saved.RibbonTab ) ? saved.RibbonTab : WorkspaceTabs.DefaultRibbon( fallbackMode )
         };
         if ( state.Mode == WorkMode.Edit && after is null )
         {
@@ -64,7 +64,7 @@ public sealed partial class WorkspaceState
         state.PdfView = new()
         {
             NightColors = hasPdf && ( pdf?.NightColors ?? false ),
-            Zoom = Finite( pdf?.Zoom ?? 1, PdfViewState.MinimumZoom, PdfViewState.MaximumZoom, 1 ),
+            Zoom = PdfViewState.NormalizeZoom( pdf?.Zoom ?? PdfViewState.DefaultZoom ),
             FitWidth = pdf?.FitPage != true && ( pdf?.FitWidth ?? true ),
             FitPage = pdf?.FitPage ?? false,
             ViewportX = Finite( pdf?.ViewportX ?? 0, 0, 1, 0 ),
@@ -223,16 +223,16 @@ public sealed partial class WorkspaceState
             DesignReading = view.DesignReading?.Location is { } designReading ? new( NormalizeLocation( designReading )!, Finite( view.DesignReading.Fraction, 0, 1, 0 ) ) : null,
             SourceHorizontalOffset = Finite( view.SourceHorizontalOffset, 0, 1e9, 0 ),
             ActiveSubview = view.ActiveSubview == EditorView.Code ? EditorView.Code : EditorView.Design,
-            SourceZoom = Finite( view.SourceZoom, DocumentViewState.MinimumZoom, DocumentViewState.MaximumZoom, 1 ),
-            SourceFontSize = Finite( view.SourceFontSize, DocumentViewState.MinimumFontSize, DocumentViewState.MaximumFontSize, DocumentViewState.DefaultFontSize ),
+            SourceZoom = DocumentViewState.NormalizeZoom( view.SourceZoom ),
+            SourceFontSize = DocumentViewState.NormalizeFontSize( view.SourceFontSize ),
             ShowSourceOverview = view.ShowSourceOverview,
             SourceWordWrap = view.SourceWordWrap,
-            SourceIndentationSize = Math.Clamp( view.SourceIndentationSize, DocumentViewState.MinimumIndentation, DocumentViewState.MaximumIndentation ),
+            SourceIndentationSize = DocumentViewState.NormalizeIndentation( view.SourceIndentationSize ),
             SourceTabsToSpaces = view.SourceTabsToSpaces,
             SourceFolding = view.SourceFolding,
             SourceIndentationGuides = view.SourceIndentationGuides,
             SourceMatchBrackets = view.SourceMatchBrackets,
-            Zoom = Finite( view.Zoom, DocumentViewState.MinimumZoom, DocumentViewState.MaximumZoom, 1 ),
+            Zoom = DocumentViewState.NormalizeZoom( view.Zoom ),
             SplitRatio = DocumentViewState.NormalizeSplit( view.SplitRatio ),
             Position = position
         };

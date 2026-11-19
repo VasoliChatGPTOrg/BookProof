@@ -31,11 +31,11 @@ public sealed partial class StudioWindow
         if ( choice is null || _closed )
             return;
         CaptureWorkspaceReading();
-        view.SourceFontSize = double.IsFinite( choice.FontSize ) ? Math.Clamp( choice.FontSize, 8, 72 ) : 13;
-        view.SourceZoom = double.IsFinite( choice.Zoom ) ? Math.Clamp( choice.Zoom, .1, 5 ) : 1;
+        view.SourceFontSize = DocumentViewState.NormalizeFontSize( choice.FontSize );
+        view.SourceZoom = DocumentViewState.NormalizeZoom( choice.Zoom );
         view.ShowSourceOverview = choice.Overview;
         view.SourceWordWrap = choice.WordWrap;
-        view.SourceIndentationSize = Math.Clamp( choice.IndentationSize, 2, 8 );
+        view.SourceIndentationSize = DocumentViewState.NormalizeIndentation( choice.IndentationSize );
         view.SourceTabsToSpaces = choice.TabsToSpaces;
         view.SourceFolding = choice.Folding;
         view.SourceIndentationGuides = choice.Guides;
@@ -57,14 +57,14 @@ public sealed partial class StudioWindow
         var side = State.ActiveSide;
         var paper = DocumentPresentation.Normalize( State.PresentationFor( side ) );
         var zoom = State.ViewFor( side, State.ActivePath! ).Zoom;
-        var choice = reset ? new PresentationChoice( new(), 1 ) : PresentationDialogOverride is not null ? await PresentationDialogOverride( paper, zoom ) : await new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( this );
+        var choice = reset ? new PresentationChoice( new(), DocumentViewState.DefaultZoom ) : PresentationDialogOverride is not null ? await PresentationDialogOverride( paper, zoom ) : await new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( this );
         if ( choice is null || _closed )
             return;
         CaptureWorkspaceReading();
         State.Presentations[ side ] = DocumentPresentation.Normalize( choice.Paper );
         foreach ( var resource in Session.BookFor( side )!.GetResourceCatalog().Where( r => r.IsText ) )
         {
-            State.ViewFor( side, resource.Path ).Zoom = double.IsFinite( choice.Zoom ) ? Math.Clamp( choice.Zoom, .1, 5 ) : 1;
+            State.ViewFor( side, resource.Path ).Zoom = DocumentViewState.NormalizeZoom( choice.Zoom );
         }
 
         await RefreshLiveAsync( false );
@@ -94,7 +94,8 @@ public sealed partial class StudioWindow
             var available = State.PdfFocused ? !Session.Project.PdfContent.IsDefault : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;
             var zoom = State.PdfFocused ? State.PdfView.Zoom : State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
             ZoomSlider.IsEnabled = available && !FileWriteInProgress;
-            ZoomSlider.Maximum = Math.Max( State.PdfFocused ? 400 : 500, Math.Ceiling( zoom * DocumentViewState.PercentScale ) );
+            var maximum = State.PdfFocused ? PdfViewState.MaximumZoom : DocumentViewState.MaximumZoom;
+            ZoomSlider.Maximum = Math.Max( maximum * DocumentViewState.PercentScale, Math.Ceiling( zoom * DocumentViewState.PercentScale ) );
             ZoomSlider.Value = zoom * DocumentViewState.PercentScale;
             ZoomLabel.Text = Math.Round( zoom * DocumentViewState.PercentScale ).ToString( CultureInfo.InvariantCulture ) + "%";
             var label = ( State.PdfFocused ? "PDF" : State.ActiveSide.ToString() ) + " zoom · " + ZoomLabel.Text;
@@ -119,7 +120,7 @@ public sealed partial class StudioWindow
         {
             foreach ( var resource in book.GetResourceCatalog().Where( r => r.IsText ) )
             {
-                State.ViewFor( State.ActiveSide, resource.Path ).Zoom = Math.Clamp( zoom, DocumentViewState.MinimumZoom, DocumentViewState.MaximumZoom );
+                State.ViewFor( State.ActiveSide, resource.Path ).Zoom = DocumentViewState.NormalizeZoom( zoom );
             }
 
             await RefreshLiveAsync( false );

@@ -3,6 +3,7 @@ namespace BookProof.Core;
 /// <summary>Offline RFC 5646 well-formedness and conventional casing; no registry lookup or culture mutation.</summary>
 public static class LanguageTag
 {
+    private const int MaximumLength = 255;
     private static readonly string[] Grandfathered = [ "en-GB-oed",
         "i-ami",
         "i-bnn",
@@ -32,9 +33,9 @@ public static class LanguageTag
 
     public static string Normalize( string value )
     {
-        if ( value.Length > 255 )
+        if ( value.Length > MaximumLength )
         {
-            throw new InvalidDataException( ErrorText.LanguageTagsAreLimitedTo255Characters );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.LanguageTagLengthLimit, MaximumLength ) );
         }
 
         if ( value.Length < 1 || value != value.Trim() )

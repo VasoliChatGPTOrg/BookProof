@@ -12,13 +12,15 @@ public enum ChangeKind
 public sealed record TextChange( int Number, int BeforeStart, int BeforeLength, int AfterStart, int AfterLength,
     string BeforeText, string AfterText, string Fingerprint )
 {
+    private const int SummaryExcerptLength = 68;
+
     public ChangeKind Category => BeforeLength == 0 ? ChangeKind.Added : AfterLength == 0 ? ChangeKind.Removed : ChangeKind.Changed;
 
     public string Kind => Category.ToString();
 
     public string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText : BeforeText );
 
-    private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is var t && t.Length > 68 ? t[ .. 68 ] + "…" : t;
+    private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is var t && t.Length > SummaryExcerptLength ? t[ .. SummaryExcerptLength ] + "…" : t;
 
     public override string ToString() => Summary;
 }

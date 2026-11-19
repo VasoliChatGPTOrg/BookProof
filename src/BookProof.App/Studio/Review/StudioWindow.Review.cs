@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
     private void SetWorkMode( WorkMode mode )
     {
         State.Mode = mode;
-        Ribbon.SelectedIndex = mode == WorkMode.Edit ? 1 : 3;
+        SelectRibbonTab( WorkspaceTabs.DefaultRibbon( mode ) );
         if ( mode == WorkMode.Edit && Session.Project.After is { } revision )
         {
             State.ActiveSide = BookSide.Revision;
@@ -44,8 +44,8 @@ public sealed partial class StudioWindow
             State.ActivePath = State.ActiveResources.GetValueOrDefault( BookSide.Revision );
             State.ActivePath = State.ResourceFor( BookSide.Revision, revision );
         }
-        SelectNavigatorTool( mode == WorkMode.Edit ? 1 : 0 );
-        SelectBottomTool( mode == WorkMode.Edit ? 1 : 0 );
+        SelectNavigatorTool( WorkspaceTabs.DefaultNavigator( mode ) );
+        SelectBottomTool( WorkspaceTabs.DefaultBottom( mode ) );
         UpdateWorkModeControls();
     }
 
@@ -53,9 +53,9 @@ public sealed partial class StudioWindow
     {
         _correctionTabControl.IsVisible = State.Mode == WorkMode.Compare;
         var tools = _toolTabsControl;
-        if ( State.Mode == WorkMode.Edit && ( ToolDock?.IsSelected( "correction" ) ?? tools.SelectedIndex == 0 ) )
+        if ( State.Mode == WorkMode.Edit && ( ToolDock?.IsSelected( WorkspaceDockingState.CorrectionPane ) ?? tools.SelectedIndex == ( int ) BottomTool.Correction ) )
         {
-            SelectBottomTool( 1 );
+            SelectBottomTool( WorkspaceTabs.Available( BottomTool.Correction, State.Mode ) );
         }
     }
 

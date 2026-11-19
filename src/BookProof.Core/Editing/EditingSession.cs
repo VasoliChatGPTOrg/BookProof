@@ -121,6 +121,9 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
 /// <summary>Shared document, draft and transaction model; rendering never owns book data.</summary>
 public sealed partial class EditingSession
 {
+    public const int DefaultHistoryLimit = 64;
+    public const long DefaultHistoryByteLimit = 128L * 1024 * 1024;
+
     public ReviewProject Project { get; private set; }
     public WorkspaceState Workspace { get; }
 
@@ -148,7 +151,7 @@ public sealed partial class EditingSession
 
     public int TrimmedHistoryCount => _history.Dropped;
 
-    public EditingSession( ReviewProject? project = null, WorkspaceState? workspace = null, int historyLimit = 64, long historyByteLimit = 128L * 1024 * 1024 )
+    public EditingSession( ReviewProject? project = null, WorkspaceState? workspace = null, int historyLimit = DefaultHistoryLimit, long historyByteLimit = DefaultHistoryByteLimit )
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero( historyLimit );
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero( historyByteLimit );

@@ -22,10 +22,11 @@ public sealed record SourceSearchResult( IReadOnlyList<SourceSearchMatch> Matche
 
 public static partial class SourceSearch
 {
+    public const int DefaultMatchLimit = 1000;
     private const int ExcerptLead = 30;
     private const int RawExcerptLength = 100;
 
-    public static SourceSearchResult Find( IReadOnlyList<SourceSearchInput> documents, string query, int limit = 1000, CancellationToken ct = default, SourceSearchOptions? options = null )
+    public static SourceSearchResult Find( IReadOnlyList<SourceSearchInput> documents, string query, int limit = DefaultMatchLimit, CancellationToken ct = default, SourceSearchOptions? options = null )
     {
         if ( limit < 1 )
         {

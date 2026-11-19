@@ -10,6 +10,9 @@ namespace BookProof.Core;
 
 public sealed partial class Book
 {
+    /// <summary>Encoding declarations are read from the start of a file only.</summary>
+    private const int EncodingDeclarationWindow = 4096;
+
     public required string Name { get; init; }
     public string? SourcePath { get; init; }
     public bool IsEpub { get; init; }
@@ -173,7 +176,7 @@ public sealed partial class Book
     private static StreamReader SourceReader( byte[] bytes )
     {
         Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
-        var header = Encoding.Latin1.GetString( bytes.AsSpan( 0, Math.Min( 4096, bytes.Length ) ) );
+        var header = Encoding.Latin1.GetString( bytes.AsSpan( 0, Math.Min( EncodingDeclarationWindow, bytes.Length ) ) );
         var declaration = Regex.Match( header, "(?:encoding\\s*=\\s*['\"]|charset\\s*=\\s*['\"]?)([a-zA-Z0-9_-]+)", RegexOptions.IgnoreCase );
         var encoding = declaration.Success ? Encoding.GetEncoding( declaration.Groups[ 1 ].Value, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback ) : new UTF8Encoding( false, true );
         return new StreamReader( new MemoryStream( bytes ), encoding, true );

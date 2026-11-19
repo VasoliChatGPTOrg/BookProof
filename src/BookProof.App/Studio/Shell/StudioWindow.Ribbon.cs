@@ -18,10 +18,12 @@ public sealed partial class StudioWindow
             SelectedIndex = 3,
             Classes = { "studio-ribbon" }
         } );
-        Ribbon.Items.Add( RibbonTab( UiText.File,
+        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.File,
+            UiText.File,
             Group( UiText.Sources, Cmd( "open-original", UiText.Original, "open" ), Cmd( "open-revision", UiText.Revision, "document" ), Cmd( "open-pdf", UiText.PDFSource, "pdf-source" ) ),
             Group( UiText.Project, Cmd( "open-project", UiText.OpenProject, "folder" ), Cmd( "save", UiText.Save, "save" ), Cmd( "export", UiText.ExportEPUB, "export-epub", true ) ) ) );
-        Ribbon.Items.Add( RibbonTab( UiText.Home,
+        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Home,
+            UiText.Home,
             Group( UiText.Clipboard, Cmd( "cut", UiText.Cut, "cut" ), Cmd( "copy", UiText.Copy, "copy" ), Cmd( "paste", UiText.Paste, "paste" ) ),
             Group( UiText.Font,
                 new StackPanel
@@ -44,14 +46,16 @@ public sealed partial class StudioWindow
                     }
                 } ),
             Group( UiText.Styles, BuildStyleGallery() ) ) );
-        Ribbon.Items.Add( RibbonTab( UiText.Insert,
+        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Insert,
+            UiText.Insert,
             Group( UiText.Content,
                 Cmd( "insert-link", UiText.Link, "link" ),
                 Cmd( "insert-image", UiText.Image, "image" ),
                 Cmd( "insert-table", UiText.Table, "table" ),
                 Cmd( "insert-footnote", UiText.Footnote, "footnote" ),
                 Cmd( "insert-page", UiText.PageMarker, "page-anchor" ) ) ) );
-        Ribbon.Items.Add( RibbonTab( UiText.Compare,
+        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Compare,
+            UiText.Compare,
             Group( UiText.Sources, Cmd( "open-original", UiText.Original, "document" ), Cmd( "open-revision", UiText.Revision, "document" ), Cmd( "open-pdf", UiText.PDFSource, "pdf-source" ) ),
             Group( UiText.Changes,
                 Cmd( "previous", UiText.Previous, "previous" ),
@@ -60,7 +64,8 @@ public sealed partial class StudioWindow
                 Cmd( "restore", UiText.Reject, "reject" ) ),
             Group( UiText.Review, Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ), CompareOptionsMenu() ),
             Group( UiText.Comparison, Cmd( "two-way", UiText.Label2Way, "compare" ), Cmd( "three-way", UiText.Label3Way, "three-way" ) ) ) );
-        Ribbon.Items.Add( RibbonTab( UiText.Review,
+        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Review,
+            UiText.Review,
             Group( UiText.Changes,
                 Cmd( "previous", UiText.Previous, "previous" ),
                 Cmd( "next", UiText.Next, "next" ),
@@ -68,14 +73,16 @@ public sealed partial class StudioWindow
                 Cmd( "restore", UiText.RestoreOriginal, "restore" ) ),
             Group( UiText.History, Cmd( "undo", UiText.Undo, "undo" ), Cmd( "redo", UiText.Redo, "redo" ) ),
             Group( UiText.Proofing, Cmd( "validation", UiText.Validation, "validation" ), Cmd( "report", UiText.ReportJSON, "report" ), LanguageMenu() ) ) );
-        Ribbon.Items.Add( RibbonTab( UiText.EPUB,
+        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Epub,
+            UiText.EPUB,
             Group( UiText.Source,
                 Cmd( "format-source", UiText.FormatSource, "format-source" ),
                 Cmd( "clean-html", UiText.CleanHTML, "clean-html" ),
                 Cmd( "apply-drafts", UiText.ApplyDrafts, "accept" ),
                 Cmd( "discard-draft", UiText.DiscardDraft, "restore" ) ),
             Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ) ) );
-        Ribbon.Items.Add( RibbonTab( UiText.View,
+        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.View,
+            UiText.View,
             Group( UiText.Document,
                 Menu( UiText.Presentation,
                     ( UiText.Pages, "pages" ),
@@ -116,7 +123,7 @@ public sealed partial class StudioWindow
                 Cmd( "export", UiText.ExportEPUB, "export-epub", true )
             }
         } );
-        Ribbon.SelectedIndex = Screen is "edit" or "split" ? 1 : 3;
+        SelectRibbonTab( WorkspaceTabs.DefaultRibbon( WorkspaceState.PreviewMode( Screen ) ) );
         SetRibbonCollapsed( State.RibbonCollapsed );
         return host;
     }
@@ -179,7 +186,11 @@ public sealed partial class StudioWindow
         };
     }
 
-    private Control RibbonTab( string name, params Control[] groups )
+    private StudioRibbonTab SelectedRibbonTab => Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab tab } ? tab : WorkspaceTabs.DefaultRibbon( State.Mode );
+
+    private void SelectRibbonTab( StudioRibbonTab tab ) => Ribbon.SelectedItem = Ribbon.Items.OfType<TabItem>().First( item => item.Tag is StudioRibbonTab candidate && candidate == tab );
+
+    private Control RibbonTab( StudioRibbonTab tab, string name, params Control[] groups )
     {
         var content = new Grid
         {
@@ -197,6 +208,7 @@ public sealed partial class StudioWindow
         return new TabItem
         {
             Header = name,
+            Tag = tab,
             Content = content
         };
     }
@@ -205,7 +217,7 @@ public sealed partial class StudioWindow
     {
         Ribbon.SelectionChanged += ( _, _ ) =>
         {
-            State.RibbonTab = Ribbon.SelectedIndex;
+            State.RibbonTab = SelectedRibbonTab;
             SetRibbonCollapsed( false );
         };
         Ribbon.AddHandler( PointerPressedEvent,

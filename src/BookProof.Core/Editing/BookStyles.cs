@@ -51,6 +51,8 @@ public static class BookStyles
     private const string ClassStyleIdPrefix = "class:";
     private const string UserStyleIdPrefix = "user-";
     private const string ManagedClassPrefix = "bp-";
+    private const int MaximumIdentifierLength = 150;
+    private const int MaximumNameLength = 100;
     private const string Header = "/* BookProof named styles v2\n";
     private const string LegacyHeader = "/* BookProof named styles v1\n";
 
@@ -152,9 +154,9 @@ public static class BookStyles
 
     public static NamedStyle Validate( NamedStyle style )
     {
-        if ( string.IsNullOrWhiteSpace( style.Id ) || style.Id.Length > 150 || string.IsNullOrWhiteSpace( style.Name ) || style.Name.Length > 100 )
+        if ( string.IsNullOrWhiteSpace( style.Id ) || style.Id.Length > MaximumIdentifierLength || string.IsNullOrWhiteSpace( style.Name ) || style.Name.Length > MaximumNameLength )
         {
-            throw new InvalidDataException( ErrorText.AStyleNeedsANameOfAtMost100 );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.StyleNameAndIdLimits, MaximumNameLength ) );
         }
 
         if ( style.Tag is not null && !HtmlGrammar.StyleBlocks.Contains( style.Tag ) )
@@ -162,7 +164,7 @@ public static class BookStyles
             throw new InvalidDataException( ErrorText.UnsupportedParagraphStyleTag );
         }
 
-        if ( string.IsNullOrWhiteSpace( style.ClassName ) || style.ClassName.Any( c => char.IsWhiteSpace( c ) || char.IsControl( c ) ) || style.ClassName.Length > 150 )
+        if ( string.IsNullOrWhiteSpace( style.ClassName ) || style.ClassName.Any( c => char.IsWhiteSpace( c ) || char.IsControl( c ) ) || style.ClassName.Length > MaximumIdentifierLength )
         {
             throw new InvalidDataException( ErrorText.AStyleNeedsASingleValidClassToken );
         }
@@ -416,7 +418,7 @@ public static class BookStyles
             "1.1em",
             "1em"
         };
-        for ( var i = 1; i <= 6; i ++ )
+        for ( var i = 1; i <= HtmlGrammar.Headings.Length; i ++ )
         {
             styles.Add( Managed( HeadingId( i ),
                 "Heading " + i,

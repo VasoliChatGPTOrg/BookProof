@@ -9,6 +9,13 @@ namespace BookProof.App.Editing;
 /// <summary>A bounded, view-only source line map. It never writes or normalizes document text.</summary>
 internal sealed class SourceOverview : Control, IDisposable
 {
+    private const double OverviewWidth = 16;
+    private const double PixelsPerLine = 3;
+    private const double MinimumHeight = 60;
+    private const double MaximumHeight = 320;
+    private const double PixelsPerSample = 2;
+    private const int MaximumSamples = 512;
+    private const int PageLines = 20;
     public static readonly StyledProperty<IBrush?> SurfaceProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Surface ) );
     public static readonly StyledProperty<IBrush?> DensityProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Density ) );
     public static readonly StyledProperty<IBrush?> AccentProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Accent ) );
@@ -91,8 +98,8 @@ internal sealed class SourceOverview : Control, IDisposable
 
     protected override Size MeasureOverride( Size availableSize )
     {
-        var height = Math.Min( 320, Math.Max( 60, _editor.Document.LineCount * 3d ) );
-        return new( 16, double.IsFinite( availableSize.Height ) ? Math.Min( height, availableSize.Height ) : height );
+        var height = Math.Clamp( _editor.Document.LineCount * PixelsPerLine, MinimumHeight, MaximumHeight );
+        return new( OverviewWidth, double.IsFinite( availableSize.Height ) ? Math.Min( height, availableSize.Height ) : height );
     }
 
     protected override void OnPropertyChanged( AvaloniaPropertyChangedEventArgs change )
@@ -114,7 +121,7 @@ internal sealed class SourceOverview : Control, IDisposable
             return;
         context.DrawRectangle( Surface, null, new Rect( Bounds.Size ) );
         var count = _editor.Document.LineCount;
-        var samples = Math.Min( count, Math.Min( 512, Math.Max( 1, ( int ) ( height / 2 ) ) ) );
+        var samples = Math.Min( count, Math.Min( MaximumSamples, Math.Max( 1, ( int ) ( height / PixelsPerSample ) ) ) );
         SamplesDrawn = samples;
         for ( var sample = 0; sample < samples; sample ++ )
         {
@@ -164,8 +171,8 @@ internal sealed class SourceOverview : Control, IDisposable
         {
             Key.Up => current - 1,
             Key.Down => current + 1,
-            Key.PageUp => current - 20,
-            Key.PageDown => current + 20,
+            Key.PageUp => current - PageLines,
+            Key.PageDown => current + PageLines,
             Key.Home => 1,
             Key.End => count,
             _ => 0
