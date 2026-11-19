@@ -25,3 +25,29 @@ count. Measure actual removal of duplicated behavior, simpler branches and
 methods split along responsibility boundaries; identifier length, moving data
 to resources and minification do not count. Reproduce with
 `python3 scripts/measure_codebase.py --baseline b83bfb6`.
+
+Reduction plan. Each step removes repeated behavior or boilerplate and must
+leave the code at least as clear; measure each step in GitHub before the next:
+
+| Order | Step | Estimate |
+| --- | --- | --- |
+| 1 | One command definition carries id, title, icon, group and handler family; ribbon placement becomes `Cmd( id )` and owners register their families | 1,500–2,500 |
+| 2 | One source-edit transaction (capture context, ask, revalidate, apply) shared by format, cleanup, structure, replace and language edits | 1,000–2,000 |
+| 3 | Fixed dialog and panel structure in AXAML, geometry in `StudioLayout.axaml`; pilot one dialog and measure before continuing, since AXAML elements and attributes count too | 3,000–8,000 |
+| 4 | Primary constructors for owners and services without constructor invariants | 1,000–1,500 |
+| 5 | Per-side loops where Original and Revision follow the same rule | 300–1,000 |
+| 6 | Remove unreferenced catalog keys, merge only entries with the same meaning, skip accessors for dynamically resolved inspection rules while a test checks every rule key | 500–1,000 |
+| 7 | Named helpers for the unavailable-command guard (14 sites) and grammar name sets; compose profile sets from grammar groups only where the profile means that group | 800–1,300 |
+| 8 | Typed per-field normalization for restored workspace settings, without reflection | 300–500 |
+| 9 | Remove members that analyzers report as unused | Measure |
+
+Together these remove about 9,000–18,000 tokens of the 54,379 required.
+Excluded because they change encoding or measurement rather than code, or make
+it worse: RESX to JSON, dropping `xml:space`, string-key lookups or
+source-generated accessors outside the measured scope, sentences assembled from
+fragments or merged by parameter (they break Serbian agreement), exception
+factories, a generic guarded-subscription wrapper, optional braces, and merging
+delegate overloads. A default profile moved to JSON may be a design choice, but
+moving data to resources does not count. Reaching the target therefore needs a
+decision on its scope, for example measuring C# and AXAML with the catalogs
+tracked as data, or on the target itself.
