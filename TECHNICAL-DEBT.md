@@ -2,7 +2,7 @@
 
 ## Current status
 
-Verified source `f781f5f`. This register lists only open debt. Resolved items
+Verified source `913b084`. This register lists only open debt. Resolved items
 and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
@@ -14,7 +14,7 @@ later review by a person.
 
 | ID | Status | Remaining work |
 | --- | --- | --- |
-| TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,210 nonblank lines; no window method exceeds 100 lines. |
+| TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,305 nonblank lines; no window method exceeds 81 nonblank lines. |
 | TD-13 | Open | 227,853 application syntax tokens at `f781f5f` against the target of at most 173,474, so 54,379 must be removed. |
 | TD-16 | Open | Seventeen nullable `*Override` delegates on `StudioWindow` stand in for injected dialog, picker and writer services, and the appearance preference is static mutable state. |
 
@@ -27,12 +27,13 @@ commands, loaders, navigation, PDF, rendering and review. Extract
 responsibilities around ownership and testable behavior; a single large view
 model would retain the same coupling. File writes, the displayed scan, source
 column and linked split sizing and the replacement preview already have their
-own owners. After the method splits through `812e8cc`, still awaiting GitHub
-verification, the longest window methods are `RefreshWorkspaceAsync` and
+own owners. After the method splits verified at `913b084`, the longest window
+methods are `RefreshWorkspaceAsync` and
 `LiveSplit` (81 nonblank lines each), `UpdateStyleInspector` (75),
 `LoadProjectAsync` (73), `ChangeWorkspaceLayoutAsync` (71) and
-`UpdateEditorContext` (70). The partials have 9,303 nonblank lines there; the
-splits add signatures and summaries without removing behavior.
+`UpdateEditorContext` (70). The partials grew from 9,210 to 9,305 nonblank
+lines because the splits add signatures and summaries without removing
+behavior.
 
 Command registration such as `RegisterWorkspaceCommands` is a dispatch table,
 not object composition: each handler is a closure over window state, and the

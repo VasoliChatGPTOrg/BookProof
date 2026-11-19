@@ -3,13 +3,13 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed. 60 remain. Next full feature checkpoint 141. |
-| Verified source | `f781f5f` |
+| Verified source | `913b084` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
-| Tests | 147 Core, 250 GUI, four packaging and 25 CI policy, measurement and style checks passed |
+| Tests | 147 Core, 250 GUI, four packaging and 27 CI policy, measurement and style checks passed |
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
 | Distribution | The isolated Windows x64 single-file EXE passed `--verify-distribution` on the Windows guest at `f51757a`. |
-| GitHub Actions | [Run 44460148398](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44460148398) passed build, Core, GUI, packaging and CI policy tests on the Linux guest for `f31aefd`. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
+| GitHub Actions | [Run 44538790765](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44538790765) passed build, formatter, Core, GUI, packaging and CI policy tests on the Linux guest for `913b084`, the first green commit after the package update; its seven packages went straight to the published [BookProof 0.3.0.253](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.253) release. [Run 44460148398](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44460148398) passed build, Core, GUI, packaging and CI policy tests on the Linux guest for `f31aefd`. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
 | Feature batch | Technical-debt pass with zero new features |
 
 The main Inspector uses themed spacing, margins and CSS preview sizing.
@@ -40,7 +40,11 @@ through the mutation version and workspace saves capture a normalized copy.
 TD-12 is accepted as resolved by the owner; a person reviews visual parity
 with M08 later. TD-01 is reduced: file writes, the displayed scan, source
 column and linked split sizing and the replacement preview have owners outside
-the window, and no window method exceeds 100 lines.
+the window, and no window method exceeds 81 nonblank lines. TD-16 records the
+dialog, picker, writer and appearance services that still bypass the
+composition root. PDFtoImage stays on 5.2.1 because later releases move to
+SkiaSharp 4 while Avalonia 12.1 uses SkiaSharp 3.119; a CI check keeps every
+SkiaSharp package in the desktop restore on one native release.
 
 TD-07 is addressed: dialog, PDF, panel, dock, workspace and preview
 geometry lives in StudioLayout, and skin-role regressions cover dialogs,
