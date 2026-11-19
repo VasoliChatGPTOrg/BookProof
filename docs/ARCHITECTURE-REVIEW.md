@@ -14,20 +14,20 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 ## Measurements
 
-| Application metric | Original `9c505b3` | Prior `ff636d4` | Current |
+| Application metric | Original `9c505b3` | Prior `9cf9230` | Current |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 212,807 | 213,821 |
-| C# syntax tokens | 159,342 | 183,477 | 184,111 |
-| Nonblank source/data lines | 10,537 | 28,516 | 28,621 |
-| Tokens per nonblank line | 15.42 | 7.46 | 7.47 |
+| Syntax tokens | 162,485 | 213,821 | 215,231 |
+| C# syntax tokens | 159,342 | 184,111 | 184,723 |
+| Nonblank source/data lines | 10,537 | 28,621 | 28,812 |
+| Tokens per nonblank line | 15.42 | 7.47 | 7.47 |
 | 95th percentile tokens per code line | 46 | 24 | 24 |
-| Code lines above 40 tokens | 769 | 181 | 180 |
+| Code lines above 40 tokens | 769 | 180 | 179 |
 
-This pass added about 454 handwritten C# tokens and 180 generated
-accessor tokens for named style ownership, typed choices and gallery
-control retirement. Resources added 380 tokens. The 129,988 target
-remains open. Rerun
-`python3 scripts/measure_codebase.py --baseline ff636d4`.
+This pass added about 243 handwritten C# tokens and 369 generated
+accessor tokens for the comparison command table and localized
+comparison, Find, review and Explorer labels. Resources added 798
+tokens. The 129,988 target remains open. Rerun
+`python3 scripts/measure_codebase.py --baseline 9cf9230`.
 [CLEANUP.md](CLEANUP.md)
 
 The remaining risks include owner-thread DOM capture, native PDF

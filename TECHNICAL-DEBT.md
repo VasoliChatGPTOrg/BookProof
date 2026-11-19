@@ -2,7 +2,7 @@
 
 ## Current status
 
-Verified source `fcff9b9`. The per-file inventory below describes `22f5344`.
+Verified source `7bfaabe`. The per-file inventory below describes `22f5344`.
 See the [verification checkpoint](docs/design/LOOP-STATUS.md) for current
 test counts, packages and GitHub Actions status.
 
@@ -12,10 +12,10 @@ open, and hosted delivery and native Windows are blocked.
 | ID | Status | Result and remaining work |
 | --- | --- | --- |
 | TD-01 | Reduced | Document tabs use one refresh path and reuse their controls by resource identity. WorkspaceState closes tabs and reconciles the selected resource. Rendered panes own their source headers. StudioWindow still coordinates file, document and review workflows. |
-| TD-02 | Reduced | Search and execution share command bindings. Source-menu availability is refreshed in one pass. Synchronization choices and editor grammar are typed. The style gallery retires the command controls of the gallery it replaces, including the controls built before actions were attached. Ribbon and persistence paths still use stable IDs or legacy indices. |
+| TD-02 | Reduced | Search and execution share command bindings. Source-menu availability is refreshed in one pass. Synchronization choices and editor grammar are typed. The style gallery retires the command controls of the gallery it replaces, including the controls built before actions were attached. Comparison scope and normalization commands share one table for menus, state refresh and registration. Ribbon and persistence paths still use stable IDs or legacy indices. |
 | TD-03 | Addressed | StudioRuntime owns workspace configuration and service lifetimes. The window receives validated settings, analysis, search, file input and PDF cache dependencies. Avalonia and the process-wide crash handler own their lifecycles. |
 | TD-04 | Reduced | Draft staging runs on a worker. Live validation skips the detailed inspection inventory and the semantic audit scans footnote references once per book. First dirty DOM capture and in-flight PDF cancellation remain open. |
-| TD-05 | Reduced | Source menus, diagnostics and draft-history help use resources. The Problems pane uses localized comparison details while the JSON report retains invariant fields. Paragraph inspector fragments, style editor labels and the new-style name use resources. Inherit and keep-tag choices carry typed values instead of caption sentinels. Comparison options, Find and other dialog and inventory text remain. |
+| TD-05 | Reduced | Source menus, diagnostics and draft-history help use resources. The Problems pane uses localized comparison details while the JSON report retains invariant fields. Paragraph inspector fragments, style editor labels and the new-style name use resources. Inherit and keep-tag choices carry typed values instead of caption sentinels. Comparison options, Find panel controls, review states and Explorer roles, groups and descriptions use resources; Find help reads the named regex timeout. Find status captions, the Core search description and other dialog and inventory text remain. |
 | TD-06 | Reduced | The source editor shares grammar classification across highlighting, folding, menus and navigation. Book catalogs reuse current manifest media types. BookStyles owns default style identifiers, the default style for a tag and managed classes for created styles. The style gallery and editor use shared CSS property names and weight and slant presentation. Specialized EPUB and CSS rules still contain local vocabulary. |
 | TD-07 | Reduced | Secondary validation controls, tabs, resource boundaries and Correction use theme resources. User sizing takes precedence. Some dock, Inspector and form geometry remains local. |
 | TD-08 | Reduced | PDF and workspace bounds have named owners. WorkspaceState now owns the selection and saved reading-resource updates when a tab closes. Some legacy display limits and stored tab indices remain. |
@@ -23,7 +23,7 @@ open, and hosted delivery and native Windows are blocked.
 | TD-10 | Addressed | Archive IO, manifest schema and recovery have distinct responsibilities. Snapshots restore without recompression. Workspace restore reconciles settings and safe locations per side. Existing archive and reopen regressions pass. |
 | TD-11 | Addressed | Exact XML consumers share indexing and patch application. Search, diagnostics and line navigation share UTF-16 coordinate and surrogate rules. Tolerant input and rendered offsets preserve their separate contracts. |
 | TD-12 | Reduced | The Inspector and Correction fixes remain visible. Six captures matched pixel for pixel. The four remaining dark captures differed by 2 to 79 pixels per image. Full visual sign-off against M08 remains open. |
-| TD-13 | Open | 213,821 syntax tokens against the 129,988 target. The count changed by +1,014 since `ff636d4`: 634 C# tokens, including about 180 generated accessor tokens, and 380 resource tokens. Lines above 40 tokens moved from 181 to 180. |
+| TD-13 | Open | 215,231 syntax tokens against the 129,988 target. The count changed by +1,410 since `9cf9230`: 612 C# tokens, including about 369 generated accessor tokens, and 798 resource tokens. Lines above 40 tokens moved from 180 to 179. |
 | TD-14 | Reduced | Formatter and C# 15 nullable checks pass. Local methods own lookup, retagging and correction layout behavior. Broader coordination remains in the desktop shell. |
 | TD-15 | Blocked | Local tests pass. GitHub Actions [run 44426058777](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44426058777) failed in prepare before the first step, as did [run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789). Their logs returned 404. Native Windows execution still requires a Windows machine or guest. |
 
