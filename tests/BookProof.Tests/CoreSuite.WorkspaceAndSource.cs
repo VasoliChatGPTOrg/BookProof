@@ -722,7 +722,10 @@ internal sealed partial class CoreSuite
                 ( "x-Editor", "x-editor" ),
                 ( "I-KLINGON", "i-klingon" ),
                 ( "SGN-be-fr", "sgn-BE-FR" ),
-                ( "de-CH-1901", "de-CH-1901" )
+                ( "de-CH-1901", "de-CH-1901" ),
+                ( "ZH-yue-hk", "zh-yue-HK" ),
+                ( "ABCD-latn", "abcd-Latn" ),
+                ( "sr-X-A-b", "sr-x-a-b" )
             } )
             {
                 Check( LanguageTag.Normalize( input ) == expected, input );
@@ -747,6 +750,9 @@ internal sealed partial class CoreSuite
                 "en-x-editorial",
                 "en-a-1",
                 "en-US-a-foo-a-bar",
+                "zh-yue-yue-yue-yue",
+                "en-Latn-Latn",
+                "1en",
                 new string( 'a', 256 )
             } )
             {

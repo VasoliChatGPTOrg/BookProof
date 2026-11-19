@@ -4,6 +4,12 @@ namespace BookProof.Core;
 public static class LanguageTag
 {
     private const int MaximumLength = 255;
+    private const int MaximumSubtagLength = 8;
+
+    /// <summary>Only two- and three-letter primary languages take up to three extended language subtags.</summary>
+    private const int MaximumExtensibleLanguageLength = 3;
+    private const int MaximumExtendedLanguages = 3;
+    private const string PrivateUsePrefix = "x";
     private static readonly string[] Grandfathered = [ "en-GB-oed",
         "i-ami",
         "i-bnn",
@@ -46,96 +52,137 @@ public static class LanguageTag
         if ( Grandfathered.FirstOrDefault( tag => tag.Equals( value, StringComparison.OrdinalIgnoreCase ) ) is { } registered )
             return registered;
         var parts = value.Split( '-' );
-        if ( parts.Any( part => part.Length is < 1 or > 8 || !part.All( AsciiAlphanumeric ) ) )
+        if ( parts.Any( part => part.Length is < 1 or > MaximumSubtagLength || !part.All( AsciiAlphanumeric ) ) )
         {
             throw Invalid();
         }
 
-        var result = new List<string>();
-        var index = 0;
-        if ( parts[ 0 ].Equals( "x", StringComparison.OrdinalIgnoreCase ) )
-        {
-            if ( parts.Length < 2 )
-            {
-                throw Invalid();
-            }
-
-            return string.Join( '-', parts.Select( part => part.ToLowerInvariant() ) );
-        }
-        if ( parts[ 0 ].Length is < 2 or > 8 || !parts[ 0 ].All( AsciiLetter ) )
-        {
-            throw Invalid();
-        }
-
-        result.Add( parts[ index ++ ].ToLowerInvariant() );
-        if ( parts[ 0 ].Length <= 3 )
-        {
-            for ( var count = 0; count < 3 && index < parts.Length && parts[ index ].Length == 3 && parts[ index ].All( AsciiLetter ); count ++ )
-            {
-                result.Add( parts[ index ++ ].ToLowerInvariant() );
-            }
-        }
-
-        if ( index < parts.Length && parts[ index ].Length == 4 && parts[ index ].All( AsciiLetter ) )
-        {
-            var script = parts[ index ++ ].ToLowerInvariant();
-            result.Add( char.ToUpperInvariant( script[ 0 ] ) + script[ 1 .. ] );
-        }
-        if ( index < parts.Length && ( parts[ index ].Length == 2 && parts[ index ].All( AsciiLetter ) || parts[ index ].Length == 3 && parts[ index ].All( char.IsAsciiDigit ) ) )
-        {
-            result.Add( parts[ index ++ ].ToUpperInvariant() );
-        }
-
-        var variants = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
-        while ( index < parts.Length && ( parts[ index ].Length >= 5 || parts[ index ].Length == 4 && char.IsAsciiDigit( parts[ index ][ 0 ] ) ) )
-        {
-            if ( !variants.Add( parts[ index ] ) )
-            {
-                throw Invalid();
-            }
-
-            result.Add( parts[ index ++ ].ToLowerInvariant() );
-        }
-        var extensions = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
-        while ( index < parts.Length && parts[ index ].Length == 1 && !parts[ index ].Equals( "x", StringComparison.OrdinalIgnoreCase ) )
-        {
-            if ( !extensions.Add( parts[ index ] ) )
-            {
-                throw Invalid();
-            }
-
-            result.Add( parts[ index ++ ].ToLowerInvariant() );
-            var start = index;
-            while ( index < parts.Length && parts[ index ].Length >= 2 )
-            {
-                result.Add( parts[ index ++ ].ToLowerInvariant() );
-            }
-
-            if ( index == start )
-            {
-                throw Invalid();
-            }
-        }
-        if ( index < parts.Length && parts[ index ].Equals( "x", StringComparison.OrdinalIgnoreCase ) )
-        {
-            result.Add( "x" );
-            if ( ++ index == parts.Length )
-            {
-                throw Invalid();
-            }
-
-            while ( index < parts.Length )
-            {
-                result.Add( parts[ index ++ ].ToLowerInvariant() );
-            }
-        }
-        if ( index != parts.Length )
-        {
-            throw Invalid();
-        }
-
-        return string.Join( '-', result );
+        return IsPrivateUseSingleton( parts[ 0 ] ) ? PrivateUseTag( parts ) : new SubtagReader( parts ).LanguageTag();
     }
+
+    private static string PrivateUseTag( string[] parts ) => parts.Length < 2 ? throw Invalid() : string.Join( '-', parts.Select( Lower ) );
+
+    /// <summary>Reads the RFC 5646 langtag production in subtag order and applies conventional casing.</summary>
+    private sealed class SubtagReader( string[] parts )
+    {
+        private readonly List<string> _canonical = [];
+        private int _index;
+
+        internal string LanguageTag()
+        {
+            ReadLanguage();
+            ReadOptional( IsScript, TitleCase );
+            ReadOptional( IsRegion, Upper );
+            ReadVariants();
+            ReadExtensions();
+            ReadPrivateUse();
+            if ( _index != parts.Length )
+            {
+                throw Invalid();
+            }
+
+            return string.Join( '-', _canonical );
+        }
+
+        private void ReadLanguage()
+        {
+            if ( !At( IsLanguage ) )
+            {
+                throw Invalid();
+            }
+
+            var mayExtend = Take( Lower ).Length <= MaximumExtensibleLanguageLength;
+            for ( var count = 0; mayExtend && count < MaximumExtendedLanguages && At( IsExtendedLanguage ); count ++ )
+            {
+                Take( Lower );
+            }
+        }
+
+        private void ReadOptional( Func<string, bool> matches, Func<string, string> canonical )
+        {
+            if ( At( matches ) )
+            {
+                Take( canonical );
+            }
+        }
+
+        private void ReadVariants()
+        {
+            var variants = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
+            while ( At( IsVariant ) )
+            {
+                if ( !variants.Add( Take( Lower ) ) )
+                {
+                    throw Invalid();
+                }
+            }
+        }
+
+        /// <summary>Each singleton appears once and introduces at least one subtag of two or more characters.</summary>
+        private void ReadExtensions()
+        {
+            var singletons = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
+            while ( At( IsExtensionSingleton ) )
+            {
+                if ( !singletons.Add( Take( Lower ) ) || !At( IsExtensionSubtag ) )
+                {
+                    throw Invalid();
+                }
+
+                while ( At( IsExtensionSubtag ) )
+                {
+                    Take( Lower );
+                }
+            }
+        }
+
+        private void ReadPrivateUse()
+        {
+            if ( !At( IsPrivateUseSingleton ) )
+                return;
+            Take( Lower );
+            if ( _index == parts.Length )
+            {
+                throw Invalid();
+            }
+
+            while ( _index < parts.Length )
+            {
+                Take( Lower );
+            }
+        }
+
+        private bool At( Func<string, bool> matches ) => _index < parts.Length && matches( parts[ _index ] );
+
+        private string Take( Func<string, string> canonical )
+        {
+            var subtag = parts[ _index ++ ];
+            _canonical.Add( canonical( subtag ) );
+            return subtag;
+        }
+    }
+
+    private static bool IsLanguage( string subtag ) => subtag.Length >= 2 && subtag.All( AsciiLetter );
+
+    private static bool IsExtendedLanguage( string subtag ) => subtag.Length == 3 && subtag.All( AsciiLetter );
+
+    private static bool IsScript( string subtag ) => subtag.Length == 4 && subtag.All( AsciiLetter );
+
+    private static bool IsRegion( string subtag ) => subtag.Length == 2 && subtag.All( AsciiLetter ) || subtag.Length == 3 && subtag.All( char.IsAsciiDigit );
+
+    private static bool IsVariant( string subtag ) => subtag.Length >= 5 || subtag.Length == 4 && char.IsAsciiDigit( subtag[ 0 ] );
+
+    private static bool IsPrivateUseSingleton( string subtag ) => subtag.Equals( PrivateUsePrefix, StringComparison.OrdinalIgnoreCase );
+
+    private static bool IsExtensionSingleton( string subtag ) => subtag.Length == 1 && !IsPrivateUseSingleton( subtag );
+
+    private static bool IsExtensionSubtag( string subtag ) => subtag.Length >= 2;
+
+    private static string Lower( string subtag ) => subtag.ToLowerInvariant();
+
+    private static string Upper( string subtag ) => subtag.ToUpperInvariant();
+
+    private static string TitleCase( string subtag ) => char.ToUpperInvariant( subtag[ 0 ] ) + subtag[ 1 .. ].ToLowerInvariant();
 
     private static bool AsciiLetter( char value ) => value is >= 'a' and <= 'z' or >= 'A' and <= 'Z';
 
