@@ -42,151 +42,176 @@ public static class SourceLayout
     public static SourceLayoutAnalysis Analyze( string source, bool css = false, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
-        var folds = new List<SourceFoldRange>();
-        var pairs = new List<SourceBracketPair>();
-        var truncated = false;
+        var layout = new LayoutBuilder( source, ct );
         if ( css )
         {
-            Css();
+            layout.ReadCss();
         }
         else
         {
-            Xml();
+            layout.ReadXml();
         }
 
-        return new( folds.OrderBy( fold => fold.Offset ).ToArray(), pairs.OrderBy( pair => pair.Opening.Offset ).ToArray(), truncated );
-        void Pair( int open, int openLength, int close, int closeLength, SourceBracketKind kind )
-        {
-            if ( pairs.Count < MaximumRegions )
-            {
-                pairs.Add( new( new( open, openLength ), new( close, closeLength ), kind ) );
-            }
-            else
-            {
-                truncated = true;
-            }
-        }
-        void Fold( int start, int end, string label, int header )
-        {
-            if ( end <= start || source.AsSpan( start, end - start ).IndexOfAny( '\r', '\n' ) < 0 )
-                return;
-            if ( folds.Count < MaximumRegions )
-            {
-                folds.Add( new( start, end - start, label, header ) );
-            }
-            else
-            {
-                truncated = true;
-            }
-        }
-        void Xml()
+        return layout.Build();
+    }
+
+    /// <summary>Collects folds and pairs within the shared region budget and records when the budget truncates them.</summary>
+    private sealed class LayoutBuilder( string source, CancellationToken ct )
+    {
+        private const string CssCommentStart = "/*";
+        private const string CssCommentEnd = "*/";
+        private const int ClosingTagNameOffset = 2;
+
+        private readonly List<SourceFoldRange> _folds = [];
+        private readonly List<SourceBracketPair> _pairs = [];
+        private bool _truncated;
+
+        internal SourceLayoutAnalysis Build() => new( _folds.OrderBy( fold => fold.Offset ).ToArray(), _pairs.OrderBy( pair => pair.Opening.Offset ).ToArray(), _truncated );
+
+        internal void ReadXml()
         {
             foreach ( var element in SourceXml.Read( source, ct ).Where( element => !element.Empty ) )
             {
-                Pair( element.NameStart, element.Name.Length, element.CloseStart + 2, element.Name.Length, SourceBracketKind.XmlTag );
+                Pair( element.NameStart, element.Name.Length, element.CloseStart + ClosingTagNameOffset, element.Name.Length, SourceBracketKind.XmlTag );
                 Fold( element.OpenEnd, element.CloseStart, element.Name, element.Start );
             }
         }
-        void Css()
+
+        /// <summary>Pairs CSS delimiters outside comments, strings and escapes; a url() argument is one opaque pair.</summary>
+        internal void ReadCss()
         {
-            var stack = new Stack<( char Value, int Offset )>();
+            var open = new Stack<( char Value, int Offset )>();
             for ( var index = 0; index < source.Length; index ++ )
             {
                 ct.ThrowIfCancellationRequested();
                 var value = source[ index ];
-                if ( value == '/' && index + 1 < source.Length && source[ index + 1 ] == '*' )
+                if ( source.AsSpan( index ).StartsWith( CssCommentStart ) )
                 {
-                    var end = source.IndexOf( "*/", index + 2, StringComparison.Ordinal );
+                    var end = source.IndexOf( CssCommentEnd, index + CssCommentStart.Length, StringComparison.Ordinal );
                     if ( end < 0 )
                         break;
-                    index = end + 1;
-                    continue;
+                    index = end + CssCommentEnd.Length - 1;
                 }
-                if ( value is '\'' or '"' )
+                else if ( value is '\'' or '"' )
                 {
-                    var quote = value;
-                    for ( index ++; index < source.Length; index ++ )
-                    {
-                        if ( source[ index ] == '\\' )
-                        {
-                            index ++;
-                        }
-                        else if ( source[ index ] == quote )
-                            break;
-                    }
-                    continue;
+                    index = StringEnd( index );
                 }
-                if ( value == '\\' )
+                else if ( value == '\\' )
                 {
                     index ++;
-                    continue;
                 }
-                if ( value == '(' && index >= 3 && source.AsSpan( index - 3, 3 ).Equals( "url", StringComparison.OrdinalIgnoreCase ) && ( index == 3 || !char.IsLetterOrDigit( source[ index - 4 ] ) && source[ index - 4 ] is not ( '_' or '-' ) ) )
+                else if ( value == '(' && StartsUrlFunction( index ) )
                 {
-                    var urlStart = index;
-                    var quote = '\0';
-                    var closed = false;
-                    for ( index ++; index < source.Length; index ++ )
-                    {
-                        ct.ThrowIfCancellationRequested();
-                        var item = source[ index ];
-                        if ( item == '\\' )
-                        {
-                            index ++;
-                            continue;
-                        }
-                        if ( quote != '\0' )
-                        {
-                            if ( item == quote )
-                            {
-                                quote = '\0';
-                            }
+                    index = ReadUrl( index );
+                }
+                else if ( value is '(' or '[' or '{' )
+                {
+                    open.Push( ( value, index ) );
+                }
+                else if ( value is ')' or ']' or '}' )
+                {
+                    Close( open, value, index );
+                }
+            }
+        }
 
-                            continue;
-                        }
-                        if ( item is '\'' or '"' )
-                        {
-                            quote = item;
-                            continue;
-                        }
-                        if ( item == ')' )
-                        {
-                            closed = true;
-                            break;
-                        }
-                    }
-                    if ( closed )
-                    {
-                        Pair( urlStart, 1, index, 1, SourceBracketKind.CssDelimiter );
-                    }
+        /// <summary>The closing quote of the string that starts at <paramref name="start"/>, or past the source end.</summary>
+        private int StringEnd( int start )
+        {
+            var quote = source[ start ];
+            var index = start + 1;
+            while ( index < source.Length && source[ index ] != quote )
+            {
+                index += source[ index ] == '\\' ? 2 : 1;
+            }
 
-                    continue;
-                }
-                if ( value is '(' or '[' or '{' )
+            return index;
+        }
+
+        /// <summary>Whether the parenthesis at <paramref name="index"/> follows a standalone url function name.</summary>
+        private bool StartsUrlFunction( int index )
+        {
+            var nameStart = index - CssRules.UrlFunctionName.Length;
+            if ( nameStart < 0 || !source.AsSpan( nameStart, CssRules.UrlFunctionName.Length ).Equals( CssRules.UrlFunctionName, StringComparison.OrdinalIgnoreCase ) )
+                return false;
+            return nameStart == 0 || !char.IsLetterOrDigit( source[ nameStart - 1 ] ) && source[ nameStart - 1 ] is not ( '_' or '-' );
+        }
+
+        /// <summary>Pairs a closed url() argument and returns where it ends; quotes and escapes inside it never close it.</summary>
+        private int ReadUrl( int urlStart )
+        {
+            var quote = '\0';
+            for ( var index = urlStart + 1; index < source.Length; index ++ )
+            {
+                ct.ThrowIfCancellationRequested();
+                var item = source[ index ];
+                if ( item == '\\' )
                 {
-                    stack.Push( ( value, index ) );
-                    continue;
+                    index ++;
                 }
-                if ( value is not ( ')' or ']' or '}' ) )
-                    continue;
-                var opening = value switch
+                else if ( quote != '\0' )
                 {
-                    ')' => '(',
-                    ']' => '[',
-                    _ => '{'
-                };
-                // A mismatched closer invalidates its enclosing candidates; never invent a pair.
-                if ( stack.Count == 0 || stack.Peek().Value != opening )
-                {
-                    stack.Clear();
-                    continue;
+                    quote = item == quote ? '\0' : quote;
                 }
-                var start = stack.Pop().Offset;
-                Pair( start, 1, index, 1, SourceBracketKind.CssDelimiter );
-                if ( opening == '{' )
+                else if ( item is '\'' or '"' )
                 {
-                    Fold( start + 1, index, ErrorText.CssBlockFold, start );
+                    quote = item;
                 }
+                else if ( item == ')' )
+                {
+                    Pair( urlStart, 1, index, 1, SourceBracketKind.CssDelimiter );
+                    return index;
+                }
+            }
+            return source.Length;
+        }
+
+        /// <summary>A mismatched closer invalidates its enclosing candidates; a pair is never invented.</summary>
+        private void Close( Stack<( char Value, int Offset )> open, char closer, int index )
+        {
+            var opening = closer switch
+            {
+                ')' => '(',
+                ']' => '[',
+                _ => '{'
+            };
+            if ( open.Count == 0 || open.Peek().Value != opening )
+            {
+                open.Clear();
+                return;
+            }
+            var start = open.Pop().Offset;
+            Pair( start, 1, index, 1, SourceBracketKind.CssDelimiter );
+            if ( opening == '{' )
+            {
+                Fold( start + 1, index, ErrorText.CssBlockFold, start );
+            }
+        }
+
+        private void Pair( int open, int openLength, int close, int closeLength, SourceBracketKind kind )
+        {
+            if ( _pairs.Count < MaximumRegions )
+            {
+                _pairs.Add( new( new( open, openLength ), new( close, closeLength ), kind ) );
+            }
+            else
+            {
+                _truncated = true;
+            }
+        }
+
+        /// <summary>Only multi-line ranges fold.</summary>
+        private void Fold( int start, int end, string label, int header )
+        {
+            if ( end <= start || source.AsSpan( start, end - start ).IndexOfAny( '\r', '\n' ) < 0 )
+                return;
+            if ( _folds.Count < MaximumRegions )
+            {
+                _folds.Add( new( start, end - start, label, header ) );
+            }
+            else
+            {
+                _truncated = true;
             }
         }
     }
