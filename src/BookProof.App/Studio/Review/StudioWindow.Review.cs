@@ -127,26 +127,8 @@ public sealed partial class StudioWindow
 
     private void UpdateEditorContext()
     {
-        foreach ( var item in ( Commands.GetValueOrDefault( "paper-theme" ) ?? [] ).OfType<MenuItem>() )
-        {
-            item.ToggleType = MenuItemToggleType.CheckBox;
-            item.IsChecked = State.DarkPaper;
-            ToolTip.SetTip( item, UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr );
-        }
-        foreach ( var id in new[]
-        {
-            "language",
-            "element-language",
-            "document-language",
-            "format-source",
-            "clean-html",
-            "source-view-preferences",
-            "document-view-preferences",
-            "reset-document-view",
-            "current-html",
-            "entire-epub",
-            "continuous"
-        } )
+        ShowCommandToggle( "paper-theme", State.DarkPaper, UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr );
+        foreach ( var id in EditorContextCommands )
         {
             var enabled = CommandUnavailable( id ) is null;
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
@@ -155,12 +137,44 @@ public sealed partial class StudioWindow
             }
         }
 
-        var code = State.Editor == EditorView.Code;
-        foreach ( var item in ( Commands.GetValueOrDefault( "ruler" ) ?? [] ).OfType<MenuItem>() )
+        ShowCommandToggle( "ruler", State.ShowRuler );
+        UpdateRenderedLayoutCommands();
+        UpdateEditorViewCommands();
+    }
+
+    /// <summary>Language, formatting, cleanup, view preference and content scope commands that follow the active editor.</summary>
+    private static string[] EditorContextCommands =>
+    [
+        "language",
+        "element-language",
+        "document-language",
+        "format-source",
+        "clean-html",
+        "source-view-preferences",
+        "document-view-preferences",
+        "reset-document-view",
+        "current-html",
+        "entire-epub",
+        "continuous"
+    ];
+
+    private void ShowCommandToggle( string id, bool isChecked, string? tip = null )
+    {
+        foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
         {
             item.ToggleType = MenuItemToggleType.CheckBox;
-            item.IsChecked = State.ShowRuler;
+            item.IsChecked = isChecked;
+            if ( tip is not null )
+            {
+                ToolTip.SetTip( item, tip );
+            }
         }
+    }
+
+    /// <summary>Pages and the ruler apply to Design and Split; in Code their tips say so.</summary>
+    private void UpdateRenderedLayoutCommands()
+    {
+        var code = State.Editor == EditorView.Code;
         foreach ( var id in new[] { "pages", "ruler" } )
         {
             var reason = CommandUnavailable( id );
@@ -170,7 +184,11 @@ public sealed partial class StudioWindow
                 ToolTip.SetTip( control, code ? UiText.AvailableInDesignOrSplitViewSourceCodeIs : id == "pages" ? UiText.ShowDocumentPages : UiText.ShowTheOptionalRuler );
             }
         }
+    }
 
+    /// <summary>Marks the active Code, Split or Design command and describes each for assistive technology.</summary>
+    private void UpdateEditorViewCommands()
+    {
         var hasDocument = !_pdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true;
         foreach ( var ( id, view ) in new[]
         {
