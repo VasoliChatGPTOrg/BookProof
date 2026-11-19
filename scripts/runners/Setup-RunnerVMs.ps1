@@ -122,7 +122,7 @@ try {
     Get-VerifiedAsset 'PowerShell/PowerShell' '^PowerShell-[0-9.]+-win-x64\.zip$' "$setupRoot\powershell.zip"
     Expand-Archive "$setupRoot\powershell.zip" 'C:\Tools\PowerShell'
     $listing = (Invoke-WebRequest 'https://www.python.org/ftp/python/' -UseBasicParsing).Content
-    $pythonVersion = @([regex]::Matches($listing,'href="(3\.14\.\d+)/"') | ForEach-Object { [version]$_.Groups[1].Value } | Sort-Object -Descending)[0].ToString()
+    $pythonVersion = @([regex]::Matches($listing,'href="(3\.15\.\d+)/"') | ForEach-Object { [version]$_.Groups[1].Value } | Sort-Object -Descending)[0].ToString()
     if (-not $pythonVersion) { throw 'Could not select a maintained Python 3.14 installer.' }
     Invoke-WebRequest "https://www.python.org/ftp/python/$pythonVersion/python-$pythonVersion-amd64.exe" -UseBasicParsing -OutFile "$setupRoot\python.exe"
     if ((Get-AuthenticodeSignature "$setupRoot\python.exe").Status -ne 'Valid') { throw 'Python installer signature validation failed.' }

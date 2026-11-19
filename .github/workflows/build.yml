@@ -33,7 +33,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Generate major.minor.modification.build
         id: version
         run: |
@@ -51,8 +51,8 @@ jobs:
     needs: prepare
     runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && '["self-hosted","Linux","X64","bookproof-linux"]' || '["ubuntu-latest"]') }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         if: vars.BOOKPROOF_SELF_HOSTED == 'false'
         with:
           dotnet-version: |
@@ -75,7 +75,7 @@ jobs:
     outputs:
       release_id: ${{ steps.draft.outputs.release_id }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Open a draft for this tested build
@@ -97,16 +97,16 @@ jobs:
         rid: ${{ fromJSON(needs.prepare.outputs.runtimes) }}
     runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && (startsWith(matrix.rid, 'win-') && '["self-hosted","Windows","X64","bookproof-windows"]' || '["self-hosted","Linux","X64","bookproof-linux"]') || (startsWith(matrix.rid, 'win-') && '["windows-latest"]' || '["ubuntu-latest"]')) }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         if: vars.BOOKPROOF_SELF_HOSTED == 'false'
         with:
           dotnet-version: |
             11.0.100
             10.0.x
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: vars.BOOKPROOF_SELF_HOSTED == 'false'
         with:
           python-version: '3.x'
@@ -148,7 +148,7 @@ jobs:
           RELEASE_ID: ${{ needs.prepare-release.outputs.release_id }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         run: python scripts/publish_release.py upload --runtime ${{ matrix.rid }} --directory artifacts/downloads
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: needs.prepare-release.outputs.release_id == '' && github.event_name == 'workflow_dispatch'
         with:
           name: BookProof-${{ matrix.rid }}
@@ -166,7 +166,7 @@ jobs:
       contents: write
     runs-on: *linux-runner
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Publish the complete release or discard an incomplete draft
