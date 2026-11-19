@@ -3,13 +3,13 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed. 60 remain. Next full feature checkpoint 141. |
-| Verified source | `3f7c027` |
+| Verified source | `24a6db8` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
 | Tests | 146 Core, 245 GUI, four packaging and 25 CI policy, measurement and style checks passed |
 | Other checks | Formatter, typed resources, icons and feature checklist passed. The runner parser and actionlint were not run because PowerShell and actionlint were unavailable. Runner scripts and the manifest test changed through the separate merge of `4bf0419` and remain unverified here. |
 | Distribution | Source `dcbb346` passed standalone Linux execution and Windows x64 cross-publishing. Native Windows launch is pending. |
-| GitHub Actions | Hosted jobs are not started because account payments failed or the spending limit is exhausted (GitHub Billing & plans message). [Run 44437428542](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44437428542) for `8c364a3` still ran with `ubuntu-latest` labels, so `BOOKPROOF_SELF_HOSTED` is not yet `true`. Both VMware runners report Idle with the `bookproof-linux` and `bookproof-windows` labels. |
+| GitHub Actions | Builds now run on the VMware guests by default. [Run 44438115778](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44438115778) for `671d625` passed prepare, build and the formatter on `bookproof-linux-vm`; one Core test raced a thread-pool continuation and failed. `24a6db8` makes that test deterministic; its run is pending. Hosted jobs remain blocked by account billing. |
 | Feature batch | Technical-debt pass with zero new features |
 
 Named styles have one identity owner in Core. The desktop gallery,
