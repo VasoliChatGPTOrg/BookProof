@@ -8,7 +8,7 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `f798522` passed the strict Release build and 142 Core plus 241 GUI
+Source `fcff9b9` passed the strict Release build and 143 Core plus 242 GUI
 checks. See the [debt register](../TECHNICAL-DEBT.md) for outstanding
 architecture and size goals. The feature ledger retains 131 completed items
 and 60 remaining. The next full feature checkpoint is **141**. Implement,
