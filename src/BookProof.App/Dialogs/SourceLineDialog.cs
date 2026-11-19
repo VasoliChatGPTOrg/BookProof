@@ -58,8 +58,7 @@ internal sealed class SourceLineDialog : StudioDialog
         Describe( file, path );
         Content = new StackPanel
         {
-            Margin = new Thickness( 24 ),
-            Spacing = 10,
+            Classes = { "studio-dialog-panel" },
             Children =
             {
                 file,

@@ -133,8 +133,7 @@ internal sealed class LanguageDialog : StudioDialog
         };
         var fields = new StackPanel
         {
-            Margin = new Thickness( 24, 18 ),
-            Spacing = 10,
+            Classes = { "studio-dialog-fields" },
             Children =
             {
                 file,
@@ -163,7 +162,7 @@ internal sealed class LanguageDialog : StudioDialog
         }
 
         var actions = StudioControls.Row( cancel, apply );
-        actions.Margin = new Thickness( 24, 8, 24, 20 );
+        actions.Classes.Add( "studio-dialog-actions" );
         actions.HorizontalAlignment = HorizontalAlignment.Right;
         Grid.SetRow( actions, 1 );
         Content = new Grid

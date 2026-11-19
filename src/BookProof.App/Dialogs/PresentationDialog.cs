@@ -26,7 +26,7 @@ internal sealed class PresentationDialog : StudioDialog
         form.Children.Add( new TextBlock
         {
             Text = UiText.DocumentViewPreferences2,
-            FontSize = 22
+            Classes = { "studio-dialog-title-large" }
         } );
         form.Children.Add( new TextBlock
         {
@@ -36,30 +36,22 @@ internal sealed class PresentationDialog : StudioDialog
         form.Children.Add( Pair( UiText.PaperWidth,
             Number( nameof( DocumentPresentation.Width ), UiText.PaperWidth, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth ),
             UiText.PaperHeight,
-            Number( nameof( DocumentPresentation.Height ), UiText.PaperHeight, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumHeight ),
-            16,
-            4 ) );
+            Number( nameof( DocumentPresentation.Height ), UiText.PaperHeight, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumHeight ) ) );
         form.Children.Add( Pair( UiText.TopMargin,
             Number( nameof( DocumentPresentation.Top ), UiText.TopMargin, 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
             UiText.BottomMargin,
-            Number( nameof( DocumentPresentation.Bottom ), UiText.BottomMargin, 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
-            16,
-            4 ) );
+            Number( nameof( DocumentPresentation.Bottom ), UiText.BottomMargin, 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ) ) );
         form.Children.Add( Pair( UiText.LeftMargin,
             Number( nameof( DocumentPresentation.Left ), UiText.LeftMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
             UiText.RightMargin,
-            Number( nameof( DocumentPresentation.Right ), UiText.RightMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
-            16,
-            4 ) );
+            Number( nameof( DocumentPresentation.Right ), UiText.RightMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ) ) );
         form.Children.Add( Pair( UiText.ReadingZoomPercent,
             Number( ZoomField, UiText.ReadingZoomPercent, ( decimal ) DocumentViewState.MinimumZoom * DocumentViewState.PercentScale, ( decimal ) DocumentViewState.MaximumZoom * DocumentViewState.PercentScale ),
             UiText.Units,
             new TextBlock
             {
                 Text = UiText.ViewPixels
-            },
-            16,
-            4 ) );
+            } ) );
         _fit = Register( "PresentationFit", new CheckBox
         {
             Content = UiText.ReflowPaperToPaneWidth

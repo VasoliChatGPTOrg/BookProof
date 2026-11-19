@@ -48,7 +48,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
         var columns = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            ColumnSpacing = 12
+            Classes = { "studio-source-cleanup-columns" }
         };
         columns.Children.Add( before );
         Grid.SetColumn( after, 1 );
@@ -75,14 +75,13 @@ internal sealed class SourceCleanupDialog : StudioDialog
         apply.Click += ( _, _ ) => Close( preview );
         var panel = new Grid
         {
-            Margin = new Thickness( 20 ),
             RowDefinitions = new( "Auto,Auto,Auto,Auto,*,Auto" ),
-            RowSpacing = 10
+            Classes = { "studio-source-cleanup-panel" }
         };
         panel.Children.Add( new TextBlock
         {
             Text = UiText.CleanHTMLReviewBeforeChangingTheDraft,
-            FontSize = 20
+            Classes = { "studio-dialog-title" }
         } );
         void Add( Control control, int row )
         {

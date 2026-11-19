@@ -32,14 +32,13 @@ internal sealed class SourceTagDialog : StudioDialog
         };
         Content = new StackPanel
         {
-            Margin = new Thickness( 24 ),
-            Spacing = 16,
+            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
             Children =
             {
                 new TextBlock
                 {
                     Text = Title,
-                    FontSize = 20
+                    Classes = { "studio-dialog-title" }
                 },
                 new TextBlock
                 {

@@ -29,18 +29,17 @@ internal sealed class StyleEditorDialog : StudioDialog
         var root = new Grid
         {
             RowDefinitions = new( "Auto,*,Auto" ),
-            Margin = new Thickness( 24 ),
-            RowSpacing = 16
+            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" }
         };
         root.Children.Add( new StackPanel
         {
-            Spacing = 6,
+            Classes = { "studio-style-editor-header" },
             Children =
             {
                 new TextBlock
                 {
                     Text = Title,
-                    FontSize = 22,
+                    Classes = { "studio-dialog-title-large" },
                     FontWeight = FontWeight.SemiBold
                 },
                 new TextBlock
@@ -53,7 +52,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         } );
         var form = new StackPanel
         {
-            Spacing = 14
+            Classes = { "studio-style-editor-form" }
         };
         _name = Register( "StyleName", new TextBox
         {
@@ -92,7 +91,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         } );
         var details = new StackPanel
         {
-            Spacing = 12,
+            Classes = { "studio-style-editor-details" },
             Children =
             {
                 new TextBlock
@@ -104,9 +103,6 @@ internal sealed class StyleEditorDialog : StudioDialog
                     new Border
                 {
                     Classes = { "studio-style-paper", "studio-style-editor-paper-preview" },
-                    BorderThickness = new Thickness( 1 ),
-                    CornerRadius = new CornerRadius( 4 ),
-                    Padding = new Thickness( 18 ),
                     Child = _preview
                 } ),
                 new TextBlock
@@ -125,7 +121,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         };
         var content = new Grid
         {
-            ColumnDefinitions = new( "*,24,300" )
+            ColumnDefinitions = StudioLayout.Columns( "StyleEditor.Columns" )
         };
         content.Children.Add( new ScrollViewer
         {
@@ -146,12 +142,11 @@ internal sealed class StyleEditorDialog : StudioDialog
         _apply = Register( "StyleApply", new Button
         {
             Content = create ? UiText.CreateStyle : UiText.SaveStyle,
-            Classes = { "studio-primary" },
-            IsDefault = true,
-            Padding = new Thickness( 16, 8 )
+            Classes = { "studio-primary", "studio-style-editor-action" },
+            IsDefault = true
         } );
         var cancel = CancelButton();
-        cancel.Padding = new Thickness( 16, 8 );
+        cancel.Classes.Add( "studio-style-editor-action" );
         _apply.Click += ( _, _ ) =>
         {
             if ( Candidate is not null )
@@ -196,7 +191,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         {
             ItemsSource = choices,
             SelectedItem = choices.FirstOrDefault( choice => choice.Value == field.Text ) ?? choices[ 0 ],
-            MinWidth = 32,
+            Classes = { "studio-style-editor-option" },
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
         selector.SelectionChanged += ( _, _ ) => field.Text = ( selector.SelectedItem as OptionalChoice )?.Value ?? "";

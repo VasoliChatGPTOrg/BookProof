@@ -111,6 +111,47 @@ internal sealed partial class GuiSuite
             owner.CloseTestSession();
         } );
 
+        Test( "Dialog panels titles fields actions and label pairs take their spacing from skin roles",
+            () =>
+        {
+            var owner = OpenStudio();
+            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
+            var offset = source.IndexOf( "Text", StringComparison.Ordinal );
+            T Open<T>( T dialog ) where T : Window
+            {
+                Track( dialog ).Show( owner );
+                Dispatcher.UIThread.RunJobs();
+                return dialog;
+            }
+            TControl Classed<TControl>( Window dialog, string name ) where TControl : Control => dialog.GetVisualDescendants().OfType<TControl>().First( control => control.Classes.Contains( name ) );
+            Thickness Inset( string name ) => StudioLayout.Metric<Thickness>( name );
+
+            var language = Open( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true ) );
+            Check( Classed<StackPanel>( language, "studio-dialog-fields" ).Margin == Inset( "LanguageDialog.FieldsInset" ) && Classed<StackPanel>( language, "studio-dialog-actions" ).Margin == Inset( "Dialog.ActionsInset" ) );
+            var view = Open( new SourceViewDialog( new( 13, 1, false ) ) );
+            var viewFields = Classed<StackPanel>( view, "studio-dialog-fields" );
+            Check( viewFields.Margin == Inset( "Dialog.FieldsInset" ) && viewFields.Spacing == StudioLayout.Number( "Dialog.FieldsGap" ) );
+            var tag = Open( new SourceTagDialog( true ) );
+            Check( Classed<StackPanel>( tag, "studio-dialog-panel" ).Spacing == StudioLayout.Number( "Dialog.LoosePanelGap" ) && Classed<TextBlock>( tag, "studio-dialog-title" ).FontSize == StudioLayout.Number( "Dialog.Title.FontSize" ) );
+            var presentation = Open( new PresentationDialog( new(), 1 ) );
+            Check( Classed<Grid>( presentation, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "PresentationDialog.Pair.ColumnGap" ) && Classed<TextBlock>( presentation, "studio-dialog-title-large" ).FontSize == StudioLayout.Number( "Dialog.LargeTitle.FontSize" ) );
+            var style = Open( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) );
+            Check( Classed<Border>( style, "studio-style-editor-paper-preview" ).Padding == Inset( "StyleEditor.PaperPreview.Padding" ) && Classed<Grid>( style, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "Dialog.Pair.ColumnGap" ) );
+            var cleanup = Open( new SourceCleanupDialog( source ) );
+            Check( Classed<Grid>( cleanup, "studio-source-cleanup-panel" ).Margin == Inset( "SourceCleanup.Inset" ) );
+            const string titleKey = "Studio.Layout.Dialog.Title.FontSize";
+            try
+            {
+                Application.Current!.Resources[ titleKey ] = 31d;
+                var region = Open( new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) );
+                Check( Classed<TextBlock>( region, "studio-dialog-title" ).FontSize == 31, "Dialog titles ignored their skin role" );
+            }
+            finally
+            {
+                Application.Current!.Resources.Remove( titleKey );
+            }
+            owner.CloseTestSession();
+        } );
         Test( "Shared command geometry and new floating tools use skin metrics without hardcoded constructor sizes",
             () =>
         {

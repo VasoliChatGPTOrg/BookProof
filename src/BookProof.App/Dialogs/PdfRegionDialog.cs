@@ -9,13 +9,12 @@ internal sealed class PdfRegionDialog : StudioDialog
         var fields = new Dictionary<string, NumericUpDown>();
         var form = new StackPanel
         {
-            Margin = new Thickness( 24 ),
-            Spacing = 10
+            Classes = { "studio-dialog-panel" }
         };
         form.Children.Add( new TextBlock
         {
             Text = UiText.Format( UiText.ReferenceRectanglePDFPage, current.Page ),
-            FontSize = 20
+            Classes = { "studio-dialog-title" }
         } );
         form.Children.Add( new TextBlock
         {

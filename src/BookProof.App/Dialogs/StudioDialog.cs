@@ -36,17 +36,16 @@ internal class StudioDialog : Window
         return button;
     }
 
-    protected static Control Pair( string left, Control leftControl, string right, Control rightControl,
-        double columnSpacing = 18, double labelSpacing = 5 )
+    protected static Control Pair( string left, Control leftControl, string right, Control rightControl )
     {
         var row = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            ColumnSpacing = columnSpacing
+            Classes = { "studio-dialog-pair" }
         };
         Control Label( string text, Control field ) => new StackPanel
         {
-            Spacing = labelSpacing,
+            Classes = { "studio-dialog-pair-field" },
             Children =
             {
                 new TextBlock

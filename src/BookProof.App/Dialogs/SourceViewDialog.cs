@@ -122,8 +122,7 @@ internal sealed class SourceViewDialog : StudioDialog
         {
             Content = new StackPanel
             {
-                Margin = new Thickness( 24, 20 ),
-                Spacing = 8,
+                Classes = { "studio-dialog-fields" },
                 Children =
                 {
                     new TextBlock
@@ -156,7 +155,7 @@ internal sealed class SourceViewDialog : StudioDialog
             }
         };
         var actions = StudioControls.Row( cancel, apply );
-        actions.Margin = new Thickness( 24, 8, 24, 20 );
+        actions.Classes.Add( "studio-dialog-actions" );
         actions.HorizontalAlignment = HorizontalAlignment.Right;
         Grid.SetRow( actions, 1 );
         Content = new Grid
