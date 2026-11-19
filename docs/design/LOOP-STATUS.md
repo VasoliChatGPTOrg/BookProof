@@ -3,10 +3,10 @@
 | Item | Current state |
 |---|---|
 | Features | At the GitHub migration, 132 of 192 design tasks were complete. The [epics](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic) track live progress. Next checkpoint 141. |
-| Verified source | `913b084` |
+| Verified source | `d91f737` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
-| Tests | 147 Core, 250 GUI, four packaging and 27 CI policy, measurement and style checks passed |
+| Tests | 147 Core and every GUI check, including the six new owner checks for TD-01, four packaging and 27 CI policy, measurement and style checks passed |
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
 | Distribution | The isolated Windows x64 single-file EXE passed `--verify-distribution` on the Windows guest at `f51757a`. |
 | GitHub Actions | [Run 44538790765](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44538790765) passed build, formatter, Core, GUI, packaging and CI policy tests on the Linux guest for `913b084`, the first green commit after the package update; its seven packages went straight to the published [BookProof 0.3.0.253](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.253) release. [Run 44460148398](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44460148398) passed build, Core, GUI, packaging and CI policy tests on the Linux guest for `f31aefd`. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
@@ -38,9 +38,18 @@ holding the live books. TD-09 is addressed: the validation profile is
 immutable, the project workspace is session-owned, DOM edits are observed
 through the mutation version and workspace saves capture a normalized copy.
 TD-12 is accepted as resolved by the owner; a person reviews visual parity
-with M08 later. TD-01 is reduced: file writes, the displayed scan, source
-column and linked split sizing and the replacement preview have owners outside
-the window, and no window method exceeds 81 nonblank lines. TD-16 is resolved: pickers,
+with M08 later. TD-01 is resolved: file writes, the displayed scan, source
+column and linked split sizing, the replacement preview, PDF zoom
+(`PdfZoom`), dock drop targets and floating tool windows
+(`DockDropTargets`, `FloatingToolWindow`), synchronization planning
+(`SyncPlanner`), file command availability (`FileCommandRules`), Find
+results (`FindResults`) and the Code context menu (`SourceContextMenu`) have
+owners outside the window, Core keeps buffers, drafts and history in separate
+session parts, and the window only coordinates them with no method above 66
+nonblank lines. [Run 44550661818](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44550661818)
+passed build, formatter, Core, GUI, packaging and CI policy tests for
+`d91f737`; its release draft was refused with HTTP 403, so delivery of that
+build is recorded separately. TD-16 is resolved: pickers,
 writers, confirmation choices, editor dialogs and appearance settings come
 from the composition root, the window has no override delegates, and
 [run 44548215885](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44548215885)
