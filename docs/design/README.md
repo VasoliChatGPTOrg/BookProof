@@ -91,6 +91,8 @@ these vector paths.
 GitHub Issues holds the implementation tasks. Each task has a stable ID, an
 area label and one parent epic. The epic checklists include completed tasks.
 Each migrated task links to its original requirement and recorded evidence.
+For new work, choose **Create sub-issue** on the relevant epic and add the
+`design` label and its `area:` label so the task appears in the filtered lists.
 
 | Epic | Areas |
 |---|---|
