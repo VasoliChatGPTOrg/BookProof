@@ -25,7 +25,7 @@ internal static class WorkspaceCapture
         try
         {
             var original = studio.Session.Project.Before!.OriginalContent.ToArray();
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             var resources = studio.Session.Project.After!.Resources.ToDictionary( item => item.Key, item => item.Value.ToArray() );
             Command( "theme-" + appearance );
             Command( "sync-manual" );
@@ -64,7 +64,7 @@ internal static class WorkspaceCapture
             Capture( appearance + "-three-way.png" );
             Command( "pdf-night-colors" );
             Capture( appearance + "-three-way-night.png" );
-            if ( studio.Session.HasDrafts || !studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) || !studio.Session.Project.PdfBytes.SequenceEqual( pdf ) ||
+            if ( studio.Session.HasDrafts || !studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) || !studio.Session.Project.PdfContent.SequenceEqual( pdf ) ||
                 resources.Count != studio.Session.Project.After.Resources.Count || resources.Any( item => !studio.Session.Project.After.Resources[ item.Key ].SequenceEqual( item.Value ) ) )
             {
                 throw new InvalidOperationException( "Capturing workspace views changed the sample content." );

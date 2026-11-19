@@ -105,7 +105,7 @@ internal sealed partial class CoreSuite
             var project = new ReviewProject
             {
                 After = book,
-                PdfBytes = bytes
+                PdfContent = [ .. bytes ]
             };
             project.Workspace.PdfView.NightColors = true;
             var original = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
@@ -114,7 +114,7 @@ internal sealed partial class CoreSuite
             {
                 await project.SaveAsync( path );
                 var loaded = await ReviewProject.LoadAsync( path );
-                Check( loaded.Workspace.PdfView.NightColors && loaded.PdfBytes!.SequenceEqual( bytes ) && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+                Check( loaded.Workspace.PdfView.NightColors && loaded.PdfContent.SequenceEqual( bytes ) && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             }
             finally
             {

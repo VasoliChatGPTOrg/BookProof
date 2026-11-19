@@ -569,7 +569,7 @@ internal sealed partial class GuiSuite
                 Check( restored.State.Mode == WorkMode.Edit && restored.Session.Project.Before is null && restored.State.ActiveSide == BookSide.Revision && restored.State.ActivePath == "second.xhtml" && restored.State.Editor == EditorView.Code && !restored.Session.HasDrafts && !restored.Session.Dirty );
                 var reopened = restored.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
                 Check( reopened.Text == text && reopened.SelectionStart == 30 && reopened.SelectionLength == 7 && resources.All( r => restored.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-                Check( withPdf ? restored.Session.Project.PdfBytes!.SequenceEqual( pdf! ) && restored.Session.Project.PdfName == "scan.pdf" : restored.Session.Project.PdfBytes is null );
+                Check( withPdf ? restored.Session.Project.PdfContent.SequenceEqual( pdf! ) && restored.Session.Project.PdfName == "scan.pdf" : restored.Session.Project.PdfContent.IsDefault );
                 restored.CloseTestSession();
             }
         } );
@@ -664,7 +664,7 @@ internal sealed partial class GuiSuite
                 }
                 Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor.SelectionStart == 8 && editor.SelectionLength == 3 && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
             }
-            candidate.PdfBytes = new byte[] { 1, 2, 3 };
+            candidate.PdfContent = [ 1, 2, 3 ];
             Pump( candidate.SaveAsync( path ) );
             rejected = false;
             try
@@ -676,7 +676,7 @@ internal sealed partial class GuiSuite
                 rejected = true;
             }
             Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && buffer.Draft == draft );
-            candidate.PdfBytes = null;
+            candidate.PdfContent = default;
             Pump( candidate.SaveAsync( path ) );
             studio.ConfirmChoiceOverride = () =>
                     {

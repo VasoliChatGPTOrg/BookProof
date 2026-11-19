@@ -462,7 +462,7 @@ internal sealed partial class CoreSuite
             {
                 Before = before,
                 After = after,
-                PdfBytes = pdf,
+                PdfContent = [ .. pdf ],
                 PdfName = "versioned-scan.pdf",
                 PdfPage = 2,
                 Options = options,
@@ -526,7 +526,7 @@ internal sealed partial class CoreSuite
                 Check( !loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Count == 0 && loaded.Reviewed.SetEquals( project.Reviewed ) && loaded.PdfVerifications.Single() == proof && loaded.PdfRegions.Single() == region && loaded.PageMapping.Offset == 3 && loaded.PageMapping.Anchors.SequenceEqual( project.PageMapping.Anchors ) && loaded.Profile.AllowedClasses.SetEquals( project.Profile.AllowedClasses ) && loaded.Profile.AllowedCssProperties.SetEquals( project.Profile.AllowedCssProperties ) && loaded.Profile.AllowInlineStyles && loaded.Options == options );
                 var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
                 Check( restored.Editor == EditorView.Split && restored.ActiveSubview == EditorView.Code && restored.Selection!.Anchor.SourceOffset == 20 && restored.Selection.Active.SourceOffset == 8 && restored.CodeReading?.Fraction == .25 && restored.DesignReading?.Fraction == .5 && loaded.Workspace.Documents.ContainsKey( "Revision:nav.xhtml" ) && loaded.Workspace.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "nav.xhtml", "book.xhtml" } ) && loaded.Workspace.PdfView.ViewportY == .4 && loaded.Workspace.PdfView.Zoom == 1.3 );
-                Check( loaded.PdfBytes!.SequenceEqual( pdf ) && before.Resources.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && after.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && ComparisonEngine.Compare( loaded.Before!, loaded.After!, loaded.Options ).Changes.Select( item => item.Fingerprint ).SequenceEqual( comparison.Changes.Select( item => item.Fingerprint ) ) );
+                Check( loaded.PdfContent.SequenceEqual( pdf ) && before.Resources.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && after.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && ComparisonEngine.Compare( loaded.Before!, loaded.After!, loaded.Options ).Changes.Select( item => item.Fingerprint ).SequenceEqual( comparison.Changes.Select( item => item.Fingerprint ) ) );
             }
             finally
             {
@@ -962,7 +962,7 @@ internal sealed partial class CoreSuite
                     {
                         Before = before,
                         After = hasRevision ? revision : null,
-                        PdfBytes = hasPdf ? pdf : null,
+                        PdfContent = hasPdf ? [ .. pdf ] : default,
                         PdfName = hasPdf ? "scan.pdf" : null,
                         Workspace = new()
                         {
@@ -993,7 +993,7 @@ internal sealed partial class CoreSuite
                         Check( pair.Item2!.Name == pair.Item1.Name && pair.Item2.IsEpub == pair.Item1.IsEpub && pair.Item2.SourcePath is null && pair.Item1.Resources.Count == pair.Item2.Resources.Count && pair.Item1.Resources.All( r => pair.Item2.Resources[ r.Key ].SequenceEqual( r.Value ) ),
                             name + " resource bytes" );
                     }
-                    Check( project.PdfBytes is null ? loaded.PdfBytes is null : loaded.PdfBytes!.SequenceEqual( pdf ) && loaded.PdfName == "scan.pdf", name + " PDF" );
+                    Check( project.PdfContent.IsDefault ? loaded.PdfContent.IsDefault : loaded.PdfContent.SequenceEqual( pdf ) && loaded.PdfName == "scan.pdf", name + " PDF" );
                     if ( project.Before == html )
                     {
                         Check( !TextProjection.Build( loaded.Before!, new CompareOptions() ).Text.Contains( "Hidden original" ) && loaded.Before!.Resources.ContainsKey( "assets/pixel.png" ) );
@@ -1005,7 +1005,7 @@ internal sealed partial class CoreSuite
                     }
 
                     using var zip = ZipFile.OpenRead( path );
-                    Check( ( zip.GetEntry( "before.bin" ) is not null ) == ( project.Before is not null ) && ( zip.GetEntry( "after.bin" ) is not null ) == ( project.After is not null ) && ( zip.GetEntry( "source.pdf" ) is not null ) == ( project.PdfBytes is not null ),
+                    Check( ( zip.GetEntry( "before.bin" ) is not null ) == ( project.Before is not null ) && ( zip.GetEntry( "after.bin" ) is not null ) == ( project.After is not null ) && ( zip.GetEntry( "source.pdf" ) is not null ) == ( project.PdfContent.IsDefault == false ),
                         name + " payloads" );
                 }
             }

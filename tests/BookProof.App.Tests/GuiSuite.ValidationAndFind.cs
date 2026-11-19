@@ -500,7 +500,7 @@ internal sealed partial class GuiSuite
             studio.State.FollowPdf = false;
             var originalBytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             var revisionBytes = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var pdfBytes = studio.Session.Project.PdfBytes!.ToArray();
+            var pdfBytes = studio.Session.Project.PdfContent;
             Execute( studio, "three-way" );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             studio.ZoomSlider.Value = 150;
@@ -537,7 +537,7 @@ internal sealed partial class GuiSuite
             viewport = pdf.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
             Check( studio.State.PdfView.Zoom == 2 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5 && studio.Session.Project.PdfPage == page );
             Check( Math.Abs( viewport.Offset.Y - 400 ) < 3, $"Project reopen lost the saved physical PDF viewport: {viewport.Offset}" );
-            Check( originalBytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revisionBytes.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.PdfBytes!.SequenceEqual( pdfBytes ) );
+            Check( originalBytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revisionBytes.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.PdfContent.SequenceEqual( pdfBytes ) );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );

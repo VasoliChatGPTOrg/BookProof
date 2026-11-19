@@ -107,7 +107,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way", "sync-manual", "sync-all" );
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             var revision = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             studio.ActivateBookSource( BookSide.Original, "original.html" );
             studio.ZoomSlider.Value = 125;
             Dispatcher.UIThread.RunJobs();
@@ -147,7 +147,7 @@ internal sealed partial class GuiSuite
                 }
             }
 
-            Check( original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revision.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && !studio.Session.HasDrafts );
+            Check( original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revision.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
 
@@ -164,7 +164,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Calibration draft" ) );
             var draft = buffer.Draft;
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             var markers = Find<ComboBox>( studio, "StudioPdfMarkers" );
             var anchors = Find<ListBox>( studio, "StudioPdfAnchors" );
             var details = Find<TextBlock>( studio, "StudioPdfMapping" );
@@ -196,7 +196,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "remove-anchor" );
             Check( anchors.ItemCount == 1 && studio.Session.Project.PageMapping.Anchors.Single().MarkerKey == "original.html#page3" );
             Check( details.Text!.Contains( "fallback offset" ) && details.Text.Contains( "Physical PDF page 1" ) && studio.Session.Project.PdfPage == 3 );
-            Check( buffer.Draft == draft && buffer.Modified && code.CaretOffset == 80 && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) );
+            Check( buffer.Draft == draft && buffer.Modified && code.CaretOffset == 80 && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) );
             var path = Path.Combine( temp, "anchor-manager.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
@@ -522,7 +522,7 @@ internal sealed partial class GuiSuite
             source.CaretOffset = 19;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var draft = buffer.Draft;
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             var original = studio.Session.Project.Before!.OriginalContent.ToArray();
             var columns = ( Grid ) studio.EditorHost.Content!;
             var dividers = columns.Children.OfType<GridSplitter>().ToArray();
@@ -555,7 +555,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             Check( columns.ColumnDefinitions.Where( ( _, i ) => i % 2 == 0 ).All( c => c.ActualWidth >= 179 ) && !studio.LeftHost.IsVisible );
-            Check( buffer.Modified && buffer.Draft == draft && source.SelectionLength == 7 && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && original.SequenceEqual( studio.Session.Project.Before.OriginalContent ) );
+            Check( buffer.Modified && buffer.Draft == draft && source.SelectionLength == 7 && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && original.SequenceEqual( studio.Session.Project.Before.OriginalContent ) );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
@@ -609,7 +609,7 @@ internal sealed partial class GuiSuite
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
             var originalBytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             studio.ActivateBookSource( BookSide.Original, "original.html" );
             Execute( studio, "view-code" );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -643,7 +643,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveSide == BookSide.Revision && studio.State.Editor == EditorView.Split && !revision.IsReadOnly );
             studio.ActivatePdfSource();
             Check( studio.DocumentStatus.Text!.Contains( "PDF" ) && studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
-            Check( buffer.Modified && buffer.Draft == draft && revision.SelectionLength == 7 && revision.CaretOffset == 19 && originalBytes.All( r => studio.Session.Project.Before.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) );
+            Check( buffer.Modified && buffer.Draft == draft && revision.SelectionLength == 7 && revision.CaretOffset == 19 && originalBytes.All( r => studio.Session.Project.Before.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) );
             Execute( studio, "two-way" );
             Check( ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 3 && studio.State.ViewFor( BookSide.Original, "original.html" ).Editor == EditorView.Code && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split );
             Check( ReferenceEquals( buffer, studio.Session.Open( BookSide.Revision, "book.xhtml" ) ) && buffer.Draft == draft && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == ratio );

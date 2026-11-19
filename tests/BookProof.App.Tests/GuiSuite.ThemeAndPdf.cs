@@ -294,7 +294,7 @@ internal sealed partial class GuiSuite
             expander.IsExpanded = false;
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-split" );
-            Check( studio.State.Editor == EditorView.Split && !expander.IsExpanded && preview.Source is null && buffer.Draft == draft && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ) );
+            Check( studio.State.Editor == EditorView.Split && !expander.IsExpanded && preview.Source is null && buffer.Draft == draft && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();
             Check( preview.Source is null );
         } );
@@ -374,7 +374,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way", "sync-manual" );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-code" );
-            var bytes = studio.Session.Project.PdfBytes!.ToArray();
+            var bytes = studio.Session.Project.PdfContent;
             var book = studio.Session.Project.After!;
             var baseline = Snapshot( book );
             var calls = 0;
@@ -405,7 +405,7 @@ internal sealed partial class GuiSuite
             var command = studio.ExecuteAsync( "pdf-night-colors" );
             Pump( command );
             Check( studio.State.PdfView.NightColors && calls == 1 && studio.PdfRenderer.CachedBytes == cached && studio.Session.Project.PdfPage == page && studio.State.PdfView.Zoom == zoom );
-            Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.IsKeyboardFocusWithin && buffer.Draft == draft && Preserved( book, baseline ) && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ) );
+            Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.IsKeyboardFocusWithin && buffer.Draft == draft && Preserved( book, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             Check( PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 && Avalonia.Automation.AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
             var item = studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single();
             item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
@@ -419,7 +419,7 @@ internal sealed partial class GuiSuite
             var path = Path.Combine( temp, "pdf-night.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
-            Check( studio.State.PdfView.NightColors && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == draft && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
+            Check( studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == draft && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
             var regionDialogs = 0;
             studio.PdfRegionDialogOverride = region =>
                     {
@@ -432,7 +432,7 @@ internal sealed partial class GuiSuite
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( image )!.Contains( "Night colors" ) && Avalonia.Automation.AutomationProperties.GetHelpText( image )!.Contains( "Manual reference rectangle" ) );
             Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement-scan.pdf" ) );
-            Check( !studio.State.PdfView.NightColors && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ) );
+            Check( !studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();
         } );
         Test( "PDF night display cannot be replaced by a late original-color page request",

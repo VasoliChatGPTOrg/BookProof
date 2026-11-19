@@ -266,14 +266,14 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             studio.Width = 980;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             var sources = ( Grid ) studio.EditorHost.Content!;
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && sources.ColumnDefinitions.Count == 5 );
             Check( new[] { 0, 2, 4 }.All( i => sources.ColumnDefinitions[ i ].ActualWidth > 300 ) );
-            Check( studio.Session.Project.PdfBytes.SequenceEqual( pdf ) && !studio.Session.HasDrafts );
+            Check( studio.Session.Project.PdfContent.SequenceEqual( pdf ) && !studio.Session.HasDrafts );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
@@ -290,7 +290,7 @@ internal sealed partial class GuiSuite
             ( ( StudioWindow ) normal ).CloseTestSession();
             var demo = StartupDemo();
             Check( !demo.Mockup && demo.Session.Project.Before is not null && demo.Session.Project.After is not null );
-            Check( demo.Session.Project.PdfBytes?.Length > 0 );
+            Check( !demo.Session.Project.PdfContent.IsDefaultOrEmpty );
             Check( Find<ListBox>( demo, "StudioChanges" ).ItemCount > 0 );
             demo.CloseTestSession();
         } );
@@ -338,7 +338,7 @@ internal sealed partial class GuiSuite
                 studio.UpdateLayout();
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( compareCaptures, "live-compare.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
             }
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             Execute( studio, "three-way" );
             studio.UpdateLayout();
             Check( studio.State.ThreeWay && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 && !studio.InspectorHost.IsVisible );
@@ -353,7 +353,7 @@ internal sealed partial class GuiSuite
             var currentPage = studio.Session.Project.PdfPage;
             studio.Commands[ "pdf-zoom-in" ].OfType<Button>().Single().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
-            Check( studio.Session.Project.PdfPage == currentPage && studio.Session.Project.PdfBytes.SequenceEqual( pdf ) );
+            Check( studio.Session.Project.PdfPage == currentPage && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
             studio.ActivatePdfSource();
             var editor = studio.State.Editor;
             Execute( studio, "view-code" );
@@ -407,7 +407,7 @@ internal sealed partial class GuiSuite
             var studio = StartupDemo();
             Execute( studio, "three-way" );
             studio.UpdateLayout();
-            var bytes = studio.Session.Project.PdfBytes!.ToArray();
+            var bytes = studio.Session.Project.PdfContent;
             var page = studio.Session.Project.PdfPage;
             Execute( studio, "pdf-next" );
             Check( studio.Session.Project.PdfPage == Math.Min( page + 1, studio.LivePdfCount ) );
@@ -418,7 +418,7 @@ internal sealed partial class GuiSuite
             var image = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( i => i.Source is not null );
             var viewport = image.GetVisualAncestors().OfType<ScrollViewer>().First();
             Check( image.Bounds.Width <= viewport.Bounds.Width && image.Bounds.Height <= viewport.Bounds.Height );
-            Check( bytes.SequenceEqual( studio.Session.Project.PdfBytes ) );
+            Check( bytes.SequenceEqual( studio.Session.Project.PdfContent ) );
             studio.CloseTestSession();
         } );
 
@@ -603,7 +603,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "select-style:body" );
             var resources = studio.Session.Project.After!.Resources.ToDictionary( p => p.Key, p => p.Value.ToArray() );
             var original = studio.Session.Project.Before!.OriginalContent.ToArray();
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             var source = buffer.Draft;
             var dirty = studio.Session.Dirty;
             var canUndo = studio.Session.CanUndo;
@@ -625,7 +625,7 @@ internal sealed partial class GuiSuite
             Check( !studio.State.DarkPaper );
             Check( source == buffer.Draft && studio.Session.Dirty == dirty && studio.Session.CanUndo == canUndo );
             Check( resources.All( p => studio.Session.Project.After.Resources[ p.Key ].SequenceEqual( p.Value ) ) && resources.Count == studio.Session.Project.After.Resources.Count );
-            Check( studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) && studio.Session.Project.PdfBytes.SequenceEqual( pdf ) );
+            Check( studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
             studio.CloseTestSession();
             void Capture( string name )
             {

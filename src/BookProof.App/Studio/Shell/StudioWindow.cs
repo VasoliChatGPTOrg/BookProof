@@ -332,8 +332,7 @@ public sealed partial class StudioWindow : Window
     {
         var stack = new StackPanel
         {
-            Margin = new Thickness( 10 ),
-            Spacing = 12
+            Classes = { "studio-inspector-content" }
         };
         var header = new Grid
         {
@@ -354,8 +353,7 @@ public sealed partial class StudioWindow : Window
         } );
         var fields = new StackPanel
         {
-            Spacing = 10,
-            Margin = new Thickness( 0, 8 )
+            Classes = { "studio-inspector-text" }
         };
         fields.Children.Add( _paragraphSelectionControl = Named( "StudioParagraphSelection", new TextBlock
         {
@@ -386,7 +384,7 @@ public sealed partial class StudioWindow : Window
             Header = UiText.Structure,
             Content = new Grid
             {
-                Margin = new Thickness( 0, 10 ),
+                Classes = { "studio-inspector-detail" },
                 Children =
                 {
                     ( _paragraphStructureControl = Named( "StudioParagraphStructure", new TextBlock
@@ -407,8 +405,7 @@ public sealed partial class StudioWindow : Window
             Header = UiText.Css,
             Content = new StackPanel
             {
-                Spacing = 8,
-                Margin = new Thickness( 0, 10 ),
+                Classes = { "studio-inspector-detail", "studio-inspector-css" },
                 Children =
                 {
                     Text( UiText.ComputedPreview, "muted" ),
@@ -417,9 +414,8 @@ public sealed partial class StudioWindow : Window
                         IsReadOnly = true,
                         AcceptsReturn = true,
                         FontFamily = Mono,
-                        FontSize = 11,
                         TextWrapping = TextWrapping.Wrap,
-                        MinHeight = 180
+                        Classes = { "studio-inspector-css-preview" }
                     } ) ),
                     Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" )
                 }

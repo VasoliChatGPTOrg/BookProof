@@ -29,12 +29,6 @@ public sealed partial class ReviewProject
     public Book? After { get; set; }
     public ImmutableArray<byte> PdfContent { get; set; }
 
-    public byte[]? PdfBytes
-    {
-        get => PdfContent.IsDefault ? null : PdfContent.ToArray();
-        set => PdfContent = value is null ? default : [ .. value ];
-    }
-
     public List<PdfVerification> PdfVerifications { get; set; } = [];
     public List<PdfReferenceRegion> PdfRegions { get; set; } = [];
     public string? PdfName { get; set; }

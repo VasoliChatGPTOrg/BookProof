@@ -40,7 +40,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Geometry draft" ) );
             var draft = buffer.Draft;
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             var page = studio.Session.Project.PdfPage;
             studio.PresentationDialogOverride = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
             {
@@ -66,7 +66,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "reset-document-view" );
             Check( studio.State.PresentationFor( BookSide.Revision ) is { Width: 740, Left: 25, FitToPane: true } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1 );
-            Check( original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && studio.Session.Project.PdfPage == page );
+            Check( original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && studio.Session.Project.PdfPage == page );
             studio.ActivatePdfSource();
             Check( studio.SearchCommandsFor( "Document view preferences" ).Single().DisabledReason is not null );
             studio.CloseTestSession();
@@ -200,7 +200,7 @@ internal sealed partial class GuiSuite
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
             studio.UpdateLayout();
-            var bytes = studio.Session.Project.PdfBytes!.ToArray();
+            var bytes = studio.Session.Project.PdfContent;
             var reviewed = studio.Session.Project.Reviewed.ToArray();
             var image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( image.Region is null && studio.Session.Project.PdfRegions.Count == 0 );
@@ -257,7 +257,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is not null );
             Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
-            Check( studio.Session.Project.PdfRegions.Count == 0 && bytes.SequenceEqual( studio.Session.Project.PdfBytes ) );
+            Check( studio.Session.Project.PdfRegions.Count == 0 && bytes.SequenceEqual( studio.Session.Project.PdfContent ) );
             studio.CloseTestSession();
         } );
 
@@ -283,7 +283,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
-            var pdf = studio.Session.Project.PdfBytes!.ToArray();
+            var pdf = studio.Session.Project.PdfContent;
             var reviewed = studio.Session.Project.Reviewed.ToArray();
             Check( studio.CurrentPdfVerification() is null && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "verify-pdf" );
@@ -304,7 +304,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
             Pump( studio.LoadLivePdfAsync( pdf.ToArray(), "replacement.pdf" ) );
-            Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
+            Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
             studio.CloseTestSession();
         } );
 

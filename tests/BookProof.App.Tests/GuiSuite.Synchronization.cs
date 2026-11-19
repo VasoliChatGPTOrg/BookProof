@@ -204,7 +204,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way", "sync-pdf-revision", "sync-locked" );
             var original = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side: BookSide.Original } );
             var before = studio.State.ViewFor( BookSide.Original, "original.html" ).Position;
-            var pdfBytes = studio.Session.Project.PdfBytes!.ToArray();
+            var pdfBytes = studio.Session.Project.PdfContent;
             Execute( studio, "pdf-previous" );
             Pump( studio.SynchronizationTask );
             Check( studio.Session.Project.PdfPage == 1 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position is { BlockIndex: 1 },
@@ -217,7 +217,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 2 && studio.State.PdfFocused, studio.GlobalStatus.Text! );
             Check( studio.Commands[ "sync-manual" ].OfType<MenuItem>().Single().IsChecked && studio.Commands[ "sync-pdf-revision" ].OfType<MenuItem>().Single().IsChecked );
-            Check( pdfBytes.SequenceEqual( studio.Session.Project.PdfBytes ) && !studio.Session.HasDrafts );
+            Check( pdfBytes.SequenceEqual( studio.Session.Project.PdfContent ) && !studio.Session.HasDrafts );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );

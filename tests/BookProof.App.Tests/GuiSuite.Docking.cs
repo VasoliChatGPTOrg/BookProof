@@ -9,10 +9,16 @@ internal sealed partial class GuiSuite
             var dock = studio.ToolDock!;
             var inspector = dock.ContentFor( "inspector" );
             Execute( studio, "focus-inspector" );
+            Find<TabControl>( studio, "StudioInspectorTabs" ).SelectedIndex = ( int ) InspectorTab.Css;
             studio.UpdateLayout();
             Check( studio.GetVisualDescendants().Contains( inspector ) && inspector.IsEffectivelyVisible && inspector.Bounds.Height > 0 );
+            var cssPreview = Find<TextBox>( studio, "StudioParagraphCss" );
+            Check( cssPreview.FontSize == 11 && cssPreview.MinHeight == 180 );
 
             Pump( studio.ChangeToolDockAsync( "float", "inspector" ) );
+            var floating = dock.FloatingWindow( "inspector" )!;
+            floating.UpdateLayout();
+            Check( floating.GetVisualDescendants().Contains( cssPreview ) && cssPreview.FontSize == 11 && cssPreview.MinHeight == 180 );
             Pump( studio.ChangeToolDockAsync( "right", "inspector" ) );
             studio.UpdateLayout();
             Check( studio.GetVisualDescendants().Contains( inspector ) && inspector.IsEffectivelyVisible && inspector.Bounds.Height > 0 );

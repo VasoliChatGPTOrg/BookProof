@@ -16,15 +16,14 @@ internal sealed partial class CoreSuite
                 var project = new ReviewProject
                 {
                     Before = original,
-                    PdfBytes = pdf
+                    PdfContent = [ .. pdf ]
                 };
                 html[ 0 ] = 0;
                 pdf[ 0 ] = 0;
-                project.PdfBytes![ 0 ] = 0;
 
                 var saving = project.SaveAsync( path );
                 project.Before = null;
-                project.PdfBytes = [ 4, 5, 6 ];
+                project.PdfContent = [ 4, 5, 6 ];
                 await saving;
 
                 var restored = await ReviewProject.LoadAsync( path );
@@ -63,7 +62,7 @@ internal sealed partial class CoreSuite
             {
                 Before = await Sample( "original.html" ),
                 After = await Sample( "revision.epub" ),
-                PdfBytes = [ 1, 2, 3 ]
+                PdfContent = [ 1, 2, 3 ]
             };
             var state = new WorkspaceState
             {

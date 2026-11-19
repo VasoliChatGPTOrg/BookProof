@@ -483,7 +483,7 @@ internal sealed partial class GuiSuite
                     studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "source-identities-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
                 }
             }
-            Check( buffer.Draft == draft && buffer.Modified && Preserved( original, baseline ) && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ) );
+            Check( buffer.Draft == draft && buffer.Modified && Preserved( original, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();
         } );
         Test( "Source pane revision metadata and CSS resources honestly remain read-only and identities survive repeated pane rebuilds",
@@ -595,7 +595,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "layout-reset" );
             Check( studio.State.ThreeWay && studio.State.InspectorHidden && !studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Design && studio.State.LayoutPresets.ContainsKey( WorkspaceLayoutKind.PdfCompare ) );
             Execute( studio, "layout-pdf" );
-            Check( !studio.State.InspectorHidden && studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ 4 ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfBytes!.SequenceEqual( bytes ),
+            Check( !studio.State.InspectorHidden && studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ 4 ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfContent.SequenceEqual( bytes ),
                 $"PDF restored hidden={studio.State.InspectorHidden}, pinned={studio.State.InspectorPinned}, source={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor}, weights={string.Join( ",", studio.State.ThreeWayPaneWeights )}, tools={host.RowDefinitions[ 4 ].Height.Value}, zoom={studio.State.PdfView.Zoom}, night={studio.State.PdfView.NightColors}, page={studio.Session.Project.PdfPage}/{page}" );
             var path = Path.Combine( temp, "saved-workspace-layout.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
@@ -603,7 +603,7 @@ internal sealed partial class GuiSuite
             var reopened = OpenStudio( "edit" );
             reopened.PdfRenderer = new PdfPageCache( reopened.Options.Pdf, ( _, p ) => PdfPng( 80 + p ) );
             Pump( reopened.LoadProjectLiveAsync( path ) );
-            Check( reopened.State.ThreeWay && reopened.State.LayoutPresets.Count == 1 && reopened.State.InspectorPinned && !reopened.State.InspectorHidden && Find<TabControl>( reopened, "StudioToolTabs" ).SelectedIndex == 1 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ 4 ].Height.Value == 210 && reopened.State.PdfView.Zoom == zoom && reopened.State.PdfView.NightColors && reopened.Session.Project.PdfBytes!.SequenceEqual( bytes ) );
+            Check( reopened.State.ThreeWay && reopened.State.LayoutPresets.Count == 1 && reopened.State.InspectorPinned && !reopened.State.InspectorHidden && Find<TabControl>( reopened, "StudioToolTabs" ).SelectedIndex == 1 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ 4 ].Height.Value == 210 && reopened.State.PdfView.Zoom == zoom && reopened.State.PdfView.NightColors && reopened.Session.Project.PdfContent.SequenceEqual( bytes ) );
             Execute( reopened, "layout-edit" );
             Check( !reopened.BottomHost.IsVisible );
             Execute( reopened, "focus-find" );
