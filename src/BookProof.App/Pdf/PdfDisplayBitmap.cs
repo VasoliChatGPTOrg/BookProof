@@ -42,7 +42,7 @@ internal static class PdfDisplayBitmap
             ColorFilter = filter
         };
         surface.Canvas.Clear( new SKColor( 27, 36, 43 ) );
-        surface.Canvas.DrawImage( original, 0, 0, paint );
+        surface.Canvas.DrawImage( original, 0, 0, SKSamplingOptions.Default, paint );
         using var image = surface.Snapshot();
         using var encoded = image.Encode( SKEncodedImageFormat.Png, 100 );
         using var output = encoded.AsStream();
