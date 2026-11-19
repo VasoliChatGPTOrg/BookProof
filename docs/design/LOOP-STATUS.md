@@ -3,45 +3,23 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed. 60 remain. Next full feature checkpoint 141. |
-| Verified source | `24a6db8` |
+| Verified source | `42d7cfb` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
 | Tests | 146 Core, 245 GUI, four packaging and 25 CI policy, measurement and style checks passed |
-| Other checks | Formatter, typed resources, icons and feature checklist passed. The runner parser and actionlint were not run because PowerShell and actionlint were unavailable. Runner scripts and the manifest test changed through the separate merge of `4bf0419` and remain unverified here. |
-| Distribution | Source `dcbb346` passed standalone Linux execution and Windows x64 cross-publishing. Native Windows launch is pending. |
-| GitHub Actions | Builds now run on the VMware guests by default. [Run 44438115778](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44438115778) for `671d625` passed prepare, build and the formatter on `bookproof-linux-vm`; one Core test raced a thread-pool continuation and failed. `24a6db8` makes that test deterministic; its run is pending. Hosted jobs remain blocked by account billing. |
+| Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
+| Distribution | The isolated Windows x64 single-file EXE passed `--verify-distribution` on the Windows guest at `f51757a`. |
+| GitHub Actions | [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
 | Feature batch | Technical-debt pass with zero new features |
 
-Named styles have one identity owner in Core. The desktop gallery,
-inspector and editor reuse the default style for a tag, created style
-classes and shared CSS weight and slant presentation. Inspector and
-style editor text use resources, and editor choices carry typed values.
-The style gallery retires the command controls of the gallery it
-replaces. Comparison options use one command table and localized
-labels, help and summaries. Find controls, review states and Explorer
-resource roles, groups and descriptions use resources. Find statuses
-and match locations use resources, and search settings are described
-in the App rather than Core. The language dialog uses typed modes.
+The main Inspector uses themed spacing, margins and CSS preview sizing.
+The docking regression verifies these dimensions in the main and floating
+windows. PDF consumers and archive tests use immutable `PdfContent`.
+Persistence checks still cover input mutation, a later PDF replacement
+during saving, and reopening workspaces with and without a PDF.
 
-TD-05, TD-06 and TD-08 are addressed. Workspace tabs are typed and keep
-the numeric saved format. View preferences have one normalizer, and
-behavioral limits are named at their owners. Format and markup
-vocabulary lives in Core/Markup. Every desktop caption comes from a
-catalog, and templates present domain enums by localized captions.
-
-Regression checks cover default identity per tag, replacement of a
-created style's managed class, numeric weight and oblique rendering in
-the gallery and editor, typed inherit and keep-tag choices, localized
-inspector text, gallery control retirement, comparison captions and
-summaries per scope, Find help from the regex timeout, Explorer labels,
-the review toggle, typed language modes, presentation field names,
-Find statuses, workspace tab defaults and persisted numbers, view
-normalizers, named limits in error messages, inferred media types, XML
-markers around IDs, CSS reference kinds, localized Core captions and
-book-wide display locations, enum presentation in templates, the typed
-split layout choice and PDF region labels.
-
-This environment did not retain logs or measurements outside the session.
-See the [debt register](../../TECHNICAL-DEBT.md),
+TD-15 is addressed by the successful VMware build and native distribution
+check. TD-07 and TD-09 retain other findings. See the
+[debt register](../../TECHNICAL-DEBT.md),
 [architecture review](../ARCHITECTURE-REVIEW.md) and
 [runner handoff](../RUNNER-HANDOFF.md).

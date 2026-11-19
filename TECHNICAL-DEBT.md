@@ -2,12 +2,12 @@
 
 ## Current status
 
-Verified source `24a6db8`. The per-file inventory below describes `22f5344`.
+Verified source `42d7cfb`. The per-file inventory below describes `22f5344`.
 See the [verification checkpoint](docs/design/LOOP-STATUS.md) for current
 test counts, packages and GitHub Actions status.
 
-Six of the 15 items are addressed. Seven are reduced, the size target is
-open, and hosted delivery and native Windows are blocked.
+Seven of the 15 items are addressed. Seven are reduced and the size target
+remains open.
 
 | ID | Status | Result and remaining work |
 | --- | --- | --- |
@@ -17,15 +17,15 @@ open, and hosted delivery and native Windows are blocked.
 | TD-04 | Reduced | Draft staging runs on a worker. Live validation skips the detailed inspection inventory and the semantic audit scans footnote references once per book. First dirty DOM capture and in-flight PDF cancellation remain open. Tests that edit between staging and commit hold the Apply continuation, so no test mutates a session from a second thread. |
 | TD-05 | Addressed | Every caption that reaches the desktop comes from UiText or, for Core presentation, ErrorText. UiText.Format presents BookSide, EditorView and ChangeKind arguments by localized captions. Dialog, PDF, Explorer, review, layout, history and mockup captions use resources, and choices carry typed values instead of positions or caption sentinels. Book-wide comparison locations keep invariant report fields and add display locations. Inspection inventory and JSON report fields, crash report fields, protocol names, CSS examples and fixture book data remain invariant by design. |
 | TD-06 | Addressed | Core/Markup owns HTML, CSS, XML and EPUB vocabulary: extensions, inferred media types, the UTF-8 parameter, the offline document base, XML comment, CDATA, processing instruction and declaration markers, attribute escaping, the CSS import rule, url function and generated-content pseudo-elements. BookStyles owns style identity. Project and report extensions belong to their persistence owners, and desktop picker patterns compose from them. Validation regexes keep their own policy boundary. |
-| TD-07 | Reduced | Secondary validation controls, tabs, resource boundaries and Correction use theme resources. User sizing takes precedence. Some dock, Inspector and form geometry remains local. Style gallery spacing, card, choice and action geometry come from StudioLayout. |
+| TD-07 | Reduced | Secondary validation controls, tabs, resource boundaries and Correction use theme resources. `StudioLayout.axaml` also owns the style gallery and main Inspector layout, including the computed CSS preview. Its defaults apply to the floating Inspector. Secondary dock and form geometry remains local. |
 | TD-08 | Addressed | Workspace tabs are typed enums that keep the numeric saved format, and WorkspaceTabs owns per-mode defaults, pane mapping and clamping. View zoom, font size and indentation have one normalizer for persistence and dialogs. Panel widths, drag threshold, dock drop zones, overview sizing, PDF offset bounds and default region, history budgets and Core scan, buffer, excerpt and match limits are named at their owners, and limit messages format from them. Floating window theme sizes are presentation defaults while the Core legacy bounds recover older saved projects, so they intentionally differ in role. |
-| TD-09 | Reduced | ContentDocument owns dirty state. Apply, correction, style and history transactions check book identity, DOM revisions, resource versions and metadata before replacing committed data. Live DOM and persisted workspace compatibility APIs remain. `Book.OriginalBytes`, which copied the original on every read, is removed. |
+| TD-09 | Reduced | ContentDocument owns dirty state. Apply, correction, style and history transactions check book identity, DOM revisions, resource versions and metadata before replacing committed data. Live DOM and persisted workspace compatibility APIs remain. Original source and PDF consumers use immutable content. The old copying `Book.OriginalBytes` and `ReviewProject.PdfBytes` properties are removed. |
 | TD-10 | Addressed | Archive IO, manifest schema and recovery have distinct responsibilities. Snapshots restore without recompression. Workspace restore reconciles settings and safe locations per side. Existing archive and reopen regressions pass. |
 | TD-11 | Addressed | Exact XML consumers share indexing and patch application. Search, diagnostics and line navigation share UTF-16 coordinate and surrogate rules. Tolerant input and rendered offsets preserve their separate contracts. |
 | TD-12 | Reduced | The Inspector and Correction fixes remain visible. Six captures matched pixel for pixel. The four remaining dark captures differed by 2 to 79 pixels per image. Full visual sign-off against M08 remains open. |
-| TD-13 | Open | Target redefined at `b83bfb6`: at most 173,474 application syntax tokens, 20% below the 216,843 measured then. Current count is 220,898, so 47,424 tokens must be removed. The latest pass changed C# by −38 and AXAML by +234 tokens. |
+| TD-13 | Open | Target redefined at `b83bfb6`: at most 173,474 application syntax tokens, 20% below the 216,843 measured then. Current count is 221,032, so 47,558 tokens must be removed. Relative to `f51757a`, this pass changed C# by −63 and AXAML by +197 tokens. |
 | TD-14 | Reduced | Formatter and C# 15 nullable checks pass. Local methods own lookup, retagging and correction layout behavior. Broader coordination remains in the desktop shell. |
-| TD-15 | Blocked | Local tests pass. Hosted GitHub Actions jobs do not start because of a billing failure or exhausted spending limit, which explains every prepare failure since [run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789). Both VMware guest runners are registered and Idle; enabling `BOOKPROOF_SELF_HOSTED` moves trusted main and tag builds onto them. Native Windows execution remains unverified. |
+| TD-15 | Addressed | [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and packaged all seven distributions on the VMware guest runners. The Windows x64 guest ran the versioned single-file EXE using `--verify-distribution` from an isolated directory. Self-hosted jobs retain packages on the guests. GitHub-hosted jobs remain subject to the account billing limit. |
 
 ## Audit at `22f5344`
 

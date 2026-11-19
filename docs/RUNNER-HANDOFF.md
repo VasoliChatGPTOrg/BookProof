@@ -8,7 +8,7 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `24a6db8` passed the strict Release build and 146 Core plus 245 GUI
+Source `42d7cfb` passed the strict Release build and 146 Core plus 245 GUI
 checks. See the [debt register](../TECHNICAL-DEBT.md) for outstanding
 architecture and size goals. The feature ledger retains 131 completed items
 and 60 remaining. The next full feature checkpoint is **141**. Implement,
@@ -43,14 +43,12 @@ BOOKPROOF_TEST_FILTER (one substring). Logs: /workspace/work/bookproof-implement
 
 ## GitHub and VMware runners
 
-Track each source SHA in Actions. [Run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789)
-failed in prepare before any step. Last confirmed remote test source
-`437b68e` reached packaging and encountered an upload quota failure.
-Source `dcbb346` passed Linux single-file execution and Windows x64
-cross-publishing. Native Windows launch is pending.
-
-Both runners are VMware Pro guests and reported Idle. Self-hosted mode is the
-default; set BOOKPROOF_SELF_HOSTED to false to use hosted runners again.
+Track each source SHA in Actions. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020)
+on `f51757a` passed tests, packaged all seven distributions and ran the
+isolated Windows x64 EXE with `--verify-distribution` on the Windows guest.
+Both VMware guest runners are active. Self-hosted mode is the default and
+retains downloads on the guests. Setting `BOOKPROOF_SELF_HOSTED` to `false`
+selects GitHub-hosted runners, which remain subject to the account billing limit.
 [Guest setup](SELF-HOSTED-RUNNERS.md) · [Checksum repair](RUNNER-MANIFEST-REPAIR.md)
 
 New-chat prompt
