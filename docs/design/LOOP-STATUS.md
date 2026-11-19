@@ -3,10 +3,10 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed. 60 remain. Next full feature checkpoint 141. |
-| Verified source | `1e5048b` |
+| Verified source | `591061a` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
-| Tests | 146 Core, 248 GUI, four packaging and 25 CI policy, measurement and style checks passed |
+| Tests | 146 Core, 249 GUI, four packaging and 25 CI policy, measurement and style checks passed |
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
 | Distribution | The isolated Windows x64 single-file EXE passed `--verify-distribution` on the Windows guest at `f51757a`. |
 | GitHub Actions | [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
@@ -17,6 +17,12 @@ The docking regression verifies these dimensions in the main and floating
 windows. PDF consumers and archive tests use immutable `PdfContent`.
 Persistence checks still cover input mutation, a later PDF replacement
 during saving, and reopening workspaces with and without a PDF.
+
+TD-02 is addressed: workspace tabs are selected by identity, confirmation
+prompts return typed choices, and window construction verifies that every
+catalog entry and placed command control has a handler, with placeholders
+for unimplemented features listed once as pending placements. TD-04 now
+cancels in-flight PDF page requests when their source retires.
 
 TD-07 is addressed: dialog, PDF, panel, dock, workspace and preview
 geometry lives in StudioLayout, and skin-role regressions cover dialogs,
