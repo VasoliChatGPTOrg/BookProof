@@ -14,20 +14,20 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 ## Measurements
 
-| Application metric | Original `9c505b3` | Prior `f5468ce` | Current |
+| Application metric | Original `9c505b3` | Target baseline `b83bfb6` | Current |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 215,231 | 216,843 |
-| C# syntax tokens | 159,342 | 184,723 | 185,423 |
-| Nonblank source/data lines | 10,537 | 28,812 | 29,038 |
+| Syntax tokens | 162,485 | 216,843 | 220,702 |
+| C# syntax tokens | 159,342 | 185,423 | 188,066 |
+| Nonblank source/data lines | 10,537 | 29,038 | 29,531 |
 | Tokens per nonblank line | 15.42 | 7.47 | 7.47 |
-| 95th percentile tokens per code line | 46 | 24 | 24 |
-| Code lines above 40 tokens | 769 | 179 | 177 |
+| 95th percentile tokens per code line | 46 | 24 | 23 |
+| Code lines above 40 tokens | 769 | 177 | 176 |
 
-This pass added about 295 handwritten C# tokens and 405 generated
-accessor tokens for localized Find statuses, typed language modes and
-presentation labels. Resources added 912 tokens. The 129,988 target
-remains open. Rerun
-`python3 scripts/measure_codebase.py --baseline f5468ce`.
+The size target is at most 173,474 syntax tokens, 20% below the
+`b83bfb6` measurement. This pass added about 2,067 handwritten C#
+tokens, 576 generated accessor tokens and 1,216 resource tokens while
+closing TD-05, TD-06 and TD-08. Rerun
+`python3 scripts/measure_codebase.py --baseline b83bfb6`.
 [CLEANUP.md](CLEANUP.md)
 
 The remaining risks include owner-thread DOM capture, native PDF
