@@ -503,11 +503,8 @@ public sealed partial class StudioWindow
 
     private async Task ExportValidationReportAsync()
     {
-        if ( ReportUnavailable() is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( Refused( ReportUnavailable() ) )
             return;
-        }
         var path = await SaveLivePathAsync( FilePatterns.ReportFileName, FilePatterns.Report );
         if ( path is not null )
         {

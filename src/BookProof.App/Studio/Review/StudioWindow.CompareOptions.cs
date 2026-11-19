@@ -150,11 +150,8 @@ public sealed partial class StudioWindow
 
     private async Task SetComparisonContentAsync( TextScope scope )
     {
-        if ( CommandUnavailable( ComparisonScopeCommands[ 0 ].Command ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( ComparisonScopeCommands[ 0 ].Command ) )
             return;
-        }
         Session.ChangeComparisonOptions( Session.Project.Options with
         {
             Scope = scope
@@ -174,11 +171,8 @@ public sealed partial class StudioWindow
 
     private async Task ToggleComparisonOptionAsync( string command )
     {
-        if ( CommandUnavailable( command ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( command ) )
             return;
-        }
         var options = Session.Project.Options;
         var updated = command switch
         {

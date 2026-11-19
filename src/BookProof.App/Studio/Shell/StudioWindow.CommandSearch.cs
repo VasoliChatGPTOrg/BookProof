@@ -19,6 +19,19 @@ public sealed partial class StudioWindow
 
     private string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );
 
+    /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>
+    private bool Refused( string? reason )
+    {
+        if ( reason is not null )
+        {
+            GlobalStatus.Text = reason;
+        }
+
+        return reason is not null;
+    }
+
+    private bool CommandRefused( string id ) => Refused( CommandUnavailable( id ) );
+
     private void AttachCommandSearch()
     {
         AddHandler( KeyDownEvent,

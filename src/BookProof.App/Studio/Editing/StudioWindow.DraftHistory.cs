@@ -88,11 +88,8 @@ public sealed partial class StudioWindow
 
     private async Task UndoOrRedoAsync( bool redo )
     {
-        if ( CommandUnavailable( redo ? "redo" : "undo" ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( redo ? "redo" : "undo" ) )
             return;
-        }
         var buffer = ActiveDraftBuffer;
         if ( buffer is not null && ( redo ? buffer.CanRedo : buffer.CanUndo ) )
         {

@@ -514,11 +514,8 @@ public sealed partial class StudioWindow
 
     private async Task ChangeWorkspaceLayoutAsync( string command )
     {
-        if ( WorkspaceLayoutUnavailable( command ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( Refused( WorkspaceLayoutUnavailable( command ) ) )
             return;
-        }
         CaptureWorkspaceReading();
         CancelSynchronization();
         ActiveSourceCompletion?.Close();

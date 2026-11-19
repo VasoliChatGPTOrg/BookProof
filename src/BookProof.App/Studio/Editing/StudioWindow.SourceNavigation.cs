@@ -51,11 +51,8 @@ public sealed partial class StudioWindow
 
     private async Task NavigateSourceAsync( string command )
     {
-        if ( SourceNavigationUnavailable( command ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( Refused( SourceNavigationUnavailable( command ) ) )
             return;
-        }
         var context = CaptureSourceContext();
         using var operation = _sourceWork.Begin();
         try
@@ -201,11 +198,8 @@ public sealed partial class StudioWindow
 
     private async Task FindSourceAsync( bool replace )
     {
-        if ( SourceNavigationUnavailable( replace ? "source-replace" : "source-find" ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( Refused( SourceNavigationUnavailable( replace ? "source-replace" : "source-find" ) ) )
             return;
-        }
         await FocusToolAsync( WorkspaceDockingState.FindPane );
         _findPanel.FocusSource( replace );
     }

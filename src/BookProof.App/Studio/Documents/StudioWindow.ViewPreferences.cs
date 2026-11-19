@@ -7,11 +7,8 @@ public sealed partial class StudioWindow
 {
     private async Task EditSourceViewAsync()
     {
-        if ( CommandUnavailable( "source-view-preferences" ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( "source-view-preferences" ) )
             return;
-        }
         var side = State.ActiveSide;
         var path = State.ActivePath!;
         var view = State.ViewFor( side, path );
@@ -45,11 +42,8 @@ public sealed partial class StudioWindow
 
     private async Task EditPresentationAsync( bool reset )
     {
-        if ( CommandUnavailable( "document-view-preferences" ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( "document-view-preferences" ) )
             return;
-        }
         var side = State.ActiveSide;
         var paper = DocumentPresentation.Normalize( State.PresentationFor( side ) );
         var zoom = State.ViewFor( side, State.ActivePath! ).Zoom;

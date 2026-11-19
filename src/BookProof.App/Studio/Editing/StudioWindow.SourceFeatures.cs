@@ -62,11 +62,8 @@ public sealed partial class StudioWindow
 
     private void ChangeSourceFolding( string command )
     {
-        if ( SourceFoldingUnavailable() is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( Refused( SourceFoldingUnavailable() ) )
             return;
-        }
         var feature = SourceFeatures[ Views[ State.ActiveSide ].Editors[ State.ActivePath! ] ];
         feature.Fold( command );
         GlobalStatus.Text = UiText.Format( UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged, feature.Truncated ? UiText.Format( UiText.SourceFoldingLimitSuffix, SourceLayout.MaximumRegions ) : "" );

@@ -24,11 +24,8 @@ public sealed partial class StudioWindow
 
     private async Task EditPdfRegionAsync( bool clear )
     {
-        if ( PdfRegionUnavailable() is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( Refused( PdfRegionUnavailable() ) )
             return;
-        }
         ActivatePdfSource();
         var hash = _scan.Identity!;
         var page = Session.Project.PdfPage;
@@ -136,11 +133,8 @@ public sealed partial class StudioWindow
 
     private void TogglePdfVerification()
     {
-        if ( PdfVerificationUnavailable() is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( Refused( PdfVerificationUnavailable() ) )
             return;
-        }
         if ( CurrentPdfVerification() is { } existing )
         {
             Session.ClearPdfVerification( existing.Fingerprint );

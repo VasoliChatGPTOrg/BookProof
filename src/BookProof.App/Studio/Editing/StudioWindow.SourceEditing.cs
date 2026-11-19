@@ -10,11 +10,8 @@ public sealed partial class StudioWindow
 {
     private async Task FormatSourceAsync()
     {
-        if ( CommandUnavailable( "format-source" ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( "format-source" ) )
             return;
-        }
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         var result = SourceFormatting.FormatXhtml( buffer.Draft );
         if ( result.Edits.Count == 0 )
@@ -39,11 +36,8 @@ public sealed partial class StudioWindow
 
     private async Task CleanSourceAsync()
     {
-        if ( CommandUnavailable( "clean-html" ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( "clean-html" ) )
             return;
-        }
         var session = Session;
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         var source = buffer.Draft;
@@ -73,11 +67,8 @@ public sealed partial class StudioWindow
 
     private async Task EditSourceStructureAsync( string command )
     {
-        if ( CommandUnavailable( command ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( command ) )
             return;
-        }
         var context = CaptureSourceContext();
         var buffer = context.Buffer;
         var editor = context.Editor;
@@ -144,11 +135,8 @@ public sealed partial class StudioWindow
 
     private async Task CompleteSourceAsync( LatestOperation.Ticket work )
     {
-        if ( CommandUnavailable( "source-complete" ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( CommandRefused( "source-complete" ) )
             return;
-        }
         ActiveSourceCompletion?.Close();
         var context = CaptureSourceContext();
         var buffer = context.Buffer;
@@ -289,11 +277,8 @@ public sealed partial class StudioWindow
 
     private async Task EditLanguageAsync( bool document, LatestOperation.Ticket work )
     {
-        if ( LanguageUnavailable( document ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( Refused( LanguageUnavailable( document ) ) )
             return;
-        }
         CancelSynchronization();
         var context = CaptureLanguageContext();
         GlobalStatus.Text = UiText.ReadingTheLanguageTarget;
