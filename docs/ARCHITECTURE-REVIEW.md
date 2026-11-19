@@ -16,19 +16,20 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 | Application metric | Original `9c505b3` | Target baseline `b83bfb6` | Current |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 216,843 | 223,907 |
-| C# syntax tokens | 159,342 | 185,423 | 188,023 |
-| Nonblank source/data lines | 10,537 | 29,038 | 29,971 |
+| Syntax tokens | 162,485 | 216,843 | 224,208 |
+| C# syntax tokens | 159,342 | 185,423 | 188,324 |
+| Nonblank source/data lines | 10,537 | 29,038 | 30,044 |
 | Tokens per nonblank line | 15.42 | 7.47 | 7.47 |
 | 95th percentile tokens per code line | 46 | 24 | 23 |
-| Code lines above 40 tokens | 769 | 177 | 176 |
+| Code lines above 40 tokens | 769 | 177 | 175 |
 
 The size target is at most 173,474 syntax tokens, 20% below the
 `b83bfb6` measurement. Compared with `8e6b107`, typed tab identities,
-confirmation choices, command placement verification and PDF request
-cancellation added 315 C# and 19 resource tokens, 334 in total, and 69
-nonblank lines. Rerun `python3 scripts/measure_codebase.py --baseline 8e6b107`
-to reproduce the pass comparison.
+confirmation choices, command placement verification, PDF request
+cancellation and session-owned PDF annotations added 616 C# and 19 resource
+tokens, 635 in total, and 142 nonblank lines. Rerun
+`python3 scripts/measure_codebase.py --baseline 8e6b107` to reproduce the
+pass comparison.
 [CLEANUP.md](CLEANUP.md)
 
 Owner-thread DOM serialization and the uninterruptible native PDF render
