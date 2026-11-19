@@ -77,7 +77,11 @@ public sealed partial class StudioWindow : Window
         PdfRenderer = runtime.Pdf;
         _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
         State = screen is null
-            ? new() { Mode = WorkMode.Edit, RibbonTab = StudioRibbonTab.Home }
+            ? new()
+            {
+                Mode = WorkMode.Edit,
+                RibbonTab = StudioRibbonTab.Home
+            }
             : WorkspaceState.ForPreview( screen );
         Mockup = mockup;
         NameScope.SetNameScope( this, _names );
