@@ -93,7 +93,9 @@ internal sealed partial class CoreSuite
             """;
         var source = attribute + "\nnamespace Sample\n{\nusing System.Collections.Generic;\nusing BookProof.App.Infrastructure;\n" + declarations + "\n}\n";
         var parsing = new CSharpParseOptions( LanguageVersion.Latest );
-        var compilation = CSharpCompilation.Create( "Styles", [ CSharpSyntaxTree.ParseText( source, parsing ) ], [ MetadataReference.CreateFromFile( typeof( object ).Assembly.Location ) ],
+        var compilation = CSharpCompilation.Create( "Styles",
+            [ CSharpSyntaxTree.ParseText( source, parsing ) ],
+            [ MetadataReference.CreateFromFile( typeof( object ).Assembly.Location ) ],
             new( OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable ) );
         var driver = CSharpGeneratorDriver.Create( [ new StyledPropertyGenerator().AsSourceGenerator() ], parseOptions: parsing );
         return string.Concat( driver.RunGenerators( compilation ).GetRunResult().GeneratedTrees.Select( tree => tree.ToString() ) );
