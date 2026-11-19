@@ -19,4 +19,8 @@ public sealed record PdfVerification( string Fingerprint,
     {
         RecordedAt = current.RecordedAt
     } ) == current;
+
+    /// <summary>Whether this statement concerns the same change, by fingerprint or by its original-text location.</summary>
+    internal bool SharesTarget( PdfVerification other ) => Fingerprint == other.Fingerprint
+        || Scope == other.Scope && BeforeStart == other.BeforeStart && BeforeLength == other.BeforeLength && BeforePath == other.BeforePath;
 }

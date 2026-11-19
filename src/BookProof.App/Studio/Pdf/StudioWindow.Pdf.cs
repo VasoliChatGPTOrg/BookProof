@@ -60,12 +60,7 @@ public sealed partial class StudioWindow
         Session.Project.PdfPage = preserveMapping ? Math.Clamp( Session.Project.PdfPage, 1, count ) : 1;
         if ( !preserveMapping )
         {
-            Session.Project.PageMapping = new();
-            Session.Project.PdfRegions.Clear();
-            Session.Project.PdfVerifications.Clear();
-        }
-        if ( !preserveMapping )
-        {
+            Session.ResetPdfAlignment();
             State.PdfView = new();
         }
 
@@ -614,9 +609,8 @@ public sealed partial class StudioWindow
             var marker = SelectedLiveSourceMarker();
             if ( id == "remove-anchor" && _pdfSelectedAnchor is { } selectedAnchor )
             {
-                Session.Project.PageMapping.Anchors.Remove( selectedAnchor );
+                Session.RemovePdfAnchor( selectedAnchor );
                 _pdfSelectedAnchor = null;
-                Session.Touch();
                 SaveLabel.Text = UiText.Unsaved;
                 await FollowLivePdfAsync();
                 return;
@@ -628,14 +622,13 @@ public sealed partial class StudioWindow
             }
             if ( id == "set-anchor" )
             {
-                Session.Project.PageMapping.Calibrate( marker, Session.Project.PdfPage );
+                Session.CalibratePdfPage( marker, Session.Project.PdfPage );
             }
             else
             {
-                Session.Project.PageMapping.Anchors.RemoveAll( a => a.MarkerKey == marker.Key );
+                Session.RemovePdfAnchors( marker.Key );
             }
 
-            Session.Touch();
             SaveLabel.Text = UiText.Unsaved;
             await FollowLivePdfAsync();
         },
@@ -644,8 +637,7 @@ public sealed partial class StudioWindow
             async () =>
         {
             CancelSynchronization();
-            Session.Project.PageMapping.Anchors.Clear();
-            Session.Touch();
+            Session.ResetPdfAnchors();
             SaveLabel.Text = UiText.Unsaved;
             await FollowLivePdfAsync();
         },

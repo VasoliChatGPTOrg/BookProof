@@ -38,11 +38,7 @@ public sealed partial class StudioWindow
         var page = Session.Project.PdfPage;
         if ( clear )
         {
-            if ( Session.Project.PdfRegions.RemoveAll( r => r.Page == page && r.SourceHash == hash ) > 0 )
-            {
-                Session.Touch();
-            }
-
+            Session.ClearPdfRegion( hash, page );
             UpdatePdfReferenceRegion();
             return;
         }
@@ -55,9 +51,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.ThePDFChangedOrTheRectangleIsInvalidSelect;
             return;
         }
-        Session.Project.PdfRegions.RemoveAll( r => r.Page == page && r.SourceHash == hash );
-        Session.Project.PdfRegions.Add( candidate );
-        Session.Touch();
+        Session.SetPdfRegion( candidate );
         UpdatePdfReferenceRegion();
         GlobalStatus.Text = UiText.ManualPDFReferenceRectangleSetNoReviewVerificationRecorded;
     }
@@ -153,15 +147,12 @@ public sealed partial class StudioWindow
         }
         if ( CurrentPdfVerification() is { } existing )
         {
-            Session.Project.PdfVerifications.RemoveAll( v => v.Fingerprint == existing.Fingerprint );
-            Session.Touch();
+            Session.ClearPdfVerification( existing.Fingerprint );
             GlobalStatus.Text = UiText.PDFVerificationCleared;
             return;
         }
         var context = VerificationContext( Session.Project.PdfPage )!;
-        Session.Project.PdfVerifications.RemoveAll( v => v.Fingerprint == context.Fingerprint || v.Scope == context.Scope && v.BeforeStart == context.BeforeStart && v.BeforeLength == context.BeforeLength && v.BeforePath == context.BeforePath );
-        Session.Project.PdfVerifications.Add( context );
-        Session.Touch();
+        Session.RecordPdfVerification( context );
         GlobalStatus.Text = UiText.Format( UiText.ManualPDFVerificationRecordedForChangePhysicalPDFPage, _liveChange!.Number, context.Page );
     }
 

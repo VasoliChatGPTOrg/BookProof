@@ -8,6 +8,8 @@ public sealed partial class ReviewProject
 
     private Dictionary<string, JsonElement>? _additionalSettings;
     private readonly Dictionary<string, ImmutableArray<byte>> _additionalEntries = new( StringComparer.Ordinal );
+    private ImmutableArray<PdfVerification> _pdfVerifications = [];
+    private ImmutableArray<PdfReferenceRegion> _pdfRegions = [];
 
     public string? CompatibilitySourcePath { get; private set; }
 
@@ -29,8 +31,20 @@ public sealed partial class ReviewProject
     public Book? After { get; set; }
     public ImmutableArray<byte> PdfContent { get; set; }
 
-    public List<PdfVerification> PdfVerifications { get; set; } = [];
-    public List<PdfReferenceRegion> PdfRegions { get; set; } = [];
+    /// <summary>Manual PDF verifications. EditingSession owns later changes so each one advances the project version.</summary>
+    public IReadOnlyList<PdfVerification> PdfVerifications
+    {
+        get => _pdfVerifications;
+        init => _pdfVerifications = [ .. value ];
+    }
+
+    /// <summary>Manual PDF reference rectangles, at most one per scan page. EditingSession owns later changes.</summary>
+    public IReadOnlyList<PdfReferenceRegion> PdfRegions
+    {
+        get => _pdfRegions;
+        init => _pdfRegions = [ .. value ];
+    }
+
     public string? PdfName { get; set; }
     public int PdfPage { get; set; } = 1;
     public PageMapping PageMapping { get; set; } = new();
@@ -39,4 +53,33 @@ public sealed partial class ReviewProject
     public HashSet<string> Reviewed { get; set; } = [];
     public WorkspaceState Workspace { get; set; } = new();
     public List<string> LoadWarnings { get; } = [];
+
+    internal bool RemovePdfRegion( string sourceHash, int page ) => Replace( ref _pdfRegions, _pdfRegions.RemoveAll( region => region.SourceHash == sourceHash && region.Page == page ) );
+
+    internal void SetPdfRegion( PdfReferenceRegion region )
+    {
+        RemovePdfRegion( region.SourceHash, region.Page );
+        _pdfRegions = _pdfRegions.Add( region );
+    }
+
+    internal bool RemovePdfVerification( string fingerprint ) => Replace( ref _pdfVerifications, _pdfVerifications.RemoveAll( verification => verification.Fingerprint == fingerprint ) );
+
+    internal void RecordPdfVerification( PdfVerification verification ) => _pdfVerifications = _pdfVerifications
+        .RemoveAll( existing => existing.SharesTarget( verification ) )
+        .Add( verification );
+
+    /// <summary>A replaced scan invalidates its calibration, rectangles and verifications together.</summary>
+    internal void ResetPdfAlignment()
+    {
+        PageMapping = new();
+        _pdfRegions = [];
+        _pdfVerifications = [];
+    }
+
+    private static bool Replace<T>( ref ImmutableArray<T> current, ImmutableArray<T> next )
+    {
+        var changed = next.Length != current.Length;
+        current = next;
+        return changed;
+    }
 }

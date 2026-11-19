@@ -24,8 +24,18 @@ public sealed partial class ReviewProject
         var after = After is { } revision ? BookSnapshot.Capture( revision, cancellationToken ) : null;
         var pdf = PdfContent;
         var workspace = WorkspaceState.Restore( Workspace, Before, After, !pdf.IsDefault );
-        var manifest = new ProjectManifest( CurrentVersion, Before?.Name, After?.Name, PdfName, PdfPage,
-            Options, Profile, PageMapping, Reviewed, JsonSerializer.SerializeToElement( workspace, ValidationProfile.JsonOptions ), PdfRegions, PdfVerifications )
+        var manifest = new ProjectManifest( CurrentVersion,
+            Before?.Name,
+            After?.Name,
+            PdfName,
+            PdfPage,
+            Options,
+            Profile,
+            PageMapping,
+            Reviewed,
+            JsonSerializer.SerializeToElement( workspace, ValidationProfile.JsonOptions ),
+            [ .. PdfRegions ],
+            [ .. PdfVerifications ] )
         {
             AdditionalSettings = _additionalSettings
         };
@@ -66,8 +76,8 @@ public sealed partial class ReviewProject
         {
             Options = manifest.Options,
             Profile = manifest.Profile,
-            PdfVerifications = manifest.PdfVerifications?.Where( value => value is not null ).ToList() ?? [],
-            PdfRegions = manifest.PdfRegions?.Where( value => value is not null ).ToList() ?? [],
+            PdfVerifications = manifest.PdfVerifications?.Where( value => value is not null ).ToArray() ?? [],
+            PdfRegions = manifest.PdfRegions?.Where( value => value is not null ).ToArray() ?? [],
             PageMapping = manifest.Mapping,
             Reviewed = manifest.Reviewed,
             PdfName = manifest.PdfName,

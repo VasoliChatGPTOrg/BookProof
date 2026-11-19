@@ -132,6 +132,44 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        await Test( "PDF rectangles verifications and anchors change only through the session and each change advances its version",
+            () =>
+        {
+            var hash = new string( 'A', 64 );
+            var proof = new PdfVerification( "change", hash, 2, 10, 3, 15, 4, "a.xhtml", "b.xhtml", "anchor", null, DateTimeOffset.UtcNow );
+            var session = new EditingSession( new ReviewProject
+            {
+                PdfVerifications = [ proof ],
+                PdfRegions = [ PdfReferenceRegion.Default( hash, 2 ) ]
+            } );
+            var version = session.ChangeVersion;
+            session.SetPdfRegion( PdfReferenceRegion.Default( hash, 2 ) with
+            {
+                X = .3
+            } );
+            Check( session.Project.PdfRegions.Single().X == .3 && session.ChangeVersion == version + 1 && session.Dirty );
+            Check( !session.ClearPdfRegion( hash, 3 ) && session.ChangeVersion == version + 1 );
+            Check( session.ClearPdfRegion( hash, 2 ) && session.Project.PdfRegions.Count == 0 && session.ChangeVersion == version + 2 );
+            var relocated = proof with
+            {
+                Fingerprint = "edited",
+                Page = 3
+            };
+            session.RecordPdfVerification( relocated );
+            Check( session.Project.PdfVerifications.Single() == relocated && session.ChangeVersion == version + 3 );
+            Check( !session.ClearPdfVerification( "change" ) && session.ClearPdfVerification( "edited" ) && session.Project.PdfVerifications.Count == 0 && session.ChangeVersion == version + 4 );
+            var marker = new PageMarker( "book.xhtml#p7", "7", "book.xhtml", 0, 0 );
+            session.CalibratePdfPage( marker, 9 );
+            Check( session.Project.PageMapping.Anchors.Single() == new PageCalibration( marker.Key, 9 ) && session.ChangeVersion == version + 5 );
+            Check( session.RemovePdfAnchors( marker.Key ) && !session.RemovePdfAnchors( marker.Key ) && !session.ResetPdfAnchors() && session.ChangeVersion == version + 6 );
+            session.SetPdfRegion( PdfReferenceRegion.Default( hash, 1 ) );
+            session.RecordPdfVerification( proof );
+            session.CalibratePdfPage( marker, 4 );
+            version = session.ChangeVersion;
+            session.ResetPdfAlignment();
+            Check( session.Project.PdfRegions.Count == 0 && session.Project.PdfVerifications.Count == 0 && session.Project.PageMapping.Anchors.Count == 0 && session.ChangeVersion == version );
+            return Task.CompletedTask;
+        } );
         await Test( "Safe source formatting preserves mixed text opaque XML sections and selection offsets",
             () =>
         {

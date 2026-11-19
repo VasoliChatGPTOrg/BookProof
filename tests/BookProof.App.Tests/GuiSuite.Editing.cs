@@ -238,14 +238,16 @@ internal sealed partial class GuiSuite
             Execute( studio, "pdf-clear-region" );
             Check( image.Region is null );
             var foreignHash = ( region.SourceHash[ 0 ] == 'A' ? "B" : "A" ) + region.SourceHash[ 1 .. ];
-            studio.Session.Project.PdfRegions.Add( region with
+            var version = studio.Session.ChangeVersion;
+            studio.Session.SetPdfRegion( region with
             {
                 SourceHash = foreignHash
             } );
+            Check( studio.Session.ChangeVersion == version + 1 && studio.Session.Dirty );
             Pump( studio.RefreshLiveAsync() );
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( image.Region is null );
-            studio.Session.Project.PdfRegions.Clear();
+            Check( studio.Session.ClearPdfRegion( foreignHash, region.Page ) && !studio.Session.ClearPdfRegion( foreignHash, region.Page ) && studio.Session.Project.PdfRegions.Count == 0 );
             studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current with
             {
                 X = .9,
