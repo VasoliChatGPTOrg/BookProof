@@ -57,24 +57,27 @@
   namespace; other desktop components use the namespace of their owning module.
 - Split long LINQ chains into one operation per line with one continuation indent.
   Keep short chains inline when they are easy to read.
-- Apply .editorconfig and the repository style command before committing C#.
+- Apply .editorconfig when editing C#. GitHub runs the repository style check.
   IDE settings cover supported rules; the style command covers the remaining
   operator spacing and exact brace exceptions.
 - Measure reduction with language syntax tokens, not identifier length, byte
   count or formatting compression. Report nonblank lines and token density too.
 
-## Feature delivery
+## Feature delivery and verification
 
-Implement docs/design/FEATURES.md one item at a time and write meaningful tests.
-Commit and push each implementation to main without per-feature builds/tests/checks.
-Preserve its ID in COMPLETED.md with verification explicitly pending until the
-checkpoint. Keep both generated full checkbox tables, including completed items.
-After ten features run the complete local build/test/check suite, fix all failures
-and update LOOP-STATUS.md/evidence before another batch. This replaces older
-per-feature and fifteen-feature rules. Push after every commit.
-
-Track GitHub CI by SHA; use connector GET fetch for runs/jobs/logs when gh is blocked.
-Do not claim remote verification without results. Continue local work when runners
-are unavailable. Artifact storage quota alone may block uploads after passing tests;
-keep that delivery failure visible. Fix code/build/test/packaging failures before
-continuing. Enable self-hosted mode only after the user's VMware guest runners are ready.
+- Implement one feature at a time and write the regression tests it needs.
+  Commit and push each completed change to main. Record its ID and commit.
+- GitHub Actions owns routine verification, including builds, formatting, tests
+  and packaging. While it runs or waits for a runner, start the next independent
+  task. Avoid local test runs, duplicate builds and repeated polling. Inspect the
+  failing step and its relevant log lines when GitHub reports a failure.
+- Fix a regression as soon as its failure is available and push the correction.
+  For coalesced pushes, check that the passing SHA contains the implementation.
+  Retain the actual tested SHA, run link and test job result as evidence. At each
+  ten-feature checkpoint reconcile pending results before closing the batch.
+- Track distribution through the final release job. Check the published release,
+  its version and direct assets. Record tests and delivery separately if a runner,
+  quota or publication error blocks either. Local reproduction is reserved for an
+  explicit user request. Work on independent tasks while runners are unavailable.
+- Trusted main/tag builds use the Windows and Linux VMware guest runners by
+  default. The GitHub connector can read runs, jobs and errors for an exact SHA.
