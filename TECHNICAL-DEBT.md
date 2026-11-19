@@ -20,8 +20,10 @@ visual sign-off left to a later review by a person.
 ### TD-13 Size target
 
 The target was redefined at `b83bfb6` to at most 173,474 application syntax
-tokens, 20% below the 216,843 measured then. Generated accessors and RESX/JSON
-count. Measure actual removal of duplicated behavior, simpler branches and
+tokens, 20% below the 216,843 measured then. Committed source counts,
+including RESX/JSON and any generated file checked into the repository; code a
+build-time generator emits into `obj` does not, while the generator itself
+does. Measure actual removal of duplicated behavior, simpler branches and
 methods split along responsibility boundaries; identifier length, moving data
 to resources and minification do not count. Reproduce with
 `python3 scripts/measure_codebase.py --baseline b83bfb6`.
@@ -40,11 +42,11 @@ leave the code at least as clear; measure each step in GitHub before the next:
 | 7 | Named helpers for the unavailable-command guard (14 sites) and grammar name sets; compose profile sets from grammar groups only where the profile means that group | 800–1,300 |
 | 8 | Typed per-field normalization for restored workspace settings, without reflection | 300–500 |
 | 9 | Remove members that analyzers report as unused | Measure |
+| 10 | Replace the committed `UiText.g.cs` and `ErrorText.g.cs` (1,368 accessors) with an incremental source generator over the RESX files; keep compile-time keys, drop the regeneration script's C# output and its CI check | 10,000–11,000 net |
 
-Together these remove about 9,000–18,000 tokens of the 54,379 required.
+Together these remove about 19,000–29,000 tokens of the 54,379 required.
 Excluded because they change encoding or measurement rather than code, or make
-it worse: RESX to JSON, dropping `xml:space`, string-key lookups or
-source-generated accessors outside the measured scope, sentences assembled from
+it worse: RESX to JSON, dropping `xml:space`, string-key lookups, sentences assembled from
 fragments or merged by parameter (they break Serbian agreement), exception
 factories, a generic guarded-subscription wrapper, optional braces, and merging
 delegate overloads. A default profile moved to JSON may be a design choice, but
