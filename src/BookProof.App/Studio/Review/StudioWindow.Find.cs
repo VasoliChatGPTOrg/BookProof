@@ -153,39 +153,18 @@ public sealed partial class StudioWindow
         }
 
         ApplyFindChangeQuery( query );
-        var changes = _changesPanel.Results.Items
-            .OfType<TextChange>()
-            .Select( c => new FindPanelResult( c.BeforeText + " → " + c.AfterText, UiText.Format( UiText.FindChangeLocation, c.Number, c.Category, ContentScopeLabel( Session.Project.Options.Scope ) ), c ) )
-            .ToArray();
+        var changes = FindResults.ChangeRows( _changesPanel.Results.Items.OfType<TextChange>(), ContentScopeLabel( Session.Project.Options.Scope ) );
         var filter = _changesPanel.Filter.SelectedItem;
         ct.ThrowIfCancellationRequested();
         _search.Current = new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), UiText.Changes, [] );
         _findPanel.ShowResults( changes, UiText.Format( UiText.FindChangesStatus, filter, changes.Length ) );
     }
 
-    /// <summary>Shows source matches with their target, truncation, unmapped and unreadable counts and the active settings.</summary>
     private void ShowSourceFindResults( SearchSnapshot snapshot, bool rendered, SourceSearchOptions settings )
     {
-        var result = snapshot.Result;
-        var unreadable = snapshot.Skipped;
-        var rows = result.Matches.Select( m => new FindPanelResult( m.Excerpt, MatchLocation( m ), m ) ).ToArray();
-        var status = UiText.Format( UiText.FindResultsStatus,
-            snapshot.Target,
-            rows.Length,
-            result.Truncated ? "+" : "",
-            rendered ? UiText.FindRenderedResultMode : UiText.FindRawResultMode );
-        if ( result.Unmapped > 0 )
-        {
-            status += UiText.Format( UiText.FindUnmappedSuffix, result.Unmapped );
-        }
-
-        if ( unreadable.Count > 0 )
-        {
-            status += UiText.Format( rendered ? UiText.FindSkippedSuffix : UiText.FindUnreadableSuffix, unreadable.Count );
-        }
-
-        status += UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( settings ) );
-        _findPanel.ShowResults( rows, status, status + ( unreadable.Count > 0 ? "\n" + string.Join( "\n", unreadable ) : "" ) );
+        var rows = FindResults.SourceRows( snapshot.Result );
+        var ( status, details ) = FindResults.Summary( snapshot, rows.Length, rendered, settings );
+        _findPanel.ShowResults( rows, status, details );
     }
 
     private async Task MoveFindAsync( int direction )
@@ -394,15 +373,5 @@ public sealed partial class StudioWindow
         var changes = _findPanel.Scope == FindScope.Changes;
         var representation = changes ? UiText.FindChangeExcerptRepresentation : _findPanel.Rendered ? UiText.FindRenderedRepresentation : UiText.FindRawRepresentation;
         return UiText.Format( UiText.FindEnterTextStatus, target, representation, changes ? UiText.IgnoreCase : FindPanel.DescribeSettings( _findPanel.Settings ) );
-    }
-
-    private static string MatchLocation( SourceSearchMatch match )
-    {
-        var document = match.Document;
-        var location = UiText.Format( UiText.FindMatchLocation, document.Side, document.Path, match.Line, match.Column, document.ReadOnly ? UiText.ReadOnly : UiText.RevisionSource );
-        if ( match.Selection?.Anchor is not { BlockIndex: { } block } anchor )
-            return location;
-
-        return location + UiText.Format( UiText.FindMatchBlockSuffix, block + 1, anchor.TextOffset + 1 );
     }
 }

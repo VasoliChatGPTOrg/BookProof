@@ -2,6 +2,25 @@ internal sealed partial class GuiSuite
 {
     private void ValidationAndFind()
     {
+        Test( "Find summaries report target count truncation mode unmapped and unreadable sources before the active settings",
+            () =>
+        {
+            var settings = new SourceSearchOptions( MatchCase: true );
+            var snapshot = new SearchSnapshot( new EditingSession(), new Dictionary<BookSide, Book>(), new SourceSearchResult( [], true )
+            {
+                Unmapped = 2
+            }, "Revision", [ "cover.xhtml" ] );
+            var ( status, details ) = FindResults.Summary( snapshot, 3, false, settings );
+            var expected = UiText.Format( UiText.FindResultsStatus, "Revision", 3, "+", UiText.FindRawResultMode ) + UiText.Format( UiText.FindUnmappedSuffix, 2 )
+                + UiText.Format( UiText.FindUnreadableSuffix, 1 ) + UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( settings ) );
+            Check( status == expected && details == expected + "\ncover.xhtml" );
+            var ( rendered, renderedDetails ) = FindResults.Summary( snapshot with
+            {
+                Result = new SourceSearchResult( [], false ),
+                Skipped = []
+            }, 0, true, settings );
+            Check( rendered == renderedDetails && rendered == UiText.Format( UiText.FindResultsStatus, "Revision", 0, "", UiText.FindRenderedResultMode ) + UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( settings ) ) );
+        } );
         Test( "Find and problem panels own selection filtering and metadata without a Studio window",
             () =>
         {
