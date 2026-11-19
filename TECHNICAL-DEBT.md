@@ -20,8 +20,8 @@ visual sign-off left to a later review by a person.
 ### TD-13 Size target
 
 The target is the reduction plan below: at least 19,000 application syntax
-tokens fewer than the first GitHub measurement of the plan's starting commit,
-which the test job's measurement step records against the `b83bfb6` baseline.
+tokens fewer than the plan's starting commit `5c2a070`. The test job's
+measurement step reports that commit as its baseline on every tested commit.
 The earlier goal of at most 173,474 tokens, 20% below the 216,843 measured at
 `b83bfb6`, is retired because no further reduction keeps the code clear. Committed source counts,
 including RESX/JSON and any generated file checked into the repository; code a
