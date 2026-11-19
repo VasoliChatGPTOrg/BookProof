@@ -11,10 +11,10 @@ StudioWindow is the only production UI. Commit and push each completed change.
 Source `698359b` passed the strict Release build and 153 Core plus 262 GUI
 checks. The [debt register](../TECHNICAL-DEBT.md) has no open item; its
 repetition guard lists the owner of each recurring pattern.
-[BookProof 0.3.0.294](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.294)
-published all seven packages for `7cecd3a`; run 296 later had its release draft
-refused with HTTP 403 "Resource not accessible by integration", so check the
-release job of each run and record delivery separately from tests. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 141.
+[BookProof 0.3.0.303](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.303)
+published all seven packages for it. Run 296 had its release draft refused once
+with HTTP 403 "Resource not accessible by integration", so check the release
+job of each run and record delivery separately from tests. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 141.
 
 ## Verification for agents
 
