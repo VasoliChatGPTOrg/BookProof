@@ -23,7 +23,6 @@ public sealed partial class StudioWindow
     internal ParagraphSelection? StyleSelection { get; private set; }
 
     private bool _updatingStyleControls;
-    internal Func<NamedStyle, Task<NamedStyle?>>? StyleDialogOverride;
 
     /// <summary>Retires the previous gallery's command controls, including those built before actions were attached.</summary>
     private void ReplaceStyleGallery( IReadOnlyList<NamedStyle> styles )
@@ -290,7 +289,7 @@ public sealed partial class StudioWindow
         var book = Session.Project.After ?? throw new InvalidOperationException( UiText.OpenARevisionEPUBFirst );
         var template = BookStyles.Catalog( book ).FirstOrDefault( s => s.Id == _selectedStyleId ) ?? BookStyles.Defaults[ 0 ];
         var style = create ? BookStyles.CreateUserStyle( template, UiText.NewStyle ) : template;
-        var selected = StyleDialogOverride is not null ? await StyleDialogOverride( style ) : await new StyleEditorDialog( style, create ).ShowDialog<NamedStyle?>( this );
+        var selected = await Dialogs.StyleAsync( this, style, create );
         if ( selected is null )
             return;
         var currentSelection = StyleSelection is { } selection && Session.Open( selection.Side, selection.Path ).Revision == selection.Revision ? selection : null;

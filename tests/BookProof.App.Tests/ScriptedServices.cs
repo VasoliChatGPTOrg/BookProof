@@ -7,6 +7,7 @@ internal static class ScriptedServices
     {
         services.AddSingleton<IWorkspaceStorage, ScriptedStorage>();
         services.AddSingleton<IStudioChoices, ScriptedChoices>();
+        services.AddSingleton<IStudioDialogs, ScriptedDialogs>();
     }
 
     extension( StudioWindow studio )
@@ -16,6 +17,9 @@ internal static class ScriptedServices
 
         /// <summary>Scripted answers to confirmation prompts.</summary>
         internal ScriptedChoices Answers => Scripted<ScriptedChoices>( studio.Choices );
+
+        /// <summary>Scripted results of source, view, style and PDF editors.</summary>
+        internal ScriptedDialogs DialogAnswers => Scripted<ScriptedDialogs>( studio.Dialogs );
     }
 
     private static T Scripted<T>( object service ) where T : class => service as T ?? throw new InvalidOperationException( "Open the window with scripted services." );

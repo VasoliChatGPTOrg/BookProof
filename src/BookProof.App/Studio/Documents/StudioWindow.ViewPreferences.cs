@@ -5,8 +5,6 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    internal Func<SourceViewChoice, Task<SourceViewChoice?>>? SourceViewDialogOverride;
-
     private async Task EditSourceViewAsync()
     {
         if ( CommandUnavailable( "source-view-preferences" ) is { } reason )
@@ -27,7 +25,7 @@ public sealed partial class StudioWindow
             view.SourceFolding,
             view.SourceIndentationGuides,
             view.SourceMatchBrackets );
-        var choice = SourceViewDialogOverride is not null ? await SourceViewDialogOverride( current ) : await new SourceViewDialog( current ).ShowDialog<SourceViewChoice?>( this );
+        var choice = await Dialogs.SourceViewAsync( this, current );
         if ( choice is null || _closed )
             return;
         CaptureWorkspaceReading();
@@ -45,8 +43,6 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.CodeAndSplitViewPreferencesUpdated;
     }
 
-    internal Func<DocumentPresentation, double, Task<PresentationChoice?>>? PresentationDialogOverride;
-
     private async Task EditPresentationAsync( bool reset )
     {
         if ( CommandUnavailable( "document-view-preferences" ) is { } reason )
@@ -57,7 +53,7 @@ public sealed partial class StudioWindow
         var side = State.ActiveSide;
         var paper = DocumentPresentation.Normalize( State.PresentationFor( side ) );
         var zoom = State.ViewFor( side, State.ActivePath! ).Zoom;
-        var choice = reset ? new PresentationChoice( new(), DocumentViewState.DefaultZoom ) : PresentationDialogOverride is not null ? await PresentationDialogOverride( paper, zoom ) : await new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( this );
+        var choice = reset ? new PresentationChoice( new(), DocumentViewState.DefaultZoom ) : await Dialogs.PresentationAsync( this, paper, zoom );
         if ( choice is null || _closed )
             return;
         CaptureWorkspaceReading();

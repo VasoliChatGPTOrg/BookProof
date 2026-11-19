@@ -1,0 +1,21 @@
+namespace BookProof.App.Dialogs;
+
+/// <summary>Modal editors whose result a source, view, style or PDF command applies after its target is checked again.</summary>
+internal interface IStudioDialogs
+{
+    Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source );
+
+    Task<string?> SourceTagAsync( Window owner, bool wrap );
+
+    Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );
+
+    Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current );
+
+    Task<SourceViewChoice?> SourceViewAsync( Window owner, SourceViewChoice current );
+
+    Task<PresentationChoice?> PresentationAsync( Window owner, DocumentPresentation paper, double zoom );
+
+    Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create );
+
+    Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages );
+}

@@ -1,0 +1,25 @@
+namespace BookProof.App.Dialogs;
+
+/// <summary>Shows each editor as a themed dialog owned by the requesting window.</summary>
+internal sealed class StudioDialogs : IStudioDialogs
+{
+    public Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source ) => new SourceCleanupDialog( source ).ShowDialog<SourceCleanupPreview?>( owner );
+
+    public Task<string?> SourceTagAsync( Window owner, bool wrap ) => new SourceTagDialog( wrap ).ShowDialog<string?>( owner );
+
+    public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
+        => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );
+
+    public Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current )
+        => new SourceLineDialog( path, lengths, current ).ShowDialog<SourceLineChoice?>( owner );
+
+    public Task<SourceViewChoice?> SourceViewAsync( Window owner, SourceViewChoice current ) => new SourceViewDialog( current ).ShowDialog<SourceViewChoice?>( owner );
+
+    public Task<PresentationChoice?> PresentationAsync( Window owner, DocumentPresentation paper, double zoom )
+        => new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( owner );
+
+    public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create ) => new StyleEditorDialog( style, create ).ShowDialog<NamedStyle?>( owner );
+
+    public Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages )
+        => new PdfRegionDialog( current, pages ).ShowDialog<PdfReferenceRegion?>( owner );
+}

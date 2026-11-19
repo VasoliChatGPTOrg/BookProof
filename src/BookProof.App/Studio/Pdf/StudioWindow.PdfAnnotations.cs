@@ -5,8 +5,6 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    internal Func<PdfReferenceRegion, Task<PdfReferenceRegion?>>? PdfRegionDialogOverride;
-
     private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfContent.IsDefault ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
         _scan.Rendering || _scan.RenderError is not null || _scan.Raster is null || _scan.RenderedPage != Session.Project.PdfPage || _scan.Identity is null ? UiText.WaitForTheSelectedPDFPageToRenderSuccessfully : null;
 
@@ -41,7 +39,7 @@ public sealed partial class StudioWindow
             return;
         }
         var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( _scan.PageCount ) ) ?? PdfReferenceRegion.Default( hash, page );
-        var candidate = PdfRegionDialogOverride is not null ? await PdfRegionDialogOverride( current ) : await new PdfRegionDialog( current, _scan.PageCount ).ShowDialog<PdfReferenceRegion?>( this );
+        var candidate = await Dialogs.PdfRegionAsync( this, current, _scan.PageCount );
         if ( candidate is null || _closed )
             return;
         if ( _scan.Identity != hash || Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( _scan.PageCount ) )

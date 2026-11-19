@@ -113,7 +113,7 @@ internal sealed partial class GuiSuite
             var bytes = Snapshot( book );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             Check( !studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Any() );
-            studio.SourceViewDialogOverride = current => Task.FromResult<SourceViewChoice?>( current with
+            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( current with
             {
                 Overview = true
             } );
@@ -177,7 +177,7 @@ internal sealed partial class GuiSuite
                 Key = Key.End
             } );
             Check( current.CaretOffset == offset, "Retired overview navigated the reopened editor" );
-            studio.SourceViewDialogOverride = choice => Task.FromResult<SourceViewChoice?>( choice with
+            studio.DialogAnswers.SourceView = choice => Task.FromResult<SourceViewChoice?>( choice with
             {
                 Overview = false
             } );
@@ -228,7 +228,7 @@ internal sealed partial class GuiSuite
             var bytes = Snapshot( original );
             studio.ActivateBookSource( BookSide.Original, "original.html" );
             Execute( studio, "view-code" );
-            studio.SourceViewDialogOverride = choice => Task.FromResult<SourceViewChoice?>( choice with
+            studio.DialogAnswers.SourceView = choice => Task.FromResult<SourceViewChoice?>( choice with
             {
                 Overview = true
             } );
@@ -284,7 +284,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way" );
             var full = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( expander.IsExpanded && ReferenceEquals( full.Source, preview.Source ) );
-            studio.PdfRegionDialogOverride = region => Task.FromResult<PdfReferenceRegion?>( region );
+            studio.DialogAnswers.PdfRegion = region => Task.FromResult<PdfReferenceRegion?>( region );
             Execute( studio, "pdf-reference-region" );
             Check( preview.Region is not null && preview.Region == full.Region && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "pdf-previous" );
@@ -421,7 +421,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == draft && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
             var regionDialogs = 0;
-            studio.PdfRegionDialogOverride = region =>
+            studio.DialogAnswers.PdfRegion = region =>
                     {
                         regionDialogs ++;
                         return Task.FromResult<PdfReferenceRegion?>( region );

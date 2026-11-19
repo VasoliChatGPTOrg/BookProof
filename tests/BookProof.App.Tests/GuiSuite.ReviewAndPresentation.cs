@@ -504,7 +504,7 @@ internal sealed partial class GuiSuite
             dialog.Close();
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
-            studio.StyleDialogOverride = _ => Task.FromResult( chosen );
+            studio.DialogAnswers.Style = _ => Task.FromResult( chosen );
             studio.Ribbon.SelectedIndex = 1;
             studio.Commands[ "modify-style" ].OfType<Button>().Last().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
@@ -551,7 +551,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.EndsWith( UiText.NoNamedClassSuffix, StringComparison.Ordinal ) );
             Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == UiText.Inherited && Find<TextBlock>( studio, "StudioParagraphSpacing" ).Text == "1.5" );
-            studio.StyleDialogOverride = _ => Task.FromResult<NamedStyle?>( heavy );
+            studio.DialogAnswers.Style = _ => Task.FromResult<NamedStyle?>( heavy );
             Execute( studio, "modify-style" );
             var cards = studio.Commands[ "select-style:" + BookStyles.BodyId ].OfType<Button>().ToArray();
             var gallery = ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().ToHashSet();
@@ -566,7 +566,7 @@ internal sealed partial class GuiSuite
             Check( !Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.Contains( UiText.NoNamedClassSuffix, StringComparison.Ordinal ) );
             Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == heavy.Properties[ CssProperties.FontFamily ] );
             NamedStyle? offered = null;
-            studio.StyleDialogOverride = style =>
+            studio.DialogAnswers.Style = style =>
             {
                 offered = style;
                 return Task.FromResult<NamedStyle?>( null );

@@ -53,6 +53,7 @@ public sealed partial class StudioWindow : Window
 
     internal IWorkspaceStorage Storage { get; }
     internal IStudioChoices Choices { get; }
+    internal IStudioDialogs Dialogs { get; }
 
     private sealed record PreviewBook( string Title, string Heading, string Subtitle, string NextHeading, string OriginalWord, string RevisedWord, string OriginalSnippet, string RevisionSnippet, string[] Excerpts, string[] Paragraphs, string Source );
 
@@ -79,6 +80,7 @@ public sealed partial class StudioWindow : Window
         _files = runtime.Files;
         Storage = runtime.Storage;
         Choices = runtime.Choices;
+        Dialogs = runtime.Dialogs;
         PdfRenderer = runtime.Pdf;
         _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
         State = screen is null

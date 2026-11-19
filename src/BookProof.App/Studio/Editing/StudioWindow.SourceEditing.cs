@@ -37,8 +37,6 @@ public sealed partial class StudioWindow
         SourceSelection.Replace( editors[ buffer.Path ], text, map );
     }
 
-    internal Func<string, Task<SourceCleanupPreview?>>? CleanupDialogOverride;
-
     private async Task CleanSourceAsync()
     {
         if ( CommandUnavailable( "clean-html" ) is { } reason )
@@ -50,7 +48,7 @@ public sealed partial class StudioWindow
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         var source = buffer.Draft;
         var revision = buffer.Revision;
-        var preview = CleanupDialogOverride is not null ? await CleanupDialogOverride( source ) : await new SourceCleanupDialog( source ).ShowDialog<SourceCleanupPreview?>( this );
+        var preview = await Dialogs.CleanupAsync( this, source );
         if ( preview is null || _closed )
             return;
         if ( !ReferenceEquals( session, Session ) || buffer.Revision != revision || State.ActiveSide != BookSide.Revision || State.ActivePath != buffer.Path || _pdfFocused || FileWriteInProgress )
@@ -73,8 +71,6 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.CleanupEditsPlacedInTheActiveDraftCtrlCmd, preview.Changes.Count );
     }
 
-    internal Func<bool, Task<string?>>? SourceTagDialogOverride;
-
     private async Task EditSourceStructureAsync( string command )
     {
         if ( CommandUnavailable( command ) is { } reason )
@@ -89,7 +85,7 @@ public sealed partial class StudioWindow
         if ( command != "source-unwrap" )
         {
             var wrap = command == "source-wrap";
-            tag = SourceTagDialogOverride is not null ? await SourceTagDialogOverride( wrap ) : await new SourceTagDialog( wrap ).ShowDialog<string?>( this );
+            tag = await Dialogs.SourceTagAsync( this, wrap );
             if ( tag is null || _closed )
                 return;
         }
@@ -301,8 +297,6 @@ public sealed partial class StudioWindow
             true );
     }
 
-    internal Func<SourceLanguageTarget, Task<LanguageSetting?>>? LanguageDialogOverride;
-
     internal Task LanguageTask { get; private set; } = Task.CompletedTask;
 
     private sealed record LanguageContext( EditingSession Session,
@@ -392,7 +386,7 @@ public sealed partial class StudioWindow
         }
         var profile = ValidationProfile.FromJson( context.Profile );
         var canSet = profile.AllowedElements.Contains( target.LocalName ) && SourceLanguage.AllowsAttributes( profile );
-        var choice = LanguageDialogOverride is not null ? await LanguageDialogOverride( target ) : await new LanguageDialog( context.Buffer.Path, target, canSet ).ShowDialog<LanguageSetting?>( this );
+        var choice = await Dialogs.LanguageAsync( this, context.Buffer.Path, target, canSet );
         if ( choice is null )
         {
             GlobalStatus.Text = UiText.LanguageEditCanceled;

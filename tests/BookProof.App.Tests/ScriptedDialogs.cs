@@ -1,0 +1,34 @@
+/// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
+internal sealed class ScriptedDialogs : IStudioDialogs
+{
+    private readonly StudioDialogs _native = new();
+
+    internal Func<string, Task<SourceCleanupPreview?>>? Cleanup { get; set; }
+    internal Func<bool, Task<string?>>? SourceTag { get; set; }
+    internal Func<SourceLanguageTarget, Task<LanguageSetting?>>? Language { get; set; }
+    internal Func<SourceLineChoice, Task<SourceLineChoice?>>? SourceLine { get; set; }
+    internal Func<SourceViewChoice, Task<SourceViewChoice?>>? SourceView { get; set; }
+    internal Func<DocumentPresentation, double, Task<PresentationChoice?>>? Presentation { get; set; }
+    internal Func<NamedStyle, Task<NamedStyle?>>? Style { get; set; }
+    internal Func<PdfReferenceRegion, Task<PdfReferenceRegion?>>? PdfRegion { get; set; }
+
+    public Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source ) => Cleanup?.Invoke( source ) ?? _native.CleanupAsync( owner, source );
+
+    public Task<string?> SourceTagAsync( Window owner, bool wrap ) => SourceTag?.Invoke( wrap ) ?? _native.SourceTagAsync( owner, wrap );
+
+    public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
+        => Language?.Invoke( target ) ?? _native.LanguageAsync( owner, path, target, canSet );
+
+    public Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current )
+        => SourceLine?.Invoke( current ) ?? _native.SourceLineAsync( owner, path, lengths, current );
+
+    public Task<SourceViewChoice?> SourceViewAsync( Window owner, SourceViewChoice current ) => SourceView?.Invoke( current ) ?? _native.SourceViewAsync( owner, current );
+
+    public Task<PresentationChoice?> PresentationAsync( Window owner, DocumentPresentation paper, double zoom )
+        => Presentation?.Invoke( paper, zoom ) ?? _native.PresentationAsync( owner, paper, zoom );
+
+    public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create ) => Style?.Invoke( style ) ?? _native.StyleAsync( owner, style, create );
+
+    public Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages )
+        => PdfRegion?.Invoke( current ) ?? _native.PdfRegionAsync( owner, current, pages );
+}

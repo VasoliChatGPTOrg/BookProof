@@ -145,7 +145,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     private StudioWindow StartupDemo()
     {
-        var studio = ( StudioWindow ) Track( BookProof.App.App.CreateMainWindow( [ "--demo" ] ) );
+        var studio = ( StudioWindow ) Track( BookProof.App.App.CreateMainWindow( [ "--demo" ], ScriptedServices.Register ) );
         studio.Show();
         Dispatcher.UIThread.RunJobs();
         Pump( studio.StartupTask );

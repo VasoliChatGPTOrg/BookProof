@@ -18,7 +18,7 @@ internal static class WorkspaceCapture
         var theme = dark ? ThemeVariant.Dark : ThemeVariant.Light;
         var directory = Path.GetFullPath( destination );
         Directory.CreateDirectory( directory );
-        var studio = ( StudioWindow ) App.CreateMainWindow( [ "--demo" ] );
+        var studio = ( StudioWindow ) App.CreateMainWindow( [ "--demo" ], ScriptedServices.Register );
         studio.Show();
         Dispatcher.UIThread.RunJobs();
         Pump( studio.StartupTask );
@@ -46,7 +46,7 @@ internal static class WorkspaceCapture
             }
             Capture( appearance + "-edit-design.png" );
             Command( "view-split" );
-            studio.SourceViewDialogOverride = choice => Task.FromResult<SourceViewChoice?>( choice with
+            studio.DialogAnswers.SourceView = choice => Task.FromResult<SourceViewChoice?>( choice with
             {
                 Overview = true
             } );

@@ -10,8 +10,6 @@ public sealed partial class StudioWindow
 
     internal Task SourceNavigationTask { get; private set; } = Task.CompletedTask;
 
-    internal Func<SourceLineChoice, Task<SourceLineChoice?>>? SourceLineDialogOverride;
-
     private sealed record SourceContext( EditingSession Session, Book Book, SourceBuffer Buffer, NativeCodeEditor Editor, string Text, int Revision, int Caret, int Start, int Length )
     {
         internal int Anchor => Length == 0 ? Caret : Caret <= Start ? Start + Length : Start;
@@ -95,7 +93,7 @@ public sealed partial class StudioWindow
     {
         var current = new SourceLineChoice( context.Editor.TextArea.Caret.Line, context.Editor.TextArea.Caret.Column );
         var lengths = context.Editor.Document.Lines.Select( line => line.Length ).ToArray();
-        var choice = SourceLineDialogOverride is not null ? await SourceLineDialogOverride( current ) : await new SourceLineDialog( context.Buffer.Path, lengths, current ).ShowDialog<SourceLineChoice?>( this );
+        var choice = await Dialogs.SourceLineAsync( this, context.Buffer.Path, lengths, current );
         if ( choice is null )
             return;
         if ( !CurrentSourceContext( context ) )

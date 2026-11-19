@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
             editor.CaretOffset = start;
             editor.TextArea.Focus();
             var culture = System.Globalization.CultureInfo.CurrentUICulture;
-            studio.LanguageDialogOverride = target =>
+            studio.DialogAnswers.Language = target =>
                     {
                         Check( target.Name == "span" && target.Id == "s" && target.InheritedLanguage == "en" && !target.Document );
                         return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "SR-latn" ) );
@@ -53,7 +53,7 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             var source = buffer.Draft;
             var otherSource = other.Draft;
-            studio.LanguageDialogOverride = target =>
+            studio.DialogAnswers.Language = target =>
                     {
                         Check( target.Document && target.LocalName == "html" );
                         return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-CYRL-rs" ) );
@@ -63,7 +63,7 @@ internal sealed partial class GuiSuite
             Check( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( System.Xml.Linq.XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State.Scope == BookViewScope.EntireEpub && studio.State.Editor == EditorView.Design );
             studio.SelectParagraph( buffer, 0 );
             SourceLanguageTarget? selectedTarget = null;
-            studio.LanguageDialogOverride = target =>
+            studio.DialogAnswers.Language = target =>
                     {
                         selectedTarget = target;
                         return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "en-GB" ) );
@@ -74,14 +74,14 @@ internal sealed partial class GuiSuite
                 Check( selectedTarget is { Document: false, LocalName: "h1", InheritedLanguage: "sr-Cyrl-RS" } && model.Blocks[ 0 ].GetAttribute( "lang" ) == "en-GB" && model.Blocks[ 0 ].GetAttribute( "xml:lang" ) == "en-GB",
                     $"{studio.GlobalStatus.Text}; target={selectedTarget?.Name}, inherited={selectedTarget?.InheritedLanguage}; selection={studio.StyleSelection}; attributes=" + string.Join( ", ", model.Blocks[ 0 ].Attributes.Select( attribute => attribute.Name + "=" + attribute.Value ) ) );
             }
-            studio.LanguageDialogOverride = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Unknown ) );
+            studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Unknown ) );
             Execute( studio, "element-language" );
             using ( var model = new DesignDocument( buffer.Draft ) )
             {
                 Check( model.Blocks[ 0 ].HasAttribute( "lang" ) && model.Blocks[ 0 ].GetAttribute( "lang" ) == "" );
             }
 
-            studio.LanguageDialogOverride = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Inherit ) );
+            studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Inherit ) );
             Execute( studio, "element-language" );
             using ( var model = new DesignDocument( buffer.Draft ) )
             {
@@ -111,7 +111,7 @@ internal sealed partial class GuiSuite
                 editor.Select( source.IndexOf( "text", StringComparison.Ordinal ), 0 );
                 var pending = new TaskCompletionSource<LanguageSetting?>();
                 var entered = new TaskCompletionSource();
-                studio.LanguageDialogOverride = _ =>
+                studio.DialogAnswers.Language = _ =>
                         {
                             entered.SetResult();
                             return pending.Task;
@@ -149,21 +149,21 @@ internal sealed partial class GuiSuite
             var active = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             active.Text = source;
             active.Select( source.IndexOf( "text", StringComparison.Ordinal ), 0 );
-            studio.LanguageDialogOverride = _ => Task.FromResult<LanguageSetting?>( null );
+            studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( null );
             Execute( studio, "element-language" );
             Check( buffer.Draft == source );
             ChangeProfile( studio, profile => profile with
             {
                 AllowedAttributes = Without( profile.AllowedAttributes, "xml:lang" )
             } );
-            studio.LanguageDialogOverride = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-Latn" ) );
+            studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-Latn" ) );
             Execute( studio, "element-language" );
             Check( buffer.Draft == source && studio.GlobalStatus.Text!.Contains( "profile" ) );
-            studio.LanguageDialogOverride = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Inherit ) );
+            studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Inherit ) );
             Execute( studio, "element-language" );
             Check( !System.Xml.Linq.XDocument.Parse( buffer.Draft ).Descendants().Single( node => node.Name.LocalName == "p" ).Attributes().Any( attribute => attribute.Name.LocalName == "lang" ) );
             var invoked = false;
-            studio.LanguageDialogOverride = _ =>
+            studio.DialogAnswers.Language = _ =>
                     {
                         invoked = true;
                         return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-Cyrl" ) );
@@ -352,7 +352,7 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
             var pending = other.Draft;
-            studio.SourceViewDialogOverride = current => Task.FromResult<SourceViewChoice?>( current with
+            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( current with
             {
                 WordWrap = true,
                 IndentationSize = 2,
@@ -380,7 +380,7 @@ internal sealed partial class GuiSuite
             Pump( features.UpdateNow() );
             Execute( studio, "source-collapse-folds" );
             Check( features.Manager.AllFoldings.All( fold => fold.IsFolded ) );
-            studio.SourceLineDialogOverride = _ => Task.FromResult<SourceLineChoice?>( new( 5, 1 ) );
+            studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 5, 1 ) );
             Execute( studio, "source-go-line" );
             Check( editor.TextArea.Caret.Line == 5 && features.Manager.GetFoldingsContaining( editor.CaretOffset ).All( fold => !fold.IsFolded ) );
             var offset = editor.CaretOffset;
@@ -444,7 +444,7 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "stylesheet" );
-            studio.SourceViewDialogOverride = current => Task.FromResult<SourceViewChoice?>( current with
+            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( current with
             {
                 Folding = true,
                 IndentationSize = 8,
@@ -520,7 +520,7 @@ internal sealed partial class GuiSuite
             studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).SourceIndentationGuides = true;
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-code" );
-            studio.SourceLineDialogOverride = _ => Task.FromResult<SourceLineChoice?>( new( 100, 1 ) );
+            studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 100, 1 ) );
             Execute( studio, "source-go-line" );
             studio.UpdateLayout();
             using var frame = studio.CaptureRenderedFrame();
@@ -809,14 +809,14 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var source = editor.Text;
-            studio.SourceLineDialogOverride = _ => Task.FromResult<SourceLineChoice?>( new( 2, 1 ) );
+            studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 2, 1 ) );
             editor.TextArea.Focus();
             studio.KeyPress( Key.G, RawInputModifiers.Control, PhysicalKey.G, "g" );
             studio.KeyRelease( Key.G, RawInputModifiers.Control, PhysicalKey.G, "g" );
             Pump( studio.SourceNavigationTask );
             Check( editor.TextArea.Caret.Line == 2 && editor.TextArea.Caret.Column == 1 );
             var pending = new TaskCompletionSource<SourceLineChoice?>();
-            studio.SourceLineDialogOverride = _ => pending.Task;
+            studio.DialogAnswers.SourceLine = _ => pending.Task;
             var navigation = studio.ExecuteAsync( "source-go-line" );
             editor.CaretOffset = 0;
             pending.SetResult( new( 3, 1 ) );
@@ -901,7 +901,7 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Select( 3, 2 );
             var before = editor.Text;
-            studio.SourceLineDialogOverride = _ => Task.FromResult<SourceLineChoice?>( null );
+            studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( null );
             Execute( studio, "source-go-line" );
             Check( editor.SelectionStart == 3 && editor.SelectionLength == 2 && editor.Text == before );
             var dialog = new SourceLineDialog( "book.xhtml", new[] { 10, 3 }, new( 1, 8 ) );

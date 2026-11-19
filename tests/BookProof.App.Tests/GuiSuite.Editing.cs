@@ -42,7 +42,7 @@ internal sealed partial class GuiSuite
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             var pdf = studio.Session.Project.PdfContent;
             var page = studio.Session.Project.PdfPage;
-            studio.PresentationDialogOverride = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
+            studio.DialogAnswers.Presentation = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
             {
                 Width = 960,
                 Height = 1200,
@@ -84,7 +84,7 @@ internal sealed partial class GuiSuite
             code.CaretOffset = 19;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var draft = buffer.Draft;
-            studio.SourceViewDialogOverride = current => Task.FromResult<SourceViewChoice?>( new( 19, 1.25, true ) );
+            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( new( 19, 1.25, true ) );
             Execute( studio, "source-view-preferences" );
             studio.UpdateLayout();
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
@@ -101,7 +101,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ) is { SourceFontSize: 19, SourceZoom: 1.25 } && studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).RowDefinitions.Count == 3 );
-            studio.SourceViewDialogOverride = current => Task.FromResult<SourceViewChoice?>( new( 13, 1, false ) );
+            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( new( 13, 1, false ) );
             Execute( studio, "source-view-preferences" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).ColumnDefinitions.Count == 3 );
             studio.CloseTestSession();
@@ -204,7 +204,7 @@ internal sealed partial class GuiSuite
             var reviewed = studio.Session.Project.Reviewed.ToArray();
             var image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( image.Region is null && studio.Session.Project.PdfRegions.Count == 0 );
-            studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current with
+            studio.DialogAnswers.PdfRegion = current => Task.FromResult<PdfReferenceRegion?>( current with
             {
                 X = .2,
                 Y = .3,
@@ -248,14 +248,14 @@ internal sealed partial class GuiSuite
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( image.Region is null );
             Check( studio.Session.ClearPdfRegion( foreignHash, region.Page ) && !studio.Session.ClearPdfRegion( foreignHash, region.Page ) && studio.Session.Project.PdfRegions.Count == 0 );
-            studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current with
+            studio.DialogAnswers.PdfRegion = current => Task.FromResult<PdfReferenceRegion?>( current with
             {
                 X = .9,
                 Width = .5
             } );
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is null && studio.Session.Project.PdfRegions.Count == 0 );
-            studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current );
+            studio.DialogAnswers.PdfRegion = current => Task.FromResult<PdfReferenceRegion?>( current );
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is not null );
             Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
@@ -329,7 +329,7 @@ internal sealed partial class GuiSuite
             Check( studio.CurrentPdfVerification() is null );
             Find<NumericUpDown>( studio, "StudioPdfOffset" ).Value = 0;
             Dispatcher.UIThread.RunJobs();
-            studio.PdfRegionDialogOverride = current => Task.FromResult<PdfReferenceRegion?>( current with
+            studio.DialogAnswers.PdfRegion = current => Task.FromResult<PdfReferenceRegion?>( current with
             {
                 X = .2,
                 Y = .2,
@@ -410,16 +410,16 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( boxes.Any( b => b.Text!.Contains( "<strong" ) ) && buffer.Draft == source );
             dialog.Close();
-            studio.CleanupDialogOverride = _ => Task.FromResult<SourceCleanupPreview?>( null );
+            studio.DialogAnswers.Cleanup = _ => Task.FromResult<SourceCleanupPreview?>( null );
             Execute( studio, "clean-html" );
             Check( editor.Text == source );
-            studio.CleanupDialogOverride = value => Task.FromResult<SourceCleanupPreview?>( SourceCleanup.Preview( value, new( true, true, true ) ) );
+            studio.DialogAnswers.Cleanup = value => Task.FromResult<SourceCleanupPreview?>( SourceCleanup.Preview( value, new( true, true, true ) ) );
             Execute( studio, "clean-html" );
             Check( editor.Text.Contains( "<strong class='x'>judgement</strong>" ) && editor.SelectedText == "judgement" && other.Draft == preserved && !book.GetDocumentSource( "book.xhtml" ).Contains( "<strong" ) );
             editor.TextArea.Focus();
             KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
             Check( editor.Text == source );
-            studio.CleanupDialogOverride = value =>
+            studio.DialogAnswers.Cleanup = value =>
                     {
                         studio.Session.UpdateDraft( buffer, value + "<!-- newer -->" );
                         return Task.FromResult<SourceCleanupPreview?>( SourceCleanup.Preview( value, new( true, true, true ) ) );
@@ -450,10 +450,10 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
             var preserved = other.Draft;
-            studio.SourceTagDialogOverride = _ => Task.FromResult<string?>( "em" );
+            studio.DialogAnswers.SourceTag = _ => Task.FromResult<string?>( "em" );
             Execute( studio, "source-wrap" );
             Check( editor.SelectedText == "judgement" && editor.CaretOffset == editor.SelectionStart && editor.Text.Contains( "<em>judgement</em>" ) );
-            studio.SourceTagDialogOverride = _ => Task.FromResult<string?>( "strong" );
+            studio.DialogAnswers.SourceTag = _ => Task.FromResult<string?>( "strong" );
             Execute( studio, "source-rename" );
             Check( editor.Text.Contains( "<strong>judgement</strong>" ) && editor.SelectedText == "judgement" );
             Execute( studio, "source-unwrap" );
@@ -461,7 +461,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
             Check( editor.Text.Contains( "<strong>judgement</strong>" ) && other.Draft == preserved && book.GetDocumentSource( "book.xhtml" ) == source );
-            studio.SourceTagDialogOverride = _ =>
+            studio.DialogAnswers.SourceTag = _ =>
                     {
                         editor.CaretOffset = 0;
                         return Task.FromResult<string?>( "em" );
@@ -729,9 +729,9 @@ internal sealed partial class GuiSuite
             var before = Path.Combine( temp, "before-presentation.epub" );
             Pump( studio.ExportRevisionToAsync( before ) );
             Execute( studio, "view-split" );
-            studio.SourceViewDialogOverride = _ => Task.FromResult<SourceViewChoice?>( new( 23, 1.7, true ) );
+            studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 23, 1.7, true ) );
             Execute( studio, "source-view-preferences" );
-            studio.PresentationDialogOverride = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
+            studio.DialogAnswers.Presentation = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
             {
                 Width = 920,
                 Height = 1150,
