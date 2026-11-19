@@ -28,44 +28,17 @@ public sealed partial class StudioWindow
 
     private void InitializeToolDocking()
     {
-        var navigation = _navigatorControl;
-        var bottom = _toolTabsControl;
-        var navTabs = navigation.Items.OfType<TabItem>().ToArray();
-        var bottomTabs = bottom.Items.OfType<TabItem>().ToArray();
-        var inspectorContent = InspectorHost.Content;
-        InspectorHost.Content = null;
-        var inspector = new TabItem
-        {
-            Header = UiText.Inspector,
-            Content = inspectorContent
-        };
         var right = _rightDockTabs = new TabControl
         {
             Classes = { "studio-tool-tabs" }
         };
-        InspectorHost.Content = Surface( right );
-        right.Items.Add( inspector );
-        var panes = new List<( string Id, string Title, TabItem Tab, DockRegion Region )>();
-        foreach ( var tab in navTabs )
-        {
-            var id = ( string ) tab.Tag!;
-            panes.Add( ( id, ToolTitle( id ), tab, DockRegion.Left ) );
-        }
-
-        panes.Add( ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ) );
-        foreach ( var tab in bottomTabs )
-        {
-            var id = ( string ) tab.Tag!;
-            panes.Add( ( id, ToolTitle( id ), tab, DockRegion.Bottom ) );
-        }
-
         ToolDock = new DockWorkspace( this,
             Body,
             new Dictionary<DockRegion, TabControl>
         {
             {
                 DockRegion.Left,
-                navigation
+                _navigatorControl
             },
             {
                 DockRegion.Right,
@@ -73,10 +46,10 @@ public sealed partial class StudioWindow
             },
             {
                 DockRegion.Bottom,
-                bottom
+                _toolTabsControl
             }
         },
-            panes.ToArray() );
+            DockPanes( right ) );
         ToolDock.CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument;
         _lastNavigatorTool = WorkspaceTabs.DefaultNavigator( State.Mode );
         _lastBottomTool = WorkspaceTabs.DefaultBottom( State.Mode );
@@ -86,38 +59,67 @@ public sealed partial class StudioWindow
         ToolDock.LayoutChanged += UpdateDockRegions;
         ToolDock.LayoutChanging += BeginDockReadingScope;
         ToolDock.LayoutMutationCompleted += EndDockReadingScope;
-        ToolDock.PinChanged += ( id, _ ) =>
-        {
-            var region = ToolDock.RegionFor( id );
-            var pinned = ToolDock.PaneIds.Any( pane => ToolDock.RegionFor( pane ) == region && ToolDock.IsPinned( pane ) );
-            if ( region == DockRegion.Left )
-            {
-                State.NavigatorPinned = pinned;
-            }
-
-            if ( region == DockRegion.Right )
-            {
-                State.InspectorPinned = pinned;
-                if ( pinned )
-                {
-                    State.InspectorHidden = false;
-                }
-            }
-            UpdateDockRegions();
-        };
-        ToolDock.FloatingKeyDown += async ( _, e ) =>
-        {
-            if ( e.Handled || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || !( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) )
-                return;
-            var id = CommandRouter.Shortcut( e );
-            if ( id is null )
-                return;
-            e.Handled = true;
-            FloatingToolCommandTask = ExecuteAsync( id );
-            await FloatingToolCommandTask;
-        };
+        ToolDock.PinChanged += ( id, _ ) => RememberDockPins( id );
+        ToolDock.FloatingKeyDown += async ( _, e ) => await ExecuteFloatingShortcutAsync( e );
         UpdateDockRegions();
         StartDockScreenTracking();
+    }
+
+    /// <summary>Navigator and bottom tool tabs keep their pane IDs; the Inspector moves into its own right-hand tab.</summary>
+    private ( string Id, string Title, TabItem Tab, DockRegion Region )[] DockPanes( TabControl right )
+    {
+        var navTabs = _navigatorControl.Items.OfType<TabItem>().ToArray();
+        var bottomTabs = _toolTabsControl.Items.OfType<TabItem>().ToArray();
+        var inspectorContent = InspectorHost.Content;
+        InspectorHost.Content = null;
+        var inspector = new TabItem
+        {
+            Header = UiText.Inspector,
+            Content = inspectorContent
+        };
+        InspectorHost.Content = Surface( right );
+        right.Items.Add( inspector );
+        return [ .. navTabs.Select( tab => Pane( tab, DockRegion.Left ) ), ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ), .. bottomTabs.Select( tab => Pane( tab, DockRegion.Bottom ) ) ];
+
+        static ( string Id, string Title, TabItem Tab, DockRegion Region ) Pane( TabItem tab, DockRegion region )
+        {
+            var id = ( string ) tab.Tag!;
+            return ( id, ToolTitle( id ), tab, region );
+        }
+    }
+
+    /// <summary>A region counts as pinned while any of its panes is pinned; pinning the Inspector also shows it.</summary>
+    private void RememberDockPins( string id )
+    {
+        var region = ToolDock!.RegionFor( id );
+        var pinned = ToolDock.PaneIds.Any( pane => ToolDock.RegionFor( pane ) == region && ToolDock.IsPinned( pane ) );
+        if ( region == DockRegion.Left )
+        {
+            State.NavigatorPinned = pinned;
+        }
+
+        if ( region == DockRegion.Right )
+        {
+            State.InspectorPinned = pinned;
+            if ( pinned )
+            {
+                State.InspectorHidden = false;
+            }
+        }
+        UpdateDockRegions();
+    }
+
+    /// <summary>Command shortcuts keep working while a floating tool window has keyboard focus.</summary>
+    private async Task ExecuteFloatingShortcutAsync( KeyEventArgs e )
+    {
+        if ( e.Handled || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || !( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) )
+            return;
+        var id = CommandRouter.Shortcut( e );
+        if ( id is null )
+            return;
+        e.Handled = true;
+        FloatingToolCommandTask = ExecuteAsync( id );
+        await FloatingToolCommandTask;
     }
 
     private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && SelectedPane( _toolTabsControl ) == FindPane );
@@ -659,6 +661,14 @@ public sealed partial class StudioWindow
 
     private void RegisterWorkspaceCommands()
     {
+        RegisterLayoutAndAppearanceCommands();
+        RegisterWorkModeCommands();
+        RegisterDocumentTabCommands();
+        RegisterPanelCommands();
+    }
+
+    private void RegisterLayoutAndAppearanceCommands()
+    {
         _commandRouter.Register( [ "layout-edit", "layout-compare", "layout-pdf", "layout-save", "layout-reset" ], ChangeWorkspaceLayoutAsync, WorkspaceLayoutUnavailable );
         _commandRouter.Register( [ "theme-light", "theme-dark", "theme-system" ],
             id =>
@@ -667,7 +677,6 @@ public sealed partial class StudioWindow
             StudioAppearance.Apply( theme );
             UpdateAppearanceStatus();
             GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
-            return;
         } );
         _commandRouter.Register( "paper-theme", async () =>
         {
@@ -675,28 +684,30 @@ public sealed partial class StudioWindow
             await RefreshLiveAsync();
             GlobalStatus.Text = State.DarkPaper ? UiText.DarkDocumentPaper : UiText.LightDocumentPaper;
         } );
-        _commandRouter.Register( "three-way", async () =>
+    }
+
+    /// <summary>Edit, two-way and three-way Compare; choosing a comparison layout always enters Compare.</summary>
+    private void RegisterWorkModeCommands()
+    {
+        _commandRouter.Register( "three-way", () => SwitchWorkModeAsync( WorkMode.Compare, threeWay: true ) );
+        _commandRouter.Register( "two-way", () => SwitchWorkModeAsync( WorkMode.Compare, threeWay: false ) );
+        _commandRouter.Register( "mode-edit", () => SwitchWorkModeAsync( WorkMode.Edit ), RevisionUnavailable );
+        _commandRouter.Register( "mode-compare", () => SwitchWorkModeAsync( WorkMode.Compare ) );
+    }
+
+    private async Task SwitchWorkModeAsync( WorkMode mode, bool? threeWay = null )
+    {
+        if ( threeWay is { } columns )
         {
-            State.ThreeWay = true;
-            SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( "two-way", async () =>
-        {
-            State.ThreeWay = false;
-            SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
-        } );
-        _commandRouter.Register( "mode-edit", async () =>
-        {
-            SetWorkMode( WorkMode.Edit );
-            await RefreshLiveAsync();
-        }, RevisionUnavailable );
-        _commandRouter.Register( "mode-compare", async () =>
-        {
-            SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
-        } );
+            State.ThreeWay = columns;
+        }
+
+        SetWorkMode( mode );
+        await RefreshLiveAsync();
+    }
+
+    private void RegisterDocumentTabCommands()
+    {
         _commandRouter.Register( [ "move-tab-left", "move-tab-right" ],
             async id =>
         {
@@ -715,6 +726,11 @@ public sealed partial class StudioWindow
             }
         },
             () => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToClose );
+    }
+
+    /// <summary>Ribbon collapse, automatic and docked panels, source dividers, the outline and the tool and focus command families.</summary>
+    private void RegisterPanelCommands()
+    {
         _commandRouter.Register( "collapse-ribbon", () => SetRibbonCollapsed( !State.RibbonCollapsed ) );
         _commandRouter.Register( "auto-panels", () => RestoreAutomaticPanels() );
         _commandRouter.Register( "tool-docking", () => OpenToolDockOptions() );

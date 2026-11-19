@@ -381,42 +381,9 @@ public sealed partial class StudioWindow
             return;
         }
         CancelSynchronization();
-        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
-        var code = LanguageUsesCode ? Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path ) : null;
-        var selection = code is null ? default : SourceSelection.Capture( code );
-        var anchor = selection.Anchor;
-        var active = selection.Active;
-        var paragraph = StyleSelection;
-        var context = new LanguageContext( Session,
-            Session.Project.After!,
-            buffer,
-            buffer.Draft,
-            buffer.Revision,
-            ValidationProfileKey(),
-            State.Editor,
-            anchor,
-            active,
-            code,
-            code?.CaretOffset ?? 0,
-            code?.SelectionStart ?? 0,
-            code?.SelectionLength ?? 0,
-            paragraph );
+        var context = CaptureLanguageContext();
         GlobalStatus.Text = UiText.ReadingTheLanguageTarget;
-        var target = await Task.Run( () =>
-        {
-            if ( !document && context.Code is null )
-            {
-                using var model = new DesignDocument( context.Text );
-                if ( context.Paragraph is null || context.Paragraph.Index < 0 || context.Paragraph.Index >= model.Blocks.Count || model.Blocks[ context.Paragraph.Index ].SourceReference?.Position.Index is not { } offset || offset < 0 )
-                {
-                    throw new InvalidDataException( UiText.TheSelectedParagraphHasNoExactSourceTarget );
-                }
-
-                return SourceLanguage.Describe( context.Text, offset, offset, ct: work.Token );
-            }
-            return SourceLanguage.Describe( context.Text, context.Anchor, context.Active, document, work.Token );
-        },
-            work.Token );
+        var target = await Task.Run( () => DescribeLanguageTarget( context, document, work.Token ), work.Token );
         if ( !work.IsCurrent )
             return;
         if ( !CurrentLanguageContext( context, document ) )
@@ -426,7 +393,7 @@ public sealed partial class StudioWindow
         }
         var profile = ValidationProfile.FromJson( context.Profile );
         var canSet = profile.AllowedElements.Contains( target.LocalName ) && SourceLanguage.AllowsAttributes( profile );
-        var choice = LanguageDialogOverride is not null ? await LanguageDialogOverride( target ) : await new LanguageDialog( buffer.Path, target, canSet ).ShowDialog<LanguageSetting?>( this );
+        var choice = LanguageDialogOverride is not null ? await LanguageDialogOverride( target ) : await new LanguageDialog( context.Buffer.Path, target, canSet ).ShowDialog<LanguageSetting?>( this );
         if ( choice is null )
         {
             GlobalStatus.Text = UiText.LanguageEditCanceled;
@@ -452,6 +419,53 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.TargetLanguageIsUnchanged;
             return;
         }
+        ApplyLanguagePreview( context, preview );
+        GlobalStatus.Text = UiText.Format( UiText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, document ? UiText.LanguageDocumentTarget : UiText.Format( UiText.LanguageElementTarget, target.Name ) );
+    }
+
+    /// <summary>The active revision draft, Code selection or Design paragraph and profile that a language edit targets.</summary>
+    private LanguageContext CaptureLanguageContext()
+    {
+        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
+        var code = LanguageUsesCode ? Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path ) : null;
+        var selection = code is null ? default : SourceSelection.Capture( code );
+        return new LanguageContext( Session,
+            Session.Project.After!,
+            buffer,
+            buffer.Draft,
+            buffer.Revision,
+            ValidationProfileKey(),
+            State.Editor,
+            selection.Anchor,
+            selection.Active,
+            code,
+            code?.CaretOffset ?? 0,
+            code?.SelectionStart ?? 0,
+            code?.SelectionLength ?? 0,
+            StyleSelection );
+    }
+
+    /// <summary>The document root, the Code selection's element, or the Design paragraph's exact source element.</summary>
+    private static SourceLanguageTarget DescribeLanguageTarget( LanguageContext context, bool document, CancellationToken token )
+    {
+        if ( document || context.Code is not null )
+        {
+            return SourceLanguage.Describe( context.Text, context.Anchor, context.Active, document, token );
+        }
+
+        using var model = new DesignDocument( context.Text );
+        if ( context.Paragraph is null || context.Paragraph.Index < 0 || context.Paragraph.Index >= model.Blocks.Count || model.Blocks[ context.Paragraph.Index ].SourceReference?.Position.Index is not { } offset || offset < 0 )
+        {
+            throw new InvalidDataException( UiText.TheSelectedParagraphHasNoExactSourceTarget );
+        }
+
+        return SourceLanguage.Describe( context.Text, offset, offset, ct: token );
+    }
+
+    /// <summary>Writes the language preview into the draft and keeps the Code selection and Design paragraph on the same target.</summary>
+    private void ApplyLanguagePreview( LanguageContext context, SourceCleanupPreview preview )
+    {
+        var buffer = context.Buffer;
         Session.UpdateDraft( buffer, preview.After );
         if ( context.Code is { } editor && Views.IsCurrent( buffer, editor ) )
         {
@@ -468,7 +482,6 @@ public sealed partial class StudioWindow
 
         UpdateDocumentStatus();
         UpdateStyleInspector();
-        GlobalStatus.Text = UiText.Format( UiText.LanguageUpdatedInTheActiveDraftUndoRestoresIt, document ? UiText.LanguageDocumentTarget : UiText.Format( UiText.LanguageElementTarget, target.Name ) );
     }
 
     private void RegisterSourceCommands()
