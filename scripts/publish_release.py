@@ -58,6 +58,13 @@ def upload(api, release, directory, names):
             raise ValueError(f'Incomplete release upload for {name}')
 
 
+def discard(api, release):
+    """Deletes an incomplete draft so a failed build never leaves a partial download set."""
+    if not release['draft']:
+        raise ValueError(f"Release {release['tag_name']} is already public")
+    api.request(f"releases/{release['id']}", 'DELETE')
+
+
 def publish(api, release, version):
     expected = {name for runtime in RUNTIMES for name in asset_names(version, runtime)}
     ready = {asset['name'] for asset in release['assets'] if asset['state'] == 'uploaded' and asset['size'] > 0}
@@ -72,6 +79,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('prepare', 'upload', 'publish'))
     parser.add_argument('--runtime', choices=RUNTIMES)
+    parser.add_argument('--directory', type=Path, default=Path('artifacts/downloads'),
+                        help='Directory with the verified packages of --runtime')
     args = parser.parse_args()
     api = GitHub()
     version = os.environ['BUILD_VERSION']
@@ -86,12 +95,10 @@ def main():
     if release['tag_name'] != tag:
         raise ValueError('Release ID does not belong to this build')
     if args.action == 'upload':
-        if os.environ.get('SELF_HOSTED') == 'true':
-            root = Path('C:/Builds/BookProof' if os.name == 'nt' else '/srv/builds/BookProof')
-            directory = root / version / args.runtime
-        else:
-            directory = Path('downloads')
-        upload(api, release, directory, asset_names(version, args.runtime))
+        upload(api, release, args.directory, asset_names(version, args.runtime))
+    elif os.environ.get('PACKAGES_RESULT', 'success') != 'success':
+        discard(api, release)
+        raise SystemExit(f'Desktop packaging ended with {os.environ["PACKAGES_RESULT"]}; the incomplete draft was discarded.')
     else:
         url = publish(api, release, version)
         with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as summary:

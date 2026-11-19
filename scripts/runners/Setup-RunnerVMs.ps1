@@ -139,9 +139,9 @@ try {
         Invoke-Installer $redist '/install /quiet /norestart'
     }
     Get-VerifiedAsset 'actions/runner' '^actions-runner-win-x64-[0-9.]+\.zip$' "$setupRoot\runner.zip"
-    New-Item -ItemType Directory -Force 'C:\actions-runner','C:\ci-work','C:\Builds','C:\Tools\dotnet','C:\Tools\Python' | Out-Null
+    New-Item -ItemType Directory -Force 'C:\actions-runner','C:\ci-work','C:\Tools\dotnet','C:\Tools\Python' | Out-Null
     Expand-Archive "$setupRoot\runner.zip" 'C:\actions-runner'
-    foreach ($directory in @('C:\actions-runner','C:\ci-work','C:\Builds')) {
+    foreach ($directory in @('C:\actions-runner','C:\ci-work')) {
         & icacls.exe $directory /grant '*S-1-5-20:(OI)(CI)M' | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "Could not grant the runner service access to $directory" }
     }
@@ -192,7 +192,7 @@ apt-get update
 apt-get install -y ca-certificates curl git python3 python3-venv python-is-python3 jq unzip tar gzip open-vm-tools libicu74 libssl3t64 libfontconfig1 libx11-6 libice6 libsm6 libxrandr2 libxi6 libxcursor1 libxrender1 libxext6 fonts-dejavu-core
 mkdir -p /srv/tmp
 export TMPDIR=/srv/tmp
-mkdir -p /srv/tools/dotnet /srv/actions-runner /srv/ci-work /srv/builds /srv/runner-setup
+mkdir -p /srv/tools/dotnet /srv/actions-runner /srv/ci-work /srv/runner-setup
 curl --fail --show-error --location --proto '=https' https://dot.net/v1/dotnet-install.sh -o /srv/runner-setup/dotnet-install.sh
 bash /srv/runner-setup/dotnet-install.sh --channel 10.0 --install-dir /srv/tools/dotnet
 bash /srv/runner-setup/dotnet-install.sh --version 11.0.100 --install-dir /srv/tools/dotnet
@@ -207,7 +207,7 @@ printf '%s  %s\n' "${digest#sha256:}" /srv/runner-setup/runner.tar.gz | sha256su
 tar -xzf /srv/runner-setup/runner.tar.gz -C /srv/actions-runner
 /srv/actions-runner/bin/installdependencies.sh
 install -m 0755 /root/bookproof-register-linux.sh /srv/runner-setup/register-runner.sh
-chown -R runner:runner /srv/actions-runner /srv/ci-work /srv/builds /srv/tools /srv/runner-setup
+chown -R runner:runner /srv/actions-runner /srv/ci-work /srv/tools /srv/runner-setup
 printf '\ncd /srv/actions-runner\n/srv/runner-setup/register-runner.sh\n' > /home/runner/REGISTER-RUNNER.txt
 chown runner:runner /home/runner/REGISTER-RUNNER.txt
 apt-get clean

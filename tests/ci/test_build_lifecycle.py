@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 from clean_build_runs import candidates, clean, keep_ids
-from publish_release import asset_names, prepare, publish, release_tag, upload
+from publish_release import asset_names, discard, prepare, publish, release_tag, upload
 from package import RUNTIMES
 
 
@@ -92,3 +92,12 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 upload(api, release, root, ['file.exe'])
             api.request.assert_not_called()
+
+    def test_failed_packaging_discards_only_an_unpublished_draft(self):
+        api = Mock()
+        discard(api, {'id': 12, 'draft': True, 'tag_name': 'build-0.2.0.17'})
+        api.request.assert_called_once_with('releases/12', 'DELETE')
+        api.reset_mock()
+        with self.assertRaises(ValueError):
+            discard(api, {'id': 13, 'draft': False, 'tag_name': 'build-0.2.0.16'})
+        api.request.assert_not_called()

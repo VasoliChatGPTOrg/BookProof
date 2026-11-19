@@ -101,11 +101,8 @@ for the application/tests. The provisioning script installs both. Existing guest
 must add SDK 11.0.100 before running the updated workflow; keep both on the guest,
 never install runner tooling on the Windows host.
 
-The guests retain the versioned packages used to publish the GitHub Release.
-
-- Windows: `C:\Builds\BookProof\<four-part-version>\<runtime>`.
-- Linux/macOS: `/srv/builds/BookProof/<four-part-version>/<runtime>`.
-
-The release jobs read these files from the same Windows and Linux guests and
-upload them directly. The job summaries link to the published release. Local
-copies can be removed after publication. [Release and retention policy](CI-ARTIFACTS.md)
+Guests keep no packages. Each desktop job uploads its verified package from the
+job workspace straight to the draft GitHub Release, and the final release job
+publishes the complete set or discards an incomplete draft. The job summaries
+link to the published release. Folders under `C:\Builds` or `/srv/builds` left
+by earlier workflow versions are unused and can be deleted. [Release and retention policy](CI-ARTIFACTS.md)
