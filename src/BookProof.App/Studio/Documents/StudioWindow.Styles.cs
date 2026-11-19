@@ -201,62 +201,82 @@ public sealed partial class StudioWindow
             var buffer = selection is null ? null : Session.FindBuffer( selection.Side, selection.Path );
             if ( selection is null || buffer is null || buffer.Revision != selection.Revision || _pdfFocused || State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
             {
-                _paragraphSelectionControl.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
-                _paragraphFontControl.Text = _paragraphSizeControl.Text = _paragraphSpacingControl.Text = _paragraphTagControl.Text = NoInspectorValue;
-
-                _paragraphStructureControl.Text = UiText.NoParagraphSelected;
-                _paragraphCssControl.Text = "";
+                ClearParagraphInspector();
                 return;
             }
             var model = SourceLocationModel( buffer );
             if ( selection.Index >= model.Blocks.Count )
                 return;
             var element = model.Blocks[ selection.Index ];
-            var formatting = model.Formatting( element );
-            var location = State.ViewFor( selection.Side, selection.Path ).Position;
-            var inspectedOffset = location is null ? null : location.SourceOffset ?? model.SourceOffsetAtLocation( location, State.ViewFor( selection.Side, selection.Path ).Selection?.Direction == SelectionDirection.Forward );
-            var inspected = inspectedOffset is { } offset ? model.ElementAtSourceOffset( offset ) : null;
-            if ( inspected is null || inspected != element && !inspected.Ancestors<IElement>().Contains( element ) )
-            {
-                inspected = element;
-            }
-
+            var inspected = InspectedElement( model, selection, element );
             var style = catalog.FirstOrDefault( s => element.ClassList.Contains( s.ClassName ) );
-            _selectedStyleId = style?.Id ?? BookStyles.DefaultIdFor( element.LocalName );
-            foreach ( var control in Commands.GetValueOrDefault( StyleChoiceCommand ) ?? [] )
-            {
-                if ( control is ComboBox all )
-                {
-                    all.SelectedItem = all.Items.OfType<NamedStyle>().FirstOrDefault( s => s.Id == _selectedStyleId );
-                }
-            }
-
-            choice.SelectedItem = catalog.FirstOrDefault( s => s.Id == _selectedStyleId );
+            SelectParagraphStyle( catalog, style?.Id ?? BookStyles.DefaultIdFor( element.LocalName ) );
             choice.IsEnabled = selection.Side == BookSide.Revision && buffer.Error is null;
-            _paragraphSelectionControl.Text = UiText.Format( UiText.SelectedParagraphSummary,
-                selection.Side,
-                selection.Index + 1,
-                style is null ? UiText.NoNamedClassSuffix : "",
-                inspected != element ? UiText.Format( UiText.InspectedElementSuffix, inspected.LocalName ) : "" );
-            _paragraphFontControl.Text = formatting.GetValueOrDefault( CssProperties.FontFamily ) ?? UiText.Inherited;
-            _paragraphSizeControl.Text = formatting.GetValueOrDefault( CssProperties.FontSize ) ?? UiText.Inherited;
-            _paragraphSpacingControl.Text = formatting.GetValueOrDefault( CssProperties.LineHeight ) ?? UiText.Inherited;
-            _paragraphTagControl.Text = element.LocalName;
-            _paragraphStructureControl.Text = UiText.Format( UiText.IDClass,
-                string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
-                ( inspected.Id ?? NoInspectorValue ),
-                inspected.ClassName );
-            _paragraphCssControl.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
-            var selectedCommand = SelectStyleCommand( _selectedStyleId );
-            foreach ( var ( id, control ) in StyleSelectionControls() )
-            {
-                control.Classes.Set( "selected", id == selectedCommand );
-            }
+            ShowParagraphDetails( model, selection, element, inspected, style is not null );
         }
         finally
         {
             _updatingStyleControls = false;
         }
+    }
+
+    private void ClearParagraphInspector()
+    {
+        _paragraphSelectionControl.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
+        _paragraphFontControl.Text = _paragraphSizeControl.Text = _paragraphSpacingControl.Text = _paragraphTagControl.Text = NoInspectorValue;
+
+        _paragraphStructureControl.Text = UiText.NoParagraphSelected;
+        _paragraphCssControl.Text = "";
+    }
+
+    /// <summary>The element at the selection's source position when it lies inside the paragraph; otherwise the paragraph.</summary>
+    private IElement InspectedElement( DesignDocument model, ParagraphSelection selection, IElement element )
+    {
+        var view = State.ViewFor( selection.Side, selection.Path );
+        var location = view.Position;
+        var inspectedOffset = location is null ? null : location.SourceOffset ?? model.SourceOffsetAtLocation( location, view.Selection?.Direction == SelectionDirection.Forward );
+        var inspected = inspectedOffset is { } offset ? model.ElementAtSourceOffset( offset ) : null;
+        return inspected is null || inspected != element && !inspected.Ancestors<IElement>().Contains( element ) ? element : inspected;
+    }
+
+    /// <summary>Shows the paragraph's named style in the ribbon galleries, the Inspector choice and the style commands.</summary>
+    private void SelectParagraphStyle( IReadOnlyList<NamedStyle> catalog, string styleId )
+    {
+        _selectedStyleId = styleId;
+        foreach ( var control in Commands.GetValueOrDefault( StyleChoiceCommand ) ?? [] )
+        {
+            if ( control is ComboBox all )
+            {
+                all.SelectedItem = all.Items.OfType<NamedStyle>().FirstOrDefault( s => s.Id == styleId );
+            }
+        }
+
+        _inspectorStyleControl.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
+        var selectedCommand = SelectStyleCommand( styleId );
+        foreach ( var ( id, control ) in StyleSelectionControls() )
+        {
+            control.Classes.Set( "selected", id == selectedCommand );
+        }
+    }
+
+    /// <summary>Summarizes the paragraph's formatting and the inspected element's path, identity and computed CSS.</summary>
+    private void ShowParagraphDetails( DesignDocument model, ParagraphSelection selection, IElement element, IElement inspected, bool named )
+    {
+        var formatting = model.Formatting( element );
+        _paragraphSelectionControl.Text = UiText.Format( UiText.SelectedParagraphSummary,
+            selection.Side,
+            selection.Index + 1,
+            named ? "" : UiText.NoNamedClassSuffix,
+            inspected != element ? UiText.Format( UiText.InspectedElementSuffix, inspected.LocalName ) : "" );
+        _paragraphFontControl.Text = formatting.GetValueOrDefault( CssProperties.FontFamily ) ?? UiText.Inherited;
+        _paragraphSizeControl.Text = formatting.GetValueOrDefault( CssProperties.FontSize ) ?? UiText.Inherited;
+        _paragraphSpacingControl.Text = formatting.GetValueOrDefault( CssProperties.LineHeight ) ?? UiText.Inherited;
+        _paragraphTagControl.Text = element.LocalName;
+        _paragraphStructureControl.Text = UiText.Format( UiText.IDClass,
+            string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
+            ( inspected.Id ?? NoInspectorValue ),
+            inspected.ClassName );
+        _paragraphCssControl.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
     }
 
     private bool CanApplyNamedStyle() => Session is not null && !_pdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error is null );
