@@ -2,11 +2,11 @@
 #Requires -RunAsAdministrator
 [CmdletBinding()]
 param(
-    [string]$Root = 'C:\GitHub-Runner-VMs',
+    [string]$Root = 'D:\vmware',
     [ValidatePattern('^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')]
     [string]$RepositoryUrl = 'https://github.com/VasoliChatGPTOrg/BookProof',
-    [ValidateRange(4096,65536)][int]$WindowsMemoryMB = 6144,
-    [ValidateRange(2048,65536)][int]$LinuxMemoryMB = 4096,
+    [ValidateRange(4096,65536)][int]$WindowsMemoryMB = 24576,
+    [ValidateRange(2048,65536)][int]$LinuxMemoryMB = 24576,
     [ValidateRange(1,16)][int]$Processors = 2,
     [ValidateRange(40,512)][int]$DiskGB = 80,
     [ValidateRange(1,16)][int]$WindowsImageIndex = 2,
