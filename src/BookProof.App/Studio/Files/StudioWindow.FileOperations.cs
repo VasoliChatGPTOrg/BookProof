@@ -70,29 +70,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private string? FileCommandUnavailable( string id )
-    {
-        var writing = _fileWrites.Active switch
-        {
-            FileWrite.Project => UiText.WaitForTheProjectSaveToFinish,
-            FileWrite.Revision => UiText.WaitForTheEPUBExportToFinish,
-            FileWrite.Report => UiText.WaitForTheReportExportToFinish,
-            _ => null
-        };
-        if ( writing is not null )
-            return writing;
-        if ( id == "export" && Session.Project.After is not { IsEpub: true } )
-            return UiText.OpenARevisionEPUBFirst;
-        if ( id == "save" && Session.Project.Before is null && Session.Project.After is null && Session.Project.PdfContent.IsDefault )
-            return UiText.OpenABookOrSourcePDFBeforeSavingA;
-        if ( Session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
-            return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, id == "save" ? UiText.BeforeSavingFragment : UiText.BeforeExportingFragment );
-        if ( id == "export" && !Session.HasDrafts && _analysis.Validation.Failure is not null )
-            return UiText.Format( UiText.ValidationExportRetryRequired, _analysis.Validation.Failure );
-        if ( id == "export" && !Session.HasDrafts && _analysis.Validation.BlocksExport( Session.Project.Profile ) )
-            return UiText.ValidationExportBlocked;
-        return null;
-    }
+    private string? FileCommandUnavailable( string id ) => FileCommandRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );
 
     private void UpdateFileCommands()
     {
@@ -451,8 +429,7 @@ public sealed partial class StudioWindow
 
     internal Task FileBlockNavigationTask { get; private set; } = Task.CompletedTask;
 
-    private string? BlockingFileIssue() => Session.Buffers.Any( buffer => buffer.Modified && buffer.Diagnostic is not null ) ? FileCommandUnavailable( "save" ) :
-        Session.Project.After is not null && !Session.HasDrafts && _analysis.Validation.BlocksExport( Session.Project.Profile ) ? FileCommandUnavailable( "export" ) : null;
+    private string? BlockingFileIssue() => FileCommandRules.BlockingIssue( _fileWrites.Active, Session, _analysis.Validation );
 
     private Task ShowFileBlockAsync( string reason ) => FileBlockNavigationTask = ShowFileBlockCoreAsync( reason );
 
@@ -510,7 +487,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private string? ReportUnavailable() => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : _analysis.Validation.Report is null ? UiText.OpenARevisionAndRunValidationBeforeExportingIts : null;
+    private string? ReportUnavailable() => FileCommandRules.ReportUnavailable( _fileWrites.Active, _analysis.Validation );
 
     internal ValidationReportDocument CreateValidationReport()
     {

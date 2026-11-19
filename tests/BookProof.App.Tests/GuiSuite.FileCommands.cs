@@ -2,6 +2,27 @@ internal sealed partial class GuiSuite
 {
     private void FileCommands()
     {
+        Test( "File command rules block writes during another write, without inputs, with invalid drafts and for reports without validation",
+            () =>
+        {
+            var validation = new ValidationCheck();
+            var empty = new EditingSession();
+            Check( FileCommandRules.Unavailable( FileCommandRules.Save, null, empty, validation ) == UiText.OpenABookOrSourcePDFBeforeSavingA );
+            Check( FileCommandRules.Unavailable( FileCommandRules.Export, null, empty, validation ) == UiText.OpenARevisionEPUBFirst );
+            Check( FileCommandRules.Unavailable( FileCommandRules.Export, FileWrite.Project, empty, validation ) == UiText.WaitForTheProjectSaveToFinish );
+            var session = new EditingSession( new ReviewProject
+            {
+                After = NavigationBook()
+            } );
+            Check( FileCommandRules.Unavailable( FileCommandRules.Save, null, session, validation ) is null && FileCommandRules.BlockingIssue( null, session, validation ) is null );
+            var buffer = session.Open( BookSide.Revision, "second.xhtml" );
+            session.UpdateDraft( buffer, "<html" );
+            var blocked = FileCommandRules.Unavailable( FileCommandRules.Export, null, session, validation );
+            Check( blocked is not null && blocked.Contains( "second.xhtml" ) );
+            Check( FileCommandRules.BlockingIssue( null, session, validation ) == FileCommandRules.Unavailable( FileCommandRules.Save, null, session, validation ) );
+            Check( FileCommandRules.ReportUnavailable( FileWrite.Report, validation ) == UiText.WaitForTheCurrentFileWriteToFinish );
+            Check( FileCommandRules.ReportUnavailable( null, validation ) == UiText.OpenARevisionAndRunValidationBeforeExportingIts );
+        } );
         Test( "Saving a snapshot cannot mark a later draft as saved and restores editor input",
             () =>
         {
