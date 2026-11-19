@@ -23,51 +23,36 @@ public static class HtmlGrammar
     ];
     public static ImmutableArray<string> Paragraphs { get; } = [ HtmlTags.Paragraph, .. Headings ];
     public static ImmutableArray<string> ResourceReferenceAttributes { get; } = [ MarkupAttributes.Src, MarkupAttributes.Href, MarkupAttributes.Poster, MarkupAttributes.Data ];
-    public static FrozenSet<string> Phrasing { get; } = EditableInline.Concat( new[]
-    {
-        HtmlTags.Anchor, HtmlTags.Image, HtmlTags.LineBreak, HtmlTags.WordBreak, HtmlTags.Ruby,
-        HtmlTags.RubyText, HtmlTags.RubyParenthesis, HtmlTags.Isolate, HtmlTags.Override
-    } ).ToFrozenSet( StringComparer.Ordinal );
-    public static FrozenSet<string> PhrasingParents { get; } = Phrasing.Concat( Paragraphs ).Concat( new[]
-    {
-        HtmlTags.Body,
+    public static FrozenSet<string> Phrasing { get; } = Set( [ .. EditableInline,
+        HtmlTags.Anchor,
+        HtmlTags.Image,
+        HtmlTags.LineBreak,
+        HtmlTags.WordBreak,
+        HtmlTags.Ruby,
+        HtmlTags.RubyText,
+        HtmlTags.RubyParenthesis,
+        HtmlTags.Isolate,
+        HtmlTags.Override ] );
+
+    /// <summary>Sectioning, list, description and figure elements that hold flow content.</summary>
+    public static ImmutableArray<string> FlowContainers { get; } = [
         HtmlTags.Div,
         HtmlTags.Section,
         HtmlTags.Article,
         HtmlTags.Header,
         HtmlTags.Footer,
-        HtmlTags.Main,
         HtmlTags.Aside,
         HtmlTags.Nav,
         HtmlTags.Blockquote,
         HtmlTags.ListItem,
-        HtmlTags.TableCell,
-        HtmlTags.TableHeader,
         HtmlTags.DescriptionTerm,
         HtmlTags.DescriptionDetail,
         HtmlTags.FigureCaption,
         HtmlTags.Figure
-    } ).ToFrozenSet( StringComparer.Ordinal );
-    public static FrozenSet<string> ProjectionBlocks { get; } = Paragraphs.Concat( new[]
-    {
-        HtmlTags.Div,
-        HtmlTags.Section,
-        HtmlTags.Article,
-        HtmlTags.Header,
-        HtmlTags.Footer,
-        HtmlTags.Blockquote,
-        HtmlTags.Aside,
-        HtmlTags.ListItem,
-        HtmlTags.DescriptionTerm,
-        HtmlTags.DescriptionDetail,
-        HtmlTags.Preformatted,
-        HtmlTags.TableRow,
-        HtmlTags.FigureCaption,
-        HtmlTags.Figure,
-        HtmlTags.Nav
-    } ).ToFrozenSet( StringComparer.Ordinal );
-    public static FrozenSet<string> RestrictedCompletions { get; } = new[]
-    {
+    ];
+    public static FrozenSet<string> PhrasingParents { get; } = Set( [ .. Phrasing, .. Paragraphs, .. FlowContainers, HtmlTags.Body, HtmlTags.Main, HtmlTags.TableCell, HtmlTags.TableHeader ] );
+    public static FrozenSet<string> ProjectionBlocks { get; } = Set( [ .. Paragraphs, .. FlowContainers, HtmlTags.Preformatted, HtmlTags.TableRow ] );
+    public static FrozenSet<string> RestrictedCompletions { get; } = Set( [
         HtmlTags.Html,
         HtmlTags.Head,
         HtmlTags.Body,
@@ -87,13 +72,13 @@ public static class HtmlGrammar
         HtmlTags.TableRow,
         HtmlTags.TableCell,
         HtmlTags.TableHeader
-    }.ToFrozenSet( StringComparer.Ordinal );
+    ] );
     public static ImmutableArray<string> DesignBlocks { get; } = [ .. Headings, HtmlTags.Paragraph, HtmlTags.ListItem, HtmlTags.Blockquote, HtmlTags.Preformatted, HtmlTags.TableCell, HtmlTags.TableHeader, HtmlTags.FigureCaption ];
     public static ImmutableArray<string> StyleBlocks { get; } = [ .. Paragraphs, HtmlTags.Blockquote ];
-    public static FrozenSet<string> DesignExcludedContainers { get; } = new[] { HtmlTags.Script, HtmlTags.Style, HtmlTags.Template }.ToFrozenSet( StringComparer.Ordinal );
-    public static FrozenSet<string> ProjectionExcludedContainers { get; } = DesignExcludedContainers.Concat( new[] { HtmlTags.Head, HtmlTags.Noscript } ).ToFrozenSet( StringComparer.Ordinal );
-    public static FrozenSet<string> BoldElements { get; } = new[] { HtmlTags.Bold, HtmlTags.Strong }.ToFrozenSet( StringComparer.Ordinal );
-    public static FrozenSet<string> ItalicElements { get; } = new[] { HtmlTags.Italic, HtmlTags.Emphasis, HtmlTags.Cite }.ToFrozenSet( StringComparer.Ordinal );
+    public static FrozenSet<string> DesignExcludedContainers { get; } = Set( [ HtmlTags.Script, HtmlTags.Style, HtmlTags.Template ] );
+    public static FrozenSet<string> ProjectionExcludedContainers { get; } = Set( [ .. DesignExcludedContainers, HtmlTags.Head, HtmlTags.Noscript ] );
+    public static FrozenSet<string> BoldElements { get; } = Set( [ HtmlTags.Bold, HtmlTags.Strong ] );
+    public static FrozenSet<string> ItalicElements { get; } = Set( [ HtmlTags.Italic, HtmlTags.Emphasis, HtmlTags.Cite ] );
     public static string DesignBlockSelector { get; } = string.Join( ",", DesignBlocks );
 
     public static string TitleSelector { get; } = string.Join( ",", new[] { HtmlTags.Heading1, HtmlTags.Heading2, HtmlTags.Title } );
@@ -130,4 +115,6 @@ public static class HtmlGrammar
         _ when Phrasing.Contains( parent ) || Paragraphs.Contains( parent ) => Phrasing.Contains( tag ),
         _ => !RestrictedCompletions.Contains( tag )
     };
+
+    private static FrozenSet<string> Set( IEnumerable<string> names ) => names.ToFrozenSet( StringComparer.Ordinal );
 }
