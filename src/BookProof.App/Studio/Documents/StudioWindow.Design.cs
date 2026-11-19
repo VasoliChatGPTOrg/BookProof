@@ -137,6 +137,7 @@ public sealed partial class StudioWindow
         renderer.Fill( display, element, positions );
         display.Tag = location;
         var paragraph = BindDesignParagraph( document, index, element, display, renderer, positions );
+        paragraph.Tag = location;
         RestoreDesignSelection( document.Buffer, index, display );
         return paragraph;
     }
