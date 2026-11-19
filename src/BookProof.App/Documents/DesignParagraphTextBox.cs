@@ -10,24 +10,15 @@ internal readonly record struct DesignInlineSpan( int Start, int End, FontWeight
     internal Typeface ApplyTo( Typeface typeface ) => new( typeface.FontFamily, Slant ?? typeface.Style, Weight ?? typeface.Weight, typeface.Stretch );
 }
 
-internal sealed class DesignParagraphTextBox : TextBox
+internal sealed partial class DesignParagraphTextBox : TextBox
 {
-    public static readonly StyledProperty<IReadOnlyList<DesignInlineSpan>> InlineStylesProperty =
-        AvaloniaProperty.Register<DesignParagraphTextBox, IReadOnlyList<DesignInlineSpan>>( nameof( InlineStyles ), [] );
-    public static readonly StyledProperty<TextDecorationCollection?> TextDecorationsProperty =
-        TextBlock.TextDecorationsProperty.AddOwner<DesignParagraphTextBox>();
+    [ StyledProperty( DefaultMember = nameof( NoInlineStyles ) ) ]
+    public partial IReadOnlyList<DesignInlineSpan> InlineStyles { get; set; }
 
-    public IReadOnlyList<DesignInlineSpan> InlineStyles
-    {
-        get => GetValue( InlineStylesProperty );
-        set => SetValue( InlineStylesProperty, value );
-    }
+    [ StyledProperty( typeof( TextBlock ) ) ]
+    public partial TextDecorationCollection? TextDecorations { get; set; }
 
-    public TextDecorationCollection? TextDecorations
-    {
-        get => GetValue( TextDecorationsProperty );
-        set => SetValue( TextDecorationsProperty, value );
-    }
+    private static IReadOnlyList<DesignInlineSpan> NoInlineStyles => [];
 
     protected override Type StyleKeyOverride => typeof( TextBox );
 
@@ -73,13 +64,8 @@ internal sealed class DesignParagraphTextBox : TextBox
     }
 }
 
-internal sealed class DesignParagraphPresenter : TextPresenter
+internal sealed partial class DesignParagraphPresenter : TextPresenter
 {
-    public static readonly StyledProperty<IReadOnlyList<DesignInlineSpan>> InlineStylesProperty =
-        DesignParagraphTextBox.InlineStylesProperty.AddOwner<DesignParagraphPresenter>();
-    public static readonly StyledProperty<TextDecorationCollection?> TextDecorationsProperty =
-        TextBlock.TextDecorationsProperty.AddOwner<DesignParagraphPresenter>();
-
     private Size _constraint;
 
     static DesignParagraphPresenter()
@@ -88,17 +74,11 @@ internal sealed class DesignParagraphPresenter : TextPresenter
         TextDecorationsProperty.Changed.AddClassHandler<DesignParagraphPresenter>( ( presenter, _ ) => presenter.InvalidateTextLayout() );
     }
 
-    public IReadOnlyList<DesignInlineSpan> InlineStyles
-    {
-        get => GetValue( InlineStylesProperty );
-        set => SetValue( InlineStylesProperty, value );
-    }
+    [ StyledProperty( typeof( DesignParagraphTextBox ) ) ]
+    public partial IReadOnlyList<DesignInlineSpan> InlineStyles { get; set; }
 
-    public TextDecorationCollection? TextDecorations
-    {
-        get => GetValue( TextDecorationsProperty );
-        set => SetValue( TextDecorationsProperty, value );
-    }
+    [ StyledProperty( typeof( TextBlock ) ) ]
+    public partial TextDecorationCollection? TextDecorations { get; set; }
 
     protected override Size MeasureOverride( Size availableSize )
     {

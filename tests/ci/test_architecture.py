@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 class ArchitectureTests(unittest.TestCase):
     def test_core_dependency_direction_excludes_ui_and_native_rendering(self):
         project = ET.parse(ROOT / 'src/BookProof.Core/BookProof.Core.csproj')
-        # Only the build-time localization generator may be referenced, as an analyzer without a runtime assembly.
+        # Only the build-time generators may be referenced, as an analyzer without a runtime assembly.
         for reference in project.findall('.//ProjectReference'):
-            self.assertTrue(reference.attrib['Include'].endswith('BookProof.Localization.Generator.csproj'), reference.attrib['Include'])
+            self.assertTrue(reference.attrib['Include'].endswith('BookProof.Generators.csproj'), reference.attrib['Include'])
             self.assertEqual(('Analyzer', 'false'), (reference.attrib.get('OutputItemType'), reference.attrib.get('ReferenceOutputAssembly')))
         packages = [item.attrib['Include'] for item in project.findall('.//PackageReference')]
         for package in packages:

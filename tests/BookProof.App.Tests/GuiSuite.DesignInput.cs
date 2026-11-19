@@ -86,6 +86,28 @@ internal sealed partial class GuiSuite
             Check( source.Descendants( xhtml + HtmlTags.LineBreak ).Count() == 1, "Editing removed the line-break element" );
             studio.CloseTestSession();
         } );
+
+        Test( "Generated styled properties keep shared identity, typed defaults and template-bound values",
+            () =>
+        {
+            Check( ReferenceEquals( DesignParagraphPresenter.InlineStylesProperty, DesignParagraphTextBox.InlineStylesProperty ), "The presenter registered separate inline styles" );
+            Check( ReferenceEquals( DesignParagraphTextBox.TextDecorationsProperty, TextBlock.TextDecorationsProperty )
+                && ReferenceEquals( DesignParagraphPresenter.TextDecorationsProperty, TextBlock.TextDecorationsProperty ), "Text decorations lost the TextBlock property identity" );
+            Check( new DesignParagraphPresenter().InlineStyles is { Count: 0 }, "Inline styles lost their empty default" );
+
+            var ( studio, _, paragraph ) = OpenDesignInput();
+            paragraph.OpenEditor( 0, 0 );
+            studio.UpdateLayout();
+            var editor = ( DesignParagraphTextBox ) paragraph.Editor;
+            var presenter = editor.GetVisualDescendants().OfType<DesignParagraphPresenter>().Single();
+            Check( editor.InlineStyles.Count > 0 && ReferenceEquals( presenter.InlineStyles, editor.InlineStyles ), "The template did not pass inline styles to the presenter" );
+            var underline = Avalonia.Media.TextDecorations.Underline;
+            editor.TextDecorations = underline;
+            editor.InlineStyles = [];
+            studio.UpdateLayout();
+            Check( ReferenceEquals( presenter.TextDecorations, underline ) && presenter.InlineStyles.Count == 0, "Local values did not reach the presenter" );
+            studio.CloseTestSession();
+        } );
     }
 
     private ( StudioWindow Studio, SourceBuffer Buffer, EditableDesignParagraph Paragraph ) OpenDesignInput()

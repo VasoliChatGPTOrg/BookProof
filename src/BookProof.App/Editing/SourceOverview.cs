@@ -7,7 +7,7 @@ using TextEditor = AvaloniaEdit.TextEditor;
 namespace BookProof.App.Editing;
 
 /// <summary>A bounded, view-only source line map. It never writes or normalizes document text.</summary>
-internal sealed class SourceOverview : Control, IDisposable
+internal sealed partial class SourceOverview : Control, IDisposable
 {
     private const double OverviewWidth = 16;
     private const double PixelsPerLine = 3;
@@ -16,34 +16,18 @@ internal sealed class SourceOverview : Control, IDisposable
     private const double PixelsPerSample = 2;
     private const int MaximumSamples = 512;
     private const int PageLines = 20;
-    public static readonly StyledProperty<IBrush?> SurfaceProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Surface ) );
-    public static readonly StyledProperty<IBrush?> DensityProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Density ) );
-    public static readonly StyledProperty<IBrush?> AccentProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Accent ) );
-    public static readonly StyledProperty<IBrush?> ErrorProperty = AvaloniaProperty.Register<SourceOverview, IBrush?>( nameof( Error ) );
 
-    public IBrush? Surface
-    {
-        get => GetValue( SurfaceProperty );
-        set => SetValue( SurfaceProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Surface { get; set; }
 
-    public IBrush? Density
-    {
-        get => GetValue( DensityProperty );
-        set => SetValue( DensityProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Density { get; set; }
 
-    public IBrush? Accent
-    {
-        get => GetValue( AccentProperty );
-        set => SetValue( AccentProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Accent { get; set; }
 
-    public IBrush? Error
-    {
-        get => GetValue( ErrorProperty );
-        set => SetValue( ErrorProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Error { get; set; }
 
     private readonly TextEditor _editor;
     private readonly SourceBuffer _buffer;

@@ -4,34 +4,21 @@ using Avalonia.Automation;
 namespace BookProof.App.Documents;
 
 /// <summary>An optional view ruler aligned to the rendered text area; it never edits book markup.</summary>
-internal sealed class DocumentRuler( DocumentFlowPanel flow ) : Control
+internal sealed partial class DocumentRuler( DocumentFlowPanel flow ) : Control
 {
     private const int TickSpacing = 10;
     private const int MajorTickSpacing = 100;
     private const int MediumTickSpacing = 50;
     private const string PixelUnit = "px";
 
-    public static readonly StyledProperty<IBrush?> InkProperty = AvaloniaProperty.Register<DocumentRuler, IBrush?>( nameof( Ink ) );
-    public static readonly StyledProperty<IBrush?> EdgeProperty = AvaloniaProperty.Register<DocumentRuler, IBrush?>( nameof( Edge ) );
-    public static readonly StyledProperty<IBrush?> SurfaceProperty = AvaloniaProperty.Register<DocumentRuler, IBrush?>( nameof( Surface ) );
+    [ StyledProperty ]
+    public partial IBrush? Ink { get; set; }
 
-    public IBrush? Ink
-    {
-        get => GetValue( InkProperty );
-        set => SetValue( InkProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Edge { get; set; }
 
-    public IBrush? Edge
-    {
-        get => GetValue( EdgeProperty );
-        set => SetValue( EdgeProperty, value );
-    }
-
-    public IBrush? Surface
-    {
-        get => GetValue( SurfaceProperty );
-        set => SetValue( SurfaceProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Surface { get; set; }
 
     protected override void OnAttachedToVisualTree( VisualTreeAttachmentEventArgs e )
     {

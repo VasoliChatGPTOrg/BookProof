@@ -3,18 +3,10 @@ using System.Globalization;
 namespace BookProof.App.Documents;
 
 /// <summary>View-only paper geometry: source documents never acquire pagination markup.</summary>
-public sealed class DocumentFlowPanel : Panel
+public sealed partial class DocumentFlowPanel : Panel
 {
-    public static readonly StyledProperty<IBrush?> PaperProperty = AvaloniaProperty.Register<DocumentFlowPanel, IBrush?>( nameof( Paper ) );
-    public static readonly StyledProperty<IBrush?> EdgeProperty = AvaloniaProperty.Register<DocumentFlowPanel, IBrush?>( nameof( Edge ) );
-    public static readonly StyledProperty<IBrush?> InkProperty = AvaloniaProperty.Register<DocumentFlowPanel, IBrush?>( nameof( Ink ) );
-    public static readonly StyledProperty<IBrush?> ChangeAccentProperty = AvaloniaProperty.Register<DocumentFlowPanel, IBrush?>( nameof( ChangeAccent ) );
-
-    public IBrush? ChangeAccent
-    {
-        get => GetValue( ChangeAccentProperty );
-        set => SetValue( ChangeAccentProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? ChangeAccent { get; set; }
 
     internal Control? SelectedChangeBlock { get; private set; }
 
@@ -32,23 +24,14 @@ public sealed class DocumentFlowPanel : Panel
         _backdrop.InvalidateVisual();
     }
 
-    public IBrush? Paper
-    {
-        get => GetValue( PaperProperty );
-        set => SetValue( PaperProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Paper { get; set; }
 
-    public IBrush? Edge
-    {
-        get => GetValue( EdgeProperty );
-        set => SetValue( EdgeProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Edge { get; set; }
 
-    public IBrush? Ink
-    {
-        get => GetValue( InkProperty );
-        set => SetValue( InkProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? Ink { get; set; }
 
     public DocumentFlow Flow { get; init; }
     public DocumentPresentation Presentation { get; init; } = new();

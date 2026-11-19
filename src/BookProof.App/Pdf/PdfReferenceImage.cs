@@ -1,14 +1,9 @@
 namespace BookProof.App.Pdf;
 
-internal sealed class PdfReferenceImage : Image
+internal sealed partial class PdfReferenceImage : Image
 {
-    public static readonly StyledProperty<IBrush?> RegionBrushProperty = AvaloniaProperty.Register<PdfReferenceImage, IBrush?>( nameof( RegionBrush ) );
-
-    public IBrush? RegionBrush
-    {
-        get => GetValue( RegionBrushProperty );
-        set => SetValue( RegionBrushProperty, value );
-    }
+    [ StyledProperty ]
+    public partial IBrush? RegionBrush { get; set; }
 
     private readonly RegionOverlay _overlay;
     private PdfReferenceRegion? _region;
