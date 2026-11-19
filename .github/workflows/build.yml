@@ -79,7 +79,7 @@ jobs:
       - name: Run CI policy tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/ci -v
-      # TD-13 tracks application syntax tokens against the commit that started its reduction plan.
+      # Reports application syntax tokens against 5c2a070 as context for TD-13; growth from features is expected.
       - name: Measure application syntax tokens
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
