@@ -3,7 +3,7 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed. 60 remain. Next full feature checkpoint 141. |
-| Verified source | `18692ba` |
+| Verified source | `673f6d4` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
 | Tests | 147 Core, 249 GUI, four packaging and 25 CI policy, measurement and style checks passed |
@@ -31,7 +31,10 @@ addressed: language tags are read through named BCP 47 subtag rules, the
 language dialog constructor is split by responsibility, and source
 completion, source layout, semantic comparison, HTML reference lookup,
 replacement preview, design location mapping and workspace restore are split
-into named phases. The single Core namespace is a recorded decision.
+into named phases. The single Core namespace is a recorded decision. TD-09
+also routes book and validation profile replacement through the session, and
+validation results record whether they audited an original instead of
+holding the live books.
 
 TD-07 is addressed: dialog, PDF, panel, dock, workspace and preview
 geometry lives in StudioLayout, and skin-role regressions cover dialogs,

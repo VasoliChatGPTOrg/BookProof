@@ -2,7 +2,7 @@
 
 ## Current status
 
-Verified source `18692ba`. This register lists only open debt. Resolved items
+Verified source `673f6d4`. This register lists only open debt. Resolved items
 and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
@@ -13,9 +13,9 @@ is open. TD-02 through TD-08, TD-10, TD-11, TD-14 and TD-15 are resolved.
 | ID | Status | Remaining work |
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,444 nonblank lines. |
-| TD-09 | Reduced | Live DOM, the settable books and validation profile on ReviewProject, and the mutable persisted workspace records remain. |
+| TD-09 | Reduced | Live DOM, the in-place mutable validation profile and the mutable persisted workspace records remain. |
 | TD-12 | Reduced | Full visual sign-off against M08 needs a person; four dark captures still differ by 2 to 79 pixels per image. |
-| TD-13 | Open | 225,996 application syntax tokens at `18692ba` against the target of at most 173,474, so 52,522 must be removed. |
+| TD-13 | Open | 226,083 application syntax tokens at `673f6d4` against the target of at most 173,474, so 52,609 must be removed. |
 
 ## Open findings
 
@@ -47,9 +47,8 @@ model would retain the same coupling. The longest window methods are
 | Finding | Files |
 | --- | --- |
 | `ContentDocument.Dom` is a live, publicly mutable DOM. Native mutation is detected through the document mutation version, but callers are not forced through an explicit edit boundary. | [ContentDocument](src/BookProof.Core/Books/ContentDocument.cs), [Book](src/BookProof.Core/Books/Book.cs), [SourceEditing](src/BookProof.Core/Editing/SourceEditing.cs) |
-| `ReviewProject` still exposes settable books and validation profile. Session-owned state should change through EditingSession like the scan, options, mapping, rectangles, verifications and review state already do. Tests also build standalone projects by assigning books after construction. | [ReviewProject](src/BookProof.Core/Review/ReviewProject.cs), [EditingSession](src/BookProof.Core/Editing/EditingSession.cs) |
-| Persisted workspace records are mutable classes with public collections, shared by runtime workflow and serialization. Keep saved values stable when separating them. | [WorkspaceState](src/BookProof.Core/Workspace/WorkspaceState.cs), [WorkspaceLayouts](src/BookProof.Core/Workspace/WorkspaceLayouts.cs), [WorkspaceDocking](src/BookProof.Core/Workspace/WorkspaceDocking.cs), [DocumentPresentation](src/BookProof.Core/Workspace/DocumentPresentation.cs), [WorkspacePersistence](src/BookProof.Core/Workspace/WorkspacePersistence.cs) |
-| Validation results reference mutable book instances. | [ValidationState](src/BookProof.Core/Review/ValidationState.cs) |
+| `ValidationProfile` exposes mutable sets that callers can change in place without a new session version; the session replaces whole profiles. | [ValidationProfile](src/BookProof.Core/Review/Inspection/ValidationProfile.cs), [EditingSession](src/BookProof.Core/Editing/EditingSession.cs) |
+| Persisted workspace records, including the settable `ReviewProject.Workspace`, are mutable classes with public collections shared by runtime workflow and serialization. Keep saved values stable when separating them. | [WorkspaceState](src/BookProof.Core/Workspace/WorkspaceState.cs), [WorkspaceLayouts](src/BookProof.Core/Workspace/WorkspaceLayouts.cs), [WorkspaceDocking](src/BookProof.Core/Workspace/WorkspaceDocking.cs), [DocumentPresentation](src/BookProof.Core/Workspace/DocumentPresentation.cs), [WorkspacePersistence](src/BookProof.Core/Workspace/WorkspacePersistence.cs) |
 
 ### TD-12 Visual parity with M08
 
