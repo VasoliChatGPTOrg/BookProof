@@ -208,7 +208,7 @@ public sealed partial class EditingSession
         }
 
         _buffers.RemoveAll( b => b.Side == side );
-        Project.Reviewed.Clear();
+        Project.ReplaceReviewed( [] );
         Workspace.Mode = Project.Before is null ? WorkMode.Edit : WorkMode.Compare;
         Workspace.ActiveSide = side;
         Workspace.ActivePath = book.Documents.FirstOrDefault()?.Path;
@@ -297,7 +297,7 @@ public sealed partial class EditingSession
 
         _history.Push( snapshot );
         Project.After = staged;
-        Project.Reviewed.Clear();
+        Project.ReplaceReviewed( [] );
         Touch();
         AcceptBuffers( () =>
         {
@@ -344,7 +344,7 @@ public sealed partial class EditingSession
 
         _history.Push( snapshot );
         Project.After = staged;
-        Project.Reviewed.Clear();
+        Project.ReplaceReviewed( [] );
         Touch();
         RefreshCleanBuffers();
     }
@@ -353,15 +353,7 @@ public sealed partial class EditingSession
 
     public void MarkReviewed( TextChange change, bool reviewed )
     {
-        if ( reviewed )
-        {
-            Project.Reviewed.Add( change.Fingerprint );
-        }
-        else
-        {
-            Project.Reviewed.Remove( change.Fingerprint );
-        }
-
+        Project.SetReviewed( change.Fingerprint, reviewed );
         Touch();
     }
 
@@ -422,7 +414,7 @@ public sealed partial class EditingSession
 
         _history.Move( Capture( after, ct ), redo );
         Project.After = staged;
-        Project.Reviewed = new( previous.Reviewed );
+        Project.ReplaceReviewed( previous.Reviewed );
         Touch();
         RefreshCleanBuffers();
     }

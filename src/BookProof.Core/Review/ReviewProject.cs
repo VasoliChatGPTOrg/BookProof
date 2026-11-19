@@ -12,6 +12,7 @@ public sealed partial class ReviewProject
     private ImmutableArray<PdfReferenceRegion> _pdfRegions = [];
     private PageMapping _pageMapping = new();
     private CompareOptions _options = new();
+    private ImmutableHashSet<string> _reviewed = [];
 
     public string? CompatibilitySourcePath { get; private set; }
 
@@ -64,7 +65,13 @@ public sealed partial class ReviewProject
     }
 
     public ValidationProfile Profile { get; set; } = new();
-    public HashSet<string> Reviewed { get; set; } = [];
+    /// <summary>Fingerprints of reviewed changes. EditingSession owns changes because transactions clear or restore them.</summary>
+    public ImmutableHashSet<string> Reviewed
+    {
+        get => _reviewed;
+        init => _reviewed = value;
+    }
+
     public WorkspaceState Workspace { get; set; } = new();
     public List<string> LoadWarnings { get; } = [];
 
@@ -91,6 +98,10 @@ public sealed partial class ReviewProject
     }
 
     internal void ResetPageMapping() => _pageMapping = new();
+
+    internal void SetReviewed( string fingerprint, bool reviewed ) => _reviewed = reviewed ? _reviewed.Add( fingerprint ) : _reviewed.Remove( fingerprint );
+
+    internal void ReplaceReviewed( IEnumerable<string> fingerprints ) => _reviewed = [ .. fingerprints ];
 
     internal bool ChangeOptions( CompareOptions options )
     {

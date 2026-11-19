@@ -75,7 +75,7 @@ public sealed partial class EditingSession
         Touch();
         if ( modified.Length > 0 )
         {
-            Project.Reviewed.Clear();
+            Project.ReplaceReviewed( [] );
         }
 
         AcceptBuffers( () =>

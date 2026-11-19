@@ -32,7 +32,7 @@ public sealed partial class ReviewProject
             Options,
             Profile,
             PageMapping,
-            Reviewed,
+            [ .. Reviewed.Order( StringComparer.Ordinal ) ],
             JsonSerializer.SerializeToElement( workspace, ValidationProfile.JsonOptions ),
             [ .. PdfRegions ],
             [ .. PdfVerifications ] )
@@ -79,7 +79,7 @@ public sealed partial class ReviewProject
             PdfVerifications = manifest.PdfVerifications?.Where( value => value is not null ).ToArray() ?? [],
             PdfRegions = manifest.PdfRegions?.Where( value => value is not null ).ToArray() ?? [],
             PageMapping = manifest.Mapping,
-            Reviewed = manifest.Reviewed,
+            Reviewed = [ .. manifest.Reviewed ],
             PdfName = manifest.PdfName,
             PdfPage = manifest.PdfPage,
             _additionalSettings = manifest.AdditionalSettings,
