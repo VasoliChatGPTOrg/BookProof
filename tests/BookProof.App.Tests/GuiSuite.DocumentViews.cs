@@ -1,3 +1,6 @@
+using Avalonia.Media;
+using Avalonia.Media.TextFormatting;
+
 internal sealed partial class GuiSuite
 {
     private void DocumentViewOwnership()
@@ -109,6 +112,55 @@ internal sealed partial class GuiSuite
             retired.Text = "Stale paragraph edit";
             Dispatcher.UIThread.RunJobs();
             Check( buffer.Draft == "<html" && buffer.Error is not null && studio.Session.ChangeVersion == version && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == "<html" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Rich Design editing keeps inline typography while typing and preserves XHTML through Code and EPUB export",
+            () =>
+        {
+            const string path = "book.xhtml";
+            const string word = "error";
+            const string replacement = "грешка";
+            var original = NavigationBook();
+            var originalBytes = Snapshot( original );
+            var revision = NavigationBook();
+            var source = revision.GetDocumentSource( path ).Replace( "OCR error", "<strong id=\"issue\">OCR <em id=\"word\">error</em></strong>" );
+            Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            studio.ActivateBookSource( BookSide.Revision, path );
+            Execute( studio, "current-html", "view-design" );
+
+            EditableDesignParagraph Paragraph( string text ) => studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
+                .Single( paragraph => paragraph.Tag is DocumentLocation { Side: BookSide.Revision, Path: path } && paragraph.Editor.Text?.Contains( text ) == true );
+            var paragraph = Paragraph( word );
+            var start = paragraph.Editor.Text!.IndexOf( word, StringComparison.Ordinal );
+            paragraph.OpenEditor( start, start + word.Length );
+            studio.UpdateLayout();
+            var presenter = paragraph.Editor.GetVisualDescendants().OfType<DesignParagraphPresenter>().Single();
+            bool HasEmphasis( string text ) => presenter.TextLayout.TextLines.SelectMany( line => line.TextRuns ).OfType<ShapedTextRun>()
+                .Any( run => run.Text.Span.Contains( text, StringComparison.Ordinal ) && run.Properties.Typeface is { Weight: FontWeight.Bold, Style: FontStyle.Italic } );
+            Check( paragraph.Editor.IsKeyboardFocusWithin && HasEmphasis( word ), "Entering the editor lost inline emphasis" );
+            Check( paragraph.Editor.SelectedText == word, "Entering the editor lost the selection" );
+            studio.KeyTextInput( replacement );
+            studio.UpdateLayout();
+            Check( HasEmphasis( replacement ), "Typing lost inline emphasis" );
+
+            var buffer = studio.Session.Open( BookSide.Revision, path );
+            Execute( studio, "view-code" );
+            var code = studio.Views[ BookSide.Revision ].Editors[ path ];
+            Check( code.Text == buffer.Draft && code.Text.Contains( $"<em id=\"word\">{replacement}</em>" ), "Code lost the edit or its inline markup" );
+            Execute( studio, "view-design" );
+            Check( Paragraph( replacement ).Display.Inlines!.OfType<Run>().Any( run => run.Text == replacement && run.FontWeight == FontWeight.Bold && run.FontStyle == FontStyle.Italic ) );
+
+            var destination = Path.Combine( temp, "rich-design.epub" );
+            Pump( studio.ExportRevisionToAsync( destination ) );
+            var reading = Book.LoadAsync( destination );
+            Pump( reading );
+            var content = reading.GetAwaiter().GetResult().FindDocument( path )!.Dom;
+            Check( content.GetElementById( "word" ) is { LocalName: "em", TextContent: replacement, ParentElement.Id: "issue" } );
+            Check( content.GetElementById( "ref1" )?.GetAttribute( "href" ) == "#note1" && content.GetElementById( "page2" ) is not null && Preserved( original, originalBytes ) );
             studio.CloseTestSession();
         } );
 

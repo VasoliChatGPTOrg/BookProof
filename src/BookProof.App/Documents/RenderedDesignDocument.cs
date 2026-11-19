@@ -51,8 +51,8 @@ internal sealed class EditableDesignParagraph : Grid
     internal void OpenEditor( int anchor, int caret )
     {
         OpenEditor();
+        Editor.CaretIndex = caret;
         Editor.SelectionStart = anchor;
         Editor.SelectionEnd = caret;
-        Editor.CaretIndex = caret;
     }
 }

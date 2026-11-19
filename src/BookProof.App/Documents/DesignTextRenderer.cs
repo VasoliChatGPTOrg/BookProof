@@ -74,21 +74,19 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     {
         var target = display.Inlines!;
         target.Clear();
-        Append( element, false, false );
+        Append( element );
 
-        void Append( INode node, bool bold, bool italic )
+        void Append( INode node )
         {
             if ( node is IText text )
             {
-                AddText( target, text, bold, italic, positions );
+                AddText( target, text, InlineTypography( text, element ), positions );
                 return;
             }
             if ( node is IElement el )
             {
                 if ( HtmlGrammar.DesignExcludedContainers.Contains( el.LocalName ) )
                     return;
-                bold |= HtmlGrammar.BoldElements.Contains( el.LocalName );
-                italic |= HtmlGrammar.ItalicElements.Contains( el.LocalName );
                 if ( el.LocalName == HtmlTags.LineBreak )
                 {
                     target.Add( new LineBreak() );
@@ -96,12 +94,27 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             }
             foreach ( var child in node.ChildNodes )
             {
-                Append( child, bold, italic );
+                Append( child );
             }
         }
     }
 
-    private void AddText( InlineCollection target, IText node, bool bold, bool italic, IReadOnlyDictionary<IText, int>? positions )
+    internal static ( FontWeight? Weight, FontStyle? Slant ) InlineTypography( IText text, IElement block )
+    {
+        var bold = false;
+        var italic = false;
+        for ( var ancestor = text.ParentElement; ancestor is not null; ancestor = ancestor.ParentElement )
+        {
+            bold |= HtmlGrammar.BoldElements.Contains( ancestor.LocalName );
+            italic |= HtmlGrammar.ItalicElements.Contains( ancestor.LocalName );
+            if ( ReferenceEquals( ancestor, block ) || ( bold && italic ) )
+                break;
+        }
+
+        return ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null );
+    }
+
+    private void AddText( InlineCollection target, IText node, ( FontWeight? Weight, FontStyle? Slant ) typography, IReadOnlyDictionary<IText, int>? positions )
     {
         var text = node.Data;
         if ( text.Length == 0 )
@@ -109,13 +122,13 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         void Add( string content, bool changed = false )
         {
             var run = new Run( content );
-            if ( bold )
+            if ( typography.Weight is { } weight )
             {
-                run.FontWeight = FontWeight.Bold;
+                run.FontWeight = weight;
             }
-            if ( italic )
+            if ( typography.Slant is { } slant )
             {
-                run.FontStyle = FontStyle.Italic;
+                run.FontStyle = slant;
             }
             if ( changed )
             {

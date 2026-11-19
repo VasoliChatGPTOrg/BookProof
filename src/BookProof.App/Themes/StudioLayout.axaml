@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:BookProof.App.Editing">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:BookProof.App.Editing" xmlns:documents="using:BookProof.App.Documents">
   <Styles.Resources>
     <ResourceDictionary>
       <x:Double x:Key="Studio.Layout.LanguageDialog.Width">540</x:Double>
@@ -822,6 +822,17 @@
   </Style>
   <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.CodeSurface.Padding}" />
+  </Style>
+  <Style Selector="TextBox.studio-design-paragraph">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="documents:DesignParagraphTextBox">
+        <ScrollViewer Name="PART_ScrollViewer" Background="{TemplateBinding Background}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" Cursor="IBeam">
+          <documents:DesignParagraphPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" CaretBrush="{TemplateBinding CaretBrush}" CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="{TemplateBinding TextWrapping}" LineHeight="{TemplateBinding LineHeight}" TextDecorations="{TemplateBinding TextDecorations}" InlineStyles="{TemplateBinding InlineStyles}" />
+        </ScrollViewer>
+      </ControlTemplate>
+    </Setter>
   </Style>
   <Style Selector="Window.studio StackPanel.studio-resource-stack">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ResourceStack.Gap}" />

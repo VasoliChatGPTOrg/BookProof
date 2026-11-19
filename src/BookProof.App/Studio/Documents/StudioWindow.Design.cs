@@ -143,12 +143,12 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>An editable paragraph opens a plain-text editor on double-click and refills the rendered display when it closes.</summary>
+    /// <summary>An editable paragraph opens the native text editor on double-click and refills the rendered display when it closes.</summary>
     private EditableDesignParagraph DesignParagraphEditor( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,
         DesignTextRenderer renderer, IReadOnlyDictionary<IText, int>? positions, StrongBox<bool> refreshingDisplay )
     {
         var buffer = document.Buffer;
-        var edit = DesignParagraphTextBox( element, display );
+        var edit = new DesignParagraphTextBox( element, display );
         AttachDraftHistory( edit, buffer, EditorView.Design );
         AttachDesignDraftMenu( edit, buffer );
         var cell = new EditableDesignParagraph( display, edit );
@@ -186,7 +186,7 @@ public sealed partial class StudioWindow
             ActivateDesignParagraph( buffer, blockIndex );
             RememberEditorSelection();
         };
-        edit.TextChanged += ( _, _ ) => UpdateDesignDraft( document, element, edit, blockIndex, RememberEditorSelection );
+        edit.TextChanging += ( _, _ ) => UpdateDesignDraft( document, element, edit, blockIndex, RememberEditorSelection );
         edit.LostFocus += ( _, _ ) =>
         {
             if ( !document.IsOpen )
@@ -208,27 +208,7 @@ public sealed partial class StudioWindow
         return cell;
     }
 
-    /// <summary>A borderless editor that matches the rendered paragraph typography.</summary>
-    private static TextBox DesignParagraphTextBox( IElement element, SelectableTextBlock display ) => new()
-    {
-        IsUndoEnabled = false,
-        Text = element.TextContent,
-        FontFamily = display.FontFamily,
-        FontSize = display.FontSize,
-        FontWeight = display.FontWeight,
-        FontStyle = display.FontStyle,
-        Foreground = display.Foreground,
-        CaretBrush = display.Foreground,
-        TextAlignment = display.TextAlignment,
-        TextWrapping = TextWrapping.Wrap,
-        AcceptsReturn = true,
-        BorderThickness = new Thickness( 0 ),
-        Background = Brushes.Transparent,
-        Padding = new Thickness( 0 ),
-        IsVisible = false
-    };
-
-    private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, TextBox edit, int blockIndex, Action rememberSelection )
+    private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, DesignParagraphTextBox edit, int blockIndex, Action rememberSelection )
     {
         var text = edit.Text ?? "";
         if ( !document.IsOpen || _rendering || text == element.TextContent )
@@ -241,6 +221,7 @@ public sealed partial class StudioWindow
         }
 
         document.Model.ReplaceBlockText( element, text );
+        edit.RefreshInlineStyles( element );
         _designChanging = document.Buffer;
         try
         {
