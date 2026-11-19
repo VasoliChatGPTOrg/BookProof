@@ -18,9 +18,9 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 | Application metric | Original `9c505b3` | Target baseline `b83bfb6` | Current |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 216,843 | 226,083 |
-| C# syntax tokens | 159,342 | 185,423 | 190,199 |
-| Nonblank source/data lines | 10,537 | 29,038 | 30,323 |
+| Syntax tokens | 162,485 | 216,843 | 227,853 |
+| C# syntax tokens | 159,342 | 185,423 | 191,941 |
+| Nonblank source/data lines | 10,537 | 29,038 | 30,573 |
 | Tokens per nonblank line | 15.42 | 7.47 | 7.47 |
 | 95th percentile tokens per code line | 46 | 24 | 23 |
 | Code lines above 40 tokens | 769 | 177 | 170 |

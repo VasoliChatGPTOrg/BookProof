@@ -2,7 +2,7 @@
 
 ## Current status
 
-Verified source `9ecadda`. This register lists only open debt. Resolved items
+Verified source `f781f5f`. This register lists only open debt. Resolved items
 and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
@@ -14,8 +14,8 @@ person.
 
 | ID | Status | Remaining work |
 | --- | --- | --- |
-| TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,444 nonblank lines. |
-| TD-13 | Open | 226,083 application syntax tokens at `673f6d4` against the target of at most 173,474, so 52,609 must be removed. |
+| TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,210 nonblank lines; no window method exceeds 100 lines. |
+| TD-13 | Open | 227,853 application syntax tokens at `f781f5f` against the target of at most 173,474, so 54,379 must be removed. |
 
 ## Open findings
 
@@ -24,22 +24,22 @@ person.
 `StudioWindow` partials share private state across shell construction,
 commands, loaders, navigation, PDF, rendering and review. Extract
 responsibilities around ownership and testable behavior; a single large view
-model would retain the same coupling. The longest window methods are
-`ComparisonColumns` (124 lines), `RefreshWorkspaceAsync` (122),
-`LinkedSplitLayout` (121), `PreviewFindReplacementAsync` (117), `LivePdfPane`
-(115), `BuildRibbon` (115), `BindDesignParagraph` (112), `RefreshBookExplorer`
-(111), `NavigateSourceAsync` (106), `BuildInspector` (104) and
-`NavigateSelectedChangeAsync` (100).
+model would retain the same coupling. File writes, the displayed scan, source
+column and linked split sizing and the replacement preview already have their
+own owners. The longest window methods are `EditLanguageAsync` (97 lines),
+`RunFindAsync` (96), `InitializeToolDocking` (93), `RegisterWorkspaceCommands`
+(91), `LiveCode` (90), `AttachDocumentTabOrdering` (90), `RenderLivePdfCoreAsync`
+(88) and `FollowSplitViewport` (88).
 
 | Area | Files | Open coupling |
 | --- | --- | --- |
 | Documents | [Live](src/BookProof.App/Studio/Documents/StudioWindow.Live.cs), [Design](src/BookProof.App/Studio/Documents/StudioWindow.Design.cs), [DocumentTabs](src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs), [Reading](src/BookProof.App/Studio/Documents/StudioWindow.Reading.cs), [SourceColumns](src/BookProof.App/Studio/Documents/StudioWindow.SourceColumns.cs), [Context](src/BookProof.App/Studio/Documents/StudioWindow.Context.cs) | Refresh, Code surfaces and Design rendering depend on the window. One context update fans out into headers, tabs, diagnostics, history, search, zoom, sync and position work. |
 | Editing | [SourceEditing](src/BookProof.App/Studio/Editing/StudioWindow.SourceEditing.cs), [SourceNavigation](src/BookProof.App/Studio/Editing/StudioWindow.SourceNavigation.cs), [DraftHistory](src/BookProof.App/Studio/Editing/StudioWindow.DraftHistory.cs) | Context menus, completion, language edits, navigation and undo routing share window state. |
-| Files | [FileOperations](src/BookProof.App/Studio/Files/StudioWindow.FileOperations.cs) | Picker, save, load, replace, export, gating and error navigation live in the window. |
+| Files | [FileOperations](src/BookProof.App/Studio/Files/StudioWindow.FileOperations.cs) | `FileWriteState` owns the write gate and failures; pickers, save, load, replace, export and error navigation still live in the window. |
 | Navigation | [Sync](src/BookProof.App/Studio/Navigation/StudioWindow.Sync.cs), [ChangeNavigation](src/BookProof.App/Studio/Navigation/StudioWindow.ChangeNavigation.cs), [Explorer](src/BookProof.App/Studio/Navigation/StudioWindow.Explorer.cs), [Split](src/BookProof.App/Studio/Navigation/StudioWindow.Split.cs), [LinkedScrolling](src/BookProof.App/Studio/Navigation/StudioWindow.LinkedScrolling.cs), [PositionStatus](src/BookProof.App/Studio/Navigation/StudioWindow.PositionStatus.cs) | Target choice, mapping, publication and positioning are combined in long methods. Keep Locked and Manual rules explicit with two or three panels. |
-| PDF | [Pdf](src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs), [PdfAlignment](src/BookProof.App/Studio/Pdf/StudioWindow.PdfAlignment.cs), [PdfAnnotations](src/BookProof.App/Studio/Pdf/StudioWindow.PdfAnnotations.cs) | Pane construction, page loading, bitmap preparation, zoom and mapping controls share the window. Separate scan and view lifetimes. |
+| PDF | [Pdf](src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs), [PdfAlignment](src/BookProof.App/Studio/Pdf/StudioWindow.PdfAlignment.cs), [PdfAnnotations](src/BookProof.App/Studio/Pdf/StudioWindow.PdfAnnotations.cs) | `LivePdfScan` owns scan identity, render state and the raster; page loading, bitmap preparation, zoom and mapping controls still share the window. |
 | Review | [Find](src/BookProof.App/Studio/Review/StudioWindow.Find.cs), [Review](src/BookProof.App/Studio/Review/StudioWindow.Review.cs), [Problems](src/BookProof.App/Studio/Review/StudioWindow.Problems.cs), [Validation](src/BookProof.App/Studio/Review/StudioWindow.Validation.cs) | Result dispatch, preview and replace, review state and finding navigation share one window. |
-| Shell | [StudioWindow](src/BookProof.App/Studio/Shell/StudioWindow.cs), [Ribbon](src/BookProof.App/Studio/Shell/StudioWindow.Ribbon.cs), [WorkspaceLayout](src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs), [DockWorkspace](src/BookProof.App/Workspace/DockWorkspace.cs) | The constructor builds the whole shell; ribbon layout is long imperative code; dock drag heuristics, content ownership and float windows share one class. |
+| Shell | [StudioWindow](src/BookProof.App/Studio/Shell/StudioWindow.cs), [Ribbon](src/BookProof.App/Studio/Shell/StudioWindow.Ribbon.cs), [WorkspaceLayout](src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs), [DockWorkspace](src/BookProof.App/Workspace/DockWorkspace.cs) | The constructor builds the whole shell; ribbon tabs are separate builders; dock drag heuristics, content ownership and float windows share one class. |
 | Core | [EditingSession](src/BookProof.Core/Editing/EditingSession.cs) | Buffers, book replacement, draft apply, text replacement, snapshots and undo/redo share one session type. |
 
 ### TD-13 Size target
