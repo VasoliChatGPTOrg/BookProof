@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
     {
         _correctionTabControl.IsVisible = State.Mode == WorkMode.Compare;
         var tools = _toolTabsControl;
-        if ( State.Mode == WorkMode.Edit && ( ToolDock?.IsSelected( WorkspaceDockingState.CorrectionPane ) ?? tools.SelectedIndex == ( int ) BottomTool.Correction ) )
+        if ( State.Mode == WorkMode.Edit && ( ToolDock?.IsSelected( WorkspaceDockingState.CorrectionPane ) ?? SelectedPane( tools ) == WorkspaceDockingState.CorrectionPane ) )
         {
             SelectBottomTool( WorkspaceTabs.Available( BottomTool.Correction, State.Mode ) );
         }

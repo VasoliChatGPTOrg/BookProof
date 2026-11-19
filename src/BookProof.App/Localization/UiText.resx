@@ -1892,6 +1892,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="PendingChangesFilter" xml:space="preserve">
     <value>Pending</value>
   </data>
+  <data name="PendingCommandPlacementsAreStale" xml:space="preserve">
+    <value>Pending command placements are implemented or no longer placed: {0}</value>
+  </data>
   <data name="PhysicalPDFPage" xml:space="preserve">
     <value>Physical PDF page</value>
   </data>

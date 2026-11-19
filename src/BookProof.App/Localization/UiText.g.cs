@@ -1251,6 +1251,8 @@ internal static partial class UiText
 
     internal static string PendingChangesFilter => Get();
 
+    internal static string PendingCommandPlacementsAreStale => Get();
+
     internal static string PhysicalPDFPage => Get();
 
     internal static string PhysicalPDFPageForCalibration => Get();

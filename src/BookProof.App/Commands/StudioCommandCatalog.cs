@@ -116,4 +116,32 @@ internal static class StudioCommandCatalog
         new( "remove-anchor",UiText.RemovePDFPageAnchor,UiText.PDF ),
         new( "reset-anchors",UiText.ResetPDFPageAnchors,UiText.PDF )
     ];
+
+    /// <summary>
+    /// Ribbon, header and inspector controls placed for features that are not implemented yet. Startup verification
+    /// rejects any other placement without a handler and requires removing an ID here once its feature registers one.
+    /// </summary>
+    internal static readonly ImmutableHashSet<string> PendingPlacements = [
+        "settings",
+        "cut",
+        "copy",
+        "paste",
+        "bold",
+        "italic",
+        "underline",
+        "align-left",
+        "align-center",
+        "justify",
+        "list",
+        "apply-style-choice",
+        "insert-link",
+        "insert-image",
+        "insert-table",
+        "insert-footnote",
+        "insert-page",
+        "semantic",
+        "source-diff",
+        "toc",
+        "metadata"
+    ];
 }

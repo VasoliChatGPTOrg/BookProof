@@ -192,7 +192,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- canceled owner close -->" );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( "cancel" );
+            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Cancel );
             foreach ( var action in new[]
             {
                 "show",
@@ -426,7 +426,7 @@ internal sealed partial class GuiSuite
             studio.CloseDocumentChoiceOverride = _ =>
                     {
                         prompts ++;
-                        return Task.FromResult( "cancel" );
+                        return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             Pump( studio.MoveDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 1 ) );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs.Reverse() ) );
@@ -478,7 +478,7 @@ internal sealed partial class GuiSuite
             studio.CloseDocumentChoiceOverride = _ =>
                     {
                         prompts ++;
-                        return Task.FromResult( "cancel" );
+                        return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( prompts == 0 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 5 && sibling.Draft == "<invalid" && !buffer.Modified );
@@ -512,7 +512,7 @@ internal sealed partial class GuiSuite
             studio.CloseDocumentChoiceOverride = _ =>
                     {
                         prompts ++;
-                        return Task.FromResult( "cancel" );
+                        return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( tab => tab.Tag is DocumentLocation location && location.Path == "second.xhtml" );
             var close = tab.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "CloseDocumentButton" );
@@ -535,7 +535,7 @@ internal sealed partial class GuiSuite
             var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
             var draft = buffer.Draft;
-            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( "cancel" );
+            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( ConfirmationChoice.Cancel );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( buffer.Draft == draft && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && sibling.Draft == "<invalid" );
             var saved = Path.Combine( temp, "tab-close-save.bookproof" );
@@ -543,10 +543,10 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( saved ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save failure stays open -->" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
-            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( "save" );
+            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( ConfirmationChoice.Save );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( buffer.Modified && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && sibling.Draft == "<invalid" );
-            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( "discard" );
+            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( ConfirmationChoice.Discard );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( !buffer.Modified && sibling.Modified && sibling.Draft == "<invalid" && book.Resources.ContainsKey( "book.xhtml" ) && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) );
             sibling.Discard();
@@ -554,7 +554,7 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             Execute( studio, "view-code" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- saved before closing -->" );
-            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( "save" );
+            studio.CloseDocumentChoiceOverride = _ => Task.FromResult( ConfirmationChoice.Save );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( !studio.Session.HasDrafts && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "saved before closing" ) );
             var reading = ReviewProject.LoadAsync( saved );
@@ -573,7 +573,7 @@ internal sealed partial class GuiSuite
             studio.CloseDocumentChoiceOverride = _ =>
                     {
                         studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- changed while prompting -->" );
-                        return Task.FromResult( "discard" );
+                        return Task.FromResult( ConfirmationChoice.Discard );
                     };
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( buffer.Modified && buffer.Draft.Contains( "changed while prompting" ) && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && studio.GlobalStatus.Text!.Contains( "changed" ) );

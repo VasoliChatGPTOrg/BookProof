@@ -15,7 +15,6 @@ public sealed partial class StudioWindow
     {
         Ribbon = Named( "StudioRibbon", new TabControl
         {
-            SelectedIndex = 3,
             Classes = { "studio-ribbon" }
         } );
         Ribbon.Items.Add( RibbonTab( StudioRibbonTab.File,
@@ -186,9 +185,9 @@ public sealed partial class StudioWindow
         };
     }
 
-    private StudioRibbonTab SelectedRibbonTab => Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab tab } ? tab : WorkspaceTabs.DefaultRibbon( State.Mode );
+    private StudioRibbonTab SelectedRibbonTab => SelectedTab( Ribbon, WorkspaceTabs.DefaultRibbon( State.Mode ) );
 
-    private void SelectRibbonTab( StudioRibbonTab tab ) => Ribbon.SelectedItem = Ribbon.Items.OfType<TabItem>().First( item => item.Tag is StudioRibbonTab candidate && candidate == tab );
+    private void SelectRibbonTab( StudioRibbonTab tab ) => SelectTab( Ribbon, tab );
 
     private Control RibbonTab( StudioRibbonTab tab, string name, params Control[] groups )
     {

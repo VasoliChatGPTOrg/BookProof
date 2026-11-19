@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     internal Task CommandTask => _commandRouter.LastExecution;
 
     private bool _liveClosingApproved, _confirmingClose;
-    internal Func<Task<string>>? ConfirmChoiceOverride;
+    internal Func<Task<ConfirmationChoice>>? ConfirmChoiceOverride;
     internal Task StartupTask = Task.CompletedTask;
 
     internal void CloseTestSession()
@@ -296,7 +296,8 @@ public sealed partial class StudioWindow
         RegisterFindCommands();
         RegisterSynchronizationCommands();
         _commandRouter.Register( "licenses", () => ShowLicensesAsync() );
-        _commandRouter.VerifyCatalog();
+        _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
+        _commandRouter.VerifyCatalog( Commands.Keys );
     }
 
     private async Task SetActiveEditorAsync( EditorView editor )
@@ -373,12 +374,12 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe;
             return false;
         }
-        if ( result == "save" )
+        if ( result == ConfirmationChoice.Save )
         {
             await SaveLiveAsync();
             return ReplacementSessionCurrent( session ) && !session.Dirty && !session.HasDrafts;
         }
-        if ( result != "discard" )
+        if ( result != ConfirmationChoice.Discard )
             return false;
         foreach ( var buffer in session.Buffers.Where( b => b.Modified ) )
         {
@@ -389,8 +390,8 @@ public sealed partial class StudioWindow
         return true;
     }
 
-    private Task<string> ShowUnsavedDialogAsync() =>
+    private Task<ConfirmationChoice> ShowUnsavedDialogAsync() =>
         new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", UiText.UnsavedProject,
             UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
-            ( UiText.Save, "save" ), ( UiText.Discard, "discard" ) ).ShowDialog<string>( this );
+            ( UiText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( this );
 }

@@ -383,7 +383,7 @@ public sealed partial class StudioWindow
 
     internal Func<string, string[], Task<string?>>? OpenPathOverride;
     internal Func<string, string, Task<string?>>? SavePathOverride;
-    internal Func<Task<string>>? PdfReplacementChoiceOverride;
+    internal Func<Task<ConfirmationChoice>>? PdfReplacementChoiceOverride;
 
     private bool ReplacementSessionCurrent( EditingSession session )
     {
@@ -434,13 +434,13 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain;
                 return;
             }
-            if ( choice == "save" )
+            if ( choice == ConfirmationChoice.Save )
             {
                 await SaveLiveAsync();
                 if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.Dirty || session.HasDrafts )
                     return;
             }
-            else if ( choice != "replace" )
+            else if ( choice != ConfirmationChoice.Replace )
                 return;
         }
         if ( request.IsCurrent && ReplacementSessionCurrent( session ) )
@@ -449,10 +449,10 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task<string> ShowPdfReplacementDialogAsync() =>
+    private Task<ConfirmationChoice> ShowPdfReplacementDialogAsync() =>
         new ConfirmationDialog( "StudioReplacePdfDialog", "studio-replace-pdf-dialog", UiText.ReplaceSourcePDF,
             UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace,
-            ( UiText.SaveProject, "save" ), ( UiText.ReplacePdfWithoutSaving, "replace" ) ).ShowDialog<string>( this );
+            ( UiText.SaveProject, ConfirmationChoice.Save ), ( UiText.ReplacePdfWithoutSaving, ConfirmationChoice.Replace ) ).ShowDialog<ConfirmationChoice>( this );
 
     private bool _openingFileBlock;
 

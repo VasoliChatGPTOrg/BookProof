@@ -84,12 +84,28 @@ internal sealed class CommandRouter( Func<string?> unavailable )
 
     internal bool HasHandler( string id ) => Resolve( id ) is not null;
 
-    internal void VerifyCatalog()
+    /// <summary>
+    /// Fails fast when a catalog entry or a placed command control names an ID without a handler, and when a pending
+    /// placement already has a handler or is no longer placed.
+    /// </summary>
+    internal void VerifyCatalog( IReadOnlyCollection<string> placements )
     {
-        var missing = StudioCommandCatalog.Definitions.Where( definition => !HasHandler( definition.Id ) ).Select( definition => definition.Id ).ToArray();
+        var pending = StudioCommandCatalog.PendingPlacements;
+        var missing = StudioCommandCatalog.Definitions
+            .Select( definition => definition.Id )
+            .Concat( placements.Except( pending ) )
+            .Where( id => !HasHandler( id ) )
+            .Distinct( StringComparer.Ordinal )
+            .ToArray();
         if ( missing.Length > 0 )
         {
             throw new InvalidOperationException( UiText.Format( UiText.CommandsLackHandlers, string.Join( ", ", missing ) ) );
+        }
+
+        var stale = pending.Where( id => HasHandler( id ) || !placements.Contains( id ) ).ToArray();
+        if ( stale.Length > 0 )
+        {
+            throw new InvalidOperationException( UiText.Format( UiText.PendingCommandPlacementsAreStale, string.Join( ", ", stale ) ) );
         }
     }
 

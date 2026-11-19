@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using System.Text.Json;
+using static BookProof.Core.WorkspaceDockingState;
 
 namespace BookProof.App;
 
@@ -223,6 +224,7 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Changes,
+            Tag = ChangesPane,
             Content = _changesPanel
         } );
         var tree = _bookTreeControl = Named( "StudioBookTree", new TreeView
@@ -253,9 +255,10 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Book,
+            Tag = BookPane,
             Content = tree
         } );
-        tabs.SelectedIndex = State.Mode == WorkMode.Edit ? 1 : 0;
+        SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultNavigator( State.Mode ) ) );
         return Surface( tabs );
     }
 
@@ -377,11 +380,13 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Text,
+            Tag = InspectorTab.Text,
             Content = fields
         } );
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Structure,
+            Tag = InspectorTab.Structure,
             Content = new Grid
             {
                 Classes = { "studio-inspector-detail" },
@@ -403,6 +408,7 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Css,
+            Tag = InspectorTab.Css,
             Content = new StackPanel
             {
                 Classes = { "studio-inspector-detail", "studio-inspector-css" },
@@ -439,6 +445,7 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add( _correctionTabControl = Named( "StudioCorrectionTab", new TabItem
         {
             Header = UiText.Correction,
+            Tag = CorrectionPane,
             Content = BuildCorrection(),
             IsVisible = State.Mode == WorkMode.Compare
         } ) );
@@ -446,6 +453,7 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Validation,
+            Tag = ValidationPane,
             Content = Named( "StudioValidationScroll",
                 new ScrollViewer
                 {
@@ -460,14 +468,16 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add( new TabItem
         {
             Header = UiText.FindInEPUB,
+            Tag = FindPane,
             Content = BuildFindPanel()
         } );
         tabs.Items.Add( new TabItem
         {
             Header = UiText.PDFAlignment,
+            Tag = PdfAlignmentPane,
             Content = BuildPdfAlignmentPanel()
         } );
-        tabs.SelectedIndex = State.Mode == WorkMode.Edit ? 1 : 0;
+        SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultBottom( State.Mode ) ) );
         return tabs;
     }
 

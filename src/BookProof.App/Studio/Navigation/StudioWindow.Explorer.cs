@@ -167,7 +167,7 @@ public sealed partial class StudioWindow
         State.InspectorHidden = false;
         State.InspectorPinned = true;
         ApplyResponsiveWorkspace();
-        _inspectorTabsControl.SelectedIndex = ( int ) InspectorTab.Structure;
+        SelectTab( _inspectorTabsControl, InspectorTab.Structure );
         GlobalStatus.Text = UiText.Format( UiText.ResourceMetadataInInspector, selected.Side, resource.Path );
     }
 

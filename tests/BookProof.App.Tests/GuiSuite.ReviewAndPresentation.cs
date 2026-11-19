@@ -301,11 +301,11 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( draft, draft.Draft + "<!--unsaved-->" );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( "cancel" );
+            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Cancel );
             studio.Close();
             Dispatcher.UIThread.RunJobs();
             Check( studio.IsVisible && draft.Modified );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( "discard" );
+            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Discard );
             studio.Close();
             Dispatcher.UIThread.RunJobs();
             Check( !studio.IsVisible && !studio.Session.HasDrafts );

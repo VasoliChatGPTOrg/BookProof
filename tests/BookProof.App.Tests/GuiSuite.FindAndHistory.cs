@@ -622,7 +622,7 @@ internal sealed partial class GuiSuite
             studio.ConfirmChoiceOverride = () =>
                     {
                         prompts ++;
-                        return Task.FromResult( "discard" );
+                        return Task.FromResult( ConfirmationChoice.Discard );
                     };
             studio.OpenPathOverride = ( _, _ ) => Task.FromResult<string?>( null );
             Execute( studio, "open-revision" );
@@ -643,7 +643,7 @@ internal sealed partial class GuiSuite
                     {
                         prompts ++;
                         studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- newer input -->" );
-                        return Task.FromResult( "discard" );
+                        return Task.FromResult( ConfirmationChoice.Discard );
                     };
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
             Check( prompts == 1 && ReferenceEquals( book, studio.Session.Project.After ) && buffer.Modified && buffer.Draft.Contains( "newer input" ) && other.Draft == "<invalid" );
@@ -658,14 +658,14 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save picker canceled -->" );
             var draft = buffer.Draft;
-            studio.ConfirmChoiceOverride = () => Task.FromResult( "save" );
+            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Save );
             studio.SavePathOverride = ( _, _ ) => Task.FromResult<string?>( null );
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Modified && buffer.Draft == draft );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( "cancel" );
+            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Cancel );
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Draft == draft );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( "discard" );
+            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Discard );
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
             Check( !ReferenceEquals( before, studio.Session.Project.After ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();
@@ -687,7 +687,7 @@ internal sealed partial class GuiSuite
             studio.PdfReplacementChoiceOverride = () =>
                     {
                         prompts ++;
-                        return Task.FromResult( "replace" );
+                        return Task.FromResult( ConfirmationChoice.Replace );
                     };
             var invalid = Path.Combine( temp, "invalid-replacement.pdf" );
             File.WriteAllText( invalid, "not a PDF" );
@@ -704,14 +704,14 @@ internal sealed partial class GuiSuite
             studio.PdfReplacementChoiceOverride = () =>
                     {
                         prompts ++;
-                        return Task.FromResult( "cancel" );
+                        return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             Pump( studio.OpenPdfFromPathAsync( Path.Combine( root, "samples/source.pdf" ) ) );
             Check( prompts == 1 && studio.Session.Project.PdfName == "old-scan.pdf" && buffer.Modified );
             studio.PdfReplacementChoiceOverride = () =>
                     {
                         prompts ++;
-                        return Task.FromResult( "replace" );
+                        return Task.FromResult( ConfirmationChoice.Replace );
                     };
             Pump( studio.OpenPdfFromPathAsync( Path.Combine( root, "samples/source.pdf" ) ) );
             Check( prompts == 2 && studio.Session.Project.PdfName == "source.pdf" && buffer.Draft == draft && other.Draft == "<invalid" && buffer.Modified && other.Modified );

@@ -25,6 +25,20 @@ internal static class StudioControls
 
     internal static string SideCaption( BookSide side ) => UiText.Caption( side );
 
+    /// <summary>Selects the tab whose tag identifies it, so selection never depends on insertion order.</summary>
+    internal static void SelectTab( TabControl tabs, object identity )
+    {
+        if ( tabs.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, identity ) ) is { } tab )
+        {
+            tabs.SelectedItem = tab;
+        }
+    }
+
+    internal static T SelectedTab<T>( TabControl tabs, T fallback ) where T : struct, Enum => tabs.SelectedItem is TabItem { Tag: T tag } ? tag : fallback;
+
+    /// <summary>Reads the dock pane identity of the selected tool tab; the dock workspace owns these tags.</summary>
+    internal static string? SelectedPane( TabControl tabs ) => ( tabs.SelectedItem as TabItem )?.Tag as string;
+
     internal static void Describe( Control control, string? name )
     {
         AutomationProperties.SetName( control, name );

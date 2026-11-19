@@ -46,17 +46,17 @@ public sealed partial class StudioWindow
         InspectorHost.Content = Surface( right );
         right.Items.Add( inspector );
         var panes = new List<( string Id, string Title, TabItem Tab, DockRegion Region )>();
-        for ( var index = 0; index < navTabs.Length; index ++ )
+        foreach ( var tab in navTabs )
         {
-            var id = WorkspaceTabs.PaneId( ( NavigatorTool ) index );
-            panes.Add( ( id, ToolTitle( id ), navTabs[ index ], DockRegion.Left ) );
+            var id = ( string ) tab.Tag!;
+            panes.Add( ( id, ToolTitle( id ), tab, DockRegion.Left ) );
         }
 
         panes.Add( ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ) );
-        for ( var index = 0; index < bottomTabs.Length; index ++ )
+        foreach ( var tab in bottomTabs )
         {
-            var id = WorkspaceTabs.PaneId( ( BottomTool ) index );
-            panes.Add( ( id, ToolTitle( id ), bottomTabs[ index ], DockRegion.Bottom ) );
+            var id = ( string ) tab.Tag!;
+            panes.Add( ( id, ToolTitle( id ), tab, DockRegion.Bottom ) );
         }
 
         ToolDock = new DockWorkspace( this,
@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
         StartDockScreenTracking();
     }
 
-    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && _toolTabsControl.SelectedIndex == ( int ) BottomTool.Find );
+    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && SelectedPane( _toolTabsControl ) == FindPane );
 
     private void SelectNavigatorTool( NavigatorTool tool ) => SelectToolPane( WorkspaceTabs.PaneId( tool ), false );
 
@@ -130,15 +130,7 @@ public sealed partial class StudioWindow
     {
         if ( ToolDock is null )
         {
-            if ( WorkspaceTabs.NavigatorFor( id ) is { } navigator )
-            {
-                _navigatorControl.SelectedIndex = ( int ) navigator;
-            }
-
-            if ( WorkspaceTabs.BottomFor( id ) is { } bottom )
-            {
-                _toolTabsControl.SelectedIndex = ( int ) bottom;
-            }
+            SelectTab( WorkspaceTabs.NavigatorFor( id ) is null ? _toolTabsControl : _navigatorControl, id );
 
             return;
         }
@@ -406,9 +398,9 @@ public sealed partial class StudioWindow
             InspectorWidth = Width( 4, _inspectorPanelWidth, WorkspaceToolLayout.DefaultInspectorWidth ),
             BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
             BottomVisible = BottomHost.IsVisible,
-            NavigatorTab = ToolDock is null ? ( NavigatorTool ) _navigatorControl.SelectedIndex : _lastNavigatorTool,
-            InspectorTab = ( InspectorTab ) _inspectorTabsControl.SelectedIndex,
-            ToolTab = ToolDock is null ? ( BottomTool ) _toolTabsControl.SelectedIndex : _lastBottomTool
+            NavigatorTab = ToolDock is null ? WorkspaceTabs.NavigatorFor( SelectedPane( _navigatorControl ) ) ?? _lastNavigatorTool : _lastNavigatorTool,
+            InspectorTab = SelectedTab( _inspectorTabsControl, InspectorTab.Text ),
+            ToolTab = ToolDock is null ? WorkspaceTabs.BottomFor( SelectedPane( _toolTabsControl ) ) ?? _lastBottomTool : _lastBottomTool
         } );
         if ( !_restoringToolLayout )
         {
@@ -431,7 +423,7 @@ public sealed partial class StudioWindow
         Body.ColumnDefinitions[ 0 ].Width = _navigatorPanelWidth;
         Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
         SelectNavigatorTool( tools.NavigatorTab );
-        _inspectorTabsControl.SelectedIndex = ( int ) tools.InspectorTab;
+        SelectTab( _inspectorTabsControl, tools.InspectorTab );
         SelectBottomTool( WorkspaceTabs.Available( tools.ToolTab, State.Mode ) );
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = tools.BottomVisible;

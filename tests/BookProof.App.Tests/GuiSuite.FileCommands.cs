@@ -380,7 +380,7 @@ internal sealed partial class GuiSuite
             studio.ConfirmChoiceOverride = () =>
                     {
                         confirms ++;
-                        return Task.FromResult( "cancel" );
+                        return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             studio.Close();
             Dispatcher.UIThread.RunJobs();

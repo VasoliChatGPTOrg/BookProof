@@ -570,6 +570,36 @@ internal sealed partial class GuiSuite
             Check( studio.Body.ColumnDefinitions[ 0 ].Width.Value + studio.Body.ColumnDefinitions[ 4 ].Width.Value <= 478.01 && studio.EditorHost.Bounds.Width >= 470, "Pinned panels starved the editor" );
             studio.CloseTestSession();
         } );
+        Test( "Workspace tabs carry typed identities so saved layouts restore the same inspector ribbon and tool tabs after reordering",
+            () =>
+        {
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var inspector = Find<TabControl>( studio, "StudioInspectorTabs" );
+            var tools = Find<TabControl>( studio, "StudioToolTabs" );
+            Check( inspector.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<InspectorTab>().Cast<object>() ) );
+            Check( studio.Ribbon.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<StudioRibbonTab>().Cast<object>() ) );
+            Check( tools.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ) ) );
+            var css = inspector.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, InspectorTab.Css ) );
+            var review = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Review ) );
+            inspector.Items.Remove( css );
+            inspector.Items.Insert( 0, css );
+            inspector.SelectedItem = css;
+            studio.Ribbon.Items.Remove( review );
+            studio.Ribbon.Items.Insert( 0, review );
+            studio.Ribbon.SelectedItem = review;
+            Check( studio.State.RibbonTab == StudioRibbonTab.Review );
+            Execute( studio, "layout-save" );
+            var saved = studio.State.LayoutPresets[ WorkspaceLayoutKind.Compare ];
+            Check( saved.Tools.InspectorTab == InspectorTab.Css && saved.RibbonTab == StudioRibbonTab.Review, $"Saved {saved.Tools.InspectorTab}/{saved.RibbonTab}" );
+            inspector.SelectedIndex = 1;
+            studio.Ribbon.SelectedIndex = 1;
+            Execute( studio, "layout-edit" );
+            Execute( studio, "layout-compare" );
+            Check( ReferenceEquals( inspector.SelectedItem, css ) && ReferenceEquals( studio.Ribbon.SelectedItem, review ) && studio.State.RibbonTab == StudioRibbonTab.Review );
+            studio.CloseTestSession();
+        } );
         Test( "Workspace layouts restore PDF slots reset without deleting presets and reopen saved tools without moving scan data",
             () =>
         {
@@ -706,7 +736,7 @@ internal sealed partial class GuiSuite
             var floating = workspace.FloatingWindow( "theme-pane" )!;
             var header = ( ( DockPanel ) floating.Content! ).Children.OfType<Border>().Single();
             var studio = OpenStudio( "edit" );
-            var task = ( Task<string> ) typeof( StudioWindow ).GetMethod( "ShowUnsavedDialogAsync", BindingFlags.Instance | BindingFlags.NonPublic )!.Invoke( studio, null )!;
+            var task = ( Task<ConfirmationChoice> ) typeof( StudioWindow ).GetMethod( "ShowUnsavedDialogAsync", BindingFlags.Instance | BindingFlags.NonPublic )!.Invoke( studio, null )!;
             var unsaved = studio.OwnedWindows.Single( window => window.Name == "StudioUnsavedDialog" );
             Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
             foreach ( var preference in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
@@ -718,7 +748,7 @@ internal sealed partial class GuiSuite
             }
             unsaved.GetVisualDescendants().OfType<Button>().Single( button => button.Content?.ToString() == "Cancel" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( task );
-            Check( task.GetAwaiter().GetResult() == "cancel" );
+            Check( task.GetAwaiter().GetResult() == ConfirmationChoice.Cancel );
             floating.Close();
             Check( content.Parent is TabItem );
             host.Close();

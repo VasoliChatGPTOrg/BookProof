@@ -590,7 +590,7 @@ internal sealed partial class GuiSuite
             studio.ConfirmChoiceOverride = () =>
                     {
                         prompts ++;
-                        return Task.FromResult( "discard" );
+                        return Task.FromResult( ConfirmationChoice.Discard );
                     };
             var candidate = new ReviewProject
             {
@@ -681,11 +681,11 @@ internal sealed partial class GuiSuite
             studio.ConfirmChoiceOverride = () =>
                     {
                         prompts ++;
-                        return Task.FromResult( "cancel" );
+                        return Task.FromResult( ConfirmationChoice.Cancel );
                     };
             Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( prompts == 1 && ReferenceEquals( studio.Session, session ) && buffer.Draft == draft );
-            studio.ConfirmChoiceOverride = () => Task.FromResult( "discard" );
+            studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Discard );
             Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( !ReferenceEquals( studio.Session, session ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();

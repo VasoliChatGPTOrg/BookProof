@@ -7,7 +7,7 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private bool _closingDocument;
-    internal Func<DocumentLocation, Task<string>>? CloseDocumentChoiceOverride;
+    internal Func<DocumentLocation, Task<ConfirmationChoice>>? CloseDocumentChoiceOverride;
 
     internal Task DocumentTabActionTask { get; private set; } = Task.CompletedTask;
 
@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
                     GlobalStatus.Text = UiText.TheDocumentChangedWhileTheClosePromptWasOpen;
                     return;
                 }
-                if ( choice == "save" )
+                if ( choice == ConfirmationChoice.Save )
                 {
                     await SaveLiveAsync();
                     if ( _closed || !ReferenceEquals( session, Session ) || session.Dirty || session.HasDrafts )
@@ -145,7 +145,7 @@ public sealed partial class StudioWindow
                         return;
                     }
                 }
-                else if ( choice == "discard" )
+                else if ( choice == ConfirmationChoice.Discard )
                 {
                     buffer.Discard();
                 }
@@ -172,14 +172,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task<string> ShowCloseDocumentDialogAsync( DocumentLocation location ) =>
+    private Task<ConfirmationChoice> ShowCloseDocumentDialogAsync( DocumentLocation location ) =>
         new ConfirmationDialog( "StudioCloseDocumentDialog",
             "studio-close-document-dialog",
             UiText.CloseDocument,
             UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, SideCaption( location.Side ), location.Path ),
-            ( UiText.SaveProjectThenClose, "save" ),
-            ( UiText.DiscardThisDraft, "discard" ),
-            fixedHeight: true ).ShowDialog<string>( this );
+            ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
+            ( UiText.DiscardThisDraft, ConfirmationChoice.Discard ),
+            fixedHeight: true ).ShowDialog<ConfirmationChoice>( this );
 
     internal Task MoveDocumentTabAsync( DocumentLocation location, int direction ) =>
         ReorderDocumentTabAsync( location, direction, relative: true );
