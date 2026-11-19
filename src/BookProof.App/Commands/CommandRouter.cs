@@ -2,7 +2,13 @@ using Avalonia.Input;
 
 namespace BookProof.App.Commands;
 
-internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null );
+/// <summary>The emphasis every placed control of a command shares.</summary>
+internal enum CommandTone
+{
+    Neutral, Accent, Success, Danger
+}
+
+internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null, CommandTone Tone = CommandTone.Neutral );
 
 internal enum ShortcutScope
 {
@@ -87,11 +93,20 @@ internal sealed class CommandRouter( Func<string?> unavailable )
     internal bool HasHandler( string id ) => Resolve( id ) is not null;
 
     /// <summary>
-    /// Fails fast when a catalog entry or a placed command control names an ID without a handler, and when a pending
-    /// placement already has a handler or is no longer placed.
+    /// Fails fast when two definitions share an ID or a scoped shortcut, when a catalog entry or a placed command control
+    /// names an ID without a handler, and when a pending placement already has a handler or is no longer placed.
     /// </summary>
     internal void VerifyCatalog( IReadOnlyCollection<string> placements )
     {
+        var definitions = StudioCommandCatalog.Definitions;
+        var repeated = Repeated( definitions.Select( definition => definition.Id ) )
+            .Concat( Repeated( definitions.Select( definition => definition.Shortcut ).OfType<CommandShortcut>() ) )
+            .ToArray();
+        if ( repeated.Length > 0 )
+        {
+            throw new InvalidOperationException( UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, string.Join( ", ", repeated ) ) );
+        }
+
         var pending = StudioCommandCatalog.PendingPlacements;
         var missing = StudioCommandCatalog.Definitions
             .Select( definition => definition.Id )
@@ -110,6 +125,12 @@ internal sealed class CommandRouter( Func<string?> unavailable )
             throw new InvalidOperationException( UiText.Format( UiText.PendingCommandPlacementsAreStale, string.Join( ", ", stale ) ) );
         }
     }
+
+    /// <summary>Keys that occur more than once; shortcuts compare by key, modifiers and scope.</summary>
+    private static IEnumerable<string> Repeated<TKey>( IEnumerable<TKey> keys ) where TKey : notnull => keys
+        .GroupBy( key => key )
+        .Where( group => group.Count() > 1 )
+        .Select( group => $"{group.Key}" );
 
     internal string? Unavailable( string id ) => unavailable() ?? Resolve( id )?.Unavailable?.Invoke( id );
 

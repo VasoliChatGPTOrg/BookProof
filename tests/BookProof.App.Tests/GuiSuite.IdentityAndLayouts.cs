@@ -392,6 +392,15 @@ internal sealed partial class GuiSuite
             Check( Avalonia.Automation.AutomationProperties.GetName( reviewed ) == UiText.MarkReviewed );
             Execute( studio, "reviewed" );
             Check( Avalonia.Automation.AutomationProperties.GetName( reviewed ) == UiText.MarkPending, "Review toggle did not offer the pending state" );
+
+            string[] tones = [ "studio-accent-command", "studio-success-command", "studio-danger-command" ];
+            bool Toned( string command, params string[] expected )
+            {
+                var buttons = studio.Commands[ command ].OfType<Button>().ToArray();
+                return buttons.Length > 0 && buttons.All( button => button.Classes.Intersect( tones ).SequenceEqual( expected ) );
+            }
+            Check( Toned( "reviewed", tones[ 0 ] ) && Toned( "accept", tones[ 1 ] ) && Toned( "open-pdf", tones[ 2 ] ) && Toned( "export" ),
+                "A placed command lost or gained the tone of its definition" );
             studio.CloseTestSession();
         } );
         Test( "Comparison normalization hidden content and footnote scope stay explicit independent and portable",

@@ -720,6 +720,9 @@ Preview and replacement unavailable.</value>
   <data name="DuplicateCommand" xml:space="preserve">
     <value>Duplicate command: {0}</value>
   </data>
+  <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
+    <value>Command definitions repeat an ID or shortcut: {0}</value>
+  </data>
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>

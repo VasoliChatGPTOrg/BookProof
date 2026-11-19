@@ -612,19 +612,16 @@ public sealed partial class StudioWindow : Window
             VerticalAlignment = VerticalAlignment.Center,
             Classes = { "studio-command-surface", primary ? "studio-primary" : "studio-command" }
         };
-        if ( id is "open-revision" or "previous" or "next" or "reviewed" )
+        var tone = StudioCommandCatalog.ToneOf( id ) switch
         {
-            button.Classes.Add( "studio-accent-command" );
-        }
-
-        if ( id == "accept" )
+            CommandTone.Accent => "studio-accent-command",
+            CommandTone.Success => "studio-success-command",
+            CommandTone.Danger => "studio-danger-command",
+            _ => null
+        };
+        if ( tone is not null )
         {
-            button.Classes.Add( "studio-success-command" );
-        }
-
-        if ( id is "open-pdf" or "reject" )
-        {
-            button.Classes.Add( "studio-danger-command" );
+            button.Classes.Add( tone );
         }
 
         button.Content = icon is null ? Text( label ) : Row( Glyph( icon ), Text( label ) );
