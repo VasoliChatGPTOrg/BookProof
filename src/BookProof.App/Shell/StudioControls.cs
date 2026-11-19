@@ -95,6 +95,13 @@ internal static class StudioControls
         return text;
     }
 
+    /// <summary>Explanatory text that wraps to the width of its container.</summary>
+    internal static TextBlock WrappedText( string text ) => new()
+    {
+        Text = text,
+        TextWrapping = TextWrapping.Wrap
+    };
+
     internal static TextBlock Heading( string text ) => new()
     {
         Text = text,

@@ -147,11 +147,7 @@ internal sealed class ProblemsPanel : ToolPanel
 
     private static TextBlock Wrapped( string text, bool muted = false )
     {
-        var block = new TextBlock
-        {
-            Text = text,
-            TextWrapping = TextWrapping.Wrap
-        };
+        var block = WrappedText( text );
         if ( muted )
         {
             block.Classes.Add( "studio-muted" );

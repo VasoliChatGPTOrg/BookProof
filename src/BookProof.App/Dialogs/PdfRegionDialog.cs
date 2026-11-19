@@ -11,16 +11,8 @@ internal sealed class PdfRegionDialog : StudioDialog
         {
             Classes = { "studio-dialog-panel" }
         };
-        form.Children.Add( new TextBlock
-        {
-            Text = UiText.Format( UiText.ReferenceRectanglePDFPage, current.Page ),
-            Classes = { "studio-dialog-title" }
-        } );
-        form.Children.Add( new TextBlock
-        {
-            Text = UiText.EnterPercentagesOfTheScannedPageMeasuredFromIts,
-            TextWrapping = TextWrapping.Wrap
-        } );
+        form.Children.Add( DialogTitle( UiText.Format( UiText.ReferenceRectanglePDFPage, current.Page ) ) );
+        form.Children.Add( WrappedText( UiText.EnterPercentagesOfTheScannedPageMeasuredFromIts ) );
         foreach ( var ( key, label, value ) in new[]
         {
             ( "X", UiText.RegionX, current.X ),

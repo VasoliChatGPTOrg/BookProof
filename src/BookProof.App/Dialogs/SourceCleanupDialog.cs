@@ -78,11 +78,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
             RowDefinitions = new( "Auto,Auto,Auto,Auto,*,Auto" ),
             Classes = { "studio-source-cleanup-panel" }
         };
-        panel.Children.Add( new TextBlock
-        {
-            Text = UiText.CleanHTMLReviewBeforeChangingTheDraft,
-            Classes = { "studio-dialog-title" }
-        } );
+        panel.Children.Add( DialogTitle( UiText.CleanHTMLReviewBeforeChangingTheDraft ) );
         void Add( Control control, int row )
         {
             Grid.SetRow( control, row );

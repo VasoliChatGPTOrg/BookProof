@@ -22,11 +22,7 @@ internal sealed class ConfirmationDialog : StudioDialog
             Classes = { "studio-confirmation-content" },
             Children =
             {
-                new TextBlock
-                {
-                    Text = message,
-                    TextWrapping = TextWrapping.Wrap
-                }
+                WrappedText( message )
             }
         };
         if ( fixedHeight )

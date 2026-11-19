@@ -104,11 +104,7 @@ internal sealed class LanguageDialog : StudioDialog
         Describe( targetLabel, targetLabel.Text );
         yield return targetLabel;
 
-        yield return new TextBlock
-        {
-            Text = UiText.AppliesToThisTargetAndItsDescendantsInThis,
-            TextWrapping = TextWrapping.Wrap
-        };
+        yield return WrappedText( UiText.AppliesToThisTargetAndItsDescendantsInThis );
         if ( target.Language is not null && target.XmlLanguage is not null && !target.Language.Equals( target.XmlLanguage, StringComparison.OrdinalIgnoreCase ) )
         {
             yield return new TextBlock

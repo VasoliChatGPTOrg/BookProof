@@ -426,11 +426,7 @@ public sealed partial class StudioWindow : Window
         Classes = { "studio-inspector-detail" },
         Children =
         {
-            ( _paragraphStructureControl = Named( "StudioParagraphStructure", new TextBlock
-            {
-                Text = UiText.SelectAParagraphToInspectItsStructure,
-                TextWrapping = TextWrapping.Wrap
-            } ) ),
+            ( _paragraphStructureControl = Named( "StudioParagraphStructure", WrappedText( UiText.SelectAParagraphToInspectItsStructure ) ) ),
             ( _resourceDetailsControl = Named( "StudioResourceDetails", new SelectableTextBlock
             {
                 TextWrapping = TextWrapping.Wrap,

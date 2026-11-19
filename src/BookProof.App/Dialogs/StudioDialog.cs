@@ -25,6 +25,13 @@ internal class StudioDialog : Window
         return control;
     }
 
+    /// <summary>The heading at the top of a dialog; large headings introduce forms with several sections.</summary>
+    protected static TextBlock DialogTitle( string text, bool large = false ) => new()
+    {
+        Text = text,
+        Classes = { large ? "studio-dialog-title-large" : "studio-dialog-title" }
+    };
+
     protected Button CancelButton()
     {
         var button = new Button

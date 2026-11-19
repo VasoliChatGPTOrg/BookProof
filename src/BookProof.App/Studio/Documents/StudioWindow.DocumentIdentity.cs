@@ -87,11 +87,7 @@ public sealed partial class StudioWindow
         Classes = { "studio-source-placeholder" },
         Children =
         {
-            new TextBlock
-            {
-                Text = message,
-                TextWrapping = TextWrapping.Wrap
-            },
+            WrappedText( message ),
             action
         }
     };

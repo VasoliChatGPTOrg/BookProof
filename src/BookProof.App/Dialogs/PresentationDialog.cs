@@ -23,16 +23,8 @@ internal sealed class PresentationDialog : StudioDialog
         {
             Classes = { "studio-dialog-form" }
         };
-        form.Children.Add( new TextBlock
-        {
-            Text = UiText.DocumentViewPreferences2,
-            Classes = { "studio-dialog-title-large" }
-        } );
-        form.Children.Add( new TextBlock
-        {
-            Text = UiText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry,
-            TextWrapping = TextWrapping.Wrap
-        } );
+        form.Children.Add( DialogTitle( UiText.DocumentViewPreferences2, large: true ) );
+        form.Children.Add( WrappedText( UiText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry ) );
         form.Children.Add( Pair( UiText.PaperWidth,
             Number( nameof( DocumentPresentation.Width ), UiText.PaperWidth, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth ),
             UiText.PaperHeight,
@@ -57,11 +49,7 @@ internal sealed class PresentationDialog : StudioDialog
             Content = UiText.ReflowPaperToPaneWidth
         } );
         form.Children.Add( _fit );
-        form.Children.Add( new TextBlock
-        {
-            Text = UiText.ReflowWrapsTextWithinThePaneFixedPaperWidth,
-            TextWrapping = TextWrapping.Wrap
-        } );
+        form.Children.Add( WrappedText( UiText.ReflowWrapsTextWithinThePaneFixedPaperWidth ) );
         _error = Register( "PresentationError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap

@@ -35,16 +35,8 @@ internal sealed class SourceTagDialog : StudioDialog
             Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
             Children =
             {
-                new TextBlock
-                {
-                    Text = Title,
-                    Classes = { "studio-dialog-title" }
-                },
-                new TextBlock
-                {
-                    Text = wrap ? UiText.WrapSelectionHelp : UiText.RenameElementHelp,
-                    TextWrapping = TextWrapping.Wrap
-                },
+                DialogTitle( Title ),
+                WrappedText( wrap ? UiText.WrapSelectionHelp : UiText.RenameElementHelp ),
                 tag,
                 StudioControls.Row( cancel, apply )
             }
