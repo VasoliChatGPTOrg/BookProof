@@ -293,15 +293,7 @@ public sealed partial class StudioWindow
         using var display = _pdfDisplayOperation.Begin();
         bool Current() => display.IsCurrent && !_pdfRetired && bytes == Session.Project.PdfContent;
         var night = State.PdfView.NightColors;
-        if ( State.PdfView.Page != page )
-        {
-            State.PdfView.Page = page;
-            State.PdfView.ViewportX = State.PdfView.ViewportY = 0;
-            if ( _livePdfViewport is not null )
-            {
-                _livePdfViewport.Offset = default;
-            }
-        }
+        MoveLivePdfToPage( page );
         _scan.BeginRender();
         UpdatePdfRenderStatus();
         try
@@ -309,59 +301,15 @@ public sealed partial class StudioWindow
             var png = await PdfRenderer.GetAsync( page );
             if ( !Current() )
                 return;
-            Bitmap image;
-            await _pdfDisplayGate.WaitAsync( display.Token );
-            try
-            {
-                if ( !Current() )
-                    return;
-                image = await Task.Run( () => PdfDisplayBitmap.Create( png, night ), display.Token );
-            }
-            finally
-            {
-                _pdfDisplayGate.Release();
-            }
+            var image = await CreatePdfDisplayBitmapAsync( png, night, Current, display.Token );
+            if ( image is null )
+                return;
             if ( !Current() )
             {
                 image.Dispose();
                 return;
             }
-            var restoring = _restoringPdf;
-            _restoringPdf = true;
-            try
-            {
-                var old = _scan.Show( page, image );
-                if ( _livePdfImage is not null )
-                {
-                    _livePdfImage.Source = image;
-                }
-
-                UpdatePdfInspector();
-                old?.Dispose();
-                if ( _livePdfPageInput is not null )
-                {
-                    _livePdfPageInput.Value = page;
-                }
-
-                _scan.CompleteRender();
-                UpdatePdfRenderStatus();
-                ApplyLivePdfZoom();
-                UpdateLivePdfControls();
-                UpdatePdfReferenceRegion();
-                UpdateLayout();
-                RestorePdfReading();
-                UpdateLayout();
-            }
-            finally
-            {
-                _restoringPdf = restoring;
-            }
-            QueuePositionStatus();
-            UpdateSelectedChangeDetails();
-            if ( _pdfFocused )
-            {
-                UpdateDocumentStatus();
-            }
+            ShowLivePdfPage( page, image );
         }
         catch ( Exception ex )
         {
@@ -370,6 +318,76 @@ public sealed partial class StudioWindow
             _scan.FailRender( UiText.Format( UiText.PdfPageRenderFailed, page, ex.Message ) );
             UpdatePdfRenderStatus();
             throw;
+        }
+    }
+
+    /// <summary>A different page starts at its top-left corner.</summary>
+    private void MoveLivePdfToPage( int page )
+    {
+        if ( State.PdfView.Page == page )
+            return;
+        State.PdfView.Page = page;
+        State.PdfView.ViewportX = State.PdfView.ViewportY = 0;
+        if ( _livePdfViewport is not null )
+        {
+            _livePdfViewport.Offset = default;
+        }
+    }
+
+    /// <summary>Prepares one display bitmap at a time; returns null when the render became stale while it waited.</summary>
+    private async Task<Bitmap?> CreatePdfDisplayBitmapAsync( byte[] png, bool night, Func<bool> current, CancellationToken ct )
+    {
+        await _pdfDisplayGate.WaitAsync( ct );
+        try
+        {
+            if ( !current() )
+                return null;
+            return await Task.Run( () => PdfDisplayBitmap.Create( png, night ), ct );
+        }
+        finally
+        {
+            _pdfDisplayGate.Release();
+        }
+    }
+
+    /// <summary>Swaps the displayed scan, releases the previous raster and restores the PDF reading position on the new page.</summary>
+    private void ShowLivePdfPage( int page, Bitmap image )
+    {
+        var restoring = _restoringPdf;
+        _restoringPdf = true;
+        try
+        {
+            var old = _scan.Show( page, image );
+            if ( _livePdfImage is not null )
+            {
+                _livePdfImage.Source = image;
+            }
+
+            UpdatePdfInspector();
+            old?.Dispose();
+            if ( _livePdfPageInput is not null )
+            {
+                _livePdfPageInput.Value = page;
+            }
+
+            _scan.CompleteRender();
+            UpdatePdfRenderStatus();
+            ApplyLivePdfZoom();
+            UpdateLivePdfControls();
+            UpdatePdfReferenceRegion();
+            UpdateLayout();
+            RestorePdfReading();
+            UpdateLayout();
+        }
+        finally
+        {
+            _restoringPdf = restoring;
+        }
+        QueuePositionStatus();
+        UpdateSelectedChangeDetails();
+        if ( _pdfFocused )
+        {
+            UpdateDocumentStatus();
         }
     }
 

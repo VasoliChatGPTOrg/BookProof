@@ -217,26 +217,18 @@ public sealed partial class StudioWindow
 
     private void AttachDocumentTabOrdering( TabItem tab, DocumentLocation location )
     {
-        var left = new MenuItem
+        AttachDocumentTabMoveMenu( tab, location );
+        if ( tab.Header is Control handle )
         {
-            Header = UiText.MoveTabLeft,
-            InputGesture = new KeyGesture( Key.PageUp, KeyModifiers.Control | KeyModifiers.Shift )
-        };
-        var right = new MenuItem
-        {
-            Header = UiText.MoveTabRight,
-            InputGesture = new KeyGesture( Key.PageDown, KeyModifiers.Control | KeyModifiers.Shift )
-        };
-        left.Click += async ( _, _ ) =>
-        {
-            DocumentTabActionTask = MoveDocumentTabAsync( location, - 1 );
-            await DocumentTabActionTask;
-        };
-        right.Click += async ( _, _ ) =>
-        {
-            DocumentTabActionTask = MoveDocumentTabAsync( location, 1 );
-            await DocumentTabActionTask;
-        };
+            AttachDocumentTabDrag( tab, location, handle );
+        }
+    }
+
+    /// <summary>Move Left/Right items stay enabled only while the tab can move and no file write or close is running.</summary>
+    private void AttachDocumentTabMoveMenu( TabItem tab, DocumentLocation location )
+    {
+        var left = MoveItem( UiText.MoveTabLeft, Key.PageUp, - 1 );
+        var right = MoveItem( UiText.MoveTabRight, Key.PageDown, 1 );
         tab.ContextMenu!.Items.Add( new Separator() );
         tab.ContextMenu.Items.Add( left );
         tab.ContextMenu.Items.Add( right );
@@ -247,8 +239,26 @@ public sealed partial class StudioWindow
             left.IsEnabled = !FileWriteInProgress && !_closingDocument && index > 0;
             right.IsEnabled = !FileWriteInProgress && !_closingDocument && index >= 0 && index < paths.Count - 1;
         };
-        if ( tab.Header is not Control handle )
-            return;
+
+        MenuItem MoveItem( string header, Key key, int direction )
+        {
+            var item = new MenuItem
+            {
+                Header = header,
+                InputGesture = new KeyGesture( key, KeyModifiers.Control | KeyModifiers.Shift )
+            };
+            item.Click += async ( _, _ ) =>
+            {
+                DocumentTabActionTask = MoveDocumentTabAsync( location, direction );
+                await DocumentTabActionTask;
+            };
+            return item;
+        }
+    }
+
+    /// <summary>A click opens the tab; a drag past the threshold that ends inside the tab strip reorders it.</summary>
+    private void AttachDocumentTabDrag( TabItem tab, DocumentLocation location, Control handle )
+    {
         Point? start = null;
         var dragging = false;
         handle.PointerPressed += ( _, e ) =>
@@ -274,9 +284,7 @@ public sealed partial class StudioWindow
                 return;
             var moved = dragging;
             var point = e.GetPosition( DocumentTabs );
-            start = null;
-            dragging = false;
-            tab.Classes.Remove( "studio-tab-dragging" );
+            EndDrag();
             e.Pointer.Capture( null );
             e.Handled = true;
             if ( !moved )
@@ -287,22 +295,30 @@ public sealed partial class StudioWindow
             }
             if ( !new Rect( DocumentTabs.Bounds.Size ).Contains( point ) )
                 return;
-            var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
-            var old = Array.IndexOf( tabs, tab );
-            var insertion = tabs.TakeWhile( item => item.TranslatePoint( new( item.Bounds.Width / 2, 0 ), DocumentTabs ) is not { } center || point.X > center.X ).Count();
-            if ( insertion > old )
-            {
-                insertion --;
-            }
-
-            DocumentTabActionTask = ReorderDocumentTabAsync( location, Math.Clamp( insertion, 0, tabs.Length - 1 ) );
+            DocumentTabActionTask = ReorderDocumentTabAsync( location, DocumentTabDropIndex( tab, point ) );
             await DocumentTabActionTask;
         };
-        handle.PointerCaptureLost += ( _, _ ) =>
+        handle.PointerCaptureLost += ( _, _ ) => EndDrag();
+
+        void EndDrag()
         {
             start = null;
             dragging = false;
             tab.Classes.Remove( "studio-tab-dragging" );
-        };
+        }
+    }
+
+    /// <summary>The drop lands before the first tab whose center lies right of the pointer, not counting the dragged tab.</summary>
+    private int DocumentTabDropIndex( TabItem tab, Point point )
+    {
+        var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
+        var old = Array.IndexOf( tabs, tab );
+        var insertion = tabs.TakeWhile( item => item.TranslatePoint( new( item.Bounds.Width / 2, 0 ), DocumentTabs ) is not { } center || point.X > center.X ).Count();
+        if ( insertion > old )
+        {
+            insertion --;
+        }
+
+        return Math.Clamp( insertion, 0, tabs.Length - 1 );
     }
 }

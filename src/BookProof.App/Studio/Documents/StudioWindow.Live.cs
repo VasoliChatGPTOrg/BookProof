@@ -287,13 +287,25 @@ public sealed partial class StudioWindow
         AttachSourceCompletion( source, buffer );
         AttachSourceNavigation( source, buffer );
         source.Tag = new DocumentLocation( buffer.Side, buffer.Path );
+        DescribeCodeEditor( source, buffer );
+        RestoreCodeSelection( buffer, source, state );
+        Views[ buffer.Side ].Editors[ buffer.Path ] = source;
+        AttachCodeActivation( source, buffer );
+        AttachCodeDraftSync( source, buffer, state );
+        return source;
+    }
+
+    private static void DescribeCodeEditor( NativeCodeEditor source, SourceBuffer buffer )
+    {
         var sourceName = UiText.Format( UiText.SourceEditorIdentity, SideCaption( buffer.Side ), buffer.Path, buffer.ReadOnly ? UiText.ReadOnly : UiText.EditableDraft );
         Avalonia.Automation.AutomationProperties.SetName( source, sourceName );
         Avalonia.Automation.AutomationProperties.SetName( source.TextArea, sourceName );
         Avalonia.Automation.AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? UiText.ReadOnlyCodeHelpPrefix : "" ) + UiText.ResourceEditingHelp );
-        RestoreCodeSelection( buffer, source, state );
-        Views[ buffer.Side ].Editors[ buffer.Path ] = source;
-        var syncing = false;
+    }
+
+    /// <summary>Focusing a Code surface activates its subview and paragraph; scrolling queues a viewport reading.</summary>
+    private void AttachCodeActivation( NativeCodeEditor source, SourceBuffer buffer )
+    {
         source.TextArea.GotFocus += ( _, _ ) =>
         {
             if ( _rendering || !Views.IsCurrent( buffer, source ) )
@@ -302,6 +314,12 @@ public sealed partial class StudioWindow
             SelectCodeParagraph( buffer, source.CaretOffset );
         };
         source.TextArea.TextView.ScrollOffsetChanged += ( _, _ ) => QueueViewportReading( buffer.Side, EditorView.Code );
+    }
+
+    /// <summary>Keeps the Code surface and its draft equal in both directions and publishes the selection after either changes.</summary>
+    private void AttachCodeDraftSync( NativeCodeEditor source, SourceBuffer buffer, DocumentViewState state )
+    {
+        var syncing = false;
         void SelectionChanged( object? sender, EventArgs args )
         {
             if ( syncing || _rendering || _restoringLocations || !Views.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
@@ -350,7 +368,6 @@ public sealed partial class StudioWindow
                 UpdateDocumentStatus();
             }
         }
-        return source;
     }
 
     private Control LiveCodeDocuments( SourceBuffer[] buffers )
