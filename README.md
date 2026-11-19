@@ -18,7 +18,7 @@ dotnet run --project src/BookProof.App
 dotnet run --project src/BookProof.App -- --demo
 ```
 
-Before committing C#, run `python3 scripts/format_code.py` (add `--write` to fix).
+GitHub checks C# formatting with `python3 scripts/format_code.py` (`--write` applies fixes).
 Short array/collection initializers may stay inline; prefer `List<int> lines = [ 0 ];`
 when the target type is clear. Executable blocks retain the repository brace policy.
 Measure cleanup with `python3 scripts/measure_codebase.py --baseline 9c505b3`;
@@ -90,10 +90,10 @@ extract to the runtime bundle cache. Linux needs X11/XWayland, fontconfig and X1
 libraries. macOS packages are unsigned/unnotarized. Extract the whole Linux/macOS
 archive; launch the app or launcher, optionally with `--demo`.
 
-Actions → Build desktop apps → successful main run → Artifacts provides downloads.
-GitHub wraps artifacts in ZIP even when their payload is one EXE; tagged Releases
-provide direct EXEs. The workflow finishes its active run and coalesces newer
-pushes into the newest pending run. All jobs use the same immutable commit.
+Download the verified packages from [GitHub Releases](https://github.com/VasoliChatGPTOrg/BookProof/releases/latest).
+Each successful main build publishes direct Windows EXEs and Linux/macOS archives.
+GitHub finishes the active build and coalesces subsequent pushes into the newest
+pending run. The release links to the exact build and commit.
 See [CI/packages/versioning/quota](docs/CI-ARTIFACTS.md) and
 [VMware guest runners](docs/SELF-HOSTED-RUNNERS.md).
 
@@ -120,7 +120,7 @@ There is no web-server/Electron wrapper. Dependencies and bundled font licenses 
 listed in [third-party notices](THIRD-PARTY-NOTICES.md).
 
 Read [AGENTS.md](AGENTS.md), [new-chat/runner handoff](docs/RUNNER-HANDOFF.md) and
-[current verification checkpoint](docs/design/LOOP-STATUS.md). The handoff contains
-the full local verification commands. Core tests optionally accept an external
+[current verification checkpoint](docs/design/LOOP-STATUS.md). The handoff describes
+the GitHub verification and release workflow. Core tests optionally accept an external
 book: `dotnet run --project tests/BookProof.Tests -- /path/to/Kant.epub`; it is not
 bundled. Native GUI tests use Avalonia Headless with real Skia drawing/fonts.

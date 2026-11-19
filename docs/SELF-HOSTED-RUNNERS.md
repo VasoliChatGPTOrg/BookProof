@@ -101,19 +101,11 @@ for the application/tests. The provisioning script installs both. Existing guest
 must add SDK 11.0.100 before running the updated workflow; keep both on the guest,
 never install runner tooling on the Windows host.
 
-Self-hosted execution does not eliminate GitHub's separate artifact storage quota.
-This mode preserves downloads outside the checkout in each guest instead of
-uploading Actions artifacts or publishing a tag release:
+The guests retain the versioned packages used to publish the GitHub Release.
 
 - Windows: `C:\Builds\BookProof\<four-part-version>\<runtime>`.
 - Linux/macOS: `/srv/builds/BookProof/<four-part-version>/<runtime>`.
 
-The job summary gives the exact local path. Manage older local build folders to
-retain free guest disk space. A green self-hosted run confirms tests, publishing,
-packaging and native dependency checks; it does not claim a GitHub download was
-uploaded. To resume automatic GitHub artifacts/tag releases, return to hosted mode
-when its storage/billing constraints have been resolved.
-
-The runner services start when their guests boot; the host must be awake and both
-VMs running for jobs to execute. After a host restart, use Workstation Pro to start
-the VMs again or configure its VM autostart separately.
+The release jobs read these files from the same Windows and Linux guests and
+upload them directly. The job summaries link to the published release. Local
+copies can be removed after publication. [Release and retention policy](CI-ARTIFACTS.md)
