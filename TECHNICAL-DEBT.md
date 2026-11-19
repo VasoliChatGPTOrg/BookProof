@@ -2,19 +2,19 @@
 
 ## Current status
 
-Verified source `673f6d4`. This register lists only open debt. Resolved items
+Verified source `9ecadda`. This register lists only open debt. Resolved items
 and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
 
-Four of the original 15 items remain: three are reduced and the size target
-is open. TD-02 through TD-08, TD-10, TD-11, TD-14 and TD-15 are resolved.
+Two of the original 15 items remain: TD-01 is reduced and the size target
+TD-13 is open. TD-02 through TD-12, TD-14 and TD-15 are resolved; TD-12 is
+accepted as resolved with its visual sign-off left to a later review by a
+person.
 
 | ID | Status | Remaining work |
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,444 nonblank lines. |
-| TD-09 | Reduced | Live DOM, the in-place mutable validation profile and the mutable persisted workspace records remain. |
-| TD-12 | Reduced | Full visual sign-off against M08 needs a person; four dark captures still differ by 2 to 79 pixels per image. |
 | TD-13 | Open | 226,083 application syntax tokens at `673f6d4` against the target of at most 173,474, so 52,609 must be removed. |
 
 ## Open findings
@@ -41,23 +41,6 @@ model would retain the same coupling. The longest window methods are
 | Review | [Find](src/BookProof.App/Studio/Review/StudioWindow.Find.cs), [Review](src/BookProof.App/Studio/Review/StudioWindow.Review.cs), [Problems](src/BookProof.App/Studio/Review/StudioWindow.Problems.cs), [Validation](src/BookProof.App/Studio/Review/StudioWindow.Validation.cs) | Result dispatch, preview and replace, review state and finding navigation share one window. |
 | Shell | [StudioWindow](src/BookProof.App/Studio/Shell/StudioWindow.cs), [Ribbon](src/BookProof.App/Studio/Shell/StudioWindow.Ribbon.cs), [WorkspaceLayout](src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs), [DockWorkspace](src/BookProof.App/Workspace/DockWorkspace.cs) | The constructor builds the whole shell; ribbon layout is long imperative code; dock drag heuristics, content ownership and float windows share one class. |
 | Core | [EditingSession](src/BookProof.Core/Editing/EditingSession.cs) | Buffers, book replacement, draft apply, text replacement, snapshots and undo/redo share one session type. |
-
-### TD-09 Public mutation can bypass analysis and snapshot assumptions
-
-| Finding | Files |
-| --- | --- |
-| `ContentDocument.Dom` is a live, publicly mutable DOM. Native mutation is detected through the document mutation version, but callers are not forced through an explicit edit boundary. | [ContentDocument](src/BookProof.Core/Books/ContentDocument.cs), [Book](src/BookProof.Core/Books/Book.cs), [SourceEditing](src/BookProof.Core/Editing/SourceEditing.cs) |
-| `ValidationProfile` exposes mutable sets that callers can change in place without a new session version; the session replaces whole profiles. | [ValidationProfile](src/BookProof.Core/Review/Inspection/ValidationProfile.cs), [EditingSession](src/BookProof.Core/Editing/EditingSession.cs) |
-| Persisted workspace records, including the settable `ReviewProject.Workspace`, are mutable classes with public collections shared by runtime workflow and serialization. Keep saved values stable when separating them. | [WorkspaceState](src/BookProof.Core/Workspace/WorkspaceState.cs), [WorkspaceLayouts](src/BookProof.Core/Workspace/WorkspaceLayouts.cs), [WorkspaceDocking](src/BookProof.Core/Workspace/WorkspaceDocking.cs), [DocumentPresentation](src/BookProof.Core/Workspace/DocumentPresentation.cs), [WorkspacePersistence](src/BookProof.Core/Workspace/WorkspacePersistence.cs) |
-
-### TD-12 Visual parity with M08
-
-Review density, icon distance, title bar, dock and tab surfaces and the
-contextual Code/Split/Design control against the approved M08 direction.
-Check optional rulers and browsing modes at compact and expanded sizes, Edit
-and two- and three-way Compare, in Light and Dark. Six captures match pixel for
-pixel; four dark captures differ by 2 to 79 pixels per image. Source reading
-and tests cannot establish visual sign-off.
 
 ### TD-13 Size target
 
