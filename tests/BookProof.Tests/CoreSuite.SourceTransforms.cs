@@ -132,7 +132,7 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
-        await Test( "PDF rectangles verifications anchors offset and comparison options change only through the session and each change advances its version",
+        await Test( "PDF scans rectangles verifications anchors offset and comparison options change only through the session and each edit advances its version",
             () =>
         {
             var hash = new string( 'A', 64 );
@@ -171,9 +171,13 @@ internal sealed partial class CoreSuite
             session.SetPdfRegion( PdfReferenceRegion.Default( hash, 1 ) );
             session.RecordPdfVerification( proof );
             session.CalibratePdfPage( marker, 4 );
+            session.ShowPdfPage( 5 );
             version = session.ChangeVersion;
-            session.ResetPdfAlignment();
-            Check( session.Project.PdfRegions.Count == 0 && session.Project.PdfVerifications.Count == 0 && session.Project.PageMapping is { Offset: 0, Anchors.Count: 0 } && session.ChangeVersion == version );
+            session.ReplacePdf( [ 1, 2 ], "kept.pdf", 3, preserveAlignment: true, markChanged: false );
+            Check( session.Project is { PdfPage: 3, PdfName: "kept.pdf", PdfRegions.Count: 1, PdfVerifications.Count: 1 } && session.ChangeVersion == version );
+            session.ReplacePdf( [ 3 ], "new.pdf", 9, preserveAlignment: false );
+            Check( session.Project.PdfRegions.Count == 0 && session.Project.PdfVerifications.Count == 0 && session.Project.PageMapping is { Offset: 0, Anchors.Count: 0 } );
+            Check( session.Project is { PdfPage: 1, PdfName: "new.pdf" } && session.Project.PdfContent.SequenceEqual( new byte[] { 3 } ) && session.ChangeVersion == version + 1 );
             return Task.CompletedTask;
         } );
         await Test( "Safe source formatting preserves mixed text opaque XML sections and selection offsets",

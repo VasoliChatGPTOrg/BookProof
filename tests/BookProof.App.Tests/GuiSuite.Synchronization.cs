@@ -33,7 +33,7 @@ internal sealed partial class GuiSuite
             Pump( studio.FollowLivePdfAsync() );
             Check( studio.Session.Project.PdfPage == page, "An excluded revision initiated PDF movement" );
             Execute( studio, "sync-books" );
-            studio.Session.Project.PdfPage = 1;
+            studio.Session.ShowPdfPage( 1 );
             Pump( studio.FollowLivePdfAsync() );
             Check( studio.Session.Project.PdfPage == 1, "Excluded PDF moved" );
             Execute( studio, "two-way" );
@@ -126,19 +126,19 @@ internal sealed partial class GuiSuite
                 var leader = studio.Views[ leaderSide ].Editors[ leaderSide == BookSide.Original ? "original.html" : "book.xhtml" ];
                 leader.TextArea.Focus();
                 leader.CaretOffset = leader.Text.IndexOf( "The original contains", StringComparison.Ordinal ) + 4;
-                studio.Session.Project.PdfPage = 1;
+                studio.Session.ShowPdfPage( 1 );
                 Execute( studio, "sync-now" );
                 Check( studio.Session.Project.PdfPage == 2, studio.GlobalStatus.Text! );
                 Check( ReferenceEquals( excluded, studio.Views[ excludedSide ].Editors[ ( ( DocumentLocation ) excluded.Tag! ).Path ] ) && studio.State.ViewFor( excludedSide, ( ( DocumentLocation ) excluded.Tag! ).Path ).Position == before && leader.IsKeyboardFocusWithin );
                 studio.ActivatePdfSource();
-                studio.Session.Project.PdfPage = 1;
+                studio.Session.ShowPdfPage( 1 );
                 Execute( studio, "sync-now" );
                 Check( studio.State.ViewFor( leaderSide, ( ( DocumentLocation ) leader.Tag! ).Path ).Position?.BlockIndex is not null, studio.GlobalStatus.Text! );
                 Check( studio.State.ViewFor( excludedSide, ( ( DocumentLocation ) excluded.Tag! ).Path ).Position == before && studio.State.PdfFocused );
             }
             Execute( studio, "sync-all" );
             studio.ActivatePdfSource();
-            studio.Session.Project.PdfPage = 2;
+            studio.Session.ShowPdfPage( 2 );
             Execute( studio, "sync-now" );
             Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position?.BlockIndex is not null && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex is not null );
             studio.CloseTestSession();

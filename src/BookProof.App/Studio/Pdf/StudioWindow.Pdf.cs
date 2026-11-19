@@ -54,20 +54,13 @@ public sealed partial class StudioWindow
         PdfRenderer.Bind( bytes );
         _livePdfCount = count;
         _livePdfIdentity = identity;
-        Session.Project.PdfContent = bytes;
-        Session.Project.PdfName = name;
         _livePdfSourcePath = sourcePath;
-        Session.Project.PdfPage = preserveMapping ? Math.Clamp( Session.Project.PdfPage, 1, count ) : 1;
         if ( !preserveMapping )
         {
-            Session.ResetPdfAlignment();
             State.PdfView = new();
         }
 
-        if ( markDirty )
-        {
-            Session.Touch();
-        }
+        Session.ReplacePdf( bytes, name, count, preserveMapping, markDirty );
 
         _restoringPdf = true;
         try
@@ -414,7 +407,7 @@ public sealed partial class StudioWindow
         var page = Math.Clamp( requested, 1, _livePdfCount );
         if ( page == Session.Project.PdfPage )
             return;
-        Session.Project.PdfPage = page;
+        Session.ShowPdfPage( page );
         Session.Touch();
         if ( synchronize )
         {
@@ -524,7 +517,7 @@ public sealed partial class StudioWindow
         QueuePositionStatus();
         if ( !resolved.HasValue || resolved > _livePdfCount || !allowNavigation || _pdfCalibrationKey is not null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( ActiveSyncPane ) || _pdfFocused || Session.Project.PdfPage == resolved )
             return;
-        Session.Project.PdfPage = resolved.Value;
+        Session.ShowPdfPage( resolved.Value );
         try
         {
             await RenderLivePdfAsync();

@@ -142,7 +142,7 @@ public sealed partial class StudioWindow
                 {
                     if ( page != Session.Project.PdfPage )
                     {
-                        Session.Project.PdfPage = page.Value;
+                        Session.ShowPdfPage( page.Value );
                         await RenderLivePdfAsync();
                     }
                 }

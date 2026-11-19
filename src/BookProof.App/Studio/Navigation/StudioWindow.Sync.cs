@@ -280,7 +280,7 @@ public sealed partial class StudioWindow
             ApplySyncTargets( targets, fraction, reading, messages );
             if ( pdfPage is { } page && page != Session.Project.PdfPage )
             {
-                Session.Project.PdfPage = page;
+                Session.ShowPdfPage( page );
                 await RenderLivePdfAsync();
             }
             if ( ct.IsCancellationRequested || !operation.IsCurrent )

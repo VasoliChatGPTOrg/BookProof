@@ -45,6 +45,24 @@ public sealed partial class EditingSession
         return TouchIf( removed );
     }
 
-    /// <summary>Drops calibration, rectangles and verifications of a replaced scan; the caller decides whether replacing it dirties the project.</summary>
-    public void ResetPdfAlignment() => Project.ResetPdfAlignment();
+    /// <summary>
+    /// Installs scan bytes. A new scan starts on page one without calibration, rectangles or verifications; a restored
+    /// scan keeps them and clamps the saved page. Restoring a saved project leaves the session unchanged.
+    /// </summary>
+    public void ReplacePdf( ImmutableArray<byte> content, string? name, int pageCount, bool preserveAlignment, bool markChanged = true )
+    {
+        Project.ReplacePdf( content, name, preserveAlignment ? Math.Clamp( Project.PdfPage, 1, pageCount ) : 1 );
+        if ( !preserveAlignment )
+        {
+            Project.ResetPdfAlignment();
+        }
+
+        if ( markChanged )
+        {
+            Touch();
+        }
+    }
+
+    /// <summary>Moves the saved scan page. Navigation is view state, so the session version stays unchanged.</summary>
+    public void ShowPdfPage( int page ) => Project.ShowPdfPage( page );
 }

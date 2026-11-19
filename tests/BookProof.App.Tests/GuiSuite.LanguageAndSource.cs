@@ -664,8 +664,11 @@ internal sealed partial class GuiSuite
                 }
                 Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor.SelectionStart == 8 && editor.SelectionLength == 3 && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
             }
-            candidate.PdfContent = [ 1, 2, 3 ];
-            Pump( candidate.SaveAsync( path ) );
+            Pump( new ReviewProject
+            {
+                After = candidate.After,
+                PdfContent = [ 1, 2, 3 ]
+            }.SaveAsync( path ) );
             rejected = false;
             try
             {
@@ -676,7 +679,6 @@ internal sealed partial class GuiSuite
                 rejected = true;
             }
             Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && buffer.Draft == draft );
-            candidate.PdfContent = default;
             Pump( candidate.SaveAsync( path ) );
             studio.ConfirmChoiceOverride = () =>
                     {

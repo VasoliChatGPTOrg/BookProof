@@ -440,7 +440,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
-            studio.Session.Project.PdfPage = 1;
+            studio.Session.ShowPdfPage( 1 );
             using var gate = new ManualResetEventSlim();
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             studio.PdfRenderer.Dispose();

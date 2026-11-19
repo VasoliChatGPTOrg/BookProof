@@ -10,6 +10,9 @@ public sealed partial class ReviewProject
     private readonly Dictionary<string, ImmutableArray<byte>> _additionalEntries = new( StringComparer.Ordinal );
     private ImmutableArray<PdfVerification> _pdfVerifications = [];
     private ImmutableArray<PdfReferenceRegion> _pdfRegions = [];
+    private ImmutableArray<byte> _pdfContent;
+    private string? _pdfName;
+    private int _pdfPage = 1;
     private PageMapping _pageMapping = new();
     private CompareOptions _options = new();
     private ImmutableHashSet<string> _reviewed = [];
@@ -32,7 +35,13 @@ public sealed partial class ReviewProject
 
     public Book? Before { get; set; }
     public Book? After { get; set; }
-    public ImmutableArray<byte> PdfContent { get; set; }
+    /// <summary>Scan bytes. EditingSession owns replacing the scan together with its alignment.</summary>
+    public ImmutableArray<byte> PdfContent
+    {
+        get => _pdfContent;
+        init => _pdfContent = value;
+    }
+
 
     /// <summary>Manual PDF verifications. EditingSession owns later changes so each one advances the project version.</summary>
     public IReadOnlyList<PdfVerification> PdfVerifications
@@ -48,8 +57,19 @@ public sealed partial class ReviewProject
         init => _pdfRegions = [ .. value ];
     }
 
-    public string? PdfName { get; set; }
-    public int PdfPage { get; set; } = 1;
+    public string? PdfName
+    {
+        get => _pdfName;
+        init => _pdfName = value;
+    }
+
+    /// <summary>Saved scan page. EditingSession moves it as view state without advancing the version.</summary>
+    public int PdfPage
+    {
+        get => _pdfPage;
+        init => _pdfPage = value;
+    }
+
     /// <summary>PDF page calibration. EditingSession owns replacing it and changing its offset and anchors.</summary>
     public PageMapping PageMapping
     {
@@ -98,6 +118,15 @@ public sealed partial class ReviewProject
     }
 
     internal void ResetPageMapping() => _pageMapping = new();
+
+    internal void ReplacePdf( ImmutableArray<byte> content, string? name, int page )
+    {
+        _pdfContent = content;
+        _pdfName = name;
+        _pdfPage = page;
+    }
+
+    internal void ShowPdfPage( int page ) => _pdfPage = page;
 
     internal void SetReviewed( string fingerprint, bool reviewed ) => _reviewed = reviewed ? _reviewed.Add( fingerprint ) : _reviewed.Remove( fingerprint );
 

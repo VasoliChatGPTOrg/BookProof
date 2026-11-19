@@ -23,7 +23,7 @@ internal sealed partial class CoreSuite
 
                 var saving = project.SaveAsync( path );
                 project.Before = null;
-                project.PdfContent = [ 4, 5, 6 ];
+                new EditingSession( project ).ReplacePdf( [ 4, 5, 6 ], null, 1, preserveAlignment: false );
                 await saving;
 
                 var restored = await ReviewProject.LoadAsync( path );

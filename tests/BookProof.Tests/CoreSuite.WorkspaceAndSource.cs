@@ -203,7 +203,7 @@ internal sealed partial class CoreSuite
             var comparison = analysis.Comparison;
             var validation = analysis.Validation;
             project.Workspace.ThreeWay = true;
-            project.PdfPage = 2;
+            new EditingSession( project ).ShowPdfPage( 2 );
             await analysis.PrepareAsync( project, 2 );
             Check( ReferenceEquals( comparison, analysis.Comparison ) && ReferenceEquals( validation, analysis.Validation ) && analysis.ComparisonRuns == 1 && analysis.ValidationRuns == 1 );
             project.After.Resources[ "unused.bin" ] = [ 1, 2, 3 ];

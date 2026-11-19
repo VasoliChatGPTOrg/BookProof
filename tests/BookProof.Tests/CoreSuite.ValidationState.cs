@@ -54,7 +54,7 @@ internal sealed partial class CoreSuite
             Check( analysis.StateFor( session ).Phase == ValidationPhase.Pending );
             Check( await analysis.PrepareAsync( session.Project, session.ChangeVersion ) );
             var version = analysis.Validation.Version;
-            session.Project.PdfPage ++;
+            session.ShowPdfPage( session.Project.PdfPage + 1 );
             session.Touch();
             Check( analysis.StateFor( session ).Phase == ValidationPhase.Current && analysis.Validation.Version == version );
 
