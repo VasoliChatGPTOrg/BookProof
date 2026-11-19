@@ -87,7 +87,8 @@ public sealed partial class StudioWindow
 
     private void UpdateComparisonFreshness() => _changesPanel.ShowCurrency( _liveComparison?.Changes.Count ?? 0,
         Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Modified ),
-        _liveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ), CurrentDraftReview );
+        _liveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
+        CurrentDraftReview );
 
     private void UpdateLiveCorrection()
     {

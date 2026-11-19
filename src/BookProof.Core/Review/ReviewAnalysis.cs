@@ -69,8 +69,16 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         var original = BookRevision.Capture( project.Before );
         var revision = BookRevision.Capture( project.After );
         var input = new AnalysisInput( project.Before is { } before ? BookSnapshot.Capture( before, ct ) : null,
-            BookSnapshot.Capture( after, ct ), project.Options, project.Profile.ToJson(), version,
-            true, true, true, Comparison, Validation, OriginalPages )
+            BookSnapshot.Capture( after, ct ),
+            project.Options,
+            project.Profile.ToJson(),
+            version,
+            true,
+            true,
+            true,
+            Comparison,
+            Validation,
+            OriginalPages )
         {
             Drafts = [ .. buffers.Select( buffer => new DraftSource( buffer.Path, buffer.Draft ) ) ]
         };

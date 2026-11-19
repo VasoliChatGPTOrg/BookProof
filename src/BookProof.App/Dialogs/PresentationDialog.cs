@@ -30,11 +30,12 @@ internal sealed class PresentationDialog : StudioDialog
         _typography = Register( "PresentationTypography", StudioControls.Choice( UiText.ProofingTypography,
             new ViewChoice<DocumentTypography>( DocumentTypography.Book, UiText.BookTypography ),
             new ViewChoice<DocumentTypography>( DocumentTypography.Proofing, UiText.NeutralProofingTypography ) ) );
-        _font = Register( "PresentationFont", StudioControls.Choice( UiText.ReadingFont,
-            new ViewChoice<ReadingFont>( ReadingFont.Book, UiText.BookFont ),
-            new ViewChoice<ReadingFont>( ReadingFont.Serif, UiText.SerifFontFamily ),
-            new ViewChoice<ReadingFont>( ReadingFont.SansSerif, UiText.SansFontFamily ),
-            new ViewChoice<ReadingFont>( ReadingFont.Monospace, UiText.MonospaceFontFamily ) ) );
+        _font = Register( "PresentationFont",
+            StudioControls.Choice( UiText.ReadingFont,
+                new ViewChoice<ReadingFont>( ReadingFont.Book, UiText.BookFont ),
+                new ViewChoice<ReadingFont>( ReadingFont.Serif, UiText.SerifFontFamily ),
+                new ViewChoice<ReadingFont>( ReadingFont.SansSerif, UiText.SansFontFamily ),
+                new ViewChoice<ReadingFont>( ReadingFont.Monospace, UiText.MonospaceFontFamily ) ) );
         form.Children.Add( Pair( UiText.ProofingTypography, _typography, UiText.ReadingFont, _font ) );
         form.Children.Add( Pair( UiText.PaperWidth,
             Number( nameof( DocumentPresentation.Width ), UiText.PaperWidth, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth ),

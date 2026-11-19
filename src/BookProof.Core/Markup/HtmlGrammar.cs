@@ -76,9 +76,21 @@ public static class HtmlGrammar
     public static ImmutableArray<string> DesignBlocks { get; } = [ .. Headings, HtmlTags.Paragraph, HtmlTags.ListItem, HtmlTags.Blockquote, HtmlTags.Preformatted, HtmlTags.TableCell, HtmlTags.TableHeader, HtmlTags.FigureCaption ];
     public static ImmutableArray<string> StyleBlocks { get; } = [ .. Paragraphs, HtmlTags.Blockquote ];
     public static FrozenSet<string> DesignExcludedContainers { get; } = Set( [ HtmlTags.Script, HtmlTags.Style, HtmlTags.Template ] );
-    public static FrozenSet<string> DesignSupportedElements { get; } = Set( [ .. Phrasing, .. FlowContainers, .. DesignBlocks,
-        HtmlTags.Body, HtmlTags.Main, HtmlTags.Table, HtmlTags.TableHead, HtmlTags.TableBody, HtmlTags.TableFoot,
-        HtmlTags.TableRow, HtmlTags.Caption, HtmlTags.DescriptionList, HtmlTags.OrderedList, HtmlTags.UnorderedList, HtmlTags.HorizontalRule ] );
+    public static FrozenSet<string> DesignSupportedElements { get; } = Set( [ .. Phrasing,
+        .. FlowContainers,
+        .. DesignBlocks,
+        HtmlTags.Body,
+        HtmlTags.Main,
+        HtmlTags.Table,
+        HtmlTags.TableHead,
+        HtmlTags.TableBody,
+        HtmlTags.TableFoot,
+        HtmlTags.TableRow,
+        HtmlTags.Caption,
+        HtmlTags.DescriptionList,
+        HtmlTags.OrderedList,
+        HtmlTags.UnorderedList,
+        HtmlTags.HorizontalRule ] );
     public static FrozenSet<string> ProjectionExcludedContainers { get; } = Set( [ .. DesignExcludedContainers, HtmlTags.Head, HtmlTags.Noscript ] );
     public static FrozenSet<string> BoldElements { get; } = Set( [ HtmlTags.Bold, HtmlTags.Strong ] );
     public static FrozenSet<string> ItalicElements { get; } = Set( [ HtmlTags.Italic, HtmlTags.Emphasis, HtmlTags.Cite ] );

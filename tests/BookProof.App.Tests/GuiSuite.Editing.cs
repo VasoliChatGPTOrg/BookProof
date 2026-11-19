@@ -748,7 +748,8 @@ internal sealed partial class GuiSuite
                 FitToPane = false,
                 Typography = DocumentTypography.Proofing,
                 Font = ReadingFont.Monospace
-            }, 1.4 ) );
+            },
+                1.4 ) );
             Execute( studio, "document-view-preferences", "ruler", "paper-theme", "theme-dark", "entire-epub", "continuous" );
             var after = Path.Combine( temp, "after-presentation.epub" );
             Pump( studio.ExportRevisionToAsync( after ) );
