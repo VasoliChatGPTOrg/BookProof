@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 
@@ -120,11 +121,13 @@ internal sealed partial class GuiSuite
         {
             const string path = "book.xhtml";
             const string word = "error";
+            const string wordId = "word";
             const string replacement = "грешка";
+            const string markup = """<strong id="issue">OCR <em id="word">error</em></strong>""";
             var original = NavigationBook();
             var originalBytes = Snapshot( original );
             var revision = NavigationBook();
-            var source = revision.GetDocumentSource( path ).Replace( "OCR error", "<strong id=\"issue\">OCR <em id=\"word\">error</em></strong>" );
+            var source = revision.GetDocumentSource( path ).Replace( "OCR error", markup );
             Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
@@ -150,17 +153,26 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, path );
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Revision ].Editors[ path ];
-            Check( code.Text == buffer.Draft && code.Text.Contains( $"<em id=\"word\">{replacement}</em>" ), "Code lost the edit or its inline markup" );
+            Check( code.Text == buffer.Draft, "Code did not show the current draft" );
+            var emphasis = XName.Get( HtmlTags.Emphasis, XmlNamespaces.Xhtml );
+            var editedWord = XDocument.Parse( code.Text )
+                .Descendants( emphasis )
+                .SingleOrDefault( element => ( string? ) element.Attribute( MarkupAttributes.Id ) == wordId );
+            Check( editedWord?.Value == replacement, "The edited word lost its emphasis in XHTML" );
+
             Execute( studio, "view-design" );
-            Check( Paragraph( replacement ).Display.Inlines!.OfType<Run>().Any( run => run.Text == replacement && run.FontWeight == FontWeight.Bold && run.FontStyle == FontStyle.Italic ) );
+            var displayedWord = Paragraph( replacement ).Display.Inlines!.OfType<Run>().SingleOrDefault( run => run.Text == replacement );
+            Check( displayedWord is { FontWeight: FontWeight.Bold, FontStyle: FontStyle.Italic }, "Design lost the edited word's typography" );
 
             var destination = Path.Combine( temp, "rich-design.epub" );
             Pump( studio.ExportRevisionToAsync( destination ) );
             var reading = Book.LoadAsync( destination );
             Pump( reading );
             var content = reading.GetAwaiter().GetResult().FindDocument( path )!.Dom;
-            Check( content.GetElementById( "word" ) is { LocalName: "em", TextContent: replacement, ParentElement.Id: "issue" } );
-            Check( content.GetElementById( "ref1" )?.GetAttribute( "href" ) == "#note1" && content.GetElementById( "page2" ) is not null && Preserved( original, originalBytes ) );
+            Check( content.GetElementById( wordId ) is { LocalName: HtmlTags.Emphasis, TextContent: replacement, ParentElement.Id: "issue" } );
+            Check( content.GetElementById( "ref1" )?.GetAttribute( MarkupAttributes.Href ) == "#note1", "Export lost the footnote reference" );
+            Check( content.GetElementById( "page2" ) is not null, "Export lost the page marker" );
+            Check( Preserved( original, originalBytes ), "Revision editing changed the Original" );
             studio.CloseTestSession();
         } );
 

@@ -1,6 +1,8 @@
 using AngleSharp.Dom;
 using System.Runtime.CompilerServices;
+using Avalonia.Automation;
 using Avalonia.Interactivity;
+using BookProof.Core.Localization;
 
 namespace BookProof.App;
 
@@ -106,6 +108,13 @@ public sealed partial class StudioWindow
         BindDesignDisplay( document, blockIndex, element, display, refreshingDisplay );
         if ( buffer.ReadOnly || buffer.Error is not null )
             return display;
+        if ( !document.Model.CanEditBlock( element ) )
+        {
+            var help = ErrorText.DesignMarkupRequiresCodeEditing;
+            ToolTip.SetTip( display, help );
+            AutomationProperties.SetHelpText( display, help );
+            return display;
+        }
         return DesignParagraphEditor( document, blockIndex, element, display, renderer, positions, refreshingDisplay );
     }
 

@@ -13,6 +13,7 @@ public sealed class DesignDocument : IDisposable
 
     private readonly IDocument _document;
     private readonly Dictionary<int, int> _sourceEnds;
+    private readonly DesignXhtmlSource? _xhtml;
     private readonly string _source;
 
     public IReadOnlyList<IElement> Blocks { get; }
@@ -26,7 +27,7 @@ public sealed class DesignDocument : IDisposable
         {
             IsKeepingSourceReferences = true
         }, BrowsingContext.New( Configuration.Default.WithCss() ) ).ParseDocument( source );
-        _sourceEnds = ReadSourceEnds( source );
+        _sourceEnds = ReadSourceEnds( source, out _xhtml );
         Blocks = GetBlocks( _document );
         var blockStarts = Blocks.Select( b => b.SourceReference?.Position.Index ?? source.Length ).ToArray();
         for ( var blockIndex = 0; blockIndex < Blocks.Count; blockIndex ++ )
@@ -69,6 +70,9 @@ public sealed class DesignDocument : IDisposable
     {
         get
         {
+            if ( _xhtml is not null )
+                return _xhtml.Source;
+
             using var clone = ( IDocument ) _document.Clone( true );
             foreach ( var style in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
             {
@@ -245,11 +249,17 @@ public sealed class DesignDocument : IDisposable
         return value == entity ? ( 1, 1 ) : ( entity.Length, value.Length );
     }
 
-    private static Dictionary<int, int> ReadSourceEnds( string source )
+    private static Dictionary<int, int> ReadSourceEnds( string source, out DesignXhtmlSource? xhtml )
     {
+        xhtml = null;
         try
         {
-            return SourceXml.Read( source ).ToDictionary( element => element.Start, element => element.End );
+            var elements = SourceXml.Read( source ).ToArray();
+            if ( elements.LastOrDefault() is { Local: HtmlTags.Html, Namespace: XmlNamespaces.Xhtml, Depth: 0 } )
+            {
+                xhtml = new( source, elements );
+            }
+            return elements.ToDictionary( element => element.Start, element => element.End );
         }
         catch ( XmlException )
         {
@@ -275,6 +285,8 @@ public sealed class DesignDocument : IDisposable
         }
     }
 
+    public bool CanEditBlock( IElement element ) => _xhtml?.CanEdit( element ) != false;
+
     public void ReplaceBlockText( IElement element, string value )
     {
         var nodes = TextNodes( element ).ToArray();
@@ -295,9 +307,15 @@ public sealed class DesignDocument : IDisposable
         var inserted = value.Substring( prefix, value.Length - prefix - suffix );
         if ( removed == 0 && inserted.Length == 0 )
             return;
+        if ( !CanEditBlock( element ) )
+        {
+            throw new InvalidOperationException( ErrorText.DesignMarkupRequiresCodeEditing );
+        }
         if ( nodes.Length == 0 )
         {
-            element.AppendChild( _document.CreateTextNode( value ) );
+            var text = _document.CreateTextNode( "" );
+            SetText( text, value );
+            element.AppendChild( text );
             return;
         }
         var offset = 0;
@@ -307,17 +325,23 @@ public sealed class DesignDocument : IDisposable
             var length = node.Data.Length;
             if ( removed == 0 && first && offset <= prefix && prefix <= offset + length )
             {
-                node.Data = node.Data.Insert( prefix - offset, inserted );
+                SetText( node, node.Data.Insert( prefix - offset, inserted ) );
                 first = false;
             }
             else if ( removed > 0 && offset < prefix + removed && offset + length > prefix )
             {
                 var start = Math.Max( 0, prefix - offset );
                 var end = Math.Min( length, prefix + removed - offset );
-                node.Data = node.Data[ .. start ] + ( first ? inserted : "" ) + node.Data[ end .. ];
+                SetText( node, node.Data[ .. start ] + ( first ? inserted : "" ) + node.Data[ end .. ] );
                 first = false;
             }
             offset += length;
+        }
+
+        void SetText( IText node, string text )
+        {
+            _xhtml?.SetText( element, node, text );
+            node.Data = text;
         }
     }
 

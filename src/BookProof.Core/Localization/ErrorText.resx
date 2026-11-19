@@ -117,6 +117,9 @@
   <data name="CssBlockFold" xml:space="preserve">
     <value>CSS block</value>
   </data>
+  <data name="DesignMarkupRequiresCodeEditing" xml:space="preserve">
+    <value>Edit this paragraph in Code to preserve its XHTML markup.</value>
+  </data>
   <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
     <value>Document exceeds the 64 MiB limit.</value>
   </data>

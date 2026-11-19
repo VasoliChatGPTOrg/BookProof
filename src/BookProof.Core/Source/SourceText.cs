@@ -34,6 +34,13 @@ internal static class SourceText
 
     internal static string ApplyEdits( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
     {
+        var updated = Splice( source, ordered, cancellationToken );
+        SourceBuffer.ValidateXhtml( updated );
+        return updated;
+    }
+
+    internal static string Splice( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
+    {
         cancellationToken.ThrowIfCancellationRequested();
         var result = new StringBuilder( source.Length );
         var consumed = 0;
@@ -44,9 +51,7 @@ internal static class SourceText
             consumed = start + length;
         }
         result.Append( source.AsSpan( consumed ) );
-        var updated = result.ToString();
-        SourceBuffer.ValidateXhtml( updated );
-        return updated;
+        return result.ToString();
     }
 
     internal static XmlReader ReadXml( string source ) => XmlReader.Create( new StringReader( source ),
