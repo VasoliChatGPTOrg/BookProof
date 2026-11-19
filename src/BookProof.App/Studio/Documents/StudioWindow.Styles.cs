@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
         var cards = new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Spacing = 4
+            Classes = { "studio-style-gallery" }
         };
         foreach ( var id in GalleryStyleIds )
         {
@@ -52,21 +52,20 @@ public sealed partial class StudioWindow
             commands.Add( ( command, button ) );
             button.Content = new StackPanel
             {
-                Spacing = 3,
+                Classes = { "studio-style-card-content" },
                 Children =
                 {
                     StyleSpecimenText( style ),
                     new TextBlock
                     {
                         Text = style.Name,
-                        FontSize = 10
+                        Classes = { "studio-style-card-name" }
                     }
                 }
             };
             button.Classes.Remove( "studio-command" );
             button.Classes.Add( "studio-style-card" );
             button.Classes.Set( "selected", _selectedStyleId == id );
-            button.MinWidth = 86;
             button.IsEnabled = Mockup || CanApplyNamedStyle();
             cards.Children.Add( button );
         }
@@ -74,8 +73,7 @@ public sealed partial class StudioWindow
         {
             ItemsSource = styles,
             SelectedItem = styles.FirstOrDefault( s => s.Id == _selectedStyleId ),
-            Width = 155,
-            MinHeight = 27,
+            Classes = { "studio-style-gallery-choice" },
             IsEnabled = Mockup || CanApplyNamedStyle()
         };
         Track( StyleChoiceCommand, choices );
@@ -94,12 +92,11 @@ public sealed partial class StudioWindow
         commands.Add( ( NewStyleCommand, create ) );
         foreach ( var button in new[] { modify, create } )
         {
-            button.MinHeight = 24;
-            button.Padding = new Thickness( 6, 1 );
+            button.Classes.Add( "studio-style-gallery-action" );
         }
         cards.Children.Add( new StackPanel
         {
-            Spacing = 2,
+            Classes = { "studio-style-gallery-actions" },
             Children = { choices, Row( modify, create ) }
         } );
         return ( cards, [ .. commands ] );

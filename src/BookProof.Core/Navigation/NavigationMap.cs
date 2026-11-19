@@ -45,8 +45,7 @@ public sealed partial class NavigationMap : IDisposable
         {
             Book = new()
             {
-                Name = input.Name,
-                OriginalBytes = []
+                Name = input.Name
             };
             foreach ( var pair in input.Resources )
             {

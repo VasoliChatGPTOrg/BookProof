@@ -269,7 +269,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var original = Sample( "revision.epub" );
-            var revision = Task.Run( () => Book.LoadBytesAsync( "changed.epub", original.OriginalBytes ) ).GetAwaiter().GetResult();
+            var revision = Task.Run( () => Book.LoadBytesAsync( "changed.epub", original.OriginalContent.ToArray() ) ).GetAwaiter().GetResult();
             var document = revision.Documents[ 0 ];
             document.Dom.QuerySelectorAll( "[role='doc-pagebreak']" ).First().Remove();
             Check( document.Dirty );

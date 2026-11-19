@@ -149,6 +149,15 @@
       <x:Double x:Key="Studio.Layout.StyleEditor.CssPreview.MinHeight">150</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditor.CssPreview.FontSize">12</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditor.PaperPreview.MinHeight">190</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Spacing">4</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Card.MinWidth">86</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Card.Spacing">3</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Card.NameFontSize">10</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Choice.Width">155</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Choice.MinHeight">27</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Actions.Spacing">2</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Action.MinHeight">24</x:Double>
+      <Thickness x:Key="Studio.Layout.StyleGallery.Action.Padding">6,1</Thickness>
       <x:Double x:Key="Studio.Layout.SourceTag.TagChoice.MinWidth">150</x:Double>
       <x:Double x:Key="Studio.Layout.PdfRegion.Label.Width">90</x:Double>
       <x:String x:Key="Studio.Layout.SourcePane.HeaderColumns">Auto,*,Auto</x:String>
@@ -424,5 +433,28 @@
   <Style Selector="Window.studio Grid.studio-correction">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Correction.Gap}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Correction.Inset}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-style-gallery">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.StyleGallery.Spacing}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-style-card">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.StyleGallery.Card.MinWidth}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-style-card-content">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.StyleGallery.Card.Spacing}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-style-card-name">
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.StyleGallery.Card.NameFontSize}" />
+  </Style>
+  <Style Selector="Window.studio ComboBox.studio-style-gallery-choice">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleGallery.Choice.Width}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.StyleGallery.Choice.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-style-gallery-actions">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.StyleGallery.Actions.Spacing}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-style-gallery-action">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.StyleGallery.Action.MinHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.StyleGallery.Action.Padding}" />
   </Style>
 </Styles>

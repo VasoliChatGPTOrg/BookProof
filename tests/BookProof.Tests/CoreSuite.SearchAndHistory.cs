@@ -428,8 +428,9 @@ internal sealed partial class CoreSuite
             Check( buffer.Draft.Contains( "Committed edit" ) && !buffer.CanUndo );
             session.UpdateDraft( buffer, buffer.Draft.Replace( "Committed edit", "Staged edit" ) );
             var staged = buffer.Draft;
-            var pending = session.ApplyDraftsAsync();
+            var ( pending, resume ) = await StartWithDeferredContinuation( () => session.ApplyDraftsAsync() );
             session.UpdateDraft( buffer, staged.Replace( "Staged edit", "Later typing" ) );
+            resume();
             await pending;
             Check( buffer.Baseline == staged && buffer.Draft.Contains( "Later typing" ) && buffer.Modified && buffer.CanUndo );
             Check( session.UndoDraft( buffer ) && buffer.Draft == staged && !buffer.Modified );
@@ -448,19 +449,7 @@ internal sealed partial class CoreSuite
             var draft = buffer.Draft.Replace( "OCR error", "Pending edit" );
             session.UpdateDraft( buffer, draft );
 
-            var context = new DeferredContinuation();
-            var previous = SynchronizationContext.Current;
-            Task apply;
-            try
-            {
-                SynchronizationContext.SetSynchronizationContext( context );
-                apply = session.ApplyDraftsAsync();
-            }
-            finally
-            {
-                SynchronizationContext.SetSynchronizationContext( previous );
-            }
-            var resume = await context.Pending.Task.WaitAsync( TimeSpan.FromSeconds( 10 ) );
+            var ( apply, resume ) = await StartWithDeferredContinuation( () => session.ApplyDraftsAsync() );
             book.Resources[ "updated.txt" ] = [ 1, 2, 3 ];
             resume();
             try
@@ -503,6 +492,27 @@ internal sealed partial class CoreSuite
             }
             Check( buffer.Draft == baseline + "<!-- 299 -->" );
         } );
+    }
+
+    private static readonly TimeSpan DeferredContinuationTimeout = TimeSpan.FromSeconds( 10 );
+
+    /// <summary>Holds the continuation after the worker stage so a test acts as the owner thread between staging and commit.</summary>
+    private static async Task<( Task Operation, Action Resume )> StartWithDeferredContinuation( Func<Task> start )
+    {
+        var context = new DeferredContinuation();
+        var previous = SynchronizationContext.Current;
+        Task operation;
+        try
+        {
+            SynchronizationContext.SetSynchronizationContext( context );
+            operation = start();
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext( previous );
+        }
+
+        return ( operation, await context.Pending.Task.WaitAsync( DeferredContinuationTimeout ) );
     }
 
     private sealed class DeferredContinuation : SynchronizationContext

@@ -527,6 +527,10 @@ internal sealed partial class GuiSuite
             Check( cards.Length == 1 && studio.Commands[ "apply-style-choice" ].All( gallery.Contains ), "Replaced gallery controls stayed registered as commands" );
             Check( cards.All( card => ( ( StackPanel ) card.Content! ).Children.OfType<TextBlock>().First() is { FontWeight: var weight, FontStyle: var style } && weight == Avalonia.Media.FontWeight.Bold && style == Avalonia.Media.FontStyle.Italic ),
                 "Gallery specimen ignored numeric weight or oblique slant" );
+            studio.UpdateLayout();
+            var choice = studio.Commands[ "apply-style-choice" ].OfType<ComboBox>().Single();
+            Check( cards[ 0 ].MinWidth == StudioLayout.Number( "StyleGallery.Card.MinWidth", studio ) && choice.Width == StudioLayout.Number( "StyleGallery.Choice.Width", studio ),
+                "Style gallery geometry did not come from the theme" );
             Execute( studio, "select-style:" + BookStyles.BodyId );
             Check( !Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.Contains( UiText.NoNamedClassSuffix, StringComparison.Ordinal ) );
             Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == heavy.Properties[ CssProperties.FontFamily ] );
@@ -598,7 +602,7 @@ internal sealed partial class GuiSuite
             studio.SelectParagraph( buffer, 1 );
             Execute( studio, "select-style:body" );
             var resources = studio.Session.Project.After!.Resources.ToDictionary( p => p.Key, p => p.Value.ToArray() );
-            var original = studio.Session.Project.Before!.OriginalBytes.ToArray();
+            var original = studio.Session.Project.Before!.OriginalContent.ToArray();
             var pdf = studio.Session.Project.PdfBytes!.ToArray();
             var source = buffer.Draft;
             var dirty = studio.Session.Dirty;
@@ -621,7 +625,7 @@ internal sealed partial class GuiSuite
             Check( !studio.State.DarkPaper );
             Check( source == buffer.Draft && studio.Session.Dirty == dirty && studio.Session.CanUndo == canUndo );
             Check( resources.All( p => studio.Session.Project.After.Resources[ p.Key ].SequenceEqual( p.Value ) ) && resources.Count == studio.Session.Project.After.Resources.Count );
-            Check( studio.Session.Project.Before.OriginalBytes.SequenceEqual( original ) && studio.Session.Project.PdfBytes.SequenceEqual( pdf ) );
+            Check( studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) && studio.Session.Project.PdfBytes.SequenceEqual( pdf ) );
             studio.CloseTestSession();
             void Capture( string name )
             {

@@ -523,7 +523,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var draft = buffer.Draft;
             var pdf = studio.Session.Project.PdfBytes!.ToArray();
-            var original = studio.Session.Project.Before!.OriginalBytes.ToArray();
+            var original = studio.Session.Project.Before!.OriginalContent.ToArray();
             var columns = ( Grid ) studio.EditorHost.Content!;
             var dividers = columns.Children.OfType<GridSplitter>().ToArray();
             var start = columns.ColumnDefinitions[ 0 ].ActualWidth;
@@ -555,7 +555,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             Check( columns.ColumnDefinitions.Where( ( _, i ) => i % 2 == 0 ).All( c => c.ActualWidth >= 179 ) && !studio.LeftHost.IsVisible );
-            Check( buffer.Modified && buffer.Draft == draft && source.SelectionLength == 7 && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && original.SequenceEqual( studio.Session.Project.Before.OriginalBytes ) );
+            Check( buffer.Modified && buffer.Draft == draft && source.SelectionLength == 7 && pdf.SequenceEqual( studio.Session.Project.PdfBytes ) && original.SequenceEqual( studio.Session.Project.Before.OriginalContent ) );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );

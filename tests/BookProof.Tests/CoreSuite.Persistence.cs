@@ -20,7 +20,6 @@ internal sealed partial class CoreSuite
                 };
                 html[ 0 ] = 0;
                 pdf[ 0 ] = 0;
-                original.OriginalBytes[ 0 ] = 0;
                 project.PdfBytes![ 0 ] = 0;
 
                 var saving = project.SaveAsync( path );
@@ -428,7 +427,6 @@ internal sealed partial class CoreSuite
                 project.After = new Book
                 {
                     Name = "broken.html",
-                    OriginalBytes = [],
                     IsEpub = false
                 };
                 var failed = false;
@@ -474,7 +472,7 @@ internal sealed partial class CoreSuite
                     Check( loaded.Resources[ resource ].SequenceEqual( original ), "Changed unrelated resource: " + resource );
                 }
 
-                Check( ( await File.ReadAllBytesAsync( book.SourcePath! ) ).SequenceEqual( book.OriginalBytes ) );
+                Check( ( await File.ReadAllBytesAsync( book.SourcePath! ) ).SequenceEqual( book.OriginalContent ) );
             }
             finally
             {

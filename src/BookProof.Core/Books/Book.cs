@@ -17,12 +17,6 @@ public sealed partial class Book
     public string? SourcePath { get; init; }
     public bool IsEpub { get; init; }
 
-    public byte[] OriginalBytes
-    {
-        get => OriginalContent.ToArray();
-        init => OriginalContent = [ .. value ];
-    }
-
     public ImmutableArray<byte> OriginalContent { get; private init; } = [];
     public ResourceMap Resources { get; private init; } = new();
 

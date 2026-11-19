@@ -129,7 +129,7 @@ internal sealed partial class GuiSuite
                         return await Book.LoadBytesAsync( name, await input.ExportBytesAsync() );
                     } ).GetAwaiter().GetResult();
             var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalBytes ) ).GetAwaiter().GetResult() ) );
+            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalContent.ToArray() ) ).GetAwaiter().GetResult() ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "mode-edit" );
             studio.ActivateBookSource( BookSide.Revision, path );
