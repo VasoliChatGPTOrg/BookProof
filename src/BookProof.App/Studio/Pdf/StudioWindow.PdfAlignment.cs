@@ -36,29 +36,44 @@ public sealed partial class StudioWindow
             ColumnDefinitions = StudioLayout.Columns( "PdfAlignment.Columns" ),
             Classes = { "studio-pdf-alignment" }
         };
-        var actions = Wrap( Text( UiText.PhysicalPDFPage ),
-            _pdfAlignmentPageControl = Named( "StudioPdfAlignmentPage", new NumericUpDown
-            {
-                Minimum = 1,
-                Maximum = 1,
-                Value = 1,
-                Classes = { "studio-pdf-alignment-page" },
-                ShowButtonSpinner = false
-            } ),
-            Text( UiText.FallbackOffset ),
-            _pdfOffsetControl = Named( "StudioPdfOffset", new NumericUpDown
-            {
-                Minimum = - PageMapping.MaximumOffset,
-                Maximum = PageMapping.MaximumOffset,
-                Value = 0,
-                Classes = { "studio-pdf-alignment-offset" },
-                ShowButtonSpinner = false
-            } ),
-            Cmd( "set-anchor", UiText.SetUpdateAnchor, "page-anchor" ),
-            Cmd( "remove-anchor", UiText.RemoveAnchor ),
-            Cmd( "reset-anchors", UiText.ResetAnchors ) );
+        var actions = PdfAlignmentActions();
         Grid.SetColumnSpan( actions, 2 );
         panel.Children.Add( actions );
+        Place( panel, PdfAlignmentSources(), 1 );
+        Place( panel, new ScrollViewer
+        {
+            Content = PdfAlignmentDetails(),
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+        }, 1, 1 );
+        return panel;
+    }
+
+    /// <summary>Physical page, fallback offset and the anchor commands.</summary>
+    private WrapPanel PdfAlignmentActions() => Wrap( Text( UiText.PhysicalPDFPage ),
+        _pdfAlignmentPageControl = Named( "StudioPdfAlignmentPage", new NumericUpDown
+        {
+            Minimum = 1,
+            Maximum = 1,
+            Value = 1,
+            Classes = { "studio-pdf-alignment-page" },
+            ShowButtonSpinner = false
+        } ),
+        Text( UiText.FallbackOffset ),
+        _pdfOffsetControl = Named( "StudioPdfOffset", new NumericUpDown
+        {
+            Minimum = - PageMapping.MaximumOffset,
+            Maximum = PageMapping.MaximumOffset,
+            Value = 0,
+            Classes = { "studio-pdf-alignment-offset" },
+            ShowButtonSpinner = false
+        } ),
+        Cmd( "set-anchor", UiText.SetUpdateAnchor, "page-anchor" ),
+        Cmd( "remove-anchor", UiText.RemoveAnchor ),
+        Cmd( "reset-anchors", UiText.ResetAnchors ) );
+
+    /// <summary>The printed EPUB marker picker above the existing calibration anchors.</summary>
+    private Grid PdfAlignmentSources()
+    {
         var sources = new Grid
         {
             RowDefinitions = new( "Auto,*" ),
@@ -86,32 +101,28 @@ public sealed partial class StudioWindow
         AutomationProperties.SetName( anchors, UiText.ExistingPDFCalibrationAnchors );
         ToolTip.SetTip( anchors, UiText.SelectAnExistingAnchorToAdjustOrRemoveIt );
         Place( sources, anchors, 1 );
-        Place( panel, sources, 1 );
-        var details = new StackPanel
-        {
-            Classes = { "studio-pdf-alignment-details" },
-            Children =
-            {
-                ( _pdfMappingControl = Named( "StudioPdfMapping", new TextBlock
-                {
-                    Text = UiText.NoSourcePageSelected,
-                    TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-pdf-mapping" }
-                } ) ),
-                Wrap( _pdfFollowControl = Named( "StudioPdfFollow", new CheckBox
-                {
-                    Content = UiText.IncludePDFInSyncGroup,
-                    IsChecked = true
-                } ), Cmd( "verify-pdf", UiText.VerifySelectedChange, "reviewed" ) )
-            }
-        };
-        Place( panel, new ScrollViewer
-        {
-            Content = details,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
-        }, 1, 1 );
-        return panel;
+        return sources;
     }
+
+    /// <summary>The effective mapping of the selected source page, PDF sync membership and change verification.</summary>
+    private StackPanel PdfAlignmentDetails() => new()
+    {
+        Classes = { "studio-pdf-alignment-details" },
+        Children =
+        {
+            ( _pdfMappingControl = Named( "StudioPdfMapping", new TextBlock
+            {
+                Text = UiText.NoSourcePageSelected,
+                TextWrapping = TextWrapping.Wrap,
+                Classes = { "studio-pdf-mapping" }
+            } ) ),
+            Wrap( _pdfFollowControl = Named( "StudioPdfFollow", new CheckBox
+            {
+                Content = UiText.IncludePDFInSyncGroup,
+                IsChecked = true
+            } ), Cmd( "verify-pdf", UiText.VerifySelectedChange, "reviewed" ) )
+        }
+    };
 
     private void AttachPdfAlignmentActions()
     {
