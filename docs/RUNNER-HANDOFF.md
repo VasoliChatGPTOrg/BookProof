@@ -9,8 +9,13 @@ StudioWindow is the only production UI. Commit and push each completed change.
 ## Current state
 
 Source `698359b` passed the strict Release build and 153 Core plus 262 GUI
-checks. The [debt register](../TECHNICAL-DEBT.md) has no open item; its
-repetition guard lists the owner of each recurring pattern.
+checks. Technical debt is tracked as `technical-debt` issues in the
+[code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
+sign-off. The *Open code quality review* workflow opens a review issue with the
+checklist of what to inspect on the first day of every month; run it by hand at
+a ten-feature checkpoint. The
+[architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
+of each recurring pattern.
 [BookProof 0.3.0.303](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.303)
 published all seven packages for it. Run 296 had its release draft refused once
 with HTTP 403 "Resource not accessible by integration", so check the release
@@ -50,7 +55,7 @@ selects GitHub-hosted runners, which remain subject to the account billing limit
 
 New-chat prompt
 
-> Read AGENTS.md, docs/RUNNER-HANDOFF.md and its linked checkpoint and debt
-> register. Inspect the working tree and continue the requested phase.
+> Read AGENTS.md, docs/RUNNER-HANDOFF.md, its linked checkpoint and the open
+> technical-debt issues. Inspect the working tree and continue the requested phase.
 > Preserve regression coverage and all feature IDs. Push each completed
 > change and verify the matching GitHub Actions SHA.

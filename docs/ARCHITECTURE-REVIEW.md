@@ -16,27 +16,76 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 ## Measurements
 
-| Application metric | Original `9c505b3` | Target baseline `b83bfb6` | Current |
+| Application metric | Original `9c505b3` | Baseline `5c2a070` | Current `ba91227` |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 216,843 | 227,853 |
-| C# syntax tokens | 159,342 | 185,423 | 191,941 |
-| Nonblank source/data lines | 10,537 | 29,038 | 30,573 |
-| Tokens per nonblank line | 15.42 | 7.47 | 7.47 |
-| 95th percentile tokens per code line | 46 | 24 | 23 |
-| Code lines above 40 tokens | 769 | 177 | 170 |
+| Syntax tokens | 162,485 | 229,956 | 224,056 |
+| C# syntax tokens | 159,342 | 194,044 | 187,846 |
+| Nonblank source/data lines | 10,537 | 30,946 | 30,280 |
+| Tokens per nonblank line | 15.42 | 7.43 | 7.40 |
+| 95th percentile tokens per code line | 46 | 23 | 24 |
+| Code lines above 40 tokens | 769 | 170 | 177 |
 
-The size target is at most 173,474 syntax tokens, 20% below the
-`b83bfb6` measurement. Compared with `8e6b107`, typed tab identities,
-confirmation choices, command placement verification, PDF request
-cancellation, session-owned PDF annotations, options, review state and scan
-replacement, session-owned books and profile, named language tag rules,
-the split language dialog and seven split Core routines added 2,491 C# and
-19 resource tokens, 2,510 in total, and 421 nonblank lines. Rerun
-`python3 scripts/measure_codebase.py --baseline 8e6b107` to reproduce the
-pass comparison.
+Syntax tokens are a signal for repetition, not a size target: features may
+add code, and a change reduces repetition when a recurring pattern gets one
+owner, table or generator or a duplicated block disappears without hiding
+behavior. Density, renaming, minification and moving data out of the measured
+scope never count. The test job reports the measurement against `5c2a070`;
+committed source counts, including RESX/JSON and checked-in generated files,
+while build output in `obj` does not and its generator does. The
+[repetition-measurement skill](../.agents/skills/repetition-measurement/SKILL.md)
+explains how to read it. From `7cecd3a` to `ba91227` the count grew by 680
+tokens (0.3%) with p95 tokens per line unchanged: the styled-property
+generator, startup checks for repeated IDs and shortcuts, the snapshot owner
+and the clone check add behavior, and the removed accessors, clones and
+repeated condition chains offset most of it.
 [CLEANUP.md](CLEANUP.md)
+
+## Established owners
+
+Look here before writing a pattern again, and add a row when a pattern gets an
+owner. Open technical debt is tracked in the
+[code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200).
+
+| Pattern | Owner | Commit |
+| --- | --- | --- |
+| Localization accessors | Build-time generator over the RESX catalogs | `0f3f3d3` |
+| Styled properties | `[ StyledProperty ]` partial properties; `BookProof.Generators` emits registration, shared ownership and accessors | `eef8f74` |
+| Duplicated blocks | CI clone check with a list that may only shrink | `808e592` |
+| Command definitions | One catalog definition per command with title, category, shortcut and tone; one handler registration in the owning module; startup verification of IDs, shortcuts, handlers and placements | `917ab29` |
+| Source edits that capture, ask, revalidate and apply | `SourceSnapshot` with `SourceLive` and `OwnsSource` | `87afc8c` |
+| Dialog headings and explanations | `DialogTitle` and `WrappedText` | `2bfba61` |
+| Refused-command guard | `Refused` and `CommandRefused` | `853243d` |
+| Grammar and profile name sets | Named groups and one set helper | `ea4e444` |
+| Search preparation and comparison projection | `SourceSearch.Prepare` and `ComparisonEngine.Project` | `808e592` |
+
+The **Check duplicated code blocks** step runs `scripts/check_clones.py`. It
+fails when a run of at least 40 syntax tokens in `src` occurs in two places,
+with identifiers compared exactly and literals as placeholders, and when a
+clone listed in `scripts/clone-allowlist.json` disappears or shrinks without
+the list being updated. The listed pairs are the shared optional parameters of
+the raw and rendered search entry points, which keep one public call shape,
+and the CSS declarations of the default body and heading styles, which are
+data. A clone recorded with `--accept-new` gets a row here with its reason.
+
+Command placements keep their own labels because the ribbon, inspector and
+placeholders name the same command differently, and command IDs stay stable
+protocol strings that startup verification checks. Dialogs and panels stay
+built from shared C# factories: their text is localized and often conditional,
+and markup would repeat the field structure that `Pair`, `Row`, `Number` and
+the factories above own. AXAML holds templates, styles and geometry in
+`StudioLayout.axaml` and `StudioStyles.axaml`.
+
+Primary constructors and restored-setting normalization were examined: the
+remaining explicit constructors carry invariants or would widen access, and
+the restore fallbacks are already typed and explicit. Rejected because they
+change encoding or measurement rather than code, or make it worse: RESX to
+JSON, dropping `xml:space`, string-key lookups, sentences assembled from
+fragments or merged by parameter (they break Serbian agreement), exception
+factories, a generic guarded-subscription wrapper, optional braces, and merging
+delegate overloads.
 
 Owner-thread DOM serialization and the uninterruptible native PDF render
 are deliberate boundaries. The remaining risks include live DOM and
-workspace compatibility APIs and coordination across the desktop shell. [Debt register](../TECHNICAL-DEBT.md) ·
+workspace compatibility APIs and coordination across the desktop shell.
+[Technical debt](https://github.com/VasoliChatGPTOrg/BookProof/issues/200) ·
 [Verification](design/LOOP-STATUS.md)

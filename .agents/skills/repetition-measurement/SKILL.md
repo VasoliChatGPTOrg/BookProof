@@ -1,6 +1,6 @@
 ---
 name: repetition-measurement
-description: Explains how to read and use syntax-token counts as a proxy for repeated code and boilerplate, so that changes improve structure instead of gaming a number. Use whenever you write, refactor or review code in a repository that measures syntax tokens (BookProof's repetition guard, its clone check and its CI measurement step), when you are about to write a second or third copy of a pattern, when you report code size, reduction or growth, or when someone asks whether a change made the code smaller, better or more repetitive.
+description: Explains how to read and use syntax-token counts as a proxy for repeated code and boilerplate, so that changes improve structure instead of gaming a number. Use whenever you write, refactor or review code in a repository that measures syntax tokens (BookProof's clone check and CI measurement step), when you are about to write a second or third copy of a pattern, when you report code size, reduction or growth, or when someone asks whether a change made the code smaller, better or more repetitive.
 ---
 
 # Repetition measurement
@@ -79,8 +79,8 @@ Judge a change by its kind:
 ## Before writing code
 
 1. Search for an existing owner of the behavior: a helper, extension, policy
-   class, table or generator. The repository's skills and `TECHNICAL-DEBT.md`
-   name the established ones.
+   class, table or generator. The repository's skills and its list of
+   established owners name them.
 2. On the second copy of a pattern, stop and consider extracting it. On the
    third, extract it unless the copies only look alike and have different
    reasons to change.
@@ -124,10 +124,12 @@ from density, renaming or moving data.
   `scripts/clone-allowlist.json`. When one disappears or shrinks, run
   `python3 scripts/check_clones.py --write`; it never records a new clone.
   Fix a new clone by giving the behavior one owner. `--accept-new` is for a
-  clone that must stay, with the reason recorded in the repetition guard.
-- The repetition guard in `TECHNICAL-DEBT.md` lists the recurring patterns
-  and their owners, the clones still listed and why, and proposals already
-  rejected. Look there for an owner before writing a pattern again, update it
-  when a pattern gets an owner, and record the tested SHA and measurement.
+  clone that must stay, with the reason recorded among the established owners.
+- The established owners section of `docs/ARCHITECTURE-REVIEW.md` lists the
+  recurring patterns and their owners, the clones still listed and why, and
+  proposals already rejected. Look there before writing a pattern again and
+  add a row when a pattern gets an owner. Open repetition findings are
+  `technical-debt` issues in the code quality epic; close one with the tested
+  SHA and the measurement.
 - Features from the design issues are expected to grow the count; they are
   reviewed for repetition, not for size.

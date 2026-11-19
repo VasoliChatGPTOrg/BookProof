@@ -198,7 +198,7 @@ def compare(regions, allowed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--write', action='store_true', help='Record removed and shrunk clones in the allowlist')
-    parser.add_argument('--accept-new', action='store_true', help='Also record new clones; justify them in the TECHNICAL-DEBT.md repetition guard')
+    parser.add_argument('--accept-new', action='store_true', help='Also record new clones; justify them among the owners in docs/ARCHITECTURE-REVIEW.md')
     parser.add_argument('--root', type=Path, default=ROOT)
     args = parser.parse_args()
     allowlist = args.root / ALLOWLIST.relative_to(ROOT)

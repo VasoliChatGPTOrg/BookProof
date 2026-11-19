@@ -62,7 +62,7 @@ attributed partial properties, a CI clone check rejects new duplicated blocks
 in `src` with a list of existing ones that may only shrink, commands keep one
 catalog definition including their tone, source edits revalidate through
 `SourceSnapshot`, and dialog headings and explanations come from shared
-factories. The register's repetition guard lists every owner.
+factories. The architecture review lists every owner.
 [Run 44628636414](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44628636414)
 passed the test job for the generator at `e01d2ab`.
 
@@ -70,7 +70,7 @@ TD-07 is addressed: dialog, PDF, panel, dock, workspace and preview
 geometry lives in StudioLayout, and skin-role regressions cover dialogs,
 PDF controls, Find, the code surface, icons and the command palette.
 TD-15 is addressed by the successful VMware build and native distribution
-check. TD-07 and TD-09 retain other findings. See the
-[debt register](../../TECHNICAL-DEBT.md),
+check. Technical debt is tracked in the
+[code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); see also the
 [architecture review](../ARCHITECTURE-REVIEW.md) and
 [runner handoff](../RUNNER-HANDOFF.md).
