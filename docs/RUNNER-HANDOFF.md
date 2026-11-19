@@ -18,8 +18,10 @@ coverage and its own push. The next ten-feature checkpoint is 141.
 The GitHub **Build desktop apps** workflow is the verification environment. Push,
 record the SHA, and work on the next independent task while the run is queued or
 executing. Use the Actions test job to confirm compilation, formatting, Core,
-GUI, packaging and CI checks. When GitHub combines pushes, verify the tested
-SHA contains the change. Read failing logs selectively, push the fix, and track
+GUI, packaging and CI checks. Each check runs even after an earlier one fails,
+so read every failed step of a run before pushing a fix; the .NET suites are
+skipped only when the solution build fails. When GitHub combines pushes,
+verify the tested SHA contains the change. Read failing logs selectively, push the fix, and track
 the corrected run. Local builds and test suites require an explicit user request.
 
 Track each release through publication and check its download page. Use the

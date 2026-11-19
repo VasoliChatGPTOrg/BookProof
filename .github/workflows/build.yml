@@ -58,13 +58,30 @@ jobs:
           dotnet-version: |
             11.0.100
             10.0.x
-      - run: dotnet build BookProof.slnx -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
-      - run: python3 scripts/format_code.py
-      - run: dotnet run --project tests/BookProof.Tests -c Release --no-build
-      - run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
-      - run: python3 -m unittest discover -s tests/packaging -v
-      - run: python3 scripts/build_feature_checklist.py --check
-      - run: python3 -m unittest discover -s tests/ci -v
+      # Every check below runs even when an earlier one fails, so one run reports
+      # all failures; any failed step still fails the job. The two .NET suites
+      # need the solution build and run whenever it succeeded.
+      - name: Build the solution
+        id: build
+        run: dotnet build BookProof.slnx -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - name: Check formatting
+        if: ${{ !cancelled() }}
+        run: python3 scripts/format_code.py
+      - name: Run Core tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: dotnet run --project tests/BookProof.Tests -c Release --no-build
+      - name: Run GUI tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
+      - name: Run packaging tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s tests/packaging -v
+      - name: Check the feature checklist
+        if: ${{ !cancelled() }}
+        run: python3 scripts/build_feature_checklist.py --check
+      - name: Run CI policy tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s tests/ci -v
 
   prepare-release:
     needs: [prepare, test]
