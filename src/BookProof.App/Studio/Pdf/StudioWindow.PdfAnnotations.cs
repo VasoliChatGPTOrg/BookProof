@@ -184,8 +184,7 @@ public sealed partial class StudioWindow
             Text = UiText.NoPDFLoaded,
             TextWrapping = TextWrapping.Wrap,
             TextTrimming = TextTrimming.CharacterEllipsis,
-            MaxLines = 4,
-            Classes = { "studio-muted" }
+            Classes = { "studio-muted", "studio-pdf-inspector-status" }
         } );
         _pdfInspectorPrevious = Named( "StudioInspectorPdfPrevious", PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ) );
         _pdfInspectorNext = Named( "StudioInspectorPdfNext", PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ) );
@@ -193,7 +192,7 @@ public sealed partial class StudioWindow
         _pdfInspectorRetry.IsVisible = false;
         _pdfInspectorPreview = new Viewbox
         {
-            Height = 230,
+            Classes = { "studio-pdf-inspector-preview" },
             Stretch = Stretch.Uniform,
             Child = _pdfInspectorImage,
             IsVisible = false
@@ -201,6 +200,7 @@ public sealed partial class StudioWindow
         var controls = new WrapPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Classes = { "studio-pdf-actions" },
             Children =
             {
                 _pdfInspectorPrevious,
@@ -209,15 +209,9 @@ public sealed partial class StudioWindow
                 Cmd( "three-way", UiText.Label3Way, "three-way" )
             }
         };
-        foreach ( var control in controls.Children )
-        {
-            control.Margin = new Thickness( 2 );
-        }
-
         var content = new StackPanel
         {
-            Spacing = 8,
-            Margin = new Thickness( 0, 8 ),
+            Classes = { "studio-pdf-inspector-content" },
             Children = { _pdfInspectorStatus, _pdfInspectorPreview, controls, _pdfInspectorRetry }
         };
         _pdfInspector = Named( "StudioInspectorPdf", new Expander

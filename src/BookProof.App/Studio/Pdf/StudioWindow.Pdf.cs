@@ -105,15 +105,14 @@ public sealed partial class StudioWindow
         var toolbar = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
-            Margin = new Thickness( 4 )
+            Classes = { "studio-pdf-toolbar", "studio-pdf-actions" }
         };
         var pageInput = _livePdfPageInput = new NumericUpDown
         {
             Minimum = 1,
             Maximum = Math.Max( 1, _livePdfCount ),
             Value = Session.Project.PdfPage,
-            Width = 62,
-            MinHeight = 27,
+            Classes = { "studio-pdf-page-input" },
             ShowButtonSpinner = false
         };
         Avalonia.Automation.AutomationProperties.SetName( _livePdfPageInput, UiText.PDFPage );
@@ -138,7 +137,6 @@ public sealed partial class StudioWindow
             _livePdfZoomLabel
         } )
         {
-            control.Margin = new Thickness( 2 );
             toolbar.Children.Add( control );
         }
         grid.Children.Add( toolbar );
@@ -148,7 +146,7 @@ public sealed partial class StudioWindow
             Stretch = Stretch.Uniform,
             VerticalAlignment = VerticalAlignment.Top,
             HorizontalAlignment = HorizontalAlignment.Center,
-            Margin = new Thickness( 8 ),
+            Classes = { "studio-pdf-image" },
             IsVisible = !_livePdfRendering && _livePdfRenderError is null
         };
         ( ( PdfReferenceImage ) _livePdfImage ).Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
@@ -184,8 +182,7 @@ public sealed partial class StudioWindow
         _livePdfRetry.HorizontalAlignment = HorizontalAlignment.Left;
         Place( grid, new StackPanel
         {
-            Margin = new Thickness( 16 ),
-            Spacing = 8,
+            Classes = { "studio-pdf-render-status" },
             VerticalAlignment = VerticalAlignment.Top,
             Children = { _livePdfRenderStatus, _livePdfRetry }
         }, 1 );
@@ -216,9 +213,7 @@ public sealed partial class StudioWindow
     {
         var button = Cmd( id, label, icon );
         button.Content = Glyph( icon );
-        button.Width = 27;
-        button.MinHeight = 27;
-        button.Padding = new Thickness( 4 );
+        button.Classes.Add( "studio-pdf-icon-command" );
         return button;
     }
 

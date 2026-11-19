@@ -152,6 +152,21 @@ internal sealed partial class GuiSuite
             }
             owner.CloseTestSession();
         } );
+        Test( "PDF toolbar inspector and calibration controls take their geometry from skin roles",
+            () =>
+        {
+            var studio = StartupDemo();
+            Execute( studio, "three-way" );
+            studio.UpdateLayout();
+            var buttons = studio.Commands[ "pdf-next" ].OfType<Button>().Where( button => button.IsEffectivelyVisible ).ToArray();
+            Check( buttons.Length > 0 && buttons.All( button => button.Width == StudioLayout.Number( "Pdf.IconCommand.Size", studio ) && button.Margin == StudioLayout.Metric<Thickness>( "Pdf.Action.Margin", studio ) ),
+                "PDF icon commands ignored their skin roles" );
+            Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex = ( int ) BottomTool.PdfAlignment;
+            studio.UpdateLayout();
+            Check( Find<NumericUpDown>( studio, "StudioPdfOffset" ).Width == StudioLayout.Number( "PdfAlignment.Offset.Width", studio ) && Find<ComboBox>( studio, "StudioPdfMarkers" ).MinHeight == StudioLayout.Number( "PdfAlignment.Markers.MinHeight", studio ),
+                "PDF calibration controls ignored their skin roles" );
+            studio.CloseTestSession();
+        } );
         Test( "Shared command geometry and new floating tools use skin metrics without hardcoded constructor sizes",
             () =>
         {

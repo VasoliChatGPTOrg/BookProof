@@ -33,10 +33,8 @@ public sealed partial class StudioWindow
         var panel = new Grid
         {
             RowDefinitions = new( "Auto,*" ),
-            ColumnDefinitions = new( "3*,2*" ),
-            ColumnSpacing = 14,
-            RowSpacing = 8,
-            Margin = new Thickness( 8 )
+            ColumnDefinitions = StudioLayout.Columns( "PdfAlignment.Columns" ),
+            Classes = { "studio-pdf-alignment" }
         };
         var actions = Wrap( Text( UiText.PhysicalPDFPage ),
             _pdfAlignmentPageControl = Named( "StudioPdfAlignmentPage", new NumericUpDown
@@ -44,7 +42,7 @@ public sealed partial class StudioWindow
                 Minimum = 1,
                 Maximum = 1,
                 Value = 1,
-                Width = 62,
+                Classes = { "studio-pdf-alignment-page" },
                 ShowButtonSpinner = false
             } ),
             Text( UiText.FallbackOffset ),
@@ -53,7 +51,7 @@ public sealed partial class StudioWindow
                 Minimum = - PageMapping.MaximumOffset,
                 Maximum = PageMapping.MaximumOffset,
                 Value = 0,
-                Width = 70,
+                Classes = { "studio-pdf-alignment-offset" },
                 ShowButtonSpinner = false
             } ),
             Cmd( "set-anchor", UiText.SetUpdateAnchor, "page-anchor" ),
@@ -64,12 +62,12 @@ public sealed partial class StudioWindow
         var sources = new Grid
         {
             RowDefinitions = new( "Auto,*" ),
-            RowSpacing = 4
+            Classes = { "studio-pdf-alignment-sources" }
         };
         var markers = _pdfMarkersControl = Named( "StudioPdfMarkers", new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch,
-            MinHeight = 28
+            Classes = { "studio-pdf-alignment-markers" }
         } );
         AutomationProperties.SetName( markers, UiText.OriginalEPUBMarkerForPDFCalibration );
         ToolTip.SetTip( markers, UiText.ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument );
@@ -77,13 +75,12 @@ public sealed partial class StudioWindow
         var anchors = _pdfAnchorsControl = Named( "StudioPdfAnchors",
             new ListBox
             {
-                MinHeight = 35,
+                Classes = { "studio-pdf-alignment-anchors" },
                 ItemTemplate = new FuncDataTemplate<PdfAnchorChoice>( ( item, _ ) => new TextBlock
                 {
                     Text = item?.Label,
                     TextWrapping = TextWrapping.Wrap,
-                    FontSize = 11,
-                    Margin = new Thickness( 4, 2 )
+                    Classes = { "studio-pdf-anchor-item" }
                 } )
             } );
         AutomationProperties.SetName( anchors, UiText.ExistingPDFCalibrationAnchors );
@@ -92,14 +89,14 @@ public sealed partial class StudioWindow
         Place( panel, sources, 1 );
         var details = new StackPanel
         {
-            Spacing = 5,
+            Classes = { "studio-pdf-alignment-details" },
             Children =
             {
                 ( _pdfMappingControl = Named( "StudioPdfMapping", new TextBlock
                 {
                     Text = UiText.NoSourcePageSelected,
                     TextWrapping = TextWrapping.Wrap,
-                    FontSize = 12
+                    Classes = { "studio-pdf-mapping" }
                 } ) ),
                 Wrap( _pdfFollowControl = Named( "StudioPdfFollow", new CheckBox
                 {
