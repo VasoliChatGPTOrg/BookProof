@@ -9,7 +9,7 @@
 | Tests | 146 Core, 245 GUI, four packaging and 25 CI policy, measurement and style checks passed |
 | Other checks | Formatter, typed resources, icons and feature checklist passed. The runner parser and actionlint were not run because PowerShell and actionlint were unavailable. Runner scripts and the manifest test changed through the separate merge of `4bf0419` and remain unverified here. |
 | Distribution | Source `dcbb346` passed standalone Linux execution and Windows x64 cross-publishing. Native Windows launch is pending. |
-| GitHub Actions | [Run 44434741294](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44434741294) for `3f7c027` on main failed in prepare within four seconds with no steps, like every main run since [run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789), including runs 44431835699 and 44432983661 for this pass. Test, desktop and release were skipped. |
+| GitHub Actions | Hosted jobs are not started because account payments failed or the spending limit is exhausted (GitHub Billing & plans message). [Run 44437428542](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44437428542) for `8c364a3` still ran with `ubuntu-latest` labels, so `BOOKPROOF_SELF_HOSTED` is not yet `true`. Both VMware runners report Idle with the `bookproof-linux` and `bookproof-windows` labels. |
 | Feature batch | Technical-debt pass with zero new features |
 
 Named styles have one identity owner in Core. The desktop gallery,

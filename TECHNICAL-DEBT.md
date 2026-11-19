@@ -25,7 +25,7 @@ open, and hosted delivery and native Windows are blocked.
 | TD-12 | Reduced | The Inspector and Correction fixes remain visible. Six captures matched pixel for pixel. The four remaining dark captures differed by 2 to 79 pixels per image. Full visual sign-off against M08 remains open. |
 | TD-13 | Open | Target redefined at `b83bfb6`: at most 173,474 application syntax tokens, 20% below the 216,843 measured then. Current count is 220,702, so 47,228 tokens must be removed. This pass added 3,859 tokens: 2,643 C#, including about 576 generated accessor tokens, and 1,216 resource tokens. Lines above 40 tokens moved from 177 to 176. |
 | TD-14 | Reduced | Formatter and C# 15 nullable checks pass. Local methods own lookup, retagging and correction layout behavior. Broader coordination remains in the desktop shell. |
-| TD-15 | Blocked | Local tests pass. GitHub Actions [run 44434741294](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44434741294) for `3f7c027` failed in prepare before the first step, as did every run since [run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789). Their logs returned 404. Native Windows execution still requires a Windows machine or guest. |
+| TD-15 | Blocked | Local tests pass. Hosted GitHub Actions jobs do not start because of a billing failure or exhausted spending limit, which explains every prepare failure since [run 44415140789](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44415140789). Both VMware guest runners are registered and Idle; enabling `BOOKPROOF_SELF_HOSTED` moves trusted main and tag builds onto them. Native Windows execution remains unverified. |
 
 ## Audit at `22f5344`
 
