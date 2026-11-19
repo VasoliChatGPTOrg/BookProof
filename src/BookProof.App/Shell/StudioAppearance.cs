@@ -8,20 +8,35 @@ public enum AppearancePreference
     System, Light, Dark
 }
 
-/// <summary>Native Default tracks OS appearance changes; paths never need recoloring.</summary>
-public static class StudioAppearance
+/// <summary>
+/// Persists the chosen appearance at one settings path. The application's requested theme variant is the only
+/// copy of the current preference, so every workspace reads and changes the same application-wide theme.
+/// Native Default tracks OS appearance changes; paths never need recoloring.
+/// </summary>
+internal sealed class StudioAppearance( string settingsPath )
 {
-    public static string SettingsPath { get; set; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "appearance.json" );
-    public static AppearancePreference Current { get; private set; } = AppearancePreference.System;
+    internal static string DefaultSettingsPath { get; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "appearance.json" );
 
-    public static void Load()
+    internal static AppearancePreference Current
+    {
+        get
+        {
+            var variant = Application.Current?.RequestedThemeVariant;
+            return ThemeVariant.Light.Equals( variant ) ? AppearancePreference.Light : ThemeVariant.Dark.Equals( variant ) ? AppearancePreference.Dark : AppearancePreference.System;
+        }
+    }
+
+    internal string SettingsPath => settingsPath;
+
+    /// <summary>Shows the saved preference, or System when none is saved or it cannot be read.</summary>
+    internal void Load()
     {
         var preference = AppearancePreference.System;
         try
         {
-            if ( File.Exists( SettingsPath ) )
+            if ( File.Exists( settingsPath ) )
             {
-                preference = JsonSerializer.Deserialize<AppearancePreference>( File.ReadAllText( SettingsPath ) );
+                preference = JsonSerializer.Deserialize<AppearancePreference>( File.ReadAllText( settingsPath ) );
             }
 
             if ( !Enum.IsDefined( preference ) )
@@ -32,34 +47,34 @@ public static class StudioAppearance
         catch ( Exception ex ) when ( ex is IOException or JsonException or UnauthorizedAccessException )
         {
         }
-        Apply( preference, false );
+        Show( preference );
     }
 
-    public static void Apply( AppearancePreference preference, bool persist = true )
+    /// <summary>Saves the preference atomically and shows it.</summary>
+    internal void Choose( AppearancePreference preference )
     {
-        if ( !Enum.IsDefined( preference ) )
+        Validate( preference );
+        Directory.CreateDirectory( Path.GetDirectoryName( settingsPath )! );
+        var temporary = settingsPath + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";
+        try
         {
-            throw new ArgumentOutOfRangeException( nameof( preference ) );
+            File.WriteAllText( temporary, JsonSerializer.Serialize( preference ) );
+            File.Move( temporary, settingsPath, true );
         }
+        finally
+        {
+            if ( File.Exists( temporary ) )
+            {
+                File.Delete( temporary );
+            }
+        }
+        Show( preference );
+    }
 
-        if ( persist )
-        {
-            Directory.CreateDirectory( Path.GetDirectoryName( SettingsPath )! );
-            var temporary = SettingsPath + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";
-            try
-            {
-                File.WriteAllText( temporary, JsonSerializer.Serialize( preference ) );
-                File.Move( temporary, SettingsPath, true );
-            }
-            finally
-            {
-                if ( File.Exists( temporary ) )
-                {
-                    File.Delete( temporary );
-                }
-            }
-        }
-        Current = preference;
+    /// <summary>Shows a preference for the whole application without saving it.</summary>
+    internal static void Show( AppearancePreference preference )
+    {
+        Validate( preference );
         if ( Application.Current is { } app )
         {
             app.RequestedThemeVariant = preference switch
@@ -68,6 +83,14 @@ public static class StudioAppearance
                 AppearancePreference.Dark => ThemeVariant.Dark,
                 _ => ThemeVariant.Default
             };
+        }
+    }
+
+    private static void Validate( AppearancePreference preference )
+    {
+        if ( !Enum.IsDefined( preference ) )
+        {
+            throw new ArgumentOutOfRangeException( nameof( preference ) );
         }
     }
 }

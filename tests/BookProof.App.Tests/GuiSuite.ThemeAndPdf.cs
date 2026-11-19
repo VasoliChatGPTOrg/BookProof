@@ -536,17 +536,16 @@ internal sealed partial class GuiSuite
         Test( "Appearance persists and native System restores OS tracking",
             () =>
         {
-            StudioAppearance.SettingsPath = Path.Combine( temp, "appearance.json" );
             var studio = OpenStudio();
             Execute( studio, "theme-dark" );
             Check( studio.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark );
-            StudioAppearance.Apply( AppearancePreference.Light, false );
-            StudioAppearance.Load();
-            Check( StudioAppearance.Current == AppearancePreference.Dark );
+            StudioAppearance.Show( AppearancePreference.Light );
+            studio.Appearance.Load();
+            Check( StudioAppearance.Current == AppearancePreference.Dark && studio.Appearance.SettingsPath == Path.Combine( temp, "appearance.json" ) );
             Execute( studio, "theme-system" );
             Check( Application.Current!.RequestedThemeVariant == Avalonia.Styling.ThemeVariant.Default );
             studio.CloseTestSession();
-            StudioAppearance.Apply( AppearancePreference.Light, false );
+            StudioAppearance.Show( AppearancePreference.Light );
         } );
     }
 }

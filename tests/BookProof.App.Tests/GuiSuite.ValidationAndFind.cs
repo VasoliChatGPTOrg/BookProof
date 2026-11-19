@@ -78,7 +78,7 @@ internal sealed partial class GuiSuite
                         }
                         return ReviewAnalysis.Inspect( project );
                     } );
-            var studio = Track( new StudioWindow( "edit", false, analysis ) );
+            var studio = Track( new StudioWindow( ScriptedRuntime( analysis ), "edit" ) );
             studio.Show();
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             Execute( studio, "view-code" );
@@ -153,7 +153,7 @@ internal sealed partial class GuiSuite
         {
             InspectionRow[]? injected = null;
             var analysis = new ReviewAnalysis( project => injected ?? ReviewAnalysis.Inspect( project ) );
-            var studio = Track( new StudioWindow( "edit", false, analysis ) );
+            var studio = Track( new StudioWindow( ScriptedRuntime( analysis ), "edit" ) );
             studio.Show();
             var book = NavigationBook();
             var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", "<p id='duplicate-problem'>😀 One</p>\r\n<p id='duplicate-problem' data-check='x'>Two</p><p hidden='hidden'>Hidden</p></body>" );

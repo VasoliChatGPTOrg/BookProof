@@ -18,7 +18,7 @@ internal static class WorkspaceCapture
         var theme = dark ? ThemeVariant.Dark : ThemeVariant.Light;
         var directory = Path.GetFullPath( destination );
         Directory.CreateDirectory( directory );
-        var studio = ( StudioWindow ) App.CreateMainWindow( [ "--demo" ], ScriptedServices.Register );
+        var studio = ( StudioWindow ) App.CreateMainWindow( [ "--demo" ], services => ScriptedServices.Register( services, directory ) );
         studio.Show();
         Dispatcher.UIThread.RunJobs();
         Pump( studio.StartupTask );

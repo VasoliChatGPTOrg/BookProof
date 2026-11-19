@@ -538,7 +538,7 @@ internal sealed partial class GuiSuite
             using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
             var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( i => i.GetProperty( "id" ).GetString()! ).ToArray();
             Check( ids.Length == 92 );
-            var studio = Track( new StudioWindow( "edit", true ) );
+            var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
             var panel = new WrapPanel();
             var paths = new List<Avalonia.Controls.Shapes.Path>();
             foreach ( var id in ids )
@@ -562,21 +562,21 @@ internal sealed partial class GuiSuite
                 Content = panel,
                 Classes = { "studio" }
             } );
-            StudioAppearance.Apply( AppearancePreference.Light, false );
+            StudioAppearance.Show( AppearancePreference.Light );
             gallery.Show();
             gallery.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
             var data = paths.Select( p => p.Data ).ToArray();
             var light = paths.Select( p => ( ( Avalonia.Media.ISolidColorBrush ) p.Stroke! ).Color ).ToArray();
             Check( light.All( c => c == Avalonia.Media.Color.Parse( "#263244" ) ) );
-            StudioAppearance.Apply( AppearancePreference.Dark, false );
+            StudioAppearance.Show( AppearancePreference.Dark );
             Dispatcher.UIThread.RunJobs();
             gallery.UpdateLayout();
             Check( paths.Select( ( p, i ) => ReferenceEquals( p.Data, data[ i ] ) && ( ( Avalonia.Media.ISolidColorBrush ) p.Stroke! ).Color == Avalonia.Media.Color.Parse( "#E4E8EF" ) ).All( v => v ) );
             Check( ReferenceEquals( ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) StudioControls.Glyph( "unknown-icon" ) ).Child! ).Data,
                 ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) StudioControls.Glyph( "document" ) ).Child! ).Data ) );
             gallery.Close();
-            StudioAppearance.Apply( AppearancePreference.Light, false );
+            StudioAppearance.Show( AppearancePreference.Light );
             studio.CloseTestSession();
         } );
 
@@ -584,7 +584,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             using var tokens = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/themes.json" ) ) );
-            var studio = Track( new StudioWindow( "edit", true ) );
+            var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
             var panel = new StackPanel();
             var paths = new Dictionary<string, Avalonia.Controls.Shapes.Path>();
             foreach ( var role in new[]
@@ -619,7 +619,7 @@ internal sealed partial class GuiSuite
                 ( AppearancePreference.Dark, "dark" )
             } )
             {
-                StudioAppearance.Apply( preference, false );
+                StudioAppearance.Show( preference );
                 Dispatcher.UIThread.RunJobs();
                 gallery.UpdateLayout();
                 var theme = tokens.RootElement.GetProperty( key );
@@ -637,7 +637,7 @@ internal sealed partial class GuiSuite
                 button.IsEnabled = false;
             }
             gallery.Close();
-            StudioAppearance.Apply( AppearancePreference.Light, false );
+            StudioAppearance.Show( AppearancePreference.Light );
             studio.CloseTestSession();
         } );
 

@@ -22,7 +22,7 @@ internal sealed partial class GuiSuite
         {
             File.WriteAllText( Path.Combine( temp, StudioRuntime.SettingsFileName ), """{"Studio":{"Window":{"Width":1250},"Timing":{"FindMilliseconds":25},"Pdf":{"CachedPages":1}}}""" );
             var analysis = new ReviewAnalysis();
-            using var runtime = StudioRuntime.Create( analysis, temp );
+            using var runtime = ScriptedRuntime( analysis, temp );
             var studio = Track( new StudioWindow( runtime ) );
             Check( studio.Width == 1250 && studio.MinWidth == 980 && studio.Options.Timing.FindMilliseconds == 25 && studio.Options.Pdf.CachedPages == 1 );
             Check( ReferenceEquals( runtime.Analysis, analysis ) && ReferenceEquals( studio.PdfRenderer, runtime.Pdf ) );

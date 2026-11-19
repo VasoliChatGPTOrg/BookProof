@@ -16,7 +16,7 @@ later review by a person.
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,305 nonblank lines; no window method exceeds 81 nonblank lines. |
 | TD-13 | Open | 227,853 application syntax tokens at `f781f5f` against the target of at most 173,474, so 54,379 must be removed. |
-| TD-16 | Reduced | Pickers, writers, confirmation choices and editor dialogs are injected and the window has no override delegates left; the appearance preference is still static mutable state. |
+| TD-16 | Addressed, verification pending | Pickers, writers, confirmation choices, editor dialogs and appearance settings are injected; the window has no override delegates and no settable static state is left. |
 
 ## Open findings
 
@@ -78,7 +78,9 @@ owner. The test suite registers scripted substitutes through
 `StudioRuntime.Create( configure: … )` and `App.CreateMainWindow`, so all
 seventeen override delegates and their call-site branches are gone.
 
-`StudioAppearance` still keeps the current preference and a settable settings
-path in static state. Make appearance an application-lifetime service because
-the theme applies to the whole application, and let windows and tests receive
-it through the composition instead of the static class.
+`StudioAppearance` is a runtime service bound to one settings path. The
+application's requested theme variant is the only copy of the current
+preference, so every workspace reads and changes the same application-wide
+theme without a second static copy, and tests receive a per-test settings path
+through the scripted registration instead of rewriting a static property.
+Remove this entry once GitHub verifies the change.

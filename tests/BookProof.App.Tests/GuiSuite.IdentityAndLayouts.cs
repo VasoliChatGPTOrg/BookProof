@@ -694,7 +694,7 @@ internal sealed partial class GuiSuite
                 ( AppearancePreference.Dark, "dark" )
             } )
             {
-                StudioAppearance.Apply( preference, false );
+                StudioAppearance.Show( preference );
                 Dispatcher.UIThread.RunJobs();
                 dialog.UpdateLayout();
                 color.Text = "#203040";
@@ -718,7 +718,7 @@ internal sealed partial class GuiSuite
             Check( Brush( preview.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( "Studio.Document.LightInk" )! ) && !dialog.Candidate!.Properties.ContainsKey( "color" ) );
             Check( buffer.Draft == draft && Preserved( book, bytes ) );
             dialog.Close();
-            StudioAppearance.Apply( AppearancePreference.Light, false );
+            StudioAppearance.Show( AppearancePreference.Light );
             studio.CloseTestSession();
         } );
         Test( "Shared UI palette reaches detached docking headers and real unsaved-project dialogs through live theme changes",
@@ -747,7 +747,7 @@ internal sealed partial class GuiSuite
             Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
             foreach ( var preference in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
             {
-                StudioAppearance.Apply( preference, false );
+                StudioAppearance.Show( preference );
                 Dispatcher.UIThread.RunJobs();
                 Check( floating.Classes.Contains( "studio" ) && unsaved.Classes.Contains( "studio" ) && Brush( header.Background ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Source" )! ) );
                 Check( Brush( floating.Background ) == Brush( unsaved.Background ) && Brush( unsaved.Background ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Canvas" )! ) && Brush( floating.Foreground ) == Brush( unsaved.Foreground ) && content.Text == "Retained floating content" );
@@ -758,7 +758,7 @@ internal sealed partial class GuiSuite
             floating.Close();
             Check( content.Parent is TabItem );
             host.Close();
-            StudioAppearance.Apply( AppearancePreference.Light, false );
+            StudioAppearance.Show( AppearancePreference.Light );
             studio.CloseTestSession();
         } );
     }

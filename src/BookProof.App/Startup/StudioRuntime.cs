@@ -20,6 +20,7 @@ internal sealed class StudioRuntime : IDisposable
     internal IWorkspaceStorage Storage { get; }
     internal IStudioChoices Choices { get; }
     internal IStudioDialogs Dialogs { get; }
+    internal StudioAppearance Appearance { get; }
 
     private StudioRuntime( ServiceProvider provider, IConfigurationRoot configuration )
     {
@@ -33,6 +34,7 @@ internal sealed class StudioRuntime : IDisposable
         Storage = provider.GetRequiredService<IWorkspaceStorage>();
         Choices = provider.GetRequiredService<IStudioChoices>();
         Dialogs = provider.GetRequiredService<IStudioDialogs>();
+        Appearance = provider.GetRequiredService<StudioAppearance>();
     }
 
     /// <summary>Composes one workspace; <paramref name="configure"/> runs after the defaults so a test can substitute a service.</summary>
@@ -53,6 +55,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IWorkspaceStorage, WorkspaceStorage>();
         services.AddSingleton<IStudioChoices, StudioChoices>();
         services.AddSingleton<IStudioDialogs, StudioDialogs>();
+        services.AddSingleton( _ => new StudioAppearance( StudioAppearance.DefaultSettingsPath ) );
         configure?.Invoke( services );
         ServiceProvider? provider = null;
         try

@@ -105,7 +105,7 @@ internal sealed partial class GuiSuite
         {
             Check( typeof( StudioWindow ).Assembly.GetType( "BookProof.App.MainWindow" ) is null );
             Check( !Avalonia.Platform.AssetLoader.Exists( new Uri( "avares://BookProof/MainWindow.axaml" ) ) );
-            Check( Track( BookProof.App.App.CreateMainWindow( [] ) ) is StudioWindow { Mockup: false } );
+            Check( Track( BookProof.App.App.CreateMainWindow( [], Scripted ) ) is StudioWindow { Mockup: false } );
         } );
         Test( "Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources",
             () =>
@@ -390,7 +390,7 @@ internal sealed partial class GuiSuite
             Test( "Native mockup route constructs without book actions: " + screen,
                 () =>
             {
-                var preview = Track( new StudioWindow( screen ) );
+                var preview = Track( new StudioWindow( ScriptedRuntime(), screen, mockup: true ) );
                 preview.Show();
                 Dispatcher.UIThread.RunJobs();
                 Check( preview.FindControl<Control>( "StudioEditorContent" ) is not null );

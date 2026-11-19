@@ -285,7 +285,7 @@ internal sealed partial class GuiSuite
         Test( "Normal startup opens a single EPUB from the editor and keeps its draft when entering Compare",
             () =>
         {
-            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [], ScriptedServices.Register ) );
+            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [], Scripted ) );
             studio.Show();
             Pump( studio.RefreshLiveAsync() );
             Check( !studio.Mockup && studio.State.Mode == WorkMode.Edit && studio.State.RibbonTab == StudioRibbonTab.Home );
@@ -729,13 +729,13 @@ internal sealed partial class GuiSuite
             var ruler = studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Single();
             Check( ruler.Bounds.Width > 100 && ruler.Bounds.Height == 20 );
             var appearance = StudioAppearance.Current;
-            StudioAppearance.Apply( AppearancePreference.Light, false );
+            StudioAppearance.Show( AppearancePreference.Light );
             Dispatcher.UIThread.RunJobs();
             var lightInk = ( ( Avalonia.Media.ISolidColorBrush ) ruler.Ink! ).Color;
-            StudioAppearance.Apply( AppearancePreference.Dark, false );
+            StudioAppearance.Show( AppearancePreference.Dark );
             Dispatcher.UIThread.RunJobs();
             Check( ( ( Avalonia.Media.ISolidColorBrush ) ruler.Ink! ).Color != lightInk, "Ruler ink must keep responding to Avalonia theme resources." );
-            StudioAppearance.Apply( appearance, false );
+            StudioAppearance.Show( appearance );
             Check( studio.State.ShowRuler && buffer.Modified && buffer.Draft == pending && studio.Session.Project.After.GetDocumentSource( buffer.Path ) == committed );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {

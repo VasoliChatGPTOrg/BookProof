@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         Session = new EditingSession( workspace: State );
         ObserveFileSession();
         _inputGate.Changed += UpdateFileCommands;
-        StudioAppearance.Load();
+        Appearance.Load();
         UpdateAppearanceStatus();
         foreach ( var ( id, controls ) in Commands )
         {

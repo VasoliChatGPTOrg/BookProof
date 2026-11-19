@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
                 resources[ minimum ] = 480d;
                 Dispatcher.UIThread.RunJobs();
                 Check( dialog.MinWidth == 480 );
-                StudioAppearance.Apply( AppearancePreference.Dark, false );
+                StudioAppearance.Show( AppearancePreference.Dark );
                 Dispatcher.UIThread.RunJobs();
                 Check( dialog.MinWidth == 480 );
                 dialog.Width = 720;

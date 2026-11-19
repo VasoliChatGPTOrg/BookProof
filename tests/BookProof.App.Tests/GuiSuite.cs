@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+
 internal sealed partial class GuiSuite : IDisposable
 {
     private int passed, failed;
@@ -21,7 +23,7 @@ internal sealed partial class GuiSuite : IDisposable
         {
             if ( _fixtureWindow is not null )
                 return _fixtureWindow;
-            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [] ) );
+            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [], Scripted ) );
             studio.Show();
             Pump( studio.LoadBookAsync( BookSide.Original, project.Before! ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, project.After! ) );
@@ -109,9 +111,14 @@ internal sealed partial class GuiSuite : IDisposable
 
     private byte[] SampleBytes( string name ) => File.ReadAllBytes( Path.Combine( root, "samples", name ) );
 
+    /// <summary>Registers the scripted services with this test's directory.</summary>
+    private void Scripted( IServiceCollection services ) => ScriptedServices.Register( services, temp );
+
+    private StudioRuntime ScriptedRuntime( ReviewAnalysis? analysis = null, string? configurationDirectory = null ) => StudioRuntime.Create( analysis, configurationDirectory, Scripted );
+
     private StudioWindow OpenStudio( string screen = "compare" )
     {
-        var studio = Track( new StudioWindow( StudioRuntime.Create( configure: ScriptedServices.Register ), screen ) );
+        var studio = Track( new StudioWindow( ScriptedRuntime(), screen ) );
         studio.Show();
         return studio;
     }
@@ -145,7 +152,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     private StudioWindow StartupDemo()
     {
-        var studio = ( StudioWindow ) Track( BookProof.App.App.CreateMainWindow( [ "--demo" ], ScriptedServices.Register ) );
+        var studio = ( StudioWindow ) Track( BookProof.App.App.CreateMainWindow( [ "--demo" ], Scripted ) );
         studio.Show();
         Dispatcher.UIThread.RunJobs();
         Pump( studio.StartupTask );

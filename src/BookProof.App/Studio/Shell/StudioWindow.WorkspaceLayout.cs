@@ -676,7 +676,7 @@ public sealed partial class StudioWindow
             id =>
         {
             var theme = id == "theme-light" ? AppearancePreference.Light : id == "theme-dark" ? AppearancePreference.Dark : AppearancePreference.System;
-            StudioAppearance.Apply( theme );
+            Appearance.Choose( theme );
             UpdateAppearanceStatus();
             GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
         } );

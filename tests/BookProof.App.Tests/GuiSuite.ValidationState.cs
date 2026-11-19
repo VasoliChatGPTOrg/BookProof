@@ -32,7 +32,7 @@ internal sealed partial class GuiSuite
             {
                 Source = new( BookSide.Revision, "book.xhtml", project.After!.GetDocumentSource( "book.xhtml" ) )
             } ] );
-            var studio = Track( new StudioWindow( "compare", false, analysis ) );
+            var studio = Track( new StudioWindow( ScriptedRuntime( analysis ), "compare" ) );
             studio.Show();
             var original = Sample( "original.html" );
             var originalBytes = Snapshot( original );
