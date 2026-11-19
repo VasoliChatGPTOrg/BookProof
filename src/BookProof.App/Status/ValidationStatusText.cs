@@ -40,7 +40,7 @@ internal static class ValidationStatusText
             ValidationPhase.Failed => UiText.Format( UiText.ValidationFailedDetail, state.Check.Failure ),
             ValidationPhase.Pending => UiText.RevisionNotValidatedYet,
             _ => UiText.Format( UiText.ValidationCommittedDetail,
-                state.Check.Original is null ? UiText.CommittedRevision : UiText.CommittedRevisionAudit,
+                state.Check.AuditsOriginal ? UiText.CommittedRevisionAudit : UiText.CommittedRevision,
                 state.Check.Version,
                 state.Check.Counts.Errors,
                 state.Check.Counts.Warnings )

@@ -15,13 +15,12 @@ public readonly record struct FindingCounts( int Errors, int Warnings, int Sugge
     }
 }
 
-/// <summary>Owns immutable findings; book references identify their captured provenance.</summary>
+/// <summary>Owns immutable findings and whether they include the semantic audit against an original.</summary>
 public sealed class ValidationCheck
 {
     public const long UnvalidatedVersion = - 1;
 
-    public Book? Revision { get; }
-    public Book? Original { get; }
+    public bool AuditsOriginal { get; }
     public string? Profile { get; }
     public long Version { get; }
     public ImmutableArray<InspectionRow> Issues { get; }
@@ -29,16 +28,14 @@ public sealed class ValidationCheck
     public string? Failure { get; }
     public ValidationReportSnapshot? Report { get; }
 
-    public ValidationCheck( Book? Revision = null,
-        Book? Original = null,
+    public ValidationCheck( bool AuditsOriginal = false,
         string? Profile = null,
         long Version = UnvalidatedVersion,
         IEnumerable<InspectionRow>? Findings = null,
         string? Failure = null,
         ValidationReportSnapshot? Report = null )
     {
-        this.Revision = Revision;
-        this.Original = Original;
+        this.AuditsOriginal = AuditsOriginal;
         this.Profile = Profile;
         this.Version = Version;
         Issues = Findings?.ToImmutableArray() ?? [];

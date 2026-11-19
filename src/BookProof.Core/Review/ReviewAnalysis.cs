@@ -77,7 +77,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             _options = options;
             return true;
         }
-        var input = new AnalysisInput( original, revision, before.Book, after.Book, options, profile, version, originalChanged, compare, validate,
+        var input = new AnalysisInput( original, revision, options, profile, version, originalChanged, compare, validate,
             Comparison, Validation, OriginalPages );
         await _worker.WaitAsync( ct );
         AnalysisOutput computed;
@@ -116,8 +116,6 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
 
     private sealed record AnalysisInput( BookSnapshot? Original,
         BookSnapshot? Revision,
-        Book? OriginalIdentity,
-        Book? RevisionIdentity,
         CompareOptions Options,
         string Profile,
         long Version,
@@ -171,8 +169,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        return new( input.RevisionIdentity,
-            input.OriginalIdentity,
+        return new( before is not null,
             input.Profile,
             failure is null ? input.Version : ValidationCheck.UnvalidatedVersion,
             issues,
