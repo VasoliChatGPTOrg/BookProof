@@ -285,14 +285,15 @@ public static class SourceNavigation
                 SkipString( source, ref index );
                 continue;
             }
-            var import = source[ index ] == '@' && source.AsSpan( index ).StartsWith( "@import", StringComparison.OrdinalIgnoreCase ) && index + 7 < source.Length && char.IsWhiteSpace( source[ index + 7 ] );
-            var url = ( index == 0 || !NameChar( source[ index - 1 ] ) ) && source.AsSpan( index ).StartsWith( "url(", StringComparison.OrdinalIgnoreCase );
+            var import = source[ index ] == '@' && source.AsSpan( index ).StartsWith( CssRules.ImportRule, StringComparison.OrdinalIgnoreCase )
+                && index + CssRules.ImportRule.Length < source.Length && char.IsWhiteSpace( source[ index + CssRules.ImportRule.Length ] );
+            var url = ( index == 0 || !NameChar( source[ index - 1 ] ) ) && source.AsSpan( index ).StartsWith( CssRules.UrlFunction, StringComparison.OrdinalIgnoreCase );
             if ( !import && !url )
             {
                 index ++;
                 continue;
             }
-            index += import ? 7 : 4;
+            index += import ? CssRules.ImportRule.Length : CssRules.UrlFunction.Length;
             while ( index < source.Length && char.IsWhiteSpace( source[ index ] ) )
             {
                 index ++;

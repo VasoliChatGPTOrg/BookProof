@@ -1,0 +1,21 @@
+namespace BookProof.Core.Markup;
+
+/// <summary>Lexical XML markers shared by tolerant source scanners; parsers keep their own exact rules.</summary>
+internal static class XmlSyntax
+{
+    internal const string CommentStart = "<!--";
+    internal const string CommentEnd = "-->";
+    internal const string CDataStart = "<![CDATA[";
+    internal const string CDataEnd = "]]>";
+    internal const string ProcessingInstructionStart = "<?";
+    internal const string ProcessingInstructionEnd = "?>";
+    internal const string DeclarationStart = "<!";
+    internal const string Utf8Declaration = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
+
+    internal static string EscapeAttribute( string value ) => value
+        .Replace( "&", "&amp;", StringComparison.Ordinal )
+        .Replace( "\"", "&quot;", StringComparison.Ordinal )
+        .Replace( "'", "&apos;", StringComparison.Ordinal )
+        .Replace( "<", "&lt;", StringComparison.Ordinal )
+        .Replace( ">", "&gt;", StringComparison.Ordinal );
+}

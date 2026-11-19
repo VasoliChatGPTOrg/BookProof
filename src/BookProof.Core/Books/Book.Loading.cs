@@ -39,7 +39,7 @@ public sealed partial class Book
         }
         else
         {
-            if ( Path.GetExtension( name ).ToLowerInvariant() is not ( ".html" or ".htm" or ".xhtml" ) )
+            if ( !EpubFormat.IsStandaloneDocument( Path.GetExtension( name ).ToLowerInvariant() ) )
             {
                 throw new InvalidDataException( ErrorText.ChooseAnEPUBHTMLOrXHTMLFile );
             }

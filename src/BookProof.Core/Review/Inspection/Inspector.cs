@@ -348,7 +348,7 @@ public static partial class Inspector
             {
                 var css = entry.Css;
                 issueSource = entry.Source;
-                if ( Regex.IsMatch( css, @"@import\b", RegexOptions.IgnoreCase ) )
+                if ( Regex.IsMatch( css, Regex.Escape( CssRules.ImportRule ) + @"\b", RegexOptions.IgnoreCase ) )
                 {
                     Issue( InspectionRule.CSSImport, new InspectionMessage( nameof( ErrorText.InspectionCssImportHelp ) ), source );
                 }
@@ -392,7 +392,7 @@ public static partial class Inspector
                         Issue( InspectionRule.CSSHidesContent, rule.SelectorText, source );
                     }
 
-                    if ( rule.SelectorText.Contains( "::before" ) || rule.SelectorText.Contains( "::after" ) )
+                    if ( CssRules.GeneratesContent( rule.SelectorText ) )
                     {
                         Issue( InspectionRule.GeneratedCSSContent, new InspectionMessage( nameof( ErrorText.InspectionGeneratedCssHelp ), rule.SelectorText ), source );
                     }

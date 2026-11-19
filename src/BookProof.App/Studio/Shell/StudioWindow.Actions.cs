@@ -330,7 +330,7 @@ public sealed partial class StudioWindow
     private async Task SaveLiveAsync()
     {
         var session = Session;
-        var path = _liveProjectPath ?? await SaveLivePathAsync( Session.Project.RequiresCompatibilityCopy ? "review-compatibility-copy.bookproof" : "review.bookproof", "*.bookproof" );
+        var path = _liveProjectPath ?? await SaveLivePathAsync( FilePatterns.ProjectFileName( Session.Project.RequiresCompatibilityCopy ), FilePatterns.Project );
         if ( path is null || !ReplacementSessionCurrent( session ) )
             return;
         await SaveProjectToAsync( path );
@@ -341,7 +341,7 @@ public sealed partial class StudioWindow
         var book = Session.Project.After;
         if ( book is null )
             return;
-        var path = await SaveLivePathAsync( System.IO.Path.GetFileNameWithoutExtension( book.Name ) + ".reviewed.epub", "*.epub" );
+        var path = await SaveLivePathAsync( FilePatterns.ReviewedBookFileName( book.Name ), FilePatterns.Epub );
         if ( path is null )
             return;
         await ExportRevisionToAsync( path );

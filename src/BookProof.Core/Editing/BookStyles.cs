@@ -53,6 +53,7 @@ public static class BookStyles
     private const string ManagedClassPrefix = "bp-";
     private const int MaximumIdentifierLength = 150;
     private const int MaximumNameLength = 100;
+    private const string ManagedStylesheetStem = "Styles/bookproof";
     private const string Header = "/* BookProof named styles v2\n";
     private const string LegacyHeader = "/* BookProof named styles v1\n";
 
@@ -366,11 +367,11 @@ public static class BookStyles
     private static string NewPath( Book book )
     {
         var directory = book.PackagePath!.Contains( '/' ) ? book.PackagePath[ .. ( book.PackagePath.LastIndexOf( '/' ) + 1 ) ] : "";
-        var path = directory + "Styles/bookproof.css";
+        var path = directory + ManagedStylesheetStem + EpubFormat.CssExtension;
         var suffix = 1;
         while ( book.Resources.ContainsKey( path ) )
         {
-            path = directory + "Styles/bookproof-" + suffix ++ + ".css";
+            path = directory + ManagedStylesheetStem + "-" + suffix ++ + EpubFormat.CssExtension;
         }
 
         return path;

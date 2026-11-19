@@ -120,10 +120,10 @@ public sealed class ContentDocument
         {
             if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
             {
-                meta.SetAttribute( MarkupAttributes.Content, "application/xhtml+xml; charset=utf-8" );
+                meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Xhtml + EpubFormat.Utf8Parameter );
             }
         }
 
-        return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + clone.DocumentElement!.ToHtml( Formatter );
+        return XmlSyntax.Utf8Declaration + clone.DocumentElement!.ToHtml( Formatter );
     }
 }

@@ -4,6 +4,8 @@ namespace BookProof.Core;
 
 public sealed partial class ReviewProject
 {
+    public const string FileExtension = ".bookproof";
+
     private Dictionary<string, JsonElement>? _additionalSettings;
     private readonly Dictionary<string, ImmutableArray<byte>> _additionalEntries = new( StringComparer.Ordinal );
 

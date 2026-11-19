@@ -92,6 +92,8 @@ public sealed class ValidationReportSnapshot
 
 public static class ValidationReportExport
 {
+    public const string FileExtension = ".json";
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         WriteIndented = true,
@@ -103,7 +105,7 @@ public static class ValidationReportExport
     public static string ValidateDestination( string destination, IEnumerable<string?> protectedPaths )
     {
         var path = Path.GetFullPath( destination );
-        if ( !Path.GetExtension( path ).Equals( ".json", StringComparison.OrdinalIgnoreCase ) )
+        if ( !Path.GetExtension( path ).Equals( FileExtension, StringComparison.OrdinalIgnoreCase ) )
         {
             throw new InvalidDataException( ErrorText.ChooseAJsonDestinationForTheValidationReport );
         }

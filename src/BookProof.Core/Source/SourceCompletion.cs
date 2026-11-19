@@ -56,7 +56,7 @@ public static class SourceCompletion
                 i ++;
                 continue;
             }
-            var opaque = source.AsSpan( i ).StartsWith( "<!" ) || source.AsSpan( i ).StartsWith( "<?" );
+            var opaque = source.AsSpan( i ).StartsWith( XmlSyntax.DeclarationStart ) || source.AsSpan( i ).StartsWith( XmlSyntax.ProcessingInstructionStart );
             int end;
             try
             {
@@ -224,7 +224,7 @@ public static class SourceCompletion
                 default:
                     return null;
             }
-            return Result( replaceStart, replaceEnd, ErrorText.Format( ErrorText.CompletionAttributeValue, attribute ), source[ replaceStart .. caret ], values.Select( Escape ), detail );
+            return Result( replaceStart, replaceEnd, ErrorText.Format( ErrorText.CompletionAttributeValue, attribute ), source[ replaceStart .. caret ], values.Select( XmlSyntax.EscapeAttribute ), detail );
         }
         var word = caret;
         while ( word > nameEnd && NameCharacter( source[ word - 1 ] ) )
@@ -310,11 +310,9 @@ public static class SourceCompletion
 
     private static bool XmlSpace( char c ) => c is ' ' or '\t' or '\r' or '\n';
 
-    private static string Escape( string value ) => value.Replace( "&", "&amp;", StringComparison.Ordinal ).Replace( "\"", "&quot;", StringComparison.Ordinal ).Replace( "'", "&apos;", StringComparison.Ordinal ).Replace( "<", "&lt;", StringComparison.Ordinal ).Replace( ">", "&gt;", StringComparison.Ordinal );
-
     private static string Relative( string from, string to )
     {
-        static Uri Resource( string path ) => new( "https://bookproof.invalid/" + string.Join( '/', path.Split( '/' ).Select( Uri.EscapeDataString ) ) );
+        static Uri Resource( string path ) => new( EpubFormat.DocumentBase + string.Join( '/', path.Split( '/' ).Select( Uri.EscapeDataString ) ) );
         return Resource( from ).MakeRelativeUri( Resource( to ) ).ToString();
     }
 }

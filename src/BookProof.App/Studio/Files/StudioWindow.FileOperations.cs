@@ -541,7 +541,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = reason;
             return;
         }
-        var path = ReportPathOverride is not null ? await ReportPathOverride() : await SaveLivePathAsync( "BookProof-validation.json", "*.json" );
+        var path = ReportPathOverride is not null ? await ReportPathOverride() : await SaveLivePathAsync( FilePatterns.ReportFileName, FilePatterns.Report );
         if ( path is not null )
         {
             await ExportValidationReportToAsync( path );
@@ -609,13 +609,13 @@ public sealed partial class StudioWindow
         {
             var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
             return PickAndOpenAsync( UiText.Format( UiText.ChooseBookFileTitle, SideCaption( side ) ),
-                side == BookSide.Original ? [ "*.epub", "*.html", "*.xhtml" ] : [ "*.epub" ],
+                side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ],
                 path => OpenBookFromPathAsync( side, path ) );
         } );
-        _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ "*.pdf" ], OpenPdfFromPathAsync ) );
+        _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync ) );
         _commandRouter.Register( "save", () => SaveLiveAsync(), () => FileCommandUnavailable( "save" ) );
         _commandRouter.Register( "export", () => ExportLiveAsync(), () => FileCommandUnavailable( "export" ) );
-        _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ "*.bookproof" ],
+        _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ],
             path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );
         _commandRouter.Register( "report", ExportValidationReportAsync, ReportUnavailable );
     }

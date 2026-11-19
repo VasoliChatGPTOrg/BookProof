@@ -71,8 +71,8 @@ public sealed partial class Book
     private static async Task<ContentDocument> ParseContentAsync( string path, string source, CancellationToken ct )
     {
         const string contentTypeHeader = "Content-Type";
-        const string utf8Html = EpubFormat.Html + "; charset=utf-8";
-        const string documentBase = "https://bookproof.invalid/";
+        const string utf8Html = EpubFormat.Html + EpubFormat.Utf8Parameter;
+        const string documentBase = EpubFormat.DocumentBase;
         // No resource loader is installed. Resources are supplied by the book.
         var context = BrowsingContext.New( Configuration.Default.WithCss() );
         var dom = await context.OpenAsync( request => request.Content( source ).Header( contentTypeHeader, utf8Html ).Address( documentBase + path ), ct ).ConfigureAwait( false );

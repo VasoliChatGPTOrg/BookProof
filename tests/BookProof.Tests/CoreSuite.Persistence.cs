@@ -642,6 +642,40 @@ internal sealed partial class CoreSuite
             book.Resources.Remove( "OPS/strange-image" );
             Check( book.FindResource( "OPS/strange-image" ) is null );
         } );
+        await Test( "Format vocabulary infers media types text resources XML markers and CSS references from one owner",
+            async () =>
+        {
+            var book = await Html( "<p>Body</p>" );
+            book.Resources[ "art.svg" ] = [ .. Encoding.UTF8.GetBytes( "<svg xmlns='http://www.w3.org/2000/svg'/>" ) ];
+            book.Resources[ "toc.ncx" ] = [ .. Encoding.UTF8.GetBytes( "<ncx/>" ) ];
+            book.Resources[ "data.xml" ] = [ .. Encoding.UTF8.GetBytes( "<data/>" ) ];
+            book.Resources[ "blob.bin" ] = [ 0xff ];
+            Check( book.GetResource( "art.svg" ) is { MediaType: "image/svg+xml", Group: ResourceGroup.Images, IsText: true } );
+            Check( book.GetResource( "toc.ncx" ) is { MediaType: "application/x-dtbncx+xml", Group: ResourceGroup.Package, IsText: true } );
+            Check( book.GetResource( "data.xml" ) is { MediaType: "application/xml", Group: ResourceGroup.Package, IsText: true } );
+            Check( book.GetResource( "blob.bin" ) is { MediaType: "application/octet-stream", Group: ResourceGroup.Other, IsText: false } );
+            Check( WorkspaceState.IsTextResource( book, "art.svg" ) && WorkspaceState.IsTextResource( book, "toc.ncx" ) && !WorkspaceState.IsTextResource( book, "blob.bin" ) );
+            book.Documents[ 0 ].Edit( dom => dom.Body!.SetAttribute( MarkupAttributes.Lang, "sr-Latn" ) );
+            Check( book.Documents[ 0 ].Serialize().StartsWith( "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n", StringComparison.Ordinal ), "Edited markup lost its UTF-8 XML declaration" );
+            Check( ( await Html( "<p>Legacy</p>", name: "legacy.htm" ) ).Documents.Count == 1 );
+            var rejected = false;
+            try
+            {
+                await Html( "<p>Plain</p>", name: "notes.txt" );
+            }
+            catch ( InvalidDataException )
+            {
+                rejected = true;
+            }
+            Check( rejected, "A non-HTML standalone extension was accepted" );
+
+            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><!-- <p id='x'> --><![CDATA[<p id='x'>]]><?note <p id='x'> ?><p id='x'>Text</p></body></html>";
+            var target = SourceNavigation.FindId( source, "x" );
+            Check( target == new SourceSpan( source.LastIndexOf( "<p id='x'>", StringComparison.Ordinal ), "<p id='x'>".Length ), "Comment, CDATA or processing instruction markers hid the element: " + target );
+            var css = "@import \"base.css\";\np { background: url(paper.png) }";
+            Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true ).Value == "base.css" );
+            Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true ).Value == "paper.png" );
+        } );
         await Test( "Resource catalog reports committed edited sizes and preserves standalone assets",
             async () =>
         {

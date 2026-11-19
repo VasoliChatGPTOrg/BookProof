@@ -83,14 +83,17 @@ public static class SourceFormatting
         return new( element.Start, original, formatted.Append( tail ).ToString(), tokens.AsReadOnly() );
     }
 
+    /// <summary>Returns the offset after the closing marker, or the closing length minus one when it is missing.</summary>
+    private static int MarkerEnd( string source, int start, string opening, string closing ) => source.IndexOf( closing, start + opening.Length, StringComparison.Ordinal ) + closing.Length;
+
     internal static int TagEnd( string source, int start )
     {
-        if ( source.AsSpan( start ).StartsWith( "<!--" ) )
-            return source.IndexOf( "-->", start + 4, StringComparison.Ordinal ) + 3;
-        if ( source.AsSpan( start ).StartsWith( "<![CDATA[" ) )
-            return source.IndexOf( "]]>", start + 9, StringComparison.Ordinal ) + 3;
-        if ( source.AsSpan( start ).StartsWith( "<?" ) )
-            return source.IndexOf( "?>", start + 2, StringComparison.Ordinal ) + 2;
+        if ( source.AsSpan( start ).StartsWith( XmlSyntax.CommentStart ) )
+            return MarkerEnd( source, start, XmlSyntax.CommentStart, XmlSyntax.CommentEnd );
+        if ( source.AsSpan( start ).StartsWith( XmlSyntax.CDataStart ) )
+            return MarkerEnd( source, start, XmlSyntax.CDataStart, XmlSyntax.CDataEnd );
+        if ( source.AsSpan( start ).StartsWith( XmlSyntax.ProcessingInstructionStart ) )
+            return MarkerEnd( source, start, XmlSyntax.ProcessingInstructionStart, XmlSyntax.ProcessingInstructionEnd );
         var quote = '\0';
         var brackets = 0;
         for ( var i = start + 1; i < source.Length; i ++ )
@@ -105,9 +108,9 @@ public static class SourceFormatting
 
                 continue;
             }
-            if ( source.AsSpan( i ).StartsWith( "<!--" ) )
+            if ( source.AsSpan( i ).StartsWith( XmlSyntax.CommentStart ) )
             {
-                i = source.IndexOf( "-->", i + 4, StringComparison.Ordinal ) + 2;
+                i = MarkerEnd( source, i, XmlSyntax.CommentStart, XmlSyntax.CommentEnd ) - 1;
                 continue;
             }
             if ( c is '\'' or '"' )

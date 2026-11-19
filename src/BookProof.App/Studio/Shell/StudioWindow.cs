@@ -242,7 +242,7 @@ public sealed partial class StudioWindow : Window
         };
         if ( Mockup )
         {
-            tree.Items.Add( PreviewTree( Preview.Title + ".epub",
+            tree.Items.Add( PreviewTree( Preview.Title + EpubFormat.Extension,
                 true,
                 PreviewTree( UiText.Text, true, PreviewTree( "Predgovor.xhtml" ), PreviewTree( "Uvod.xhtml" ) ),
                 PreviewTree( UiText.Styles, false, PreviewTree( UiText.BookCss ) ),

@@ -75,7 +75,7 @@ public sealed class DesignDocument : IDisposable
                 style.Remove();
             }
 
-            return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" + clone.DocumentElement!.ToHtml( ContentDocument.Formatter );
+            return XmlSyntax.Utf8Declaration + clone.DocumentElement!.ToHtml( ContentDocument.Formatter );
         }
     }
 
@@ -169,10 +169,10 @@ public sealed class DesignDocument : IDisposable
                 return i;
             if ( _source[ i ] == '<' )
             {
-                if ( _source.AsSpan( i ).StartsWith( "<!--" ) )
+                if ( _source.AsSpan( i ).StartsWith( XmlSyntax.CommentStart ) )
                 {
-                    var close = _source.IndexOf( "-->", i + 4, StringComparison.Ordinal );
-                    i = close < 0 ? end : close + 3;
+                    var close = _source.IndexOf( XmlSyntax.CommentEnd, i + XmlSyntax.CommentStart.Length, StringComparison.Ordinal );
+                    i = close < 0 ? end : close + XmlSyntax.CommentEnd.Length;
                     continue;
                 }
                 var quote = '\0';
