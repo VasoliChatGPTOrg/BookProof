@@ -3,7 +3,11 @@ using SkiaSharp;
 
 namespace BookProof.App.Pdf;
 
-/// <summary>UI-owned bounded LRU; native rendering runs on workers and never owns controls.</summary>
+/// <summary>
+/// UI-owned bounded LRU; native rendering runs on workers and never owns controls. Retiring a source cancels its
+/// queued and in-flight requests at once. A native render that already started cannot be interrupted, so it keeps
+/// its worker slot until it returns and its late result is discarded.
+/// </summary>
 internal sealed class PdfPageCache : IDisposable
 {
     private const int LosslessPngQuality = 100;
@@ -71,16 +75,10 @@ internal sealed class PdfPageCache : IDisposable
     {
         try
         {
-            byte[] png;
             await _workers.WaitAsync( cancellationToken );
-            try
-            {
-                png = await Task.Run( () => _render( source, page ), cancellationToken );
-            }
-            finally
-            {
-                _workers.Release();
-            }
+            var rendering = Task.Run( () => _render( source, page ), cancellationToken );
+            _ = rendering.ContinueWith( ReleaseWorker, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default );
+            var png = await rendering.WaitAsync( cancellationToken );
             if ( !_disposed && epoch == _epoch && source == _source && png.LongLength <= _maxBytes )
             {
                 while ( _cache.Count >= _maxPages || CachedBytes + png.LongLength > _maxBytes )
@@ -110,6 +108,13 @@ internal sealed class PdfPageCache : IDisposable
                 _pending.Remove( page );
             }
         }
+    }
+
+    /// <summary>Frees the worker slot when native work really ends and observes failures of abandoned renders.</summary>
+    private void ReleaseWorker( Task rendering )
+    {
+        _ = rendering.Exception;
+        _workers.Release();
     }
 
     private static byte[] RenderPage( ImmutableArray<byte> source, int page, int previewDpi )

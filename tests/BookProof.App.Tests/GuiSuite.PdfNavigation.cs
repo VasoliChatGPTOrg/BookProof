@@ -300,10 +300,11 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "PDF page cache coalesces workers bounds LRU memory retries errors and discards retired source results",
+        Test( "PDF page cache coalesces workers bounds LRU memory retries errors and cancels retired in-flight requests before native work returns",
             () =>
         {
             var calls = new System.Collections.Concurrent.ConcurrentDictionary<int, int>();
+            var returned = new System.Collections.Concurrent.ConcurrentDictionary<int, bool>();
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             using var gate = new ManualResetEventSlim();
             var blockedPage = 1;
@@ -334,6 +335,7 @@ internal sealed partial class GuiSuite
                             throw new InvalidDataException( "Render failed once" );
                         }
 
+                        returned[ page ] = true;
                         return Enumerable.Repeat( bytes[ 0 ], page == 4 ? 24 : 8 ).ToArray();
                     } );
             cache.Bind( [ 1 ] );
@@ -371,9 +373,11 @@ internal sealed partial class GuiSuite
             var old = cache.GetAsync( 6 );
             Pump( entered.Task );
             cache.Bind( [ 2 ] );
+            WaitForUi( () => old.IsCompleted );
+            Check( old.IsCanceled && !gate.IsSet && cache.PendingPages == 0 );
             Pump( cache.GetAsync( 1 ) );
             gate.Set();
-            Pump( old );
+            WaitForUi( () => returned.ContainsKey( 6 ) );
             Check( cache.CachedPages == 1 && cache.CachedBytes == 8 && cache.GetAsync( 1 ).Result[ 0 ] == 2 );
             entered = new( TaskCreationOptions.RunContinuationsAsynchronously );
             blockedPage = 7;
@@ -381,8 +385,10 @@ internal sealed partial class GuiSuite
             var retired = cache.GetAsync( 7 );
             Pump( entered.Task );
             cache.Dispose();
+            WaitForUi( () => retired.IsCompleted );
+            Check( retired.IsCanceled && !gate.IsSet );
             gate.Set();
-            Pump( retired );
+            WaitForUi( () => returned.ContainsKey( 7 ) );
             Check( cache.CachedPages == 0 && cache.CachedBytes == 0 && cache.PendingPages == 0 );
         } );
         Test( "Slow PDF rendering keeps Code editable rejects stale pages and offers a page-specific retry",
