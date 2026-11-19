@@ -742,7 +742,7 @@ internal sealed partial class GuiSuite
             var floating = workspace.FloatingWindow( "theme-pane" )!;
             var header = ( ( DockPanel ) floating.Content! ).Children.OfType<Border>().Single();
             var studio = OpenStudio( "edit" );
-            var task = ( Task<ConfirmationChoice> ) typeof( StudioWindow ).GetMethod( "ShowUnsavedDialogAsync", BindingFlags.Instance | BindingFlags.NonPublic )!.Invoke( studio, null )!;
+            var task = new StudioChoices().UnsavedProjectAsync( studio );
             var unsaved = studio.OwnedWindows.Single( window => window.Name == "StudioUnsavedDialog" );
             Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
             foreach ( var preference in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
