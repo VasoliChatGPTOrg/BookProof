@@ -85,11 +85,7 @@ public sealed partial class StudioWindow
     private static StackPanel SourcePlaceholder( string message, Button action ) => new()
     {
         Classes = { "studio-source-placeholder" },
-        Children =
-        {
-            WrappedText( message ),
-            action
-        }
+        Children = { WrappedText( message ), action }
     };
 
     private static void UpdateDocumentTabState( TabItem tab, SourceBuffer? buffer, bool readOnly )

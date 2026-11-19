@@ -20,10 +20,7 @@ internal sealed class ConfirmationDialog : StudioDialog
         {
             RowDefinitions = new( "*,Auto" ),
             Classes = { "studio-confirmation-content" },
-            Children =
-            {
-                WrappedText( message )
-            }
+            Children = { WrappedText( message ) }
         };
         if ( fixedHeight )
         {
