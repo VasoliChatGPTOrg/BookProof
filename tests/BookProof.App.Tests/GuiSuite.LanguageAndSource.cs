@@ -2,6 +2,33 @@ internal sealed partial class GuiSuite
 {
     private void LanguageAndSource()
     {
+        Test( "Code context menu orders history, copy, navigation, folding and transforms and runs commands on the activated surface",
+            () =>
+        {
+            var editor = new AvaloniaEdit.TextEditor
+            {
+                Text = "a { color: red; }"
+            };
+            var executed = new List<string>();
+            var activations = 0;
+            void History( ContextMenu history ) => history.Items.Add( new MenuItem
+            {
+                Header = "Undo"
+            } );
+            Task Execute( string id )
+            {
+                executed.Add( id );
+                return Task.CompletedTask;
+            }
+            var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, Execute );
+            var items = menu.Items.OfType<MenuItem>().ToArray();
+            Check( items[ 0 ].Header as string == "Undo" && items[ 1 ].Header as string == UiText.CopySelectedSource && items[ 2 ].Header as string == UiText.SelectResourceSource );
+            items.Single( item => item.Header as string == UiText.SourceMatchCssBracketMenu ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+            Check( executed.SequenceEqual( [ "source-match-bracket" ] ) && activations == 1 );
+            var folding = items.Single( item => item.Header as string == UiText.Folding );
+            Check( folding.Items.OfType<MenuItem>().Count() == 3 && items.Any( item => item.Header as string == UiText.SourceRenameMenu ) && items.All( item => item.Header as string != UiText.GoToMatchingXMLTag ) );
+        } );
         Test( "Language editing targets a Code element preserves reverse Unicode selection and unrelated invalid drafts with shared Undo",
             () =>
         {

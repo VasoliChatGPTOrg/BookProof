@@ -110,92 +110,13 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.SourceStructureUpdatedInTheActiveDraftCtrlCmd;
     }
 
-    private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, SourceGrammar grammar )
-    {
-        var menu = new ContextMenu();
-        AddDraftHistoryMenu( menu, buffer, EditorView.Code );
-        var copy = new MenuItem
-        {
-            Header = UiText.CopySelectedSource
-        };
-        var all = new MenuItem
-        {
-            Header = UiText.SelectResourceSource
-        };
-        copy.Click += ( _, _ ) => editor.Copy();
-        all.Click += ( _, _ ) => editor.SelectAll();
-        menu.Items.Add( copy );
-        menu.Items.Add( all );
-        menu.Items.Add( new Separator() );
-        var commands = new List<( MenuItem Item, string Id )>();
-        menu.Opening += ( _, _ ) =>
-        {
-            copy.IsEnabled = editor.SelectionLength > 0;
-            ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
-            foreach ( var ( item, id ) in commands )
-            {
-                item.IsEnabled = CommandUnavailable( id ) is null;
-            }
-        };
-        AddSourceCommands( menu, SourceNavigationMenu( grammar ) );
-        var folding = new MenuItem
-        {
-            Header = UiText.Folding
-        };
-        menu.Items.Add( folding );
-        AddSourceCommands( folding, SourceFoldingMenu );
-        menu.Items.Add( new Separator() );
-        AddSourceCommands( menu, SourceTransformMenu );
-        editor.ContextMenu = menu;
-
-        void AddSourceCommands( ItemsControl parent, ( string Title, string Id )[] entries )
-        {
-            foreach ( var ( title, id ) in entries )
-            {
-                var item = new MenuItem
-                {
-                    Header = title
-                };
-                item.Click += async ( _, _ ) =>
-                {
-                    ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
-                    await ExecuteAsync( id );
-                };
-                commands.Add( ( item, id ) );
-                parent.Items.Add( item );
-            }
-        }
-    }
-
-    /// <summary>Line, matching CSS bracket or XML tag, reference, find and replace navigation for the resource's grammar.</summary>
-    private static ( string Title, string Id )[] SourceNavigationMenu( SourceGrammar grammar ) =>
-    [
-        ( UiText.SourceGoToLineMenu, "source-go-line" ),
-        grammar == SourceGrammar.Css ? ( UiText.SourceMatchCssBracketMenu, "source-match-bracket" ) : ( UiText.GoToMatchingXMLTag, "source-match-tag" ),
-        ( UiText.SourceOpenReferenceMenu, "source-open-reference" ),
-        ( UiText.SourceFindMenu, "source-find" ),
-        ( UiText.SourceReplaceMenu, "source-replace" )
-    ];
-
-    private static ( string Title, string Id )[] SourceFoldingMenu =>
-    [
-        ( UiText.SourceToggleFoldMenu, "source-toggle-fold" ),
-        ( UiText.CollapseSourceFolds, "source-collapse-folds" ),
-        ( UiText.ExpandSourceFolds, "source-expand-folds" )
-    ];
-
-    /// <summary>Completion, formatting, cleanup, language, wrapping and rename commands that change the source draft.</summary>
-    private static ( string Title, string Id )[] SourceTransformMenu =>
-    [
-        ( UiText.SourceCompleteXhtmlMenu, "source-complete" ),
-        ( UiText.SourceFormatAttributesMenu, "format-source" ),
-        ( UiText.SourceCleanHtmlMenu, "clean-html" ),
-        ( UiText.SourceElementLanguageMenu, "element-language" ),
-        ( UiText.SourceDocumentLanguageMenu, "document-language" ),
-        ( UiText.SourceWrapMenu, "source-wrap" ),
-        ( UiText.SourceUnwrapMenu, "source-unwrap" ),
-        ( UiText.SourceRenameMenu, "source-rename" )
-    ];
+    private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
+        editor.ContextMenu = SourceContextMenu.Create( editor,
+            grammar,
+            menu => AddDraftHistoryMenu( menu, buffer, EditorView.Code ),
+            () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ),
+            CommandUnavailable,
+            ExecuteAsync );
 
     internal CompletionWindow? ActiveSourceCompletion { get; private set; }
 
