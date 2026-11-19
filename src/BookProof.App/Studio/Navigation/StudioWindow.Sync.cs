@@ -214,8 +214,9 @@ public sealed partial class StudioWindow
 
     private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct )
     {
-        var before = Session.Project.Before is { } original ? NavigationInput.Capture( original, Session.Buffers.Where( b => b.Side == BookSide.Original ) ) : null;
-        var after = Session.Project.After is { } revision ? NavigationInput.Capture( revision, Session.Buffers.Where( b => b.Side == BookSide.Revision ) ) : null;
+        NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
+        var before = Capture( BookSide.Original );
+        var after = Capture( BookSide.Revision );
         if ( _navigationMap is not null && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter ) )
             return _navigationMap;
         var map = await Task.Run( () => new NavigationMap( before, after, ct ), ct );
