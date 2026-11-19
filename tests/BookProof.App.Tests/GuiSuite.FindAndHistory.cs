@@ -469,11 +469,11 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             var version = studio.Session.ChangeVersion;
             var saveLabel = studio.SaveLabel.Text;
-            studio.ReportPathOverride = () => Task.FromResult<string?>( null );
+            studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
             Execute( studio, "report" );
             Check( buffer.Draft == draft && studio.Session.ChangeVersion == version );
             var path = Path.Combine( temp, "validation-report.json" );
-            studio.ReportPathOverride = () => Task.FromResult<string?>( path );
+            studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
             Execute( studio, "report" );
             using ( var json = System.Text.Json.JsonDocument.Parse( File.ReadAllText( path ) ) )
             {
@@ -512,7 +512,7 @@ internal sealed partial class GuiSuite
             var path = Path.Combine( temp, "report-failure.json" );
             var done = new TaskCompletionSource();
             ValidationReportDocument? captured = null;
-            studio.ReportWriteOverride = ( report, _, _ ) =>
+            studio.Files.WriteReport = ( report, _, _ ) =>
                     {
                         captured = report;
                         return done.Task;
@@ -533,11 +533,11 @@ internal sealed partial class GuiSuite
             done.SetResult();
             Pump( pending );
             Check( studio.DocumentHost.IsEnabled && studio.Commands[ "report" ].All( control => control.IsEnabled ) && buffer.Modified );
-            studio.ReportWriteOverride = ( _, _, _ ) => throw new IOException( "Simulated report disk failure" );
-            studio.ReportPathOverride = () => Task.FromResult<string?>( path );
+            studio.Files.WriteReport = ( _, _, _ ) => throw new IOException( "Simulated report disk failure" );
+            studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
             Execute( studio, "report" );
             Check( studio.DocumentHost.IsEnabled && studio.GlobalStatus.Text!.Contains( "Simulated report disk failure" ) && studio.Commands[ "report" ].All( control => control.Classes.Contains( "studio-file-error" ) ) );
-            studio.ReportWriteOverride = null;
+            studio.Files.WriteReport = null;
             Execute( studio, "report" );
             Check( File.Exists( path ) && studio.Commands[ "report" ].All( control => !control.Classes.Contains( "studio-file-error" ) ) && buffer.Modified );
             studio.CloseTestSession();
@@ -631,7 +631,7 @@ internal sealed partial class GuiSuite
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Discard );
                     };
-            studio.OpenPathOverride = ( _, _ ) => Task.FromResult<string?>( null );
+            studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( null );
             Execute( studio, "open-revision" );
             Check( prompts == 0 && buffer.Draft == draft && other.Draft == "<invalid" );
             var invalid = Path.Combine( temp, "not-an-epub.epub" );
@@ -666,7 +666,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save picker canceled -->" );
             var draft = buffer.Draft;
             studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Save );
-            studio.SavePathOverride = ( _, _ ) => Task.FromResult<string?>( null );
+            studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Modified && buffer.Draft == draft );
             studio.ConfirmChoiceOverride = () => Task.FromResult( ConfirmationChoice.Cancel );

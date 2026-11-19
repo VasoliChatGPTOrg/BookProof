@@ -333,7 +333,7 @@ internal sealed partial class GuiSuite
             Pump( studio.ChangeToolDockAsync( "float", "find" ) );
             var window = studio.ToolDock!.FloatingWindow( "find" )!;
             var gate = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.ProjectSaveOverride = async ( project, path ) =>
+            studio.Files.SaveProject = async ( project, path ) =>
                     {
                         await gate.Task;
                         await project.SaveAsync( path );

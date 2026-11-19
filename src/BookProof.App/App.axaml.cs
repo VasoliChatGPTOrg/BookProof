@@ -1,5 +1,6 @@
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BookProof.App;
 
@@ -19,9 +20,9 @@ public partial class App : Application
         AvaloniaXamlLoader.Load( this );
     }
 
-    internal static Window CreateMainWindow( string[] args )
+    internal static Window CreateMainWindow( string[] args, Action<IServiceCollection>? configure = null )
     {
-        var runtime = StudioRuntime.Create();
+        var runtime = StudioRuntime.Create( configure: configure );
         try
         {
             return CreateMainWindow( args, runtime );

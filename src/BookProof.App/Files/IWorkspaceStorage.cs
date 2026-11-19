@@ -1,0 +1,17 @@
+using Avalonia.Platform.Storage;
+
+namespace BookProof.App.Files;
+
+/// <summary>Native file pickers and the project, EPUB and validation report writers behind file commands.</summary>
+internal interface IWorkspaceStorage
+{
+    Task<string?> PickAsync( IStorageProvider storage, string title, string[] patterns );
+
+    Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern );
+
+    Task SaveProjectAsync( ReviewProject project, string path );
+
+    Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths );
+
+    Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths );
+}

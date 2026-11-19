@@ -12,7 +12,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Saved snapshot" ) );
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.ProjectSaveOverride = async ( project, path ) =>
+            studio.Files.SaveProject = async ( project, path ) =>
                     {
                         entered.SetResult();
                         await release.Task;
@@ -50,7 +50,7 @@ internal sealed partial class GuiSuite
             studio.Session.MarkSaved();
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Retained after failure" ) );
-            studio.ProjectSaveOverride = ( _, _ ) => Task.FromException( new IOException( "Simulated write failure" ) );
+            studio.Files.SaveProject = ( _, _ ) => Task.FromException( new IOException( "Simulated write failure" ) );
             var failed = false;
             try
             {
@@ -65,7 +65,7 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             Check( studio.SaveLabel.Text == "Save failed" && studio.Commands[ "save" ].All( c => c.Classes.Contains( "studio-file-error" ) ) );
             Check( studio.Commands[ "save" ].All( c => Avalonia.Automation.AutomationProperties.GetName( c ) == "Retry save project" ) );
-            studio.ProjectSaveOverride = null;
+            studio.Files.SaveProject = null;
             Pump( studio.SaveProjectToAsync( path ) );
             Check( studio.SaveLabel.Text == "✓ Saved" && studio.Commands[ "save" ].All( c => !c.Classes.Contains( "studio-file-error" ) ) && !File.ReadAllBytes( path ).SequenceEqual( previous ) );
             studio.CloseTestSession();
@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.ProjectSaveOverride = async ( project, path ) =>
+            studio.Files.SaveProject = async ( project, path ) =>
                     {
                         entered.SetResult();
                         await release.Task;
@@ -276,12 +276,12 @@ internal sealed partial class GuiSuite
             var version = studio.Session.ChangeVersion;
             var saves = 0;
             var exports = 0;
-            studio.ProjectSaveOverride = ( _, _ ) =>
+            studio.Files.SaveProject = ( _, _ ) =>
                     {
                         saves ++;
                         return Task.CompletedTask;
                     };
-            studio.RevisionExportOverride = ( _, _, _ ) =>
+            studio.Files.WriteRevision = ( _, _, _ ) =>
                     {
                         exports ++;
                         return Task.CompletedTask;
@@ -357,7 +357,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Export snapshot" ) );
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.RevisionExportOverride = async ( book, path, inputs ) =>
+            studio.Files.WriteRevision = async ( book, path, inputs ) =>
                     {
                         entered.SetResult();
                         await release.Task;
@@ -406,7 +406,7 @@ internal sealed partial class GuiSuite
             studio.Session.MarkSaved();
             var path = Path.Combine( temp, "retry-export.epub" );
             File.WriteAllText( path, "Previous exported copy" );
-            studio.RevisionExportOverride = ( _, _, _ ) => Task.FromException( new IOException( "Export target is unavailable" ) );
+            studio.Files.WriteRevision = ( _, _, _ ) => Task.FromException( new IOException( "Export target is unavailable" ) );
             var failed = false;
             try
             {
@@ -426,7 +426,7 @@ internal sealed partial class GuiSuite
                 studio.UpdateLayout();
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "file-command-error.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
             }
-            studio.RevisionExportOverride = null;
+            studio.Files.WriteRevision = null;
             Pump( studio.ExportRevisionToAsync( path ) );
             Check( studio.Commands[ "export" ].All( c => !c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Export EPUB" ) );
             Check( !studio.Session.Dirty && File.ReadAllBytes( path ).Take( 2 ).SequenceEqual( new byte[] { 0x50, 0x4b } ) );

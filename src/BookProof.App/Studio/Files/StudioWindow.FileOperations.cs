@@ -17,8 +17,6 @@ public sealed partial class StudioWindow
 
     private bool FileWriteInProgress => _fileWrites.InProgress;
 
-    internal Func<Book, string, IEnumerable<string?>, Task>? RevisionExportOverride;
-
     private void ObserveFileSession()
     {
         if ( _observedSession is not null )
@@ -204,12 +202,10 @@ public sealed partial class StudioWindow
             }
 
             var version = Session.ChangeVersion;
-            await ( RevisionExportOverride?.Invoke( book, path, protectedPaths ) ?? EpubExport.WriteCopyAsync( book, path, protectedPaths ) );
+            await Storage.WriteRevisionAsync( book, path, protectedPaths );
             GlobalStatus.Text = version == Session.ChangeVersion ? UiText.ReviewedEPUBExportedProjectSaveIsSeparate : UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved;
         } );
     }
-
-    internal Func<ReviewProject, string, Task>? ProjectSaveOverride;
 
     internal async Task SaveProjectToAsync( string path )
     {
@@ -232,7 +228,7 @@ public sealed partial class StudioWindow
         {
             await session.ApplyDraftsAsync();
             var version = session.ChangeVersion;
-            await ( ProjectSaveOverride?.Invoke( session.Project, path ) ?? session.Project.SaveAsync( path ) );
+            await Storage.SaveProjectAsync( session.Project, path );
             var current = ReferenceEquals( Session, session ) && session.MarkSaved( version );
             if ( ReferenceEquals( Session, session ) )
             {
@@ -365,8 +361,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    internal Func<string, string[], Task<string?>>? OpenPathOverride;
-    internal Func<string, string, Task<string?>>? SavePathOverride;
     internal Func<Task<ConfirmationChoice>>? PdfReplacementChoiceOverride;
 
     private bool ReplacementSessionCurrent( EditingSession session )
@@ -505,9 +499,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    internal Func<Task<string?>>? ReportPathOverride;
-    internal Func<ValidationReportDocument, string, IEnumerable<string?>, Task>? ReportWriteOverride;
-
     private string? ReportUnavailable() => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : _analysis.Validation.Report is null ? UiText.OpenARevisionAndRunValidationBeforeExportingIts : null;
 
     internal ValidationReportDocument CreateValidationReport()
@@ -529,7 +520,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = reason;
             return;
         }
-        var path = ReportPathOverride is not null ? await ReportPathOverride() : await SaveLivePathAsync( FilePatterns.ReportFileName, FilePatterns.Report );
+        var path = await SaveLivePathAsync( FilePatterns.ReportFileName, FilePatterns.Report );
         if ( path is not null )
         {
             await ExportValidationReportToAsync( path );
@@ -549,7 +540,7 @@ public sealed partial class StudioWindow
         await WriteFileAsync( FileWrite.Report,
             async () =>
         {
-            await ( ReportWriteOverride?.Invoke( report, path, inputs ) ?? ValidationReportExport.WriteAsync( report, path, inputs ) );
+            await Storage.WriteReportAsync( report, path, inputs );
             GlobalStatus.Text = UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion,
                 report.AtExport.HasUnvalidatedDrafts ? UiText.ReportExcludedDraftsSuffix : "",
                 report.AtExport.CommittedResultsStale ? UiText.ReportStaleResultsSuffix : "" );

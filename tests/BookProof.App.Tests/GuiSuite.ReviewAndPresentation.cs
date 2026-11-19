@@ -285,14 +285,14 @@ internal sealed partial class GuiSuite
         Test( "Normal startup opens a single EPUB from the editor and keeps its draft when entering Compare",
             () =>
         {
-            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [] ) );
+            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [], ScriptedStorage.Register ) );
             studio.Show();
             Pump( studio.RefreshLiveAsync() );
             Check( !studio.Mockup && studio.State.Mode == WorkMode.Edit && studio.State.RibbonTab == StudioRibbonTab.Home );
             Check( studio.State.ActiveSide == BookSide.Revision && !Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible );
             var open = studio.EditorHost.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "open-revision" ) );
             var picked = false;
-            studio.OpenPathOverride = ( title, patterns ) =>
+            studio.Files.Pick = ( title, patterns ) =>
             {
                 picked = title == UiText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
                 return Task.FromResult<string?>( Path.Combine( root, "samples", "revision.epub" ) );

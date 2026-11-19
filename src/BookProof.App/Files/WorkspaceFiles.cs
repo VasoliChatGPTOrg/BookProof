@@ -1,6 +1,5 @@
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
-using Avalonia.Platform.Storage;
 
 namespace BookProof.App.Files;
 
@@ -8,31 +7,6 @@ internal sealed record PdfSourceInfo( int Count, string Identity );
 
 internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
 {
-    internal async Task<string?> PickAsync( IStorageProvider storage, string title, string[] patterns )
-    {
-        var picked = await storage.OpenFilePickerAsync( new FilePickerOpenOptions
-        {
-            Title = title,
-            AllowMultiple = false,
-            FileTypeFilter = [ new( title )
-            {
-                Patterns = patterns
-            } ]
-        } );
-        return picked.FirstOrDefault()?.TryGetLocalPath();
-    }
-
-    internal async Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
-        => ( await storage.SaveFilePickerAsync( new FilePickerSaveOptions
-        {
-            SuggestedFileName = name,
-            ShowOverwritePrompt = true,
-            FileTypeChoices = [ new( pattern )
-            {
-                Patterns = [ pattern ]
-            } ]
-        } ) )?.TryGetLocalPath();
-
     internal Task<Book> ReadBookAsync( string path, CancellationToken cancellationToken )
         => Task.Run( () => Book.LoadAsync( path, cancellationToken ), cancellationToken );
 

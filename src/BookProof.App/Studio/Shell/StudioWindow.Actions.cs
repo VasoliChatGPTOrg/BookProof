@@ -322,10 +322,10 @@ public sealed partial class StudioWindow
     }
 
     private Task<string?> PickLiveAsync( string title, string[] patterns )
-        => OpenPathOverride?.Invoke( title, patterns ) ?? _files.PickAsync( StorageProvider, title, patterns );
+        => Storage.PickAsync( StorageProvider, title, patterns );
 
     private Task<string?> SaveLivePathAsync( string name, string pattern )
-        => SavePathOverride?.Invoke( name, pattern ) ?? _files.SavePathAsync( StorageProvider, name, pattern );
+        => Storage.SavePathAsync( StorageProvider, name, pattern );
 
     private async Task SaveLiveAsync()
     {

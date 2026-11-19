@@ -111,7 +111,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     private StudioWindow OpenStudio( string screen = "compare" )
     {
-        var studio = Track( new StudioWindow( screen, false ) );
+        var studio = Track( new StudioWindow( StudioRuntime.Create( configure: ScriptedStorage.Register ), screen ) );
         studio.Show();
         return studio;
     }

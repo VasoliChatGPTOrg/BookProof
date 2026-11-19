@@ -17,6 +17,7 @@ internal sealed class StudioRuntime : IDisposable
     internal DocumentSearch Search { get; }
     internal PdfPageCache Pdf { get; }
     internal WorkspaceFiles Files { get; }
+    internal IWorkspaceStorage Storage { get; }
 
     private StudioRuntime( ServiceProvider provider, IConfigurationRoot configuration )
     {
@@ -27,9 +28,11 @@ internal sealed class StudioRuntime : IDisposable
         Search = provider.GetRequiredService<DocumentSearch>();
         Pdf = provider.GetRequiredService<PdfPageCache>();
         Files = provider.GetRequiredService<WorkspaceFiles>();
+        Storage = provider.GetRequiredService<IWorkspaceStorage>();
     }
 
-    internal static StudioRuntime Create( ReviewAnalysis? analysis = null, string? configurationDirectory = null )
+    /// <summary>Composes one workspace; <paramref name="configure"/> runs after the defaults so a test can substitute a service.</summary>
+    internal static StudioRuntime Create( ReviewAnalysis? analysis = null, string? configurationDirectory = null, Action<IServiceCollection>? configure = null )
     {
         using var defaults = typeof( StudioRuntime ).Assembly.GetManifestResourceStream( EmbeddedSettingsName )
             ?? throw new InvalidDataException( EmbeddedSettingsName );
@@ -43,6 +46,8 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<DocumentSearch>();
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton( provider => new WorkspaceFiles( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
+        services.AddSingleton<IWorkspaceStorage, WorkspaceStorage>();
+        configure?.Invoke( services );
         ServiceProvider? provider = null;
         try
         {

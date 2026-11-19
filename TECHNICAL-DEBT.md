@@ -7,8 +7,8 @@ and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
 
-Three items remain: TD-01 is reduced, and the size target TD-13 and the
-composition finding TD-16 are open. TD-02 through TD-12, TD-14 and TD-15 are
+Three items remain: TD-01 and the composition finding TD-16 are reduced, and
+the size target TD-13 is open. TD-02 through TD-12, TD-14 and TD-15 are
 resolved; TD-12 is accepted as resolved with its visual sign-off left to a
 later review by a person.
 
@@ -16,7 +16,7 @@ later review by a person.
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,305 nonblank lines; no window method exceeds 81 nonblank lines. |
 | TD-13 | Open | 227,853 application syntax tokens at `f781f5f` against the target of at most 173,474, so 54,379 must be removed. |
-| TD-16 | Open | Seventeen nullable `*Override` delegates on `StudioWindow` stand in for injected dialog, picker and writer services, and the appearance preference is static mutable state. |
+| TD-16 | Reduced | Pickers and writers are injected; eleven nullable `*Override` delegates on `StudioWindow` still stand in for choice and dialog services, and the appearance preference is static mutable state. |
 
 ## Open findings
 
@@ -67,25 +67,26 @@ to resources and minification do not count. Reproduce with
 ### TD-16 Services bypass the composition root
 
 `Startup/StudioRuntime.cs` composes options, analysis, search, the PDF page
-cache and workspace files for one workspace; `StudioWindow` receives the whole
-runtime and copies its services. Other external effects bypass that
-composition. Seventeen nullable delegates on the window replace injected
-services as test seams:
+cache, workspace files and workspace storage for one workspace; `StudioWindow`
+receives the whole runtime and copies its services. `IWorkspaceStorage` now
+owns the open and save pickers and the project, EPUB and report writers, and
+the test suite registers a scripted substitute through
+`StudioRuntime.Create( configure: … )`; the six path and writer delegates are
+gone. Eleven nullable delegates on the window still replace injected services
+as test seams:
 
 | Kind | Delegates |
 | --- | --- |
 | Choices | `ConfirmChoiceOverride`, `CloseDocumentChoiceOverride`, `PdfReplacementChoiceOverride` |
 | Dialogs | `CleanupDialogOverride`, `SourceTagDialogOverride`, `LanguageDialogOverride`, `SourceLineDialogOverride`, `SourceViewDialogOverride`, `PresentationDialogOverride`, `StyleDialogOverride`, `PdfRegionDialogOverride` |
-| Paths | `OpenPathOverride`, `SavePathOverride`, `ReportPathOverride` |
-| Writers | `RevisionExportOverride`, `ProjectSaveOverride`, `ReportWriteOverride` |
 
-Each call site branches between the delegate and the real dialog, picker or
-writer, and the tests assign the delegates 84 times. `StudioAppearance` keeps
+Each call site branches between the delegate and the real dialog, and the
+tests assign the remaining delegates 65 times. `StudioAppearance` keeps
 the current preference and a settable settings path in static state.
 
-Inject narrow services for choices and dialogs, storage pickers and file
-writers through `StudioRuntime`, and register test substitutes there instead
-of assigning window fields. Dialog and picker services take the owning window
+Inject narrow services for choices and dialogs through `StudioRuntime` in the
+same way, and register test substitutes there instead of assigning window
+fields. Dialog and picker services take the owning window
 per call or are created in the window's scope, so no service keeps a stale
 owner. Appearance becomes an application-lifetime service because the theme
 applies to the whole application. Keep controls, visual trees and handlers that

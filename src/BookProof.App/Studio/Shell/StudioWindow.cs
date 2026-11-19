@@ -51,6 +51,8 @@ public sealed partial class StudioWindow : Window
 
     internal StudioOptions Options => _runtime.Options;
 
+    internal IWorkspaceStorage Storage { get; }
+
     private sealed record PreviewBook( string Title, string Heading, string Subtitle, string NextHeading, string OriginalWord, string RevisedWord, string OriginalSnippet, string RevisionSnippet, string[] Excerpts, string[] Paragraphs, string Source );
 
     private static readonly Lazy<PreviewBook> PreviewAsset = new( ReadPreviewBook );
@@ -74,6 +76,7 @@ public sealed partial class StudioWindow : Window
         _analysis = runtime.Analysis;
         _search = runtime.Search;
         _files = runtime.Files;
+        Storage = runtime.Storage;
         PdfRenderer = runtime.Pdf;
         _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
         State = screen is null
