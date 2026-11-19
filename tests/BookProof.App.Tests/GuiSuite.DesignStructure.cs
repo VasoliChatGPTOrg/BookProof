@@ -1,0 +1,74 @@
+internal sealed partial class GuiSuite
+{
+    private void DesignStructure()
+    {
+        Test( "Design renders lists table spans quotations notes and local images while preserving media source",
+            () =>
+        {
+            const string path = "book.xhtml";
+            const string imageName = "Proof diagram";
+            const string missingImage = "Missing diagram";
+            const string png = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==";
+            const string markup = """
+                <ol start="3" reversed="reversed">
+                  <li>First <ul><li>Nested</li></ul></li>
+                  <li value="7">Second</li>
+                  <li>Third</li>
+                </ol>
+                <blockquote><p>A quotation</p></blockquote>
+                <table>
+                  <caption>Proof ledger</caption>
+                  <thead><tr><th colspan="2">Agreement</th></tr></thead>
+                  <tbody>
+                    <tr><th rowspan="2">Subject</th><td><p id="table-text">A table cell</p></td></tr>
+                    <tr><td>More evidence</td></tr>
+                  </tbody>
+                </table>
+                <aside epub:type="footnote" id="layout-note"><a epub:type="backlink" href="#ref1">Return to note reference</a><p>Footnote text</p></aside>
+                <figure><img src="pictures/diagram.png" alt="Proof diagram"/><figcaption>Caption</figcaption></figure>
+                <img src="pictures/missing.png" alt="Missing diagram"/>
+                <p id="mixed-media">Inline figure <svg xmlns="http://www.w3.org/2000/svg"><text>Kept vector content</text></svg></p>
+                """;
+            var revision = NavigationBook();
+            revision.Resources[ "pictures/diagram.png" ] = [ .. Convert.FromBase64String( png ) ];
+            var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
+            Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            Execute( studio, "current-html", "view-design", "continuous" );
+
+            var flow = studio.Views[ BookSide.Revision ].DesignFlow!;
+            var markers = flow.GetVisualDescendants().OfType<Grid>()
+                .Where( row => row.Classes.Contains( "studio-design-list-item" ) )
+                .Select( row => ( ( TextBlock ) row.Children[ 0 ] ).Text );
+            Check( markers.SequenceEqual( new[] { "3.", "•", "7.", "6." } ), "Design lost list numbering or nesting" );
+            Check( flow.GetVisualDescendants().OfType<Border>().Any( item => item.Classes.Contains( "studio-design-quote" ) ) );
+            var notes = flow.GetVisualDescendants().OfType<Border>()
+                .Where( item => item.Classes.Contains( "studio-design-note" ) );
+            var backlinks = notes.SelectMany( item => item.GetVisualDescendants().OfType<TextBlock>() );
+            Check( backlinks.Any( text => text.Text == "Return to note reference" ), "Design lost the backlink" );
+
+            var table = flow.GetVisualDescendants().OfType<Grid>().Single( item => item.Classes.Contains( "studio-design-table" ) );
+            Check( Grid.GetColumnSpan( table.Children[ 0 ] ) == 2, "Design lost the column span" );
+            Check( Grid.GetRowSpan( table.Children[ 1 ] ) == 2, "Design lost the row span" );
+            Check( Grid.GetColumn( table.Children[ 3 ] ) == 1, "The last cell overlaps the row span" );
+            var cellEditors = table.GetVisualDescendants().OfType<EditableDesignParagraph>();
+            Check( cellEditors.Any( paragraph => paragraph.Tag is DocumentLocation { ElementId: "table-text" } ), "The table lost its editable paragraph" );
+
+            WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Any( image => image.Source is not null ) );
+            var diagram = flow.GetVisualDescendants().OfType<Image>().Single( image => image.Source is not null );
+            Check( Avalonia.Automation.AutomationProperties.GetName( diagram ) == imageName, "The picture lost its alternate text" );
+            var fallbacks = flow.GetVisualDescendants().OfType<TextBlock>().Select( item => item.Text ).ToArray();
+            Check( fallbacks.Contains( UiText.Format( UiText.DesignImageOpenInCode, missingImage ) ) );
+            Check( fallbacks.Contains( UiText.Format( UiText.DesignMediaOpenInCode, HtmlTags.Svg ) ) );
+            var mixed = flow.GetVisualDescendants().OfType<SelectableTextBlock>()
+                .Single( item => item.Tag is DocumentLocation { ElementId: "mixed-media" } );
+            Check( mixed.Parent is not EditableDesignParagraph, "An editor exposed text that Design could not display" );
+
+            Execute( studio, "view-code" );
+            var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+            Check( editor.Text == source, "Rendering changed the XHTML source" );
+            studio.CloseTestSession();
+        } );
+    }
+}

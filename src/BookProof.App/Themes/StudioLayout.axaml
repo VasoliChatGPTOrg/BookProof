@@ -837,6 +837,23 @@
   <Style Selector="Window.studio StackPanel.studio-resource-stack">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ResourceStack.Gap}" />
   </Style>
+  <Style Selector="StackPanel.studio-design-structure-content">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Paper.ParagraphGap}" />
+  </Style>
+  <Style Selector="Grid.studio-design-list-item">
+    <Setter Property="ColumnSpacing" Value="8" />
+  </Style>
+  <Style Selector="Border.studio-design-table-cell">
+    <Setter Property="BorderThickness" Value="0.5" />
+    <Setter Property="Padding" Value="6,4" />
+  </Style>
+  <Style Selector="Border.studio-design-quote, Border.studio-design-note, Border.studio-design-fallback">
+    <Setter Property="BorderThickness" Value="2,0,0,0" />
+    <Setter Property="Padding" Value="10,2,0,2" />
+  </Style>
+  <Style Selector="Image.studio-design-image">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
   <Style Selector="Window.studio TextBlock.studio-preview-state">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PreviewState.Margin}" />
   </Style>

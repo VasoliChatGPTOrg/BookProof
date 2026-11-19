@@ -85,7 +85,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             }
             if ( node is IElement el )
             {
-                if ( HtmlGrammar.DesignExcludedContainers.Contains( el.LocalName ) )
+                if ( SkipsInlineContent( el ) )
                     return;
                 if ( el.LocalName == HtmlTags.LineBreak )
                 {
@@ -98,6 +98,13 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             }
         }
     }
+
+    internal static bool IsHidden( IElement element ) => element.HasAttribute( MarkupAttributes.Hidden ) || HtmlGrammar.DesignExcludedContainers.Contains( element.LocalName );
+
+    private static bool SkipsInlineContent( IElement element ) => IsHidden( element ) || HtmlGrammar.DesignUnsupportedMedia.Contains( element.LocalName );
+
+    internal static bool HasUnrenderedText( IElement block ) => block.QuerySelectorAll( "*" )
+        .Any( element => SkipsInlineContent( element ) && element.TextContent.Length > 0 );
 
     internal static ( FontWeight? Weight, FontStyle? Slant ) InlineTypography( IText text, IElement block )
     {

@@ -8,6 +8,8 @@ internal sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) 
 
     internal DesignDocument Model { get; } = new( buffer.ValidPreview, book, buffer.Path );
 
+    internal DesignImages Images { get; } = new( book, buffer.Path );
+
     internal Dictionary<int, Control> Blocks { get; } = [];
 
     internal bool IsOpen { get; private set; } = true;
@@ -21,6 +23,7 @@ internal sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) 
         if ( !IsOpen )
             return;
         IsOpen = false;
+        Images.Dispose();
         Model.Dispose();
     }
 }

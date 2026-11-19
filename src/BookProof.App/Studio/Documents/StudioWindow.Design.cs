@@ -82,12 +82,16 @@ public sealed partial class StudioWindow
 
         var positions = renderer.MapPositions( buffer, document.Model );
         var zoom = State.ViewFor( buffer.Side, buffer.Path ).Zoom;
+        var presented = new Dictionary<IElement, Control?>( ReferenceEqualityComparer.Instance );
         for ( var index = 0; index < document.Model.Blocks.Count; index ++ )
         {
             var element = document.Model.Blocks[ index ];
             var display = renderer.CreateBlock( document.Model, element, zoom );
             if ( display is null )
+            {
+                presented.Add( element, null );
                 continue;
+            }
             renderer.Fill( display, element, positions );
             display.Tag = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null : element.Id )
             {
@@ -96,7 +100,12 @@ public sealed partial class StudioWindow
 
             var block = BindDesignParagraph( document, index, element, display, renderer, positions );
             document.Blocks.Add( index, block );
-            flow.Children.Add( block );
+            presented.Add( element, block );
+        }
+        if ( document.Model.Body is { } body )
+        {
+            var structure = new DesignStructureRenderer( document, renderer, presented, zoom );
+            flow.Children.AddRange( structure.Children( body ) );
         }
     }
 
@@ -108,7 +117,7 @@ public sealed partial class StudioWindow
         BindDesignDisplay( document, blockIndex, element, display, refreshingDisplay );
         if ( buffer.ReadOnly || buffer.Error is not null )
             return display;
-        if ( !document.Model.CanEditBlock( element ) )
+        if ( DesignTextRenderer.HasUnrenderedText( element ) || !document.Model.CanEditBlock( element ) )
         {
             var help = ErrorText.DesignMarkupRequiresCodeEditing;
             ToolTip.SetTip( display, help );

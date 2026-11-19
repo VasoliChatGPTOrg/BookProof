@@ -77,6 +77,9 @@ public static class HtmlTags
     public const string Iframe = "iframe";
     public const string Object = "object";
     public const string Embed = "embed";
+    public const string Audio = "audio";
+    public const string Video = "video";
+    public const string Canvas = "canvas";
     public const string Base = "base";
 }
 

@@ -18,6 +18,8 @@ public sealed class DesignDocument : IDisposable
 
     public IReadOnlyList<IElement> Blocks { get; }
 
+    public IElement? Body => _document.Body;
+
     internal IDocument Document => _document;
 
     public DesignDocument( string source, Book? book = null, string? path = null )
