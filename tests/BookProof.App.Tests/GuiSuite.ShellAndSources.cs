@@ -211,7 +211,7 @@ internal sealed partial class GuiSuite
         Test( "Compact ribbon collapses and expands",
             () =>
         {
-            Check( window.Ribbon.SelectedIndex == 3, "Compare must be the initial ribbon tab" );
+            Check( window.State.RibbonTab == StudioRibbonTab.Compare, "Two loaded review sources should select Compare" );
             window.UpdateLayout();
             var expanded = window.Ribbon.Bounds.Height;
             Execute( window, "collapse-ribbon" );
@@ -260,28 +260,20 @@ internal sealed partial class GuiSuite
         Test( "Task ribbon exposes its selected tab and stable content geometry",
             () =>
         {
-            window.Ribbon.SelectedIndex = 3;
+            window.Ribbon.SelectedItem = window.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Compare ) );
             window.UpdateLayout();
             var selected = ( TabItem ) window.Ribbon.SelectedItem!;
             var line = selected.GetVisualDescendants().OfType<Border>().Single( b => b.Name == "SelectionLine" );
             Check( line.IsVisible && line.Bounds.Width > 40, "The selected ribbon tab has no visible underline" );
             Check( line.TranslatePoint( default, window )!.Value.Y < 74, "The ribbon surface covers the selected tab underline" );
             var compareHeight = window.Ribbon.Bounds.Height;
-            foreach ( var tab in new[]
+            foreach ( var tab in window.Ribbon.Items.OfType<TabItem>() )
             {
-                0,
-                1,
-                2,
-                4,
-                5,
-                6
-            } )
-            {
-                window.Ribbon.SelectedIndex = tab;
+                window.Ribbon.SelectedItem = tab;
                 window.UpdateLayout();
                 Check( Math.Abs( window.Ribbon.Bounds.Height - compareHeight ) < 1, "Ribbon height changes between tasks" );
             }
-            window.Ribbon.SelectedIndex = 3;
+            window.Ribbon.SelectedItem = selected;
         } );
         Test( "EPUB tree opens a heading at its source offset",
             () =>
@@ -493,7 +485,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending edit" ) );
             Execute( studio, "mode-compare" );
-            Check( studio.Ribbon.SelectedIndex == 3 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 0 && Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible );
+            Check( studio.State.RibbonTab == StudioRibbonTab.Compare && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 0 && Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible );
             Check( buffer.Modified && buffer.Draft.Contains( "Pending edit" ) && studio.State.Flow == flow && studio.State.Scope == scope );
             Check( studio.Session.Project.Before.GetDocumentSource( "original.html" ) == original );
             studio.CloseTestSession();

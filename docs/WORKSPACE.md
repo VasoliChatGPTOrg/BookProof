@@ -1,6 +1,10 @@
 # Workspace
 
-StudioWindow is the only application UI. Normal startup and `--demo` use it;
+BookProof starts on Home with a single EPUB editor. Open an EPUB or an existing
+project from the welcome pane. Home contains editing and styles, Insert adds
+content, and EPUB exposes structure, language and validation. Compare adds
+reference sources, change review and synchronized navigation. Return to editor
+resumes work on the editable book with its drafts intact. Normal startup and `--demo` use StudioWindow;
 `--mockup compare|edit|split|code|pdf` uses the same shell with fixture data and no
 book actions. The [visual catalog](design/README.md) defines the intended design;
 [FEATURES](design/FEATURES.md) distinguishes implemented and remaining behavior.

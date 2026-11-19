@@ -357,7 +357,7 @@ public sealed partial class StudioWindow
                 ActivatePdfSource();
             }
 
-            SelectRibbonTab( WorkspaceTabs.Clamp( ribbon ) );
+            SelectRibbonTab( ribbon );
             SetRibbonCollapsed( collapsed );
             ApplyToolLayout( savedTools );
             ToolDock?.RestoreProjectSelections( savedDocking );
@@ -409,7 +409,11 @@ public sealed partial class StudioWindow
             throw new InvalidDataException( UiText.TheRevisionMustBeAnEPUBTheCurrentSession );
         }
 
-        if ( !ReplacementSessionCurrent( session ) || !await ConfirmLiveReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( session ) )
+        if ( !ReplacementSessionCurrent( session ) )
+            return;
+        if ( !session.CanAttachWithoutReplacement( side ) && !await ConfirmLiveReplacementAsync() )
+            return;
+        if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
             return;
         await LoadBookAsync( side, candidate );
     }
@@ -608,7 +612,8 @@ public sealed partial class StudioWindow
             id =>
         {
             var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
-            return PickAndOpenAsync( UiText.Format( UiText.ChooseBookFileTitle, SideCaption( side ) ),
+            var title = side == BookSide.Revision ? UiText.OpenEpub : UiText.OpenOriginalBook;
+            return PickAndOpenAsync( title,
                 side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ],
                 path => OpenBookFromPathAsync( side, path ) );
         } );

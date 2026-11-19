@@ -684,6 +684,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "two-way", async () =>
         {
             State.ThreeWay = false;
+            SetWorkMode( WorkMode.Compare );
             await RefreshLiveAsync();
         } );
         _commandRouter.Register( "mode-edit", async () =>

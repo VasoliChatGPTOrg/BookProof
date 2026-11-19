@@ -550,16 +550,16 @@ internal sealed partial class GuiSuite
             Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex = 1;
             Find<TabControl>( studio, "StudioInspectorTabs" ).SelectedIndex = 2;
             Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex = 2;
-            studio.Ribbon.SelectedIndex = 4;
+            studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Epub ) );
             host.RowDefinitions[ 4 ].Height = new( 220 );
             Execute( studio, "layout-save" );
             var saved = studio.State.LayoutPresets[ WorkspaceLayoutKind.Compare ];
-            Check( saved.Tools.NavigatorWidth == 300 && saved.Tools.InspectorWidth == 280 && saved.Tools.BottomHeight == 220 && saved.Tools.ToolTab == BottomTool.Find && saved.RibbonTab == StudioRibbonTab.Review && saved.Sources[ BookSide.Original ].Editor == EditorView.Code && saved.Sources[ BookSide.Revision ].Editor == EditorView.Split,
+            Check( saved.Tools.NavigatorWidth == 300 && saved.Tools.InspectorWidth == 280 && saved.Tools.BottomHeight == 220 && saved.Tools.ToolTab == BottomTool.Find && saved.RibbonTab == StudioRibbonTab.Epub && saved.Sources[ BookSide.Original ].Editor == EditorView.Code && saved.Sources[ BookSide.Revision ].Editor == EditorView.Split,
                 $"Saved tools {saved.Tools.NavigatorWidth}/{saved.Tools.InspectorWidth}/{saved.Tools.BottomHeight}/tab{saved.Tools.ToolTab}, sources {saved.Sources[ BookSide.Original ].Editor}/{saved.Sources[ BookSide.Revision ].Editor}" );
             Execute( studio, "layout-edit" );
             Check( studio.State.Mode == WorkMode.Edit && !studio.BottomHost.IsVisible && host.RowDefinitions[ 4 ].Height.Value == 0 && host.RowDefinitions[ 3 ].Height.Value == 0 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
             Execute( studio, "layout-compare" );
-            Check( studio.State.Mode == WorkMode.Compare && !studio.State.ThreeWay && studio.State.NavigatorPinned && studio.State.InspectorPinned && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 300 && studio.Body.ColumnDefinitions[ 4 ].Width.Value == 280 && studio.BottomHost.IsVisible && host.RowDefinitions[ 4 ].Height.Value == 220 && studio.Ribbon.SelectedIndex == 4 );
+            Check( studio.State.Mode == WorkMode.Compare && !studio.State.ThreeWay && studio.State.NavigatorPinned && studio.State.InspectorPinned && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 300 && studio.Body.ColumnDefinitions[ 4 ].Width.Value == 280 && studio.BottomHost.IsVisible && host.RowDefinitions[ 4 ].Height.Value == 220 && studio.State.RibbonTab == StudioRibbonTab.Epub );
             Check( Find<TabControl>( studio, "StudioInspectorTabs" ).SelectedIndex == 2 && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 2 && studio.State.TwoWayPaneWeights.SequenceEqual( new[] { .35, .65 } ) && studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .4 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.3 );
             source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( source.SelectionStart == 15 && source.SelectionLength == 5, "Code selection changed across layout presets" );
@@ -579,25 +579,25 @@ internal sealed partial class GuiSuite
             var inspector = Find<TabControl>( studio, "StudioInspectorTabs" );
             var tools = Find<TabControl>( studio, "StudioToolTabs" );
             Check( inspector.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<InspectorTab>().Cast<object>() ) );
-            Check( studio.Ribbon.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<StudioRibbonTab>().Cast<object>() ) );
+            Check( studio.Ribbon.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( new object[] { StudioRibbonTab.File, StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.Epub, StudioRibbonTab.Compare, StudioRibbonTab.View } ) );
             Check( tools.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ) ) );
             var css = inspector.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, InspectorTab.Css ) );
-            var review = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Review ) );
+            var compare = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Compare ) );
             inspector.Items.Remove( css );
             inspector.Items.Insert( 0, css );
             inspector.SelectedItem = css;
-            studio.Ribbon.Items.Remove( review );
-            studio.Ribbon.Items.Insert( 0, review );
-            studio.Ribbon.SelectedItem = review;
-            Check( studio.State.RibbonTab == StudioRibbonTab.Review );
+            studio.Ribbon.Items.Remove( compare );
+            studio.Ribbon.Items.Insert( 0, compare );
+            studio.Ribbon.SelectedItem = compare;
+            Check( studio.State.RibbonTab == StudioRibbonTab.Compare );
             Execute( studio, "layout-save" );
             var saved = studio.State.LayoutPresets[ WorkspaceLayoutKind.Compare ];
-            Check( saved.Tools.InspectorTab == InspectorTab.Css && saved.RibbonTab == StudioRibbonTab.Review, $"Saved {saved.Tools.InspectorTab}/{saved.RibbonTab}" );
+            Check( saved.Tools.InspectorTab == InspectorTab.Css && saved.RibbonTab == StudioRibbonTab.Compare, $"Saved {saved.Tools.InspectorTab}/{saved.RibbonTab}" );
             inspector.SelectedIndex = 1;
             studio.Ribbon.SelectedIndex = 1;
             Execute( studio, "layout-edit" );
             Execute( studio, "layout-compare" );
-            Check( ReferenceEquals( inspector.SelectedItem, css ) && ReferenceEquals( studio.Ribbon.SelectedItem, review ) && studio.State.RibbonTab == StudioRibbonTab.Review );
+            Check( ReferenceEquals( inspector.SelectedItem, css ) && ReferenceEquals( studio.Ribbon.SelectedItem, compare ) && studio.State.RibbonTab == StudioRibbonTab.Compare );
             studio.CloseTestSession();
         } );
         Test( "Workspace layouts restore PDF slots reset without deleting presets and reopen saved tools without moving scan data",

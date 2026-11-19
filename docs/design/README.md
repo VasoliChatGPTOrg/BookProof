@@ -7,9 +7,11 @@ on Calibre, and the discreet editor switch on Dreamweaver.
 
 ## Current visual reference
 
-**M08 is the latest iteration the user preferred.** Its hierarchy and command
-placement supersede earlier layouts. Other screens define functional scope;
-implement their upper chrome using M08 rather than the rejected switchboard.
+The primary workspace is the single-book EPUB editor shown in M03 and M04.
+Home opens first. Keep the compact ribbon and contextual document controls from
+M08 across workspaces. Compare is the entry point for optional OCR proofing,
+including the two-source and three-source views shown below. EPUB validation,
+language and editing commands are available while editing a book on its own.
 
 ![Current BookProof mockup with contextual document status](mockups/08-compare-contextual-status.png)
 

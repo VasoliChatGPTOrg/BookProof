@@ -37,8 +37,8 @@ public partial class App : Application
     {
         var preview = Array.IndexOf( args, "--mockup" );
         if ( preview >= 0 )
-            return new StudioWindow( runtime, preview + 1 < args.Length ? args[ preview + 1 ] : "compare" );
-        var window = new StudioWindow( runtime, "compare", false );
+            return new StudioWindow( runtime, preview + 1 < args.Length ? args[ preview + 1 ] : "edit", mockup: true );
+        var window = new StudioWindow( runtime );
         if ( args.Contains( "--demo" ) )
         {
             window.Opened += async ( _, _ ) =>

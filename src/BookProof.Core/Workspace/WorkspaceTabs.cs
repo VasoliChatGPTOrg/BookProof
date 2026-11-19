@@ -3,7 +3,7 @@ using static BookProof.Core.WorkspaceDockingState;
 
 namespace BookProof.Core;
 
-/// <summary>Ribbon tabs in display order; workspaces persist their numeric values.</summary>
+/// <summary>Persisted ribbon identities. Review is the legacy tab consolidated into Compare.</summary>
 public enum StudioRibbonTab
 {
     File, Home, Insert, Compare, Review, Epub, View
@@ -31,6 +31,8 @@ public enum BottomTool
 public static class WorkspaceTabs
 {
     public static StudioRibbonTab DefaultRibbon( WorkMode mode ) => mode == WorkMode.Edit ? StudioRibbonTab.Home : StudioRibbonTab.Compare;
+
+    public static StudioRibbonTab NormalizeRibbon( StudioRibbonTab tab ) => tab == StudioRibbonTab.Review ? StudioRibbonTab.Compare : Clamp( tab );
 
     public static NavigatorTool DefaultNavigator( WorkMode mode ) => mode == WorkMode.Edit ? NavigatorTool.Book : NavigatorTool.Changes;
 

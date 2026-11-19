@@ -753,8 +753,8 @@ Preview and replacement unavailable.</value>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Editable · shared draft</value>
   </data>
-  <data name="EditingRevisionLocalProcessing" xml:space="preserve">
-    <value>Editing revision · local processing</value>
+  <data name="EditingEpubLocalProcessing" xml:space="preserve">
+    <value>Editing EPUB · local processing</value>
   </data>
   <data name="ElementIdSuffix" xml:space="preserve">
     <value> #{0}</value>
@@ -822,8 +822,8 @@ Preview and replacement unavailable.</value>
   <data name="ExportEPUB" xml:space="preserve">
     <value>Export EPUB</value>
   </data>
-  <data name="ExportReviewedEPUB" xml:space="preserve">
-    <value>Export reviewed EPUB</value>
+  <data name="ReturnToEditor" xml:space="preserve">
+    <value>Return to editor</value>
   </data>
   <data name="ExportValidationJSONReport" xml:space="preserve">
     <value>Export validation JSON report</value>
@@ -1568,10 +1568,10 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
     <value>Open a revision EPUB first.</value>
   </data>
   <data name="OpenARevisionEPUBForTheEditLayout" xml:space="preserve">
-    <value>Open a revision EPUB for the Edit layout.</value>
+    <value>Open an EPUB to use the Edit layout.</value>
   </data>
-  <data name="OpenARevisionEPUBToEditOrLoadAn" xml:space="preserve">
-    <value>Open a revision EPUB to edit, or load an original and revision to compare.</value>
+  <data name="EpubEditor" xml:space="preserve">
+    <value>EPUB editor</value>
   </data>
   <data name="OpenARevisionToValidateIt" xml:space="preserve">
     <value>Open a revision to validate it.</value>
@@ -1600,8 +1600,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="OpenProject" xml:space="preserve">
     <value>Open project</value>
   </data>
-  <data name="OpenRevisionEPUB" xml:space="preserve">
-    <value>Open revision EPUB</value>
+  <data name="OpenEpub" xml:space="preserve">
+    <value>Open EPUB</value>
   </data>
   <data name="OpenSelectedProblemSource" xml:space="preserve">
     <value>Open selected problem source</value>
@@ -3243,7 +3243,7 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
     <value>UTF-8 on Apply</value>
   </data>
   <data name="ValidateCommittedRevision" xml:space="preserve">
-    <value>Validate committed revision</value>
+    <value>Validate EPUB</value>
   </data>
   <data name="Validation" xml:space="preserve">
     <value>Validation</value>

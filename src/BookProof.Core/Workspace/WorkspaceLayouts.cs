@@ -98,7 +98,7 @@ public static class WorkspaceLayouts
             InspectorPinned = value.InspectorPinned,
             InspectorHidden = value.InspectorHidden,
             RibbonCollapsed = value.RibbonCollapsed,
-            RibbonTab = WorkspaceTabs.Clamp( value.RibbonTab ),
+            RibbonTab = WorkspaceTabs.NormalizeRibbon( value.RibbonTab ),
             Tools = WorkspaceToolLayout.Normalize( value.Tools ),
             TwoWayWeights = weights.SourcePaneWeights( 2 ).ToList(),
             ThreeWayWeights = weights.SourcePaneWeights( 3 ).ToList()

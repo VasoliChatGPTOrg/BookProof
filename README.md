@@ -1,8 +1,9 @@
 # BookProof
 
-Native C#/.NET 10 + Avalonia editor for reviewing OCR books against an original
-and optional scanned PDF. Book processing stays local. StudioWindow is the only
-production UI; incomplete actions are developed in that workspace.
+BookProof is a desktop EPUB editor for Windows, Linux and macOS. Open a book to
+edit its text, markup and styles, inspect its structure, validate it and export
+a new EPUB. All book processing stays on your computer. The optional Compare
+ribbon adds a reference book and its scanned PDF for OCR proofreading.
 
 ## Run
 
@@ -40,20 +41,23 @@ override `Studio.Layout.*` resources without changing constructors. Constraints 
 control metrics update through DynamicResource; actual user/saved window sizes take
 priority. Light/Dark appearance remains independent of those dimensions.
 
-Original accepts EPUB or HTML/XHTML; Revision accepts EPUB; source PDF is optional.
-The bundled demo uses synthetic books. `--mockup compare|edit|split|code|pdf` is a
+The editor opens EPUB files. Compare accepts a reference EPUB or HTML/XHTML
+and an optional scanned PDF. The bundled demo opens a synthetic EPUB with
+references available on Compare. `--mockup compare|edit|split|code|pdf` is a
 visual development fixture using the same shell, without book actions.
 
 ## Use
 
-- File opens sources/projects; View switches Edit/Compare and two-/three-way.
+- File opens an EPUB or project. Home provides editing and styles. The EPUB tab
+  contains book structure, language and validation. Compare brings together
+  two- and three-way views, change navigation, corrections and synchronization.
 - The contextual Code / Split / Design switch affects the active book source.
   Pages/Continuous and Current HTML/Entire EPUB are separate view choices.
 - Revision Design paragraphs and Code share drafts and Undo. Ctrl/Cmd+Enter applies
   valid drafts; invalid source retains its last valid preview. Originals/PDF stay
   read-only. Home styles generate reusable clean CSS.
 - Save writes a portable project. Export EPUB validates and writes a separate
-  reviewed copy; it does not acknowledge Save. Replacement/close prompts protect
+  edited copy. Replacement/close prompts protect
   unsaved work. View changes never commit edits.
 - Search commands: Ctrl/Cmd+Shift+P, or Ctrl+Q on Windows/Linux. Ctrl/Cmd+F opens
   Find; Alt+Up/Down navigates Changes. Tools can dock, float, hide and pin.
