@@ -1,3 +1,7 @@
+using System.Xml.Linq;
+using Avalonia.Media;
+using Avalonia.Media.TextFormatting;
+
 internal sealed partial class GuiSuite
 {
     private void DocumentViewOwnership()
@@ -109,6 +113,66 @@ internal sealed partial class GuiSuite
             retired.Text = "Stale paragraph edit";
             Dispatcher.UIThread.RunJobs();
             Check( buffer.Draft == "<html" && buffer.Error is not null && studio.Session.ChangeVersion == version && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == "<html" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Rich Design editing keeps inline typography while typing and preserves XHTML through Code and EPUB export",
+            () =>
+        {
+            const string path = "book.xhtml";
+            const string word = "error";
+            const string wordId = "word";
+            const string replacement = "грешка";
+            const string markup = """<strong id="issue">OCR <em id="word">error</em></strong>""";
+            var original = NavigationBook();
+            var originalBytes = Snapshot( original );
+            var revision = NavigationBook();
+            var source = revision.GetDocumentSource( path ).Replace( "OCR error", markup );
+            Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            studio.ActivateBookSource( BookSide.Revision, path );
+            Execute( studio, "current-html", "view-design" );
+
+            EditableDesignParagraph Paragraph( string text ) => studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
+                .Single( paragraph => paragraph.Tag is DocumentLocation { Side: BookSide.Revision, Path: path } && paragraph.Editor.Text?.Contains( text ) == true );
+            var paragraph = Paragraph( word );
+            var start = paragraph.Editor.Text!.IndexOf( word, StringComparison.Ordinal );
+            paragraph.OpenEditor( start, start + word.Length );
+            studio.UpdateLayout();
+            var presenter = paragraph.Editor.GetVisualDescendants().OfType<DesignParagraphPresenter>().Single();
+            bool HasEmphasis( string text ) => presenter.TextLayout.TextLines.SelectMany( line => line.TextRuns ).OfType<ShapedTextRun>()
+                .Any( run => run.Text.Span.Contains( text, StringComparison.Ordinal ) && run.Properties.Typeface is { Weight: FontWeight.Bold, Style: FontStyle.Italic } );
+            Check( paragraph.Editor.IsKeyboardFocusWithin && HasEmphasis( word ), "Entering the editor lost inline emphasis" );
+            Check( paragraph.Editor.SelectedText == word, "Entering the editor lost the selection" );
+            studio.KeyTextInput( replacement );
+            studio.UpdateLayout();
+            Check( HasEmphasis( replacement ), "Typing lost inline emphasis" );
+
+            var buffer = studio.Session.Open( BookSide.Revision, path );
+            Execute( studio, "view-code" );
+            var code = studio.Views[ BookSide.Revision ].Editors[ path ];
+            Check( code.Text == buffer.Draft, "Code did not show the current draft" );
+            var emphasis = XName.Get( HtmlTags.Emphasis, XmlNamespaces.Xhtml );
+            var editedWord = XDocument.Parse( code.Text )
+                .Descendants( emphasis )
+                .SingleOrDefault( element => ( string? ) element.Attribute( MarkupAttributes.Id ) == wordId );
+            Check( editedWord?.Value == replacement, "The edited word lost its emphasis in XHTML" );
+
+            Execute( studio, "view-design" );
+            var displayedWord = Paragraph( replacement ).Display.Inlines!.OfType<Run>().SingleOrDefault( run => run.Text == replacement );
+            Check( displayedWord is { FontWeight: FontWeight.Bold, FontStyle: FontStyle.Italic }, "Design lost the edited word's typography" );
+
+            var destination = Path.Combine( temp, "rich-design.epub" );
+            Pump( studio.ExportRevisionToAsync( destination ) );
+            var reading = Book.LoadAsync( destination );
+            Pump( reading );
+            var content = reading.GetAwaiter().GetResult().FindDocument( path )!.Dom;
+            Check( content.GetElementById( wordId ) is { LocalName: HtmlTags.Emphasis, TextContent: replacement, ParentElement.Id: "issue" } );
+            Check( content.GetElementById( "ref1" )?.GetAttribute( MarkupAttributes.Href ) == "#note1", "Export lost the footnote reference" );
+            Check( content.GetElementById( "page2" ) is not null, "Export lost the page marker" );
+            Check( Preserved( original, originalBytes ), "Revision editing changed the Original" );
             studio.CloseTestSession();
         } );
 

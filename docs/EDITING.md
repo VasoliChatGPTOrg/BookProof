@@ -9,6 +9,10 @@ last valid preview. Ctrl/Cmd+Enter applies valid drafts; view changes do not app
 them. Undo/Redo targets the active draft first; committed transactions require
 pending drafts to be resolved. Cross-file Find replacement is one transaction.
 
+Double-click text in Design to place the editing caret. Press F2 to edit a
+selection in the rendered paragraph. Clipboard actions operate on text, while
+XHTML inline elements and line-break markup stay in the draft.
+
 Code preferences include wrap, indentation, tabs/spaces, folding, guides, matching
 XML/CSS delimiters, line overview, font/scale and horizontal/stacked Split. These
 are view/editor settings, not serialization transformations. Navigation provides
@@ -24,6 +28,26 @@ conservatively preserve supported XHTML structure, IDs and attributes. Language
 editing sets/removes lang and xml:lang on a selected element or HTML root, validates
 BCP 47/profile permissions and retains unrelated source bytes. All these changes
 remain draft edits with Undo and stale-context guards.
+
+### CSS in Design
+
+Design reads inline and embedded styles and linked stylesheets stored with the
+book. Its native preview applies these computed CSS properties to text blocks.
+
+| Properties | Preview behavior |
+| --- | --- |
+| `font-family`, `font-size` | Serif, sans-serif or monospace, with supported sizes in `px`, `pt`, `em`, `rem` and `%`. |
+| `font-weight`, `font-style` | Normal and bold weights, plus normal and italic slants. Oblique uses the italic slant. |
+| `line-height`, `text-align` | Normal, multiplier or length-based line height. Left, center, right and justified alignment. |
+| `color`, `background-color` | Book foreground and background colors. Dark paper supplies its own screen colors. |
+| `text-decoration` | Underline and line-through, separately or together. |
+| `display`, `visibility` | `display: none`, `visibility: hidden` and `visibility: collapse` can hide a rendered text block or image. |
+
+Design uses BookProof's page geometry and wrapping. A value outside the subset
+uses the preview default. Use Code or Split to work with the exact XHTML and CSS,
+including positioning, floats, CSS grid, flex layout and generated content.
+Book scripts remain inert in Design and are available in Code. Design text edits
+and EPUB export retain the book's style declarations and scripts.
 
 ## Word-style named styles
 
@@ -42,10 +66,9 @@ are reported instead of silently overwritten. Version-2 style metadata retains
 names/tags; version 1 migrates without losing identities or imported CSS.
 
 Styles are validated transactions. Valid pending text drafts form a separate Undo
-checkpoint; invalid/conflicting drafts block the transaction. Native Design renders
-a supported CSS subset, not full browser layout. Export retains actual style CSS;
-dark paper and diff decorations remain view state. Copying text, Save and EPUB
-export never inject review marks into author markup.
+checkpoint; invalid/conflicting drafts block the transaction. Export retains
+actual style CSS. Dark paper and diff decorations remain view state. Copying text,
+Save and EPUB export never inject review marks into author markup.
 
 ## Find and replacement
 

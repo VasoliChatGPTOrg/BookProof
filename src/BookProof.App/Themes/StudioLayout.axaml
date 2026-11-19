@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:BookProof.App.Editing">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:BookProof.App.Editing" xmlns:documents="using:BookProof.App.Documents">
   <Styles.Resources>
     <ResourceDictionary>
       <x:Double x:Key="Studio.Layout.LanguageDialog.Width">540</x:Double>
@@ -823,8 +823,36 @@
   <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.CodeSurface.Padding}" />
   </Style>
+  <Style Selector="TextBox.studio-design-paragraph">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="documents:DesignParagraphTextBox">
+        <ScrollViewer Name="PART_ScrollViewer" Background="{TemplateBinding Background}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" Cursor="IBeam">
+          <documents:DesignParagraphPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" CaretBrush="{TemplateBinding CaretBrush}" CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="{TemplateBinding TextWrapping}" LineHeight="{TemplateBinding LineHeight}" TextDecorations="{TemplateBinding TextDecorations}" InlineStyles="{TemplateBinding InlineStyles}" />
+        </ScrollViewer>
+      </ControlTemplate>
+    </Setter>
+  </Style>
   <Style Selector="Window.studio StackPanel.studio-resource-stack">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ResourceStack.Gap}" />
+  </Style>
+  <Style Selector="StackPanel.studio-design-structure-content">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Paper.ParagraphGap}" />
+  </Style>
+  <Style Selector="Grid.studio-design-list-item">
+    <Setter Property="ColumnSpacing" Value="8" />
+  </Style>
+  <Style Selector="Border.studio-design-table-cell">
+    <Setter Property="BorderThickness" Value="0.5" />
+    <Setter Property="Padding" Value="6,4" />
+  </Style>
+  <Style Selector="Border.studio-design-quote, Border.studio-design-note, Border.studio-design-fallback">
+    <Setter Property="BorderThickness" Value="2,0,0,0" />
+    <Setter Property="Padding" Value="10,2,0,2" />
+  </Style>
+  <Style Selector="Image.studio-design-image">
+    <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-preview-state">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PreviewState.Margin}" />

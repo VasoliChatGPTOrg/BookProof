@@ -1,6 +1,8 @@
 using AngleSharp.Dom;
 using System.Runtime.CompilerServices;
+using Avalonia.Automation;
 using Avalonia.Interactivity;
+using BookProof.Core.Localization;
 
 namespace BookProof.App;
 
@@ -80,12 +82,16 @@ public sealed partial class StudioWindow
 
         var positions = renderer.MapPositions( buffer, document.Model );
         var zoom = State.ViewFor( buffer.Side, buffer.Path ).Zoom;
+        var presented = new Dictionary<IElement, Control?>( ReferenceEqualityComparer.Instance );
         for ( var index = 0; index < document.Model.Blocks.Count; index ++ )
         {
             var element = document.Model.Blocks[ index ];
             var display = renderer.CreateBlock( document.Model, element, zoom );
             if ( display is null )
+            {
+                presented.Add( element, null );
                 continue;
+            }
             renderer.Fill( display, element, positions );
             display.Tag = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null : element.Id )
             {
@@ -94,7 +100,12 @@ public sealed partial class StudioWindow
 
             var block = BindDesignParagraph( document, index, element, display, renderer, positions );
             document.Blocks.Add( index, block );
-            flow.Children.Add( block );
+            presented.Add( element, block );
+        }
+        if ( document.Model.Body is { } body )
+        {
+            var structure = new DesignStructureRenderer( document, renderer, presented, zoom );
+            flow.Children.AddRange( structure.Children( body ) );
         }
     }
 
@@ -106,6 +117,13 @@ public sealed partial class StudioWindow
         BindDesignDisplay( document, blockIndex, element, display, refreshingDisplay );
         if ( buffer.ReadOnly || buffer.Error is not null )
             return display;
+        if ( DesignTextRenderer.HasUnrenderedText( element ) || !document.Model.CanEditBlock( element ) )
+        {
+            var help = ErrorText.DesignMarkupRequiresCodeEditing;
+            ToolTip.SetTip( display, help );
+            AutomationProperties.SetHelpText( display, help );
+            return display;
+        }
         return DesignParagraphEditor( document, blockIndex, element, display, renderer, positions, refreshingDisplay );
     }
 
@@ -132,7 +150,9 @@ public sealed partial class StudioWindow
         {
             if ( !refreshingDisplay.Value && CanRememberDesignSelection( document ) && ( args.Property == SelectableTextBlock.SelectionStartProperty || args.Property == SelectableTextBlock.SelectionEndProperty ) )
             {
-                CaptureDesignSelection( buffer, blockIndex, element.Id, display.SelectionStart, display.SelectionEnd, element.TextContent.Length );
+                var anchor = DesignTextSelection.TextOffset( display, display.SelectionStart );
+                var caret = DesignTextSelection.TextOffset( display, display.SelectionEnd );
+                CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, caret, element.TextContent.Length );
             }
         };
         display.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesignParagraph( buffer, blockIndex ), RoutingStrategies.Tunnel, true );
@@ -143,26 +163,15 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>An editable paragraph opens a plain-text editor on double-click and refills the rendered display when it closes.</summary>
+    /// <summary>An editable paragraph opens the native text editor on double-click and refills the rendered display when it closes.</summary>
     private EditableDesignParagraph DesignParagraphEditor( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,
         DesignTextRenderer renderer, IReadOnlyDictionary<IText, int>? positions, StrongBox<bool> refreshingDisplay )
     {
         var buffer = document.Buffer;
-        var edit = DesignParagraphTextBox( element, display );
+        var edit = new DesignParagraphTextBox( element, display );
         AttachDraftHistory( edit, buffer, EditorView.Design );
         AttachDesignDraftMenu( edit, buffer );
-        var cell = new EditableDesignParagraph( display, edit );
-        display.AddHandler( PointerPressedEvent,
-            ( _, args ) =>
-        {
-            if ( args.ClickCount != 2 || !document.IsOpen )
-                return;
-            cell.OpenEditor();
-            edit.CaretIndex = edit.Text?.Length ?? 0;
-            args.Handled = true;
-        },
-            RoutingStrategies.Tunnel,
-            true );
+        var cell = new EditableDesignParagraph( display, edit, () => document.IsCurrent && !edit.IsReadOnly );
 
         void RememberEditorSelection()
         {
@@ -186,7 +195,7 @@ public sealed partial class StudioWindow
             ActivateDesignParagraph( buffer, blockIndex );
             RememberEditorSelection();
         };
-        edit.TextChanged += ( _, _ ) => UpdateDesignDraft( document, element, edit, blockIndex, RememberEditorSelection );
+        edit.TextChanging += ( _, _ ) => UpdateDesignDraft( document, element, edit, blockIndex, RememberEditorSelection );
         edit.LostFocus += ( _, _ ) =>
         {
             if ( !document.IsOpen )
@@ -196,6 +205,11 @@ public sealed partial class StudioWindow
             try
             {
                 renderer.Fill( display, element, buffer.Modified ? null : positions );
+                var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
+                if ( selection is not null && selection.Anchor.BlockIndex == blockIndex && selection.Active.BlockIndex == blockIndex )
+                {
+                    DesignTextSelection.Select( display, selection.Anchor.TextOffset, selection.Active.TextOffset );
+                }
                 display.IsVisible = true;
                 edit.IsVisible = false;
             }
@@ -204,31 +218,10 @@ public sealed partial class StudioWindow
                 refreshingDisplay.Value = false;
             }
         };
-        ToolTip.SetTip( cell, UiText.DoubleClickToEditThisParagraph );
         return cell;
     }
 
-    /// <summary>A borderless editor that matches the rendered paragraph typography.</summary>
-    private static TextBox DesignParagraphTextBox( IElement element, SelectableTextBlock display ) => new()
-    {
-        IsUndoEnabled = false,
-        Text = element.TextContent,
-        FontFamily = display.FontFamily,
-        FontSize = display.FontSize,
-        FontWeight = display.FontWeight,
-        FontStyle = display.FontStyle,
-        Foreground = display.Foreground,
-        CaretBrush = display.Foreground,
-        TextAlignment = display.TextAlignment,
-        TextWrapping = TextWrapping.Wrap,
-        AcceptsReturn = true,
-        BorderThickness = new Thickness( 0 ),
-        Background = Brushes.Transparent,
-        Padding = new Thickness( 0 ),
-        IsVisible = false
-    };
-
-    private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, TextBox edit, int blockIndex, Action rememberSelection )
+    private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, DesignParagraphTextBox edit, int blockIndex, Action rememberSelection )
     {
         var text = edit.Text ?? "";
         if ( !document.IsOpen || _rendering || text == element.TextContent )
@@ -241,6 +234,7 @@ public sealed partial class StudioWindow
         }
 
         document.Model.ReplaceBlockText( element, text );
+        edit.RefreshInlineStyles( element );
         _designChanging = document.Buffer;
         try
         {

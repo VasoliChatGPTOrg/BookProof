@@ -161,16 +161,16 @@ public sealed class DocumentFlowPanel : Panel
             var number = new FormattedText( ( i + 1 ).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, fontSize, Ink );
             context.DrawText( number, new Point( p.X + ( p.Width - number.Width ) / 2, p.Bottom - footer ) );
         }
-        var selected = SelectedChangeBlock is null ? - 1 : Children.IndexOf( SelectedChangeBlock ) - 1;
-        if ( selected >= 0 && selected < _positions.Count && ChangeAccent is not null )
+        if ( ChangeAccent is not null && BoundsInPaper( SelectedChangeBlock ) is { } bounds )
         {
-            var bounds = _positions[ selected ];
             context.DrawRectangle( ChangeAccent, null, new Rect( bounds.X - 10, bounds.Y, 3, Math.Max( 12, bounds.Height ) ), 1, 1 );
         }
-        var element = SelectedElementBlock is null ? - 1 : Children.IndexOf( SelectedElementBlock ) - 1;
-        if ( element >= 0 && element < _positions.Count && ChangeAccent is not null )
+        if ( ChangeAccent is not null && BoundsInPaper( SelectedElementBlock ) is { } element )
         {
-            context.DrawRectangle( null, new Pen( ChangeAccent, 1 ), _positions[ element ].Inflate( 4 ), 2, 2 );
+            context.DrawRectangle( null, new Pen( ChangeAccent, 1 ), element.Inflate( 4 ), 2, 2 );
         }
     }
+
+    private Rect? BoundsInPaper( Control? control ) => control is not null && control.TranslatePoint( default, this ) is { } origin
+        ? new( origin, control.Bounds.Size ) : null;
 }

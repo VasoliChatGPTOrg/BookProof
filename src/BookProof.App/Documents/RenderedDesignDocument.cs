@@ -1,3 +1,7 @@
+using Avalonia.Automation;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+
 namespace BookProof.App.Documents;
 
 internal sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : IDisposable
@@ -7,6 +11,8 @@ internal sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) 
     internal SourceBuffer Buffer { get; } = buffer;
 
     internal DesignDocument Model { get; } = new( buffer.ValidPreview, book, buffer.Path );
+
+    internal DesignImages Images { get; } = new( book, buffer.Path );
 
     internal Dictionary<int, Control> Blocks { get; } = [];
 
@@ -21,6 +27,7 @@ internal sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) 
         if ( !IsOpen )
             return;
         IsOpen = false;
+        Images.Dispose();
         Model.Dispose();
     }
 }
@@ -30,29 +37,47 @@ internal sealed class EditableDesignParagraph : Grid
     internal SelectableTextBlock Display { get; }
     internal TextBox Editor { get; }
 
-    internal EditableDesignParagraph( SelectableTextBlock display, TextBox editor )
+    internal EditableDesignParagraph( SelectableTextBlock display, TextBox editor, Func<bool> canEdit )
     {
         Display = display;
         Editor = editor;
         Tag = display.Tag;
         Children.Add( display );
         Children.Add( editor );
+        ToolTip.SetTip( this, UiText.EditDesignParagraphHelp );
+        AutomationProperties.SetHelpText( display, UiText.EditDesignParagraphHelp );
+        display.AddHandler( PointerPressedEvent, EditAtPointer, RoutingStrategies.Tunnel, true );
+        display.AddHandler( KeyDownEvent, EditSelection, RoutingStrategies.Tunnel, true );
+
+        void EditAtPointer( object? sender, PointerPressedEventArgs args )
+        {
+            if ( args.ClickCount != 2 || !args.GetCurrentPoint( display ).Properties.IsLeftButtonPressed || !canEdit() )
+                return;
+            var offset = DesignTextSelection.OffsetAt( display, args.GetPosition( display ) );
+            OpenEditor( offset, offset );
+            args.Handled = true;
+        }
+
+        void EditSelection( object? sender, KeyEventArgs args )
+        {
+            if ( args.Key != Key.F2 || args.KeyModifiers != KeyModifiers.None || !canEdit() )
+                return;
+            var anchor = DesignTextSelection.TextOffset( display, display.SelectionStart );
+            var caret = DesignTextSelection.TextOffset( display, display.SelectionEnd );
+            OpenEditor( anchor, caret );
+            args.Handled = true;
+        }
     }
 
     internal static SelectableTextBlock? DisplayOf( Control? target ) => target is EditableDesignParagraph editable ? editable.Display : target as SelectableTextBlock;
 
-    internal void OpenEditor()
+    internal void OpenEditor( int anchor, int caret )
     {
         Display.IsVisible = false;
         Editor.IsVisible = true;
         Editor.Focus();
-    }
-
-    internal void OpenEditor( int anchor, int caret )
-    {
-        OpenEditor();
+        Editor.CaretIndex = caret;
         Editor.SelectionStart = anchor;
         Editor.SelectionEnd = caret;
-        Editor.CaretIndex = caret;
     }
 }

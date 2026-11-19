@@ -7,13 +7,14 @@ and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
 
-One item remains: the size target TD-13 is open. TD-01 through TD-12 and
-TD-14 through TD-16 are resolved; TD-12 is accepted as resolved with its
-visual sign-off left to a later review by a person.
+TD-13 and TD-17 are open. TD-01 through TD-12 and TD-14 through TD-16 are
+resolved. TD-12 was accepted with its visual sign-off deferred to a human
+review.
 
 | ID | Status | Remaining work |
 | --- | --- | --- |
 | TD-13 | Open | Remove at least 19,000 application syntax tokens through the ten-step plan; GitHub measures every tested commit. |
+| TD-17 | Open | Generate Avalonia styled-property registration and CLR accessors at build time. |
 
 ## Open findings
 
@@ -54,3 +55,21 @@ fragments or merged by parameter (they break Serbian agreement), exception
 factories, a generic guarded-subscription wrapper, optional braces, and merging
 delegate overloads. A default profile moved to JSON may be a design choice, but
 moving data to resources does not count.
+
+### TD-17 Avalonia styled-property generation
+
+Use an incremental Roslyn generator to emit the public `<Name>Property`
+field and the `GetValue` and `SetValue` accessors for attributed partial
+properties. Start with `DesignParagraphTextBox` and `DesignParagraphPresenter`,
+where `InlineStyles` and `TextDecorations` exercise new registration and
+shared ownership. See the [paragraph controls](src/BookProof.App/Documents/DesignParagraphTextBox.cs).
+
+Support `AvaloniaProperty.Register` and `AddOwner` with their existing owner
+types, property identity, nullable annotations and metadata. Use typed
+members for defaults such as an empty collection. Keep layout invalidation
+and property change handlers in the controls.
+
+Verify that AXAML `TemplateBinding`, styled and local values, typed defaults,
+and shared property ownership behave as before. Run the C# and AXAML build,
+formatter and headless GUI tests. Measure the change in hand-written syntax
+tokens including the generator before migrating more controls.

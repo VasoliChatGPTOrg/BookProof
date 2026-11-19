@@ -12,10 +12,12 @@ internal static class XmlSyntax
     internal const string DeclarationStart = "<!";
     internal const string Utf8Declaration = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
 
-    internal static string EscapeAttribute( string value ) => value
+    internal static string EscapeText( string value ) => value
         .Replace( "&", "&amp;", StringComparison.Ordinal )
-        .Replace( "\"", "&quot;", StringComparison.Ordinal )
-        .Replace( "'", "&apos;", StringComparison.Ordinal )
         .Replace( "<", "&lt;", StringComparison.Ordinal )
         .Replace( ">", "&gt;", StringComparison.Ordinal );
+
+    internal static string EscapeAttribute( string value ) => EscapeText( value )
+        .Replace( "\"", "&quot;", StringComparison.Ordinal )
+        .Replace( "'", "&apos;", StringComparison.Ordinal );
 }

@@ -50,8 +50,7 @@ public sealed partial class StudioWindow
                 }
                 var a = key.Index == first ? start.TextOffset : 0;
                 var b = key.Index == last ? end.TextOffset : model.Blocks[ key.Index ].TextContent.Length;
-                display.SelectionStart = backward ? b : a;
-                display.SelectionEnd = backward ? a : b;
+                DesignTextSelection.Select( display, backward ? b : a, backward ? a : b );
             }
             if ( expandCaretElement && selection.Direction == SelectionDirection.None && selection.Active.SourceOffset is { } offset && model.ElementAtSourceOffset( offset ) is { } inline &&
                 inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && inline.SourceReference?.Position.Index is { } opening )
@@ -60,8 +59,8 @@ public sealed partial class StudioWindow
                 var begin = model.LocationAtSource( buffer.Side, buffer.Path, opening ).TextOffset;
                 if ( display is not null )
                 {
-                    display.SelectionStart = begin;
-                    display.SelectionEnd = Math.Min( model.Blocks[ active ].TextContent.Length, begin + inline.TextContent.Length );
+                    var limit = Math.Min( model.Blocks[ active ].TextContent.Length, begin + inline.TextContent.Length );
+                    DesignTextSelection.Select( display, begin, limit );
                 }
             }
             if ( navigate )

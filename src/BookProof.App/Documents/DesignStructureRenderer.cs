@@ -1,0 +1,263 @@
+using System.Globalization;
+using AngleSharp.Dom;
+using Avalonia.Automation;
+
+namespace BookProof.App.Documents;
+
+/// <summary>Places the book's rendered paragraphs and structural content in document order.</summary>
+internal sealed class DesignStructureRenderer( RenderedDesignDocument document, DesignTextRenderer text,
+    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom )
+{
+    private const int MaximumColumnSpan = 1000;
+    private const string ListBullet = "•";
+
+    internal IEnumerable<Control> Children( IElement parent ) => parent.ChildNodes.SelectMany( Render );
+
+    private IEnumerable<Control> Render( INode node )
+    {
+        if ( node is IText literal && !string.IsNullOrWhiteSpace( literal.Data ) )
+        {
+            yield return Text( literal.Data.Trim() );
+        }
+        if ( node is not IElement element || DesignTextRenderer.IsHidden( element ) )
+        {
+            yield break;
+        }
+        switch ( element.LocalName )
+        {
+            case HtmlTags.OrderedList or HtmlTags.UnorderedList:
+                foreach ( var item in ListItems( element ) )
+                {
+                    yield return item;
+                }
+                yield break;
+            case HtmlTags.Table:
+                foreach ( var caption in element.Children.Where( child => child.LocalName == HtmlTags.Caption ).SelectMany( Render ) )
+                {
+                    yield return caption;
+                }
+                yield return Table( element );
+                yield break;
+            case HtmlTags.Image:
+                if ( IsMediaVisible( element ) )
+                {
+                    yield return Image( element );
+                }
+                yield break;
+        }
+        if ( HtmlGrammar.DesignUnsupportedMedia.Contains( element.LocalName ) )
+        {
+            if ( IsMediaVisible( element ) )
+            {
+                yield return Fallback( UiText.Format( UiText.DesignMediaOpenInCode, element.LocalName ) );
+            }
+            yield break;
+        }
+        var isNote = Semantics.IsNote( element );
+        if ( element.LocalName == HtmlTags.Blockquote || isNote )
+        {
+            yield return Frame( Content( element ), isNote ? "studio-design-note" : "studio-design-quote" );
+            yield break;
+        }
+        foreach ( var part in Content( element ) )
+        {
+            yield return part;
+        }
+    }
+
+    private IEnumerable<Control> Content( IElement element )
+    {
+        if ( !paragraphs.TryGetValue( element, out var paragraph ) )
+            return Children( element );
+        if ( paragraph is null )
+            return [];
+        return new[] { paragraph }.Concat( Media( element ) );
+    }
+
+    private IEnumerable<Control> Media( IElement parent )
+    {
+        foreach ( var element in parent.Children.Where( element => !DesignTextRenderer.IsHidden( element ) ) )
+        {
+            if ( element.LocalName == HtmlTags.Image || HtmlGrammar.DesignUnsupportedMedia.Contains( element.LocalName ) )
+            {
+                foreach ( var media in Render( element ) )
+                {
+                    yield return media;
+                }
+                continue;
+            }
+            foreach ( var media in Media( element ) )
+            {
+                yield return media;
+            }
+        }
+    }
+
+    private IEnumerable<Control> ListItems( IElement list )
+    {
+        var items = list.Children.Where( item => item.LocalName == HtmlTags.ListItem ).ToArray();
+        var ordered = list.LocalName == HtmlTags.OrderedList;
+        var reversed = list.HasAttribute( MarkupAttributes.Reversed );
+        long ordinal = Integer( list, MarkupAttributes.Start ) ?? ( reversed ? items.Length : 1 );
+        foreach ( var item in items )
+        {
+            if ( Integer( item, MarkupAttributes.Value ) is { } number )
+            {
+                ordinal = number;
+            }
+            if ( !DesignTextRenderer.IsHidden( item ) )
+            {
+                var row = new Grid
+                {
+                    ColumnDefinitions = new( "Auto,*" ),
+                    Classes = { "studio-design-list-item" }
+                };
+                row.Children.Add( Text( ordered ? ordinal.ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
+                var content = Stack( Content( item ) );
+                Grid.SetColumn( content, 1 );
+                row.Children.Add( content );
+                yield return row;
+            }
+            ordinal += reversed ? - 1 : 1;
+        }
+    }
+
+    private Control Table( IElement table )
+    {
+        var rows = table.QuerySelectorAll( HtmlTags.TableRow )
+            .Where( row => ReferenceEquals( row.Ancestors<IElement>().FirstOrDefault( ancestor => ancestor.LocalName == HtmlTags.Table ), table ) )
+            .Where( row => !DesignTextRenderer.IsHidden( row ) && !DesignTextRenderer.IsHidden( row.ParentElement! ) )
+            .ToArray();
+        var sectionEnds = rows
+            .Select( ( row, index ) => ( Section: row.ParentElement!, End: index + 1 ) )
+            .GroupBy( row => row.Section )
+            .ToDictionary( group => group.Key, group => group.Last().End );
+        var grid = new Grid
+        {
+            Classes = { "studio-design-table" }
+        };
+        var takenUntil = new List<int>();
+        for ( var row = 0; row < rows.Length; row ++ )
+        {
+            grid.RowDefinitions.Add( new( GridLength.Auto ) );
+            var remaining = sectionEnds[ rows[ row ].ParentElement! ] - row;
+            AddTableRow( grid, rows[ row ], row, remaining, takenUntil );
+        }
+        return grid;
+    }
+
+    private void AddTableRow( Grid grid, IElement row, int index, int remaining, List<int> takenUntil )
+    {
+        var column = 0;
+        var cells = row.Children.Where( element => ( element.LocalName is HtmlTags.TableCell or HtmlTags.TableHeader ) && !DesignTextRenderer.IsHidden( element ) );
+        foreach ( var cell in cells )
+        {
+            var width = Math.Clamp( Integer( cell, MarkupAttributes.Colspan ) ?? 1, 1, MaximumColumnSpan );
+            var span = Integer( cell, MarkupAttributes.Rowspan ) ?? 1;
+            var height = span == 0 ? remaining : Math.Clamp( span, 1, remaining );
+            column = FreeColumn( takenUntil, column, width, index );
+            while ( takenUntil.Count < column + width )
+            {
+                takenUntil.Add( 0 );
+                grid.ColumnDefinitions.Add( new( GridLength.Star ) );
+            }
+            for ( var slot = column; slot < column + width; slot ++ )
+            {
+                takenUntil[ slot ] = index + height;
+            }
+
+            var frame = Frame( Content( cell ), "studio-design-table-cell" );
+            Grid.SetRow( frame, index );
+            Grid.SetColumn( frame, column );
+            Grid.SetRowSpan( frame, height );
+            Grid.SetColumnSpan( frame, width );
+            grid.Children.Add( frame );
+            column += width;
+        }
+    }
+
+    private static int FreeColumn( List<int> takenUntil, int column, int width, int row )
+    {
+        while ( column < takenUntil.Count )
+        {
+            var next = takenUntil.FindIndex( column, Math.Min( width, takenUntil.Count - column ), end => end > row );
+            if ( next < 0 )
+                break;
+            column = next + 1;
+        }
+        return column;
+    }
+
+    private bool IsMediaVisible( IElement element )
+    {
+        var css = document.Model.Formatting( element );
+        return !CssProperties.HidesContent( css.GetValueOrDefault( CssProperties.Display ), css.GetValueOrDefault( CssProperties.Visibility ) );
+    }
+
+    private Control Image( IElement element )
+    {
+        var source = element.GetAttribute( MarkupAttributes.Src )?.Trim() ?? "";
+        var alt = element.GetAttribute( MarkupAttributes.Alt );
+        var label = string.IsNullOrWhiteSpace( alt ) ? source : alt;
+        var image = new Image
+        {
+            Stretch = Stretch.Uniform,
+            Classes = { "studio-design-image" }
+        };
+        AutomationProperties.SetName( image, alt ?? UiText.DesignBookImage );
+        if ( Integer( element, MarkupAttributes.Width ) is { } width && width > 0 )
+        {
+            image.MaxWidth = width * zoom;
+        }
+        if ( Integer( element, MarkupAttributes.Height ) is { } height && height > 0 )
+        {
+            image.MaxHeight = height * zoom;
+        }
+        var host = new ContentControl
+        {
+            Content = image
+        };
+        host.Loaded += async ( _, _ ) =>
+        {
+            var bitmap = await document.Images.FindAsync( source );
+            if ( !document.IsOpen )
+                return;
+            if ( bitmap is null )
+            {
+                host.Content = Fallback( UiText.Format( UiText.DesignImageOpenInCode, label.Length == 0 ? UiText.DesignBookImage : label ) );
+                return;
+            }
+            image.Source = bitmap;
+        };
+        return host;
+    }
+
+    private TextBlock Text( string value ) => new()
+    {
+        Text = value,
+        Foreground = text.Ink,
+        TextWrapping = TextWrapping.Wrap
+    };
+
+    private Control Fallback( string message ) => Frame( [ Text( message ) ], "studio-design-fallback" );
+
+    private Border Frame( IEnumerable<Control> content, string role ) => new()
+    {
+        BorderBrush = text.Edge,
+        Child = Stack( content ),
+        Classes = { role }
+    };
+
+    private static StackPanel Stack( IEnumerable<Control> content )
+    {
+        var panel = new StackPanel
+        {
+            Classes = { "studio-design-structure-content" }
+        };
+        panel.Children.AddRange( content );
+        return panel;
+    }
+
+    private static int? Integer( IElement element, string attribute ) =>
+        int.TryParse( element.GetAttribute( attribute ), NumberStyles.Integer, CultureInfo.InvariantCulture, out var result ) ? result : null;
+}

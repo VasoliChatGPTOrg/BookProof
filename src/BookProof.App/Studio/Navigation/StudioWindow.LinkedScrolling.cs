@@ -92,7 +92,8 @@ public sealed partial class StudioWindow
     {
         var location = reading.Location;
         var display = EditableDesignParagraph.DisplayOf( target );
-        var rect = display?.TextLayout.HitTestTextPosition( Math.Clamp( location.TextOffset, 0, length ) ) ?? default;
+        var textOffset = Math.Clamp( location.TextOffset, 0, length );
+        var rect = display is null ? default : display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, textOffset ) );
         var within = rect.Top + reading.Fraction * Math.Max( 1, rect.Height );
         scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, surface )?.Y ?? 0 ) + within );
         StoreRendererReading( new( location with
@@ -153,14 +154,14 @@ public sealed partial class StudioWindow
         {
             if ( y < top + line.Height )
             {
-                return ( line.FirstTextSourceIndex, Math.Clamp( ( y - top ) / Math.Max( 1, line.Height ), 0, 1 ) );
+                return ( DesignTextSelection.TextOffset( display, line.FirstTextSourceIndex ), Math.Clamp( ( y - top ) / Math.Max( 1, line.Height ), 0, 1 ) );
             }
 
             top += line.Height;
             text = line.FirstTextSourceIndex;
         }
 
-        return ( text, 0 );
+        return ( DesignTextSelection.TextOffset( display, text ), 0 );
     }
 
     private void RestoreCodeViewport( BookSide side, ReadingPosition? reading )

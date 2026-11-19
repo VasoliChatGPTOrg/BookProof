@@ -51,6 +51,8 @@ internal sealed partial class GuiSuite : IDisposable
         SkinMetrics();
         ShellAndSources();
         DocumentViewOwnership();
+        DesignStructure();
+        DesignInput();
         ReviewAndPresentation();
         FileCommands();
         ValidationAndFind();
