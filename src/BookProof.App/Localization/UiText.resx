@@ -45,6 +45,9 @@
   <data name="AlignLeft" xml:space="preserve">
     <value>Align left</value>
   </data>
+  <data name="Alignment" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
   <data name="AllChangesFilter" xml:space="preserve">
     <value>All</value>
   </data>
@@ -543,6 +546,9 @@ Preview and replacement unavailable.</value>
   <data name="DarkTheme" xml:space="preserve">
     <value>Dark theme</value>
   </data>
+  <data name="Decoration" xml:space="preserve">
+    <value>Decoration</value>
+  </data>
   <data name="DefaultLayoutRestoredSavedSlotsRetained" xml:space="preserve">
     <value>{0} default layout restored · saved slots retained</value>
   </data>
@@ -810,6 +816,9 @@ Preview and replacement unavailable.</value>
   <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
     <value>Finishing the file write before closing…</value>
   </data>
+  <data name="FirstLineIndent" xml:space="preserve">
+    <value>First line indent</value>
+  </data>
   <data name="FirstVisibleChange" xml:space="preserve">
     <value>First visible change</value>
   </data>
@@ -852,8 +861,17 @@ Preview and replacement unavailable.</value>
   <data name="Font" xml:space="preserve">
     <value>Font</value>
   </data>
+  <data name="FontFamily" xml:space="preserve">
+    <value>Font family</value>
+  </data>
   <data name="FontSize" xml:space="preserve">
     <value>Font size</value>
+  </data>
+  <data name="FontSizeWithUnits" xml:space="preserve">
+    <value>Size (em, pt, px, %)</value>
+  </data>
+  <data name="FontStyle" xml:space="preserve">
+    <value>Font style</value>
   </data>
   <data name="Fonts" xml:space="preserve">
     <value>Fonts</value>
@@ -909,6 +927,9 @@ Preview and replacement unavailable.</value>
   <data name="HidePanelReopenFromView" xml:space="preserve">
     <value>Hide panel (reopen from View)</value>
   </data>
+  <data name="Highlight" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
   <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
     <value>Highlight matching XML tags / CSS brackets</value>
   </data>
@@ -945,6 +966,12 @@ Class: {2}</value>
   <data name="IndentationSizeInColumns" xml:space="preserve">
     <value>Indentation size in columns</value>
   </data>
+  <data name="Inherit" xml:space="preserve">
+    <value>Inherit</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>Inherited</value>
+  </data>
   <data name="InheritedXHTMLLanguage" xml:space="preserve">
     <value>Inherited XHTML language: {0}</value>
   </data>
@@ -953,6 +980,9 @@ Class: {2}</value>
   </data>
   <data name="Insert" xml:space="preserve">
     <value>Insert</value>
+  </data>
+  <data name="InspectedElementSuffix" xml:space="preserve">
+    <value> · element {0}</value>
   </data>
   <data name="Inspector" xml:space="preserve">
     <value>Inspector</value>
@@ -995,6 +1025,9 @@ Class: {2}</value>
   </data>
   <data name="Justify" xml:space="preserve">
     <value>Justify</value>
+  </data>
+  <data name="KeepExistingTag" xml:space="preserve">
+    <value>Keep existing tag</value>
   </data>
   <data name="Label24Changes" xml:space="preserve">
     <value>24 changes</value>
@@ -1067,6 +1100,9 @@ Class: {2}</value>
   </data>
   <data name="Line" xml:space="preserve">
     <value>Line</value>
+  </data>
+  <data name="LineSpacing" xml:space="preserve">
+    <value>Line spacing</value>
   </data>
   <data name="Link" xml:space="preserve">
     <value>Link</value>
@@ -1189,6 +1225,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="New" xml:space="preserve">
     <value>New…</value>
   </data>
+  <data name="NewStyle" xml:space="preserve">
+    <value>New style</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>Next</value>
   </data>
@@ -1248,6 +1287,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>No matching commands</value>
+  </data>
+  <data name="NoNamedClassSuffix" xml:space="preserve">
+    <value> · no named class</value>
   </data>
   <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
     <value>No PDF is bound to the renderer.</value>
@@ -1486,9 +1528,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Paragraph" xml:space="preserve">
     <value>Paragraph</value>
   </data>
-  <data name="Paragraph2" xml:space="preserve">
-    <value>{0} · paragraph {1}{2}{3}</value>
-  </data>
   <data name="ParagraphNumber" xml:space="preserve">
     <value>¶{0}</value>
   </data>
@@ -1497,6 +1536,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="ParagraphStyleAppliedReusableCSSUndoAvailable" xml:space="preserve">
     <value>Paragraph style applied · reusable CSS · Undo available</value>
+  </data>
+  <data name="ParagraphTag" xml:space="preserve">
+    <value>Paragraph tag</value>
   </data>
   <data name="Paste" xml:space="preserve">
     <value>Paste</value>
@@ -2126,6 +2168,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SelectWritableRevisionXHTMLInCodeOrSplitFirst" xml:space="preserve">
     <value>Select writable revision XHTML in Code or Split first.</value>
   </data>
+  <data name="SelectedParagraphSummary" xml:space="preserve">
+    <value>{0} · paragraph {1}{2}{3}</value>
+  </data>
   <data name="SelectedSourcesAlignedPDFLinkageUsesPageAnchors" xml:space="preserve">
     <value>Selected sources aligned · PDF linkage uses page anchors</value>
   </data>
@@ -2401,6 +2446,12 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
   </data>
+  <data name="SpaceAfter" xml:space="preserve">
+    <value>Space after</value>
+  </data>
+  <data name="SpaceBefore" xml:space="preserve">
+    <value>Space before</value>
+  </data>
   <data name="Spacing" xml:space="preserve">
     <value>Spacing</value>
   </data>
@@ -2430,6 +2481,9 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="Style" xml:space="preserve">
     <value>Style</value>
+  </data>
+  <data name="StyleName" xml:space="preserve">
+    <value>Name</value>
   </data>
   <data name="StylePreview" xml:space="preserve">
     <value>Style preview</value>
@@ -2556,6 +2610,9 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="Text" xml:space="preserve">
     <value>Text</value>
+  </data>
+  <data name="TextColor" xml:space="preserve">
+    <value>Text color</value>
   </data>
   <data name="TextContent" xml:space="preserve">
     <value>Text content</value>
@@ -2937,6 +2994,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WarningsFilter" xml:space="preserve">
     <value>Warnings</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Weight</value>
   </data>
   <data name="Workspace" xml:space="preserve">
     <value>Workspace</value>

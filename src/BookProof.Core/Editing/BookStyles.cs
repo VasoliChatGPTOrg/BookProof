@@ -44,10 +44,35 @@ public sealed record NamedStyle( string Id, string Name, string? Tag, string Cla
 /// <summary>Named styles have one reusable class and one rule in a registered EPUB stylesheet.</summary>
 public static class BookStyles
 {
+    public const string BodyId = "body";
+    public const string QuoteId = "quote";
+    private const string SubtitleId = "subtitle";
+    private const string HeadingIdPrefix = "heading-";
+    private const string ClassStyleIdPrefix = "class:";
+    private const string UserStyleIdPrefix = "user-";
+    private const string ManagedClassPrefix = "bp-";
     private const string Header = "/* BookProof named styles v2\n";
     private const string LegacyHeader = "/* BookProof named styles v1\n";
 
     public static IReadOnlyList<NamedStyle> Defaults { get; } = CreateDefaults();
+
+    public static string HeadingId( int level ) => HeadingIdPrefix + level.ToString( CultureInfo.InvariantCulture );
+
+    /// <summary>Returns the first default style declared for the tag; body text precedes the subtitle for paragraphs.</summary>
+    public static string DefaultIdFor( string tag ) => Defaults.FirstOrDefault( style => style.Tag == tag )?.Id ?? BodyId;
+
+    /// <summary>Copies a template into a new managed style whose class Apply removes when another style replaces it.</summary>
+    public static NamedStyle CreateUserStyle( NamedStyle template, string name )
+    {
+        var id = UserStyleIdPrefix + Guid.NewGuid().ToString( "N" );
+        return Copy( template ) with
+        {
+            Id = id,
+            Name = name,
+            ClassName = ManagedClassPrefix + id,
+            Tag = template.Tag ?? HtmlTags.Paragraph
+        };
+    }
 
     public static IReadOnlyList<NamedStyle> Catalog( Book book )
     {
@@ -67,7 +92,7 @@ public static class BookStyles
                 continue;
             var tags = group.Select( x => x.Tag ).Distinct( StringComparer.Ordinal ).ToArray();
             var tag = tags.Length == 1 && HtmlGrammar.StyleBlocks.Contains( tags[ 0 ] ) ? tags[ 0 ] : null;
-            var style = new NamedStyle( "class:" + token, token, tag, token, [] );
+            var style = new NamedStyle( ClassStyleIdPrefix + token, token, tag, token, [] );
             foreach ( var selector in new[] { "." + NamedStyle.CssIdentifier( token ), style.Selector }.Distinct() )
             {
                 if ( rules.TryGetValue( selector, out var properties ) )
@@ -243,7 +268,7 @@ public static class BookStyles
         var owned = ReadManaged( book ).Styles
             .Select( entry => entry.ClassName )
             .Concat( Defaults.Select( entry => entry.ClassName ) )
-            .Where( token => token.StartsWith( "bp-", StringComparison.Ordinal ) )
+            .Where( token => token.StartsWith( ManagedClassPrefix, StringComparison.Ordinal ) )
             .ToArray();
         document.Edit( dom =>
         {
@@ -255,7 +280,7 @@ public static class BookStyles
 
             element.ClassList.Add( style.ClassName );
         } );
-        if ( style.Properties.Count > 0 || !style.Id.StartsWith( "class:", StringComparison.Ordinal ) )
+        if ( style.Properties.Count > 0 || !style.Id.StartsWith( ClassStyleIdPrefix, StringComparison.Ordinal ) )
         {
             Save( book, style );
         }
@@ -366,10 +391,9 @@ public static class BookStyles
     {
         var styles = new List<NamedStyle>
         {
-            new( "body",
+            Managed( BodyId,
                 "Body text",
                 HtmlTags.Paragraph,
-                "bp-body",
                 new()
             {
                 [ CssProperties.FontFamily ] = "Georgia, serif",
@@ -394,10 +418,9 @@ public static class BookStyles
         };
         for ( var i = 1; i <= 6; i ++ )
         {
-            styles.Add( new( "heading-" + i,
+            styles.Add( Managed( HeadingId( i ),
                 "Heading " + i,
                 HtmlGrammar.Headings[ i - 1 ],
-                "bp-heading-" + i,
                 new()
                 {
                     [ CssProperties.FontSize ] = sizes[ i - 1 ],
@@ -410,10 +433,9 @@ public static class BookStyles
                 } ) );
         }
 
-        styles.Add( new( "quote",
+        styles.Add( Managed( QuoteId,
             "Quote",
-            "blockquote",
-            "bp-quote",
+            HtmlTags.Blockquote,
             new()
             {
                 [ CssProperties.FontStyle ] = "italic",
@@ -423,10 +445,9 @@ public static class BookStyles
                 [ CssProperties.MarginTop ] = "0.75em",
                 [ CssProperties.MarginBottom ] = "0.75em"
             } ) );
-        styles.Add( new( "subtitle",
+        styles.Add( Managed( SubtitleId,
             "Subtitle",
             HtmlTags.Paragraph,
-            "bp-subtitle",
             new()
             {
                 [ CssProperties.FontStyle ] = "italic",
@@ -436,5 +457,7 @@ public static class BookStyles
                 [ CssProperties.MarginBottom ] = "1em"
             } ) );
         return styles;
+
+        static NamedStyle Managed( string id, string name, string tag, Dictionary<string, string> properties ) => new( id, name, tag, ManagedClassPrefix + id, properties );
     }
 }

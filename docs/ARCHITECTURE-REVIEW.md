@@ -6,7 +6,7 @@ StudioWindow still coordinates multiple lifecycles across partials.
 | Area | Current boundary |
 |---|---|
 | Storage | Immutable source, scan and resource bytes. Cancellable archive reads and atomic writes. Separate archive IO, manifest and recovery. |
-| Editing | Sessions own draft versions and transactions. Native edits invalidate document revisions. Content stamps guard replacing committed books. Apply parses a private book on a worker and retains newer drafts. |
+| Editing | Sessions own draft versions and transactions. Native edits invalidate document revisions. Content stamps guard replacing committed books. Apply parses a private book on a worker and retains newer drafts. BookStyles owns named style identity and created style classes. |
 | Analysis | Privately owned worker inputs, cancellation and stale-result guards. Shared XML indexing, UTF-16 coordinates and patch application. Live validation skips inventory rows. |
 | UI | A command binding owns execution and availability. Pane headers share their renderer lifetime. Document tabs retain their UI controls across refreshes and reordering. The PDF pane uses the project viewport state. File writes share lock and completion handling. |
 | Appearance | Themes own the primary workspace metrics. Native Design uses canonical CSS properties. Comparison decoration remains in the view. |
@@ -14,18 +14,20 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 ## Measurements
 
-| Application metric | Original `9c505b3` | Prior `a120966` | Current |
+| Application metric | Original `9c505b3` | Prior `ff636d4` | Current |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 211,975 | 212,807 |
-| C# syntax tokens | 159,342 | 183,177 | 183,477 |
-| Nonblank source/data lines | 10,537 | 28,345 | 28,516 |
+| Syntax tokens | 162,485 | 212,807 | 213,821 |
+| C# syntax tokens | 159,342 | 183,477 | 184,111 |
+| Nonblank source/data lines | 10,537 | 28,516 | 28,621 |
+| Tokens per nonblank line | 15.42 | 7.46 | 7.47 |
 | 95th percentile tokens per code line | 46 | 24 | 24 |
-| Code lines above 40 tokens | 769 | 188 | 181 |
+| Code lines above 40 tokens | 769 | 181 | 180 |
 
-This pass added 48 handwritten C# tokens and 252 generated accessor
-tokens. The full count increased by 832 with localization and markup
-included. The 129,988 target remains open. Rerun
-`python3 scripts/measure_codebase.py --baseline a120966`.
+This pass added about 454 handwritten C# tokens and 180 generated
+accessor tokens for named style ownership, typed choices and gallery
+control retirement. Resources added 380 tokens. The 129,988 target
+remains open. Rerun
+`python3 scripts/measure_codebase.py --baseline ff636d4`.
 [CLEANUP.md](CLEANUP.md)
 
 The remaining risks include owner-thread DOM capture, native PDF

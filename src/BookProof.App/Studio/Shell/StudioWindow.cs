@@ -368,11 +368,11 @@ public sealed partial class StudioWindow : Window
             PlaceholderText = UiText.SelectAParagraph,
             IsEnabled = false
         } ) ) );
-        fields.Children.Add( InspectorField( UiText.Font, _paragraphFontControl = Named( "StudioParagraphFont", Text( "—" ) ) ) );
-        fields.Children.Add( InspectorField( UiText.Size, _paragraphSizeControl = Named( "StudioParagraphSize", Text( "—" ) ) ) );
-        fields.Children.Add( InspectorField( UiText.Spacing, _paragraphSpacingControl = Named( "StudioParagraphSpacing", Text( "—" ) ) ) );
-        fields.Children.Add( InspectorField( UiText.Tag, _paragraphTagControl = Named( "StudioParagraphTag", Text( "—" ) ) ) );
-        fields.Children.Add( Cmd( "modify-style", UiText.ModifyStyle, "stylesheet" ) );
+        fields.Children.Add( InspectorField( UiText.Font, _paragraphFontControl = Named( "StudioParagraphFont", Text( NoInspectorValue ) ) ) );
+        fields.Children.Add( InspectorField( UiText.Size, _paragraphSizeControl = Named( "StudioParagraphSize", Text( NoInspectorValue ) ) ) );
+        fields.Children.Add( InspectorField( UiText.Spacing, _paragraphSpacingControl = Named( "StudioParagraphSpacing", Text( NoInspectorValue ) ) ) );
+        fields.Children.Add( InspectorField( UiText.Tag, _paragraphTagControl = Named( "StudioParagraphTag", Text( NoInspectorValue ) ) ) );
+        fields.Children.Add( Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ) );
         fields.Children.Add( Row( IconCommand( "bold", UiText.Bold, "bold" ), IconCommand( "italic", UiText.Italic, "italic" ), IconCommand( "underline", UiText.Underline, "underline" ) ) );
         fields.Children.Add( Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ) );
         tabs.Items.Add( new TabItem

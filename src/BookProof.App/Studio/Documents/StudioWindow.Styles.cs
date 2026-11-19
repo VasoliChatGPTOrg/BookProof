@@ -5,37 +5,57 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string _selectedStyleId = "body";
+    private const string SelectStylePrefix = "select-style:";
+    private const string StyleChoiceCommand = "apply-style-choice";
+    private const string ModifyStyleCommand = "modify-style";
+    private const string NewStyleCommand = "new-style";
+    private const string NoInspectorValue = "—";
+    private const string StyleSpecimen = "AaBbCc";
+    private const string HeadingStyleSpecimen = "AaBb";
+    private const double StyleSpecimenBasisSize = 14;
+    private const double StyleSpecimenMinimumSize = 12;
+    private const double StyleSpecimenMaximumSize = 21;
+    private static readonly ImmutableArray<string> GalleryStyleIds = [ BookStyles.BodyId, BookStyles.HeadingId( 1 ), BookStyles.QuoteId ];
+
+    private string _selectedStyleId = BookStyles.BodyId;
+    private ImmutableArray<( string Id, Control Control )> _styleGalleryCommands = [];
 
     internal ParagraphSelection? StyleSelection { get; private set; }
 
     private bool _updatingStyleControls;
     internal Func<NamedStyle, Task<NamedStyle?>>? StyleDialogOverride;
 
-    private Control StyleGalleryContent( IReadOnlyList<NamedStyle> styles )
+    /// <summary>Retires the previous gallery's command controls, including those built before actions were attached.</summary>
+    private void ReplaceStyleGallery( IReadOnlyList<NamedStyle> styles )
     {
+        foreach ( var ( id, control ) in _styleGalleryCommands )
+        {
+            Commands.GetValueOrDefault( id )?.Remove( control );
+        }
+
+        ( _styleGalleryControl.Content, _styleGalleryCommands ) = StyleGallery( styles );
+    }
+
+    private ( Control Content, ImmutableArray<( string Id, Control Control )> Commands ) StyleGallery( IReadOnlyList<NamedStyle> styles )
+    {
+        List<( string Id, Control Control )> commands = [];
         var cards = new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Spacing = 4
         };
-        foreach ( var id in new[] { "body", "heading-1", "quote" } )
+        foreach ( var id in GalleryStyleIds )
         {
             var style = styles.First( s => s.Id == id );
-            var button = Cmd( "select-style:" + style.Id, style.Name );
+            var command = SelectStyleCommand( style.Id );
+            var button = Cmd( command, style.Name );
+            commands.Add( ( command, button ) );
             button.Content = new StackPanel
             {
                 Spacing = 3,
                 Children =
                 {
-                    new TextBlock
-                    {
-                        Text = style.Id == "heading-1" ? "AaBb" : "AaBbCc",
-                        FontFamily = StylePresentation.Font( style.Properties.GetValueOrDefault( "font-family" ) ),
-                        FontSize = Math.Clamp( StylePresentation.Length( style.Properties.GetValueOrDefault( "font-size" ), 14 ), 12, 21 ),
-                        FontWeight = style.Properties.GetValueOrDefault( "font-weight" ) == "bold" ? FontWeight.Bold : FontWeight.Normal,
-                        FontStyle = style.Properties.GetValueOrDefault( "font-style" ) == "italic" ? FontStyle.Italic : FontStyle.Normal
-                    },
+                    StyleSpecimenText( style ),
                     new TextBlock
                     {
                         Text = style.Name,
@@ -58,22 +78,20 @@ public sealed partial class StudioWindow
             MinHeight = 27,
             IsEnabled = Mockup || CanApplyNamedStyle()
         };
-        Track( "apply-style-choice", choices );
-        if ( _actionsAttached )
-        {
-            Views.Register( () => Commands[ "apply-style-choice" ].Remove( choices ) );
-        }
-
+        Track( StyleChoiceCommand, choices );
+        commands.Add( ( StyleChoiceCommand, choices ) );
         Avalonia.Automation.AutomationProperties.SetName( choices, UiText.AllParagraphStyles );
         choices.SelectionChanged += async ( _, _ ) =>
         {
             if ( !_rendering && !_updatingStyleControls && choices.SelectedItem is NamedStyle style )
             {
-                await ExecuteAsync( "select-style:" + style.Id );
+                await ExecuteAsync( SelectStyleCommand( style.Id ) );
             }
         };
-        var modify = Cmd( "modify-style", UiText.Modify, "stylesheet" );
-        var create = Cmd( "new-style", UiText.New, "plus" );
+        var modify = Cmd( ModifyStyleCommand, UiText.Modify, "stylesheet" );
+        var create = Cmd( NewStyleCommand, UiText.New, "plus" );
+        commands.Add( ( ModifyStyleCommand, modify ) );
+        commands.Add( ( NewStyleCommand, create ) );
         foreach ( var button in new[] { modify, create } )
         {
             button.MinHeight = 24;
@@ -84,14 +102,36 @@ public sealed partial class StudioWindow
             Spacing = 2,
             Children = { choices, Row( modify, create ) }
         } );
-        return cards;
+        return ( cards, [ .. commands ] );
     }
+
+    private static TextBlock StyleSpecimenText( NamedStyle style )
+    {
+        var properties = style.Properties;
+        var size = StylePresentation.Length( properties.GetValueOrDefault( CssProperties.FontSize ), StyleSpecimenBasisSize );
+        return new TextBlock
+        {
+            Text = style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? HeadingStyleSpecimen : StyleSpecimen,
+            FontFamily = StylePresentation.Font( properties.GetValueOrDefault( CssProperties.FontFamily ) ),
+            FontSize = Math.Clamp( size, StyleSpecimenMinimumSize, StyleSpecimenMaximumSize ),
+            FontWeight = StylePresentation.Weight( properties.GetValueOrDefault( CssProperties.FontWeight ) ),
+            FontStyle = StylePresentation.Slant( properties.GetValueOrDefault( CssProperties.FontStyle ) )
+        };
+    }
+
+    private static string SelectStyleCommand( string styleId ) => SelectStylePrefix + styleId;
+
+    private IReadOnlyList<NamedStyle> CurrentStyleCatalog() => Session.Project.After is { } book ? BookStyles.Catalog( book ) : BookStyles.Defaults;
+
+    private IEnumerable<( string Id, Control Control )> StyleSelectionControls() => Commands
+        .Where( pair => pair.Key.StartsWith( SelectStylePrefix, StringComparison.Ordinal ) )
+        .SelectMany( pair => pair.Value.Select( control => ( pair.Key, control ) ) );
 
     private void UpdateStyleCatalog()
     {
-        var catalog = Session.Project.After is { } book ? BookStyles.Catalog( book ) : BookStyles.Defaults;
+        var catalog = CurrentStyleCatalog();
         UpdateStyleInspector();
-        _styleGalleryControl.Content = StyleGalleryContent( catalog );
+        ReplaceStyleGallery( catalog );
     }
 
     private void AttachStyleActions()
@@ -102,7 +142,7 @@ public sealed partial class StudioWindow
                 return;
             if ( _inspectorStyleControl.SelectedItem is NamedStyle style )
             {
-                await ExecuteAsync( "select-style:" + style.Id );
+                await ExecuteAsync( SelectStyleCommand( style.Id ) );
             }
         };
     }
@@ -131,27 +171,16 @@ public sealed partial class StudioWindow
 
     private void SelectCodeParagraph( SourceBuffer buffer, int offset )
     {
-        if ( Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
+        if ( Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null
+            || buffer.Error is not null
+            || SourceLocationModel( buffer ).BlockAtSourceOffset( offset ) is not { } index )
         {
             StyleSelection = null;
             UpdateStyleInspector();
             return;
         }
-        if ( buffer.Error is not null )
-        {
-            StyleSelection = null;
-            UpdateStyleInspector();
-            return;
-        }
-        if ( SourceLocationModel( buffer ).BlockAtSourceOffset( offset ) is { } index )
-        {
-            SelectParagraph( buffer, index );
-        }
-        else
-        {
-            StyleSelection = null;
-            UpdateStyleInspector();
-        }
+
+        SelectParagraph( buffer, index );
     }
 
     private void UpdateStyleInspector()
@@ -161,16 +190,14 @@ public sealed partial class StudioWindow
         _updatingStyleControls = true;
         try
         {
-            foreach ( var pair in Commands.Where( p => p.Key.StartsWith( "select-style:", StringComparison.Ordinal ) || p.Key == "apply-style-choice" ) )
+            var canApply = CanApplyNamedStyle();
+            foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Concat( Commands.GetValueOrDefault( StyleChoiceCommand ) ?? [] ) )
             {
-                foreach ( var control in pair.Value )
-                {
-                    control.IsEnabled = CanApplyNamedStyle();
-                }
+                control.IsEnabled = canApply;
             }
 
             var choice = _inspectorStyleControl;
-            var catalog = Session.Project.After is { } revision ? BookStyles.Catalog( revision ) : BookStyles.Defaults;
+            var catalog = CurrentStyleCatalog();
             choice.ItemsSource = catalog;
             choice.SelectedItem = null;
             choice.IsEnabled = false;
@@ -179,7 +206,7 @@ public sealed partial class StudioWindow
             if ( selection is null || buffer is null || buffer.Revision != selection.Revision || _pdfFocused || State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
             {
                 _paragraphSelectionControl.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
-                _paragraphFontControl.Text = _paragraphSizeControl.Text = _paragraphSpacingControl.Text = _paragraphTagControl.Text = "—";
+                _paragraphFontControl.Text = _paragraphSizeControl.Text = _paragraphSpacingControl.Text = _paragraphTagControl.Text = NoInspectorValue;
 
                 _paragraphStructureControl.Text = UiText.NoParagraphSelected;
                 _paragraphCssControl.Text = "";
@@ -199,8 +226,8 @@ public sealed partial class StudioWindow
             }
 
             var style = catalog.FirstOrDefault( s => element.ClassList.Contains( s.ClassName ) );
-            _selectedStyleId = style?.Id ?? ( element.LocalName is HtmlTags.Heading1 or HtmlTags.Heading2 or HtmlTags.Heading3 or HtmlTags.Heading4 or HtmlTags.Heading5 or HtmlTags.Heading6 ? "heading-" + element.LocalName[ 1 ] : element.LocalName == HtmlTags.Blockquote ? "quote" : "body" );
-            foreach ( var control in Commands.GetValueOrDefault( "apply-style-choice" ) ?? [] )
+            _selectedStyleId = style?.Id ?? BookStyles.DefaultIdFor( element.LocalName );
+            foreach ( var control in Commands.GetValueOrDefault( StyleChoiceCommand ) ?? [] )
             {
                 if ( control is ComboBox all )
                 {
@@ -210,22 +237,24 @@ public sealed partial class StudioWindow
 
             choice.SelectedItem = catalog.FirstOrDefault( s => s.Id == _selectedStyleId );
             choice.IsEnabled = selection.Side == BookSide.Revision && buffer.Error is null;
-            _paragraphSelectionControl.Text = UiText.Format( UiText.Paragraph2, selection.Side, selection.Index + 1, ( style is null ? " · no named class" : "" ), ( inspected != element ? " · element " + inspected.LocalName : "" ) );
-            _paragraphFontControl.Text = formatting.GetValueOrDefault( "font-family" ) ?? "Inherited";
-            _paragraphSizeControl.Text = formatting.GetValueOrDefault( "font-size" ) ?? "Inherited";
-            _paragraphSpacingControl.Text = formatting.GetValueOrDefault( "line-height" ) ?? "Inherited";
+            _paragraphSelectionControl.Text = UiText.Format( UiText.SelectedParagraphSummary,
+                selection.Side,
+                selection.Index + 1,
+                style is null ? UiText.NoNamedClassSuffix : "",
+                inspected != element ? UiText.Format( UiText.InspectedElementSuffix, inspected.LocalName ) : "" );
+            _paragraphFontControl.Text = formatting.GetValueOrDefault( CssProperties.FontFamily ) ?? UiText.Inherited;
+            _paragraphSizeControl.Text = formatting.GetValueOrDefault( CssProperties.FontSize ) ?? UiText.Inherited;
+            _paragraphSpacingControl.Text = formatting.GetValueOrDefault( CssProperties.LineHeight ) ?? UiText.Inherited;
             _paragraphTagControl.Text = element.LocalName;
             _paragraphStructureControl.Text = UiText.Format( UiText.IDClass,
                 string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
-                ( inspected.Id ?? "—" ),
+                ( inspected.Id ?? NoInspectorValue ),
                 inspected.ClassName );
             _paragraphCssControl.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
-            foreach ( var ( id, view ) in Commands.Where( p => p.Key.StartsWith( "select-style:", StringComparison.Ordinal ) ) )
+            var selectedCommand = SelectStyleCommand( _selectedStyleId );
+            foreach ( var ( id, control ) in StyleSelectionControls() )
             {
-                foreach ( var control in view )
-                {
-                    control.Classes.Set( "selected", id == "select-style:" + _selectedStyleId );
-                }
+                control.Classes.Set( "selected", id == selectedCommand );
             }
         }
         finally
@@ -262,30 +291,19 @@ public sealed partial class StudioWindow
     private async Task EditNamedStyleAsync( bool create )
     {
         var book = Session.Project.After ?? throw new InvalidOperationException( UiText.OpenARevisionEPUBFirst );
-        var style = BookStyles.Catalog( book ).FirstOrDefault( s => s.Id == _selectedStyleId ) ?? BookStyles.Defaults[ 0 ];
-        if ( create )
-        {
-            var id = Guid.NewGuid().ToString( "N" );
-            style = BookStyles.Copy( style ) with
-            {
-                Id = "user-" + id,
-                Name = "New style",
-                ClassName = "bp-user-" + id,
-                Tag = style.Tag ?? "p"
-            };
-        }
+        var template = BookStyles.Catalog( book ).FirstOrDefault( s => s.Id == _selectedStyleId ) ?? BookStyles.Defaults[ 0 ];
+        var style = create ? BookStyles.CreateUserStyle( template, UiText.NewStyle ) : template;
         var selected = StyleDialogOverride is not null ? await StyleDialogOverride( style ) : await new StyleEditorDialog( style, create ).ShowDialog<NamedStyle?>( this );
         if ( selected is null )
             return;
-        var selection = StyleSelection;
-        var selectionCurrent = selection is not null && Session.Open( selection.Side, selection.Path ).Revision == selection.Revision;
+        var currentSelection = StyleSelection is { } selection && Session.Open( selection.Side, selection.Path ).Revision == selection.Revision ? selection : null;
         await Session.ModifyStyleAsync( selected );
         _selectedStyleId = selected.Id;
-        if ( selectionCurrent )
+        if ( currentSelection is not null )
         {
-            StyleSelection = selection! with
+            StyleSelection = currentSelection with
             {
-                Revision = Session.Open( selection!.Side, selection.Path ).Revision
+                Revision = Session.Open( currentSelection.Side, currentSelection.Path ).Revision
             };
         }
 
@@ -293,11 +311,9 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.SavedStyleReusableCSS, selected.Name, selected.Selector );
     }
 
-    private const string SelectStylePrefix = "select-style:";
-
     private void RegisterStyleCommands()
     {
-        _commandRouter.Register( [ "modify-style", "new-style" ], id => EditNamedStyleAsync( id == "new-style" ), _ => RevisionUnavailable() );
+        _commandRouter.Register( [ ModifyStyleCommand, NewStyleCommand ], id => EditNamedStyleAsync( id == NewStyleCommand ), _ => RevisionUnavailable() );
         _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
     }
 }
