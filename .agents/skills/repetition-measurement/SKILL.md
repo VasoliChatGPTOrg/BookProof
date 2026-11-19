@@ -1,6 +1,6 @@
 ---
 name: repetition-measurement
-description: Explains how to read and use syntax-token counts as a proxy for repeated code and boilerplate, so that changes improve structure instead of gaming a number. Use whenever you write, refactor or review code in a repository that measures syntax tokens (BookProof's TD-13 and its CI measurement step), when you are about to write a second or third copy of a pattern, when you report code size, reduction or growth, or when someone asks whether a change made the code smaller, better or more repetitive.
+description: Explains how to read and use syntax-token counts as a proxy for repeated code and boilerplate, so that changes improve structure instead of gaming a number. Use whenever you write, refactor or review code in a repository that measures syntax tokens (BookProof's repetition guard, its clone check and its CI measurement step), when you are about to write a second or third copy of a pattern, when you report code size, reduction or growth, or when someone asks whether a change made the code smaller, better or more repetitive.
 ---
 
 # Repetition measurement
@@ -124,9 +124,10 @@ from density, renaming or moving data.
   `scripts/clone-allowlist.json`. When one disappears or shrinks, run
   `python3 scripts/check_clones.py --write`; it never records a new clone.
   Fix a new clone by giving the behavior one owner. `--accept-new` is for a
-  clone that must stay, with the reason recorded in TD-13.
-- `TECHNICAL-DEBT.md` (TD-13) lists the recurring patterns, their owners and
-  which are still open, together with proposals already rejected. Update it
+  clone that must stay, with the reason recorded in the repetition guard.
+- The repetition guard in `TECHNICAL-DEBT.md` lists the recurring patterns
+  and their owners, the clones still listed and why, and proposals already
+  rejected. Look there for an owner before writing a pattern again, update it
   when a pattern gets an owner, and record the tested SHA and measurement.
 - Features from the design issues are expected to grow the count; they are
   reviewed for repetition, not for size.

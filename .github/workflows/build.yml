@@ -79,11 +79,11 @@ jobs:
       - name: Run CI policy tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/ci -v
-      # Fails for a new duplicated block in src and for listed clones that were removed or shrank; see TD-13.
+      # Fails for a new duplicated block in src and for listed clones that were removed or shrank; see the repetition guard in TECHNICAL-DEBT.md.
       - name: Check duplicated code blocks
         if: ${{ !cancelled() }}
         run: python3 scripts/check_clones.py
-      # Reports application syntax tokens against 5c2a070 as context for TD-13; growth from features is expected.
+      # Reports application syntax tokens against 5c2a070 as context for the repetition guard; growth from features is expected.
       - name: Measure application syntax tokens
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
