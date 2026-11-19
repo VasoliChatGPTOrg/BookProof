@@ -16,7 +16,6 @@ public sealed partial class StudioWindow
     private TextBlock? _livePdfRenderStatus;
     private Button? _livePdfRetry;
     private readonly LatestOperation _pdfDisplayOperation = new();
-    private const double PdfZoomStep = .25;
     private bool _pdfRetired, _restoringPdf;
 
     private bool _pdfFocused
@@ -418,15 +417,8 @@ public sealed partial class StudioWindow
         var view = State.PdfView;
         if ( view.FitWidth || view.FitPage )
         {
-            var minimum = StudioLayout.Number( "PdfViewport.MinimumFit" );
-            var inset = StudioLayout.Number( "PdfViewport.FitInset" );
-            double Fit( double viewport, double image ) => Math.Max( minimum, viewport - inset ) / image;
-            view.Zoom = Fit( _livePdfViewport?.Bounds.Width ?? StudioLayout.Number( "PdfViewport.FallbackWidth" ), _scan.Raster.Size.Width );
-            if ( view.FitPage )
-            {
-                var height = _livePdfViewport?.Bounds.Height ?? StudioLayout.Number( "PdfViewport.FallbackHeight" );
-                view.Zoom = Math.Min( view.Zoom, Fit( height, _scan.Raster.Size.Height ) );
-            }
+            var viewport = new Size( _livePdfViewport?.Bounds.Width ?? StudioLayout.Number( "PdfViewport.FallbackWidth" ), _livePdfViewport?.Bounds.Height ?? StudioLayout.Number( "PdfViewport.FallbackHeight" ) );
+            view.Zoom = PdfZoom.Fit( view.FitPage, viewport, _scan.Raster.Size, StudioLayout.Number( "PdfViewport.MinimumFit" ), StudioLayout.Number( "PdfViewport.FitInset" ) );
         }
 
         _livePdfImage.Width = _scan.Raster.Size.Width * view.Zoom;
@@ -618,7 +610,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "pdf-night-colors", TogglePdfNightColorsAsync, PdfUnavailable );
         _commandRouter.Register( [ "pdf-fit", "pdf-fit-page" ], FitLivePdf, _ => PdfUnavailable() );
         _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
-            id => SetManualPdfZoom( State.PdfView.Zoom + ( id == "pdf-zoom-in" ? PdfZoomStep : - PdfZoomStep ) ), _ => PdfUnavailable() );
+            id => SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, id == "pdf-zoom-in" ) ), _ => PdfUnavailable() );
         _commandRouter.Register( [ "set-anchor", "remove-anchor" ], ChangePdfAnchorAsync, PdfAnchorUnavailable );
         _commandRouter.Register( "reset-anchors", ResetPdfAnchorsAsync, () => PdfAnchorUnavailable( "reset-anchors" ) );
     }
