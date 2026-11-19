@@ -104,6 +104,8 @@ checks; ARM64 is cross-published without claiming native execution coverage.
 
 ## Development
 
+Copyright © 2026 BookProof contributors. BookProof is licensed under the GNU Affero General Public License, version 3 only (SPDX `AGPL-3.0-only`). [License](LICENSE) · [Component and attribution notices](THIRD-PARTY-NOTICES.md)
+
 [Architecture assessment](docs/ARCHITECTURE-REVIEW.md) documents remaining design debt and priorities.
 
 Core owns parsing, DOM-linked projections, comparison, edits, validation, navigation
