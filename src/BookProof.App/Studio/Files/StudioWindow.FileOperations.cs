@@ -298,21 +298,13 @@ public sealed partial class StudioWindow
             return;
 
         using var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-        CleanupLiveViews();
-        _bookRevealReads.Clear();
-        ClearLivePdfData();
-        StyleSelection = null;
-        _scan.SourcePath = null;
+        RetireLiveWorkspace();
         var savedTools = project.Workspace.ToolLayout;
         var savedDocking = project.Workspace.Docking;
         _restoringToolLayout = true;
         try
         {
-            State = project.Workspace;
-            Session = new EditingSession( project );
-            _liveProjectPath = project.RequiresCompatibilityCopy ? null : path;
-            ObserveFileSession();
-            _liveChange = null;
+            AdoptProject( project, path );
             var ribbon = State.RibbonTab;
             var collapsed = State.RibbonCollapsed;
             var pdfFocus = State.PdfFocused;
@@ -320,15 +312,7 @@ public sealed partial class StudioWindow
             State.FollowPdf = false;
             SetWorkMode( State.Mode );
             RestoreToolDockState( savedDocking );
-            if ( pdf is not null )
-            {
-                await LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, prepared: pdf );
-            }
-            else
-            {
-                await RefreshLiveAsync();
-            }
-
+            await ShowProjectAsync( project, pdf );
             State.FollowPdf = follow;
             UpdateLivePdfControls();
             State.PdfFocused = pdfFocus;
@@ -343,11 +327,11 @@ public sealed partial class StudioWindow
             ToolDock?.RestoreProjectSelections( savedDocking );
             RestoreDockReading();
             inputs.Dispose();
-            if ( !pdfFocus && State.ActivePath is { } active && Views[ State.ActiveSide ].Editors.TryGetValue( active, out var editor ) )
+            if ( !pdfFocus )
             {
-                Activate();
-                editor.TextArea.Focus();
+                FocusActiveCode();
             }
+
             Session.MarkSaved();
             UpdateFileCommands();
             if ( project.LoadWarnings.Count > 0 )
@@ -358,6 +342,40 @@ public sealed partial class StudioWindow
         finally
         {
             _restoringToolLayout = false;
+        }
+    }
+
+    /// <summary>Discards the views, reveal reads, PDF data and style selection of the workspace being replaced.</summary>
+    private void RetireLiveWorkspace()
+    {
+        CleanupLiveViews();
+        _bookRevealReads.Clear();
+        ClearLivePdfData();
+        StyleSelection = null;
+        _scan.SourcePath = null;
+    }
+
+    /// <summary>Makes the opened project's workspace and a new session current; a compatibility copy keeps no save path.</summary>
+    private void AdoptProject( ReviewProject project, string path )
+    {
+        State = project.Workspace;
+        Session = new EditingSession( project );
+        _liveProjectPath = project.RequiresCompatibilityCopy ? null : path;
+        ObserveFileSession();
+        _liveChange = null;
+    }
+
+    /// <summary>Shows the project with its prepared scan, keeping the saved PDF mapping, or refreshes it without a scan.</summary>
+    private Task ShowProjectAsync( ReviewProject project, PdfSourceInfo? pdf ) => pdf is null
+        ? RefreshLiveAsync()
+        : LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, prepared: pdf );
+
+    private void FocusActiveCode()
+    {
+        if ( State.ActivePath is { } active && Views[ State.ActiveSide ].Editors.TryGetValue( active, out var editor ) )
+        {
+            Activate();
+            editor.TextArea.Focus();
         }
     }
 
