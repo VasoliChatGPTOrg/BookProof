@@ -1,6 +1,6 @@
 # Coding style skills
 
-The four folders in `.agents/skills/` are the shared source for ChatGPT, Codex, Claude, and Claude Code. Each contains one `SKILL.md` with the same instructions for both platforms.
+The five folders in `.agents/skills/` are the shared source for ChatGPT, Codex, Claude, and Claude Code. Each contains one `SKILL.md` with the same instructions for both platforms.
 
 | Skill | Use for | Download |
 | --- | --- | --- |
@@ -8,8 +8,9 @@ The four folders in `.agents/skills/` are the shared source for ChatGPT, Codex, 
 | `csharp-coding-style` | C# and .NET code or build settings | [ZIP](downloads/coding-skills/csharp-coding-style.zip?raw=true) |
 | `avalonia-coding-style` | Avalonia desktop UI, AXAML, and controls | [ZIP](downloads/coding-skills/avalonia-coding-style.zip?raw=true) |
 | `bookproof-coding-style` | Work in the BookProof repository | [ZIP](downloads/coding-skills/bookproof-coding-style.zip?raw=true) |
+| `repetition-measurement` | Reading syntax-token counts as a signal for repetition, and reporting structural change | [ZIP](downloads/coding-skills/repetition-measurement.zip?raw=true) |
 
-Apply the general skill first and add the relevant specialist skills. For BookProof, use all four and read the repository's `AGENTS.md`. If needed, name the skills in the first message of a new session.
+Apply the general skill first and add the relevant specialist skills. For BookProof, use all five and read the repository's `AGENTS.md`. If needed, name the skills in the first message of a new session.
 
 ## ChatGPT and Claude
 

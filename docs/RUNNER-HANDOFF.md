@@ -22,6 +22,10 @@ so read every failed step of a run before pushing a fix; the .NET suites are
 skipped only when the solution build fails. When GitHub combines pushes,
 verify the tested SHA contains the change. Read failing logs selectively, push the fix, and track
 the corrected run. Local builds and test suites require an explicit user request.
+The test job also measures application syntax tokens; read that report as a
+signal for repetition, not a size target, as the
+[repetition-measurement skill](../.agents/skills/repetition-measurement/SKILL.md)
+explains.
 
 Track each release through publication and check its download page. Use the
 [build and retention guide](CI-ARTIFACTS.md) for versions, direct assets and
