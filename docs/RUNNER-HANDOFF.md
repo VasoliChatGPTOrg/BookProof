@@ -25,7 +25,9 @@ the corrected run. Local builds and test suites require an explicit user request
 The test job also measures application syntax tokens; read that report as a
 signal for repetition, not a size target, as the
 [repetition-measurement skill](../.agents/skills/repetition-measurement/SKILL.md)
-explains.
+explains. Its clone check rejects new duplicated blocks in `src`; give the
+behavior one owner, and run `python3 scripts/check_clones.py --write` when a
+listed clone disappears or shrinks.
 
 Track each release through publication and check its download page. Use the
 [build and retention guide](CI-ARTIFACTS.md) for versions, direct assets and

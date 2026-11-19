@@ -7,10 +7,7 @@ public static partial class ComparisonEngine
     /// <summary>Reuse safe outer hunks; ambiguous repeated context falls back to a full diff.</summary>
     public static Comparison Update( Comparison previous, Book before, Book after, CompareOptions options, CancellationToken ct = default )
     {
-        ct.ThrowIfCancellationRequested();
-        var left = TextProjection.Build( before, options, ct );
-        var right = TextProjection.Build( after, options, ct );
-        ct.ThrowIfCancellationRequested();
+        var ( left, right ) = Project( before, after, options, ct );
         if ( previous.Options != options || previous.Before.Text != left.Text || previous.Changes.Count != previous.TokenHunks.Count )
             return CompareProjected( left, right, options, ct );
         var old = previous.After.Tokens;

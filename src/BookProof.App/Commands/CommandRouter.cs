@@ -53,10 +53,10 @@ internal sealed class CommandRouter( Func<string?> unavailable )
     internal Task LastExecution { get; private set; } = Task.CompletedTask;
 
     internal void Register( string id, Action action, Func<string?>? availability = null ) =>
-        Register( [ id ], _ => action(), availability is null ? null : _ => availability() );
+        Register( [ id ], _ => action(), ForEveryId( availability ) );
 
     internal void Register( string id, Func<Task> action, Func<string?>? availability = null ) =>
-        Register( [ id ], _ => action(), availability is null ? null : _ => availability() );
+        Register( [ id ], _ => action(), ForEveryId( availability ) );
 
     internal void Register( string[] ids, Action<string> action, Func<string, string?>? availability = null ) => Register( ids, id =>
     {
@@ -77,7 +77,9 @@ internal sealed class CommandRouter( Func<string?> unavailable )
     }
 
     internal void RegisterPrefix( string prefix, Func<string, Task> action, Func<string?>? availability = null ) =>
-        _prefixes.Add( ( prefix, new( action, availability is null ? null : _ => availability() ) ) );
+        _prefixes.Add( ( prefix, new( action, ForEveryId( availability ) ) ) );
+
+    private static Func<string, string?>? ForEveryId( Func<string?>? availability ) => availability is null ? null : _ => availability();
 
     private Binding? Resolve( string id ) => _handlers.GetValueOrDefault( id ) ??
         _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Binding;

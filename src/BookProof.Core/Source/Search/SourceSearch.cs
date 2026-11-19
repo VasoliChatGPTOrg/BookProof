@@ -28,16 +28,9 @@ public static partial class SourceSearch
 
     public static SourceSearchResult Find( IReadOnlyList<SourceSearchInput> documents, string query, int limit = DefaultMatchLimit, CancellationToken ct = default, SourceSearchOptions? options = null )
     {
-        if ( limit < 1 )
-        {
-            throw new ArgumentOutOfRangeException( nameof( limit ) );
-        }
-
+        if ( Prepare( query, limit, options ) is not ( var settings, var pattern ) )
+            return new( [], false );
         var matches = new List<SourceSearchMatch>();
-        if ( query.Length == 0 )
-            return new( matches, false );
-        var settings = options ?? new();
-        var pattern = SearchPattern( query, settings );
         foreach ( var document in documents )
         {
             ct.ThrowIfCancellationRequested();

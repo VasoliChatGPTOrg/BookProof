@@ -10,6 +10,16 @@ public static partial class SourceSearch
 {
     public static TimeSpan RegexTimeout { get; } = TimeSpan.FromMilliseconds( 250 );
 
+    /// <summary>Rejects a limit below one and resolves the options and pattern of a query; an empty query matches nothing.</summary>
+    private static ( SourceSearchOptions Settings, Regex? Pattern )? Prepare( string query, int limit, SourceSearchOptions? options )
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan( limit, 1 );
+        if ( query.Length == 0 )
+            return null;
+        var settings = options ?? new();
+        return ( settings, SearchPattern( query, settings ) );
+    }
+
     private static Regex? SearchPattern( string query, SourceSearchOptions options ) => !options.UseRegex ? null :
         new Regex( query, RegexOptions.CultureInvariant | RegexOptions.Multiline | ( options.MatchCase ? RegexOptions.None : RegexOptions.IgnoreCase ), RegexTimeout );
 

@@ -220,13 +220,7 @@ public sealed partial class StudioWindow
         };
     }
 
-    private Button PdfIconButton( string id, string label, string icon )
-    {
-        var button = Cmd( id, label, icon );
-        button.Content = Glyph( icon );
-        button.Classes.Add( "studio-pdf-icon-command" );
-        return button;
-    }
+    private Button PdfIconButton( string id, string label, string icon ) => IconCommand( id, label, icon, "studio-pdf-icon-command" );
 
     internal void ActivatePdfSource()
     {

@@ -43,10 +43,17 @@ public static partial class ComparisonEngine
 
     public static Comparison Compare( Book before, Book after, CompareOptions options, CancellationToken ct = default )
     {
-        ct.ThrowIfCancellationRequested();
-        var left = TextProjection.Build( before, options, ct );
-        var right = TextProjection.Build( after, options, ct );
+        var ( left, right ) = Project( before, after, options, ct );
         return CompareProjected( left, right, options, ct );
+    }
+
+    /// <summary>Projects both books with the same options and stops when cancellation is requested before or after.</summary>
+    private static ( TextProjection Left, TextProjection Right ) Project( Book before, Book after, CompareOptions options, CancellationToken ct )
+    {
+        ct.ThrowIfCancellationRequested();
+        var projections = ( TextProjection.Build( before, options, ct ), TextProjection.Build( after, options, ct ) );
+        ct.ThrowIfCancellationRequested();
+        return projections;
     }
 
     private static Comparison CompareProjected( TextProjection left, TextProjection right, CompareOptions options, CancellationToken ct )

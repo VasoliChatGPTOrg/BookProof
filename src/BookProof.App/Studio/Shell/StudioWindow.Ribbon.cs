@@ -159,11 +159,11 @@ public sealed partial class StudioWindow
         ( UiText.BalanceSourceColumns, "balance-source-columns" ),
         ( UiText.AutomaticPanelLayout, "auto-panels" ) );
 
-    private Button IconCommand( string id, string label, string icon )
+    private Button IconCommand( string id, string label, string icon, string surface = "studio-icon-command" )
     {
         var button = Cmd( id, label, icon );
         button.Content = Glyph( icon );
-        button.Classes.Add( "studio-icon-command" );
+        button.Classes.Add( surface );
         return button;
     }
 

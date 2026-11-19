@@ -117,6 +117,14 @@ from density, renaming or moving data.
 - Locally, `python3 scripts/measure_codebase.py --baseline <commit>` gives the
   same report but needs the .NET SDK; follow `AGENTS.md`, which reserves local
   builds for an explicit request, and read the CI step instead.
+- The **Check duplicated code blocks** step runs `scripts/check_clones.py`. It
+  fails when a run of 40 or more syntax tokens in `src` appears in two places,
+  comparing identifiers exactly and literals as placeholders, so a copy with
+  changed messages or numbers still counts. Existing clones are listed in
+  `scripts/clone-allowlist.json`. When one disappears or shrinks, run
+  `python3 scripts/check_clones.py --write`; it never records a new clone.
+  Fix a new clone by giving the behavior one owner. `--accept-new` is for a
+  clone that must stay, with the reason recorded in TD-13.
 - `TECHNICAL-DEBT.md` (TD-13) lists the recurring patterns, their owners and
   which are still open, together with proposals already rejected. Update it
   when a pattern gets an owner, and record the tested SHA and measurement.

@@ -4,18 +4,11 @@ public static partial class SourceSearch
 {
     public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = DefaultMatchLimit, CancellationToken ct = default, SourceSearchOptions? options = null )
     {
-        if ( limit < 1 )
-        {
-            throw new ArgumentOutOfRangeException( nameof( limit ) );
-        }
-
+        if ( Prepare( query, limit, options ) is not ( var settings, var pattern ) )
+            return new( [], false );
         var matches = new List<SourceSearchMatch>();
         var unmapped = 0;
         var skipped = new List<string>();
-        if ( query.Length == 0 )
-            return new( matches, false );
-        var settings = options ?? new();
-        var pattern = SearchPattern( query, settings );
         foreach ( var group in documents.GroupBy( d => d.Side ) )
         {
             ct.ThrowIfCancellationRequested();
