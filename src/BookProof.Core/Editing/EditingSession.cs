@@ -164,12 +164,15 @@ public sealed partial class EditingSession
 
     public Book? BookFor( BookSide side ) => side == BookSide.Original ? Project.Before : Project.After;
 
+    public bool CanAttachWithoutReplacement( BookSide side ) => side == BookSide.Original && Project.Before is null
+        && Project.Reviewed.Count == 0 && Project.PageMapping is { Offset: 0, Anchors.Count: 0 };
+
     public SourceBuffer? FindBuffer( BookSide side, string? path ) =>
         path is null ? null : Buffers.FirstOrDefault( buffer => buffer.Side == side && buffer.Path == path );
 
     public void SetBook( BookSide side, Book book )
     {
-        if ( HasDrafts )
+        if ( HasDrafts && !CanAttachWithoutReplacement( side ) )
         {
             throw new InvalidOperationException( ErrorText.ApplyOrDiscardDraftsBeforeReplacingABook );
         }
@@ -209,7 +212,14 @@ public sealed partial class EditingSession
 
         _buffers.RemoveAll( b => b.Side == side );
         Project.ReplaceReviewed( [] );
-        Workspace.Mode = Project.Before is null ? WorkMode.Edit : WorkMode.Compare;
+        if ( side == BookSide.Original )
+        {
+            Workspace.Mode = WorkMode.Compare;
+        }
+        else if ( Project.Before is null )
+        {
+            Workspace.Mode = WorkMode.Edit;
+        }
         Workspace.ActiveSide = side;
         Workspace.ActivePath = book.Documents.FirstOrDefault()?.Path;
         Touch();

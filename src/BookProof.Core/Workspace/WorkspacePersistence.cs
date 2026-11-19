@@ -71,7 +71,7 @@ public sealed partial class WorkspaceState
         Docking = saved?.Docking is null ? null : WorkspaceDockingState.Normalize( saved.Docking ),
         ToolLayout = saved?.ToolLayout is null ? null : WorkspaceToolLayout.Normalize( saved.ToolLayout ),
         LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),
-        RibbonTab = saved is not null && Enum.IsDefined( saved.RibbonTab ) ? saved.RibbonTab : WorkspaceTabs.DefaultRibbon( fallbackMode )
+        RibbonTab = saved is not null && Enum.IsDefined( saved.RibbonTab ) ? WorkspaceTabs.NormalizeRibbon( saved.RibbonTab ) : WorkspaceTabs.DefaultRibbon( fallbackMode )
     };
 
     /// <summary>Edit mode needs a revision and opens it; the active side moves to a side that has a book.</summary>

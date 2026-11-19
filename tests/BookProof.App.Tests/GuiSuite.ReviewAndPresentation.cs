@@ -282,15 +282,46 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "Normal startup selects the new workspace and demo populates that same UI",
+        Test( "Normal startup opens a single EPUB from the editor and keeps its draft when entering Compare",
             () =>
         {
-            var normal = Track( BookProof.App.App.CreateMainWindow( [] ) );
-            Check( normal is StudioWindow { Mockup: false } );
-            ( ( StudioWindow ) normal ).CloseTestSession();
+            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [] ) );
+            studio.Show();
+            Pump( studio.RefreshLiveAsync() );
+            Check( !studio.Mockup && studio.State.Mode == WorkMode.Edit && studio.State.RibbonTab == StudioRibbonTab.Home );
+            Check( studio.State.ActiveSide == BookSide.Revision && !Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible );
+            var open = studio.EditorHost.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "open-revision" ) );
+            var picked = false;
+            studio.OpenPathOverride = ( title, patterns ) =>
+            {
+                picked = title == UiText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
+                return Task.FromResult<string?>( Path.Combine( root, "samples", "revision.epub" ) );
+            };
+            open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.CommandTask );
+            Check( picked && studio.Session.Project.After is not null && studio.Session.Project.Before is null );
+            Check( studio.State.Mode == WorkMode.Edit && studio.State.ActivePath == "book.xhtml" );
+
+            Execute( studio, "view-code" );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            studio.Session.UpdateDraft( buffer, "<invalid" );
+            Execute( studio, "two-way" );
+            Check( studio.State.Mode == WorkMode.Compare && studio.State.RibbonTab == StudioRibbonTab.Compare && !studio.State.ThreeWay );
+            studio.ConfirmChoiceOverride = () => throw new InvalidOperationException( "Attaching the first reference tried to discard the editable book's draft." );
+            Pump( studio.OpenBookFromPathAsync( BookSide.Original, Path.Combine( root, "samples", "original.html" ) ) );
+            Check( studio.Session.Project.Before is not null && ReferenceEquals( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) ) );
+            Execute( studio, "three-way", "mode-edit" );
+            Check( studio.State.Mode == WorkMode.Edit && studio.State.RibbonTab == StudioRibbonTab.Home && buffer.Draft == "<invalid" && buffer.Modified );
+            studio.CloseTestSession();
+        } );
+        Test( "Demo opens its editable EPUB with the OCR sources available on Compare",
+            () =>
+        {
             var demo = StartupDemo();
             Check( !demo.Mockup && demo.Session.Project.Before is not null && demo.Session.Project.After is not null );
+            Check( demo.State.Mode == WorkMode.Edit && demo.State.ActiveSide == BookSide.Revision && demo.State.RibbonTab == StudioRibbonTab.Home );
             Check( !demo.Session.Project.PdfContent.IsDefaultOrEmpty );
+            Execute( demo, "three-way" );
             Check( Find<ListBox>( demo, "StudioChanges" ).ItemCount > 0 );
             demo.CloseTestSession();
         } );

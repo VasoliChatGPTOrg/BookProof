@@ -19,10 +19,11 @@ public sealed partial class StudioWindow
         } );
         Ribbon.Items.Add( RibbonTab( StudioRibbonTab.File,
             UiText.File,
-            Group( UiText.Sources, Cmd( "open-original", UiText.Original, "open" ), Cmd( "open-revision", UiText.Revision, "document" ), Cmd( "open-pdf", UiText.PDFSource, "pdf-source" ) ),
+            Group( UiText.Book, Cmd( "open-revision", UiText.OpenEpub, "open", true ) ),
             Group( UiText.Project, Cmd( "open-project", UiText.OpenProject, "folder" ), Cmd( "save", UiText.Save, "save" ), Cmd( "export", UiText.ExportEPUB, "export-epub", true ) ) ) );
         Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Home,
             UiText.Home,
+            Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ) ),
             Group( UiText.Clipboard, Cmd( "cut", UiText.Cut, "cut" ), Cmd( "copy", UiText.Copy, "copy" ), Cmd( "paste", UiText.Paste, "paste" ) ),
             Group( UiText.Font,
                 new StackPanel
@@ -53,25 +54,6 @@ public sealed partial class StudioWindow
                 Cmd( "insert-table", UiText.Table, "table" ),
                 Cmd( "insert-footnote", UiText.Footnote, "footnote" ),
                 Cmd( "insert-page", UiText.PageMarker, "page-anchor" ) ) ) );
-        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Compare,
-            UiText.Compare,
-            Group( UiText.Sources, Cmd( "open-original", UiText.Original, "document" ), Cmd( "open-revision", UiText.Revision, "document" ), Cmd( "open-pdf", UiText.PDFSource, "pdf-source" ) ),
-            Group( UiText.Changes,
-                Cmd( "previous", UiText.Previous, "previous" ),
-                Cmd( "next", UiText.Next, "next" ),
-                Cmd( "accept", UiText.Accept, "accept" ),
-                Cmd( "restore", UiText.Reject, "reject" ) ),
-            Group( UiText.Review, Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ), CompareOptionsMenu() ),
-            Group( UiText.Comparison, Cmd( "two-way", UiText.Label2Way, "compare" ), Cmd( "three-way", UiText.Label3Way, "three-way" ) ) ) );
-        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Review,
-            UiText.Review,
-            Group( UiText.Changes,
-                Cmd( "previous", UiText.Previous, "previous" ),
-                Cmd( "next", UiText.Next, "next" ),
-                Cmd( "reviewed", UiText.Reviewed, "reviewed" ),
-                Cmd( "restore", UiText.RestoreOriginal, "restore" ) ),
-            Group( UiText.History, Cmd( "undo", UiText.Undo, "undo" ), Cmd( "redo", UiText.Redo, "redo" ) ),
-            Group( UiText.Proofing, Cmd( "validation", UiText.Validation, "validation" ), Cmd( "report", UiText.ReportJSON, "report" ), LanguageMenu() ) ) );
         Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Epub,
             UiText.EPUB,
             Group( UiText.Source,
@@ -79,7 +61,18 @@ public sealed partial class StudioWindow
                 Cmd( "clean-html", UiText.CleanHTML, "clean-html" ),
                 Cmd( "apply-drafts", UiText.ApplyDrafts, "accept" ),
                 Cmd( "discard-draft", UiText.DiscardDraft, "restore" ) ),
-            Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ) ) );
+            Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ),
+            Group( UiText.Proofing, Cmd( "validation", UiText.Validation, "validation" ), Cmd( "report", UiText.ReportJSON, "report" ), LanguageMenu() ) ) );
+        Ribbon.Items.Add( RibbonTab( StudioRibbonTab.Compare,
+            UiText.Compare,
+            Group( UiText.Sources, Cmd( "open-original", UiText.Original, "open" ), Cmd( "open-revision", UiText.Revision, "document" ), Cmd( "open-pdf", UiText.PDFSource, "pdf-source" ) ),
+            Group( UiText.Comparison,
+                Cmd( "two-way", UiText.Label2Way, "compare" ),
+                Cmd( "three-way", UiText.Label3Way, "three-way" ),
+                CompareOptionsMenu() ),
+            Group( UiText.Changes, IconCommand( "previous", UiText.Previous, "previous" ), IconCommand( "next", UiText.Next, "next" ) ),
+            Group( UiText.Review, Cmd( "accept", UiText.Accept, "accept" ), Cmd( "restore", UiText.RestoreOriginal, "restore" ), Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ),
+            Group( UiText.Workspace, Cmd( "sync", UiText.SyncScrolling, "sync" ), Cmd( "mode-edit", UiText.ReturnToEditor, "edit" ) ) ) );
         Ribbon.Items.Add( RibbonTab( StudioRibbonTab.View,
             UiText.View,
             Group( UiText.Document,
@@ -91,9 +84,7 @@ public sealed partial class StudioWindow
                     ( UiText.Ruler, "ruler" ),
                     ( UiText.DocumentViewPreferences, "document-view-preferences" ),
                     ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
-                    ( UiText.ResetPaperAndZoom, "reset-document-view" ) ),
-                Menu( UiText.Mode, ( UiText.Edit, "mode-edit" ), ( UiText.Compare, "mode-compare" ) ),
-                Cmd( "sync", UiText.SyncScrolling, "sync" ) ),
+                    ( UiText.ResetPaperAndZoom, "reset-document-view" ) ) ),
             Group( UiText.Workspace,
                 Cmd( "tool-docking", UiText.DockTools, "dock" ),
                 Menu( UiText.Layouts,
@@ -122,7 +113,7 @@ public sealed partial class StudioWindow
                 Cmd( "export", UiText.ExportEPUB, "export-epub", true )
             }
         } );
-        SelectRibbonTab( WorkspaceTabs.DefaultRibbon( WorkspaceState.PreviewMode( Screen ) ) );
+        SelectRibbonTab( State.RibbonTab );
         SetRibbonCollapsed( State.RibbonCollapsed );
         return host;
     }

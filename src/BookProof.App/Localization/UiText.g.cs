@@ -495,7 +495,7 @@ internal static partial class UiText
 
     internal static string EditableSharedDraft => Get();
 
-    internal static string EditingRevisionLocalProcessing => Get();
+    internal static string EditingEpubLocalProcessing => Get();
 
     internal static string ElementIdSuffix => Get();
 
@@ -514,6 +514,8 @@ internal static partial class UiText
     internal static string EntireEPUBView => Get();
 
     internal static string EntireEpub => Get();
+
+    internal static string EpubEditor => Get();
 
     internal static string EpubExportHelp => Get();
 
@@ -540,8 +542,6 @@ internal static partial class UiText
     internal static string ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe => Get();
 
     internal static string ExportEPUB => Get();
-
-    internal static string ExportReviewedEPUB => Get();
 
     internal static string ExportValidationJSONReport => Get();
 
@@ -1037,13 +1037,13 @@ internal static partial class UiText
 
     internal static string OpenARevisionEPUBForTheEditLayout => Get();
 
-    internal static string OpenARevisionEPUBToEditOrLoadAn => Get();
-
     internal static string OpenARevisionToValidateIt => Get();
 
     internal static string OpenAnOriginalAndRevisionToCompareContent => Get();
 
     internal static string OpenAnOriginalPDFFirst => Get();
+
+    internal static string OpenEpub => Get();
 
     internal static string OpenLocalSourceReference => Get();
 
@@ -1056,8 +1056,6 @@ internal static partial class UiText
     internal static string OpenPDF => Get();
 
     internal static string OpenProject => Get();
-
-    internal static string OpenRevisionEPUB => Get();
 
     internal static string OpenSelectedProblemSource => Get();
 
@@ -1528,6 +1526,8 @@ internal static partial class UiText
     internal static string RetryPage => Get();
 
     internal static string RetryProjectSave => Get();
+
+    internal static string ReturnToEditor => Get();
 
     internal static string Review => Get();
 

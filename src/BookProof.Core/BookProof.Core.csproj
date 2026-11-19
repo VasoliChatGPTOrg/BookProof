@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><Description>EPUB inspection, visible-text projection and review engine.</Description></PropertyGroup>
+  <PropertyGroup><Description>EPUB editing, rendering, validation and optional source comparison.</Description></PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="1.10.0" />
     <PackageReference Include="AngleSharp.Css" Version="1.4.0" />

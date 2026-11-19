@@ -816,8 +816,9 @@
   <Style Selector="Window.studio TextBlock.studio-source-diagnostics-heading">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceDiagnostics.Heading.Margin}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-empty-workspace">
+  <Style Selector="Window.studio StackPanel.studio-empty-workspace">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.EmptyWorkspace.Margin}" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.SourcePane.EmptyGap}" />
   </Style>
   <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.CodeSurface.Padding}" />

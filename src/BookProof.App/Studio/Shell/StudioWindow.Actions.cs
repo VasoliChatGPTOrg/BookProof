@@ -330,7 +330,7 @@ public sealed partial class StudioWindow
     private async Task SaveLiveAsync()
     {
         var session = Session;
-        var path = _liveProjectPath ?? await SaveLivePathAsync( FilePatterns.ProjectFileName( Session.Project.RequiresCompatibilityCopy ), FilePatterns.Project );
+        var path = _liveProjectPath ?? await SaveLivePathAsync( FilePatterns.ProjectFileName( Session.Project ), FilePatterns.Project );
         if ( path is null || !ReplacementSessionCurrent( session ) )
             return;
         await SaveProjectToAsync( path );
@@ -341,7 +341,7 @@ public sealed partial class StudioWindow
         var book = Session.Project.After;
         if ( book is null )
             return;
-        var path = await SaveLivePathAsync( FilePatterns.ReviewedBookFileName( book.Name ), FilePatterns.Epub );
+        var path = await SaveLivePathAsync( FilePatterns.ExportBookFileName( book.Name, State.Mode ), FilePatterns.Epub );
         if ( path is null )
             return;
         await ExportRevisionToAsync( path );
@@ -352,11 +352,11 @@ public sealed partial class StudioWindow
         await LoadBookAsync( BookSide.Original, await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ) );
         await LoadBookAsync( BookSide.Revision, await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ) );
         await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty: false );
+        SetWorkMode( WorkMode.Edit );
         Session.MarkSaved();
         await RefreshLiveAsync();
         SaveLabel.Text = UiText.Demo;
         GlobalStatus.Text = UiText.DemoLoadedLocalProcessing;
-        SelectRibbonTab( StudioRibbonTab.Compare );
     }
 
     private async Task<bool> ConfirmLiveReplacementAsync()

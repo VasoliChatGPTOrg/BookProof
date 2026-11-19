@@ -95,7 +95,7 @@ public sealed partial class StudioWindow
                 State.ActiveSide = BookSide.Revision;
             }
 
-            if ( activeBook == before )
+            if ( before is not null && activeBook == before )
             {
                 State.ActiveSide = BookSide.Original;
             }
@@ -110,21 +110,28 @@ public sealed partial class StudioWindow
             }
             foreach ( var side in Enum.GetValues<BookSide>() )
             {
-                if ( !triple && ( Session.BookFor( side ) is null || side == BookSide.Original && State.Mode == WorkMode.Edit && after is not null ) )
+                if ( State.Mode == WorkMode.Edit && ( side == BookSide.Original || after is null ) )
                     continue;
                 panes.Add( LivePane( side ) );
             }
-            EditorHost.Content = panes.Count == 0 ? new TextBlock
+            EditorHost.Content = panes.Count == 0 ? new StackPanel
             {
-                Text = UiText.OpenARevisionEPUBToEditOrLoadAn,
                 Classes = { "studio-empty-workspace" },
-                TextWrapping = TextWrapping.Wrap
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                Children =
+                {
+                    Heading( UiText.EpubEditor ),
+                    Row( Cmd( "open-revision", UiText.OpenEpub, "open", true ), OutlineCommand( "open-project", UiText.OpenProject, "folder" ) )
+                }
             } : ComparisonColumns( panes );
             UpdateDocumentStatus();
             UpdateLiveCorrection();
             UpdateEditorContext();
             UpdateStyleCatalog();
-            GlobalStatus.Text = State.Mode == WorkMode.Edit ? UiText.EditingRevisionLocalProcessing : UiText.Format( UiText.ChangesLocalProcessing, _liveComparison?.Changes.Count ?? 0 );
+            GlobalStatus.Text = State.Mode == WorkMode.Edit
+                ? after is null ? UiText.LocalProcessing : UiText.EditingEpubLocalProcessing
+                : UiText.Format( UiText.ChangesLocalProcessing, _liveComparison?.Changes.Count ?? 0 );
             if ( selectionLost )
             {
                 GlobalStatus.Text = UiText.TheSelectedChangeNoLongerHasAUniqueOriginal;
@@ -173,7 +180,7 @@ public sealed partial class StudioWindow
     private Control LivePane( BookSide side )
     {
         var book = Session.BookFor( side );
-        var title = State.ThreeWay && State.Mode == WorkMode.Compare
+        var title = State.Mode == WorkMode.Edit ? UiText.EPUB : State.ThreeWay
             ? side == BookSide.Revision ? UiText.RevisedEpubSourceHeader : book?.IsEpub != false ? UiText.OriginalEpubSourceHeader : UiText.OriginalHtmlSourceHeader
             : SideCaption( side ).ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
         if ( book is null )

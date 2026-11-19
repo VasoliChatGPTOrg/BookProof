@@ -43,7 +43,6 @@ public sealed partial class StudioWindow : Window
     private TextBlock _globalValidationText = null!;
     internal TextBlock ZoomLabel = null!;
     internal Slider ZoomSlider = null!;
-    internal string Screen;
     internal WorkspaceState State;
     internal bool Mockup;
     private bool _actionsAttached;
@@ -69,7 +68,7 @@ public sealed partial class StudioWindow : Window
     {
     }
 
-    internal StudioWindow( StudioRuntime runtime, string screen = "compare", bool mockup = true )
+    internal StudioWindow( StudioRuntime runtime, string? screen = null, bool mockup = false )
     {
         _runtime = runtime;
         _analysis = runtime.Analysis;
@@ -77,8 +76,9 @@ public sealed partial class StudioWindow : Window
         _files = runtime.Files;
         PdfRenderer = runtime.Pdf;
         _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
-        Screen = screen;
-        State = WorkspaceState.ForPreview( screen );
+        State = screen is null
+            ? new() { Mode = WorkMode.Edit, RibbonTab = StudioRibbonTab.Home }
+            : WorkspaceState.ForPreview( screen );
         Mockup = mockup;
         NameScope.SetNameScope( this, _names );
         Title = mockup ? UiText.PreviewWindowTitle : UiText.ApplicationName;
@@ -107,7 +107,7 @@ public sealed partial class StudioWindow : Window
         } );
         DocumentHost = Named( "StudioDocument", new ContentControl
         {
-            Content = BuildDocument( screen )
+            Content = BuildDocument( screen ?? "edit" )
         } );
         InspectorHost = Named( "StudioInspector", new ContentControl
         {

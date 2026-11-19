@@ -36,6 +36,9 @@ internal sealed partial class CoreSuite
                 "Typed tabs changed the persisted numeric workspace format: " + json );
             var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", ValidationProfile.JsonOptions )!;
             Check( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
+            var oldReview = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"RibbonTab\": 4}", ValidationProfile.JsonOptions )!;
+            Check( WorkspaceState.Restore( oldReview, null, null, false ).RibbonTab == StudioRibbonTab.Compare );
+            Check( WorkspaceLayouts.Normalize( new() { RibbonTab = oldReview.RibbonTab }, WorkspaceLayoutKind.Compare ).RibbonTab == StudioRibbonTab.Compare );
 
             Check( DocumentViewState.NormalizeZoom( double.NaN ) == DocumentViewState.DefaultZoom && DocumentViewState.NormalizeZoom( 9 ) == DocumentViewState.MaximumZoom && PdfViewState.NormalizeZoom( 9 ) == PdfViewState.MaximumZoom );
             Check( DocumentViewState.NormalizeFontSize( 1 ) == DocumentViewState.MinimumFontSize && DocumentViewState.NormalizeFontSize( double.PositiveInfinity ) == DocumentViewState.DefaultFontSize );
