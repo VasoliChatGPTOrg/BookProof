@@ -21,6 +21,10 @@ internal static partial class UiText
 
     internal static string ActiveSourceZoom => Get();
 
+    internal static string ActiveViewPrefix => Get();
+
+    internal static string ActiveViewSuffix => Get();
+
     internal static string After => Get();
 
     internal static string After2 => Get();
@@ -181,6 +185,8 @@ internal static partial class UiText
 
     internal static string ChapterBoundarySuffix => Get();
 
+    internal static string CheckedSourceSelectedSuffix => Get();
+
     internal static string ChooseADocument => Get();
 
     internal static string ChooseALanguageSetting => Get();
@@ -193,6 +199,8 @@ internal static partial class UiText
 
     internal static string CleanHTMLReviewBeforeChangingTheDraft => Get();
 
+    internal static string CleanupChangeRow => Get();
+
     internal static string CleanupEditsPlacedInTheActiveDraftCtrlCmd => Get();
 
     internal static string ClearPDFReferenceRectangle => Get();
@@ -200,6 +208,8 @@ internal static partial class UiText
     internal static string ClearPdfVerificationCaption => Get();
 
     internal static string ClearPdfVerificationHelp => Get();
+
+    internal static string ClearReferenceRectangle => Get();
 
     internal static string ClickToSelectASourceLineUpDownPage => Get();
 
@@ -221,6 +231,8 @@ internal static partial class UiText
 
     internal static string Code => Get();
 
+    internal static string CodeAboveDesign => Get();
+
     internal static string CodeAndDesignScrollIndependentlyForThisSource => Get();
 
     internal static string CodeAndDesignScrollingLinkedForThisSource => Get();
@@ -230,6 +242,8 @@ internal static partial class UiText
     internal static string CodeAndSplitPreferences2 => Get();
 
     internal static string CodeAndSplitViewPreferencesUpdated => Get();
+
+    internal static string CodeBesideDesign => Get();
 
     internal static string CodeComparisonHelp => Get();
 
@@ -242,6 +256,8 @@ internal static partial class UiText
     internal static string CodeScalePercent => Get();
 
     internal static string CodeViewHTMLXMLCSS => Get();
+
+    internal static string CodeViewHelp => Get();
 
     internal static string CollapseOrExpandRibbon => Get();
 
@@ -359,6 +375,8 @@ internal static partial class UiText
 
     internal static string CurrentHtmlFileTarget => Get();
 
+    internal static string CurrentXhtmlSource => Get();
+
     internal static string CustomOptionsSuffix => Get();
 
     internal static string Cut => Get();
@@ -373,6 +391,8 @@ internal static partial class UiText
 
     internal static string DefaultLayoutRestoredSavedSlotsRetained => Get();
 
+    internal static string DefaultLayoutSuffix => Get();
+
     internal static string Demo => Get();
 
     internal static string DemoLoadFailed => Get();
@@ -386,6 +406,8 @@ internal static partial class UiText
     internal static string DesignComparisonHelp => Get();
 
     internal static string DesignShowsLastValidXHTMLInvalidCode => Get();
+
+    internal static string DesignViewHelp => Get();
 
     internal static string DesignViewWYSIWYG => Get();
 
@@ -1209,6 +1231,10 @@ internal static partial class UiText
 
     internal static string PdfOriginalColors => Get();
 
+    internal static string PdfPageCount => Get();
+
+    internal static string PdfPageRenderFailed => Get();
+
     internal static string PdfPositionAmbiguous => Get();
 
     internal static string PdfPositionLabel => Get();
@@ -1218,6 +1244,8 @@ internal static partial class UiText
     internal static string PdfPositionUnmapped => Get();
 
     internal static string PdfRegionHelp => Get();
+
+    internal static string PdfThreeWayLayout => Get();
 
     internal static string Pending => Get();
 
@@ -1247,9 +1275,21 @@ internal static partial class UiText
 
     internal static string PreviewBookDataIsMissing => Get();
 
+    internal static string PreviewChapterBoundary => Get();
+
     internal static string PreviewCleanHTML => Get();
 
     internal static string PreviewCleanHTMLTransformations => Get();
+
+    internal static string PreviewItalicStyle => Get();
+
+    internal static string PreviewMissingWord => Get();
+
+    internal static string PreviewOcrCorrection => Get();
+
+    internal static string PreviewParagraphBreak => Get();
+
+    internal static string PreviewPunctuation => Get();
 
     internal static string PreviewReplace => Get();
 
@@ -1299,13 +1339,19 @@ internal static partial class UiText
 
     internal static string ProposedEditsTextNodesUnchangedNoElementsRemovedOr => Get();
 
+    internal static string ProposedXhtmlSource => Get();
+
     internal static string RawSourceSearchesTagsAttributesAndExactSourceCharacters => Get();
 
     internal static string ReadOnly => Get();
 
     internal static string ReadOnlyCodeHelpPrefix => Get();
 
+    internal static string ReadOnlyCommaSuffix => Get();
+
     internal static string ReadOnlyInvalidSource => Get();
+
+    internal static string ReadOnlyLowercaseSuffix => Get();
 
     internal static string ReadOnlyOriginal => Get();
 
@@ -1329,6 +1375,8 @@ internal static partial class UiText
 
     internal static string ReadingZoomPercent => Get();
 
+    internal static string Redid => Get();
+
     internal static string Redo => Get();
 
     internal static string RedoActiveDraftOrCommittedTransaction => Get();
@@ -1349,6 +1397,18 @@ internal static partial class UiText
 
     internal static string RefreshOutline => Get();
 
+    internal static string RegionHeight => Get();
+
+    internal static string RegionPercentLabel => Get();
+
+    internal static string RegionPercentOfImage => Get();
+
+    internal static string RegionWidth => Get();
+
+    internal static string RegionX => Get();
+
+    internal static string RegionY => Get();
+
     internal static string RegularExpressionDotNet => Get();
 
     internal static string Reject => Get();
@@ -1366,6 +1426,8 @@ internal static partial class UiText
     internal static string RenameContainingSourceTag => Get();
 
     internal static string RenameElement => Get();
+
+    internal static string RenameElementHelp => Get();
 
     internal static string RenameSourceElement => Get();
 
@@ -1431,9 +1493,15 @@ internal static partial class UiText
 
     internal static string ResizeCodeAndDesignPanes => Get();
 
+    internal static string ResizeSideBySidePanesHelp => Get();
+
     internal static string ResizeSourceColumns => Get();
 
     internal static string ResizeSourceColumnsWithKeyboard => Get();
+
+    internal static string ResizeStackedPanesHelp => Get();
+
+    internal static string ResizeVisibleSourcesHelp => Get();
 
     internal static string ResolvingALocalSourceReference => Get();
 
@@ -1441,7 +1509,11 @@ internal static partial class UiText
 
     internal static string ResourceEditingHelp => Get();
 
+    internal static string ResourceGroupCount => Get();
+
     internal static string ResourceMetadataInInspector => Get();
+
+    internal static string ResourceOpenedWithoutRangeSuffix => Get();
 
     internal static string Restore => Get();
 
@@ -1493,6 +1565,8 @@ internal static partial class UiText
 
     internal static string RunFindInTheCurrentSessionBeforeReplacing => Get();
 
+    internal static string SansFontFamily => Get();
+
     internal static string Save => Get();
 
     internal static string SaveCurrentLayout => Get();
@@ -1512,6 +1586,8 @@ internal static partial class UiText
     internal static string SaveTheCurrentProjectBeforeReplacingThePDFReplace => Get();
 
     internal static string Saved => Get();
+
+    internal static string SavedLayoutSuffix => Get();
 
     internal static string SavedStyleReusableCSS => Get();
 
@@ -1583,6 +1659,8 @@ internal static partial class UiText
 
     internal static string SelectAnUnambiguousOriginalPageMarkerFirst => Get();
 
+    internal static string SelectHtmlResourceFirstSuffix => Get();
+
     internal static string SelectParagraph => Get();
 
     internal static string SelectResourceSource => Get();
@@ -1603,6 +1681,8 @@ internal static partial class UiText
 
     internal static string SerbianLatin => Get();
 
+    internal static string SerifFontFamily => Get();
+
     internal static string SetBothLangAndXmlLangOnThisTarget => Get();
 
     internal static string SetBothLanguageAttributesToEmptyExplicitlyMarkingThis => Get();
@@ -1612,6 +1692,8 @@ internal static partial class UiText
     internal static string SetPDFReferenceRectangle => Get();
 
     internal static string SetReferenceRectangle => Get();
+
+    internal static string SetReferenceRectangleEllipsis => Get();
 
     internal static string SetSelectedXHTMLElementLanguage => Get();
 
@@ -1743,6 +1825,8 @@ internal static partial class UiText
 
     internal static string SourceOverview => Get();
 
+    internal static string SourceOverviewDescription => Get();
+
     internal static string SourcePosition => Get();
 
     internal static string SourceProfileOrSelectionChangedTheLanguageEditWas => Get();
@@ -1796,6 +1880,8 @@ internal static partial class UiText
     internal static string SplitLayoutActiveBookSource => Get();
 
     internal static string SplitViewCodeAndDesign => Get();
+
+    internal static string SplitViewHelp => Get();
 
     internal static string SrLatnSrCyrlEnGB => Get();
 
@@ -1883,6 +1969,8 @@ internal static partial class UiText
 
     internal static string SynchronizationOptions => Get();
 
+    internal static string SyntaxErrorAtLineSuffix => Get();
+
     internal static string System => Get();
 
     internal static string SystemTheme => Get();
@@ -1967,6 +2055,8 @@ internal static partial class UiText
 
     internal static string ThisSourceIsReadOnlyUseFindToInspect => Get();
 
+    internal static string ThreePartDetail => Get();
+
     internal static string ThreeWayPDFComparison => Get();
 
     internal static string ToggleChangesGroupingByFile => Get();
@@ -1995,11 +2085,15 @@ internal static partial class UiText
 
     internal static string TopMargin => Get();
 
+    internal static string TwoPartDetail => Get();
+
     internal static string TwoWayComparison => Get();
 
     internal static string UnappliedDraftTabHelp => Get();
 
     internal static string Underline => Get();
+
+    internal static string Undid => Get();
 
     internal static string Undo => Get();
 
@@ -2169,6 +2263,8 @@ internal static partial class UiText
 
     internal static string WrapSelection => Get();
 
+    internal static string WrapSelectionHelp => Get();
+
     internal static string WrapSourceLines => Get();
 
     internal static string WrapSourceSelection => Get();
@@ -2182,6 +2278,8 @@ internal static partial class UiText
     internal static string XHTMLTag => Get();
 
     internal static string Xhtml => Get();
+
+    internal static string ZoomDescription => Get();
 
     internal static string ZoomInPDF => Get();
 

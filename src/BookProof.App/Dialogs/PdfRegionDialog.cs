@@ -22,12 +22,12 @@ internal sealed class PdfRegionDialog : StudioDialog
             Text = UiText.EnterPercentagesOfTheScannedPageMeasuredFromIts,
             TextWrapping = TextWrapping.Wrap
         } );
-        foreach ( var ( key, value ) in new[]
+        foreach ( var ( key, label, value ) in new[]
         {
-            ( "X", current.X ),
-            ( "Y", current.Y ),
-            ( "Width", current.Width ),
-            ( "Height", current.Height )
+            ( "X", UiText.RegionX, current.X ),
+            ( "Y", UiText.RegionY, current.Y ),
+            ( "Width", UiText.RegionWidth, current.Width ),
+            ( "Height", UiText.RegionHeight, current.Height )
         } )
         {
             var field = new NumericUpDown
@@ -37,11 +37,11 @@ internal sealed class PdfRegionDialog : StudioDialog
                 Value = ( decimal ) ( value * 100 ),
                 Increment = 1,
             };
-            Register( "Region" + key, field, key + " percent of PDF image" );
+            Register( "Region" + key, field, UiText.Format( UiText.RegionPercentOfImage, label ) );
             fields[ key ] = field;
             form.Children.Add( StudioControls.Row( new TextBlock
             {
-                Text = key + " (%)",
+                Text = UiText.Format( UiText.RegionPercentLabel, label ),
                 Classes = { "studio-pdf-region-label" }
             }, field ) );
         }

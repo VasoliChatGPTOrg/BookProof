@@ -22,6 +22,7 @@ public sealed record InspectionRow( string Category, string Name, string Value, 
     internal string? LocalizedName { get; init; }
     internal string? LocalizedValue { get; init; }
     internal string? LocalizedDetail { get; init; }
+    internal string? LocalizedLocation { get; init; }
 
     [ JsonIgnore ]
     public string DisplayName => LocalizedName ?? ( Rule is { } rule ? RuleCaption( rule ).Localized() : Name );
@@ -32,11 +33,20 @@ public sealed record InspectionRow( string Category, string Name, string Value, 
     [ JsonIgnore ]
     public string DisplayDetail => LocalizedDetail ?? Detail;
 
+    [ JsonIgnore ]
+    public string DisplayLocation => LocalizedLocation ?? Location;
+
     internal static InspectionRow ForRule( string category, InspectionRule rule, string value, string location, string severity, InspectionMessage? detail = null ) =>
         new( category, RuleCaption( rule ).Invariant(), value, location, severity, detail?.Invariant() ?? "" )
         {
             Rule = rule,
             LocalizedDetail = detail?.Localized()
+        };
+
+    internal static InspectionRow ForRule( string category, InspectionRule rule, string value, InspectionMessage location, string severity ) =>
+        ForRule( category, rule, value, location.Invariant(), severity ) with
+        {
+            LocalizedLocation = location.Localized()
         };
 
     private static InspectionMessage RuleCaption( InspectionRule rule ) => new( "InspectionRule" + rule );

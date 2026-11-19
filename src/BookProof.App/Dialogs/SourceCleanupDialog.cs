@@ -43,8 +43,8 @@ internal sealed class SourceCleanupDialog : StudioDialog
             ScrollViewer.SetHorizontalScrollBarVisibility( box, Avalonia.Controls.Primitives.ScrollBarVisibility.Auto );
             return box;
         }
-        var before = Source( "Current XHTML source", source );
-        var after = Source( "Proposed XHTML source", source );
+        var before = Source( UiText.CurrentXhtmlSource, source );
+        var after = Source( UiText.ProposedXhtmlSource, source );
         var columns = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
@@ -65,7 +65,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
         {
             preview = SourceCleanup.Preview( source, new( empty.IsChecked == true, duplicate.IsChecked == true, emphasis.IsChecked == true ) );
             after.Text = preview.After;
-            changes.ItemsSource = preview.Changes.Select( c => $"Source offset {c.Start}: {c.Description} · {c.Before} → {c.After}" ).ToArray();
+            changes.ItemsSource = preview.Changes.Select( c => UiText.Format( UiText.CleanupChangeRow, c.Start, c.Description, c.Before, c.After ) ).ToArray();
             summary.Text = UiText.Format( UiText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr, preview.Changes.Count );
             apply.IsEnabled = preview.Changes.Count > 0;
         }

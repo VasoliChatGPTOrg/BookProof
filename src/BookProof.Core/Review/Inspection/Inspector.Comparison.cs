@@ -6,6 +6,9 @@ namespace BookProof.Core;
 
 public static partial class Inspector
 {
+    private static readonly InspectionMessage WholeBook = new( nameof( ErrorText.InspectionWholeBookLocation ) );
+    private static readonly InspectionMessage PackageMetadata = new( nameof( ErrorText.InspectionPackageMetadataLocation ) );
+
     private const int MaximumInspectionExcerpt = 180;
 
     public static List<InspectionRow> CompareSemantics( Book before, Book after, CancellationToken cancellationToken = default )
@@ -66,9 +69,9 @@ public static partial class Inspector
         var resultRefs = FootnoteReferences( after );
         var beforeNotes = before.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
         var afterNotes = after.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
-        rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteReferences, $"{sourceRefs.Count} → {resultRefs.Count}", "Whole book",
+        rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteReferences, $"{sourceRefs.Count} → {resultRefs.Count}", WholeBook,
             sourceRefs.Count == resultRefs.Count ? InformationSeverity : ErrorSeverity ) );
-        rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteBodies, $"{beforeNotes} → {afterNotes}", "Whole book", beforeNotes == afterNotes ? InformationSeverity : ErrorSeverity ) );
+        rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteBodies, $"{beforeNotes} → {afterNotes}", WholeBook, beforeNotes == afterNotes ? InformationSeverity : ErrorSeverity ) );
         var referencesByKey = resultRefs.GroupBy( reference => Semantics.Key( reference.Doc.Path, reference.Element ) )
             .ToDictionary( group => group.Key, group => group.First() );
         for ( var i = 0; i < Math.Min( sourceRefs.Count, resultRefs.Count ); i ++ )
@@ -124,8 +127,9 @@ public static partial class Inspector
                 var name = new InspectionMessage( nameof( ErrorText.InspectionMetadataChangedName ), key );
                 var value = new InspectionMessage( nameof( ErrorText.InspectionMetadataChangedValue ) );
                 var detail = ContextText( a, b );
-                rows.Add( new InspectionRow( ChangeCategory, name.Invariant(), value.Invariant(), "Package metadata", WarningSeverity, detail.Invariant() )
+                rows.Add( new InspectionRow( ChangeCategory, name.Invariant(), value.Invariant(), PackageMetadata.Invariant(), WarningSeverity, detail.Invariant() )
                 {
+                    LocalizedLocation = PackageMetadata.Localized(),
                     Source = after.PackagePath is { } package ? afterSource.Resource( package ) : null,
                     LocalizedName = name.Localized(),
                     LocalizedValue = value.Localized(),

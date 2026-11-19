@@ -22,7 +22,12 @@ public sealed record TextToken( string Value, string Key, int Start, int Length 
     public int End => Start + Length;
 }
 
-public sealed record InlineAnnotation( int Position, string Kind, string Label, string Key, string Detail );
+/// <summary>A page marker or footnote reference; Kind is an invariant identifier, not display text.</summary>
+public sealed record InlineAnnotation( int Position, string Kind, string Label, string Key, string Detail )
+{
+    public const string PageKind = "Page";
+    public const string FootnoteKind = "Footnote";
+}
 
 public sealed partial class TextProjection
 {

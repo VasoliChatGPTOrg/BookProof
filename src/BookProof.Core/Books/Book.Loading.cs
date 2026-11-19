@@ -155,12 +155,12 @@ public sealed partial class Book
         var title = Documents[ 0 ].Dom.Title;
         if ( !string.IsNullOrWhiteSpace( title ) )
         {
-            metadata.Add( new MetadataItem( "title", title, "HTML title" ) );
+            metadata.Add( new MetadataItem( HtmlTags.Title, title, HtmlTags.Title ) );
         }
 
         foreach ( var meta in Documents[ 0 ].Dom.QuerySelectorAll( HtmlGrammar.NamedMetadata ) )
         {
-            metadata.Add( new MetadataItem( meta.GetAttribute( MarkupAttributes.Name )!, meta.GetAttribute( MarkupAttributes.Content ) ?? "", "HTML meta" ) );
+            metadata.Add( new MetadataItem( meta.GetAttribute( MarkupAttributes.Name )!, meta.GetAttribute( MarkupAttributes.Content ) ?? "", HtmlGrammar.NamedMetadata ) );
         }
         Metadata = metadata.ToImmutable();
     }

@@ -5,14 +5,14 @@ namespace BookProof.Core;
 /// <summary>A UTF-16 source range reported against one exact draft, with one-based editor coordinates.</summary>
 public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Column, string Rule, string Message )
 {
-    public static SourceDiagnostic Syntax( string source, XmlException error ) => At( source, error.LineNumber, error.LinePosition, "XHTML syntax", error.Message );
+    public static SourceDiagnostic Syntax( string source, XmlException error ) => At( source, error.LineNumber, error.LinePosition, ErrorText.XhtmlSyntaxRule, error.Message );
 
     public static SourceDiagnostic Root( string source, string message )
     {
         using var reader = SourceText.ReadXml( source );
         reader.MoveToContent();
         var info = ( IXmlLineInfo ) reader;
-        var diagnostic = At( source, info.LineNumber, Math.Max( 1, info.LinePosition - 1 ), "XHTML root", message );
+        var diagnostic = At( source, info.LineNumber, Math.Max( 1, info.LinePosition - 1 ), ErrorText.XhtmlRootRule, message );
         return diagnostic with
         {
             Length = SourceFormatting.TagEnd( source, diagnostic.Offset ) - diagnostic.Offset

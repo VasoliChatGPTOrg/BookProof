@@ -64,11 +64,11 @@ internal sealed class ChangesPanel : ToolPanel
     {
         var entries = new[]
         {
-            ( "OCR correction", excerpts[ 0 ], "error" ),
-            ( "Punctuation", excerpts[ 1 ], "warning" ),
-            ( "Missing word", excerpts[ 2 ], "plus" ),
-            ( "Paragraph break", excerpts[ 3 ], "paragraph" ),
-            ( "Italic style", excerpts[ 4 ], "italic" )
+            ( UiText.PreviewOcrCorrection, excerpts[ 0 ], "error" ),
+            ( UiText.PreviewPunctuation, excerpts[ 1 ], "warning" ),
+            ( UiText.PreviewMissingWord, excerpts[ 2 ], "plus" ),
+            ( UiText.PreviewParagraphBreak, excerpts[ 3 ], "paragraph" ),
+            ( UiText.PreviewItalicStyle, excerpts[ 4 ], "italic" )
         };
         foreach ( var ( title, excerpt, icon ) in entries )
         {
@@ -136,7 +136,9 @@ internal sealed class ChangesPanel : ToolPanel
                     Children =
                     {
                         Text( title, "strong" ),
-                        Text( System.IO.Path.GetFileName( block?.Document ?? "" ) + " · " + ( string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? "Text" : block.Label ),
+                        Text( UiText.Format( UiText.TwoPartDetail,
+                            System.IO.Path.GetFileName( block?.Document ?? "" ),
+                            string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? UiText.Text : block.Label ),
                             "muted" ),
                         new TextBlock
                     {
@@ -149,7 +151,7 @@ internal sealed class ChangesPanel : ToolPanel
                     }
                 } )
         };
-        AutomationProperties.SetName( border, groupLabel + " · " + title + " · " + text );
+        AutomationProperties.SetName( border, UiText.Format( UiText.ThreePartDetail, groupLabel, title, text ) );
         ToolTip.SetTip( border, groupLabel );
         row.Children.Add( border );
         return row;
@@ -188,12 +190,7 @@ internal sealed class ChangesPanel : ToolPanel
         return selected;
     }
 
-    internal static string KindLabel( ChangeKind kind ) => kind switch
-    {
-        ChangeKind.Added => UiText.ChangeAdded,
-        ChangeKind.Removed => UiText.ChangeRemoved,
-        _ => UiText.ChangeChanged
-    };
+    internal static string KindLabel( ChangeKind kind ) => UiText.Caption( kind );
 
     internal void ShowCurrency( int total, bool drafts, bool stale )
     {

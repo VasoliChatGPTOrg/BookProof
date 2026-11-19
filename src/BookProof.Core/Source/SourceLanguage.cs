@@ -22,7 +22,7 @@ public sealed record SourceLanguageTarget( [ property: JsonIgnore ] string Sourc
     int Column,
     string? Id )
 {
-    public override string ToString() => Name + " at source offset " + Offset;
+    public override string ToString() => ErrorText.Format( ErrorText.LanguageTargetAtOffset, Name, Offset );
 }
 
 /// <summary>Patch only the chosen XHTML element's language attributes, retaining all other source bytes.</summary>

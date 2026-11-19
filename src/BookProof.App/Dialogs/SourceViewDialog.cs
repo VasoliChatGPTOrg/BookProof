@@ -16,6 +16,8 @@ internal sealed record SourceViewChoice( double FontSize,
 
 internal sealed class SourceViewDialog : StudioDialog
 {
+    private static readonly ViewChoice<bool>[] SplitLayouts = [ new( false, UiText.CodeBesideDesign ), new( true, UiText.CodeAboveDesign ) ];
+
     internal SourceViewDialog( SourceViewChoice current )
     {
         Classes.Add( "studio-source-view-dialog" );
@@ -49,8 +51,8 @@ internal sealed class SourceViewDialog : StudioDialog
             } );
         var layout = Field( UiText.SourceLayout, new ComboBox
         {
-            ItemsSource = new[] { "Code beside Design", "Code above Design" },
-            SelectedIndex = current.Stacked ? 1 : 0,
+            ItemsSource = SplitLayouts,
+            SelectedItem = SplitLayouts.Single( choice => choice.Value == current.Stacked ),
             HorizontalAlignment = HorizontalAlignment.Stretch
         } );
         var overview = Field( UiText.SourceOverview, new CheckBox
@@ -106,7 +108,7 @@ internal sealed class SourceViewDialog : StudioDialog
             {
                 Close( new SourceViewChoice( ( double ) font.Value.Value,
                     ( double ) zoom.Value.Value / DocumentViewState.PercentScale,
-                    layout.SelectedIndex == 1,
+                    ( layout.SelectedItem as ViewChoice<bool> )?.Value ?? current.Stacked,
                     overview.IsChecked == true,
                     wrap.IsChecked == true,
                     indent.SelectedItem is int size ? size : DocumentViewState.DefaultIndentation,

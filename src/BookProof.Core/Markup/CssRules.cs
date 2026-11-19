@@ -5,7 +5,8 @@ namespace BookProof.Core.Markup;
 internal static class CssRules
 {
     internal const string ImportRule = "@import";
-    internal const string UrlFunction = "url(";
+    internal const string UrlFunctionName = "url";
+    internal const string UrlFunction = UrlFunctionName + "(";
     private const string BeforePseudoElement = "::before";
     private const string AfterPseudoElement = "::after";
 

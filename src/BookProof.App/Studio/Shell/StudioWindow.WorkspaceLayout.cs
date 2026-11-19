@@ -588,14 +588,14 @@ public sealed partial class StudioWindow
         {
             _restoringToolLayout = false;
         }
-        GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), ( custom ? " saved" : " default" ) );
+        GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
     }
 
     private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch
     {
-        WorkspaceLayoutKind.Edit => "Edit",
-        WorkspaceLayoutKind.PdfCompare => "PDF 3-way",
-        _ => "Compare"
+        WorkspaceLayoutKind.Edit => UiText.Edit,
+        WorkspaceLayoutKind.PdfCompare => UiText.PdfThreeWayLayout,
+        _ => UiText.Compare
     };
 
     private GridLength _navigatorPanelWidth, _inspectorPanelWidth;

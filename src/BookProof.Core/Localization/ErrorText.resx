@@ -33,6 +33,9 @@
   <data name="ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences" xml:space="preserve">
     <value>Apply or discard source drafts before correcting differences.</value>
   </data>
+  <data name="BodyTextStyle" xml:space="preserve">
+    <value>Body text</value>
+  </data>
   <data name="BufferBelongsToAnotherSession" xml:space="preserve">
     <value>Buffer belongs to another session.</value>
   </data>
@@ -111,6 +114,9 @@
   <data name="CompletionUnusedIdHelp" xml:space="preserve">
     <value>Unused ID in the current resource</value>
   </data>
+  <data name="CssBlockFold" xml:space="preserve">
+    <value>CSS block</value>
+  </data>
   <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
     <value>Document exceeds the 64 MiB limit.</value>
   </data>
@@ -147,6 +153,9 @@
   <data name="EPUBSourceRequiresAnHtmlRootInTheXHTML" xml:space="preserve">
     <value>EPUB source requires an html root in the XHTML namespace.</value>
   </data>
+  <data name="EpubPageLandmark" xml:space="preserve">
+    <value>EPUB page {0}</value>
+  </data>
   <data name="ExportEPUBRequiresARevisionEPUB" xml:space="preserve">
     <value>Export EPUB requires a revision EPUB.</value>
   </data>
@@ -159,8 +168,14 @@
   <data name="FixTheXHTMLDraftBeforeApplyingAParagraphStyle" xml:space="preserve">
     <value>Fix the XHTML draft before applying a paragraph style.</value>
   </data>
+  <data name="FootnoteBlockLabel" xml:space="preserve">
+    <value>Footnote {0}</value>
+  </data>
   <data name="FormattingWouldChangeXMLContentSourceWasRetained" xml:space="preserve">
     <value>Formatting would change XML content; source was retained.</value>
+  </data>
+  <data name="HeadingStyle" xml:space="preserve">
+    <value>Heading {0}</value>
   </data>
   <data name="InheritSourceLanguage" xml:space="preserve">
     <value>Inherit language</value>
@@ -201,6 +216,9 @@
 
 REVISION NOTE
 {1}</value>
+  </data>
+  <data name="InspectionPackageMetadataLocation" xml:space="preserve">
+    <value>Package metadata</value>
   </data>
   <data name="InspectionPageContextHelp" xml:space="preserve">
     <value>{0} · verify marker position</value>
@@ -320,6 +338,9 @@ REVISION NOTE
 AFTER
 {1}</value>
   </data>
+  <data name="InspectionWholeBookLocation" xml:space="preserve">
+    <value>Whole book</value>
+  </data>
   <data name="InvalidAbsoluteEPUBPath" xml:space="preserve">
     <value>Invalid absolute EPUB path.</value>
   </data>
@@ -335,11 +356,17 @@ AFTER
   <data name="InvalidWorkspaceSettings" xml:space="preserve">
     <value>Invalid workspace settings; default views were restored.</value>
   </data>
+  <data name="LandmarkIdSuffix" xml:space="preserve">
+    <value> · #{0}</value>
+  </data>
   <data name="LanguageEditingRequiresOneXHTMLDocumentRoot" xml:space="preserve">
     <value>Language editing requires one XHTML document root.</value>
   </data>
   <data name="LanguageTagLengthLimit" xml:space="preserve">
     <value>Language tags are limited to {0} characters.</value>
+  </data>
+  <data name="LanguageTargetAtOffset" xml:space="preserve">
+    <value>{0} at source offset {1}</value>
   </data>
   <data name="LineColumn" xml:space="preserve">
     <value>Line {0}, column {1}: {2}</value>
@@ -443,6 +470,9 @@ AFTER
   <data name="ProjectionTraversalRequiresADocument" xml:space="preserve">
     <value>Projection traversal requires a document.</value>
   </data>
+  <data name="QuoteStyle" xml:space="preserve">
+    <value>Quote</value>
+  </data>
   <data name="ReferenceTargetIsNotAResourceInThisLoaded" xml:space="preserve">
     <value>Reference target is not a resource in this loaded book: {0}</value>
   </data>
@@ -469,6 +499,9 @@ AFTER
   </data>
   <data name="RenameWithinSupportedInlineTagsOrWithinParagraphHeading" xml:space="preserve">
     <value>Rename within supported inline tags or within paragraph/heading tags. Structural containers and foreign elements require explicit source editing.</value>
+  </data>
+  <data name="RenderedSearchSource" xml:space="preserve">
+    <value>Rendered search</value>
   </data>
   <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
     <value>Replacement cannot split a Unicode scalar. Adjust the regex to match complete characters.</value>
@@ -511,6 +544,9 @@ AFTER
   </data>
   <data name="StyleNameAndIdLimits" xml:space="preserve">
     <value>A style needs a name of at most {0} characters and a stable ID.</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Subtitle</value>
   </data>
   <data name="TheActiveProfileDoesNotPermitBothLanguageAttributes" xml:space="preserve">
     <value>The active profile does not permit both language attributes on this element. Inherit can remove existing language attributes.</value>
@@ -614,6 +650,9 @@ AFTER
   <data name="ThisSourceDeclaresABaseURIUseBookTo" xml:space="preserve">
     <value>This source declares a base URI. Use Book to navigate its resources; relative resolution is not assumed.</value>
   </data>
+  <data name="UnreferencedNoteLabel" xml:space="preserve">
+    <value>Unreferenced note {0}</value>
+  </data>
   <data name="UnsupportedDockingSettings" xml:space="preserve">
     <value>Unsupported docking settings; safe tool defaults were restored. Save a compatibility copy.</value>
   </data>
@@ -643,5 +682,11 @@ AFTER
   </data>
   <data name="WrapOnlyCompletePhrasingContentInsideTheXHTMLBody" xml:space="preserve">
     <value>Wrap only complete phrasing content inside the XHTML body; block or unsupported elements require explicit source editing.</value>
+  </data>
+  <data name="XhtmlRootRule" xml:space="preserve">
+    <value>XHTML root</value>
+  </data>
+  <data name="XhtmlSyntaxRule" xml:space="preserve">
+    <value>XHTML syntax</value>
   </data>
 </root>

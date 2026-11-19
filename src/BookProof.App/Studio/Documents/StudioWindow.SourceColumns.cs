@@ -23,7 +23,10 @@ public sealed partial class StudioWindow
             Classes = { "studio-source-columns" }
         };
         var columns = new List<ColumnDefinition>();
-        var names = count == 3 ? new[] { "PDF", "Original", "Revision" } : new[] { "Original", "Revision" };
+        var names = count == 3 ? new[]
+        {
+            UiText.PDF, SideCaption( BookSide.Original ), SideCaption( BookSide.Revision )
+        } : new[] { SideCaption( BookSide.Original ), SideCaption( BookSide.Revision ) };
         for ( var i = 0; i < count; i ++ )
         {
             if ( i > 0 )
@@ -142,7 +145,7 @@ public sealed partial class StudioWindow
             {
                 var reason = CommandUnavailable( id );
                 control.IsEnabled = reason is null;
-                ToolTip.SetTip( control, reason ?? "Resize the visible sources without replacing their editors." );
+                ToolTip.SetTip( control, reason ?? UiText.ResizeVisibleSourcesHelp );
             }
         }
     }

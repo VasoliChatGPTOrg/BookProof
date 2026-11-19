@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
             editor.CaretOffset = offset + source.Length;
             editor.TextArea.Focus();
             RevealCodeCaret( source.Side, editor );
-            GlobalStatus.Text = source.Location + ( source.Offset.HasValue ? " · checked source selected" : " · resource opened; no exact range reported" );
+            GlobalStatus.Text = source.Location + ( source.Offset.HasValue ? UiText.CheckedSourceSelectedSuffix : UiText.ResourceOpenedWithoutRangeSuffix );
         }
         catch ( Exception ex )
         {

@@ -97,7 +97,7 @@ public sealed partial class StudioWindow
         _correctionCaptionControl.Text = _liveChange is null ? UiText.NoSelectedChange2 : UiText.Format( UiText.ChangeOf,
             _liveChange.Number,
             _liveComparison?.Changes.Count ?? 0,
-            _liveChange.Kind,
+            _liveChange.Category,
             ReviewStateLabel( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ),
             ContentScopeLabel( Session.Project.Options.Scope ) );
         foreach ( var button in ( Commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
@@ -186,14 +186,14 @@ public sealed partial class StudioWindow
                 control.IsEnabled = enabled;
                 control.IsVisible = !_pdfFocused;
                 control.Classes.Set( "studio-editor-active", active );
-                AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, ( active ? " (active)" : "" ) ) );
+                AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, active ? UiText.ActiveViewSuffix : "" ) );
                 var description = view switch
                 {
-                    EditorView.Code => "Show the current resource as source code.",
-                    EditorView.Split => "Show linked Code and Design for the current HTML.",
-                    _ => "Show the current HTML in Design."
+                    EditorView.Code => UiText.CodeViewHelp,
+                    EditorView.Split => UiText.SplitViewHelp,
+                    _ => UiText.DesignViewHelp
                 };
-                AutomationProperties.SetHelpText( control, UiText.Format( UiText.ViewChangesPreserveDrafts, ( active ? "Active view. " : "" ), description, ( control.IsEnabled ? "" : " Select an HTML resource first." ) ) );
+                AutomationProperties.SetHelpText( control, UiText.Format( UiText.ViewChangesPreserveDrafts, active ? UiText.ActiveViewPrefix : "", description, control.IsEnabled ? "" : UiText.SelectHtmlResourceFirstSuffix ) );
             }
         }
     }

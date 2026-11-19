@@ -76,7 +76,7 @@ public sealed partial class TextProjection
             {
                 Flush();
                 _document = document;
-                _blockLabel = "Footnote " + label;
+                _blockLabel = ErrorText.Format( ErrorText.FootnoteBlockLabel, label );
                 _blockKind = HtmlTags.Aside;
                 if ( page is not null )
                 {
@@ -112,7 +112,7 @@ public sealed partial class TextProjection
                 {
                     if ( seen.Add( note ) )
                     {
-                        yield return ( document, note, "Unreferenced note " + note.Id, null );
+                        yield return ( document, note, ErrorText.Format( ErrorText.UnreferencedNoteLabel, note.Id ), null );
                     }
                 }
             }
@@ -196,7 +196,7 @@ public sealed partial class TextProjection
             var key = Semantics.Key( Document.Path, element );
             var label = Semantics.PageLabel( element );
             _pages.Add( new PageMarker( key, label, Document.Path, _text.Length, _pages.Count ) );
-            _annotations.Add( new InlineAnnotation( _text.Length, "Page", label, key, "" ) );
+            _annotations.Add( new InlineAnnotation( _text.Length, InlineAnnotation.PageKind, label, key, "" ) );
         }
 
         private void AppendReference( IElement element )
@@ -207,7 +207,7 @@ public sealed partial class TextProjection
             _referencePages[ key ] = _pages.LastOrDefault();
             _referencePositions[ key ] = _text.Length;
             var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-            _annotations.Add( new InlineAnnotation( _text.Length, "Footnote", element.TextContent.Trim(), key, target?.TextContent ?? "Broken footnote reference" ) );
+            _annotations.Add( new InlineAnnotation( _text.Length, InlineAnnotation.FootnoteKind, element.TextContent.Trim(), key, target?.TextContent ?? ErrorText.InspectionRuleBrokenFootnoteReference ) );
         }
 
         private bool IsHidden( IElement element )

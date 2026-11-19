@@ -343,7 +343,7 @@ public static class SourceNavigation
                     throw new InvalidDataException( ErrorText.CSSEscapedURLsRequireExplicitResourceNavigationInBook );
                 }
 
-                return new( source[ start .. end ], new( start, end - start ), import ? "CSS import" : "CSS URL" );
+                return new( source[ start .. end ], new( start, end - start ), import ? CssRules.ImportRule : CssRules.UrlFunctionName );
             }
         }
         throw new InvalidDataException( ErrorText.PlaceTheCaretInsideACompleteCSSUrlOr );

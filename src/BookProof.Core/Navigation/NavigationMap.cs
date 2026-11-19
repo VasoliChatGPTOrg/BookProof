@@ -20,7 +20,13 @@ public sealed record NavigationInput( string Name, ImmutableArray<NavigationDocu
     }
 }
 
-public sealed record NavigationTarget( DocumentLocation Location, bool Approximate, string Detail );
+/// <summary>How a navigation target was resolved.</summary>
+public enum NavigationMatch
+{
+    MatchedText, NearestTextBoundary, SourceLocation
+}
+
+public sealed record NavigationTarget( DocumentLocation Location, bool Approximate, NavigationMatch Match );
 
 public sealed record NavigationRange( DocumentLocation Start, DocumentLocation End, bool Truncated );
 
@@ -227,7 +233,7 @@ public sealed partial class NavigationMap : IDisposable
         {
             SourceOffset = model.SourceOffsetAtLocation( location, preferPrevious )
         };
-        return new( location, approximate, approximate ? "Nearest matched text boundary" : "Matched text" );
+        return new( location, approximate, approximate ? NavigationMatch.NearestTextBoundary : NavigationMatch.MatchedText );
     }
 
     public string? ProjectionText( BookSide side ) => For( side )?.Projection.Text;
@@ -265,7 +271,7 @@ public sealed partial class NavigationMap : IDisposable
             if ( source is null || !source.Models.TryGetValue( location.Path, out var model ) )
                 return null;
             var raw = model.SourceOffsetAtLocation( location );
-            return raw is null ? null : new( model.LocationAtSource( target, location.Path, raw.Value ), false, "Source location" );
+            return raw is null ? null : new( model.LocationAtSource( target, location.Path, raw.Value ), false, NavigationMatch.SourceLocation );
         }
         var offset = ProjectionOffset( location );
         if ( offset is null )

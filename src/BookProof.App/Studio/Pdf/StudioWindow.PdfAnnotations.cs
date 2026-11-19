@@ -187,8 +187,8 @@ public sealed partial class StudioWindow
             MaxLines = 4,
             Classes = { "studio-muted" }
         } );
-        _pdfInspectorPrevious = Named( "StudioInspectorPdfPrevious", PdfIconButton( "pdf-previous", "Previous PDF page", "previous" ) );
-        _pdfInspectorNext = Named( "StudioInspectorPdfNext", PdfIconButton( "pdf-next", "Next PDF page", "next" ) );
+        _pdfInspectorPrevious = Named( "StudioInspectorPdfPrevious", PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ) );
+        _pdfInspectorNext = Named( "StudioInspectorPdfNext", PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ) );
         _pdfInspectorRetry = Named( "StudioInspectorPdfRetry", Cmd( "pdf-retry", UiText.RetryPage, "redo" ) );
         _pdfInspectorRetry.IsVisible = false;
         _pdfInspectorPreview = new Viewbox

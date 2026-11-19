@@ -2,7 +2,12 @@ namespace BookProof.Core;
 
 public sealed record SourceFoldRange( int Offset, int Length, string Label, int HeaderOffset );
 
-public sealed record SourceBracketPair( SourceSpan Opening, SourceSpan Closing, string Kind );
+public enum SourceBracketKind
+{
+    XmlTag, CssDelimiter
+}
+
+public sealed record SourceBracketPair( SourceSpan Opening, SourceSpan Closing, SourceBracketKind Kind );
 
 public sealed record SourceLayoutAnalysis( IReadOnlyList<SourceFoldRange> Folds, IReadOnlyList<SourceBracketPair> Pairs, bool Truncated )
 {
@@ -50,7 +55,7 @@ public static class SourceLayout
         }
 
         return new( folds.OrderBy( fold => fold.Offset ).ToArray(), pairs.OrderBy( pair => pair.Opening.Offset ).ToArray(), truncated );
-        void Pair( int open, int openLength, int close, int closeLength, string kind )
+        void Pair( int open, int openLength, int close, int closeLength, SourceBracketKind kind )
         {
             if ( pairs.Count < MaximumRegions )
             {
@@ -78,7 +83,7 @@ public static class SourceLayout
         {
             foreach ( var element in SourceXml.Read( source, ct ).Where( element => !element.Empty ) )
             {
-                Pair( element.NameStart, element.Name.Length, element.CloseStart + 2, element.Name.Length, "XML tag" );
+                Pair( element.NameStart, element.Name.Length, element.CloseStart + 2, element.Name.Length, SourceBracketKind.XmlTag );
                 Fold( element.OpenEnd, element.CloseStart, element.Name, element.Start );
             }
         }
@@ -152,7 +157,7 @@ public static class SourceLayout
                     }
                     if ( closed )
                     {
-                        Pair( urlStart, 1, index, 1, "CSS delimiter" );
+                        Pair( urlStart, 1, index, 1, SourceBracketKind.CssDelimiter );
                     }
 
                     continue;
@@ -177,10 +182,10 @@ public static class SourceLayout
                     continue;
                 }
                 var start = stack.Pop().Offset;
-                Pair( start, 1, index, 1, "CSS delimiter" );
+                Pair( start, 1, index, 1, SourceBracketKind.CssDelimiter );
                 if ( opening == '{' )
                 {
-                    Fold( start + 1, index, "CSS block", start );
+                    Fold( start + 1, index, ErrorText.CssBlockFold, start );
                 }
             }
         }

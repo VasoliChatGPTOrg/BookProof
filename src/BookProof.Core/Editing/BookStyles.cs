@@ -54,6 +54,8 @@ public static class BookStyles
     private const int MaximumIdentifierLength = 150;
     private const int MaximumNameLength = 100;
     private const string ManagedStylesheetStem = "Styles/bookproof";
+    /// <summary>Identity of the transient style used only to validate one imported declaration.</summary>
+    private const string ImportProbeId = "import";
     private const string Header = "/* BookProof named styles v2\n";
     private const string LegacyHeader = "/* BookProof named styles v1\n";
 
@@ -131,7 +133,7 @@ public static class BookStyles
                     {
                         try
                         {
-                            var safe = Validate( new( "import", "Imported style", null, "import", new()
+                            var safe = Validate( new( ImportProbeId, ImportProbeId, null, ImportProbeId, new()
                             {
                                 [ property.Name ] = property.Value
                             } ) );
@@ -395,7 +397,7 @@ public static class BookStyles
         var styles = new List<NamedStyle>
         {
             Managed( BodyId,
-                "Body text",
+                ErrorText.BodyTextStyle,
                 HtmlTags.Paragraph,
                 new()
             {
@@ -422,7 +424,7 @@ public static class BookStyles
         for ( var i = 1; i <= HtmlGrammar.Headings.Length; i ++ )
         {
             styles.Add( Managed( HeadingId( i ),
-                "Heading " + i,
+                ErrorText.Format( ErrorText.HeadingStyle, i ),
                 HtmlGrammar.Headings[ i - 1 ],
                 new()
                 {
@@ -437,7 +439,7 @@ public static class BookStyles
         }
 
         styles.Add( Managed( QuoteId,
-            "Quote",
+            ErrorText.QuoteStyle,
             HtmlTags.Blockquote,
             new()
             {
@@ -449,7 +451,7 @@ public static class BookStyles
                 [ CssProperties.MarginBottom ] = "0.75em"
             } ) );
         styles.Add( Managed( SubtitleId,
-            "Subtitle",
+            ErrorText.SubtitleStyle,
             HtmlTags.Paragraph,
             new()
             {

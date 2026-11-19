@@ -43,7 +43,7 @@ internal sealed class SourceTagDialog : StudioDialog
                 },
                 new TextBlock
                 {
-                    Text = wrap ? "Wrap complete phrasing content inside the XHTML body. Text and existing markup are retained. The new semantic tag can change styling." : "Rename the element containing the source selection. Inline tags can become other supported inline tags; paragraphs and headings can become other paragraph/heading tags. IDs and all attributes are retained. CSS matching and semantics can change.",
+                    Text = wrap ? UiText.WrapSelectionHelp : UiText.RenameElementHelp,
                     TextWrapping = TextWrapping.Wrap
                 },
                 tag,

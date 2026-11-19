@@ -131,7 +131,7 @@ public sealed partial class StudioWindow
                     _syncingChangeSearch = false;
                 }
                 var changes = _changesPanel.Results.Items.OfType<TextChange>().Select( c =>
-                    new FindPanelResult( c.BeforeText + " → " + c.AfterText, UiText.Format( UiText.FindChangeLocation, c.Number, c.Kind, ContentScopeLabel( Session.Project.Options.Scope ) ), c ) ).ToArray();
+                    new FindPanelResult( c.BeforeText + " → " + c.AfterText, UiText.Format( UiText.FindChangeLocation, c.Number, c.Category, ContentScopeLabel( Session.Project.Options.Scope ) ), c ) ).ToArray();
                 var filter = _changesPanel.Filter.SelectedItem;
                 ct.ThrowIfCancellationRequested();
                 _search.Current = new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), UiText.Changes, [] );

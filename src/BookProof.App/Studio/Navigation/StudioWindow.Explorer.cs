@@ -69,14 +69,14 @@ public sealed partial class StudioWindow
         {
             if ( book is null )
                 continue;
-            var root = Branch( side + " · " + book.Name + ( side == BookSide.Original ? UiText.ReadOnlySuffix : "" ), side + ":root", true, 1 );
-            AutomationProperties.SetName( root, UiText.Format( UiText.Book2, side, book.Name, ( side == BookSide.Original ? ", read only" : "" ) ) );
+            var root = Branch( UiText.Format( UiText.TwoPartDetail, side, book.Name ) + ( side == BookSide.Original ? UiText.ReadOnlySuffix : "" ), side + ":root", true, 1 );
+            AutomationProperties.SetName( root, UiText.Format( UiText.Book2, side, book.Name, side == BookSide.Original ? UiText.ReadOnlyCommaSuffix : "" ) );
             var catalog = book.GetResourceCatalog();
             foreach ( var group in Enum.GetValues<ResourceGroup>() )
             {
                 var resources = catalog.Where( r => r.Group == group ).ToArray();
                 var label = ResourceGroupLabel( group );
-                var folder = Branch( $"{label} ({resources.Length})", side + ":group:" + group, group == ResourceGroup.Text );
+                var folder = Branch( UiText.Format( UiText.ResourceGroupCount, label, resources.Length ), side + ":group:" + group, group == ResourceGroup.Text );
                 foreach ( var resource in resources )
                 {
                     var location = new DocumentLocation( side, resource.Path );

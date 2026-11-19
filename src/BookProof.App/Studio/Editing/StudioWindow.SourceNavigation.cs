@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
                     if ( !css )
                         return BookProof.Core.SourceNavigation.MatchingTag( context.Text, caret, token );
                     var layout = SourceLayout.Analyze( context.Text, true, token );
-                    return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), "CSS bracket", false );
+                    return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
                 },
                     token );
                 if ( !CurrentSourceContext( context ) )

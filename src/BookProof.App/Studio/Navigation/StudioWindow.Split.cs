@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
             Classes = { "studio-linked-divider" }
         };
         AutomationProperties.SetName( divider, UiText.ResizeCodeAndDesignPanes );
-        var help = stacked ? "Drag or use Up/Down arrow keys to resize. Home or double-click balances the panes." : "Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.";
+        var help = stacked ? UiText.ResizeStackedPanesHelp : UiText.ResizeSideBySidePanesHelp;
         Explain( divider, help );
         void Remember( object? sender, AvaloniaPropertyChangedEventArgs args )
         {

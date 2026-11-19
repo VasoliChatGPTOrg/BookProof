@@ -298,7 +298,7 @@ public sealed partial class StudioWindow : Window
             ColumnDefinitions = new( "*,Auto,Auto" ),
             Classes = { "studio-document-status" }
         };
-        DocumentStatus = Named( "StudioDocumentStatus", Text( Mockup ? "Revision · Predgovor.xhtml" : "", "muted" ) );
+        DocumentStatus = Named( "StudioDocumentStatus", Text( Mockup ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", "muted" ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
         local.Children.Add( DocumentStatus );
         SourcePositionStatus = Named( "StudioSourcePosition", Text( "", "muted" ) );
@@ -318,13 +318,14 @@ public sealed partial class StudioWindow : Window
 
     private Control PreviewDocument( string screen ) => screen switch
     {
-        "edit" => SourcePane( SourcePaneKind.Revision, "REVISION", "Kant_revision.epub", Paper( false, true ) ),
+        "edit" => SourcePane( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, true ) ),
         "split" => Columns( SourcePane( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", CodePreview() ), SourcePane( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Paper( false, false ) ) ),
-        "code" => Columns( SourcePane( SourcePaneKind.Original, "ORIGINAL", "Kant_original.epub", CodePreview( true ) ), SourcePane( SourcePaneKind.Revision, "REVISION", "Kant_revision.epub", CodePreview() ) ),
+        "code" => Columns( SourcePane( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", CodePreview( true ) ), SourcePane( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", CodePreview() ) ),
         "pdf" => Columns( SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, "Kant_scan.pdf", PdfPreview() ),
-            SourcePane( SourcePaneKind.Original, "ORIGINAL EPUB", "Kant_original.epub", Paper( true, false ) ),
-            SourcePane( SourcePaneKind.Revision, "REVISED EPUB", "Kant_revision.epub", Paper( false, false ) ) ),
-        _ => Columns( SourcePane( SourcePaneKind.Original, "ORIGINAL", "Kant_original.epub", Paper( true, false ) ), SourcePane( SourcePaneKind.Revision, "REVISION", "Kant_revision.epub", Paper( false, false ) ) )
+            SourcePane( SourcePaneKind.Original, UiText.OriginalEpubSourceHeader, "Kant_original.epub", Paper( true, false ) ),
+            SourcePane( SourcePaneKind.Revision, UiText.RevisedEpubSourceHeader, "Kant_revision.epub", Paper( false, false ) ) ),
+        _ => Columns( SourcePane( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Paper( true, false ) ),
+            SourcePane( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, false ) ) )
     };
 
     private Control BuildInspector()
@@ -504,7 +505,7 @@ public sealed partial class StudioWindow : Window
         }
         if ( entire )
         {
-            text.Children.Add( Text( "──── Text/Uvod.xhtml · Chapter boundary ────", "muted" ) );
+            text.Children.Add( Text( UiText.Format( UiText.PreviewChapterBoundary, "Text/Uvod.xhtml" ), "muted" ) );
             text.Children.Add( new TextBlock
             {
                 Text = Preview.NextHeading,
@@ -556,7 +557,10 @@ public sealed partial class StudioWindow : Window
         RowDefinitions = new( "32,*" ),
         Children =
         {
-            Row( Cmd( "pdf-previous", UiText.PreviousPDFPage, "previous" ), Text( "7 / 286" ), Cmd( "pdf-next", UiText.NextPDFPage, "next" ), Choice( UiText.PDFZoom, "Fit width", "100%", "150%" ) ),
+            Row( Cmd( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
+                Text( "7 / 286" ),
+                Cmd( "pdf-next", UiText.NextPDFPage, "next" ),
+                Choice( UiText.PDFZoom, UiText.FitWidth, "100%", "150%" ) ),
             At( new Border
             {
                 Classes = { "studio-scan" },

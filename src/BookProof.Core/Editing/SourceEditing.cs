@@ -67,7 +67,7 @@ public sealed partial class Book
             {
                 var text = Regex.Replace( e.TextContent, @"\s+", " " ).Trim();
                 if ( Semantics.IsPage( e ) )
-                    return new SourceLandmark( "EPUB page " + Semantics.PageLabel( e ) + ( !string.IsNullOrEmpty( e.Id ) ? " · #" + e.Id : "" ),
+                    return new SourceLandmark( ErrorText.Format( ErrorText.EpubPageLandmark, Semantics.PageLabel( e ) ) + ( !string.IsNullOrEmpty( e.Id ) ? ErrorText.Format( ErrorText.LandmarkIdSuffix, e.Id ) : "" ),
                         string.IsNullOrEmpty( e.Id ) ? null : e.Id,
                         e.SourceReference!.Position.Index,
                         e.SourceReference.Position.Line )

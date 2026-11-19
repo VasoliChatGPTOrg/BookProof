@@ -127,14 +127,14 @@ public sealed partial class StudioWindow
         _livePdfZoomLabel = Text( UiText.FitWidth, "muted" );
         foreach ( var control in new Control[]
         {
-            PdfIconButton( "pdf-previous", "Previous PDF page", "previous" ),
+            PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
             _livePdfPageInput,
-            Text( $"/ {_livePdfCount}", "muted" ),
-            PdfIconButton( "pdf-next", "Next PDF page", "next" ),
-            PdfIconButton( "pdf-fit", "Fit width", "fit-width" ),
-            PdfIconButton( "pdf-fit-page", "Fit PDF page", "pages" ),
-            PdfIconButton( "pdf-zoom-out", "Zoom out PDF", "zoom-out" ),
-            PdfIconButton( "pdf-zoom-in", "Zoom in PDF", "zoom-in" ),
+            Text( UiText.Format( UiText.PdfPageCount, _livePdfCount ), "muted" ),
+            PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ),
+            PdfIconButton( "pdf-fit", UiText.FitWidth, "fit-width" ),
+            PdfIconButton( "pdf-fit-page", UiText.FitPDFPage, "pages" ),
+            PdfIconButton( "pdf-zoom-out", UiText.ZoomOutPDF, "zoom-out" ),
+            PdfIconButton( "pdf-zoom-in", UiText.ZoomInPDF, "zoom-in" ),
             _livePdfZoomLabel
         } )
         {
@@ -155,14 +155,14 @@ public sealed partial class StudioWindow
         var regionMenu = new ContextMenu();
         foreach ( var ( id, label ) in new[]
         {
-            ( "pdf-reference-region", "Set reference rectangle…" ),
-            ( "pdf-clear-region", "Clear reference rectangle" )
+            ( "pdf-reference-region", UiText.SetReferenceRectangleEllipsis ),
+            ( "pdf-clear-region", UiText.ClearReferenceRectangle )
         } )
         {
             regionMenu.Items.Add( PdfMenuItem( id, label ) );
         }
         regionMenu.Items.Add( new Separator() );
-        regionMenu.Items.Add( PdfMenuItem( "pdf-night-colors", "Night colors (display only)", true ) );
+        regionMenu.Items.Add( PdfMenuItem( "pdf-night-colors", UiText.PdfNightColors, true ) );
         _livePdfImage.ContextMenu = regionMenu;
         UpdatePdfReferenceRegion();
         UpdatePdfAppearanceControls();
@@ -190,7 +190,7 @@ public sealed partial class StudioWindow
             Children = { _livePdfRenderStatus, _livePdfRetry }
         }, 1 );
         UpdatePdfRenderStatus();
-        var pane = SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, Session.Project.PdfName ?? "PDF", grid, role: UiText.ReadOnly );
+        var pane = SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, Session.Project.PdfName ?? UiText.PDF, grid, role: UiText.ReadOnly );
         pane.Tag = "pdf-reference";
         pane.AddHandler( PointerPressedEvent, ( _, _ ) =>
         {
@@ -364,7 +364,7 @@ public sealed partial class StudioWindow
             if ( !Current() )
                 return;
             _livePdfRendering = false;
-            _livePdfRenderError = $"PDF page {page} could not be rendered. Use Render this PDF page again to retry.\n{ex.Message}";
+            _livePdfRenderError = UiText.Format( UiText.PdfPageRenderFailed, page, ex.Message );
             UpdatePdfRenderStatus();
             throw;
         }

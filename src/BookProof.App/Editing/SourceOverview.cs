@@ -90,7 +90,9 @@ internal sealed class SourceOverview : Control, IDisposable
 
     private void UpdateDescription()
     {
-        var text = $"{_buffer.Side} · {_buffer.Path} · source overview · {_editor.Document.LineCount} lines · caret line {_editor.TextArea.Caret.Line}" + ( _buffer.Diagnostic is { } error ? $" · syntax error at line {error.Line}" : "" ) + ( _buffer.ReadOnly ? " · read-only" : "" );
+        var text = UiText.Format( UiText.SourceOverviewDescription, _buffer.Side, _buffer.Path, _editor.Document.LineCount, _editor.TextArea.Caret.Line )
+            + ( _buffer.Diagnostic is { } error ? UiText.Format( UiText.SyntaxErrorAtLineSuffix, error.Line ) : "" )
+            + ( _buffer.ReadOnly ? UiText.ReadOnlyLowercaseSuffix : "" );
         AutomationProperties.SetName( this, text );
         AutomationProperties.SetHelpText( this, UiText.ClickToSelectASourceLineUpDownPage );
         ToolTip.SetTip( this, text );

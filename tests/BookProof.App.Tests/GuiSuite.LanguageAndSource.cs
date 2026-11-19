@@ -246,6 +246,31 @@ internal sealed partial class GuiSuite
             owner.CloseTestSession();
         } );
 
+        Test( "Formatted domain values dialog choices and region labels come from the UI catalog",
+            () =>
+        {
+            Check( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", UiText.Original, UiText.Revision, UiText.Code, UiText.ChangeAdded ),
+                "Templates received invariant enum names" );
+            var owner = OpenStudio( "edit" );
+            var dialog = new SourceViewDialog( new( 13, 1, false ) );
+            var result = dialog.ShowDialog<SourceViewChoice?>( owner );
+            Dispatcher.UIThread.RunJobs();
+            var layout = Find<ComboBox>( dialog, "SourceLayout" );
+            Check( layout.Items.Select( item => item?.ToString() ).SequenceEqual( [ UiText.CodeBesideDesign, UiText.CodeAboveDesign ] ) && layout.SelectedItem is ViewChoice<bool> { Value: false } );
+            layout.SelectedItem = layout.Items.OfType<ViewChoice<bool>>().Single( choice => choice.Value );
+            Find<Button>( dialog, "SourceViewApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( result );
+            Check( result.GetAwaiter().GetResult() is { Stacked: true }, "The stacked layout choice was read by position" );
+
+            var region = new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 );
+            region.Show();
+            Dispatcher.UIThread.RunJobs();
+            Check( Avalonia.Automation.AutomationProperties.GetName( Find<NumericUpDown>( region, "RegionWidth" ) ) == UiText.Format( UiText.RegionPercentOfImage, UiText.RegionWidth ) );
+            Check( region.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == UiText.Format( UiText.RegionPercentLabel, UiText.RegionHeight ) ) );
+            region.Close();
+            owner.CloseTestSession();
+        } );
+
         Test( "Local book operations search icons preview and validation never contact external resource endpoints",
             () =>
         {

@@ -21,7 +21,7 @@ internal static class StudioControls
 
     internal static bool ExceedsDragThreshold( Point origin, Point current ) => Math.Abs( current.X - origin.X ) + Math.Abs( current.Y - origin.Y ) > DragThreshold;
 
-    internal static string SideCaption( BookSide side ) => side == BookSide.Original ? UiText.Original : UiText.Revision;
+    internal static string SideCaption( BookSide side ) => UiText.Caption( side );
 
     internal static void Describe( Control control, string? name )
     {

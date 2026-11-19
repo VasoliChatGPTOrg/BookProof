@@ -1,3 +1,5 @@
+using BookProof.Core.Localization;
+
 internal sealed partial class CoreSuite
 {
     private async Task Persistence()
@@ -675,6 +677,28 @@ internal sealed partial class CoreSuite
             var css = "@import \"base.css\";\np { background: url(paper.png) }";
             Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true ).Value == "base.css" );
             Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true ).Value == "paper.png" );
+        } );
+        await Test( "Core captions shown on the desktop use the domain catalog while report fields stay invariant",
+            async () =>
+        {
+            Check( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ).Name == ErrorText.BodyTextStyle );
+            Check( BookStyles.Defaults.Single( style => style.Id == BookStyles.HeadingId( 2 ) ).Name == ErrorText.Format( ErrorText.HeadingStyle, 2 ) );
+            var xml = SourceLayout.Analyze( "<html>\n<body>\n<p>x</p>\n</body>\n</html>" );
+            Check( xml.Pairs.Count > 0 && xml.Pairs.All( pair => pair.Kind == SourceBracketKind.XmlTag ) );
+            var css = SourceLayout.Analyze( ".a {\n  color: red;\n}\n", true );
+            Check( css.Pairs.All( pair => pair.Kind == SourceBracketKind.CssDelimiter ) && css.Folds.Single().Label == ErrorText.CssBlockFold );
+            var import = "@import \"base.css\";\np { background: url(paper.png) }";
+            Check( SourceNavigation.ReferenceAt( import, import.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true ).Kind == "@import" );
+            Check( SourceNavigation.ReferenceAt( import, import.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true ).Kind == "url" );
+
+            var book = await Html( "<p>x</p>", "<meta name='author' content='Ana'/>" );
+            Check( book.Metadata.Any( item => item is { Name: "title", Attributes: "title" } ) && book.Metadata.Any( item => item is { Name: "author", Value: "Ana", Attributes: "meta[name]" } ),
+                "Standalone metadata provenance used prose instead of markup names" );
+
+            var before = await Html( "<p>A<a href='#n1' epub:type='noteref'>1</a></p><aside id='n1' epub:type='footnote'><p>Note</p></aside>" );
+            var after = await Html( "<p>A</p>" );
+            var wholeBook = Inspector.CompareSemantics( before, after ).First( row => row.Location == "Whole book" );
+            Check( wholeBook.DisplayLocation == ErrorText.InspectionWholeBookLocation, "Book-wide comparison locations bypassed the catalog" );
         } );
         await Test( "Resource catalog reports committed edited sizes and preserves standalone assets",
             async () =>

@@ -21,6 +21,8 @@ public static partial class ErrorText
 
     public static string ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences => Get();
 
+    public static string BodyTextStyle => Get();
+
     public static string BufferBelongsToAnotherSession => Get();
 
     public static string CSSEscapedURLsRequireExplicitResourceNavigationInBook => Get();
@@ -73,6 +75,8 @@ public static partial class ErrorText
 
     public static string CompletionUnusedIdHelp => Get();
 
+    public static string CssBlockFold => Get();
+
     public static string DocumentExceedsThe64MiBLimit => Get();
 
     public static string DraftConflictIn => Get();
@@ -97,6 +101,8 @@ public static partial class ErrorText
 
     public static string EPUBSourceRequiresAnHtmlRootInTheXHTML => Get();
 
+    public static string EpubPageLandmark => Get();
+
     public static string ExportEPUBRequiresARevisionEPUB => Get();
 
     public static string ExportMustCreateASeparateReviewedCopyChooseA => Get();
@@ -105,7 +111,11 @@ public static partial class ErrorText
 
     public static string FixTheXHTMLDraftBeforeApplyingAParagraphStyle => Get();
 
+    public static string FootnoteBlockLabel => Get();
+
     public static string FormattingWouldChangeXMLContentSourceWasRetained => Get();
+
+    public static string HeadingStyle => Get();
 
     public static string InheritSourceLanguage => Get();
 
@@ -130,6 +140,8 @@ public static partial class ErrorText
     public static string InspectionMissingPageLabelHelp => Get();
 
     public static string InspectionNoteContext => Get();
+
+    public static string InspectionPackageMetadataLocation => Get();
 
     public static string InspectionPageContextHelp => Get();
 
@@ -207,6 +219,8 @@ public static partial class ErrorText
 
     public static string InspectionSideBySideContext => Get();
 
+    public static string InspectionWholeBookLocation => Get();
+
     public static string InvalidAbsoluteEPUBPath => Get();
 
     public static string InvalidLanguageTag => Get();
@@ -217,9 +231,13 @@ public static partial class ErrorText
 
     public static string InvalidWorkspaceSettings => Get();
 
+    public static string LandmarkIdSuffix => Get();
+
     public static string LanguageEditingRequiresOneXHTMLDocumentRoot => Get();
 
     public static string LanguageTagLengthLimit => Get();
+
+    public static string LanguageTargetAtOffset => Get();
 
     public static string LineColumn => Get();
 
@@ -289,6 +307,8 @@ public static partial class ErrorText
 
     public static string ProjectionTraversalRequiresADocument => Get();
 
+    public static string QuoteStyle => Get();
+
     public static string ReferenceTargetIsNotAResourceInThisLoaded => Get();
 
     public static string RegexCaptureContextSubstitutionsAreNotSupportedInReplacement => Get();
@@ -306,6 +326,8 @@ public static partial class ErrorText
     public static string RenameOpeningTag => Get();
 
     public static string RenameWithinSupportedInlineTagsOrWithinParagraphHeading => Get();
+
+    public static string RenderedSearchSource => Get();
 
     public static string ReplacementCannotSplitAUnicodeScalarAdjustTheRegex => Get();
 
@@ -334,6 +356,8 @@ public static partial class ErrorText
     public static string SourceMarkerMissing => Get();
 
     public static string StyleNameAndIdLimits => Get();
+
+    public static string SubtitleStyle => Get();
 
     public static string TheActiveProfileDoesNotPermitBothLanguageAttributes => Get();
 
@@ -403,6 +427,8 @@ public static partial class ErrorText
 
     public static string ThisSourceDeclaresABaseURIUseBookTo => Get();
 
+    public static string UnreferencedNoteLabel => Get();
+
     public static string UnsupportedDockingSettings => Get();
 
     public static string UnsupportedParagraphStyleTag => Get();
@@ -422,4 +448,8 @@ public static partial class ErrorText
     public static string WorkspaceSettingsCouldNotBeFullyRestoredSaveA => Get();
 
     public static string WrapOnlyCompletePhrasingContentInsideTheXHTMLBody => Get();
+
+    public static string XhtmlRootRule => Get();
+
+    public static string XhtmlSyntaxRule => Get();
 }

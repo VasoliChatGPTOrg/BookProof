@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
             ZoomSlider.Maximum = Math.Max( maximum * DocumentViewState.PercentScale, Math.Ceiling( zoom * DocumentViewState.PercentScale ) );
             ZoomSlider.Value = zoom * DocumentViewState.PercentScale;
             ZoomLabel.Text = Math.Round( zoom * DocumentViewState.PercentScale ).ToString( CultureInfo.InvariantCulture ) + "%";
-            var label = ( State.PdfFocused ? "PDF" : State.ActiveSide.ToString() ) + " zoom · " + ZoomLabel.Text;
+            var label = UiText.Format( UiText.ZoomDescription, State.PdfFocused ? UiText.PDF : SideCaption( State.ActiveSide ), ZoomLabel.Text );
             Describe( ZoomSlider, label );
             AutomationProperties.SetName( ZoomLabel, label );
         }

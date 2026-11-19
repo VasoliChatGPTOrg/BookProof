@@ -19,6 +19,8 @@ public sealed partial class StudioWindow
 
     private static string DesignSourceCaption => UiText.Design.ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
 
+    private static string SideSourceCaption( BookSide side ) => SideCaption( side ).ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+
     private Control SourcePane( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null )
     {
         var icon = Glyph( kind switch
@@ -54,7 +56,7 @@ public sealed partial class StudioWindow
             }
             else
             {
-                Describe( heading, $"{title} · {filename} · {role}" );
+                Describe( heading, UiText.Format( UiText.ThreePartDetail, title, filename, role ) );
                 if ( kind == SourcePaneKind.Pdf )
                 {
                     heading.Name = "StudioPdfSourceHeader";

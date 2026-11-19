@@ -123,7 +123,7 @@ public sealed partial class StudioWindow
                 UpdateDocumentStatus();
                 UpdateFileCommands();
             }
-            GlobalStatus.Text = UiText.Format( UiText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged, ( redo ? "Redid" : "Undid" ), buffer.Path );
+            GlobalStatus.Text = UiText.Format( UiText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged, redo ? UiText.Redid : UiText.Undid, buffer.Path );
             return;
         }
         if ( redo )
