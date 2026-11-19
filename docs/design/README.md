@@ -74,16 +74,34 @@ requires an explicit user decision, never an automatic assumption.
 10. The new workspace is the actual application UI. The retired MainWindow and
     its styles are removed; incomplete actions are developed in this same UI.
 
-## Assets and implementation tracking
+## Design assets
 
 - [Icon source, SVG files, and Avalonia resources](../../src/BookProof.App/Assets/Icons/README.md)
 - [Exact light contact sheet](icons/contact-sheet-light.svg)
 - [Exact dark contact sheet](icons/contact-sheet-dark.svg)
 - [Generated icon style reference](icons/icon-style-reference.png)
 - [Named style editing and CSS policy](../EDITING.md)
-- [Active feature backlog](FEATURES.md)
-- [Completed features and evidence](COMPLETED.md)
 
 The PNG icon reference illustrates style, not a production sprite. Exact SVG/
 Avalonia paths and both contact sheets come from one manifest. StudioWindow uses
-these vector paths; command availability follows the implementation backlog.
+these vector paths.
+
+## Design epics
+
+GitHub Issues holds the implementation tasks. Each task has a stable ID, an
+area label and one parent epic. The epic checklists include completed tasks.
+Each migrated task links to its original requirement and recorded evidence.
+
+| Epic | Areas |
+|---|---|
+| [EPUB editing and rendering](https://github.com/VasoliChatGPTOrg/BookProof/issues/185) | WYSIWYG, Code and Split, content editing, page flow, find and replace |
+| [Book structure, validation and publishing](https://github.com/VasoliChatGPTOrg/BookProof/issues/187) | Spine and resources, validation, projects and EPUB export |
+| [Editor workspace and navigation](https://github.com/VasoliChatGPTOrg/BookProof/issues/188) | Application shell, document locations, tabs and docking |
+| [OCR comparison and PDF proofing](https://github.com/VasoliChatGPTOrg/BookProof/issues/189) | Comparison, PDF, synchronization and corrections |
+| [Appearance, accessibility and performance](https://github.com/VasoliChatGPTOrg/BookProof/issues/191) | Themes, shared icons, accessibility, localization and performance |
+
+P0 covers data integrity, workspace state and safe persistence. P1 covers primary
+workflows, accessibility and themes. P2 covers advanced capabilities. Each area's
+original priority and acceptance criteria are recorded on its issues.
+
+[Open tasks](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign) · [Completed tasks](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aclosed+label%3Adesign) · [Original cross-workspace acceptance matrix](https://github.com/VasoliChatGPTOrg/BookProof/blob/17695619f97b0dedcdcf4965d6baa43cced50fe6/docs/design/FEATURES.md#delivery-order-and-acceptance-matrix)

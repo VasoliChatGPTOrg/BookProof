@@ -2,7 +2,7 @@
 
 | Item | Current state |
 |---|---|
-| Features | 131 of 191 completed. 60 remain. Next full feature checkpoint 141. |
+| Features | At the GitHub migration, 132 of 192 design tasks were complete. The [epics](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic) track live progress. Next checkpoint 141. |
 | Verified source | `913b084` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
@@ -10,7 +10,7 @@
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
 | Distribution | The isolated Windows x64 single-file EXE passed `--verify-distribution` on the Windows guest at `f51757a`. |
 | GitHub Actions | [Run 44538790765](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44538790765) passed build, formatter, Core, GUI, packaging and CI policy tests on the Linux guest for `913b084`, the first green commit after the package update; its seven packages went straight to the published [BookProof 0.3.0.253](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.253) release. [Run 44460148398](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44460148398) passed build, Core, GUI, packaging and CI policy tests on the Linux guest for `f31aefd`. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
-| Feature batch | Technical-debt pass with zero new features |
+| Feature batch | The editor-first workspace is complete. [UI-13, implementation and passing CI](https://github.com/VasoliChatGPTOrg/BookProof/issues/3) |
 
 The main Inspector uses themed spacing, margins and CSS preview sizing.
 The docking regression verifies these dimensions in the main and floating

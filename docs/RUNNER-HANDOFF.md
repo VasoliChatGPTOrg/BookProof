@@ -10,8 +10,7 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 Source `f781f5f` passed the strict Release build and 147 Core plus 250 GUI
 checks. See the [debt register](../TECHNICAL-DEBT.md) for outstanding
-architecture and size goals. Each feature gets regression
-coverage and its own push. The next ten-feature checkpoint is 141.
+architecture and size goals. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 141.
 
 ## Verification for agents
 
