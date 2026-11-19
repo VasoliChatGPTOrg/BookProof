@@ -497,9 +497,8 @@ public sealed partial class StudioWindow
         };
         foreach ( var side in Enum.GetValues<BookSide>() )
         {
-            if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
+            if ( CurrentSourceView( side ) is ( _, _, var view ) )
             {
-                var view = State.ViewFor( side, path );
                 preset.Sources[ side ] = new()
                 {
                     Editor = view.Editor ?? EditorView.Design,
@@ -579,14 +578,17 @@ public sealed partial class StudioWindow
         RestoreToolDockState( preset.Docking );
     }
 
+    /// <summary>The loaded book of a side, its current resource and that resource's view state.</summary>
+    private ( Book Book, string Path, DocumentViewState View )? CurrentSourceView( BookSide side ) =>
+        Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path ? ( book, path, State.ViewFor( side, path ) ) : null;
+
     /// <summary>Applies each source's editor and split geometry to its current resource; resources without a document open in Code.</summary>
     private void ApplyLayoutSources( WorkspaceLayoutPreset preset )
     {
         foreach ( var ( side, source ) in preset.Sources )
         {
-            if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
+            if ( CurrentSourceView( side ) is ( var book, var path, var view ) )
             {
-                var view = State.ViewFor( side, path );
                 view.Editor = book.FindDocument( path ) is not null ? source.Editor : EditorView.Code;
                 view.SplitRatio = source.SplitRatio;
                 State.StackedSplits[ side ] = source.Stacked;

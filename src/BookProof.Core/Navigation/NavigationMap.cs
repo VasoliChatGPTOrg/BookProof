@@ -132,10 +132,13 @@ public sealed partial class NavigationMap : IDisposable
 
     private Source? For( BookSide side ) => side == BookSide.Original ? _before : _after;
 
+    /// <summary>The source of the location's side and the rendered model of its document, if both are loaded.</summary>
+    private ( Source Source, DesignDocument Model )? Loaded( DocumentLocation location ) =>
+        For( location.Side ) is { } source && source.Models.TryGetValue( location.Path, out var model ) ? ( source, model ) : null;
+
     public PrintedSourcePage? SourcePageAt( DocumentLocation location )
     {
-        var source = For( location.Side );
-        if ( source is null || !source.Models.TryGetValue( location.Path, out var model ) )
+        if ( Loaded( location ) is not ( var source, var model ) )
             return null;
         if ( location.ElementId is { } id && model.Document.All.Count( e => e.Id == id ) != 1 )
             return null;
@@ -149,8 +152,7 @@ public sealed partial class NavigationMap : IDisposable
 
     public int? ProjectionOffset( DocumentLocation location )
     {
-        var source = For( location.Side );
-        if ( source is null || !source.Models.TryGetValue( location.Path, out var model ) )
+        if ( Loaded( location ) is not ( var source, var model ) )
             return null;
         var target = location.ElementId is { } id ? model.Document.All.Where( e => e.Id == id ).ToArray() : [];
         if ( target.Length > 1 || location.ElementId is not null && target.Length == 0 )
