@@ -1,3 +1,4 @@
+using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
 namespace BookProof.Core;
@@ -160,6 +161,9 @@ public static class SourceNavigation
         return new( start, SourceFormatting.TagEnd( source, start ) - start );
     }
 
+    /// <summary>A raw attribute in tag source; <see cref="HasValue"/> is false for a name without an assignment.</summary>
+    private readonly record struct TagAttribute( string Name, int ValueStart, int ValueEnd, bool HasValue );
+
     private static SourceReference HtmlReference( string source, int caret, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
@@ -173,88 +177,7 @@ public static class SourceNavigation
         {
             ct.ThrowIfCancellationRequested();
             hasBase |= element.LocalName == HtmlTags.Base && element.HasAttribute( MarkupAttributes.Href ) || element.HasAttribute( MarkupAttributes.XmlBase );
-            if ( element.SourceReference?.Position.Index is not { } opening || opening < 0 || opening >= source.Length || source[ opening ] != '<' )
-                continue;
-            var end = SourceFormatting.TagEnd( source, opening );
-            if ( caret < opening || caret > end )
-                continue;
-            var names = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
-            var duplicate = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
-            SourceReference? candidate = null;
-            var index = opening + 1;
-            while ( index < end && !char.IsWhiteSpace( source[ index ] ) && source[ index ] is not ( '>' or '/' ) )
-            {
-                index ++;
-            }
-
-            while ( index < end )
-            {
-                while ( index < end && char.IsWhiteSpace( source[ index ] ) )
-                {
-                    index ++;
-                }
-
-                if ( index >= end || source[ index ] is '>' or '/' )
-                    break;
-                var nameStart = index;
-                while ( index < end && !char.IsWhiteSpace( source[ index ] ) && source[ index ] is not ( '=' or '>' or '/' ) )
-                {
-                    index ++;
-                }
-
-                if ( index == nameStart )
-                {
-                    index ++;
-                    continue;
-                }
-                var name = source[ nameStart .. index ];
-                if ( !names.Add( name ) )
-                {
-                    duplicate.Add( name );
-                }
-
-                while ( index < end && char.IsWhiteSpace( source[ index ] ) )
-                {
-                    index ++;
-                }
-
-                if ( index >= end || source[ index ] != '=' )
-                    continue;
-                index ++;
-                while ( index < end && char.IsWhiteSpace( source[ index ] ) )
-                {
-                    index ++;
-                }
-
-                var quote = index < end && source[ index ] is '\'' or '"' ? source[ index ++ ] : '\0';
-                var start = index;
-                while ( index < end && ( quote != '\0' ? source[ index ] != quote : !char.IsWhiteSpace( source[ index ] ) && source[ index ] != '>' ) )
-                {
-                    index ++;
-                }
-
-                var finish = index;
-                if ( quote != '\0' && index < end )
-                {
-                    index ++;
-                }
-
-                if ( caret >= start && caret <= finish && HtmlGrammar.ResourceReferenceAttributes.Contains( name.Split( ':' ).Last().ToLowerInvariant() ) )
-                {
-                    candidate = new( element.GetAttribute( name.ToLowerInvariant() ) ?? element.GetAttribute( name ) ?? System.Net.WebUtility.HtmlDecode( source[ start .. finish ] ),
-                        new( start, finish - start ),
-                        name );
-                }
-            }
-            if ( candidate is not null )
-            {
-                if ( duplicate.Contains( candidate.Kind ) )
-                {
-                    throw new InvalidDataException( ErrorText.TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference );
-                }
-
-                found = candidate;
-            }
+            found = ReferenceInElement( source, caret, element ) ?? found;
         }
         if ( found is null )
         {
@@ -267,6 +190,102 @@ public static class SourceNavigation
         }
 
         return found;
+    }
+
+    /// <summary>The resource reference whose value holds the caret in this element's start tag; a duplicated attribute is ambiguous.</summary>
+    private static SourceReference? ReferenceInElement( string source, int caret, IElement element )
+    {
+        if ( element.SourceReference?.Position.Index is not { } opening || opening < 0 || opening >= source.Length || source[ opening ] != '<' )
+            return null;
+        var end = SourceFormatting.TagEnd( source, opening );
+        if ( caret < opening || caret > end )
+            return null;
+        var names = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
+        var duplicate = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
+        SourceReference? candidate = null;
+        foreach ( var attribute in TagAttributes( source, opening, end ) )
+        {
+            if ( !names.Add( attribute.Name ) )
+            {
+                duplicate.Add( attribute.Name );
+            }
+
+            if ( attribute.HasValue && caret >= attribute.ValueStart && caret <= attribute.ValueEnd && HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.Name.Split( ':' ).Last().ToLowerInvariant() ) )
+            {
+                var raw = System.Net.WebUtility.HtmlDecode( source[ attribute.ValueStart .. attribute.ValueEnd ] );
+                candidate = new( element.GetAttribute( attribute.Name.ToLowerInvariant() ) ?? element.GetAttribute( attribute.Name ) ?? raw,
+                    new( attribute.ValueStart, attribute.ValueEnd - attribute.ValueStart ),
+                    attribute.Name );
+            }
+        }
+        if ( candidate is not null && duplicate.Contains( candidate.Kind ) )
+        {
+            throw new InvalidDataException( ErrorText.TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference );
+        }
+
+        return candidate;
+    }
+
+    /// <summary>Attributes after the tag name in source order, with quoted or unquoted value bounds.</summary>
+    private static IEnumerable<TagAttribute> TagAttributes( string source, int opening, int end )
+    {
+        var index = opening + 1;
+        while ( index < end && !char.IsWhiteSpace( source[ index ] ) && source[ index ] is not ( '>' or '/' ) )
+        {
+            index ++;
+        }
+
+        while ( index < end )
+        {
+            index = SkipWhiteSpace( source, index, end );
+            if ( index >= end || source[ index ] is '>' or '/' )
+            {
+                yield break;
+            }
+            var nameStart = index;
+            while ( index < end && !char.IsWhiteSpace( source[ index ] ) && source[ index ] is not ( '=' or '>' or '/' ) )
+            {
+                index ++;
+            }
+
+            if ( index == nameStart )
+            {
+                index ++;
+                continue;
+            }
+            var name = source[ nameStart .. index ];
+            index = SkipWhiteSpace( source, index, end );
+            if ( index >= end || source[ index ] != '=' )
+            {
+                yield return new( name, 0, 0, false );
+                continue;
+            }
+            index = SkipWhiteSpace( source, index + 1, end );
+            var quote = index < end && source[ index ] is '\'' or '"' ? source[ index ++ ] : '\0';
+            var valueStart = index;
+            while ( index < end && ( quote != '\0' ? source[ index ] != quote : !char.IsWhiteSpace( source[ index ] ) && source[ index ] != '>' ) )
+            {
+                index ++;
+            }
+
+            var valueEnd = index;
+            if ( quote != '\0' && index < end )
+            {
+                index ++;
+            }
+
+            yield return new( name, valueStart, valueEnd, true );
+        }
+    }
+
+    private static int SkipWhiteSpace( string source, int index, int end )
+    {
+        while ( index < end && char.IsWhiteSpace( source[ index ] ) )
+        {
+            index ++;
+        }
+
+        return index;
     }
 
     private static SourceReference CssReference( string source, int caret, CancellationToken ct )
