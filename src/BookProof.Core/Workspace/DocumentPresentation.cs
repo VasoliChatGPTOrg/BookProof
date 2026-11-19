@@ -1,5 +1,15 @@
 namespace BookProof.Core;
 
+public enum DocumentTypography
+{
+    Book, Proofing
+}
+
+public enum ReadingFont
+{
+    Book, Serif, SansSerif, Monospace
+}
+
 /// <summary>Reading geometry in view pixels; never serialized into book markup or CSS.</summary>
 public sealed class DocumentPresentation
 {
@@ -18,6 +28,8 @@ public sealed class DocumentPresentation
     public double Left { get; set; } = DefaultMargin;
     public double Right { get; set; } = DefaultMargin;
     public bool FitToPane { get; set; } = true;
+    public DocumentTypography Typography { get; set; }
+    public ReadingFont Font { get; set; }
 
     public static DocumentPresentation Normalize( DocumentPresentation? value )
     {
@@ -29,6 +41,8 @@ public sealed class DocumentPresentation
             Width = width,
             Height = height,
             FitToPane = value?.FitToPane ?? true,
+            Typography = value is not null && Enum.IsDefined( value.Typography ) ? value.Typography : DocumentTypography.Book,
+            Font = value is not null && Enum.IsDefined( value.Font ) ? value.Font : ReadingFont.Book,
             Top = Number( value?.Top, 0, height * MaximumMarginFraction, DefaultMargin ),
             Bottom = Number( value?.Bottom, 0, height * MaximumMarginFraction, DefaultMargin ),
             Left = Number( value?.Left, 0, width * MaximumMarginFraction, DefaultMargin ),

@@ -31,6 +31,12 @@ remain draft edits with Undo and stale-context guards.
 
 ### CSS in Design
 
+Document view preferences provides EPUB typography and Neutral proofing. Neutral
+proofing uses consistent text sizing, alignment and screen colors while retaining
+semantic emphasis and heading weight. Reading font selects a serif, sans-serif
+or monospace override independently. These choices and zoom are saved with the
+workspace and apply to the active book source.
+
 Design reads inline and embedded styles and linked stylesheets stored with the
 book. Its native preview applies these computed CSS properties to text blocks.
 

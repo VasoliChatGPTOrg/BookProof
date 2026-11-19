@@ -156,6 +156,12 @@
   <data name="Book" xml:space="preserve">
     <value>Book</value>
   </data>
+  <data name="BookFont" xml:space="preserve">
+    <value>Book font</value>
+  </data>
+  <data name="BookTypography" xml:space="preserve">
+    <value>EPUB typography</value>
+  </data>
   <data name="Book2" xml:space="preserve">
     <value>{0} book {1}{2}</value>
   </data>
@@ -2084,6 +2090,18 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="ReadingPosition" xml:space="preserve">
     <value>Reading {0}</value>
+  </data>
+  <data name="ReadingFont" xml:space="preserve">
+    <value>Reading font</value>
+  </data>
+  <data name="ProofingTypography" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="NeutralProofingTypography" xml:space="preserve">
+    <value>Neutral proofing</value>
+  </data>
+  <data name="MonospaceFontFamily" xml:space="preserve">
+    <value>Monospace</value>
   </data>
   <data name="ReadingTheLanguageTarget" xml:space="preserve">
     <value>Reading the language target…</value>

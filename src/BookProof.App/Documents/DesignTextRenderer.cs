@@ -3,7 +3,7 @@ using Avalonia.Controls.Documents;
 
 namespace BookProof.App.Documents;
 
-internal sealed class DesignTextRenderer( Control theme, BookSide side, bool darkPaper, Comparison? comparison )
+internal sealed class DesignTextRenderer( Control theme, BookSide side, bool darkPaper, Comparison? comparison, DocumentPresentation presentation )
 {
     private readonly TextProjection? _projection = side == BookSide.Original ? comparison?.Before : comparison?.After;
     private readonly ( int Start, int End )[] _changes = comparison?.Changes.Select( change => side == BookSide.Original
@@ -21,14 +21,21 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     internal SelectableTextBlock? CreateBlock( DesignDocument model, IElement element, double zoom )
     {
         var css = model.Formatting( element );
-        string? Value( string property ) => css.GetValueOrDefault( property );
-        if ( CssProperties.HidesContent( Value( CssProperties.Display ), Value( CssProperties.Visibility ) ) )
+        if ( CssProperties.HidesContent( css.GetValueOrDefault( CssProperties.Display ), css.GetValueOrDefault( CssProperties.Visibility ) ) )
             return null;
 
+        var proofing = presentation.Typography == DocumentTypography.Proofing;
+        string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
         var fontSize = StylePresentation.Length( Value( CssProperties.FontSize ), StylePresentation.DefaultFontSize );
         return new SelectableTextBlock
         {
-            FontFamily = StylePresentation.Font( Value( CssProperties.FontFamily ) ),
+            FontFamily = presentation.Font switch
+            {
+                ReadingFont.Serif => StudioControls.Serif,
+                ReadingFont.SansSerif => FontFamily.Default,
+                ReadingFont.Monospace => StudioControls.Mono,
+                _ => StylePresentation.Font( Value( CssProperties.FontFamily ) )
+            },
             FontSize = Math.Max( 1, fontSize * zoom ),
             LineHeight = StylePresentation.LineHeight( Value( CssProperties.LineHeight ), fontSize ) * zoom,
             TextWrapping = TextWrapping.Wrap,
@@ -36,7 +43,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             Background = darkPaper ? Brushes.Transparent : StylePresentation.Brush( Value( CssProperties.BackgroundColor ) ),
             TextAlignment = StylePresentation.Alignment( Value( CssProperties.TextAlign ) ),
             TextDecorations = StylePresentation.Decorations( Value( CssProperties.TextDecoration ) ),
-            FontWeight = StylePresentation.Weight( Value( CssProperties.FontWeight ) ),
+            FontWeight = proofing && HtmlGrammar.Headings.Contains( element.LocalName ) ? FontWeight.Bold : StylePresentation.Weight( Value( CssProperties.FontWeight ) ),
             FontStyle = StylePresentation.Slant( Value( CssProperties.FontStyle ) )
         };
     }

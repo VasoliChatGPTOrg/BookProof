@@ -5,6 +5,41 @@ internal sealed partial class GuiSuite
 {
     private void DesignStructure()
     {
+        Test( "Neutral proofing and reading fonts preserve the book typography and draft",
+            () =>
+        {
+            const string path = "book.xhtml";
+            const string markup = """<p id="proofing-text" style="font-size: 30px; color: #345678; text-align: right">Proofing <em>emphasis</em></p>""";
+            var book = NavigationBook();
+            var source = book.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
+            Pump( book.ReplaceDocumentSourceAsync( path, source ) );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var buffer = studio.Session.Open( BookSide.Revision, path );
+
+            SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
+                .Single( paragraph => paragraph.Tag is DocumentLocation { ElementId: "proofing-text" } );
+            Check( Paragraph() is { FontSize: 30, TextAlignment: TextAlignment.Right }, "EPUB typography did not reach Design" );
+            studio.DialogAnswers.Presentation = ( paper, zoom ) =>
+            {
+                paper.Typography = DocumentTypography.Proofing;
+                paper.Font = ReadingFont.Monospace;
+                return Task.FromResult<PresentationChoice?>( new( paper, 1.25 ) );
+            };
+            Execute( studio, "document-view-preferences" );
+            var proofing = Paragraph();
+            Check( proofing.FontSize == StylePresentation.DefaultFontSize * 1.25, "Neutral proofing used the book font size" );
+            Check( proofing.TextAlignment == TextAlignment.Left, "Neutral proofing retained book alignment" );
+            Check( proofing.FontFamily == StudioControls.Mono, "The reading font override was ignored" );
+            Check( proofing.Inlines!.OfType<Run>().Any( run => run.Text == "emphasis" && run.FontStyle == FontStyle.Italic ) );
+            Check( buffer.Draft == source && !buffer.Modified, "Reading preferences changed the draft" );
+
+            Execute( studio, "reset-document-view" );
+            Check( Paragraph() is { FontSize: 30, TextAlignment: TextAlignment.Right }, "Reset did not restore EPUB typography" );
+            Check( studio.State.PresentationFor( BookSide.Revision ).Font == ReadingFont.Book );
+            studio.CloseTestSession();
+        } );
+
         Test( "Design renders lists table spans quotations notes and local images while preserving media source",
             () =>
         {

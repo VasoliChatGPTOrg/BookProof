@@ -15,11 +15,17 @@ internal sealed partial class GuiSuite
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             Find<NumericUpDown>( dialog, "PresentationLeft" ).Value = 500;
+            var typography = Find<ComboBox>( dialog, "PresentationTypography" );
+            typography.SelectedItem = typography.Items.OfType<ViewChoice<DocumentTypography>>().Single( item => item.Value == DocumentTypography.Proofing );
+            var font = Find<ComboBox>( dialog, "PresentationFont" );
+            font.SelectedItem = font.Items.OfType<ViewChoice<ReadingFont>>().Single( item => item.Value == ReadingFont.Monospace );
             Dispatcher.UIThread.RunJobs();
             Check( !Find<Button>( dialog, "PresentationApply" ).IsEnabled );
             Find<Button>( dialog, "PresentationReset" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Check( Find<NumericUpDown>( dialog, "PresentationWidth" ).Value == 740 && Find<NumericUpDown>( dialog, "PresentationZoom" ).Value == 100 && Find<CheckBox>( dialog, "PresentationFit" ).IsChecked == true );
+            Check( typography.SelectedItem is ViewChoice<DocumentTypography> { Value: DocumentTypography.Book } );
+            Check( font.SelectedItem is ViewChoice<ReadingFont> { Value: ReadingFont.Book } );
             Check( paper.Width == 960 && paper.Left == 40 && !paper.FitToPane );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
@@ -739,7 +745,9 @@ internal sealed partial class GuiSuite
                 Bottom = 60,
                 Left = 70,
                 Right = 80,
-                FitToPane = false
+                FitToPane = false,
+                Typography = DocumentTypography.Proofing,
+                Font = ReadingFont.Monospace
             }, 1.4 ) );
             Execute( studio, "document-view-preferences", "ruler", "paper-theme", "theme-dark", "entire-epub", "continuous" );
             var after = Path.Combine( temp, "after-presentation.epub" );
@@ -752,6 +760,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( projectPath ) );
             Pump( studio.LoadProjectLiveAsync( projectPath ) );
             Check( studio.State.DarkPaper && studio.State.ShowRuler && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
+            Check( studio.State.PresentationFor( BookSide.Revision ) is { Typography: DocumentTypography.Proofing, Font: ReadingFont.Monospace } );
             Check( baseline.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             Execute( studio, "theme-system", "theme-light" );
             studio.CloseTestSession();

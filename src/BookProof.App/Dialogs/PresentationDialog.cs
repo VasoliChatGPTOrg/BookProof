@@ -11,6 +11,8 @@ internal sealed class PresentationDialog : StudioDialog
 
     private readonly Dictionary<string, NumericUpDown> _fields = [];
     private readonly CheckBox _fit;
+    private readonly ComboBox _typography;
+    private readonly ComboBox _font;
     private readonly TextBlock _error;
     private readonly Button _apply;
 
@@ -25,6 +27,15 @@ internal sealed class PresentationDialog : StudioDialog
         };
         form.Children.Add( DialogTitle( UiText.DocumentViewPreferences2, large: true ) );
         form.Children.Add( WrappedText( UiText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry ) );
+        _typography = Register( "PresentationTypography", StudioControls.Choice( UiText.ProofingTypography,
+            new ViewChoice<DocumentTypography>( DocumentTypography.Book, UiText.BookTypography ),
+            new ViewChoice<DocumentTypography>( DocumentTypography.Proofing, UiText.NeutralProofingTypography ) ) );
+        _font = Register( "PresentationFont", StudioControls.Choice( UiText.ReadingFont,
+            new ViewChoice<ReadingFont>( ReadingFont.Book, UiText.BookFont ),
+            new ViewChoice<ReadingFont>( ReadingFont.Serif, UiText.SerifFontFamily ),
+            new ViewChoice<ReadingFont>( ReadingFont.SansSerif, UiText.SansFontFamily ),
+            new ViewChoice<ReadingFont>( ReadingFont.Monospace, UiText.MonospaceFontFamily ) ) );
+        form.Children.Add( Pair( UiText.ProofingTypography, _typography, UiText.ReadingFont, _font ) );
         form.Children.Add( Pair( UiText.PaperWidth,
             Number( nameof( DocumentPresentation.Width ), UiText.PaperWidth, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth ),
             UiText.PaperHeight,
@@ -113,7 +124,9 @@ internal sealed class PresentationDialog : StudioDialog
         Bottom = Value( nameof( DocumentPresentation.Bottom ) ),
         Left = Value( nameof( DocumentPresentation.Left ) ),
         Right = Value( nameof( DocumentPresentation.Right ) ),
-        FitToPane = _fit.IsChecked == true
+        FitToPane = _fit.IsChecked == true,
+        Typography = ( ( ViewChoice<DocumentTypography> ) _typography.SelectedItem! ).Value,
+        Font = ( ( ViewChoice<ReadingFont> ) _font.SelectedItem! ).Value
     },
         Value( ZoomField ) / DocumentViewState.PercentScale );
 
@@ -135,6 +148,8 @@ internal sealed class PresentationDialog : StudioDialog
         }
 
         _fit.IsChecked = paper.FitToPane;
+        _typography.SelectedItem = _typography.Items.OfType<ViewChoice<DocumentTypography>>().Single( choice => choice.Value == paper.Typography );
+        _font.SelectedItem = _font.Items.OfType<ViewChoice<ReadingFont>>().Single( choice => choice.Value == paper.Font );
         Validate();
     }
 

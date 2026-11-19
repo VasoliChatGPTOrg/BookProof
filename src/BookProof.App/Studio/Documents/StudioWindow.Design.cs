@@ -12,11 +12,12 @@ public sealed partial class StudioWindow
     {
         var ( side, firstPath ) = ( buffers[ 0 ].Side, buffers[ 0 ].Path );
         var pane = Views[ side ];
-        var renderer = new DesignTextRenderer( this, side, State.DarkPaper, State.Mode == WorkMode.Compare ? _liveComparison : null );
+        var presentation = State.PresentationFor( side );
+        var renderer = new DesignTextRenderer( this, side, State.DarkPaper, State.Mode == WorkMode.Compare ? _liveComparison : null, presentation );
         var flow = new DocumentFlowPanel
         {
             Flow = State.Flow,
-            Presentation = State.PresentationFor( side ),
+            Presentation = presentation,
             Paper = renderer.Paper,
             Edge = renderer.Edge,
             Ink = renderer.Ink
