@@ -123,9 +123,9 @@ public sealed partial class StudioWindow
 
     private Control BuildStyleGallery()
     {
-        var gallery = _styleGalleryControl = Named( "StudioStyleGallery", new ContentControl() );
-        gallery.Content = StyleGalleryContent( BookStyles.Defaults );
-        return gallery;
+        _styleGalleryControl = Named( "StudioStyleGallery", new ContentControl() );
+        ReplaceStyleGallery( BookStyles.Defaults );
+        return _styleGalleryControl;
     }
 
     private Menu PanelMenu() => Menu( UiText.Panels,

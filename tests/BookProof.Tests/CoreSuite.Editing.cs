@@ -396,6 +396,43 @@ internal sealed partial class CoreSuite
             }
             Check( rejected && buffer.Draft.Contains( "Pending text" ) && !session.CanUndo );
         } );
+        await Test( "Default style identity follows catalog tags and created styles stay managed and replaceable",
+            async () =>
+        {
+            foreach ( var style in BookStyles.Defaults.Where( style => style.Id != "subtitle" ) )
+            {
+                Check( BookStyles.DefaultIdFor( style.Tag! ) == style.Id, style.Id + " was not the default for " + style.Tag );
+            }
+
+            Check( BookStyles.DefaultIdFor( HtmlTags.Paragraph ) == "body" && BookStyles.DefaultIdFor( HtmlTags.Heading3 ) == "heading-3" && BookStyles.DefaultIdFor( HtmlTags.Blockquote ) == "quote",
+                "Persisted default style identifiers changed" );
+            Check( BookStyles.DefaultIdFor( HtmlTags.ListItem ) == BookStyles.BodyId && BookStyles.DefaultIdFor( HtmlTags.TableCell ) == BookStyles.BodyId );
+            var quote = BookStyles.Defaults.Single( style => style.Id == BookStyles.QuoteId );
+            var created = BookStyles.CreateUserStyle( quote, "Izdvojeni citat" );
+            var sibling = BookStyles.CreateUserStyle( quote, "Izdvojeni citat" );
+            Check( created.Id != sibling.Id && created.ClassName != sibling.ClassName && created.Tag == HtmlTags.Blockquote && created.Name == "Izdvojeni citat" );
+            Check( BookStyles.Defaults.All( style => style.Id != created.Id && style.ClassName != created.ClassName ) );
+            created.Properties[ CssProperties.Color ] = "#334455";
+            Check( !quote.Properties.ContainsKey( CssProperties.Color ), "Created style shared the template declarations" );
+            Check( BookStyles.CreateUserStyle( quote with
+            {
+                Tag = null
+            }, "Bez oznake" ).Tag == HtmlTags.Paragraph );
+            BookStyles.Validate( created );
+
+            var session = new EditingSession( new ReviewProject
+            {
+                After = await Sample( "revision.epub" )
+            } );
+            await session.ModifyStyleAsync( created );
+            Check( BookStyles.Catalog( session.Project.After! ).Single( style => style.Id == created.Id ).Properties[ CssProperties.Color ] == "#334455" );
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            await session.ApplyStyleAsync( new( BookSide.Revision, buffer.Path, 1, buffer.Revision ), created.Id );
+            Check( buffer.Draft.Contains( created.ClassName, StringComparison.Ordinal ) && buffer.Draft.Contains( "<blockquote", StringComparison.Ordinal ) );
+            await session.ApplyStyleAsync( new( BookSide.Revision, buffer.Path, 1, buffer.Revision ), BookStyles.BodyId );
+            Check( !buffer.Draft.Contains( created.ClassName, StringComparison.Ordinal ) && buffer.Draft.Contains( "bp-body", StringComparison.Ordinal ),
+                "Replacing a created style left its managed class behind" );
+        } );
         await Test( "Imported paragraph styles keep common CSS specificity and legacy catalogs migrate safely",
             async () =>
         {

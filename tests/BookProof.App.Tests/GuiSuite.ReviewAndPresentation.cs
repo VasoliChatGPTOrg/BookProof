@@ -1,3 +1,5 @@
+using Avalonia.LogicalTree;
+
 internal sealed partial class GuiSuite
 {
     private void ReviewAndPresentation()
@@ -483,6 +485,60 @@ internal sealed partial class GuiSuite
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( homeCaptures, "home-styles.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
             }
 
+            studio.CloseTestSession();
+        } );
+
+        Test( "Named style gallery, editor and inspector share CSS presentation and caption-independent choices",
+            () =>
+        {
+            var heavy = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
+            heavy.Properties[ CssProperties.FontWeight ] = "700";
+            heavy.Properties[ CssProperties.FontStyle ] = "oblique";
+            var dialog = new StyleEditorDialog( heavy );
+            dialog.Show();
+            Dispatcher.UIThread.RunJobs();
+            var preview = Find<TextBlock>( dialog, "StyleVisualPreview" );
+            Check( preview.FontWeight == Avalonia.Media.FontWeight.Bold && preview.FontStyle == Avalonia.Media.FontStyle.Italic, "Editor preview ignored numeric weight or oblique slant" );
+            var tag = Find<ComboBox>( dialog, "StyleTag" );
+            Check( tag.SelectedItem?.ToString() == HtmlTags.Paragraph && tag.Items[ 0 ]?.ToString() == UiText.KeepExistingTag );
+            Check( tag.Items.Skip( 1 ).Select( item => item?.ToString() ).SequenceEqual( HtmlGrammar.StyleBlocks ), "Tag choices diverged from the validated style blocks" );
+            tag.SelectedIndex = 0;
+            Dispatcher.UIThread.RunJobs();
+            Check( dialog.Candidate is { Tag: null } );
+            var slant = dialog.GetVisualDescendants().OfType<ComboBox>().Single( box => box.Items.Any( item => item?.ToString() == "oblique" ) );
+            Check( slant.SelectedItem?.ToString() == "oblique" && slant.Items[ 0 ]?.ToString() == UiText.Inherit );
+            slant.SelectedIndex = 0;
+            Dispatcher.UIThread.RunJobs();
+            Check( Find<TextBox>( dialog, "Style-" + CssProperties.FontStyle ).Text == "" && dialog.Candidate is { } inherited && !inherited.Properties.ContainsKey( CssProperties.FontStyle ),
+                "The inherit choice did not remove the declaration" );
+            dialog.Close();
+
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            studio.SelectParagraph( buffer, 1 );
+            Dispatcher.UIThread.RunJobs();
+            Check( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.EndsWith( UiText.NoNamedClassSuffix, StringComparison.Ordinal ) );
+            Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == UiText.Inherited && Find<TextBlock>( studio, "StudioParagraphSpacing" ).Text == "1.5" );
+            studio.StyleDialogOverride = _ => Task.FromResult<NamedStyle?>( heavy );
+            Execute( studio, "modify-style" );
+            var cards = studio.Commands[ "select-style:" + BookStyles.BodyId ].OfType<Button>().ToArray();
+            var gallery = ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().ToHashSet();
+            Check( cards.Length == 1 && studio.Commands[ "apply-style-choice" ].All( gallery.Contains ), "Replaced gallery controls stayed registered as commands" );
+            Check( cards.All( card => ( ( StackPanel ) card.Content! ).Children.OfType<TextBlock>().First() is { FontWeight: var weight, FontStyle: var style } && weight == Avalonia.Media.FontWeight.Bold && style == Avalonia.Media.FontStyle.Italic ),
+                "Gallery specimen ignored numeric weight or oblique slant" );
+            Execute( studio, "select-style:" + BookStyles.BodyId );
+            Check( !Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.Contains( UiText.NoNamedClassSuffix, StringComparison.Ordinal ) );
+            Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == heavy.Properties[ CssProperties.FontFamily ] );
+            NamedStyle? offered = null;
+            studio.StyleDialogOverride = style =>
+            {
+                offered = style;
+                return Task.FromResult<NamedStyle?>( null );
+            };
+            Execute( studio, "new-style" );
+            Check( offered is { } created && created.Name == UiText.NewStyle && created.Tag == HtmlTags.Paragraph && BookStyles.Catalog( studio.Session.Project.After! ).All( existing => existing.Id != created.Id && existing.ClassName != created.ClassName ),
+                "New style did not start from a unique localized managed copy" );
             studio.CloseTestSession();
         } );
 
