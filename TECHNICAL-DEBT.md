@@ -44,6 +44,20 @@ with the owner extracted for it, and let that owner register its commands
 through a small module contract that the window enumerates from the
 composition root.
 
+Closing plan, one extracted owner with tests per area; the window then only
+coordinates owners. Each step is marked when its commit passes GitHub:
+
+| Step | Owner to extract | State |
+| --- | --- | --- |
+| Core | `SourceBuffer` in its own file and the undo/redo snapshot history out of `EditingSession` | Open |
+| PDF | Fit-width, fit-page and manual zoom policy out of the window | Open |
+| Shell | Region hit-testing and floating windows out of `DockWorkspace` | Open |
+| Navigation | Sync target choice and mapping out of `SynchronizeAsync` | Open |
+| Files | Save, export and replacement availability and blocking-issue rules | Open |
+| Review | Find result rows and status composition | Open |
+| Editing | Code context menu construction and enabling | Open |
+| Documents | Named stages for the context update fan-out | Open |
+
 | Area | Files | Open coupling |
 | --- | --- | --- |
 | Documents | [Live](src/BookProof.App/Studio/Documents/StudioWindow.Live.cs), [Design](src/BookProof.App/Studio/Documents/StudioWindow.Design.cs), [DocumentTabs](src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs), [Reading](src/BookProof.App/Studio/Documents/StudioWindow.Reading.cs), [SourceColumns](src/BookProof.App/Studio/Documents/StudioWindow.SourceColumns.cs), [Context](src/BookProof.App/Studio/Documents/StudioWindow.Context.cs) | Refresh, Code surfaces and Design rendering depend on the window. One context update fans out into headers, tabs, diagnostics, history, search, zoom, sync and position work. |
