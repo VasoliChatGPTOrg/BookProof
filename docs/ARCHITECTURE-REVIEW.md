@@ -16,18 +16,19 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 | Application metric | Original `9c505b3` | Target baseline `b83bfb6` | Current |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 216,843 | 224,341 |
-| C# syntax tokens | 159,342 | 185,423 | 188,457 |
-| Nonblank source/data lines | 10,537 | 29,038 | 30,071 |
+| Syntax tokens | 162,485 | 216,843 | 224,699 |
+| C# syntax tokens | 159,342 | 185,423 | 188,815 |
+| Nonblank source/data lines | 10,537 | 29,038 | 30,155 |
 | Tokens per nonblank line | 15.42 | 7.47 | 7.47 |
 | 95th percentile tokens per code line | 46 | 24 | 23 |
-| Code lines above 40 tokens | 769 | 177 | 175 |
+| Code lines above 40 tokens | 769 | 177 | 173 |
 
 The size target is at most 173,474 syntax tokens, 20% below the
 `b83bfb6` measurement. Compared with `8e6b107`, typed tab identities,
 confirmation choices, command placement verification, PDF request
-cancellation and session-owned PDF annotations, options and review state
-added 749 C# and 19 resource tokens, 768 in total, and 169 nonblank lines. Rerun
+cancellation, session-owned PDF annotations, options, review state and scan
+replacement, named language tag rules and the split language dialog added
+1,107 C# and 19 resource tokens, 1,126 in total, and 253 nonblank lines. Rerun
 `python3 scripts/measure_codebase.py --baseline 8e6b107` to reproduce the
 pass comparison.
 [CLEANUP.md](CLEANUP.md)

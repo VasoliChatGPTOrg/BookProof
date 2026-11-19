@@ -3,7 +3,7 @@
 | Item | Current state |
 |---|---|
 | Features | 131 of 191 completed. 60 remain. Next full feature checkpoint 141. |
-| Verified source | `801f8b8` |
+| Verified source | `b842f5e` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
 | Tests | 147 Core, 249 GUI, four packaging and 25 CI policy, measurement and style checks passed |
@@ -26,7 +26,9 @@ addressed: in-flight PDF page requests cancel when their source retires, and
 the remaining owner-thread serialization, native render and atomic write
 boundaries are deliberate. TD-09 is reduced further: the session owns every
 PDF rectangle, verification, calibration, page offset, comparison option
-and review-state change.
+and review-state change, and replaces the scan and moves its page. TD-14
+is reduced: language tags are read through named BCP 47 subtag rules and the
+language dialog constructor is split by responsibility.
 
 TD-07 is addressed: dialog, PDF, panel, dock, workspace and preview
 geometry lives in StudioLayout, and skin-role regressions cover dialogs,

@@ -2,7 +2,7 @@
 
 ## Current status
 
-Verified source `801f8b8`. This register lists only open debt. Resolved items
+Verified source `b842f5e`. This register lists only open debt. Resolved items
 and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
@@ -13,10 +13,10 @@ open. TD-02 through TD-08, TD-10, TD-11 and TD-15 are resolved.
 | ID | Status | Remaining work |
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,444 nonblank lines. |
-| TD-09 | Reduced | Live DOM, the settable books, scan bytes, scan page and validation profile on ReviewProject, and the mutable persisted workspace records remain. |
+| TD-09 | Reduced | Live DOM, the settable books and validation profile on ReviewProject, and the mutable persisted workspace records remain. |
 | TD-12 | Reduced | Full visual sign-off against M08 needs a person; four dark captures still differ by 2 to 79 pixels per image. |
-| TD-13 | Open | 224,341 application syntax tokens at `801f8b8` against the target of at most 173,474, so 50,867 must be removed. |
-| TD-14 | Reduced | Several long methods still combine grammar branches or construction steps that named parts would explain. |
+| TD-13 | Open | 224,699 application syntax tokens at `b842f5e` against the target of at most 173,474, so 51,225 must be removed. |
+| TD-14 | Reduced | Four long Core methods still combine several grammar or comparison cases, and most Core files share one namespace. |
 
 ## Open findings
 
@@ -48,7 +48,7 @@ model would retain the same coupling. The longest window methods are
 | Finding | Files |
 | --- | --- |
 | `ContentDocument.Dom` is a live, publicly mutable DOM. Native mutation is detected through the document mutation version, but callers are not forced through an explicit edit boundary. | [ContentDocument](src/BookProof.Core/Books/ContentDocument.cs), [Book](src/BookProof.Core/Books/Book.cs), [SourceEditing](src/BookProof.Core/Editing/SourceEditing.cs) |
-| `ReviewProject` still exposes settable books, scan bytes, scan name, scan page and validation profile. Session-owned state should change through EditingSession like options, mapping, rectangles, verifications and review state already do. | [ReviewProject](src/BookProof.Core/Review/ReviewProject.cs), [StudioWindow.Pdf](src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs) |
+| `ReviewProject` still exposes settable books and validation profile. Session-owned state should change through EditingSession like the scan, options, mapping, rectangles, verifications and review state already do. Tests also build standalone projects by assigning books after construction. | [ReviewProject](src/BookProof.Core/Review/ReviewProject.cs), [EditingSession](src/BookProof.Core/Editing/EditingSession.cs) |
 | Persisted workspace records are mutable classes with public collections, shared by runtime workflow and serialization. Keep saved values stable when separating them. | [WorkspaceState](src/BookProof.Core/Workspace/WorkspaceState.cs), [WorkspaceLayouts](src/BookProof.Core/Workspace/WorkspaceLayouts.cs), [WorkspaceDocking](src/BookProof.Core/Workspace/WorkspaceDocking.cs), [DocumentPresentation](src/BookProof.Core/Workspace/DocumentPresentation.cs), [WorkspacePersistence](src/BookProof.Core/Workspace/WorkspacePersistence.cs) |
 | Validation results reference mutable book instances. | [ValidationState](src/BookProof.Core/Review/ValidationState.cs) |
 
@@ -74,7 +74,5 @@ to resources and minification do not count. Reproduce with
 
 | Finding | Location |
 | --- | --- |
-| `Normalize` (105 lines) handles all BCP 47 subtags in one method. Named grammar subrules should carry the structure while preserving invariant token values. | [LanguageTag](src/BookProof.Core/Editing/LanguageTag.cs) |
-| The dialog constructor (171 lines) mixes choice data, control creation, validation and callbacks. | [LanguageDialog](src/BookProof.App/Dialogs/LanguageDialog.cs) |
 | `Suggest` (206 lines), `Analyze` (151), `CompareSemantics` (128) and `HtmlReference` (108) combine several grammar or comparison cases each. | [SourceCompletion](src/BookProof.Core/Source/SourceCompletion.cs), [SourceLayout](src/BookProof.Core/Source/SourceLayout.cs), [Inspector.Comparison](src/BookProof.Core/Review/Inspection/Inspector.Comparison.cs), [SourceNavigation](src/BookProof.Core/Source/SourceNavigation.cs) |
 | Core folders are grouped physically, but 60 Core files share the `BookProof.Core` namespace; only Markup and Localization have their own. | [src/BookProof.Core](src/BookProof.Core) |
