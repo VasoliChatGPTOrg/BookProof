@@ -7,16 +7,14 @@ and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
 
-Three items remain: TD-01 and the composition finding TD-16 are reduced, and
-the size target TD-13 is open. TD-02 through TD-12, TD-14 and TD-15 are
-resolved; TD-12 is accepted as resolved with its visual sign-off left to a
-later review by a person.
+Two items remain: TD-01 is reduced and the size target TD-13 is open. TD-02
+through TD-12 and TD-14 through TD-16 are resolved; TD-12 is accepted as
+resolved with its visual sign-off left to a later review by a person.
 
 | ID | Status | Remaining work |
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,305 nonblank lines; no window method exceeds 81 nonblank lines. |
 | TD-13 | Open | 227,853 application syntax tokens at `f781f5f` against the target of at most 173,474, so 54,379 must be removed. |
-| TD-16 | Addressed, verification pending | Pickers, writers, confirmation choices, editor dialogs and appearance settings are injected; the window has no override delegates and no settable static state is left. |
 
 ## Open findings
 
@@ -77,24 +75,3 @@ count. Measure actual removal of duplicated behavior, simpler branches and
 methods split along responsibility boundaries; identifier length, moving data
 to resources and minification do not count. Reproduce with
 `python3 scripts/measure_codebase.py --baseline b83bfb6`.
-
-### TD-16 Services bypass the composition root
-
-`Startup/StudioRuntime.cs` composes options, analysis, search, the PDF page
-cache, workspace files, workspace storage, confirmation choices and editor
-dialogs for one workspace; `StudioWindow` receives the whole runtime and
-copies its services. `IWorkspaceStorage` owns the open and save pickers and
-the project, EPUB and report writers, `IStudioChoices` asks the
-unsaved-project, close-document and PDF replacement decisions, and
-`IStudioDialogs` shows the cleanup, tag, language, line, source view,
-presentation, style and PDF region editors, each with the requesting window as
-owner. The test suite registers scripted substitutes through
-`StudioRuntime.Create( configure: … )` and `App.CreateMainWindow`, so all
-seventeen override delegates and their call-site branches are gone.
-
-`StudioAppearance` is a runtime service bound to one settings path. The
-application's requested theme variant is the only copy of the current
-preference, so every workspace reads and changes the same application-wide
-theme without a second static copy, and tests receive a per-test settings path
-through the scripted registration instead of rewriting a static property.
-Remove this entry once GitHub verifies the change.
