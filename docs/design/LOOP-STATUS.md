@@ -21,8 +21,10 @@ during saving, and reopening workspaces with and without a PDF.
 TD-02 is addressed: workspace tabs are selected by identity, confirmation
 prompts return typed choices, and window construction verifies that every
 catalog entry and placed command control has a handler, with placeholders
-for unimplemented features listed once as pending placements. TD-04 now
-cancels in-flight PDF page requests when their source retires.
+for unimplemented features listed once as pending placements. TD-04 is
+addressed: in-flight PDF page requests cancel when their source retires, and
+the remaining owner-thread serialization, native render and atomic write
+boundaries are deliberate.
 
 TD-07 is addressed: dialog, PDF, panel, dock, workspace and preview
 geometry lives in StudioLayout, and skin-role regressions cover dialogs,

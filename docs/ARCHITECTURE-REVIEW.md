@@ -31,7 +31,7 @@ nonblank lines. Rerun `python3 scripts/measure_codebase.py --baseline 8e6b107`
 to reproduce the pass comparison.
 [CLEANUP.md](CLEANUP.md)
 
-The remaining risks include owner-thread DOM capture, the uninterruptible
-native PDF render that keeps its worker slot after cancellation, live DOM
-and workspace compatibility APIs, and coordination across the desktop shell. [Debt register](../TECHNICAL-DEBT.md) ·
+Owner-thread DOM serialization and the uninterruptible native PDF render
+are deliberate boundaries. The remaining risks include live DOM and
+workspace compatibility APIs and coordination across the desktop shell. [Debt register](../TECHNICAL-DEBT.md) ·
 [Verification](design/LOOP-STATUS.md)
