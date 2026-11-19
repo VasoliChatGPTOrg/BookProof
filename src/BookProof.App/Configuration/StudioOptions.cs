@@ -7,8 +7,17 @@ internal sealed class StudioOptions
     public StudioWindowOptions Window { get; init; } = new();
     public OperationTimingOptions Timing { get; init; } = new();
     public PdfCacheOptions Pdf { get; init; } = new();
+    public DesignViewOptions Design { get; init; } = new();
 
-    internal bool IsValid => Window.IsValid && Timing.IsValid && Pdf.IsValid;
+    internal bool IsValid => Window.IsValid && Timing.IsValid && Pdf.IsValid && Design.IsValid;
+}
+
+internal sealed class DesignViewOptions
+{
+    public int VirtualizationThreshold { get; init; } = 200;
+    public double OverscanViewports { get; init; } = 1;
+
+    internal bool IsValid => VirtualizationThreshold > 0 && double.IsFinite( OverscanViewports ) && OverscanViewports >= 0;
 }
 
 internal sealed class StudioWindowOptions

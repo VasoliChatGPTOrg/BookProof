@@ -18,12 +18,8 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
 
     private IBrush PaperBrush( string role ) => ( IBrush ) theme.FindResource( $"Studio.Document.{( darkPaper ? "Dark" : "Light" )}{role}" )!;
 
-    internal SelectableTextBlock? CreateBlock( DesignDocument model, IElement element, double zoom )
+    internal SelectableTextBlock CreateBlock( IReadOnlyDictionary<string, string> css, IElement element, double zoom )
     {
-        var css = model.Formatting( element );
-        if ( CssProperties.HidesContent( css.GetValueOrDefault( CssProperties.Display ), css.GetValueOrDefault( CssProperties.Visibility ) ) )
-            return null;
-
         var proofing = presentation.Typography == DocumentTypography.Proofing;
         string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
         var fontSize = StylePresentation.Length( Value( CssProperties.FontSize ), StylePresentation.DefaultFontSize );

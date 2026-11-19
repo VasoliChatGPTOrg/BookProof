@@ -97,7 +97,8 @@ internal sealed class BookPaneViews
     private readonly HashSet<RenderedDesignDocument> _designDocuments = [];
 
     internal IEnumerable<( ( string Path, int Index ) Key, Control Value )> DesignBlocks => _currentDesign
-        .SelectMany( entry => entry.Value.Blocks.Select( block => ( ( entry.Key, block.Key ), block.Value ) ) );
+        .SelectMany( entry => entry.Value.Blocks.Select( block => ( ( entry.Key, block.Key ),
+            block.Value is DeferredDesignParagraph { Child: { } child } ? child : block.Value ) ) );
 
     private readonly Dictionary<SourceBuffer, ( int Revision, DesignDocument Model )> _sourceModels = [];
     private readonly List<Action> _cleanup = [];
@@ -145,6 +146,15 @@ internal sealed class BookPaneViews
     internal bool TryGetDesignBlock( ( string Path, int Index ) location, [ NotNullWhen( true ) ] out Control? block )
     {
         block = _currentDesign.GetValueOrDefault( location.Path )?.Blocks.GetValueOrDefault( location.Index );
+        if ( block is DeferredDesignParagraph deferred )
+        {
+            var unloaded = deferred.Child is null;
+            block = deferred.Realize();
+            if ( unloaded )
+            {
+                deferred.UpdateLayout();
+            }
+        }
         return block is not null;
     }
 

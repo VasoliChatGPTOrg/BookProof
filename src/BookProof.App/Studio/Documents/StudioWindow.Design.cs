@@ -32,9 +32,10 @@ public sealed partial class StudioWindow
                 pane.ReleaseDesign( document );
             }
         };
+        var virtualize = documents.Sum( document => document.Model.Blocks.Count ) >= Options.Design.VirtualizationThreshold;
         foreach ( var document in documents )
         {
-            PopulateDesignDocument( flow, renderer, document, split );
+            PopulateDesignDocument( flow, renderer, document, split, virtualize );
         }
 
         var scroll = new ScrollViewer
@@ -48,6 +49,11 @@ public sealed partial class StudioWindow
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         pane.DesignScroll = scroll;
+        if ( flow.DeferredBlocks.Count > 0 )
+        {
+            var viewport = new DesignViewport( flow, scroll, Options.Design.OverscanViewports );
+            Views.Register( viewport.Dispose );
+        }
 
         if ( !State.ShowRuler )
             return scroll;
@@ -64,7 +70,7 @@ public sealed partial class StudioWindow
         return ruled;
     }
 
-    private void PopulateDesignDocument( DocumentFlowPanel flow, DesignTextRenderer renderer, RenderedDesignDocument document, bool split )
+    private void PopulateDesignDocument( DocumentFlowPanel flow, DesignTextRenderer renderer, RenderedDesignDocument document, bool split, bool virtualize )
     {
         var buffer = document.Buffer;
         if ( buffer.Error is not null && !split )
@@ -87,19 +93,32 @@ public sealed partial class StudioWindow
         for ( var index = 0; index < document.Model.Blocks.Count; index ++ )
         {
             var element = document.Model.Blocks[ index ];
-            var display = renderer.CreateBlock( document.Model, element, zoom );
-            if ( display is null )
+            var formatting = document.Model.Formatting( element );
+            if ( CssProperties.HidesContent( formatting.GetValueOrDefault( CssProperties.Display ), formatting.GetValueOrDefault( CssProperties.Visibility ) ) )
             {
                 presented.Add( element, null );
                 continue;
             }
-            renderer.Fill( display, element, positions );
-            display.Tag = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null : element.Id )
+            var blockIndex = index;
+            var location = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null : element.Id )
             {
                 SourceOffset = element.SourceReference?.Position.Index
             };
-
-            var block = BindDesignParagraph( document, index, element, display, renderer, positions );
+            Control Build() => CreateDesignParagraph( document, blockIndex, renderer, positions, zoom, formatting, location );
+            Control block;
+            if ( virtualize )
+            {
+                var deferred = new DeferredDesignParagraph( element.TextContent.Length, zoom, Build )
+                {
+                    Tag = location
+                };
+                flow.DeferredBlocks.Add( deferred );
+                block = deferred;
+            }
+            else
+            {
+                block = Build();
+            }
             document.Blocks.Add( index, block );
             presented.Add( element, block );
         }
@@ -107,6 +126,27 @@ public sealed partial class StudioWindow
         {
             var structure = new DesignStructureRenderer( document, renderer, presented, zoom, element => OpenDesignSourceAsync( document, element ) );
             flow.Children.AddRange( structure.Children( body ) );
+        }
+    }
+
+    private Control CreateDesignParagraph( RenderedDesignDocument document, int index, DesignTextRenderer renderer,
+        IReadOnlyDictionary<IText, int>? positions, double zoom, IReadOnlyDictionary<string, string> formatting, DocumentLocation location )
+    {
+        var element = document.Model.Blocks[ index ];
+        var display = renderer.CreateBlock( formatting, element, zoom );
+        renderer.Fill( display, element, positions );
+        display.Tag = location;
+        var paragraph = BindDesignParagraph( document, index, element, display, renderer, positions );
+        RestoreDesignSelection( document.Buffer, index, display );
+        return paragraph;
+    }
+
+    private void RestoreDesignSelection( SourceBuffer buffer, int index, SelectableTextBlock display )
+    {
+        var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
+        if ( selection is not null && selection.Anchor.BlockIndex == index && selection.Active.BlockIndex == index )
+        {
+            DesignTextSelection.Select( display, selection.Anchor.TextOffset, selection.Active.TextOffset );
         }
     }
 
@@ -146,7 +186,8 @@ public sealed partial class StudioWindow
         return DesignParagraphEditor( document, blockIndex, element, display, renderer, positions, refreshingDisplay );
     }
 
-    private bool CanRememberDesignSelection( RenderedDesignDocument document ) => document.IsCurrent && !_rendering && !_restoringLocations;
+    private bool CanRememberDesignSelection( RenderedDesignDocument document, int block, Control control ) =>
+        document.IsCurrent && document.OwnsControl( block, control ) && !_rendering && !_restoringLocations;
 
     private void ActivateDesignParagraph( SourceBuffer buffer, int blockIndex )
     {
@@ -160,14 +201,14 @@ public sealed partial class StudioWindow
         var buffer = document.Buffer;
         display.GotFocus += ( _, _ ) =>
         {
-            if ( document.IsOpen && !_rendering && !_restoringLocations )
+            if ( document.IsOpen && document.OwnsControl( blockIndex, display ) && !_rendering && !_restoringLocations )
             {
                 ActivateDesignParagraph( buffer, blockIndex );
             }
         };
         display.PropertyChanged += ( _, args ) =>
         {
-            if ( !refreshingDisplay.Value && CanRememberDesignSelection( document ) && ( args.Property == SelectableTextBlock.SelectionStartProperty || args.Property == SelectableTextBlock.SelectionEndProperty ) )
+            if ( !refreshingDisplay.Value && CanRememberDesignSelection( document, blockIndex, display ) && ( args.Property == SelectableTextBlock.SelectionStartProperty || args.Property == SelectableTextBlock.SelectionEndProperty ) )
             {
                 var anchor = DesignTextSelection.TextOffset( display, display.SelectionStart );
                 var caret = DesignTextSelection.TextOffset( display, display.SelectionEnd );
@@ -190,11 +231,11 @@ public sealed partial class StudioWindow
         var edit = new DesignParagraphTextBox( element, display );
         AttachDraftHistory( edit, buffer, EditorView.Design );
         AttachDesignDraftMenu( edit, buffer );
-        var cell = new EditableDesignParagraph( display, edit, () => document.IsCurrent && !edit.IsReadOnly );
+        var cell = new EditableDesignParagraph( display, edit, () => document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly );
 
         void RememberEditorSelection()
         {
-            if ( !CanRememberDesignSelection( document ) )
+            if ( !CanRememberDesignSelection( document, blockIndex, edit ) )
                 return;
             var start = Math.Min( edit.SelectionStart, edit.SelectionEnd );
             var end = Math.Max( edit.SelectionStart, edit.SelectionEnd );
@@ -224,11 +265,7 @@ public sealed partial class StudioWindow
             try
             {
                 renderer.Fill( display, element, buffer.Modified ? null : positions );
-                var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
-                if ( selection is not null && selection.Anchor.BlockIndex == blockIndex && selection.Active.BlockIndex == blockIndex )
-                {
-                    DesignTextSelection.Select( display, selection.Anchor.TextOffset, selection.Active.TextOffset );
-                }
+                RestoreDesignSelection( buffer, blockIndex, display );
                 display.IsVisible = true;
                 edit.IsVisible = false;
             }
@@ -243,7 +280,7 @@ public sealed partial class StudioWindow
     private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, DesignParagraphTextBox edit, int blockIndex, Action rememberSelection )
     {
         var text = edit.Text ?? "";
-        if ( !document.IsOpen || _rendering || text == element.TextContent )
+        if ( !document.IsOpen || !document.OwnsControl( blockIndex, edit ) || _rendering || text == element.TextContent )
             return;
         if ( !document.IsCurrent )
         {

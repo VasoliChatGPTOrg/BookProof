@@ -5,6 +5,8 @@ namespace BookProof.App.Documents;
 /// <summary>View-only paper geometry: source documents never acquire pagination markup.</summary>
 public sealed partial class DocumentFlowPanel : Panel
 {
+    internal List<DeferredDesignParagraph> DeferredBlocks { get; } = [];
+
     [ StyledProperty ]
     public partial IBrush? ChangeAccent { get; set; }
 

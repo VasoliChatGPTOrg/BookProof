@@ -18,6 +18,12 @@ current valid drafts. The analysis uses a private snapshot and cancels supersede
 work. Invalid drafts retain their syntax diagnostics until corrected. Apply
 records the shared draft as a book transaction with Undo history.
 
+Large Design views create paragraph controls around the viewport and retire them
+after scrolling away. The workspace retains source drafts and semantic selections.
+Navigation realizes the requested paragraph before moving the viewport. Measured
+paragraph heights and the current reading anchor are retained while controls are
+recycled. The same loading applies to pages, continuous flow and whole-book scope.
+
 Code preferences include wrap, indentation, tabs/spaces, folding, guides, matching
 XML/CSS delimiters, line overview, font/scale and horizontal/stacked Split. These
 are view/editor settings, not serialization transformations. Navigation provides

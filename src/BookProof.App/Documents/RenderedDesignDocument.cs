@@ -22,6 +22,17 @@ internal sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) 
 
     internal void AcceptRevision() => _revision = Buffer.Revision;
 
+    internal bool OwnsControl( int index, Control control )
+    {
+        var block = Blocks.GetValueOrDefault( index );
+        if ( block is DeferredDesignParagraph deferred )
+        {
+            block = deferred.Child;
+        }
+        return ReferenceEquals( block, control ) || block is EditableDesignParagraph paragraph &&
+            ( ReferenceEquals( paragraph.Display, control ) || ReferenceEquals( paragraph.Editor, control ) );
+    }
+
     public void Dispose()
     {
         if ( !IsOpen )
