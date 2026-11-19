@@ -7,15 +7,16 @@ and findings are removed; their history remains in git and in the
 [verification checkpoint](docs/design/LOOP-STATUS.md), which also records test
 counts, packages and GitHub Actions status.
 
-Two of the original 15 items remain: TD-01 is reduced and the size target
-TD-13 is open. TD-02 through TD-12, TD-14 and TD-15 are resolved; TD-12 is
-accepted as resolved with its visual sign-off left to a later review by a
-person.
+Three items remain: TD-01 is reduced, and the size target TD-13 and the
+composition finding TD-16 are open. TD-02 through TD-12, TD-14 and TD-15 are
+resolved; TD-12 is accepted as resolved with its visual sign-off left to a
+later review by a person.
 
 | ID | Status | Remaining work |
 | --- | --- | --- |
 | TD-01 | Reduced | StudioWindow still coordinates file, document, navigation, PDF and review workflows across 37 partials with 9,210 nonblank lines; no window method exceeds 100 lines. |
 | TD-13 | Open | 227,853 application syntax tokens at `f781f5f` against the target of at most 173,474, so 54,379 must be removed. |
+| TD-16 | Open | Seventeen nullable `*Override` delegates on `StudioWindow` stand in for injected dialog, picker and writer services, and the appearance preference is static mutable state. |
 
 ## Open findings
 
@@ -26,10 +27,21 @@ commands, loaders, navigation, PDF, rendering and review. Extract
 responsibilities around ownership and testable behavior; a single large view
 model would retain the same coupling. File writes, the displayed scan, source
 column and linked split sizing and the replacement preview already have their
-own owners. The longest window methods are `EditLanguageAsync` (97 lines),
-`RunFindAsync` (96), `InitializeToolDocking` (93), `RegisterWorkspaceCommands`
-(91), `LiveCode` (90), `AttachDocumentTabOrdering` (90), `RenderLivePdfCoreAsync`
-(88) and `FollowSplitViewport` (88).
+own owners. After the method splits through `812e8cc`, still awaiting GitHub
+verification, the longest window methods are `RefreshWorkspaceAsync` and
+`LiveSplit` (81 nonblank lines each), `UpdateStyleInspector` (75),
+`LoadProjectAsync` (73), `ChangeWorkspaceLayoutAsync` (71) and
+`UpdateEditorContext` (70). The partials have 9,303 nonblank lines there; the
+splits add signatures and summaries without removing behavior.
+
+Command registration such as `RegisterWorkspaceCommands` is a dispatch table,
+not object composition: each handler is a closure over window state, and the
+router owns availability and the file-write gate. Registering those closures
+in the container would leave every handler dependent on the whole window and
+add a cycle between the window and its router. Move a command family together
+with the owner extracted for it, and let that owner register its commands
+through a small module contract that the window enumerates from the
+composition root.
 
 | Area | Files | Open coupling |
 | --- | --- | --- |
@@ -50,3 +62,31 @@ count. Measure actual removal of duplicated behavior, simpler branches and
 methods split along responsibility boundaries; identifier length, moving data
 to resources and minification do not count. Reproduce with
 `python3 scripts/measure_codebase.py --baseline b83bfb6`.
+
+### TD-16 Services bypass the composition root
+
+`Startup/StudioRuntime.cs` composes options, analysis, search, the PDF page
+cache and workspace files for one workspace; `StudioWindow` receives the whole
+runtime and copies its services. Other external effects bypass that
+composition. Seventeen nullable delegates on the window replace injected
+services as test seams:
+
+| Kind | Delegates |
+| --- | --- |
+| Choices | `ConfirmChoiceOverride`, `CloseDocumentChoiceOverride`, `PdfReplacementChoiceOverride` |
+| Dialogs | `CleanupDialogOverride`, `SourceTagDialogOverride`, `LanguageDialogOverride`, `SourceLineDialogOverride`, `SourceViewDialogOverride`, `PresentationDialogOverride`, `StyleDialogOverride`, `PdfRegionDialogOverride` |
+| Paths | `OpenPathOverride`, `SavePathOverride`, `ReportPathOverride` |
+| Writers | `RevisionExportOverride`, `ProjectSaveOverride`, `ReportWriteOverride` |
+
+Each call site branches between the delegate and the real dialog, picker or
+writer, and the tests assign the delegates 84 times. `StudioAppearance` keeps
+the current preference and a settable settings path in static state.
+
+Inject narrow services for choices and dialogs, storage pickers and file
+writers through `StudioRuntime`, and register test substitutes there instead
+of assigning window fields. Dialog and picker services take the owning window
+per call or are created in the window's scope, so no service keeps a stale
+owner. Appearance becomes an application-lifetime service because the theme
+applies to the whole application. Keep controls, visual trees and handlers that
+close over window state out of the container. Removing the delegate fields and
+their call-site branches also counts toward TD-13.
