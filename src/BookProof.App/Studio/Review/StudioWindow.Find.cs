@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
 
     private void EnsureFindPaneSpace() => EnsureBottomToolSpace( WorkspaceDockingState.FindPane, "Panel.FindMinimumHeight" );
 
-    private Control BuildFindPanel() => _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), IconCommand );
+    private Control BuildFindPanel() => _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
 
     private void AttachFindActions()
     {
