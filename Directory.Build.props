@@ -8,6 +8,11 @@
     <LangVersion>15.0</LangVersion>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Catalog metadata read by the localization accessor generator. -->
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="CatalogNamespace" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="CatalogAccess" />
+  </ItemGroup>
   <PropertyGroup Condition="'$(BuildVersion)' != ''">
     <Version>$(BuildVersion)</Version>
     <AssemblyVersion>$(BuildVersion)</AssemblyVersion>

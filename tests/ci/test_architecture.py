@@ -10,7 +10,10 @@ ROOT = Path(__file__).resolve().parents[2]
 class ArchitectureTests(unittest.TestCase):
     def test_core_dependency_direction_excludes_ui_and_native_rendering(self):
         project = ET.parse(ROOT / 'src/BookProof.Core/BookProof.Core.csproj')
-        self.assertFalse(project.findall('.//ProjectReference'))
+        # Only the build-time localization generator may be referenced, as an analyzer without a runtime assembly.
+        for reference in project.findall('.//ProjectReference'):
+            self.assertTrue(reference.attrib['Include'].endswith('BookProof.Localization.Generator.csproj'), reference.attrib['Include'])
+            self.assertEqual(('Analyzer', 'false'), (reference.attrib.get('OutputItemType'), reference.attrib.get('ReferenceOutputAssembly')))
         packages = [item.attrib['Include'] for item in project.findall('.//PackageReference')]
         for package in packages:
             self.assertFalse(any(name in package for name in ('Avalonia', 'Skia', 'PDFium', 'PDFtoImage')), package)
@@ -41,10 +44,12 @@ class ArchitectureTests(unittest.TestCase):
                 releases.setdefault('.'.join(version.split('.')[:2]), []).append(key)
         self.assertEqual(1, len(releases), releases)
 
-    def test_localization_accessors_match_the_neutral_resources(self):
-        import subprocess
-        import sys
-        subprocess.run([sys.executable, str(ROOT / 'scripts/generate_ui_text.py'), '--check'], check=True)
+    def test_localization_accessors_are_generated_from_each_catalog_at_build_time(self):
+        self.assertFalse(list((ROOT / 'src').rglob('*Text.g.cs')))
+        for project, catalog, access in (('BookProof.App', 'UiText', 'internal'), ('BookProof.Core', 'ErrorText', 'public')):
+            files = ET.parse(ROOT / 'src' / project / f'{project}.csproj').findall('.//AdditionalFiles')
+            self.assertIn((f'Localization/{catalog}.resx', f'{project}.Localization', access),
+                          [(item.attrib['Include'], item.attrib.get('CatalogNamespace'), item.attrib.get('CatalogAccess')) for item in files])
 
 
 if __name__ == '__main__':

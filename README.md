@@ -34,7 +34,7 @@ on startup. These control window geometry, operation debounces and PDF cache/ren
 limits; invalid values fail startup and produce the normal crash report.
 UI text lives in [English resources](src/BookProof.App/Localization/UiText.resx);
 domain errors and recovery warnings use [Core resources](src/BookProof.Core/Localization/ErrorText.resx).
-After editing either catalog, run `python3 scripts/generate_ui_text.py`.
+The build generates the typed accessors of either catalog from its RESX file.
 Dialog defaults and shared-control geometry live in
 [theme metrics](src/BookProof.App/Themes/StudioLayout.axaml). Theme definitions can
 override `Studio.Layout.*` resources without changing constructors. Constraints and
