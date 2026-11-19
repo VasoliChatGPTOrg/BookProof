@@ -47,6 +47,12 @@ internal sealed class FindPanel : ToolPanel
 
     internal SourceSearchOptions Settings => new( _options[ 0 ].IsChecked, _options[ 1 ].IsChecked, _options[ 2 ].IsChecked );
 
+    /// <summary>Presents search options in the UI catalog; Core keeps only their matching semantics.</summary>
+    internal static string DescribeSettings( SourceSearchOptions options ) => UiText.Format( UiText.FindSettingsDescription,
+        options.MatchCase ? UiText.MatchCase : UiText.IgnoreCase,
+        options.WholeWord ? UiText.WholeWord : UiText.AnyText,
+        options.UseRegex ? UiText.DotNetRegex : UiText.LiteralMatching );
+
     internal FindPanel( NameScope names, Func<string, string, string?, Button> command, Func<string, string, string, Button> icon ) : base( names )
     {
         RowDefinitions = new( "Auto,Auto,*,Auto" );

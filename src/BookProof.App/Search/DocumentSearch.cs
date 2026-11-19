@@ -29,7 +29,7 @@ internal sealed class DocumentSearch
                 var document = book.FindDocument( path );
                 if ( request.Rendered && ( document is null || buffer?.Error is not null ) )
                 {
-                    skipped.Add( path + ": " + ( document is null ? "Rendered search requires HTML/XHTML content." : "Invalid source draft; rendered search is unavailable." ) );
+                    skipped.Add( UiText.Format( UiText.FindSkippedResource, path, document is null ? UiText.RenderedSearchRequiresContent : UiText.RenderedSearchInvalidDraft ) );
                     return;
                 }
                 if ( request.Rendered && !resources.ContainsKey( side ) )
@@ -44,7 +44,7 @@ internal sealed class DocumentSearch
             }
             catch ( Exception error ) when ( error is ArgumentException or System.Text.DecoderFallbackException or InvalidDataException )
             {
-                skipped.Add( path + ": " + error.Message );
+                skipped.Add( UiText.Format( UiText.FindSkippedResource, path, error.Message ) );
             }
         }
         string target;
@@ -56,13 +56,13 @@ internal sealed class DocumentSearch
                 throw new InvalidOperationException( UiText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst );
             }
 
-            target = $"Current document · {request.Side} · {request.Path}";
+            target = UiText.Format( UiText.FindCurrentDocumentTarget, request.Side, request.Path );
             Add( request.Side, book, request.Path );
         }
         else
         {
             var book = session.Project.After ?? throw new InvalidOperationException( UiText.RevisionEPUBOpenARevisionFirst );
-            target = "Revision EPUB · " + book.Name;
+            target = UiText.Format( UiText.FindRevisionTarget, book.Name );
             foreach ( var resource in book.GetResourceCatalog().Where( resource => request.Rendered ? resource.IsContent : resource.IsText ) )
             {
                 Add( BookSide.Revision, book, resource.Path );

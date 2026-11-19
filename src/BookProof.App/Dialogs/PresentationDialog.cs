@@ -7,6 +7,8 @@ internal sealed record PresentationChoice( DocumentPresentation Paper, double Zo
 
 internal sealed class PresentationDialog : StudioDialog
 {
+    private const string ZoomField = "Zoom";
+
     private readonly Dictionary<string, NumericUpDown> _fields = [];
     private readonly CheckBox _fit;
     private readonly TextBlock _error;
@@ -31,27 +33,27 @@ internal sealed class PresentationDialog : StudioDialog
             Text = UiText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry,
             TextWrapping = TextWrapping.Wrap
         } );
-        form.Children.Add( Pair( "Paper width",
-            Number( nameof( DocumentPresentation.Width ), DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth ),
-            "Paper height",
-            Number( nameof( DocumentPresentation.Height ), DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumHeight ),
+        form.Children.Add( Pair( UiText.PaperWidth,
+            Number( nameof( DocumentPresentation.Width ), UiText.PaperWidth, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth ),
+            UiText.PaperHeight,
+            Number( nameof( DocumentPresentation.Height ), UiText.PaperHeight, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumHeight ),
             16,
             4 ) );
-        form.Children.Add( Pair( "Top margin",
-            Number( nameof( DocumentPresentation.Top ), 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
-            "Bottom margin",
-            Number( nameof( DocumentPresentation.Bottom ), 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
+        form.Children.Add( Pair( UiText.TopMargin,
+            Number( nameof( DocumentPresentation.Top ), UiText.TopMargin, 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
+            UiText.BottomMargin,
+            Number( nameof( DocumentPresentation.Bottom ), UiText.BottomMargin, 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
             16,
             4 ) );
-        form.Children.Add( Pair( "Left margin",
-            Number( nameof( DocumentPresentation.Left ), 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
-            "Right margin",
-            Number( nameof( DocumentPresentation.Right ), 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
+        form.Children.Add( Pair( UiText.LeftMargin,
+            Number( nameof( DocumentPresentation.Left ), UiText.LeftMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
+            UiText.RightMargin,
+            Number( nameof( DocumentPresentation.Right ), UiText.RightMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
             16,
             4 ) );
-        form.Children.Add( Pair( "Reading zoom (%)",
-            Number( "Zoom", ( decimal ) DocumentViewState.MinimumZoom * DocumentViewState.PercentScale, ( decimal ) DocumentViewState.MaximumZoom * DocumentViewState.PercentScale ),
-            "Units",
+        form.Children.Add( Pair( UiText.ReadingZoomPercent,
+            Number( ZoomField, UiText.ReadingZoomPercent, ( decimal ) DocumentViewState.MinimumZoom * DocumentViewState.PercentScale, ( decimal ) DocumentViewState.MaximumZoom * DocumentViewState.PercentScale ),
+            UiText.Units,
             new TextBlock
             {
                 Text = UiText.ViewPixels
@@ -106,7 +108,7 @@ internal sealed class PresentationDialog : StudioDialog
         Load( paper, zoom );
     }
 
-    private NumericUpDown Number( string name, decimal min, decimal max )
+    private NumericUpDown Number( string name, string label, decimal min, decimal max )
     {
         var field = Register( "Presentation" + name, new NumericUpDown
         {
@@ -116,7 +118,7 @@ internal sealed class PresentationDialog : StudioDialog
             ShowButtonSpinner = true,
             HorizontalAlignment = HorizontalAlignment.Stretch
         } );
-        AutomationProperties.SetName( field, UiText.Format( UiText.ViewPreference, name ) );
+        AutomationProperties.SetName( field, UiText.Format( UiText.ViewPreference, label ) );
         _fields[ name ] = field;
         return field;
     }
@@ -133,7 +135,7 @@ internal sealed class PresentationDialog : StudioDialog
         Right = Value( nameof( DocumentPresentation.Right ) ),
         FitToPane = _fit.IsChecked == true
     },
-        Value( "Zoom" ) / DocumentViewState.PercentScale );
+        Value( ZoomField ) / DocumentViewState.PercentScale );
 
     private void Load( DocumentPresentation paper, double zoom )
     {
@@ -145,7 +147,7 @@ internal sealed class PresentationDialog : StudioDialog
             [ nameof( DocumentPresentation.Bottom ) ] = paper.Bottom,
             [ nameof( DocumentPresentation.Left ) ] = paper.Left,
             [ nameof( DocumentPresentation.Right ) ] = paper.Right,
-            [ "Zoom" ] = zoom * DocumentViewState.PercentScale
+            [ ZoomField ] = zoom * DocumentViewState.PercentScale
         };
         foreach ( var pair in values )
         {

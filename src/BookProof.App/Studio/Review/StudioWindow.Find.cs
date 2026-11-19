@@ -86,7 +86,7 @@ public sealed partial class StudioWindow
         try
         {
             _search.Current = null;
-            _findPanel.ShowResults( [], "Searching… · local processing" );
+            _findPanel.ShowResults( [], UiText.SearchingLocalProcessing );
             var query = _findPanel.Query;
             if ( query.Length == 0 )
             {
@@ -104,9 +104,7 @@ public sealed partial class StudioWindow
                         _syncingChangeSearch = false;
                     }
                 }
-                var targetCaption = _findPanel.Scope == FindScope.Changes ? "Changes" : _findPanel.Scope == FindScope.Revision ? "Revision EPUB" : "Current document · " + State.ActiveSide + " · " + ( State.ActivePath ?? "no book selected" );
-                _findPanel.ShowResults( [],
-                    targetCaption + " · enter text. " + ( _findPanel.Scope == FindScope.Changes ? "Committed change excerpt" : _findPanel.Rendered ? "Rendered proofreading text" : "Raw-source" ) + " search · " + ( _findPanel.Scope == FindScope.Changes ? "Ignore case" : _findPanel.Settings.Description ) );
+                _findPanel.ShowResults( [], EmptyFindStatus() );
                 return;
             }
             await Task.Delay( Options.Timing.FindMilliseconds, ct );
@@ -118,7 +116,7 @@ public sealed partial class StudioWindow
             {
                 if ( _liveComparison is null )
                 {
-                    _findPanel.ShowResults( [], "Changes · open an original and revision to compare first." );
+                    _findPanel.ShowResults( [], UiText.FindChangesNeedComparison );
                     return;
                 }
                 _findAppliedChangeQuery = query;
@@ -133,11 +131,11 @@ public sealed partial class StudioWindow
                     _syncingChangeSearch = false;
                 }
                 var changes = _changesPanel.Results.Items.OfType<TextChange>().Select( c =>
-                    new FindPanelResult( c.BeforeText + " → " + c.AfterText, $"Change {c.Number} · {c.Kind} · {ContentScopeLabel( Session.Project.Options.Scope )}", c ) ).ToArray();
+                    new FindPanelResult( c.BeforeText + " → " + c.AfterText, UiText.Format( UiText.FindChangeLocation, c.Number, c.Kind, ContentScopeLabel( Session.Project.Options.Scope ) ), c ) ).ToArray();
                 var filter = _changesPanel.Filter.SelectedItem;
                 ct.ThrowIfCancellationRequested();
-                _search.Current = new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), "Changes", [] );
-                _findPanel.ShowResults( changes, $"Changes · {filter} filter · {changes.Length} results · excerpts from committed comparison" );
+                _search.Current = new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), UiText.Changes, [] );
+                _findPanel.ShowResults( changes, UiText.Format( UiText.FindChangesStatus, filter, changes.Length ) );
                 return;
             }
             var snapshot = await _search.FindAsync( Session, new( State.ActiveSide, State.ActivePath, State.PdfFocused, scope, rendered, settings, query ), ct );
@@ -147,21 +145,23 @@ public sealed partial class StudioWindow
             var result = snapshot.Result;
             var target = snapshot.Target;
             var unreadable = snapshot.Skipped;
-            var rows = result.Matches.Select( m => new FindPanelResult( m.Excerpt,
-                $"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {( m.Document.ReadOnly ? UiText.ReadOnly : UiText.RevisionSource )}" + ( m.Selection?.Anchor.BlockIndex is { } block ? $" · block {block + 1}, text {m.Selection.Anchor.TextOffset + 1}" : "" ),
-                m ) ).ToArray();
-            var status = target + $" · {rows.Length}" + ( result.Truncated ? "+" : "" ) + " results · " + ( rendered ? "rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)" : "raw source including drafts · opens Code" );
+            var rows = result.Matches.Select( m => new FindPanelResult( m.Excerpt, MatchLocation( m ), m ) ).ToArray();
+            var status = UiText.Format( UiText.FindResultsStatus,
+                target,
+                rows.Length,
+                result.Truncated ? "+" : "",
+                rendered ? UiText.FindRenderedResultMode : UiText.FindRawResultMode );
             if ( result.Unmapped > 0 )
             {
-                status += $" · {result.Unmapped} matches cross file/generated boundaries or lack reliable source ranges";
+                status += UiText.Format( UiText.FindUnmappedSuffix, result.Unmapped );
             }
 
             if ( unreadable.Count > 0 )
             {
-                status += $" · {unreadable.Count} " + ( rendered ? "skipped resources" : "unreadable resources" );
+                status += UiText.Format( rendered ? UiText.FindSkippedSuffix : UiText.FindUnreadableSuffix, unreadable.Count );
             }
 
-            status += " · " + settings.Description;
+            status += UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( settings ) );
             _findPanel.ShowResults( rows, status, status + ( unreadable.Count > 0 ? "\n" + string.Join( "\n", unreadable ) : "" ) );
         }
         catch ( OperationCanceledException )
@@ -171,7 +171,7 @@ public sealed partial class StudioWindow
         {
             if ( operation.IsCurrent && !_closed )
             {
-                _findPanel.ShowResults( [], "Search failed: " + ex.Message );
+                _findPanel.ShowResults( [], UiText.Format( UiText.SearchFailed, ex.Message ) );
             }
         }
     }
@@ -462,5 +462,28 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "replace", () => PreviewFindReplacementAsync( false ) );
         _commandRouter.Register( "replace-all", () => PreviewFindReplacementAsync( true ) );
         _commandRouter.Register( "undo-replacement", () => UndoFindReplacementAsync() );
+    }
+
+    private string EmptyFindStatus()
+    {
+        var target = _findPanel.Scope switch
+        {
+            FindScope.Changes => UiText.Changes,
+            FindScope.Revision => UiText.RevisionEpubTarget,
+            _ => UiText.Format( UiText.FindCurrentDocumentTarget, State.ActiveSide, State.ActivePath ?? UiText.NoBookSelected )
+        };
+        var changes = _findPanel.Scope == FindScope.Changes;
+        var representation = changes ? UiText.FindChangeExcerptRepresentation : _findPanel.Rendered ? UiText.FindRenderedRepresentation : UiText.FindRawRepresentation;
+        return UiText.Format( UiText.FindEnterTextStatus, target, representation, changes ? UiText.IgnoreCase : FindPanel.DescribeSettings( _findPanel.Settings ) );
+    }
+
+    private static string MatchLocation( SourceSearchMatch match )
+    {
+        var document = match.Document;
+        var location = UiText.Format( UiText.FindMatchLocation, document.Side, document.Path, match.Line, match.Column, document.ReadOnly ? UiText.ReadOnly : UiText.RevisionSource );
+        if ( match.Selection?.Anchor is not { BlockIndex: { } block } anchor )
+            return location;
+
+        return location + UiText.Format( UiText.FindMatchBlockSuffix, block + 1, anchor.TextOffset + 1 );
     }
 }

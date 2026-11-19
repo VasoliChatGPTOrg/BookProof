@@ -60,6 +60,9 @@
   <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
     <value>More than one original EPUB marker resolves to this physical page; no unique source location is claimed.</value>
   </data>
+  <data name="AnyText" xml:space="preserve">
+    <value>Any text</value>
+  </data>
   <data name="AppAppearance" xml:space="preserve">
     <value>App appearance: </value>
   </data>
@@ -179,6 +182,9 @@
   </data>
   <data name="BookTabIdentity" xml:space="preserve">
     <value>{0} · {1}</value>
+  </data>
+  <data name="BottomMargin" xml:space="preserve">
+    <value>Bottom margin</value>
   </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Bundled books did not produce their expected editorial differences.</value>
@@ -540,6 +546,9 @@ Preview and replacement unavailable.</value>
   <data name="CurrentHtml" xml:space="preserve">
     <value>Current HTML</value>
   </data>
+  <data name="CurrentHtmlFileTarget" xml:space="preserve">
+    <value>Current HTML file</value>
+  </data>
   <data name="CustomOptionsSuffix" xml:space="preserve">
     <value> · Custom</value>
   </data>
@@ -651,6 +660,9 @@ Preview and replacement unavailable.</value>
   <data name="Documents" xml:space="preserve">
     <value>Documents</value>
   </data>
+  <data name="DotNetRegex" xml:space="preserve">
+    <value>.NET regex</value>
+  </data>
   <data name="DoubleClickToEditThisParagraph" xml:space="preserve">
     <value>Double-click to edit this paragraph</value>
   </data>
@@ -711,8 +723,14 @@ Preview and replacement unavailable.</value>
   <data name="EditingRevisionLocalProcessing" xml:space="preserve">
     <value>Editing revision · local processing</value>
   </data>
+  <data name="ElementIdSuffix" xml:space="preserve">
+    <value> #{0}</value>
+  </data>
   <data name="ElementLanguage" xml:space="preserve">
     <value>Element language</value>
+  </data>
+  <data name="ElementTarget" xml:space="preserve">
+    <value>Element &lt;{0}&gt;</value>
   </data>
   <data name="EnableFoldingInCodeAndSplitPreferencesForThis" xml:space="preserve">
     <value>Enable folding in Code and Split preferences for this XML/CSS resource.</value>
@@ -801,8 +819,26 @@ Preview and replacement unavailable.</value>
   <data name="Find2" xml:space="preserve">
     <value>Find…</value>
   </data>
+  <data name="FindChangeExcerptRepresentation" xml:space="preserve">
+    <value>Committed change excerpt</value>
+  </data>
+  <data name="FindChangeLocation" xml:space="preserve">
+    <value>Change {0} · {1} · {2}</value>
+  </data>
+  <data name="FindChangesNeedComparison" xml:space="preserve">
+    <value>Changes · open an original and revision to compare first.</value>
+  </data>
+  <data name="FindChangesStatus" xml:space="preserve">
+    <value>Changes · {0} filter · {1} results · excerpts from committed comparison</value>
+  </data>
   <data name="FindCurrentDocument" xml:space="preserve">
     <value>Current document</value>
+  </data>
+  <data name="FindCurrentDocumentTarget" xml:space="preserve">
+    <value>Current document · {0} · {1}</value>
+  </data>
+  <data name="FindEnterTextStatus" xml:space="preserve">
+    <value>{0} · enter text. {1} search · {2}</value>
   </data>
   <data name="FindInCurrentRawSource" xml:space="preserve">
     <value>Find in current raw source</value>
@@ -813,14 +849,32 @@ Preview and replacement unavailable.</value>
   <data name="FindInEPUBPanel" xml:space="preserve">
     <value>Find in EPUB panel</value>
   </data>
+  <data name="FindMatchBlockSuffix" xml:space="preserve">
+    <value> · block {0}, text {1}</value>
+  </data>
+  <data name="FindMatchLocation" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3} · {4}</value>
+  </data>
   <data name="FindOptions" xml:space="preserve">
     <value>Find options</value>
   </data>
   <data name="FindOptionsHelp" xml:space="preserve">
     <value>Literal matching preserves exact Unicode characters. Whole word uses Unicode letters, marks, numbers and underscore as word characters. Regex uses culture-invariant .NET UTF-16 matching with multiline anchors, no implicit single-line dot, and a {0} ms timeout. No accent stripping or normalization is performed. Changes uses its own case-insensitive excerpt filter.</value>
   </data>
+  <data name="FindRawRepresentation" xml:space="preserve">
+    <value>Raw-source</value>
+  </data>
+  <data name="FindRawResultMode" xml:space="preserve">
+    <value>raw source including drafts · opens Code</value>
+  </data>
   <data name="FindRawSource" xml:space="preserve">
     <value>Raw source</value>
+  </data>
+  <data name="FindRenderedRepresentation" xml:space="preserve">
+    <value>Rendered proofreading text</value>
+  </data>
+  <data name="FindRenderedResultMode" xml:space="preserve">
+    <value>rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)</value>
   </data>
   <data name="FindRenderedText" xml:space="preserve">
     <value>Rendered text</value>
@@ -828,8 +882,32 @@ Preview and replacement unavailable.</value>
   <data name="FindResults" xml:space="preserve">
     <value>Find results</value>
   </data>
+  <data name="FindResultsStatus" xml:space="preserve">
+    <value>{0} · {1}{2} results · {3}</value>
+  </data>
   <data name="FindRevisionEpub" xml:space="preserve">
     <value>Revision EPUB</value>
+  </data>
+  <data name="FindRevisionTarget" xml:space="preserve">
+    <value>Revision EPUB · {0}</value>
+  </data>
+  <data name="FindSettingsDescription" xml:space="preserve">
+    <value>{0} · {1} · {2} · Unicode, no normalization</value>
+  </data>
+  <data name="FindSettingsSuffix" xml:space="preserve">
+    <value> · {0}</value>
+  </data>
+  <data name="FindSkippedResource" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="FindSkippedSuffix" xml:space="preserve">
+    <value> · {0} skipped resources</value>
+  </data>
+  <data name="FindUnmappedSuffix" xml:space="preserve">
+    <value> · {0} matches cross file/generated boundaries or lack reliable source ranges</value>
+  </data>
+  <data name="FindUnreadableSuffix" xml:space="preserve">
+    <value> · {0} unreadable resources</value>
   </data>
   <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
     <value>Finding the paired source tag or bracket…</value>
@@ -981,6 +1059,9 @@ Preview and replacement unavailable.</value>
 ID: {1}
 Class: {2}</value>
   </data>
+  <data name="IgnoreCase" xml:space="preserve">
+    <value>Ignore case</value>
+  </data>
   <data name="IgnoreSoftHyphens" xml:space="preserve">
     <value>Ignore soft hyphens</value>
   </data>
@@ -1022,6 +1103,9 @@ Class: {2}</value>
   </data>
   <data name="Inherit" xml:space="preserve">
     <value>Inherit</value>
+  </data>
+  <data name="InheritFromParent" xml:space="preserve">
+    <value>Inherit from parent</value>
   </data>
   <data name="Inherited" xml:space="preserve">
     <value>Inherited</value>
@@ -1116,6 +1200,9 @@ Class: {2}</value>
   <data name="LanguageSetting" xml:space="preserve">
     <value>Language setting</value>
   </data>
+  <data name="LanguageTagMode" xml:space="preserve">
+    <value>Language tag</value>
+  </data>
   <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
     <value>Language target changed; select the current target and retry.</value>
   </data>
@@ -1139,6 +1226,9 @@ Class: {2}</value>
   </data>
   <data name="Layouts" xml:space="preserve">
     <value>Layouts</value>
+  </data>
+  <data name="LeftMargin" xml:space="preserve">
+    <value>Left margin</value>
   </data>
   <data name="LicensesAndThirdPartyNotices" xml:space="preserve">
     <value>Licenses and third-party notices</value>
@@ -1172,6 +1262,9 @@ Class: {2}</value>
   </data>
   <data name="List" xml:space="preserve">
     <value>List</value>
+  </data>
+  <data name="LiteralMatching" xml:space="preserve">
+    <value>Literal</value>
   </data>
   <data name="LoadSavedCompareWorkspaceLayout" xml:space="preserve">
     <value>Load saved Compare workspace layout</value>
@@ -1321,6 +1414,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NoBookPosition" xml:space="preserve">
     <value>No book position.</value>
   </data>
+  <data name="NoBookSelected" xml:space="preserve">
+    <value>no book selected</value>
+  </data>
   <data name="NoChangeTextAnchor" xml:space="preserve">
     <value>No text anchor</value>
   </data>
@@ -1347,6 +1443,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
     <value>{0} {1}. No files were written; all drafts remain pending.</value>
+  </data>
+  <data name="NoLanguageDeclared" xml:space="preserve">
+    <value>none declared</value>
   </data>
   <data name="NoLoaded" xml:space="preserve">
     <value>No {0} loaded</value>
@@ -1611,6 +1710,12 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="Panels" xml:space="preserve">
     <value>Panels</value>
+  </data>
+  <data name="PaperHeight" xml:space="preserve">
+    <value>Paper height</value>
+  </data>
+  <data name="PaperWidth" xml:space="preserve">
+    <value>Paper width</value>
   </data>
   <data name="Paragraph" xml:space="preserve">
     <value>Paragraph</value>
@@ -1901,6 +2006,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReadingTheLanguageTarget" xml:space="preserve">
     <value>Reading the language target…</value>
   </data>
+  <data name="ReadingZoomPercent" xml:space="preserve">
+    <value>Reading zoom (%)</value>
+  </data>
   <data name="Redo" xml:space="preserve">
     <value>Redo</value>
   </data>
@@ -1963,6 +2071,12 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="RenderThisPDFPageAgain" xml:space="preserve">
     <value>Render this PDF page again</value>
+  </data>
+  <data name="RenderedSearchInvalidDraft" xml:space="preserve">
+    <value>Invalid source draft; rendered search is unavailable.</value>
+  </data>
+  <data name="RenderedSearchRequiresContent" xml:space="preserve">
+    <value>Rendered search requires HTML/XHTML content.</value>
   </data>
   <data name="RenderedSheetPosition" xml:space="preserve">
     <value>Editor sheet {0}/{1}</value>
@@ -2120,6 +2234,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
     <value>Revision EPUB · open a revision first.</value>
   </data>
+  <data name="RevisionEpubTarget" xml:space="preserve">
+    <value>Revision EPUB</value>
+  </data>
   <data name="RevisionNotValidatedYet" xml:space="preserve">
     <value>Revision not validated yet.</value>
   </data>
@@ -2128,6 +2245,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="RevisionSourceName" xml:space="preserve">
     <value>revision</value>
+  </data>
+  <data name="RightMargin" xml:space="preserve">
+    <value>Right margin</value>
   </data>
   <data name="Ruler" xml:space="preserve">
     <value>Ruler</value>
@@ -2186,6 +2306,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SearchCommandsCtrlQOrCtrlCmdShiftP" xml:space="preserve">
     <value>Search commands (Ctrl+Q or Ctrl/Cmd+Shift+P)</value>
   </data>
+  <data name="SearchFailed" xml:space="preserve">
+    <value>Search failed: {0}</value>
+  </data>
   <data name="SearchRepresentation" xml:space="preserve">
     <value>Search representation</value>
   </data>
@@ -2194,6 +2317,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SearchTarget" xml:space="preserve">
     <value>Search target</value>
+  </data>
+  <data name="SearchingLocalProcessing" xml:space="preserve">
+    <value>Searching… · local processing</value>
   </data>
   <data name="SelectABookSourceFirst" xml:space="preserve">
     <value>Select a book source first.</value>
@@ -2287,6 +2413,12 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SemanticText" xml:space="preserve">
     <value>Semantic text</value>
+  </data>
+  <data name="SerbianCyrillic" xml:space="preserve">
+    <value>Serbian (Cyrillic)</value>
+  </data>
+  <data name="SerbianLatin" xml:space="preserve">
+    <value>Serbian (Latin)</value>
   </data>
   <data name="SetBothLangAndXmlLangOnThisTarget" xml:space="preserve">
     <value>Set both lang and xml:lang on this target. Language tag casing is normalized.</value>
@@ -2878,6 +3010,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ToolPanelAction" xml:space="preserve">
     <value>{0} {1} panel</value>
   </data>
+  <data name="TopMargin" xml:space="preserve">
+    <value>Top margin</value>
+  </data>
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Two-way comparison</value>
   </data>
@@ -2910,6 +3045,15 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="UnicodeNoAccentStrippingOrNormalization" xml:space="preserve">
     <value>Unicode · no accent stripping or normalization</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="UnknownLanguage" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="UnknownLanguageMode" xml:space="preserve">
+    <value>Unknown language (empty attributes)</value>
   </data>
   <data name="Unpin" xml:space="preserve">
     <value>Unpin</value>

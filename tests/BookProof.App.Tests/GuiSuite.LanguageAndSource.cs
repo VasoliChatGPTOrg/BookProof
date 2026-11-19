@@ -207,6 +207,45 @@ internal sealed partial class GuiSuite
             owner.CloseTestSession();
         } );
 
+        Test( "Language modes presentation fields and Find status are typed values with catalog captions",
+            () =>
+        {
+            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
+            var offset = source.IndexOf( "text", StringComparison.Ordinal );
+            var owner = OpenStudio( "edit" );
+            var dialog = new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true );
+            var result = dialog.ShowDialog<LanguageSetting?>( owner );
+            Dispatcher.UIThread.RunJobs();
+            var modes = Find<ComboBox>( dialog, "LanguageMode" );
+            Check( modes.Items.Select( item => item?.ToString() ).SequenceEqual( [ UiText.LanguageTagMode, UiText.InheritFromParent, UiText.UnknownLanguageMode ] ) );
+            Check( modes.SelectedItem is ViewChoice<LanguageMode> { Value: LanguageMode.Inherit }, "An inheriting target did not start in the inherit mode" );
+            modes.SelectedItem = modes.Items.OfType<ViewChoice<LanguageMode>>().Single( choice => choice.Value == LanguageMode.Unknown );
+            Find<Button>( dialog, "LanguageApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( result );
+            Check( result.GetAwaiter().GetResult() == new LanguageSetting( LanguageMode.Unknown ) );
+
+            var presentation = new PresentationDialog( new DocumentPresentation(), 1 );
+            presentation.Show();
+            Dispatcher.UIThread.RunJobs();
+            Check( Avalonia.Automation.AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationWidth" ) ) == UiText.Format( UiText.ViewPreference, UiText.PaperWidth ) );
+            Check( Avalonia.Automation.AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationZoom" ) ) == UiText.Format( UiText.ViewPreference, UiText.ReadingZoomPercent ) );
+            presentation.Close();
+
+            Check( FindPanel.DescribeSettings( new SourceSearchOptions() ) == "Ignore case · Any text · Literal · Unicode, no normalization" );
+            Check( FindPanel.DescribeSettings( new SourceSearchOptions( true, true, true ) ) == "Match case · Whole word · .NET regex · Unicode, no normalization" );
+            var book = Sample( "revision.epub" );
+            Pump( owner.LoadBookAsync( BookSide.Revision, book ) );
+            var status = Find<TextBlock>( owner, "StudioFindStatus" );
+            RunFind( owner, "", 1 );
+            Check( status.Text == UiText.Format( UiText.FindEnterTextStatus, UiText.RevisionEpubTarget, UiText.FindRawRepresentation, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), "Empty Find status was " + status.Text );
+            RunFind( owner, "judgement", 1 );
+            Check( status.Text!.StartsWith( UiText.Format( UiText.FindRevisionTarget, book.Name ), StringComparison.Ordinal )
+                && status.Text.Contains( UiText.FindRawResultMode, StringComparison.Ordinal )
+                && status.Text.EndsWith( UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), StringComparison.Ordinal ),
+                "Find results status was " + status.Text );
+            owner.CloseTestSession();
+        } );
+
         Test( "Local book operations search icons preview and validation never contact external resource endpoints",
             () =>
         {

@@ -4,6 +4,9 @@ namespace BookProof.App.Dialogs;
 
 internal sealed class LanguageDialog : StudioDialog
 {
+    private const string SerbianLatinTag = "sr-Latn";
+    private const string SerbianCyrillicTag = "sr-Cyrl";
+
     internal LanguageDialog( string path, SourceLanguageTarget target, bool canSet )
     {
         Classes.Add( "studio-language-dialog" );
@@ -11,12 +14,19 @@ internal sealed class LanguageDialog : StudioDialog
         Title = target.Document ? UiText.CurrentHTMLDocumentLanguage : UiText.ElementLanguage;
         var current = target.Language ?? target.XmlLanguage;
         var initial = current is null ? LanguageMode.Inherit : current.Length == 0 ? LanguageMode.Unknown : LanguageMode.Tag;
+        ViewChoice<LanguageMode>[] modes =
+        [
+            new( LanguageMode.Tag, UiText.LanguageTagMode ),
+            new( LanguageMode.Inherit, UiText.InheritFromParent ),
+            new( LanguageMode.Unknown, UiText.UnknownLanguageMode )
+        ];
         var setting = Register( "LanguageMode", new ComboBox
         {
-            ItemsSource = new[] { "Language tag", "Inherit from parent", "Unknown language (empty attributes)" },
-            SelectedIndex = ( int ) initial,
+            ItemsSource = modes,
+            SelectedItem = modes.Single( choice => choice.Value == initial ),
             HorizontalAlignment = HorizontalAlignment.Stretch
         }, UiText.LanguageSetting );
+        LanguageMode? SelectedMode() => ( setting.SelectedItem as ViewChoice<LanguageMode> )?.Value;
         var tag = Register( "LanguageTag", new TextBox
         {
             Text = current ?? "",
@@ -34,7 +44,10 @@ internal sealed class LanguageDialog : StudioDialog
             Classes = { "studio-file-error" }
         }, UiText.LanguageValidationError );
         var shortcuts = StudioControls.Row();
-        foreach ( var ( label, value ) in new[] { ( "Serbian (Latin)", "sr-Latn" ), ( "Serbian (Cyrillic)", "sr-Cyrl" ) } )
+        foreach ( var ( label, value ) in new[]
+        {
+            ( UiText.SerbianLatin, SerbianLatinTag ), ( UiText.SerbianCyrillic, SerbianCyrillicTag )
+        } )
         {
             var button = new Button
             {
@@ -42,14 +55,14 @@ internal sealed class LanguageDialog : StudioDialog
             };
             button.Click += ( _, _ ) =>
             {
-                setting.SelectedIndex = 0;
+                setting.SelectedItem = modes[ 0 ];
                 tag.Text = value;
             };
             shortcuts.Children.Add( button );
         }
         void Refresh()
         {
-            var mode = ( LanguageMode ) setting.SelectedIndex;
+            var mode = SelectedMode();
             tag.IsEnabled = mode == LanguageMode.Tag;
             error.IsVisible = false;
             summary.Text = mode == LanguageMode.Inherit ? UiText.RemoveThisTargetSLanguageAttributesAndUseIts : mode == LanguageMode.Unknown ? UiText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis : UiText.SetBothLangAndXmlLangOnThisTarget;
@@ -74,8 +87,7 @@ internal sealed class LanguageDialog : StudioDialog
         {
             try
             {
-                var mode = ( LanguageMode ) setting.SelectedIndex;
-                if ( !Enum.IsDefined( mode ) )
+                if ( SelectedMode() is not { } mode )
                 {
                     throw new InvalidDataException( UiText.ChooseALanguageSetting );
                 }
@@ -99,8 +111,8 @@ internal sealed class LanguageDialog : StudioDialog
         var targetLabel = new TextBlock
         {
             Text = UiText.Format( UiText.Source3,
-                ( target.Document ? "Current HTML file" : "Element <" + target.Name + ">" ),
-                ( target.Id is null ? "" : " #" + target.Id ),
+                target.Document ? UiText.CurrentHtmlFileTarget : UiText.Format( UiText.ElementTarget, target.Name ),
+                target.Id is null ? "" : UiText.Format( UiText.ElementIdSuffix, target.Id ),
                 target.Line,
                 target.Column ),
             TextTrimming = TextTrimming.CharacterEllipsis
@@ -115,7 +127,7 @@ internal sealed class LanguageDialog : StudioDialog
         Describe( file, path );
         var inherited = new TextBlock
         {
-            Text = UiText.Format( UiText.InheritedXHTMLLanguage, ( target.InheritedLanguage is null ? "none declared" : target.InheritedLanguage.Length == 0 ? "unknown" : target.InheritedLanguage ) ),
+            Text = UiText.Format( UiText.InheritedXHTMLLanguage, target.InheritedLanguage is null ? UiText.NoLanguageDeclared : target.InheritedLanguage.Length == 0 ? UiText.UnknownLanguage : target.InheritedLanguage ),
             TextWrapping = TextWrapping.Wrap,
             Classes = { "studio-muted" }
         };

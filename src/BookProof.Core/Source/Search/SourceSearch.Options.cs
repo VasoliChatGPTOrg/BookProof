@@ -4,10 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace BookProof.Core;
 
-public sealed record SourceSearchOptions( bool MatchCase = false, bool WholeWord = false, bool UseRegex = false )
-{
-    public string Description => ( MatchCase ? "Match case" : "Ignore case" ) + " · " + ( WholeWord ? "Whole word" : "Any text" ) + " · " + ( UseRegex ? ".NET regex" : "Literal" ) + " · Unicode, no normalization";
-}
+public sealed record SourceSearchOptions( bool MatchCase = false, bool WholeWord = false, bool UseRegex = false );
 
 public static partial class SourceSearch
 {
