@@ -114,6 +114,9 @@
   <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
     <value> · Auxiliary HTML · outside the spine</value>
   </data>
+  <data name="AuxiliaryPrefix" xml:space="preserve">
+    <value>Auxiliary · </value>
+  </data>
   <data name="AvailableInDesignOrSplitViewSourceCodeIs" xml:space="preserve">
     <value>Available in Design or Split view; source code is continuous.</value>
   </data>
@@ -441,6 +444,9 @@ Preview and replacement unavailable.</value>
   <data name="ComparisonOptions" xml:space="preserve">
     <value>Comparison options</value>
   </data>
+  <data name="ComparisonOptionsSummary" xml:space="preserve">
+    <value>Comparison content: {0}. Ignore whitespace: {1}. Ignore soft hyphens: {2}. Hidden text: {3}. Committed sources; pending drafts are not compared. Current HTML / Entire EPUB only controls the document view.</value>
+  </data>
   <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
     <value>Comparison options updated · committed sources · drafts retained</value>
   </data>
@@ -533,6 +539,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="CurrentHtml" xml:space="preserve">
     <value>Current HTML</value>
+  </data>
+  <data name="CustomOptionsSuffix" xml:space="preserve">
+    <value> · Custom</value>
   </data>
   <data name="Cut" xml:space="preserve">
     <value>Cut</value>
@@ -693,6 +702,9 @@ Preview and replacement unavailable.</value>
   <data name="EditableDraft" xml:space="preserve">
     <value>Editable draft</value>
   </data>
+  <data name="EditableRevision" xml:space="preserve">
+    <value>Editable revision</value>
+  </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Editable · shared draft</value>
   </data>
@@ -729,6 +741,9 @@ Preview and replacement unavailable.</value>
   <data name="ErrorsFilter" xml:space="preserve">
     <value>Errors</value>
   </data>
+  <data name="Excluded" xml:space="preserve">
+    <value>Excluded</value>
+  </data>
   <data name="ExistingLangAndXmlLangDisagreeApplyingATag" xml:space="preserve">
     <value>Existing lang and xml:lang disagree; applying a tag sets both to the chosen value.</value>
   </data>
@@ -746,6 +761,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
     <value>{0} explicit anchors. Select a row to adjust or remove it.</value>
+  </data>
+  <data name="ExplorerResourceDescription" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3} · {4:N0} committed bytes</value>
   </data>
   <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
     <value>Export blocked: resolve validation errors or explicitly change the profile.</value>
@@ -797,6 +815,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="FindOptions" xml:space="preserve">
     <value>Find options</value>
+  </data>
+  <data name="FindOptionsHelp" xml:space="preserve">
+    <value>Literal matching preserves exact Unicode characters. Whole word uses Unicode letters, marks, numbers and underscore as word characters. Regex uses culture-invariant .NET UTF-16 matching with multiline anchors, no implicit single-line dot, and a {0} ms timeout. No accent stripping or normalization is performed. Changes uses its own case-insensitive excerpt filter.</value>
   </data>
   <data name="FindRawSource" xml:space="preserve">
     <value>Raw source</value>
@@ -864,6 +885,9 @@ Preview and replacement unavailable.</value>
   <data name="FontFamily" xml:space="preserve">
     <value>Font family</value>
   </data>
+  <data name="FontResources" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
   <data name="FontSize" xml:space="preserve">
     <value>Font size</value>
   </data>
@@ -878,6 +902,12 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="Footnote" xml:space="preserve">
     <value>Footnote</value>
+  </data>
+  <data name="Footnotes" xml:space="preserve">
+    <value>Footnotes</value>
+  </data>
+  <data name="FootnotesAndEndnotes" xml:space="preserve">
+    <value>Footnotes/endnotes</value>
   </data>
   <data name="FormatSource" xml:space="preserve">
     <value>Format source</value>
@@ -951,14 +981,38 @@ Preview and replacement unavailable.</value>
 ID: {1}
 Class: {2}</value>
   </data>
+  <data name="IgnoreSoftHyphens" xml:space="preserve">
+    <value>Ignore soft hyphens</value>
+  </data>
+  <data name="IgnoreSoftHyphensHelp" xml:space="preserve">
+    <value>Ignore U+00AD discretionary hyphens when comparing text. Ordinary hyphens remain significant. Source soft hyphens are preserved.</value>
+  </data>
+  <data name="IgnoreWhitespace" xml:space="preserve">
+    <value>Ignore whitespace</value>
+  </data>
+  <data name="IgnoreWhitespaceHelp" xml:space="preserve">
+    <value>Compare semantic text tokens without whitespace tokens. Word boundaries, case, punctuation and numbers remain significant. Book text and exported whitespace do not change.</value>
+  </data>
   <data name="Image" xml:space="preserve">
     <value>Image</value>
+  </data>
+  <data name="ImageResources" xml:space="preserve">
+    <value>Images</value>
   </data>
   <data name="Images" xml:space="preserve">
     <value>Images</value>
   </data>
+  <data name="IncludeHiddenText" xml:space="preserve">
+    <value>Include hidden text</value>
+  </data>
+  <data name="IncludeHiddenTextHelp" xml:space="preserve">
+    <value>Include text hidden by supported CSS and HTML visibility rules. Scripts and style code remain excluded; resources are never executed or fetched.</value>
+  </data>
   <data name="IncludePDFInSyncGroup" xml:space="preserve">
     <value>Include PDF in sync group</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Included</value>
   </data>
   <data name="IndentationColumnsTabShiftTabEditTheDraft" xml:space="preserve">
     <value>Indentation columns · Tab / Shift+Tab edit the draft</value>
@@ -1143,6 +1197,12 @@ Class: {2}</value>
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Locked synchronization: follow navigation</value>
   </data>
+  <data name="MainText" xml:space="preserve">
+    <value>Main text</value>
+  </data>
+  <data name="MainTextAndFootnotes" xml:space="preserve">
+    <value>Main text + footnotes</value>
+  </data>
   <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
     <value>Manual PDF reference rectangle set · no review verification recorded</value>
   </data>
@@ -1155,8 +1215,14 @@ Class: {2}</value>
   <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
     <value>Manual synchronization: keep independent positions</value>
   </data>
+  <data name="MarkPending" xml:space="preserve">
+    <value>Mark pending</value>
+  </data>
   <data name="MarkReviewed" xml:space="preserve">
     <value>Mark reviewed</value>
+  </data>
+  <data name="MatchCase" xml:space="preserve">
+    <value>Match case</value>
   </data>
   <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
     <value>{0} matches · {1} files · Before / After · literal replacement text (no regex substitution)
@@ -1236,6 +1302,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NextPDFPage" xml:space="preserve">
     <value>Next PDF page</value>
+  </data>
+  <data name="NextResult" xml:space="preserve">
+    <value>Next result</value>
   </data>
   <data name="NextVisibleChangeAltDown" xml:space="preserve">
     <value>Next visible change (Alt+Down)</value>
@@ -1333,6 +1402,12 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
     <value>No validation snapshot is available. Run Validation first.</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>On</value>
+  </data>
   <data name="Open" xml:space="preserve">
     <value>Open {0}</value>
   </data>
@@ -1426,6 +1501,12 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Options2" xml:space="preserve">
     <value>Options</value>
   </data>
+  <data name="OptionsAllText" xml:space="preserve">
+    <value>Options · All text</value>
+  </data>
+  <data name="OptionsNotes" xml:space="preserve">
+    <value>Options · Notes</value>
+  </data>
   <data name="Original" xml:space="preserve">
     <value>Original</value>
   </data>
@@ -1449,6 +1530,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="OriginalSourcePositionDetail" xml:space="preserve">
     <value>Original source: {0}; supported paragraph/block: {1}.</value>
+  </data>
+  <data name="OtherResources" xml:space="preserve">
+    <value>Other</value>
   </data>
   <data name="PDF" xml:space="preserve">
     <value>PDF</value>
@@ -1497,6 +1581,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PDFZoom" xml:space="preserve">
     <value>PDF zoom</value>
+  </data>
+  <data name="PackageAndNavigation" xml:space="preserve">
+    <value>Package and navigation</value>
   </data>
   <data name="PackageOpf" xml:space="preserve">
     <value>package.opf</value>
@@ -1651,6 +1738,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="PdfRegionHelp" xml:space="preserve">
     <value>Manual reference rectangle. This does not mark any change verified.</value>
   </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
   <data name="PendingChangesFilter" xml:space="preserve">
     <value>Pending</value>
   </data>
@@ -1696,6 +1786,12 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="PreviewCleanHTMLTransformations" xml:space="preserve">
     <value>Preview Clean HTML transformations</value>
   </data>
+  <data name="PreviewReplace" xml:space="preserve">
+    <value>Preview replace</value>
+  </data>
+  <data name="PreviewReplaceAll" xml:space="preserve">
+    <value>Preview replace all</value>
+  </data>
   <data name="PreviewReplacement" xml:space="preserve">
     <value>Preview replacement</value>
   </data>
@@ -1710,6 +1806,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PreviousPDFPage" xml:space="preserve">
     <value>Previous PDF page</value>
+  </data>
+  <data name="PreviousResult" xml:space="preserve">
+    <value>Previous result</value>
   </data>
   <data name="PreviousVisibleChangeAltUp" xml:space="preserve">
     <value>Previous visible change (Alt+Up)</value>
@@ -1787,6 +1886,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReadOnlySourceHeaderHelp" xml:space="preserve">
     <value>Select and copy text. This source cannot be changed.</value>
   </data>
+  <data name="ReadOnlySuffix" xml:space="preserve">
+    <value> · Read-only</value>
+  </data>
   <data name="ReadOnlyTabHelp" xml:space="preserve">
     <value>Read-only. Select and copy text.</value>
   </data>
@@ -1828,6 +1930,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="RefreshOutline" xml:space="preserve">
     <value>Refresh outline</value>
+  </data>
+  <data name="RegularExpressionDotNet" xml:space="preserve">
+    <value>Regular expression (.NET)</value>
   </data>
   <data name="Reject" xml:space="preserve">
     <value>Reject</value>
@@ -2018,6 +2123,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RevisionNotValidatedYet" xml:space="preserve">
     <value>Revision not validated yet.</value>
   </data>
+  <data name="RevisionSource" xml:space="preserve">
+    <value>Revision source</value>
+  </data>
   <data name="RevisionSourceName" xml:space="preserve">
     <value>revision</value>
   </data>
@@ -2177,6 +2285,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
     <value>Self-closing tag · no separate closing tag</value>
   </data>
+  <data name="SemanticText" xml:space="preserve">
+    <value>Semantic text</value>
+  </data>
   <data name="SetBothLangAndXmlLangOnThisTarget" xml:space="preserve">
     <value>Set both lang and xml:lang on this target. Language tag casing is normalized.</value>
   </data>
@@ -2290,6 +2401,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Source diagnostic is stale; select the current error.</value>
+  </data>
+  <data name="SourceDiff" xml:space="preserve">
+    <value>Source diff</value>
   </data>
   <data name="SourceDocumentLanguageMenu" xml:space="preserve">
     <value>Current HTML document language…</value>
@@ -2488,6 +2602,9 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="StylePreview" xml:space="preserve">
     <value>Style preview</value>
   </data>
+  <data name="StyleResources" xml:space="preserve">
+    <value>Styles</value>
+  </data>
   <data name="Styles" xml:space="preserve">
     <value>Styles</value>
   </data>
@@ -2616,6 +2733,9 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TextContent" xml:space="preserve">
     <value>Text content</value>
+  </data>
+  <data name="TextResources" xml:space="preserve">
+    <value>Text</value>
   </data>
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>The active pane is outside the visible synchronization group.</value>
@@ -2781,6 +2901,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="UndoDraftHistoryHelp" xml:space="preserve">
     <value>undo the active resource draft edit · one history shared by Code and Design.</value>
+  </data>
+  <data name="UndoReplacement" xml:space="preserve">
+    <value>Undo replacement</value>
   </data>
   <data name="UnhandledNonExceptionObject" xml:space="preserve">
     <value>Unhandled non-Exception object: {0}</value>
@@ -2997,6 +3120,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="Weight" xml:space="preserve">
     <value>Weight</value>
+  </data>
+  <data name="WholeWord" xml:space="preserve">
+    <value>Whole word</value>
   </data>
   <data name="Workspace" xml:space="preserve">
     <value>Workspace</value>

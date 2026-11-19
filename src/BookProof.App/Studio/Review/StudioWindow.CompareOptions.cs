@@ -4,6 +4,17 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private const string IgnoreWhitespaceCommand = "ignore-whitespace";
+    private const string IgnoreSoftHyphensCommand = "ignore-soft-hyphens";
+    private const string IncludeHiddenCommand = "include-hidden";
+    private const string MenuIndicator = " ▾";
+    private static readonly ImmutableArray<( string Command, TextScope Scope )> ComparisonScopeCommands = [
+        ( "compare-main", TextScope.MainText ),
+        ( "compare-notes", TextScope.Footnotes ),
+        ( "compare-all", TextScope.All )
+    ];
+    private static readonly ImmutableArray<string> ComparisonToggleCommands = [ IgnoreWhitespaceCommand, IgnoreSoftHyphensCommand, IncludeHiddenCommand ];
+
     private MenuItem _comparisonOptionsControl = null!;
 
     private Menu CompareOptionsMenu()
@@ -16,19 +27,14 @@ public sealed partial class StudioWindow
         {
             Header = UiText.TextContent
         };
-        foreach ( var ( label, id ) in new[]
-        {
-            ( "Main text", "compare-main" ),
-            ( "Footnotes/endnotes", "compare-notes" ),
-            ( "Main text + footnotes", "compare-all" )
-        } )
+        foreach ( var ( id, value ) in ComparisonScopeCommands )
         {
             var item = new MenuItem
             {
-                Header = label,
+                Header = ScopeChoiceLabel( value ),
                 Tag = id,
                 ToggleType = MenuItemToggleType.Radio,
-                IsChecked = id == "compare-main"
+                IsChecked = value == TextScope.MainText
             };
             scope.Items.Add( item );
             Track( id, item );
@@ -41,7 +47,10 @@ public sealed partial class StudioWindow
         };
         Track( "group-changes-file", grouping );
         root.Items.Add( grouping );
-        foreach ( var ( label, id ) in new[] { ( "Semantic text", "semantic" ), ( "Source diff", "source-diff" ) } )
+        foreach ( var ( label, id ) in new[]
+        {
+            ( UiText.SemanticText, "semantic" ), ( UiText.SourceDiff, "source-diff" )
+        } )
         {
             var item = new MenuItem
             {
@@ -52,13 +61,9 @@ public sealed partial class StudioWindow
             Track( id, item );
         }
         root.Items.Add( new Separator() );
-        foreach ( var ( label, id, help ) in new[]
+        foreach ( var id in ComparisonToggleCommands )
         {
-            ( "Ignore whitespace", "ignore-whitespace", "Compare semantic text tokens without whitespace tokens. Word boundaries, case, punctuation and numbers remain significant. Book text and exported whitespace do not change." ),
-            ( "Ignore soft hyphens", "ignore-soft-hyphens", "Ignore U+00AD discretionary hyphens when comparing text. Ordinary hyphens remain significant. Source soft hyphens are preserved." ),
-            ( "Include hidden text", "include-hidden", "Include text hidden by supported CSS and HTML visibility rules. Scripts and style code remain excluded; resources are never executed or fetched." )
-        } )
-        {
+            var ( label, help ) = ComparisonToggleText( id );
             var item = new MenuItem
             {
                 Header = label,
@@ -78,67 +83,74 @@ public sealed partial class StudioWindow
 
     private static string ContentScopeLabel( TextScope scope ) => scope switch
     {
-        TextScope.Footnotes => "Footnotes",
-        TextScope.All => "Main text + footnotes",
-        _ => "Main text"
+        TextScope.Footnotes => UiText.Footnotes,
+        TextScope.All => UiText.MainTextAndFootnotes,
+        _ => UiText.MainText
     };
+
+    private static string ScopeChoiceLabel( TextScope scope ) => scope == TextScope.Footnotes ? UiText.FootnotesAndEndnotes : ContentScopeLabel( scope );
+
+    private static string ScopeOptionsCaption( TextScope scope ) => scope switch
+    {
+        TextScope.Footnotes => UiText.OptionsNotes,
+        TextScope.All => UiText.OptionsAllText,
+        _ => UiText.Options2
+    };
+
+    private static ( string Label, string Help ) ComparisonToggleText( string command ) => command switch
+    {
+        IgnoreWhitespaceCommand => ( UiText.IgnoreWhitespace, UiText.IgnoreWhitespaceHelp ),
+        IgnoreSoftHyphensCommand => ( UiText.IgnoreSoftHyphens, UiText.IgnoreSoftHyphensHelp ),
+        IncludeHiddenCommand => ( UiText.IncludeHiddenText, UiText.IncludeHiddenTextHelp ),
+        _ => throw new ArgumentOutOfRangeException( nameof( command ) )
+    };
+
+    private static bool ComparisonToggleValue( CompareOptions options, string command ) => command switch
+    {
+        IgnoreWhitespaceCommand => options.IgnoreWhitespace,
+        IgnoreSoftHyphensCommand => options.IgnoreSoftHyphens,
+        IncludeHiddenCommand => options.IncludeHidden,
+        _ => throw new ArgumentOutOfRangeException( nameof( command ) )
+    };
+
+    private IEnumerable<MenuItem> CommandMenuItems( string command ) => ( Commands.GetValueOrDefault( command ) ?? [] ).OfType<MenuItem>();
 
     private void UpdateCompareScopeControls()
     {
         var options = Session.Project.Options;
         var scope = options.Scope;
-        foreach ( var ( id, value ) in new[]
+        foreach ( var ( id, value ) in ComparisonScopeCommands )
         {
-            ( "compare-main", TextScope.MainText ),
-            ( "compare-notes", TextScope.Footnotes ),
-            ( "compare-all", TextScope.All )
-        } )
-        {
-            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
+            foreach ( var item in CommandMenuItems( id ) )
             {
                 item.IsChecked = scope == value;
-            }
-        }
-
-        var parent = _comparisonOptionsControl;
-        var caption = scope == TextScope.MainText ? "Options" : scope == TextScope.Footnotes ? "Options · Notes" : "Options · All text";
-        parent.Header = caption + ( !options.IgnoreWhitespace || !options.IgnoreSoftHyphens || options.IncludeHidden ? " · Custom ▾" : " ▾" );
-        foreach ( var id in new[]
-        {
-            "compare-main",
-            "compare-notes",
-            "compare-all",
-            "ignore-whitespace",
-            "ignore-soft-hyphens",
-            "include-hidden"
-        } )
-        {
-            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
-            {
                 item.IsEnabled = CommandUnavailable( id ) is null;
             }
         }
 
-        foreach ( var ( id, value ) in new[]
+        foreach ( var id in ComparisonToggleCommands )
         {
-            ( "ignore-whitespace", options.IgnoreWhitespace ),
-            ( "ignore-soft-hyphens", options.IgnoreSoftHyphens ),
-            ( "include-hidden", options.IncludeHidden )
-        } )
-        {
-            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
+            foreach ( var item in CommandMenuItems( id ) )
             {
-                item.IsChecked = value;
+                item.IsChecked = ComparisonToggleValue( options, id );
+                item.IsEnabled = CommandUnavailable( id ) is null;
             }
         }
 
-        var summary = $"Comparison content: {ContentScopeLabel( scope )}. Ignore whitespace: {( options.IgnoreWhitespace ? "On" : "Off" )}. Ignore soft hyphens: {( options.IgnoreSoftHyphens ? "On" : "Off" )}. Hidden text: {( options.IncludeHidden ? "Included" : "Excluded" )}. Committed sources; pending drafts are not compared. Current HTML / Entire EPUB only controls the document view.";
+        var parent = _comparisonOptionsControl;
+        var custom = !options.IgnoreWhitespace || !options.IgnoreSoftHyphens || options.IncludeHidden;
+        parent.Header = ScopeOptionsCaption( scope ) + ( custom ? UiText.CustomOptionsSuffix : "" ) + MenuIndicator;
+        var summary = UiText.Format( UiText.ComparisonOptionsSummary,
+            ContentScopeLabel( scope ),
+            options.IgnoreWhitespace ? UiText.On : UiText.Off,
+            options.IgnoreSoftHyphens ? UiText.On : UiText.Off,
+            options.IncludeHidden ? UiText.Included : UiText.Excluded );
         Describe( parent, UiText.ComparisonOptions, summary );
     }
 
     private async Task SetComparisonContentAsync( TextScope scope )
     {
-        if ( CommandUnavailable( "compare-main" ) is { } reason )
+        if ( CommandUnavailable( ComparisonScopeCommands[ 0 ].Command ) is { } reason )
         {
             GlobalStatus.Text = reason;
             return;
@@ -152,6 +164,15 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.ComparisonContentCommittedSources, ContentScopeLabel( scope ) );
     }
 
+    private void RegisterComparisonOptionCommands()
+    {
+        _commandRouter.Register( [ .. ComparisonToggleCommands ], ToggleComparisonOptionAsync, _ => ComparisonContentUnavailable() );
+        foreach ( var ( id, scope ) in ComparisonScopeCommands )
+        {
+            _commandRouter.Register( id, () => SetComparisonContentAsync( scope ), ComparisonContentUnavailable );
+        }
+    }
+
     private async Task ToggleComparisonOptionAsync( string command )
     {
         if ( CommandUnavailable( command ) is { } reason )
@@ -162,15 +183,15 @@ public sealed partial class StudioWindow
         var options = Session.Project.Options;
         var updated = command switch
         {
-            "ignore-whitespace" => options with
+            IgnoreWhitespaceCommand => options with
             {
                 IgnoreWhitespace = !options.IgnoreWhitespace
             },
-            "ignore-soft-hyphens" => options with
+            IgnoreSoftHyphensCommand => options with
             {
                 IgnoreSoftHyphens = !options.IgnoreSoftHyphens
             },
-            "include-hidden" => options with
+            IncludeHiddenCommand => options with
             {
                 IncludeHidden = !options.IncludeHidden
             },

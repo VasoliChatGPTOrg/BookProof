@@ -64,9 +64,9 @@ internal sealed class FindPanel : ToolPanel
         ToolTip.SetTip( _replacement, UiText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre );
         _options = new[]
         {
-            ( "StudioFindMatchCase", "Match case" ),
-            ( "StudioFindWholeWord", "Whole word" ),
-            ( "StudioFindRegex", "Regular expression (.NET)" )
+            ( "StudioFindMatchCase", UiText.MatchCase ),
+            ( "StudioFindWholeWord", UiText.WholeWord ),
+            ( "StudioFindRegex", UiText.RegularExpressionDotNet )
         }
             .Select( item => Named( item.Item1, new MenuItem
             {
@@ -93,11 +93,10 @@ internal sealed class FindPanel : ToolPanel
             Padding = new Thickness( 6, 3 )
         } );
         _optionsButton.Click += ( _, _ ) => menu.Open( _optionsButton );
-        var help = "Literal matching preserves exact Unicode characters. Whole word uses Unicode letters, marks, numbers and underscore as word characters. Regex uses culture-invariant .NET UTF-16 matching with multiline anchors, no implicit single-line dot, and a 250 ms timeout. No accent stripping or normalization is performed. Changes uses its own case-insensitive excerpt filter.";
-        Describe( _optionsButton, UiText.FindOptions, help );
-        _previous = icon( "find-previous", "Previous result", "previous" );
-        _next = icon( "find-next", "Next result", "next" );
-        Children.Add( Wrap( _query, _scope, _representation, _optionsButton, command( "find-run", "Find", "search" ), _previous, _next ) );
+        Describe( _optionsButton, UiText.FindOptions, UiText.Format( UiText.FindOptionsHelp, SourceSearch.RegexTimeout.TotalMilliseconds ) );
+        _previous = icon( "find-previous", UiText.PreviousResult, "previous" );
+        _next = icon( "find-next", UiText.NextResult, "next" );
+        Children.Add( Wrap( _query, _scope, _representation, _optionsButton, command( "find-run", UiText.Find, "search" ), _previous, _next ) );
         _status = Named( "StudioFindStatus", new TextBlock
         {
             Text = UiText.SelectASearchTargetAndEnterText,
@@ -111,13 +110,14 @@ internal sealed class FindPanel : ToolPanel
         } );
         AutomationProperties.SetName( Results, UiText.FindResults );
         Place( this, Results, 2 );
-        var undo = command( "undo-replacement", "Undo replacement", "undo" );
+        var undo = command( "undo-replacement", UiText.UndoReplacement, "undo" );
         undo.IsEnabled = false;
-        _replacementTools = Named( "StudioReplacementTools", new Expander
-        {
-            Header = UiText.ReplacementTools,
-            Content = Wrap( _replacement, command( "replace", "Preview replace", "replace" ), command( "replace-all", "Preview replace all", null ), undo )
-        } );
+        _replacementTools = Named( "StudioReplacementTools",
+            new Expander
+            {
+                Header = UiText.ReplacementTools,
+                Content = Wrap( _replacement, command( "replace", UiText.PreviewReplace, "replace" ), command( "replace-all", UiText.PreviewReplaceAll, null ), undo )
+            } );
         Place( this, _replacementTools, 3 );
     }
 

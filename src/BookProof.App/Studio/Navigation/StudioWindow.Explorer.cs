@@ -69,20 +69,20 @@ public sealed partial class StudioWindow
         {
             if ( book is null )
                 continue;
-            var root = Branch( side + " · " + book.Name + ( side == BookSide.Original ? " · Read-only" : "" ), side + ":root", true, 1 );
+            var root = Branch( side + " · " + book.Name + ( side == BookSide.Original ? UiText.ReadOnlySuffix : "" ), side + ":root", true, 1 );
             AutomationProperties.SetName( root, UiText.Format( UiText.Book2, side, book.Name, ( side == BookSide.Original ? ", read only" : "" ) ) );
             var catalog = book.GetResourceCatalog();
             foreach ( var group in Enum.GetValues<ResourceGroup>() )
             {
                 var resources = catalog.Where( r => r.Group == group ).ToArray();
-                var label = group == ResourceGroup.Package ? "Package and navigation" : group.ToString();
+                var label = ResourceGroupLabel( group );
                 var folder = Branch( $"{label} ({resources.Length})", side + ":group:" + group, group == ResourceGroup.Text );
                 foreach ( var resource in resources )
                 {
                     var location = new DocumentLocation( side, resource.Path );
                     var readOnly = side == BookSide.Original || !resource.IsContent;
-                    var role = readOnly ? "Read-only" : "Editable revision";
-                    var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? "Auxiliary · " : "" ) + resource.Path;
+                    var role = readOnly ? UiText.ReadOnly : UiText.EditableRevision;
+                    var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? UiText.AuxiliaryPrefix : "" ) + resource.Path;
                     var file = new TreeViewItem
                     {
                         Header = title,
@@ -90,7 +90,7 @@ public sealed partial class StudioWindow
                         Tag = resource.IsText ? ( object ) location : new ExplorerResource( side, resource.Path ),
                         IsExpanded = expanded.Contains( location )
                     };
-                    var description = $"{side} · {resource.Path} · {role} · {resource.MediaType} · {resource.ByteLength:N0} committed bytes";
+                    var description = UiText.Format( UiText.ExplorerResourceDescription, side, resource.Path, role, resource.MediaType, resource.ByteLength );
                     Describe( file, description );
                     if ( resource.IsContent )
                     {
@@ -177,4 +177,14 @@ public sealed partial class StudioWindow
         _resourceDetailsControl.IsVisible = false;
         _paragraphStructureControl.IsVisible = true;
     }
+
+    private static string ResourceGroupLabel( ResourceGroup group ) => group switch
+    {
+        ResourceGroup.Text => UiText.TextResources,
+        ResourceGroup.Styles => UiText.StyleResources,
+        ResourceGroup.Images => UiText.ImageResources,
+        ResourceGroup.Fonts => UiText.FontResources,
+        ResourceGroup.Package => UiText.PackageAndNavigation,
+        _ => UiText.OtherResources
+    };
 }

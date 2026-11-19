@@ -11,8 +11,10 @@ public sealed record SourceSearchOptions( bool MatchCase = false, bool WholeWord
 
 public static partial class SourceSearch
 {
+    public static TimeSpan RegexTimeout { get; } = TimeSpan.FromMilliseconds( 250 );
+
     private static Regex? SearchPattern( string query, SourceSearchOptions options ) => !options.UseRegex ? null :
-        new Regex( query, RegexOptions.CultureInvariant | RegexOptions.Multiline | ( options.MatchCase ? RegexOptions.None : RegexOptions.IgnoreCase ), TimeSpan.FromMilliseconds( 250 ) );
+        new Regex( query, RegexOptions.CultureInvariant | RegexOptions.Multiline | ( options.MatchCase ? RegexOptions.None : RegexOptions.IgnoreCase ), RegexTimeout );
 
     private static IEnumerable<( int Offset, int Length )> SearchMatches( string source, string query, SourceSearchOptions options, Regex? regex, CancellationToken ct )
     {

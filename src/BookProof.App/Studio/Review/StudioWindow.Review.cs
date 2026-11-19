@@ -98,11 +98,11 @@ public sealed partial class StudioWindow
             _liveChange.Number,
             _liveComparison?.Changes.Count ?? 0,
             _liveChange.Kind,
-            ( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Reviewed" : "Pending" ),
+            ReviewStateLabel( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ),
             ContentScopeLabel( Session.Project.Options.Scope ) );
         foreach ( var button in ( Commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
         {
-            var label = _liveChange is not null && Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? "Mark pending" : "Mark reviewed";
+            var label = _liveChange is not null && Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? UiText.MarkPending : UiText.MarkReviewed;
             button.Content = Row( Glyph( "reviewed" ), Text( label ) );
             Describe( button, label );
         }
@@ -228,10 +228,7 @@ public sealed partial class StudioWindow
             State.GroupChangesByFile = !State.GroupChangesByFile;
             FilterLiveChanges();
         } );
-        _commandRouter.Register( [ "ignore-whitespace", "ignore-soft-hyphens", "include-hidden" ], ToggleComparisonOptionAsync, _ => ComparisonContentUnavailable() );
-        _commandRouter.Register( "compare-main", () => SetComparisonContentAsync( TextScope.MainText ), ComparisonContentUnavailable );
-        _commandRouter.Register( "compare-notes", () => SetComparisonContentAsync( TextScope.Footnotes ), ComparisonContentUnavailable );
-        _commandRouter.Register( "compare-all", () => SetComparisonContentAsync( TextScope.All ), ComparisonContentUnavailable );
+        RegisterComparisonOptionCommands();
         _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( [ "accept", "reviewed" ],
@@ -284,4 +281,6 @@ public sealed partial class StudioWindow
     private string? ChangeQueueUnavailable() => _changesPanel.Results.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null;
 
     private string? VisibleChangeUnavailable() => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null;
+
+    private static string ReviewStateLabel( bool reviewed ) => reviewed ? UiText.Reviewed : UiText.Pending;
 }

@@ -1,3 +1,5 @@
+using Avalonia.LogicalTree;
+
 internal sealed partial class GuiSuite
 {
     private void IdentityAndLayouts()
@@ -337,6 +339,56 @@ internal sealed partial class GuiSuite
             var help = Avalonia.Automation.AutomationProperties.GetHelpText( Find<MenuItem>( studio, "StudioComparisonOptions" ) )!;
             Check( help.Contains( "Ignore whitespace: On" ) && help.Contains( "Ignore soft hyphens: On" ) && help.Contains( "pending drafts are not compared" ) && help.Contains( "Hidden text: Excluded" ) );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( Option( "ignore-soft-hyphens" ) )!.Contains( "U+00AD" ) );
+            studio.CloseTestSession();
+        } );
+        Test( "Comparison, Find, Explorer and review labels come from the UI catalog and one command table",
+            () =>
+        {
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            MenuItem Option( string command ) => studio.Commands[ command ].OfType<MenuItem>().Single();
+            var options = Find<MenuItem>( studio, "StudioComparisonOptions" );
+            foreach ( var ( command, label, caption ) in new[]
+            {
+                ( "compare-notes", UiText.FootnotesAndEndnotes, UiText.OptionsNotes ),
+                ( "compare-all", UiText.MainTextAndFootnotes, UiText.OptionsAllText ),
+                ( "compare-main", UiText.MainText, UiText.Options2 )
+            } )
+            {
+                Check( Option( command ).Header as string == label );
+                Execute( studio, command );
+                Check( options.Header as string == caption + " ▾", "Scope caption for " + command + " was " + options.Header );
+                Check( new[] { "compare-main", "compare-notes", "compare-all" }.All( other => Option( other ).IsChecked == ( other == command ) ) );
+            }
+
+            foreach ( var ( command, label, help ) in new[]
+            {
+                ( "ignore-whitespace", UiText.IgnoreWhitespace, UiText.IgnoreWhitespaceHelp ),
+                ( "ignore-soft-hyphens", UiText.IgnoreSoftHyphens, UiText.IgnoreSoftHyphensHelp ),
+                ( "include-hidden", UiText.IncludeHiddenText, UiText.IncludeHiddenTextHelp )
+            } )
+            {
+                Check( Option( command ).Header as string == label && Avalonia.Automation.AutomationProperties.GetHelpText( Option( command ) ) == help );
+            }
+
+            Execute( studio, "include-hidden" );
+            Check( options.Header as string == UiText.Options2 + UiText.CustomOptionsSuffix + " ▾" );
+            Check( Avalonia.Automation.AutomationProperties.GetHelpText( options ) == UiText.Format( UiText.ComparisonOptionsSummary, UiText.MainText, UiText.On, UiText.On, UiText.Included ) );
+            Execute( studio, "include-hidden" );
+
+            Check( Find<MenuItem>( studio, "StudioFindMatchCase" ).Header as string == UiText.MatchCase && Find<MenuItem>( studio, "StudioFindRegex" ).Header as string == UiText.RegularExpressionDotNet );
+            Check( Avalonia.Automation.AutomationProperties.GetHelpText( Find<Button>( studio, "StudioFindOptions" ) )!.Contains( SourceSearch.RegexTimeout.TotalMilliseconds + " ms", StringComparison.Ordinal ),
+                "Find help diverged from the regex timeout" );
+
+            var nodes = Find<TreeView>( studio, "StudioBookTree" ).GetLogicalDescendants().OfType<TreeViewItem>().Select( item => item.Header as string ?? "" ).ToArray();
+            Check( nodes.Any( header => header.StartsWith( BookSide.Original + " · ", StringComparison.Ordinal ) && header.EndsWith( UiText.ReadOnlySuffix, StringComparison.Ordinal ) ) );
+            Check( nodes.Any( header => header.StartsWith( UiText.PackageAndNavigation + " (", StringComparison.Ordinal ) ) && nodes.Any( header => header.StartsWith( UiText.TextResources + " (", StringComparison.Ordinal ) ) );
+
+            var reviewed = studio.Commands[ "reviewed" ].OfType<Button>().First();
+            Check( Avalonia.Automation.AutomationProperties.GetName( reviewed ) == UiText.MarkReviewed );
+            Execute( studio, "reviewed" );
+            Check( Avalonia.Automation.AutomationProperties.GetName( reviewed ) == UiText.MarkPending, "Review toggle did not offer the pending state" );
             studio.CloseTestSession();
         } );
         Test( "Comparison normalization hidden content and footnote scope stay explicit independent and portable",

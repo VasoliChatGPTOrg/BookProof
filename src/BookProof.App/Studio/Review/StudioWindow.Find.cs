@@ -148,7 +148,7 @@ public sealed partial class StudioWindow
             var target = snapshot.Target;
             var unreadable = snapshot.Skipped;
             var rows = result.Matches.Select( m => new FindPanelResult( m.Excerpt,
-                $"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {( m.Document.ReadOnly ? "Read-only" : "Revision source" )}" + ( m.Selection?.Anchor.BlockIndex is { } block ? $" · block {block + 1}, text {m.Selection.Anchor.TextOffset + 1}" : "" ),
+                $"{m.Document.Side} · {m.Document.Path} · {m.Line}:{m.Column} · {( m.Document.ReadOnly ? UiText.ReadOnly : UiText.RevisionSource )}" + ( m.Selection?.Anchor.BlockIndex is { } block ? $" · block {block + 1}, text {m.Selection.Anchor.TextOffset + 1}" : "" ),
                 m ) ).ToArray();
             var status = target + $" · {rows.Length}" + ( result.Truncated ? "+" : "" ) + " results · " + ( rendered ? "rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)" : "raw source including drafts · opens Code" );
             if ( result.Unmapped > 0 )
