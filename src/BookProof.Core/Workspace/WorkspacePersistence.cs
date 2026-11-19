@@ -13,64 +13,9 @@ public sealed partial class WorkspaceState
             saved = null;
         }
 
-        var state = new WorkspaceState
-        {
-            Mode = Known( saved?.Mode, fallbackMode ),
-            Editor = Known( saved?.Editor, EditorView.Design ),
-            Flow = Known( saved?.Flow, DocumentFlow.Pages ),
-            Scope = Known( saved?.Scope, BookViewScope.CurrentHtml ),
-            ActiveSide = Known( saved?.ActiveSide, after is not null ? BookSide.Revision : BookSide.Original ),
-            ActivePath = saved?.ActivePath,
-            GroupChangesByFile = saved?.GroupChangesByFile ?? false,
-            ThreeWay = saved?.ThreeWay ?? false,
-            SyncScrolling = saved?.SyncScrolling ?? true,
-            FollowPdf = saved?.FollowPdf ?? true,
-            SyncGroup = saved?.SyncGroup is SyncPanes.Books or ( SyncPanes.Pdf | SyncPanes.Original ) or ( SyncPanes.Pdf | SyncPanes.Revision ) or SyncPanes.All ? saved.SyncGroup : null,
-            SyncMode = saved?.SyncMode is { } syncMode && Enum.IsDefined( syncMode ) ? syncMode : null,
-            ShowRuler = saved?.ShowRuler ?? false,
-            DarkPaper = saved?.DarkPaper ?? false,
-            RibbonCollapsed = saved?.RibbonCollapsed ?? false,
-            InspectorPinned = saved?.InspectorPinned ?? false,
-            NavigatorPinned = saved?.NavigatorPinned ?? false,
-            InspectorHidden = saved?.InspectorHidden ?? false,
-            TwoWayPaneWeights = NormalizePaneWeights( saved?.TwoWayPaneWeights, 2 ),
-            ThreeWayPaneWeights = NormalizePaneWeights( saved?.ThreeWayPaneWeights, 3 ),
-            Docking = saved?.Docking is null ? null : WorkspaceDockingState.Normalize( saved.Docking ),
-            ToolLayout = saved?.ToolLayout is null ? null : WorkspaceToolLayout.Normalize( saved.ToolLayout ),
-            LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),
-            RibbonTab = saved is not null && Enum.IsDefined( saved.RibbonTab ) ? saved.RibbonTab : WorkspaceTabs.DefaultRibbon( fallbackMode )
-        };
-        if ( state.Mode == WorkMode.Edit && after is null )
-        {
-            state.Mode = WorkMode.Compare;
-        }
-
-        if ( state.Mode == WorkMode.Edit && after is not null )
-        {
-            state.ActiveSide = BookSide.Revision;
-        }
-
-        if ( state.ActiveSide == BookSide.Original && before is null )
-        {
-            state.ActiveSide = BookSide.Revision;
-        }
-
-        if ( state.ActiveSide == BookSide.Revision && after is null && before is not null )
-        {
-            state.ActiveSide = BookSide.Original;
-        }
-
-        var pdf = saved?.PdfView;
-        state.PdfView = new()
-        {
-            NightColors = hasPdf && ( pdf?.NightColors ?? false ),
-            Zoom = PdfViewState.NormalizeZoom( pdf?.Zoom ?? PdfViewState.DefaultZoom ),
-            FitWidth = pdf?.FitPage != true && ( pdf?.FitWidth ?? true ),
-            FitPage = pdf?.FitPage ?? false,
-            ViewportX = Finite( pdf?.ViewportX ?? 0, 0, 1, 0 ),
-            ViewportY = Finite( pdf?.ViewportY ?? 0, 0, 1, 0 ),
-            Page = Math.Max( 1, pdf?.Page ?? 1 )
-        };
+        var state = RestoreSettings( saved, after, fallbackMode );
+        ReconcileModeAndSide( state, before, after );
+        state.PdfView = RestorePdfView( saved?.PdfView, hasPdf );
         var active = state.ActiveSide == BookSide.Original ? before : after;
         if ( active is null || !IsTextResource( active, state.ActivePath ) )
         {
@@ -99,6 +44,71 @@ public sealed partial class WorkspaceState
         state.PdfFocused = saved?.PdfFocused == true && hasPdf && state.ThreeWay && state.Mode == WorkMode.Compare;
         return state;
     }
+
+    /// <summary>Known saved settings and normalized layouts, with defaults for anything missing or invalid.</summary>
+    private static WorkspaceState RestoreSettings( WorkspaceState? saved, Book? after, WorkMode fallbackMode ) => new()
+    {
+        Mode = Known( saved?.Mode, fallbackMode ),
+        Editor = Known( saved?.Editor, EditorView.Design ),
+        Flow = Known( saved?.Flow, DocumentFlow.Pages ),
+        Scope = Known( saved?.Scope, BookViewScope.CurrentHtml ),
+        ActiveSide = Known( saved?.ActiveSide, after is not null ? BookSide.Revision : BookSide.Original ),
+        ActivePath = saved?.ActivePath,
+        GroupChangesByFile = saved?.GroupChangesByFile ?? false,
+        ThreeWay = saved?.ThreeWay ?? false,
+        SyncScrolling = saved?.SyncScrolling ?? true,
+        FollowPdf = saved?.FollowPdf ?? true,
+        SyncGroup = saved?.SyncGroup is SyncPanes.Books or ( SyncPanes.Pdf | SyncPanes.Original ) or ( SyncPanes.Pdf | SyncPanes.Revision ) or SyncPanes.All ? saved.SyncGroup : null,
+        SyncMode = saved?.SyncMode is { } syncMode && Enum.IsDefined( syncMode ) ? syncMode : null,
+        ShowRuler = saved?.ShowRuler ?? false,
+        DarkPaper = saved?.DarkPaper ?? false,
+        RibbonCollapsed = saved?.RibbonCollapsed ?? false,
+        InspectorPinned = saved?.InspectorPinned ?? false,
+        NavigatorPinned = saved?.NavigatorPinned ?? false,
+        InspectorHidden = saved?.InspectorHidden ?? false,
+        TwoWayPaneWeights = NormalizePaneWeights( saved?.TwoWayPaneWeights, 2 ),
+        ThreeWayPaneWeights = NormalizePaneWeights( saved?.ThreeWayPaneWeights, 3 ),
+        Docking = saved?.Docking is null ? null : WorkspaceDockingState.Normalize( saved.Docking ),
+        ToolLayout = saved?.ToolLayout is null ? null : WorkspaceToolLayout.Normalize( saved.ToolLayout ),
+        LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),
+        RibbonTab = saved is not null && Enum.IsDefined( saved.RibbonTab ) ? saved.RibbonTab : WorkspaceTabs.DefaultRibbon( fallbackMode )
+    };
+
+    /// <summary>Edit mode needs a revision and opens it; the active side moves to a side that has a book.</summary>
+    private static void ReconcileModeAndSide( WorkspaceState state, Book? before, Book? after )
+    {
+        if ( state.Mode == WorkMode.Edit && after is null )
+        {
+            state.Mode = WorkMode.Compare;
+        }
+
+        if ( state.Mode == WorkMode.Edit && after is not null )
+        {
+            state.ActiveSide = BookSide.Revision;
+        }
+
+        if ( state.ActiveSide == BookSide.Original && before is null )
+        {
+            state.ActiveSide = BookSide.Revision;
+        }
+
+        if ( state.ActiveSide == BookSide.Revision && after is null && before is not null )
+        {
+            state.ActiveSide = BookSide.Original;
+        }
+    }
+
+    /// <summary>Night colors need a scan; zoom, fit and viewport are normalized and fitting the page excludes fitting the width.</summary>
+    private static PdfViewState RestorePdfView( PdfViewState? pdf, bool hasPdf ) => new()
+    {
+        NightColors = hasPdf && ( pdf?.NightColors ?? false ),
+        Zoom = PdfViewState.NormalizeZoom( pdf?.Zoom ?? PdfViewState.DefaultZoom ),
+        FitWidth = pdf?.FitPage != true && ( pdf?.FitWidth ?? true ),
+        FitPage = pdf?.FitPage ?? false,
+        ViewportX = Finite( pdf?.ViewportX ?? 0, 0, 1, 0 ),
+        ViewportY = Finite( pdf?.ViewportY ?? 0, 0, 1, 0 ),
+        Page = Math.Max( 1, pdf?.Page ?? 1 )
+    };
 
     private void RestorePanePreferences( WorkspaceState? saved, BookSide side )
     {
