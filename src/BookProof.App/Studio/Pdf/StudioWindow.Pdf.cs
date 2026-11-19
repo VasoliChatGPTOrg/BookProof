@@ -616,57 +616,62 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "pdf-clear-region", () => EditPdfRegionAsync( true ), PdfRegionUnavailable );
         _commandRouter.Register( "pdf-retry", () => RenderLivePdfAsync(), PdfUnavailable );
         _commandRouter.Register( "pdf-night-colors", TogglePdfNightColorsAsync, PdfUnavailable );
-        _commandRouter.Register( [ "pdf-fit", "pdf-fit-page" ],
-            id =>
-        {
-            var view = State.PdfView;
-            view.FitPage = id == "pdf-fit-page";
-            view.FitWidth = !view.FitPage;
-            ApplyLivePdfZoom();
-        },
-            _ => PdfUnavailable() );
+        _commandRouter.Register( [ "pdf-fit", "pdf-fit-page" ], FitLivePdf, _ => PdfUnavailable() );
         _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
             id => SetManualPdfZoom( State.PdfView.Zoom + ( id == "pdf-zoom-in" ? PdfZoomStep : - PdfZoomStep ) ), _ => PdfUnavailable() );
-        _commandRouter.Register( [ "set-anchor", "remove-anchor" ],
-            async id =>
-        {
-            CancelSynchronization();
-            var marker = SelectedLiveSourceMarker();
-            if ( id == "remove-anchor" && _pdfSelectedAnchor is { } selectedAnchor )
-            {
-                Session.RemovePdfAnchor( selectedAnchor );
-                _pdfSelectedAnchor = null;
-                SaveLabel.Text = UiText.Unsaved;
-                await FollowLivePdfAsync();
-                return;
-            }
-            if ( marker is null || Session.Project.PdfContent.IsDefault )
-            {
-                GlobalStatus.Text = UiText.SelectAnOriginalPageMarkerOrAChangeWith;
-                return;
-            }
-            if ( id == "set-anchor" )
-            {
-                Session.CalibratePdfPage( marker, Session.Project.PdfPage );
-            }
-            else
-            {
-                Session.RemovePdfAnchors( marker.Key );
-            }
+        _commandRouter.Register( [ "set-anchor", "remove-anchor" ], ChangePdfAnchorAsync, PdfAnchorUnavailable );
+        _commandRouter.Register( "reset-anchors", ResetPdfAnchorsAsync, () => PdfAnchorUnavailable( "reset-anchors" ) );
+    }
 
-            SaveLabel.Text = UiText.Unsaved;
-            await FollowLivePdfAsync();
-        },
-            PdfAnchorUnavailable );
-        _commandRouter.Register( "reset-anchors",
-            async () =>
+    private void FitLivePdf( string id )
+    {
+        var view = State.PdfView;
+        view.FitPage = id == "pdf-fit-page";
+        view.FitWidth = !view.FitPage;
+        ApplyLivePdfZoom();
+    }
+
+    /// <summary>Removes the selected anchor, or calibrates or clears the selected marker's anchors on the shown page.</summary>
+    private async Task ChangePdfAnchorAsync( string id )
+    {
+        CancelSynchronization();
+        var marker = SelectedLiveSourceMarker();
+        if ( id == "remove-anchor" && _pdfSelectedAnchor is { } selectedAnchor )
         {
-            CancelSynchronization();
-            Session.ResetPdfAnchors();
-            SaveLabel.Text = UiText.Unsaved;
-            await FollowLivePdfAsync();
-        },
-            () => PdfAnchorUnavailable( "reset-anchors" ) );
+            Session.RemovePdfAnchor( selectedAnchor );
+            _pdfSelectedAnchor = null;
+            await ShowChangedMappingAsync();
+            return;
+        }
+        if ( marker is null || Session.Project.PdfContent.IsDefault )
+        {
+            GlobalStatus.Text = UiText.SelectAnOriginalPageMarkerOrAChangeWith;
+            return;
+        }
+        if ( id == "set-anchor" )
+        {
+            Session.CalibratePdfPage( marker, Session.Project.PdfPage );
+        }
+        else
+        {
+            Session.RemovePdfAnchors( marker.Key );
+        }
+
+        await ShowChangedMappingAsync();
+    }
+
+    private async Task ResetPdfAnchorsAsync()
+    {
+        CancelSynchronization();
+        Session.ResetPdfAnchors();
+        await ShowChangedMappingAsync();
+    }
+
+    /// <summary>Marks the project unsaved and follows the PDF to the page the changed mapping selects.</summary>
+    private Task ShowChangedMappingAsync()
+    {
+        SaveLabel.Text = UiText.Unsaved;
+        return FollowLivePdfAsync();
     }
 
     private string? PdfUnavailable() => Session.Project.PdfContent.IsDefault ? UiText.OpenAnOriginalPDFFirst : null;
