@@ -105,9 +105,24 @@ public sealed partial class StudioWindow
         }
         if ( document.Model.Body is { } body )
         {
-            var structure = new DesignStructureRenderer( document, renderer, presented, zoom );
+            var structure = new DesignStructureRenderer( document, renderer, presented, zoom, element => OpenDesignSourceAsync( document, element ) );
             flow.Children.AddRange( structure.Children( body ) );
         }
+    }
+
+    private async Task OpenDesignSourceAsync( RenderedDesignDocument document, IElement element )
+    {
+        if ( !document.IsOpen || _closed )
+            return;
+        var buffer = document.Buffer;
+        var session = Session;
+        var offset = document.IsCurrent ? document.Model.CurrentSourceOffset( element ) : null;
+        var location = new DocumentLocation( buffer.Side, buffer.Path, element.Id ) { SourceOffset = offset };
+        ActivateBookSource( buffer.Side, buffer.Path );
+        await SetActiveEditorAsync( EditorView.Code );
+        if ( _closed || !ReferenceEquals( session, Session ) )
+            return;
+        NavigateToBookLocation( location, buffer );
     }
 
     private Control BindDesignParagraph( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,

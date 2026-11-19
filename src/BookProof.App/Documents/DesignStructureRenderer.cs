@@ -6,7 +6,7 @@ namespace BookProof.App.Documents;
 
 /// <summary>Places the book's rendered paragraphs and structural content in document order.</summary>
 internal sealed class DesignStructureRenderer( RenderedDesignDocument document, DesignTextRenderer text,
-    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom )
+    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom, Func<IElement, Task> openCode )
 {
     private const int MaximumColumnSpan = 1000;
     private const string ListBullet = "•";
@@ -45,11 +45,11 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                 }
                 yield break;
         }
-        if ( HtmlGrammar.DesignUnsupportedMedia.Contains( element.LocalName ) )
+        if ( DesignTextRenderer.IsUnsupported( element ) )
         {
             if ( IsMediaVisible( element ) )
             {
-                yield return Fallback( UiText.Format( UiText.DesignMediaOpenInCode, element.LocalName ) );
+                yield return Fallback( element, UiText.Format( UiText.DesignMediaOpenInCode, element.LocalName ) );
             }
             yield break;
         }
@@ -71,14 +71,14 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             return Children( element );
         if ( paragraph is null )
             return [];
-        return new[] { paragraph }.Concat( Media( element ) );
+        return new[] { paragraph }.Concat( EmbeddedContent( element ) );
     }
 
-    private IEnumerable<Control> Media( IElement parent )
+    private IEnumerable<Control> EmbeddedContent( IElement parent )
     {
         foreach ( var element in parent.Children.Where( element => !DesignTextRenderer.IsHidden( element ) ) )
         {
-            if ( element.LocalName == HtmlTags.Image || HtmlGrammar.DesignUnsupportedMedia.Contains( element.LocalName ) )
+            if ( element.LocalName == HtmlTags.Image || DesignTextRenderer.IsUnsupported( element ) )
             {
                 foreach ( var media in Render( element ) )
                 {
@@ -86,7 +86,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                 }
                 continue;
             }
-            foreach ( var media in Media( element ) )
+            foreach ( var media in EmbeddedContent( element ) )
             {
                 yield return media;
             }
@@ -224,7 +224,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                 return;
             if ( bitmap is null )
             {
-                host.Content = Fallback( UiText.Format( UiText.DesignImageOpenInCode, label.Length == 0 ? UiText.DesignBookImage : label ) );
+                host.Content = Fallback( element, UiText.Format( UiText.DesignImageOpenInCode, label.Length == 0 ? UiText.DesignBookImage : label ) );
                 return;
             }
             image.Source = bitmap;
@@ -239,7 +239,19 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         TextWrapping = TextWrapping.Wrap
     };
 
-    private Control Fallback( string message ) => Frame( [ Text( message ) ], "studio-design-fallback" );
+    private Control Fallback( IElement element, string message )
+    {
+        var location = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id );
+        var action = new Button
+        {
+            Content = UiText.OpenElementInCode,
+            Tag = location,
+            Classes = { "studio-design-code-link" }
+        };
+        AutomationProperties.SetHelpText( action, message );
+        action.Click += async ( _, _ ) => await openCode( element );
+        return Frame( [ Text( message ), action ], "studio-design-fallback" );
+    }
 
     private Border Frame( IEnumerable<Control> content, string role ) => new()
     {

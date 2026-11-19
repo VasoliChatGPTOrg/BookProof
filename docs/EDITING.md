@@ -60,6 +60,10 @@ including positioning, floats, CSS grid, flex layout and generated content.
 Book scripts remain inert in Design and are available in Code. Design text edits
 and EPUB export retain the book's style declarations and scripts.
 
+Design labels unsupported elements and provides Open in Code at their source
+location. The location follows earlier text edits in the same draft. The Code
+editor and Structure commands retain the element's original markup.
+
 ## Word-style named styles
 
 Home provides style previews, the full style selector, Modify and New. Select a

@@ -854,6 +854,9 @@
   <Style Selector="Image.studio-design-image">
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
+  <Style Selector="Button.studio-design-code-link">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
   <Style Selector="Window.studio TextBlock.studio-preview-state">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PreviewState.Margin}" />
   </Style>

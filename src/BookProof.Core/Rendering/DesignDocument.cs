@@ -289,6 +289,8 @@ public sealed class DesignDocument : IDisposable
 
     public bool CanEditBlock( IElement element ) => _xhtml?.CanEdit( element ) != false;
 
+    public int? CurrentSourceOffset( IElement element ) => element.SourceReference?.Position.Index is { } offset ? _xhtml?.CurrentOffset( offset ) ?? offset : null;
+
     public void ReplaceBlockText( IElement element, string value )
     {
         var nodes = TextNodes( element ).ToArray();

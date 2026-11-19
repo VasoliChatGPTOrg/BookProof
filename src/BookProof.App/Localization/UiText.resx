@@ -630,6 +630,9 @@ Preview and replacement unavailable.</value>
   <data name="DesignMediaOpenInCode" xml:space="preserve">
     <value>Open the &lt;{0}&gt; element in Code to view its content.</value>
   </data>
+  <data name="OpenElementInCode" xml:space="preserve">
+    <value>Open in Code</value>
+  </data>
   <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
     <value>Design shows last valid XHTML · invalid Code: {0}</value>
   </data>

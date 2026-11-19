@@ -5,6 +5,44 @@ internal sealed partial class GuiSuite
 {
     private void DesignStructure()
     {
+        Test( "Unsupported Design content opens its current Code location after another paragraph changes",
+            () =>
+        {
+            const string path = "book.xhtml";
+            const string markup = """
+                <p id="before-widget">Text before the widget.</p>
+                <widget id="book-widget" data-proof="preserve">Unrendered widget content</widget>
+                """;
+            var revision = NavigationBook();
+            var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
+            Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            Execute( studio, "current-html", "view-design" );
+            var buffer = studio.Session.Open( BookSide.Revision, path );
+            var other = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
+            studio.Session.UpdateDraft( other, "<html" );
+            var paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
+                .Single( item => item.Tag is DocumentLocation { ElementId: "before-widget" } );
+            paragraph.OpenEditor( 0, 0 );
+            paragraph.Editor.Text += " Extra text changes the following source offset.";
+            var draft = buffer.Draft;
+            var expected = draft.IndexOf( "<widget", StringComparison.Ordinal );
+            var button = studio.EditorHost.GetVisualDescendants().OfType<Button>()
+                .Single( item => item.Tag is DocumentLocation { ElementId: "book-widget" } );
+            Check( AutomationProperties.GetHelpText( button ) == UiText.Format( UiText.DesignMediaOpenInCode, "widget" ) );
+            button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            WaitForUi( () => studio.Views[ BookSide.Revision ].Editors.TryGetValue( path, out var code ) && code.CaretOffset == expected );
+            var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+            Check( studio.State.Editor == EditorView.Code && editor.TextArea.IsKeyboardFocusWithin );
+            Check( editor.Text == draft && other.Draft == "<html", "Code navigation changed a pending draft" );
+
+            Execute( studio, "view-design" );
+            Check( studio.EditorHost.GetVisualDescendants().OfType<Button>().Any( item => item.Tag is DocumentLocation { ElementId: "book-widget" } ) );
+            Check( buffer.Draft == draft, "Returning to Design changed the unsupported source" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Neutral proofing and reading fonts preserve the book typography and draft",
             () =>
         {

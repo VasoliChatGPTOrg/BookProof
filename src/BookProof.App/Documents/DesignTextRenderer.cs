@@ -108,7 +108,9 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
 
     internal static bool IsHidden( IElement element ) => element.HasAttribute( MarkupAttributes.Hidden ) || HtmlGrammar.DesignExcludedContainers.Contains( element.LocalName );
 
-    private static bool SkipsInlineContent( IElement element ) => IsHidden( element ) || HtmlGrammar.DesignUnsupportedMedia.Contains( element.LocalName );
+    internal static bool IsUnsupported( IElement element ) => element.NamespaceUri != XmlNamespaces.Xhtml || !HtmlGrammar.DesignSupportedElements.Contains( element.LocalName );
+
+    private static bool SkipsInlineContent( IElement element ) => IsHidden( element ) || IsUnsupported( element );
 
     internal static bool HasUnrenderedText( IElement block ) => block.QuerySelectorAll( "*" )
         .Any( element => SkipsInlineContent( element ) && element.TextContent.Length > 0 );

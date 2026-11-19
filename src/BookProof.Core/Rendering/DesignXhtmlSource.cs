@@ -28,6 +28,10 @@ internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElemen
 
     internal bool CanEdit( IElement element ) => RangesFor( element ) is not null;
 
+    internal int CurrentOffset( int original ) => original + _edits
+        .TakeWhile( edit => edit.Key < original )
+        .Sum( edit => edit.Value.Text.Length - edit.Value.Length );
+
     internal void SetText( IElement element, IText node, string value )
     {
         var block = RangesFor( element ) ?? throw new InvalidOperationException( ErrorText.DesignMarkupRequiresCodeEditing );
