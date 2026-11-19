@@ -1,4 +1,5 @@
 """Keep the domain core independent of the desktop UI and native rendering stack."""
+import json
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
@@ -27,6 +28,18 @@ class ArchitectureTests(unittest.TestCase):
                            if not {'obj', 'bin', 'Assets'} & set(source.parts)}
             for directory in directories:
                 self.assertLessEqual(len(list(directory.glob('*.cs'))), maximum_source_files, directory)
+
+    def test_skia_managed_and_native_packages_share_one_native_release(self):
+        assets = ROOT / 'src/BookProof.App/obj/project.assets.json'
+        if not assets.exists():
+            self.skipTest('restore the desktop project first')
+        libraries = json.loads(assets.read_text(encoding='utf-8'))['libraries']
+        releases = {}
+        for key in libraries:
+            name, version = key.split('/')
+            if name == 'SkiaSharp' or name.startswith('SkiaSharp.NativeAssets.'):
+                releases.setdefault('.'.join(version.split('.')[:2]), []).append(key)
+        self.assertEqual(1, len(releases), releases)
 
     def test_localization_accessors_match_the_neutral_resources(self):
         import subprocess
