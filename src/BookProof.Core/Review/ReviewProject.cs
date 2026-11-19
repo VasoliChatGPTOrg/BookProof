@@ -16,6 +16,8 @@ public sealed partial class ReviewProject
     private PageMapping _pageMapping = new();
     private CompareOptions _options = new();
     private ImmutableHashSet<string> _reviewed = [];
+    private Book? _before, _after;
+    private ValidationProfile _profile = new();
 
     public string? CompatibilitySourcePath { get; private set; }
 
@@ -33,8 +35,20 @@ public sealed partial class ReviewProject
         return full;
     }
 
-    public Book? Before { get; set; }
-    public Book? After { get; set; }
+    /// <summary>The original book. EditingSession owns replacing it after construction.</summary>
+    public Book? Before
+    {
+        get => _before;
+        init => _before = value;
+    }
+
+    /// <summary>The revision book. EditingSession owns replacing it through loading, applying and history.</summary>
+    public Book? After
+    {
+        get => _after;
+        init => _after = value;
+    }
+
     /// <summary>Scan bytes. EditingSession owns replacing the scan together with its alignment.</summary>
     public ImmutableArray<byte> PdfContent
     {
@@ -84,7 +98,13 @@ public sealed partial class ReviewProject
         init => _options = value;
     }
 
-    public ValidationProfile Profile { get; set; } = new();
+    /// <summary>The validation profile. EditingSession owns replacing it because validation currency depends on it.</summary>
+    public ValidationProfile Profile
+    {
+        get => _profile;
+        init => _profile = value;
+    }
+
     /// <summary>Fingerprints of reviewed changes. EditingSession owns changes because transactions clear or restore them.</summary>
     public ImmutableHashSet<string> Reviewed
     {
@@ -118,6 +138,20 @@ public sealed partial class ReviewProject
     }
 
     internal void ResetPageMapping() => _pageMapping = new();
+
+    internal void ReplaceBook( BookSide side, Book book )
+    {
+        if ( side == BookSide.Original )
+        {
+            _before = book;
+        }
+        else
+        {
+            _after = book;
+        }
+    }
+
+    internal void ReplaceProfile( ValidationProfile profile ) => _profile = profile;
 
     internal void ReplacePdf( ImmutableArray<byte> content, string? name, int page )
     {

@@ -20,14 +20,16 @@ internal sealed partial class CoreSuite
                 };
                 html[ 0 ] = 0;
                 pdf[ 0 ] = 0;
+                var replacement = await Book.LoadBytesAsync( "replacement.html", System.Text.Encoding.UTF8.GetBytes( "<html><body><p>Replacement</p></body></html>" ) );
+                var session = new EditingSession( project );
 
                 var saving = project.SaveAsync( path );
-                project.Before = null;
-                new EditingSession( project ).ReplacePdf( [ 4, 5, 6 ], null, 1, preserveAlignment: false );
+                session.SetBook( BookSide.Original, replacement );
+                session.ReplacePdf( [ 4, 5, 6 ], null, 1, preserveAlignment: false );
                 await saving;
 
                 var restored = await ReviewProject.LoadAsync( path );
-                Check( restored.Before is not null && restored.Before.OriginalContent[ 0 ] == ( byte ) '<' );
+                Check( restored.Before is { Name: "original.html" } && restored.Before.OriginalContent[ 0 ] == ( byte ) '<' );
                 Check( restored.PdfContent.SequenceEqual( new byte[] { 1, 2, 3 } ) );
 
                 using var cancellation = new CancellationTokenSource();
@@ -423,15 +425,19 @@ internal sealed partial class CoreSuite
             {
                 await project.SaveAsync( path );
                 var previous = await File.ReadAllBytesAsync( path );
-                project.After = new Book
+                var broken = new ReviewProject
                 {
-                    Name = "broken.html",
-                    IsEpub = false
+                    Before = project.Before,
+                    After = new Book
+                    {
+                        Name = "broken.html",
+                        IsEpub = false
+                    }
                 };
                 var failed = false;
                 try
                 {
-                    await project.SaveAsync( path );
+                    await broken.SaveAsync( path );
                 }
                 catch ( ArgumentOutOfRangeException )
                 {

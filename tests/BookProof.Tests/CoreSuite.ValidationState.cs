@@ -112,7 +112,7 @@ internal sealed partial class CoreSuite
             book.ReplaceMetadata( [] );
             Check( !analysis.IsContentCurrent( project ) );
             Check( await analysis.PrepareAsync( project, session.ChangeVersion ) );
-            project.After = await Sample( "revision.epub" );
+            session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
             Check( !analysis.IsContentCurrent( project ) && analysis.StateFor( session ).ContentChanged );
         } );
     }

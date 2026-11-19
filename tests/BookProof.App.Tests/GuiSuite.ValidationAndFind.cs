@@ -259,8 +259,7 @@ internal sealed partial class GuiSuite
             var summary = Find<TextBlock>( studio, "StudioInspectorValidation" );
             Check( scope.Text!.StartsWith( "Validation failed" ) && scope.Text.Contains( "AllowedElements" ) && !scope.Text.Contains( "0 errors" ) && summary.Text == "Validation failed · results unavailable" && Find<TextBlock>( studio, "StudioProblemCounts" ).Text == "Validation failed · results unavailable" );
             Check( Find<ListBox>( studio, "StudioProblems" ).ItemCount == 0 && studio.Commands[ "export" ].All( c => !c.IsEnabled ) && studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason!.Contains( "Validation failed" ) );
-            studio.Session.Project.Profile = new ValidationProfile();
-            studio.Session.Touch();
+            studio.Session.ChangeValidationProfile( new ValidationProfile() );
             Execute( studio, "validation" );
             Check( scope.Text!.Contains( "Committed revision" ) && !scope.Text.Contains( "failed" ) && !scope.Classes.Contains( "studio-validation-stale" ) && studio.Commands[ "export" ].All( c => c.IsEnabled ) );
             studio.CloseTestSession();

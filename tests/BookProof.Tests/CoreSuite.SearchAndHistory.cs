@@ -365,7 +365,11 @@ internal sealed partial class CoreSuite
             async () =>
         {
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-            var session = new EditingSession();
+            var original = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/original.html" ) ) );
+            var session = new EditingSession( new ReviewProject
+            {
+                Before = original
+            } );
             session.SetBook( BookSide.Revision, book );
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             var baseline = buffer.Draft;
@@ -389,8 +393,6 @@ internal sealed partial class CoreSuite
             buffer.Discard();
             Check( buffer.Draft == baseline && !buffer.CanUndo && !buffer.CanRedo );
             Check( !session.UndoDraft( buffer ) );
-            var original = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/original.html" ) ) );
-            session.Project.Before = original;
             var readOnly = session.Open( BookSide.Original, original.Documents[ 0 ].Path );
             try
             {

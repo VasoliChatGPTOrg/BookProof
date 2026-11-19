@@ -71,7 +71,7 @@ public sealed partial class EditingSession
         }
 
         _history.Push( checkpoint );
-        Project.After = committed;
+        Project.ReplaceBook( BookSide.Revision, committed );
         Touch();
         if ( modified.Length > 0 )
         {

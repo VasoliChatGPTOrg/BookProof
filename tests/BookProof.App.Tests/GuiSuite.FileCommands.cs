@@ -334,10 +334,10 @@ internal sealed partial class GuiSuite
             studio.Session.Project.Profile.AllowedElements = null!;
             Execute( studio, "validation", "export" );
             Check( studio.GlobalStatus.Text!.Contains( "Validation failed" ) && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && !studio.Session.HasDrafts );
-            studio.Session.Project.Profile = new ValidationProfile
+            studio.Session.ChangeValidationProfile( new ValidationProfile
             {
                 BlockExportOnErrors = false
-            };
+            } );
             Execute( studio, "validation" );
             Check( studio.SearchCommandsFor( "blocking Save" ).Single().DisabledReason is not null );
             studio.CloseTestSession();

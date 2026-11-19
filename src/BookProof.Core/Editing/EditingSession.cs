@@ -193,12 +193,12 @@ public sealed partial class EditingSession
         }
         if ( side == BookSide.Original )
         {
-            Project.Before = book;
+            Project.ReplaceBook( BookSide.Original, book );
             Project.ResetPageMapping();
         }
         else
         {
-            Project.After = book;
+            Project.ReplaceBook( BookSide.Revision, book );
             _history.Clear();
         }
         Workspace.OpenDocuments.Remove( side );
@@ -296,7 +296,7 @@ public sealed partial class EditingSession
         }
 
         _history.Push( snapshot );
-        Project.After = staged;
+        Project.ReplaceBook( BookSide.Revision, staged );
         Project.ReplaceReviewed( [] );
         Touch();
         AcceptBuffers( () =>
@@ -343,13 +343,20 @@ public sealed partial class EditingSession
         }
 
         _history.Push( snapshot );
-        Project.After = staged;
+        Project.ReplaceBook( BookSide.Revision, staged );
         Project.ReplaceReviewed( [] );
         Touch();
         RefreshCleanBuffers();
     }
 
     public bool ChangeComparisonOptions( CompareOptions options ) => TouchIf( Project.ChangeOptions( options ) );
+
+    public void ChangeValidationProfile( ValidationProfile profile )
+    {
+        ArgumentNullException.ThrowIfNull( profile );
+        Project.ReplaceProfile( profile );
+        Touch();
+    }
 
     public void MarkReviewed( TextChange change, bool reviewed )
     {
@@ -413,7 +420,7 @@ public sealed partial class EditingSession
         }
 
         _history.Move( Capture( after, ct ), redo );
-        Project.After = staged;
+        Project.ReplaceBook( BookSide.Revision, staged );
         Project.ReplaceReviewed( previous.Reviewed );
         Touch();
         RefreshCleanBuffers();
