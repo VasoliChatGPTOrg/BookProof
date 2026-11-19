@@ -117,7 +117,7 @@ public sealed partial class StudioWindow
             EditorHost.Content = panes.Count == 0 ? new TextBlock
             {
                 Text = UiText.OpenARevisionEPUBToEditOrLoadAn,
-                Margin = new Thickness( 30 ),
+                Classes = { "studio-empty-workspace" },
                 TextWrapping = TextWrapping.Wrap
             } : ComparisonColumns( panes );
             UpdateDocumentStatus();
@@ -253,7 +253,7 @@ public sealed partial class StudioWindow
             ShowLineNumbers = true,
             FontFamily = Mono,
             FontSize = state.SourceFontSize * state.SourceZoom * state.Zoom,
-            Padding = new Thickness( 8 ),
+            Classes = { "studio-code-surface" },
             WordWrap = false
         };
         ApplySourceTheme( source, syntax );
@@ -338,7 +338,7 @@ public sealed partial class StudioWindow
             return LiveCodeSurface( buffers[ 0 ] );
         var stack = new StackPanel
         {
-            Spacing = 10
+            Classes = { "studio-resource-stack" }
         };
         foreach ( var buffer in buffers )
         {
@@ -370,7 +370,6 @@ public sealed partial class StudioWindow
         var validity = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Margin = new Thickness( 8, 4 ),
             Classes = { "studio-preview-state" }
         };
         var design = new Grid

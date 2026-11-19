@@ -50,12 +50,11 @@ internal sealed class ChangesPanel : ToolPanel
         _progress = Named( "StudioReviewProgress", new ProgressBar
         {
             Value = mockup ? 33 : 0,
-            Height = 4
+            Classes = { "studio-review-progress" }
         } );
         Place( this, new StackPanel
         {
-            Margin = new Thickness( 8 ),
-            Spacing = 5,
+            Classes = { "studio-review-progress-panel" },
             Children = { _progressText, _progress }
         }, 4 );
     }
@@ -75,7 +74,7 @@ internal sealed class ChangesPanel : ToolPanel
             Results.Items.Add( Row( _glyph( icon ),
                 new StackPanel
                 {
-                    Spacing = 3,
+                    Classes = { "studio-change-preview" },
                     Children =
                     {
                         Text( title, "strong" ),
@@ -84,7 +83,7 @@ internal sealed class ChangesPanel : ToolPanel
                     {
                         Text = excerpt,
                         TextWrapping = TextWrapping.Wrap,
-                        MaxWidth = 165
+                        Classes = { "studio-change-preview-excerpt" }
                     }
                     }
                 } ) );
@@ -110,7 +109,7 @@ internal sealed class ChangesPanel : ToolPanel
         var groupLabel = ChangeFile( change );
         var row = new StackPanel
         {
-            Spacing = 4
+            Classes = { "studio-change-row" }
         };
         if ( _changeGroupHeaders.TryGetValue( change, out var heading ) )
         {
@@ -126,13 +125,11 @@ internal sealed class ChangesPanel : ToolPanel
         var text = change.Category == ChangeKind.Added ? change.AfterText : change.Category == ChangeKind.Removed ? change.BeforeText : change.BeforeText + " → " + change.AfterText;
         var border = new Border
         {
-            Padding = new Thickness( 4, 8 ),
-            BorderThickness = new Thickness( 0, 0, 0, 1 ),
-            BorderBrush = this.FindResource( "Studio.Border" ) as IBrush,
+            Classes = { "studio-change-card" },
             Child = Row( _glyph( change.Category == ChangeKind.Added ? "plus" : change.Category == ChangeKind.Removed ? "reject" : "edit" ),
                 new StackPanel
                 {
-                    Spacing = 4,
+                    Classes = { "studio-change-row" },
                     Children =
                     {
                         Text( title, "strong" ),
@@ -144,8 +141,7 @@ internal sealed class ChangesPanel : ToolPanel
                     {
                         Text = text,
                         TextWrapping = TextWrapping.Wrap,
-                        MaxWidth = 192,
-                        MaxLines = 3,
+                        Classes = { "studio-change-excerpt" },
                         TextTrimming = TextTrimming.CharacterEllipsis
                     }
                     }

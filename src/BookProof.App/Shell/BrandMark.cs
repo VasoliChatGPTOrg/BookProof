@@ -7,6 +7,9 @@ namespace BookProof.App.Shell;
 /// <summary>The application mark is a separate vector asset, never an action-icon mask or font glyph.</summary>
 internal static class BrandMark
 {
+    /// <summary>The brand SVG is drawn on this canonical square grid.</summary>
+    private const double CanonicalGridSize = 24;
+    private static readonly string CanonicalViewBox = $"0 0 {CanonicalGridSize} {CanonicalGridSize}";
     private static readonly StreamGeometry Geometry = ReadGeometry();
 
     internal static Border Create()
@@ -24,8 +27,8 @@ internal static class BrandMark
                 Stretch = Stretch.Uniform,
                 Child = new Canvas
                 {
-                    Width = 24,
-                    Height = 24,
+                    Width = CanonicalGridSize,
+                    Height = CanonicalGridSize,
                     Children = { mark }
                 }
             }
@@ -40,7 +43,7 @@ internal static class BrandMark
         using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Brand/bookproof.svg" ) );
         var svg = XDocument.Load( stream );
         XNamespace ns = "http://www.w3.org/2000/svg";
-        if ( ( string? ) svg.Root?.Attribute( "viewBox" ) != "0 0 24 24" )
+        if ( ( string? ) svg.Root?.Attribute( "viewBox" ) != CanonicalViewBox )
         {
             throw new InvalidDataException( UiText.TheBookProofMarkMustUseItsCanonical24Unit );
         }

@@ -167,6 +167,29 @@ internal sealed partial class GuiSuite
                 "PDF calibration controls ignored their skin roles" );
             studio.CloseTestSession();
         } );
+        Test( "Find changes palette dock code and icon geometry come from skin roles and the icon manifest",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            Execute( studio, "find" );
+            studio.UpdateLayout();
+            Check( Find<TextBox>( studio, "StudioFind" ).Width == StudioLayout.Number( "FindPanel.Field.Width", studio ) && Find<Button>( studio, "StudioFindOptions" ).MinHeight == StudioLayout.Number( "FindPanel.Options.MinHeight", studio ) );
+            Execute( studio, "view-code" );
+            studio.UpdateLayout();
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            Check( editor.Padding == StudioLayout.Metric<Thickness>( "CodeSurface.Padding", studio ), "The code surface ignored its skin padding" );
+            var glyph = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First( path => path.Classes.Contains( "studio-icon" ) );
+            Check( glyph.Width == 24 && glyph.StrokeThickness == 1.75, "Icon glyphs ignored the icon manifest grid or stroke" );
+            var palette = Track( new CommandPaletteWindow( _ => [ new CommandMatch( "save", "Save", "File", null, "Unavailable for this test" ) ] ) );
+            palette.Show( studio );
+            Dispatcher.UIThread.RunJobs();
+            var row = palette.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-command-palette-row" ) );
+            Check( row.Margin == StudioLayout.Metric<Thickness>( "CommandPalette.Row.Margin", palette ) && row.Opacity == StudioLayout.Number( "CommandPalette.Unavailable.Opacity", palette ),
+                "Unavailable palette commands ignored their skin roles" );
+            palette.Close();
+            studio.CloseTestSession();
+        } );
         Test( "Shared command geometry and new floating tools use skin metrics without hardcoded constructor sizes",
             () =>
         {

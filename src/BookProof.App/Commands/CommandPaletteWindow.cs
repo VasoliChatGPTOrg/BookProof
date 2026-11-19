@@ -39,8 +39,7 @@ internal sealed class CommandPaletteWindow : StudioDialog
         var root = new Grid
         {
             RowDefinitions = new( "Auto,*,Auto" ),
-            RowSpacing = 10,
-            Margin = new Thickness( 16 )
+            Classes = { "studio-command-palette-layout" }
         };
         root.Children.Add( Query );
         StudioControls.Place( root, Results, 1 );
@@ -100,9 +99,9 @@ internal sealed class CommandPaletteWindow : StudioDialog
         var row = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
-            Margin = new Thickness( 8, 6 ),
-            Opacity = command.DisabledReason is null ? 1 : .55
+            Classes = { "studio-command-palette-row" }
         };
+        row.Classes.Set( "studio-command-unavailable", command.DisabledReason is not null );
         var title = new TextBlock
         {
             Text = command.Title,
@@ -116,14 +115,13 @@ internal sealed class CommandPaletteWindow : StudioDialog
         };
         row.Children.Add( new StackPanel
         {
-            Spacing = 3,
+            Classes = { "studio-command-palette-text" },
             Children = { title, description }
         } );
         var shortcut = new TextBlock
         {
             Text = command.Shortcut ?? "",
-            Classes = { "studio-muted" },
-            Margin = new Thickness( 12, 0, 0, 0 ),
+            Classes = { "studio-muted", "studio-command-palette-shortcut" },
             VerticalAlignment = VerticalAlignment.Center
         };
         Place( row, shortcut, 0, 1 );

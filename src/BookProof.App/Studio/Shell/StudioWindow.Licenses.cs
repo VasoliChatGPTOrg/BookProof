@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
                     IsReadOnly = true,
                     AcceptsReturn = true,
                     TextWrapping = TextWrapping.Wrap,
-                    Margin = new Thickness( 12 )
+                    Classes = { "studio-license-text" }
                 }
             } );
         }

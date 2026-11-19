@@ -113,8 +113,7 @@ public sealed partial class StudioWindow
         var list = _sourceDiagnosticsControl = Named( "StudioSourceDiagnostics",
             new ListBox
             {
-                MaxHeight = 150,
-                MinHeight = 48,
+                Classes = { "studio-source-diagnostics" },
                 ItemTemplate = new FuncDataTemplate<SourceDiagnosticRow>( ( row, _ ) =>
                         {
                             if ( row is null )
@@ -123,7 +122,7 @@ public sealed partial class StudioWindow
                             {
                                 Text = row.ToString(),
                                 TextWrapping = TextWrapping.Wrap,
-                                Margin = new Thickness( 6, 3 )
+                                Classes = { "studio-source-diagnostic" }
                             };
                             AutomationProperties.SetName( text, row.ToString() );
                             ToolTip.SetTip( text, row.ToString() );
@@ -148,7 +147,7 @@ public sealed partial class StudioWindow
                 {
                     Text = UiText.SourceSyntaxErrorsSelectToOpenTheExactRange,
                     TextWrapping = TextWrapping.Wrap,
-                    Margin = new Thickness( 8, 0 )
+                    Classes = { "studio-source-diagnostics-heading" }
                 },
                     list
                 }

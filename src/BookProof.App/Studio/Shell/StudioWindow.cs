@@ -227,7 +227,7 @@ public sealed partial class StudioWindow : Window
         } );
         var tree = _bookTreeControl = Named( "StudioBookTree", new TreeView
         {
-            Margin = new Thickness( 5 ),
+            Classes = { "studio-book-tree" },
             ClipToBounds = true
         } );
         var refresh = new MenuItem
@@ -475,13 +475,12 @@ public sealed partial class StudioWindow : Window
     {
         var text = new StackPanel
         {
-            Margin = new Thickness( 28, 20 ),
-            Spacing = 14
+            Classes = { "studio-preview-text" }
         };
         text.Children.Add( new TextBlock
         {
             Text = Preview.Heading,
-            FontSize = 25,
+            Classes = { "studio-preview-heading" },
             FontWeight = FontWeight.Bold,
             HorizontalAlignment = HorizontalAlignment.Center,
             FontFamily = Serif
@@ -489,11 +488,10 @@ public sealed partial class StudioWindow : Window
         text.Children.Add( new TextBlock
         {
             Text = Preview.Subtitle,
-            FontSize = 16,
+            Classes = { "studio-preview-subtitle" },
             FontStyle = FontStyle.Italic,
             HorizontalAlignment = HorizontalAlignment.Center,
-            FontFamily = Serif,
-            Margin = new Thickness( 0, 0, 0, 12 )
+            FontFamily = Serif
         } );
         foreach ( var paragraph in Preview.Paragraphs )
         {
@@ -506,7 +504,7 @@ public sealed partial class StudioWindow : Window
             {
                 Text = Preview.NextHeading,
                 FontFamily = Serif,
-                FontSize = 25,
+                Classes = { "studio-preview-heading" },
                 FontWeight = FontWeight.Bold
             } );
             foreach ( var paragraph in Preview.Paragraphs.Take( 3 ) )
@@ -518,10 +516,8 @@ public sealed partial class StudioWindow : Window
         {
             Content = new Border
             {
-                Classes = { "studio-paper" },
-                Child = text,
-                Margin = new Thickness( 7 ),
-                MinHeight = 560
+                Classes = { "studio-paper", "studio-preview-paper" },
+                Child = text
             }
         };
     }
@@ -530,8 +526,7 @@ public sealed partial class StudioWindow : Window
     {
         Text = paragraph,
         TextWrapping = TextWrapping.Wrap,
-        FontSize = 16,
-        LineHeight = 25,
+        Classes = { "studio-preview-paragraph" },
         FontFamily = Serif
     };
 
@@ -542,15 +537,13 @@ public sealed partial class StudioWindow : Window
         AcceptsReturn = true,
         AcceptsTab = true,
         FontFamily = Mono,
-        FontSize = 13,
-        BorderThickness = new Thickness( 0 ),
-        Padding = new Thickness( 12 ),
+        Classes = { "studio-preview-code" },
         TextWrapping = TextWrapping.NoWrap
     };
 
     private Control PdfPreview() => new Grid
     {
-        RowDefinitions = new( "32,*" ),
+        RowDefinitions = StudioLayout.Rows( "Preview.Pdf.Rows" ),
         Children =
         {
             Row( Cmd( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
@@ -559,8 +552,7 @@ public sealed partial class StudioWindow : Window
                 Choice( UiText.PDFZoom, UiText.FitWidth, "100%", "150%" ) ),
             At( new Border
             {
-                Classes = { "studio-scan" },
-                Margin = new Thickness( 7 ),
+                Classes = { "studio-scan", "studio-preview-scan" },
                 Child = Paper( false, false )
             }, 1 )
         }

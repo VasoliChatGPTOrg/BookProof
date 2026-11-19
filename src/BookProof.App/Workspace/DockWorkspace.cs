@@ -254,19 +254,15 @@ public sealed partial class DockWorkspace
         var label = new TextBlock
         {
             Text = pane.Title,
-            FontSize = 12,
             VerticalAlignment = VerticalAlignment.Center,
             Cursor = new Cursor( StandardCursorType.SizeAll ),
-            Margin = new Thickness( 0, 0, 6, 0 )
+            Classes = { "studio-dock-title" }
         };
         ToolTip.SetTip( label, UiText.DragToMoveThisTabDragOutsideTheWorkspace );
         var menuButton = new Button
         {
             Content = "⋯",
-            FontSize = 14,
-            Padding = new Thickness( 5, 0 ),
-            MinHeight = 20,
-            Background = Brushes.Transparent
+            Classes = { "studio-dock-menu" }
         };
         ToolTip.SetTip( menuButton, UiText.MoveFloatOrHidePanel );
         var menu = new MenuFlyout();
@@ -445,8 +441,7 @@ public sealed partial class DockWorkspace
         var header = new Border
         {
             Child = Header( pane ),
-            Padding = new Thickness( 10, 6 ),
-            Classes = { "studio-source" }
+            Classes = { "studio-source", "studio-floating-tool-header" }
         };
         DockPanel.SetDock( header, Avalonia.Controls.Dock.Top );
         panel.Children.Add( header );

@@ -196,6 +196,64 @@
       <Thickness x:Key="Studio.Layout.PdfAlignment.AnchorItem.Margin">4,2</Thickness>
       <x:Double x:Key="Studio.Layout.PdfAlignment.Details.Gap">5</x:Double>
       <x:Double x:Key="Studio.Layout.PdfAlignment.Mapping.FontSize">12</x:Double>
+      <x:Double x:Key="Studio.Layout.ReviewProgress.Height">4</x:Double>
+      <Thickness x:Key="Studio.Layout.ReviewProgress.Inset">8</Thickness>
+      <x:Double x:Key="Studio.Layout.ReviewProgress.Gap">5</x:Double>
+      <x:Double x:Key="Studio.Layout.ChangePreview.Gap">3</x:Double>
+      <x:Double x:Key="Studio.Layout.ChangePreview.Excerpt.MaxWidth">165</x:Double>
+      <x:Double x:Key="Studio.Layout.ChangeRow.Gap">4</x:Double>
+      <Thickness x:Key="Studio.Layout.ChangeCard.Padding">4,8</Thickness>
+      <Thickness x:Key="Studio.Layout.ChangeCard.BorderThickness">0,0,0,1</Thickness>
+      <x:Double x:Key="Studio.Layout.ChangeExcerpt.MaxWidth">192</x:Double>
+      <x:Int32 x:Key="Studio.Layout.ChangeExcerpt.MaxLines">3</x:Int32>
+      <Thickness x:Key="Studio.Layout.ReplacePreview.Page.Inset">8</Thickness>
+      <Thickness x:Key="Studio.Layout.ReplacePreview.Before.Margin">0,0,4,0</Thickness>
+      <Thickness x:Key="Studio.Layout.ReplacePreview.After.Margin">4,0,0,0</Thickness>
+      <Thickness x:Key="Studio.Layout.ReplacePreview.Inset">12</Thickness>
+      <Thickness x:Key="Studio.Layout.ReplacePreview.Summary.Margin">0,0,0,8</Thickness>
+      <x:Double x:Key="Studio.Layout.ReplacePreview.Buttons.Gap">8</x:Double>
+      <Thickness x:Key="Studio.Layout.FindPanel.Inset">8</Thickness>
+      <x:Double x:Key="Studio.Layout.FindPanel.Field.Width">170</x:Double>
+      <x:Double x:Key="Studio.Layout.FindPanel.Options.MinHeight">27</x:Double>
+      <Thickness x:Key="Studio.Layout.FindPanel.Options.Padding">6,3</Thickness>
+      <x:Double x:Key="Studio.Layout.FindPanel.Result.Gap">2</x:Double>
+      <Thickness x:Key="Studio.Layout.FindPanel.Result.Margin">6,3</Thickness>
+      <x:Double x:Key="Studio.Layout.CommandPalette.Layout.RowGap">10</x:Double>
+      <Thickness x:Key="Studio.Layout.CommandPalette.Layout.Inset">16</Thickness>
+      <Thickness x:Key="Studio.Layout.CommandPalette.Row.Margin">8,6</Thickness>
+      <x:Double x:Key="Studio.Layout.CommandPalette.Unavailable.Opacity">0.55</x:Double>
+      <x:Double x:Key="Studio.Layout.CommandPalette.Text.Gap">3</x:Double>
+      <Thickness x:Key="Studio.Layout.CommandPalette.Shortcut.Margin">12,0,0,0</Thickness>
+      <Thickness x:Key="Studio.Layout.WrapRow.ItemMargin">3</Thickness>
+      <x:Double x:Key="Studio.Layout.Dock.Title.FontSize">12</x:Double>
+      <Thickness x:Key="Studio.Layout.Dock.Title.Margin">0,0,6,0</Thickness>
+      <x:Double x:Key="Studio.Layout.Dock.Menu.FontSize">14</x:Double>
+      <Thickness x:Key="Studio.Layout.Dock.Menu.Padding">5,0</Thickness>
+      <x:Double x:Key="Studio.Layout.Dock.Menu.MinHeight">20</x:Double>
+      <Thickness x:Key="Studio.Layout.FloatingToolWindow.Header.Padding">10,6</Thickness>
+      <x:Double x:Key="Studio.Layout.SourceDiagnostics.MinHeight">48</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceDiagnostics.MaxHeight">150</x:Double>
+      <Thickness x:Key="Studio.Layout.SourceDiagnostics.Item.Margin">6,3</Thickness>
+      <Thickness x:Key="Studio.Layout.SourceDiagnostics.Heading.Margin">8,0</Thickness>
+      <Thickness x:Key="Studio.Layout.EmptyWorkspace.Margin">30</Thickness>
+      <Thickness x:Key="Studio.Layout.CodeSurface.Padding">8</Thickness>
+      <x:Double x:Key="Studio.Layout.ResourceStack.Gap">10</x:Double>
+      <Thickness x:Key="Studio.Layout.PreviewState.Margin">8,4</Thickness>
+      <Thickness x:Key="Studio.Layout.BookTree.Margin">5</Thickness>
+      <Thickness x:Key="Studio.Layout.LicenseText.Margin">12</Thickness>
+      <Thickness x:Key="Studio.Layout.Preview.Text.Inset">28,20</Thickness>
+      <x:Double x:Key="Studio.Layout.Preview.Text.Gap">14</x:Double>
+      <x:Double x:Key="Studio.Layout.Preview.Heading.FontSize">25</x:Double>
+      <x:Double x:Key="Studio.Layout.Preview.Subtitle.FontSize">16</x:Double>
+      <Thickness x:Key="Studio.Layout.Preview.Subtitle.Margin">0,0,0,12</Thickness>
+      <Thickness x:Key="Studio.Layout.Preview.Paper.Margin">7</Thickness>
+      <x:Double x:Key="Studio.Layout.Preview.Paper.MinHeight">560</x:Double>
+      <x:Double x:Key="Studio.Layout.Preview.Paragraph.FontSize">16</x:Double>
+      <x:Double x:Key="Studio.Layout.Preview.Paragraph.LineHeight">25</x:Double>
+      <x:Double x:Key="Studio.Layout.Preview.Code.FontSize">13</x:Double>
+      <Thickness x:Key="Studio.Layout.Preview.Code.Padding">12</Thickness>
+      <x:String x:Key="Studio.Layout.Preview.Pdf.Rows">32,*</x:String>
+      <Thickness x:Key="Studio.Layout.Preview.Scan.Margin">7</Thickness>
       <Thickness x:Key="Studio.Layout.Confirmation.ContentInset">20</Thickness>
       <x:Double x:Key="Studio.Layout.Confirmation.MessageGap">16</x:Double>
       <Thickness x:Key="Studio.Layout.Confirmation.DocumentCloseInset">18</Thickness>
@@ -658,5 +716,149 @@
   </Style>
   <Style Selector="Window.studio TextBlock.studio-pdf-mapping">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.PdfAlignment.Mapping.FontSize}" />
+  </Style>
+  <Style Selector="Window.studio ProgressBar.studio-review-progress">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ReviewProgress.Height}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-review-progress-panel">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReviewProgress.Inset}" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ReviewProgress.Gap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-change-preview">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ChangePreview.Gap}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-change-preview-excerpt">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.ChangePreview.Excerpt.MaxWidth}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-change-row">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ChangeRow.Gap}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-change-card">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.ChangeCard.Padding}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.ChangeCard.BorderThickness}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-change-excerpt">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.ChangeExcerpt.MaxWidth}" />
+    <Setter Property="MaxLines" Value="{DynamicResource Studio.Layout.ChangeExcerpt.MaxLines}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-replace-preview-page">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.Page.Inset}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-replace-preview-before">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.Before.Margin}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-replace-preview-after">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.After.Margin}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-replace-preview-layout">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.Inset}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-replace-preview-summary">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.Summary.Margin}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-replace-preview-buttons">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ReplacePreview.Buttons.Gap}" />
+  </Style>
+  <Style Selector="Window.studio :is(Grid).studio-find-panel">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Inset}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-find-field">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.FindPanel.Field.Width}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-find-options">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.FindPanel.Options.MinHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.FindPanel.Options.Padding}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-find-result">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.FindPanel.Result.Gap}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Result.Margin}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-command-palette-layout">
+    <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.CommandPalette.Layout.RowGap}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CommandPalette.Layout.Inset}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-command-palette-row">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CommandPalette.Row.Margin}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-command-palette-row.studio-command-unavailable">
+    <Setter Property="Opacity" Value="{DynamicResource Studio.Layout.CommandPalette.Unavailable.Opacity}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-command-palette-text">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.CommandPalette.Text.Gap}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-command-palette-shortcut">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CommandPalette.Shortcut.Margin}" />
+  </Style>
+  <Style Selector="Window.studio WrapPanel.studio-wrap-row &gt; :is(Control)">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.WrapRow.ItemMargin}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-dock-title">
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Dock.Title.FontSize}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dock.Title.Margin}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-dock-menu">
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Dock.Menu.FontSize}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Dock.Menu.Padding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Dock.Menu.MinHeight}" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-floating-tool-header">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.FloatingToolWindow.Header.Padding}" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-source-diagnostics">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceDiagnostics.MinHeight}" />
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.SourceDiagnostics.MaxHeight}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-diagnostic">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceDiagnostics.Item.Margin}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-diagnostics-heading">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceDiagnostics.Heading.Margin}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-empty-workspace">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.EmptyWorkspace.Margin}" />
+  </Style>
+  <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.CodeSurface.Padding}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-resource-stack">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ResourceStack.Gap}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-preview-state">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PreviewState.Margin}" />
+  </Style>
+  <Style Selector="Window.studio TreeView.studio-book-tree">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.BookTree.Margin}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-license-text">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.LicenseText.Margin}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-preview-text">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Preview.Text.Inset}" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Preview.Text.Gap}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-preview-heading">
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Preview.Heading.FontSize}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-preview-subtitle">
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Preview.Subtitle.FontSize}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Preview.Subtitle.Margin}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-preview-paper">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Preview.Paper.Margin}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Preview.Paper.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio SelectableTextBlock.studio-preview-paragraph">
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Preview.Paragraph.FontSize}" />
+    <Setter Property="LineHeight" Value="{DynamicResource Studio.Layout.Preview.Paragraph.LineHeight}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-preview-code">
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Preview.Code.FontSize}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Preview.Code.Padding}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-preview-scan">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Preview.Scan.Margin}" />
   </Style>
 </Styles>

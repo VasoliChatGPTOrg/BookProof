@@ -341,7 +341,7 @@ public sealed partial class StudioWindow
             var grid = new Grid
             {
                 ColumnDefinitions = new( "*,*" ),
-                Margin = new Thickness( 8 )
+                Classes = { "studio-replace-preview-page" }
             };
             var before = new TextBox
             {
@@ -350,7 +350,7 @@ public sealed partial class StudioWindow
                 AcceptsReturn = true,
                 TextWrapping = TextWrapping.Wrap,
                 PlaceholderText = UiText.Before,
-                Margin = new Thickness( 0, 0, 4, 0 )
+                Classes = { "studio-replace-preview-before" }
             };
             AutomationProperties.SetName( before, UiText.Format( UiText.Before2, edit.Path ) );
             grid.Children.Add( before );
@@ -361,7 +361,7 @@ public sealed partial class StudioWindow
                 AcceptsReturn = true,
                 TextWrapping = TextWrapping.Wrap,
                 PlaceholderText = UiText.After,
-                Margin = new Thickness( 4, 0, 0, 0 )
+                Classes = { "studio-replace-preview-after" }
             };
             AutomationProperties.SetName( after, UiText.Format( UiText.After2, edit.Path ) );
             Grid.SetColumn( after, 1 );
@@ -399,20 +399,20 @@ public sealed partial class StudioWindow
         var layout = new Grid
         {
             RowDefinitions = new( "Auto,*,Auto" ),
-            Margin = new Thickness( 12 )
+            Classes = { "studio-replace-preview-layout" }
         };
         layout.Children.Add( new TextBlock
         {
             Text = UiText.Format( UiText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex, plan.Matches, plan.Edits.Count ),
             TextWrapping = TextWrapping.Wrap,
-            Margin = new Thickness( 0, 0, 0, 8 )
+            Classes = { "studio-replace-preview-summary" }
         } );
         Grid.SetRow( pages, 1 );
         layout.Children.Add( pages );
         var buttons = new StackPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Spacing = 8,
+            Classes = { "studio-replace-preview-buttons" },
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
             Children = { cancel, apply }
         };

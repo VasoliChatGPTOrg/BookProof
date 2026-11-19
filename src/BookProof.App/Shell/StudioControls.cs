@@ -17,7 +17,9 @@ internal static class StudioControls
     /// <summary>Pointer travel, in device-independent pixels, before a press becomes a drag.</summary>
     private const double DragThreshold = 8;
 
-    private static readonly Lazy<IReadOnlyDictionary<string, StreamGeometry>> IconGeometries = new( ReadIcons );
+    private sealed record IconSet( IReadOnlyDictionary<string, StreamGeometry> Geometries, double Grid, double StrokeWidth );
+
+    private static readonly Lazy<IconSet> Icons = new( ReadIcons );
 
     internal static bool ExceedsDragThreshold( Point origin, Point current ) => Math.Abs( current.X - origin.X ) + Math.Abs( current.Y - origin.Y ) > DragThreshold;
 
@@ -86,12 +88,11 @@ internal static class StudioControls
         Classes = { "studio-panel-heading" }
     };
 
-    internal static TextBox Field( string placeholder, double width = double.NaN )
+    internal static TextBox Field( string placeholder )
     {
         var t = new TextBox
         {
             PlaceholderText = placeholder,
-            Width = width,
             Classes = { "studio-field" }
         };
         AutomationProperties.SetName( t, placeholder );
@@ -139,9 +140,9 @@ internal static class StudioControls
         {
             Orientation = Orientation.Horizontal
         };
+        panel.Classes.Add( "studio-wrap-row" );
         foreach ( var control in controls )
         {
-            control.Margin = new Thickness( 3 );
             panel.Children.Add( control );
         }
         return panel;
@@ -208,12 +209,13 @@ internal static class StudioControls
             throw new ArgumentOutOfRangeException( nameof( role ) );
         }
 
+        var icons = Icons.Value;
         var path = new Avalonia.Controls.Shapes.Path
         {
-            Width = 24,
-            Height = 24,
+            Width = icons.Grid,
+            Height = icons.Grid,
             Data = IconGeometry( id ),
-            StrokeThickness = 1.75,
+            StrokeThickness = icons.StrokeWidth,
             StrokeLineCap = PenLineCap.Round,
             StrokeJoin = PenLineJoin.Round,
             Classes = { "studio-icon" }
@@ -230,13 +232,16 @@ internal static class StudioControls
         };
     }
 
-    internal static StreamGeometry IconGeometry( string id ) => IconGeometries.Value.GetValueOrDefault( id, IconGeometries.Value[ "document" ] );
+    internal static StreamGeometry IconGeometry( string id ) => Icons.Value.Geometries.GetValueOrDefault( id, Icons.Value.Geometries[ "document" ] );
 
-    private static IReadOnlyDictionary<string, StreamGeometry> ReadIcons()
+    /// <summary>Reads the icon grid, stroke width and geometries from the shared icon manifest.</summary>
+    private static IconSet ReadIcons()
     {
         using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Icons/icons.json" ) );
         using var json = JsonDocument.Parse( stream );
-        return json.RootElement.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,
+        var root = json.RootElement;
+        var geometries = root.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,
             i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
+        return new( geometries, root.GetProperty( "grid" ).GetDouble(), root.GetProperty( "strokeWidth" ).GetDouble() );
     }
 }

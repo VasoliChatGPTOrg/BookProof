@@ -56,7 +56,7 @@ internal sealed class FindPanel : ToolPanel
     internal FindPanel( NameScope names, Func<string, string, string?, Button> command, Func<string, string, string, Button> icon ) : base( names )
     {
         RowDefinitions = new( "Auto,Auto,*,Auto" );
-        Margin = new Thickness( 8 );
+        Classes.Add( "studio-find-panel" );
         _scope = Named( "StudioFindScope",
             Choice( UiText.SearchTarget,
                 new ViewChoice<FindScope>( FindScope.CurrentDocument, UiText.FindCurrentDocument ),
@@ -65,8 +65,10 @@ internal sealed class FindPanel : ToolPanel
             new ViewChoice<FindRepresentation>( FindRepresentation.Raw, UiText.FindRawSource ),
             new( FindRepresentation.Rendered, UiText.FindRenderedText ) ) );
         ToolTip.SetTip( _representation, UiText.RawSourceSearchesTagsAttributesAndExactSourceCharacters );
-        _query = Named( "StudioFind", Field( UiText.Find2, 170 ) );
-        _replacement = Named( "StudioReplace", Field( UiText.Replace, 170 ) );
+        _query = Named( "StudioFind", Field( UiText.Find2 ) );
+        _replacement = Named( "StudioReplace", Field( UiText.Replace ) );
+        _query.Classes.Add( "studio-find-field" );
+        _replacement.Classes.Add( "studio-find-field" );
         ToolTip.SetTip( _replacement, UiText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre );
         _options = new[]
         {
@@ -95,8 +97,7 @@ internal sealed class FindPanel : ToolPanel
         {
             Content = UiText.Options2,
             ContextMenu = menu,
-            MinHeight = 27,
-            Padding = new Thickness( 6, 3 )
+            Classes = { "studio-find-options" }
         } );
         _optionsButton.Click += ( _, _ ) => menu.Open( _optionsButton );
         Describe( _optionsButton, UiText.FindOptions, UiText.Format( UiText.FindOptionsHelp, SourceSearch.RegexTimeout.TotalMilliseconds ) );
@@ -220,8 +221,7 @@ internal sealed class FindPanel : ToolPanel
         ToolTip.SetTip( location, hit.Location );
         var row = new StackPanel
         {
-            Spacing = 2,
-            Margin = new Thickness( 6, 3 ),
+            Classes = { "studio-find-result" },
             Children =
             {
                 new TextBlock
