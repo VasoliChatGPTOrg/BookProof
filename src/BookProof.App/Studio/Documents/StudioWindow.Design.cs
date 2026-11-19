@@ -150,7 +150,9 @@ public sealed partial class StudioWindow
         {
             if ( !refreshingDisplay.Value && CanRememberDesignSelection( document ) && ( args.Property == SelectableTextBlock.SelectionStartProperty || args.Property == SelectableTextBlock.SelectionEndProperty ) )
             {
-                CaptureDesignSelection( buffer, blockIndex, element.Id, display.SelectionStart, display.SelectionEnd, element.TextContent.Length );
+                var anchor = DesignTextSelection.TextOffset( display, display.SelectionStart );
+                var caret = DesignTextSelection.TextOffset( display, display.SelectionEnd );
+                CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, caret, element.TextContent.Length );
             }
         };
         display.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesignParagraph( buffer, blockIndex ), RoutingStrategies.Tunnel, true );
@@ -169,18 +171,7 @@ public sealed partial class StudioWindow
         var edit = new DesignParagraphTextBox( element, display );
         AttachDraftHistory( edit, buffer, EditorView.Design );
         AttachDesignDraftMenu( edit, buffer );
-        var cell = new EditableDesignParagraph( display, edit );
-        display.AddHandler( PointerPressedEvent,
-            ( _, args ) =>
-        {
-            if ( args.ClickCount != 2 || !document.IsOpen )
-                return;
-            cell.OpenEditor();
-            edit.CaretIndex = edit.Text?.Length ?? 0;
-            args.Handled = true;
-        },
-            RoutingStrategies.Tunnel,
-            true );
+        var cell = new EditableDesignParagraph( display, edit, () => document.IsCurrent && !edit.IsReadOnly );
 
         void RememberEditorSelection()
         {
@@ -214,6 +205,11 @@ public sealed partial class StudioWindow
             try
             {
                 renderer.Fill( display, element, buffer.Modified ? null : positions );
+                var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
+                if ( selection is not null && selection.Anchor.BlockIndex == blockIndex && selection.Active.BlockIndex == blockIndex )
+                {
+                    DesignTextSelection.Select( display, selection.Anchor.TextOffset, selection.Active.TextOffset );
+                }
                 display.IsVisible = true;
                 edit.IsVisible = false;
             }
@@ -222,7 +218,6 @@ public sealed partial class StudioWindow
                 refreshingDisplay.Value = false;
             }
         };
-        ToolTip.SetTip( cell, UiText.DoubleClickToEditThisParagraph );
         return cell;
     }
 

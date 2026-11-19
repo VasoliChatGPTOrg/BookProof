@@ -270,8 +270,7 @@ public sealed partial class StudioWindow
             var display = EditableDesignParagraph.DisplayOf( target );
             if ( display is null )
                 continue;
-            display.SelectionStart = selection.Anchor.TextOffset;
-            display.SelectionEnd = selection.Active.TextOffset;
+            DesignTextSelection.Select( display, selection.Anchor.TextOffset, selection.Active.TextOffset );
             var designFocused = State.Editor == EditorView.Design || State.Editor == EditorView.Split && State.ViewFor( key.Side, key.Path ).ActiveSubview == EditorView.Design;
             if ( _focusRestoredDocument && State.ActiveSide == key.Side && State.ActivePath == key.Path && designFocused && target is EditableDesignParagraph cell )
             {

@@ -196,11 +196,10 @@ public sealed partial class StudioWindow
         if ( location.BlockIndex is not { } block || !Views[ location.Side ].TryGetDesignBlock( ( location.Path, block ), out var target ) )
             return;
         var display = EditableDesignParagraph.DisplayOf( target );
-        var end = range.End.BlockIndex == block ? range.End.TextOffset : display?.Text?.Length ?? location.TextOffset;
+        var end = range.End.BlockIndex == block ? range.End.TextOffset : display is null ? location.TextOffset : DesignTextSelection.Length( display );
         if ( display is not null )
         {
-            display.SelectionStart = location.TextOffset;
-            display.SelectionEnd = end;
+            DesignTextSelection.Select( display, location.TextOffset, end );
         }
         target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectChangeBlock( target );
         if ( focusDesign && target is EditableDesignParagraph cell )

@@ -9,6 +9,10 @@ last valid preview. Ctrl/Cmd+Enter applies valid drafts; view changes do not app
 them. Undo/Redo targets the active draft first; committed transactions require
 pending drafts to be resolved. Cross-file Find replacement is one transaction.
 
+Double-click text in Design to place the editing caret. Press F2 to edit a
+selection in the rendered paragraph. Clipboard actions operate on text, while
+XHTML inline elements and line-break markup stay in the draft.
+
 Code preferences include wrap, indentation, tabs/spaces, folding, guides, matching
 XML/CSS delimiters, line overview, font/scale and horizontal/stacked Split. These
 are view/editor settings, not serialization transformations. Navigation provides

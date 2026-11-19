@@ -398,7 +398,7 @@ public sealed partial class StudioWindow
             var target = Views[ side ].ScrollDesignBlock( path, block, fraction );
             if ( selection && EditableDesignParagraph.DisplayOf( target ) is { } display )
             {
-                display.SelectionStart = display.SelectionEnd = location.TextOffset;
+                DesignTextSelection.Select( display, location.TextOffset, location.TextOffset );
             }
         }
     }

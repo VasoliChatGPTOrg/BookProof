@@ -35,6 +35,7 @@ internal sealed class DesignParagraphTextBox : TextBox
     {
         Classes.Add( "studio-design-paragraph" );
         IsUndoEnabled = false;
+        ClearSelectionOnLostFocus = false;
         Text = element.TextContent;
         FontFamily = display.FontFamily;
         FontSize = display.FontSize;

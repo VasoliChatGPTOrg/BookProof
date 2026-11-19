@@ -702,9 +702,6 @@ Preview and replacement unavailable.</value>
   <data name="DotNetRegex" xml:space="preserve">
     <value>.NET regex</value>
   </data>
-  <data name="DoubleClickToEditThisParagraph" xml:space="preserve">
-    <value>Double-click to edit this paragraph</value>
-  </data>
   <data name="Draft" xml:space="preserve">
     <value>Draft</value>
   </data>
@@ -743,6 +740,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Edit</value>
+  </data>
+  <data name="EditDesignParagraphHelp" xml:space="preserve">
+    <value>Double-click where you want to type, or press F2 to edit the selected text.</value>
   </data>
   <data name="EditMode" xml:space="preserve">
     <value>Edit mode</value>
