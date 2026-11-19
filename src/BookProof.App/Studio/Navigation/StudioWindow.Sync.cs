@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
         ( "sync-pdf-revision", UiText.SyncPdfRevisionLabel, SyncPanes.Pdf | SyncPanes.Revision ),
         ( "sync-all", UiText.SyncAllLabel, SyncPanes.All ) ];
 
-    private static SyncPanes PaneFor( BookSide side ) => side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
+    private static SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 
     private void AddSyncChoices<T>( ContextMenu menu, ( string Id, string Label, T Value )[] choices )
     {
@@ -276,9 +276,10 @@ public sealed partial class StudioWindow
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
                 return;
-            var ( targets, pdfPage, messages ) = MapSyncTargets( map, leader, group, location );
-            ApplySyncTargets( targets, fraction, reading, messages );
-            if ( pdfPage is { } page && page != Session.Project.PdfPage )
+            var plan = SyncPlanner.Plan( map, leader, group, location, Session.Project.PdfPage, Session.Project.PageMapping, _scan.PageCount );
+            var messages = plan.Messages.ToList();
+            ApplySyncTargets( plan.Targets, fraction, reading, messages );
+            if ( plan.PdfPage is { } page && page != Session.Project.PdfPage )
             {
                 Session.ShowPdfPage( page );
                 await RenderLivePdfAsync();
@@ -299,47 +300,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private ( List<NavigationTarget> Targets, int? PdfPage, List<string> Messages ) MapSyncTargets(
-        NavigationMap map, SyncPanes leader, SyncPanes group, DocumentLocation? location )
-    {
-        var targets = new List<NavigationTarget>();
-        var messages = new List<string>();
-        int? pdfPage = null;
-        var pdfMarker = leader == SyncPanes.Pdf && map.PrintedPagesOn( Session.Project.PdfPage, Session.Project.PageMapping ) is [ var markerOnScan ] ? markerOnScan : null;
-        foreach ( var targetSide in Enum.GetValues<BookSide>() )
-        {
-            var flag = PaneFor( targetSide );
-            if ( flag == leader || !group.HasFlag( flag ) )
-                continue;
-            var target = leader == SyncPanes.Pdf
-                ? pdfMarker is null ? null : map.FromPrintedPage( pdfMarker, targetSide )
-                : map.Map( location!, targetSide );
-            if ( target is null )
-            {
-                messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( targetSide ) ) );
-            }
-            else
-            {
-                targets.Add( target );
-            }
-        }
-        if ( leader != SyncPanes.Pdf && group.HasFlag( SyncPanes.Pdf ) )
-        {
-            var marker = map.PageFor( location! );
-            var resolved = marker is null ? null : Session.Project.PageMapping.Resolve( marker, map.OriginalPages );
-            if ( resolved is >= 1 && resolved <= _scan.PageCount )
-            {
-                pdfPage = resolved;
-            }
-            else
-            {
-                messages.Add( marker is null ? UiText.SyncNoPdfMarker : UiText.SyncNeedsPdfCalibration );
-            }
-        }
-        return ( targets, pdfPage, messages );
-    }
-
-    private void ApplySyncTargets( List<NavigationTarget> targets, double fraction, bool reading, List<string> messages )
+    private void ApplySyncTargets( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages )
     {
         _synchronizing = true;
         _restoringLocations = true;

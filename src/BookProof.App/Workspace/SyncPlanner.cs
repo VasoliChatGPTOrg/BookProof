@@ -1,0 +1,51 @@
+namespace BookProof.App.Workspace;
+
+/// <summary>The positions a synchronization moves other sources to, the PDF page it shows and why any member stays put.</summary>
+internal sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? PdfPage, IReadOnlyList<string> Messages );
+
+/// <summary>
+/// Maps the leader's position to every other member of the sync group. Books follow semantic anchors; the PDF
+/// follows only a printed page marker that the page mapping resolves to a physical page of the scan.
+/// </summary>
+internal static class SyncPlanner
+{
+    internal static SyncPanes PaneFor( BookSide side ) => side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
+
+    /// <summary>Plans a synchronization from a book <paramref name="location"/>, or from the shown PDF page when the PDF leads.</summary>
+    internal static SyncPlan Plan( NavigationMap map, SyncPanes leader, SyncPanes group, DocumentLocation? location, int shownPdfPage, PageMapping mapping, int pdfPageCount )
+    {
+        var targets = new List<NavigationTarget>();
+        var messages = new List<string>();
+        var pdfMarker = leader == SyncPanes.Pdf && map.PrintedPagesOn( shownPdfPage, mapping ) is [ var markerOnScan ] ? markerOnScan : null;
+        foreach ( var side in Enum.GetValues<BookSide>() )
+        {
+            var pane = PaneFor( side );
+            if ( pane == leader || !group.HasFlag( pane ) )
+                continue;
+            var target = leader == SyncPanes.Pdf
+                ? pdfMarker is null ? null : map.FromPrintedPage( pdfMarker, side )
+                : map.Map( location!, side );
+            if ( target is null )
+            {
+                messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, StudioControls.SideCaption( side ) ) );
+            }
+            else
+            {
+                targets.Add( target );
+            }
+        }
+
+        var pdfPage = leader != SyncPanes.Pdf && group.HasFlag( SyncPanes.Pdf ) ? PdfPageFor( map, location!, mapping, pdfPageCount, messages ) : null;
+        return new( targets, pdfPage, messages );
+    }
+
+    private static int? PdfPageFor( NavigationMap map, DocumentLocation location, PageMapping mapping, int pdfPageCount, List<string> messages )
+    {
+        var marker = map.PageFor( location );
+        var resolved = marker is null ? null : mapping.Resolve( marker, map.OriginalPages );
+        if ( resolved is >= 1 && resolved <= pdfPageCount )
+            return resolved;
+        messages.Add( marker is null ? UiText.SyncNoPdfMarker : UiText.SyncNeedsPdfCalibration );
+        return null;
+    }
+}
