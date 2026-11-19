@@ -12,132 +12,166 @@ public static partial class Inspector
     private const int MaximumInspectionExcerpt = 180;
 
     public static List<InspectionRow> CompareSemantics( Book before, Book after, CancellationToken cancellationToken = default )
+        => new SemanticComparison( before, after, cancellationToken ).Run();
+
+    /// <summary>Compares page markers, footnotes and package metadata between the original and the revision.</summary>
+    private sealed class SemanticComparison( Book before, Book after, CancellationToken cancellationToken )
     {
-        var rows = new List<InspectionRow>();
-        var beforeSource = new InspectionSourceIndex( before, BookSide.Original, cancellationToken );
-        var afterSource = new InspectionSourceIndex( after, BookSide.Revision, cancellationToken );
-        var left = TextProjection.Build( before, new(), cancellationToken );
-        var right = TextProjection.Build( after, new(), cancellationToken );
-        var rightByKey = right.Pages.GroupBy( x => x.Key ).ToDictionary( x => x.Key, x => new Queue<PageMarker>( x ) );
-        var used = new HashSet<PageMarker>();
-        foreach ( var page in left.Pages )
+        private readonly List<InspectionRow> _rows = [];
+        private readonly InspectionSourceIndex _beforeSource = new( before, BookSide.Original, cancellationToken );
+        private readonly InspectionSourceIndex _afterSource = new( after, BookSide.Revision, cancellationToken );
+        private readonly TextProjection _left = TextProjection.Build( before, new(), cancellationToken );
+        private readonly TextProjection _right = TextProjection.Build( after, new(), cancellationToken );
+
+        internal List<InspectionRow> Run()
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            var match = rightByKey.TryGetValue( page.Key, out var matches ) && matches.TryDequeue( out var exact )
-                ? exact : right.Pages.FirstOrDefault( p => p.Label == page.Label && !used.Contains( p ) );
-            if ( match is null )
+            ComparePages();
+            CompareFootnotes();
+            CompareMetadata();
+            return _rows;
+        }
+
+        /// <summary>Matches each original page by key, then by an unused equal label, and reports removed, relabeled, moved and added pages.</summary>
+        private void ComparePages()
+        {
+            var rightByKey = _right.Pages.GroupBy( page => page.Key ).ToDictionary( group => group.Key, group => new Queue<PageMarker>( group ) );
+            var used = new HashSet<PageMarker>();
+            foreach ( var page in _left.Pages )
             {
-                rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageMarkerRemoved, page.Label, page.Key, ErrorSeverity ) with
+                cancellationToken.ThrowIfCancellationRequested();
+                var match = rightByKey.TryGetValue( page.Key, out var matches ) && matches.TryDequeue( out var exact )
+                    ? exact : _right.Pages.FirstOrDefault( candidate => candidate.Label == page.Label && !used.Contains( candidate ) );
+                if ( match is null )
                 {
-                    Source = beforeSource.Page( page )
+                    _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageMarkerRemoved, page.Label, page.Key, ErrorSeverity ) with
+                    {
+                        Source = _beforeSource.Page( page )
+                    } );
+                    continue;
+                }
+                used.Add( match );
+                ComparePage( page, match );
+            }
+            foreach ( var page in _right.Pages.Where( page => !used.Contains( page ) ) )
+            {
+                _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageMarkerAdded, page.Label, page.Key, WarningSeverity ) with
+                {
+                    Source = _afterSource.Page( page )
                 } );
             }
-            else
-            {
-                used.Add( match );
-                if ( match.Label != page.Label )
-                {
-                    rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageLabelChanged, $"{page.Label} → {match.Label}", page.Key, ErrorSeverity ) with
-                    {
-                        Source = afterSource.Page( match )
-                    } );
-                }
-
-                var beforeContext = Context( left, page.Position );
-                var afterContext = Context( right, match.Position );
-                if ( beforeContext != afterContext )
-                {
-                    var message = new InspectionMessage( nameof( ErrorText.InspectionPageContextHelp ), page.Label );
-                    rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageContextChanged, message.Invariant(), page.Key,
-                        WarningSeverity, ContextText( beforeContext, afterContext ) ) with
-                    {
-                        Source = afterSource.Page( match ),
-                        LocalizedValue = message.Localized()
-                    } );
-                }
-            }
         }
-        foreach ( var page in right.Pages.Where( x => !used.Contains( x ) ) )
+
+        private void ComparePage( PageMarker page, PageMarker match )
         {
-            rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageMarkerAdded, page.Label, page.Key, WarningSeverity ) with
+            if ( match.Label != page.Label )
             {
-                Source = afterSource.Page( page )
+                _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageLabelChanged, $"{page.Label} → {match.Label}", page.Key, ErrorSeverity ) with
+                {
+                    Source = _afterSource.Page( match )
+                } );
+            }
+
+            var beforeContext = Context( _left, page.Position );
+            var afterContext = Context( _right, match.Position );
+            if ( beforeContext == afterContext )
+                return;
+            var message = new InspectionMessage( nameof( ErrorText.InspectionPageContextHelp ), page.Label );
+            _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageContextChanged, message.Invariant(), page.Key,
+                WarningSeverity, ContextText( beforeContext, afterContext ) ) with
+            {
+                Source = _afterSource.Page( match ),
+                LocalizedValue = message.Localized()
             } );
         }
 
-        var sourceRefs = FootnoteReferences( before );
-        var resultRefs = FootnoteReferences( after );
-        var beforeNotes = before.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
-        var afterNotes = after.AllDocuments.Sum( d => d.Dom.All.Count( Semantics.IsNote ) );
-        rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteReferences, $"{sourceRefs.Count} → {resultRefs.Count}", WholeBook,
-            sourceRefs.Count == resultRefs.Count ? InformationSeverity : ErrorSeverity ) );
-        rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteBodies, $"{beforeNotes} → {afterNotes}", WholeBook, beforeNotes == afterNotes ? InformationSeverity : ErrorSeverity ) );
-        var referencesByKey = resultRefs.GroupBy( reference => Semantics.Key( reference.Doc.Path, reference.Element ) )
-            .ToDictionary( group => group.Key, group => group.First() );
-        for ( var i = 0; i < Math.Min( sourceRefs.Count, resultRefs.Count ); i ++ )
+        /// <summary>Reports reference and body counts, then pairs references by location or order to compare labels, notes and anchors.</summary>
+        private void CompareFootnotes()
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            var a = sourceRefs[ i ];
-            var location = Semantics.Key( a.Doc.Path, a.Element );
-            var b = referencesByKey.GetValueOrDefault( location, resultRefs[ i ] );
-            var referenceSource = afterSource.Element( b.Doc, b.Element );
-            if ( a.Element.TextContent.Trim() != b.Element.TextContent.Trim() )
+            var sourceRefs = FootnoteReferences( before );
+            var resultRefs = FootnoteReferences( after );
+            var beforeNotes = before.AllDocuments.Sum( document => document.Dom.All.Count( Semantics.IsNote ) );
+            var afterNotes = after.AllDocuments.Sum( document => document.Dom.All.Count( Semantics.IsNote ) );
+            _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteReferences, $"{sourceRefs.Count} → {resultRefs.Count}", WholeBook,
+                sourceRefs.Count == resultRefs.Count ? InformationSeverity : ErrorSeverity ) );
+            _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteBodies, $"{beforeNotes} → {afterNotes}", WholeBook, beforeNotes == afterNotes ? InformationSeverity : ErrorSeverity ) );
+            var referencesByKey = resultRefs
+                .GroupBy( reference => Semantics.Key( reference.Doc.Path, reference.Element ) )
+                .ToDictionary( group => group.Key, group => group.First() );
+            for ( var i = 0; i < Math.Min( sourceRefs.Count, resultRefs.Count ); i ++ )
             {
-                rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteLabelChanged, $"{a.Element.TextContent.Trim()} → {b.Element.TextContent.Trim()}", location, WarningSeverity ) with
+                cancellationToken.ThrowIfCancellationRequested();
+                var original = sourceRefs[ i ];
+                var location = Semantics.Key( original.Doc.Path, original.Element );
+                CompareFootnote( original, referencesByKey.GetValueOrDefault( location, resultRefs[ i ] ), location );
+            }
+        }
+
+        private void CompareFootnote( ( ContentDocument Doc, IElement Element ) original, ( ContentDocument Doc, IElement Element ) revised, string location )
+        {
+            var label = original.Element.TextContent.Trim();
+            var revisedLabel = revised.Element.TextContent.Trim();
+            var referenceSource = _afterSource.Element( revised.Doc, revised.Element );
+            if ( label != revisedLabel )
+            {
+                _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteLabelChanged, $"{label} → {revisedLabel}", location, WarningSeverity ) with
                 {
                     Source = referenceSource
                 } );
             }
 
-            var aNote = Semantics.ResolveLink( before, a.Doc, a.Element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-            var bNote = Semantics.ResolveLink( after, b.Doc, b.Element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-            if ( Normalize( aNote?.TextContent ?? "" ) != Normalize( bNote?.TextContent ?? "" ) )
+            var originalNote = Semantics.ResolveLink( before, original.Doc, original.Element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
+            var revisedNote = Semantics.ResolveLink( after, revised.Doc, revised.Element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
+            if ( Normalize( originalNote?.TextContent ?? "" ) != Normalize( revisedNote?.TextContent ?? "" ) )
             {
-                rows.Add( InspectionRow.ForRule( ChangeCategory,
+                _rows.Add( InspectionRow.ForRule( ChangeCategory,
                     InspectionRule.FootnoteTextAssociationChanged,
-                    a.Element.TextContent.Trim(),
+                    label,
                     location,
                     WarningSeverity,
-                    new InspectionMessage( nameof( ErrorText.InspectionNoteContext ), aNote?.TextContent, bNote?.TextContent ) ) with
+                    new InspectionMessage( nameof( ErrorText.InspectionNoteContext ), originalNote?.TextContent, revisedNote?.TextContent ) ) with
                 {
                     Source = referenceSource
                 } );
             }
 
-            if ( !left.ReferencePositions.TryGetValue( location, out var aPos ) ||
-                !right.ReferencePositions.TryGetValue( Semantics.Key( b.Doc.Path, b.Element ), out var bPos ) )
-                continue;
-            var aContext = Context( left, aPos );
-            var bContext = Context( right, bPos );
-            if ( aContext != bContext )
+            if ( !_left.ReferencePositions.TryGetValue( location, out var originalPosition ) ||
+                !_right.ReferencePositions.TryGetValue( Semantics.Key( revised.Doc.Path, revised.Element ), out var revisedPosition ) )
+                return;
+            var originalContext = Context( _left, originalPosition );
+            var revisedContext = Context( _right, revisedPosition );
+            if ( originalContext != revisedContext )
             {
-                rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteAnchorContextChanged, a.Element.TextContent.Trim(), location,
-                    WarningSeverity, ContextText( aContext, bContext ) ) with
+                _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteAnchorContextChanged, label, location,
+                    WarningSeverity, ContextText( originalContext, revisedContext ) ) with
                 {
                     Source = referenceSource
                 } );
             }
         }
-        foreach ( var key in before.Metadata.Select( x => x.Key ).Union( after.Metadata.Select( x => x.Key ) ) )
+
+        private void CompareMetadata()
         {
-            var a = string.Join( "\n", before.Metadata.Where( x => x.Key == key ).Select( x => x.Value + " " + x.Attributes ) );
-            var b = string.Join( "\n", after.Metadata.Where( x => x.Key == key ).Select( x => x.Value + " " + x.Attributes ) );
-            if ( a != b )
+            foreach ( var key in before.Metadata.Select( item => item.Key ).Union( after.Metadata.Select( item => item.Key ) ) )
             {
+                var original = MetadataText( before, key );
+                var revised = MetadataText( after, key );
+                if ( original == revised )
+                    continue;
                 var name = new InspectionMessage( nameof( ErrorText.InspectionMetadataChangedName ), key );
                 var value = new InspectionMessage( nameof( ErrorText.InspectionMetadataChangedValue ) );
-                var detail = ContextText( a, b );
-                rows.Add( new InspectionRow( ChangeCategory, name.Invariant(), value.Invariant(), PackageMetadata.Invariant(), WarningSeverity, detail.Invariant() )
+                var detail = ContextText( original, revised );
+                _rows.Add( new InspectionRow( ChangeCategory, name.Invariant(), value.Invariant(), PackageMetadata.Invariant(), WarningSeverity, detail.Invariant() )
                 {
                     LocalizedLocation = PackageMetadata.Localized(),
-                    Source = after.PackagePath is { } package ? afterSource.Resource( package ) : null,
+                    Source = after.PackagePath is { } package ? _afterSource.Resource( package ) : null,
                     LocalizedName = name.Localized(),
                     LocalizedValue = value.Localized(),
                     LocalizedDetail = detail.Localized()
                 } );
             }
         }
-        return rows;
+
+        private static string MetadataText( Book book, string key ) => string.Join( "\n", book.Metadata.Where( item => item.Key == key ).Select( item => item.Value + " " + item.Attributes ) );
     }
 
     private static List<( ContentDocument Doc, IElement Element )> FootnoteReferences( Book book ) => book.AllDocuments
