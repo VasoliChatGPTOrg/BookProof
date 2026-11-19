@@ -122,8 +122,6 @@ public static class MarkupAttributes
     public const string DataPage = "data-page";
     public const string XmlBase = "xml:base";
     public const string DataBookproofInjected = "data-bookproof-injected";
-    public const string DataBookproofRun = "data-bookproof-run";
-    public const string AriaHidden = "aria-hidden";
     public const string MediaType = "media-type";
     public const string FullPath = "full-path";
     public const string Idref = "idref";
@@ -147,8 +145,4 @@ public static class XmlNamespaces
     public const string Xml = "http://www.w3.org/XML/1998/namespace";
     public const string Xmlns = "http://www.w3.org/2000/xmlns/";
     public const string Epub = "http://www.idpf.org/2007/ops";
-    public const string Opf = "http://www.idpf.org/2007/opf";
-    public const string Container = "urn:oasis:names:tc:opendocument:xmlns:container";
-    public const string DublinCore = "http://purl.org/dc/elements/1.1/";
-    public const string Ncx = "http://www.daisy.org/z3986/2005/ncx/";
 }
