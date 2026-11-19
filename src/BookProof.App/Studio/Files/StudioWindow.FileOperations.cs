@@ -28,6 +28,8 @@ public sealed partial class StudioWindow
         Session.Changed += OnFileSessionChanged;
         _fileWrites.ClearFailures();
         _analysis.Clear();
+        _draftReviewRefresh.Cancel();
+        _draftReview = null;
         CancelSourceNavigation();
         CancelFind();
         _findContext = null;
@@ -49,6 +51,7 @@ public sealed partial class StudioWindow
             UpdateValidationStatus();
             UpdateFileCommands();
             QueuePositionStatus();
+            QueueDraftReview();
             if ( ToolPaneSelected( "find" ) )
             {
                 QueueFind( true );

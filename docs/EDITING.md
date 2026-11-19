@@ -13,6 +13,11 @@ Double-click text in Design to place the editing caret. Press F2 to edit a
 selection in the rendered paragraph. Clipboard actions operate on text, while
 XHTML inline elements and line-break markup stay in the draft.
 
+After typing pauses, the validation and Changes status show analysis of the
+current valid drafts. The analysis uses a private snapshot and cancels superseded
+work. Invalid drafts retain their syntax diagnostics until corrected. Apply
+records the shared draft as a book transaction with Undo history.
+
 Code preferences include wrap, indentation, tabs/spaces, folding, guides, matching
 XML/CSS delimiters, line overview, font/scale and horizontal/stacked Split. These
 are view/editor settings, not serialization transformations. Navigation provides

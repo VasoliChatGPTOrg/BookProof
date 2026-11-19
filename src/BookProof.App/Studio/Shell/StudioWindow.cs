@@ -143,7 +143,11 @@ public sealed partial class StudioWindow : Window
         {
             AttachActions();
         }
-        Closed += ( _, _ ) => _runtime.Dispose();
+        Closed += ( _, _ ) =>
+        {
+            _draftReviewRefresh.Dispose();
+            _runtime.Dispose();
+        };
     }
 
     private Grid BuildGlobalStatus()

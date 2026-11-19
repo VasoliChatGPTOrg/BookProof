@@ -6,6 +6,32 @@ internal sealed partial class GuiSuite
 {
     private void DesignInput()
     {
+        Test( "Design typing debounces draft analysis and retains the editor focus and unapplied source",
+            () =>
+        {
+            var ( studio, buffer, paragraph ) = OpenDesignInput();
+            paragraph.OpenEditor( 0, 0 );
+            var editor = paragraph.Editor;
+            var book = studio.Session.Project.After!;
+            var committed = book.GetDocumentSource( buffer.Path );
+            editor.Text += " First";
+            var first = studio.DraftReviewTask;
+            editor.Text += " Latest";
+            Check( !ReferenceEquals( first, studio.DraftReviewTask ), "New typing did not replace the pending analysis" );
+            Pump( studio.DraftReviewTask );
+            var preview = studio.CurrentDraftReview ?? throw new InvalidOperationException( "The current draft was not analyzed" );
+            Check( preview.Version == studio.Session.ChangeVersion );
+            var scope = Find<TextBlock>( studio, "StudioValidationScope" );
+            Check( scope.Text?.Contains( ValidationStatusText.DraftSummary( preview ), StringComparison.Ordinal ) == true );
+            Check( editor.IsKeyboardFocusWithin && editor.Text!.EndsWith( " First Latest", StringComparison.Ordinal ) );
+            Check( book.GetDocumentSource( buffer.Path ) == committed && buffer.Modified );
+
+            studio.Session.UpdateDraft( buffer, "<html" );
+            Check( studio.CurrentDraftReview is null, "Invalid source retained an analysis for an older draft" );
+            Check( buffer.Error is not null && buffer.Draft == "<html" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Design places the editing caret at the pointer beyond a rendered line break",
             () =>
         {

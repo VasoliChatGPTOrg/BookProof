@@ -711,6 +711,15 @@ Preview and replacement unavailable.</value>
   <data name="Draft" xml:space="preserve">
     <value>Draft</value>
   </data>
+  <data name="DraftAnalysisSummary" xml:space="preserve">
+    <value>Draft preview · {0} changes · {1} errors · {2} warnings</value>
+  </data>
+  <data name="DraftAnalysisFailed" xml:space="preserve">
+    <value>Draft analysis failed. {0}</value>
+  </data>
+  <data name="DraftValidationSummary" xml:space="preserve">
+    <value>Draft preview · {0} errors · {1} warnings</value>
+  </data>
   <data name="DraftComparisonHelp" xml:space="preserve">
     <value>This edited pane shows its draft or last valid preview without committed difference marks. Comparison and Changes use committed sources.</value>
   </data>

@@ -188,10 +188,14 @@ internal sealed class ChangesPanel : ToolPanel
 
     internal static string KindLabel( ChangeKind kind ) => UiText.Caption( kind );
 
-    internal void ShowCurrency( int total, bool drafts, bool stale )
+    internal void ShowCurrency( int total, bool drafts, bool stale, DraftReview? preview = null )
     {
         var state = drafts ? UiText.ComparisonDraftsPendingSuffix : stale ? UiText.ComparisonStaleSuffix : "";
         _count.Text = UiText.Format( UiText.VisibleChangeCount, Results.ItemCount, total, state );
+        if ( preview is not null )
+        {
+            _count.Text += "\n" + ValidationStatusText.DraftSummary( preview );
+        }
         var help = drafts ? UiText.ComparisonDraftsPendingHelp : stale ? UiText.ComparisonStaleHelp : UiText.ComparisonCurrentHelp;
         Describe( _count, _count.Text, help );
     }

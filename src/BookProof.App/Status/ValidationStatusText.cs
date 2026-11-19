@@ -7,7 +7,7 @@ internal sealed record ValidationPresentation( string Detail, string Summary, st
 
 internal static class ValidationStatusText
 {
-    internal static ValidationPresentation Describe( ValidationState state )
+    internal static ValidationPresentation Describe( ValidationState state, DraftReview? preview = null )
     {
         var summary = state.Phase switch
         {
@@ -27,7 +27,22 @@ internal static class ValidationStatusText
             ValidationPhase.Stale => UiText.ValidationStale,
             _ => summary
         };
-        return new( Detail( state ), summary, global, state.IsStale );
+        var detail = Detail( state );
+        if ( state.Phase == ValidationPhase.Drafts && preview is not null )
+        {
+            summary = DraftSummary( preview );
+            detail += "\n" + summary;
+        }
+        return new( detail, summary, global, state.IsStale );
+    }
+
+    internal static string DraftSummary( DraftReview preview )
+    {
+        if ( preview.Validation.Failure is { } failure )
+            return UiText.Format( UiText.DraftAnalysisFailed, failure );
+        return preview.Comparison is { } comparison
+            ? UiText.Format( UiText.DraftAnalysisSummary, comparison.Changes.Count, preview.Validation.Counts.Errors, preview.Validation.Counts.Warnings )
+            : UiText.Format( UiText.DraftValidationSummary, preview.Validation.Counts.Errors, preview.Validation.Counts.Warnings );
     }
 
     private static string Counts( ValidationCheck check ) => UiText.Format( UiText.ValidationCounts, check.Counts.Errors, check.Counts.Warnings );

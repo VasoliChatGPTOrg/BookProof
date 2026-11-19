@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
     private void UpdateValidationStatus()
     {
         UpdateSourceDiagnostics();
-        var status = ValidationStatusText.Describe( _analysis.StateFor( Session ) );
+        var status = ValidationStatusText.Describe( _analysis.StateFor( Session ), CurrentDraftReview );
         ApplyValidationLabel( _validationScope, status.Detail, status.Stale );
         ApplyValidationLabel( _inspectorValidation, status.Summary, status.Stale );
         ApplyValidationLabel( _globalValidationText, status.Global, status.Stale );

@@ -2,6 +2,8 @@ using static BookProof.Core.InspectionRow;
 
 namespace BookProof.Core;
 
+public sealed record DraftReview( long Version, Comparison? Comparison, ValidationCheck Validation );
+
 public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null )
 {
     private static readonly CompareOptions PrintedPageOptions = new();
@@ -10,6 +12,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     private CompareOptions? _options;
     private string? _profile;
     private long _generation;
+    private long _previewGeneration;
     private readonly SemaphoreSlim _worker = new( 1, 1 );
 
     public Comparison? Comparison { get; private set; }
@@ -42,6 +45,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     public void Clear()
     {
         _generation ++;
+        _previewGeneration ++;
         Comparison = null;
         Validation = new();
         OriginalPages = [];
@@ -49,6 +53,48 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         _options = null;
         _profile = null;
     }
+
+    /// <summary>Analyzes a private draft snapshot and returns it only while its session inputs remain current.</summary>
+    public async Task<DraftReview?> PreviewDraftsAsync( EditingSession session, CancellationToken ct = default )
+    {
+        ct.ThrowIfCancellationRequested();
+        var generation = ++ _previewGeneration;
+        var buffers = session.Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).ToArray();
+        var after = session.Project.After;
+        if ( buffers.Length == 0 || buffers.Any( buffer => buffer.Error is not null ) || after is null )
+            return null;
+
+        var project = session.Project;
+        var version = session.ChangeVersion;
+        var original = BookRevision.Capture( project.Before );
+        var revision = BookRevision.Capture( project.After );
+        var input = new AnalysisInput( project.Before is { } before ? BookSnapshot.Capture( before, ct ) : null,
+            BookSnapshot.Capture( after, ct ), project.Options, project.Profile.ToJson(), version,
+            true, true, true, Comparison, Validation, OriginalPages )
+        {
+            Drafts = [ .. buffers.Select( buffer => new DraftSource( buffer.Path, buffer.Draft ) ) ]
+        };
+        await _worker.WaitAsync( ct );
+        AnalysisOutput output;
+        try
+        {
+            if ( generation != _previewGeneration )
+                return null;
+            output = await Task.Run( () => AnalyzeAsync( input, ct ), ct );
+        }
+        finally
+        {
+            _worker.Release();
+        }
+        ct.ThrowIfCancellationRequested();
+        if ( generation != _previewGeneration || session.ChangeVersion != version ||
+            !original.MatchesCurrent( project.Before ) || !revision.MatchesCurrent( project.After ) ||
+            project.Options != input.Options || project.Profile.ToJson() != input.Profile )
+            return null;
+        return new( version, output.Comparison, output.Validation );
+    }
+
+    private sealed record DraftSource( string Path, string Source );
 
     public async Task<bool> PrepareAsync( ReviewProject project, long version, bool forceValidation = false, CancellationToken ct = default )
     {
@@ -124,7 +170,10 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         bool Validate,
         Comparison? PriorComparison,
         ValidationCheck PriorValidation,
-        IReadOnlyList<PageMarker> PriorPages );
+        IReadOnlyList<PageMarker> PriorPages )
+    {
+        internal ImmutableArray<DraftSource> Drafts { get; init; } = [];
+    }
 
     private sealed record AnalysisOutput( Comparison? Comparison, ValidationCheck Validation, IReadOnlyList<PageMarker> Pages );
 
@@ -132,6 +181,13 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     {
         var before = input.Original is { } original ? await original.RestoreAsync( cancellationToken ).ConfigureAwait( false ) : null;
         var after = input.Revision is { } revision ? await revision.RestoreAsync( cancellationToken ).ConfigureAwait( false ) : null;
+        if ( after is not null )
+        {
+            foreach ( var draft in input.Drafts )
+            {
+                await after.ReplaceDocumentSourceAsync( draft.Path, draft.Source, cancellationToken ).ConfigureAwait( false );
+            }
+        }
         var comparison = input.PriorComparison;
         if ( input.Compare )
         {

@@ -2,6 +2,33 @@ internal sealed partial class CoreSuite
 {
     private async Task ValidationStateChecks()
     {
+        await Test( "Draft review analyzes a private valid snapshot without changing committed analysis or books",
+            async () =>
+        {
+            var session = new EditingSession();
+            session.SetBook( BookSide.Original, await Sample( "revision.epub" ) );
+            session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+            var analysis = new ReviewAnalysis();
+            await analysis.PrepareAsync( session.Project, session.ChangeVersion );
+            var committed = analysis.Comparison;
+            var validation = analysis.Validation;
+            var book = session.Project.After!;
+            var source = book.GetDocumentSource( "book.xhtml" );
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            session.UpdateDraft( buffer, source.Replace( "universal", "restricted" ) );
+
+            var preview = await analysis.PreviewDraftsAsync( session );
+            Check( preview?.Version == session.ChangeVersion );
+            Check( preview?.Comparison?.After.Text.Contains( "restricted", StringComparison.Ordinal ) == true );
+            Check( preview?.Validation.Version == session.ChangeVersion );
+            Check( ReferenceEquals( analysis.Comparison, committed ) && ReferenceEquals( analysis.Validation, validation ) );
+            Check( book.GetDocumentSource( buffer.Path ) == source, "Draft analysis changed committed XHTML" );
+
+            session.UpdateDraft( buffer, "<html" );
+            Check( await analysis.PreviewDraftsAsync( session ) is null );
+            Check( buffer.Draft == "<html" && buffer.Error is not null );
+        } );
+
         await Test( "Validation owns one immutable finding enumeration and cached typed counts without changing raw severity codes",
             () =>
         {
