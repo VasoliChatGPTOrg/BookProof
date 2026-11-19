@@ -85,10 +85,10 @@ Windows/Ubuntu installation was not executed in the Linux development environmen
 
 ## Select the runners in GitHub Actions
 
-Create repository Actions variable **BOOKPROOF_SELF_HOSTED** with value **true**
-under Settings → Secrets and variables → Actions → Variables. Dispatch Build desktop
-apps on main after both runners are Idle. Setting the variable to false/removing it
-restores hosted runner selection.
+Trusted main and tag builds run on the VMware guests by default. Create repository
+Actions variable **BOOKPROOF_SELF_HOSTED** with value **false** under Settings →
+Secrets and variables → Actions → Variables to restore hosted runner selection;
+removing the variable returns to the guests.
 
 In this mode prepare/tests and Linux/macOS cross-publishes use the Linux VM. Windows
 publishes and x64/x86 executable checks use the Windows VM. Preinstalled guest

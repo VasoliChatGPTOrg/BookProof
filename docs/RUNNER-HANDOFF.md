@@ -49,8 +49,8 @@ failed in prepare before any step. Last confirmed remote test source
 Source `dcbb346` passed Linux single-file execution and Windows x64
 cross-publishing. Native Windows launch is pending.
 
-Both runners must be VMware Pro guests. Enable BOOKPROOF_SELF_HOSTED only
-when both guests are ready/Idle.
+Both runners are VMware Pro guests and reported Idle. Self-hosted mode is the
+default; set BOOKPROOF_SELF_HOSTED to false to use hosted runners again.
 [Guest setup](SELF-HOSTED-RUNNERS.md) · [Checksum repair](RUNNER-MANIFEST-REPAIR.md)
 
 New-chat prompt
