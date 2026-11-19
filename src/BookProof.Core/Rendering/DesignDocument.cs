@@ -132,35 +132,54 @@ public sealed class DesignDocument : IDisposable
 
     public int? SourceOffsetAtLocation( DocumentLocation location, bool preferPrevious = false )
     {
-        var target = string.IsNullOrEmpty( location.ElementId ) ? null : _document.GetElementById( location.ElementId );
-        var index = location.BlockIndex is { } candidate && candidate >= 0 && candidate < Blocks.Count ? candidate : BlockAtAnchor( location.ElementId, null );
-        if ( !string.IsNullOrEmpty( location.ElementId ) )
-        {
-            if ( location.BlockIndex is { } known && known >= 0 && known < Blocks.Count && Blocks[ known ].Id == location.ElementId )
-            {
-                target = Blocks[ known ];
-            }
-            else if ( _document.All.Count( e => e.Id == location.ElementId ) > 1 )
-                return null;
-            if ( target is null )
-                return null;
-        }
-        var element = target ?? ( index is { } block ? Blocks[ block ] : null );
+        if ( !TryResolveElement( location, out var element ) )
+            return null;
         if ( element?.SourceReference?.Position.Index is not { } start )
             return location.SourceOffset is { } raw ? Math.Clamp( raw, 0, _source.Length ) : null;
-        if ( !_sourceEnds.TryGetValue( start, out var end ) )
+        var end = Math.Clamp( ElementSourceEnd( element, start ), start, _source.Length );
+        if ( location.SourceOffset is { } existing && existing >= start && existing <= end && RenderedLength( start, existing ) == location.TextOffset )
+            return existing;
+        return SourceOffsetForText( start, end, Math.Clamp( location.TextOffset, 0, element.TextContent.Length ), preferPrevious );
+    }
+
+    /// <summary>
+    /// The element a location names: the block whose ID matches, the unique element with that ID, or the block alone when
+    /// there is no ID. False when the ID is missing or ambiguous.
+    /// </summary>
+    private bool TryResolveElement( DocumentLocation location, out IElement? element )
+    {
+        var known = location.BlockIndex is { } candidate && candidate >= 0 && candidate < Blocks.Count ? candidate : ( int? ) null;
+        if ( string.IsNullOrEmpty( location.ElementId ) )
         {
-            var closing = _source.IndexOf( "</" + element.LocalName, start, StringComparison.OrdinalIgnoreCase );
-            end = closing >= 0 ? _source.IndexOf( '>', closing ) + 1 : Blocks.Select( b => b.SourceReference?.Position.Index ?? int.MaxValue ).FirstOrDefault( p => p > start, _source.Length );
+            element = ( known ?? BlockAtAnchor( location.ElementId, null ) ) is { } block ? Blocks[ block ] : null;
+            return true;
         }
-        end = Math.Clamp( end, start, _source.Length );
-        if ( location.SourceOffset is { } existing && existing >= start && existing <= end )
+        if ( known is { } index && Blocks[ index ].Id == location.ElementId )
         {
-            using var prefix = new HtmlParser().ParseDocument( _source[ start .. existing ] );
-            if ( ( prefix.Body?.TextContent.Length ?? 0 ) == location.TextOffset )
-                return existing;
+            element = Blocks[ index ];
+            return true;
         }
-        var wanted = Math.Clamp( location.TextOffset, 0, element.TextContent.Length );
+        element = _document.All.Count( e => e.Id == location.ElementId ) > 1 ? null : _document.GetElementById( location.ElementId );
+        return element is not null;
+    }
+
+    private int ElementSourceEnd( IElement element, int start )
+    {
+        if ( _sourceEnds.TryGetValue( start, out var end ) )
+            return end;
+        var closing = _source.IndexOf( "</" + element.LocalName, start, StringComparison.OrdinalIgnoreCase );
+        return closing >= 0 ? _source.IndexOf( '>', closing ) + 1 : Blocks.Select( b => b.SourceReference?.Position.Index ?? int.MaxValue ).FirstOrDefault( p => p > start, _source.Length );
+    }
+
+    private int RenderedLength( int start, int end )
+    {
+        using var prefix = new HtmlParser().ParseDocument( _source[ start .. end ] );
+        return prefix.Body?.TextContent.Length ?? 0;
+    }
+
+    /// <summary>Walks element source counting rendered characters; markup and comments count nothing and entities count as decoded text.</summary>
+    private int SourceOffsetForText( int start, int end, int wanted, bool preferPrevious )
+    {
         var count = 0;
         var last = start;
         for ( var i = start; i < end; )
@@ -169,61 +188,61 @@ public sealed class DesignDocument : IDisposable
                 return i;
             if ( _source[ i ] == '<' )
             {
-                if ( _source.AsSpan( i ).StartsWith( XmlSyntax.CommentStart ) )
-                {
-                    var close = _source.IndexOf( XmlSyntax.CommentEnd, i + XmlSyntax.CommentStart.Length, StringComparison.Ordinal );
-                    i = close < 0 ? end : close + XmlSyntax.CommentEnd.Length;
-                    continue;
-                }
-                var quote = '\0';
-                do
-                {
-                    var c = _source[ i ++ ];
-                    if ( quote != '\0' )
-                    {
-                        if ( c == quote )
-                        {
-                            quote = '\0';
-                        }
-                    }
-                    else if ( c is '\'' or '"' )
-                    {
-                        quote = c;
-                    }
-                    else if ( c == '>' )
-                        break;
-                } while ( i < end );
+                i = MarkupEnd( i, end );
                 continue;
             }
             if ( count >= wanted )
                 return i;
-            var length = 1;
-            var characters = 1;
-            if ( _source[ i ] == '&' )
-            {
-                var semicolon = _source.IndexOf( ';', i + 1, Math.Min( MaximumEntityLength, end - i - 1 ) );
-                if ( semicolon >= 0 )
-                {
-                    var entity = _source[ i .. ( semicolon + 1 ) ];
-                    using var decoded = new HtmlParser().ParseDocument( entity );
-                    var value = decoded.Body?.TextContent ?? entity;
-                    if ( value != entity )
-                    {
-                        length = entity.Length;
-                        characters = value.Length;
-                    }
-                }
-            }
-            else if ( _source[ i ] == '\r' && i + 1 < end && _source[ i + 1 ] == '\n' )
-            {
-                length = 2;
-            }
-
+            var ( length, characters ) = TextUnitAt( i, end );
             count += characters;
             i += length;
             last = i;
         }
         return last;
+    }
+
+    /// <summary>The position after the comment or tag at <paramref name="i"/>; quoted attribute values may contain '&gt;'.</summary>
+    private int MarkupEnd( int i, int end )
+    {
+        if ( _source.AsSpan( i ).StartsWith( XmlSyntax.CommentStart ) )
+        {
+            var close = _source.IndexOf( XmlSyntax.CommentEnd, i + XmlSyntax.CommentStart.Length, StringComparison.Ordinal );
+            return close < 0 ? end : close + XmlSyntax.CommentEnd.Length;
+        }
+        var quote = '\0';
+        while ( i < end )
+        {
+            var c = _source[ i ++ ];
+            if ( quote != '\0' )
+            {
+                quote = c == quote ? '\0' : quote;
+            }
+            else if ( c is '\'' or '"' )
+            {
+                quote = c;
+            }
+            else if ( c == '>' )
+            {
+                break;
+            }
+        }
+        return i;
+    }
+
+    /// <summary>Source length and rendered character count of the entity, CRLF pair or single character at <paramref name="i"/>.</summary>
+    private ( int Length, int Characters ) TextUnitAt( int i, int end )
+    {
+        if ( _source[ i ] == '\r' && i + 1 < end && _source[ i + 1 ] == '\n' )
+            return ( 2, 1 );
+        if ( _source[ i ] != '&' )
+            return ( 1, 1 );
+        var semicolon = _source.IndexOf( ';', i + 1, Math.Min( MaximumEntityLength, end - i - 1 ) );
+        if ( semicolon < 0 )
+            return ( 1, 1 );
+        var entity = _source[ i .. ( semicolon + 1 ) ];
+        using var decoded = new HtmlParser().ParseDocument( entity );
+        var value = decoded.Body?.TextContent ?? entity;
+        return value == entity ? ( 1, 1 ) : ( entity.Length, value.Length );
     }
 
     private static Dictionary<int, int> ReadSourceEnds( string source )
