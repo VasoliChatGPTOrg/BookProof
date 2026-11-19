@@ -32,97 +32,121 @@ public sealed partial class EditingSession
             throw new InvalidOperationException( ErrorText.SelectARevisionSearchResultFirst );
         }
 
-        var edits = new List<DraftReplacementEdit>();
-        foreach ( var group in matches.GroupBy( hit => hit.Document.Path, StringComparer.Ordinal ) )
-        {
-            if ( group.Any( hit => hit.Document.ReadOnly || hit.Document.Side != BookSide.Revision ) )
-            {
-                throw new InvalidOperationException( ErrorText.ReplacementIsAvailableOnlyForEditableRevisionContent );
-            }
-
-            var buffer = Open( BookSide.Revision, group.Key );
-            if ( buffer.ReadOnly )
-            {
-                throw new InvalidOperationException( ErrorText.Format( ErrorText.ThisResourceIsReadOnly, group.Key ) );
-            }
-
-            if ( group.Any( hit => hit.Document.Source != buffer.Draft ) )
-            {
-                throw new InvalidOperationException( ErrorText.Format( ErrorText.TheSourceChangedSinceSearchRunFindAgain, group.Key ) );
-            }
-
-            var source = buffer.Draft;
-            var end = source.Length + 1;
-            var seen = new HashSet<( int, int )>();
-            var spans = new List<( int Offset, int Length, string Text )>();
-            foreach ( var hit in group.OrderByDescending( hit => hit.Offset ) )
-            {
-                if ( hit.UsesRegex && HasRegexSubstitution( replacement ) )
-                {
-                    throw new InvalidOperationException( ErrorText.RegexCaptureContextSubstitutionsAreNotSupportedInReplacement );
-                }
-
-                if ( hit.Offset < 0 || hit.Length < 0 || hit.Offset > source.Length - hit.Length || hit.Offset + hit.Length > end || !seen.Add( ( hit.Offset, hit.Length ) ) )
-                {
-                    throw new InvalidOperationException( ErrorText.Format( ErrorText.OverlappingOrInvalidReplacementRangesIn, group.Key ) );
-                }
-
-                if ( hit.Selection is { } selection )
-                {
-                    if ( selection.Anchor.Path != group.Key || selection.Active.Path != group.Key )
-                    {
-                        throw new InvalidOperationException( ErrorText.AReplacementCannotCrossXHTMLFileBoundariesReplaceEach );
-                    }
-
-                    if ( hit.TextRanges is not { Count: > 0 } ranges )
-                    {
-                        throw new InvalidOperationException( ErrorText.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn );
-                    }
-
-                    var first = true;
-                    foreach ( var range in ranges )
-                    {
-                        if ( range.Offset < hit.Offset || range.Length < 0 || range.Offset > source.Length - range.Length || range.Offset + range.Length > hit.Offset + hit.Length || source.AsSpan( range.Offset, range.Length ).Contains( '<' ) )
-                        {
-                            throw new InvalidOperationException( ErrorText.TheRenderedTextRangeIsNotSafelyMappedRun );
-                        }
-
-                        spans.Add( ( range.Offset, range.Length, first ? WebUtility.HtmlEncode( replacement ) : "" ) );
-                        first = false;
-                    }
-                }
-                else
-                {
-                    spans.Add( ( hit.Offset, hit.Length, replacement ) );
-                }
-
-                end = hit.Offset;
-            }
-            var builder = new StringBuilder();
-            var cursor = 0;
-            seen.Clear();
-            foreach ( var span in spans.OrderBy( span => span.Offset ).ThenBy( span => span.Length ) )
-            {
-                if ( span.Offset < cursor || !seen.Add( ( span.Offset, span.Length ) ) )
-                {
-                    throw new InvalidOperationException( ErrorText.Format( ErrorText.OverlappingRenderedTextRangesIn, group.Key ) );
-                }
-
-                if ( SourceText.SplitsSurrogate( source, span.Offset ) || SourceText.SplitsSurrogate( source, span.Offset + span.Length ) )
-                {
-                    throw new InvalidOperationException( ErrorText.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex );
-                }
-
-                builder.Append( source, cursor, span.Offset - cursor );
-                builder.Append( span.Text );
-                cursor = span.Offset + span.Length;
-            }
-            builder.Append( source, cursor, source.Length - cursor );
-            var after = builder.ToString();
-            SourceBuffer.ValidateXhtml( after );
-            edits.Add( new( group.Key, source, after, group.Count() ) );
-        }
+        var edits = matches
+            .GroupBy( hit => hit.Document.Path, StringComparer.Ordinal )
+            .Select( group => PreviewDocumentReplacement( group, replacement ) )
+            .ToList();
         return new( this, book, edits );
+    }
+
+    /// <summary>Replaces every match in one editable revision document whose draft still equals the searched source.</summary>
+    private DraftReplacementEdit PreviewDocumentReplacement( IGrouping<string, SourceSearchMatch> group, string replacement )
+    {
+        if ( group.Any( hit => hit.Document.ReadOnly || hit.Document.Side != BookSide.Revision ) )
+        {
+            throw new InvalidOperationException( ErrorText.ReplacementIsAvailableOnlyForEditableRevisionContent );
+        }
+
+        var buffer = Open( BookSide.Revision, group.Key );
+        if ( buffer.ReadOnly )
+        {
+            throw new InvalidOperationException( ErrorText.Format( ErrorText.ThisResourceIsReadOnly, group.Key ) );
+        }
+
+        if ( group.Any( hit => hit.Document.Source != buffer.Draft ) )
+        {
+            throw new InvalidOperationException( ErrorText.Format( ErrorText.TheSourceChangedSinceSearchRunFindAgain, group.Key ) );
+        }
+
+        var source = buffer.Draft;
+        var after = ApplySpans( source, ReplacementSpans( group, source, replacement ), group.Key );
+        SourceBuffer.ValidateXhtml( after );
+        return new( group.Key, source, after, group.Count() );
+    }
+
+    /// <summary>Source spans to replace, from the last match backwards so matches can be checked against the ones after them.</summary>
+    private static List<( int Offset, int Length, string Text )> ReplacementSpans( IGrouping<string, SourceSearchMatch> group, string source, string replacement )
+    {
+        var end = source.Length + 1;
+        var seen = new HashSet<( int, int )>();
+        var spans = new List<( int Offset, int Length, string Text )>();
+        foreach ( var hit in group.OrderByDescending( hit => hit.Offset ) )
+        {
+            if ( hit.UsesRegex && HasRegexSubstitution( replacement ) )
+            {
+                throw new InvalidOperationException( ErrorText.RegexCaptureContextSubstitutionsAreNotSupportedInReplacement );
+            }
+
+            if ( hit.Offset < 0 || hit.Length < 0 || hit.Offset > source.Length - hit.Length || hit.Offset + hit.Length > end || !seen.Add( ( hit.Offset, hit.Length ) ) )
+            {
+                throw new InvalidOperationException( ErrorText.Format( ErrorText.OverlappingOrInvalidReplacementRangesIn, group.Key ) );
+            }
+
+            if ( hit.Selection is null )
+            {
+                spans.Add( ( hit.Offset, hit.Length, replacement ) );
+            }
+            else
+            {
+                spans.AddRange( RenderedSpans( hit, group.Key, source, replacement ) );
+            }
+
+            end = hit.Offset;
+        }
+        return spans;
+    }
+
+    /// <summary>A rendered match writes the encoded replacement into its first text range and empties the others.</summary>
+    private static IEnumerable<( int Offset, int Length, string Text )> RenderedSpans( SourceSearchMatch hit, string path, string source, string replacement )
+    {
+        var selection = hit.Selection!;
+        if ( selection.Anchor.Path != path || selection.Active.Path != path )
+        {
+            throw new InvalidOperationException( ErrorText.AReplacementCannotCrossXHTMLFileBoundariesReplaceEach );
+        }
+
+        if ( hit.TextRanges is not { Count: > 0 } ranges )
+        {
+            throw new InvalidOperationException( ErrorText.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn );
+        }
+
+        var spans = new List<( int Offset, int Length, string Text )>();
+        foreach ( var range in ranges )
+        {
+            if ( range.Offset < hit.Offset || range.Length < 0 || range.Offset > source.Length - range.Length || range.Offset + range.Length > hit.Offset + hit.Length || source.AsSpan( range.Offset, range.Length ).Contains( '<' ) )
+            {
+                throw new InvalidOperationException( ErrorText.TheRenderedTextRangeIsNotSafelyMappedRun );
+            }
+
+            spans.Add( ( range.Offset, range.Length, spans.Count == 0 ? WebUtility.HtmlEncode( replacement ) : "" ) );
+        }
+        return spans;
+    }
+
+    /// <summary>Writes the spans in source order; overlapping spans and split surrogate pairs are rejected.</summary>
+    private static string ApplySpans( string source, List<( int Offset, int Length, string Text )> spans, string path )
+    {
+        var builder = new StringBuilder();
+        var cursor = 0;
+        var seen = new HashSet<( int, int )>();
+        foreach ( var span in spans.OrderBy( span => span.Offset ).ThenBy( span => span.Length ) )
+        {
+            if ( span.Offset < cursor || !seen.Add( ( span.Offset, span.Length ) ) )
+            {
+                throw new InvalidOperationException( ErrorText.Format( ErrorText.OverlappingRenderedTextRangesIn, path ) );
+            }
+
+            if ( SourceText.SplitsSurrogate( source, span.Offset ) || SourceText.SplitsSurrogate( source, span.Offset + span.Length ) )
+            {
+                throw new InvalidOperationException( ErrorText.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex );
+            }
+
+            builder.Append( source, cursor, span.Offset - cursor );
+            builder.Append( span.Text );
+            cursor = span.Offset + span.Length;
+        }
+        builder.Append( source, cursor, source.Length - cursor );
+        return builder.ToString();
     }
 
     private static bool HasRegexSubstitution( string replacement )
