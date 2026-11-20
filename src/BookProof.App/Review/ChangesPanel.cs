@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
+using BookProof.App.Review.Overview;
 
 namespace BookProof.App.Review;
 
@@ -14,6 +15,7 @@ internal sealed class ChangesPanel : ToolPanel
     private readonly Func<string, Control> _glyph;
     private readonly TextBlock _count, _reviewed, _progressText;
     private readonly ProgressBar _progress;
+    private readonly ChangeOverviewPanel _overview;
     private Comparison? _comparison;
     private IReadOnlySet<string> _reviewedChanges = ImmutableHashSet<string>.Empty;
 
@@ -21,11 +23,15 @@ internal sealed class ChangesPanel : ToolPanel
     internal ComboBox Filter { get; }
     internal ListBox Results { get; }
 
+    internal ChangeOverview Overview => _overview.Map;
+
+    internal event Action? OverviewInvoked;
+
     internal ChangesPanel( NameScope names, Func<string, Control> glyph, IReadOnlyList<string>? excerpts ) : base( names )
     {
         var mockup = excerpts is not null;
         _glyph = glyph;
-        RowDefinitions = new( "Auto,Auto,Auto,*,Auto" );
+        RowDefinitions = StudioLayout.Rows( "Changes.Rows" );
         Children.Add( _count = Named( "StudioChangeCount", Heading( mockup ? UiText.Label24Changes : UiText.Changes ) ) );
         Place( this, Query = Named( "StudioChangeSearch", Field( UiText.SearchChanges ) ), 1 );
         Place( this,
@@ -47,7 +53,23 @@ internal sealed class ChangesPanel : ToolPanel
         {
             Results.ItemTemplate = new FuncDataTemplate<TextChange>( ( change, _ ) => RenderRow( change ) );
         }
-        Place( this, Results, 3 );
+        _overview = new( names, change =>
+        {
+            if ( Results.SelectedItem == change )
+            {
+                OverviewInvoked?.Invoke();
+            }
+            else
+            {
+                Results.SelectedItem = change;
+            }
+
+            Results.ScrollIntoView( change );
+        } );
+        _overview.IsVisible = !mockup;
+        Place( this, _overview, 3 );
+        Results.SelectionChanged += ( _, _ ) => UpdateOverviewSelection();
+        Place( this, Results, 4 );
         _progressText = Named( "StudioReviewProgressLabel", Text( mockup ? UiText.Label8Of24Reviewed : "", "muted" ) );
         _progress = Named( "StudioReviewProgress", new ProgressBar
         {
@@ -58,7 +80,7 @@ internal sealed class ChangesPanel : ToolPanel
         {
             Classes = { "studio-review-progress-panel" },
             Children = { _progressText, _progress }
-        }, 4 );
+        }, 5 );
     }
 
     private void AddPreview( IReadOnlyList<string> excerpts )
@@ -106,7 +128,6 @@ internal sealed class ChangesPanel : ToolPanel
     {
         if ( change is null )
             return new TextBlock();
-        var block = change.Category == ChangeKind.Removed ? _comparison?.Before.BlockAt( change.BeforeStart ) : _comparison?.After.BlockAt( change.AfterStart ) ?? _comparison?.Before.BlockAt( change.BeforeStart );
         var title = $"{change.Number:00}  {KindLabel( change.Category )}";
         var groupLabel = ChangeFile( change );
         var row = new StackPanel
@@ -137,7 +158,7 @@ internal sealed class ChangesPanel : ToolPanel
                     Children =
                     {
                         Text( title, "strong" ),
-                        Text( LocationDetail( change, block ), "muted" ),
+                        Text( ChangeDescriptions.Location( _comparison, change, change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision ), "muted" ),
                         new TextBlock
                     {
                         Text = text,
@@ -156,23 +177,7 @@ internal sealed class ChangesPanel : ToolPanel
         return row;
     }
 
-    /// <summary>The change's file and block, with its paragraph number, source line and page when they are known.</summary>
-    private string LocationDetail( TextChange change, ReadingBlock? block )
-    {
-        var file = System.IO.Path.GetFileName( block?.Document ?? "" );
-        var part = string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? UiText.Text : block.Label;
-        var removed = change.Category == ChangeKind.Removed;
-        var location = ( removed ? _comparison?.Before : _comparison?.After )?.LocationAt( removed ? change.BeforeStart : change.AfterStart );
-        if ( location is null )
-            return UiText.Format( UiText.TwoPartDetail, file, part );
-        var detail = UiText.Format( UiText.ChangeParagraphDetail, file, part, location.Paragraph );
-        if ( location.Line is { } line )
-        {
-            detail += UiText.Format( UiText.ChangeLineSuffix, line );
-        }
-
-        return location.Page is { } page ? detail + UiText.Format( UiText.ChangePageSuffix, page ) : detail;
-    }
+    private void UpdateOverviewSelection() => _overview.Select( _comparison, Results.SelectedItem as TextChange, _reviewedChanges );
 
     /// <summary>The review state as text, with the Reviewed icon once reviewed, so the state never depends on color alone.</summary>
     private Control ReviewState( bool reviewed, string state )
@@ -205,10 +210,12 @@ internal sealed class ChangesPanel : ToolPanel
                 _changeGroupHeaders[ group.First() ] = UiText.Format( count == 1 ? UiText.ChangeGroupOne : UiText.ChangeGroupMany, group.Key, count );
             }
         }
+        Overview.Show( ChangeOverviewData.Create( comparison, visible, reviewed ) );
         Results.ItemsSource = visible;
         var selected = visible.FirstOrDefault( change => change.Fingerprint == previous?.Fingerprint )
             ?? ( selectFirst ? visible.FirstOrDefault() : null );
         Results.SelectedItem = selected;
+        UpdateOverviewSelection();
 
         var reviewedCount = all.Count( change => reviewed.Contains( change.Fingerprint ) );
         _reviewed.Text = UiText.Format( UiText.ReviewedCount, reviewedCount );
@@ -229,5 +236,6 @@ internal sealed class ChangesPanel : ToolPanel
         }
         var help = drafts ? UiText.ComparisonDraftsPendingHelp : stale ? UiText.ComparisonStaleHelp : UiText.ComparisonCurrentHelp;
         Describe( _count, _count.Text, help );
+        Overview.IsEnabled = !stale && Overview.Data.Entries.Length > 0;
     }
 }

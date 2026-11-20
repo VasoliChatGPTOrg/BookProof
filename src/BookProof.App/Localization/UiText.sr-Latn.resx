@@ -4486,4 +4486,24 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RestoreFromOriginal" xml:space="preserve">
     <value>Vrati iz originala</value>
   </data>
+  <data name="ChangeOverviewHelp" xml:space="preserve">
+    <value>Gore: Original. Dole: Revizija. Pune oznake predstavljaju izmenjen tekst, a prazne mesta umetanja ili brisanja. Okviri povezuju izabranu promenu. Dijagonalne oznake su pregledane. Kliknite na traku da izaberete najbližu vidljivu promenu. Strelice biraju promene po redosledu poređenja; Home/End biraju prvu/poslednju promenu; Enter vraća na izabranu promenu. Guste oznake mogu da se preklapaju; tastatura prolazi kroz svaku vidljivu promenu. Nacrti na čekanju nisu uključeni.</value>
+  </data>
+  <data name="ChangeOverviewAccessible" xml:space="preserve">
+    <value>Pregled promena. {0}</value>
+  </data>
+  <data name="ChangeOverviewEmpty" xml:space="preserve">
+    <value>Nema vidljivih promena u pregledu.</value>
+  </data>
+  <data name="ChangeOverviewChoose" xml:space="preserve">
+    <value>Izaberite oznaku da pronađete promenu.</value>
+  </data>
+  <data name="ChangeOverviewPosition" xml:space="preserve">
+    <value>{0} / {1} · {2}</value>
+  </data>
+  <data name="ChangeOverviewSelection" xml:space="preserve">
+    <value>Promena {0} od {1}: {2}; {3}.
+Original: {4}
+Revizija: {5}</value>
+  </data>
 </root>

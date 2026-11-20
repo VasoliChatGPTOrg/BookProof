@@ -69,6 +69,7 @@ owner. Open technical debt is tracked in the
 | Viewport drawing clips | `ViewportClip` shares ancestor clipping for text guides, source indentation guides and bracket highlights | EDIT-15 |
 | Shared history scope and stepping | `EditingSession.DescribeHistory` and `StepHistoryAsync` serve toolbar, editor context menus and the history overview; immutable `HistoryOverview` separates active draft steps from bounded Revision transactions | EDIT-16 |
 | Source draft and saved-project facts | `SourceBuffer.CaptureEditState` supplies immutable `SourceEditState` to history and pending-draft overviews; `EditingSession.CaptureChanges` distinguishes unapplied buffers from a project requiring Save; `DocumentStatusText.EditState` also names pane-header states | EDIT-17 |
+| Change overview | `ChangeOverviewData` captures visible committed positions and bounded density bands; `ChangeOverview` delegates mouse/keyboard choices to the existing Changes selection/navigation; `ChangeDescriptions` shares localized source locations with cards | DIFF-08 |
 | Native clipboard lifetime | Injected `IWorkspaceClipboard` captures one disposable transfer; paste dialogs and workers use immutable `ClipboardContent` and stale-context guards | EDIT-11 |
 | Resource manifest registration | `BookAssets` registers styles and images, shares relative reference rules and retains existing identities | EDIT-07 |
 | Valid-draft revision transactions | `RevisionTransactionAsync` stages immutable snapshots, adopts reloaded edited books and retains a preceding draft checkpoint | EDIT-10 |

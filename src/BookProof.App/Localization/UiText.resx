@@ -4486,4 +4486,24 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RestoreFromOriginal" xml:space="preserve">
     <value>Restore from Original</value>
   </data>
+  <data name="ChangeOverviewHelp" xml:space="preserve">
+    <value>Top: Original. Bottom: Revision. Filled marks cover changed text; hollow marks are insertion or deletion anchors. Outlines connect the selected change. Diagonal marks are reviewed. Click a track to select the nearest visible change. Arrow keys move in comparison order; Home/End jump to the first/last change; Enter returns to the selected change. Dense marks may overlap; the keyboard visits every visible change. Pending drafts are excluded.</value>
+  </data>
+  <data name="ChangeOverviewAccessible" xml:space="preserve">
+    <value>Change overview. {0}</value>
+  </data>
+  <data name="ChangeOverviewEmpty" xml:space="preserve">
+    <value>No visible changes in the overview.</value>
+  </data>
+  <data name="ChangeOverviewChoose" xml:space="preserve">
+    <value>Choose a mark to locate a change.</value>
+  </data>
+  <data name="ChangeOverviewPosition" xml:space="preserve">
+    <value>{0} / {1} · {2}</value>
+  </data>
+  <data name="ChangeOverviewSelection" xml:space="preserve">
+    <value>Change {0} of {1}: {2}; {3}.
+Original: {4}
+Revision: {5}</value>
+  </data>
 </root>

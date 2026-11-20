@@ -16,12 +16,17 @@ Checkpoints 161 and 171 are reconciled and 171 design issues are closed.
 `VasoliChatGPT` closed EDIT-13 (#24, reviewed language-scoped typography), EDIT-15
 (#25, view-only text guides), EDIT-16 (#26, shared history) and EDIT-17 (#27,
 consistent pending-draft state) with that tested descendant and published release.
-The latest shared source, `f64a4e6`, failed run 407 on projected source lines and
-DOM/CSS link navigation. The corrective commit reuses `InspectionSourceIndex`,
-preserves requested navigation during refresh and makes GUI checks read the
-current editor. It awaits GitHub verification and does not close the other
-runner's issues. DIFF-08 (#30, change overview/minimap) is assigned to
-`VasoliChatGPT` and is the next implementation.
+The later source `cf574c63deb158b2e7be918f3d7dca65fc913b73` passed the strict build,
+formatting, 238 Core and 373 GUI checks, packaging, CI policy and clone checks in
+[run 408](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44809926584/job/136544061728).
+It fixes projected source lines and DOM/CSS navigation using `InspectionSourceIndex`
+and preserves requested navigation during refresh. Release packaging is still
+pending; the other runner owns closure of their feature issues.
+DIFF-08 (#30, assigned to `VasoliChatGPT`) adds the visible
+committed-hunk overview, both source tracks, filter/review state, bounded drawing
+and mouse/keyboard navigation through the existing selection owner. Six GUI
+regressions cover navigation, filters, invalid drafts, localization/themes and
+dense maps; GitHub verification is pending.
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with

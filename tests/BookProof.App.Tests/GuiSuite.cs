@@ -96,6 +96,7 @@ internal sealed partial class GuiSuite : IDisposable
         DomStructureChecks();
         CssCascadeChecks();
         ChangeLocationChecks();
+        ChangeOverviewChecks();
         SourceComparisonChecks();
         MergeDirectionChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );

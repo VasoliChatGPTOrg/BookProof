@@ -3,10 +3,10 @@
 | Item | Current state |
 |---|---|
 | Features | 171 of 192 design tasks are closed with verification evidence. Checkpoints 161 and 171 are reconciled; the next checkpoint is 181. GitHub owns stable IDs, area labels and completion evidence. |
-| Verified source | `3acc45fa74a7cfb6b944f565797357cb68cc9a49` |
+| Verified source | `cf574c63deb158b2e7be918f3d7dca65fc913b73` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
-| Tests | 228 Core and 361 GUI checks, four packaging checks, 43 CI policy checks, formatting and the clone check passed |
+| Tests | 238 Core and 373 GUI checks, four packaging checks, 43 CI policy checks, formatting and the clone check passed in run 408 |
 | Repetition signals | Run 395 application scope: 326,305 syntax tokens, 44,148 nonblank lines, 7.39 tokens per nonblank line and p95 24 tokens per line. Baseline `5c2a070`: 229,956 tokens, 30,946 nonblank lines and p95 23. This feature/localization range grew 41.90% in tokens and 13,202 nonblank lines, including complete English/Serbian catalogs. Four existing clones retain 206 tokens; no new blocks. |
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
 | Distribution | The isolated Windows x64 single-file EXE passed `--verify-distribution` on the Windows guest at `f51757a`. |

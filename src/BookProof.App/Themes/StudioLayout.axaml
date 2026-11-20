@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:BookProof.App.Editing" xmlns:documents="using:BookProof.App.Documents" xmlns:guides="using:BookProof.App.Documents.Guides">
+<Styles xmlns:overview="using:BookProof.App.Review.Overview" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:BookProof.App.Editing" xmlns:documents="using:BookProof.App.Documents" xmlns:guides="using:BookProof.App.Documents.Guides">
   <Styles.Resources>
     <ResourceDictionary>
       <x:Double x:Key="Studio.Layout.LanguageDialog.Width">540</x:Double>
@@ -184,6 +184,12 @@
       <Thickness x:Key="Studio.Layout.Shell.SidePanelMargin">0,34,0,0</Thickness>
       <x:String x:Key="Studio.Layout.Shell.WorkspaceColumns">260,5,*,5,250</x:String>
       <Thickness x:Key="Studio.Layout.Shell.WorkspaceMargin">6,4</Thickness>
+      <x:String x:Key="Studio.Layout.Changes.Rows">Auto,Auto,Auto,Auto,*,Auto</x:String>
+      <x:String x:Key="Studio.Layout.ChangeOverview.PanelRows">Auto,Auto</x:String>
+      <x:String x:Key="Studio.Layout.ChangeOverview.Rows">*,*</x:String>
+      <x:String x:Key="Studio.Layout.ChangeOverview.Columns">Auto,*</x:String>
+      <x:Double x:Key="Studio.Layout.ChangeOverview.Height">64</x:Double>
+      <x:Double x:Key="Studio.Layout.ChangeOverview.LabelGap">6</x:Double>
       <x:Double x:Key="Studio.Layout.SourceOverview.MaxHeight">320</x:Double>
       <x:Double x:Key="Studio.Layout.SourceOverview.Width">16</x:Double>
       <x:Double x:Key="Studio.Layout.SourcePane.MinimumStackedHeight">72</x:Double>
@@ -1094,5 +1100,14 @@
   </Style>
   <Style Selector="Window.studio Border.studio-preview-scan">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Preview.Scan.Margin}" />
+  </Style>
+  <Style Selector="overview|ChangeOverview">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ChangeOverview.Height}" />
+  </Style>
+  <Style Selector="Grid.studio-change-overview-tracks">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.ChangeOverview.LabelGap}" />
+  </Style>
+  <Style Selector="Grid.studio-change-overview-tracks &gt; TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 </Styles>

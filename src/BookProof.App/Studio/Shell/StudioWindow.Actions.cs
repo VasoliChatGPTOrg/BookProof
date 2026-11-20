@@ -100,6 +100,7 @@ public sealed partial class StudioWindow
             UpdateLiveCorrection();
             QueueSelectedChange();
         };
+        _changesPanel.OverviewInvoked += QueueSelectedChange;
         _changesPanel.Query.TextChanged += ( _, _ ) =>
         {
             if ( !_rendering )

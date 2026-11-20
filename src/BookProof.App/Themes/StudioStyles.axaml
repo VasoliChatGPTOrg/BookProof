@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:documents="clr-namespace:BookProof.App.Documents" xmlns:editing="clr-namespace:BookProof.App.Editing" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:BookProof.App.Shell">
+<Styles xmlns:overview="using:BookProof.App.Review.Overview" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:documents="clr-namespace:BookProof.App.Documents" xmlns:editing="clr-namespace:BookProof.App.Editing" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:BookProof.App.Shell">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
@@ -589,5 +589,19 @@
   </Style>
   <Style Selector="Window.studio TextBlock.studio-source-line-number">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+  </Style>
+  <Style Selector="overview|ChangeOverview">
+    <Setter Property="Surface" Value="{DynamicResource Studio.Editor.OverviewSurface}" />
+    <Setter Property="OriginalInk" Value="{DynamicResource Studio.Diff.DeleteText}" />
+    <Setter Property="RevisionInk" Value="{DynamicResource Studio.Diff.InsertText}" />
+    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Editor.OverviewDensity}" />
+  </Style>
+  <Style Selector="overview|ChangeOverview:focus-visible">
+    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="overview|ChangeOverview:disabled">
+    <Setter Property="OriginalInk" Value="{DynamicResource Studio.Disabled}" />
+    <Setter Property="RevisionInk" Value="{DynamicResource Studio.Disabled}" />
+    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Disabled}" />
   </Style>
 </Styles>
