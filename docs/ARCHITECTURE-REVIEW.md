@@ -60,6 +60,8 @@ owner. Open technical debt is tracked in the
 | Revision source snapshots and writable content | `CaptureRevisionSources` overlays drafts for link/note catalogs; `RequireRevisionContent` guards image/note transactions | EDIT-09 |
 | Printed-page metadata and references | `PageSemantics`, `SourcePageMarkers` and `PageMarkerReferences` preserve word text and rename local XML links atomically | EDIT-10 |
 | Inline insertion carets | `SourceStructure.PhrasingParent` validates body text insertion for images, notes and printed-page markers | EDIT-10 |
+| Clipboard sanitization and source ranges | `ClipboardSanitizer` emits inert supported inline content; `SourcePaste` splits surviving owners without duplicate IDs; `SourceTextRuns` shares lexical spans and character-boundary checks with inline formatting | EDIT-11 |
+| Native clipboard lifetime | Injected `IWorkspaceClipboard` captures one disposable transfer; paste dialogs and workers use immutable `ClipboardContent` and stale-context guards | EDIT-11 |
 | Resource manifest registration | `BookAssets` registers styles and images, shares relative reference rules and retains existing identities | EDIT-07 |
 | Valid-draft revision transactions | `RevisionTransactionAsync` stages immutable snapshots, adopts reloaded edited books and retains a preceding draft checkpoint | EDIT-10 |
 | Content dialog snapshots | `ContentDialogContext` captures selection, source, profile and session version; `ShowContentTransactionAsync` restores image/note transaction selections | EDIT-09 |

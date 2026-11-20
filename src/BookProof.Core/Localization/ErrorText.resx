@@ -845,4 +845,25 @@ AFTER
   <data name="PageMarkerContextChanged" xml:space="preserve">
     <value>The Revision or its drafts changed while the page marker was prepared. Retry with the current source.</value>
   </data>
+  <data name="ChoosePasteMode" xml:space="preserve">
+    <value>Choose plain text, supported formatting or matching the target style.</value>
+  </data>
+  <data name="ClipboardContentTooLarge" xml:space="preserve">
+    <value>Clipboard content exceeds the paste limit. Paste a smaller selection.</value>
+  </data>
+  <data name="ClipboardHasNoSupportedText" xml:space="preserve">
+    <value>The clipboard has no supported text to paste.</value>
+  </data>
+  <data name="ClipboardContainsInvalidCharacters" xml:space="preserve">
+    <value>Clipboard text contains characters that cannot be stored in XHTML.</value>
+  </data>
+  <data name="ClipboardMarkupTooDeep" xml:space="preserve">
+    <value>Clipboard markup is nested too deeply. Paste plain text instead.</value>
+  </data>
+  <data name="ProfileDisallowsPaste" xml:space="preserve">
+    <value>The active validation profile does not allow the pasted structure.</value>
+  </data>
+  <data name="PasteRequiresParagraphText" xml:space="preserve">
+    <value>Select text within one supported paragraph. Keep existing page markers, note links and complete ID owners outside the replaced range.</value>
+  </data>
 </root>

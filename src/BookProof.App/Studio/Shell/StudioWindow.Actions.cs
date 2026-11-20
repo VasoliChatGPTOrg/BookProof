@@ -57,6 +57,7 @@ public sealed partial class StudioWindow
         AttachPdfInputEvents();
         AttachWorkspaceShortcuts();
         AttachInlineFormattingShortcuts();
+        AttachPasteShortcuts();
         AttachProjectLifecycle();
         InitializeToolDocking();
         _ = RefreshLiveAsync();
@@ -295,6 +296,7 @@ public sealed partial class StudioWindow
         RegisterTableCommands();
         RegisterFootnoteCommands();
         RegisterPageMarkerCommands();
+        RegisterPasteCommands();
         RegisterWorkspaceCommands();
         RegisterPdfCommands();
         RegisterDocumentViewCommands();

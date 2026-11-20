@@ -14,8 +14,8 @@ checks, four packaging checks, 36 CI policy checks and the clone check in
 Checkpoint 151 is reconciled and 158 design issues are verified. EDIT-08 through
 EDIT-10 and the eight integrated appearance/accessibility issues are closed with
 that tested SHA. EDIT-11 (#22, clipboard paste choices and sanitization) is
-assigned to `VasoliChatGPT` and in progress. Its partial work must remain separate
-from verification-only commits.
+assigned to `VasoliChatGPT` and implemented with five Core and ten GUI regressions;
+its GitHub verification is pending.
 Technical debt is tracked as `technical-debt` issues in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
 sign-off. The *Open code quality review* workflow opens a review issue with the
@@ -23,9 +23,9 @@ checklist of what to inspect on the first day of every month; run it by hand at
 a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
-[BookProof 0.3.0.332](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.332)
-is the last confirmed complete publication, with seven packages for `71a7459`.
-Run 354 has a release draft and packaging is still in progress. Check
+[BookProof 0.3.0.354](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.354)
+is the last confirmed complete publication, with seven packages and four archive
+checksums for `c65b15d`. Check
 tests and the final release job separately for each new source commit.
 The monthly quality workflow was dispatched for this checkpoint in
 [run 44649339341](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44720668102).

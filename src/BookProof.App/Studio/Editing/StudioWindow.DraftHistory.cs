@@ -62,7 +62,7 @@ public sealed partial class StudioWindow
         };
         var paste = new MenuItem
         {
-            Header = UiText.PasteText
+            Header = UiText.PasteWithOptions
         };
         var all = new MenuItem
         {
@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
         };
         cut.Click += ( _, _ ) => edit.Cut();
         copy.Click += ( _, _ ) => edit.Copy();
-        paste.Click += ( _, _ ) => edit.Paste();
+        paste.Click += async ( _, _ ) => await ExecuteAsync( "paste" );
         all.Click += ( _, _ ) => edit.SelectAll();
         menu.Opening += ( _, _ ) =>
         {

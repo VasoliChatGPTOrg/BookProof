@@ -32,6 +32,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<PageMarkerEdit?> PageMarkerAsync( Window owner, SourcePageMarkerTarget target, bool canSet ) => PageMarker?.Invoke( target, canSet ) ?? _native.PageMarkerAsync( owner, target, canSet );
 
+    public Func<SanitizedClipboard, Task<PasteMode?>>? Paste { get; set; }
+
+    public Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content ) => Paste?.Invoke( content ) ?? _native.PasteAsync( owner, content );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => Language?.Invoke( target ) ?? _native.LanguageAsync( owner, path, target, canSet );
 

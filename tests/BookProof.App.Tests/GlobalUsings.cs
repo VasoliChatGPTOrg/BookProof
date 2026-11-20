@@ -27,6 +27,8 @@ global using BookProof.App.Dialogs.Images;
 global using BookProof.App.Dialogs.Tables;
 global using BookProof.App.Dialogs.Notes;
 global using BookProof.App.Dialogs.Pages;
+global using BookProof.App.Dialogs.Clipboard;
+global using BookProof.App.Editing.Clipboard;
 global using BookProof.App.Pdf;
 global using BookProof.App.Shell;
 global using BookProof.App.Status;

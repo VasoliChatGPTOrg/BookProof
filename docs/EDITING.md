@@ -127,6 +127,19 @@ Valid drafts remain a separate Undo checkpoint. Duplicate IDs, invalid XML names
 partial character references, invalid drafts, profile restrictions and ambiguous
 base URIs are refused without changing the book. Original stays read-only.
 
+Home > Paste offers plain text, supported formatting or matching the target's
+current inline style. The same options open from Design's Paste context action
+and native paste shortcut, or explicitly from the Code context menu. Normal
+native Code paste remains a raw source operation. The preview is text only.
+Clipboard HTML is parsed without script execution; only supported semantic inline
+marks, line breaks and safe absolute external links survive. Imported IDs, CSS,
+event attributes, scripts and embedded objects are removed. Plain text uses the
+paragraph defaults; matching the target retains its existing inline context.
+Paste replaces text inside one paragraph, handles reverse selections across
+partial inline owners, preserves surviving IDs once and uses the shared draft
+history. Page markers, note links and complete ID owners are protected from being
+removed by a replacement. Invalid or stale contexts leave current drafts intact.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

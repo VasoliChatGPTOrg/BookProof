@@ -83,6 +83,7 @@ internal static class SourceContextMenu
     /// <summary>Completion, formatting, cleanup, language, wrapping and rename commands that change the source draft.</summary>
     private static ( string Title, string Id )[] TransformCommands =>
     [
+        ( UiText.PasteWithOptions, "paste" ),
         ( UiText.SourceCompleteXhtmlMenu, "source-complete" ),
         ( UiText.SourceFormatAttributesMenu, "format-source" ),
         ( UiText.SourceCleanHtmlMenu, "clean-html" ),

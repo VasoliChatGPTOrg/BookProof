@@ -3734,4 +3734,34 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="PageMarkerUpdated" xml:space="preserve">
     <value>Page marker updated; text and word spacing preserved.</value>
   </data>
+  <data name="ClipboardUnavailable" xml:space="preserve">
+    <value>The system clipboard is unavailable.</value>
+  </data>
+  <data name="PasteWithOptions" xml:space="preserve">
+    <value>Paste with options</value>
+  </data>
+  <data name="PastePlainText" xml:space="preserve">
+    <value>Plain text</value>
+  </data>
+  <data name="PasteSupportedFormatting" xml:space="preserve">
+    <value>Supported formatting</value>
+  </data>
+  <data name="PasteMatchTargetStyle" xml:space="preserve">
+    <value>Match target style</value>
+  </data>
+  <data name="PasteMode" xml:space="preserve">
+    <value>Paste mode</value>
+  </data>
+  <data name="PastePreview" xml:space="preserve">
+    <value>Clipboard text preview</value>
+  </data>
+  <data name="PasteSanitizationHelp" xml:space="preserve">
+    <value>Plain text uses the paragraph style. Supported formatting keeps semantic emphasis and safe external links. Matching the target retains the current inline style. Scripts, events, embedded objects, clipboard IDs and imported CSS are removed. Paste into one paragraph; existing page markers, note links and IDs stay protected.</value>
+  </data>
+  <data name="PasteContextChanged" xml:space="preserve">
+    <value>The source or selection changed while paste options were open. Your newer edits were preserved.</value>
+  </data>
+  <data name="PasteAddedToDraft" xml:space="preserve">
+    <value>Clipboard content added to the Revision draft.</value>
+  </data>
 </root>

@@ -3,14 +3,6 @@ namespace BookProof.Core;
 /// <summary>Toggles semantic marks in exact text ranges without splitting links or duplicating element IDs.</summary>
 public static class SourceInlineFormatting
 {
-    private sealed record TextRun( int Start, int End, SourceElement[] Ancestors )
-    {
-        internal bool Has( InlineFormat format ) => Ancestors.Any( element => InlineFormats.ForTag( element.Local ) == format );
-
-        internal bool Supported => Ancestors.Any( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ) &&
-            Ancestors.Where( element => element.InBody ).All( element => element.Namespace == XmlNamespaces.Xhtml && HtmlGrammar.DesignSupportedElements.Contains( element.Local ) );
-    }
-
     public static SourceStructureResult Toggle( string source, int anchor, int active, InlineFormat format, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
@@ -22,7 +14,9 @@ public static class SourceInlineFormatting
             throw new InvalidDataException( ErrorText.SelectTextForInlineFormatting );
         }
         var tag = InlineFormats.TagFor( format );
-        var runs = ReadText( source, start, end, ct );
+        var runs = SourceTextRuns.Read( source, start, end, ct )
+            .Where( run => !string.IsNullOrWhiteSpace( source[ run.Start .. run.End ] ) )
+            .ToArray();
         var selected = runs.Where( run => run.Start < end && run.End > start ).ToArray();
         if ( selected.Length == 0 || selected.Any( run => !run.Supported ) )
         {
@@ -30,7 +24,7 @@ public static class SourceInlineFormatting
         }
         foreach ( var offset in new[] { start, end } )
         {
-            CheckTextBoundary( source, offset );
+            SourceTextRuns.CheckBoundary( source, offset );
         }
 
         var changes = new List<SourceCleanupChange>();
@@ -52,7 +46,7 @@ public static class SourceInlineFormatting
         return anchor < active ? new( preview.After, mappedStart, mappedEnd ) : new( preview.After, mappedEnd, mappedStart );
     }
 
-    private static void RemoveFormat( string source, IReadOnlyList<TextRun> runs, IReadOnlyList<TextRun> selected,
+    private static void RemoveFormat( string source, IReadOnlyList<SourceTextRun> runs, IReadOnlyList<SourceTextRun> selected,
         InlineFormat format, int start, int end, List<SourceCleanupChange> changes )
     {
         var removed = selected
@@ -92,7 +86,7 @@ public static class SourceInlineFormatting
         changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, ErrorText.InlineFormattingChange ) );
     }
 
-    private static void Wrap( TextRun run, int start, int end, string tag, List<SourceCleanupChange> changes )
+    private static void Wrap( SourceTextRun run, int start, int end, string tag, List<SourceCleanupChange> changes )
     {
         if ( start >= end )
             return;
@@ -102,55 +96,4 @@ public static class SourceInlineFormatting
     }
 
     private static string Qualified( string name, string local ) => name[ .. ( name.IndexOf( ':' ) + 1 ) ] + local;
-
-    private static List<TextRun> ReadText( string source, int start, int end, CancellationToken ct )
-    {
-        var elements = SourceXml.Read( source, ct ).ToDictionary( element => element.Start );
-        var ancestors = new List<SourceElement>();
-        var runs = new List<TextRun>();
-        for ( var offset = 0; offset < source.Length; )
-        {
-            ct.ThrowIfCancellationRequested();
-            if ( source[ offset ] != '<' )
-            {
-                var next = source.IndexOf( '<', offset );
-                next = next < 0 ? source.Length : next;
-                if ( !string.IsNullOrWhiteSpace( source[ offset .. next ] ) )
-                {
-                    runs.Add( new( offset, next, ancestors.ToArray() ) );
-                }
-                offset = next;
-                continue;
-            }
-            var finish = SourceFormatting.TagEnd( source, offset );
-            if ( ( start > offset && start < finish ) || ( end > offset && end < finish ) ||
-                source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < end && finish > start )
-            {
-                throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
-            }
-            if ( elements.TryGetValue( offset, out var element ) && !element.Empty )
-            {
-                ancestors.Add( element );
-            }
-            else if ( source.AsSpan( offset ).StartsWith( "</" ) )
-            {
-                ancestors.RemoveAt( ancestors.Count - 1 );
-            }
-            offset = finish;
-        }
-        return runs;
-    }
-
-    private static void CheckTextBoundary( string source, int offset )
-    {
-        if ( SourceText.SplitsSurrogate( source, offset ) )
-        {
-            throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
-        }
-        var ampersand = source.LastIndexOf( '&', Math.Max( 0, offset - 1 ) );
-        if ( ampersand >= 0 && source.IndexOf( ';', ampersand ) is var semicolon && semicolon >= offset )
-        {
-            throw new InvalidDataException( ErrorText.InlineFormattingSplitsAnEntity );
-        }
-    }
 }

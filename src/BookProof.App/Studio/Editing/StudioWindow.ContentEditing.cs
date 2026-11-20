@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || !_actionsAttached || Session is null )
             return;
-        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image", "insert-footnote", "insert-page" ] ).Concat( TableEditingCommands.Ids ) )
+        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image", "insert-footnote", "insert-page", "paste" ] ).Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {

@@ -20,6 +20,7 @@ internal sealed class StudioRuntime : IDisposable
     internal IWorkspaceStorage Storage { get; }
     internal IStudioChoices Choices { get; }
     internal IStudioDialogs Dialogs { get; }
+    internal IWorkspaceClipboard ClipboardService { get; }
     internal StudioAppearance Appearance { get; }
     internal InterfaceLanguageSetting UiLanguage { get; }
 
@@ -35,6 +36,7 @@ internal sealed class StudioRuntime : IDisposable
         Storage = provider.GetRequiredService<IWorkspaceStorage>();
         Choices = provider.GetRequiredService<IStudioChoices>();
         Dialogs = provider.GetRequiredService<IStudioDialogs>();
+        ClipboardService = provider.GetRequiredService<IWorkspaceClipboard>();
         Appearance = provider.GetRequiredService<StudioAppearance>();
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
     }
@@ -57,6 +59,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IWorkspaceStorage, WorkspaceStorage>();
         services.AddSingleton<IStudioChoices, StudioChoices>();
         services.AddSingleton<IStudioDialogs, StudioDialogs>();
+        services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
         services.AddSingleton( _ => new StudioAppearance( StudioAppearance.DefaultSettingsPath ) );
         services.AddSingleton( _ => new InterfaceLanguageSetting( InterfaceLanguageSetting.DefaultSettingsPath ) );
         configure?.Invoke( services );

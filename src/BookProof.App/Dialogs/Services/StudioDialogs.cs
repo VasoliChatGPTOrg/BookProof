@@ -17,6 +17,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<PageMarkerEdit?> PageMarkerAsync( Window owner, SourcePageMarkerTarget target, bool canSet ) => new PageMarkerDialog( target, canSet ).ShowDialog<PageMarkerEdit?>( owner );
 
+    public Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content ) => new PasteDialog( content ).ShowDialog<PasteMode?>( owner );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );
 

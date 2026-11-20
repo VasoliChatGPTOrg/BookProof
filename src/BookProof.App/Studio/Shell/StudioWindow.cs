@@ -53,11 +53,17 @@ public sealed partial class StudioWindow : Window
 
     internal StudioOptions Options => _runtime.Options;
 
-    internal IWorkspaceStorage Storage { get; }
-    internal IStudioChoices Choices { get; }
-    internal IStudioDialogs Dialogs { get; }
-    internal StudioAppearance Appearance { get; }
-    internal InterfaceLanguageSetting UiLanguage { get; }
+    internal IWorkspaceStorage Storage => _runtime.Storage;
+
+    internal IStudioChoices Choices => _runtime.Choices;
+
+    internal IStudioDialogs Dialogs => _runtime.Dialogs;
+
+    internal IWorkspaceClipboard ClipboardService => _runtime.ClipboardService;
+
+    internal StudioAppearance Appearance => _runtime.Appearance;
+
+    internal InterfaceLanguageSetting UiLanguage => _runtime.UiLanguage;
 
     private sealed record PreviewBook( string Title, string Heading, string Subtitle, string NextHeading, string OriginalWord, string RevisedWord, string OriginalSnippet, string RevisionSnippet, string[] Excerpts, string[] Paragraphs, string Source );
 
@@ -82,11 +88,6 @@ public sealed partial class StudioWindow : Window
         _analysis = runtime.Analysis;
         _search = runtime.Search;
         _files = runtime.Files;
-        Storage = runtime.Storage;
-        Choices = runtime.Choices;
-        Dialogs = runtime.Dialogs;
-        Appearance = runtime.Appearance;
-        UiLanguage = runtime.UiLanguage;
         PdfRenderer = runtime.Pdf;
         _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
         State = screen is null

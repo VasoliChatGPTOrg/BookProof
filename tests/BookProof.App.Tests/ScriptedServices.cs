@@ -11,6 +11,7 @@ internal static class ScriptedServices
         services.AddSingleton<IWorkspaceStorage, ScriptedStorage>();
         services.AddSingleton<IStudioChoices, ScriptedChoices>();
         services.AddSingleton<IStudioDialogs, ScriptedDialogs>();
+        services.AddSingleton<IWorkspaceClipboard, ScriptedClipboard>();
     }
 
     extension( StudioWindow studio )

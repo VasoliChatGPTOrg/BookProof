@@ -845,4 +845,25 @@ POSLE
   <data name="PageMarkerContextChanged" xml:space="preserve">
     <value>Revizija ili njeni nacrti su promenjeni tokom pripreme oznake stranice. Pokušajte ponovo sa trenutnim izvorom.</value>
   </data>
+  <data name="ChoosePasteMode" xml:space="preserve">
+    <value>Izaberite običan tekst, podržano formatiranje ili usklađivanje sa stilom odredišta.</value>
+  </data>
+  <data name="ClipboardContentTooLarge" xml:space="preserve">
+    <value>Sadržaj ostave premašuje ograničenje lepljenja. Nalepite manji izbor.</value>
+  </data>
+  <data name="ClipboardHasNoSupportedText" xml:space="preserve">
+    <value>Ostava nema podržan tekst za lepljenje.</value>
+  </data>
+  <data name="ClipboardContainsInvalidCharacters" xml:space="preserve">
+    <value>Tekst iz ostave sadrži znakove koji ne mogu da se sačuvaju u XHTML-u.</value>
+  </data>
+  <data name="ClipboardMarkupTooDeep" xml:space="preserve">
+    <value>Oznake iz ostave su previše duboko ugnježdene. Nalepite običan tekst.</value>
+  </data>
+  <data name="ProfileDisallowsPaste" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava nalepljenu strukturu.</value>
+  </data>
+  <data name="PasteRequiresParagraphText" xml:space="preserve">
+    <value>Izaberite tekst u jednom podržanom pasusu. Zadržite postojeće oznake stranica, linkove fusnota i cele elemente sa ID-jem izvan zamenjenog raspona.</value>
+  </data>
 </root>

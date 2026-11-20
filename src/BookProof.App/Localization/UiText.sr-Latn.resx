@@ -3734,4 +3734,34 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="PageMarkerUpdated" xml:space="preserve">
     <value>Oznaka stranice je ažurirana; tekst i razmaci između reči su sačuvani.</value>
   </data>
+  <data name="ClipboardUnavailable" xml:space="preserve">
+    <value>Sistemska ostava nije dostupna.</value>
+  </data>
+  <data name="PasteWithOptions" xml:space="preserve">
+    <value>Nalepi sa opcijama</value>
+  </data>
+  <data name="PastePlainText" xml:space="preserve">
+    <value>Običan tekst</value>
+  </data>
+  <data name="PasteSupportedFormatting" xml:space="preserve">
+    <value>Podržano formatiranje</value>
+  </data>
+  <data name="PasteMatchTargetStyle" xml:space="preserve">
+    <value>Uskladi sa stilom odredišta</value>
+  </data>
+  <data name="PasteMode" xml:space="preserve">
+    <value>Način lepljenja</value>
+  </data>
+  <data name="PastePreview" xml:space="preserve">
+    <value>Pregled teksta iz ostave</value>
+  </data>
+  <data name="PasteSanitizationHelp" xml:space="preserve">
+    <value>Običan tekst koristi stil pasusa. Podržano formatiranje čuva semantičko isticanje i bezbedne spoljne linkove. Usklađivanje sa odredištem zadržava trenutni stil teksta. Skripte, događaji, ugrađeni objekti, ID-jevi iz ostave i uvezeni CSS se uklanjaju. Nalepite u jedan pasus; postojeće oznake stranica, linkovi fusnota i ID-jevi ostaju zaštićeni.</value>
+  </data>
+  <data name="PasteContextChanged" xml:space="preserve">
+    <value>Izvor ili izbor se promenio dok su opcije lepljenja bile otvorene. Novije izmene su sačuvane.</value>
+  </data>
+  <data name="PasteAddedToDraft" xml:space="preserve">
+    <value>Sadržaj ostave je dodat u nacrt revizije.</value>
+  </data>
 </root>
