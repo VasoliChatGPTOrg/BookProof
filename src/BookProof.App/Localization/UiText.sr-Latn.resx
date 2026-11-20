@@ -2379,9 +2379,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · resurs je otvoren; tačan opseg nije prijavljen</value>
   </data>
-  <data name="Restore" xml:space="preserve">
-    <value>Vrati</value>
-  </data>
   <data name="RestoreOriginal" xml:space="preserve">
     <value>Vrati original</value>
   </data>
@@ -4473,5 +4470,20 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="SourceFilesDiffer" xml:space="preserve">
     <value>Razlikuje se izvornih datoteka: {0}.</value>
+  </data>
+  <data name="AcceptKeepsTheRevision" xml:space="preserve">
+    <value>Zadržava tekst revizije i označava izmenu kao pregledanu; ništa se ne kopira ni u jednom smeru.</value>
+  </data>
+  <data name="RestoreCopiesTheOriginalIntoTheRevision" xml:space="preserve">
+    <value>Kopira tekst originala u reviziju (original → revizija); original se nikada ne menja.</value>
+  </data>
+  <data name="ApplyWritesTheCorrectionIntoTheRevision" xml:space="preserve">
+    <value>Upisuje ispravljeni tekst u reviziju i bira sledeću izmenu (ispravka → revizija); original se nikada ne menja.</value>
+  </data>
+  <data name="MergeCommandWithDirection" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="RestoreFromOriginal" xml:space="preserve">
+    <value>Vrati iz originala</value>
   </data>
 </root>

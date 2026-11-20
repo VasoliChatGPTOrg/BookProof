@@ -25,12 +25,36 @@ public sealed partial class StudioWindow
         {
             Text = Mockup ? Preview.RevisionSnippet : ""
         } ) ), 1, 1 );
-        var actions = Row( Cmd( "restore", UiText.Restore, "restore" ),
+        var actions = Row( Cmd( "restore", UiText.RestoreFromOriginal, "restore" ),
             Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ),
             Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) );
         actions.VerticalAlignment = VerticalAlignment.Bottom;
         Place( correction, actions, 1, 2 );
         return correction;
+    }
+
+    /// <summary>
+    /// States on every Accept, Restore and Apply control which way text moves: Accept keeps the revision and copies
+    /// nothing, Restore copies the Original into the revision, and Apply writes the correction into the revision. No
+    /// merge command ever writes to the Original.
+    /// </summary>
+    private void DescribeMergeDirections()
+    {
+        foreach ( var ( id, direction ) in new[]
+        {
+            ( "accept", UiText.AcceptKeepsTheRevision ),
+            ( "restore", UiText.RestoreCopiesTheOriginalIntoTheRevision ),
+            ( "apply-next", UiText.ApplyWritesTheCorrectionIntoTheRevision )
+        } )
+        {
+            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
+            {
+                var label = AutomationProperties.GetName( control );
+                AutomationProperties.SetName( control, UiText.Format( UiText.MergeCommandWithDirection, label, direction ) );
+                AutomationProperties.SetHelpText( control, direction );
+                ToolTip.SetTip( control, direction );
+            }
+        }
     }
 
     private void SetWorkMode( WorkMode mode )
@@ -269,6 +293,7 @@ public sealed partial class StudioWindow
             FilterLiveChanges();
         } );
         RegisterComparisonOptionCommands();
+        DescribeMergeDirections();
         _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( [ "accept", "reviewed" ],

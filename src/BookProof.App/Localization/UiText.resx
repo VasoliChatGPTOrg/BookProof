@@ -2379,9 +2379,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · resource opened; no exact range reported</value>
   </data>
-  <data name="Restore" xml:space="preserve">
-    <value>Restore</value>
-  </data>
   <data name="RestoreOriginal" xml:space="preserve">
     <value>Restore original</value>
   </data>
@@ -4473,5 +4470,20 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="SourceFilesDiffer" xml:space="preserve">
     <value>{0} source files differ.</value>
+  </data>
+  <data name="AcceptKeepsTheRevision" xml:space="preserve">
+    <value>Keeps the revision text and marks the change reviewed; nothing is copied in either direction.</value>
+  </data>
+  <data name="RestoreCopiesTheOriginalIntoTheRevision" xml:space="preserve">
+    <value>Copies the Original text into the revision (Original → Revision); the Original never changes.</value>
+  </data>
+  <data name="ApplyWritesTheCorrectionIntoTheRevision" xml:space="preserve">
+    <value>Writes the corrected text into the revision and selects the next change (correction → Revision); the Original never changes.</value>
+  </data>
+  <data name="MergeCommandWithDirection" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="RestoreFromOriginal" xml:space="preserve">
+    <value>Restore from Original</value>
   </data>
 </root>
