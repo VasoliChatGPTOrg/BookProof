@@ -2148,6 +2148,39 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="Redid" xml:space="preserve">
     <value>Ponovljeno</value>
   </data>
+  <data name="RecoverUnsavedWork" xml:space="preserve">
+    <value>Oporavak nesačuvanog rada</value>
+  </data>
+  <data name="RecoveryVersions" xml:space="preserve">
+    <value>Verzije za oporavak</value>
+  </data>
+  <data name="RestoreSelectedVersion" xml:space="preserve">
+    <value>Vrati izabranu verziju</value>
+  </data>
+  <data name="DiscardRecoveryVersions" xml:space="preserve">
+    <value>Odbaci sve verzije</value>
+  </data>
+  <data name="DecideLater" xml:space="preserve">
+    <value>Odluči kasnije</value>
+  </data>
+  <data name="RecoveryExplanation" xml:space="preserve">
+    <value>BookProof se zatvorio pre nego što je ovaj rad zatvoren. Izaberite verziju da je otvorite kao nesačuvan rad; vraćanje ne čuva projekat, a Sačuvaj ga upisuje samo kada to izaberete.</value>
+  </data>
+  <data name="RecoveryVersionCaption" xml:space="preserve">
+    <value>{0:g} · {1} · nacrta: {2} · neispravnih: {3}</value>
+  </data>
+  <data name="RecoveredVersionNotSaved" xml:space="preserve">
+    <value>Vraćena je verzija od {0:g} · nesačuvano · Sačuvaj upisuje projekat kada to izaberete</value>
+  </data>
+  <data name="RecoveryVersionsDiscarded" xml:space="preserve">
+    <value>Verzije za oporavak su odbačene</value>
+  </data>
+  <data name="RecoveryCopyCouldNotBeWritten" xml:space="preserve">
+    <value>Verziju za oporavak nije moguće upisati: {0}</value>
+  </data>
+  <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
+    <value>Verziju za oporavak nije moguće vratiti: {0}</value>
+  </data>
   <data name="Redo" xml:space="preserve">
     <value>Ponovi</value>
   </data>

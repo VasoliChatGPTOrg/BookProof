@@ -41,7 +41,11 @@ public partial class App : Application
         if ( preview >= 0 )
             return new StudioWindow( runtime, preview + 1 < args.Length ? args[ preview + 1 ] : "edit", mockup: true );
         var window = new StudioWindow( runtime );
-        if ( args.Contains( "--demo" ) )
+        if ( !args.Contains( "--demo" ) )
+        {
+            window.Opened += async ( _, _ ) => await window.OfferRecoveryAsync();
+        }
+        else
         {
             window.Opened += async ( _, _ ) =>
             {

@@ -51,4 +51,16 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages )
         => PdfRegion?.Invoke( current ) ?? _native.PdfRegionAsync( owner, current, pages );
+
+    /// <summary>The recovery decision for the versions offered; by default the versions are kept for a later start.</summary>
+    internal Func<IReadOnlyList<RecoveryVersion>, RecoveryDecision> Recovery { get; set; } = _ => new( RecoveryAction.Later );
+
+    /// <summary>The versions each recovery prompt offered, in order.</summary>
+    internal List<IReadOnlyList<RecoveryVersion>> RecoveryOffers { get; } = [];
+
+    public Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
+    {
+        RecoveryOffers.Add( versions );
+        return Task.FromResult( Recovery( versions ) );
+    }
 }

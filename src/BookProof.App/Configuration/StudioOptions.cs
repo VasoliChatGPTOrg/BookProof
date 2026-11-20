@@ -49,11 +49,15 @@ internal sealed class OperationTimingOptions
     public int SourceAnalysisMilliseconds { get; init; }
     public int DockScreenPollMilliseconds { get; init; }
 
+    /// <summary>How long edits must pause before a crash recovery version is written.</summary>
+    public int RecoveryMilliseconds { get; init; }
+
     internal bool IsValid => new[]
     {
         DraftPreviewMilliseconds, FindMilliseconds, PositionMilliseconds, ChangeNavigationMilliseconds, SynchronizationMilliseconds, SourceAnalysisMilliseconds
     }
-        .All( value => value is >= 0 and <= MaximumDelayMilliseconds ) && DockScreenPollMilliseconds is > 0 and <= MaximumDelayMilliseconds;
+        .All( value => value is >= 0 and <= MaximumDelayMilliseconds ) && DockScreenPollMilliseconds is > 0 and <= MaximumDelayMilliseconds
+        && RecoveryMilliseconds is > 0 and <= MaximumDelayMilliseconds;
 }
 
 internal sealed class PdfCacheOptions

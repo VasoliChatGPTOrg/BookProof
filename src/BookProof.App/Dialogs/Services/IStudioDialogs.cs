@@ -30,4 +30,7 @@ internal interface IStudioDialogs
     Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create );
 
     Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages );
+
+    /// <summary>Asks which recovery version to restore, whether to discard them all, or to decide at a later start.</summary>
+    Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions );
 }

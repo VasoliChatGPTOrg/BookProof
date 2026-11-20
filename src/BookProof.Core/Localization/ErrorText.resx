@@ -611,6 +611,9 @@ AFTER
   <data name="TheRevisionChangedWhileApplyingDraftsRetryWithThe" xml:space="preserve">
     <value>The revision changed while applying drafts; retry with the current book.</value>
   </data>
+  <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
+    <value>The recovery version is damaged and cannot be restored.</value>
+  </data>
   <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
     <value>The revision must be an EPUB.</value>
   </data>

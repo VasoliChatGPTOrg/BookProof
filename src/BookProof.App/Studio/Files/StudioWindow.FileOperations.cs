@@ -50,6 +50,7 @@ public sealed partial class StudioWindow
             UpdateComparisonFreshness();
             UpdateValidationStatus();
             UpdateFileCommands();
+            ScheduleRecovery();
             QueuePositionStatus();
             QueueDraftReview();
             if ( ToolPaneSelected( "find" ) )
@@ -222,6 +223,11 @@ public sealed partial class StudioWindow
                 _liveProjectPath = path;
             }
 
+            if ( current )
+            {
+                await ClearRecoveryAfterSaveAsync();
+            }
+
             if ( _closed )
                 return;
             await RefreshLiveAsync();
@@ -271,7 +277,8 @@ public sealed partial class StudioWindow
     internal Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )
         => ReplaceInputAsync( request => LoadProjectAsync( path, confirmReplacement, request ) );
 
-    private async Task LoadProjectAsync( string path, bool confirmReplacement, LatestOperation.Ticket request )
+    /// <summary>Opens a project, or a recovery version as unsaved work, and reports whether it became the current workspace.</summary>
+    private async Task<bool> LoadProjectAsync( string path, bool confirmReplacement, LatestOperation.Ticket request, RecoveryRestore? recovery = null )
     {
         if ( FileWriteInProgress )
         {
@@ -281,9 +288,9 @@ public sealed partial class StudioWindow
         var currentSession = Session;
         var ( project, pdf ) = await _files.ReadProjectAsync( path, request.Token );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
-            return;
+            return false;
         if ( confirmReplacement && !await ConfirmLiveReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
-            return;
+            return false;
 
         using var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
         RetireLiveWorkspace();
@@ -320,12 +327,22 @@ public sealed partial class StudioWindow
                 FocusActiveCode();
             }
 
-            Session.MarkSaved();
+            if ( recovery is null )
+            {
+                Session.MarkSaved();
+            }
+            else
+            {
+                RestoreRecoveredDrafts( recovery );
+            }
+
             UpdateFileCommands();
             if ( project.LoadWarnings.Count > 0 )
             {
                 GlobalStatus.Text = string.Join( " ", project.LoadWarnings );
             }
+
+            return true;
         }
         finally
         {

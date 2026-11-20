@@ -23,6 +23,7 @@ internal sealed class StudioRuntime : IDisposable
     internal IWorkspaceClipboard ClipboardService { get; }
     internal StudioAppearance Appearance { get; }
     internal InterfaceLanguageSetting UiLanguage { get; }
+    internal RecoveryLocation Recovery { get; }
 
     private StudioRuntime( ServiceProvider provider, IConfigurationRoot configuration )
     {
@@ -39,6 +40,7 @@ internal sealed class StudioRuntime : IDisposable
         ClipboardService = provider.GetRequiredService<IWorkspaceClipboard>();
         Appearance = provider.GetRequiredService<StudioAppearance>();
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
+        Recovery = provider.GetRequiredService<RecoveryLocation>();
     }
 
     /// <summary>Composes one workspace; <paramref name="configure"/> runs after the defaults so a test can substitute a service.</summary>
@@ -62,6 +64,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
         services.AddSingleton( _ => new StudioAppearance( StudioAppearance.DefaultSettingsPath ) );
         services.AddSingleton( _ => new InterfaceLanguageSetting( InterfaceLanguageSetting.DefaultSettingsPath ) );
+        services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
         configure?.Invoke( services );
         ServiceProvider? provider = null;
         try

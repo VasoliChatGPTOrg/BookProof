@@ -611,6 +611,9 @@ POSLE
   <data name="TheRevisionChangedWhileApplyingDraftsRetryWithThe" xml:space="preserve">
     <value>Revizija se promenila tokom primene nacrta; pokušajte ponovo sa trenutnom knjigom.</value>
   </data>
+  <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
+    <value>Verzija za oporavak je oštećena i ne može da se vrati.</value>
+  </data>
   <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
     <value>Revizija mora biti EPUB.</value>
   </data>

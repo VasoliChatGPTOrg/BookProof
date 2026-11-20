@@ -1,0 +1,73 @@
+internal sealed partial class GuiSuite
+{
+    private const string RecoveryLockFile = "session.lock";
+
+    private void RecoveryChecks()
+    {
+        Test( "Recovery versions keep valid and invalid drafts without saving, and the next start restores the selected version as unsaved work, keeps it for later or discards it",
+            () =>
+        {
+            var root = Path.Combine( temp, "recovery" );
+            var projectPath = Path.Combine( temp, "work.bookproof" );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            Pump( studio.SaveProjectToAsync( projectPath ) );
+            var saved = File.ReadAllBytes( projectPath );
+            var running = studio.RecoveryDirectory!;
+            Check( !Directory.EnumerateDirectories( running ).Any(), "Saving the project left recovery versions" );
+
+            var book = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var valid = book.Draft.Replace( "</body>", "<p>Recovered paragraph</p></body>", StringComparison.Ordinal );
+            studio.Session.UpdateDraft( book, valid );
+            studio.Session.UpdateDraft( studio.Session.Open( BookSide.Revision, "second.xhtml" ), "<invalid" );
+            Pump( studio.WriteRecoveryVersionAsync() );
+            Pump( studio.WriteRecoveryVersionAsync() );
+            Check( Directory.EnumerateDirectories( running ).Count() == 1, "An unchanged workspace wrote another recovery version" );
+            Check( studio.SaveLabel.Text == UiText.Unsaved && studio.Session.HasDrafts && File.ReadAllBytes( projectPath ).SequenceEqual( saved ),
+                "Writing a recovery version saved the project or changed its saved state" );
+            Check( RecoverySession.FindAbandoned( root ).Count == 0, "A running workspace offered its own recovery versions" );
+
+            // A process that ends without closing leaves its versions without a held lock.
+            AbandonRecoveryCopy( running, Path.Combine( root, "crashed" ) );
+            studio.CloseTestSession();
+            Check( !Directory.Exists( running ), "Closing a workspace normally kept its recovery versions" );
+
+            var next = OpenStudio( "edit" );
+            Pump( next.OfferRecoveryAsync() );
+            var offered = next.DialogAnswers.RecoveryOffers.Single();
+            Check( offered.Single() is { Drafts: 2, InvalidDrafts: 1 } version && version.ProjectPath == projectPath && RecoveryDialog.Caption( version ).Contains( "work.bookproof", StringComparison.Ordinal ),
+                "The recovery prompt did not describe the abandoned version" );
+            Check( RecoverySession.FindAbandoned( root ).Count == 1 && next.Session.Project.After is null, "Deciding later changed the workspace or removed the versions" );
+
+            next.DialogAnswers.Recovery = versions => new( RecoveryAction.Restore, versions[ 0 ] );
+            Pump( next.OfferRecoveryAsync() );
+            Check( next.Session.FindBuffer( BookSide.Revision, "book.xhtml" )?.Draft == valid && next.Session.FindBuffer( BookSide.Revision, "second.xhtml" )?.Draft == "<invalid",
+                "Restoring lost a valid or invalid draft" );
+            Check( next.Session.Dirty && next.SaveLabel.Text == UiText.Unsaved && File.ReadAllBytes( projectPath ).SequenceEqual( saved ),
+                "Restoring a recovery version saved the project or claimed it was saved" );
+            Check( RecoverySession.FindAbandoned( root ).Count == 0 && !Directory.Exists( Path.Combine( root, "crashed" ) ), "Restored versions were offered again" );
+
+            Pump( next.WriteRecoveryVersionAsync() );
+            AbandonRecoveryCopy( next.RecoveryDirectory!, Path.Combine( root, "crashed-again" ) );
+            next.CloseTestSession();
+            var third = OpenStudio( "edit" );
+            third.DialogAnswers.Recovery = _ => new( RecoveryAction.Discard );
+            Pump( third.OfferRecoveryAsync() );
+            Check( third.DialogAnswers.RecoveryOffers.Single().Count == 1 && RecoverySession.FindAbandoned( root ).Count == 0 && !Directory.Exists( Path.Combine( root, "crashed-again" ) ),
+                "Discarding kept recovery versions" );
+            Check( third.Session.Project.After is null && third.GlobalStatus.Text == UiText.RecoveryVersionsDiscarded );
+            third.CloseTestSession();
+        } );
+    }
+
+    /// <summary>Copies a workspace's recovery versions without its lock, as a workspace that ended unexpectedly leaves them.</summary>
+    private static void AbandonRecoveryCopy( string source, string destination )
+    {
+        foreach ( var file in Directory.EnumerateFiles( source, "*", SearchOption.AllDirectories ).Where( path => Path.GetFileName( path ) != RecoveryLockFile ) )
+        {
+            var target = Path.Combine( destination, Path.GetRelativePath( source, file ) );
+            Directory.CreateDirectory( Path.GetDirectoryName( target )! );
+            File.Copy( file, target, true );
+        }
+    }
+}

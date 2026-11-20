@@ -147,6 +147,7 @@ public sealed partial class StudioWindow : Window
         if ( !Mockup )
         {
             AttachActions();
+            StartRecovery();
         }
         Closed += ( _, _ ) =>
         {

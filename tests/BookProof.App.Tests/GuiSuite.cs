@@ -80,6 +80,7 @@ internal sealed partial class GuiSuite : IDisposable
         KeyboardChecks();
         InterfaceLanguageChecks();
         ScaleAndContrastChecks();
+        RecoveryChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
         return failed == 0 ? 0 : 1;
     }

@@ -2148,6 +2148,39 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Redid" xml:space="preserve">
     <value>Redid</value>
   </data>
+  <data name="RecoverUnsavedWork" xml:space="preserve">
+    <value>Recover unsaved work</value>
+  </data>
+  <data name="RecoveryVersions" xml:space="preserve">
+    <value>Recovery versions</value>
+  </data>
+  <data name="RestoreSelectedVersion" xml:space="preserve">
+    <value>Restore selected version</value>
+  </data>
+  <data name="DiscardRecoveryVersions" xml:space="preserve">
+    <value>Discard all versions</value>
+  </data>
+  <data name="DecideLater" xml:space="preserve">
+    <value>Decide later</value>
+  </data>
+  <data name="RecoveryExplanation" xml:space="preserve">
+    <value>BookProof ended without closing this work. Choose a version to open it as unsaved work; restoring does not save the project, and Save still writes it only when you choose to.</value>
+  </data>
+  <data name="RecoveryVersionCaption" xml:space="preserve">
+    <value>{0:g} · {1} · {2} drafts · {3} invalid</value>
+  </data>
+  <data name="RecoveredVersionNotSaved" xml:space="preserve">
+    <value>Recovered the version from {0:g} · unsaved · Save writes the project when you choose</value>
+  </data>
+  <data name="RecoveryVersionsDiscarded" xml:space="preserve">
+    <value>Recovery versions discarded</value>
+  </data>
+  <data name="RecoveryCopyCouldNotBeWritten" xml:space="preserve">
+    <value>The recovery version could not be written: {0}</value>
+  </data>
+  <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
+    <value>The recovery version could not be restored: {0}</value>
+  </data>
   <data name="Redo" xml:space="preserve">
     <value>Redo</value>
   </data>

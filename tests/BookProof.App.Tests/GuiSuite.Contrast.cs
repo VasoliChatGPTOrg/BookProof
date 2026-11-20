@@ -70,6 +70,7 @@ internal sealed partial class GuiSuite
                     ( UiText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ),
                 new StyleEditorDialog( BookStyles.Defaults[ 0 ] ),
                 new SourceTagDialog( true ),
+                new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ),
                 new CommandPaletteWindow( studio.SearchCommandsFor )
             ];
             foreach ( var dialog in dialogs )
