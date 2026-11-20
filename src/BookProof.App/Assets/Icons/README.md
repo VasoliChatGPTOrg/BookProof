@@ -8,13 +8,15 @@ all application actions or theme requirements are implemented.
 ## Source and generated assets
 
 - `icons.json`: canonical icon IDs, labels, action semantics and stroke geometry.
-- `themes.json`: proposed light/dark color tokens, including semantic states.
+- `themes.json`: light, dark and high-contrast color tokens, including semantic states.
 - `svg/`: separate 24 × 24 SVG files, no fonts or external resources.
 - `sprite.svg`: symbols with the same stable IDs, for inline/vector consumers.
 - `BookProof.Icons.axaml`: native Avalonia `StreamGeometry` resources.
-- [Light contact sheet](../../../../docs/design/icons/contact-sheet-light.svg)
-  and [dark contact sheet](../../../../docs/design/icons/contact-sheet-dark.svg):
-  exact production paths, recolored; not illustrations of approximate icons.
+- [Light](../../../../docs/design/icons/contact-sheet-light.svg),
+  [dark](../../../../docs/design/icons/contact-sheet-dark.svg),
+  [high-contrast light](../../../../docs/design/icons/contact-sheet-high-contrast-light.svg) and
+  [high-contrast dark](../../../../docs/design/icons/contact-sheet-high-contrast-dark.svg) contact sheets:
+  exact production paths at 16, 20 and 24 px, recolored; not illustrations of approximate icons.
 
 All icon strokes are 1.75 units on a 24-unit grid, with round joins/caps and no fill.
 Use 16–20 logical pixels in compact ribbon commands, 14–16 in status/panel chrome,
@@ -108,8 +110,11 @@ enabled. Roles change brushes, never the cached path.
 
 Native regression compares every role with the manifest in both themes and checks
 that a disabled Accept command changes from disabled to success and back. Disabled
-colors are separate from ordinary text contrast requirements. Complete runtime
-contrast, DPI and OS high-contrast coverage remain THEME-10/THEME-11 work.
+colors are separate from ordinary text contrast requirements. THEME-11 checks
+runtime contrast in Light and Dark. THEME-10 adds high-contrast Light and Dark
+variants, which the OS contrast request selects for System, Light or Dark and
+which keep 7:1 text; it also renders every icon at 16, 20 and 24 px at 100, 150
+and 200 % in all four themes and requires each path to stay inside its grid.
 Source-editor theme integration is covered by completed THEME-03.
 
 

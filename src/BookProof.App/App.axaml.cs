@@ -62,6 +62,7 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        StudioAppearance.FollowPlatform( this );
         if ( ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop )
         {
             desktop.MainWindow = CreateMainWindow( desktop.Args ?? [] );

@@ -14,6 +14,14 @@ internal sealed partial class GuiSuite
     private const double LargeBoldTextSize = 18.66;
     private const int ReportedContrastFailures = 30;
 
+    /// <summary>The contrast a theme must keep for normal text, large text, icons and focus, and disabled controls.</summary>
+    private sealed record ContrastMinimums( double Text, double LargeText, double Graphic, double Disabled );
+
+    private static readonly ContrastMinimums StandardContrast = new( MinimumTextContrast, MinimumLargeTextContrast, MinimumGraphicContrast, MinimumDisabledContrast );
+
+    // High-contrast variants keep the enhanced WCAG 1.4.6 text ratio and raise icon, focus and disabled ink with it.
+    private static readonly ContrastMinimums EnhancedContrast = new( 7, 4.5, 4.5, 3 );
+
     private void ContrastChecks()
     {
         Test( "Visible text keeps 4.5:1 and icons and focus 3:1 against their actual backgrounds in Light and Dark while disabled controls stay visible",
@@ -47,8 +55,9 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Visible interface text, text runs and icons whose contrast with their actual background is below the minimum.</summary>
-    private static IEnumerable<string> ContrastFailures( Visual root )
+    private static IEnumerable<string> ContrastFailures( Visual root, ContrastMinimums? minimums = null )
     {
+        minimums ??= StandardContrast;
         foreach ( var visual in root.GetVisualDescendants() )
         {
             if ( !visual.IsEffectivelyVisible || visual.Bounds.Width < 1 || visual.Bounds.Height < 1 || visual.GetVisualAncestors().Any( IsBookContent ) )
@@ -56,20 +65,20 @@ internal sealed partial class GuiSuite
             var enabled = visual is not InputElement input || input.IsEffectivelyEnabled;
             if ( visual is TextBlock text )
             {
-                foreach ( var failure in TextContrastFailures( text, enabled ) )
+                foreach ( var failure in TextContrastFailures( text, enabled, minimums ) )
                 {
                     yield return failure;
                 }
             }
             else if ( visual is Avalonia.Controls.Shapes.Path { Stroke: ISolidColorBrush stroke } icon && icon.Classes.Contains( "studio-icon" ) &&
-                ContrastFailure( icon, stroke.Color, enabled ? MinimumGraphicContrast : MinimumDisabledContrast, "icon" ) is { } iconFailure )
+                ContrastFailure( icon, stroke.Color, enabled ? minimums.Graphic : minimums.Disabled, "icon" ) is { } iconFailure )
             {
                 yield return iconFailure;
             }
         }
     }
 
-    private static IEnumerable<string> TextContrastFailures( TextBlock text, bool enabled )
+    private static IEnumerable<string> TextContrastFailures( TextBlock text, bool enabled, ContrastMinimums minimums )
     {
         var content = text.Text ?? text.Inlines?.Text;
         if ( string.IsNullOrWhiteSpace( content ) )
@@ -78,7 +87,7 @@ internal sealed partial class GuiSuite
         }
 
         var large = text.FontSize >= LargeTextSize || text.FontSize >= LargeBoldTextSize && text.FontWeight >= FontWeight.Bold;
-        var minimum = !enabled ? MinimumDisabledContrast : large ? MinimumLargeTextContrast : MinimumTextContrast;
+        var minimum = !enabled ? minimums.Disabled : large ? minimums.LargeText : minimums.Text;
         if ( text.Foreground is ISolidColorBrush foreground && ContrastFailure( text, foreground.Color, minimum, content ) is { } failure )
         {
             yield return failure;

@@ -74,6 +74,7 @@ internal sealed partial class GuiSuite : IDisposable
         ContrastChecks();
         KeyboardChecks();
         InterfaceLanguageChecks();
+        ScaleAndContrastChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
         return failed == 0 ? 0 : 1;
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate BookProof's SVG/Avalonia icon assets and both review sheets.
+"""Generate BookProof's SVG/Avalonia icon assets and the review sheet of each theme.
 
 The manifest is the single source of truth. No third-party dependencies.
 Run from any directory; --check validates committed output without writing it.
@@ -16,6 +16,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "src/BookProof.App/Assets/Icons"
 PREVIEWS = ROOT / "docs/design/icons"
+SHEET_SIZES = (16, 20, 24)
 
 
 def resource_key(icon_id):
@@ -64,6 +65,7 @@ def generate():
     for theme_name, theme in themes.items():
         rows = math.ceil(len(icons) / 8)
         width, height = 1120, 134 + rows * 96
+        title = theme_name.replace("-", " ").title()
         sheet = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
                  f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
                  f'<title id="title">BookProof Outline — {theme_name} — {len(icons)} icons</title>',
@@ -73,13 +75,18 @@ def generate():
                  f'<g fill="{theme["foreground"]}" font-family="sans-serif">',
                  f'<text x="28" y="40" font-size="24" font-weight="600">BookProof Outline</text>',
                  f'<text x="28" y="65" font-size="13" fill="{theme["muted"]}">'
-                 f'{len(icons)} icons · {theme_name.title()} · 24 px grid · 1.75 px stroke · shared geometry</text>']
+                 f'{len(icons)} icons · {title} · 24 px grid shown at {", ".join(map(str, SHEET_SIZES))} px · '
+                 '1.75 px stroke · shared geometry</text>']
         for index, icon in enumerate(icons):
             col, row = index % 8, index // 8
             x, y = 28 + col * 136, 96 + row * 96
-            sheet.append(f'<g transform="translate({x + 42} {y})" color="{theme["foreground"]}" {stroke}>'
-                         + paths(icon) + '</g>')
-            sheet.append(f'<text x="{x + 54}" y="{y + 45}" text-anchor="middle" '
+            left = x + 20
+            for size in SHEET_SIZES:
+                # Scaling the 24 px grid also scales its stroke, as the Avalonia Viewbox does.
+                sheet.append(f'<g transform="translate({left} {y + 24 - size}) scale({size / 24:.4f})" '
+                             f'color="{theme["foreground"]}" {stroke}>' + paths(icon) + '</g>')
+                left += size + 6
+            sheet.append(f'<text x="{x + 56}" y="{y + 45}" text-anchor="middle" '
                          f'font-size="12">{html.escape(icon["label"])}</text>')
         swatches = [('foreground', 'Default'), ('accent', 'Selected'), ('success', 'Accept'),
                     ('danger', 'Reject'), ('warning', 'Warning'), ('disabled', 'Disabled')]
@@ -116,7 +123,7 @@ def main():
         print("Icon output needs attention:\n" + "\n".join(failures), file=sys.stderr)
         return 1
     print(f'{"Checked" if args.check else "Generated"} {len(expected_svg)} icons; '
-          f'{len(output)} assets, including Avalonia geometry, sprite and light/dark sheets.')
+          f'{len(output)} assets, including Avalonia geometry, sprite and a sheet for each theme.')
     return 0
 
 

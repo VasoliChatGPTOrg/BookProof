@@ -665,13 +665,16 @@ internal sealed partial class GuiSuite
                 Classes = { "studio" }
             } );
             gallery.Show();
-            foreach ( var ( preference, key ) in new[]
+            ( AppearancePreference Preference, Avalonia.Platform.PlatformColorValues? Platform, string Key )[] themes =
+            [
+                ( AppearancePreference.Light, null, "light" ),
+                ( AppearancePreference.Dark, null, "dark" ),
+                ( AppearancePreference.Light, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Light ), "high-contrast-light" ),
+                ( AppearancePreference.Dark, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ), "high-contrast-dark" )
+            ];
+            foreach ( var ( preference, platform, key ) in themes )
             {
-                ( AppearancePreference.Light, "light" ),
-                ( AppearancePreference.Dark, "dark" )
-            } )
-            {
-                StudioAppearance.Show( preference );
+                StudioAppearance.Show( preference, platform );
                 Dispatcher.UIThread.RunJobs();
                 gallery.UpdateLayout();
                 var theme = tokens.RootElement.GetProperty( key );

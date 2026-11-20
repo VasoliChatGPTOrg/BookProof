@@ -77,13 +77,14 @@ requires an explicit user decision, never an automatic assumption.
 ## Design assets
 
 - [Icon source, SVG files, and Avalonia resources](../../src/BookProof.App/Assets/Icons/README.md)
-- [Exact light contact sheet](icons/contact-sheet-light.svg)
-- [Exact dark contact sheet](icons/contact-sheet-dark.svg)
+- Exact contact sheets at 16, 20 and 24 px: [light](icons/contact-sheet-light.svg),
+  [dark](icons/contact-sheet-dark.svg), [high-contrast light](icons/contact-sheet-high-contrast-light.svg)
+  and [high-contrast dark](icons/contact-sheet-high-contrast-dark.svg)
 - [Generated icon style reference](icons/icon-style-reference.png)
 - [Named style editing and CSS policy](../EDITING.md)
 
 The PNG icon reference illustrates style, not a production sprite. Exact SVG/
-Avalonia paths and both contact sheets come from one manifest. StudioWindow uses
+Avalonia paths and every contact sheet come from one manifest. StudioWindow uses
 these vector paths.
 
 ## Design epics

@@ -91,6 +91,96 @@
           <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#B0BAC9</SolidColorBrush>
           <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#B0BAC9</SolidColorBrush>
         </ResourceDictionary>
+        <!-- Maximum-contrast tokens for the OS high-contrast request; Fluent controls inherit Dark. -->
+        <ResourceDictionary x:Key="HighContrastDark">
+          <SolidColorBrush x:Key="Studio.Editor.Background">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Foreground">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Caret">#FFFF00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.OverviewSurface">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.OverviewDensity">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Selection">#003A75</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.SelectionInk">#FFFFFF</SolidColorBrush>
+          <Pen x:Key="Studio.Editor.SelectionBorder" Brush="#FFFF00" Thickness="1" />
+          <SolidColorBrush x:Key="Studio.Editor.Search">#4D4D00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Text">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Comment">#8CFF9E</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Keyword">#9ECBFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Tag">#FFA6FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Attribute">#9CF0FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.String">#FFD0A0</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Entity">#FFE680</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Error">#FF8A8A</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Punctuation">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Brand.Background">#FFFF00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Brand.Ink">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Warning">#FFD700</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Disabled">#A6A6A6</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.SelectedForeground">#FFFF00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.PrimaryBackground">#FFFF00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.OnPrimary">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Selection">#003A75</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Success">#3FF23F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Danger">#FF8A8A</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#4A0010</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.DeleteText">#FFD6DA</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.InsertBackground">#003314</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.InsertText">#C2FFCF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Canvas">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Surface">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Foreground">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Muted">#D6D6D6</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Border">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Accent">#FFFF00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Source">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground">#D6D6D6</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#D6D6D6</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#D6D6D6</SolidColorBrush>
+        </ResourceDictionary>
+        <!-- Maximum-contrast tokens for the OS high-contrast request; Fluent controls inherit Light. -->
+        <ResourceDictionary x:Key="HighContrastLight">
+          <SolidColorBrush x:Key="Studio.Editor.Background">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Foreground">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Caret">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.OverviewSurface">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.OverviewDensity">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.Selection">#C8C8FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Editor.SelectionInk">#000000</SolidColorBrush>
+          <Pen x:Key="Studio.Editor.SelectionBorder" Brush="#00009F" Thickness="1" />
+          <SolidColorBrush x:Key="Studio.Editor.Search">#FFFF80</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Text">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Comment">#004D00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Keyword">#00009F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Tag">#5A0070</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Attribute">#7A1A00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.String">#00009F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Entity">#004D40</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Error">#8B0000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Syntax.Punctuation">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Brand.Background">#00009F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Brand.Ink">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Warning">#5C3B00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Disabled">#6B6B6B</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.SelectedForeground">#00009F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.PrimaryBackground">#00009F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Selection">#D7D7FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Success">#005A00</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Danger">#8B0000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.DeleteBackground">#FFE0E0</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.DeleteText">#6B0000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.InsertBackground">#DFFFE0</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Diff.InsertText">#004000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Canvas">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Surface">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Foreground">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Muted">#262626</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Border">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Accent">#00009F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Source">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground">#262626</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#262626</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#262626</SolidColorBrush>
+        </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
       <x:Double x:Key="TextControlPlaceholderOpacity">1</x:Double>
       <SolidColorBrush x:Key="Studio.Document.ScanPaper">#E9E4DA</SolidColorBrush>

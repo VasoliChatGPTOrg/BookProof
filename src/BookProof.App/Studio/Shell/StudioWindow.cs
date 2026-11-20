@@ -212,8 +212,8 @@ public sealed partial class StudioWindow : Window
 
     private void UpdateAppearanceStatus()
     {
-        AppearanceStatus.Text = ActualThemeVariant == ThemeVariant.Dark ? UiText.Dark : UiText.Light;
-        ToolTip.SetTip( AppearanceStatus, UiText.AppAppearance + StudioAppearance.Current );
+        AppearanceStatus.Text = StudioThemes.IsHighContrast( ActualThemeVariant ) ? UiText.HighContrast : StudioThemes.IsDark( ActualThemeVariant ) ? UiText.Dark : UiText.Light;
+        ToolTip.SetTip( AppearanceStatus, UiText.AppAppearance + UiText.Caption( StudioAppearance.Current ) );
     }
 
     private Control BuildTitle()

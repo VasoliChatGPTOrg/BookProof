@@ -1104,6 +1104,9 @@ Pregled i zamena nisu dostupni.</value>
   <data name="HidePanelReopenFromView" xml:space="preserve">
     <value>Sakrij panel (ponovo ga otvorite iz Prikaza)</value>
   </data>
+  <data name="HighContrast" xml:space="preserve">
+    <value>Visok kontrast</value>
+  </data>
   <data name="Highlight" xml:space="preserve">
     <value>Istakni</value>
   </data>

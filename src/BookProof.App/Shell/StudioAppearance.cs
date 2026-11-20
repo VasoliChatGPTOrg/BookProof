@@ -1,3 +1,4 @@
+using Avalonia.Platform;
 using Avalonia.Styling;
 
 namespace BookProof.App.Shell;
@@ -8,12 +9,16 @@ public enum AppearancePreference
 }
 
 /// <summary>
-/// Persists the chosen appearance at one settings path. The application's requested theme variant is the only
-/// copy of the current preference, so every workspace reads and changes the same application-wide theme.
-/// Native Default tracks OS appearance changes; paths never need recoloring.
+/// Persists the chosen appearance at one settings path. The application's requested theme variant shows the
+/// current preference, so every workspace reads and changes the same application-wide theme. Native Default
+/// tracks OS appearance changes, an OS high-contrast request selects a high-contrast variant of the preference,
+/// and paths never need recoloring.
 /// </summary>
 internal sealed class StudioAppearance( string settingsPath )
 {
+    // A high-contrast variant can stand for System or an explicit choice, so the shown preference is kept with it.
+    private static AppearancePreference _shownWithHighContrast;
+
     internal static string DefaultSettingsPath { get; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "appearance.json" );
 
     internal static AppearancePreference Current
@@ -21,6 +26,8 @@ internal sealed class StudioAppearance( string settingsPath )
         get
         {
             var variant = Application.Current?.RequestedThemeVariant;
+            if ( StudioThemes.IsHighContrast( variant ) )
+                return _shownWithHighContrast;
             return ThemeVariant.Light.Equals( variant ) ? AppearancePreference.Light : ThemeVariant.Dark.Equals( variant ) ? AppearancePreference.Dark : AppearancePreference.System;
         }
     }
@@ -37,18 +44,26 @@ internal sealed class StudioAppearance( string settingsPath )
         Show( preference );
     }
 
-    /// <summary>Shows a preference for the whole application without saving it.</summary>
-    internal static void Show( AppearancePreference preference )
+    /// <summary>Shows a preference for the whole application under the platform's current colors without saving it.</summary>
+    internal static void Show( AppearancePreference preference ) => Show( preference, Application.Current?.PlatformSettings?.GetColorValues() );
+
+    /// <summary>Shows a preference for the whole application under the given platform colors without saving it.</summary>
+    internal static void Show( AppearancePreference preference, PlatformColorValues? platform )
     {
         PreferenceFile.Validate( preference );
+        _shownWithHighContrast = preference;
         if ( Application.Current is { } app )
         {
-            app.RequestedThemeVariant = preference switch
-            {
-                AppearancePreference.Light => ThemeVariant.Light,
-                AppearancePreference.Dark => ThemeVariant.Dark,
-                _ => ThemeVariant.Default
-            };
+            app.RequestedThemeVariant = StudioThemes.Variant( preference, platform );
+        }
+    }
+
+    /// <summary>Shows the current preference again whenever the OS changes its colors or contrast request.</summary>
+    internal static void FollowPlatform( Application app )
+    {
+        if ( app.PlatformSettings is { } settings )
+        {
+            settings.ColorValuesChanged += ( _, platform ) => Show( Current, platform );
         }
     }
 }
