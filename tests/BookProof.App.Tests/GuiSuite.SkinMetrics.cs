@@ -4,6 +4,48 @@ internal sealed partial class GuiSuite
 {
     private void SkinMetrics()
     {
+        Test( "Interactive controls keep 24 px targets and status actions grow with larger text instead of clipping",
+            () =>
+        {
+            const double target = 24;
+            const double tolerance = .5;
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            static bool Measured( Button button ) => button.IsEffectivelyVisible && button.IsEffectivelyEnabled &&
+                button.TemplatedParent is not TreeViewItem &&
+                !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or BookProof.App.Documents.DocumentFlowPanel );
+            foreach ( var mode in new[] { "mode-edit", "mode-compare" } )
+            {
+                Execute( studio, mode );
+                studio.UpdateLayout();
+                var small = studio.GetVisualDescendants()
+                    .OfType<Button>()
+                    .Where( button => Measured( button ) && ( button.Bounds.Width < target - tolerance || button.Bounds.Height < target - tolerance ) )
+                    .Select( button => $"{button.Name ?? button.GetType().Name} \"{Avalonia.Automation.AutomationProperties.GetName( button )}\" {button.Bounds.Width:0}x{button.Bounds.Height:0}" )
+                    .Distinct()
+                    .ToArray();
+                Check( small.Length == 0, $"{mode}: {small.Length} targets below {target} px: " + string.Join( "; ", small.Take( 20 ) ) );
+            }
+
+            studio.FontSize = 26;
+            studio.Resources[ "Studio.Layout.EditorMode.FontSize" ] = 22d;
+            studio.UpdateLayout();
+            var clipped = studio.GetVisualDescendants()
+                .OfType<Button>()
+                .Where( button => button.IsEffectivelyVisible && ( button.Classes.Contains( "studio-status-action" ) || button.Classes.Contains( "studio-editor-mode" ) ) )
+                .SelectMany( button => button.GetVisualDescendants().OfType<TextBlock>().Where( text => text.IsEffectivelyVisible && !string.IsNullOrEmpty( text.Text ) &&
+                    ( button.Bounds.Height + tolerance < text.DesiredSize.Height || text.Bounds.Height + tolerance < text.DesiredSize.Height ||
+                        ReferenceEquals( text.TextTrimming, Avalonia.Media.TextTrimming.None ) && text.Bounds.Width + tolerance < text.DesiredSize.Width ) ) )
+                .Select( text => text.Text )
+                .ToArray();
+            Check( clipped.Length == 0, "Status actions clipped larger text: " + string.Join( ", ", clipped ) );
+            var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-status" ) );
+            Check( studio.Shell.RowDefinitions[ ^1 ].ActualHeight + tolerance >= status.DesiredSize.Height && status.Bounds.Height + tolerance >= studio.ValidationStatus.Bounds.Height,
+                "The status bar row clipped its larger text" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Workspace skin controls shell defaults and updates ribbon density in an open window",
             () =>
         {

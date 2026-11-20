@@ -308,7 +308,7 @@
             <Grid RowDefinitions="*,3">
               <Grid ColumnDefinitions="*,Auto">
                 <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Width="22" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False" />
+                <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Width="24" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False" />
               </Grid>
               <Border Name="SelectionLine" Grid.Row="1" Background="{DynamicResource Studio.Accent}" IsVisible="False" />
             </Grid>

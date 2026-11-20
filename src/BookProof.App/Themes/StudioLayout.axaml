@@ -52,12 +52,14 @@
       <x:Double x:Key="Studio.Layout.Field.MinHeight">29</x:Double>
       <x:Double x:Key="Studio.Layout.Choice.MinWidth">65</x:Double>
       <x:Double x:Key="Studio.Layout.Choice.MinHeight">27</x:Double>
+      <!-- WCAG 2.5.8 minimum target size: compact artwork keeps at least this hit area. -->
+      <x:Double x:Key="Studio.Layout.Target.Minimum">24</x:Double>
       <x:Double x:Key="Studio.Layout.Command.MinHeight">30</x:Double>
       <Thickness x:Key="Studio.Layout.Command.Padding">8,5</Thickness>
       <x:Double x:Key="Studio.Layout.IconCommand.Width">28</x:Double>
       <x:Double x:Key="Studio.Layout.IconCommand.MinHeight">25</x:Double>
       <Thickness x:Key="Studio.Layout.IconCommand.Padding">4</Thickness>
-      <x:Double x:Key="Studio.Layout.EditorMode.MinHeight">20</x:Double>
+      <x:Double x:Key="Studio.Layout.EditorMode.MinHeight">24</x:Double>
       <Thickness x:Key="Studio.Layout.EditorMode.Padding">4,0</Thickness>
       <x:Double x:Key="Studio.Layout.EditorMode.FontSize">11</x:Double>
       <x:Double x:Key="Studio.Layout.Glyph.Width">17</x:Double>
@@ -127,7 +129,8 @@
       <x:Double x:Key="Studio.Layout.Shell.MinimumDocumentWidth">502</x:Double>
       <x:Double x:Key="Studio.Layout.Shell.NavigatorHideBelow">1080</x:Double>
       <x:Double x:Key="Studio.Layout.Shell.NavigatorMinimum">160</x:Double>
-      <x:String x:Key="Studio.Layout.Shell.Rows">40,Auto,*,26</x:String>
+      <x:String x:Key="Studio.Layout.Shell.Rows">40,Auto,*,Auto</x:String>
+      <x:Double x:Key="Studio.Layout.Status.MinHeight">26</x:Double>
       <Thickness x:Key="Studio.Layout.Shell.SidePanelMargin">0,34,0,0</Thickness>
       <x:String x:Key="Studio.Layout.Shell.WorkspaceColumns">260,5,*,5,250</x:String>
       <Thickness x:Key="Studio.Layout.Shell.WorkspaceMargin">6,4</Thickness>
@@ -233,7 +236,7 @@
       <Thickness x:Key="Studio.Layout.Dock.Title.Margin">0,0,6,0</Thickness>
       <x:Double x:Key="Studio.Layout.Dock.Menu.FontSize">14</x:Double>
       <Thickness x:Key="Studio.Layout.Dock.Menu.Padding">5,0</Thickness>
-      <x:Double x:Key="Studio.Layout.Dock.Menu.MinHeight">20</x:Double>
+      <x:Double x:Key="Studio.Layout.Dock.Menu.MinHeight">24</x:Double>
       <Thickness x:Key="Studio.Layout.FloatingToolWindow.Header.Padding">10,6</Thickness>
       <x:Double x:Key="Studio.Layout.SourceDiagnostics.MinHeight">48</x:Double>
       <x:Double x:Key="Studio.Layout.SourceDiagnostics.MaxHeight">150</x:Double>
@@ -402,6 +405,7 @@
   </Style>
   <Style Selector="Window.studio Button.studio-editor-mode">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.EditorMode.MinHeight}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.EditorMode.Padding}" />
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.EditorMode.FontSize}" />
   </Style>
@@ -417,11 +421,12 @@
   </Style>
   <Style Selector="Window.studio Grid.studio-status">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Status.Margin}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Status.MinHeight}" />
   </Style>
   <Style Selector="Window.studio Button.studio-status-action">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.Status.ValidationMaxWidth}" />
-    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Status.ValidationHeight}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Status.ValidationHeight}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Status.ValidationPadding}" />
   </Style>
   <Style Selector="Window.studio Grid.studio-status-messages">
@@ -833,6 +838,7 @@
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Dock.Menu.FontSize}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Dock.Menu.Padding}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Dock.Menu.MinHeight}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="Background" Value="Transparent" />
   </Style>
   <Style Selector="Window.studio Border.studio-floating-tool-header">
