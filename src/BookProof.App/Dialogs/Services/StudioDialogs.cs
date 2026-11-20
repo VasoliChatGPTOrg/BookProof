@@ -44,6 +44,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<ValidationProfile?> ValidationProfileAsync( Window owner, ValidationProfile current )
         => new ValidationProfileDialog( current ).ShowDialog<ValidationProfile?>( owner );
 
+    public Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current )
+        => new MetadataDialog( current ).ShowDialog<MetadataForm?>( owner );
+
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
         => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
 }

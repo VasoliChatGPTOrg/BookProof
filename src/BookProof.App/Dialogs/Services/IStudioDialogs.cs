@@ -40,6 +40,8 @@ internal interface IStudioDialogs
     /// <summary>Edits the active validation profile; null leaves it unchanged.</summary>
     Task<ValidationProfile?> ValidationProfileAsync( Window owner, ValidationProfile current );
 
+    Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current );
+
     /// <summary>Asks which recovery version to restore, whether to discard them all, or to decide at a later start.</summary>
     Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions );
 }

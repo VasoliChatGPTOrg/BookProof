@@ -4153,4 +4153,49 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
     <value>The project has {0} pending drafts, including {1} with syntax errors. Open Pending drafts to inspect or navigate them. Apply confirms source changes; Save writes the project.</value>
   </data>
+  <data name="BookMetadata" xml:space="preserve">
+    <value>Book metadata</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="MetadataAuthor" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="MetadataLanguage" xml:space="preserve">
+    <value>Language (BCP 47)</value>
+  </data>
+  <data name="MetadataIdentifier" xml:space="preserve">
+    <value>Identifier</value>
+  </data>
+  <data name="MetadataExplanation" xml:space="preserve">
+    <value>Changed values are written to the package as one step that Undo reverses. Every other metadata element, attribute and refinement is kept, and nothing is removed.</value>
+  </data>
+  <data name="OtherMetadata" xml:space="preserve">
+    <value>Other metadata</value>
+  </data>
+  <data name="MetadataKeptUnchanged" xml:space="preserve">
+    <value>Kept unchanged: {0}</value>
+  </data>
+  <data name="ApplyMetadata" xml:space="preserve">
+    <value>Apply metadata</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
+    <value>Open an EPUB revision to edit its package metadata.</value>
+  </data>
+  <data name="ApplyOrDiscardThePackageDraftFirst" xml:space="preserve">
+    <value>Apply or discard the package document draft before editing metadata.</value>
+  </data>
+  <data name="MetadataCouldNotBeChanged" xml:space="preserve">
+    <value>Metadata could not be changed: {0}</value>
+  </data>
+  <data name="MetadataUnchanged" xml:space="preserve">
+    <value>Metadata unchanged.</value>
+  </data>
+  <data name="MetadataChanged" xml:space="preserve">
+    <value>Metadata changed. Undo reverses the change, and Save keeps it in the project.</value>
+  </data>
+  <data name="EditBookMetadata" xml:space="preserve">
+    <value>Edit book metadata</value>
+  </data>
 </root>

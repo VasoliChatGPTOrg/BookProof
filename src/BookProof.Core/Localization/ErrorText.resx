@@ -935,4 +935,31 @@ AFTER
   <data name="ApplyTypographyCorrection" xml:space="preserve">
     <value>Apply reviewed typography correction</value>
   </data>
+  <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
+    <value>Open an EPUB revision to edit its package metadata.</value>
+  </data>
+  <data name="ThePackageHasNoMetadataElement" xml:space="preserve">
+    <value>The package document has no metadata element.</value>
+  </data>
+  <data name="EnterABookTitle" xml:space="preserve">
+    <value>Enter a title; an EPUB needs one.</value>
+  </data>
+  <data name="EnterABookIdentifier" xml:space="preserve">
+    <value>Enter an identifier; an EPUB needs one.</value>
+  </data>
+  <data name="MetadataValueCannotBeEmpty" xml:space="preserve">
+    <value>{0} cannot be empty; BookProof keeps existing metadata rather than removing it.</value>
+  </data>
+  <data name="MetadataValueHasCharactersXmlCannotHold" xml:space="preserve">
+    <value>{0} contains characters that XML cannot hold.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitMetadata" xml:space="preserve">
+    <value>The active validation profile does not permit {0} metadata.</value>
+  </data>
+  <data name="MetadataEntryCannotBeEdited" xml:space="preserve">
+    <value>{0} has no single value to edit; it is kept unchanged.</value>
+  </data>
+  <data name="TheMetadataChangedBeforeItWasApplied" xml:space="preserve">
+    <value>The package metadata changed before the edit was applied. Open Metadata again.</value>
+  </data>
 </root>

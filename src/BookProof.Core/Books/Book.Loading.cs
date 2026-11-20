@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Runtime.InteropServices;
+using System.Xml.Linq;
 
 namespace BookProof.Core;
 
@@ -109,10 +110,7 @@ public sealed partial class Book
 
         var package = ReadXml( opf );
         var manifest = EpubFormat.PackageChildren( package, EpubElements.Manifest ).ToDictionary( x => ( string? ) x.Attribute( MarkupAttributes.Id ) ?? Guid.NewGuid().ToString() );
-        ReplaceMetadata( EpubFormat.PackageChildren( package, EpubElements.Metadata ).Select( item => new MetadataItem( item.Name.LocalName,
-            item.Value.Trim(),
-            string.Join( "; ", item.Attributes().Select( attribute => $"{attribute.Name.LocalName}={attribute.Value}" ) ),
-            ( string? ) item.Attribute( MarkupAttributes.Property ) ?? ( string? ) item.Attribute( MarkupAttributes.Name ) ) ) );
+        ReadPackageMetadata( package );
 
         var seen = new HashSet<string>();
         foreach ( var item in EpubFormat.PackageChildren( package, EpubElements.Spine ) )
@@ -148,6 +146,13 @@ public sealed partial class Book
             await AddDocumentAsync( path, Decode( content ), ct, false ).ConfigureAwait( false );
         }
     }
+
+    /// <summary>Derives <see cref="Metadata"/> from the package document, after loading and after every metadata edit.</summary>
+    internal void ReadPackageMetadata( XDocument package ) => ReplaceMetadata( EpubFormat.PackageChildren( package, EpubElements.Metadata )
+        .Select( item => new MetadataItem( item.Name.LocalName,
+            item.Value.Trim(),
+            string.Join( "; ", item.Attributes().Select( attribute => $"{attribute.Name.LocalName}={attribute.Value}" ) ),
+            ( string? ) item.Attribute( MarkupAttributes.Property ) ?? ( string? ) item.Attribute( MarkupAttributes.Name ) ) ) );
 
     private void ReadStandaloneMetadata()
     {

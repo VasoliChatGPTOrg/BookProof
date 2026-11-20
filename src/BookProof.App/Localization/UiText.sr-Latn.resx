@@ -4153,4 +4153,49 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
     <value>Projekat ima {0} nepotvrđenih draftova, od kojih {1} ima sintaksne greške. Otvorite Nepotvrđene draftove za pregled ili navigaciju. Primena potvrđuje izmene izvora; čuvanje zapisuje projekat.</value>
   </data>
+  <data name="BookMetadata" xml:space="preserve">
+    <value>Metapodaci knjige</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="MetadataAuthor" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="MetadataLanguage" xml:space="preserve">
+    <value>Jezik (BCP 47)</value>
+  </data>
+  <data name="MetadataIdentifier" xml:space="preserve">
+    <value>Identifikator</value>
+  </data>
+  <data name="MetadataExplanation" xml:space="preserve">
+    <value>Promenjene vrednosti upisuju se u paket kao jedan korak koji Opozovi poništava. Svi ostali elementi metapodataka, atributi i dopune ostaju, i ništa se ne uklanja.</value>
+  </data>
+  <data name="OtherMetadata" xml:space="preserve">
+    <value>Ostali metapodaci</value>
+  </data>
+  <data name="MetadataKeptUnchanged" xml:space="preserve">
+    <value>Ostaje nepromenjeno: {0}</value>
+  </data>
+  <data name="ApplyMetadata" xml:space="preserve">
+    <value>Primeni metapodatke</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
+    <value>Otvorite EPUB reviziju da biste uredili metapodatke paketa.</value>
+  </data>
+  <data name="ApplyOrDiscardThePackageDraftFirst" xml:space="preserve">
+    <value>Primenite ili odbacite nacrt dokumenta paketa pre uređivanja metapodataka.</value>
+  </data>
+  <data name="MetadataCouldNotBeChanged" xml:space="preserve">
+    <value>Metapodaci nisu mogli da se promene: {0}</value>
+  </data>
+  <data name="MetadataUnchanged" xml:space="preserve">
+    <value>Metapodaci nisu promenjeni.</value>
+  </data>
+  <data name="MetadataChanged" xml:space="preserve">
+    <value>Metapodaci su promenjeni. Opozovi poništava izmenu, a Sačuvaj je zadržava u projektu.</value>
+  </data>
+  <data name="EditBookMetadata" xml:space="preserve">
+    <value>Uredi metapodatke knjige</value>
+  </data>
 </root>

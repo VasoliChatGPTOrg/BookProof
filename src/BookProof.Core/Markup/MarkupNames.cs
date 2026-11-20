@@ -106,6 +106,7 @@ public static class MarkupAttributes
     public const string Name = "name";
     public const string Property = "property";
     public const string Refines = "refines";
+    public const string UniqueIdentifier = "unique-identifier";
     public const string Prefix = "prefix";
     public const string Width = "width";
     public const string Height = "height";
@@ -138,6 +139,10 @@ public static class EpubElements
     public const string Metadata = "metadata";
     public const string Spine = "spine";
     public const string Item = "item";
+    public const string Title = "title";
+    public const string Creator = "creator";
+    public const string Language = "language";
+    public const string Identifier = "identifier";
 }
 
 public static class XmlNamespaces
@@ -147,4 +152,6 @@ public static class XmlNamespaces
     public const string Xmlns = "http://www.w3.org/2000/xmlns/";
     public const string Epub = "http://www.idpf.org/2007/ops";
     public const string Xlink = "http://www.w3.org/1999/xlink";
+    public const string DublinCore = "http://purl.org/dc/elements/1.1/";
+    public const string DublinCorePrefix = "dc";
 }

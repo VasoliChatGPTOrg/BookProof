@@ -935,4 +935,31 @@ POSLE
   <data name="ApplyTypographyCorrection" xml:space="preserve">
     <value>Primeni pregledanu tipografsku korekciju</value>
   </data>
+  <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
+    <value>Otvorite EPUB reviziju da biste uredili metapodatke paketa.</value>
+  </data>
+  <data name="ThePackageHasNoMetadataElement" xml:space="preserve">
+    <value>Dokument paketa nema element metadata.</value>
+  </data>
+  <data name="EnterABookTitle" xml:space="preserve">
+    <value>Unesite naslov; EPUB mora da ga ima.</value>
+  </data>
+  <data name="EnterABookIdentifier" xml:space="preserve">
+    <value>Unesite identifikator; EPUB mora da ga ima.</value>
+  </data>
+  <data name="MetadataValueCannotBeEmpty" xml:space="preserve">
+    <value>{0} ne može da bude prazno; BookProof zadržava postojeće metapodatke umesto da ih uklanja.</value>
+  </data>
+  <data name="MetadataValueHasCharactersXmlCannotHold" xml:space="preserve">
+    <value>{0} sadrži znakove koje XML ne može da sadrži.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitMetadata" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava metapodatak {0}.</value>
+  </data>
+  <data name="MetadataEntryCannotBeEdited" xml:space="preserve">
+    <value>{0} nema jednu vrednost koja može da se uredi; ostaje nepromenjen.</value>
+  </data>
+  <data name="TheMetadataChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Metapodaci paketa su se promenili pre nego što je izmena primenjena. Ponovo otvorite Metapodatke.</value>
+  </data>
 </root>

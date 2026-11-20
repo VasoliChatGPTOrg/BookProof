@@ -68,6 +68,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<ValidationProfile?> ValidationProfileAsync( Window owner, ValidationProfile current ) => Profile?.Invoke( current ) ?? _native.ValidationProfileAsync( owner, current );
 
+    internal Func<MetadataForm, Task<MetadataForm?>>? Metadata { get; set; }
+
+    public Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current ) => Metadata?.Invoke( current ) ?? _native.MetadataAsync( owner, current );
+
     /// <summary>The recovery decision for the versions offered; by default the versions are kept for a later start.</summary>
     internal Func<IReadOnlyList<RecoveryVersion>, RecoveryDecision> Recovery { get; set; } = _ => new( RecoveryAction.Later );
 

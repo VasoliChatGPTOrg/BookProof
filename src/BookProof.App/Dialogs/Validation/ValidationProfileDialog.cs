@@ -141,10 +141,4 @@ internal sealed class ValidationProfileDialog : StudioDialog
             Classes = { "studio-validation-profile-list" }
         },
         label ), names );
-
-    private static Control Docked( Control control, Avalonia.Controls.Dock dock )
-    {
-        DockPanel.SetDock( control, dock );
-        return control;
-    }
 }

@@ -62,6 +62,13 @@ internal class StudioDialog : Window
         },
         label );
 
+    /// <summary>Places a control at one edge of a dialog's dock panel.</summary>
+    protected static Control Docked( Control control, Avalonia.Controls.Dock dock )
+    {
+        DockPanel.SetDock( control, dock );
+        return control;
+    }
+
     protected static Control Pair( string left, Control leftControl, string right, Control rightControl )
     {
         var row = new Grid
