@@ -1,4 +1,4 @@
-using System.Globalization;
+using CultureInfo = System.Globalization.CultureInfo;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Media;
