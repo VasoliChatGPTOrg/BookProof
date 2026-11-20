@@ -1,6 +1,6 @@
 namespace BookProof.Core;
 
-internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<byte>>> assets, int limit, long byteLimit )
+internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<byte>>> assets, int limit, long byteLimit, Func<T, long>? metadataBytes = null )
 {
     private readonly LinkedList<T> _undo = [], _redo = [];
     private readonly Dictionary<ImmutableArray<byte>, int> _references = [];
@@ -68,6 +68,8 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<
 
     private void Track( T value, bool add )
     {
+        var metadata = metadataBytes?.Invoke( value ) ?? 0;
+        Bytes += add ? metadata : - metadata;
         foreach ( var bytes in assets( value ) )
         {
             var count = _references.GetValueOrDefault( bytes ) + ( add ? 1 : - 1 );

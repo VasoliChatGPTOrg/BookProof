@@ -88,6 +88,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     internal Func<ComparisonDetails, Task<InspectionSource?>>? ComparisonDetails { get; set; }
 
+    internal Func<ReviewBatchRequest, Task<bool>>? ReviewBatch { get; set; }
+
+    public Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => ReviewBatch?.Invoke( request ) ?? _native.ReviewBatchAsync( owner, request );
+
     public Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report ) => ComparisonDetails?.Invoke( report ) ?? _native.ComparisonDetailsAsync( owner, report );
 
     public Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files ) => SourceComparison?.Invoke( files ) ?? _native.SourceComparisonAsync( owner, files );

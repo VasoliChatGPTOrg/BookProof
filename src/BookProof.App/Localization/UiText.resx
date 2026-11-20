@@ -4635,4 +4635,61 @@ Revision: {1}</value>
   <data name="CorrectionUnchanged" xml:space="preserve">
     <value>The correction matches Revision; the book is unchanged.</value>
   </data>
+  <data name="BatchReview" xml:space="preserve">
+    <value>Batch review</value>
+  </data>
+  <data name="AcceptVisibleInFile" xml:space="preserve">
+    <value>Accept visible hunks in selected file…</value>
+  </data>
+  <data name="AcceptVisibleQueue" xml:space="preserve">
+    <value>Accept visible Changes queue…</value>
+  </data>
+  <data name="ReviewBatchTitle" xml:space="preserve">
+    <value>Preview batch Revision decisions</value>
+  </data>
+  <data name="ReviewBatchFiles" xml:space="preserve">
+    <value>Files in this batch</value>
+  </data>
+  <data name="AcceptPreviewedRevisionChanges" xml:space="preserve">
+    <value>Accept these Revision decisions</value>
+  </data>
+  <data name="ReviewBatchSelectedFile" xml:space="preserve">
+    <value>Scope: visible hunks anchored in {0}. Revision is retained.</value>
+  </data>
+  <data name="ReviewBatchVisibleQueue" xml:space="preserve">
+    <value>Scope: the Changes queue matching the current filters, across the listed files.</value>
+  </data>
+  <data name="ReviewBatchCounts" xml:space="preserve">
+    <value>Visible hunks: {0}; new decisions: {1}; already reviewed: {2}; files: {3}; excluded hunks: {4}.</value>
+  </data>
+  <data name="ReviewBatchFile" xml:space="preserve">
+    <value>{0} · visible hunks: {1} · new decisions: {2}</value>
+  </data>
+  <data name="ReviewBatchHelp" xml:space="preserve">
+    <value>Only hunks in the listed files matching the current Changes filters are included. This scope is independent of the editor viewport. Accept retains Revision text and records decisions without copying source content. The whole batch has one committed Undo step; Undo restores only its decisions and preserves later decisions outside the batch.</value>
+  </data>
+  <data name="ReviewBatchDrafts" xml:space="preserve">
+    <value>Pending source drafts excluded: {0}. Undo follows the shared draft/Revision history policy.</value>
+  </data>
+  <data name="ReviewBatchFilters" xml:space="preserve">
+    <value>Review filter: {0}; search: {1}; text scope: {2}.</value>
+  </data>
+  <data name="ReviewBatchNoSearch" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="ReviewBatchSelectFile" xml:space="preserve">
+    <value>Select a visible change with a source file before previewing this scope.</value>
+  </data>
+  <data name="ReviewBatchPendingCorrection" xml:space="preserve">
+    <value>Apply the pending correction or restore its Revision text before accepting a batch.</value>
+  </data>
+  <data name="ReviewBatchChanged" xml:space="preserve">
+    <value>The comparison or batch scope changed. Reopen the batch preview.</value>
+  </data>
+  <data name="ReviewBatchAccepted" xml:space="preserve">
+    <value>Revision decisions recorded: {0}; already reviewed: {1}. One Undo restores the batch decisions.</value>
+  </data>
+  <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
+    <value>The previewed hunks are already reviewed. No new Undo step was added.</value>
+  </data>
 </root>

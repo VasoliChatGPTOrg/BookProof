@@ -27,7 +27,7 @@ public sealed partial class EditingSession
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero( historyLimit );
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero( historyByteLimit );
-        _history = new( snapshot => snapshot.Book.Assets, historyLimit, historyByteLimit );
+        _history = new( snapshot => snapshot.Book.Assets, historyLimit, historyByteLimit, ReviewMetadataBytes );
         Buffers = _buffers.AsReadOnly();
         Project = project ?? new();
         Workspace = workspace ?? Project.Workspace;

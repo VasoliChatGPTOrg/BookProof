@@ -1058,4 +1058,10 @@ AFTER
   <data name="ReviewNeedsBothBooks" xml:space="preserve">
     <value>Open an Original and Revision before reviewing a change.</value>
   </data>
+  <data name="ReviewBatchNeedsFile" xml:space="preserve">
+    <value>Select a source file for this review batch.</value>
+  </data>
+  <data name="ReviewBatchIsStale" xml:space="preserve">
+    <value>The approved review batch changed. Preview its current scope again.</value>
+  </data>
 </root>

@@ -1058,4 +1058,10 @@ POSLE
   <data name="ReviewNeedsBothBooks" xml:space="preserve">
     <value>Otvorite Original i Reviziju pre pregleda promene.</value>
   </data>
+  <data name="ReviewBatchNeedsFile" xml:space="preserve">
+    <value>Izaberite izvornu datoteku za ovu grupu pregleda.</value>
+  </data>
+  <data name="ReviewBatchIsStale" xml:space="preserve">
+    <value>Odobrena grupa pregleda se promenila. Ponovo pregledajte njen trenutni opseg.</value>
+  </data>
 </root>

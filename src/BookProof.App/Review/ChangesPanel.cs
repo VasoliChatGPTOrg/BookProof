@@ -119,10 +119,9 @@ internal sealed class ChangesPanel : ToolPanel
 
     private string ChangeFile( TextChange change )
     {
-        var before = _comparison?.Before.BlockAt( change.BeforeStart )?.Document;
-        var after = _comparison?.After.BlockAt( change.AfterStart )?.Document;
-        var removed = change.Category == ChangeKind.Removed;
-        return UiText.Format( UiText.ChangeFileCaption, removed ? UiText.Original : UiText.Revision, ( removed ? before : after ?? before ) ?? UiText.ChangeUnknownResource );
+        var file = _comparison?.FileOf( change );
+        var side = file?.Side ?? ( change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision );
+        return UiText.Format( UiText.ChangeFileCaption, side == BookSide.Original ? UiText.Original : UiText.Revision, file?.Path ?? UiText.ChangeUnknownResource );
     }
 
     private Control RenderRow( TextChange? change )

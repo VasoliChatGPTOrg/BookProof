@@ -29,21 +29,12 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
         _revision = ActionButton( "ComparisonObservationRevision", UiText.OpenRevisionSource, () => Close( ( _rows.SelectedItem as ComparisonObservation )?.Revision ) );
         var close = ActionButton( "ComparisonDetailsClose", UiText.Close, () => Close( null ) );
         close.IsCancel = true;
-        var content = new Grid
-        {
-            RowDefinitions = StudioLayout.Rows( "ComparisonDetails.Rows" ),
-            Classes = { "studio-dialog-content" }
-        };
-        content.Children.Add( new StackPanel
-        {
-            Classes = { "studio-dialog-form" },
-            Children =
-            {
+        var content = DialogContentGrid( "ComparisonDetails.Rows",
+            [
                 DialogTitle( UiText.ChangeTypes ),
                 WrappedText( UiText.ChangeTypesHelp ),
                 WrappedText( UiText.Format( UiText.ChangeTypesSummary, report.Observations.Length, ChangeTypeText.Scope( report.Options.Scope ) ) )
-            }
-        } );
+        ] );
         Place( content, StudioControls.Labeled( UiText.ChangeTypeFilter, _filter ), 1 );
         Place( content, _rows, 2 );
         Place( content, _position, 3 );

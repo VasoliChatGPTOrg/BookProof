@@ -31,7 +31,7 @@ public sealed record TokenHunk( int BeforeIndex, int BeforeCount, int AfterIndex
 
 public sealed record TokenMatchRun( int BeforeIndex, int AfterIndex, int Count );
 
-public sealed record Comparison( TextProjection Before, TextProjection After, IReadOnlyList<TextChange> Changes )
+public sealed partial record Comparison( TextProjection Before, TextProjection After, IReadOnlyList<TextChange> Changes )
 {
     public CompareOptions Options { get; init; } = new();
     public IReadOnlyList<TokenHunk> TokenHunks { get; init; } = [];

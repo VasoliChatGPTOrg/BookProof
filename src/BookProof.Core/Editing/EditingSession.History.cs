@@ -28,6 +28,12 @@ public sealed partial class EditingSession
             return;
         var previous = _history.Peek( redo );
         var after = Project.After;
+        if ( previous.ReviewFlags.Length > 0 )
+        {
+            RestoreReviewFlags( previous, after, redo, ct );
+            return;
+        }
+
         var version = ChangeVersion;
         var revision = BookRevision.Capture( after );
         var staged = await previous.Book.RestoreAsync( ct );
@@ -46,5 +52,39 @@ public sealed partial class EditingSession
 
     private Snapshot Capture( Book book, CancellationToken ct ) => new( BookSnapshot.Capture( book, ct ), [ .. Project.Reviewed ] );
 
-    private sealed record Snapshot( BookSnapshot Book, string[] Reviewed );
+    private readonly record struct ReviewFlag( string Fingerprint, bool Reviewed );
+
+    private sealed record Snapshot( BookSnapshot Book, string[] Reviewed )
+    {
+        internal ImmutableArray<ReviewFlag> ReviewFlags { get; init; } = [];
+    }
+
+    private void RestoreReviewFlags( Snapshot previous, Book after, bool redo, CancellationToken ct )
+    {
+        ct.ThrowIfCancellationRequested();
+        var current = Project.Reviewed;
+        var inverse = previous.ReviewFlags.Select( flag => new ReviewFlag( flag.Fingerprint, current.Contains( flag.Fingerprint ) ) ).ToImmutableArray();
+        _history.Move( Capture( after, ct ) with
+        {
+            ReviewFlags = inverse
+        }, redo );
+        foreach ( var flag in previous.ReviewFlags )
+        {
+            current = flag.Reviewed ? current.Add( flag.Fingerprint ) : current.Remove( flag.Fingerprint );
+        }
+
+        if ( !current.SetEquals( Project.Reviewed ) )
+        {
+            Project.ReplaceReviewed( current );
+            Touch();
+        }
+        else
+        {
+            Changed?.Invoke( this, EventArgs.Empty );
+        }
+    }
+
+    /// <summary>Logical UTF-16 decision payloads also consume the retained-history budget.</summary>
+    private static long ReviewMetadataBytes( Snapshot snapshot ) => snapshot.Reviewed.Sum( fingerprint => ( long ) fingerprint.Length * sizeof( char ) ) +
+        snapshot.ReviewFlags.Sum( flag => ( long ) flag.Fingerprint.Length * sizeof( char ) + sizeof( bool ) );
 }

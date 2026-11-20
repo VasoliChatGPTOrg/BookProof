@@ -37,6 +37,27 @@ internal class StudioDialog : Window
         Classes = { large ? "studio-dialog-title-large" : "studio-dialog-title" }
     };
 
+    /// <summary>A themed grid with a heading section; the caller places its list, details and actions in later rows.</summary>
+    protected static Grid DialogContentGrid( string rows, IEnumerable<Control> heading )
+    {
+        var content = new Grid
+        {
+            RowDefinitions = StudioLayout.Rows( rows ),
+            Classes = { "studio-dialog-content" }
+        };
+        var section = new StackPanel
+        {
+            Classes = { "studio-dialog-form" }
+        };
+        foreach ( var control in heading )
+        {
+            section.Children.Add( control );
+        }
+
+        content.Children.Add( section );
+        return content;
+    }
+
     protected Button CancelButton()
     {
         var button = new Button

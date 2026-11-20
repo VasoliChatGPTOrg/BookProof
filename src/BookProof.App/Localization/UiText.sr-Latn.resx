@@ -4635,4 +4635,61 @@ Revizija: {1}</value>
   <data name="CorrectionUnchanged" xml:space="preserve">
     <value>Ispravka je jednaka Reviziji; knjiga nije promenjena.</value>
   </data>
+  <data name="BatchReview" xml:space="preserve">
+    <value>Grupni pregled</value>
+  </data>
+  <data name="AcceptVisibleInFile" xml:space="preserve">
+    <value>Prihvati vidljive promene u izabranoj datoteci…</value>
+  </data>
+  <data name="AcceptVisibleQueue" xml:space="preserve">
+    <value>Prihvati vidljive promene iz liste…</value>
+  </data>
+  <data name="ReviewBatchTitle" xml:space="preserve">
+    <value>Pregled grupnih odluka o Reviziji</value>
+  </data>
+  <data name="ReviewBatchFiles" xml:space="preserve">
+    <value>Datoteke u ovoj grupi</value>
+  </data>
+  <data name="AcceptPreviewedRevisionChanges" xml:space="preserve">
+    <value>Prihvati ove odluke o Reviziji</value>
+  </data>
+  <data name="ReviewBatchSelectedFile" xml:space="preserve">
+    <value>Opseg: vidljive promene vezane za {0}. Revizija se zadržava.</value>
+  </data>
+  <data name="ReviewBatchVisibleQueue" xml:space="preserve">
+    <value>Opseg: lista promena koje odgovaraju trenutnim filterima, u navedenim datotekama.</value>
+  </data>
+  <data name="ReviewBatchCounts" xml:space="preserve">
+    <value>Vidljive promene: {0}; nove odluke: {1}; već pregledane: {2}; datoteke: {3}; izostavljene promene: {4}.</value>
+  </data>
+  <data name="ReviewBatchFile" xml:space="preserve">
+    <value>{0} · vidljive promene: {1} · nove odluke: {2}</value>
+  </data>
+  <data name="ReviewBatchHelp" xml:space="preserve">
+    <value>Uključene su samo promene u navedenim datotekama koje odgovaraju trenutnim filterima liste. Ovaj opseg je nezavisan od prikazanog dela editora. Prihvatanje zadržava tekst Revizije i beleži odluke bez kopiranja izvornog sadržaja. Cela grupa ima jedan korak poništavanja potvrđene radnje; poništavanje vraća samo njene odluke i čuva kasnije odluke van grupe.</value>
+  </data>
+  <data name="ReviewBatchDrafts" xml:space="preserve">
+    <value>Izostavljeni nacrti izvora na čekanju: {0}. Poništavanje prati zajedničku politiku istorije nacrta i Revizije.</value>
+  </data>
+  <data name="ReviewBatchFilters" xml:space="preserve">
+    <value>Filter pregleda: {0}; pretraga: {1}; opseg teksta: {2}.</value>
+  </data>
+  <data name="ReviewBatchNoSearch" xml:space="preserve">
+    <value>bez pretrage</value>
+  </data>
+  <data name="ReviewBatchSelectFile" xml:space="preserve">
+    <value>Izaberite vidljivu promenu sa izvornom datotekom pre pregleda ovog opsega.</value>
+  </data>
+  <data name="ReviewBatchPendingCorrection" xml:space="preserve">
+    <value>Primenite ispravku na čekanju ili vratite njen tekst Revizije pre grupnog prihvatanja.</value>
+  </data>
+  <data name="ReviewBatchChanged" xml:space="preserve">
+    <value>Poređenje ili opseg grupe se promenio. Ponovo otvorite pregled grupe.</value>
+  </data>
+  <data name="ReviewBatchAccepted" xml:space="preserve">
+    <value>Zabeležene odluke o Reviziji: {0}; već pregledane: {1}. Jedno poništavanje vraća odluke grupe.</value>
+  </data>
+  <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
+    <value>Promene iz pregleda su već pregledane. Nije dodat novi korak poništavanja.</value>
+  </data>
 </root>

@@ -52,6 +52,8 @@ internal interface IStudioDialogs
 
     Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report );
 
+    Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request );
+
     /// <summary>Asks which recovery version to restore, whether to discard them all, or to decide at a later start.</summary>
     Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions );
 }

@@ -29,18 +29,11 @@ public sealed partial class EditingSession
             throw new InvalidOperationException( ErrorText.ThisChangeIsStaleCompareAgain );
         }
 
-        var before = Project.Before ?? throw new InvalidOperationException( ErrorText.ReviewNeedsBothBooks );
-        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
-        var version = ChangeVersion;
-        var original = BookRevision.Capture( before );
-        var revision = BookRevision.Capture( after );
-        var options = Project.Options;
-        var originalSnapshot = BookSnapshot.Capture( before, ct );
-        var snapshot = Capture( after, ct );
-        var prepared = await Task.Run( () => PrepareReviewAsync( originalSnapshot, snapshot.Book, options, change, action, correction ?? "", ct ), ct );
+        var context = CaptureReviewContext( ct );
+        var inputs = context.Inputs;
+        var prepared = await Task.Run( () => PrepareReviewAsync( inputs, change, action, correction ?? "", ct ), ct );
         ct.ThrowIfCancellationRequested();
-        if ( !original.MatchesCurrent( Project.Before ) || !revision.MatchesCurrent( Project.After ) ||
-            version != ChangeVersion || options != Project.Options || action != ChangeReviewAction.AcceptRevision && HasDrafts )
+        if ( !context.IsCurrent( this ) || action != ChangeReviewAction.AcceptRevision && HasDrafts )
         {
             throw new InvalidOperationException( ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
         }
@@ -53,20 +46,19 @@ public sealed partial class EditingSession
 
         if ( prepared.Revision is { } staged )
         {
-            CommitRevision( snapshot, staged );
+            CommitRevision( context.Checkpoint, staged );
         }
 
         return new( prepared.Revision is not null, decisionChanged );
     }
 
-    private static async Task<PreparedReview> PrepareReviewAsync( BookSnapshot original, BookSnapshot revision, CompareOptions options,
+    private static async Task<PreparedReview> PrepareReviewAsync( ReviewBooksSnapshot inputs,
         TextChange requested, ChangeReviewAction action, string correction, CancellationToken ct )
     {
-        var before = await original.RestoreAsync( ct ).ConfigureAwait( false );
-        var staged = await revision.RestoreAsync( ct ).ConfigureAwait( false );
-        var fresh = ComparisonEngine.Compare( before, staged, options, ct );
-        var selected = fresh.Changes.FirstOrDefault( change => change.Fingerprint == requested.Fingerprint )
-            ?? throw new InvalidOperationException( ErrorText.ThisChangeIsStaleCompareAgain );
+        var fresh = await RestoreReviewComparisonAsync( inputs, ct ).ConfigureAwait( false );
+        var targets = fresh.Changes.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
+        var selected = RequireReviewTarget( targets, requested.Fingerprint );
+        var staged = fresh.After.Book;
         if ( action == ChangeReviewAction.AcceptRevision )
             return new( selected, null );
         var replacement = action == ChangeReviewAction.RestoreOriginal ? selected.BeforeText : correction;

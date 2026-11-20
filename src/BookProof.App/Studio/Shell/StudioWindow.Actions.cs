@@ -230,6 +230,7 @@ public sealed partial class StudioWindow
             _reviewRefresh.Dispose();
             _changeTypesWork.Dispose();
             _reviewActions.Dispose();
+            _reviewBatches.Dispose();
             _analysis.Clear();
             CancelSourceWork();
             CancelFind();
