@@ -58,8 +58,8 @@ internal sealed partial class GuiSuite
             var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.UndoRevisionTransaction ) );
             Check( undo.IsEnabled && studio.Commands[ "undo" ].All( command => command.IsEnabled ) );
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            WaitForUi( () => buffer.Draft == source );
-            Check( studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == source );
+            Pump( studio.CommandTask );
+            Check( buffer.Draft == source && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == source );
             menu.Close();
             Execute( studio, "redo" );
             Check( buffer.Draft == source + "<!-- committed from source -->" );
