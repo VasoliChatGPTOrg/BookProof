@@ -71,7 +71,7 @@ internal sealed partial class CoreSuite
                 RemoveSoftHyphens = true,
                 Substitutions = [ new( "rn", "m" ) ]
             } );
-            var xml = XDocument.Parse( preview.After );
+            var xml = XDocument.Parse( preview.After, LoadOptions.PreserveWhitespace );
             Check( xml.Descendants().First( element => element.Name.LocalName == "p" ).Value == "č m pored & 😀",
                 "Unexpected corrected source: " + preview.After );
             Check( ListElement( xml, "accent" ).Value == "" && ListElement( xml, "ocr" ).Value == "m" );
