@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
             Cmd( "three-way", UiText.Label3Way, "three-way" ),
             CompareOptionsMenu() ),
         Group( UiText.Changes, IconCommand( "previous", UiText.Previous, "previous" ), IconCommand( "next", UiText.Next, "next" ) ),
-        Group( UiText.Review, Cmd( "accept", UiText.Accept, "accept" ), Cmd( "restore", UiText.RestoreOriginal, "restore" ), Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ),
+        Group( UiText.Review, Cmd( "accept", UiText.AcceptRevision, "accept" ), Cmd( "restore", UiText.RestoreOriginal, "restore" ), Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ),
         Group( UiText.Workspace, Cmd( "sync", UiText.SyncScrolling, "sync" ), Cmd( "mode-edit", UiText.ReturnToEditor, "edit" ) ) );
 
     private Control ViewRibbonTab() => RibbonTab( StudioRibbonTab.View,

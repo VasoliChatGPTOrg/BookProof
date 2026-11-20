@@ -6,11 +6,13 @@ using BookProof.App.Review.Overview;
 
 internal sealed partial class GuiSuite
 {
-    private StudioWindow ComparisonWorkspace()
+    private StudioWindow ComparisonWorkspace() => OpenComparison( Sample( "original.html" ), Sample( "revision.epub" ) );
+
+    private StudioWindow OpenComparison( Book original, Book revision )
     {
         var studio = OpenStudio();
-        Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
         Execute( studio, "view-code" );
         return studio;
     }

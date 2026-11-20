@@ -8,31 +8,31 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `3acc45fa74a7cfb6b944f565797357cb68cc9a49` passed the strict Release build,
-formatting, all 228 Core and 361 GUI checks, four packaging checks, 43 CI policy
-checks and the clone check in
-[run 395](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44799020286/job/136509807600).
-Checkpoints 161 and 171 are reconciled and 171 design issues are closed.
-`VasoliChatGPT` closed EDIT-13 (#24, reviewed language-scoped typography), EDIT-15
-(#25, view-only text guides), EDIT-16 (#26, shared history) and EDIT-17 (#27,
-consistent pending-draft state) with that tested descendant and published release.
-The later source `cf574c63deb158b2e7be918f3d7dca65fc913b73` passed the strict build,
-formatting, 238 Core and 373 GUI checks, packaging, CI policy and clone checks in
-[run 408](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44809926584/job/136544061728).
-It fixes projected source lines and DOM/CSS navigation using `InspectionSourceIndex`
-and preserves requested navigation during refresh. All seven distributions and four archive checksums are published as 0.3.0.408;
-the other runner owns closure of their feature issues.
-DIFF-08 (#30, assigned to `VasoliChatGPT`) adds the visible
-committed-hunk overview, both source tracks, filter/review state, bounded drawing
-and mouse/keyboard navigation through the existing selection owner. Six GUI
-regressions cover navigation, filters, invalid drafts, localization/themes and
-dense maps; GitHub verification is pending.
-DIFF-11 (#31, assigned to `VasoliChatGPT`) adds localized type evidence on change
-cards and a read-only filtered report for text, punctuation, possible omissions,
-paragraph/block structure, direct/declared styles, CSS sources and semantic
-roles/findings. Suggestions explicitly require review. Worker inputs are immutable
-book snapshots; evidence and validation share exact-source navigation with draft
-and stale-owner guards. Eight Core and five GUI regressions await GitHub verification.
+Source `1d64efa193098f804fd83c640f413f6d8c095ec8` passed the strict Release build,
+formatting, 238 Core and 379 GUI checks, four packaging checks, 43 CI policy checks
+and the clone check in
+[run 411](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44815039923/job/136561529484).
+All seven packages and four archive checksums are published as 0.3.0.411.
+Checkpoints 161 and 171 are reconciled; 172 design issues are closed and the next
+checkpoint is 181. `VasoliChatGPT` closed EDIT-13/15/16/17 (#24–#27) with run 395
+(`3acc45f`) and DIFF-08 (#30, navigable hunk overview) with run 411.
+
+DIFF-11 (#31, assigned to `VasoliChatGPT`) at `a7b761e` adds localized type evidence
+on change cards and a read-only filtered report for text, punctuation, possible
+omissions, paragraph/block structure, direct/declared styles, CSS sources and
+semantic roles/findings. Suggestions require review; workers use immutable book
+snapshots and exact-source navigation guards. Run 412 passed all 246 Core checks
+and 383 GUI checks, failing only the old location check's ordinal text lookup.
+`6db1aee` replaces that lookup with an explicit location role. Eight Core and five
+GUI regressions await a fully green descendant.
+
+REVIEW-05 (#34, assigned to `VasoliChatGPT`) adds explicit session-owned Accept,
+Restore and Apply actions, private worker staging, no-op handling and corrected
+Apply + Next behavior in the displayed filtered/grouped order. Five Core and four
+GUI regressions await GitHub verification. The earlier `cf574c6` source-line and
+DOM/CSS navigation corrections remain verified in run 411. Other runners own
+closure of their assigned issues.
+
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with
@@ -54,9 +54,9 @@ checklist of what to inspect on the first day of every month; run it by hand at
 a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
-[BookProof 0.3.0.408](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.408)
+[BookProof 0.3.0.411](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.411)
 is the last confirmed complete publication, with seven packages and four archive
-checksums for `cf574c6`. Check
+checksums for `1d64efa`. Check
 tests and the final release job separately for each new source commit.
 The monthly quality workflow was dispatched for this checkpoint in
 [run 44808175054](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44808175054).

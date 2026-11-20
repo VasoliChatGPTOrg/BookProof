@@ -1,0 +1,148 @@
+internal sealed partial class CoreSuite
+{
+    private static async Task<( EditingSession Session, Comparison Comparison )> ReviewFixture()
+    {
+        var before = await ChapterBook( ( "chapter.xhtml", "<p>Alpha baseline omega</p>" ) );
+        var after = await ChapterBook( ( "chapter.xhtml", "<p>Alpha revised omega</p>" ) );
+        var session = new EditingSession( new ReviewProject
+        {
+            Before = before,
+            After = after
+        } );
+        return ( session, ComparisonEngine.Compare( before, after, session.Project.Options ) );
+    }
+
+    private async Task ReviewActions()
+    {
+        await Test( "Accept Revision records an idempotent decision without applying drafts or changing either book",
+            async () =>
+        {
+            var ( session, comparison ) = await ReviewFixture();
+            var original = session.Project.Before!;
+            var revision = session.Project.After!;
+            var originalSource = original.GetDocumentSource( "chapter.xhtml" );
+            var revisionSource = revision.GetDocumentSource( "chapter.xhtml" );
+            var buffer = session.Open( BookSide.Revision, "chapter.xhtml" );
+            session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var draft = buffer.Draft;
+            var change = comparison.Changes.Single();
+            var result = await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.AcceptRevision, "unapplied correction" );
+            Check( result is { ContentChanged: false, DecisionChanged: true }, "Accept did not record a review-only decision" );
+            Check( session.Project.Reviewed.Contains( change.Fingerprint ), "Accept did not retain the selected decision" );
+            Check( ReferenceEquals( revision, session.Project.After ) && revision.GetDocumentSource( "chapter.xhtml" ) == revisionSource, "Accept replaced Revision content" );
+            Check( original.GetDocumentSource( "chapter.xhtml" ) == originalSource, "Accept changed Original content" );
+            Check( buffer.Draft == draft && buffer.Error is not null, "Accept applied or discarded the invalid draft" );
+            var version = session.ChangeVersion;
+            var again = await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.AcceptRevision );
+            Check( !again.DecisionChanged && session.ChangeVersion == version, "Accepting an existing decision created another mutation" );
+            Check( !session.CanUndo, "A review-only decision created a content transaction" );
+        } );
+
+        await Test( "Restore Original takes the validated baseline hunk ignores correction text and undoes atomically",
+            async () =>
+        {
+            var ( session, comparison ) = await ReviewFixture();
+            var revisionSource = session.Project.After!.GetDocumentSource( "chapter.xhtml" );
+            var original = session.Project.Before!;
+            var originalBytes = original.OriginalContent;
+            var assets = session.Project.After.Resources.Where( pair => pair.Key != "chapter.xhtml" ).ToArray();
+            var result = await session.ReviewChangeAsync( comparison, comparison.Changes.Single(), ChangeReviewAction.RestoreOriginal, "wrong correction" );
+            Check( result is { ContentChanged: true, DecisionChanged: false }, "Restore did not create exactly a content edit" );
+            Check( TextProjection.Build( session.Project.After!, session.Project.Options ).Text == comparison.Before.Text, "Restore did not use the exact baseline hunk text" );
+            Check( assets.All( pair => session.Project.After!.Resources[ pair.Key ].SequenceEqual( pair.Value ) ), "Restore changed unrelated package resources" );
+            Check( original.OriginalContent.SequenceEqual( originalBytes ), "Restore changed Original bytes" );
+            await session.UndoAsync();
+            Check( session.Project.After!.GetDocumentSource( "chapter.xhtml" ) == revisionSource, "One Undo did not restore the preceding Revision source" );
+            Check( !session.CanUndo, "One Restore created multiple transactions" );
+        } );
+
+        await Test( "An unchanged correction creates no transaction while a changed correction preserves surrounding text",
+            async () =>
+        {
+            var ( session, comparison ) = await ReviewFixture();
+            var change = comparison.Changes.Single();
+            var revision = session.Project.After;
+            var version = session.ChangeVersion;
+            var unchanged = await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, change.AfterText );
+            Check( !unchanged.ContentChanged && !unchanged.DecisionChanged, "An unchanged correction reported a mutation" );
+            Check( ReferenceEquals( revision, session.Project.After ) && session.ChangeVersion == version && !session.CanUndo, "An unchanged correction replaced source or history" );
+            await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, "corrected" );
+            var text = TextProjection.Build( session.Project.After!, session.Project.Options ).Text;
+            Check( text == comparison.After.Text.Replace( change.AfterText, "corrected", StringComparison.Ordinal ), "Correction changed text outside the hunk" );
+            Check( session.CanUndo && session.Project.Reviewed.Count == 0, "Applying a correction silently accepted the remaining difference" );
+        } );
+
+        await Test( "Stale or forged review requests cannot change the current book decisions or Undo history",
+            async () =>
+        {
+            var ( session, comparison ) = await ReviewFixture();
+            var change = comparison.Changes.Single();
+            foreach ( var action in Enum.GetValues<ChangeReviewAction>() )
+            {
+                var refused = false;
+                try
+                {
+                    await session.ReviewChangeAsync( comparison, change with
+                    {
+                        BeforeText = "forged"
+                    }, action, "replacement" );
+                }
+                catch ( InvalidOperationException )
+                {
+                    refused = true;
+                }
+
+                Check( refused && !session.CanUndo && session.Project.Reviewed.Count == 0, "A forged request mutated review state" );
+            }
+
+            var book = session.Project.After!;
+            book.Documents.Single().Edit( dom => dom.Body!.TextContent = "Newer content" );
+            var current = book.GetDocumentSource( "chapter.xhtml" );
+            try
+            {
+                await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.RestoreOriginal );
+                Check( false, "An obsolete hunk was restored" );
+            }
+            catch ( InvalidOperationException )
+            {
+            }
+
+            Check( book.GetDocumentSource( "chapter.xhtml" ) == current && !session.CanUndo, "A stale hunk replaced the newer book" );
+        } );
+
+        await Test( "Cancelled review actions and pending drafts refuse content changes without partial history",
+            async () =>
+        {
+            var ( session, comparison ) = await ReviewFixture();
+            var revision = session.Project.After;
+            using var cancellation = new CancellationTokenSource();
+            cancellation.Cancel();
+            foreach ( var action in Enum.GetValues<ChangeReviewAction>() )
+            {
+                try
+                {
+                    await session.ReviewChangeAsync( comparison, comparison.Changes.Single(), action, "replacement", cancellation.Token );
+                    Check( false, "A cancelled review action completed" );
+                }
+                catch ( OperationCanceledException )
+                {
+                }
+            }
+
+            var buffer = session.Open( BookSide.Revision, "chapter.xhtml" );
+            session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var draft = buffer.Draft;
+            try
+            {
+                await session.ReviewChangeAsync( comparison, comparison.Changes.Single(), ChangeReviewAction.RestoreOriginal );
+                Check( false, "Restore accepted an unresolved source draft" );
+            }
+            catch ( InvalidOperationException )
+            {
+            }
+
+            Check( ReferenceEquals( revision, session.Project.After ) && !session.CanUndo && session.Project.Reviewed.Count == 0, "A refused action changed committed state" );
+            Check( buffer.Draft == draft, "A refused action changed the draft" );
+        } );
+    }
+}

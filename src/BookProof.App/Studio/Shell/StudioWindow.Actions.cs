@@ -229,6 +229,7 @@ public sealed partial class StudioWindow
             _inputReplacement.Dispose();
             _reviewRefresh.Dispose();
             _changeTypesWork.Dispose();
+            _reviewActions.Dispose();
             _analysis.Clear();
             CancelSourceWork();
             CancelFind();

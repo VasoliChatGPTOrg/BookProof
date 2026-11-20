@@ -1055,4 +1055,7 @@ AFTER
   <data name="TheFilesChangedBeforeTheOperationWasApplied" xml:space="preserve">
     <value>The book's files changed before the operation was applied. Try again.</value>
   </data>
+  <data name="ReviewNeedsBothBooks" xml:space="preserve">
+    <value>Open an Original and Revision before reviewing a change.</value>
+  </data>
 </root>

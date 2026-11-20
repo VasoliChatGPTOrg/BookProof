@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
         {
             Text = Mockup ? Preview.RevisionSnippet : ""
         } ) ), 1, 1 );
-        var actions = Row( Cmd( "restore", UiText.RestoreFromOriginal, "restore" ),
+        var actions = Row( Cmd( "restore", UiText.RestoreOriginal, "restore" ),
             Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ),
             Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) );
         actions.VerticalAlignment = VerticalAlignment.Bottom;
@@ -109,10 +109,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void UpdateComparisonFreshness() => _changesPanel.ShowCurrency( _liveComparison?.Changes.Count ?? 0,
-        Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Modified ),
-        _liveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
-        CurrentDraftReview );
+    private void UpdateComparisonFreshness()
+    {
+        _changesPanel.ShowCurrency( _liveComparison?.Changes.Count ?? 0,
+            Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Modified ),
+            _liveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
+            CurrentDraftReview );
+        UpdateReviewCommandAvailability();
+    }
 
     private void UpdateLiveCorrection()
     {
@@ -135,13 +139,7 @@ public sealed partial class StudioWindow
             button.Content = Row( Glyph( "reviewed" ), Text( label ) );
             Describe( button, label );
         }
-        foreach ( var id in new[] { "accept", "reviewed", "restore", "apply-next" } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = _liveChange is not null;
-            }
-        }
+        UpdateReviewCommandAvailability();
 
         var list = _changesPanel.Results;
         foreach ( var id in new[] { "previous", "next" } )
@@ -296,36 +294,18 @@ public sealed partial class StudioWindow
         DescribeMergeDirections();
         _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
-        _commandRouter.Register( [ "accept", "reviewed" ],
-            id =>
+        RegisterReviewActionCommands();
+        _commandRouter.Register( "reviewed",
+            () =>
         {
-            if ( _liveChange is not null )
-            {
-                Session.MarkReviewed( _liveChange, id == "accept" || !Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) );
-                FilterLiveChanges();
-                UpdateLiveCorrection();
-                SaveLabel.Text = UiText.Unsaved;
-            }
-        },
-            _ => VisibleChangeUnavailable() );
-        _commandRouter.Register( [ "restore", "apply-next" ],
-            async id =>
-        {
-            if ( _liveChange is null || _liveComparison is null )
-                return;
-            var replacement = id == "restore" ? _liveChange.BeforeText : _afterChangeControl.Text ?? "";
-            var originalAnchor = _liveChange.BeforeStart;
-            await Session.ReplaceChangeAsync( _liveComparison, _liveChange, replacement );
-            await RefreshLiveAsync();
             if ( _liveChange is null )
-            {
-                var queue = _changesPanel.Results;
-                var items = queue.Items.OfType<TextChange>().ToArray();
-                queue.SelectedItem = items.Where( c => c.BeforeStart >= originalAnchor ).OrderBy( c => c.BeforeStart ).FirstOrDefault() ?? items.LastOrDefault();
-                await SelectedChangeTask;
-            }
+                return;
+            Session.MarkReviewed( _liveChange, !Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) );
+            FilterLiveChanges();
+            UpdateLiveCorrection();
+            UpdateFileCommands();
         },
-            _ => VisibleChangeUnavailable() );
+            VisibleChangeUnavailable );
         _commandRouter.Register( "validation",
             async () =>
         {

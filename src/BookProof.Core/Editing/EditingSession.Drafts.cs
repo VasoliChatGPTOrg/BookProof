@@ -62,41 +62,8 @@ public sealed partial class EditingSession
         } );
     }
 
-    public async Task ReplaceChangeAsync( Comparison comparison, TextChange change, string replacement, CancellationToken ct = default )
-    {
-        if ( HasDrafts )
-        {
-            throw new InvalidOperationException( ErrorText.ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences );
-        }
-
-        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
-        var version = ChangeVersion;
-        var original = BookRevision.Capture( Project.Before );
-        var options = Project.Options;
-        var revision = BookRevision.Capture( after );
-        var snapshot = Capture( after, ct );
-        var staged = await snapshot.Book.RestoreAsync( ct );
-        var fresh = ComparisonEngine.Compare( original.Book!, staged, options, ct );
-        var selected = fresh.Changes.FirstOrDefault( c => c.Fingerprint == change.Fingerprint )
-            ?? throw new InvalidOperationException( ErrorText.ThisChangeIsStaleCompareAgain );
-        TextEditor.Replace( fresh.After, selected.AfterStart, selected.AfterLength, replacement );
-        if ( staged.IsEpub )
-        {
-            foreach ( var document in staged.AllDocuments.Where( d => d.Dirty ) )
-            {
-                SourceBuffer.ValidateXhtml( document.Serialize() );
-            }
-        }
-
-        ct.ThrowIfCancellationRequested();
-        if ( !revision.MatchesCurrent( Project.After ) || !original.MatchesCurrent( Project.Before ) ||
-            options != Project.Options || version != ChangeVersion || HasDrafts )
-        {
-            throw new InvalidOperationException( ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
-        }
-
-        CommitRevision( snapshot, staged );
-    }
+    public Task ReplaceChangeAsync( Comparison comparison, TextChange change, string replacement, CancellationToken ct = default )
+        => ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, replacement, ct );
 
     /// <summary>Records the undo snapshot, makes the staged book the revision, clears review marks and refreshes clean buffers.</summary>
     private void CommitRevision( Snapshot snapshot, Book staged, Action? acceptCommittedBuffers = null )

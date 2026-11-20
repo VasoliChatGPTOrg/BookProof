@@ -1055,4 +1055,7 @@ POSLE
   <data name="TheFilesChangedBeforeTheOperationWasApplied" xml:space="preserve">
     <value>Datoteke knjige su se promenile pre nego što je operacija primenjena. Pokušajte ponovo.</value>
   </data>
+  <data name="ReviewNeedsBothBooks" xml:space="preserve">
+    <value>Otvorite Original i Reviziju pre pregleda promene.</value>
+  </data>
 </root>

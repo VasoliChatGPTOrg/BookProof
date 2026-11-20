@@ -130,14 +130,7 @@ internal sealed partial class GuiSuite
         Test( "File grouping and review filters retain a visible change and search full resource paths",
             () =>
         {
-            var original = NavigationBook();
-            var revision = Task.Run( async () =>
-                    {
-                        var book = NavigationBook();
-                        await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "OCR mistake" ) );
-                        await book.ReplaceDocumentSourceAsync( "second.xhtml", book.GetDocumentSource( "second.xhtml" ).Replace( "Paragraph 20:", "Paragraph twenty:" ) );
-                        return book;
-                    } ).GetAwaiter().GetResult();
+            var ( original, revision ) = ReviewBooks();
             var bytes = Snapshot( original );
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
@@ -180,14 +173,7 @@ internal sealed partial class GuiSuite
         Test( "Comparison update retains the original change anchor marks pending drafts and clears resolved selection",
             () =>
         {
-            var original = NavigationBook();
-            var revision = Task.Run( async () =>
-                    {
-                        var book = NavigationBook();
-                        await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "OCR mistake" ) );
-                        await book.ReplaceDocumentSourceAsync( "second.xhtml", book.GetDocumentSource( "second.xhtml" ).Replace( "Paragraph 20:", "Paragraph twenty:" ) );
-                        return book;
-                    } ).GetAwaiter().GetResult();
+            var ( original, revision ) = ReviewBooks();
             var bytes = Snapshot( original );
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );

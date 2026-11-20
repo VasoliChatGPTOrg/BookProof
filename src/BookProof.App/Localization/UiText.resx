@@ -4611,4 +4611,28 @@ Revision: {1}</value>
   <data name="ChangeEvidenceInlineSemantics" xml:space="preserve">
     <value>Semantic tags, language, roles or link targets differ in matched text. Their correspondence and significance require review.</value>
   </data>
+  <data name="AcceptRevision" xml:space="preserve">
+    <value>Accept Revision</value>
+  </data>
+  <data name="AcceptSelectedRevision" xml:space="preserve">
+    <value>Accept Revision for the selected change</value>
+  </data>
+  <data name="ProcessingReviewAction" xml:space="preserve">
+    <value>Processing the selected review action…</value>
+  </data>
+  <data name="RevisionAccepted" xml:space="preserve">
+    <value>Revision retained; the review decision is recorded.</value>
+  </data>
+  <data name="RevisionAlreadyReviewed" xml:space="preserve">
+    <value>This Revision change is already reviewed.</value>
+  </data>
+  <data name="OriginalTextRestored" xml:space="preserve">
+    <value>The Original hunk text was restored to Revision.</value>
+  </data>
+  <data name="CorrectionApplied" xml:space="preserve">
+    <value>The correction was applied to Revision.</value>
+  </data>
+  <data name="CorrectionUnchanged" xml:space="preserve">
+    <value>The correction matches Revision; the book is unchanged.</value>
+  </data>
 </root>
