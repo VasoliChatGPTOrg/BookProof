@@ -9,7 +9,7 @@ internal sealed partial class CoreSuite
         await Test( "Footnote creation keeps exact surrounding source and preceding drafts as separate Undo checkpoints and exports reciprocal links",
             async () =>
         {
-            var session = await SourceSession();
+            var session = await NoteSession();
             var original = await Sample( "original.html" );
             session.SetBook( BookSide.Original, original );
             var originalBytes = original.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
@@ -200,10 +200,21 @@ internal sealed partial class CoreSuite
         } );
     }
 
-    private async Task<EditingSession> NoteSession( string markup )
+    private async Task<EditingSession> NoteSession( string? markup = null )
     {
         var session = await SourceSession();
-        await session.Project.After!.ReplaceDocumentSourceAsync( "book.xhtml", NoteSource( markup ) );
+        var book = session.Project.After!;
+        var package = XDocument.Parse( Book.Decode( book.Resources[ book.PackagePath! ] ) );
+        var manifest = package.Descendants().Single( element => element.Name.LocalName == "manifest" );
+        manifest.Add( new XElement( manifest.Name.Namespace + "item", new XAttribute( "id", "note-fixture" ),
+            new XAttribute( "href", "chapters/next.xhtml" ), new XAttribute( "media-type", "application/xhtml+xml" ) ) );
+        book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
+        var registered = await Book.LoadBytesAsync( "notes.epub", await book.ExportBytesAsync() );
+        session.SetBook( BookSide.Revision, registered );
+        if ( markup is not null )
+        {
+            await registered.ReplaceDocumentSourceAsync( "book.xhtml", NoteSource( markup ) );
+        }
         return session;
     }
 
