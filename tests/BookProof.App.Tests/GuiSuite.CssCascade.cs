@@ -22,11 +22,14 @@ internal sealed partial class GuiSuite
             var label = ( ( TextBlock ) link.Content! ).Text!;
             Check( label == UiText.Format( UiText.CssDeclarationApplied, "p", "line-height: 1.5", "book.xhtml", 1 ), "The applied rule and its location were not shown: " + label );
 
+            // The rule is in the document head, which only Code shows.
+            Execute( studio, "view-code" );
+            code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             code.Select( 0, 0 );
             link.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CssSourceTask );
             Dispatcher.UIThread.RunJobs();
-            Check( code.CaretOffset == code.Text.IndexOf( "p{line-height", StringComparison.Ordinal ), "The rule link did not open the rule in its source" );
+            Check( code.CaretOffset == code.Text.IndexOf( "p{line-height", StringComparison.Ordinal ), $"The rule link did not open the rule in its source: caret {code.CaretOffset}" );
             studio.CloseTestSession();
         } );
     }
