@@ -1,7 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Input;
-using Avalonia.VisualTree;
 
 namespace BookProof.App.Review.Overview;
 
@@ -26,6 +25,7 @@ internal sealed partial class ChangeOverview : Control
 
     private readonly Action<TextChange> _navigate;
     private int _selected = - 1;
+    private bool _attached;
 
     internal ChangeOverviewData Data { get; private set; } = ChangeOverviewData.Empty;
     internal int BandsDrawn { get; private set; }
@@ -36,6 +36,8 @@ internal sealed partial class ChangeOverview : Control
         Focusable = true;
         ClipToBounds = true;
         Cursor = new Cursor( StandardCursorType.Hand );
+        AttachedToVisualTree += ( _, _ ) => _attached = true;
+        DetachedFromVisualTree += ( _, _ ) => _attached = false;
         AutomationProperties.SetHelpText( this, UiText.ChangeOverviewHelp );
         Select( null, UiText.ChangeOverviewEmpty );
     }
@@ -109,13 +111,16 @@ internal sealed partial class ChangeOverview : Control
     private void DrawTrack( DrawingContext context, ImmutableArray<OverviewBand> bands, IBrush? ink, double width, double center, double height )
     {
         var edge = OutlineInk is null ? null : new Pen( OutlineInk, 1 );
-        context.DrawLine( edge, new( EdgeInset, center ), new( EdgeInset + width, center ) );
+        if ( edge is not null )
+        {
+            context.DrawLine( edge, new( EdgeInset, center ), new( EdgeInset + width, center ) );
+        }
         var outline = ink is null ? null : new Pen( ink, 1 );
         foreach ( var band in bands )
         {
             var mark = Mark( band.Start, band.End, width, center, height );
             context.DrawRectangle( band.Anchor ? null : ink, outline, mark );
-            if ( band.Reviewed )
+            if ( band.Reviewed && edge is not null )
             {
                 context.DrawLine( edge, mark.BottomLeft, mark.TopRight );
             }
@@ -133,7 +138,7 @@ internal sealed partial class ChangeOverview : Control
     protected override void OnPointerPressed( PointerPressedEventArgs e )
     {
         base.OnPointerPressed( e );
-        if ( !IsEffectivelyEnabled || this.GetVisualRoot() is null || !e.GetCurrentPoint( this ).Properties.IsLeftButtonPressed )
+        if ( !IsEffectivelyEnabled || !_attached || !e.GetCurrentPoint( this ).Properties.IsLeftButtonPressed )
             return;
         var point = e.GetPosition( this );
         var position = Math.Clamp( ( point.X - EdgeInset ) / Math.Max( 1, Bounds.Width - EdgeInset * 2 ), 0, 1 );
@@ -147,7 +152,7 @@ internal sealed partial class ChangeOverview : Control
     protected override void OnKeyDown( KeyEventArgs e )
     {
         base.OnKeyDown( e );
-        if ( !IsEffectivelyEnabled || this.GetVisualRoot() is null || Data.Entries.Length == 0 || e.KeyModifiers != KeyModifiers.None )
+        if ( !IsEffectivelyEnabled || !_attached || Data.Entries.Length == 0 || e.KeyModifiers != KeyModifiers.None )
             return;
         var index = e.Key switch
         {

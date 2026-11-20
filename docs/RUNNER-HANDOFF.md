@@ -20,8 +20,8 @@ The later source `cf574c63deb158b2e7be918f3d7dca65fc913b73` passed the strict bu
 formatting, 238 Core and 373 GUI checks, packaging, CI policy and clone checks in
 [run 408](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44809926584/job/136544061728).
 It fixes projected source lines and DOM/CSS navigation using `InspectionSourceIndex`
-and preserves requested navigation during refresh. Release packaging is still
-pending; the other runner owns closure of their feature issues.
+and preserves requested navigation during refresh. All seven distributions and four archive checksums are published as 0.3.0.408;
+the other runner owns closure of their feature issues.
 DIFF-08 (#30, assigned to `VasoliChatGPT`) adds the visible
 committed-hunk overview, both source tracks, filter/review state, bounded drawing
 and mouse/keyboard navigation through the existing selection owner. Six GUI
@@ -42,15 +42,15 @@ await verification. Book structure commands live in `Studio/Structure`, package 
 through `PackageDocument`, and Metadata, Contents, Attributes and file name dialogs share
 `StudioDialog.ScrollingForm`.
 Technical debt is tracked as `technical-debt` issues in the
-[code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
-sign-off. The *Open code quality review* workflow opens a review issue with the
+[code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); TD-12 needs a person's visual sign-off, and TD-18–TD-22 record the
+remaining ownership, error handling, repeated layout, long routine and test fixture findings. The *Open code quality review* workflow opens a review issue with the
 checklist of what to inspect on the first day of every month; run it by hand at
 a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
-[BookProof 0.3.0.395](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.395)
+[BookProof 0.3.0.408](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.408)
 is the last confirmed complete publication, with seven packages and four archive
-checksums for `3acc45f`. Check
+checksums for `cf574c6`. Check
 tests and the final release job separately for each new source commit.
 The monthly quality workflow was dispatched for this checkpoint in
 [run 44808175054](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44808175054).

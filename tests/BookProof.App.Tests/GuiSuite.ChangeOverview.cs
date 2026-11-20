@@ -34,7 +34,7 @@ internal sealed partial class GuiSuite
             OverviewKey( map, Key.End );
             Pump( studio.SelectedChangeTask );
             var last = map.Data.Entries[ ^ 1 ].Change;
-            Check( list.SelectedItem == last, "End did not select the last visible change" );
+            Check( ReferenceEquals( list.SelectedItem, last ), "End did not select the last visible change" );
             Check( Find<TextBox>( studio, "StudioAfterChange" ).Text == last.AfterText, "The overview bypassed the correction selection" );
             var before = studio.SelectedChangeTask;
             OverviewKey( map, Key.Enter );
@@ -42,10 +42,10 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             OverviewKey( map, Key.Home );
             Pump( studio.SelectedChangeTask );
-            Check( list.SelectedItem == map.Data.Entries[ 0 ].Change, "Home did not select the first visible change" );
+            Check( ReferenceEquals( list.SelectedItem, map.Data.Entries[ 0 ].Change ), "Home did not select the first visible change" );
             OverviewKey( map, Key.Right );
             Pump( studio.SelectedChangeTask );
-            Check( list.SelectedItem == map.Data.Entries[ 1 ].Change, "Arrow navigation skipped a visible change" );
+            Check( ReferenceEquals( list.SelectedItem, map.Data.Entries[ 1 ].Change ), "Arrow navigation skipped a visible change" );
             Check( map.IsKeyboardFocusWithin, "Change navigation took keyboard focus away from the overview" );
             studio.CloseTestSession();
         } );
@@ -64,7 +64,7 @@ internal sealed partial class GuiSuite
                 studio.MouseDown( point, MouseButton.Left );
                 studio.MouseUp( point, MouseButton.Left );
                 Pump( studio.SelectedChangeTask );
-                Check( list.SelectedItem == entry.Change, "A track selected the wrong hunk" );
+                Check( ReferenceEquals( list.SelectedItem, entry.Change ), "A track selected the wrong hunk" );
                 var peer = ControlAutomationPeer.CreatePeerForElement( map )!;
                 Check( peer.GetName().Contains( "Original:" ) && peer.GetName().Contains( "Revision:" ), "The overview hid a source location from assistive technology" );
                 Check( peer.GetHelpText().Contains( "Arrow keys" ), "The overview did not explain keyboard navigation" );
@@ -90,7 +90,7 @@ internal sealed partial class GuiSuite
             Check( map.Data.Entries.Select( entry => entry.Change ).ToHashSet().SetEquals( list.Items.OfType<TextChange>() ), "The map and filtered queue disagreed" );
             OverviewKey( map, Key.End );
             Pump( studio.SelectedChangeTask );
-            Check( list.SelectedItem != reviewed, "Keyboard navigation selected a hidden reviewed hunk" );
+            Check( !ReferenceEquals( list.SelectedItem, reviewed ), "Keyboard navigation selected a hidden reviewed hunk" );
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
             Check( map.Data.Entries is [ { Reviewed: true } ], "The reviewed filter did not reduce the map" );

@@ -53,9 +53,10 @@ internal sealed class ChangesPanel : ToolPanel
         {
             Results.ItemTemplate = new FuncDataTemplate<TextChange>( ( change, _ ) => RenderRow( change ) );
         }
-        _overview = new( names, change =>
+        _overview = new( names,
+            change =>
         {
-            if ( Results.SelectedItem == change )
+            if ( ReferenceEquals( Results.SelectedItem, change ) )
             {
                 OverviewInvoked?.Invoke();
             }
