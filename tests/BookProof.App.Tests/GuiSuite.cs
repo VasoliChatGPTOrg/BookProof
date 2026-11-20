@@ -83,6 +83,7 @@ internal sealed partial class GuiSuite : IDisposable
         RecoveryChecks();
         DraftCommitChecks();
         ValidationProfileChecks();
+        InertPreviewChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
         return failed == 0 ? 0 : 1;
     }
