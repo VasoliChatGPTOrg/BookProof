@@ -1,4 +1,5 @@
 using Avalonia.Media.Imaging;
+using Avalonia.Input.Platform;
 
 internal sealed partial class GuiSuite
 {
