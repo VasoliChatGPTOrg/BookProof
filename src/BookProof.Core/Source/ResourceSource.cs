@@ -1,5 +1,6 @@
 using System.Xml;
 using System.Xml.Linq;
+using AngleSharp.Css.Dom.Events;
 using AngleSharp.Css.Parser;
 
 namespace BookProof.Core;
@@ -44,9 +45,9 @@ internal static class ResourceSource
             IsIncludingUnknownDeclarations = true,
             IsIncludingUnknownRules = true
         } );
-        parser.Error += ( _, error ) =>
+        parser.Error += ( _, args ) =>
         {
-            if ( diagnostic is not null || error.Code is CssParseError.UnknownAtRule or CssParseError.UnknownDeclarationName or CssParseError.InvalidValue )
+            if ( diagnostic is not null || args is not CssErrorEvent error || error.Code is CssParseError.UnknownAtRule or CssParseError.UnknownDeclarationName or CssParseError.InvalidValue )
                 return;
             diagnostic = SourceDiagnostic.At( source, error.Position.Line, error.Position.Column, ErrorText.CssSyntaxRule, ErrorText.InvalidCssSyntax );
         };
