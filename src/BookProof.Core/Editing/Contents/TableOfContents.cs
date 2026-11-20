@@ -146,7 +146,8 @@ public static class TableOfContents
     /// <summary>The toc nav's top-level list and its entries in document order.</summary>
     private static ( SourceElement List, ImmutableArray<SourceEntry> Entries ) Parse( string source )
     {
-        var elements = SourceXml.Read( source ).Where( element => element.Namespace == XmlNamespaces.Xhtml ).ToArray();
+        // The reader yields an element when it closes; entries are listed in document order.
+        var elements = SourceXml.Read( source ).Where( element => element.Namespace == XmlNamespaces.Xhtml ).OrderBy( element => element.Start ).ToArray();
         var nav = elements.FirstOrDefault( element => element.Local == HtmlTags.Nav && NoteSemantics.HasType( element.Types, TocType ) )
             ?? throw new InvalidDataException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
         var list = elements.FirstOrDefault( element => element.Local == HtmlTags.OrderedList && element.Depth == nav.Depth + 1 && Inside( element, nav ) && !element.Empty )
@@ -176,21 +177,23 @@ public static class TableOfContents
         var current = - 1;
         foreach ( var entry in entries )
         {
-            if ( current >= 0 && entry.Depth > current )
+            // A level that an existing table already skipped is written one level deeper, so the list stays well formed.
+            var depth = Math.Clamp( entry.Depth, 0, current + 1 );
+            if ( current >= 0 && depth > current )
             {
                 markup.Append( Line( current ) ).Append( IndentUnit ).Append( '<' ).Append( HtmlTags.OrderedList ).Append( '>' );
             }
             else if ( current >= 0 )
             {
                 markup.Append( "</" ).Append( HtmlTags.ListItem ).Append( '>' );
-                for ( ; current > entry.Depth; current -- )
+                for ( ; current > depth; current -- )
                 {
                     markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
                 }
             }
 
-            markup.Append( Line( entry.Depth ) ).Append( Item( source, entry, entry.Origin is { } origin && origin < original.Length ? original[ origin ] : null ) );
-            current = entry.Depth;
+            markup.Append( Line( depth ) ).Append( Item( source, entry, entry.Origin is { } origin && origin < original.Length ? original[ origin ] : null ) );
+            current = depth;
         }
 
         if ( current >= 0 )
