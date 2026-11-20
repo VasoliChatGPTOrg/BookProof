@@ -214,6 +214,7 @@ public sealed partial class StudioWindow
             editor.Bind( TextEditor.LineNumbersForegroundProperty, this.GetResourceObservable( "Studio.Muted" ) ),
             editor.Bind( TextEditor.SearchResultsBrushProperty, this.GetResourceObservable( "Studio.Editor.Search" ) ),
             editor.TextArea.TextView.Bind( TextView.LinkTextForegroundBrushProperty, this.GetResourceObservable( "Studio.Syntax.Keyword" ) ),
+            editor.TextArea.TextView.Bind( TextView.NonPrintableCharacterBrushProperty, this.GetResourceObservable( "Studio.Muted" ) ),
             editor.TextArea.Bind( TextArea.BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
             editor.TextArea.Bind( TextArea.ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
             editor.TextArea.Bind( TextArea.CaretBrushProperty, this.GetResourceObservable( "Studio.Editor.Caret" ) ),

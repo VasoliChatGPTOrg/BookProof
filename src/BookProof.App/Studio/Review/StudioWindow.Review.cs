@@ -143,6 +143,8 @@ public sealed partial class StudioWindow
         }
 
         ShowCommandToggle( "ruler", State.ShowRuler );
+        ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
+        ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
         UpdateRenderedLayoutCommands();
         UpdateEditorViewCommands();
     }
@@ -153,6 +155,8 @@ public sealed partial class StudioWindow
         .. InlineCommandIds,
         .. CharacterFormattingCommandIds,
         .. TypographyCommandIds,
+        "formatting-marks",
+        "whitespace",
         .. ListCommandIds,
         "insert-link",
         "insert-image",

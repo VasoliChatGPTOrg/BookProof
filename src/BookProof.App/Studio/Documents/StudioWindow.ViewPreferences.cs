@@ -147,6 +147,7 @@ public sealed partial class StudioWindow
         },
             () => !HtmlSourceSelected || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null );
         _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ), BookViewUnavailable );
+        _commandRouter.Register( [ "formatting-marks", "whitespace" ], ToggleEditingGuideAsync, _ => BookViewUnavailable() );
         _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ), BookViewUnavailable );
         _commandRouter.Register( "split-scroll-link", ToggleSplitScrolling, SplitScrollingUnavailable );
         _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ) );

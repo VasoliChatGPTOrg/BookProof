@@ -157,6 +157,8 @@ public sealed partial class WorkspaceState
     public SyncPanes EffectiveSyncGroup => SyncGroup ?? ( FollowPdf ? SyncPanes.All : SyncPanes.Books );
 
     public bool ShowRuler { get; set; }
+    public bool ShowFormattingMarks { get; set; }
+    public bool ShowWhitespace { get; set; }
     public bool DarkPaper { get; set; }
     public bool RibbonCollapsed { get; set; }
     public StudioRibbonTab RibbonTab { get; set; } = StudioRibbonTab.Compare;

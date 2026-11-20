@@ -20,6 +20,7 @@ global using BookProof.App.Diagnostics;
 global using BookProof.App.Search;
 global using BookProof.App.Workspace;
 global using BookProof.App.Documents;
+global using BookProof.App.Documents.Guides;
 global using BookProof.App.Documents.Virtualization;
 global using BookProof.App.Editing;
 global using BookProof.App.Dialogs;

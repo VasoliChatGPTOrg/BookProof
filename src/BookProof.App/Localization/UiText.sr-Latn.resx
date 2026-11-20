@@ -3989,4 +3989,25 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TypographyGroup" xml:space="preserve">
     <value>Tipografija</value>
   </data>
+  <data name="FormattingMarks" xml:space="preserve">
+    <value>Oznake formatiranja</value>
+  </data>
+  <data name="Whitespace" xml:space="preserve">
+    <value>Beline</value>
+  </data>
+  <data name="FormattingMarksShown" xml:space="preserve">
+    <value>Oznake formatiranja su prikazane; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="FormattingMarksHidden" xml:space="preserve">
+    <value>Oznake formatiranja su sakrivene; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="WhitespaceShown" xml:space="preserve">
+    <value>Beline su prikazane; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="WhitespaceHidden" xml:space="preserve">
+    <value>Beline su sakrivene; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="EditingGuidesHelp" xml:space="preserve">
+    <value>Oznake samo za prikaz: · razmak, → tabulator, ° nerastavljivi razmak, ¬ meki prelom reči, ↵ prelom reda, ¶ kraj pasusa. Kopiranje i izvoz zadržavaju izvorni tekst.</value>
+  </data>
 </root>

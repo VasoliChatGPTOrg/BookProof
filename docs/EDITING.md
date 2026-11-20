@@ -168,6 +168,17 @@ the same draft Undo/Redo and stale-result guards. The adjacent Insert nonbreakin
 space and Insert soft hyphen commands insert the corresponding author character
 at the caret without rewriting the surrounding markup. Original remains read-only.
 
+View > Presentation offers separate Formatting marks and Whitespace toggles.
+Both are off by default and apply to Code, Design and Split, including Original
+reading. Design draws space dots, tab arrows and nonbreaking-space circles over
+the existing text, with soft-hyphen, line-break and paragraph-end guides. The
+native paragraph editor uses the same drawing and includes IME composition.
+Code uses its native whitespace, end-of-line and control-character guides.
+These options do not replace the editors or change their selection, caret,
+draft history, copied text or EPUB bytes. Deferred paragraphs use the current
+settings when opened. The two choices and the existing optional ruler persist
+with the project; the ruler remains off by default.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

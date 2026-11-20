@@ -3989,4 +3989,25 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TypographyGroup" xml:space="preserve">
     <value>Typography</value>
   </data>
+  <data name="FormattingMarks" xml:space="preserve">
+    <value>Formatting marks</value>
+  </data>
+  <data name="Whitespace" xml:space="preserve">
+    <value>Whitespace</value>
+  </data>
+  <data name="FormattingMarksShown" xml:space="preserve">
+    <value>Formatting marks shown; book content unchanged.</value>
+  </data>
+  <data name="FormattingMarksHidden" xml:space="preserve">
+    <value>Formatting marks hidden; book content unchanged.</value>
+  </data>
+  <data name="WhitespaceShown" xml:space="preserve">
+    <value>Whitespace shown; book content unchanged.</value>
+  </data>
+  <data name="WhitespaceHidden" xml:space="preserve">
+    <value>Whitespace hidden; book content unchanged.</value>
+  </data>
+  <data name="EditingGuidesHelp" xml:space="preserve">
+    <value>View-only guides: · space, → tab, ° nonbreaking space, ¬ soft hyphen, ↵ line break, ¶ paragraph end. Copy and export retain the original text.</value>
+  </data>
 </root>

@@ -8,24 +8,18 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `c65b15d` passed the strict Release build, formatting, 201 Core and 314 GUI
-checks, four packaging checks, 36 CI policy checks and the clone check in
-[run 354](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44719427712/job/136231689164).
-Checkpoint 151 is reconciled and 158 design issues are verified. EDIT-08 through
-EDIT-10 and the eight integrated appearance/accessibility issues are closed with
-that tested SHA. EDIT-11 (#22, clipboard paste choices and sanitization) is
-assigned to `VasoliChatGPT` and implemented with five Core and ten GUI regressions;
-its GitHub verification is pending. Run 357 passed all 206 Core checks and
-323 of 324 GUI checks; `e72c4ec` resumes native Design editing after paste and
-updates the real clipboard/Serbian IME regression. Run 358 reached its final
-inline-span assertion; `90e2d8e` retains the preceding text affinity at Design
-caret boundaries so paste stays before the existing line break. EDIT-12 (#23) is implemented
-with five Core/four GUI regressions, plus an identical-paste history/focus check;
-its GitHub verification is pending.
-EDIT-13 (#24), assigned to `VasoliChatGPT`, adds reviewed, language-scoped
-typography corrections and explicit NBSP/soft-hyphen insertion with seven Core
-and six GUI regressions. Its GitHub verification is pending. The shared profile
-regressions now distinguish rejected drafts from committed validation findings;
+Source `afb579f` passed the strict Release build, formatting, all 215 Core and
+337 GUI checks, four packaging checks, 43 CI policy checks and the clone check in
+[run 379](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44760113082/job/136372156325).
+Checkpoint 151 is reconciled and 160 design issues are closed. EDIT-11 (#22,
+clipboard paste choices/sanitization) and EDIT-12 (#23, direct mark clearing and
+format painter) are verified and closed with that tested descendant. EDIT-13
+(#24), assigned to `VasoliChatGPT`, adds reviewed language-scoped typography
+corrections and explicit NBSP/soft-hyphen insertion at `91c24a2`, with seven Core
+and six GUI regressions; its GitHub verification is pending. EDIT-15 (#25) is
+assigned to `VasoliChatGPT` and adds view-only whitespace/formatting guides with
+five GUI regressions; its GitHub verification is pending. The shared profile
+regressions distinguish rejected drafts from committed validation findings, and
 XHTML namespace aliases use their declared local profile names.
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
@@ -40,9 +34,9 @@ checklist of what to inspect on the first day of every month; run it by hand at
 a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
-[BookProof 0.3.0.354](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.354)
+[BookProof 0.3.0.379](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.379)
 is the last confirmed complete publication, with seven packages and four archive
-checksums for `c65b15d`. Check
+checksums for `afb579f`. Check
 tests and the final release job separately for each new source commit.
 The monthly quality workflow was dispatched for this checkpoint in
 [run 44649339341](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44720668102).

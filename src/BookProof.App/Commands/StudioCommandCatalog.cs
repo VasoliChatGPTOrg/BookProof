@@ -93,6 +93,8 @@ internal static class StudioCommandCatalog
         new( "current-html", UiText.CurrentHTMLFile, UiText.View, Icon: "document" ),
         new( "entire-epub", UiText.EntireEPUBView, UiText.View, Icon: "book" ),
         new( "ruler", UiText.ToggleDocumentRuler, UiText.View, Icon: "ruler" ),
+        new( "formatting-marks", UiText.FormattingMarks, UiText.View, Icon: "paragraph" ),
+        new( "whitespace", UiText.Whitespace, UiText.View, Icon: "typography" ),
         new( "ignore-whitespace", UiText.ToggleIgnoringWhitespaceInComparison, UiText.Compare ),
         new( "ignore-soft-hyphens", UiText.ToggleIgnoringSoftHyphensInComparison, UiText.Compare ),
         new( "include-hidden", UiText.ToggleIncludingHiddenTextInComparison, UiText.Compare ),

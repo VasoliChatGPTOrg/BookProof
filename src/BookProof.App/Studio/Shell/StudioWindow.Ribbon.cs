@@ -129,6 +129,8 @@ public sealed partial class StudioWindow
                 ( UiText.CurrentHtml, "current-html" ),
                 ( UiText.EntireEpub, "entire-epub" ),
                 ( UiText.Ruler, "ruler" ),
+                ( UiText.FormattingMarks, "formatting-marks" ),
+                ( UiText.Whitespace, "whitespace" ),
                 ( UiText.DocumentViewPreferences, "document-view-preferences" ),
                 ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
                 ( UiText.ResetPaperAndZoom, "reset-document-view" ) ) ),

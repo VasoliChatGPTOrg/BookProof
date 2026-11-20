@@ -3,6 +3,7 @@ global using Avalonia;
 global using Avalonia.Controls;
 global using Avalonia.Media;
 global using BookProof.Core;
+global using BookProof.App.Documents.Guides;
 global using BookProof.App.Configuration;
 global using BookProof.App.Localization;
 global using BookProof.App.Startup;

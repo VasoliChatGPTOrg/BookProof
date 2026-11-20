@@ -304,6 +304,7 @@ public sealed partial class StudioWindow
             WordWrap = false
         };
         ApplySourceTheme( source, syntax );
+        ApplyCodeGuides( source );
         AttachSourceFeatures( source, buffer, syntax );
         source.Document.UndoStack.SizeLimit = 0;
         AttachDraftHistory( source, buffer, EditorView.Code );
