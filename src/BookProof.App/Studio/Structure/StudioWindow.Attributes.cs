@@ -1,0 +1,58 @@
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private void RegisterAttributeCommands() => _commandRouter.Register( "element-attributes", EditElementAttributesAsync, () => ContentEditingUnavailable() );
+
+    /// <summary>
+    /// Edits the attributes of the element at the selection. Applying commits pending drafts with the change as one
+    /// undoable transaction that also updates every reference to a renamed ID.
+    /// </summary>
+    private Task EditElementAttributesAsync() => RunContentDialogAsync( "element-attributes",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        AttributeTarget target;
+        try
+        {
+            target = await DescribeContentAsync( input, work, ( source, anchor, active, ct ) => ElementAttributes.Describe( input.Source.Buffer.Path, source, anchor, active, ct ) );
+        }
+        catch ( InvalidDataException error )
+        {
+            GlobalStatus.Text = error.Message;
+            return;
+        }
+
+        if ( !Current() )
+            return;
+        var desired = await Dialogs.AttributesAsync( this, new( target, [ .. context.Profile.AllowedAttributes ] ) );
+        if ( desired is null )
+            return;
+        if ( !Current() )
+        {
+            GlobalStatus.Text = UiText.AttributesContextChanged;
+            return;
+        }
+
+        if ( desired.Value.SequenceEqual( target.Attributes ) )
+        {
+            GlobalStatus.Text = UiText.AttributesUnchanged;
+            return;
+        }
+
+        try
+        {
+            await Session.EditElementAttributesAsync( target, desired.Value );
+        }
+        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
+        {
+            GlobalStatus.Text = UiText.Format( UiText.AttributesCouldNotBeChanged, error.Message );
+            return;
+        }
+
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.AttributesChanged;
+
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+    } );
+}

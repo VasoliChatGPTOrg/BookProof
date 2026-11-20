@@ -62,6 +62,42 @@ internal class StudioDialog : Window
         },
         label );
 
+    /// <summary>The default button, which closes the dialog with the result that <paramref name="result"/> produces.</summary>
+    protected Button PrimaryButton( string label, Func<object?> result )
+    {
+        var button = new Button
+        {
+            Content = label,
+            IsDefault = true,
+            Classes = { "studio-primary" }
+        };
+        button.Click += ( _, _ ) => Close( result() );
+        return button;
+    }
+
+    /// <summary>A form with its heading section at the top, Cancel and the primary button at the bottom and scrolling fields between.</summary>
+    protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields )
+    {
+        var top = new StackPanel
+        {
+            Classes = { "studio-dialog-panel" }
+        };
+        top.Children.AddRange( heading );
+        return new DockPanel
+        {
+            Classes = { "studio-dialog-panel" },
+            Children =
+            {
+                Docked( top, Avalonia.Controls.Dock.Top ),
+                Docked( StudioControls.Row( CancelButton(), primary ), Avalonia.Controls.Dock.Bottom ),
+                new ScrollViewer
+                {
+                    Content = fields
+                }
+            }
+        };
+    }
+
     /// <summary>Places a control at one edge of a dialog's dock panel.</summary>
     protected static Control Docked( Control control, Avalonia.Controls.Dock dock )
     {

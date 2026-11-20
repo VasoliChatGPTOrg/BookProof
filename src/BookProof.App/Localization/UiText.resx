@@ -4267,4 +4267,46 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TableOfContentsChanged" xml:space="preserve">
     <value>Table of contents changed. Undo reverses the change, and Save keeps it in the project.</value>
   </data>
+  <data name="ElementAttributesTitle" xml:space="preserve">
+    <value>Element attributes</value>
+  </data>
+  <data name="RemoveAttribute" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RemoveNamedAttribute" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="AddAttribute" xml:space="preserve">
+    <value>Add attribute</value>
+  </data>
+  <data name="NewAttributeValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="ApplyAttributes" xml:space="preserve">
+    <value>Apply attributes</value>
+  </data>
+  <data name="AttributesOfElement" xml:space="preserve">
+    <value>Attributes of &lt;{0}&gt;</value>
+  </data>
+  <data name="AttributesExplanation" xml:space="preserve">
+    <value>Change, remove or add attributes the active profile permits. A changed ID is updated in every link and ID reference to it; an ID still in use cannot be removed, and IDs stay unique. Applying commits pending drafts with this change as one step that Undo reverses.</value>
+  </data>
+  <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
+    <value>Edit attributes of the selected element</value>
+  </data>
+  <data name="SourceAttributesMenu" xml:space="preserve">
+    <value>Attributes…</value>
+  </data>
+  <data name="AttributesContextChanged" xml:space="preserve">
+    <value>The selection changed before the attributes were applied.</value>
+  </data>
+  <data name="AttributesUnchanged" xml:space="preserve">
+    <value>Attributes unchanged.</value>
+  </data>
+  <data name="AttributesCouldNotBeChanged" xml:space="preserve">
+    <value>The attributes could not be changed: {0}</value>
+  </data>
+  <data name="AttributesChanged" xml:space="preserve">
+    <value>Attributes changed, with every reference to a renamed ID. Undo reverses the change.</value>
+  </data>
 </root>

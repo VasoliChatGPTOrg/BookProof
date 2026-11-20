@@ -4267,4 +4267,46 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TableOfContentsChanged" xml:space="preserve">
     <value>Sadržaj je promenjen. Opozovi poništava izmenu, a Sačuvaj je zadržava u projektu.</value>
   </data>
+  <data name="ElementAttributesTitle" xml:space="preserve">
+    <value>Atributi elementa</value>
+  </data>
+  <data name="RemoveAttribute" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="RemoveNamedAttribute" xml:space="preserve">
+    <value>Ukloni {0}</value>
+  </data>
+  <data name="AddAttribute" xml:space="preserve">
+    <value>Dodaj atribut</value>
+  </data>
+  <data name="NewAttributeValue" xml:space="preserve">
+    <value>Vrednost</value>
+  </data>
+  <data name="ApplyAttributes" xml:space="preserve">
+    <value>Primeni atribute</value>
+  </data>
+  <data name="AttributesOfElement" xml:space="preserve">
+    <value>Atributi elementa &lt;{0}&gt;</value>
+  </data>
+  <data name="AttributesExplanation" xml:space="preserve">
+    <value>Promenite, uklonite ili dodajte atribute koje aktivni profil dozvoljava. Promenjeni ID se ažurira u svakoj vezi i ID referenci koja na njega upućuje; ID koji se još koristi ne može da se ukloni, a ID-jevi ostaju jedinstveni. Primena potvrđuje nacrte na čekanju zajedno sa ovom izmenom kao jedan korak koji Opozovi poništava.</value>
+  </data>
+  <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
+    <value>Uredi atribute izabranog elementa</value>
+  </data>
+  <data name="SourceAttributesMenu" xml:space="preserve">
+    <value>Atributi…</value>
+  </data>
+  <data name="AttributesContextChanged" xml:space="preserve">
+    <value>Izbor se promenio pre nego što su atributi primenjeni.</value>
+  </data>
+  <data name="AttributesUnchanged" xml:space="preserve">
+    <value>Atributi nisu promenjeni.</value>
+  </data>
+  <data name="AttributesCouldNotBeChanged" xml:space="preserve">
+    <value>Atributi nisu mogli da se promene: {0}</value>
+  </data>
+  <data name="AttributesChanged" xml:space="preserve">
+    <value>Atributi su promenjeni, zajedno sa svim referencama na preimenovani ID. Opozovi poništava izmenu.</value>
+  </data>
 </root>

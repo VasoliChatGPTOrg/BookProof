@@ -992,4 +992,25 @@ POSLE
   <data name="TableOfContentsFragmentIsMissing" xml:space="preserve">
     <value>{1} nema element sa ID-jem {0}.</value>
   </data>
+  <data name="SelectABodyElementToEditItsAttributes" xml:space="preserve">
+    <value>Postavite kursor u element tela dokumenta da biste uredili njegove atribute.</value>
+  </data>
+  <data name="TheElementChangedBeforeItsAttributesWereApplied" xml:space="preserve">
+    <value>Element se promenio pre nego što su atributi primenjeni. Ponovo otvorite Atribute.</value>
+  </data>
+  <data name="TheIDIsStillReferenced" xml:space="preserve">
+    <value>Na {0} i dalje upućuje {1} veza ili ID referenci; promenite ih ili umesto toga preimenujte ID.</value>
+  </data>
+  <data name="TheAttributeIsListedTwice" xml:space="preserve">
+    <value>{0} je naveden dva puta.</value>
+  </data>
+  <data name="TheAttributeIsNotValidXml" xml:space="preserve">
+    <value>{0} nije ispravno ime ili vrednost atributa.</value>
+  </data>
+  <data name="TheIDIsNotValid" xml:space="preserve">
+    <value>{0} nije ispravan ID; ID je XML ime bez razmaka i dvotačaka.</value>
+  </data>
+  <data name="TheIDIsAlreadyUsedInThisDocument" xml:space="preserve">
+    <value>ID {0} se već koristi u ovom dokumentu.</value>
+  </data>
 </root>

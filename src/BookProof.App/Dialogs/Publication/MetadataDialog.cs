@@ -29,39 +29,15 @@ internal sealed class MetadataDialog : StudioDialog
             others.Children.Add( StudioControls.Labeled( entry.Name, field ?? ( Control ) WrappedText( UiText.Format( UiText.MetadataKeptUnchanged, entry.Value ) ) ) );
         }
 
-        var apply = new Button
-        {
-            Content = UiText.ApplyMetadata,
-            IsDefault = true,
-            Classes = { "studio-primary" }
-        };
-        apply.Click += ( _, _ ) => Close( Candidate() );
-        Content = new DockPanel
-        {
-            Classes = { "studio-dialog-panel" },
-            Children =
-            {
-                Docked( new StackPanel
-                {
-                    Classes = { "studio-dialog-panel" },
-                    Children =
-                    {
-                        DialogTitle( Title ),
-                        WrappedText( UiText.MetadataExplanation ),
-                        StudioControls.Labeled( UiText.MetadataTitle, _title ),
-                        Pair( UiText.MetadataAuthor, _creator, UiText.MetadataLanguage, _language ),
-                        StudioControls.Labeled( UiText.MetadataIdentifier, _identifier ),
-                        StudioControls.Text( UiText.OtherMetadata, "muted" )
-                    }
-                },
-                    Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( CancelButton(), apply ), Avalonia.Controls.Dock.Bottom ),
-                new ScrollViewer
-                {
-                    Content = others
-                }
-            }
-        };
+        Content = ScrollingForm( [
+            DialogTitle( Title ),
+            WrappedText( UiText.MetadataExplanation ),
+            StudioControls.Labeled( UiText.MetadataTitle, _title ),
+            Pair( UiText.MetadataAuthor, _creator, UiText.MetadataLanguage, _language ),
+            StudioControls.Labeled( UiText.MetadataIdentifier, _identifier ),
+            StudioControls.Text( UiText.OtherMetadata, "muted" ) ],
+            PrimaryButton( UiText.ApplyMetadata, () => Candidate() ),
+            others );
     }
 
     /// <summary>The metadata the dialog describes; the Core edit validates it and writes only the changed values.</summary>

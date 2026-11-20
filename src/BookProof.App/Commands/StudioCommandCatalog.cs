@@ -118,6 +118,7 @@ internal static class StudioCommandCatalog
         new( "replace-resource", UiText.ReplaceTheSelectedImageOrFont, UiText.EPUB, Icon: "replace" ),
         new( "metadata", UiText.EditBookMetadata, UiText.EPUB, Icon: "metadata" ),
         new( "toc", UiText.EditTableOfContents, UiText.EPUB, Icon: "outline" ),
+        new( "element-attributes", UiText.EditAttributesOfTheSelectedElement, UiText.EPUB, Icon: "code" ),
         new( "modify-style", UiText.ModifyNamedStyle, UiText.Styles, Icon: "stylesheet-rule" ),
         new( "new-style", UiText.CreateNamedStyle, UiText.Styles, Icon: "plus" ),
         new( "stylesheet", UiText.OpenStylesheetSource, UiText.EPUB, Icon: "stylesheet" ),

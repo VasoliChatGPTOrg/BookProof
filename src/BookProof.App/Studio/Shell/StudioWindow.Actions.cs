@@ -298,6 +298,7 @@ public sealed partial class StudioWindow
         RegisterResourceCommands();
         RegisterMetadataCommands();
         RegisterContentsCommands();
+        RegisterAttributeCommands();
         RegisterTableCommands();
         RegisterFootnoteCommands();
         RegisterPageMarkerCommands();

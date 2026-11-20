@@ -91,6 +91,7 @@ internal sealed partial class GuiSuite : IDisposable
         ResourceReplacementChecks();
         MetadataChecks();
         ContentsChecks();
+        AttributeChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
         return failed == 0 ? 0 : 1;
     }

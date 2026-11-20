@@ -992,4 +992,25 @@ AFTER
   <data name="TableOfContentsFragmentIsMissing" xml:space="preserve">
     <value>{1} has no element with the ID {0}.</value>
   </data>
+  <data name="SelectABodyElementToEditItsAttributes" xml:space="preserve">
+    <value>Place the caret in an element of the document body to edit its attributes.</value>
+  </data>
+  <data name="TheElementChangedBeforeItsAttributesWereApplied" xml:space="preserve">
+    <value>The element changed before its attributes were applied. Open Attributes again.</value>
+  </data>
+  <data name="TheIDIsStillReferenced" xml:space="preserve">
+    <value>{0} is still referenced by {1} links or ID references; change them or rename the ID instead.</value>
+  </data>
+  <data name="TheAttributeIsListedTwice" xml:space="preserve">
+    <value>{0} is listed twice.</value>
+  </data>
+  <data name="TheAttributeIsNotValidXml" xml:space="preserve">
+    <value>{0} is not a valid attribute name or value.</value>
+  </data>
+  <data name="TheIDIsNotValid" xml:space="preserve">
+    <value>{0} is not a valid ID; an ID is an XML name without spaces or colons.</value>
+  </data>
+  <data name="TheIDIsAlreadyUsedInThisDocument" xml:space="preserve">
+    <value>The ID {0} is already used in this document.</value>
+  </data>
 </root>

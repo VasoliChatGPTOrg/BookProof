@@ -50,6 +50,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<TocForm?> TableOfContentsAsync( Window owner, TocDialogRequest request )
         => new TableOfContentsDialog( request ).ShowDialog<TocForm?>( owner );
 
+    public Task<ImmutableArray<ElementAttribute>?> AttributesAsync( Window owner, AttributeDialogRequest request )
+        => new AttributesDialog( request ).ShowDialog<ImmutableArray<ElementAttribute>?>( owner );
+
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
         => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
 }

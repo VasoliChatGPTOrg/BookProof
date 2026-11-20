@@ -97,6 +97,7 @@ internal static class SourceContextMenu
         ( UiText.SourceDocumentLanguageMenu, "document-language" ),
         ( UiText.SourceWrapMenu, "source-wrap" ),
         ( UiText.SourceUnwrapMenu, "source-unwrap" ),
-        ( UiText.SourceRenameMenu, "source-rename" )
+        ( UiText.SourceRenameMenu, "source-rename" ),
+        ( UiText.SourceAttributesMenu, "element-attributes" )
     ];
 }
