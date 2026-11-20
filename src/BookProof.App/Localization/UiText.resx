@@ -3149,6 +3149,15 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ThisSourceIsReadOnlyUseFindToInspect" xml:space="preserve">
     <value>This source is read-only. Use Find to inspect it; replacement requires writable revision XHTML.</value>
   </data>
+  <data name="ChangeReviewedState" xml:space="preserve">
+    <value>Reviewed</value>
+  </data>
+  <data name="ChangePendingState" xml:space="preserve">
+    <value>Pending review</value>
+  </data>
+  <data name="FourPartDetail" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
   <data name="ThreePartDetail" xml:space="preserve">
     <value>{0} · {1} · {2}</value>
   </data>

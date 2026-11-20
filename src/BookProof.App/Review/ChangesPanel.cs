@@ -15,6 +15,7 @@ internal sealed class ChangesPanel : ToolPanel
     private readonly TextBlock _count, _reviewed, _progressText;
     private readonly ProgressBar _progress;
     private Comparison? _comparison;
+    private IReadOnlySet<string> _reviewedChanges = ImmutableHashSet<string>.Empty;
 
     internal TextBox Query { get; }
     internal ComboBox Filter { get; }
@@ -123,6 +124,8 @@ internal sealed class ChangesPanel : ToolPanel
         }
 
         var text = change.Category == ChangeKind.Added ? change.AfterText : change.Category == ChangeKind.Removed ? change.BeforeText : change.BeforeText + " → " + change.AfterText;
+        var reviewed = _reviewedChanges.Contains( change.Fingerprint );
+        var state = reviewed ? UiText.ChangeReviewedState : UiText.ChangePendingState;
         var border = new Border
         {
             Classes = { "studio-change-card" },
@@ -143,13 +146,24 @@ internal sealed class ChangesPanel : ToolPanel
                         TextWrapping = TextWrapping.Wrap,
                         Classes = { "studio-change-excerpt" },
                         TextTrimming = TextTrimming.CharacterEllipsis
-                    }
+                    },
+                        ReviewState( reviewed, state )
                     }
                 } )
         };
-        AutomationProperties.SetName( border, UiText.Format( UiText.ThreePartDetail, groupLabel, title, text ) );
+        border.Classes.Set( "reviewed", reviewed );
+        AutomationProperties.SetName( border, UiText.Format( UiText.FourPartDetail, groupLabel, title, state, text ) );
         ToolTip.SetTip( border, groupLabel );
         row.Children.Add( border );
+        return row;
+    }
+
+    /// <summary>The review state as text, with the Reviewed icon once reviewed, so the state never depends on color alone.</summary>
+    private Control ReviewState( bool reviewed, string state )
+    {
+        var label = Text( state, "muted" );
+        var row = reviewed ? Row( _glyph( "reviewed" ), label ) : Row( label );
+        row.Classes.Add( "studio-change-review-state" );
         return row;
     }
 
@@ -157,6 +171,7 @@ internal sealed class ChangesPanel : ToolPanel
         bool groupByFile, TextChange? previous, bool selectFirst )
     {
         _comparison = comparison;
+        _reviewedChanges = reviewed;
         var filter = ( Filter.SelectedItem as ViewChoice<ChangeFilter> )?.Value ?? ChangeFilter.All;
         var query = Query.Text ?? "";
         var all = _comparison?.Changes ?? [];

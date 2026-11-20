@@ -2,6 +2,16 @@ using Avalonia.LogicalTree;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>The review state text, whether it has an icon, and the accessible name of the selected change row.</summary>
+    private static ( string? State, bool Icon, string? Name ) ReviewStateOfSelectedChange( StudioWindow studio )
+    {
+        studio.UpdateLayout();
+        var list = Find<ListBox>( studio, "StudioChanges" );
+        var item = list.ContainerFromItem( list.SelectedItem! ) ?? throw new InvalidOperationException( "The selected change has no row" );
+        var state = item.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-change-review-state" ) );
+        var card = item.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-change-card" ) );
+        return ( state.Children.OfType<TextBlock>().Single().Text, state.Children.OfType<Viewbox>().Any(), Avalonia.Automation.AutomationProperties.GetName( card ) );
+    }
     private void ReviewAndPresentation()
     {
         Test( "Visual differences decorate precise text without serializing review markup",
@@ -46,8 +56,12 @@ internal sealed partial class GuiSuite
             var selected = ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem!;
             var before = studio.Session.Project.Before!.GetDocumentSource( "original.html" );
             var after = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            var pending = ReviewStateOfSelectedChange( studio );
+            Check( pending.State == UiText.ChangePendingState && !pending.Icon && pending.Name!.Contains( UiText.ChangePendingState ), "A pending change shows its state only by color" );
             Execute( studio, "reviewed" );
             Check( studio.Session.Project.Reviewed.Contains( selected.Fingerprint ) );
+            var marked = ReviewStateOfSelectedChange( studio );
+            Check( marked.State == UiText.ChangeReviewedState && marked.Icon && marked.Name!.Contains( UiText.ChangeReviewedState ), "A reviewed change lost its text and icon" );
             Check( Find<TextBlock>( studio, "StudioReviewProgressLabel" ).Text == $"1 of {allCount} reviewed" );
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
@@ -60,6 +74,32 @@ internal sealed partial class GuiSuite
             Check( !studio.Session.Project.Reviewed.Contains( selected.Fingerprint ) );
             Check( studio.Session.Project.Before.GetDocumentSource( "original.html" ) == before );
             Check( studio.Session.Project.After.GetDocumentSource( "book.xhtml" ) == after && !studio.Session.HasDrafts );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Change kinds, Accept, Restore and review states carry an icon shape or text in addition to color",
+            () =>
+        {
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            studio.UpdateLayout();
+            var list = Find<ListBox>( studio, "StudioChanges" );
+            foreach ( var card in list.GetVisualDescendants().OfType<Border>().Where( border => border.Classes.Contains( "studio-change-card" ) ) )
+            {
+                var kind = card.GetVisualDescendants().OfType<TextBlock>().First().Text ?? "";
+                Check( card.GetVisualDescendants().OfType<Viewbox>().Any() && Enum.GetValues<ChangeKind>().Any( value => kind.Contains( BookProof.App.Review.ChangesPanel.KindLabel( value ), StringComparison.Ordinal ) ),
+                    "A change row shows its kind only by color" );
+            }
+
+            foreach ( var command in new[] { "accept", "restore", "reviewed" } )
+            {
+                foreach ( var button in studio.Commands[ command ].OfType<Button>() )
+                {
+                    Check( button.GetVisualDescendants().OfType<Viewbox>().Any() && !string.IsNullOrEmpty( Avalonia.Automation.AutomationProperties.GetName( button ) ),
+                        $"{command} relies on color without an icon and a name" );
+                }
+            }
             studio.CloseTestSession();
         } );
 
