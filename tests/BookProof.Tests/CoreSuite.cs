@@ -42,6 +42,7 @@ internal sealed partial class CoreSuite
         await CssCascade();
         await ChangeLocations();
         await SourceComparisons();
+        await SplitComparison();
         await NavigationAndValidation();
         await SourceTransforms();
         await SearchAndHistory();
