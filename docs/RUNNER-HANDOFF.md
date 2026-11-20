@@ -8,17 +8,14 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `71a7459` passed the strict Release build, formatting, 183 Core and 292 GUI
+Source `c65b15d` passed the strict Release build, formatting, 201 Core and 314 GUI
 checks, four packaging checks, 36 CI policy checks and the clone check in
-[run 332](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44661213826/job/136040026641).
-Checkpoint 141 is reconciled and 147 design issues are verified. EDIT-05,
-EDIT-06 and EDIT-07 are closed with passing CI evidence. EDIT-08 is implemented at `13333ff` and its six Core/four GUI regressions pass
-in run 349, whose remaining accessibility failures are being corrected. EDIT-09
-is assigned to `VasoliChatGPT` and implemented with seven Core/four GUI
-regressions; its GitHub verification is pending. All four GUI scenarios passed
-in run 351; `d6b9644` registers the second XHTML fixture in the test manifest for
-the remaining Core scenarios. EDIT-10 is assigned and implemented with five
-Core/four GUI scenarios; verification is pending.
+[run 354](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44719427712/job/136231689164).
+Checkpoint 151 is reconciled and 158 design issues are verified. EDIT-08 through
+EDIT-10 and the eight integrated appearance/accessibility issues are closed with
+that tested SHA. EDIT-11 (#22, clipboard paste choices and sanitization) is
+assigned to `VasoliChatGPT` and in progress. Its partial work must remain separate
+from verification-only commits.
 Technical debt is tracked as `technical-debt` issues in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
 sign-off. The *Open code quality review* workflow opens a review issue with the
@@ -27,13 +24,14 @@ a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
 [BookProof 0.3.0.332](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.332)
-is the last confirmed publication, with seven packages for `71a7459`. Check
+is the last confirmed complete publication, with seven packages for `71a7459`.
+Run 354 has a release draft and packaging is still in progress. Check
 tests and the final release job separately for each new source commit.
 The monthly quality workflow was dispatched for this checkpoint in
-[run 44649339341](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44649339341).
+[run 44649339341](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44720668102).
 Run 296 had its release draft refused once
 with HTTP 403 "Resource not accessible by integration", so check the release
-job of each run and record delivery separately from tests. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 151.
+job of each run and record delivery separately from tests. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 161.
 
 ## Verification for agents
 
