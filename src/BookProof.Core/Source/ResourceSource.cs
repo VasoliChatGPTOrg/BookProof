@@ -47,7 +47,10 @@ internal static class ResourceSource
         } );
         parser.Error += ( _, args ) =>
         {
-            if ( diagnostic is not null || args is not CssErrorEvent error || error.Code is CssParseError.UnknownAtRule or CssParseError.UnknownDeclarationName or CssParseError.InvalidValue )
+            if ( diagnostic is not null || args is not CssErrorEvent error )
+                return;
+            var code = ( CssParseError ) error.Code;
+            if ( code is CssParseError.UnknownAtRule or CssParseError.UnknownDeclarationName or CssParseError.InvalidValue )
                 return;
             diagnostic = SourceDiagnostic.At( source, error.Position.Line, error.Position.Column, ErrorText.CssSyntaxRule, ErrorText.InvalidCssSyntax );
         };
