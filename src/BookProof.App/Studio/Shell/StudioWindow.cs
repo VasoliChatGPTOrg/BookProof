@@ -18,6 +18,7 @@ public sealed partial class StudioWindow : Window
     private WrapPanel _breadcrumbControl = null!;
     private TreeView _domTreeControl = null!;
     private TextBox _paragraphCssControl = null!;
+    private StackPanel _cssCascadeControl = null!;
     private readonly Dictionary<string, TextBlock> _paragraphFormattingControls = [];
     private TextBlock _paragraphTagControl = null!;
     private TabControl _navigatorControl = null!;
@@ -525,6 +526,11 @@ public sealed partial class StudioWindow : Window
                 FontFamily = Mono,
                 TextWrapping = TextWrapping.Wrap,
                 Classes = { "studio-inspector-css-preview" }
+            } ) ),
+            Text( UiText.CssCascade, "muted" ),
+            ( _cssCascadeControl = Named( "StudioCssCascade", new StackPanel
+            {
+                Classes = { "studio-css-cascade" }
             } ) ),
             Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" )
         }

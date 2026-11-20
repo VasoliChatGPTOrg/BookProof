@@ -1,0 +1,33 @@
+internal sealed partial class GuiSuite
+{
+    private void CssCascadeChecks()
+    {
+        Test( "The CSS tab explains the inspected paragraph's cascade with each rule's location, and a rule link opens the rule in its source",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+            Execute( studio, "view-split" );
+            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            code.TextArea.Focus();
+            var text = code.Text.IndexOf( "Numbers matter", StringComparison.Ordinal );
+            code.Select( text + 2, 0 );
+            code.CaretOffset = text + 2;
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            var cascade = Find<StackPanel>( studio, "StudioCssCascade" );
+            var row = cascade.Children.OfType<StackPanel>().Single( property => property.Children.OfType<TextBlock>().First().Text!.StartsWith( "line-height:", StringComparison.Ordinal ) );
+            var link = row.Children.OfType<Button>().Single();
+            var label = ( ( TextBlock ) link.Content! ).Text!;
+            Check( label == UiText.Format( UiText.CssDeclarationApplied, "p", "line-height: 1.5", "book.xhtml", 1 ), "The applied rule and its location were not shown: " + label );
+
+            code.Select( 0, 0 );
+            link.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.CssSourceTask );
+            Dispatcher.UIThread.RunJobs();
+            Check( code.CaretOffset == code.Text.IndexOf( "p{line-height", StringComparison.Ordinal ), "The rule link did not open the rule in its source" );
+            studio.CloseTestSession();
+        } );
+    }
+}

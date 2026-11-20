@@ -4384,4 +4384,28 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="MoreDomElements" xml:space="preserve">
     <value>Još {0} elemenata</value>
   </data>
+  <data name="CssCascade" xml:space="preserve">
+    <value>Kaskada</value>
+  </data>
+  <data name="CssPropertyComputed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CssPropertySpecified" xml:space="preserve">
+    <value>zadato {0}</value>
+  </data>
+  <data name="CssPropertyInherited" xml:space="preserve">
+    <value>nasleđeno {0} od {1}</value>
+  </data>
+  <data name="CssDeclarationApplied" xml:space="preserve">
+    <value>primenjeno: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssDeclarationOverridden" xml:space="preserve">
+    <value>nadjačano: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssPropertyAccessibleName" xml:space="preserve">
+    <value>{0}, izračunato {1}, zadato {2} {3}</value>
+  </data>
+  <data name="OpenCssRule" xml:space="preserve">
+    <value>Otvori pravilo: {0}</value>
+  </data>
 </root>

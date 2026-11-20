@@ -4384,4 +4384,28 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="MoreDomElements" xml:space="preserve">
     <value>{0} more elements</value>
   </data>
+  <data name="CssCascade" xml:space="preserve">
+    <value>Cascade</value>
+  </data>
+  <data name="CssPropertyComputed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CssPropertySpecified" xml:space="preserve">
+    <value>specified {0}</value>
+  </data>
+  <data name="CssPropertyInherited" xml:space="preserve">
+    <value>inherited {0} from {1}</value>
+  </data>
+  <data name="CssDeclarationApplied" xml:space="preserve">
+    <value>applied: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssDeclarationOverridden" xml:space="preserve">
+    <value>overridden: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssPropertyAccessibleName" xml:space="preserve">
+    <value>{0}, computed {1}, specified {2} {3}</value>
+  </data>
+  <data name="OpenCssRule" xml:space="preserve">
+    <value>Open the rule: {0}</value>
+  </data>
 </root>

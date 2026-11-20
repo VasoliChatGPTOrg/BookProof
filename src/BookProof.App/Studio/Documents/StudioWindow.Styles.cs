@@ -246,6 +246,7 @@ public sealed partial class StudioWindow
         _paragraphStructureControl.Text = UiText.NoParagraphSelected;
         ClearDomStructure();
         _paragraphCssControl.Text = "";
+        _cssCascadeControl.Children.Clear();
     }
 
     /// <summary>The element at the selection's source position when it lies inside the paragraph; otherwise the paragraph.</summary>
@@ -294,6 +295,7 @@ public sealed partial class StudioWindow
             inspected.ClassName );
         _paragraphCssControl.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
         ShowDomStructure( selection.Side, selection.Path, model, inspected );
+        ShowCssCascade( selection.Side, selection.Path, model, inspected );
     }
 
     private bool CanApplyNamedStyle() => Session is not null && !_pdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error is null );

@@ -124,6 +124,9 @@
       <x:Double x:Key="Studio.Layout.Inspector.DomGap">8</x:Double>
       <x:Double x:Key="Studio.Layout.Inspector.DomTreeMaxHeight">260</x:Double>
       <Thickness x:Key="Studio.Layout.Inspector.BreadcrumbPadding">4,1</Thickness>
+      <x:Double x:Key="Studio.Layout.Inspector.CssCascadeGap">10</x:Double>
+      <x:Double x:Key="Studio.Layout.Inspector.CssPropertyGap">2</x:Double>
+      <Thickness x:Key="Studio.Layout.Inspector.CssSourcePadding">4,1</Thickness>
       <Thickness x:Key="Studio.Layout.Panel.SurfaceBorder">1</Thickness>
       <CornerRadius x:Key="Studio.Layout.Panel.SurfaceRadius">4</CornerRadius>
       <x:Double x:Key="Studio.Layout.Paper.CornerRadius">3</x:Double>
@@ -608,6 +611,17 @@
   </Style>
   <Style Selector="Window.studio TreeView.studio-dom-tree">
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.Inspector.DomTreeMaxHeight}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-css-cascade">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.CssCascadeGap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-css-property">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.CssPropertyGap}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-css-source">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Inspector.CssSourcePadding}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-resource-inspection">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.ResourceGap}" />

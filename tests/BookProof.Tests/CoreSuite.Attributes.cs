@@ -91,4 +91,31 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
     }
+
+    private async Task CssCascade()
+    {
+        await Test( "CSS inspection shows the applied and overridden declarations with their selectors and lines, inline styles first, and inherited values with their ancestor",
+            async () =>
+        {
+            const string css = "body { font-family: serif; line-height: 1.5 }\np { font-size: 1em; margin-left: 0 }\np.first { font-size: 1.2em }";
+            var book = await ContentsBook( ContentsNavigation );
+            book.Resources[ "style.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( css ) ];
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' href='style.css'/></head><body><p class='first' style='font-size: 2em'>Text</p></body></html>";
+            using var model = new DesignDocument( source, book, "a.xhtml" );
+            var paragraph = model.Blocks.Single();
+            var properties = CssInspection.Inspect( model, paragraph, "a.xhtml" ).ToDictionary( property => property.Property );
+            var size = properties[ "font-size" ];
+            Check( size.Specified == "2em" && size.InheritedFrom is null && size.Computed.Length > 0
+                && size.Declarations.Select( declaration => ( declaration.Selector, declaration.Applied, declaration.Origin ) ).SequenceEqual( new[]
+                {
+                    ( "style", true, "a.xhtml" ), ( "p.first", false, "style.css" ), ( "p", false, "style.css" )
+                } )
+                && size.Declarations[ 1 ].Line == 3 && size.Declarations[ 1 ].Offset == css.IndexOf( "p.first", StringComparison.Ordinal ) && size.Declarations[ 2 ].Line == 2,
+                "The font size cascade was not explained: " + string.Join( "; ", size.Declarations ) );
+            Check( properties[ "margin-left" ].Declarations.Single() is { Selector: "p", Applied: true, Line: 2 }, "A declaration from one rule was not shown as applied" );
+            Check( properties[ "font-family" ] is { InheritedFrom: "body" } family && family.Declarations.All( declaration => declaration.InheritedFrom == "body" && declaration.Line == 1 )
+                && properties[ "line-height" ].InheritedFrom == "body",
+                "Inherited values did not name their ancestor" );
+        } );
+    }
 }
