@@ -31,6 +31,9 @@ internal interface IStudioDialogs
 
     Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages );
 
+    /// <summary>Edits the active validation profile; null leaves it unchanged.</summary>
+    Task<ValidationProfile?> ValidationProfileAsync( Window owner, ValidationProfile current );
+
     /// <summary>Asks which recovery version to restore, whether to discard them all, or to decide at a later start.</summary>
     Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions );
 }

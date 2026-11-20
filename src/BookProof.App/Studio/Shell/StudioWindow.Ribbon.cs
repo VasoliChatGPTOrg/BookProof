@@ -102,7 +102,11 @@ public sealed partial class StudioWindow
             Cmd( "apply-drafts", UiText.ApplyDrafts, "accept" ),
             Cmd( "discard-draft", UiText.DiscardDraft, "restore" ) ),
         Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ),
-        Group( UiText.Proofing, Cmd( "validation", UiText.Validation, "validation" ), Cmd( "report", UiText.ReportJSON, "report" ), LanguageMenu() ) );
+        Group( UiText.Proofing,
+            Cmd( "validation", UiText.Validation, "validation" ),
+            Cmd( "validation-profile", UiText.ValidationProfileCommand, "settings" ),
+            Cmd( "report", UiText.ReportJSON, "report" ),
+            LanguageMenu() ) );
 
     private Control CompareRibbonTab() => RibbonTab( StudioRibbonTab.Compare,
         UiText.Compare,

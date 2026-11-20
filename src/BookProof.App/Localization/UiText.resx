@@ -3347,6 +3347,51 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidateCommittedRevision" xml:space="preserve">
     <value>Validate EPUB</value>
   </data>
+  <data name="ValidationProfile" xml:space="preserve">
+    <value>Validation profile</value>
+  </data>
+  <data name="ValidationProfileCommand" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="EditValidationProfile" xml:space="preserve">
+    <value>Edit validation profile…</value>
+  </data>
+  <data name="ValidationProfileExplanation" xml:space="preserve">
+    <value>Validation and Export check the revision against this profile. Applying a change is recorded in this project and saved with it; one name per line.</value>
+  </data>
+  <data name="BlockExportOnValidationErrors" xml:space="preserve">
+    <value>Block export while validation reports errors</value>
+  </data>
+  <data name="AllowInlineStyleAttributes" xml:space="preserve">
+    <value>Allow inline style attributes</value>
+  </data>
+  <data name="AllowedElements" xml:space="preserve">
+    <value>Elements</value>
+  </data>
+  <data name="AllowedAttributes" xml:space="preserve">
+    <value>Attributes</value>
+  </data>
+  <data name="AllowedClasses" xml:space="preserve">
+    <value>Classes</value>
+  </data>
+  <data name="AllowedCssProperties" xml:space="preserve">
+    <value>CSS properties</value>
+  </data>
+  <data name="AllowedMetadata" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="AllowedMetadataProperties" xml:space="preserve">
+    <value>Metadata properties</value>
+  </data>
+  <data name="ApplyValidationProfile" xml:space="preserve">
+    <value>Apply profile</value>
+  </data>
+  <data name="ProfileNameCannotContainWhitespace" xml:space="preserve">
+    <value>“{0}” in {1} contains whitespace; write one name per line.</value>
+  </data>
+  <data name="ValidationProfileChanged" xml:space="preserve">
+    <value>Validation profile changed · validation and Export use it · save the project to keep it</value>
+  </data>
   <data name="Validation" xml:space="preserve">
     <value>Validation</value>
   </data>

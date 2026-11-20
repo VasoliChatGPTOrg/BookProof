@@ -3347,6 +3347,51 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidateCommittedRevision" xml:space="preserve">
     <value>Validiraj EPUB</value>
   </data>
+  <data name="ValidationProfile" xml:space="preserve">
+    <value>Profil validacije</value>
+  </data>
+  <data name="ValidationProfileCommand" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="EditValidationProfile" xml:space="preserve">
+    <value>Izmeni profil validacije…</value>
+  </data>
+  <data name="ValidationProfileExplanation" xml:space="preserve">
+    <value>Validacija i izvoz proveravaju reviziju prema ovom profilu. Primenjena izmena se beleži u ovom projektu i čuva sa njim; jedan naziv po redu.</value>
+  </data>
+  <data name="BlockExportOnValidationErrors" xml:space="preserve">
+    <value>Blokiraj izvoz dok validacija prijavljuje greške</value>
+  </data>
+  <data name="AllowInlineStyleAttributes" xml:space="preserve">
+    <value>Dozvoli inline atribute style</value>
+  </data>
+  <data name="AllowedElements" xml:space="preserve">
+    <value>Elementi</value>
+  </data>
+  <data name="AllowedAttributes" xml:space="preserve">
+    <value>Atributi</value>
+  </data>
+  <data name="AllowedClasses" xml:space="preserve">
+    <value>Klase</value>
+  </data>
+  <data name="AllowedCssProperties" xml:space="preserve">
+    <value>CSS svojstva</value>
+  </data>
+  <data name="AllowedMetadata" xml:space="preserve">
+    <value>Metapodaci</value>
+  </data>
+  <data name="AllowedMetadataProperties" xml:space="preserve">
+    <value>Svojstva metapodataka</value>
+  </data>
+  <data name="ApplyValidationProfile" xml:space="preserve">
+    <value>Primeni profil</value>
+  </data>
+  <data name="ProfileNameCannotContainWhitespace" xml:space="preserve">
+    <value>„{0}“ u listi {1} sadrži beline; upišite jedan naziv po redu.</value>
+  </data>
+  <data name="ValidationProfileChanged" xml:space="preserve">
+    <value>Profil validacije je promenjen · validacija i izvoz ga koriste · sačuvajte projekat da bi ostao</value>
+  </data>
   <data name="Validation" xml:space="preserve">
     <value>Validacija</value>
   </data>

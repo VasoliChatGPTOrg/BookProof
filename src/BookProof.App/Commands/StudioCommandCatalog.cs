@@ -107,6 +107,7 @@ internal static class StudioCommandCatalog
         new( "apply-drafts", UiText.ApplyAllSourceDrafts, UiText.EPUB, new( Key.Enter, ShortcutKeys.Command ), Icon: "merge" ),
         new( "discard-draft", UiText.DiscardActiveDraft, UiText.EPUB, Icon: "restore" ),
         new( "validation", UiText.ValidateCommittedRevision, UiText.EPUB, Icon: "validation" ),
+        new( "validation-profile", UiText.EditValidationProfile, UiText.EPUB, Icon: "settings" ),
         new( "modify-style", UiText.ModifyNamedStyle, UiText.Styles, Icon: "stylesheet-rule" ),
         new( "new-style", UiText.CreateNamedStyle, UiText.Styles, Icon: "plus" ),
         new( "stylesheet", UiText.OpenStylesheetSource, UiText.EPUB, Icon: "stylesheet" ),

@@ -308,6 +308,25 @@ public sealed partial class StudioWindow
                 await FocusToolAsync( WorkspaceDockingState.ValidationPane );
             } );
         } );
+        _commandRouter.Register( "validation-profile", EditValidationProfileAsync, () => Session.Project.After is null ? UiText.OpenARevisionToValidateIt : null );
+    }
+
+    /// <summary>
+    /// Replaces the active validation profile only when the user applies a changed one. The change is versioned and
+    /// unsaved until the project is saved, and validation and Export then check the revision against it.
+    /// </summary>
+    private async Task EditValidationProfileAsync()
+    {
+        var session = Session;
+        var current = session.Project.Profile;
+        var changed = await Dialogs.ValidationProfileAsync( this, current );
+        if ( changed is null || !ReferenceEquals( session, Session ) || changed.ToJson() == current.ToJson() )
+            return;
+        session.ChangeValidationProfile( changed );
+        await RefreshLiveAsync();
+        RenderValidationState();
+        UpdateFileCommands();
+        GlobalStatus.Text = UiText.ValidationProfileChanged;
     }
 
     private string? ComparisonContentUnavailable() =>
