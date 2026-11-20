@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var profile = context.Profile;
         var resources = input.Source.Book.GetResourceCatalog().Where( resource => resource.Group == ResourceGroup.Images ).ToImmutableArray();
-        var target = await Task.Run( () => SourceImages.Describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
+        var target = await DescribeContentAsync( input, work, SourceImages.Describe );
         if ( !Current() )
             return;
         var path = CurrentImagePath( input.Source.Buffer.Path, target.Reference, resources );

@@ -785,4 +785,22 @@ POSLE
   <data name="ImageContextChanged" xml:space="preserve">
     <value>Revizija se promenila tokom uvoza slike. Vaša trenutna knjiga i nacrti su zadržani.</value>
   </data>
+  <data name="TableStructureNotEditable" xml:space="preserve">
+    <value>Tabela ima nepodržanu ili nepotpunu strukturu redova, kolona ili spojenih ćelija. Uredite je u prikazu koda pre upotrebe komandi za tabele.</value>
+  </data>
+  <data name="SelectTableCellFirst" xml:space="preserve">
+    <value>Prvo postavite kursor unutar jedne ćelije tabele.</value>
+  </data>
+  <data name="TableCreationRangeInvalid" xml:space="preserve">
+    <value>Unesite pozitivne dimenzije tabele u okviru ograničenja broja redova, kolona i ćelija i postavite kursor bez izabranog teksta.</value>
+  </data>
+  <data name="InsertTableAfterParagraph" xml:space="preserve">
+    <value>Postavite kursor u pasus ili naslov u telu dokumenta. Nova tabela se umeće posle tog bloka.</value>
+  </data>
+  <data name="ActiveProfileDisallowsTableEdit" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava elemente ili atribute tabele koje ova komanda zahteva.</value>
+  </data>
+  <data name="TableMustRetainRowAndColumn" xml:space="preserve">
+    <value>Tabela mora zadržati najmanje jedan red i jednu kolonu.</value>
+  </data>
 </root>

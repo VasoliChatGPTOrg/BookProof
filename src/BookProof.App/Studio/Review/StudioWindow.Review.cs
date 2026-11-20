@@ -154,6 +154,7 @@ public sealed partial class StudioWindow
         .. ListCommandIds,
         "insert-link",
         "insert-image",
+        .. TableEditingCommands.Ids,
         "language",
         "element-language",
         "document-language",

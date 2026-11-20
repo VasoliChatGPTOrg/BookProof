@@ -3620,4 +3620,64 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ApplyImage" xml:space="preserve">
     <value>Primeni sliku</value>
   </data>
+  <data name="InsertOrEditTable" xml:space="preserve">
+    <value>Umetni ili uredi tabelu</value>
+  </data>
+  <data name="AddTableRowAbove" xml:space="preserve">
+    <value>Dodaj red iznad</value>
+  </data>
+  <data name="AddTableRowBelow" xml:space="preserve">
+    <value>Dodaj red ispod</value>
+  </data>
+  <data name="DeleteTableRow" xml:space="preserve">
+    <value>Obriši red tabele</value>
+  </data>
+  <data name="AddTableColumnBefore" xml:space="preserve">
+    <value>Dodaj kolonu pre</value>
+  </data>
+  <data name="AddTableColumnAfter" xml:space="preserve">
+    <value>Dodaj kolonu posle</value>
+  </data>
+  <data name="DeleteTableColumn" xml:space="preserve">
+    <value>Obriši kolonu tabele</value>
+  </data>
+  <data name="ToggleTableHeaderRow" xml:space="preserve">
+    <value>Uključi ili isključi red zaglavlja</value>
+  </data>
+  <data name="ToggleTableHeaderColumn" xml:space="preserve">
+    <value>Uključi ili isključi kolonu zaglavlja</value>
+  </data>
+  <data name="EditTableCaption" xml:space="preserve">
+    <value>Uredi naslov tabele</value>
+  </data>
+  <data name="TableFirstRowHeaders" xml:space="preserve">
+    <value>Koristi prvi red kao zaglavlja kolona</value>
+  </data>
+  <data name="TableOperation" xml:space="preserve">
+    <value>Radnja nad tabelom</value>
+  </data>
+  <data name="TableRows" xml:space="preserve">
+    <value>Redovi</value>
+  </data>
+  <data name="TableColumns" xml:space="preserve">
+    <value>Kolone</value>
+  </data>
+  <data name="TableCaption" xml:space="preserve">
+    <value>Naslov tabele</value>
+  </data>
+  <data name="TableSelectionContext" xml:space="preserve">
+    <value>Redovi: {0}; kolone: {1}; početak izabrane ćelije: red {2}, kolona {3}.</value>
+  </data>
+  <data name="TableInsertionHelp" xml:space="preserve">
+    <value>Postavite kursor u pasus ili naslov. Nova semantička XHTML tabela umeće se posle njega.</value>
+  </data>
+  <data name="TableEditingHelp" xml:space="preserve">
+    <value>Redovi, kolone, zaglavlja i naslovi koriste zajedničku istoriju poništavanja izmena radnog nacrta. Sadržaj spojenih ćelija, grupe redova i veze ka zaglavljima ostaju sačuvani u preostalim ćelijama. Brisanje reda ili kolone uklanja njihove ćelije koje nisu spojene sa preostalim redovima ili kolonama. Nepodržane strukture možete uređivati u prikazu koda.</value>
+  </data>
+  <data name="TableUpdatedDraft" xml:space="preserve">
+    <value>Tabela je ažurirana u aktivnom radnom nacrtu. Poništavanje vraća prethodni sadržaj i strukturu.</value>
+  </data>
+  <data name="TableEditContextChanged" xml:space="preserve">
+    <value>Izvor, izbor ili profil validacije je promenjen. Ponovo otvorite uređivač tabele za trenutni sadržaj.</value>
+  </data>
 </root>

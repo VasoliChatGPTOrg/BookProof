@@ -785,4 +785,22 @@ AFTER
   <data name="ImageContextChanged" xml:space="preserve">
     <value>The Revision changed while importing an image. Your current book and drafts have been retained.</value>
   </data>
+  <data name="TableStructureNotEditable" xml:space="preserve">
+    <value>This table has unsupported or incomplete row, column or span structure. Edit it in Code before using table commands.</value>
+  </data>
+  <data name="SelectTableCellFirst" xml:space="preserve">
+    <value>Place the caret inside one table cell first.</value>
+  </data>
+  <data name="TableCreationRangeInvalid" xml:space="preserve">
+    <value>Choose positive table dimensions within the supported row, column and cell limits, with a collapsed insertion caret.</value>
+  </data>
+  <data name="InsertTableAfterParagraph" xml:space="preserve">
+    <value>Place the caret in a body paragraph or heading. The new table is inserted after that block.</value>
+  </data>
+  <data name="ActiveProfileDisallowsTableEdit" xml:space="preserve">
+    <value>The active validation profile does not permit the table elements or attributes requested by this command.</value>
+  </data>
+  <data name="TableMustRetainRowAndColumn" xml:space="preserve">
+    <value>A table must retain at least one row and one column.</value>
+  </data>
 </root>

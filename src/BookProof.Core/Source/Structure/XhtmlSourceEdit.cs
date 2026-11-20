@@ -29,6 +29,20 @@ internal sealed class XhtmlSourceEdit : IDisposable
 
     internal int TextOffset( XElement element, int sourceOffset ) => _model.TextOffsetInElement( Span( element ).Start, sourceOffset );
 
+    internal void ReplaceText( XElement element, string value, CancellationToken ct )
+    {
+        var opening = Span( element ).Start;
+        var target = _model.Document.All.SingleOrDefault( node => node.SourceReference?.Position.Index == opening )
+            ?? throw new InvalidDataException( ErrorText.DesignMarkupRequiresCodeEditing );
+        _model.ReplaceBlockText( target, value );
+        var source = _model.Source;
+        using var reader = SourceText.ReadXml( source );
+        var document = XDocument.Load( reader, LoadOptions.PreserveWhitespace );
+        var spans = SourceXml.Read( source, ct ).OrderBy( span => span.Start );
+        var updated = document.Descendants().Zip( spans ).Single( pair => pair.Second.Start == opening ).First;
+        element.ReplaceNodes( updated.Nodes() );
+    }
+
     public void Dispose() => _model.Dispose();
 
     internal static SourceElement Span( XElement element ) => element.Annotation<SourceElement>()

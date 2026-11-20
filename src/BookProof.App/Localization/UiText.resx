@@ -3620,4 +3620,64 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ApplyImage" xml:space="preserve">
     <value>Apply image</value>
   </data>
+  <data name="InsertOrEditTable" xml:space="preserve">
+    <value>Insert or edit table</value>
+  </data>
+  <data name="AddTableRowAbove" xml:space="preserve">
+    <value>Add row above</value>
+  </data>
+  <data name="AddTableRowBelow" xml:space="preserve">
+    <value>Add row below</value>
+  </data>
+  <data name="DeleteTableRow" xml:space="preserve">
+    <value>Delete table row</value>
+  </data>
+  <data name="AddTableColumnBefore" xml:space="preserve">
+    <value>Add column before</value>
+  </data>
+  <data name="AddTableColumnAfter" xml:space="preserve">
+    <value>Add column after</value>
+  </data>
+  <data name="DeleteTableColumn" xml:space="preserve">
+    <value>Delete table column</value>
+  </data>
+  <data name="ToggleTableHeaderRow" xml:space="preserve">
+    <value>Toggle table header row</value>
+  </data>
+  <data name="ToggleTableHeaderColumn" xml:space="preserve">
+    <value>Toggle table header column</value>
+  </data>
+  <data name="EditTableCaption" xml:space="preserve">
+    <value>Edit table caption</value>
+  </data>
+  <data name="TableFirstRowHeaders" xml:space="preserve">
+    <value>Use the first row as column headers</value>
+  </data>
+  <data name="TableOperation" xml:space="preserve">
+    <value>Table operation</value>
+  </data>
+  <data name="TableRows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="TableColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="TableCaption" xml:space="preserve">
+    <value>Caption</value>
+  </data>
+  <data name="TableSelectionContext" xml:space="preserve">
+    <value>Table with {0} rows and {1} columns; selected cell starts at row {2}, column {3}.</value>
+  </data>
+  <data name="TableInsertionHelp" xml:space="preserve">
+    <value>Place the caret in a paragraph or heading. A new semantic XHTML table is inserted after it.</value>
+  </data>
+  <data name="TableEditingHelp" xml:space="preserve">
+    <value>Rows, columns, headers and captions use shared draft Undo history. Merged-cell content, row groups and header associations are retained where cells remain. Deleting a row or column removes its unshared cells. Unsupported structures remain available in Code.</value>
+  </data>
+  <data name="TableUpdatedDraft" xml:space="preserve">
+    <value>Table updated in the active draft. Undo restores its previous content and structure.</value>
+  </data>
+  <data name="TableEditContextChanged" xml:space="preserve">
+    <value>The source, selection or validation profile changed. Reopen the table editor for the current content.</value>
+  </data>
 </root>

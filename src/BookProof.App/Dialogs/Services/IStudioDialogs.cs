@@ -11,6 +11,8 @@ internal interface IStudioDialogs
 
     Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request );
 
+    Task<TableEdit?> TableAsync( Window owner, SourceTableTarget target, TableOperation initial );
+
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );
 
     Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current );

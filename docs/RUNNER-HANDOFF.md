@@ -8,12 +8,12 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `2916c6c` passed the strict Release build, formatting, 172 Core and 282 GUI
+Source `71a7459` passed the strict Release build, formatting, 183 Core and 292 GUI
 checks, four packaging checks, 36 CI policy checks and the clone check in
-[run 327](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44656513329/job/136024319511).
-Checkpoint 141 is reconciled and 145 design issues are verified. EDIT-05 is
-closed. EDIT-06 at `bafac14`, corrected at `2fd3d11`, awaits verification.
-EDIT-07 is assigned to `VasoliChatGPT` and implemented next.
+[run 332](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44661213826/job/136040026641).
+Checkpoint 141 is reconciled and 147 design issues are verified. EDIT-05,
+EDIT-06 and EDIT-07 are closed with passing CI evidence. EDIT-08 is assigned
+to `VasoliChatGPT` and implemented next.
 Technical debt is tracked as `technical-debt` issues in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
 sign-off. The *Open code quality review* workflow opens a review issue with the
@@ -21,8 +21,8 @@ checklist of what to inspect on the first day of every month; run it by hand at
 a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
-[BookProof 0.3.0.327](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.327)
-is the last confirmed publication, with seven packages for `2916c6c`. Check
+[BookProof 0.3.0.332](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.332)
+is the last confirmed publication, with seven packages for `71a7459`. Check
 tests and the final release job separately for each new source commit.
 The monthly quality workflow was dispatched for this checkpoint in
 [run 44649339341](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44649339341).

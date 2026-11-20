@@ -91,6 +91,20 @@ resource bytes and manifest together. Invalid drafts, profile refusal, cancellat
 and stale dialog contexts retain the current book and drafts. Undo restores the
 preceding checkpoint, and EPUB export includes the exact imported bytes.
 
+Insert > Table creates a semantic XHTML table after the current paragraph or
+heading. The dialog, command palette and paragraph Inspector provide row/column
+insertion and deletion, header-row/header-column toggles and caption editing.
+Commands operate on one current cell and share source draft Undo/Redo in Code,
+Design and Split. Scoped `th` cells retain author IDs and inline content. Row and
+column changes adjust spanning cells and optional `col`/`colgroup` metadata;
+removing a row moves any cell whose rowspan continues into the next row instead
+of discarding its shared content. Removed header IDs are removed from affected
+`headers` lists, and unrelated associations remain. Caption edits retain inline
+markup and IDs through the existing text-edit owner. A table retains at least
+one row and column. Incomplete, unsupported or excessive grids remain available
+in Code without automatic repair. Source outside the affected table and other
+EPUB resources remains unchanged.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || !_actionsAttached || Session is null )
             return;
-        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image" ] ) )
+        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image" ] ).Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -67,6 +67,9 @@ public sealed partial class StudioWindow
     } );
 
     private bool CurrentContentDialog( ContentDialogContext context ) => CurrentContentSelection( context.Selection ) && context.Version == Session.ChangeVersion;
+
+    private static Task<T> DescribeContentAsync<T>( ContentSelection input, LatestOperation.Ticket work, Func<string, int, int, CancellationToken, T> describe )
+        => Task.Run( () => describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
 
     private Task TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
         => TransformContentAsync( CaptureContentSelection(), transform, status );

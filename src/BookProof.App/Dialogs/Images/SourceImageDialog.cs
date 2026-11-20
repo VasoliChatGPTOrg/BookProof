@@ -34,10 +34,10 @@ internal sealed class SourceImageDialog : StudioDialog
             SelectedItem = request.Path,
             PlaceholderText = UiText.ChooseBookImage
         }, UiText.ChooseBookImage );
-        _alt = Field( "ImageAlternativeText", request.Target.AlternativeText, UiText.ImageAlternativeText );
-        _width = Field( "ImageWidth", request.Target.Width, UiText.ImageWidthPixels );
-        _height = Field( "ImageHeight", request.Target.Height, UiText.ImageHeightPixels );
-        _description = Field( "ImageDescription", request.Target.Description, UiText.ImageDescriptionTitle );
+        _alt = TextField( "ImageAlternativeText", request.Target.AlternativeText, UiText.ImageAlternativeText );
+        _width = TextField( "ImageWidth", request.Target.Width, UiText.ImageWidthPixels );
+        _height = TextField( "ImageHeight", request.Target.Height, UiText.ImageHeightPixels );
+        _description = TextField( "ImageDescription", request.Target.Description, UiText.ImageDescriptionTitle );
         _apply = new Button
         {
             Content = UiText.ApplyImage,
@@ -60,11 +60,6 @@ internal sealed class SourceImageDialog : StudioDialog
         Closed += ( _, _ ) => _load.Dispose();
         RefreshActions();
     }
-
-    private TextBox Field( string name, string value, string label ) => Register( name, new TextBox
-    {
-        Text = value
-    }, label );
 
     private Control Layout( bool canSet ) => new StackPanel
     {

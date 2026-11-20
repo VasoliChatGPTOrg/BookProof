@@ -292,6 +292,7 @@ public sealed partial class StudioWindow
         RegisterListCommands();
         RegisterLinkCommands();
         RegisterImageCommands();
+        RegisterTableCommands();
         RegisterWorkspaceCommands();
         RegisterPdfCommands();
         RegisterDocumentViewCommands();

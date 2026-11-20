@@ -100,6 +100,8 @@ public static class HtmlGrammar
 
     private const string EventHandlerPrefix = "on";
     public const string StylesheetRelation = "stylesheet";
+    public const string TableColumnScope = "col";
+    public const string TableRowScope = "row";
     public const string StylesheetLinks = HtmlTags.Link + "[" + MarkupAttributes.Rel + "~='" + StylesheetRelation + "'][" + MarkupAttributes.Href + "]";
     public const string InjectedDecoration = "[" + MarkupAttributes.DataBookproofInjected + "]";
     internal const string InjectedStyles = HtmlTags.Style + InjectedDecoration;

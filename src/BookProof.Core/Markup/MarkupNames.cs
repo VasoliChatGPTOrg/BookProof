@@ -112,6 +112,7 @@ public static class MarkupAttributes
     public const string Colspan = "colspan";
     public const string Rowspan = "rowspan";
     public const string Scope = "scope";
+    public const string Headers = "headers";
     public const string Abbr = "abbr";
     public const string Span = "span";
     public const string Start = "start";

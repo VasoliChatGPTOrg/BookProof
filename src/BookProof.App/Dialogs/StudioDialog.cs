@@ -43,6 +43,11 @@ internal class StudioDialog : Window
         return button;
     }
 
+    protected TextBox TextField( string name, string value, string label ) => Register( name, new TextBox
+    {
+        Text = value
+    }, label );
+
     protected static Control Pair( string left, Control leftControl, string right, Control rightControl )
     {
         var row = new Grid

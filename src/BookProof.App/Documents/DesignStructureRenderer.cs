@@ -8,7 +8,6 @@ namespace BookProof.App.Documents;
 internal sealed class DesignStructureRenderer( RenderedDesignDocument document, DesignTextRenderer text,
     IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom, Func<IElement, Task> openCode, Action<IElement> selectImage )
 {
-    private const int MaximumColumnSpan = 1000;
     private const string ListBullet = "•";
 
     internal IEnumerable<Control> Children( IElement parent ) => parent.ChildNodes.SelectMany( Render );
@@ -148,10 +147,10 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         var cells = row.Children.Where( element => ( element.LocalName is HtmlTags.TableCell or HtmlTags.TableHeader ) && !DesignTextRenderer.IsHidden( element ) );
         foreach ( var cell in cells )
         {
-            var width = Math.Clamp( Integer( cell, MarkupAttributes.Colspan ) ?? 1, 1, MaximumColumnSpan );
+            var width = Math.Clamp( Integer( cell, MarkupAttributes.Colspan ) ?? 1, 1, TableGeometry.MaximumColumnSpan );
             var span = Integer( cell, MarkupAttributes.Rowspan ) ?? 1;
             var height = span == 0 ? remaining : Math.Clamp( span, 1, remaining );
-            column = FreeColumn( takenUntil, column, width, index );
+            column = TableGeometry.FreeColumn( takenUntil, column, width, index );
             while ( takenUntil.Count < column + width )
             {
                 takenUntil.Add( 0 );
@@ -170,18 +169,6 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             grid.Children.Add( frame );
             column += width;
         }
-    }
-
-    private static int FreeColumn( List<int> takenUntil, int column, int width, int row )
-    {
-        while ( column < takenUntil.Count )
-        {
-            var next = takenUntil.FindIndex( column, Math.Min( width, takenUntil.Count - column ), end => end > row );
-            if ( next < 0 )
-                break;
-            column = next + 1;
-        }
-        return column;
     }
 
     private bool IsMediaVisible( IElement element )
