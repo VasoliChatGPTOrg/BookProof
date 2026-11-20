@@ -117,6 +117,7 @@ internal static class StudioCommandCatalog
         new( "validation-profile", UiText.EditValidationProfile, UiText.EPUB, Icon: "settings" ),
         new( "replace-resource", UiText.ReplaceTheSelectedImageOrFont, UiText.EPUB, Icon: "replace" ),
         new( "metadata", UiText.EditBookMetadata, UiText.EPUB, Icon: "metadata" ),
+        new( "toc", UiText.EditTableOfContents, UiText.EPUB, Icon: "outline" ),
         new( "modify-style", UiText.ModifyNamedStyle, UiText.Styles, Icon: "stylesheet-rule" ),
         new( "new-style", UiText.CreateNamedStyle, UiText.Styles, Icon: "plus" ),
         new( "stylesheet", UiText.OpenStylesheetSource, UiText.EPUB, Icon: "stylesheet" ),
@@ -165,7 +166,6 @@ internal static class StudioCommandCatalog
         "justify",
         "apply-style-choice",
         "semantic",
-        "source-diff",
-        "toc"
+        "source-diff"
     ];
 }

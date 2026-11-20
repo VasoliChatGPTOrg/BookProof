@@ -962,4 +962,34 @@ POSLE
   <data name="TheMetadataChangedBeforeItWasApplied" xml:space="preserve">
     <value>Metapodaci paketa su se promenili pre nego što je izmena primenjena. Ponovo otvorite Metapodatke.</value>
   </data>
+  <data name="ThisEPUBHasNoNavigationDocument" xml:space="preserve">
+    <value>Ovaj EPUB nema EPUB 3 navigacioni dokument koji može da se uredi.</value>
+  </data>
+  <data name="TheNavigationDocumentHasNoTableOfContents" xml:space="preserve">
+    <value>Navigacioni dokument nema toc nav sa listom stavki.</value>
+  </data>
+  <data name="TheTableOfContentsChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Navigacioni dokument se promenio pre nego što je sadržaj primenjen. Ponovo otvorite Sadržaj.</value>
+  </data>
+  <data name="TableOfContentsEntryCannotBeApplied" xml:space="preserve">
+    <value>Stavka {0} ({1}): {2}</value>
+  </data>
+  <data name="EnterATableOfContentsLabel" xml:space="preserve">
+    <value>Unesite naziv stavke.</value>
+  </data>
+  <data name="EnterATableOfContentsTarget" xml:space="preserve">
+    <value>Izaberite dokument ili fragment na koji stavka vodi.</value>
+  </data>
+  <data name="TableOfContentsEntrySkipsALevel" xml:space="preserve">
+    <value>Stavka je više od jednog nivoa dublje od stavke pre nje.</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotADocument" xml:space="preserve">
+    <value>{0} nije dokument sa sadržajem.</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotInTheSpine" xml:space="preserve">
+    <value>{0} nije u redosledu čitanja (spine), pa čitači ne mogu da ga dosegnu redom.</value>
+  </data>
+  <data name="TableOfContentsFragmentIsMissing" xml:space="preserve">
+    <value>{1} nema element sa ID-jem {0}.</value>
+  </data>
 </root>

@@ -47,6 +47,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current )
         => new MetadataDialog( current ).ShowDialog<MetadataForm?>( owner );
 
+    public Task<TocForm?> TableOfContentsAsync( Window owner, TocDialogRequest request )
+        => new TableOfContentsDialog( request ).ShowDialog<TocForm?>( owner );
+
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
         => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
 }

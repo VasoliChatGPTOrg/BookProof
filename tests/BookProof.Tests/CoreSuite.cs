@@ -35,6 +35,7 @@ internal sealed partial class CoreSuite
         await ProfileChanges();
         await ResourceReplacements();
         await MetadataEditing();
+        await TableOfContentsEditing();
         await NavigationAndValidation();
         await SourceTransforms();
         await SearchAndHistory();

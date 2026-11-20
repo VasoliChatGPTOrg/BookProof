@@ -1,0 +1,115 @@
+internal sealed partial class GuiSuite
+{
+    private const string ContentsNavigation = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Contents</title></head><body>"
+        + "<nav epub:type='toc'><ol><li><a href='book.xhtml'>Book</a></li><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav>"
+        + "<nav epub:type='landmarks'><ol><li><a href='book.xhtml'>Start</a></li></ol></nav></body></html>";
+
+    private Book ContentsBook()
+    {
+        var book = NavigationBook();
+        Pump( book.ReplaceDocumentSourceAsync( "nav.xhtml", ContentsNavigation ) );
+        return book;
+    }
+
+    private void ContentsChecks()
+    {
+        Test( "Contents rewrites the table of contents from the dialog as one undoable step, keeps other navs, and leaves Cancel, refusals and a pending navigation draft unchanged",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, ContentsBook() ) );
+            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
+            var version = studio.Session.ChangeVersion;
+            TocDialogRequest? offered = null;
+            studio.DialogAnswers.Contents = request =>
+            {
+                offered = request;
+                return Task.FromResult<TocForm?>( null );
+            };
+            Execute( studio, "toc" );
+            Check( offered is not null && offered.Current.Entries.Select( entry => entry.Label ).SequenceEqual( new[] { "Book", "Second chapter" } )
+                && offered.Targets.SequenceEqual( new[] { "book.xhtml", "second.xhtml", "second.xhtml#start", "second.xhtml#target-heading" } )
+                && offered.Describe( offered.Current.Entries ).Select( row => row.SpineIndex ).SequenceEqual( new int?[] { 1, 2 } )
+                && Navigation() == ContentsNavigation && studio.Session.ChangeVersion == version,
+                "Cancel changed the contents or the dialog did not get the entries, targets and spine order" );
+
+            studio.DialogAnswers.Contents = request => Task.FromResult<TocForm?>( request.Current with
+            {
+                Entries = [ .. request.Current.Entries, new( "Missing", "missing.xhtml", 0 ) ]
+            } );
+            Execute( studio, "toc" );
+            Check( studio.GlobalStatus.Text?.StartsWith( UiText.Format( UiText.TableOfContentsCouldNotBeChanged, "" ), StringComparison.Ordinal ) == true && Navigation() == ContentsNavigation,
+                "An entry to a missing document was applied: " + studio.GlobalStatus.Text );
+
+            studio.DialogAnswers.Contents = request => Task.FromResult<TocForm?>( request.Current with
+            {
+                Entries = [ request.Current.Entries[ 0 ], new( "Start", "second.xhtml#start", 0 ), request.Current.Entries[ 1 ] with
+                {
+                    Depth = 1
+                } ]
+            } );
+            Execute( studio, "toc" );
+            var written = Navigation();
+            Check( studio.GlobalStatus.Text == UiText.TableOfContentsChanged && studio.Session.Dirty
+                && TableOfContents.Read( studio.Session.Project.After! ).Entries.Select( entry => ( entry.Label, entry.Depth ) ).SequenceEqual( new[]
+                {
+                    ( "Book", 0 ), ( "Start", 0 ), ( "Second chapter", 1 )
+                } )
+                && written.Contains( "<nav epub:type='landmarks'><ol><li><a href='book.xhtml'>Start</a></li></ol></nav>", StringComparison.Ordinal ),
+                "The contents were not rewritten or the landmarks changed: " + written );
+
+            var draft = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
+            studio.Session.UpdateDraft( draft, draft.Draft + "<!-- pending -->" );
+            studio.DialogAnswers.Contents = _ => throw new Exception( "Contents must not open over a pending navigation draft" );
+            Execute( studio, "toc" );
+            Check( studio.GlobalStatus.Text == UiText.ApplyOrDiscardTheNavigationDraftFirst && Navigation() == written, "Contents opened over a pending navigation draft" );
+            draft.Discard();
+
+            Execute( studio, "undo" );
+            Check( Navigation() == ContentsNavigation, "Undo did not restore the navigation document" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "The contents dialog shows each entry's level, target and spine order, edits entries, and keeps Apply disabled while an entry has a new problem",
+            () =>
+        {
+            var book = ContentsBook();
+            var current = TableOfContents.Read( book );
+            var dialog = Track( new TableOfContentsDialog( new( current, entries => TableOfContents.Rows( book, current, entries ), TableOfContents.Targets( book, current.NavigationPath ) ) ) );
+            dialog.Show();
+            var list = dialog.FindControl<ListBox>( "ContentsEntries" )!;
+            var label = dialog.FindControl<TextBox>( "ContentsLabel" )!;
+            var target = dialog.FindControl<AutoCompleteBox>( "ContentsTarget" )!;
+            var problem = dialog.FindControl<TextBlock>( "ContentsProblem" )!;
+            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyTableOfContents ) );
+            void Click( string name )
+            {
+                dialog.FindControl<Button>( name )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                Dispatcher.UIThread.RunJobs();
+            }
+
+            Check( list.ItemCount == 2 && list.SelectedIndex == 0 && label.Text == "Book" && target.Text == "book.xhtml" && apply.IsEnabled, "The dialog did not show the first entry" );
+            list.SelectedIndex = 1;
+            Dispatcher.UIThread.RunJobs();
+            Click( "ContentsIndent" );
+            Check( dialog.Candidate().Entries[ 1 ].Depth == 1 && list.SelectedIndex == 1 && label.Text == "Second chapter", "Indent did not nest the selected entry" );
+
+            Click( "ContentsAdd" );
+            Check( list.ItemCount == 3 && list.SelectedIndex == 2 && !apply.IsEnabled && problem.Text?.Contains( BookProof.Core.Localization.ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
+                "A new empty entry did not block Apply: " + problem.Text );
+            label.Text = "Start";
+            target.Text = "second.xhtml#start";
+            Dispatcher.UIThread.RunJobs();
+            Check( apply.IsEnabled && problem.Text == "" && dialog.Candidate().Entries[ 2 ] == new TocEntry( "Start", "second.xhtml#start", 1 ), "Editing the new entry did not resolve its problems" );
+
+            Click( "ContentsUp" );
+            Check( dialog.Candidate().Entries.Select( entry => entry.Label ).SequenceEqual( new[] { "Book", "Start", "Second chapter" } ) && list.SelectedIndex == 1, "Move up did not reorder the entries" );
+            list.SelectedIndex = 0;
+            Dispatcher.UIThread.RunJobs();
+            Click( "ContentsRemove" );
+            Check( dialog.Candidate().Entries.Select( entry => ( entry.Label, entry.Depth ) ).SequenceEqual( new[] { ( "Start", 0 ), ( "Second chapter", 0 ) } ),
+                "Removing an entry did not move its nested entries up a level" );
+            dialog.Close();
+        } );
+    }
+}

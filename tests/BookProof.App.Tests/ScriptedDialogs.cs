@@ -72,6 +72,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current ) => Metadata?.Invoke( current ) ?? _native.MetadataAsync( owner, current );
 
+    internal Func<TocDialogRequest, Task<TocForm?>>? Contents { get; set; }
+
+    public Task<TocForm?> TableOfContentsAsync( Window owner, TocDialogRequest request ) => Contents?.Invoke( request ) ?? _native.TableOfContentsAsync( owner, request );
+
     /// <summary>The recovery decision for the versions offered; by default the versions are kept for a later start.</summary>
     internal Func<IReadOnlyList<RecoveryVersion>, RecoveryDecision> Recovery { get; set; } = _ => new( RecoveryAction.Later );
 

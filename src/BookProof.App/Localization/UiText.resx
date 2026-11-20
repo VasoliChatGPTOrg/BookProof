@@ -4198,4 +4198,73 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="EditBookMetadata" xml:space="preserve">
     <value>Edit book metadata</value>
   </data>
+  <data name="TableOfContents" xml:space="preserve">
+    <value>Table of contents</value>
+  </data>
+  <data name="ContentsEntryLabel" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="ContentsEntryTarget" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="ApplyTableOfContents" xml:space="preserve">
+    <value>Apply contents</value>
+  </data>
+  <data name="TableOfContentsExplanation" xml:space="preserve">
+    <value>Each entry links to a spine document or one of its headings. An entry may go at most one level deeper than the entry before it, and entries before the previous one in reading order are marked. Only the toc list is rewritten, as one step that Undo reverses.</value>
+  </data>
+  <data name="AddContentsEntry" xml:space="preserve">
+    <value>Add entry</value>
+  </data>
+  <data name="RemoveContentsEntry" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="MoveContentsEntryUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="MoveContentsEntryDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="OutdentContentsEntry" xml:space="preserve">
+    <value>Outdent</value>
+  </data>
+  <data name="IndentContentsEntry" xml:space="preserve">
+    <value>Indent</value>
+  </data>
+  <data name="ContentsEntryProblem" xml:space="preserve">
+    <value>Entry {0}: {1}</value>
+  </data>
+  <data name="ContentsRowTargetInSpine" xml:space="preserve">
+    <value>{0} · spine {1}</value>
+  </data>
+  <data name="ContentsRowTarget" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="ContentsRowBeforePrevious" xml:space="preserve">
+    <value>{0} · before the previous entry in reading order</value>
+  </data>
+  <data name="ContentsEntryWithoutLabel" xml:space="preserve">
+    <value>(no label)</value>
+  </data>
+  <data name="ContentsRowAccessibleName" xml:space="preserve">
+    <value>{0}, level {1}, {2}. {3}</value>
+  </data>
+  <data name="EditTableOfContents" xml:space="preserve">
+    <value>Edit the table of contents</value>
+  </data>
+  <data name="OpenAnEPUBRevisionWithANavigationDocument" xml:space="preserve">
+    <value>Open an EPUB revision with a navigation document to edit its table of contents.</value>
+  </data>
+  <data name="ApplyOrDiscardTheNavigationDraftFirst" xml:space="preserve">
+    <value>Apply or discard the navigation document draft before editing the table of contents.</value>
+  </data>
+  <data name="TableOfContentsCouldNotBeChanged" xml:space="preserve">
+    <value>The table of contents could not be changed: {0}</value>
+  </data>
+  <data name="TableOfContentsUnchanged" xml:space="preserve">
+    <value>Table of contents unchanged.</value>
+  </data>
+  <data name="TableOfContentsChanged" xml:space="preserve">
+    <value>Table of contents changed. Undo reverses the change, and Save keeps it in the project.</value>
+  </data>
 </root>

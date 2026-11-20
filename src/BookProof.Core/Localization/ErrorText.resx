@@ -962,4 +962,34 @@ AFTER
   <data name="TheMetadataChangedBeforeItWasApplied" xml:space="preserve">
     <value>The package metadata changed before the edit was applied. Open Metadata again.</value>
   </data>
+  <data name="ThisEPUBHasNoNavigationDocument" xml:space="preserve">
+    <value>This EPUB has no EPUB 3 navigation document to edit.</value>
+  </data>
+  <data name="TheNavigationDocumentHasNoTableOfContents" xml:space="preserve">
+    <value>The navigation document has no toc nav with a list of entries.</value>
+  </data>
+  <data name="TheTableOfContentsChangedBeforeItWasApplied" xml:space="preserve">
+    <value>The navigation document changed before the table of contents was applied. Open Contents again.</value>
+  </data>
+  <data name="TableOfContentsEntryCannotBeApplied" xml:space="preserve">
+    <value>Entry {0} ({1}): {2}</value>
+  </data>
+  <data name="EnterATableOfContentsLabel" xml:space="preserve">
+    <value>Enter a label for the entry.</value>
+  </data>
+  <data name="EnterATableOfContentsTarget" xml:space="preserve">
+    <value>Choose the document or fragment the entry links to.</value>
+  </data>
+  <data name="TableOfContentsEntrySkipsALevel" xml:space="preserve">
+    <value>The entry is more than one level deeper than the entry before it.</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotADocument" xml:space="preserve">
+    <value>{0} is not a content document.</value>
+  </data>
+  <data name="TableOfContentsTargetIsNotInTheSpine" xml:space="preserve">
+    <value>{0} is not in the spine, so readers cannot reach it in reading order.</value>
+  </data>
+  <data name="TableOfContentsFragmentIsMissing" xml:space="preserve">
+    <value>{1} has no element with the ID {0}.</value>
+  </data>
 </root>

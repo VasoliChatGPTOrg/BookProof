@@ -106,6 +106,7 @@ public static class HtmlGrammar
     public const string InjectedDecoration = "[" + MarkupAttributes.DataBookproofInjected + "]";
     internal const string InjectedStyles = HtmlTags.Style + InjectedDecoration;
     internal const string NamedMetadata = HtmlTags.Meta + "[" + MarkupAttributes.Name + "]";
+    internal const string IdentifiedElements = "[" + MarkupAttributes.Id + "]";
     internal const string CharsetMetadata = HtmlTags.Meta + "[" + MarkupAttributes.Charset + "]";
     internal const string HttpEquivMetadata = HtmlTags.Meta + "[" + MarkupAttributes.HttpEquiv + "]";
     internal const string LocalLinks = HtmlTags.Anchor + "[" + MarkupAttributes.Href + "]";

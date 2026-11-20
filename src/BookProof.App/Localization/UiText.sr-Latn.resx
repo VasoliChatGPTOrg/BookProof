@@ -4198,4 +4198,73 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="EditBookMetadata" xml:space="preserve">
     <value>Uredi metapodatke knjige</value>
   </data>
+  <data name="TableOfContents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="ContentsEntryLabel" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="ContentsEntryTarget" xml:space="preserve">
+    <value>Odredište</value>
+  </data>
+  <data name="ApplyTableOfContents" xml:space="preserve">
+    <value>Primeni sadržaj</value>
+  </data>
+  <data name="TableOfContentsExplanation" xml:space="preserve">
+    <value>Svaka stavka vodi na dokument iz redosleda čitanja ili na neki njegov naslov. Stavka može da bude najviše jedan nivo dublje od prethodne, a stavke koje u redosledu čitanja dolaze pre prethodne su označene. Prepisuje se samo lista sadržaja, kao jedan korak koji Opozovi poništava.</value>
+  </data>
+  <data name="AddContentsEntry" xml:space="preserve">
+    <value>Dodaj stavku</value>
+  </data>
+  <data name="RemoveContentsEntry" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="MoveContentsEntryUp" xml:space="preserve">
+    <value>Pomeri gore</value>
+  </data>
+  <data name="MoveContentsEntryDown" xml:space="preserve">
+    <value>Pomeri dole</value>
+  </data>
+  <data name="OutdentContentsEntry" xml:space="preserve">
+    <value>Smanji uvlačenje</value>
+  </data>
+  <data name="IndentContentsEntry" xml:space="preserve">
+    <value>Uvuci</value>
+  </data>
+  <data name="ContentsEntryProblem" xml:space="preserve">
+    <value>Stavka {0}: {1}</value>
+  </data>
+  <data name="ContentsRowTargetInSpine" xml:space="preserve">
+    <value>{0} · redosled čitanja {1}</value>
+  </data>
+  <data name="ContentsRowTarget" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="ContentsRowBeforePrevious" xml:space="preserve">
+    <value>{0} · pre prethodne stavke u redosledu čitanja</value>
+  </data>
+  <data name="ContentsEntryWithoutLabel" xml:space="preserve">
+    <value>(bez naziva)</value>
+  </data>
+  <data name="ContentsRowAccessibleName" xml:space="preserve">
+    <value>{0}, nivo {1}, {2}. {3}</value>
+  </data>
+  <data name="EditTableOfContents" xml:space="preserve">
+    <value>Uredi sadržaj</value>
+  </data>
+  <data name="OpenAnEPUBRevisionWithANavigationDocument" xml:space="preserve">
+    <value>Otvorite EPUB reviziju sa navigacionim dokumentom da biste uredili sadržaj.</value>
+  </data>
+  <data name="ApplyOrDiscardTheNavigationDraftFirst" xml:space="preserve">
+    <value>Primenite ili odbacite nacrt navigacionog dokumenta pre uređivanja sadržaja.</value>
+  </data>
+  <data name="TableOfContentsCouldNotBeChanged" xml:space="preserve">
+    <value>Sadržaj nije mogao da se promeni: {0}</value>
+  </data>
+  <data name="TableOfContentsUnchanged" xml:space="preserve">
+    <value>Sadržaj nije promenjen.</value>
+  </data>
+  <data name="TableOfContentsChanged" xml:space="preserve">
+    <value>Sadržaj je promenjen. Opozovi poništava izmenu, a Sačuvaj je zadržava u projektu.</value>
+  </data>
 </root>
