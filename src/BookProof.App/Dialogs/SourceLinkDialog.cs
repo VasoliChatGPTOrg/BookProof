@@ -12,7 +12,7 @@ internal sealed class SourceLinkDialog : StudioDialog
         var href = Register( "LinkReference", new TextBox
         {
             Text = request.Target.Href,
-            Watermark = UiText.LinkReferencePlaceholder
+            PlaceholderText = UiText.LinkReferencePlaceholder
         }, UiText.LinkReference );
         var targets = Register( "LinkTargets", new ComboBox
         {

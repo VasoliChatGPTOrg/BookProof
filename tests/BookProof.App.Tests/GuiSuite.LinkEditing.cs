@@ -116,7 +116,7 @@ internal sealed partial class GuiSuite
         {
             var dialog = Track( new SourceLinkDialog( new( new( true, "#target" ), [ "#target" ], false ) ) );
             dialog.Show();
-            Pump();
+            Dispatcher.UIThread.RunJobs();
             var reference = dialog.FindControl<TextBox>( "LinkReference" )!;
             var targets = dialog.FindControl<ComboBox>( "LinkTargets" )!;
             Check( AutomationProperties.GetName( reference ) == UiText.LinkReference && AutomationProperties.GetName( targets ) == UiText.ExistingLinkTargets );
