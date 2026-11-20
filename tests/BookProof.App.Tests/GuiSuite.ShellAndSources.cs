@@ -67,13 +67,14 @@ internal sealed partial class GuiSuite
             release.SetResult();
             Pump( pending );
             Check( !router.IsExecuting && router.CurrentId is null );
+            var command = ShortcutConvention.Current.CommandKey;
             foreach ( var ( key, modifiers, source, expected ) in new[]
             {
-                ( Key.S, KeyModifiers.Control, false, "save" ),
-                ( Key.F, KeyModifiers.Control, false, "focus-find" ),
-                ( Key.F, KeyModifiers.Control, true, "source-find" ),
-                ( Key.B, KeyModifiers.Control | KeyModifiers.Shift, true, "source-match-bracket" ),
-                ( Key.Y, KeyModifiers.Meta, false, "redo" )
+                ( Key.S, command, false, "save" ),
+                ( Key.F, command, false, "focus-find" ),
+                ( Key.F, command, true, "source-find" ),
+                ( Key.B, command | KeyModifiers.Shift, true, "source-match-bracket" ),
+                ( Key.Y, command, false, "redo" )
             } )
             {
                 Check( CommandRouter.Shortcut( new KeyEventArgs

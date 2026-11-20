@@ -9,8 +9,13 @@ internal sealed partial class GuiSuite
         [ "history" ] = "EDIT-16",
         [ "heading" ] = "EPUB-04",
         [ "text-color" ] = "EPUB-04",
-        [ "highlight" ] = "EPUB-04"
+        [ "highlight" ] = "EPUB-04",
+        [ "quote" ] = "EDIT-13"
     };
+
+    // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly.
+    private static readonly System.Text.RegularExpressions.Regex PlacedIconSource = new(
+        "\\b(?:Cmd|IconCommand|OutlineCommand)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"" );
 
     private void Editing()
     {
@@ -562,8 +567,15 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             studio.UpdateLayout();
             var placed = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => path.Data ).ToHashSet();
+
+            // Other ribbon tabs, dock menus and validation rows exist only while shown, so their sources name the placement.
+            var sourcePlaced = Directory.EnumerateFiles( Path.Combine( root, "src/BookProof.App" ), "*.cs", SearchOption.AllDirectories )
+                .Where( path => !path.Split( Path.DirectorySeparatorChar ).Intersect( [ "bin", "obj" ] ).Any() )
+                .SelectMany( path => PlacedIconSource.Matches( File.ReadAllText( path ) ) )
+                .Select( match => match.Groups[ "icon" ].Value )
+                .ToHashSet( StringComparer.Ordinal );
             var unconnected = ids
-                .Where( id => !commandIcons.Contains( id ) && !placed.Contains( StudioControls.IconGeometry( id ) ) )
+                .Where( id => !commandIcons.Contains( id ) && !sourcePlaced.Contains( id ) && !placed.Contains( StudioControls.IconGeometry( id ) ) )
                 .Order( StringComparer.Ordinal )
                 .ToArray();
             Check( unconnected.SequenceEqual( ReservedIcons.Keys.Order( StringComparer.Ordinal ) ),

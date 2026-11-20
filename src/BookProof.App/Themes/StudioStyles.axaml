@@ -69,7 +69,7 @@
           <SolidColorBrush x:Key="Studio.Brand.Background">#80B4FF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Brand.Ink">#171B22</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#F3C06B</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Disabled">#596272</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Disabled">#7B8494</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.SelectedForeground">#80B4FF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.PrimaryBackground">#0057CC</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush>

@@ -252,14 +252,14 @@ public sealed partial class StudioWindow
     private const string ToolActionPrefix = "tool:";
     private const string FocusPanelPrefix = "focus-";
 
-    private static ( string Id, string Label )[] ToolActions() => [
-        ( "show", UiText.Show ),
-        ( "left", UiText.DockLeft ),
-        ( "right", UiText.DockRight ),
-        ( "bottom", UiText.DockBottom ),
-        ( "float", UiText.Float ),
-        ( "pin", UiText.Pin ),
-        ( "hide", UiText.Hide )
+    private static ( string Id, string Label, string Icon )[] ToolActions() => [
+        ( "show", UiText.Show, Icon: "panels" ),
+        ( "left", UiText.DockLeft, Icon: "dock" ),
+        ( "right", UiText.DockRight, Icon: "dock" ),
+        ( "bottom", UiText.DockBottom, Icon: "dock" ),
+        ( "float", UiText.Float, Icon: "float" ),
+        ( "pin", UiText.Pin, Icon: "pin" ),
+        ( "hide", UiText.Hide, Icon: "close" )
     ];
 
     private IEnumerable<CommandDefinition> ToolDockCommandDefinitions() =>
@@ -267,7 +267,8 @@ public sealed partial class StudioWindow
         from action in ToolActions()
         select new CommandDefinition( $"{ToolActionPrefix}{action.Id}:{id}",
             UiText.Format( UiText.ToolPanelAction, action.Label, ToolTitle( id ).ToLower( System.Globalization.CultureInfo.CurrentUICulture ) ),
-            UiText.Panels );
+            UiText.Panels,
+            Icon: action.Icon );
 
     private void OpenToolDockOptions()
     {
@@ -280,11 +281,12 @@ public sealed partial class StudioWindow
             {
                 Header = ToolTitle( id )
             };
-            foreach ( var ( action, label ) in ToolActions() )
+            foreach ( var ( action, label, icon ) in ToolActions() )
             {
                 var item = new MenuItem
                 {
-                    Header = action == "pin" && ToolDock.IsPinned( id ) ? UiText.Unpin : label
+                    Header = action == "pin" && ToolDock.IsPinned( id ) ? UiText.Unpin : label,
+                    Icon = Glyph( icon )
                 };
                 item.Click += async ( _, _ ) => await ChangeToolDockAsync( action, id );
                 parent.Items.Add( item );

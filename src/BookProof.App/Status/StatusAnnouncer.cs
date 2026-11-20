@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Threading;
 
 namespace BookProof.App.Status;
 
@@ -20,10 +19,7 @@ internal sealed class StatusAnnouncer : IDisposable
     /// <summary>How long updates must pause before the latest ones are spoken.</summary>
     internal static readonly TimeSpan QuietPeriod = TimeSpan.FromMilliseconds( 600 );
 
-    private readonly DispatcherTimer _quiet = new()
-    {
-        Interval = QuietPeriod
-    };
+    private readonly LatestOperation _quiet = new();
     private readonly Dictionary<AnnouncementTopic, string> _spoken = [];
     private readonly SortedDictionary<AnnouncementTopic, string> _pending = [];
 
@@ -35,7 +31,6 @@ internal sealed class StatusAnnouncer : IDisposable
             IsHitTestVisible = false
         };
         AutomationProperties.SetLiveSetting( Region, AutomationLiveSetting.Polite );
-        _quiet.Tick += ( _, _ ) => Speak();
     }
 
     /// <summary>The visually hidden element whose name screen readers announce.</summary>
@@ -43,18 +38,34 @@ internal sealed class StatusAnnouncer : IDisposable
 
     internal int SpokenCount { get; private set; }
 
+    /// <summary>The wait for the current quiet period; it completes when the pending updates are spoken or replaced.</summary>
+    internal Task PendingAnnouncement { get; private set; } = Task.CompletedTask;
+
     internal void Announce( AnnouncementTopic topic, string message )
     {
         if ( _spoken.GetValueOrDefault( topic ) == message && !_pending.ContainsKey( topic ) )
             return;
         _pending[ topic ] = message;
-        _quiet.Stop();
-        _quiet.Start();
+        PendingAnnouncement = SpeakAfterQuietPeriodAsync( _quiet.Begin() );
+    }
+
+    private async Task SpeakAfterQuietPeriodAsync( LatestOperation.Ticket operation )
+    {
+        using var lifetime = operation;
+        try
+        {
+            await Task.Delay( QuietPeriod, operation.Token );
+        }
+        catch ( OperationCanceledException )
+        {
+            return;
+        }
+
+        Speak();
     }
 
     private void Speak()
     {
-        _quiet.Stop();
         var changed = _pending.Where( entry => _spoken.GetValueOrDefault( entry.Key ) != entry.Value ).ToArray();
         _pending.Clear();
         if ( changed.Length == 0 )
@@ -70,5 +81,5 @@ internal sealed class StatusAnnouncer : IDisposable
         SpokenCount ++;
     }
 
-    public void Dispose() => _quiet.Stop();
+    public void Dispose() => _quiet.Dispose();
 }
