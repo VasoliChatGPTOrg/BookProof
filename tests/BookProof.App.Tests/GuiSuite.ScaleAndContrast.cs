@@ -67,9 +67,8 @@ internal sealed partial class GuiSuite
 
             Check( Preserved( revision, bytes ), "Switching to high contrast changed the book" );
 
-            // A running workspace follows later OS changes into and out of high contrast for every preference.
-            var os = new ScriptedPlatformColors();
-            StudioAppearance.FollowPlatform( os );
+            // A running workspace follows later OS changes into and out of high contrast for every preference; the
+            // platform settings of the headless suite cannot raise them, so the change handler is called as they would.
             foreach ( var ( preference, changed, expected ) in new[]
             {
                 ( AppearancePreference.Dark, light, StudioThemes.HighContrastDark ),
@@ -79,7 +78,7 @@ internal sealed partial class GuiSuite
             } )
             {
                 StudioAppearance.Show( preference, standard );
-                os.Change( changed );
+                StudioAppearance.PlatformColorsChanged( changed );
                 Dispatcher.UIThread.RunJobs();
                 Check( Application.Current!.RequestedThemeVariant == expected && StudioAppearance.Current == preference,
                     $"{preference} did not follow the OS to {expected.Key}" );
@@ -172,12 +171,6 @@ internal sealed partial class GuiSuite
             window.Close();
             Check( faint.Count == 0, faint.Count + " icon renderings are missing or too faint: " + string.Join( "; ", faint.Take( ReportedContrastFailures ) ) );
         } );
-    }
-
-    /// <summary>Platform settings that raise the OS color change a test chooses, as the OS does when the user switches contrast.</summary>
-    private sealed class ScriptedPlatformColors : DefaultPlatformSettings
-    {
-        internal void Change( PlatformColorValues values ) => OnColorValuesChanged( values );
     }
 
     /// <summary>The visual rendered at a display scale, as premultiplied BGRA bytes.</summary>

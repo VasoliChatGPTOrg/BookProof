@@ -101,7 +101,7 @@ internal sealed partial class GuiSuite
                 var theme = studio.ActualThemeVariant.Key;
                 void Surface( string name, Visual root )
                 {
-                    ( root as Layoutable )?.UpdateLayout();
+                    ( root as Avalonia.Layout.Layoutable )?.UpdateLayout();
                     failures.AddRange( ContrastFailures( root, minimums ).Distinct().Select( failure => $"{theme} {name}: {failure}" ) );
                 }
 
