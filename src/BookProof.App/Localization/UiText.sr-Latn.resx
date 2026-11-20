@@ -4375,4 +4375,13 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FileOperationFailed" xml:space="preserve">
     <value>Operacija nad datotekom nije primenjena: {0}</value>
   </data>
+  <data name="BreadcrumbSeparator" xml:space="preserve">
+    <value>›</value>
+  </data>
+  <data name="SelectElement" xml:space="preserve">
+    <value>Izaberi {0}</value>
+  </data>
+  <data name="MoreDomElements" xml:space="preserve">
+    <value>Još {0} elemenata</value>
+  </data>
 </root>

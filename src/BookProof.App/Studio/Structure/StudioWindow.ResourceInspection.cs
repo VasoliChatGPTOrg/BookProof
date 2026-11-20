@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
             resource.ByteLength,
             unavailable ?? UiText.ReplacementKeepsThePathReferencesAndManifestEntry );
         _resourceInspectionControl.IsVisible = true;
-        _paragraphStructureControl.IsVisible = false;
+        _paragraphStructurePanel.IsVisible = false;
         foreach ( var control in Commands.GetValueOrDefault( "replace-resource" ) ?? [] )
         {
             control.IsEnabled = unavailable is null;
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
         _resourcePreviewWork.Cancel();
         ShowResourcePreview( null );
         _resourceInspectionControl.IsVisible = false;
-        _paragraphStructureControl.IsVisible = true;
+        _paragraphStructurePanel.IsVisible = true;
     }
 
     /// <summary>Decodes a preview off the UI thread unless the same committed bytes are already shown.</summary>

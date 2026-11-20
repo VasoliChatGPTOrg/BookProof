@@ -14,6 +14,9 @@ public sealed partial class StudioWindow : Window
     private ComboBox _inspectorStyleControl = null!;
     private TextBlock _paragraphSelectionControl = null!;
     private TextBlock _paragraphStructureControl = null!;
+    private StackPanel _paragraphStructurePanel = null!;
+    private WrapPanel _breadcrumbControl = null!;
+    private TreeView _domTreeControl = null!;
     private TextBox _paragraphCssControl = null!;
     private readonly Dictionary<string, TextBlock> _paragraphFormattingControls = [];
     private TextBlock _paragraphTagControl = null!;
@@ -464,7 +467,23 @@ public sealed partial class StudioWindow : Window
         Classes = { "studio-inspector-detail" },
         Children =
         {
-            ( _paragraphStructureControl = Named( "StudioParagraphStructure", WrappedText( UiText.SelectAParagraphToInspectItsStructure ) ) ),
+            ( _paragraphStructurePanel = Named( "StudioParagraphStructurePanel",
+                new StackPanel
+            {
+                Classes = { "studio-dom-structure" },
+                Children =
+                {
+                    ( _paragraphStructureControl = Named( "StudioParagraphStructure", WrappedText( UiText.SelectAParagraphToInspectItsStructure ) ) ),
+                    ( _breadcrumbControl = Named( "StudioBreadcrumb", new WrapPanel
+                    {
+                        Classes = { "studio-breadcrumb" }
+                    } ) ),
+                    ( _domTreeControl = Named( "StudioDomTree", new TreeView
+                    {
+                        Classes = { "studio-dom-tree" }
+                    } ) )
+                }
+            } ) ),
             ( _resourceInspectionControl = Named( "StudioResourceInspection", ResourceInspection() ) )
         }
     };

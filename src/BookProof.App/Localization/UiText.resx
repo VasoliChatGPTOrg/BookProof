@@ -4375,4 +4375,13 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="FileOperationFailed" xml:space="preserve">
     <value>The file operation was not applied: {0}</value>
   </data>
+  <data name="BreadcrumbSeparator" xml:space="preserve">
+    <value>›</value>
+  </data>
+  <data name="SelectElement" xml:space="preserve">
+    <value>Select {0}</value>
+  </data>
+  <data name="MoreDomElements" xml:space="preserve">
+    <value>{0} more elements</value>
+  </data>
 </root>
