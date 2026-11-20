@@ -1462,6 +1462,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NewStyle" xml:space="preserve">
     <value>New style</value>
   </data>
+  <data name="NextDocumentTab" xml:space="preserve">
+    <value>Next document tab</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>Next</value>
   </data>
@@ -1581,6 +1584,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="On" xml:space="preserve">
     <value>On</value>
+  </data>
+  <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
+    <value>Open another document to switch tabs.</value>
   </data>
   <data name="Open" xml:space="preserve">
     <value>Open {0}</value>
@@ -2008,6 +2014,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PreviewWindowTitle" xml:space="preserve">
     <value>BookProof · Design preview</value>
+  </data>
+  <data name="PreviousDocumentTab" xml:space="preserve">
+    <value>Previous document tab</value>
   </data>
   <data name="Previous" xml:space="preserve">
     <value>Previous</value>

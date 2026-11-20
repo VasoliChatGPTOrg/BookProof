@@ -41,16 +41,27 @@ public sealed partial class StudioWindow
         UpdateDocumentTabStates();
     }
 
+    /// <summary>Selects the previous or next open document tab, wrapping around; the selection opens that document.</summary>
+    private void SelectAdjacentDocumentTab( int direction )
+    {
+        var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
+        if ( tabs.Length < 2 )
+            return;
+        var index = Array.IndexOf( tabs, DocumentTabs.SelectedItem );
+        DocumentTabs.SelectedItem = tabs[ ( index + direction + tabs.Length ) % tabs.Length ];
+    }
+
     private void AttachDocumentTabActions()
     {
         AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
             var command = ShortcutConvention.Current.IsCommand( e.KeyModifiers );
-            if ( command && e.KeyModifiers.HasFlag( KeyModifiers.Shift ) && !e.KeyModifiers.HasFlag( KeyModifiers.Alt ) && e.Key is Key.PageUp or Key.PageDown )
+            if ( command && !e.KeyModifiers.HasFlag( KeyModifiers.Alt ) && e.Key is Key.PageUp or Key.PageDown )
             {
                 e.Handled = true;
-                DocumentTabActionTask = ExecuteAsync( e.Key == Key.PageUp ? "move-tab-left" : "move-tab-right" );
+                var shift = e.KeyModifiers.HasFlag( KeyModifiers.Shift );
+                DocumentTabActionTask = ExecuteAsync( e.Key == Key.PageUp ? shift ? "move-tab-left" : "previous-document-tab" : shift ? "move-tab-right" : "next-document-tab" );
                 await DocumentTabActionTask;
                 return;
             }

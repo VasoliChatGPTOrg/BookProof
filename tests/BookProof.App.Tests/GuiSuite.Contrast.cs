@@ -1,3 +1,4 @@
+using Avalonia.LogicalTree;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -52,6 +53,131 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
             Application.Current.RequestedThemeVariant = requested;
         } );
+
+        Test( "Dialogs, floating tools, PDF 3-way, menus, tooltips and pointer and pressed states keep contrast in every theme, and differences and the caret stay readable",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
+            Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "contrast.pdf" ) );
+            Execute( studio, "layout-pdf", "tool:float:find" );
+            var floating = studio.ToolDock!.FloatingWindow( "find" )!;
+            Window[] dialogs =
+            [
+                new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", UiText.UnsavedProject, UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
+                    ( UiText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ),
+                new StyleEditorDialog( BookStyles.Defaults[ 0 ] ),
+                new SourceTagDialog( true ),
+                new CommandPaletteWindow( studio.SearchCommandsFor )
+            ];
+            foreach ( var dialog in dialogs )
+            {
+                Track( dialog ).Show( studio );
+            }
+
+            var menu = studio.Ribbon.GetLogicalDescendants().OfType<MenuItem>().First( item => item.ItemCount > 0 );
+            var tip = new ToolTip
+            {
+                Content = UiText.SearchCommands
+            };
+            var tipOwner = studio.GetVisualDescendants().OfType<Button>().First( button => button.IsEffectivelyVisible );
+            ToolTip.SetTip( tipOwner, tip );
+            var states = studio.Ribbon.GetVisualDescendants().OfType<Button>().Where( button => button.IsEffectivelyVisible ).ToArray();
+            ( AppearancePreference Preference, Avalonia.Platform.PlatformColorValues? Platform, ContrastMinimums Minimums )[] themes =
+            [
+                ( AppearancePreference.Light, null, StandardContrast ),
+                ( AppearancePreference.Dark, null, StandardContrast ),
+                ( AppearancePreference.Light, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Light ), EnhancedContrast ),
+                ( AppearancePreference.Dark, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ), EnhancedContrast )
+            ];
+            var failures = new List<string>();
+            foreach ( var ( preference, platform, minimums ) in themes )
+            {
+                StudioAppearance.Show( preference, platform );
+                Dispatcher.UIThread.RunJobs();
+                var theme = studio.ActualThemeVariant.Key;
+                void Surface( string name, Visual root )
+                {
+                    ( root as Layoutable )?.UpdateLayout();
+                    failures.AddRange( ContrastFailures( root, minimums ).Distinct().Select( failure => $"{theme} {name}: {failure}" ) );
+                }
+
+                Surface( "PDF 3-way", studio );
+                Surface( "floating find", floating );
+                foreach ( var dialog in dialogs )
+                {
+                    Surface( dialog.GetType().Name, dialog );
+                }
+
+                menu.IsSubMenuOpen = true;
+                Dispatcher.UIThread.RunJobs();
+                foreach ( var item in menu.Items.OfType<MenuItem>() )
+                {
+                    Surface( "menu", item );
+                }
+
+                menu.IsSubMenuOpen = false;
+                ToolTip.SetIsOpen( tipOwner, true );
+                Dispatcher.UIThread.RunJobs();
+                Surface( "tooltip", tip );
+                ToolTip.SetIsOpen( tipOwner, false );
+                foreach ( var state in new[] { ":pointerover", ":pressed" } )
+                {
+                    foreach ( var button in states )
+                    {
+                        ( ( IPseudoClasses ) button.Classes ).Set( state, true );
+                    }
+
+                    Surface( "ribbon " + state, studio.Ribbon );
+                    foreach ( var button in states )
+                    {
+                        ( ( IPseudoClasses ) button.Classes ).Set( state, false );
+                    }
+                }
+
+                failures.AddRange( TokenContrastFailures( studio, minimums ).Select( failure => $"{theme}: {failure}" ) );
+            }
+
+            foreach ( var dialog in dialogs )
+            {
+                dialog.Close();
+            }
+
+            floating.Close();
+            StudioAppearance.Show( AppearancePreference.Light );
+            studio.CloseTestSession();
+            Check( failures.Count == 0, failures.Count + " low-contrast elements: " + string.Join( "; ", failures.Distinct().Take( ReportedContrastFailures ) ) );
+        } );
+    }
+
+    /// <summary>
+    /// Ink and background pairs that are drawn inside book views or the Code editor, where the element walk does not
+    /// reach: Design difference runs, editor text, selection and search highlights, and the caret.
+    /// </summary>
+    private static IEnumerable<string> TokenContrastFailures( StyledElement host, ContrastMinimums minimums )
+    {
+        ( string Ink, string Background, double Minimum )[] pairs =
+        [
+            ( "Studio.Diff.DeleteText", "Studio.Diff.DeleteBackground", minimums.Text ),
+            ( "Studio.Diff.InsertText", "Studio.Diff.InsertBackground", minimums.Text ),
+            ( "Studio.Editor.Foreground", "Studio.Editor.Background", minimums.Text ),
+            ( "Studio.Editor.SelectionInk", "Studio.Editor.Selection", minimums.Text ),
+            ( "Studio.Editor.Foreground", "Studio.Editor.Search", minimums.Text ),
+            ( "Studio.Editor.Caret", "Studio.Editor.Background", minimums.Graphic ),
+            ( "Studio.Editor.Caret", "Studio.Editor.Selection", minimums.Graphic )
+        ];
+        foreach ( var ( ink, background, minimum ) in pairs )
+        {
+            var inkColor = ( ( ISolidColorBrush ) host.FindResource( host.ActualThemeVariant, ink )! ).Color;
+            var backgroundColor = ( ( ISolidColorBrush ) host.FindResource( host.ActualThemeVariant, background )! ).Color;
+            var ratio = Contrast( inkColor, backgroundColor );
+            if ( ratio < minimum )
+            {
+                yield return $"{ink} on {background} = {ratio:0.00}";
+            }
+        }
     }
 
     /// <summary>Visible interface text, text runs and icons whose contrast with their actual background is below the minimum.</summary>

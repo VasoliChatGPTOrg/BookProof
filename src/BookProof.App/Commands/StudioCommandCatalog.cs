@@ -38,6 +38,8 @@ internal static class StudioCommandCatalog
         new( "layout-pdf", UiText.LoadSavedPDF3WayWorkspaceLayout, UiText.Workspace, Icon: "three-way" ),
         new( "layout-save", UiText.SaveCurrentWorkspaceLayoutInThisProject, UiText.Workspace, Icon: "save" ),
         new( "layout-reset", UiText.ResetCurrentWorkspaceLayoutToDefaults, UiText.Workspace, Icon: "reset-layout" ),
+        new( "previous-document-tab", UiText.PreviousDocumentTab, UiText.Documents, new( Key.PageUp, ShortcutKeys.Command ), Icon: "previous" ),
+        new( "next-document-tab", UiText.NextDocumentTab, UiText.Documents, new( Key.PageDown, ShortcutKeys.Command ), Icon: "next" ),
         new( "move-tab-left", UiText.MoveCurrentDocumentTabLeft, UiText.Documents, new( Key.PageUp, ShortcutKeys.Command | ShortcutKeys.Shift ), Icon: "previous" ),
         new( "move-tab-right", UiText.MoveCurrentDocumentTabRight, UiText.Documents, new( Key.PageDown, ShortcutKeys.Command | ShortcutKeys.Shift ), Icon: "next" ),
         new( "close-document", UiText.CloseCurrentDocumentTab, UiText.Documents, new( Key.W, ShortcutKeys.Command ), Icon: "close" ),

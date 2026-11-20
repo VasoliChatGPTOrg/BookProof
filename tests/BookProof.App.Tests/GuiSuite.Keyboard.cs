@@ -51,8 +51,8 @@ internal sealed partial class GuiSuite
             var order = visited.Select( entry => entry.Region ).Where( region => region >= 0 ).ToArray();
             var reached = order.Distinct().Select( index => regions[ index ].Name ).ToArray();
             Check( ReferenceEquals( Focused(), first ), $"Tab did not return to the first control within {MaximumTabStops} stops" );
-            Check( new[] { "header", "ribbon", "document", "status" }.All( reached.Contains ),
-                "Tab never reached: " + string.Join( ", ", new[] { "header", "ribbon", "document", "status" }.Except( reached ) ) );
+            var required = regions.Select( region => region.Name ).ToArray();
+            Check( required.All( reached.Contains ), "Tab never reached: " + string.Join( ", ", required.Except( reached ) ) );
             Check( order.Zip( order.Skip( 1 ) ).All( pair => pair.First <= pair.Second ),
                 "Tab order jumps between regions: " + string.Join( " → ", order.Select( index => regions[ index ].Name ).Distinct() ) );
             Check( hidden.Count == 0, "Focused controls without a visible focus indicator: " + string.Join( ", ", hidden.Distinct().Take( 20 ) ) );
@@ -65,6 +65,46 @@ internal sealed partial class GuiSuite
             Check( Focused() is Visual after && !after.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() && editor.Text == draft, "Ctrl+Tab did not leave the Code editor without editing it" );
             KeyStroke( studio, Key.Tab, RawInputModifiers.Shift, PhysicalKey.Tab, null );
             Check( Focused() is Visual back && back.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() && editor.Text == draft, "Shift+Tab did not return to the Code editor" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Document tabs switch with the command key and Page Up or Page Down, ribbon tabs with arrow keys, and ribbon menus open and close from the keyboard",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            Execute( studio, "view-code" );
+            studio.UpdateLayout();
+            IInputElement? Focused() => studio.FocusManager?.GetFocusedElement();
+            var command = ShortcutConvention.Current.MacOS ? RawInputModifiers.Meta : RawInputModifiers.Control;
+
+            var first = studio.State.ActivePath;
+            Check( studio.DocumentTabs.ItemCount >= 2 && first is not null, "The navigation book did not open two document tabs" );
+            KeyStroke( studio, Key.PageDown, command, PhysicalKey.PageDown, null );
+            Pump( studio.DocumentTabActionTask );
+            var second = studio.State.ActivePath;
+            Check( second is not null && second != first && studio.DocumentTabs.SelectedItem is TabItem { Tag: DocumentLocation { Path: var shown } } && shown == second,
+                "The command key with Page Down did not open the next document tab" );
+            KeyStroke( studio, Key.PageUp, command, PhysicalKey.PageUp, null );
+            Pump( studio.DocumentTabActionTask );
+            Check( studio.State.ActivePath == first, "The command key with Page Up did not return to the previous document tab" );
+
+            var ribbonIndex = studio.Ribbon.SelectedIndex;
+            ( ( TabItem ) studio.Ribbon.SelectedItem! ).Focus( NavigationMethod.Tab );
+            KeyStroke( studio, Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null );
+            Check( studio.Ribbon.SelectedIndex == ribbonIndex + 1 && ReferenceEquals( Focused(), studio.Ribbon.SelectedItem ), "Right did not select the next ribbon tab" );
+            KeyStroke( studio, Key.Left, RawInputModifiers.None, PhysicalKey.ArrowLeft, null );
+            Check( studio.Ribbon.SelectedIndex == ribbonIndex && ReferenceEquals( Focused(), studio.Ribbon.SelectedItem ), "Left did not return to the previous ribbon tab" );
+
+            studio.UpdateLayout();
+            var menu = studio.Ribbon.GetVisualDescendants().OfType<MenuItem>().First( item => item.ItemCount > 0 && item.IsEffectivelyVisible );
+            menu.Focus( NavigationMethod.Tab );
+            KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
+            Dispatcher.UIThread.RunJobs();
+            Check( menu.IsSubMenuOpen, "Enter did not open the focused ribbon menu" );
+            KeyStroke( studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            Dispatcher.UIThread.RunJobs();
+            Check( !menu.IsSubMenuOpen && Focused() is Visual back && ( ReferenceEquals( back, menu ) || back.GetVisualAncestors().Contains( menu ) ), "Escape did not close the ribbon menu back to its button" );
             studio.CloseTestSession();
         } );
 
