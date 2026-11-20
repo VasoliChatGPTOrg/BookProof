@@ -48,6 +48,8 @@ internal interface IStudioDialogs
 
     Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request );
 
+    Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files );
+
     /// <summary>Asks which recovery version to restore, whether to discard them all, or to decide at a later start.</summary>
     Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions );
 }

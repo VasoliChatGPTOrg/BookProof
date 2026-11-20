@@ -575,4 +575,19 @@
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
+  <Style Selector="Window.studio Border.studio-source-removed">
+    <Setter Property="Background" Value="{DynamicResource Studio.Diff.DeleteBackground}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-removed TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.DeleteText}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-added">
+    <Setter Property="Background" Value="{DynamicResource Studio.Diff.InsertBackground}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-added TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-line-number">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+  </Style>
 </Styles>

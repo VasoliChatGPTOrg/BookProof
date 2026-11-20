@@ -134,4 +134,37 @@ internal sealed partial class CoreSuite
                 $"The location was {location}" );
         } );
     }
+
+    private async Task SourceComparisons()
+    {
+        await Test( "Source comparison lists only changed XHTML and CSS files, pairs documents by path and reading order, and numbers each side's lines",
+            async () =>
+        {
+            const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body>\n<p>One</p>\n<p>Two</p>\n<p>Three</p>\n</body></html>";
+            var before = await ContentsBook( ContentsNavigation );
+            var after = await ContentsBook( ContentsNavigation );
+            await before.ReplaceDocumentSourceAsync( "b.xhtml", chapter );
+            await after.ReplaceDocumentSourceAsync( "b.xhtml", chapter.Replace( "<p>Two</p>", "<p>Two!</p>\n<p>Extra</p>", StringComparison.Ordinal ) );
+            after.Resources[ "style.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
+            var files = SourceComparison.Compare( before, after );
+            Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( new ( string?, string? )[] { ( "b.xhtml", "b.xhtml" ), ( null, "style.css" ) } ),
+                "Only the changed chapter and the added stylesheet should be listed: " + string.Join( ", ", files.Select( file => file.Path ) ) );
+            Check( files[ 0 ].Lines.Select( line => ( line.Kind, line.BeforeLine, line.AfterLine ) ).SequenceEqual( new ( SourceLineKind, int?, int? )[]
+            {
+                ( SourceLineKind.Same, 1, 1 ),
+                ( SourceLineKind.Same, 2, 2 ),
+                ( SourceLineKind.Removed, 3, null ),
+                ( SourceLineKind.Added, null, 3 ),
+                ( SourceLineKind.Added, null, 4 ),
+                ( SourceLineKind.Same, 4, 5 ),
+                ( SourceLineKind.Same, 5, 6 )
+            } ) && files[ 0 ].Changes.SequenceEqual( new[] { 2 } ) && files[ 1 ].Lines.Single() is { Kind: SourceLineKind.Added, AfterLine: 1 },
+                "The lines were not aligned and numbered on each side" );
+
+            var original = SourceComparison.Compare( await Sample( "original.html" ), await Sample( "revision.epub" ) );
+            Check( original.Length > 0 && original[ 0 ] is { BeforePath: "original.html", AfterPath: "book.xhtml" }
+                && original.All( file => file.Lines.Where( line => line.BeforeLine is not null ).Select( line => line.BeforeLine!.Value ).SequenceEqual( Enumerable.Range( 1, file.Lines.Count( line => line.BeforeLine is not null ) ) ) ),
+                "Documents with different names were not paired by reading order with consecutive line numbers" );
+        } );
+    }
 }

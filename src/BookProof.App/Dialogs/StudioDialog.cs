@@ -98,6 +98,17 @@ internal class StudioDialog : Window
         };
     }
 
+    /// <summary>A named button that runs <paramref name="action"/> inside the dialog.</summary>
+    protected Button ActionButton( string name, string label, Action action )
+    {
+        var button = Register( name, new Button
+        {
+            Content = label
+        }, label );
+        button.Click += ( _, _ ) => action();
+        return button;
+    }
+
     /// <summary>Places a control at one edge of a dialog's dock panel.</summary>
     protected static Control Docked( Control control, Avalonia.Controls.Dock dock )
     {

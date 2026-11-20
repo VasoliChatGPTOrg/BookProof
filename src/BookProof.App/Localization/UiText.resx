@@ -4417,4 +4417,61 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ChangePageSuffix" xml:space="preserve">
     <value> · page {0}</value>
   </data>
+  <data name="SourceComparisonTitle" xml:space="preserve">
+    <value>Source comparison</value>
+  </data>
+  <data name="SourceComparisonFileEntry" xml:space="preserve">
+    <value>{0} · {1} changes</value>
+  </data>
+  <data name="SourceComparisonFileLabel" xml:space="preserve">
+    <value>Changed file</value>
+  </data>
+  <data name="SideBySide" xml:space="preserve">
+    <value>Side by side</value>
+  </data>
+  <data name="InlineView" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="SourceComparisonExplanation" xml:space="preserve">
+    <value>Compares the committed XHTML and CSS sources line by line, separately from the text comparison. Files pair by path, and documents with different names follow the reading order. Line numbers belong to each side.</value>
+  </data>
+  <data name="PreviousFile" xml:space="preserve">
+    <value>Previous file</value>
+  </data>
+  <data name="NextFile" xml:space="preserve">
+    <value>Next file</value>
+  </data>
+  <data name="SourceFileAdded" xml:space="preserve">
+    <value>{0} (only in the revision)</value>
+  </data>
+  <data name="SourceFileRemoved" xml:space="preserve">
+    <value>{0} (only in the Original)</value>
+  </data>
+  <data name="SourceFilePaired" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="RemovedLineMarker" xml:space="preserve">
+    <value>− </value>
+  </data>
+  <data name="AddedLineMarker" xml:space="preserve">
+    <value>+ </value>
+  </data>
+  <data name="SourceComparisonNoChanges" xml:space="preserve">
+    <value>This file has no changed lines.</value>
+  </data>
+  <data name="SourceComparisonChangePosition" xml:space="preserve">
+    <value>Change {0} of {1} · file {2} of {3}</value>
+  </data>
+  <data name="CompareXhtmlAndCssSources" xml:space="preserve">
+    <value>Compare XHTML and CSS sources</value>
+  </data>
+  <data name="OpenAnOriginalAndARevisionToCompareTheirSources" xml:space="preserve">
+    <value>Open an Original and a revision to compare their sources.</value>
+  </data>
+  <data name="TheSourcesAreIdentical" xml:space="preserve">
+    <value>The XHTML and CSS sources are identical.</value>
+  </data>
+  <data name="SourceFilesDiffer" xml:space="preserve">
+    <value>{0} source files differ.</value>
+  </data>
 </root>

@@ -4417,4 +4417,61 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ChangePageSuffix" xml:space="preserve">
     <value> · strana {0}</value>
   </data>
+  <data name="SourceComparisonTitle" xml:space="preserve">
+    <value>Poređenje izvornog koda</value>
+  </data>
+  <data name="SourceComparisonFileEntry" xml:space="preserve">
+    <value>{0} · izmena: {1}</value>
+  </data>
+  <data name="SourceComparisonFileLabel" xml:space="preserve">
+    <value>Promenjena datoteka</value>
+  </data>
+  <data name="SideBySide" xml:space="preserve">
+    <value>Uporedo</value>
+  </data>
+  <data name="InlineView" xml:space="preserve">
+    <value>U jednoj koloni</value>
+  </data>
+  <data name="SourceComparisonExplanation" xml:space="preserve">
+    <value>Poredi potvrđeni XHTML i CSS izvorni kod red po red, odvojeno od poređenja teksta. Datoteke se uparuju po putanji, a dokumenti različitih imena prate redosled čitanja. Brojevi redova pripadaju svakoj strani.</value>
+  </data>
+  <data name="PreviousFile" xml:space="preserve">
+    <value>Prethodna datoteka</value>
+  </data>
+  <data name="NextFile" xml:space="preserve">
+    <value>Sledeća datoteka</value>
+  </data>
+  <data name="SourceFileAdded" xml:space="preserve">
+    <value>{0} (samo u reviziji)</value>
+  </data>
+  <data name="SourceFileRemoved" xml:space="preserve">
+    <value>{0} (samo u originalu)</value>
+  </data>
+  <data name="SourceFilePaired" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="RemovedLineMarker" xml:space="preserve">
+    <value>− </value>
+  </data>
+  <data name="AddedLineMarker" xml:space="preserve">
+    <value>+ </value>
+  </data>
+  <data name="SourceComparisonNoChanges" xml:space="preserve">
+    <value>Ova datoteka nema promenjenih redova.</value>
+  </data>
+  <data name="SourceComparisonChangePosition" xml:space="preserve">
+    <value>Izmena {0} od {1} · datoteka {2} od {3}</value>
+  </data>
+  <data name="CompareXhtmlAndCssSources" xml:space="preserve">
+    <value>Uporedi XHTML i CSS izvorni kod</value>
+  </data>
+  <data name="OpenAnOriginalAndARevisionToCompareTheirSources" xml:space="preserve">
+    <value>Otvorite original i reviziju da biste uporedili njihov izvorni kod.</value>
+  </data>
+  <data name="TheSourcesAreIdentical" xml:space="preserve">
+    <value>XHTML i CSS izvorni kod su isti.</value>
+  </data>
+  <data name="SourceFilesDiffer" xml:space="preserve">
+    <value>Razlikuje se izvornih datoteka: {0}.</value>
+  </data>
 </root>

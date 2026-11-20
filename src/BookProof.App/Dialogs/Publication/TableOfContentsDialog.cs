@@ -86,12 +86,12 @@ internal sealed class TableOfContentsDialog : StudioDialog
                     {
                         DialogTitle( Title ),
                         WrappedText( UiText.TableOfContentsExplanation ),
-                        StudioControls.Row( Action( "ContentsAdd", UiText.AddContentsEntry, Add ),
-                            Action( "ContentsRemove", UiText.RemoveContentsEntry, Remove ),
-                            Action( "ContentsUp", UiText.MoveContentsEntryUp, () => Move( - 1 ) ),
-                            Action( "ContentsDown", UiText.MoveContentsEntryDown, () => Move( 1 ) ),
-                            Action( "ContentsOutdent", UiText.OutdentContentsEntry, () => Shift( - 1 ) ),
-                            Action( "ContentsIndent", UiText.IndentContentsEntry, () => Shift( 1 ) ) )
+                        StudioControls.Row( ActionButton( "ContentsAdd", UiText.AddContentsEntry, Add ),
+                            ActionButton( "ContentsRemove", UiText.RemoveContentsEntry, Remove ),
+                            ActionButton( "ContentsUp", UiText.MoveContentsEntryUp, () => Move( - 1 ) ),
+                            ActionButton( "ContentsDown", UiText.MoveContentsEntryDown, () => Move( 1 ) ),
+                            ActionButton( "ContentsOutdent", UiText.OutdentContentsEntry, () => Shift( - 1 ) ),
+                            ActionButton( "ContentsIndent", UiText.IndentContentsEntry, () => Shift( 1 ) ) )
                     }
                 },
                     Avalonia.Controls.Dock.Top ),
@@ -109,16 +109,6 @@ internal sealed class TableOfContentsDialog : StudioDialog
     {
         Entries = [ .. _entries ]
     };
-
-    private Button Action( string name, string label, Action action )
-    {
-        var button = Register( name, new Button
-        {
-            Content = label
-        }, label );
-        button.Click += ( _, _ ) => action();
-        return button;
-    }
 
     private int Selected => _list.SelectedIndex < _entries.Count ? _list.SelectedIndex : - 1;
 

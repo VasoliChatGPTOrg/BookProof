@@ -61,6 +61,7 @@ internal static class StudioCommandCatalog
         new( "pdf-reference-region", UiText.SetPDFReferenceRectangle, UiText.PDF, Icon: "page-anchor" ),
         new( "pdf-clear-region", UiText.ClearPDFReferenceRectangle, UiText.PDF ),
         new( "group-changes-file", UiText.ToggleChangesGroupingByFile, UiText.Compare, Icon: "filter" ),
+        new( "source-diff", UiText.CompareXhtmlAndCssSources, UiText.Compare, Icon: "code" ),
         new( "source-view-preferences", UiText.CodeAndSplitPreferences2, UiText.View, Icon: "settings" ),
         new( "document-view-preferences", UiText.DocumentViewPreferences2, UiText.View, Icon: "settings" ),
         new( "reset-document-view", UiText.ResetDocumentPaperAndZoom, UiText.View ),
@@ -171,7 +172,6 @@ internal static class StudioCommandCatalog
         "align-center",
         "justify",
         "apply-style-choice",
-        "semantic",
-        "source-diff"
+        "semantic"
     ];
 }

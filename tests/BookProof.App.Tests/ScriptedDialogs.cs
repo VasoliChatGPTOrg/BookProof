@@ -84,6 +84,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request ) => FileName?.Invoke( request ) ?? _native.FileNameAsync( owner, request );
 
+    internal Func<ImmutableArray<SourceFileComparison>, Task>? SourceComparison { get; set; }
+
+    public Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files ) => SourceComparison?.Invoke( files ) ?? _native.SourceComparisonAsync( owner, files );
+
     /// <summary>The recovery decision for the versions offered; by default the versions are kept for a later start.</summary>
     internal Func<IReadOnlyList<RecoveryVersion>, RecoveryDecision> Recovery { get; set; } = _ => new( RecoveryAction.Later );
 
