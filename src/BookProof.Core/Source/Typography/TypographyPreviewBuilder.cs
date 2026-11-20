@@ -7,6 +7,7 @@ internal sealed class TypographyPreviewBuilder( string source, int start, int en
     private const int ContextLead = 20;
     private const int ContextLength = 60;
 
+    private readonly string _source = source;
     private string _current = source;
     private int _start = start, _end = end;
     private readonly List<TypographyChange> _changes = [];
@@ -34,7 +35,7 @@ internal sealed class TypographyPreviewBuilder( string source, int start, int en
         {
             Apply( TypographyRule.SoftHyphen, group => TypographyRules.SoftHyphens( group.Text ) );
         }
-        return new( source, _current, options, _changes, _passes );
+        return new( _source, _current, options, _changes, _passes );
     }
 
     private void Apply( TypographyRule kind, Func<TypographyText, IEnumerable<TypographyReplacement>> replace )
