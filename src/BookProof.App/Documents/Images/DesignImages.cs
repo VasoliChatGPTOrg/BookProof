@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using Avalonia.Media.Imaging;
 
-namespace BookProof.App.Documents;
+namespace BookProof.App.Documents.Images;
 
 /// <summary>Owns decoded images for one rendered Design document.</summary>
 internal sealed class DesignImages( Book? book, string documentPath ) : IDisposable

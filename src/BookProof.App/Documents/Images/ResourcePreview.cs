@@ -1,7 +1,7 @@
 using Avalonia.Media.Imaging;
 using SkiaSharp;
 
-namespace BookProof.App.Documents;
+namespace BookProof.App.Documents.Images;
 
 /// <summary>A display copy of a committed image, or a sample drawn with a committed font; the resource bytes are only read.</summary>
 internal sealed class ResourcePreview : IDisposable
