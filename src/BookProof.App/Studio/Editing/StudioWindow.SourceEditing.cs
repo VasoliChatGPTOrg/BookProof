@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
     private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
         editor.ContextMenu = SourceContextMenu.Create( editor,
             grammar,
-            menu => AddDraftHistoryMenu( menu, buffer, EditorView.Code ),
+            menu => AddDocumentHistoryMenu( menu, buffer, EditorView.Code ),
             () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ),
             CommandUnavailable,
             ExecuteAsync );

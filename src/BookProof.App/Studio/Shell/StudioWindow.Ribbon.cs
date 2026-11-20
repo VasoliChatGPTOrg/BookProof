@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
 
     private Control HomeRibbonTab() => RibbonTab( StudioRibbonTab.Home,
         UiText.Home,
-        Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ) ),
+        Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "history", UiText.History, "history" ) ),
         Group( UiText.Clipboard, Cmd( "cut", UiText.Cut, "cut" ), Cmd( "copy", UiText.Copy, "copy" ), Cmd( "paste", UiText.Paste, "paste" ) ),
         Group( UiText.Font,
             new StackPanel

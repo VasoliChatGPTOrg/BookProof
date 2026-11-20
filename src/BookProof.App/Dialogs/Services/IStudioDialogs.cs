@@ -21,6 +21,8 @@ internal interface IStudioDialogs
 
     Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request );
 
+    Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview );
+
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );
 
     Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current );

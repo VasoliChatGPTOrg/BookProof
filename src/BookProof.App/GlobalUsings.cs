@@ -23,6 +23,7 @@ global using BookProof.App.Dialogs.Notes;
 global using BookProof.App.Dialogs.Pages;
 global using BookProof.App.Dialogs.Clipboard;
 global using BookProof.App.Dialogs.Typography;
+global using BookProof.App.Dialogs.History;
 global using BookProof.App.Dialogs.Recovery;
 global using BookProof.App.Dialogs.Validation;
 global using BookProof.App.Pdf;

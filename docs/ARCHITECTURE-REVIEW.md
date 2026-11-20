@@ -67,6 +67,7 @@ owner. Open technical debt is tracked in the
 | Accessible dialog choices and content command controls | `StudioDialog.ChoiceField` owns typed labeled choices; `ContentCommandControls` shares command catalog placement; `ContentTextRange` and `ResumeContentParagraph` retain native insertion affinity and focus | EDIT-13 |
 | View-only text guides | `TextGuidePainter` draws against the existing text layout for `DesignTextBlock` and the native `DesignEditorGuides` overlay; `TextGuideOptions` carries immutable display preferences | EDIT-15 |
 | Viewport drawing clips | `ViewportClip` shares ancestor clipping for text guides, source indentation guides and bracket highlights | EDIT-15 |
+| Shared history scope and stepping | `EditingSession.DescribeHistory` and `StepHistoryAsync` serve toolbar, editor context menus and the history overview; immutable `HistoryOverview` separates active draft steps from bounded Revision transactions | EDIT-16 |
 | Native clipboard lifetime | Injected `IWorkspaceClipboard` captures one disposable transfer; paste dialogs and workers use immutable `ClipboardContent` and stale-context guards | EDIT-11 |
 | Resource manifest registration | `BookAssets` registers styles and images, shares relative reference rules and retains existing identities | EDIT-07 |
 | Valid-draft revision transactions | `RevisionTransactionAsync` stages immutable snapshots, adopts reloaded edited books and retains a preceding draft checkpoint | EDIT-10 |

@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
             true );
     }
 
-    private void AddDraftHistoryMenu( ContextMenu menu, SourceBuffer buffer, EditorView renderer )
+    private void AddDocumentHistoryMenu( ContextMenu menu, SourceBuffer buffer, EditorView renderer )
     {
         foreach ( var id in new[] { "undo", "redo" } )
         {
@@ -34,8 +34,15 @@ public sealed partial class StudioWindow
             {
                 Header = id == "undo" ? UiText.UndoDocumentDraftEdit : UiText.RedoDocumentDraftEdit
             };
-            bool Available() => Session.Buffers.Contains( buffer ) && ( id == "undo" ? buffer.CanUndo : buffer.CanRedo );
-            menu.Opening += ( _, _ ) => item.IsEnabled = Available();
+            bool Available() => !buffer.ReadOnly && Session.Buffers.Contains( buffer ) && Session.DescribeHistory( buffer, id == "redo" ).CanStep;
+            menu.Opening += ( _, _ ) =>
+            {
+                item.IsEnabled = Available();
+                var committed = item.IsEnabled && Session.DescribeHistory( buffer, id == "redo" ).Scope == HistoryScope.Revision;
+                item.Header = committed
+                    ? id == "undo" ? UiText.UndoRevisionTransaction : UiText.RedoRevisionTransaction
+                    : id == "undo" ? UiText.UndoDocumentDraftEdit : UiText.RedoDocumentDraftEdit;
+            };
             item.Click += async ( _, _ ) =>
             {
                 if ( !Available() )
@@ -51,7 +58,7 @@ public sealed partial class StudioWindow
     private void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer )
     {
         var menu = new ContextMenu();
-        AddDraftHistoryMenu( menu, buffer, EditorView.Design );
+        AddDocumentHistoryMenu( menu, buffer, EditorView.Design );
         var cut = new MenuItem
         {
             Header = UiText.Cut
@@ -91,19 +98,12 @@ public sealed partial class StudioWindow
         if ( CommandRefused( redo ? "redo" : "undo" ) )
             return;
         var buffer = ActiveDraftBuffer;
-        if ( buffer is not null && ( redo ? buffer.CanRedo : buffer.CanUndo ) )
+        if ( buffer is not null && Session.DescribeHistory( buffer, redo ).Scope == HistoryScope.Draft )
         {
             ActiveSourceCompletion?.Close();
             CaptureWorkspaceReading();
             var designFocused = _activeText?.IsKeyboardFocusWithin == true;
-            if ( redo )
-            {
-                Session.RedoDraft( buffer );
-            }
-            else
-            {
-                Session.UndoDraft( buffer );
-            }
+            await Session.StepHistoryAsync( buffer, redo );
 
             if ( !designFocused && State.ViewFor( buffer.Side, buffer.Path ).ActiveSubview == EditorView.Code && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
             {
@@ -123,14 +123,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged, redo ? UiText.Redid : UiText.Undid, buffer.Path );
             return;
         }
-        if ( redo )
-        {
-            await Session.RedoAsync();
-        }
-        else
-        {
-            await Session.UndoAsync();
-        }
+        await Session.StepHistoryAsync( buffer, redo );
 
         await RefreshLiveAsync();
     }
@@ -140,11 +133,15 @@ public sealed partial class StudioWindow
         if ( Mockup || Session is null )
             return;
         const int BytesPerMebibyte = 1 << 20;
+        foreach ( var control in Commands.GetValueOrDefault( "history" ) ?? [] )
+        {
+            control.IsEnabled = CommandUnavailable( "history" ) is null;
+        }
         var buffer = ActiveDraftBuffer;
         foreach ( var ( id, draft, draftHelp, committedHelp ) in new[]
         {
-            ( "undo", buffer?.CanUndo == true, UiText.UndoDraftHistoryHelp, UiText.UndoCommittedHistoryHelp ),
-            ( "redo", buffer?.CanRedo == true, UiText.RedoDraftHistoryHelp, UiText.RedoCommittedHistoryHelp )
+            ( "undo", Session.DescribeHistory( buffer, false ).Scope == HistoryScope.Draft, UiText.UndoDraftHistoryHelp, UiText.UndoCommittedHistoryHelp ),
+            ( "redo", Session.DescribeHistory( buffer, true ).Scope == HistoryScope.Draft, UiText.RedoDraftHistoryHelp, UiText.RedoCommittedHistoryHelp )
         } )
         {
             var reason = CommandUnavailable( id );
@@ -164,8 +161,7 @@ public sealed partial class StudioWindow
 
     private string? HistoryUnavailable( bool redo )
     {
-        var buffer = _pdfFocused ? null : ActiveBuffer;
-        if ( ( redo ? buffer?.CanRedo : buffer?.CanUndo ) == true || !Session.HasDrafts && ( redo ? Session.CanRedo : Session.CanUndo ) )
+        if ( Session.DescribeHistory( ActiveDraftBuffer, redo ).CanStep )
             return null;
 
         return redo ? UiText.NoActiveDraftEditToRedoApplyDiscardDrafts : UiText.NoActiveDraftEditToUndoApplyDiscardDrafts;

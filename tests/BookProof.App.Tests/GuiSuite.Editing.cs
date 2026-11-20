@@ -5,7 +5,6 @@ internal sealed partial class GuiSuite
     {
         [ "align-right" ] = "EPUB-04",
         [ "line-spacing" ] = "EPUB-04",
-        [ "history" ] = "EDIT-16",
         [ "heading" ] = "EPUB-04",
         [ "text-color" ] = "EPUB-04",
         [ "highlight" ] = "EPUB-04",

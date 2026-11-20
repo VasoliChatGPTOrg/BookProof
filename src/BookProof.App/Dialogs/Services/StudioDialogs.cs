@@ -21,6 +21,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request ) => new TypographyDialog( request ).ShowDialog<TypographyPreview?>( owner );
 
+    public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );
 

@@ -7,6 +7,10 @@ internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<
 
     public int Count => _undo.Count + _redo.Count;
 
+    public int UndoCount => _undo.Count;
+
+    public int RedoCount => _redo.Count;
+
     public long Bytes { get; private set; }
     public int Dropped { get; private set; }
 

@@ -1,7 +1,7 @@
 namespace BookProof.App.Editing;
 
 /// <summary>
-/// The Code surface's context menu: draft history, copy and select-all, then navigation, folding and transform
+/// The Code surface's context menu: shared document history, copy and select-all, then navigation, folding and transform
 /// commands. Opening the menu activates the surface and enables only the commands that are available now.
 /// </summary>
 internal static class SourceContextMenu

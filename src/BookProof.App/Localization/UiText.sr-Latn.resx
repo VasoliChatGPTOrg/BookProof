@@ -4010,4 +4010,52 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>Oznake samo za prikaz: · razmak, → tabulator, ° nerastavljivi razmak, ¬ meki prelom reči, ↵ prelom reda, ¶ kraj pasusa. Kopiranje i izvoz zadržavaju izvorni tekst.</value>
   </data>
+  <data name="UndoRevisionTransaction" xml:space="preserve">
+    <value>Poništi potvrđenu transakciju revizije</value>
+  </data>
+  <data name="RedoRevisionTransaction" xml:space="preserve">
+    <value>Ponovi potvrđenu transakciju revizije</value>
+  </data>
+  <data name="DraftHistory" xml:space="preserve">
+    <value>Otvoreni izvori revizije</value>
+  </data>
+  <data name="HistoryDraftRow" xml:space="preserve">
+    <value>{0} · {1} · Poništi: {2} · Ponovi: {3}</value>
+  </data>
+  <data name="HistoryValidDraft" xml:space="preserve">
+    <value>draft bez sintaksnih grešaka</value>
+  </data>
+  <data name="HistoryInvalidDraft" xml:space="preserve">
+    <value>draft sa sintaksnim greškama</value>
+  </data>
+  <data name="HistoryCleanSource" xml:space="preserve">
+    <value>nepromenjen izvor</value>
+  </data>
+  <data name="HistoryStepAvailable" xml:space="preserve">
+    <value>dostupno</value>
+  </data>
+  <data name="HistoryStepUnavailable" xml:space="preserve">
+    <value>nedostupno</value>
+  </data>
+  <data name="HistoryPolicyHelp" xml:space="preserve">
+    <value>Code i Design dele istoriju drafta za aktivni izvor. Potvrđene transakcije revizije dele jednu ograničenu Undo/Redo istoriju ispravki, zamena i strukturnih izmena. Razrešite sve nepotvrđene draftove pre vraćanja potvrđene istorije.</value>
+  </data>
+  <data name="HistoryTransactionSummary" xml:space="preserve">
+    <value>Transakcije revizije: {0} za poništavanje, {1} za ponavljanje · sačuvano {2:0.0} MiB · odbačeno {3} starijih stanja.</value>
+  </data>
+  <data name="HistoryDraftTarget" xml:space="preserve">
+    <value>Draft aktivnog izvora: {0}</value>
+  </data>
+  <data name="HistoryRevisionTarget" xml:space="preserve">
+    <value>Potvrđena transakcija revizije</value>
+  </data>
+  <data name="HistoryPendingDrafts" xml:space="preserve">
+    <value>Potvrđena istorija je blokirana nerazrešenim draftovima.</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Nema dostupnog koraka istorije.</value>
+  </data>
+  <data name="HistoryContextChanged" xml:space="preserve">
+    <value>Istorija je promenjena dok je pregled bio otvoren. Otvorite ga ponovo pre izbora koraka.</value>
+  </data>
 </root>

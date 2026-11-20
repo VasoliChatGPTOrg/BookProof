@@ -4010,4 +4010,52 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>View-only guides: · space, → tab, ° nonbreaking space, ¬ soft hyphen, ↵ line break, ¶ paragraph end. Copy and export retain the original text.</value>
   </data>
+  <data name="UndoRevisionTransaction" xml:space="preserve">
+    <value>Undo committed Revision transaction</value>
+  </data>
+  <data name="RedoRevisionTransaction" xml:space="preserve">
+    <value>Redo committed Revision transaction</value>
+  </data>
+  <data name="DraftHistory" xml:space="preserve">
+    <value>Open Revision sources</value>
+  </data>
+  <data name="HistoryDraftRow" xml:space="preserve">
+    <value>{0} · {1} · Undo: {2} · Redo: {3}</value>
+  </data>
+  <data name="HistoryValidDraft" xml:space="preserve">
+    <value>draft without syntax errors</value>
+  </data>
+  <data name="HistoryInvalidDraft" xml:space="preserve">
+    <value>draft with syntax errors</value>
+  </data>
+  <data name="HistoryCleanSource" xml:space="preserve">
+    <value>unchanged source</value>
+  </data>
+  <data name="HistoryStepAvailable" xml:space="preserve">
+    <value>available</value>
+  </data>
+  <data name="HistoryStepUnavailable" xml:space="preserve">
+    <value>unavailable</value>
+  </data>
+  <data name="HistoryPolicyHelp" xml:space="preserve">
+    <value>Code and Design share draft history for the active source. Committed Revision transactions share one bounded Undo/Redo history for corrections, replacement and structural edits. Resolve all pending drafts before stepping committed history.</value>
+  </data>
+  <data name="HistoryTransactionSummary" xml:space="preserve">
+    <value>Revision transactions: {0} Undo, {1} Redo · {2:0.0} MiB retained · {3} older checkpoints trimmed.</value>
+  </data>
+  <data name="HistoryDraftTarget" xml:space="preserve">
+    <value>Active source draft: {0}</value>
+  </data>
+  <data name="HistoryRevisionTarget" xml:space="preserve">
+    <value>Committed Revision transaction</value>
+  </data>
+  <data name="HistoryPendingDrafts" xml:space="preserve">
+    <value>Committed history is blocked by unresolved drafts.</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>No available history step.</value>
+  </data>
+  <data name="HistoryContextChanged" xml:space="preserve">
+    <value>History changed while its overview was open. Reopen it before choosing a step.</value>
+  </data>
 </root>

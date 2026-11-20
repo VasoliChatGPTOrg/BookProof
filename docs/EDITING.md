@@ -179,6 +179,20 @@ draft history, copied text or EPUB bytes. Deferred paragraphs use the current
 settings when opened. The two choices and the existing optional ruler persist
 with the project; the ruler remains off by default.
 
+Home > History shows the next Undo/Redo targets, retained Revision transaction
+counts and memory, and the syntax/draft status of open Revision sources. Toolbar,
+editor context menus and the overview use `EditingSession`'s same scope policy:
+step the active source's draft history first, shared by Code and Design. Once
+all drafts are resolved, step one committed Revision transaction. Unresolved
+drafts in inactive tabs or CSS resources also block committed history.
+
+Source context menus explicitly name committed Revision steps and keep Original
+read-only. The overview rechecks its source and session version before stepping;
+cancelled or stale answers change nothing. Applying valid drafts together with
+a structural operation keeps the preceding draft commit as its own checkpoint.
+Corrections, replacement, styles and structural transactions retain atomic
+Undo/Redo snapshots; a new committed branch clears Redo.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

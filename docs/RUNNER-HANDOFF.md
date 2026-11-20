@@ -21,6 +21,9 @@ assigned to `VasoliChatGPT` and adds view-only whitespace/formatting guides with
 five GUI regressions; its GitHub verification is pending. The shared profile
 regressions distinguish rejected drafts from committed validation findings, and
 XHTML namespace aliases use their declared local profile names.
+EDIT-16 (#26), assigned to `VasoliChatGPT`, centralizes history scope/stepping,
+connects the History overview and makes source context menus offer committed
+Revision steps. Three Core and five GUI regressions await GitHub verification.
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-06 (#53), THEME-10 (#54), THEME-11 (#55) and QUALITY-01 (#57) were reopened because

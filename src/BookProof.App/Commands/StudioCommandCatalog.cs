@@ -109,6 +109,7 @@ internal static class StudioCommandCatalog
         new( "apply-next", UiText.ApplyCorrectionAndNext, UiText.Compare, Icon: "apply-next" ),
         new( "undo", UiText.UndoActiveDraftOrCommittedTransaction, UiText.Edit, new( Key.Z, ShortcutKeys.Command ), Icon: "undo" ),
         new( "redo", UiText.RedoActiveDraftOrCommittedTransaction, UiText.Edit, new( Key.Z, ShortcutKeys.Command | ShortcutKeys.Shift ), Icon: "redo" ),
+        new( "history", UiText.History, UiText.Edit, Icon: "history" ),
         new( "apply-drafts", UiText.ApplyAllSourceDrafts, UiText.EPUB, new( Key.Enter, ShortcutKeys.Command ), Icon: "merge" ),
         new( "discard-draft", UiText.DiscardActiveDraft, UiText.EPUB, Icon: "restore" ),
         new( "validation", UiText.ValidateCommittedRevision, UiText.EPUB, Icon: "validation" ),
