@@ -26,6 +26,7 @@ public sealed partial class EditingSession
         var snapshot = Capture( after, ct );
         var inputs = modified.Select( entry =>
             ( Path: entry.Buffer.Path, entry.Draft, MatchesBaseline: after.Resources.ContainsKey( entry.Buffer.Path ) && after.GetResourceSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
+        var profile = Project.Profile;
         var staged = await Task.Run( async () =>
         {
             var book = await snapshot.Book.RestoreAsync( ct ).ConfigureAwait( false );
@@ -36,7 +37,12 @@ public sealed partial class EditingSession
                     throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictInReloadOrDiscardTheDraft, input.Path ) );
                 }
             }
-            return await book.ApplyTextSourcesAsync( inputs.Select( input => new TextResourceEdit( input.Path, input.Draft ) ), ct ).ConfigureAwait( false );
+
+            // Drafts from Code, Design and batch commands may not add what the active profile does not permit.
+            var existing = ProfileConformance.Findings( book, profile, ct );
+            var applied = await book.ApplyTextSourcesAsync( inputs.Select( input => new TextResourceEdit( input.Path, input.Draft ) ), ct ).ConfigureAwait( false );
+            ProfileConformance.ThrowIfIntroduced( existing, applied, profile, ct );
+            return applied;
         },
             ct ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding );
 

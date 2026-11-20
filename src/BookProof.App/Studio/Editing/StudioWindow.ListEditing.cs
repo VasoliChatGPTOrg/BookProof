@@ -21,6 +21,14 @@ public sealed partial class StudioWindow
             "indent-list" => ListEdit.Indent,
             _ => ListEdit.Outdent
         };
+        string[] added = edit switch
+        {
+            ListEdit.Unordered => [ HtmlTags.UnorderedList, HtmlTags.ListItem ],
+            ListEdit.Ordered => [ HtmlTags.OrderedList, HtmlTags.ListItem ],
+            _ => []
+        };
+        if ( ProfileRefusesElements( added ) )
+            return;
         await TransformContentAsync( ( source, anchor, active, ct ) => SourceLists.Apply( source, anchor, active, edit, ct ), UiText.ListStructureUpdatedDraft );
     }
 

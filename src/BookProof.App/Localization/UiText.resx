@@ -3165,6 +3165,9 @@ A named style keeps your book consistent.</value>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>The Serbian interface catalog is missing from this build.</value>
   </data>
+  <data name="TheActiveProfileDoesNotPermitElements" xml:space="preserve">
+    <value>The active validation profile does not permit {0}. Change the profile explicitly to add it.</value>
+  </data>
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>
   </data>

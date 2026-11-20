@@ -45,6 +45,38 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        Test( "Wrap and list commands refuse elements the active profile does not permit before the draft changes, and Apply refuses typed ones by name",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            ChangeProfile( studio, profile => profile with
+            {
+                AllowedElements = ValidationProfile.Set( profile.AllowedElements.Where( tag => tag is not ( HtmlTags.UnorderedList or HtmlTags.Superscript ) ) )
+            } );
+            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+            Execute( studio, "view-code" );
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var buffer = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
+            var draft = buffer.Draft;
+            editor.TextArea.Focus();
+            editor.Select( editor.Text.IndexOf( "OCR error", StringComparison.Ordinal ), "OCR".Length );
+            studio.DialogAnswers.SourceTag = _ => Task.FromResult<string?>( HtmlTags.Superscript );
+            Execute( studio, "source-wrap" );
+            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<sup>" ), "Wrapping in an unpermitted element was not refused: " + studio.GlobalStatus.Text );
+            editor.CaretOffset = editor.Text.IndexOf( "OCR error", StringComparison.Ordinal );
+            Execute( studio, "list" );
+            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<ul>" ), "A bulleted list was not refused: " + studio.GlobalStatus.Text );
+
+            var typed = draft.Replace( "</body>", "<ul><li>Typed list</li></ul></body>", StringComparison.Ordinal );
+            studio.Session.UpdateDraft( buffer, typed );
+            var committed = Snapshot( studio.Session.Project.After! );
+            Execute( studio, "apply-drafts" );
+            Check( buffer.Draft == typed && Preserved( studio.Session.Project.After!, committed ) && studio.GlobalStatus.Text?.Contains( "<ul>", StringComparison.Ordinal ) == true,
+                "Apply did not refuse a typed element by name: " + studio.GlobalStatus.Text );
+            studio.CloseTestSession();
+        } );
+
         Test( "The validation profile dialog lists every allowed set, refuses names with whitespace and yields an equal profile when unchanged",
             () =>
         {

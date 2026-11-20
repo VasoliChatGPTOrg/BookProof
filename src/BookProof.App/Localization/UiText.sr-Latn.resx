@@ -3165,6 +3165,9 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>Srpski katalog interfejsa nedostaje u ovoj verziji.</value>
   </data>
+  <data name="TheActiveProfileDoesNotPermitElements" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava {0}. Izričito promenite profil da biste ga dodali.</value>
+  </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>
   </data>

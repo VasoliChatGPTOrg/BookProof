@@ -614,6 +614,12 @@ POSLE
   <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
     <value>Verzija za oporavak je oštećena i ne može da se vrati.</value>
   </data>
+  <data name="TheActiveProfileDoesNotPermitTheseDraftChanges" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava {0}. Izmenite nacrte ili izričito promenite profil; nacrti su zadržani.</value>
+  </data>
+  <data name="ProfileFindingsAndMore" xml:space="preserve">
+    <value>{0} i još {1}</value>
+  </data>
   <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
     <value>Revizija mora biti EPUB.</value>
   </data>

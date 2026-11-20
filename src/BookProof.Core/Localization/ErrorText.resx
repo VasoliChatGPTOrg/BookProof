@@ -614,6 +614,12 @@ AFTER
   <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
     <value>The recovery version is damaged and cannot be restored.</value>
   </data>
+  <data name="TheActiveProfileDoesNotPermitTheseDraftChanges" xml:space="preserve">
+    <value>The active validation profile does not permit {0}. Edit the drafts or change the profile explicitly; the drafts are retained.</value>
+  </data>
+  <data name="ProfileFindingsAndMore" xml:space="preserve">
+    <value>{0} and {1} more</value>
+  </data>
   <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
     <value>The revision must be an EPUB.</value>
   </data>
