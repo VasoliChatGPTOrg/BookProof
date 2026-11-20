@@ -484,9 +484,10 @@ internal sealed partial class GuiSuite
                 studio.Width = 980;
                 Dispatcher.UIThread.RunJobs();
                 studio.UpdateLayout();
+                // Roles such as Draft are shorter than Read-only, so the check compares each role with its own text width.
                 foreach ( var role in studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where( item => item.Classes.Contains( "studio-source-role" ) ) )
                 {
-                    Check( role.IsEffectivelyVisible && role.Bounds.Width > 35 && role.Bounds.Height > 10, "Read-only/editable role was clipped at minimum width" );
+                    Check( role.IsEffectivelyVisible && role.Bounds.Width + 0.5 >= NaturalTextWidth( role ) && role.Bounds.Height > 10, $"The {role.Text} role was clipped at minimum width" );
                 }
 
                 if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
@@ -770,5 +771,21 @@ internal sealed partial class GuiSuite
             StudioAppearance.Show( AppearancePreference.Light );
             studio.CloseTestSession();
         } );
+    }
+
+    /// <summary>The width a text block's text needs on one line in its font, without trimming.</summary>
+    private static double NaturalTextWidth( TextBlock text )
+    {
+        var probe = new TextBlock
+        {
+            Text = text.Text,
+            FontFamily = text.FontFamily,
+            FontSize = text.FontSize,
+            FontWeight = text.FontWeight,
+            FontStyle = text.FontStyle,
+            Padding = text.Padding
+        };
+        probe.Measure( Size.Infinity );
+        return probe.DesiredSize.Width;
     }
 }
