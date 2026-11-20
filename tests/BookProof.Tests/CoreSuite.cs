@@ -19,6 +19,7 @@ internal sealed partial class CoreSuite
         await ResourceEditing();
         await InlineFormatting();
         await ParagraphFormattingChecks();
+        await ListEditing();
         await Persistence();
         await NavigationAndValidation();
         await SourceTransforms();
@@ -71,6 +72,8 @@ internal sealed partial class CoreSuite
     }
 
     Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
+
+    private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title/></head><body>" + body + "</body></html>";
 
     Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 }

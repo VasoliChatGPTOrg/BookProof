@@ -98,13 +98,10 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         var items = list.Children.Where( item => item.LocalName == HtmlTags.ListItem ).ToArray();
         var ordered = list.LocalName == HtmlTags.OrderedList;
         var reversed = list.HasAttribute( MarkupAttributes.Reversed );
-        long ordinal = Integer( list, MarkupAttributes.Start ) ?? ( reversed ? items.Length : 1 );
-        foreach ( var item in items )
+        var ordinals = ListNumbering.Ordinals( list.GetAttribute( MarkupAttributes.Start ), reversed, items.Select( item => item.GetAttribute( MarkupAttributes.Value ) ) );
+        for ( var index = 0; index < items.Length; index ++ )
         {
-            if ( Integer( item, MarkupAttributes.Value ) is { } number )
-            {
-                ordinal = number;
-            }
+            var item = items[ index ];
             if ( !DesignTextRenderer.IsHidden( item ) )
             {
                 var row = new Grid
@@ -112,13 +109,12 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                     ColumnDefinitions = new( "Auto,*" ),
                     Classes = { "studio-design-list-item" }
                 };
-                row.Children.Add( Text( ordered ? ordinal.ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
+                row.Children.Add( Text( ordered ? ordinals[ index ].ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
                 var content = Stack( Content( item ) );
                 Grid.SetColumn( content, 1 );
                 row.Children.Add( content );
                 yield return row;
             }
-            ordinal += reversed ? - 1 : 1;
         }
     }
 

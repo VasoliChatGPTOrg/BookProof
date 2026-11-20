@@ -3518,4 +3518,19 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
     <value>Computed author CSS for the selection, before reading font and zoom overrides. Mixed means the selected paragraphs have different values.</value>
   </data>
+  <data name="BulletedList" xml:space="preserve">
+    <value>Bulleted list</value>
+  </data>
+  <data name="NumberedList" xml:space="preserve">
+    <value>Numbered list</value>
+  </data>
+  <data name="IndentListItems" xml:space="preserve">
+    <value>Indent list items</value>
+  </data>
+  <data name="OutdentListItems" xml:space="preserve">
+    <value>Outdent list items</value>
+  </data>
+  <data name="ListStructureUpdatedDraft" xml:space="preserve">
+    <value>List structure updated in the shared draft. Undo is available; apply to commit.</value>
+  </data>
 </root>

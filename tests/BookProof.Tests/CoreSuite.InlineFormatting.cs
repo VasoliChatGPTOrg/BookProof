@@ -7,7 +7,7 @@ internal sealed partial class CoreSuite
         {
             foreach ( var ( format, tag ) in InlineFormatCases )
             {
-                var source = InlineSource( $"<p id='p'>Before <{tag} id='mark'>A&amp;😀<span lang='sr'>B</span></{tag}> <a id='link' href='#n'>C</a> after</p><p id='n' data-keep='exact'>Untouched</p>" );
+                var source = XhtmlSource( $"<p id='p'>Before <{tag} id='mark'>A&amp;😀<span lang='sr'>B</span></{tag}> <a id='link' href='#n'>C</a> after</p><p id='n' data-keep='exact'>Untouched</p>" );
                 var start = source.IndexOf( "A&amp;", StringComparison.Ordinal );
                 var end = source.IndexOf( ">C</a>", StringComparison.Ordinal ) + 2;
                 var applied = SourceInlineFormatting.Toggle( source, end, start, format );
@@ -35,7 +35,7 @@ internal sealed partial class CoreSuite
         {
             foreach ( var ( format, tag ) in InlineFormatCases )
             {
-                var source = InlineSource( $"<p><{tag} id='anchor' title='retained'>abc<small lang='sr'>de</small>f</{tag}></p>" );
+                var source = XhtmlSource( $"<p><{tag} id='anchor' title='retained'>abc<small lang='sr'>de</small>f</{tag}></p>" );
                 var start = source.IndexOf( "abc", StringComparison.Ordinal ) + 1;
                 var end = source.IndexOf( "de</small>", StringComparison.Ordinal ) + 1;
                 var result = SourceInlineFormatting.Toggle( source, start, end, format );
@@ -87,7 +87,7 @@ internal sealed partial class CoreSuite
         await Test( "Inline commands reject markup entity Unicode and unsupported-content boundaries without editing source",
             () =>
         {
-            var source = InlineSource( "<p title='attribute'>A&amp;😀B<script>inert</script><svg xmlns='http://www.w3.org/2000/svg'><text>vector</text></svg></p>" );
+            var source = XhtmlSource( "<p title='attribute'>A&amp;😀B<script>inert</script><svg xmlns='http://www.w3.org/2000/svg'><text>vector</text></svg></p>" );
             foreach ( var ( start, length ) in new[]
             {
                 ( source.IndexOf( "attribute", StringComparison.Ordinal ), 2 ),
@@ -116,6 +116,4 @@ internal sealed partial class CoreSuite
     [
         ( InlineFormat.Bold, "strong" ), ( InlineFormat.Italic, "em" ), ( InlineFormat.Underline, "u" ), ( InlineFormat.Strikethrough, "s" )
     ];
-
-    private static string InlineSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title/></head><body>" + body + "</body></html>";
 }

@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
                 Children =
                 {
                     Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.Center, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ),
-                    Row( IconCommand( "list", UiText.List, "list" ), Cmd( "find", UiText.Find, "search" ) )
+                    Row( ListEditingControls(), Cmd( "find", UiText.Find, "search" ) )
                 }
             } ),
         Group( UiText.Styles, BuildStyleGallery() ) );

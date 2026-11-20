@@ -423,6 +423,7 @@ public sealed partial class StudioWindow : Window
         fields.Children.Add( InspectorField( UiText.Tag, _paragraphTagControl = Named( "StudioParagraphTag", Text( NoInspectorValue ) ) ) );
         fields.Children.Add( Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ) );
         fields.Children.Add( InlineFormattingControls() );
+        fields.Children.Add( ListEditingControls() );
         fields.Children.Add( Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ) );
         return fields;
     }

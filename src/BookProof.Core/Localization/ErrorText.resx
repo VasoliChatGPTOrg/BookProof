@@ -713,4 +713,22 @@ AFTER
   <data name="InlineFormattingSplitsAnEntity" xml:space="preserve">
     <value>The selection splits an XML character reference. Select the complete character.</value>
   </data>
+  <data name="SelectListItemsToChangeNesting" xml:space="preserve">
+    <value>Select list items to indent or outdent.</value>
+  </data>
+  <data name="SelectAdjacentParagraphsOrListItems" xml:space="preserve">
+    <value>Select adjacent paragraphs or items in one XHTML list.</value>
+  </data>
+  <data name="ListContainsUnsupportedChildren" xml:space="preserve">
+    <value>This list contains children other than list items. Review its structure in Code.</value>
+  </data>
+  <data name="FirstListItemCannotBeIndented" xml:space="preserve">
+    <value>The first item needs a preceding list item before it can be indented.</value>
+  </data>
+  <data name="ListOutdentRequiresTrailingNestedList" xml:space="preserve">
+    <value>Outdent requires the nested list to be the last content in its parent item. Review trailing content in Code.</value>
+  </data>
+  <data name="UnsupportedListCounter" xml:space="preserve">
+    <value>This list's counter exceeds the supported integer range. Review its numbering in Code.</value>
+  </data>
 </root>

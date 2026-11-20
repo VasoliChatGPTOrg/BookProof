@@ -31,6 +31,14 @@ Code and Split. Ending a selection at the next paragraph's first character leave
 that paragraph out. Values follow valid XHTML drafts and remain independent of
 screen zoom and reading font preferences. Original formatting can be inspected.
 
+Home and the paragraph Inspector provide bulleted and numbered lists and list
+indent/outdent. A paragraph becomes an item without losing its inline markup or
+ID. Type changes and removal affect the selected items; untouched ordered groups
+retain their counters. Indent nests items under their preceding sibling. Outdent
+retains following nested siblings under the final lifted item. Existing nested
+lists and author identities remain in the draft, with shared Undo/Redo and Apply.
+Unsupported children or content after a nested list require review in Code.
+
 After typing pauses, the validation and Changes status show analysis of the
 current valid drafts. The analysis uses a private snapshot and cancels superseded
 work. Invalid drafts retain their syntax diagnostics until corrected. Apply

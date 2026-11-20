@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
         UpdateDocumentTabStates();
         UpdateZoomStatus();
         UpdateHistoryCommands();
-        UpdateInlineCommands();
+        UpdateContentCommands();
         UpdateReportCommand();
         var saveFailure = _fileWrites.FailureFor( FileWrite.Project );
         var dirty = Session.Dirty || Session.HasDrafts;

@@ -147,6 +147,7 @@ public sealed partial class StudioWindow
     private static string[] EditorContextCommands =>
     [
         .. InlineCommandIds,
+        .. ListCommandIds,
         "language",
         "element-language",
         "document-language",

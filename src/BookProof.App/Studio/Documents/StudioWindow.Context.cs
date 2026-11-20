@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         UpdateDocumentTabStates();
         UpdateSourceDiagnostics();
         UpdateHistoryCommands();
-        UpdateInlineCommands();
+        UpdateContentCommands();
         QueueFind();
         UpdateZoomStatus();
         UpdateSyncControls();
