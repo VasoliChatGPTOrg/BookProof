@@ -115,6 +115,9 @@
           <SolidColorBrush x:Key="Studio.Brand.Ink">#000000</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#FFD700</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Disabled">#A6A6A6</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxForegroundDisabled">#A6A6A6</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled">#A6A6A6</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlForegroundDisabled">#A6A6A6</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.SelectedForeground">#FFFF00</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.PrimaryBackground">#FFFF00</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.OnPrimary">#000000</SolidColorBrush>
@@ -160,6 +163,9 @@
           <SolidColorBrush x:Key="Studio.Brand.Ink">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#5C3B00</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Disabled">#6B6B6B</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxForegroundDisabled">#6B6B6B</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled">#6B6B6B</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlForegroundDisabled">#6B6B6B</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.SelectedForeground">#00009F</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.PrimaryBackground">#00009F</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.OnPrimary">#FFFFFF</SolidColorBrush>
