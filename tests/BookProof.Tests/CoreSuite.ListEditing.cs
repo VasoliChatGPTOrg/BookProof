@@ -19,6 +19,8 @@ internal sealed partial class CoreSuite
                 Check( list.DescendantNodes().OfType<XComment>().Single().Value == " exact " );
                 Check( result.Text.Contains( "<p id='outside' data-keep='exact'>Untouched</p>", StringComparison.Ordinal ) );
                 Check( result.Anchor > result.Active );
+                Check( result.Active == result.Text.IndexOf( "Alpha", StringComparison.Ordinal ), "The range must start at the original selected text" );
+                Check( result.Anchor == result.Text.IndexOf( "Beta", StringComparison.Ordinal ) + 4, "The range must end at the original selected text" );
                 using var model = new DesignDocument( result.Text );
                 Check( model.LocationAtSource( BookSide.Revision, "book.xhtml", result.Active ).ElementId == "a" );
                 Check( model.LocationAtSource( BookSide.Revision, "book.xhtml", result.Anchor ).ElementId == "b" );
