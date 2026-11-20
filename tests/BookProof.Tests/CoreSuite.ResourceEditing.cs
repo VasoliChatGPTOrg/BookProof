@@ -114,6 +114,29 @@ internal sealed partial class CoreSuite
             Check( book.GetResourceSource( container.Path ) == container.Baseline );
         } );
 
+        await Test( "Named style transactions preserve pending CSS and package drafts in a separate Undo checkpoint",
+            async () =>
+        {
+            var book = await ResourceBook();
+            var session = new EditingSession();
+            session.SetBook( BookSide.Revision, book );
+            var css = session.Open( BookSide.Revision, "theme.css" );
+            var baseline = css.Baseline;
+            var package = session.Open( BookSide.Revision, "book.opf" );
+            var xml = XDocument.Parse( package.Draft );
+            xml.Descendants().Single( element => element.Name.LocalName == "title" ).Value = "Draft metadata retained";
+            var editedCss = "p { font-size: 21px; }";
+            session.UpdateDraft( css, editedCss );
+            session.UpdateDraft( package, xml.ToString( SaveOptions.DisableFormatting ) );
+            await session.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults[ 0 ] ) );
+            Check( !session.HasDrafts && session.HistoryCount == 2 );
+            Check( session.Project.After!.Title == "Draft metadata retained" && css.Draft == editedCss );
+            await session.UndoAsync();
+            Check( session.Project.After!.Title == "Draft metadata retained" && css.Draft == editedCss );
+            await session.UndoAsync();
+            Check( session.Project.After!.Title == book.Title && css.Draft == baseline );
+        } );
+
         await Test( "Raw CSS replacement validates resource syntax and originals and binary assets remain read only",
             async () =>
         {

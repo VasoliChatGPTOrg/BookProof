@@ -39,17 +39,16 @@ public sealed partial class EditingSession
         var revision = BookRevision.Capture( after );
         var buffered = Buffers.Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline, Modified: b.Modified ) ).ToArray();
         var before = Capture( after, ct );
-        var staged = await before.Book.RestoreAsync( ct );
         var modified = buffered.Where( b => b.Modified ).ToArray();
         foreach ( var buffer in modified )
         {
-            if ( after.GetDocumentSource( buffer.Buffer.Path ) != buffer.Baseline )
+            if ( after.GetResourceSource( buffer.Buffer.Path ) != buffer.Baseline )
             {
                 throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictIn, buffer.Buffer.Path ) );
             }
-
-            await staged.ReplaceDocumentSourceAsync( buffer.Buffer.Path, buffer.Draft, ct );
         }
+        var staged = await before.Book.RestoreAsync( ct );
+        staged = await staged.ApplyTextSourcesAsync( modified.Select( entry => new TextResourceEdit( entry.Buffer.Path, entry.Draft ) ), ct );
         // Valid drafts form a separate checkpoint: undoing a style must retain preceding text edits.
         var checkpoint = modified.Length == 0 ? before : Capture( staged, ct );
         edit( staged );
@@ -82,7 +81,7 @@ public sealed partial class EditingSession
         {
             foreach ( var buffer in modified )
             {
-                buffer.Buffer.Accept( committed.GetDocumentSource( buffer.Buffer.Path ) );
+                buffer.Buffer.Accept( committed.GetResourceSource( buffer.Buffer.Path ) );
             }
         } );
         RefreshCleanBuffers();
