@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
                 Children =
                 {
                     Row( Choice( UiText.Font, "Georgia", UiText.SerifFontFamily, UiText.SansFontFamily ), Choice( UiText.FontSize, "12", "14", "16" ) ),
-                    Row( IconCommand( "bold", UiText.Bold, "bold" ), IconCommand( "italic", UiText.Italic, "italic" ), IconCommand( "underline", UiText.Underline, "underline" ) )
+                    InlineFormattingControls()
                 }
             } ),
         Group( UiText.Paragraph,
@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
                 Children =
                 {
                     Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.Center, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ),
-                    Row( IconCommand( "list", UiText.List, "list" ), Cmd( "find", UiText.Find, "search" ) )
+                    Row( ListEditingControls(), Cmd( "find", UiText.Find, "search" ) )
                 }
             } ),
         Group( UiText.Styles, BuildStyleGallery() ) );

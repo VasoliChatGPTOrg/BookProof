@@ -1,10 +1,26 @@
 using Avalonia.Platform.Storage;
+using Avalonia.Media.Imaging;
 
 namespace BookProof.App.Files;
 
 /// <summary>Uses the window's native storage provider for paths and the Core writers for atomic output.</summary>
 internal sealed class WorkspaceStorage : IWorkspaceStorage
 {
+    public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => Task.Run( async () =>
+    {
+        if ( new FileInfo( path ).Length > Book.MaximumResourceBytes )
+        {
+            throw new InvalidDataException( BookProof.Core.Localization.ErrorText.ImageExceedsResourceLimit );
+        }
+        var bytes = await File.ReadAllBytesAsync( path, ct ).ConfigureAwait( false );
+        var asset = ImageAsset.Create( path, bytes );
+        using var stream = new MemoryStream( bytes, writable: false );
+        using var bitmap = new Bitmap( stream );
+        ct.ThrowIfCancellationRequested();
+        return asset;
+    },
+        ct );
+
     public async Task<string?> PickAsync( IStorageProvider storage, string title, string[] patterns )
     {
         var picked = await storage.OpenFilePickerAsync( new FilePickerOpenOptions

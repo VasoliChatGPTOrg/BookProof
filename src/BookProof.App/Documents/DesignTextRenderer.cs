@@ -83,7 +83,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         {
             if ( node is IText text )
             {
-                AddText( target, text, InlineTypography( text, element ), positions );
+                AddText( target, text, InlineTypography( text, element ), positions, display.TextDecorations );
                 return;
             }
             if ( node is IElement el )
@@ -111,22 +111,28 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     internal static bool HasUnrenderedText( IElement block ) => block.QuerySelectorAll( "*" )
         .Any( element => SkipsInlineContent( element ) && element.TextContent.Length > 0 );
 
-    internal static ( FontWeight? Weight, FontStyle? Slant ) InlineTypography( IText text, IElement block )
+    internal static ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations ) InlineTypography( IText text, IElement block )
     {
         var bold = false;
         var italic = false;
+        var marks = InlineFormat.None;
         for ( var ancestor = text.ParentElement; ancestor is not null; ancestor = ancestor.ParentElement )
         {
             bold |= HtmlGrammar.BoldElements.Contains( ancestor.LocalName );
             italic |= HtmlGrammar.ItalicElements.Contains( ancestor.LocalName );
-            if ( ReferenceEquals( ancestor, block ) || ( bold && italic ) )
+            marks |= InlineFormats.ForTag( ancestor.LocalName );
+            if ( ReferenceEquals( ancestor, block ) )
                 break;
         }
 
-        return ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null );
+        var decorations = StylePresentation.MergeDecorations(
+            marks.HasFlag( InlineFormat.Underline ) ? TextDecorations.Underline : null,
+            marks.HasFlag( InlineFormat.Strikethrough ) ? TextDecorations.Strikethrough : null );
+        return ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null, decorations );
     }
 
-    private void AddText( InlineCollection target, IText node, ( FontWeight? Weight, FontStyle? Slant ) typography, IReadOnlyDictionary<IText, int>? positions )
+    private void AddText( InlineCollection target, IText node, ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations ) typography,
+        IReadOnlyDictionary<IText, int>? positions, TextDecorationCollection? inheritedDecorations )
     {
         var text = node.Data;
         if ( text.Length == 0 )
@@ -134,6 +140,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         void Add( string content, bool changed = false )
         {
             var run = new Run( content );
+            run.TextDecorations = StylePresentation.MergeDecorations( inheritedDecorations, typography.Decorations );
             if ( typography.Weight is { } weight )
             {
                 run.FontWeight = weight;
@@ -148,7 +155,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
                 var role = original ? "Delete" : "Insert";
                 run.Bind( Run.BackgroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Background" ) );
                 run.Bind( Run.ForegroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Text" ) );
-                run.TextDecorations = original ? TextDecorations.Strikethrough : TextDecorations.Underline;
+                run.TextDecorations = StylePresentation.MergeDecorations( run.TextDecorations, original ? TextDecorations.Strikethrough : TextDecorations.Underline );
             }
             target.Add( run );
         }

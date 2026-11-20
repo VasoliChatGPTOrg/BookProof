@@ -19,7 +19,7 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
         };
     }
 
-    private static SourceDiagnostic At( string source, int line, int column, string rule, string message )
+    internal static SourceDiagnostic At( string source, int line, int column, string rule, string message )
     {
         var starts = SourceText.LineStarts( source );
         var index = Math.Clamp( line - 1, 0, starts.Length - 1 );

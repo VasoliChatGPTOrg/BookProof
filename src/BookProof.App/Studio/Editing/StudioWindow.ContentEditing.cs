@@ -1,0 +1,124 @@
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private sealed record ContentSelection( SourceSnapshot Source, SourceSelection Range, DocumentSelection? Design, DocumentLocation? Position );
+
+    private sealed record ContentDialogContext( ContentSelection Selection, long Version, ValidationProfile Profile );
+
+    private bool ContentUsesCode => State.Editor == EditorView.Code ||
+        State.Editor == EditorView.Split && State.ActivePath is { } path && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
+
+    private string? ContentEditingUnavailable()
+    {
+        if ( _pdfFocused || !WritableHtmlSelected || ActiveBuffer is not { ReadOnly: false } buffer )
+            return UiText.SelectAWritableRevisionXHTMLResourceFirst;
+        if ( buffer.Error is not null )
+            return UiText.FixTheInvalidSourceDraftBeforeTransformingIt;
+        if ( ContentUsesCode )
+            return Views[ buffer.Side ].Editors.ContainsKey( buffer.Path ) ? null : UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst;
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        return view.Selection is not null || view.Position is not null ? null : UiText.SelectARevisionParagraphInDesignOrCodeFirst;
+    }
+
+    private void UpdateContentCommands()
+    {
+        if ( Mockup || !_actionsAttached || Session is null )
+            return;
+        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image" ] ) )
+        {
+            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
+            {
+                control.IsEnabled = CommandUnavailable( id ) is null;
+            }
+        }
+    }
+
+    private ContentSelection CaptureContentSelection()
+    {
+        var buffer = ActiveBuffer!;
+        if ( ContentUsesCode )
+        {
+            var context = CaptureSourceContext();
+            return new( context, new( context.Anchor, context.Caret ), null, null );
+        }
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        var selection = view.Selection ?? new( view.Position!, view.Position! );
+        var range = new SourceSelection( ResolveSourceOffset( buffer, selection.Anchor, 0 ), ResolveSourceOffset( buffer, selection.Active, 0 ) );
+        return new( CaptureSource( buffer ), range, view.Selection, view.Position );
+    }
+
+    private bool CurrentContentSelection( ContentSelection input )
+    {
+        if ( !OwnsSource( input.Source ) || !input.Source.DraftUnchanged || ContentEditingUnavailable() is not null )
+            return false;
+        if ( input.Source is SourceContext code )
+            return ContentUsesCode && CurrentSourceContext( code );
+        var view = State.ViewFor( input.Source.Buffer.Side, input.Source.Buffer.Path );
+        return !ContentUsesCode && view.Selection == input.Design && view.Position == input.Position;
+    }
+
+    private Task RunContentDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => _sourceEdits.RunAsync( async work =>
+    {
+        if ( CommandRefused( command ) )
+            return;
+        var context = new ContentDialogContext( CaptureContentSelection(), Session.ChangeVersion, Session.Project.Profile );
+        await edit( context, work );
+    } );
+
+    private bool CurrentContentDialog( ContentDialogContext context ) => CurrentContentSelection( context.Selection ) && context.Version == Session.ChangeVersion;
+
+    private Task TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
+        => TransformContentAsync( CaptureContentSelection(), transform, status );
+
+    private async Task TransformContentAsync( ContentSelection input, Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status, Func<bool>? stillCurrent = null )
+    {
+        using var work = _sourceWork.Begin();
+        SourceStructureResult result;
+        try
+        {
+            result = await Task.Run( () => transform( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
+        }
+        catch ( OperationCanceledException ) when ( work.Token.IsCancellationRequested )
+        {
+            return;
+        }
+        if ( !work.IsCurrent || !CurrentContentSelection( input ) || stillCurrent?.Invoke() == false )
+            return;
+        if ( !await ApplyContentResultAsync( input, result ) )
+            return;
+        GlobalStatus.Text = status;
+        UpdateDocumentStatus();
+    }
+
+    private async Task<bool> ApplyContentResultAsync( ContentSelection input, SourceStructureResult result )
+    {
+        var buffer = input.Source.Buffer;
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        if ( input.Source is SourceContext code )
+        {
+            if ( !ContentUsesCode || !CurrentSourceContext( code ) )
+                return false;
+            code.Editor.Document.Replace( 0, code.Editor.Document.TextLength, result.Text );
+            new SourceSelection( result.Anchor, result.Active ).Restore( code.Editor, true );
+        }
+        else
+        {
+            if ( ContentUsesCode || view.Selection != input.Design || view.Position != input.Position )
+                return false;
+            Session.UpdateDraft( buffer, result.Text );
+            SetContentSelection( buffer, result );
+            await RefreshLiveAsync( false );
+        }
+        return true;
+    }
+
+    private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result )
+    {
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        view.Selection = new( SourceLocation( buffer, result.Anchor ), SourceLocation( buffer, result.Active ) );
+        view.Position = view.Selection.Active;
+        view.SelectionStart = Math.Min( result.Anchor, result.Active );
+        view.SelectionEnd = Math.Max( result.Anchor, result.Active );
+    }
+}

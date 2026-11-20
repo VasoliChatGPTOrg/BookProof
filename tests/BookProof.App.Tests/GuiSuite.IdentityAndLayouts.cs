@@ -39,7 +39,7 @@ internal sealed partial class GuiSuite
             nav.TextArea.Focus();
             studio.ActivateBookSource( BookSide.Revision, css );
             Pump( studio.RefreshLiveAsync() );
-            Check( studio.Views[ BookSide.Revision ].Editors[ css ].IsReadOnly && Tabs( studio ).Contains( "nav.xhtml" ) );
+            Check( !studio.Views[ BookSide.Revision ].Editors[ css ].IsReadOnly && Tabs( studio ).Contains( "nav.xhtml" ) );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Pump( studio.RefreshLiveAsync() );
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
@@ -498,7 +498,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft && buffer.Modified && Preserved( original, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();
         } );
-        Test( "Source pane revision metadata and CSS resources honestly remain read-only and identities survive repeated pane rebuilds",
+        Test( "Source pane Revision metadata and CSS resources are editable and identities survive repeated pane rebuilds",
             () =>
         {
             var seed = new EditingSession( new ReviewProject
@@ -520,12 +520,12 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, path );
             Pump( studio.RefreshLiveAsync( false ) );
             var source = studio.Views[ BookSide.Revision ].Editors[ path ];
-            Check( source.IsReadOnly && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == "Read-only" );
+            Check( !source.IsReadOnly && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
             foreach ( var resource in new[] { "book.xhtml", "second.xhtml", book.PackagePath!, "book.xhtml" } )
             {
                 studio.ActivateBookSource( BookSide.Revision, resource );
                 Pump( studio.RefreshLiveAsync( false ) );
-                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text == resource && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == ( resource == book.PackagePath ? "Read-only" : "Editable" ) );
+                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text == resource && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
             }
             studio.CloseTestSession();
         } );

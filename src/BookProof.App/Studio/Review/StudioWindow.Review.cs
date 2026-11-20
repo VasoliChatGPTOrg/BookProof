@@ -146,6 +146,10 @@ public sealed partial class StudioWindow
     /// <summary>Language, formatting, cleanup, view preference and content scope commands that follow the active editor.</summary>
     private static string[] EditorContextCommands =>
     [
+        .. InlineCommandIds,
+        .. ListCommandIds,
+        "insert-link",
+        "insert-image",
         "language",
         "element-language",
         "document-language",

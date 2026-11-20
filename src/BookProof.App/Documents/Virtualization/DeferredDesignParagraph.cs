@@ -1,4 +1,4 @@
-namespace BookProof.App.Documents;
+namespace BookProof.App.Documents.Virtualization;
 
 /// <summary>Retains a paragraph's measured space while its editing controls are outside the viewport.</summary>
 internal sealed class DeferredDesignParagraph( int textLength, double zoom, Func<Control> create ) : Decorator

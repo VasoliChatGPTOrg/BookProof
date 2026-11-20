@@ -1,0 +1,62 @@
+using System.Text;
+using System.Xml.Linq;
+
+namespace BookProof.Core;
+
+/// <summary>One owner for registering generated resources without changing existing manifest identities.</summary>
+internal static class BookAssets
+{
+    internal static bool IsRegistered( Book book, string path ) => Items( book ).Any( item => Target( book, item ) == path );
+
+    internal static void Register( Book book, string path, string mediaType, string idStem )
+    {
+        if ( !book.IsEpub || book.PackagePath is not { } packagePath || !book.Resources.ContainsKey( path ) || Book.NormalizePath( path ) != path )
+        {
+            throw new InvalidDataException( ErrorText.ResourceCannotBeRegistered );
+        }
+        var package = Book.ReadXml( book.Resources[ packagePath ] );
+        var root = package.Root ?? throw new InvalidDataException( ErrorText.ResourceCannotBeRegistered );
+        var manifest = root.Element( root.Name.Namespace + EpubElements.Manifest )
+            ?? throw new InvalidDataException( ErrorText.ResourceCannotBeRegistered );
+        var items = manifest.Elements().ToArray();
+        var existing = items.Where( item => Target( book, item ) == path ).ToArray();
+        if ( existing.Length > 0 )
+        {
+            if ( existing.Length != 1 || !StringComparer.OrdinalIgnoreCase.Equals( ( string? ) existing[ 0 ].Attribute( MarkupAttributes.MediaType ), mediaType ) )
+            {
+                throw new InvalidDataException( ErrorText.ResourceManifestConflict );
+            }
+            return;
+        }
+        var id = idStem;
+        var suffix = 1;
+        var ids = package.Descendants().Attributes( MarkupAttributes.Id ).Select( attribute => attribute.Value ).ToHashSet( StringComparer.Ordinal );
+        while ( ids.Contains( id ) )
+        {
+            id = idStem + "-" + suffix ++;
+        }
+        manifest.Add( new XElement( manifest.Name.Namespace + EpubElements.Item,
+            new XAttribute( MarkupAttributes.Id, id ),
+            new XAttribute( MarkupAttributes.Href, SourceNavigation.Relative( packagePath, path ) ),
+            new XAttribute( MarkupAttributes.MediaType, mediaType ) ) );
+        book.Resources[ packagePath ] = [ .. Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) ) ];
+    }
+
+    private static IEnumerable<XElement> Items( Book book ) => book.PackagePath is { } path
+        ? EpubFormat.PackageChildren( Book.ReadXml( book.Resources[ path ] ), EpubElements.Manifest ) : [];
+
+    private static string? Target( Book book, XElement item )
+    {
+        var href = ( string? ) item.Attribute( MarkupAttributes.Href );
+        if ( string.IsNullOrWhiteSpace( href ) || Book.IsRemote( href ) )
+            return null;
+        try
+        {
+            return Book.ResolvePath( book.PackagePath!, href );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
+    }
+}

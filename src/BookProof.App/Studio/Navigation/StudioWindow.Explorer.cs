@@ -112,7 +112,7 @@ public sealed partial class StudioWindow
     private TreeViewItem ExplorerResourceItem( ExplorerBuild build, BookSide side, Book book, BookResource resource )
     {
         var location = new DocumentLocation( side, resource.Path );
-        var readOnly = side == BookSide.Original || !resource.IsContent;
+        var readOnly = !Session.CanEditSource( side, resource.Path );
         var role = readOnly ? UiText.ReadOnly : UiText.EditableRevision;
         var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? UiText.AuxiliaryPrefix : "" ) + resource.Path;
         var file = new TreeViewItem

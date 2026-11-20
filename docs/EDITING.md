@@ -3,15 +3,41 @@
 ## Source and Design
 
 Code uses AvaloniaEdit; Design edits linked book paragraphs. Split shares one
-draft and Undo history. Original sources and non-content resources are read-only;
-writable revision XHTML can be edited. Invalid drafts retain exact source and the
-last valid preview. Ctrl/Cmd+Enter applies valid drafts; view changes do not apply
+draft and Undo history. Revision XHTML, CSS and textual EPUB resources can be
+edited. Original sources and binary resources remain read-only. XML requires
+well-formed syntax, CSS reports parser diagnostics, and applying package edits
+must successfully reload the EPUB. Applying resource drafts refreshes linked
+styles and package metadata in one Undo transaction. Invalid drafts retain exact
+source and the last valid preview. Ctrl/Cmd+Enter applies valid drafts; view changes do not apply
 them. Undo/Redo targets the active draft first; committed transactions require
 pending drafts to be resolved. Cross-file Find replacement is one transaction.
 
 Double-click text in Design to place the editing caret. Press F2 to edit a
 selection in the rendered paragraph. Clipboard actions operate on text, while
 XHTML inline elements and line-break markup stay in the draft.
+
+The Home ribbon toggles bold, italic, underline and strikethrough in selected
+Revision text. Ctrl/Cmd+B, I and U also invoke the first three commands. A mixed
+selection gains the mark throughout; a fully marked selection loses it. The
+commands preserve other marks, links, IDs and author attributes, retain reverse
+selections, and use the same draft Undo history in Design, Code and Split.
+Formatting edits semantic `strong`, `em`, `u` and `s` marks and retains book CSS.
+Source selections must contain body text and complete XML character references.
+
+The paragraph Inspector shows computed author alignment, left/right and first-line
+indents, space before/after and line spacing. It reports common values across the
+selection and marks differing values as Mixed, including reverse selections in
+Code and Split. Ending a selection at the next paragraph's first character leaves
+that paragraph out. Values follow valid XHTML drafts and remain independent of
+screen zoom and reading font preferences. Original formatting can be inspected.
+
+Home and the paragraph Inspector provide bulleted and numbered lists and list
+indent/outdent. A paragraph becomes an item without losing its inline markup or
+ID. Type changes and removal affect the selected items; untouched ordered groups
+retain their counters. Indent nests items under their preceding sibling. Outdent
+retains following nested siblings under the final lifted item. Existing nested
+lists and author identities remain in the draft, with shared Undo/Redo and Apply.
+Unsupported children or content after a nested list require review in Code.
 
 After typing pauses, the validation and Changes status show analysis of the
 current valid drafts. The analysis uses a private snapshot and cancels superseded
@@ -39,6 +65,31 @@ conservatively preserve supported XHTML structure, IDs and attributes. Language
 editing sets/removes lang and xml:lang on a selected element or HTML root, validates
 BCP 47/profile permissions and retains unrelated source bytes. All these changes
 remain draft edits with Undo and stale-context guards.
+
+Insert > Link edits a selected range or the link containing the caret in Design,
+Code and Split. The dialog offers existing unique IDs from current XML drafts,
+including other EPUB resources. Local resource and fragment references must
+resolve in the loaded book; invalid or duplicate target IDs are rejected. External
+links require explicit `http`, `https`, `mailto` or `tel` URLs. Executable, data,
+filesystem and other URL schemes are blocked. The active profile must permit
+`a` and `href` to insert or change links. Removal remains available and preserves
+author IDs, language, classes and inline formatting, using a neutral span when
+attributes need to remain. Link edits share the draft Undo history. Partial XML,
+nested or overlapping anchors and sources declaring base URIs are rejected.
+Changing the source, selection, target drafts or profile while the dialog is open
+discards its result.
+
+Insert > Image inserts at a body-text caret or edits the selected image in Code,
+Design or Split. Selecting a native image also selects its source target. The
+editor sets explicit alternative text (empty for decorative images), optional
+positive pixel dimensions and a title description, retaining author IDs, classes
+and unrelated attributes. Existing registered image edits use the shared draft
+history. Imported PNG, JPEG, GIF and WebP files receive safe unique archive paths
+and manifest IDs without overwriting existing resources. Imports and registration
+apply valid pending drafts as a separate Undo checkpoint, then commit source,
+resource bytes and manifest together. Invalid drafts, profile refusal, cancellation
+and stale dialog contexts retain the current book and drafts. Undo restores the
+preceding checkpoint, and EPUB export includes the exact imported bytes.
 
 ### CSS in Design
 
@@ -102,7 +153,7 @@ source ownership, focus, drafts and directional selections.
 
 Changes search respects the visible review filter. Source results navigate exact
 UTF-16 ranges in Code; rendered results use semantic locations and map only exact
-supported source ranges. Replacement previews captured matches, validates XHTML
+supported source ranges. Replacement previews captured matches, validates resource syntax
 and rejects stale contexts; read-only originals are never replacement targets.
 Replace all remains bounded, atomic and undoable. Hidden/floating Find refreshes
 on source changes and project replacement, including identical paths/version counts.

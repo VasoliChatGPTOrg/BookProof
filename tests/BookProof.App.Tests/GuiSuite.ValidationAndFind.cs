@@ -217,7 +217,7 @@ internal sealed partial class GuiSuite
             list.SelectedItem = css;
             Find<Button>( studio, "StudioProblemOpenSource" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.ProblemNavigationTask );
-            Check( studio.State.ActivePath == cssPath && studio.Views[ BookSide.Revision ].Editors[ cssPath ].IsReadOnly && studio.GlobalStatus.Text!.Contains( "no exact range" ) && other.Draft == draft );
+            Check( studio.State.ActivePath == cssPath && !studio.Views[ BookSide.Revision ].Editors[ cssPath ].IsReadOnly && studio.GlobalStatus.Text!.Contains( "no exact range" ) && other.Draft == draft );
             filter.SelectedIndex = 3;
             Check( list.ItemCount == 0 && !Find<Button>( studio, "StudioProblemOpenSource" ).IsEnabled );
             var suggestion = new InspectionRow( "Issues", "Manual inspection", "Inspect the unusual layout", "Whole book", "Info", "Keep the source unchanged until reviewed." );

@@ -52,6 +52,10 @@ owner. Open technical debt is tracked in the
 | Styled properties | `[ StyledProperty ]` partial properties; `BookProof.Generators` emits registration, shared ownership and accessors | `eef8f74` |
 | Duplicated blocks | CI clone check with a list that may only shrink | `808e592` |
 | Command definitions | One catalog definition per command with title, category, shortcut and tone; one handler registration in the owning module; startup verification of IDs, shortcuts, handlers and placements | `917ab29` |
+| Resource manifest registration | `BookAssets` registers styles and images, shares relative reference rules and retains existing identities | EDIT-07 |
+| Valid-draft revision transactions | `RevisionTransactionAsync` stages immutable snapshots on a worker and retains a preceding draft checkpoint | EDIT-07 |
+| Content dialog snapshots | `ContentDialogContext` captures selection, source, profile and session version for links and images | EDIT-07 |
+| Lexical attribute updates | `SourceAttributes` escapes values and preserves unrelated tag bytes | EDIT-07 |
 | Source edits that capture, ask, revalidate and apply | `SourceSnapshot` with `SourceLive` and `OwnsSource` | `87afc8c` |
 | Dialog headings and explanations | `DialogTitle` and `WrappedText` | `2bfba61` |
 | Refused-command guard | `Refused` and `CommandRefused` | `853243d` |

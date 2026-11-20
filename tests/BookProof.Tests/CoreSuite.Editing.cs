@@ -349,6 +349,7 @@ internal sealed partial class CoreSuite
             var path = book.Resources.Keys.Single( k => k.Contains( "bookproof" ) );
             var modified = Encoding.UTF8.GetBytes( Encoding.UTF8.GetString( book.Resources[ path ].AsSpan() ) + ".external { color: black; }" );
             book.Resources[ path ] = [ .. modified ];
+            Check( BookStyles.Catalog( book ).Single( item => item.Id == "body" ).Name == style.Name );
             var rejected = false;
             try
             {
@@ -359,6 +360,10 @@ internal sealed partial class CoreSuite
                 rejected = true;
             }
             Check( rejected && ReferenceEquals( book, session.Project.After ) && book.Resources[ path ].SequenceEqual( modified ) );
+            var css = Book.Decode( book.Resources[ path ] );
+            var damaged = Encoding.UTF8.GetBytes( css.Insert( css.IndexOf( '[', StringComparison.Ordinal ), "invalid metadata " ) );
+            book.Resources[ path ] = [ .. damaged ];
+            Check( BookStyles.Catalog( book ).Any( item => item.Id == BookStyles.BodyId ) && book.Resources[ path ].SequenceEqual( damaged ) );
         } );
         await Test( "Paragraph styles preserve inline semantics and generate each named rule once",
             async () =>

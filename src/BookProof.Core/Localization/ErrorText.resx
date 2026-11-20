@@ -120,6 +120,15 @@
   <data name="DesignMarkupRequiresCodeEditing" xml:space="preserve">
     <value>Edit this paragraph in Code to preserve its XHTML markup.</value>
   </data>
+  <data name="CssSyntaxRule" xml:space="preserve">
+    <value>CSS syntax</value>
+  </data>
+  <data name="InvalidCssSyntax" xml:space="preserve">
+    <value>Invalid CSS syntax.</value>
+  </data>
+  <data name="XmlSyntaxRule" xml:space="preserve">
+    <value>XML syntax</value>
+  </data>
   <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
     <value>Document exceeds the 64 MiB limit.</value>
   </data>
@@ -691,5 +700,89 @@ AFTER
   </data>
   <data name="XhtmlSyntaxRule" xml:space="preserve">
     <value>XHTML syntax</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Select text to format first.</value>
+  </data>
+  <data name="InlineFormattingRequiresBodyText" xml:space="preserve">
+    <value>Select supported XHTML body text without cutting through markup.</value>
+  </data>
+  <data name="InlineFormattingChange" xml:space="preserve">
+    <value>Toggle inline formatting</value>
+  </data>
+  <data name="InlineFormattingSplitsAnEntity" xml:space="preserve">
+    <value>The selection splits an XML character reference. Select the complete character.</value>
+  </data>
+  <data name="SelectListItemsToChangeNesting" xml:space="preserve">
+    <value>Select list items to indent or outdent.</value>
+  </data>
+  <data name="SelectAdjacentParagraphsOrListItems" xml:space="preserve">
+    <value>Select adjacent paragraphs or items in one XHTML list.</value>
+  </data>
+  <data name="ListContainsUnsupportedChildren" xml:space="preserve">
+    <value>This list contains children other than list items. Review its structure in Code.</value>
+  </data>
+  <data name="FirstListItemCannotBeIndented" xml:space="preserve">
+    <value>The first item needs a preceding list item before it can be indented.</value>
+  </data>
+  <data name="ListOutdentRequiresTrailingNestedList" xml:space="preserve">
+    <value>Outdent requires the nested list to be the last content in its parent item. Review trailing content in Code.</value>
+  </data>
+  <data name="UnsupportedListCounter" xml:space="preserve">
+    <value>This list's counter exceeds the supported integer range. Review its numbering in Code.</value>
+  </data>
+  <data name="LinkReferenceRequired" xml:space="preserve">
+    <value>Enter a link reference without leading, trailing or control characters.</value>
+  </data>
+  <data name="LinkProtocolNotAllowed" xml:space="preserve">
+    <value>Links may use local book resources or explicit http, https, mailto and tel URLs. Executable and other URL schemes are blocked.</value>
+  </data>
+  <data name="LinkFragmentRequiresXml" xml:space="preserve">
+    <value>A fragment target must identify an existing ID in an XML resource.</value>
+  </data>
+  <data name="SelectLinkTextOrExistingAnchor" xml:space="preserve">
+    <value>Select text to link, or place the caret inside an existing link.</value>
+  </data>
+  <data name="ActiveProfileDisallowsLinks" xml:space="preserve">
+    <value>The active validation profile does not allow anchor elements and href attributes.</value>
+  </data>
+  <data name="LinkSelectionOverlapsAnchor" xml:space="preserve">
+    <value>Select one existing link to edit it, or select unlinked phrasing content. Nested and overlapping links are not supported.</value>
+  </data>
+  <data name="UpdateSourceLink" xml:space="preserve">
+    <value>Update source link</value>
+  </data>
+  <data name="ResourceCannotBeRegistered" xml:space="preserve">
+    <value>This resource cannot be registered in the Revision EPUB manifest.</value>
+  </data>
+  <data name="ResourceManifestConflict" xml:space="preserve">
+    <value>The manifest has conflicting registrations for this resource. Resolve them in Code before editing it.</value>
+  </data>
+  <data name="ImageExceedsResourceLimit" xml:space="preserve">
+    <value>An imported image must not exceed the 64 MiB resource limit.</value>
+  </data>
+  <data name="ImageFormatNotSupported" xml:space="preserve">
+    <value>Choose a PNG, JPEG, GIF or WebP image.</value>
+  </data>
+  <data name="ChooseAnImageInThisBook" xml:space="preserve">
+    <value>Choose an image resource in this loaded book.</value>
+  </data>
+  <data name="UpdateSourceImage" xml:space="preserve">
+    <value>Update source image</value>
+  </data>
+  <data name="PlaceImageCaretOrSelectImage" xml:space="preserve">
+    <value>Place the caret in body text to insert an image, or select an existing image to edit its attributes.</value>
+  </data>
+  <data name="ImageDimensionsMustBePositive" xml:space="preserve">
+    <value>Image dimensions must be positive whole pixel counts, or empty for automatic sizing.</value>
+  </data>
+  <data name="ActiveProfileDisallowsImage" xml:space="preserve">
+    <value>The active validation profile does not permit the requested image element or attributes.</value>
+  </data>
+  <data name="ImageRequiresValidDrafts" xml:space="preserve">
+    <value>Fix invalid source drafts before importing an image.</value>
+  </data>
+  <data name="ImageContextChanged" xml:space="preserve">
+    <value>The Revision changed while importing an image. Your current book and drafts have been retained.</value>
   </data>
 </root>

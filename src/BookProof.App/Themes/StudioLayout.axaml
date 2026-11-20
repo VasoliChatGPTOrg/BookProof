@@ -6,6 +6,8 @@
       <x:Double x:Key="Studio.Layout.LanguageDialog.MinWidth">440</x:Double>
       <x:Double x:Key="Studio.Layout.LanguageDialog.MinHeight">380</x:Double>
       <x:Double x:Key="Studio.Layout.SourceTagDialog.Width">490</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceLinkDialog.Width">540</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceImageDialog.Width">560</x:Double>
       <x:Double x:Key="Studio.Layout.SourceViewDialog.Width">500</x:Double>
       <x:Double x:Key="Studio.Layout.SourceViewDialog.Height">650</x:Double>
       <x:Double x:Key="Studio.Layout.SourceViewDialog.MinHeight">420</x:Double>
@@ -298,6 +300,20 @@
   </Style>
   <Style Selector="Window.studio-source-tag-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceTagDialog.Width}" />
+  </Style>
+  <Style Selector="Window.studio-source-link-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceLinkDialog.Width}" />
+  </Style>
+  <Style Selector="Window.studio-source-image-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceImageDialog.Width}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-design-image-target">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
   <Style Selector="Window.studio-source-view-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceViewDialog.Width}" />

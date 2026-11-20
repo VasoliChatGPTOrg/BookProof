@@ -1,11 +1,15 @@
 namespace BookProof.App.Dialogs;
 
 /// <summary>Shows each editor as a themed dialog owned by the requesting window.</summary>
-internal sealed class StudioDialogs : IStudioDialogs
+internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialogs
 {
     public Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source ) => new SourceCleanupDialog( source ).ShowDialog<SourceCleanupPreview?>( owner );
 
     public Task<string?> SourceTagAsync( Window owner, bool wrap ) => new SourceTagDialog( wrap ).ShowDialog<string?>( owner );
+
+    public Task<LinkEdit?> LinkAsync( Window owner, LinkDialogRequest request ) => new SourceLinkDialog( request ).ShowDialog<LinkEdit?>( owner );
+
+    public Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request ) => new SourceImageDialog( storage, request ).ShowDialog<ImageDialogChoice?>( owner );
 
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );

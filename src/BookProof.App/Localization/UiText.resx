@@ -3494,4 +3494,115 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Zoom out PDF</value>
   </data>
+  <data name="Strikethrough" xml:space="preserve">
+    <value>Strikethrough</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Select text to format first.</value>
+  </data>
+  <data name="InlineFormattingUpdatedDraft" xml:space="preserve">
+    <value>Inline formatting updated in the shared draft. Undo is available; apply to commit.</value>
+  </data>
+  <data name="LeftIndent" xml:space="preserve">
+    <value>Left indent</value>
+  </data>
+  <data name="RightIndent" xml:space="preserve">
+    <value>Right indent</value>
+  </data>
+  <data name="MixedFormattingValues" xml:space="preserve">
+    <value>Mixed</value>
+  </data>
+  <data name="SelectedParagraphsSummary" xml:space="preserve">
+    <value>{0} · {1} paragraphs selected</value>
+  </data>
+  <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
+    <value>Computed author CSS for the selection, before reading font and zoom overrides. Mixed means the selected paragraphs have different values.</value>
+  </data>
+  <data name="BulletedList" xml:space="preserve">
+    <value>Bulleted list</value>
+  </data>
+  <data name="NumberedList" xml:space="preserve">
+    <value>Numbered list</value>
+  </data>
+  <data name="IndentListItems" xml:space="preserve">
+    <value>Indent list items</value>
+  </data>
+  <data name="OutdentListItems" xml:space="preserve">
+    <value>Outdent list items</value>
+  </data>
+  <data name="ListStructureUpdatedDraft" xml:space="preserve">
+    <value>List structure updated in the shared draft. Undo is available; apply to commit.</value>
+  </data>
+  <data name="InsertOrEditLink" xml:space="preserve">
+    <value>Insert or edit link</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>Remove link</value>
+  </data>
+  <data name="LinkReference" xml:space="preserve">
+    <value>Link reference</value>
+  </data>
+  <data name="ExistingLinkTargets" xml:space="preserve">
+    <value>Existing ID targets in current drafts</value>
+  </data>
+  <data name="LinkReferencePlaceholder" xml:space="preserve">
+    <value>#existing-id, chapter.xhtml#existing-id or https://example.com</value>
+  </data>
+  <data name="LinkEditingHelp" xml:space="preserve">
+    <value>Choose an existing ID or enter a local book reference or an http, https, mailto or tel URL. Internal targets are validated against current drafts. Changes use the shared draft and Undo history.</value>
+  </data>
+  <data name="ProfileDisallowsLinksHelp" xml:space="preserve">
+    <value>The active validation profile does not allow new or changed links. You can remove an existing link while preserving its text and author attributes.</value>
+  </data>
+  <data name="LinkContextChanged" xml:space="preserve">
+    <value>The source, selection, target drafts or profile changed. Reopen the link editor for the current content.</value>
+  </data>
+  <data name="LinkUpdatedDraft" xml:space="preserve">
+    <value>Link updated in the active draft. Undo restores the previous markup.</value>
+  </data>
+  <data name="InsertOrEditImage" xml:space="preserve">
+    <value>Insert or edit image</value>
+  </data>
+  <data name="ChooseBookImage" xml:space="preserve">
+    <value>Choose an image in this book</value>
+  </data>
+  <data name="ImageAlternativeText" xml:space="preserve">
+    <value>Alternative text (empty for a decorative image)</value>
+  </data>
+  <data name="ImageWidthPixels" xml:space="preserve">
+    <value>Width in pixels (empty for automatic)</value>
+  </data>
+  <data name="ImageHeightPixels" xml:space="preserve">
+    <value>Height in pixels (empty for automatic)</value>
+  </data>
+  <data name="ImageDescriptionTitle" xml:space="preserve">
+    <value>Description (title)</value>
+  </data>
+  <data name="ImportImageFile" xml:space="preserve">
+    <value>Import image file</value>
+  </data>
+  <data name="ImageEditingHelp" xml:space="preserve">
+    <value>Choose an existing image or import a PNG, JPEG, GIF or WebP file. Set alternative text, optional dimensions and a title description. Existing registered images use the shared draft and Undo history.</value>
+  </data>
+  <data name="ProfileDisallowsImagesHelp" xml:space="preserve">
+    <value>The active validation profile does not permit image elements with source and alternative text attributes.</value>
+  </data>
+  <data name="ImageImportCheckpointHelp" xml:space="preserve">
+    <value>Importing or registering an image updates the EPUB manifest and applies valid pending drafts as a separate Undo checkpoint. Invalid drafts block the import and remain intact.</value>
+  </data>
+  <data name="ImageEditContextChanged" xml:space="preserve">
+    <value>The source, selection, resources or validation profile changed. Reopen the image editor for the current content.</value>
+  </data>
+  <data name="ImageImportedWithManifest" xml:space="preserve">
+    <value>Image and manifest updated in one transaction. Undo restores the preceding source checkpoint.</value>
+  </data>
+  <data name="ImageUpdatedDraft" xml:space="preserve">
+    <value>Image attributes updated in the active draft. Undo restores the previous markup.</value>
+  </data>
+  <data name="EditImageHelp" xml:space="preserve">
+    <value>Select this image, then use Insert or edit image to change its source and accessible description.</value>
+  </data>
+  <data name="ApplyImage" xml:space="preserve">
+    <value>Apply image</value>
+  </data>
 </root>

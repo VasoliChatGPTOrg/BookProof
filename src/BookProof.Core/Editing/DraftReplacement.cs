@@ -60,7 +60,7 @@ public sealed partial class EditingSession
 
         var source = buffer.Draft;
         var after = ApplySpans( source, ReplacementSpans( group, source, replacement ), group.Key );
-        SourceBuffer.ValidateXhtml( after );
+        buffer.RequireValidSource( after );
         return new( group.Key, source, after, group.Count() );
     }
 

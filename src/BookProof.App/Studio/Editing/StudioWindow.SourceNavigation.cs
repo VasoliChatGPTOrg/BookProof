@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         return null;
     }
 
-    private void CancelSourceNavigation() => _sourceWork.Cancel();
+    private void CancelSourceWork() => _sourceWork.Cancel();
 
     private async Task NavigateSourceAsync( string command )
     {

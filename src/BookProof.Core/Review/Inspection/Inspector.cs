@@ -170,7 +170,7 @@ public static partial class Inspector
                 var value = e.GetAttribute( name );
                 if ( value is null )
                     continue;
-                if ( value.TrimStart().StartsWith( "javascript:", StringComparison.OrdinalIgnoreCase ) )
+                if ( LinkUris.IsExecutable( value ) )
                 {
                     Issue( InspectionRule.ExecutableURL, value, location, ErrorSeverity );
                 }

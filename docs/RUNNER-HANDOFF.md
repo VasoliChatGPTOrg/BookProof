@@ -8,18 +8,27 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `698359b` passed the strict Release build and 153 Core plus 262 GUI
-checks. Technical debt is tracked as `technical-debt` issues in the
+Source `2916c6c` passed the strict Release build, formatting, 172 Core and 282 GUI
+checks, four packaging checks, 36 CI policy checks and the clone check in
+[run 327](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44656513329/job/136024319511).
+Checkpoint 141 is reconciled and 145 design issues are verified. EDIT-05 is
+closed. EDIT-06 at `bafac14`, corrected at `2fd3d11`, awaits verification.
+EDIT-07 is assigned to `VasoliChatGPT` and implemented next.
+Technical debt is tracked as `technical-debt` issues in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
 sign-off. The *Open code quality review* workflow opens a review issue with the
 checklist of what to inspect on the first day of every month; run it by hand at
 a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
-[BookProof 0.3.0.303](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.303)
-published all seven packages for it. Run 296 had its release draft refused once
+[BookProof 0.3.0.327](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.327)
+is the last confirmed publication, with seven packages for `2916c6c`. Check
+tests and the final release job separately for each new source commit.
+The monthly quality workflow was dispatched for this checkpoint in
+[run 44649339341](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44649339341).
+Run 296 had its release draft refused once
 with HTTP 403 "Resource not accessible by integration", so check the release
-job of each run and record delivery separately from tests. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 141.
+job of each run and record delivery separately from tests. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 151.
 
 ## Verification for agents
 

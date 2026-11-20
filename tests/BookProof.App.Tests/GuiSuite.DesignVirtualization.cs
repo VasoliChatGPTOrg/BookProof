@@ -23,8 +23,9 @@ internal sealed partial class GuiSuite
                 {
                     foreach ( var path in paths )
                     {
-                        studio.ActivateBookSource( BookSide.Revision, path );
                         Execute( studio, "view-design", flowMode, scope );
+                        studio.ActivateBookSource( BookSide.Revision, path );
+                        Pump( studio.RefreshLiveAsync( false ) );
                         var pane = studio.Views[ BookSide.Revision ];
                         var flow = pane.DesignFlow!;
                         WaitForUi( () => flow.DeferredBlocks.Any( block => block.Child is not null ) );
@@ -39,7 +40,13 @@ internal sealed partial class GuiSuite
                             Check( paths.All( path => boundaries.Contains( path ) ), "The whole-book view lost a resource boundary" );
                         }
 
-                        var entry = pane.DesignBlocks.Single( item => item.Key.Path == path && item.Value.Tag is DocumentLocation { ElementId: "virtual-0" } );
+                        var entries = pane.DesignBlocks.Where( item => item.Key.Path == path ).ToArray();
+                        var matches = entries.Where( item => item.Value.Tag is DocumentLocation { ElementId: "virtual-0" } ).ToArray();
+                        Check( matches.Length == 1,
+                            $"Virtual target missing in {flowMode}/{scope}/{path}; active {studio.State.ActivePath}; " +
+                            string.Join( ", ",
+                                entries.Take( 8 ).Select( item => $"{item.Key.Index}: {item.Value.GetType().Name}/{item.Value.Tag}" ) ) );
+                        var entry = matches[ 0 ];
                         Check( pane.TryGetDesignBlock( entry.Key, out var target ) );
                         var paragraph = ( EditableDesignParagraph ) target!;
                         var host = ( DeferredDesignParagraph ) paragraph.Parent!;

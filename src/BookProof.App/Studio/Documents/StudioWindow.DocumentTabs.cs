@@ -122,7 +122,7 @@ public sealed partial class StudioWindow
         {
             CaptureWorkspaceReading();
             CancelSynchronization();
-            CancelSourceNavigation();
+            CancelSourceWork();
             ActiveSourceCompletion?.Close();
             var buffer = session.FindBuffer( location.Side, location.Path );
             if ( buffer?.Modified == true )

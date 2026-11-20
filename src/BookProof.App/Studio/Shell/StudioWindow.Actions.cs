@@ -56,6 +56,7 @@ public sealed partial class StudioWindow
         AttachDocumentAndReviewEvents();
         AttachPdfInputEvents();
         AttachWorkspaceShortcuts();
+        AttachInlineFormattingShortcuts();
         AttachProjectLifecycle();
         InitializeToolDocking();
         _ = RefreshLiveAsync();
@@ -177,7 +178,7 @@ public sealed partial class StudioWindow
             if ( e.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
                 return;
             var id = CommandRouter.Shortcut( e );
-            if ( id is not null )
+            if ( id is not null && !InlineCommandIds.Contains( id ) )
             {
                 e.Handled = true;
                 await ExecuteAsync( id );
@@ -225,7 +226,7 @@ public sealed partial class StudioWindow
             _inputReplacement.Dispose();
             _reviewRefresh.Dispose();
             _analysis.Clear();
-            CancelSourceNavigation();
+            CancelSourceWork();
             CancelFind();
             DisposeSynchronization();
             if ( _observedSession is not null )
@@ -286,6 +287,10 @@ public sealed partial class StudioWindow
     {
         RegisterFileCommands();
         RegisterSourceCommands();
+        RegisterInlineFormattingCommands();
+        RegisterListCommands();
+        RegisterLinkCommands();
+        RegisterImageCommands();
         RegisterWorkspaceCommands();
         RegisterPdfCommands();
         RegisterDocumentViewCommands();

@@ -254,11 +254,11 @@ public static class SourceCompletion
     /// <summary>Relative resource paths, and for links also fragment targets in other documents and this one.</summary>
     private static IEnumerable<string> PathValues( SourceCompletionCatalog catalog, string path, bool withFragments, IElement[] elements )
     {
-        var paths = catalog.Paths.Select( target => Relative( path, target ) );
+        var paths = catalog.Paths.Select( target => SourceNavigation.Relative( path, target ) );
         if ( !withFragments )
             return paths;
         var targets = catalog.Targets.Concat( ElementIds( elements ).Select( id => new CompletionTarget( path, id ) ) );
-        return paths.Concat( targets.Select( target => ( target.Path == path ? "" : Relative( path, target.Path ) ) + "#" + Uri.EscapeDataString( target.Id ) ) );
+        return paths.Concat( targets.Select( target => ( target.Path == path ? "" : SourceNavigation.Relative( path, target.Path ) ) + "#" + Uri.EscapeDataString( target.Id ) ) );
     }
 
     private static IEnumerable<string> ElementIds( IElement[] elements ) => elements
@@ -359,10 +359,4 @@ public static class SourceCompletion
     private static bool NameCharacter( char c ) => char.IsLetterOrDigit( c ) || c is '_' or '-' or '.' or ':';
 
     private static bool XmlSpace( char c ) => c is ' ' or '\t' or '\r' or '\n';
-
-    private static string Relative( string from, string to )
-    {
-        static Uri Resource( string path ) => new( EpubFormat.DocumentBase + string.Join( '/', path.Split( '/' ).Select( Uri.EscapeDataString ) ) );
-        return Resource( from ).MakeRelativeUri( Resource( to ) ).ToString();
-    }
 }

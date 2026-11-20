@@ -19,6 +19,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     public bool Modified => !ReadOnly && Draft != Baseline;
 
     private bool _requireXhtml = true;
+    private ResourceSyntax? _resourceSyntax;
 
     public event EventHandler? Changed;
 
@@ -48,11 +49,42 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         ValidateCurrent();
     }
 
+    internal void InspectResource( BookResource resource )
+    {
+        _resourceSyntax = ResourceSource.SyntaxFor( resource );
+        _requireXhtml = false;
+        ValidateCurrent();
+    }
+
+    internal void RequireValidSource( string source )
+    {
+        if ( _resourceSyntax is { } syntax )
+        {
+            if ( ResourceSource.Diagnose( source, syntax ) is { } diagnostic )
+            {
+                throw new InvalidDataException( ErrorText.Format( ErrorText.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message ) );
+            }
+        }
+        else if ( _requireXhtml )
+        {
+            ValidateXhtml( source );
+        }
+    }
+
     private void ValidateCurrent()
     {
         try
         {
-            if ( _requireXhtml )
+            if ( _resourceSyntax is { } syntax )
+            {
+                if ( ResourceSource.Diagnose( Draft, syntax ) is { } diagnostic )
+                {
+                    Error = ErrorText.Format( ErrorText.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message );
+                    Diagnostic = diagnostic;
+                    return;
+                }
+            }
+            else if ( _requireXhtml )
             {
                 ValidateXhtml( Draft );
             }

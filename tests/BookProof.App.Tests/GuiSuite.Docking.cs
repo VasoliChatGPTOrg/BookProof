@@ -84,7 +84,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "focus-inspector" );
             Check( ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && editor.Text == draft && editor.SelectionStart == 12 && editor.SelectionLength == 4 && Math.Abs( editor.TextArea.TextView.ScrollOffset.Y - offset ) < 4 && other.Draft == "<invalid" && other.Modified && studio.State.Scope == sourceScope && studio.State.Flow == flow && Preserved( book, baseline ) );
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, css ) ) );
-            Check( studio.Views[ BookSide.Revision ].Editors[ css ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ css ].SelectionStart == 7 && studio.Views[ BookSide.Revision ].Editors[ css ].SelectionLength == 3 && studio.State.ViewFor( BookSide.Revision, css ).Selection == cssSelection );
+            Check( !studio.Views[ BookSide.Revision ].Editors[ css ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ css ].SelectionStart == 7 && studio.Views[ BookSide.Revision ].Editors[ css ].SelectionLength == 3 && studio.State.ViewFor( BookSide.Revision, css ).Selection == cssSelection );
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
             Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].Text == draft && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectionStart == 12 && other.Draft == "<invalid" );
             studio.CloseTestSession();

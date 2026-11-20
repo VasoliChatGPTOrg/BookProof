@@ -71,10 +71,13 @@ internal sealed class BookSnapshot
     },
         ct );
 
-    internal async Task<Book> RestoreAsync( CancellationToken ct = default )
+    internal async Task<Book> RestoreAsync( CancellationToken ct = default, bool preserveMetadata = true )
     {
         var book = await Book.RestoreSnapshotAsync( _name, _sourcePath, _epub, _main, _original, _resources, ct ).ConfigureAwait( false );
-        book.ReplaceMetadata( _metadata );
+        if ( preserveMetadata )
+        {
+            book.ReplaceMetadata( _metadata );
+        }
         book.RestoreImportWarnings( _warnings );
         return book;
     }

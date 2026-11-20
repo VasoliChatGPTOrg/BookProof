@@ -81,7 +81,7 @@ public static class BookStyles
 
     public static IReadOnlyList<NamedStyle> Catalog( Book book )
     {
-        var managed = ReadManaged( book ).Styles;
+        var managed = ReadCatalog( book );
         var result = Defaults.Select( s => managed.FirstOrDefault( m => m.Id == s.Id ) ?? Copy( s ) ).ToList();
         result.AddRange( managed.Where( s => result.All( r => r.Id != s.Id ) ) );
         var classes = book.AllDocuments
@@ -223,23 +223,7 @@ public static class BookStyles
         var styles = managed.Styles.Where( s => s.Id != style.Id ).Append( style ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
         var path = managed.Path ?? NewPath( book );
         book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( Serialize( styles ) ) ];
-        var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
-        var manifest = package.Descendants().First( e => e.Name.LocalName == EpubElements.Manifest );
-        if ( !manifest.Elements().Any( e => Book.ResolvePath( book.PackagePath!, ( string? ) e.Attribute( MarkupAttributes.Href ) ?? "" ) == path ) )
-        {
-            var id = "bookproof-styles";
-            var suffix = 1;
-            while ( manifest.Elements().Any( e => ( string? ) e.Attribute( MarkupAttributes.Id ) == id ) )
-            {
-                id = "bookproof-styles-" + suffix ++;
-            }
-
-            manifest.Add( new XElement( manifest.Name.Namespace + EpubElements.Item,
-                new XAttribute( MarkupAttributes.Id, id ),
-                new XAttribute( MarkupAttributes.Href, Relative( book.PackagePath!, path ) ),
-                new XAttribute( MarkupAttributes.MediaType, EpubFormat.Css ) ) );
-            book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) ) ];
-        }
+        BookAssets.Register( book, path, EpubFormat.Css, "bookproof-styles" );
         foreach ( var document in book.AllDocuments )
         {
             if ( document.Dom.Head is not { } head )
@@ -254,7 +238,7 @@ public static class BookStyles
                 var link = dom.CreateElement( HtmlTags.Link );
                 link.SetAttribute( MarkupAttributes.Rel, HtmlGrammar.StylesheetRelation );
                 link.SetAttribute( MarkupAttributes.Type, EpubFormat.Css );
-                link.SetAttribute( MarkupAttributes.Href, Relative( document.Path, path ) );
+                link.SetAttribute( MarkupAttributes.Href, SourceNavigation.Relative( document.Path, path ) );
                 head.AppendChild( link );
             } );
         }
@@ -321,7 +305,20 @@ public static class BookStyles
         return paragraph;
     }
 
-    private static ( string? Path, List<NamedStyle> Styles ) ReadManaged( Book book )
+    private static List<NamedStyle> ReadCatalog( Book book )
+    {
+        try
+        {
+            return ReadManaged( book, requireUnchanged: false ).Styles;
+        }
+        catch ( InvalidDataException )
+        {
+            // Raw CSS remains usable when its optional named-style metadata needs repair.
+            return [];
+        }
+    }
+
+    private static ( string? Path, List<NamedStyle> Styles ) ReadManaged( Book book, bool requireUnchanged = true )
     {
         foreach ( var ( path, bytes ) in book.StylesheetPaths.Select( path => ( path, book.Resources[ path ] ) ) )
         {
@@ -346,7 +343,7 @@ public static class BookStyles
                 throw new InvalidDataException( ErrorText.Format( ErrorText.TheNamedStylesCatalogIsDamaged, path ), ex );
             }
             styles = styles.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
-            if ( styles.Select( s => s.Id ).Distinct().Count() != styles.Count || styles.Select( s => s.ClassName ).Distinct().Count() != styles.Count || css != Serialize( styles, legacy ) )
+            if ( styles.Select( s => s.Id ).Distinct().Count() != styles.Count || styles.Select( s => s.ClassName ).Distinct().Count() != styles.Count || requireUnchanged && css != Serialize( styles, legacy ) )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle, path ) );
             }
@@ -377,19 +374,6 @@ public static class BookStyles
         }
 
         return path;
-    }
-
-    private static string Relative( string from, string to )
-    {
-        var origin = from.Split( '/' )[ .. ^ 1 ];
-        var target = to.Split( '/' );
-        var shared = 0;
-        while ( shared < origin.Length && shared < target.Length && origin[ shared ] == target[ shared ] )
-        {
-            shared ++;
-        }
-
-        return string.Concat( Enumerable.Repeat( "../", origin.Length - shared ) ) + string.Join( '/', target.Skip( shared ).Select( Uri.EscapeDataString ) );
     }
 
     private static IReadOnlyList<NamedStyle> CreateDefaults()
