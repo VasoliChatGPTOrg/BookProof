@@ -9,7 +9,7 @@ internal sealed class ValidationProfileDialog : StudioDialog
 {
     private readonly ValidationProfile _current;
     private readonly CheckBox _blockExport, _inlineStyles;
-    private readonly ( string Label, TextBox Field )[] _sets;
+    private readonly ( string Label, TextBox Field, IReadOnlySet<string> Current )[] _sets;
     private readonly TextBlock _error;
     private readonly Button _apply;
 
@@ -68,7 +68,7 @@ internal sealed class ValidationProfileDialog : StudioDialog
                 Close( profile );
             }
         };
-        foreach ( var ( _, field ) in _sets )
+        foreach ( var ( _, field, _ ) in _sets )
         {
             field.TextChanged += ( _, _ ) => Candidate();
         }
@@ -105,7 +105,7 @@ internal sealed class ValidationProfileDialog : StudioDialog
         var sets = new IReadOnlySet<string>[ _sets.Length ];
         for ( var index = 0; index < _sets.Length; index ++ )
         {
-            var ( label, field ) = _sets[ index ];
+            var ( label, field, current ) = _sets[ index ];
             var names = ( field.Text ?? "" ).Split( '\n' ).Select( line => line.Trim() ).Where( line => line.Length > 0 ).ToArray();
             if ( names.FirstOrDefault( name => name.Any( char.IsWhiteSpace ) ) is { } invalid )
             {
@@ -115,7 +115,7 @@ internal sealed class ValidationProfileDialog : StudioDialog
                 return null;
             }
 
-            sets[ index ] = ValidationProfile.Set( names );
+            sets[ index ] = current.SetEquals( names ) ? current : ValidationProfile.Set( names );
         }
 
         _error.IsVisible = false;
@@ -133,14 +133,14 @@ internal sealed class ValidationProfileDialog : StudioDialog
         };
     }
 
-    private ( string Label, TextBox Field ) NameList( string name, string label, IReadOnlySet<string> names ) => ( label, Register( name,
+    private ( string Label, TextBox Field, IReadOnlySet<string> Current ) NameList( string name, string label, IReadOnlySet<string> names ) => ( label, Register( name,
         new TextBox
         {
             Text = string.Join( "\n", names.Order( StringComparer.Ordinal ) ),
             AcceptsReturn = true,
             Classes = { "studio-validation-profile-list" }
         },
-        label ) );
+        label ), names );
 
     private static Control Docked( Control control, Avalonia.Controls.Dock dock )
     {

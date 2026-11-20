@@ -46,13 +46,25 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            foreach ( var link in new[] { "javascript:", address + "page.html" } )
+            // The document's base URI makes every reference non-local, so Code refuses to resolve them relative to the book.
+            foreach ( var link in new[] { "javascript:" + mark, address + "page.html" } )
             {
                 editor.CaretOffset = editor.Text.IndexOf( link, StringComparison.Ordinal ) + 1;
                 Execute( studio, "source-open-reference" );
                 Pump( studio.SourceNavigationTask );
-                Check( studio.State.ActivePath == "second.xhtml" && studio.GlobalStatus.Text?.Contains( BookProof.Core.Localization.ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan, StringComparison.Ordinal ) == true,
-                    $"Opening {link} was not refused as a non-local reference" );
+                Check( studio.State.ActivePath == "second.xhtml" && studio.GlobalStatus.Text?.Contains( BookProof.Core.Localization.ErrorText.ThisSourceDeclaresABaseURIUseBookTo, StringComparison.Ordinal ) == true,
+                    $"Opening {link} under a base URI was not refused: {studio.GlobalStatus.Text}" );
+                var refusal = "";
+                try
+                {
+                    SourceNavigation.Resolve( revision, "second.xhtml", link );
+                }
+                catch ( InvalidDataException error )
+                {
+                    refusal = error.Message;
+                }
+
+                Check( refusal == BookProof.Core.Localization.ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan, $"{link} was not refused as a non-local reference: {refusal}" );
             }
 
             ChangeProfile( studio, profile => profile with
