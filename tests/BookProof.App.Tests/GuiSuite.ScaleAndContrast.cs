@@ -68,7 +68,7 @@ internal sealed partial class GuiSuite
             Check( Preserved( revision, bytes ), "Switching to high contrast changed the book" );
 
             // A running workspace follows later OS changes into and out of high contrast for every preference.
-            var os = new ScriptedPlatformColors( standard );
+            var os = new ScriptedPlatformColors();
             StudioAppearance.FollowPlatform( os );
             foreach ( var ( preference, changed, expected ) in new[]
             {
@@ -78,7 +78,7 @@ internal sealed partial class GuiSuite
                 ( AppearancePreference.System, standard, ThemeVariant.Default )
             } )
             {
-                StudioAppearance.Show( preference, os.GetColorValues() );
+                StudioAppearance.Show( preference, standard );
                 os.Change( changed );
                 Dispatcher.UIThread.RunJobs();
                 Check( Application.Current!.RequestedThemeVariant == expected && StudioAppearance.Current == preference,
@@ -174,18 +174,10 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    /// <summary>Platform settings whose color values a test changes, as the OS does when the user switches contrast.</summary>
-    private sealed class ScriptedPlatformColors( PlatformColorValues initial ) : DefaultPlatformSettings
+    /// <summary>Platform settings that raise the OS color change a test chooses, as the OS does when the user switches contrast.</summary>
+    private sealed class ScriptedPlatformColors : DefaultPlatformSettings
     {
-        private PlatformColorValues _values = initial;
-
-        public override PlatformColorValues GetColorValues() => _values;
-
-        internal void Change( PlatformColorValues values )
-        {
-            _values = values;
-            OnColorValuesChanged( values );
-        }
+        internal void Change( PlatformColorValues values ) => OnColorValuesChanged( values );
     }
 
     /// <summary>The visual rendered at a display scale, as premultiplied BGRA bytes.</summary>
