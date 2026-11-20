@@ -72,7 +72,8 @@ internal sealed partial class CoreSuite
                 Substitutions = [ new( "rn", "m" ) ]
             } );
             var xml = XDocument.Parse( preview.After );
-            Check( xml.Descendants().First( element => element.Name.LocalName == "p" ).Value == "č m pored & 😀" );
+            Check( xml.Descendants().First( element => element.Name.LocalName == "p" ).Value == "č m pored & 😀",
+                "Unexpected corrected source: " + preview.After );
             Check( ListElement( xml, "accent" ).Value == "" && ListElement( xml, "ocr" ).Value == "m" );
             Check( preview.Changes.Select( change => change.Rule ).SequenceEqual( new[]
             {
