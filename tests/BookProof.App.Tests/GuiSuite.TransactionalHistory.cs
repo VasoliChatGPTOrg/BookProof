@@ -53,7 +53,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, source + "<!-- committed from source -->" );
             Execute( studio, "apply-drafts" );
             var menu = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].ContextMenu!;
-            menu.Open( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ] );
+            studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].RaiseEvent( new ContextRequestedEventArgs() );
             Dispatcher.UIThread.RunJobs();
             var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.UndoRevisionTransaction ) );
             Check( undo.IsEnabled && studio.Commands[ "undo" ].All( command => command.IsEnabled ) );
@@ -147,7 +147,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
             var menu = code.ContextMenu!;
-            menu.Open( code );
+            code.RaiseEvent( new ContextRequestedEventArgs() );
             Dispatcher.UIThread.RunJobs();
             var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.UndoDocumentDraftEdit ) );
             Check( !undo.IsEnabled && studio.Session.CanUndo );
