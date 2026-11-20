@@ -20,6 +20,35 @@ public sealed partial class WorkspaceState
         return paths;
     }
 
+    /// <summary>Follows a renamed resource in the open documents, the active and reading resources and its view state.</summary>
+    public void RenameResource( BookSide side, string from, string to )
+    {
+        if ( OpenDocuments.GetValueOrDefault( side ) is { } open && open.IndexOf( from ) is var index and >= 0 )
+        {
+            open[ index ] = to;
+        }
+
+        foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
+        {
+            if ( resources.GetValueOrDefault( side ) == from )
+            {
+                resources[ side ] = to;
+            }
+        }
+
+        if ( side == ActiveSide && ActivePath == from )
+        {
+            ActivePath = to;
+        }
+
+        if ( Documents.Remove( ViewKey( side, from ), out var view ) )
+        {
+            Documents[ ViewKey( side, to ) ] = view;
+        }
+    }
+
+    private static string ViewKey( BookSide side, string path ) => $"{side}:{path}";
+
     public bool CloseOpenDocument( Book book, DocumentLocation location )
     {
         var ( side, path ) = ( location.Side, location.Path );

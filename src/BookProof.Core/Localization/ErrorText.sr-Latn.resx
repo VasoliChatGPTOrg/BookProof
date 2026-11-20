@@ -1013,4 +1013,46 @@ POSLE
   <data name="TheIDIsAlreadyUsedInThisDocument" xml:space="preserve">
     <value>ID {0} se već koristi u ovom dokumentu.</value>
   </data>
+  <data name="OpenAnEPUBRevisionToChangeItsFiles" xml:space="preserve">
+    <value>Otvorite EPUB reviziju da biste dodali, preimenovali, uklonili ili preuredili njene datoteke.</value>
+  </data>
+  <data name="ANewDocumentMustBeXhtml" xml:space="preserve">
+    <value>Novi dokument mora da ima nastavak .xhtml.</value>
+  </data>
+  <data name="EnterADocumentTitle" xml:space="preserve">
+    <value>Unesite naslov novog dokumenta.</value>
+  </data>
+  <data name="KeepTheFileExtension" xml:space="preserve">
+    <value>Zadržite nastavak {0} da bi datoteka zadržala svoj tip.</value>
+  </data>
+  <data name="TheNavigationDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} je navigacioni dokument, koji je potreban EPUB 3 knjizi.</value>
+  </data>
+  <data name="TheOnlyDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} je jedini dokument u redosledu čitanja.</value>
+  </data>
+  <data name="TheFileIsStillReferenced" xml:space="preserve">
+    <value>Na {0} se i dalje upućuje {1} puta, na primer iz {2}. Prvo promenite ili uklonite te reference.</value>
+  </data>
+  <data name="TheDocumentIsNotInTheSpine" xml:space="preserve">
+    <value>{0} nije u redosledu čitanja.</value>
+  </data>
+  <data name="TheDocumentCannotMoveFurther" xml:space="preserve">
+    <value>{0} ne može dalje da se pomeri u redosledu čitanja.</value>
+  </data>
+  <data name="ThePackageHasNoSection" xml:space="preserve">
+    <value>Dokument paketa nema element {0}.</value>
+  </data>
+  <data name="TheFileBelongsToTheContainer" xml:space="preserve">
+    <value>{0} pripada EPUB kontejneru i ne može da se preimenuje ili ukloni.</value>
+  </data>
+  <data name="EnterAFileName" xml:space="preserve">
+    <value>Unesite ime datoteke bez fascikli, koristeći slova, cifre, crtice, donje crte i tačke.</value>
+  </data>
+  <data name="AFileWithThatNameExists" xml:space="preserve">
+    <value>{0} već postoji u ovoj knjizi.</value>
+  </data>
+  <data name="TheFilesChangedBeforeTheOperationWasApplied" xml:space="preserve">
+    <value>Datoteke knjige su se promenile pre nego što je operacija primenjena. Pokušajte ponovo.</value>
+  </data>
 </root>

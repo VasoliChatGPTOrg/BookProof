@@ -1013,4 +1013,46 @@ AFTER
   <data name="TheIDIsAlreadyUsedInThisDocument" xml:space="preserve">
     <value>The ID {0} is already used in this document.</value>
   </data>
+  <data name="OpenAnEPUBRevisionToChangeItsFiles" xml:space="preserve">
+    <value>Open an EPUB revision to add, rename, remove or reorder its files.</value>
+  </data>
+  <data name="ANewDocumentMustBeXhtml" xml:space="preserve">
+    <value>A new document needs the .xhtml extension.</value>
+  </data>
+  <data name="EnterADocumentTitle" xml:space="preserve">
+    <value>Enter a title for the new document.</value>
+  </data>
+  <data name="KeepTheFileExtension" xml:space="preserve">
+    <value>Keep the extension {0} so the file keeps its type.</value>
+  </data>
+  <data name="TheNavigationDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} is the navigation document, which an EPUB 3 book needs.</value>
+  </data>
+  <data name="TheOnlyDocumentCannotBeRemoved" xml:space="preserve">
+    <value>{0} is the only document in the spine.</value>
+  </data>
+  <data name="TheFileIsStillReferenced" xml:space="preserve">
+    <value>{0} is still referenced {1} times, for example from {2}. Change or remove those references first.</value>
+  </data>
+  <data name="TheDocumentIsNotInTheSpine" xml:space="preserve">
+    <value>{0} is not in the spine.</value>
+  </data>
+  <data name="TheDocumentCannotMoveFurther" xml:space="preserve">
+    <value>{0} cannot move further in the spine.</value>
+  </data>
+  <data name="ThePackageHasNoSection" xml:space="preserve">
+    <value>The package document has no {0} element.</value>
+  </data>
+  <data name="TheFileBelongsToTheContainer" xml:space="preserve">
+    <value>{0} belongs to the EPUB container and cannot be renamed or removed.</value>
+  </data>
+  <data name="EnterAFileName" xml:space="preserve">
+    <value>Enter a file name without folders, using letters, digits, hyphens, underscores and dots.</value>
+  </data>
+  <data name="AFileWithThatNameExists" xml:space="preserve">
+    <value>{0} already exists in this book.</value>
+  </data>
+  <data name="TheFilesChangedBeforeTheOperationWasApplied" xml:space="preserve">
+    <value>The book's files changed before the operation was applied. Try again.</value>
+  </data>
 </root>

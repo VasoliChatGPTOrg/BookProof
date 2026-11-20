@@ -4309,4 +4309,70 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="AttributesChanged" xml:space="preserve">
     <value>Attributes changed, with every reference to a renamed ID. Undo reverses the change.</value>
   </data>
+  <data name="FileName" xml:space="preserve">
+    <value>File name</value>
+  </data>
+  <data name="DocumentTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="FileNameExplanation" xml:space="preserve">
+    <value>Use letters, digits, hyphens, underscores and dots. A renamed file stays in its folder and keeps its extension, and every link to it is updated in the same step.</value>
+  </data>
+  <data name="ApplyFileName" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="AddDocument" xml:space="preserve">
+    <value>Add document</value>
+  </data>
+  <data name="NewDocumentTitle" xml:space="preserve">
+    <value>New document</value>
+  </data>
+  <data name="RenameFile" xml:space="preserve">
+    <value>Rename file</value>
+  </data>
+  <data name="RemoveFile" xml:space="preserve">
+    <value>Remove file</value>
+  </data>
+  <data name="MoveEarlierInSpine" xml:space="preserve">
+    <value>Move earlier in reading order</value>
+  </data>
+  <data name="MoveLaterInSpine" xml:space="preserve">
+    <value>Move later in reading order</value>
+  </data>
+  <data name="AddADocumentAfterTheSelection" xml:space="preserve">
+    <value>Add a document after the selected one</value>
+  </data>
+  <data name="RenameTheSelectedFile" xml:space="preserve">
+    <value>Rename the selected file</value>
+  </data>
+  <data name="RemoveTheSelectedFile" xml:space="preserve">
+    <value>Remove the selected file</value>
+  </data>
+  <data name="MoveTheSelectedDocumentEarlier" xml:space="preserve">
+    <value>Move the selected document earlier</value>
+  </data>
+  <data name="MoveTheSelectedDocumentLater" xml:space="preserve">
+    <value>Move the selected document later</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToChangeItsFiles" xml:space="preserve">
+    <value>Open an EPUB revision to add, rename, remove or reorder its files.</value>
+  </data>
+  <data name="SelectARevisionFileInBook" xml:space="preserve">
+    <value>Select a revision file in Book first.</value>
+  </data>
+  <data name="DocumentAdded" xml:space="preserve">
+    <value>Added {0}. Undo removes it again.</value>
+  </data>
+  <data name="FileRenamed" xml:space="preserve">
+    <value>Renamed {0} to {1} with every link to it. Undo restores the old name.</value>
+  </data>
+  <data name="FileRemoved" xml:space="preserve">
+    <value>Removed {0} with its manifest entry. Undo restores it.</value>
+  </data>
+  <data name="DocumentMoved" xml:space="preserve">
+    <value>Moved {0} in the reading order. Undo moves it back.</value>
+  </data>
+  <data name="FileOperationFailed" xml:space="preserve">
+    <value>The file operation was not applied: {0}</value>
+  </data>
 </root>

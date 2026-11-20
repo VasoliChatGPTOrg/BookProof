@@ -46,6 +46,8 @@ internal interface IStudioDialogs
 
     Task<ImmutableArray<ElementAttribute>?> AttributesAsync( Window owner, AttributeDialogRequest request );
 
+    Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request );
+
     /// <summary>Asks which recovery version to restore, whether to discard them all, or to decide at a later start.</summary>
     Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions );
 }

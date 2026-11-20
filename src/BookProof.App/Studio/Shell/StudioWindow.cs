@@ -268,8 +268,24 @@ public sealed partial class StudioWindow : Window
         Track( "refresh-outline", refresh );
         tree.ContextMenu = new ContextMenu
         {
-            Items = { refresh }
+            Items = { refresh, new Separator() }
         };
+        foreach ( var ( id, header ) in new[]
+        {
+            ( "file-add-document", UiText.AddDocument ),
+            ( "file-rename", UiText.RenameFile ),
+            ( "file-remove", UiText.RemoveFile ),
+            ( "file-move-up", UiText.MoveEarlierInSpine ),
+            ( "file-move-down", UiText.MoveLaterInSpine )
+        } )
+        {
+            var item = new MenuItem
+            {
+                Header = header
+            };
+            Track( id, item );
+            tree.ContextMenu.Items.Add( item );
+        }
         if ( Mockup )
         {
             tree.Items.Add( PreviewTree( Preview.Title + EpubFormat.Extension,

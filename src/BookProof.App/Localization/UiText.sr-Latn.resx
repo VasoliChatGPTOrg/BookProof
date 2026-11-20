@@ -4309,4 +4309,70 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="AttributesChanged" xml:space="preserve">
     <value>Atributi su promenjeni, zajedno sa svim referencama na preimenovani ID. Opozovi poništava izmenu.</value>
   </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Ime datoteke</value>
+  </data>
+  <data name="DocumentTitle" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="FileNameExplanation" xml:space="preserve">
+    <value>Koristite slova, cifre, crtice, donje crte i tačke. Preimenovana datoteka ostaje u svojoj fascikli i zadržava nastavak, a sve veze ka njoj ažuriraju se u istom koraku.</value>
+  </data>
+  <data name="ApplyFileName" xml:space="preserve">
+    <value>Primeni</value>
+  </data>
+  <data name="AddDocument" xml:space="preserve">
+    <value>Dodaj dokument</value>
+  </data>
+  <data name="NewDocumentTitle" xml:space="preserve">
+    <value>Novi dokument</value>
+  </data>
+  <data name="RenameFile" xml:space="preserve">
+    <value>Preimenuj datoteku</value>
+  </data>
+  <data name="RemoveFile" xml:space="preserve">
+    <value>Ukloni datoteku</value>
+  </data>
+  <data name="MoveEarlierInSpine" xml:space="preserve">
+    <value>Pomeri ranije u redosledu čitanja</value>
+  </data>
+  <data name="MoveLaterInSpine" xml:space="preserve">
+    <value>Pomeri kasnije u redosledu čitanja</value>
+  </data>
+  <data name="AddADocumentAfterTheSelection" xml:space="preserve">
+    <value>Dodaj dokument posle izabranog</value>
+  </data>
+  <data name="RenameTheSelectedFile" xml:space="preserve">
+    <value>Preimenuj izabranu datoteku</value>
+  </data>
+  <data name="RemoveTheSelectedFile" xml:space="preserve">
+    <value>Ukloni izabranu datoteku</value>
+  </data>
+  <data name="MoveTheSelectedDocumentEarlier" xml:space="preserve">
+    <value>Pomeri izabrani dokument ranije</value>
+  </data>
+  <data name="MoveTheSelectedDocumentLater" xml:space="preserve">
+    <value>Pomeri izabrani dokument kasnije</value>
+  </data>
+  <data name="OpenAnEPUBRevisionToChangeItsFiles" xml:space="preserve">
+    <value>Otvorite EPUB reviziju da biste dodali, preimenovali, uklonili ili preuredili njene datoteke.</value>
+  </data>
+  <data name="SelectARevisionFileInBook" xml:space="preserve">
+    <value>Prvo izaberite datoteku revizije u panelu Knjiga.</value>
+  </data>
+  <data name="DocumentAdded" xml:space="preserve">
+    <value>Dodat je {0}. Opozovi ga ponovo uklanja.</value>
+  </data>
+  <data name="FileRenamed" xml:space="preserve">
+    <value>{0} je preimenovan u {1} zajedno sa svim vezama ka njemu. Opozovi vraća staro ime.</value>
+  </data>
+  <data name="FileRemoved" xml:space="preserve">
+    <value>Uklonjen je {0} zajedno sa stavkom manifesta. Opozovi ga vraća.</value>
+  </data>
+  <data name="DocumentMoved" xml:space="preserve">
+    <value>{0} je pomeren u redosledu čitanja. Opozovi ga vraća.</value>
+  </data>
+  <data name="FileOperationFailed" xml:space="preserve">
+    <value>Operacija nad datotekom nije primenjena: {0}</value>
+  </data>
 </root>

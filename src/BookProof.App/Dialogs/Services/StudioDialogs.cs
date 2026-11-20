@@ -53,6 +53,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<ImmutableArray<ElementAttribute>?> AttributesAsync( Window owner, AttributeDialogRequest request )
         => new AttributesDialog( request ).ShowDialog<ImmutableArray<ElementAttribute>?>( owner );
 
+    public Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request )
+        => new FileNameDialog( request ).ShowDialog<FileNameChoice?>( owner );
+
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
         => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
 }

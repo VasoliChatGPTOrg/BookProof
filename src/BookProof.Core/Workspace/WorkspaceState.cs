@@ -202,7 +202,7 @@ public sealed partial class WorkspaceState
 
     public DocumentViewState ViewFor( BookSide side, string path )
     {
-        var key = $"{side}:{path}";
+        var key = ViewKey( side, path );
         if ( !Documents.TryGetValue( key, out var view ) )
         {
             Documents[ key ] = view = new();

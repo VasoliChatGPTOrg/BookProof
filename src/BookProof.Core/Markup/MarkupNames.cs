@@ -139,6 +139,8 @@ public static class EpubElements
     public const string Metadata = "metadata";
     public const string Spine = "spine";
     public const string Item = "item";
+    public const string Itemref = "itemref";
+    public const string Reference = "reference";
     public const string Title = "title";
     public const string Creator = "creator";
     public const string Language = "language";

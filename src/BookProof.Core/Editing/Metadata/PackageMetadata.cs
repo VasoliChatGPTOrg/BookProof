@@ -1,4 +1,3 @@
-using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -54,7 +53,6 @@ public static class PackageMetadata
     /// <summary>Writes the changed values of <paramref name="form"/> into the package and derives the book's metadata again.</summary>
     internal static void Apply( Book book, MetadataForm form, ValidationProfile profile )
     {
-        var path = book.PackagePath ?? throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToEditItsMetadata );
         var package = Package( book );
         var metadata = MetadataElement( package );
         var primary = Primary( metadata );
@@ -86,7 +84,7 @@ public static class PackageMetadata
             SetValue( element, entry.Value );
         }
 
-        Write( book, path, package );
+        PackageDocument.Write( book, package );
     }
 
     /// <summary>
@@ -152,8 +150,7 @@ public static class PackageMetadata
         return trimmed.Length > 0 ? trimmed : throw new InvalidDataException( message );
     }
 
-    private static XDocument Package( Book book )
-        => Book.ReadXml( book.Resources[ book.PackagePath ?? throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToEditItsMetadata ) ] );
+    private static XDocument Package( Book book ) => book.PackagePath is null ? throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToEditItsMetadata ) : PackageDocument.Read( book );
 
     private static XElement MetadataElement( XDocument package )
         => package.Root?.Elements().FirstOrDefault( element => element.Name.LocalName == EpubElements.Metadata )
@@ -214,19 +211,5 @@ public static class PackageMetadata
         }
 
         return ( string? ) element.Attribute( MarkupAttributes.Refines ) is { } refined ? name + " " + refined : name;
-    }
-
-    /// <summary>Writes the package as UTF-8 with its declaration and derives the book's metadata from it.</summary>
-    private static void Write( Book book, string path, XDocument package )
-    {
-        var text = package.ToString( SaveOptions.DisableFormatting );
-        if ( package.Declaration is { } declaration )
-        {
-            var encoding = declaration.Encoding is null || declaration.Encoding.Equals( "utf-8", StringComparison.OrdinalIgnoreCase ) ? declaration.Encoding : "utf-8";
-            text = new XDeclaration( declaration.Version, encoding, declaration.Standalone ) + text;
-        }
-
-        book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( text ) ];
-        book.ReadPackageMetadata( package );
     }
 }
