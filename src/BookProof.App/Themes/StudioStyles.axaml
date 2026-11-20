@@ -102,6 +102,18 @@
       <SolidColorBrush x:Key="Studio.Document.DarkEdge">#465465</SolidColorBrush>
     </ResourceDictionary>
   </Styles.Resources>
+  <!-- One keyboard focus ring for every control, in the accent color that keeps 3:1 in both themes. -->
+  <Style Selector="Window.studio :is(Control)">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border BorderBrush="{DynamicResource Studio.Accent}" BorderThickness="2" CornerRadius="3" Margin="-2" />
+      </FocusAdornerTemplate>
+    </Setter>
+  </Style>
+  <!-- Tabs draw their own outline in the template and text fields show focus with their border. -->
+  <Style Selector="Window.studio TabItem, Window.studio TextBox">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+  </Style>
   <Style Selector="Window.studio">
     <Setter Property="Background" Value="{DynamicResource Studio.Canvas}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />

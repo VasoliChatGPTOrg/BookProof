@@ -154,6 +154,7 @@ public sealed partial class StudioWindow
 
     private void AttachWorkspaceShortcuts()
     {
+        KeyboardEscape.Attach( this );
         AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
