@@ -19,6 +19,8 @@ internal interface IStudioDialogs
 
     Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content );
 
+    Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request );
+
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );
 
     Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current );

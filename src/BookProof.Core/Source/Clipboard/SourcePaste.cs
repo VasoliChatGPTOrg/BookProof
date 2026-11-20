@@ -61,10 +61,5 @@ public static class SourcePaste
     private static bool IsId( SourceAttribute attribute ) => attribute.Local == MarkupAttributes.Id &&
         ( attribute.Namespace.Length == 0 || attribute.Namespace == XmlNamespaces.Xml );
 
-    private static bool Protected( SourceElement element )
-    {
-        var types = element.Attribute( MarkupAttributes.Type, XmlNamespaces.Epub );
-        var role = element.Attribute( MarkupAttributes.Role, "" );
-        return PageSemantics.IsMarker( types, role ) || NoteSemantics.IsReference( types, role ) || NoteSemantics.IsBacklink( types, role );
-    }
+    private static bool Protected( SourceElement element ) => element.IsSemanticReference;
 }

@@ -83,6 +83,7 @@ public sealed partial class StudioWindow
                     Row( ListEditingControls(), Cmd( "find", UiText.Find, "search" ) )
                 }
             } ),
+        Group( UiText.TypographyGroup, TypographyControls() ),
         Group( UiText.Styles, BuildStyleGallery() ) );
 
     private Control InsertRibbonTab() => RibbonTab( StudioRibbonTab.Insert,

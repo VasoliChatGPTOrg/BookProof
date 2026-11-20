@@ -9,6 +9,14 @@ public sealed partial class StudioWindow
     private bool ContentUsesCode => State.Editor == EditorView.Code ||
         State.Editor == EditorView.Split && State.ActivePath is { } path && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
 
+    private Control ContentCommandControls( IEnumerable<string> ids ) => Row( ids
+        .Select( id =>
+    {
+        var definition = StudioCommandCatalog.Definitions.Single( definition => definition.Id == id );
+        return IconCommand( id, definition.Title, definition.Icon! );
+    } )
+        .ToArray() );
+
     private string? ContentEditingUnavailable()
     {
         if ( _pdfFocused || !WritableHtmlSelected || ActiveBuffer is not { ReadOnly: false } )
@@ -32,7 +40,7 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || !_actionsAttached || Session is null )
             return;
-        foreach ( var id in InlineCommandIds.Concat( CharacterFormattingCommandIds ).Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image", "insert-footnote", "insert-page", "paste" ] ).Concat( TableEditingCommands.Ids ) )
+        foreach ( var id in InlineCommandIds.Concat( CharacterFormattingCommandIds ).Concat( TypographyCommandIds ).Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image", "insert-footnote", "insert-page", "paste" ] ).Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -167,5 +175,26 @@ public sealed partial class StudioWindow
             new SourceSelection( result.Anchor, result.Active ).Restore( code, true );
         }
         GlobalStatus.Text = status;
+    }
+
+    private static SourceSelection ContentTextRange( ContentSelection input )
+    {
+        if ( input.Source is SourceContext || input.Range.Anchor != input.Range.Active || ( input.Design?.Active ?? input.Position ) is not { } location )
+            return input.Range;
+        using var model = new DesignDocument( input.Source.Text );
+        var offset = model.SourceOffsetAtLocation( location with
+        {
+            SourceOffset = null
+        }, preferPrevious: true );
+        return offset is { } caret ? new( caret, caret ) : input.Range;
+    }
+
+    private void ResumeContentParagraph( SourceBuffer buffer )
+    {
+        var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
+        if ( selection?.Active.BlockIndex is not { } index || selection.Anchor.BlockIndex != index ||
+            !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var control ) || control is not EditableDesignParagraph paragraph )
+            return;
+        paragraph.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset );
     }
 }

@@ -70,8 +70,7 @@ public static class SourcePageMarkers
         return new( source, backward ? marker.End : marker.Start, backward ? marker.Start : marker.End );
     }
 
-    internal static bool IsMarker( SourceElement element ) => element.InBody && element.Namespace == XmlNamespaces.Xhtml &&
-        PageSemantics.IsMarker( element.Attribute( MarkupAttributes.Type, XmlNamespaces.Epub ), element.Attribute( MarkupAttributes.Role, "" ) );
+    internal static bool IsMarker( SourceElement element ) => element.IsPageMarker;
 
     private static SourceElement? At( SourceElement[] elements, int anchor, int active ) => SourceXml.At( elements.Where( IsMarker ), anchor, active );
 

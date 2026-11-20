@@ -8,9 +8,6 @@ namespace BookProof.Core;
 /// <summary>Local XHTML editing surface. Text operations retain existing inline nodes and IDs.</summary>
 public sealed class DesignDocument : IDisposable
 {
-    /// <summary>Longest character reference scanned for a terminating semicolon.</summary>
-    private const int MaximumEntityLength = 40;
-
     private readonly IDocument _document;
     private readonly Dictionary<int, int> _sourceEnds;
     private readonly DesignXhtmlSource? _xhtml;
@@ -278,17 +275,8 @@ public sealed class DesignDocument : IDisposable
     /// <summary>Source length and rendered character count of the entity, CRLF pair or single character at <paramref name="i"/>.</summary>
     private ( int Length, int Characters ) TextUnitAt( int i, int end )
     {
-        if ( _source[ i ] == '\r' && i + 1 < end && _source[ i + 1 ] == '\n' )
-            return ( 2, 1 );
-        if ( _source[ i ] != '&' )
-            return ( 1, 1 );
-        var semicolon = _source.IndexOf( ';', i + 1, Math.Min( MaximumEntityLength, end - i - 1 ) );
-        if ( semicolon < 0 )
-            return ( 1, 1 );
-        var entity = _source[ i .. ( semicolon + 1 ) ];
-        using var decoded = new HtmlParser().ParseDocument( entity );
-        var value = decoded.Body?.TextContent ?? entity;
-        return value == entity ? ( 1, 1 ) : ( entity.Length, value.Length );
+        var unit = SourceCharacterUnits.At( _source, i, end );
+        return ( unit.Length, unit.Characters );
     }
 
     private static Dictionary<int, int> ReadSourceEnds( string source, out DesignXhtmlSource? xhtml )

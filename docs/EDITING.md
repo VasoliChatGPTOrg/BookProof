@@ -151,6 +151,23 @@ outside the selection. Paragraph styles and their CSS remain the shared style
 catalog's responsibility. Code, Design and Split share draft Undo/Redo; repeating
 an unchanged operation preserves selection and avoids a new history entry.
 
+Home > Typography provides explicit author-text corrections for a selection or
+the current HTML resource. Choose a BCP 47 language and enable the corrections
+you want, then inspect the before/after rows before applying them. Smart quotes
+offer English, low/high or guillemet conventions; language defaults cover English,
+Serbian, German and French. Word binding uses the configured comma-separated
+words. NFC normalizes combining diacritics, literal `old => new` rules correct
+OCR text, and soft-hyphen removal is a separate choice. Each changed option
+invalidates the preview. Saved project preferences never apply edits automatically.
+
+Corrections preserve inline owners, IDs, attributes, comments and unrelated
+source bytes. Explicitly different languages, unknown-language spans, code,
+preformatted content and note/page labels stay outside the correction range.
+Untagged author text uses the selected language. Code, Design and Split share
+the same draft Undo/Redo and stale-result guards. The adjacent Insert nonbreaking
+space and Insert soft hyphen commands insert the corresponding author character
+at the caret without rewriting the surrounding markup. Original remains read-only.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

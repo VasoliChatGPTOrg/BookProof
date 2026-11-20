@@ -22,6 +22,11 @@ inline-span assertion; `90e2d8e` retains the preceding text affinity at Design
 caret boundaries so paste stays before the existing line break. EDIT-12 (#23) is implemented
 with five Core/four GUI regressions, plus an identical-paste history/focus check;
 its GitHub verification is pending.
+EDIT-13 (#24), assigned to `VasoliChatGPT`, adds reviewed, language-scoped
+typography corrections and explicit NBSP/soft-hyphen insertion with seven Core
+and six GUI regressions. Its GitHub verification is pending. The shared profile
+regressions now distinguish rejected drafts from committed validation findings;
+XHTML namespace aliases use their declared local profile names.
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-06 (#53), THEME-10 (#54), THEME-11 (#55) and QUALITY-01 (#57) were reopened because

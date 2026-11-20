@@ -30,6 +30,20 @@ internal sealed record SourceElement( int Start,
 
     internal int AttributeCount => Attributes.Length;
 
+    internal string? Types => Attribute( MarkupAttributes.Type, XmlNamespaces.Epub );
+
+    internal string? Role => Attribute( MarkupAttributes.Role, "" );
+
+    internal bool IsPageMarker => InBody && Namespace == XmlNamespaces.Xhtml && PageSemantics.IsMarker( Types, Role );
+
+    internal bool IsNote => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsNote( Types, Role );
+
+    internal bool IsNoteReference => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsReference( Types, Role );
+
+    internal bool IsNoteBacklink => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsBacklink( Types, Role );
+
+    internal bool IsSemanticReference => IsPageMarker || IsNoteReference || IsNoteBacklink;
+
     internal string? Attribute( string local, string ns ) => Attributes.FirstOrDefault( attribute => attribute.Local == local && attribute.Namespace == ns )?.Value;
 }
 

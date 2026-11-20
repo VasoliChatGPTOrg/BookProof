@@ -152,6 +152,7 @@ public sealed partial class StudioWindow
     [
         .. InlineCommandIds,
         .. CharacterFormattingCommandIds,
+        .. TypographyCommandIds,
         .. ListCommandIds,
         "insert-link",
         "insert-image",

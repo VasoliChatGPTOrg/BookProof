@@ -36,6 +36,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content ) => Paste?.Invoke( content ) ?? _native.PasteAsync( owner, content );
 
+    public Func<TypographyDialogRequest, Task<TypographyPreview?>>? Typography { get; set; }
+
+    public Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request ) => Typography?.Invoke( request ) ?? _native.TypographyAsync( owner, request );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => Language?.Invoke( target ) ?? _native.LanguageAsync( owner, path, target, canSet );
 

@@ -12,6 +12,11 @@ internal sealed record SourceTextRun( int Start, int End, SourceElement[] Ancest
 internal static class SourceTextRuns
 {
     internal static List<SourceTextRun> Read( string source, int start, int end, CancellationToken ct )
+        => Read( source, new SourceSpan( start, end - start ), ct );
+
+    internal static List<SourceTextRun> Scan( string source, CancellationToken ct ) => Read( source, null, ct );
+
+    private static List<SourceTextRun> Read( string source, SourceSpan? selection, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).ToDictionary( element => element.Start );
         var ancestors = new List<SourceElement>();
@@ -28,8 +33,9 @@ internal static class SourceTextRuns
                 continue;
             }
             var finish = SourceFormatting.TagEnd( source, offset );
-            if ( ( start > offset && start < finish ) || ( end > offset && end < finish ) ||
-                source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < end && finish > start )
+            if ( selection is { } range && ( range.Offset > offset && range.Offset < finish ||
+                range.Offset + range.Length > offset && range.Offset + range.Length < finish ||
+                source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < range.Offset + range.Length && finish > range.Offset ) )
             {
                 throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
             }
