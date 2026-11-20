@@ -417,18 +417,6 @@
   <data name="CommandsLackHandlers" xml:space="preserve">
     <value>Komande nemaju obrađivače: {0}</value>
   </data>
-  <data name="CommittedBytesReadOnlyResourceMetadataPreviewAndReplacement" xml:space="preserve">
-    <value>{0} · {1}
-
-{2}
-
-{3}
-{4}
-{5:N0} potvrđenih bajtova
-
-Metapodaci resursa samo za čitanje
-Pregled i zamena nisu dostupni.</value>
-  </data>
   <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
     <value>Potvrđeno poređenje · nacrti revizije nisu pronađeni</value>
   </data>
@@ -3883,5 +3871,79 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ContentSelectionUnchanged" xml:space="preserve">
     <value>Izabrani sadržaj nije promenjen.</value>
+  </data>
+  <data name="CommittedResourceDetails" xml:space="preserve">
+    <value>{0} · {1}
+
+{2}
+
+{3}
+{4}
+{5:N0} potvrđenih bajtova
+
+{6}</value>
+  </data>
+  <data name="ReplacementKeepsThePathReferencesAndManifestEntry" xml:space="preserve">
+    <value>Zamena zadržava ovu putanju, njene reference i stavku manifesta; Opozovi vraća prethodne bajtove.</value>
+  </data>
+  <data name="LoadingResourcePreview" xml:space="preserve">
+    <value>Učitava se pregled…</value>
+  </data>
+  <data name="PreviewOfResource" xml:space="preserve">
+    <value>Pregled resursa {0}</value>
+  </data>
+  <data name="SelectARevisionImageOrFontInBookToReplaceIt" xml:space="preserve">
+    <value>Izaberite sliku ili font revizije u panelu Knjiga da biste ga zamenili.</value>
+  </data>
+  <data name="OriginalResourcesAreReadOnly" xml:space="preserve">
+    <value>Resursi originala su samo za čitanje.</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Mogu da se zamene samo PNG, JPEG, GIF i WebP slike i TrueType, OpenType, WOFF i WOFF2 fontovi.</value>
+  </data>
+  <data name="ReplaceResourceTitle" xml:space="preserve">
+    <value>Zameni {0}</value>
+  </data>
+  <data name="ResourceCouldNotBeReplaced" xml:space="preserve">
+    <value>Resurs nije mogao da se zameni: {0}</value>
+  </data>
+  <data name="ResourceReplaced" xml:space="preserve">
+    <value>{0} je zamenjen sa {1:N0} bajtova; putanja, reference i stavka manifesta nisu promenjene. Opozovi vraća prethodne bajtove.</value>
+  </data>
+  <data name="NoPreviewForThisResource" xml:space="preserve">
+    <value>Za ovu vrstu resursa nema pregleda.</value>
+  </data>
+  <data name="TheseBytesAreNotAReadableImage" xml:space="preserve">
+    <value>Nema pregleda: ovi bajtovi nisu čitljiva slika.</value>
+  </data>
+  <data name="ImagePixelSize" xml:space="preserve">
+    <value>{0} × {1} piksela</value>
+  </data>
+  <data name="TheseBytesAreNotAReadableFont" xml:space="preserve">
+    <value>Nema pregleda: ovi bajtovi nisu čitljiv font.</value>
+  </data>
+  <data name="FontPreviewSample" xml:space="preserve">
+    <value>AaBbCc 0123 ČćĐđŠšŽž</value>
+  </data>
+  <data name="FontPreviewDetails" xml:space="preserve">
+    <value>{0} · debljina {1} · širina {2} · {3} · {4:N0} glifova</value>
+  </data>
+  <data name="FontSlantUpright" xml:space="preserve">
+    <value>uspravno</value>
+  </data>
+  <data name="FontSlantItalic" xml:space="preserve">
+    <value>kurziv</value>
+  </data>
+  <data name="FontSlantOblique" xml:space="preserve">
+    <value>koso</value>
+  </data>
+  <data name="ReplaceResourceCommand" xml:space="preserve">
+    <value>Zameni…</value>
+  </data>
+  <data name="ReplaceTheSelectedImageOrFont" xml:space="preserve">
+    <value>Zameni izabranu sliku ili font</value>
+  </data>
+  <data name="TheImageCannotBeDecoded" xml:space="preserve">
+    <value>Slika ne može da se dekodira.</value>
   </data>
 </root>

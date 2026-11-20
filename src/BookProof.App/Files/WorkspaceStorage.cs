@@ -1,23 +1,36 @@
+using System.Runtime.InteropServices;
 using Avalonia.Platform.Storage;
-using Avalonia.Media.Imaging;
+using ErrorText = BookProof.Core.Localization.ErrorText;
 
 namespace BookProof.App.Files;
 
 /// <summary>Uses the window's native storage provider for paths and the Core writers for atomic output.</summary>
 internal sealed class WorkspaceStorage : IWorkspaceStorage
 {
-    public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => Task.Run( async () =>
+    public async Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct )
+    {
+        var bytes = await ReadWithinLimitAsync( path, ErrorText.ImageExceedsResourceLimit, ct );
+        return ImageAsset.Create( path, bytes.AsSpan() );
+    }
+
+    public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => ReadWithinLimitAsync( path, ErrorText.TheReplacementExceedsTheResourceLimit, ct );
+
+    /// <summary>Reads a file within the resource limit off the UI thread; bytes that are an image must also decode.</summary>
+    private static Task<ImmutableArray<byte>> ReadWithinLimitAsync( string path, string tooLarge, CancellationToken ct ) => Task.Run( async () =>
     {
         if ( new FileInfo( path ).Length > Book.MaximumResourceBytes )
         {
-            throw new InvalidDataException( BookProof.Core.Localization.ErrorText.ImageExceedsResourceLimit );
+            throw new InvalidDataException( tooLarge );
         }
-        var bytes = await File.ReadAllBytesAsync( path, ct ).ConfigureAwait( false );
-        var asset = ImageAsset.Create( path, bytes );
-        using var stream = new MemoryStream( bytes, writable: false );
-        using var bitmap = new Bitmap( stream );
+
+        var bytes = ImmutableCollectionsMarshal.AsImmutableArray( await File.ReadAllBytesAsync( path, ct ).ConfigureAwait( false ) );
+        if ( BinaryFormat.ImageExtension( bytes.AsSpan() ) is not null )
+        {
+            using var image = DesignImages.Decode( bytes ) ?? throw new InvalidDataException( UiText.TheImageCannotBeDecoded );
+        }
+
         ct.ThrowIfCancellationRequested();
-        return asset;
+        return bytes;
     },
         ct );
 

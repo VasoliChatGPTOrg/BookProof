@@ -417,18 +417,6 @@
   <data name="CommandsLackHandlers" xml:space="preserve">
     <value>Commands lack handlers: {0}</value>
   </data>
-  <data name="CommittedBytesReadOnlyResourceMetadataPreviewAndReplacement" xml:space="preserve">
-    <value>{0} · {1}
-
-{2}
-
-{3}
-{4}
-{5:N0} committed bytes
-
-Read-only resource metadata
-Preview and replacement unavailable.</value>
-  </data>
   <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
     <value>Committed comparison · revision drafts not located</value>
   </data>
@@ -3883,5 +3871,79 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ContentSelectionUnchanged" xml:space="preserve">
     <value>The selected content is unchanged.</value>
+  </data>
+  <data name="CommittedResourceDetails" xml:space="preserve">
+    <value>{0} · {1}
+
+{2}
+
+{3}
+{4}
+{5:N0} committed bytes
+
+{6}</value>
+  </data>
+  <data name="ReplacementKeepsThePathReferencesAndManifestEntry" xml:space="preserve">
+    <value>Replace keeps this path, its references and its manifest entry; Undo restores the previous bytes.</value>
+  </data>
+  <data name="LoadingResourcePreview" xml:space="preserve">
+    <value>Loading preview…</value>
+  </data>
+  <data name="PreviewOfResource" xml:space="preserve">
+    <value>Preview of {0}</value>
+  </data>
+  <data name="SelectARevisionImageOrFontInBookToReplaceIt" xml:space="preserve">
+    <value>Select a revision image or font in Book to replace it.</value>
+  </data>
+  <data name="OriginalResourcesAreReadOnly" xml:space="preserve">
+    <value>Original resources are read-only.</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Only PNG, JPEG, GIF and WebP images and TrueType, OpenType, WOFF and WOFF2 fonts can be replaced.</value>
+  </data>
+  <data name="ReplaceResourceTitle" xml:space="preserve">
+    <value>Replace {0}</value>
+  </data>
+  <data name="ResourceCouldNotBeReplaced" xml:space="preserve">
+    <value>Could not replace the resource: {0}</value>
+  </data>
+  <data name="ResourceReplaced" xml:space="preserve">
+    <value>Replaced {0} with {1:N0} bytes; its path, references and manifest entry are unchanged. Undo restores the previous bytes.</value>
+  </data>
+  <data name="NoPreviewForThisResource" xml:space="preserve">
+    <value>No preview for this kind of resource.</value>
+  </data>
+  <data name="TheseBytesAreNotAReadableImage" xml:space="preserve">
+    <value>No preview: these bytes are not a readable image.</value>
+  </data>
+  <data name="ImagePixelSize" xml:space="preserve">
+    <value>{0} × {1} pixels</value>
+  </data>
+  <data name="TheseBytesAreNotAReadableFont" xml:space="preserve">
+    <value>No preview: these bytes are not a readable font.</value>
+  </data>
+  <data name="FontPreviewSample" xml:space="preserve">
+    <value>AaBbCc 0123 ČćĐđŠšŽž</value>
+  </data>
+  <data name="FontPreviewDetails" xml:space="preserve">
+    <value>{0} · weight {1} · width {2} · {3} · {4:N0} glyphs</value>
+  </data>
+  <data name="FontSlantUpright" xml:space="preserve">
+    <value>upright</value>
+  </data>
+  <data name="FontSlantItalic" xml:space="preserve">
+    <value>italic</value>
+  </data>
+  <data name="FontSlantOblique" xml:space="preserve">
+    <value>oblique</value>
+  </data>
+  <data name="ReplaceResourceCommand" xml:space="preserve">
+    <value>Replace…</value>
+  </data>
+  <data name="ReplaceTheSelectedImageOrFont" xml:space="preserve">
+    <value>Replace the selected image or font</value>
+  </data>
+  <data name="TheImageCannotBeDecoded" xml:space="preserve">
+    <value>The image cannot be decoded.</value>
   </data>
 </root>

@@ -9,6 +9,8 @@ internal interface IWorkspaceStorage
 
     Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct );
 
+    Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct );
+
     Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern );
 
     Task SaveProjectAsync( ReviewProject project, string path );

@@ -45,7 +45,8 @@ internal sealed class DesignImages( Book? book, string documentPath ) : IDisposa
         return image;
     }
 
-    private static Bitmap? Decode( ImmutableArray<byte> bytes )
+    /// <summary>Decodes committed image bytes for display, or returns null when they are not a readable image.</summary>
+    internal static Bitmap? Decode( ImmutableArray<byte> bytes )
     {
         using var input = new MemoryStream( ImmutableCollectionsMarshal.AsArray( bytes )!, writable: false );
         try

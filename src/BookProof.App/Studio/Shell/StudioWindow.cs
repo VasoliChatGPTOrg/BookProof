@@ -22,7 +22,10 @@ public sealed partial class StudioWindow : Window
     private TabControl _inspectorTabsControl = null!;
     private TreeView _bookTreeControl = null!;
     private TextBox _afterChangeControl = null!;
+    private StackPanel _resourceInspectionControl = null!;
     private SelectableTextBlock _resourceDetailsControl = null!;
+    private Image _resourcePreviewControl = null!;
+    private TextBlock _resourcePreviewStatusControl = null!;
     private TextBlock _selectedChangeDetailsControl = null!;
     private TabItem _correctionTabControl = null!;
     private TextBox _beforeChangeControl = null!;
@@ -439,18 +442,37 @@ public sealed partial class StudioWindow : Window
         return fields;
     }
 
-    /// <summary>The selected paragraph's element path, or a binary resource's metadata from the explorer.</summary>
+    /// <summary>The selected paragraph's element path, or a binary resource's metadata, preview and replacement from the explorer.</summary>
     private Grid InspectorStructure() => new()
     {
         Classes = { "studio-inspector-detail" },
         Children =
         {
             ( _paragraphStructureControl = Named( "StudioParagraphStructure", WrappedText( UiText.SelectAParagraphToInspectItsStructure ) ) ),
+            ( _resourceInspectionControl = Named( "StudioResourceInspection", ResourceInspection() ) )
+        }
+    };
+
+    /// <summary>A binary resource's committed metadata, its preview and the command that replaces it.</summary>
+    private StackPanel ResourceInspection() => new()
+    {
+        IsVisible = false,
+        Classes = { "studio-resource-inspection" },
+        Children =
+        {
             ( _resourceDetailsControl = Named( "StudioResourceDetails", new SelectableTextBlock
             {
-                TextWrapping = TextWrapping.Wrap,
-                IsVisible = false
-            } ) )
+                TextWrapping = TextWrapping.Wrap
+            } ) ),
+            ( _resourcePreviewControl = Named( "StudioResourcePreview", new Image
+            {
+                IsVisible = false,
+                Stretch = Stretch.Uniform,
+                StretchDirection = StretchDirection.DownOnly,
+                Classes = { "studio-resource-preview" }
+            } ) ),
+            ( _resourcePreviewStatusControl = Named( "StudioResourcePreviewStatus", WrappedText( "" ) ) ),
+            Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" )
         }
     };
 

@@ -8,8 +8,6 @@ internal sealed record ExplorerHeading( DocumentLocation Location, string Label,
 
 public sealed partial class StudioWindow
 {
-    private ExplorerResource? _inspectedResource;
-
     private void RefreshBookOutline()
     {
         var rendering = _rendering;
@@ -172,36 +170,6 @@ public sealed partial class StudioWindow
         }
 
         return contains;
-    }
-
-    private void ShowResourceInspection( ExplorerResource selected, bool reveal = true )
-    {
-        var book = Session.BookFor( selected.Side );
-        var resource = book?.FindResource( selected.Path );
-        if ( resource is null )
-        {
-            ClearResourceInspection();
-            return;
-        }
-        _inspectedResource = selected;
-        var details = _resourceDetailsControl;
-        details.Text = UiText.Format( UiText.CommittedBytesReadOnlyResourceMetadataPreviewAndReplacement, selected.Side, book!.Name, resource.Path, resource.Group, resource.MediaType, resource.ByteLength );
-        details.IsVisible = true;
-        _paragraphStructureControl.IsVisible = false;
-        if ( !reveal )
-            return;
-        State.InspectorHidden = false;
-        State.InspectorPinned = true;
-        ApplyResponsiveWorkspace();
-        SelectTab( _inspectorTabsControl, InspectorTab.Structure );
-        GlobalStatus.Text = UiText.Format( UiText.ResourceMetadataInInspector, selected.Side, resource.Path );
-    }
-
-    private void ClearResourceInspection()
-    {
-        _inspectedResource = null;
-        _resourceDetailsControl.IsVisible = false;
-        _paragraphStructureControl.IsVisible = true;
     }
 
     private static string ResourceGroupLabel( ResourceGroup group ) => group switch

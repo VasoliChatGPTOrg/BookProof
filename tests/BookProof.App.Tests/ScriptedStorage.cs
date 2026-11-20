@@ -17,6 +17,8 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => ReadImage?.Invoke( path, ct ) ?? _native.ReadImageAsync( path, ct );
 
+    public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => _native.ReadResourceAsync( path, ct );
+
     public Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
         => SavePath?.Invoke( name, pattern ) ?? _native.SavePathAsync( storage, name, pattern );
 

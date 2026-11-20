@@ -95,6 +95,8 @@
       <x:Double x:Key="Studio.Layout.Inspector.CssGap">8</x:Double>
       <x:Double x:Key="Studio.Layout.Inspector.CssPreviewFontSize">11</x:Double>
       <x:Double x:Key="Studio.Layout.Inspector.CssPreviewMinHeight">180</x:Double>
+      <x:Double x:Key="Studio.Layout.Inspector.ResourceGap">10</x:Double>
+      <x:Double x:Key="Studio.Layout.Inspector.ResourcePreviewMaxHeight">220</x:Double>
       <Thickness x:Key="Studio.Layout.Panel.SurfaceBorder">1</Thickness>
       <CornerRadius x:Key="Studio.Layout.Panel.SurfaceRadius">4</CornerRadius>
       <x:Double x:Key="Studio.Layout.Paper.CornerRadius">3</x:Double>
@@ -524,6 +526,16 @@
   <Style Selector="Window.studio TextBox.studio-inspector-css-preview">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Inspector.CssPreviewFontSize}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Inspector.CssPreviewMinHeight}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-resource-inspection">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.ResourceGap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-resource-inspection &gt; Button">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Window.studio Image.studio-resource-preview">
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.Inspector.ResourcePreviewMaxHeight}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-field-label">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Panel.FieldLabelGap}" />
