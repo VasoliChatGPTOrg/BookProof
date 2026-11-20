@@ -2,13 +2,11 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditLinkAsync() => _sourceEdits.RunAsync( async work =>
+    private Task EditLinkAsync() => RunContentDialogAsync( "insert-link",
+        async ( context, work ) =>
     {
-        if ( CommandRefused( "insert-link" ) )
-            return;
-        var input = CaptureContentSelection();
-        var version = Session.ChangeVersion;
-        var profile = Session.Project.Profile;
+        var input = context.Selection;
+        var profile = context.Profile;
         var targets = LinkTargets.Capture( Session );
         var path = input.Source.Buffer.Path;
         var request = await Task.Run( () => new LinkDialogRequest(
@@ -29,7 +27,7 @@ public sealed partial class StudioWindow
         await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceLinks.Apply( source, anchor, active, choice, profile, targets, path, ct ),
             UiText.LinkUpdatedDraft, Current );
 
-        bool Current() => work.IsCurrent && CurrentContentSelection( input ) && version == Session.ChangeVersion;
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
     private void RegisterLinkCommands() => _commandRouter.Register( "insert-link", EditLinkAsync, () => ContentEditingUnavailable() );

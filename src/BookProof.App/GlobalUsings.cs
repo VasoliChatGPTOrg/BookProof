@@ -15,6 +15,7 @@ global using BookProof.App.Documents;
 global using BookProof.App.Documents.Virtualization;
 global using BookProof.App.Editing;
 global using BookProof.App.Dialogs;
+global using BookProof.App.Dialogs.Images;
 global using BookProof.App.Pdf;
 global using BookProof.App.Shell;
 global using BookProof.App.Status;

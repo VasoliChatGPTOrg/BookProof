@@ -7,6 +7,8 @@ internal interface IWorkspaceStorage
 {
     Task<string?> PickAsync( IStorageProvider storage, string title, string[] patterns );
 
+    Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct );
+
     Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern );
 
     Task SaveProjectAsync( ReviewProject project, string path );

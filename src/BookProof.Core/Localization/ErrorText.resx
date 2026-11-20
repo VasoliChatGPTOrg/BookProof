@@ -752,4 +752,37 @@ AFTER
   <data name="UpdateSourceLink" xml:space="preserve">
     <value>Update source link</value>
   </data>
+  <data name="ResourceCannotBeRegistered" xml:space="preserve">
+    <value>This resource cannot be registered in the Revision EPUB manifest.</value>
+  </data>
+  <data name="ResourceManifestConflict" xml:space="preserve">
+    <value>The manifest has conflicting registrations for this resource. Resolve them in Code before editing it.</value>
+  </data>
+  <data name="ImageExceedsResourceLimit" xml:space="preserve">
+    <value>An imported image must not exceed the 64 MiB resource limit.</value>
+  </data>
+  <data name="ImageFormatNotSupported" xml:space="preserve">
+    <value>Choose a PNG, JPEG, GIF or WebP image.</value>
+  </data>
+  <data name="ChooseAnImageInThisBook" xml:space="preserve">
+    <value>Choose an image resource in this loaded book.</value>
+  </data>
+  <data name="UpdateSourceImage" xml:space="preserve">
+    <value>Update source image</value>
+  </data>
+  <data name="PlaceImageCaretOrSelectImage" xml:space="preserve">
+    <value>Place the caret in body text to insert an image, or select an existing image to edit its attributes.</value>
+  </data>
+  <data name="ImageDimensionsMustBePositive" xml:space="preserve">
+    <value>Image dimensions must be positive whole pixel counts, or empty for automatic sizing.</value>
+  </data>
+  <data name="ActiveProfileDisallowsImage" xml:space="preserve">
+    <value>The active validation profile does not permit the requested image element or attributes.</value>
+  </data>
+  <data name="ImageRequiresValidDrafts" xml:space="preserve">
+    <value>Fix invalid source drafts before importing an image.</value>
+  </data>
+  <data name="ImageContextChanged" xml:space="preserve">
+    <value>The Revision changed while importing an image. Your current book and drafts have been retained.</value>
+  </data>
 </root>

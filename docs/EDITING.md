@@ -79,6 +79,18 @@ nested or overlapping anchors and sources declaring base URIs are rejected.
 Changing the source, selection, target drafts or profile while the dialog is open
 discards its result.
 
+Insert > Image inserts at a body-text caret or edits the selected image in Code,
+Design or Split. Selecting a native image also selects its source target. The
+editor sets explicit alternative text (empty for decorative images), optional
+positive pixel dimensions and a title description, retaining author IDs, classes
+and unrelated attributes. Existing registered image edits use the shared draft
+history. Imported PNG, JPEG, GIF and WebP files receive safe unique archive paths
+and manifest IDs without overwriting existing resources. Imports and registration
+apply valid pending drafts as a separate Undo checkpoint, then commit source,
+resource bytes and manifest together. Invalid drafts, profile refusal, cancellation
+and stale dialog contexts retain the current book and drafts. Undo restores the
+preceding checkpoint, and EPUB export includes the exact imported bytes.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

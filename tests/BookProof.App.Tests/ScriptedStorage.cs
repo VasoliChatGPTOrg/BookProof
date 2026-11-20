@@ -6,6 +6,7 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     private readonly WorkspaceStorage _native = new();
 
     internal Func<string, string[], Task<string?>>? Pick { get; set; }
+    internal Func<string, CancellationToken, Task<ImageAsset>>? ReadImage { get; set; }
     internal Func<string, string, Task<string?>>? SavePath { get; set; }
     internal Func<ReviewProject, string, Task>? SaveProject { get; set; }
     internal Func<Book, string, IEnumerable<string?>, Task>? WriteRevision { get; set; }
@@ -13,6 +14,8 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task<string?> PickAsync( IStorageProvider storage, string title, string[] patterns )
         => Pick?.Invoke( title, patterns ) ?? _native.PickAsync( storage, title, patterns );
+
+    public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => ReadImage?.Invoke( path, ct ) ?? _native.ReadImageAsync( path, ct );
 
     public Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
         => SavePath?.Invoke( name, pattern ) ?? _native.SavePathAsync( storage, name, pattern );

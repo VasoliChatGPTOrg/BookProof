@@ -4,6 +4,8 @@ public sealed partial class StudioWindow
 {
     private sealed record ContentSelection( SourceSnapshot Source, SourceSelection Range, DocumentSelection? Design, DocumentLocation? Position );
 
+    private sealed record ContentDialogContext( ContentSelection Selection, long Version, ValidationProfile Profile );
+
     private bool ContentUsesCode => State.Editor == EditorView.Code ||
         State.Editor == EditorView.Split && State.ActivePath is { } path && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
 
@@ -23,7 +25,7 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || !_actionsAttached || Session is null )
             return;
-        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Append( "insert-link" ) )
+        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image" ] ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -55,6 +57,16 @@ public sealed partial class StudioWindow
         var view = State.ViewFor( input.Source.Buffer.Side, input.Source.Buffer.Path );
         return !ContentUsesCode && view.Selection == input.Design && view.Position == input.Position;
     }
+
+    private Task RunContentDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => _sourceEdits.RunAsync( async work =>
+    {
+        if ( CommandRefused( command ) )
+            return;
+        var context = new ContentDialogContext( CaptureContentSelection(), Session.ChangeVersion, Session.Project.Profile );
+        await edit( context, work );
+    } );
+
+    private bool CurrentContentDialog( ContentDialogContext context ) => CurrentContentSelection( context.Selection ) && context.Version == Session.ChangeVersion;
 
     private Task TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
         => TransformContentAsync( CaptureContentSelection(), transform, status );
@@ -95,12 +107,18 @@ public sealed partial class StudioWindow
             if ( ContentUsesCode || view.Selection != input.Design || view.Position != input.Position )
                 return false;
             Session.UpdateDraft( buffer, result.Text );
-            view.Selection = new( SourceLocation( buffer, result.Anchor ), SourceLocation( buffer, result.Active ) );
-            view.Position = view.Selection.Active;
-            view.SelectionStart = Math.Min( result.Anchor, result.Active );
-            view.SelectionEnd = Math.Max( result.Anchor, result.Active );
+            SetContentSelection( buffer, result );
             await RefreshLiveAsync( false );
         }
         return true;
+    }
+
+    private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result )
+    {
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        view.Selection = new( SourceLocation( buffer, result.Anchor ), SourceLocation( buffer, result.Active ) );
+        view.Position = view.Selection.Active;
+        view.SelectionStart = Math.Min( result.Anchor, result.Active );
+        view.SelectionEnd = Math.Max( result.Anchor, result.Active );
     }
 }

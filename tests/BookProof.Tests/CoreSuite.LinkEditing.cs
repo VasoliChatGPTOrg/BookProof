@@ -5,7 +5,7 @@ internal sealed partial class CoreSuite
         await Test( "Link insertion preserves selected inline markup reversed ranges entities and exact surrounding source",
             async () =>
         {
-            var session = await LinkSession();
+            var session = await SourceSession();
             var targets = LinkTargets.Capture( session );
             var source = XhtmlSource( "<p id='a'>Before Alpha <em id='word'>č&amp;😀</em> after</p><p id='target' class='author'>Unchanged</p>" );
             var start = source.IndexOf( "Alpha", StringComparison.Ordinal );
@@ -23,7 +23,7 @@ internal sealed partial class CoreSuite
         await Test( "Editing and removing links retain author IDs classes languages inline nodes and unrelated source",
             async () =>
         {
-            var session = await LinkSession();
+            var session = await SourceSession();
             var targets = LinkTargets.Capture( session );
             var source = XhtmlSource( "<p><a id='author' class='reference' lang='sr' href='#target'><strong id='mark'>Word</strong></a> exact <a href='#target'>plain</a></p>" );
             var caret = source.IndexOf( "Word", StringComparison.Ordinal ) + 2;
@@ -49,7 +49,7 @@ internal sealed partial class CoreSuite
         await Test( "Internal link targets use immutable current drafts with unique escaped IDs and reject missing ambiguous invalid and escaping references",
             async () =>
         {
-            var session = await LinkSession();
+            var session = await SourceSession();
             var draft = session.Open( BookSide.Revision, "chapters/next.xhtml" );
             session.UpdateDraft( draft, XhtmlSource( "<p id='ново'>Draft</p><p id='duplicate'>One</p><p id='duplicate'>Two</p>" ) );
             var targets = LinkTargets.Capture( session );
@@ -63,19 +63,19 @@ internal sealed partial class CoreSuite
                 "#missing", "missing.xhtml", "chapters/next.xhtml#duplicate", "../../escape.xhtml", "#target\n"
             } )
             {
-                LinkRejected( () => targets.Validate( "book.xhtml", invalid ) );
+                SourceRejected( () => targets.Validate( "book.xhtml", invalid ) );
             }
             session.UpdateDraft( draft, "<html" );
             targets.Validate( "book.xhtml", reference );
             var newer = LinkTargets.Capture( session );
             Check( !newer.Suggestions( "book.xhtml" ).Contains( reference ) );
-            LinkRejected( () => newer.Validate( "book.xhtml", reference ) );
+            SourceRejected( () => newer.Validate( "book.xhtml", reference ) );
         } );
 
         await Test( "Active profiles and URI policy block executable URLs without preventing removal of existing unsafe links",
             async () =>
         {
-            var session = await LinkSession();
+            var session = await SourceSession();
             var targets = LinkTargets.Capture( session );
             foreach ( var safe in new[]
             {
@@ -89,7 +89,7 @@ internal sealed partial class CoreSuite
                 "javascript:alert(1)", "JaVa\nScript:alert(1)", "vbscript:run", "data:text/html,test", "file:///tmp/test", "custom:run", "//example.com/a", " https://example.com/"
             } )
             {
-                LinkRejected( () => targets.Validate( "book.xhtml", unsafeReference ) );
+                SourceRejected( () => targets.Validate( "book.xhtml", unsafeReference ) );
             }
             Check( LinkUris.IsExecutable( "JaVa\nScript:alert(1)" ) && LinkUris.IsExecutable( " vbscript:run" ) );
             var source = XhtmlSource( "<p>Alpha <a href='javascript:run'>unsafe</a></p>" );
@@ -106,7 +106,7 @@ internal sealed partial class CoreSuite
                 }
             } )
             {
-                LinkRejected( () => SourceLinks.Apply( source, start, start + 5, new( "#target" ), profile, targets, "book.xhtml" ) );
+                SourceRejected( () => SourceLinks.Apply( source, start, start + 5, new( "#target" ), profile, targets, "book.xhtml" ) );
             }
             var caret = source.IndexOf( "unsafe", StringComparison.Ordinal );
             var result = SourceLinks.Apply( source, caret, caret, new( "", Remove: true ), session.Project.Profile, targets, "book.xhtml" );
@@ -116,7 +116,7 @@ internal sealed partial class CoreSuite
         await Test( "Link structure rejects partial markup nested anchors and base URIs while preserving prefixed XHTML",
             async () =>
         {
-            var session = await LinkSession();
+            var session = await SourceSession();
             var targets = LinkTargets.Capture( session );
             foreach ( var ( body, first, last ) in new[]
             {
@@ -128,7 +128,7 @@ internal sealed partial class CoreSuite
                 var source = XhtmlSource( body + "<p id='target'>Target</p>" );
                 var start = source.IndexOf( first, StringComparison.Ordinal );
                 var end = source.IndexOf( last, StringComparison.Ordinal ) + last.Length;
-                LinkRejected( () => SourceLinks.Apply( source, start, end, new( "#target" ), session.Project.Profile, targets, "book.xhtml" ) );
+                SourceRejected( () => SourceLinks.Apply( source, start, end, new( "#target" ), session.Project.Profile, targets, "book.xhtml" ) );
             }
             const string prefixed = "<x:html xmlns:x='http://www.w3.org/1999/xhtml'><x:head><x:title>Test</x:title></x:head><x:body><x:p id='target'>Alpha</x:p></x:body></x:html>";
             var offset = prefixed.IndexOf( "Alpha", StringComparison.Ordinal );
@@ -140,7 +140,7 @@ internal sealed partial class CoreSuite
         await Test( "Link edits share draft history and export valid XHTML while Original and unrelated resources retain their bytes",
             async () =>
         {
-            var session = await LinkSession();
+            var session = await SourceSession();
             var book = session.Project.After!;
             var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
             var original = await Sample( "original.html" );
@@ -161,28 +161,5 @@ internal sealed partial class CoreSuite
             Check( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
             Check( original.OriginalContent == originalBytes && ReferenceEquals( session.Project.Before, original ) );
         } );
-    }
-
-    private async Task<EditingSession> LinkSession()
-    {
-        var book = await Sample( "revision.epub" );
-        await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
-        book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
-        return session;
-    }
-
-    private void LinkRejected( Action edit )
-    {
-        try
-        {
-            edit();
-        }
-        catch ( Exception error ) when ( error is InvalidDataException or System.Xml.XmlException )
-        {
-            return;
-        }
-        Check( false, "The invalid link operation should have been rejected" );
     }
 }

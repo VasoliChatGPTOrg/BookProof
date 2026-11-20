@@ -124,7 +124,8 @@ public sealed partial class StudioWindow
         }
         if ( document.Model.Body is { } body )
         {
-            var structure = new DesignStructureRenderer( document, renderer, presented, zoom, element => OpenDesignSourceAsync( document, element ) );
+            var structure = new DesignStructureRenderer( document, renderer, presented, zoom, element => OpenDesignSourceAsync( document, element ),
+                element => SelectDesignImage( document, element ) );
             flow.Children.AddRange( structure.Children( body ) );
         }
     }
@@ -166,6 +167,23 @@ public sealed partial class StudioWindow
         if ( _closed || !ReferenceEquals( session, Session ) )
             return;
         NavigateToBookLocation( location, buffer );
+    }
+
+    private void SelectDesignImage( RenderedDesignDocument document, IElement element )
+    {
+        if ( !document.IsCurrent || _closed || document.Model.CurrentSourceOffset( element ) is not { } offset )
+            return;
+        var buffer = document.Buffer;
+        ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design );
+        var location = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null : element.Id )
+        {
+            SourceOffset = offset
+        };
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        view.Position = location;
+        view.Selection = new( location, location );
+        view.SelectionStart = view.SelectionEnd = offset;
+        UpdateContentCommands();
     }
 
     private Control BindDesignParagraph( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,

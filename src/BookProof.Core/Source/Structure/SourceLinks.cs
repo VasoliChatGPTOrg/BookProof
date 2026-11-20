@@ -1,5 +1,3 @@
-using System.Xml.Linq;
-
 namespace BookProof.Core;
 
 public sealed record SourceLinkTarget( bool Existing, string Href );
@@ -11,7 +9,7 @@ public static class SourceLinks
 {
     public static SourceLinkTarget Describe( string source, int anchor, int active, CancellationToken ct = default )
     {
-        var elements = Read( source, anchor, active, ct );
+        var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         var link = ContainingLink( elements, anchor, active );
         if ( link is not null )
             return new( true, link.Attribute( MarkupAttributes.Href, "" ) ?? "" );
@@ -24,7 +22,7 @@ public static class SourceLinks
 
     public static SourceStructureResult Apply( string source, int anchor, int active, LinkEdit edit, ValidationProfile profile, LinkTargets targets, string path, CancellationToken ct = default )
     {
-        var elements = Read( source, anchor, active, ct );
+        var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         var link = ContainingLink( elements, anchor, active );
         if ( edit.Remove )
         {
@@ -40,13 +38,11 @@ public static class SourceLinks
             throw new InvalidDataException( ErrorText.ActiveProfileDisallowsLinks );
         }
         targets.Validate( path, edit.Href, source, ct );
-        var value = new XAttribute( MarkupAttributes.Href, edit.Href ).ToString();
+        var value = SourceAttributes.Assignment( MarkupAttributes.Href, edit.Href );
         if ( link is null )
             return Insert( source, anchor, active, value, ct );
-        var attribute = link.Attributes.FirstOrDefault( item => item.Local == MarkupAttributes.Href && item.Namespace.Length == 0 );
-        var start = attribute?.Start ?? link.OpenEnd - ( link.Empty ? 2 : 1 );
-        var length = attribute is null ? 0 : attribute.End - attribute.Start;
-        return ApplyChanges( source, anchor, active, [ Change( source, start, length, attribute is null ? " " + value : value ) ], ct );
+        var change = SourceAttributes.Set( source, link, MarkupAttributes.Href, edit.Href, ErrorText.UpdateSourceLink );
+        return ApplyChanges( source, anchor, active, change is null ? [] : [ change ], ct );
     }
 
     private static SourceStructureResult Insert( string source, int anchor, int active, string attribute, CancellationToken ct )
@@ -107,10 +103,4 @@ public static class SourceLinks
         .Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml && element.Local == HtmlTags.Anchor &&
             element.Start <= Math.Min( anchor, active ) && element.End >= Math.Max( anchor, active ) && ( anchor != active || active < element.End ) )
         .MinBy( element => element.End - element.Start );
-
-    private static SourceElement[] Read( string source, int anchor, int active, CancellationToken ct )
-    {
-        SourceStructure.CheckRange( source, anchor, active, ct );
-        return SourceXml.Read( source, ct ).ToArray();
-    }
 }

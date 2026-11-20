@@ -131,6 +131,12 @@ public static class SourceStructure
         }
     }
 
+    internal static SourceElement[] ReadRange( string source, int anchor, int active, CancellationToken ct )
+    {
+        CheckRange( source, anchor, active, ct );
+        return SourceXml.Read( source, ct ).ToArray();
+    }
+
     private static SourceElement At( List<SourceElement> elements, int anchor, int active ) => SourceXml.At( elements, anchor, active )
         ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXHTMLElementOrSelect );
 

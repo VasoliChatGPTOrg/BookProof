@@ -223,23 +223,7 @@ public static class BookStyles
         var styles = managed.Styles.Where( s => s.Id != style.Id ).Append( style ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
         var path = managed.Path ?? NewPath( book );
         book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( Serialize( styles ) ) ];
-        var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
-        var manifest = package.Descendants().First( e => e.Name.LocalName == EpubElements.Manifest );
-        if ( !manifest.Elements().Any( e => Book.ResolvePath( book.PackagePath!, ( string? ) e.Attribute( MarkupAttributes.Href ) ?? "" ) == path ) )
-        {
-            var id = "bookproof-styles";
-            var suffix = 1;
-            while ( manifest.Elements().Any( e => ( string? ) e.Attribute( MarkupAttributes.Id ) == id ) )
-            {
-                id = "bookproof-styles-" + suffix ++;
-            }
-
-            manifest.Add( new XElement( manifest.Name.Namespace + EpubElements.Item,
-                new XAttribute( MarkupAttributes.Id, id ),
-                new XAttribute( MarkupAttributes.Href, Relative( book.PackagePath!, path ) ),
-                new XAttribute( MarkupAttributes.MediaType, EpubFormat.Css ) ) );
-            book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) ) ];
-        }
+        BookAssets.Register( book, path, EpubFormat.Css, "bookproof-styles" );
         foreach ( var document in book.AllDocuments )
         {
             if ( document.Dom.Head is not { } head )
@@ -254,7 +238,7 @@ public static class BookStyles
                 var link = dom.CreateElement( HtmlTags.Link );
                 link.SetAttribute( MarkupAttributes.Rel, HtmlGrammar.StylesheetRelation );
                 link.SetAttribute( MarkupAttributes.Type, EpubFormat.Css );
-                link.SetAttribute( MarkupAttributes.Href, Relative( document.Path, path ) );
+                link.SetAttribute( MarkupAttributes.Href, SourceNavigation.Relative( document.Path, path ) );
                 head.AppendChild( link );
             } );
         }
@@ -390,19 +374,6 @@ public static class BookStyles
         }
 
         return path;
-    }
-
-    private static string Relative( string from, string to )
-    {
-        var origin = from.Split( '/' )[ .. ^ 1 ];
-        var target = to.Split( '/' );
-        var shared = 0;
-        while ( shared < origin.Length && shared < target.Length && origin[ shared ] == target[ shared ] )
-        {
-            shared ++;
-        }
-
-        return string.Concat( Enumerable.Repeat( "../", origin.Length - shared ) ) + string.Join( '/', target.Skip( shared ).Select( Uri.EscapeDataString ) );
     }
 
     private static IReadOnlyList<NamedStyle> CreateDefaults()

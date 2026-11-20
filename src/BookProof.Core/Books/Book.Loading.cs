@@ -6,7 +6,7 @@ namespace BookProof.Core;
 public sealed partial class Book
 {
     private const long MaximumBookBytes = 512L * 1024 * 1024;
-    private const long MaximumResourceBytes = 64L * 1024 * 1024;
+    public const long MaximumResourceBytes = 64L * 1024 * 1024;
 
     public static async Task<Book> LoadAsync( string path, CancellationToken ct = default )
     {

@@ -6,7 +6,7 @@ namespace BookProof.App.Documents;
 
 /// <summary>Places the book's rendered paragraphs and structural content in document order.</summary>
 internal sealed class DesignStructureRenderer( RenderedDesignDocument document, DesignTextRenderer text,
-    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom, Func<IElement, Task> openCode )
+    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom, Func<IElement, Task> openCode, Action<IElement> selectImage )
 {
     private const int MaximumColumnSpan = 1000;
     private const string ListBullet = "•";
@@ -201,6 +201,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             Classes = { "studio-design-image" }
         };
         AutomationProperties.SetName( image, alt ?? UiText.DesignBookImage );
+        AutomationProperties.SetHelpText( image, element.GetAttribute( MarkupAttributes.Title ) ?? "" );
         if ( Integer( element, MarkupAttributes.Width ) is { } width && width > 0 )
         {
             image.MaxWidth = width * zoom;
@@ -209,9 +210,20 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         {
             image.MaxHeight = height * zoom;
         }
-        var host = new ContentControl
+        var host = new Button
         {
-            Content = image
+            Content = image,
+            Tag = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id ),
+            Classes = { "studio-design-image-target" }
+        };
+        AutomationProperties.SetName( host, alt ?? UiText.DesignBookImage );
+        ToolTip.SetTip( host, element.GetAttribute( MarkupAttributes.Title ) ?? UiText.EditImageHelp );
+        host.Click += ( _, args ) =>
+        {
+            if ( ReferenceEquals( args.Source, host ) )
+            {
+                selectImage( element );
+            }
         };
         host.Loaded += async ( _, _ ) =>
         {

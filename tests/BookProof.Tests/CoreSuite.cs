@@ -21,6 +21,7 @@ internal sealed partial class CoreSuite
         await ParagraphFormattingChecks();
         await ListEditing();
         await LinkEditing();
+        await ImageEditing();
         await Persistence();
         await NavigationAndValidation();
         await SourceTransforms();
@@ -75,6 +76,29 @@ internal sealed partial class CoreSuite
     Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
 
     private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
+
+    private async Task<EditingSession> SourceSession()
+    {
+        var book = await Sample( "revision.epub" );
+        await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
+        book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, book );
+        return session;
+    }
+
+    private void SourceRejected( Action edit )
+    {
+        try
+        {
+            edit();
+        }
+        catch ( Exception error ) when ( error is InvalidDataException or System.Xml.XmlException )
+        {
+            return;
+        }
+        Check( false, "The invalid source operation should have been rejected" );
+    }
 
     Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 }
