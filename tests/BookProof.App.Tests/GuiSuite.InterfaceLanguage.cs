@@ -22,7 +22,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "interface-language-serbian" );
             Check( setting.Saved == InterfaceLanguage.Serbian && Equals( CultureInfo.CurrentUICulture, interfaceCulture ) && studio.SaveLabel.Text == saveLabel,
                 "Choosing a language changed the open workspace instead of the next start" );
-            Check( studio.GlobalStatus.Text?.Contains( UiText.SerbianLanguageName, StringComparison.Ordinal ) == true, studio.GlobalStatus.Text );
+            Check( studio.GlobalStatus.Text?.Contains( UiText.SerbianLanguageName, StringComparison.Ordinal ) == true, studio.GlobalStatus.Text ?? "" );
             studio.CloseTestSession();
             File.WriteAllText( setting.SettingsPath, "{ damaged" );
             Check( setting.Saved == InterfaceLanguage.System, "A damaged language setting did not fall back to System" );
@@ -45,7 +45,7 @@ internal sealed partial class GuiSuite
                 var bytes = Snapshot( revision );
                 Execute( translated, "validation", "mode-compare", "next" );
                 var package = revision.Resources.Single( resource => resource.Key.EndsWith( ".opf", StringComparison.Ordinal ) );
-                Check( Preserved( revision, bytes ) && System.Text.Encoding.UTF8.GetString( package.Value ).Contains( "<dc:language>en</dc:language>", StringComparison.Ordinal ),
+                Check( Preserved( revision, bytes ) && System.Text.Encoding.UTF8.GetString( package.Value.AsSpan() ).Contains( "<dc:language>en</dc:language>", StringComparison.Ordinal ),
                     "The Serbian interface changed the book's language or bytes" );
                 translated.CloseTestSession();
             }
