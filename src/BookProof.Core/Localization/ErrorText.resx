@@ -884,4 +884,22 @@ AFTER
   <data name="ProfileDisallowsInlineFormatting" xml:space="preserve">
     <value>The active validation profile does not allow the copied inline marks.</value>
   </data>
+  <data name="TheReplacementExceedsTheResourceLimit" xml:space="preserve">
+    <value>A replacement must not exceed the 64 MiB resource limit.</value>
+  </data>
+  <data name="TheReplacementHasTheSameBytesAs" xml:space="preserve">
+    <value>The replacement has the same bytes as {0}; nothing was changed.</value>
+  </data>
+  <data name="TheReplacementIsNotARecognizedImageOrFont" xml:space="preserve">
+    <value>Choose a PNG, JPEG, GIF or WebP image or a TrueType, OpenType, WOFF or WOFF2 font as the replacement.</value>
+  </data>
+  <data name="TheReplacementFormatDiffersFromTheResource" xml:space="preserve">
+    <value>The replacement is {0}, but {1} is {2}. Choose a file in the same format so its references and manifest entry stay correct.</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Only PNG, JPEG, GIF and WebP images and TrueType, OpenType, WOFF and WOFF2 fonts can be replaced; {0} is {1}.</value>
+  </data>
+  <data name="TheRevisionChangedBeforeWasReplaced" xml:space="preserve">
+    <value>The revision changed before {0} was replaced. Choose the replacement again.</value>
+  </data>
 </root>

@@ -884,4 +884,22 @@ POSLE
   <data name="ProfileDisallowsInlineFormatting" xml:space="preserve">
     <value>Aktivni profil validacije ne dozvoljava kopirane oznake formatiranja teksta.</value>
   </data>
+  <data name="TheReplacementExceedsTheResourceLimit" xml:space="preserve">
+    <value>Zamena ne sme da pređe ograničenje resursa od 64 MiB.</value>
+  </data>
+  <data name="TheReplacementHasTheSameBytesAs" xml:space="preserve">
+    <value>Zamena ima iste bajtove kao {0}; ništa nije promenjeno.</value>
+  </data>
+  <data name="TheReplacementIsNotARecognizedImageOrFont" xml:space="preserve">
+    <value>Kao zamenu izaberite PNG, JPEG, GIF ili WebP sliku ili TrueType, OpenType, WOFF ili WOFF2 font.</value>
+  </data>
+  <data name="TheReplacementFormatDiffersFromTheResource" xml:space="preserve">
+    <value>Zamena je {0}, a {1} je {2}. Izaberite datoteku istog formata da bi reference i stavka manifesta ostale tačne.</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Mogu da se zamene samo PNG, JPEG, GIF i WebP slike i TrueType, OpenType, WOFF i WOFF2 fontovi; {0} je {1}.</value>
+  </data>
+  <data name="TheRevisionChangedBeforeWasReplaced" xml:space="preserve">
+    <value>Revizija se promenila pre nego što je zamenjeno {0}. Ponovo izaberite zamenu.</value>
+  </data>
 </root>
