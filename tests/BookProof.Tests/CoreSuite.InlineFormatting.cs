@@ -82,10 +82,10 @@ internal sealed partial class CoreSuite
             await session.ApplyDraftsAsync();
             var reloaded = await Book.LoadBytesAsync( "formatted.epub", await session.Project.After!.ExportBytesAsync() );
             Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
-            Check( !Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Rule == InspectionRule.UnapprovedElement ),
+            Check( !Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" ),
                 "An XHTML namespace prefix changed the allowed element name" );
             await reloaded.ReplaceDocumentSourceAsync( buffer.Path, result.Text.Replace( "http://www.w3.org/1999/xhtml", "urn:foreign", StringComparison.Ordinal ) );
-            Check( Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Rule == InspectionRule.UnapprovedElement && row.Value == "<h:strong>" ),
+            Check( Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" && row.Value == "<h:strong>" ),
                 "A foreign namespace borrowed the XHTML profile permission" );
         } );
 
