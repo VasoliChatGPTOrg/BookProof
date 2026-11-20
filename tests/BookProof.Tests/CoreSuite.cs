@@ -17,6 +17,7 @@ internal sealed partial class CoreSuite
         await Projections();
         await Editing();
         await ResourceEditing();
+        await InlineFormatting();
         await Persistence();
         await NavigationAndValidation();
         await SourceTransforms();

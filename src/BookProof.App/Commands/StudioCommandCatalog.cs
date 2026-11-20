@@ -5,6 +5,10 @@ namespace BookProof.App.Commands;
 internal static class StudioCommandCatalog
 {
     internal static readonly CommandDefinition[] Definitions = [
+        new( "bold", UiText.Bold, UiText.Font, new( Key.B, ShortcutKeys.Command ) ),
+        new( "italic", UiText.Italic, UiText.Font, new( Key.I, ShortcutKeys.Command ) ),
+        new( "underline", UiText.Underline, UiText.Font, new( Key.U, ShortcutKeys.Command ) ),
+        new( "strikethrough", UiText.Strikethrough, UiText.Font ),
         new( "source-toggle-fold", UiText.ToggleCurrentSourceFolding, UiText.Source, new( Key.F, ShortcutKeys.Command | ShortcutKeys.Shift, Scope: ShortcutScope.Source ) ),
         new( "source-collapse-folds", UiText.CollapseSourceFolds, UiText.Source ),
         new( "source-expand-folds", UiText.ExpandSourceFolds, UiText.Source ),
@@ -129,9 +133,6 @@ internal static class StudioCommandCatalog
         "cut",
         "copy",
         "paste",
-        "bold",
-        "italic",
-        "underline",
         "align-left",
         "align-center",
         "justify",

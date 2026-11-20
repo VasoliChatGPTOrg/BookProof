@@ -701,4 +701,16 @@ AFTER
   <data name="XhtmlSyntaxRule" xml:space="preserve">
     <value>XHTML syntax</value>
   </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Select text to format first.</value>
+  </data>
+  <data name="InlineFormattingRequiresBodyText" xml:space="preserve">
+    <value>Select supported XHTML body text without cutting through markup.</value>
+  </data>
+  <data name="InlineFormattingChange" xml:space="preserve">
+    <value>Toggle inline formatting</value>
+  </data>
+  <data name="InlineFormattingSplitsAnEntity" xml:space="preserve">
+    <value>The selection splits an XML character reference. Select the complete character.</value>
+  </data>
 </root>

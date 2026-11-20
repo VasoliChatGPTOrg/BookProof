@@ -3494,4 +3494,13 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Zoom out PDF</value>
   </data>
+  <data name="Strikethrough" xml:space="preserve">
+    <value>Strikethrough</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Select text to format first.</value>
+  </data>
+  <data name="InlineFormattingUpdatedDraft" xml:space="preserve">
+    <value>Inline formatting updated in the shared draft. Undo is available; apply to commit.</value>
+  </data>
 </root>

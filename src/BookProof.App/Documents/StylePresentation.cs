@@ -63,4 +63,17 @@ internal static partial class StylePresentation
         "underline line-through" => new TextDecorationCollection( TextDecorations.Underline.Concat( TextDecorations.Strikethrough ) ),
         _ => null
     };
+
+    internal static TextDecorationCollection? MergeDecorations( TextDecorationCollection? first, TextDecorationCollection? second, TextDecorationCollection? third = null )
+    {
+        if ( first is not { Count: > 0 } )
+            return third is null ? second : MergeDecorations( second, third );
+        if ( second is not { Count: > 0 } || ReferenceEquals( first, second ) )
+            return third is null ? first : MergeDecorations( first, third );
+        var decorations = first.Concat( second )
+            .DistinctBy( decoration => decoration.Location )
+            .ToArray();
+        var merged = new TextDecorationCollection( decorations );
+        return third is null ? merged : MergeDecorations( merged, third );
+    }
 }

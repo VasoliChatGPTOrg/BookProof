@@ -16,6 +16,14 @@ Double-click text in Design to place the editing caret. Press F2 to edit a
 selection in the rendered paragraph. Clipboard actions operate on text, while
 XHTML inline elements and line-break markup stay in the draft.
 
+The Home ribbon toggles bold, italic, underline and strikethrough in selected
+Revision text. Ctrl/Cmd+B, I and U also invoke the first three commands. A mixed
+selection gains the mark throughout; a fully marked selection loses it. The
+commands preserve other marks, links, IDs and author attributes, retain reverse
+selections, and use the same draft Undo history in Design, Code and Split.
+Formatting edits semantic `strong`, `em`, `u` and `s` marks and retains book CSS.
+Source selections must contain body text and complete XML character references.
+
 After typing pauses, the validation and Changes status show analysis of the
 current valid drafts. The analysis uses a private snapshot and cancels superseded
 work. Invalid drafts retain their syntax diagnostics until corrected. Apply

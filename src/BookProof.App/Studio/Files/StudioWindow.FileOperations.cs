@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
         _analysis.Clear();
         _draftReviewRefresh.Cancel();
         _draftReview = null;
-        CancelSourceNavigation();
+        CancelSourceWork();
         CancelFind();
         _findContext = null;
         _search.Current = null;
@@ -94,6 +94,7 @@ public sealed partial class StudioWindow
         UpdateDocumentTabStates();
         UpdateZoomStatus();
         UpdateHistoryCommands();
+        UpdateInlineCommands();
         UpdateReportCommand();
         var saveFailure = _fileWrites.FailureFor( FileWrite.Project );
         var dirty = Session.Dirty || Session.HasDrafts;

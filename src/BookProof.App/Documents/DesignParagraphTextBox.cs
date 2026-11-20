@@ -5,7 +5,7 @@ using Avalonia.Utilities;
 
 namespace BookProof.App.Documents;
 
-internal readonly record struct DesignInlineSpan( int Start, int End, FontWeight? Weight, FontStyle? Slant )
+internal readonly record struct DesignInlineSpan( int Start, int End, FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations )
 {
     internal Typeface ApplyTo( Typeface typeface ) => new( typeface.FontFamily, Slant ?? typeface.Style, Weight ?? typeface.Weight, typeface.Stretch );
 }
@@ -54,8 +54,8 @@ internal sealed partial class DesignParagraphTextBox : TextBox
             var end = start + node.Data.Length;
             if ( start < end )
             {
-                var ( weight, slant ) = DesignTextRenderer.InlineTypography( node, element );
-                spans.Add( new( start, end, weight, slant ) );
+                var ( weight, slant, decorations ) = DesignTextRenderer.InlineTypography( node, element );
+                spans.Add( new( start, end, weight, slant, decorations ) );
             }
             start = end;
         }
@@ -105,7 +105,8 @@ internal sealed partial class DesignParagraphPresenter : TextPresenter
             var caret = Math.Clamp( CaretIndex, 0, text.Length );
             AppendStyles( 0, caret, Foreground );
             var inline = InlineStyles.FirstOrDefault( span => span.Start < caret && caret <= span.End );
-            var composition = new GenericTextRunProperties( inline.ApplyTo( typeface ), FontSize, Avalonia.Media.TextDecorations.Underline, Foreground, fontFeatures: FontFeatures );
+            var compositionDecorations = StylePresentation.MergeDecorations( TextDecorations, inline.Decorations, Avalonia.Media.TextDecorations.Underline );
+            var composition = new GenericTextRunProperties( inline.ApplyTo( typeface ), FontSize, compositionDecorations, Foreground, fontFeatures: FontFeatures );
             styles.Add( new( caret, preedit.Length, composition ) );
             AppendStyles( caret, text.Length, Foreground, preedit.Length );
             text = text.Insert( caret, preedit );
@@ -146,7 +147,8 @@ internal sealed partial class DesignParagraphPresenter : TextPresenter
                 var last = Math.Min( end, span.End );
                 if ( first >= last )
                     continue;
-                var properties = new GenericTextRunProperties( span.ApplyTo( typeface ), FontSize, TextDecorations, brush, fontFeatures: FontFeatures );
+                var decorations = StylePresentation.MergeDecorations( TextDecorations, span.Decorations );
+                var properties = new GenericTextRunProperties( span.ApplyTo( typeface ), FontSize, decorations, brush, fontFeatures: FontFeatures );
                 styles.Add( new( first + shift, last - first, properties ) );
             }
         }

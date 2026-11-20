@@ -1,0 +1,29 @@
+namespace BookProof.Core.Markup;
+
+[ Flags ]
+public enum InlineFormat
+{
+    None = 0, Bold = 1, Italic = 2, Underline = 4, Strikethrough = 8
+}
+
+/// <summary>The semantic marks shared by source commands and native text rendering.</summary>
+public static class InlineFormats
+{
+    public static InlineFormat ForTag( string tag ) => tag switch
+    {
+        HtmlTags.Bold or HtmlTags.Strong => InlineFormat.Bold,
+        HtmlTags.Italic or HtmlTags.Emphasis => InlineFormat.Italic,
+        HtmlTags.Underline => InlineFormat.Underline,
+        HtmlTags.Strikethrough => InlineFormat.Strikethrough,
+        _ => InlineFormat.None
+    };
+
+    internal static string TagFor( InlineFormat format ) => format switch
+    {
+        InlineFormat.Bold => HtmlTags.Strong,
+        InlineFormat.Italic => HtmlTags.Emphasis,
+        InlineFormat.Underline => HtmlTags.Underline,
+        InlineFormat.Strikethrough => HtmlTags.Strikethrough,
+        _ => throw new ArgumentOutOfRangeException( nameof( format ) )
+    };
+}
