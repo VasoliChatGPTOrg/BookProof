@@ -122,6 +122,8 @@ internal sealed partial class GuiSuite
                 menu.IsSubMenuOpen = false;
                 ToolTip.SetIsOpen( tipOwner, true );
                 Dispatcher.UIThread.RunJobs();
+                WaitForUi( () => tip.IsEffectivelyVisible && tip.GetVisualDescendants().OfType<TextBlock>()
+                    .Any( text => text.Text == UiText.SearchCommands && ActualOpacity( text ) == 1 ) );
                 Surface( "tooltip", tip );
                 ToolTip.SetIsOpen( tipOwner, false );
                 foreach ( var state in new[] { ":pointerover", ":pressed" } )
@@ -232,10 +234,13 @@ internal sealed partial class GuiSuite
     /// <summary>Book pages and source editors show author content or are covered by the source palette checks.</summary>
     private static bool IsBookContent( Visual visual ) => visual is BookProof.App.Documents.DocumentFlowPanel or AvaloniaEdit.TextEditor or Image;
 
+    private static double ActualOpacity( Visual visual ) => new[] { visual }.Concat( visual.GetVisualAncestors() )
+        .Aggregate( 1d, ( product, item ) => product * item.Opacity );
+
     private static string? ContrastFailure( Visual visual, Color foreground, double minimum, string content )
     {
         var background = ActualBackground( visual );
-        var opacity = new[] { visual }.Concat( visual.GetVisualAncestors() ).Aggregate( 1d, ( product, item ) => product * item.Opacity );
+        var opacity = ActualOpacity( visual );
         if ( opacity <= 0 )
             return null;
         var shown = Blend( foreground, background, foreground.A / 255d * opacity );
