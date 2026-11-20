@@ -12,7 +12,7 @@ internal sealed partial class CoreSuite
                 var end = source.IndexOf( ">C</a>", StringComparison.Ordinal ) + 2;
                 var applied = SourceInlineFormatting.Toggle( source, end, start, format );
                 Check( applied.Anchor > applied.Active, "Formatting reversed the source selection" );
-                var xml = XDocument.Parse( applied.Text );
+                var xml = XDocument.Parse( applied.Text, LoadOptions.PreserveWhitespace );
                 var paragraph = xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "p" );
                 var text = paragraph.DescendantNodes().OfType<XText>().Where( node => node.Value.Trim().Length > 0 ).ToArray();
                 Check( text.Where( node => node.Value is "A&😀" or "B" or "C" ).All( node => node.Ancestors().Any( element => InlineFormats.ForTag( element.Name.LocalName ) == format ) ) );
@@ -21,7 +21,7 @@ internal sealed partial class CoreSuite
                 Check( applied.Text.Contains( "<p id='n' data-keep='exact'>Untouched</p>", StringComparison.Ordinal ) );
 
                 var removed = SourceInlineFormatting.Toggle( applied.Text, applied.Anchor, applied.Active, format );
-                xml = XDocument.Parse( removed.Text );
+                xml = XDocument.Parse( removed.Text, LoadOptions.PreserveWhitespace );
                 paragraph = xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "p" );
                 Check( !paragraph.Descendants().Any( element => InlineFormats.ForTag( element.Name.LocalName ) == format ) );
                 Check( xml.Descendants().Count( element => ( string? ) element.Attribute( "id" ) == "mark" ) == 1 );
@@ -39,7 +39,7 @@ internal sealed partial class CoreSuite
                 var start = source.IndexOf( "abc", StringComparison.Ordinal ) + 1;
                 var end = source.IndexOf( "de</small>", StringComparison.Ordinal ) + 1;
                 var result = SourceInlineFormatting.Toggle( source, start, end, format );
-                var xml = XDocument.Parse( result.Text );
+                var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
                 var expected = new Dictionary<char, bool>
                 {
                     [ 'a' ] = true,
@@ -74,7 +74,7 @@ internal sealed partial class CoreSuite
             var result = SourceInlineFormatting.Toggle( source, source.IndexOf( "First", StringComparison.Ordinal ), source.IndexOf( "Second", StringComparison.Ordinal ) + 6, InlineFormat.Bold );
             session.UpdateDraft( buffer, result.Text );
             Check( buffer.Error is null && buffer.Modified && book.GetDocumentSource( buffer.Path ) == source );
-            var xml = XDocument.Parse( result.Text );
+            var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
             Check( xml.Descendants( XName.Get( "strong", "http://www.w3.org/1999/xhtml" ) ).Count() == 2 );
             Check( result.Text.Contains( "<!-- exact -->", StringComparison.Ordinal ) );
             Check( session.UndoDraft( buffer ) && buffer.Draft == source );
