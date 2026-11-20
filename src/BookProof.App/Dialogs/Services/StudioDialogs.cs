@@ -23,6 +23,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 
+    public Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath ) => new PendingDraftsDialog( changes, activePath ).ShowDialog<PendingDraftChoice?>( owner );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );
 

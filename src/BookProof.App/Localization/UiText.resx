@@ -4029,7 +4029,7 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
     <value>draft with syntax errors</value>
   </data>
   <data name="HistoryCleanSource" xml:space="preserve">
-    <value>unchanged source</value>
+    <value>no pending draft</value>
   </data>
   <data name="HistoryStepAvailable" xml:space="preserve">
     <value>available</value>
@@ -4057,5 +4057,38 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="HistoryContextChanged" xml:space="preserve">
     <value>History changed while its overview was open. Reopen it before choosing a step.</value>
+  </data>
+  <data name="PendingDrafts" xml:space="preserve">
+    <value>Pending drafts</value>
+  </data>
+  <data name="PendingDraftRow" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="DraftWithoutSyntaxErrors" xml:space="preserve">
+    <value>no syntax errors</value>
+  </data>
+  <data name="DraftWithSyntaxErrors" xml:space="preserve">
+    <value>syntax errors</value>
+  </data>
+  <data name="OpenSelectedDraft" xml:space="preserve">
+    <value>Open selected draft</value>
+  </data>
+  <data name="DraftAndProjectStateHelp" xml:space="preserve">
+    <value>A draft marker means source edits are not yet applied. Apply commits every pending Revision draft, including CSS and inactive tabs, after validation. Save writes the project; Export writes a Revision copy. Applying a draft does not save the project.</value>
+  </data>
+  <data name="PendingDraftSummary" xml:space="preserve">
+    <value>{0} pending drafts · {1} with syntax errors</value>
+  </data>
+  <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
+    <value>No syntax errors detected. This draft still needs Apply and the active validation profile must permit it.</value>
+  </data>
+  <data name="NoPendingDrafts" xml:space="preserve">
+    <value>No pending drafts. Committed project changes may still need Save.</value>
+  </data>
+  <data name="PendingDraftListChanged" xml:space="preserve">
+    <value>Drafts changed while the list was open. Reopen it before choosing an action.</value>
+  </data>
+  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
+    <value>The project has {0} pending drafts, including {1} with syntax errors. Open Pending drafts to inspect or navigate them. Apply confirms source changes; Save writes the project.</value>
   </data>
 </root>

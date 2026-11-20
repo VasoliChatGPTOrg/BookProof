@@ -101,6 +101,7 @@ public sealed partial class StudioWindow
             Cmd( "format-source", UiText.FormatSource, "format-source" ),
             Cmd( "clean-html", UiText.CleanHTML, "clean-html" ),
             Cmd( "apply-drafts", UiText.ApplyDrafts, "accept" ),
+            Cmd( "drafts", UiText.PendingDrafts, "document" ),
             Cmd( "discard-draft", UiText.DiscardDraft, "restore" ) ),
         Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ),
         Group( UiText.Proofing,

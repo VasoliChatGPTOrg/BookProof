@@ -29,6 +29,7 @@ internal sealed partial class CoreSuite
         await CharacterFormatting();
         await TypographyEditing();
         await TransactionalHistory();
+        await PendingChangeStates();
         await Persistence();
         await Recovery();
         await ProfileChanges();

@@ -23,8 +23,9 @@ public sealed partial class EditingSession
         HistoryCount,
         HistoryBytes,
         TrimmedHistoryCount,
-        [ .. Buffers.Where( buffer => !buffer.ReadOnly ).Select( buffer => new DraftHistoryStatus(
-            buffer.Path, buffer.Modified, buffer.Error is null, buffer.CanUndo, buffer.CanRedo ) ) ] );
+        [ .. Buffers
+            .Where( buffer => !buffer.ReadOnly )
+            .Select( buffer => buffer.CaptureEditState() ) ] );
 
     /// <summary>Steps the active source's shared draft history, or one committed Revision transaction when all drafts are resolved.</summary>
     public async Task<HistoryStep> StepHistoryAsync( SourceBuffer? active, bool redo, CancellationToken ct = default )

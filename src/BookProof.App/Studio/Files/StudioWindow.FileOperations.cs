@@ -96,6 +96,10 @@ public sealed partial class StudioWindow
         UpdateZoomStatus();
         UpdateHistoryCommands();
         UpdateContentCommands();
+        foreach ( var control in Commands.GetValueOrDefault( "drafts" ) ?? [] )
+        {
+            control.IsEnabled = PendingDraftsUnavailable() is null;
+        }
         UpdateReportCommand();
         var saveFailure = _fileWrites.FailureFor( FileWrite.Project );
         var dirty = Session.Dirty || Session.HasDrafts;
@@ -108,8 +112,12 @@ public sealed partial class StudioWindow
             Announcer.Announce( AnnouncementTopic.Save, UiText.SaveFailed );
         }
 
-        ToolTip.SetTip( SaveLabel, saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )
-            : dirty ? UiText.ProjectUnsavedHelp : UiText.ProjectSavedHelp ) );
+        var changes = Session.CaptureChanges();
+        var saveHelp = saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )
+            : changes.Drafts.Length > 0 ? UiText.Format( UiText.ProjectHasPendingDraftsHelp, changes.Drafts.Length, changes.InvalidDrafts )
+            : dirty ? UiText.ProjectUnsavedHelp : UiText.ProjectSavedHelp );
+        ToolTip.SetTip( SaveLabel, saveHelp );
+        Avalonia.Automation.AutomationProperties.SetHelpText( SaveLabel, saveHelp );
         UpdateWriteButtons( "save", FileWrite.Project,
             UiText.Save, UiText.Saving, UiText.RetryProjectSave,
             compatibilityCopy ? UiText.CompatibilitySaveHelp : UiText.ProjectSaveHelp );

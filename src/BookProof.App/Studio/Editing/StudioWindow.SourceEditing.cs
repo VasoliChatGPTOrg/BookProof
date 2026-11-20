@@ -420,11 +420,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "source-replace", () => FindSourceAsync( true ), () => SourceNavigationUnavailable( "source-replace" ) );
         _commandRouter.Register( "source-complete", CompleteSourceAsync, () => SourceStructureUnavailable( false ) );
         _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );
-        _commandRouter.Register( FileCommandRules.Apply, async () =>
-        {
-            await Session.ApplyDraftsAsync();
-            await RefreshLiveAsync();
-        }, () => FileCommandUnavailable( FileCommandRules.Apply ) );
+        _commandRouter.Register( FileCommandRules.Apply, ApplySourceDraftsAsync, () => FileCommandUnavailable( FileCommandRules.Apply ) );
         _commandRouter.Register( "discard-draft",
             async () =>
         {

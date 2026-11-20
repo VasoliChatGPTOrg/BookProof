@@ -4029,7 +4029,7 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
     <value>draft sa sintaksnim greškama</value>
   </data>
   <data name="HistoryCleanSource" xml:space="preserve">
-    <value>nepromenjen izvor</value>
+    <value>bez nepotvrđenog drafta</value>
   </data>
   <data name="HistoryStepAvailable" xml:space="preserve">
     <value>dostupno</value>
@@ -4057,5 +4057,38 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="HistoryContextChanged" xml:space="preserve">
     <value>Istorija je promenjena dok je pregled bio otvoren. Otvorite ga ponovo pre izbora koraka.</value>
+  </data>
+  <data name="PendingDrafts" xml:space="preserve">
+    <value>Nepotvrđeni draftovi</value>
+  </data>
+  <data name="PendingDraftRow" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="DraftWithoutSyntaxErrors" xml:space="preserve">
+    <value>bez sintaksnih grešaka</value>
+  </data>
+  <data name="DraftWithSyntaxErrors" xml:space="preserve">
+    <value>sintaksne greške</value>
+  </data>
+  <data name="OpenSelectedDraft" xml:space="preserve">
+    <value>Otvori izabrani draft</value>
+  </data>
+  <data name="DraftAndProjectStateHelp" xml:space="preserve">
+    <value>Oznaka drafta znači da izmene izvora još nisu potvrđene. Primena posle validacije potvrđuje sve draftove revizije, uključujući CSS i neaktivne tabove. Save čuva projekat; Export zapisuje kopiju revizije. Primena drafta ne čuva projekat.</value>
+  </data>
+  <data name="PendingDraftSummary" xml:space="preserve">
+    <value>Nepotvrđenih draftova: {0} · sa sintaksnim greškama: {1}</value>
+  </data>
+  <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
+    <value>Nema otkrivenih sintaksnih grešaka. Ovaj draft i dalje zahteva primenu i mora biti dozvoljen aktivnim profilom validacije.</value>
+  </data>
+  <data name="NoPendingDrafts" xml:space="preserve">
+    <value>Nema nepotvrđenih draftova. Potvrđene izmene projekta i dalje mogu zahtevati čuvanje.</value>
+  </data>
+  <data name="PendingDraftListChanged" xml:space="preserve">
+    <value>Draftovi su promenjeni dok je spisak bio otvoren. Otvorite ga ponovo pre izbora radnje.</value>
+  </data>
+  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
+    <value>Projekat ima {0} nepotvrđenih draftova, od kojih {1} ima sintaksne greške. Otvorite Nepotvrđene draftove za pregled ili navigaciju. Primena potvrđuje izmene izvora; čuvanje zapisuje projekat.</value>
   </data>
 </root>

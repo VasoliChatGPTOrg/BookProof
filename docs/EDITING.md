@@ -193,6 +193,20 @@ a structural operation keeps the preceding draft commit as its own checkpoint.
 Corrections, replacement, styles and structural transactions retain atomic
 Undo/Redo snapshots; a new committed branch clears Redo.
 
+EPUB > Pending drafts lists every unapplied Revision buffer, including CSS and
+inactive resources. Each row reports syntax status and its diagnostic location;
+Open selected draft navigates to the current error in Code or restores that
+source's Code view. Apply all uses the same validation and transaction as the
+existing Apply command. A changed list must be reopened before an action runs.
+
+The draft dot and the pane's Draft/Invalid draft label describe edits that have
+not reached the committed Revision. Applying them clears those markers and
+creates a shared history checkpoint. The project remains Unsaved until Save
+writes its current version; Export writes a Revision copy separately. The save
+indicator's accessible help reports pending and invalid counts. The history
+overview calls a clean buffer "no pending draft", which does not claim that
+the project has been saved. Source-state snapshots are shared by both overviews.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

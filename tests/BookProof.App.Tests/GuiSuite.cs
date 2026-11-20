@@ -74,6 +74,7 @@ internal sealed partial class GuiSuite : IDisposable
         TypographyEditing();
         EditingGuides();
         TransactionalHistory();
+        PendingChangeStates();
         FindAndHistory();
         Docking();
         IdentityAndLayouts();

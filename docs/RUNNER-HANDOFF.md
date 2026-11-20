@@ -24,6 +24,9 @@ XHTML namespace aliases use their declared local profile names.
 EDIT-16 (#26), assigned to `VasoliChatGPT`, centralizes history scope/stepping,
 connects the History overview and makes source context menus offer committed
 Revision steps. Three Core and five GUI regressions await GitHub verification.
+EDIT-17 (#27), assigned to `VasoliChatGPT`, adds the pending-draft overview,
+shared source-state snapshots and consistent draft/header/save help, with two
+Core and five GUI regressions awaiting GitHub verification.
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-06 (#53), THEME-10 (#54), THEME-11 (#55) and QUALITY-01 (#57) were reopened because
