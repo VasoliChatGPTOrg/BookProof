@@ -9,6 +9,9 @@ public sealed partial class StudioWindow
 
     private sealed record InlineSelection( SourceSnapshot Source, SourceSelection Range, DocumentSelection? Design );
 
+    private Control InlineFormattingControls() => Row( InlineCommandIds.Select( id =>
+        IconCommand( id, StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Title, id ) ).ToArray() );
+
     private bool InlineUsesCode => State.Editor == EditorView.Code ||
         State.Editor == EditorView.Split && State.ActivePath is { } path && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
 

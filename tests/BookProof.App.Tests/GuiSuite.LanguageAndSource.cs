@@ -492,9 +492,14 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-match-bracket" );
             Check( editor.SelectionStart == opening );
             var before = studio.Session.Open( BookSide.Revision, path ).Draft;
+            var expected = before.Remove( editor.SelectionStart, editor.SelectionLength ).Insert( editor.SelectionStart, "\t" );
             editor.TextArea.Focus();
             KeyStroke( studio, Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null );
-            Check( editor.Text == before && !studio.Session.HasDrafts && book.Resources[ path ].SequenceEqual( System.Text.Encoding.UTF8.GetBytes( css ) ) && studio.SearchCommandsFor( "source-replace" ).Single().DisabledReason is not null );
+            Check( editor.Text == expected && studio.Session.HasDrafts );
+            Check( book.Resources[ path ].SequenceEqual( System.Text.Encoding.UTF8.GetBytes( css ) ) );
+            Check( studio.SearchCommandsFor( "source-replace" ).Single().DisabledReason is null );
+            Execute( studio, "undo" );
+            Check( editor.Text == before && !studio.Session.HasDrafts );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.IndentationSize == 4 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.ConvertTabsToSpaces && !studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFolding );

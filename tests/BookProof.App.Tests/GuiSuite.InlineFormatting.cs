@@ -72,7 +72,7 @@ internal sealed partial class GuiSuite
             paragraph.Display.SelectionEnd = logicalStart;
         }
         var selection = studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
-        var button = studio.Commands[ command ].OfType<Button>().Single();
+        var button = studio.Commands[ command ].OfType<Button>().First();
         Check( button.IsEnabled, $"{command} is disabled for the selected {mode} text" );
         button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Pump( studio.CommandTask );

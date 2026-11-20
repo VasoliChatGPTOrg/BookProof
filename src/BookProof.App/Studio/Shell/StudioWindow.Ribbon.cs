@@ -70,10 +70,7 @@ public sealed partial class StudioWindow
                 Children =
                 {
                     Row( Choice( UiText.Font, "Georgia", UiText.SerifFontFamily, UiText.SansFontFamily ), Choice( UiText.FontSize, "12", "14", "16" ) ),
-                    Row( IconCommand( "bold", UiText.Bold, "bold" ),
-                        IconCommand( "italic", UiText.Italic, "italic" ),
-                        IconCommand( "underline", UiText.Underline, "underline" ),
-                        IconCommand( "strikethrough", UiText.Strikethrough, "strikethrough" ) )
+                    InlineFormattingControls()
                 }
             } ),
         Group( UiText.Paragraph,
