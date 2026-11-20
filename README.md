@@ -1,9 +1,35 @@
 # BookProof
 
-BookProof is a desktop EPUB editor for Windows, Linux and macOS. Open a book to
-edit its text, markup and styles, inspect its structure, validate it and export
-a new EPUB. All book processing stays on your computer. The optional Compare
-ribbon adds a reference book and its scanned PDF for OCR proofreading.
+BookProof is a desktop EPUB editor for Windows, Linux and macOS. Its primary
+workspace is a complete book editor: edit text and markup in Design, Code or
+Split view; work across an EPUB's chapters as a continuous document; manage
+styles, book structure, resources and metadata; navigate and search; validate
+the result; and save projects or export edited EPUBs. All book processing
+stays on your computer. Comparison and OCR proofing are integrated features
+of the editor, not prerequisites for using it.
+
+## OCR-to-EPUB reconstruction and verification
+
+One supported use case is a human-reviewed pipeline from scanned books to
+finished digital editions. An original scan/PDF is processed with OCR, producing
+HTML text. A first correction pass addresses uncertain OCR recognition, but
+the intermediate HTML can still contain serious errors, including confidently
+recognized words that make no sense in context. An AI-assisted reconstruction
+then produces the intended final EPUB, correcting such passages from context
+and rebuilding the book's structure: headings, page breaks, index and other
+semantic markup.
+
+The EPUB is the **editable target edition**, not presumed infallible merely
+because it is the intended final result. BookProof's Compare workspace lets a
+human audit changes against the OCR-corrected HTML and consult the original
+scanned PDF as evidence of what was printed. This includes both textual
+corrections and structural changes. The reviewer can inspect differences,
+navigate corresponding locations, verify them against printed pages and correct
+the EPUB; the intermediate HTML and PDF remain read-only. Difference detection,
+human verification and acceptance of a correction are distinct operations.
+Internal XHTML file boundaries must not obscure whole-book reading or semantic
+comparison. Comparing earlier OCR stages is also useful, but is not the
+application's only comparison workflow.
 
 ## Run
 
