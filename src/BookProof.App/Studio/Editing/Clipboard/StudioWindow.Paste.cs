@@ -24,7 +24,11 @@ public sealed partial class StudioWindow
             return;
         }
         var applied = await TransformContentAsync( context.Selection,
-            ( source, anchor, active, ct ) => SourcePaste.Apply( source, anchor, active, content, mode.Value, context.Profile, ct ),
+            ( source, _, _, ct ) =>
+            {
+                var range = PasteTextRange( context.Selection );
+                return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
+            },
             UiText.PasteAddedToDraft,
             Current );
         if ( applied && resumeEditing )
@@ -34,6 +38,15 @@ public sealed partial class StudioWindow
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
+
+    private static SourceSelection PasteTextRange( ContentSelection input )
+    {
+        if ( input.Source is SourceContext || input.Range.Anchor != input.Range.Active || ( input.Design?.Active ?? input.Position ) is not { } location )
+            return input.Range;
+        using var model = new DesignDocument( input.Source.Text );
+        var offset = model.SourceOffsetAtLocation( location with { SourceOffset = null }, preferPrevious: true );
+        return offset is { } caret ? new( caret, caret ) : input.Range;
+    }
 
     private void ResumePastedParagraph( SourceBuffer buffer )
     {

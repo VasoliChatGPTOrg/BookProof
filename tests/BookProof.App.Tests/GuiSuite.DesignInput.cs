@@ -92,6 +92,8 @@ internal sealed partial class GuiSuite
                 .Single( item => item.Tag is DocumentLocation { ElementId: "design-input" } );
             editor = paragraph.Editor;
             Check( editor.IsKeyboardFocusWithin && editor.Text == "Start čĐorđe и ЊегошЏ finish.", "Paste did not resume typing at the edited paragraph" );
+            var pastedStrong = XDocument.Parse( buffer.Draft ).Descendants( XName.Get( HtmlTags.Strong, XmlNamespaces.Xhtml ) ).Single();
+            Check( pastedStrong.Value == "čĐorđe и Његош", "Paste crossed the strong span and line-break boundary" );
 
             var request = new TextInputMethodClientRequestedEventArgs
             {
