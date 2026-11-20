@@ -81,7 +81,7 @@ public static class BookStyles
 
     public static IReadOnlyList<NamedStyle> Catalog( Book book )
     {
-        var managed = ReadManaged( book ).Styles;
+        var managed = ReadCatalog( book );
         var result = Defaults.Select( s => managed.FirstOrDefault( m => m.Id == s.Id ) ?? Copy( s ) ).ToList();
         result.AddRange( managed.Where( s => result.All( r => r.Id != s.Id ) ) );
         var classes = book.AllDocuments
@@ -321,7 +321,20 @@ public static class BookStyles
         return paragraph;
     }
 
-    private static ( string? Path, List<NamedStyle> Styles ) ReadManaged( Book book )
+    private static List<NamedStyle> ReadCatalog( Book book )
+    {
+        try
+        {
+            return ReadManaged( book, requireUnchanged: false ).Styles;
+        }
+        catch ( InvalidDataException )
+        {
+            // Raw CSS remains usable when its optional named-style metadata needs repair.
+            return [];
+        }
+    }
+
+    private static ( string? Path, List<NamedStyle> Styles ) ReadManaged( Book book, bool requireUnchanged = true )
     {
         foreach ( var ( path, bytes ) in book.StylesheetPaths.Select( path => ( path, book.Resources[ path ] ) ) )
         {
@@ -346,7 +359,7 @@ public static class BookStyles
                 throw new InvalidDataException( ErrorText.Format( ErrorText.TheNamedStylesCatalogIsDamaged, path ), ex );
             }
             styles = styles.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
-            if ( styles.Select( s => s.Id ).Distinct().Count() != styles.Count || styles.Select( s => s.ClassName ).Distinct().Count() != styles.Count || css != Serialize( styles, legacy ) )
+            if ( styles.Select( s => s.Id ).Distinct().Count() != styles.Count || styles.Select( s => s.ClassName ).Distinct().Count() != styles.Count || requireUnchanged && css != Serialize( styles, legacy ) )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle, path ) );
             }

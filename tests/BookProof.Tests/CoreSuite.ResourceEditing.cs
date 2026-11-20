@@ -133,7 +133,7 @@ internal sealed partial class CoreSuite
             Check( session.UndoDraft( css ) && css.Draft == css.Baseline );
             Check( session.Open( BookSide.Original, css.Path ).ReadOnly );
             Check( session.Open( BookSide.Original, "book.opf" ).ReadOnly );
-            Check( session.Open( BookSide.Revision, "asset.bin" ).ReadOnly );
+            Check( !session.CanEditSource( BookSide.Revision, "asset.bin" ) );
         } );
     }
 

@@ -49,7 +49,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-design" );
             studio.UpdateLayout();
             Check( studio.Views[ BookSide.Revision ].DesignBlocks.Select( item => item.Value ).OfType<EditableDesignParagraph>()
-                .Any( paragraph => paragraph.Display.FontSize == 27 ), "Applied CSS did not reach the normal Design view" );
+                .Any( paragraph => paragraph.Display.FontSize == 27 ),
+                "Applied CSS did not reach the normal Design view" );
             Execute( studio, "undo" );
             Check( studio.Session.Project.After!.Title == book.Title && buffer.Draft == originalCss );
             Execute( studio, "redo" );

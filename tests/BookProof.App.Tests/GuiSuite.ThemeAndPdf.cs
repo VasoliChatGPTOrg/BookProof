@@ -63,7 +63,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, cssPath );
             Execute( studio, "view-code" );
             var css = studio.Views[ BookSide.Revision ].Editors[ cssPath ];
-            Check( css.IsReadOnly && css.SyntaxHighlighting.Name == "CSS" );
+            Check( !css.IsReadOnly && css.SyntaxHighlighting.Name == "CSS" );
             foreach ( var theme in new[] { "theme-dark", "theme-light" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );

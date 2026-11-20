@@ -634,7 +634,7 @@ internal sealed partial class CoreSuite
             {
                 After = book
             } );
-            Check( session.Open( BookSide.Revision, "OPS/strange-style" ).ReadOnly );
+            Check( !session.Open( BookSide.Revision, "OPS/strange-style" ).ReadOnly );
             var before = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             book.GetResourceCatalog();
             Check( before.All( r => r.Value.SequenceEqual( book.Resources[ r.Key ] ) ) );

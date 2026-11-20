@@ -450,7 +450,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "theme-light" );
             studio.CloseTestSession();
         } );
-        Test( "Source layout CSS folds and keyboard bracket navigation work in read-only resources with independent preferences",
+        Test( "Source layout CSS folds and keyboard bracket navigation retain editable resource preferences",
             () =>
         {
             var seed = new EditingSession( new ReviewProject
@@ -481,7 +481,7 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
             var features = studio.SourceFeatures[ editor ];
             Pump( features.UpdateNow() );
-            Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Count() == 2 && editor.IsReadOnly && editor.Options.IndentationSize == 8 && !editor.Options.ConvertTabsToSpaces );
+            Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Count() == 2 && !editor.IsReadOnly && editor.Options.IndentationSize == 8 && !editor.Options.ConvertTabsToSpaces );
             var opening = css.IndexOf( "calc(", StringComparison.Ordinal ) + 4;
             editor.Select( opening, 0 );
             editor.TextArea.Focus();
