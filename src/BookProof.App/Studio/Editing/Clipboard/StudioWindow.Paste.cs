@@ -8,6 +8,7 @@ public sealed partial class StudioWindow
     private Task PasteContentAsync() => RunContentDialogAsync( "paste",
         async ( context, work ) =>
     {
+        var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
         var content = await ClipboardService.ReadAsync( this, work.Token );
         if ( !Current() )
             return;
@@ -22,13 +23,26 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.PasteContextChanged;
             return;
         }
-        await TransformContentAsync( context.Selection,
+        var applied = await TransformContentAsync( context.Selection,
             ( source, anchor, active, ct ) => SourcePaste.Apply( source, anchor, active, content, mode.Value, context.Profile, ct ),
             UiText.PasteAddedToDraft,
             Current );
+        if ( applied && resumeEditing )
+        {
+            ResumePastedParagraph( context.Selection.Source.Buffer );
+        }
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
+
+    private void ResumePastedParagraph( SourceBuffer buffer )
+    {
+        var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
+        if ( selection?.Active.BlockIndex is not { } index || selection.Anchor.BlockIndex != index ||
+            !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var control ) || control is not EditableDesignParagraph paragraph )
+            return;
+        paragraph.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset );
+    }
 
     private void RegisterPasteCommands() => _commandRouter.Register( "paste", PasteContentAsync, ContentEditingUnavailable );
 

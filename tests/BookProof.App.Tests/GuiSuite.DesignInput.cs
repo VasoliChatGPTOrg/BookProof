@@ -84,8 +84,14 @@ internal sealed partial class GuiSuite
             Check( cut.GetAwaiter().GetResult() == "ćžšđЉЊЋ", "Cut lost part of the selected Unicode text" );
 
             Pump( clipboard.SetTextAsync( "Đorđe и Његош" ) );
+            ( ( ScriptedClipboard ) studio.ClipboardService ).Read = () => new WorkspaceClipboard().ReadAsync( studio, CancellationToken.None );
+            studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
             KeyStroke( studio, Key.V, RawInputModifiers.Control, PhysicalKey.V, "v" );
-            WaitForUi( () => editor.Text == "Start čĐorđe и ЊегошЏ finish." );
+            Pump( studio.CommandTask );
+            paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
+                .Single( item => item.Tag is DocumentLocation { ElementId: "design-input" } );
+            editor = paragraph.Editor;
+            Check( editor.IsKeyboardFocusWithin && editor.Text == "Start čĐorđe и ЊегошЏ finish.", "Paste did not resume typing at the edited paragraph" );
 
             var request = new TextInputMethodClientRequestedEventArgs
             {

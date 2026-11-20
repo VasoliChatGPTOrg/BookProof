@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
     private Task TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
         => TransformContentAsync( CaptureContentSelection(), transform, status );
 
-    private async Task TransformContentAsync( ContentSelection input, Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status, Func<bool>? stillCurrent = null )
+    private async Task<bool> TransformContentAsync( ContentSelection input, Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status, Func<bool>? stillCurrent = null )
     {
         using var work = _sourceWork.Begin();
         SourceStructureResult result;
@@ -84,14 +84,15 @@ public sealed partial class StudioWindow
         }
         catch ( OperationCanceledException ) when ( work.Token.IsCancellationRequested )
         {
-            return;
+            return false;
         }
         if ( !work.IsCurrent || !CurrentContentSelection( input ) || stillCurrent?.Invoke() == false )
-            return;
+            return false;
         if ( !await ApplyContentResultAsync( input, result ) )
-            return;
+            return false;
         GlobalStatus.Text = status;
         UpdateDocumentStatus();
+        return true;
     }
 
     private async Task<bool> ApplyContentResultAsync( ContentSelection input, SourceStructureResult result )
