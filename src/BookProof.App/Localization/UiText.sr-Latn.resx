@@ -141,6 +141,9 @@
   <data name="Before2" xml:space="preserve">
     <value>Pre · {0}</value>
   </data>
+  <data name="BeforeApplyingFragment" xml:space="preserve">
+    <value>primene.</value>
+  </data>
   <data name="BeforeExportingFragment" xml:space="preserve">
     <value>izvoza.</value>
   </data>

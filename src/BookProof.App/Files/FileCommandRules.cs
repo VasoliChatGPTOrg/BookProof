@@ -1,11 +1,14 @@
 namespace BookProof.App.Files;
 
 /// <summary>
-/// Why Save, Export or the validation report cannot run now. A running write blocks every file command, invalid
-/// drafts block saving and exporting, and only committed validation results can block an export.
+/// Why Apply drafts, Save, Export or the validation report cannot run now. Apply, Save and Export commit the same
+/// drafts: every modified buffer, whether its document tab is active, inactive or a stylesheet. A running write
+/// blocks every file command, an invalid draft anywhere blocks all three by name, and only committed validation
+/// results can block an export.
 /// </summary>
 internal static class FileCommandRules
 {
+    internal const string Apply = "apply-drafts";
     internal const string Save = "save";
     internal const string Export = "export";
 
@@ -14,12 +17,19 @@ internal static class FileCommandRules
         if ( WriteInProgress( active ) is { } writing )
             return writing;
         var project = session.Project;
-        if ( command == Export && project.After is not { IsEpub: true } )
+        if ( command == Apply && !session.HasDrafts )
+            return UiText.ThereAreNoModifiedDrafts;
+        if ( command is Apply or Export && project.After is not { IsEpub: true } )
             return UiText.OpenARevisionEPUBFirst;
         if ( command == Save && project.Before is null && project.After is null && project.PdfContent.IsDefault )
             return UiText.OpenABookOrSourcePDFBeforeSavingA;
         if ( session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
-            return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, command == Save ? UiText.BeforeSavingFragment : UiText.BeforeExportingFragment );
+            return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, command switch
+            {
+                Save => UiText.BeforeSavingFragment,
+                Export => UiText.BeforeExportingFragment,
+                _ => UiText.BeforeApplyingFragment
+            } );
         if ( command == Export && !session.HasDrafts && validation.Failure is not null )
             return UiText.Format( UiText.ValidationExportRetryRequired, validation.Failure );
         if ( command == Export && !session.HasDrafts && validation.BlocksExport( project.Profile ) )
