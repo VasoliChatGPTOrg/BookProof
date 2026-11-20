@@ -1,0 +1,160 @@
+using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Primitives;
+using Avalonia.Media;
+
+internal sealed partial class GuiSuite
+{
+    private const double MinimumTextContrast = 4.5;
+    private const double MinimumLargeTextContrast = 3;
+    private const double MinimumGraphicContrast = 3;
+
+    // Disabled controls are exempt from the text and graphic minimums, as in WCAG 1.4.3 and 1.4.11, but must stay visible.
+    private const double MinimumDisabledContrast = 1.4;
+    private const double LargeTextSize = 24;
+    private const double LargeBoldTextSize = 18.66;
+    private const int ReportedContrastFailures = 30;
+
+    private void ContrastChecks()
+    {
+        Test( "Visible text keeps 4.5:1 and icons and focus 3:1 against their actual backgrounds in Light and Dark while disabled controls stay visible",
+            () =>
+        {
+            var requested = Application.Current!.RequestedThemeVariant;
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            foreach ( var theme in new[] { "theme-light", "theme-dark" } )
+            {
+                foreach ( var mode in new[] { "mode-edit", "mode-compare" } )
+                {
+                    Execute( studio, theme, mode );
+                    studio.UpdateLayout();
+                    var failures = ContrastFailures( studio ).Distinct().ToArray();
+                    Check( failures.Length == 0, $"{theme} {mode}: {failures.Length} low-contrast elements: " + string.Join( "; ", failures.Take( ReportedContrastFailures ) ) );
+                }
+
+                Execute( studio, "mode-edit" );
+                var tab = studio.DocumentTabs.GetVisualDescendants().OfType<TabItem>().First( item => item.IsEffectivelyVisible );
+                tab.Focus( NavigationMethod.Tab );
+                studio.UpdateLayout();
+                var outline = tab.GetVisualDescendants().OfType<Border>().Single( border => border.Name == "FocusOutline" );
+                Check( outline.IsEffectivelyVisible && outline.BorderBrush is ISolidColorBrush focus
+                    && Contrast( focus.Color, ActualBackground( tab ) ) >= MinimumGraphicContrast, $"{theme}: the keyboard focus outline is not visible enough" );
+            }
+            studio.CloseTestSession();
+            Application.Current.RequestedThemeVariant = requested;
+        } );
+    }
+
+    /// <summary>Visible interface text, text runs and icons whose contrast with their actual background is below the minimum.</summary>
+    private static IEnumerable<string> ContrastFailures( Visual root )
+    {
+        foreach ( var visual in root.GetVisualDescendants() )
+        {
+            if ( !visual.IsEffectivelyVisible || visual.Bounds.Width < 1 || visual.Bounds.Height < 1 || visual.GetVisualAncestors().Any( IsBookContent ) )
+                continue;
+            var enabled = visual is not InputElement input || input.IsEffectivelyEnabled;
+            if ( visual is TextBlock text )
+            {
+                foreach ( var failure in TextContrastFailures( text, enabled ) )
+                {
+                    yield return failure;
+                }
+            }
+            else if ( visual is Avalonia.Controls.Shapes.Path { Stroke: ISolidColorBrush stroke } icon && icon.Classes.Contains( "studio-icon" ) &&
+                ContrastFailure( icon, stroke.Color, enabled ? MinimumGraphicContrast : MinimumDisabledContrast, "icon" ) is { } iconFailure )
+            {
+                yield return iconFailure;
+            }
+        }
+    }
+
+    private static IEnumerable<string> TextContrastFailures( TextBlock text, bool enabled )
+    {
+        var content = text.Text ?? text.Inlines?.Text;
+        if ( string.IsNullOrWhiteSpace( content ) )
+            yield break;
+        var large = text.FontSize >= LargeTextSize || text.FontSize >= LargeBoldTextSize && text.FontWeight >= FontWeight.Bold;
+        var minimum = !enabled ? MinimumDisabledContrast : large ? MinimumLargeTextContrast : MinimumTextContrast;
+        if ( text.Foreground is ISolidColorBrush foreground && ContrastFailure( text, foreground.Color, minimum, content ) is { } failure )
+        {
+            yield return failure;
+        }
+
+        foreach ( var run in text.Inlines?.OfType<Run>() ?? [] )
+        {
+            if ( run.Foreground is ISolidColorBrush color && !string.IsNullOrWhiteSpace( run.Text ) && ContrastFailure( text, color.Color, minimum, run.Text ) is { } runFailure )
+            {
+                yield return runFailure;
+            }
+        }
+    }
+
+    /// <summary>Book pages and source editors show author content or are covered by the source palette checks.</summary>
+    private static bool IsBookContent( Visual visual ) => visual is BookProof.App.Documents.DocumentFlowPanel or AvaloniaEdit.TextEditor or Image;
+
+    private static string? ContrastFailure( Visual visual, Color foreground, double minimum, string content )
+    {
+        var background = ActualBackground( visual );
+        var opacity = new[] { visual }.Concat( visual.GetVisualAncestors() ).Aggregate( 1d, ( product, item ) => product * item.Opacity );
+        var shown = Blend( foreground, background, foreground.A / 255d * opacity );
+        var ratio = Contrast( shown, background );
+        if ( ratio >= minimum )
+            return null;
+        var name = string.IsNullOrEmpty( visual.Name ) ? visual.GetType().Name : visual.Name;
+        var excerpt = content.Length > 24 ? content[ .. 24 ] + "…" : content;
+        return $"{name} \"{excerpt}\" {shown} on {background} = {ratio:0.00}";
+    }
+
+    /// <summary>The opaque color behind a visual: its own and its ancestors' backgrounds composited up to the first opaque one.</summary>
+    private static Color ActualBackground( Visual visual )
+    {
+        var layers = new List<Color>();
+        foreach ( var element in new[] { visual }.Concat( visual.GetVisualAncestors() ) )
+        {
+            var brush = element switch
+            {
+                Border border => border.Background,
+                Panel panel => panel.Background,
+                ContentPresenter presenter => presenter.Background,
+                TextBlock text => text.Background,
+                TemplatedControl control => control.Background,
+                _ => null
+            };
+            if ( brush is not ISolidColorBrush solid || solid.Color.A == 0 || solid.Opacity <= 0 )
+                continue;
+            var alpha = solid.Color.A / 255d * solid.Opacity;
+            layers.Add( Color.FromArgb( ( byte ) Math.Round( alpha * 255 ), solid.Color.R, solid.Color.G, solid.Color.B ) );
+            if ( alpha >= 1 )
+                break;
+        }
+
+        var result = Colors.White;
+        for ( var index = layers.Count - 1; index >= 0; index -- )
+        {
+            result = Blend( layers[ index ], result, layers[ index ].A / 255d );
+        }
+
+        return result;
+    }
+
+    private static Color Blend( Color top, Color bottom, double alpha )
+    {
+        byte Channel( byte upper, byte lower ) => ( byte ) Math.Round( upper * alpha + lower * ( 1 - alpha ) );
+        return Color.FromRgb( Channel( top.R, bottom.R ), Channel( top.G, bottom.G ), Channel( top.B, bottom.B ) );
+    }
+
+    /// <summary>The WCAG 2 contrast ratio of two opaque colors.</summary>
+    private static double Contrast( Color first, Color second )
+    {
+        static double Linear( byte value )
+        {
+            var channel = value / 255d;
+            return channel <= .04045 ? channel / 12.92 : Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
+        }
+        static double Luminance( Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
+        var a = Luminance( first );
+        var b = Luminance( second );
+        return ( Math.Max( a, b ) + .05 ) / ( Math.Min( a, b ) + .05 );
+    }
+}

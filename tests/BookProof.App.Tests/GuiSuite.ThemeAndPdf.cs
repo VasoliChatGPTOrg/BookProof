@@ -87,18 +87,6 @@ internal sealed partial class GuiSuite
                 Check( Contrast( Color( editor.Foreground ), Color( editor.SearchResultsBrush ) ) >= 4.5 && Color( editor.TextArea.Caret.CaretBrush ) == Color( editor.TextArea.CaretBrush ) );
                 Check( Contrast( Color( editor.TextArea.TextView.LinkTextForegroundBrush ), background ) >= 4.5, "Native hyperlink overlay bypassed the source palette" );
             }
-            double Contrast( Avalonia.Media.Color first, Avalonia.Media.Color second )
-            {
-                double Linear( byte value )
-                {
-                    var channel = value / 255d;
-                    return channel <= .04045 ? channel / 12.92 : Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
-                }
-                double Light( Avalonia.Media.Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
-                var a = Light( first );
-                var b = Light( second );
-                return ( Math.Max( a, b ) + .05 ) / ( Math.Min( a, b ) + .05 );
-            }
         } );
         Test( "Optional themed source overview samples large files navigates lines and persists without source mutation",
             () =>
