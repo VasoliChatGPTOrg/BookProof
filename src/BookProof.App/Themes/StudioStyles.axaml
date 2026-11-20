@@ -42,6 +42,10 @@
           <SolidColorBrush x:Key="Studio.Border">#D7DDE6</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Accent">#0057CC</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Source">#F5F7FA</SolidColorBrush>
+          <!-- Fluent text placeholders use the muted interface ink so hints keep 4.5:1. -->
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground">#5C6675</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#5C6675</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#5C6675</SolidColorBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="Studio.Editor.Background">#1F242C</SolidColorBrush>
@@ -83,8 +87,12 @@
           <SolidColorBrush x:Key="Studio.Border">#414A58</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Accent">#80B4FF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Source">#292F39</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground">#B0BAC9</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#B0BAC9</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#B0BAC9</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
+      <x:Double x:Key="TextControlPlaceholderOpacity">1</x:Double>
       <SolidColorBrush x:Key="Studio.Document.ScanPaper">#E9E4DA</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.LightPaper">#FFFFFF</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.LightInk">#202020</SolidColorBrush>

@@ -73,7 +73,10 @@ internal sealed partial class GuiSuite
     {
         var content = text.Text ?? text.Inlines?.Text;
         if ( string.IsNullOrWhiteSpace( content ) )
+        {
             yield break;
+        }
+
         var large = text.FontSize >= LargeTextSize || text.FontSize >= LargeBoldTextSize && text.FontWeight >= FontWeight.Bold;
         var minimum = !enabled ? MinimumDisabledContrast : large ? MinimumLargeTextContrast : MinimumTextContrast;
         if ( text.Foreground is ISolidColorBrush foreground && ContrastFailure( text, foreground.Color, minimum, content ) is { } failure )
