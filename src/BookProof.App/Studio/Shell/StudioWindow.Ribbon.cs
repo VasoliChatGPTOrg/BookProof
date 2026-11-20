@@ -248,7 +248,7 @@ public sealed partial class StudioWindow
         AddHandler( KeyDownEvent,
             ( _, e ) =>
         {
-            if ( e.Key != Key.F1 || !e.KeyModifiers.HasFlag( KeyModifiers.Control ) && !e.KeyModifiers.HasFlag( KeyModifiers.Meta ) )
+            if ( e.Key != Key.F1 || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
                 return;
             e.Handled = true;
             SetRibbonCollapsed( !State.RibbonCollapsed );

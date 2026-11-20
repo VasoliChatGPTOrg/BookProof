@@ -58,5 +58,35 @@ internal sealed partial class GuiSuite
             Check( Focused() is Visual back && back.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() && editor.Text == draft, "Shift+Tab did not return to the Code editor" );
             studio.CloseTestSession();
         } );
+
+        Test( "Shortcuts use the platform's command key and notation: Ctrl+ text elsewhere and ⌥⇧⌘ symbols with Cmd on macOS",
+            () =>
+        {
+            var windows = new ShortcutConvention( MacOS: false );
+            var mac = new ShortcutConvention( MacOS: true );
+            Check( windows.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) == "Ctrl+Shift+P" && windows.Describe( Key.F, ShortcutKeys.Command | ShortcutKeys.Alt ) == "Ctrl+Alt+F",
+                windows.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) );
+            Check( mac.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) == "⇧⌘P" && mac.Describe( Key.F, ShortcutKeys.Command | ShortcutKeys.Alt ) == "⌥⌘F",
+                mac.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) );
+            Check( windows.CommandSearchShortcuts == "Ctrl+Q or Ctrl+Shift+P" && mac.CommandSearchShortcuts == "⇧⌘P", windows.CommandSearchShortcuts + " / " + mac.CommandSearchShortcuts );
+            Check( windows.IsCommand( KeyModifiers.Control ) && !windows.IsCommand( KeyModifiers.Meta ) && mac.IsCommand( KeyModifiers.Meta ) && !mac.IsCommand( KeyModifiers.Control ) );
+
+            KeyEventArgs Press( Key key, KeyModifiers modifiers ) => new()
+            {
+                RoutedEvent = InputElement.KeyDownEvent,
+                Key = key,
+                KeyModifiers = modifiers
+            };
+            var native = ShortcutConvention.Current;
+            Check( CommandRouter.Shortcut( Press( Key.S, native.CommandKey ) ) == "save", "The platform command key with S does not save" );
+            Check( CommandRouter.Shortcut( Press( Key.S, native.MacOS ? KeyModifiers.Control : KeyModifiers.Meta ) ) is null, "The non-command modifier with S still runs a command" );
+            var saveShortcut = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "save" ).Shortcut!.ToString();
+            Check( saveShortcut == native.Describe( Key.S, ShortcutKeys.Command ) && !saveShortcut.Contains( '/' ), saveShortcut );
+
+            var studio = OpenStudio();
+            var search = studio.GetVisualDescendants().OfType<Control>().Single( control => control.Classes.Contains( "studio-command-search" ) );
+            Check( ToolTip.GetTip( search ) is string tip && tip.Contains( native.CommandSearchShortcuts, StringComparison.Ordinal ), $"The command search tooltip does not show {native.CommandSearchShortcuts}" );
+            studio.CloseTestSession();
+        } );
     }
 }

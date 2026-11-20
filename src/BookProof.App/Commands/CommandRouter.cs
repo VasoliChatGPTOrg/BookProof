@@ -32,18 +32,14 @@ internal sealed record CommandShortcut( Key Key, ShortcutKeys Modifiers = Shortc
         if ( key.Key != Key )
             return false;
         var modifiers = key.KeyModifiers;
-        var command = modifiers.HasFlag( KeyModifiers.Control ) || modifiers.HasFlag( KeyModifiers.Meta );
+        var command = ShortcutConvention.Current.IsCommand( modifiers );
         return command == Modifiers.HasFlag( ShortcutKeys.Command )
             && modifiers.HasFlag( KeyModifiers.Shift ) == Modifiers.HasFlag( ShortcutKeys.Shift )
             && modifiers.HasFlag( KeyModifiers.Alt ) == Modifiers.HasFlag( ShortcutKeys.Alt )
             && ( Modifiers != ShortcutKeys.None || modifiers == KeyModifiers.None );
     }
 
-    public override string ToString() =>
-        ( Modifiers.HasFlag( ShortcutKeys.Command ) ? UiText.ShortcutCommandPrefix : "" ) +
-        ( Modifiers.HasFlag( ShortcutKeys.Alt ) ? UiText.ShortcutAltPrefix : "" ) +
-        ( Modifiers.HasFlag( ShortcutKeys.Shift ) ? UiText.ShortcutShiftPrefix : "" ) +
-        Key + ( Scope == ShortcutScope.Explorer ? UiText.ShortcutInBookSuffix : "" );
+    public override string ToString() => ShortcutConvention.Current.Describe( Key, Modifiers ) + ( Scope == ShortcutScope.Explorer ? UiText.ShortcutInBookSuffix : "" );
 }
 
 internal sealed class CommandRouter( Func<string?> unavailable )
@@ -182,12 +178,12 @@ internal sealed class CommandRouter( Func<string?> unavailable )
 
     internal static string? Shortcut( KeyEventArgs key, bool source = false )
     {
-        var command = key.KeyModifiers.HasFlag( KeyModifiers.Control ) || key.KeyModifiers.HasFlag( KeyModifiers.Meta );
+        var command = ShortcutConvention.Current.IsCommand( key.KeyModifiers );
         if ( command && !key.KeyModifiers.HasFlag( KeyModifiers.Alt ) && !source )
         {
             if ( key.Key == Key.Y )
                 return "redo";
-            if ( key.Key == Key.Q && !OperatingSystem.IsMacOS() || key.Key == Key.P && key.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
+            if ( key.Key == Key.Q && !ShortcutConvention.Current.MacOS || key.Key == Key.P && key.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
                 return "command-search";
         }
         var scope = source ? ShortcutScope.Source : ShortcutScope.Workspace;

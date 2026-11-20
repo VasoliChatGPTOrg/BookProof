@@ -20,8 +20,10 @@ public sealed partial class StudioWindow
             return;
         }
         await ReplaceSourceAsync( buffer, result.Text, result.MapOffset );
-        GlobalStatus.Text = UiText.SourceTagAttributesFormattedTextWhitespacePreservedCtrlCmd;
+        GlobalStatus.Text = UiText.Format( UiText.SourceTagAttributesFormattedTextWhitespacePreserved, UndoShortcut );
     }
+
+    private static string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );
 
     private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
     {
@@ -59,7 +61,7 @@ public sealed partial class StudioWindow
             return;
         }
         await ReplaceSourceAsync( snapshot.Buffer, preview.After, preview.MapOffset );
-        GlobalStatus.Text = UiText.Format( UiText.CleanupEditsPlacedInTheActiveDraftCtrlCmd, preview.Changes.Count );
+        GlobalStatus.Text = UiText.Format( UiText.CleanupEditsPlacedInTheActiveDraft, preview.Changes.Count, UndoShortcut );
     }
 
     private async Task EditSourceStructureAsync( string command )
@@ -95,7 +97,7 @@ public sealed partial class StudioWindow
         }
         editor.Document.Replace( 0, editor.Document.TextLength, result.Text );
         new SourceSelection( result.Anchor, result.Active ).Restore( editor, true );
-        GlobalStatus.Text = UiText.SourceStructureUpdatedInTheActiveDraftCtrlCmd;
+        GlobalStatus.Text = UiText.Format( UiText.SourceStructureUpdatedInTheActiveDraft, UndoShortcut );
     }
 
     private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
@@ -193,7 +195,7 @@ public sealed partial class StudioWindow
         editor.AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
-            if ( e.Key != Key.Space || !( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) )
+            if ( e.Key != Key.Space || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
                 return;
             e.Handled = true;
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );

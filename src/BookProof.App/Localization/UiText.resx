@@ -306,8 +306,8 @@
   <data name="CleanupChangeRow" xml:space="preserve">
     <value>Source offset {0}: {1} · {2} → {3}</value>
   </data>
-  <data name="CleanupEditsPlacedInTheActiveDraftCtrlCmd" xml:space="preserve">
-    <value>{0} cleanup edits placed in the active draft · Ctrl/Cmd+Z undoes this edit</value>
+  <data name="CleanupEditsPlacedInTheActiveDraft" xml:space="preserve">
+    <value>{0} cleanup edits placed in the active draft · {1} undoes this edit</value>
   </data>
   <data name="ClearPDFReferenceRectangle" xml:space="preserve">
     <value>Clear PDF reference rectangle</value>
@@ -2079,8 +2079,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
   </data>
-  <data name="ReadOnlyOriginalSelectTextToCopyWithCtrl" xml:space="preserve">
-    <value>Read-only original · {0}. Select text to copy with Ctrl/Cmd+C or the context menu. Book content cannot be edited here.</value>
+  <data name="ReadOnlyOriginalSelectTextToCopy" xml:space="preserve">
+    <value>Read-only original · {0}. Select text to copy with {1} or the context menu. Book content cannot be edited here.</value>
   </data>
   <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
     <value>Read-only PDF page {0}. </value>
@@ -2460,8 +2460,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SearchCommands2" xml:space="preserve">
     <value>Search commands</value>
   </data>
-  <data name="SearchCommandsCtrlQOrCtrlCmdShiftP" xml:space="preserve">
-    <value>Search commands (Ctrl+Q or Ctrl/Cmd+Shift+P)</value>
+  <data name="SearchCommandsWithShortcuts" xml:space="preserve">
+    <value>Search commands ({0})</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Search failed: {0}</value>
@@ -2613,8 +2613,20 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ShortcutAltPrefix" xml:space="preserve">
     <value>Alt+</value>
   </data>
-  <data name="ShortcutCommandPrefix" xml:space="preserve">
-    <value>Ctrl/Cmd+</value>
+  <data name="ShortcutControlPrefix" xml:space="preserve">
+    <value>Ctrl+</value>
+  </data>
+  <data name="ShortcutMacCommand" xml:space="preserve">
+    <value>⌘</value>
+  </data>
+  <data name="ShortcutMacOption" xml:space="preserve">
+    <value>⌥</value>
+  </data>
+  <data name="ShortcutMacShift" xml:space="preserve">
+    <value>⇧</value>
+  </data>
+  <data name="ShortcutAlternatives" xml:space="preserve">
+    <value>{0} or {1}</value>
   </data>
   <data name="ShortcutInBookSuffix" xml:space="preserve">
     <value> in Book</value>
@@ -2828,8 +2840,8 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SourceStructureIsUnchanged" xml:space="preserve">
     <value>Source structure is unchanged</value>
   </data>
-  <data name="SourceStructureUpdatedInTheActiveDraftCtrlCmd" xml:space="preserve">
-    <value>Source structure updated in the active draft · Ctrl/Cmd+Z undoes this edit</value>
+  <data name="SourceStructureUpdatedInTheActiveDraft" xml:space="preserve">
+    <value>Source structure updated in the active draft · {0} undoes this edit</value>
   </data>
   <data name="SourceSyntaxDiagnostics" xml:space="preserve">
     <value>Source syntax diagnostics</value>
@@ -2840,8 +2852,8 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SourceTabsToSpaces" xml:space="preserve">
     <value>SourceTabsToSpaces</value>
   </data>
-  <data name="SourceTagAttributesFormattedTextWhitespacePreservedCtrlCmd" xml:space="preserve">
-    <value>Source tag attributes formatted · text whitespace preserved · Ctrl/Cmd+Z undoes this edit</value>
+  <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
+    <value>Source tag attributes formatted · text whitespace preserved · {0} undoes this edit</value>
   </data>
   <data name="SourceToggleFoldMenu" xml:space="preserve">
     <value>Toggle current fold</value>

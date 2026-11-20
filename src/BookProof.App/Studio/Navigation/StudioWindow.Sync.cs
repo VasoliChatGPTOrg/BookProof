@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
         var now = new MenuItem
         {
             Header = UiText.SyncNow,
-            InputGesture = new Avalonia.Input.KeyGesture( Avalonia.Input.Key.J, Avalonia.Input.KeyModifiers.Control | Avalonia.Input.KeyModifiers.Shift )
+            InputGesture = new Avalonia.Input.KeyGesture( Avalonia.Input.Key.J, ShortcutConvention.Current.CommandKey | Avalonia.Input.KeyModifiers.Shift )
         };
         Track( "sync-now", now );
         menu.Items.Add( now );

@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
         control.AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
-            if ( !( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.Key is not ( Key.Z or Key.Y ) )
+            if ( !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.Key is not ( Key.Z or Key.Y ) )
                 return;
             e.Handled = true;
             if ( buffer.ReadOnly )

@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
     /// <summary>Command shortcuts keep working while a floating tool window has keyboard focus.</summary>
     private async Task ExecuteFloatingShortcutAsync( KeyEventArgs e )
     {
-        if ( e.Handled || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || !( e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta ) ) )
+        if ( e.Handled || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
             return;
         var id = CommandRouter.Shortcut( e );
         if ( id is null )

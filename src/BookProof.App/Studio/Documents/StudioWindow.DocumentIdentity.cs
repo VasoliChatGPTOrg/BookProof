@@ -149,7 +149,7 @@ public sealed partial class StudioWindow
 
     private static void AttachOriginalReading( SelectableTextBlock display, SourceBuffer buffer )
     {
-        AutomationProperties.SetHelpText( display, UiText.Format( UiText.ReadOnlyOriginalSelectTextToCopyWithCtrl, buffer.Path ) );
+        AutomationProperties.SetHelpText( display, UiText.Format( UiText.ReadOnlyOriginalSelectTextToCopy, buffer.Path, ShortcutConvention.Current.Describe( Avalonia.Input.Key.C, ShortcutKeys.Command ) ) );
         var copy = new MenuItem
         {
             Header = UiText.CopySelectedText

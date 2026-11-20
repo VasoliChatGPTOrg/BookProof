@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
         AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
-            var command = e.KeyModifiers.HasFlag( KeyModifiers.Control ) || e.KeyModifiers.HasFlag( KeyModifiers.Meta );
+            var command = ShortcutConvention.Current.IsCommand( e.KeyModifiers );
             if ( command && e.KeyModifiers.HasFlag( KeyModifiers.Shift ) && !e.KeyModifiers.HasFlag( KeyModifiers.Alt ) && e.Key is Key.PageUp or Key.PageDown )
             {
                 e.Handled = true;
@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         var close = new MenuItem
         {
             Header = UiText.CloseDocument,
-            InputGesture = new KeyGesture( Key.W, KeyModifiers.Control )
+            InputGesture = new KeyGesture( Key.W, ShortcutConvention.Current.CommandKey )
         };
         close.Click += async ( _, e ) =>
         {
@@ -234,7 +234,7 @@ public sealed partial class StudioWindow
             var item = new MenuItem
             {
                 Header = header,
-                InputGesture = new KeyGesture( key, KeyModifiers.Control | KeyModifiers.Shift )
+                InputGesture = new KeyGesture( key, ShortcutConvention.Current.CommandKey | KeyModifiers.Shift )
             };
             item.Click += async ( _, _ ) =>
             {

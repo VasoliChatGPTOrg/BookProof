@@ -229,7 +229,7 @@ public sealed partial class StudioWindow : Window
         var search = OutlineCommand( "command-search", UiText.SearchCommands, "search" );
         search.Classes.Add( "studio-command-search" );
         search.HorizontalContentAlignment = HorizontalAlignment.Left;
-        ToolTip.SetTip( search, UiText.SearchCommandsCtrlQOrCtrlCmdShiftP );
+        ToolTip.SetTip( search, UiText.Format( UiText.SearchCommandsWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );
         Place( header, Row( search, IconCommand( "settings", UiText.Settings, "settings" ) ), 0, 3 );
         return header;
     }
