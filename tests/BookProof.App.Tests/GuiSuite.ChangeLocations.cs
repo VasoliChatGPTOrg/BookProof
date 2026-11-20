@@ -11,7 +11,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var details = Find<ListBox>( studio, "StudioChanges" ).GetVisualDescendants().OfType<Border>()
                 .Where( border => border.Classes.Contains( "studio-change-card" ) )
-                .Select( card => card.GetVisualDescendants().OfType<TextBlock>().ElementAt( 1 ).Text ?? "" )
+                .Select( card => card.GetVisualDescendants().OfType<TextBlock>().Single( label => label.Classes.Contains( "studio-change-location" ) ).Text ?? "" )
                 .ToArray();
             Check( details.Length > 0 && details.All( detail => detail.Contains( '¶' ) )
                 && details.Any( detail => detail.StartsWith( "book.xhtml", StringComparison.Ordinal ) && detail.Contains( UiText.Format( UiText.ChangeLineSuffix, 4 ), StringComparison.Ordinal )

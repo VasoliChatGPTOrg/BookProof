@@ -160,7 +160,7 @@ internal sealed class ChangesPanel : ToolPanel
                     {
                         Text( title, "strong" ),
                         TypeLabel( change ),
-                        Text( ChangeDescriptions.Location( _comparison, change, change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision ), "muted" ),
+                        LocationLabel( change ),
                         new TextBlock
                     {
                         Text = text,
@@ -181,6 +181,13 @@ internal sealed class ChangesPanel : ToolPanel
     }
 
     private void UpdateOverviewSelection() => _overview.Select( _comparison, Results.SelectedItem as TextChange, _reviewedChanges );
+
+    private Control LocationLabel( TextChange change )
+    {
+        var label = Text( ChangeDescriptions.Location( _comparison, change, change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision ), "muted" );
+        label.Classes.Add( "studio-change-location" );
+        return label;
+    }
 
     private static Control TypeLabel( TextChange change )
     {
