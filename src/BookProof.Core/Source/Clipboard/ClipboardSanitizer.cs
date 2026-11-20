@@ -122,7 +122,8 @@ public static class ClipboardSanitizer
         {
             Break( parent );
         }
-        var tag = InlineFormats.ForTag( element.LocalName ) is { } format ? InlineFormats.TagFor( format ) :
+        var format = InlineFormats.ForTag( element.LocalName );
+        var tag = format != InlineFormat.None ? InlineFormats.TagFor( format ) :
             HtmlGrammar.EditableInline.Contains( element.LocalName ) && element.LocalName != HtmlTags.Span ? element.LocalName : null;
         var href = element.LocalName == HtmlTags.Anchor ? element.GetAttribute( MarkupAttributes.Href ) : null;
         var link = href is not null && LinkUris.IsAllowedExternal( href ) && !LinkUris.IsExecutable( href ) && Uri.IsWellFormedUriString( href, UriKind.Absolute ) &&
