@@ -20,6 +20,7 @@ internal sealed partial class CoreSuite
         await InlineFormatting();
         await ParagraphFormattingChecks();
         await ListEditing();
+        await LinkEditing();
         await Persistence();
         await NavigationAndValidation();
         await SourceTransforms();

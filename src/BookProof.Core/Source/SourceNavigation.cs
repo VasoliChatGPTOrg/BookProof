@@ -89,7 +89,7 @@ public static class SourceNavigation
         var hasBase = false;
         foreach ( var element in SourceXml.Read( source, ct ) )
         {
-            hasBase |= element.Attribute( "base", XmlNamespaces.Xml ) is not null || element.Local == HtmlTags.Base && element.Attributes.Any( attribute => attribute.Name == MarkupAttributes.Href );
+            hasBase |= DeclaresBase( element );
             foreach ( var attribute in element.Attributes.Where( attribute => HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.Local ) ) )
             {
                 if ( caret >= attribute.ValueStart && caret <= attribute.ValueStart + attribute.ValueLength )
@@ -112,6 +112,12 @@ public static class SourceNavigation
     }
 
     public static LocalSourceTarget Resolve( Book book, string from, string reference )
+        => Resolve( book.Resources.Keys.ToImmutableHashSet( StringComparer.Ordinal ), from, reference );
+
+    internal static bool DeclaresBase( SourceElement element ) => element.Attribute( "base", XmlNamespaces.Xml ) is not null ||
+        element.Local == HtmlTags.Base && element.Attributes.Any( attribute => attribute.Name == MarkupAttributes.Href );
+
+    internal static LocalSourceTarget Resolve( IReadOnlySet<string> paths, string from, string reference )
     {
         if ( reference.Length == 0 || reference != reference.Trim() )
         {
@@ -126,13 +132,19 @@ public static class SourceNavigation
         var parts = reference.Split( '#', 2 );
         var raw = parts[ 0 ].Split( '?', 2 )[ 0 ];
         var path = raw.Length == 0 ? from : Book.ResolvePath( from, parts[ 0 ] );
-        if ( !book.Resources.ContainsKey( path ) )
+        if ( !paths.Contains( path ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.ReferenceTargetIsNotAResourceInThisLoaded, path ) );
         }
 
         var fragment = parts.Length == 2 && parts[ 1 ].Length > 0 ? Uri.UnescapeDataString( parts[ 1 ] ) : null;
         return new( path, fragment );
+    }
+
+    public static string Relative( string from, string to )
+    {
+        static Uri Resource( string path ) => new( EpubFormat.DocumentBase + string.Join( '/', path.Split( '/' ).Select( Uri.EscapeDataString ) ) );
+        return Resource( from ).MakeRelativeUri( Resource( to ) ).ToString();
     }
 
     public static SourceSpan FindId( string source, string id, bool html = false, CancellationToken ct = default )

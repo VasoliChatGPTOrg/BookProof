@@ -23,8 +23,10 @@ public static class SourceStructure
             throw new InvalidDataException( ErrorText.SelectSourceContentToWrapFirst );
         }
 
-        var opening = "<" + tag + ">";
-        var result = source[ .. start ] + opening + source[ start .. end ] + "</" + tag + ">" + source[ end .. ];
+        var parent = SourceXml.At( Elements( source ), anchor, active );
+        var prefix = parent?.Name is { } name ? name[ .. ( name.IndexOf( ':' ) + 1 ) ] : "";
+        var opening = "<" + prefix + tag + ">";
+        var result = source[ .. start ] + opening + source[ start .. end ] + "</" + prefix + tag + ">" + source[ end .. ];
         SourceBuffer.ValidateXhtml( result );
         var elements = Elements( result );
         var wrapper = elements.SingleOrDefault( e => e.Start == start && e.Local == tag && e.Namespace == XmlNamespaces.Xhtml );
@@ -111,8 +113,9 @@ public static class SourceStructure
         return parent is not null && parent.Namespace == XmlNamespaces.Xhtml && HtmlGrammar.PhrasingParents.Contains( parent.Local );
     }
 
-    private static void CheckRange( string source, int anchor, int active )
+    internal static void CheckRange( string source, int anchor, int active, CancellationToken ct = default )
     {
+        ct.ThrowIfCancellationRequested();
         SourceBuffer.ValidateXhtml( source );
         if ( anchor < 0 || active < 0 || anchor > source.Length || active > source.Length )
         {

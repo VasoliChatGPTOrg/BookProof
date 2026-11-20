@@ -731,4 +731,25 @@ AFTER
   <data name="UnsupportedListCounter" xml:space="preserve">
     <value>This list's counter exceeds the supported integer range. Review its numbering in Code.</value>
   </data>
+  <data name="LinkReferenceRequired" xml:space="preserve">
+    <value>Enter a link reference without leading, trailing or control characters.</value>
+  </data>
+  <data name="LinkProtocolNotAllowed" xml:space="preserve">
+    <value>Links may use local book resources or explicit http, https, mailto and tel URLs. Executable and other URL schemes are blocked.</value>
+  </data>
+  <data name="LinkFragmentRequiresXml" xml:space="preserve">
+    <value>A fragment target must identify an existing ID in an XML resource.</value>
+  </data>
+  <data name="SelectLinkTextOrExistingAnchor" xml:space="preserve">
+    <value>Select text to link, or place the caret inside an existing link.</value>
+  </data>
+  <data name="ActiveProfileDisallowsLinks" xml:space="preserve">
+    <value>The active validation profile does not allow anchor elements and href attributes.</value>
+  </data>
+  <data name="LinkSelectionOverlapsAnchor" xml:space="preserve">
+    <value>Select one existing link to edit it, or select unlinked phrasing content. Nested and overlapping links are not supported.</value>
+  </data>
+  <data name="UpdateSourceLink" xml:space="preserve">
+    <value>Update source link</value>
+  </data>
 </root>

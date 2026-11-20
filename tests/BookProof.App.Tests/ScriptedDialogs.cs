@@ -5,6 +5,7 @@ internal sealed class ScriptedDialogs : IStudioDialogs
 
     internal Func<string, Task<SourceCleanupPreview?>>? Cleanup { get; set; }
     internal Func<bool, Task<string?>>? SourceTag { get; set; }
+    internal Func<LinkDialogRequest, Task<LinkEdit?>>? Link { get; set; }
     internal Func<SourceLanguageTarget, Task<LanguageSetting?>>? Language { get; set; }
     internal Func<SourceLineChoice, Task<SourceLineChoice?>>? SourceLine { get; set; }
     internal Func<SourceViewChoice, Task<SourceViewChoice?>>? SourceView { get; set; }
@@ -15,6 +16,8 @@ internal sealed class ScriptedDialogs : IStudioDialogs
     public Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source ) => Cleanup?.Invoke( source ) ?? _native.CleanupAsync( owner, source );
 
     public Task<string?> SourceTagAsync( Window owner, bool wrap ) => SourceTag?.Invoke( wrap ) ?? _native.SourceTagAsync( owner, wrap );
+
+    public Task<LinkEdit?> LinkAsync( Window owner, LinkDialogRequest request ) => Link?.Invoke( request ) ?? _native.LinkAsync( owner, request );
 
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => Language?.Invoke( target ) ?? _native.LanguageAsync( owner, path, target, canSet );

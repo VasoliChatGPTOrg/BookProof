@@ -19,14 +19,7 @@ public static class SourceLists
         {
             throw new ArgumentOutOfRangeException( nameof( edit ) );
         }
-        if ( anchor < 0 || active < 0 || anchor > source.Length || active > source.Length )
-        {
-            throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
-        }
-        if ( SourceText.SplitsSurrogate( source, anchor ) || SourceText.SplitsSurrogate( source, active ) )
-        {
-            throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
-        }
+        SourceStructure.CheckRange( source, anchor, active, ct );
         using var tree = new XhtmlSourceEdit( source, ct );
         var selected = Resolve( tree, Math.Min( anchor, active ), Math.Max( anchor, active ) );
         var selection = tree.Capture( selected.Items, anchor, active );

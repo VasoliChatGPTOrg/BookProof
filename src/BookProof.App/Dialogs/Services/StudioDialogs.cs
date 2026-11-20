@@ -7,6 +7,8 @@ internal sealed class StudioDialogs : IStudioDialogs
 
     public Task<string?> SourceTagAsync( Window owner, bool wrap ) => new SourceTagDialog( wrap ).ShowDialog<string?>( owner );
 
+    public Task<LinkEdit?> LinkAsync( Window owner, LinkDialogRequest request ) => new SourceLinkDialog( request ).ShowDialog<LinkEdit?>( owner );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );
 

@@ -66,6 +66,19 @@ editing sets/removes lang and xml:lang on a selected element or HTML root, valid
 BCP 47/profile permissions and retains unrelated source bytes. All these changes
 remain draft edits with Undo and stale-context guards.
 
+Insert > Link edits a selected range or the link containing the caret in Design,
+Code and Split. The dialog offers existing unique IDs from current XML drafts,
+including other EPUB resources. Local resource and fragment references must
+resolve in the loaded book; invalid or duplicate target IDs are rejected. External
+links require explicit `http`, `https`, `mailto` or `tel` URLs. Executable, data,
+filesystem and other URL schemes are blocked. The active profile must permit
+`a` and `href` to insert or change links. Removal remains available and preserves
+author IDs, language, classes and inline formatting, using a neutral span when
+attributes need to remain. Link edits share the draft Undo history. Partial XML,
+nested or overlapping anchors and sources declaring base URIs are rejected.
+Changing the source, selection, target drafts or profile while the dialog is open
+discards its result.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

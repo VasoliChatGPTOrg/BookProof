@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || !_actionsAttached || Session is null )
             return;
-        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ) )
+        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Append( "insert-link" ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -46,9 +46,21 @@ public sealed partial class StudioWindow
         return new( CaptureSource( buffer ), range, view.Selection, view.Position );
     }
 
-    private async Task TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
+    private bool CurrentContentSelection( ContentSelection input )
     {
-        var input = CaptureContentSelection();
+        if ( !OwnsSource( input.Source ) || !input.Source.DraftUnchanged || ContentEditingUnavailable() is not null )
+            return false;
+        if ( input.Source is SourceContext code )
+            return ContentUsesCode && CurrentSourceContext( code );
+        var view = State.ViewFor( input.Source.Buffer.Side, input.Source.Buffer.Path );
+        return !ContentUsesCode && view.Selection == input.Design && view.Position == input.Position;
+    }
+
+    private Task TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
+        => TransformContentAsync( CaptureContentSelection(), transform, status );
+
+    private async Task TransformContentAsync( ContentSelection input, Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status, Func<bool>? stillCurrent = null )
+    {
         using var work = _sourceWork.Begin();
         SourceStructureResult result;
         try
@@ -59,7 +71,7 @@ public sealed partial class StudioWindow
         {
             return;
         }
-        if ( !work.IsCurrent || !OwnsSource( input.Source ) || !input.Source.DraftUnchanged )
+        if ( !work.IsCurrent || !CurrentContentSelection( input ) || stillCurrent?.Invoke() == false )
             return;
         if ( !await ApplyContentResultAsync( input, result ) )
             return;

@@ -3533,4 +3533,31 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ListStructureUpdatedDraft" xml:space="preserve">
     <value>List structure updated in the shared draft. Undo is available; apply to commit.</value>
   </data>
+  <data name="InsertOrEditLink" xml:space="preserve">
+    <value>Insert or edit link</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>Remove link</value>
+  </data>
+  <data name="LinkReference" xml:space="preserve">
+    <value>Link reference</value>
+  </data>
+  <data name="ExistingLinkTargets" xml:space="preserve">
+    <value>Existing ID targets in current drafts</value>
+  </data>
+  <data name="LinkReferencePlaceholder" xml:space="preserve">
+    <value>#existing-id, chapter.xhtml#existing-id or https://example.com</value>
+  </data>
+  <data name="LinkEditingHelp" xml:space="preserve">
+    <value>Choose an existing ID or enter a local book reference or an http, https, mailto or tel URL. Internal targets are validated against current drafts. Changes use the shared draft and Undo history.</value>
+  </data>
+  <data name="ProfileDisallowsLinksHelp" xml:space="preserve">
+    <value>The active validation profile does not allow new or changed links. You can remove an existing link while preserving its text and author attributes.</value>
+  </data>
+  <data name="LinkContextChanged" xml:space="preserve">
+    <value>The source, selection, target drafts or profile changed. Reopen the link editor for the current content.</value>
+  </data>
+  <data name="LinkUpdatedDraft" xml:space="preserve">
+    <value>Link updated in the active draft. Undo restores the previous markup.</value>
+  </data>
 </root>

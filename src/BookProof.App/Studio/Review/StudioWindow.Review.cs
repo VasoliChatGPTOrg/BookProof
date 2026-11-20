@@ -148,6 +148,7 @@ public sealed partial class StudioWindow
     [
         .. InlineCommandIds,
         .. ListCommandIds,
+        "insert-link",
         "language",
         "element-language",
         "document-language",
