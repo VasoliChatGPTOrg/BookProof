@@ -6,6 +6,8 @@ namespace BookProof.Core;
 /// <summary>Owns list grouping and nesting; all mutations stay on the caller's private XML tree.</summary>
 internal static class ListStructure
 {
+    private sealed record ListRange( XElement[] Items, ImmutableArray<long> Ordinals, int First, int Last );
+
     private static readonly XNamespace Xhtml = XmlNamespaces.Xhtml;
 
     internal static bool IsList( XElement element ) => element.Name.Namespace == Xhtml && element.Name.LocalName is HtmlTags.OrderedList or HtmlTags.UnorderedList;
@@ -84,10 +86,7 @@ internal static class ListStructure
     /// <summary>Retains the list identity on one neutral container while selected and untouched groups get their own levels.</summary>
     private static void Split( XElement list, XElement[] selected, string? selectedTag )
     {
-        var items = Items( list );
-        var ordinals = Ordinals( list, items );
-        var first = Array.IndexOf( items, selected[ 0 ] );
-        var last = Array.IndexOf( items, selected[ ^ 1 ] );
+        var ( items, ordinals, first, last ) = CaptureRange( list, selected );
         var name = list.Name;
         var reversed = list.Attribute( MarkupAttributes.Reversed ) is not null;
         var type = ( string? ) list.Attribute( MarkupAttributes.Type );
@@ -228,10 +227,7 @@ internal static class ListStructure
         {
             throw new InvalidDataException( ErrorText.ListOutdentRequiresTrailingNestedList );
         }
-        var items = Items( list );
-        var ordinals = Ordinals( list, items );
-        var first = Array.IndexOf( items, selected[ 0 ] );
-        var last = Array.IndexOf( items, selected[ ^ 1 ] );
+        var ( items, ordinals, first, last ) = CaptureRange( list, selected );
         var suffix = selected[ ^ 1 ].NodesAfterSelf().ToArray();
         foreach ( var node in suffix )
         {
@@ -289,6 +285,12 @@ internal static class ListStructure
         ( string? ) list.Attribute( MarkupAttributes.Start ),
         list.Attribute( MarkupAttributes.Reversed ) is not null,
         items.Select( item => ( string? ) item.Attribute( MarkupAttributes.Value ) ) );
+
+    private static ListRange CaptureRange( XElement list, XElement[] selected )
+    {
+        var items = Items( list );
+        return new( items, Ordinals( list, items ), Array.IndexOf( items, selected[ 0 ] ), Array.IndexOf( items, selected[ ^ 1 ] ) );
+    }
 
     private static void ClearOrderedAttributes( XElement element )
     {
