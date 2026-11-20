@@ -62,6 +62,7 @@ internal sealed partial class GuiSuite : IDisposable
         Editing();
         ResourceEditing();
         InlineFormatting();
+        ParagraphFormattingChecks();
         FindAndHistory();
         Docking();
         IdentityAndLayouts();

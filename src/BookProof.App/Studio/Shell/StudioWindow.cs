@@ -15,9 +15,7 @@ public sealed partial class StudioWindow : Window
     private TextBlock _paragraphSelectionControl = null!;
     private TextBlock _paragraphStructureControl = null!;
     private TextBox _paragraphCssControl = null!;
-    private TextBlock _paragraphFontControl = null!;
-    private TextBlock _paragraphSizeControl = null!;
-    private TextBlock _paragraphSpacingControl = null!;
+    private readonly Dictionary<string, TextBlock> _paragraphFormattingControls = [];
     private TextBlock _paragraphTagControl = null!;
     private TabControl _navigatorControl = null!;
     private TabControl _toolTabsControl = null!;
@@ -414,9 +412,14 @@ public sealed partial class StudioWindow : Window
             PlaceholderText = UiText.SelectAParagraph,
             IsEnabled = false
         } ) ) );
-        fields.Children.Add( InspectorField( UiText.Font, _paragraphFontControl = Named( "StudioParagraphFont", Text( NoInspectorValue ) ) ) );
-        fields.Children.Add( InspectorField( UiText.Size, _paragraphSizeControl = Named( "StudioParagraphSize", Text( NoInspectorValue ) ) ) );
-        fields.Children.Add( InspectorField( UiText.Spacing, _paragraphSpacingControl = Named( "StudioParagraphSpacing", Text( NoInspectorValue ) ) ) );
+        foreach ( var ( property, label, name ) in ParagraphFormattingFields )
+        {
+            var value = Named( name, Text( NoInspectorValue ) );
+            value.TextWrapping = TextWrapping.Wrap;
+            ToolTip.SetTip( value, UiText.ParagraphFormattingValuesHelp );
+            _paragraphFormattingControls[ property ] = value;
+            fields.Children.Add( InspectorField( label, value ) );
+        }
         fields.Children.Add( InspectorField( UiText.Tag, _paragraphTagControl = Named( "StudioParagraphTag", Text( NoInspectorValue ) ) ) );
         fields.Children.Add( Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ) );
         fields.Children.Add( InlineFormattingControls() );

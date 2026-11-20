@@ -3503,4 +3503,19 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="InlineFormattingUpdatedDraft" xml:space="preserve">
     <value>Inline formatting updated in the shared draft. Undo is available; apply to commit.</value>
   </data>
+  <data name="LeftIndent" xml:space="preserve">
+    <value>Left indent</value>
+  </data>
+  <data name="RightIndent" xml:space="preserve">
+    <value>Right indent</value>
+  </data>
+  <data name="MixedFormattingValues" xml:space="preserve">
+    <value>Mixed</value>
+  </data>
+  <data name="SelectedParagraphsSummary" xml:space="preserve">
+    <value>{0} · {1} paragraphs selected</value>
+  </data>
+  <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
+    <value>Computed author CSS for the selection, before reading font and zoom overrides. Mixed means the selected paragraphs have different values.</value>
+  </data>
 </root>

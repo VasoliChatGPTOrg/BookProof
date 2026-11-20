@@ -24,6 +24,13 @@ selections, and use the same draft Undo history in Design, Code and Split.
 Formatting edits semantic `strong`, `em`, `u` and `s` marks and retains book CSS.
 Source selections must contain body text and complete XML character references.
 
+The paragraph Inspector shows computed author alignment, left/right and first-line
+indents, space before/after and line spacing. It reports common values across the
+selection and marks differing values as Mixed, including reverse selections in
+Code and Split. Ending a selection at the next paragraph's first character leaves
+that paragraph out. Values follow valid XHTML drafts and remain independent of
+screen zoom and reading font preferences. Original formatting can be inspected.
+
 After typing pauses, the validation and Changes status show analysis of the
 current valid drafts. The analysis uses a private snapshot and cancels superseded
 work. Invalid drafts retain their syntax diagnostics until corrected. Apply

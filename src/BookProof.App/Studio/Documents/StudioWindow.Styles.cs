@@ -143,7 +143,7 @@ public sealed partial class StudioWindow
         };
     }
 
-    internal void SelectParagraph( SourceBuffer buffer, int index )
+    internal void SelectParagraph( SourceBuffer buffer, int index, bool preserveSelection = false )
     {
         var selection = new ParagraphSelection( buffer.Side, buffer.Path, index, buffer.Revision );
         if ( StyleSelection == selection && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path && !_pdfFocused )
@@ -154,7 +154,7 @@ public sealed partial class StudioWindow
         StyleSelection = selection;
         ActivateBookSource( buffer.Side, buffer.Path );
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        if ( view.Position?.BlockIndex != index && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) && target.Tag is DocumentLocation location )
+        if ( !preserveSelection && view.Position?.BlockIndex != index && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) && target.Tag is DocumentLocation location )
         {
             view.Position = location with
             {
@@ -168,15 +168,29 @@ public sealed partial class StudioWindow
     private void SelectCodeParagraph( SourceBuffer buffer, int offset )
     {
         if ( Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null
-            || buffer.Error is not null
-            || SourceLocationModel( buffer ).BlockAtSourceOffset( offset ) is not { } index )
+            || buffer.Error is not null )
         {
             StyleSelection = null;
             UpdateStyleInspector();
             return;
         }
-
-        SelectParagraph( buffer, index );
+        var model = SourceLocationModel( buffer );
+        var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
+        var indices = model.SelectedBlockIndices( selection );
+        var index = model.BlockAtSourceOffset( offset );
+        if ( indices.Length > 0 )
+        {
+            index = selection?.Direction == SelectionDirection.Backward ? indices[ 0 ] : indices[ ^ 1 ];
+        }
+        if ( index is { } selected )
+        {
+            SelectParagraph( buffer, selected, preserveSelection: true );
+        }
+        else
+        {
+            StyleSelection = null;
+            UpdateStyleInspector();
+        }
     }
 
     private void UpdateStyleInspector()
@@ -223,7 +237,11 @@ public sealed partial class StudioWindow
     private void ClearParagraphInspector()
     {
         _paragraphSelectionControl.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
-        _paragraphFontControl.Text = _paragraphSizeControl.Text = _paragraphSpacingControl.Text = _paragraphTagControl.Text = NoInspectorValue;
+        foreach ( var value in _paragraphFormattingControls.Values )
+        {
+            value.Text = NoInspectorValue;
+        }
+        _paragraphTagControl.Text = NoInspectorValue;
 
         _paragraphStructureControl.Text = UiText.NoParagraphSelected;
         _paragraphCssControl.Text = "";
@@ -262,15 +280,12 @@ public sealed partial class StudioWindow
     /// <summary>Summarizes the paragraph's formatting and the inspected element's path, identity and computed CSS.</summary>
     private void ShowParagraphDetails( DesignDocument model, ParagraphSelection selection, IElement element, IElement inspected, bool named )
     {
-        var formatting = model.Formatting( element );
-        _paragraphSelectionControl.Text = UiText.Format( UiText.SelectedParagraphSummary,
+        var paragraphCount = UpdateParagraphFormatting( model, selection );
+        _paragraphSelectionControl.Text = paragraphCount > 1 ? UiText.Format( UiText.SelectedParagraphsSummary, selection.Side, paragraphCount ) : UiText.Format( UiText.SelectedParagraphSummary,
             selection.Side,
             selection.Index + 1,
             named ? "" : UiText.NoNamedClassSuffix,
             inspected != element ? UiText.Format( UiText.InspectedElementSuffix, inspected.LocalName ) : "" );
-        _paragraphFontControl.Text = formatting.GetValueOrDefault( CssProperties.FontFamily ) ?? UiText.Inherited;
-        _paragraphSizeControl.Text = formatting.GetValueOrDefault( CssProperties.FontSize ) ?? UiText.Inherited;
-        _paragraphSpacingControl.Text = formatting.GetValueOrDefault( CssProperties.LineHeight ) ?? UiText.Inherited;
         _paragraphTagControl.Text = element.LocalName;
         _paragraphStructureControl.Text = UiText.Format( UiText.IDClass,
             string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),

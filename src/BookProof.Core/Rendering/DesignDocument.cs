@@ -68,6 +68,40 @@ public sealed class DesignDocument : IDisposable
         return css?.ToDictionary( p => p.Name, p => p.Value, StringComparer.Ordinal ) ?? [];
     }
 
+    /// <summary>Selected paragraph indices, excluding an empty endpoint at the next paragraph's start.</summary>
+    public ImmutableArray<int> SelectedBlockIndices( DocumentSelection? selection, int fallback = - 1 )
+    {
+        ImmutableArray<int> SingleBlock() => fallback >= 0 && fallback < Blocks.Count ? [ fallback ] : [];
+
+        if ( selection is null || selection.Anchor == selection.Active )
+            return SingleBlock();
+        if ( selection.Anchor.Side != selection.Active.Side || selection.Anchor.Path != selection.Active.Path )
+            return [];
+        if ( selection.Anchor.BlockIndex is { } anchor && selection.Active.BlockIndex is { } active )
+        {
+            var first = Math.Min( anchor, active );
+            var last = Math.Max( anchor, active );
+            if ( first < 0 || last >= Blocks.Count )
+                return [];
+            var finish = anchor > active ? selection.Anchor : selection.Active;
+            if ( first < last && finish.TextOffset == 0 )
+            {
+                last --;
+            }
+            return [ .. Enumerable.Range( first, last - first + 1 ) ];
+        }
+        var anchorOffset = SourceOffsetAtLocation( selection.Anchor );
+        var activeOffset = SourceOffsetAtLocation( selection.Active );
+        if ( anchorOffset is not { } a || activeOffset is not { } b || a == b )
+            return SingleBlock();
+        var start = Math.Min( a, b );
+        var end = Math.Max( a, b );
+        return [ .. Blocks
+            .Select( ( element, index ) => ( Element: element, Index: index ) )
+            .Where( item => item.Element.SourceReference?.Position.Index is { } opening && opening < end && ElementSourceEnd( item.Element, opening ) > start )
+            .Select( item => item.Index ) ];
+    }
+
     public string Source
     {
         get
