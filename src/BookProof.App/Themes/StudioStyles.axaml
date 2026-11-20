@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:documents="clr-namespace:BookProof.App.Documents" xmlns:editing="clr-namespace:BookProof.App.Editing" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:documents="clr-namespace:BookProof.App.Documents" xmlns:editing="clr-namespace:BookProof.App.Editing" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:BookProof.App.Shell">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
@@ -92,7 +92,7 @@
           <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#B0BAC9</SolidColorBrush>
         </ResourceDictionary>
         <!-- Maximum-contrast tokens for the OS high-contrast request; Fluent controls inherit Dark. -->
-        <ResourceDictionary x:Key="HighContrastDark">
+        <ResourceDictionary x:Key="{x:Static shell:StudioThemes.HighContrastDark}">
           <SolidColorBrush x:Key="Studio.Editor.Background">#000000</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Foreground">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Caret">#FFFF00</SolidColorBrush>
@@ -137,7 +137,7 @@
           <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#D6D6D6</SolidColorBrush>
         </ResourceDictionary>
         <!-- Maximum-contrast tokens for the OS high-contrast request; Fluent controls inherit Light. -->
-        <ResourceDictionary x:Key="HighContrastLight">
+        <ResourceDictionary x:Key="{x:Static shell:StudioThemes.HighContrastLight}">
           <SolidColorBrush x:Key="Studio.Editor.Background">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Foreground">#000000</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Caret">#000000</SolidColorBrush>

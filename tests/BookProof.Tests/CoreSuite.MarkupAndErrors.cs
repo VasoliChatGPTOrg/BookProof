@@ -63,7 +63,8 @@ internal sealed partial class CoreSuite
                 }
                 catch ( InvalidDataException error )
                 {
-                    Check( error.Message == ErrorText.ChooseASupportedInlineWrapper && error.Message == "Choose a supported inline wrapper." );
+                    Check( error.Message == ErrorText.ChooseASupportedInlineWrapper );
+                    Check( error.Message != ErrorText.Resources.GetString( nameof( ErrorText.ChooseASupportedInlineWrapper ), CultureInfo.InvariantCulture ) );
                 }
                 try
                 {
@@ -72,8 +73,10 @@ internal sealed partial class CoreSuite
                 }
                 catch ( InvalidDataException error )
                 {
-                    Check( error.Message == "Choose a line within the current source." );
+                    Check( error.Message == ErrorText.ChooseALineWithinTheCurrentSource );
                 }
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "de-DE" );
+                Check( ErrorText.ChooseASupportedInlineWrapper == ErrorText.Resources.GetString( nameof( ErrorText.ChooseASupportedInlineWrapper ), CultureInfo.InvariantCulture ) );
             }
             finally
             {

@@ -9,8 +9,8 @@ namespace BookProof.App.Shell;
 /// </summary>
 internal static class StudioThemes
 {
-    internal static ThemeVariant HighContrastLight { get; } = new( "HighContrastLight", ThemeVariant.Light );
-    internal static ThemeVariant HighContrastDark { get; } = new( "HighContrastDark", ThemeVariant.Dark );
+    public static ThemeVariant HighContrastLight { get; } = new( "HighContrastLight", ThemeVariant.Light );
+    public static ThemeVariant HighContrastDark { get; } = new( "HighContrastDark", ThemeVariant.Dark );
 
     internal static bool IsHighContrast( ThemeVariant? variant ) => HighContrastLight.Equals( variant ) || HighContrastDark.Equals( variant );
 
