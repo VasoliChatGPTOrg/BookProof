@@ -4408,4 +4408,13 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="OpenCssRule" xml:space="preserve">
     <value>Open the rule: {0}</value>
   </data>
+  <data name="ChangeParagraphDetail" xml:space="preserve">
+    <value>{0} · {1} ¶ {2}</value>
+  </data>
+  <data name="ChangeLineSuffix" xml:space="preserve">
+    <value> · line {0}</value>
+  </data>
+  <data name="ChangePageSuffix" xml:space="preserve">
+    <value> · page {0}</value>
+  </data>
 </root>

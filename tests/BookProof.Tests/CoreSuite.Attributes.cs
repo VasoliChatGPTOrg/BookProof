@@ -118,4 +118,20 @@ internal sealed partial class CoreSuite
                 "Inherited values did not name their ancestor" );
         } );
     }
+
+    private async Task ChangeLocations()
+    {
+        await Test( "A projected position names its document, its paragraph number there, the paragraph's source line and the page before it",
+            async () =>
+        {
+            var book = await Sample( "revision.epub" );
+            var projection = TextProjection.Build( book, new CompareOptions() );
+            var position = projection.Text.IndexOf( "Numbers matter", StringComparison.Ordinal );
+            var block = projection.BlockAt( position )!;
+            var location = projection.LocationAt( position );
+            Check( location is { Document: "book.xhtml", Line: 6, Page: "3" } && location.Paragraph > 1
+                && location.Paragraph == block.Index - projection.Blocks.First( candidate => candidate.Document == "book.xhtml" ).Index + 1,
+                $"The location was {location}" );
+        } );
+    }
 }

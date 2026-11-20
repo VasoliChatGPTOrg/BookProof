@@ -4408,4 +4408,13 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="OpenCssRule" xml:space="preserve">
     <value>Otvori pravilo: {0}</value>
   </data>
+  <data name="ChangeParagraphDetail" xml:space="preserve">
+    <value>{0} · {1} ¶ {2}</value>
+  </data>
+  <data name="ChangeLineSuffix" xml:space="preserve">
+    <value> · red {0}</value>
+  </data>
+  <data name="ChangePageSuffix" xml:space="preserve">
+    <value> · strana {0}</value>
+  </data>
 </root>

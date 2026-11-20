@@ -137,10 +137,7 @@ internal sealed class ChangesPanel : ToolPanel
                     Children =
                     {
                         Text( title, "strong" ),
-                        Text( UiText.Format( UiText.TwoPartDetail,
-                            System.IO.Path.GetFileName( block?.Document ?? "" ),
-                            string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? UiText.Text : block.Label ),
-                            "muted" ),
+                        Text( LocationDetail( change, block ), "muted" ),
                         new TextBlock
                     {
                         Text = text,
@@ -157,6 +154,24 @@ internal sealed class ChangesPanel : ToolPanel
         ToolTip.SetTip( border, groupLabel );
         row.Children.Add( border );
         return row;
+    }
+
+    /// <summary>The change's file and block, with its paragraph number, source line and page when they are known.</summary>
+    private string LocationDetail( TextChange change, ReadingBlock? block )
+    {
+        var file = System.IO.Path.GetFileName( block?.Document ?? "" );
+        var part = string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? UiText.Text : block.Label;
+        var removed = change.Category == ChangeKind.Removed;
+        var location = ( removed ? _comparison?.Before : _comparison?.After )?.LocationAt( removed ? change.BeforeStart : change.AfterStart );
+        if ( location is null )
+            return UiText.Format( UiText.TwoPartDetail, file, part );
+        var detail = UiText.Format( UiText.ChangeParagraphDetail, file, part, location.Paragraph );
+        if ( location.Line is { } line )
+        {
+            detail += UiText.Format( UiText.ChangeLineSuffix, line );
+        }
+
+        return location.Page is { } page ? detail + UiText.Format( UiText.ChangePageSuffix, page ) : detail;
     }
 
     /// <summary>The review state as text, with the Reviewed icon once reviewed, so the state never depends on color alone.</summary>
