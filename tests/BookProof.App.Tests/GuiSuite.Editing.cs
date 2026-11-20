@@ -1,5 +1,17 @@
 internal sealed partial class GuiSuite
 {
+    /// <summary>Supplied geometries kept for commands that are not implemented yet, with the design issue that will use each one.</summary>
+    private static readonly Dictionary<string, string> ReservedIcons = new( StringComparer.Ordinal )
+    {
+        [ "align-right" ] = "EDIT-04",
+        [ "line-spacing" ] = "EDIT-04",
+        [ "clear-formatting" ] = "EDIT-12",
+        [ "history" ] = "EDIT-16",
+        [ "heading" ] = "EPUB-04",
+        [ "text-color" ] = "EPUB-04",
+        [ "highlight" ] = "EPUB-04"
+    };
+
     private void Editing()
     {
         Test( "Document view dialog validates margins and resets its working copy",
@@ -535,6 +547,28 @@ internal sealed partial class GuiSuite
             Execute( studio, "theme-dark" );
             Check( label.Text!.Contains( "warnings" ) && studio.ValidationStatus.IsVisible );
             Execute( studio, "theme-light" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Every supplied icon geometry represents a command or a placed control unless a planned command reserves it",
+            () =>
+        {
+            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
+            var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( icon => icon.GetProperty( "id" ).GetString()! ).ToHashSet( StringComparer.Ordinal );
+            var commandIcons = StudioCommandCatalog.Definitions.Select( definition => definition.Icon ).OfType<string>().ToHashSet( StringComparer.Ordinal );
+            Check( ids.Count == 92 && commandIcons.IsSubsetOf( ids ), "A command names an icon outside the supplied geometry" );
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            studio.UpdateLayout();
+            var placed = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => path.Data ).ToHashSet();
+            var unconnected = ids
+                .Where( id => !commandIcons.Contains( id ) && !placed.Contains( StudioControls.IconGeometry( id ) ) )
+                .Order( StringComparer.Ordinal )
+                .ToArray();
+            Check( unconnected.SequenceEqual( ReservedIcons.Keys.Order( StringComparer.Ordinal ) ),
+                "Icons without a command or control: " + string.Join( ", ", unconnected.Except( ReservedIcons.Keys ) ) + "; reserved icons now in use: " + string.Join( ", ", ReservedIcons.Keys.Except( unconnected ) ) );
+            Check( studio.SearchCommandsFor( "theme" ).Any( match => match.Icon == "dark" ), "Command search lost the command icons" );
             studio.CloseTestSession();
         } );
 

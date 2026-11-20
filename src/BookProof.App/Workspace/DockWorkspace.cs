@@ -258,7 +258,7 @@ public sealed partial class DockWorkspace
         ToolTip.SetTip( label, UiText.DragToMoveThisTabDragOutsideTheWorkspace );
         var menuButton = new Button
         {
-            Content = "⋯",
+            Content = Glyph( "more" ),
             Classes = { "studio-dock-menu" }
         };
         ToolTip.SetTip( menuButton, UiText.MoveFloatOrHidePanel );

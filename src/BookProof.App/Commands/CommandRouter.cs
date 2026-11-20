@@ -8,7 +8,8 @@ internal enum CommandTone
     Neutral, Accent, Success, Danger
 }
 
-internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null, CommandTone Tone = CommandTone.Neutral );
+/// <summary>A command's identity, catalog text, optional shortcut, emphasis and the icon geometry that represents it.</summary>
+internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null, CommandTone Tone = CommandTone.Neutral, string? Icon = null );
 
 internal enum ShortcutScope
 {
@@ -175,7 +176,7 @@ internal sealed class CommandRouter( Func<string?> unavailable )
             .ThenBy( definition => definition.Category, StringComparer.Ordinal )
             .ThenBy( definition => definition.Title, StringComparer.Ordinal )
             .Take( MaximumResults )
-            .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category, definition.Shortcut?.ToString(), Unavailable( definition.Id ) ) )
+            .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category, definition.Shortcut?.ToString(), Unavailable( definition.Id ), definition.Icon ) )
             .ToArray();
     }
 

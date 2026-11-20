@@ -5,7 +5,7 @@ using Avalonia.Layout;
 
 namespace BookProof.App.Commands;
 
-internal sealed record CommandMatch( string Id, string Title, string Category, string? Shortcut, string? DisabledReason );
+internal sealed record CommandMatch( string Id, string Title, string Category, string? Shortcut, string? DisabledReason, string? Icon = null );
 
 internal sealed class CommandPaletteWindow : StudioDialog
 {
@@ -98,9 +98,12 @@ internal sealed class CommandPaletteWindow : StudioDialog
             return new TextBlock();
         var row = new Grid
         {
-            ColumnDefinitions = new( "*,Auto" ),
+            ColumnDefinitions = new( "Auto,*,Auto" ),
             Classes = { "studio-command-palette-row" }
         };
+        var icon = command.Icon is { } id ? Glyph( id ) : new Viewbox();
+        icon.Classes.Add( "studio-command-palette-icon" );
+        row.Children.Add( icon );
         row.Classes.Set( "studio-command-unavailable", command.DisabledReason is not null );
         var title = new TextBlock
         {
@@ -113,18 +116,18 @@ internal sealed class CommandPaletteWindow : StudioDialog
             Classes = { "studio-muted" },
             TextWrapping = TextWrapping.Wrap
         };
-        row.Children.Add( new StackPanel
+        Place( row, new StackPanel
         {
             Classes = { "studio-command-palette-text" },
             Children = { title, description }
-        } );
+        }, 0, 1 );
         var shortcut = new TextBlock
         {
             Text = command.Shortcut ?? "",
             Classes = { "studio-muted", "studio-command-palette-shortcut" },
             VerticalAlignment = VerticalAlignment.Center
         };
-        Place( row, shortcut, 0, 1 );
+        Place( row, shortcut, 0, 2 );
         return row;
     }
 }

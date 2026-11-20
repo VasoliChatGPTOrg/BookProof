@@ -44,6 +44,12 @@ class ArchitectureTests(unittest.TestCase):
                 releases.setdefault('.'.join(version.split('.')[:2]), []).append(key)
         self.assertEqual(1, len(releases), releases)
 
+    def test_icons_render_from_native_geometry_and_never_from_the_png_reference_sheet(self):
+        for source in (ROOT / 'src').rglob('*'):
+            if source.suffix in ('.cs', '.axaml', '.csproj') and not {'obj', 'bin'} & set(source.parts):
+                self.assertNotIn('icon-style-reference', source.read_text(encoding='utf-8'), source.name)
+        self.assertTrue((ROOT / 'src/BookProof.App/Assets/Icons/BookProof.Icons.axaml').exists())
+
     def test_localization_accessors_are_generated_from_each_catalog_at_build_time(self):
         self.assertFalse(list((ROOT / 'src').rglob('*Text.g.cs')))
         for project, catalog, access in (('BookProof.App', 'UiText', 'internal'), ('BookProof.Core', 'ErrorText', 'public')):
