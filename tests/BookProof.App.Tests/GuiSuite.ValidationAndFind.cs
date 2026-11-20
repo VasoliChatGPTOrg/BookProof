@@ -163,8 +163,16 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, valid.Replace( "</body>", "<p id='duplicate'>One</p><p id='duplicate'>Two</p></body>" ) );
             Check( scope.Text!.Contains( "Drafts not validated" ) && !scope.Text.Contains( "1 invalid" ) );
             Execute( studio, "apply-drafts" );
+            Check( buffer.Modified && scope.Classes.Contains( "studio-validation-stale" ) && scope.Text!.Contains( "Drafts not validated", StringComparison.Ordinal ),
+                "Refused duplicate IDs were presented as a validated committed version" );
+            Check( studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == valid,
+                "Refusing duplicate IDs changed the committed resource" );
+            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "id='duplicate'>Two", "id='unique'>Two", StringComparison.Ordinal ) );
+            Execute( studio, "apply-drafts" );
             Check( !scope.Classes.Contains( "studio-validation-stale" ) && scope.Text!.Contains( "project version " + studio.Session.ChangeVersion ) && !scope.Text.Contains( "Drafts not validated" ) );
-            Check( Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r.Name == "Duplicate ID" ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
+            Check( !Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( row => row.Rule == InspectionRule.DuplicateID )
+                && studio.Commands[ "export" ].All( command => command.IsEnabled ),
+                "Repaired drafts did not receive fresh validation" );
             studio.CloseTestSession();
         } );
         Test( "Validation problems filter severities and open exact duplicate source ranges while retaining other drafts",

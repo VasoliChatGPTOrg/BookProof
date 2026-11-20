@@ -272,12 +272,20 @@ internal sealed partial class GuiSuite
             Check( studio.Commands[ "save" ].All( c => Avalonia.Automation.AutomationProperties.GetHelpText( c )?.Contains( "book.xhtml" ) == true ) );
             studio.Session.UpdateDraft( buffer, valid.Replace( "</body>", "<script>void(0)</script></body>" ) );
             Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => c.IsEnabled ) );
-            Pump( studio.Session.ApplyDraftsAsync() );
-            Pump( studio.RefreshLiveAsync() );
-            Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            Check( studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason!.Contains( "validation" ) );
+            Execute( studio, "apply-drafts" );
+            Check( buffer.Modified && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == valid,
+                "A typed executable element bypassed the active profile" );
+            Check( studio.GlobalStatus.Text?.Contains( "<script>", StringComparison.Ordinal ) == true,
+                "The profile refusal did not name the executable element" );
             studio.Session.UpdateDraft( buffer, valid );
             Check( studio.Commands[ "export" ].All( c => c.IsEnabled ) );
+
+            var existing = Sample( "revision.epub" );
+            Pump( existing.ReplaceDocumentSourceAsync( "book.xhtml", valid.Replace( "</body>", "<script>void(0)</script></body>", StringComparison.Ordinal ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, existing ) );
+            Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ),
+                "Committed validation errors did not block Export independently of Save" );
+            Check( studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason == UiText.ValidationExportBlocked );
             studio.CloseTestSession();
         } );
         Test( "Blocked Save and Export navigate inactive invalid drafts without applying any source or writing files",
