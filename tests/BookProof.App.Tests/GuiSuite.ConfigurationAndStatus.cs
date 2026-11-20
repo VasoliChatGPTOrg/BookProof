@@ -54,7 +54,7 @@ internal sealed partial class GuiSuite
             Check( announcer.SpokenCount == selected, "Caret and zoom changes reached the screen reader" );
 
             Pump( studio.SaveProjectToAsync( Path.Combine( temp, "announced.bookproof" ) ) );
-            WaitForUi( () => announcer.Region.Text?.Contains( UiText.Saved, StringComparison.Ordinal ) == true );
+            WaitForUi( () => announcer.Region.Text?.Contains( UiText.ProjectSaved, StringComparison.Ordinal ) == true );
             Settle();
             var saved = announcer.SpokenCount;
             Execute( studio, "view-split", "view-code" );
@@ -126,22 +126,29 @@ internal sealed partial class GuiSuite
             }
         } );
 
-        Test( "UI resources fall back to neutral English and every format template is valid",
+        Test( "UI resources translate Serbian, fall back to neutral English and keep every format template valid",
             () =>
         {
             var previous = CultureInfo.CurrentUICulture;
             try
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
-                Check( UiText.NoDocumentSelected == "No document selected" && UiText.CurrentHtml == "Current HTML" );
-                var resources = UiText.Resources.GetResourceSet( CultureInfo.CurrentUICulture, true, true )!;
-                foreach ( DictionaryEntry entry in resources )
+                Check( UiText.NoDocumentSelected == "Nijedan dokument nije izabran" && UiText.CurrentHtml == "Trenutni HTML" );
+                Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, UiText.PdfOriginalColors ) == "PDF · scan.pdf · Samo za čitanje · PDF strana 7 od 286 · Originalne boje skena" );
+                foreach ( var culture in new[] { CultureInfo.CurrentUICulture, CultureInfo.GetCultureInfo( "de-DE" ) } )
                 {
-                    if ( entry.Value is string text )
+                    var resources = UiText.Resources.GetResourceSet( culture, true, true )!;
+                    foreach ( DictionaryEntry entry in resources )
                     {
-                        _ = CompositeFormat.Parse( text );
+                        if ( entry.Value is string text )
+                        {
+                            _ = CompositeFormat.Parse( text );
+                        }
                     }
                 }
+
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "de-DE" );
+                Check( UiText.NoDocumentSelected == "No document selected" && UiText.CurrentHtml == "Current HTML" );
                 Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, UiText.PdfOriginalColors ) == "PDF · scan.pdf · Read-only · PDF page 7 of 286 · Original scan colors" );
             }
             finally

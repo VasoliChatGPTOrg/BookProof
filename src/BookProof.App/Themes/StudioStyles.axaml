@@ -492,6 +492,13 @@
   <Style Selector="Window.studio Button:disabled Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
   </Style>
+  <Style Selector="Window.studio Button:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
+  <Style Selector="Window.studio Button:disabled TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
   <Style Selector="Window.studio TabControl.studio-tool-tabs">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
   </Style>

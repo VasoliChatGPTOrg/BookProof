@@ -104,7 +104,7 @@ public sealed partial class StudioWindow
         SaveLabel.Classes.Set( "studio-file-error", saveFailure is not null );
         if ( SaveLabel.Text == UiText.Saved || saveFailure is not null )
         {
-            Announcer.Announce( AnnouncementTopic.Save, SaveLabel.Text );
+            Announcer.Announce( AnnouncementTopic.Save, saveFailure is not null ? UiText.SaveFailed : UiText.ProjectSaved );
         }
 
         ToolTip.SetTip( SaveLabel, saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )

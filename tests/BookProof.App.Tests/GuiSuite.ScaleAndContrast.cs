@@ -10,6 +10,7 @@ internal sealed partial class GuiSuite
     private const double IconGrid = 24;
     private const double IconStroke = 1.75;
     private const double IconCellPadding = 4;
+    private const int IconSheetColumns = 16;
     private const int BytesPerPixel = 4;
 
     // The strongest pixel of an icon moves at least this share of the way from the background to the ink, even for
@@ -80,31 +81,30 @@ internal sealed partial class GuiSuite
             var outside = ids.Where( id => !grid.Contains( StudioControls.IconGeometry( id ).GetRenderBounds( pen ) ) ).ToArray();
             Check( outside.Length == 0, "Icons whose strokes leave the 24-unit grid and clip: " + string.Join( ", ", outside ) );
 
+            var rowsPerSize = ( ids.Length + IconSheetColumns - 1 ) / IconSheetColumns;
             var sheet = new Grid
             {
-                RowDefinitions = new( string.Join( ",", IconSizes.Select( _ => "Auto" ) ) )
+                RowDefinitions = new( string.Join( ",", Enumerable.Repeat( "Auto", IconSizes.Length * rowsPerSize ) ) ),
+                ColumnDefinitions = new( string.Join( ",", Enumerable.Repeat( "Auto", IconSheetColumns ) ) )
             };
             var cells = new List<( string Id, double Size, Viewbox Glyph )>();
             for ( var row = 0; row < IconSizes.Length; row ++ )
             {
-                var line = new StackPanel
+                for ( var index = 0; index < ids.Length; index ++ )
                 {
-                    Orientation = Orientation.Horizontal
-                };
-                foreach ( var id in ids )
-                {
+                    var id = ids[ index ];
                     var glyph = StudioControls.Glyph( id );
                     glyph.Width = glyph.Height = IconSizes[ row ];
-                    line.Children.Add( new Border
+                    var cell = new Border
                     {
                         Padding = new( IconCellPadding ),
                         Child = glyph
-                    } );
+                    };
+                    Grid.SetRow( cell, row * rowsPerSize + index / IconSheetColumns );
+                    Grid.SetColumn( cell, index % IconSheetColumns );
+                    sheet.Children.Add( cell );
                     cells.Add( ( id, IconSizes[ row ], glyph ) );
                 }
-
-                Grid.SetRow( line, row );
-                sheet.Children.Add( line );
             }
 
             var window = Track( new Window
