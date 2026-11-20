@@ -71,7 +71,7 @@ internal sealed class SourceImageDialog : StudioDialog
         Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
         Children =
         {
-            DialogTitle( Title ),
+            DialogTitle( UiText.InsertOrEditImage ),
             WrappedText( canSet ? UiText.ImageEditingHelp : UiText.ProfileDisallowsImagesHelp ),
             WrappedText( UiText.ImageImportCheckpointHelp ),
             _resources,
