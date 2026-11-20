@@ -22,6 +22,12 @@ inline-span assertion; `90e2d8e` retains the preceding text affinity at Design
 caret boundaries so paste stays before the existing line break. EDIT-12 (#23) is implemented
 with five Core/four GUI regressions, plus an identical-paste history/focus check;
 its GitHub verification is pending.
+Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
+unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
+THEME-06 (#53), THEME-10 (#54), THEME-11 (#55) and QUALITY-01 (#57) were reopened because
+their regressions covered less than the requirement; each reopening comment lists the gaps,
+and `VasoliClaude` owns finishing them. Close a reopened issue only when a green test job
+covers every listed gap. SAVE-09 (#52) is implemented by `VasoliClaude` and awaits verification.
 Technical debt is tracked as `technical-debt` issues in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
 sign-off. The *Open code quality review* workflow opens a review issue with the
