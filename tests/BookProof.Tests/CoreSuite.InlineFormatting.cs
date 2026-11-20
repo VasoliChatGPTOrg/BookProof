@@ -84,7 +84,8 @@ internal sealed partial class CoreSuite
             Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
             Check( !Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" ),
                 "An XHTML namespace prefix changed the allowed element name" );
-            await reloaded.ReplaceDocumentSourceAsync( buffer.Path, result.Text.Replace( "http://www.w3.org/1999/xhtml", "urn:foreign", StringComparison.Ordinal ) );
+            var foreign = result.Text.Replace( "<h:strong", "<h:strong xmlns:h='urn:foreign'", StringComparison.Ordinal );
+            await reloaded.ReplaceDocumentSourceAsync( buffer.Path, foreign );
             Check( Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" && row.Value == "<h:strong>" ),
                 "A foreign namespace borrowed the XHTML profile permission" );
         } );
