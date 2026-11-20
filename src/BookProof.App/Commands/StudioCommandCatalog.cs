@@ -62,6 +62,7 @@ internal static class StudioCommandCatalog
         new( "pdf-clear-region", UiText.ClearPDFReferenceRectangle, UiText.PDF ),
         new( "group-changes-file", UiText.ToggleChangesGroupingByFile, UiText.Compare, Icon: "filter" ),
         new( "source-diff", UiText.CompareXhtmlAndCssSources, UiText.Compare, Icon: "code" ),
+        new( "change-types", UiText.ChangeTypes, UiText.Compare, Icon: "validation" ),
         new( "source-view-preferences", UiText.CodeAndSplitPreferences2, UiText.View, Icon: "settings" ),
         new( "document-view-preferences", UiText.DocumentViewPreferences2, UiText.View, Icon: "settings" ),
         new( "reset-document-view", UiText.ResetDocumentPaperAndZoom, UiText.View ),

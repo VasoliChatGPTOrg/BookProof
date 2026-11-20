@@ -4506,4 +4506,109 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
 Original: {4}
 Revision: {5}</value>
   </data>
+  <data name="ChangeTypes" xml:space="preserve">
+    <value>Change types and evidence</value>
+  </data>
+  <data name="AllChangeTypes" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="ChangeTypeFilter" xml:space="preserve">
+    <value>Change type</value>
+  </data>
+  <data name="ChangeAspectText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ChangeAspectPunctuation" xml:space="preserve">
+    <value>Punctuation</value>
+  </data>
+  <data name="ChangeAspectMissingWords" xml:space="preserve">
+    <value>Possible missing words</value>
+  </data>
+  <data name="ChangeAspectParagraph" xml:space="preserve">
+    <value>Paragraph structure</value>
+  </data>
+  <data name="ChangeAspectStyle" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="ChangeAspectSemantic" xml:space="preserve">
+    <value>Semantic structure</value>
+  </data>
+  <data name="ChangeEvidenceText" xml:space="preserve">
+    <value>Text differs. Its cause and correctness require review.</value>
+  </data>
+  <data name="ChangeEvidencePunctuation" xml:space="preserve">
+    <value>Only punctuation differs in this text hunk. This does not establish which version is correct.</value>
+  </data>
+  <data name="ChangeEvidenceWords" xml:space="preserve">
+    <value>Words occur on only one side. A possible omission is an automatic suggestion; an intentional addition or deletion is also possible.</value>
+  </data>
+  <data name="ChangeEvidenceParagraph" xml:space="preserve">
+    <value>A paragraph boundary differs within matched text. A resource boundary alone is excluded.</value>
+  </data>
+  <data name="ChangeEvidenceInlineStyle" xml:space="preserve">
+    <value>Bold, italic, superscript or subscript coverage differs in identical matched text.</value>
+  </data>
+  <data name="ChangeEvidenceStylesheet" xml:space="preserve">
+    <value>CSS source text differs. Its computed visual effect may be equivalent.</value>
+  </data>
+  <data name="ChangeEvidenceEmbeddedStyle" xml:space="preserve">
+    <value>Embedded CSS source differs in the same resource. Its computed visual effect may be equivalent.</value>
+  </data>
+  <data name="ChangeEvidenceBlockRole" xml:space="preserve">
+    <value>Matched text has different block tags. The semantic role changed; author intent still requires review.</value>
+  </data>
+  <data name="ChangeEvidenceSemantic" xml:space="preserve">
+    <value>The page, note or metadata audit found a difference. Automatic matching and its significance require review.</value>
+  </data>
+  <data name="ChangeTypeSuggestion" xml:space="preserve">
+    <value>Suggestion — review required</value>
+  </data>
+  <data name="ChangeTypeObserved" xml:space="preserve">
+    <value>Observed difference</value>
+  </data>
+  <data name="ChangeObservationDescription" xml:space="preserve">
+    <value>{0} · {1}
+{2}
+{3}</value>
+  </data>
+  <data name="ChangeTypesHelp" xml:space="preserve">
+    <value>Read-only overview of committed evidence. Possible missing words require review. Inline formatting and CSS source changes do not establish a visual error. Paragraph evidence ignores file boundaries. Text and structure follow the selected comparison scope; page, note and metadata findings are also included. Pending drafts are excluded.</value>
+  </data>
+  <data name="ChangeTypesSummary" xml:space="preserve">
+    <value>{0} observations · text scope: {1}</value>
+  </data>
+  <data name="NoComparisonObservations" xml:space="preserve">
+    <value>No observations in this type.</value>
+  </data>
+  <data name="ChangeObservationLocations" xml:space="preserve">
+    <value>Original: {0}
+Revision: {1}</value>
+  </data>
+  <data name="OpenOriginalSource" xml:space="preserve">
+    <value>Open Original source</value>
+  </data>
+  <data name="OpenRevisionSource" xml:space="preserve">
+    <value>Open Revision source</value>
+  </data>
+  <data name="ChangeTypesUnavailable" xml:space="preserve">
+    <value>Open an Original and Revision to inspect change types.</value>
+  </data>
+  <data name="ChangeTypesStale" xml:space="preserve">
+    <value>The comparison changed. Reopen change types before navigating.</value>
+  </data>
+  <data name="AnalyzingChangeTypes" xml:space="preserve">
+    <value>Analyzing committed change types…</value>
+  </data>
+  <data name="AnalyzedSourcePosition" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="AnalyzedResourcePosition" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ChangeEvidenceStyleDeclarations" xml:space="preserve">
+    <value>Classes or inline style source declarations differ in matched text. Their computed visual effect may be equivalent.</value>
+  </data>
+  <data name="ChangeEvidenceInlineSemantics" xml:space="preserve">
+    <value>Semantic tags, language, roles or link targets differ in matched text. Their correspondence and significance require review.</value>
+  </data>
 </root>

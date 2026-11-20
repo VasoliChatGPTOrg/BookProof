@@ -228,6 +228,7 @@ public sealed partial class StudioWindow
             _closed = true;
             _inputReplacement.Dispose();
             _reviewRefresh.Dispose();
+            _changeTypesWork.Dispose();
             _analysis.Clear();
             CancelSourceWork();
             CancelFind();
@@ -302,6 +303,7 @@ public sealed partial class StudioWindow
         RegisterAttributeCommands();
         RegisterFileStructureCommands();
         RegisterSourceComparisonCommands();
+        RegisterChangeTypeCommands();
         RegisterTableCommands();
         RegisterFootnoteCommands();
         RegisterPageMarkerCommands();

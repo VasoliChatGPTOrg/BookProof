@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
         root.Items.Add( grouping );
         foreach ( var ( label, id ) in new[]
         {
-            ( UiText.SemanticText, "semantic" ), ( UiText.SourceDiff, "source-diff" )
+            ( UiText.SemanticText, "semantic" ), ( UiText.SourceDiff, "source-diff" ), ( UiText.ChangeTypes, "change-types" )
         } )
         {
             var item = new MenuItem
@@ -81,12 +81,7 @@ public sealed partial class StudioWindow
         };
     }
 
-    private static string ContentScopeLabel( TextScope scope ) => scope switch
-    {
-        TextScope.Footnotes => UiText.Footnotes,
-        TextScope.All => UiText.MainTextAndFootnotes,
-        _ => UiText.MainText
-    };
+    private static string ContentScopeLabel( TextScope scope ) => ChangeTypeText.Scope( scope );
 
     private static string ScopeChoiceLabel( TextScope scope ) => scope == TextScope.Footnotes ? UiText.FootnotesAndEndnotes : ContentScopeLabel( scope );
 
@@ -135,6 +130,11 @@ public sealed partial class StudioWindow
                 item.IsChecked = ComparisonToggleValue( options, id );
                 item.IsEnabled = CommandUnavailable( id ) is null;
             }
+        }
+
+        foreach ( var item in CommandMenuItems( "change-types" ) )
+        {
+            item.IsEnabled = CommandUnavailable( "change-types" ) is null;
         }
 
         var parent = _comparisonOptionsControl;

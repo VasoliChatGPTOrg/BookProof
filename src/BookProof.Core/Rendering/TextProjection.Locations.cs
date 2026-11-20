@@ -37,17 +37,34 @@ public sealed partial class TextProjection
         return null;
     }
 
+    internal InspectionSource? SourceAt( int position, BookSide side )
+    {
+        if ( SegmentAt( position ) is not { } segment || segment.Node.ParentElement is not { } element )
+            return null;
+        _sourceLocations ??= new( Book, BookSide.Revision );
+        return _sourceLocations.Element( segment.Document, element ) with
+        {
+            Side = side
+        };
+    }
+
     /// <summary>The text segment that holds <paramref name="position"/>, or the last one before it; segments are in projection order.</summary>
     private TextSegment? SegmentAt( int position )
     {
+        var index = SegmentIndexAt( position );
+        return index >= 0 ? Segments[ index ] : null;
+    }
+
+    internal int SegmentIndexAt( int position )
+    {
         var ( low, high ) = ( 0, Segments.Count - 1 );
-        TextSegment? found = null;
+        var found = - 1;
         while ( low <= high )
         {
             var middle = ( low + high ) / 2;
             if ( Segments[ middle ].Start <= position )
             {
-                found = Segments[ middle ];
+                found = middle;
                 low = middle + 1;
             }
             else

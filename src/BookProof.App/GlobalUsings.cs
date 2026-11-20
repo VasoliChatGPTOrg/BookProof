@@ -34,5 +34,6 @@ global using BookProof.App.Pdf;
 global using BookProof.App.Shell;
 global using BookProof.App.Status;
 global using BookProof.App.Review;
+global using BookProof.App.Review.Classification;
 global using BookProof.Core.Markup;
 global using BookProof.App.Files;

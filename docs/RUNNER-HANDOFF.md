@@ -27,6 +27,12 @@ committed-hunk overview, both source tracks, filter/review state, bounded drawin
 and mouse/keyboard navigation through the existing selection owner. Six GUI
 regressions cover navigation, filters, invalid drafts, localization/themes and
 dense maps; GitHub verification is pending.
+DIFF-11 (#31, assigned to `VasoliChatGPT`) adds localized type evidence on change
+cards and a read-only filtered report for text, punctuation, possible omissions,
+paragraph/block structure, direct/declared styles, CSS sources and semantic
+roles/findings. Suggestions explicitly require review. Worker inputs are immutable
+book snapshots; evidence and validation share exact-source navigation with draft
+and stale-owner guards. Eight Core and five GUI regressions await GitHub verification.
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with

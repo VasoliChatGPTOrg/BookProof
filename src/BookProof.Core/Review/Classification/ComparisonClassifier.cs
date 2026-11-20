@@ -1,0 +1,65 @@
+namespace BookProof.Core;
+
+/// <summary>Describes observable differences separately from the editable text-hunk queue.</summary>
+public static class ComparisonClassifier
+{
+    private const int MaximumExcerptCharacters = 180;
+
+    /// <summary>Captures immutable inputs on the caller's thread and analyzes privately restored books on a worker.</summary>
+    public static Task<ComparisonDetails> DescribeAsync( Comparison comparison, CancellationToken ct = default )
+    {
+        var original = BookSnapshot.Capture( comparison.Before.Book, ct );
+        var revision = BookSnapshot.Capture( comparison.After.Book, ct );
+        var options = comparison.Options;
+        return Task.Run( async () =>
+        {
+            var before = await original.RestoreAsync( ct ).ConfigureAwait( false );
+            var after = await revision.RestoreAsync( ct ).ConfigureAwait( false );
+            return Describe( ComparisonEngine.Compare( before, after, options, ct ), ct );
+        },
+            ct );
+    }
+
+    public static ComparisonDetails Describe( Comparison comparison, CancellationToken ct = default )
+    {
+        var observations = ImmutableArray.CreateBuilder<ComparisonObservation>();
+        foreach ( var change in comparison.Changes )
+        {
+            ct.ThrowIfCancellationRequested();
+            var assessment = change.Assessment;
+            observations.Add( new( assessment.Aspect,
+                assessment.Evidence,
+                Excerpt( change.BeforeText ) + " → " + Excerpt( change.AfterText ),
+                comparison.Before.SourceAt( change.BeforeStart, BookSide.Original ),
+                comparison.After.SourceAt( change.AfterStart, BookSide.Revision ),
+                assessment.Suggested ) );
+        }
+
+        observations.AddRange( new MatchedStructure( comparison, ct ).Read() );
+        observations.AddRange( ComparedStyles.Read( comparison, ct ) );
+        foreach ( var finding in Inspector.CompareSemantics( comparison.Before.Book, comparison.After.Book, ct ) )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( finding.Severity == InspectionRow.InformationSeverity )
+                continue;
+            observations.Add( new( ChangeAspect.Semantic,
+                ChangeEvidence.SemanticFinding,
+                finding.Value,
+                finding.Source?.Side == BookSide.Original ? finding.Source : null,
+                finding.Source?.Side == BookSide.Revision ? finding.Source : null,
+                true,
+                finding ) );
+        }
+
+        ct.ThrowIfCancellationRequested();
+        return new( comparison.Options, observations.ToImmutable() );
+    }
+
+    private static string Excerpt( string value )
+    {
+        if ( value.Length <= MaximumExcerptCharacters )
+            return value;
+        var length = char.IsHighSurrogate( value[ MaximumExcerptCharacters - 1 ] ) ? MaximumExcerptCharacters - 1 : MaximumExcerptCharacters;
+        return value[ .. length ] + "…";
+    }
+}

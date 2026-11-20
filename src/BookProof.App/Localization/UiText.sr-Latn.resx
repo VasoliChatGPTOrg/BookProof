@@ -4506,4 +4506,109 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
 Original: {4}
 Revizija: {5}</value>
   </data>
+  <data name="ChangeTypes" xml:space="preserve">
+    <value>Vrste promena i nalazi</value>
+  </data>
+  <data name="AllChangeTypes" xml:space="preserve">
+    <value>Sve vrste</value>
+  </data>
+  <data name="ChangeTypeFilter" xml:space="preserve">
+    <value>Vrsta promene</value>
+  </data>
+  <data name="ChangeAspectText" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="ChangeAspectPunctuation" xml:space="preserve">
+    <value>Interpunkcija</value>
+  </data>
+  <data name="ChangeAspectMissingWords" xml:space="preserve">
+    <value>Moguć izostanak reči</value>
+  </data>
+  <data name="ChangeAspectParagraph" xml:space="preserve">
+    <value>Struktura pasusa</value>
+  </data>
+  <data name="ChangeAspectStyle" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="ChangeAspectSemantic" xml:space="preserve">
+    <value>Semantička struktura</value>
+  </data>
+  <data name="ChangeEvidenceText" xml:space="preserve">
+    <value>Tekst se razlikuje. Uzrok i ispravnost zahtevaju proveru.</value>
+  </data>
+  <data name="ChangeEvidencePunctuation" xml:space="preserve">
+    <value>U ovoj tekstualnoj promeni razlikuje se samo interpunkcija. To ne određuje koja verzija je ispravna.</value>
+  </data>
+  <data name="ChangeEvidenceWords" xml:space="preserve">
+    <value>Reči postoje samo na jednoj strani. Moguć izostanak je automatski predlog; moguće je i namerno dodavanje ili brisanje.</value>
+  </data>
+  <data name="ChangeEvidenceParagraph" xml:space="preserve">
+    <value>Granica pasusa se razlikuje unutar uparenog teksta. Sama granica datoteke nije uključena.</value>
+  </data>
+  <data name="ChangeEvidenceInlineStyle" xml:space="preserve">
+    <value>Podebljanje, kurziv, gornji ili donji indeks razlikuju se u identičnom uparenom tekstu.</value>
+  </data>
+  <data name="ChangeEvidenceStylesheet" xml:space="preserve">
+    <value>CSS izvorni tekst se razlikuje. Izračunati vizuelni efekat može biti jednak.</value>
+  </data>
+  <data name="ChangeEvidenceEmbeddedStyle" xml:space="preserve">
+    <value>Ugrađeni CSS izvor se razlikuje u istoj datoteci. Izračunati vizuelni efekat može biti jednak.</value>
+  </data>
+  <data name="ChangeEvidenceBlockRole" xml:space="preserve">
+    <value>Upareni tekst ima različite blokovske oznake. Semantička uloga je promenjena; namera autora zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceSemantic" xml:space="preserve">
+    <value>Provera stranica, beležaka ili metapodataka pronašla je razliku. Automatsko uparivanje i značaj zahtevaju proveru.</value>
+  </data>
+  <data name="ChangeTypeSuggestion" xml:space="preserve">
+    <value>Predlog — potrebna je provera</value>
+  </data>
+  <data name="ChangeTypeObserved" xml:space="preserve">
+    <value>Opažena razlika</value>
+  </data>
+  <data name="ChangeObservationDescription" xml:space="preserve">
+    <value>{0} · {1}
+{2}
+{3}</value>
+  </data>
+  <data name="ChangeTypesHelp" xml:space="preserve">
+    <value>Pregled potvrđenih nalaza samo za čitanje. Moguć izostanak reči zahteva proveru. Promene inline formatiranja i CSS izvora ne određuju vizuelnu grešku. Nalazi o pasusima zanemaruju granice datoteka. Tekst i struktura prate izabrani opseg poređenja; uključeni su i nalazi o stranicama, beleškama i metapodacima. Nacrti na čekanju nisu uključeni.</value>
+  </data>
+  <data name="ChangeTypesSummary" xml:space="preserve">
+    <value>{0} nalaza · opseg teksta: {1}</value>
+  </data>
+  <data name="NoComparisonObservations" xml:space="preserve">
+    <value>Nema nalaza ove vrste.</value>
+  </data>
+  <data name="ChangeObservationLocations" xml:space="preserve">
+    <value>Original: {0}
+Revizija: {1}</value>
+  </data>
+  <data name="OpenOriginalSource" xml:space="preserve">
+    <value>Otvori izvor Originala</value>
+  </data>
+  <data name="OpenRevisionSource" xml:space="preserve">
+    <value>Otvori izvor Revizije</value>
+  </data>
+  <data name="ChangeTypesUnavailable" xml:space="preserve">
+    <value>Otvorite Original i Reviziju da pregledate vrste promena.</value>
+  </data>
+  <data name="ChangeTypesStale" xml:space="preserve">
+    <value>Poređenje se promenilo. Ponovo otvorite vrste promena pre navigacije.</value>
+  </data>
+  <data name="AnalyzingChangeTypes" xml:space="preserve">
+    <value>Analiza vrsta potvrđenih promena…</value>
+  </data>
+  <data name="AnalyzedSourcePosition" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="AnalyzedResourcePosition" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ChangeEvidenceStyleDeclarations" xml:space="preserve">
+    <value>Klase ili izvorne deklaracije inline stila razlikuju se u uparenom tekstu. Izračunati vizuelni efekat može biti jednak.</value>
+  </data>
+  <data name="ChangeEvidenceInlineSemantics" xml:space="preserve">
+    <value>Semantičke oznake, jezik, uloge ili ciljevi veza razlikuju se u uparenom tekstu. Njihovo uparivanje i značaj zahtevaju proveru.</value>
+  </data>
 </root>

@@ -58,6 +58,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files ) => new SourceComparisonDialog( files ).ShowDialog( owner );
 
+    public Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report ) => new ComparisonDetailsDialog( report ).ShowDialog<InspectionSource?>( owner );
+
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
         => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
 }

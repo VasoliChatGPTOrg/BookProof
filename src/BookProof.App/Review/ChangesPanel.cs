@@ -159,6 +159,7 @@ internal sealed class ChangesPanel : ToolPanel
                     Children =
                     {
                         Text( title, "strong" ),
+                        TypeLabel( change ),
                         Text( ChangeDescriptions.Location( _comparison, change, change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision ), "muted" ),
                         new TextBlock
                     {
@@ -172,13 +173,23 @@ internal sealed class ChangesPanel : ToolPanel
                 } )
         };
         border.Classes.Set( "reviewed", reviewed );
-        AutomationProperties.SetName( border, UiText.Format( UiText.FourPartDetail, groupLabel, title, state, text ) );
+        var accessibleTitle = UiText.Format( UiText.TwoPartDetail, title, ChangeTypeText.Caption( change.Assessment.Aspect ) );
+        AutomationProperties.SetName( border, UiText.Format( UiText.FourPartDetail, groupLabel, accessibleTitle, state, text ) );
         ToolTip.SetTip( border, groupLabel );
         row.Children.Add( border );
         return row;
     }
 
     private void UpdateOverviewSelection() => _overview.Select( _comparison, Results.SelectedItem as TextChange, _reviewedChanges );
+
+    private static Control TypeLabel( TextChange change )
+    {
+        var assessment = change.Assessment;
+        var label = Text( ChangeTypeText.Caption( assessment.Aspect ), "muted" );
+        label.Classes.Add( "studio-change-type" );
+        Describe( label, label.Text, ChangeTypeText.Evidence( assessment.Evidence ) );
+        return label;
+    }
 
     /// <summary>The review state as text, with the Reviewed icon once reviewed, so the state never depends on color alone.</summary>
     private Control ReviewState( bool reviewed, string state )

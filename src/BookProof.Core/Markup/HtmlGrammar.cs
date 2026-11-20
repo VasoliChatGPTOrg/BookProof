@@ -93,6 +93,7 @@ public static class HtmlGrammar
         HtmlTags.HorizontalRule ] );
     public static FrozenSet<string> ProjectionExcludedContainers { get; } = Set( [ .. DesignExcludedContainers, HtmlTags.Head, HtmlTags.Noscript ] );
     public static FrozenSet<string> BoldElements { get; } = Set( [ HtmlTags.Bold, HtmlTags.Strong ] );
+    public static FrozenSet<string> SemanticTextRoles { get; } = Set( [ HtmlTags.Strong, HtmlTags.Emphasis, HtmlTags.Code, HtmlTags.Abbr, HtmlTags.Cite, HtmlTags.Quote, HtmlTags.Blockquote, HtmlTags.Anchor ] );
     public static FrozenSet<string> ItalicElements { get; } = Set( [ HtmlTags.Italic, HtmlTags.Emphasis, HtmlTags.Cite ] );
     public static string DesignBlockSelector { get; } = string.Join( ",", DesignBlocks );
 

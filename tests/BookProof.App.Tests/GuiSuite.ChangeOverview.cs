@@ -6,7 +6,7 @@ using BookProof.App.Review.Overview;
 
 internal sealed partial class GuiSuite
 {
-    private StudioWindow OverviewWorkspace()
+    private StudioWindow ComparisonWorkspace()
     {
         var studio = OpenStudio();
         Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
@@ -26,7 +26,7 @@ internal sealed partial class GuiSuite
         Test( "Change overview keyboard navigation selects committed hunks through the existing Changes workflow",
             () =>
         {
-            var studio = OverviewWorkspace();
+            var studio = ComparisonWorkspace();
             var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
             var list = Find<ListBox>( studio, "StudioChanges" );
             Check( map.Data.Entries.Length == list.ItemCount && list.ItemCount > 1, "The overview omitted visible changes" );
@@ -53,7 +53,7 @@ internal sealed partial class GuiSuite
         Test( "Each overview track locates its nearest hunk by mouse and exposes both source locations",
             () =>
         {
-            var studio = OverviewWorkspace();
+            var studio = ComparisonWorkspace();
             var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
             var list = Find<ListBox>( studio, "StudioChanges" );
             foreach ( var original in new[] { true, false } )
@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
         Test( "The overview respects review and text filters while keeping reviewed marks distinct and an empty map inert",
             () =>
         {
-            var studio = OverviewWorkspace();
+            var studio = ComparisonWorkspace();
             var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
             var list = Find<ListBox>( studio, "StudioChanges" );
             var reviewed = ( TextChange ) list.SelectedItem!;
@@ -104,7 +104,7 @@ internal sealed partial class GuiSuite
         Test( "Committed overview navigation preserves an invalid Revision draft and every source byte",
             () =>
         {
-            var studio = OverviewWorkspace();
+            var studio = ComparisonWorkspace();
             var original = studio.Session.Project.Before!;
             var revision = studio.Session.Project.After!;
             var originalBytes = Snapshot( original );
@@ -135,7 +135,7 @@ internal sealed partial class GuiSuite
                 foreach ( var language in new[] { "en", "sr-Latn" } )
                 {
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                    var studio = OverviewWorkspace();
+                    var studio = ComparisonWorkspace();
                     var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
                     foreach ( var platform in new Avalonia.Platform.PlatformColorValues?[] { null, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ) } )
                     {

@@ -1,0 +1,47 @@
+using System.Text;
+
+namespace BookProof.Core;
+
+public enum ChangeAspect
+{
+    Text, Punctuation, MissingWords, Paragraph, Style, Semantic
+}
+
+public enum ChangeEvidence
+{
+    TextDifferent, PunctuationOnly, OneSidedWords, ParagraphBoundary, InlineFormatting, StylesheetSource, EmbeddedStyleSource, BlockRole, SemanticFinding, StyleDeclarations, InlineSemantics
+}
+
+/// <summary>An observation about the changed text; a possible omission never establishes which author intended it.</summary>
+public sealed record ChangeAssessment( ChangeAspect Aspect, ChangeEvidence Evidence, bool Suggested = false )
+{
+    public static ChangeAssessment Describe( TextChange change )
+    {
+        var any = false;
+        var punctuation = true;
+        var words = false;
+        foreach ( var text in new[] { change.BeforeText, change.AfterText } )
+        {
+            foreach ( var rune in text.EnumerateRunes() )
+            {
+                if ( Rune.IsWhiteSpace( rune ) )
+                    continue;
+                any = true;
+                punctuation &= Rune.IsPunctuation( rune );
+                words |= Rune.IsLetterOrDigit( rune );
+            }
+        }
+
+        if ( any && punctuation )
+            return new( ChangeAspect.Punctuation, ChangeEvidence.PunctuationOnly );
+        if ( ( change.BeforeLength == 0 || change.AfterLength == 0 ) && words )
+            return new( ChangeAspect.MissingWords, ChangeEvidence.OneSidedWords, true );
+        return new( ChangeAspect.Text, ChangeEvidence.TextDifferent );
+    }
+}
+
+/// <summary>Read-only comparison evidence. Source ranges belong to the exact committed snapshots, never pending drafts.</summary>
+public sealed record ComparisonObservation( ChangeAspect Aspect, ChangeEvidence Evidence, string Excerpt,
+    InspectionSource? Original, InspectionSource? Revision, bool Suggested = false, InspectionRow? Finding = null );
+
+public sealed record ComparisonDetails( CompareOptions Options, ImmutableArray<ComparisonObservation> Observations );
