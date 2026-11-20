@@ -38,10 +38,11 @@ public sealed partial class EditingSession
                 }
             }
 
-            // Drafts from Code, Design and batch commands may not add what the active profile does not permit.
-            var existing = ProfileConformance.Findings( book, profile, ct );
+            // Drafts from Code, Design and batch commands may not break links, IDs, notes or page markers, nor add
+            // what the active profile does not permit.
+            var existing = EditConformance.Findings( book, profile, ct );
             var applied = await book.ApplyTextSourcesAsync( inputs.Select( input => new TextResourceEdit( input.Path, input.Draft ) ), ct ).ConfigureAwait( false );
-            ProfileConformance.ThrowIfIntroduced( existing, applied, profile, ct );
+            EditConformance.ThrowIfIntroduced( existing, applied, profile, ct );
             return applied;
         },
             ct ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding );

@@ -620,6 +620,9 @@ POSLE
   <data name="ProfileFindingsAndMore" xml:space="preserve">
     <value>{0} i još {1}</value>
   </data>
+  <data name="TheDraftsWouldBreakTheBook" xml:space="preserve">
+    <value>Primena ovih nacrta bi uvela {0}. Ispravite nacrte; zadržani su, a knjiga je nepromenjena.</value>
+  </data>
   <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
     <value>Revizija mora biti EPUB.</value>
   </data>

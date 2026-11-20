@@ -620,6 +620,9 @@ AFTER
   <data name="ProfileFindingsAndMore" xml:space="preserve">
     <value>{0} and {1} more</value>
   </data>
+  <data name="TheDraftsWouldBreakTheBook" xml:space="preserve">
+    <value>Applying these drafts would introduce {0}. Fix the drafts; they are retained and the book is unchanged.</value>
+  </data>
   <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
     <value>The revision must be an EPUB.</value>
   </data>
