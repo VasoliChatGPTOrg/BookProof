@@ -42,7 +42,8 @@ internal sealed partial class GuiSuite
             var before = buffer.Draft;
             Execute( studio, "insert-link" );
             Check( buffer.Draft == before );
-            code.CaretOffset = code.Text.IndexOf( "existing", StringComparison.Ordinal ) + 2;
+            code.Select( code.Text.IndexOf( "existing", StringComparison.Ordinal ) + 2, 0 );
+            code.TextArea.Focus();
             studio.DialogAnswers.Link = request =>
             {
                 Check( request.Target.Existing && !request.CanSet );
@@ -50,7 +51,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "insert-link" );
             var xml = XDocument.Parse( buffer.Draft );
-            Check( GuiListElement( xml, "old" ).Name.LocalName == "span" && GuiListElement( xml, "old" ).Value == "existing" );
+            Check( GuiListElement( xml, "old" ).Name.LocalName == "span" && GuiListElement( xml, "old" ).Value == "existing", studio.GlobalStatus.Text ?? "Link removal did not update the active draft" );
             studio.CloseTestSession();
         } );
         Test( "A link dialog rejects changed selection source target drafts profile and active resource",
