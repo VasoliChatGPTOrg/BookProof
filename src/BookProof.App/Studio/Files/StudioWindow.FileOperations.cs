@@ -102,6 +102,11 @@ public sealed partial class StudioWindow
         SaveLabel.Text = _fileWrites.Active == FileWrite.Project ? UiText.Saving : saveFailure is not null ? UiText.SaveFailed
             : dirty ? UiText.Unsaved : compatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : UiText.Saved;
         SaveLabel.Classes.Set( "studio-file-error", saveFailure is not null );
+        if ( SaveLabel.Text == UiText.Saved || saveFailure is not null )
+        {
+            Announcer.Announce( AnnouncementTopic.Save, SaveLabel.Text );
+        }
+
         ToolTip.SetTip( SaveLabel, saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )
             : dirty ? UiText.ProjectUnsavedHelp : UiText.ProjectSavedHelp ) );
         UpdateWriteButtons( "save", FileWrite.Project,
@@ -222,6 +227,7 @@ public sealed partial class StudioWindow
             await RefreshLiveAsync();
             SaveLabel.Text = current ? UiText.Saved : UiText.Unsaved;
             GlobalStatus.Text = current ? UiText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
+            Announcer.Announce( AnnouncementTopic.Save, GlobalStatus.Text );
         } );
     }
 

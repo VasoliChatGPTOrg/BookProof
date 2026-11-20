@@ -101,6 +101,10 @@ public sealed partial class StudioWindow
             _liveChange.Category,
             ReviewStateLabel( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ),
             ContentScopeLabel( Session.Project.Options.Scope ) );
+        if ( _liveChange is not null )
+        {
+            Announcer.Announce( AnnouncementTopic.Selection, _correctionCaptionControl.Text );
+        }
         foreach ( var button in ( Commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
         {
             var label = _liveChange is not null && Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? UiText.MarkPending : UiText.MarkReviewed;

@@ -14,6 +14,10 @@ public sealed partial class StudioWindow
     {
         _problems.Show( _analysis.Validation, Session.Project.After is not null );
         UpdateValidationStatus();
+        if ( _analysis.Validation.Version != ValidationCheck.UnvalidatedVersion && !_analysis.StateFor( Session ).IsStale )
+        {
+            Announcer.Announce( AnnouncementTopic.Validation, _globalValidationText.Text ?? "" );
+        }
     }
 
     private void UpdateValidationStatus()

@@ -1,0 +1,74 @@
+using Avalonia.Automation;
+using Avalonia.Threading;
+
+namespace BookProof.App.Status;
+
+/// <summary>What an announcement reports; each topic is spoken again only when its own text changes.</summary>
+internal enum AnnouncementTopic
+{
+    Save, Validation, Selection
+}
+
+/// <summary>
+/// The one polite live region of a workspace. Save, validation and change-selection results announce through it.
+/// A burst of updates is spoken once, with the latest text of each topic, after updates pause for
+/// <see cref="QuietPeriod"/>; text that a topic already spoke is not spoken again; and caret, scroll, zoom and
+/// position status never announce, so typing and scrolling do not flood a screen reader.
+/// </summary>
+internal sealed class StatusAnnouncer : IDisposable
+{
+    /// <summary>How long updates must pause before the latest ones are spoken.</summary>
+    internal static readonly TimeSpan QuietPeriod = TimeSpan.FromMilliseconds( 600 );
+
+    private readonly DispatcherTimer _quiet = new()
+    {
+        Interval = QuietPeriod
+    };
+    private readonly Dictionary<AnnouncementTopic, string> _spoken = [];
+    private readonly SortedDictionary<AnnouncementTopic, string> _pending = [];
+
+    internal StatusAnnouncer()
+    {
+        Region = new TextBlock
+        {
+            Classes = { "studio-live-announcement" },
+            IsHitTestVisible = false
+        };
+        AutomationProperties.SetLiveSetting( Region, AutomationLiveSetting.Polite );
+        _quiet.Tick += ( _, _ ) => Speak();
+    }
+
+    /// <summary>The visually hidden element whose name screen readers announce.</summary>
+    internal TextBlock Region { get; }
+
+    internal int SpokenCount { get; private set; }
+
+    internal void Announce( AnnouncementTopic topic, string message )
+    {
+        if ( _spoken.GetValueOrDefault( topic ) == message && !_pending.ContainsKey( topic ) )
+            return;
+        _pending[ topic ] = message;
+        _quiet.Stop();
+        _quiet.Start();
+    }
+
+    private void Speak()
+    {
+        _quiet.Stop();
+        var changed = _pending.Where( entry => _spoken.GetValueOrDefault( entry.Key ) != entry.Value ).ToArray();
+        _pending.Clear();
+        if ( changed.Length == 0 )
+            return;
+        foreach ( var ( topic, message ) in changed )
+        {
+            _spoken[ topic ] = message;
+        }
+
+        var text = changed.Select( entry => entry.Value ).Aggregate( ( first, next ) => UiText.Format( UiText.TwoPartDetail, first, next ) );
+        Region.Text = text;
+        AutomationProperties.SetName( Region, text );
+        SpokenCount ++;
+    }
+
+    public void Dispose() => _quiet.Stop();
+}

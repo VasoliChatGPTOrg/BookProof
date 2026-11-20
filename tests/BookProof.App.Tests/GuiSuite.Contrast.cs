@@ -100,6 +100,8 @@ internal sealed partial class GuiSuite
     {
         var background = ActualBackground( visual );
         var opacity = new[] { visual }.Concat( visual.GetVisualAncestors() ).Aggregate( 1d, ( product, item ) => product * item.Opacity );
+        if ( opacity <= 0 )
+            return null;
         var shown = Blend( foreground, background, foreground.A / 255d * opacity );
         var ratio = Contrast( shown, background );
         if ( ratio >= minimum )

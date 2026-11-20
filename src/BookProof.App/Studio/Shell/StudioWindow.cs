@@ -35,6 +35,9 @@ public sealed partial class StudioWindow : Window
     internal TabControl DocumentTabs = null!;
     internal TabControl Ribbon = null!;
     internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!, AppearanceStatus = null!;
+
+    /// <summary>The live region for save, validation and change-selection results; status lines never announce.</summary>
+    internal StatusAnnouncer Announcer { get; } = new();
     internal TextBlock SourcePositionStatus = null!;
     internal TextBlock PositionStatus = null!;
     internal Button ValidationStatus = null!;
@@ -144,6 +147,7 @@ public sealed partial class StudioWindow : Window
         Closed += ( _, _ ) =>
         {
             _draftReviewRefresh.Dispose();
+            Announcer.Dispose();
             _runtime.Dispose();
         };
     }
@@ -171,6 +175,7 @@ public sealed partial class StudioWindow : Window
         };
         messages.Children.Add( ValidationStatus );
         Place( messages, GlobalStatus, 0, 1 );
+        Place( messages, Announcer.Region, 0, 1 );
         status.Children.Add( messages );
         ZoomLabel = Named( "StudioZoomLabel", Text( "100%" ) );
         ZoomSlider = Named( "StudioZoom", new Slider

@@ -7,6 +7,60 @@ internal sealed partial class GuiSuite
 {
     private void ConfigurationAndStatus()
     {
+        Test( "Save, validation and change selection announce once after updates pause while caret, zoom and position status stay silent",
+            () =>
+        {
+            var studio = OpenStudio();
+            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var announcer = studio.Announcer;
+            Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( announcer.Region ) == Avalonia.Automation.AutomationLiveSetting.Polite );
+            foreach ( var status in new Control[] { studio.GlobalStatus, studio.PositionStatus, studio.SourcePositionStatus, studio.ZoomLabel, studio.DocumentStatus } )
+            {
+                Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( status ) == Avalonia.Automation.AutomationLiveSetting.Off, status.Name + " announces every update" );
+            }
+
+            void Settle()
+            {
+                var until = DateTime.UtcNow + StatusAnnouncer.QuietPeriod * 2;
+                while ( DateTime.UtcNow < until )
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    Thread.Sleep( 5 );
+                }
+            }
+            Settle();
+            var settled = announcer.SpokenCount;
+            for ( var step = 0; step < 5; step ++ )
+            {
+                Execute( studio, "next" );
+            }
+            Settle();
+            var changes = Find<ListBox>( studio, "StudioChanges" );
+            Check( announcer.SpokenCount == settled + 1 && announcer.Region.Text!.Contains( $"{( ( TextChange ) changes.SelectedItem! ).Number}" ),
+                $"Change navigation spoke {announcer.SpokenCount - settled} times: {announcer.Region.Text}" );
+
+            Execute( studio, "mode-edit", "view-code" );
+            Settle();
+            var selected = announcer.SpokenCount;
+            var editor = studio.Views[ studio.State.ActiveSide ].Editors.Values.First();
+            for ( var offset = 0; offset < 20; offset ++ )
+            {
+                editor.CaretOffset = Math.Min( offset * 3, editor.Document.TextLength );
+            }
+            studio.ZoomSlider.Value += 10;
+            Settle();
+            Check( announcer.SpokenCount == selected, "Caret and zoom changes reached the screen reader" );
+
+            Pump( studio.SaveProjectToAsync( Path.Combine( temp, "announced.bookproof" ) ) );
+            WaitForUi( () => announcer.Region.Text?.Contains( UiText.Saved, StringComparison.Ordinal ) == true );
+            Settle();
+            var saved = announcer.SpokenCount;
+            Execute( studio, "view-split", "view-code" );
+            Settle();
+            Check( announcer.SpokenCount == saved, "An unchanged save state was announced again" );
+            studio.CloseTestSession();
+        } );
         Test( "Embedded settings work without an external JSON file and create independent workspaces",
             () =>
         {
