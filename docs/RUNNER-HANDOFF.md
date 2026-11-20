@@ -29,10 +29,18 @@ shared source-state snapshots and consistent draft/header/save help, with two
 Core and five GUI regressions awaiting GitHub verification.
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
-THEME-06 (#53), THEME-10 (#54), THEME-11 (#55) and QUALITY-01 (#57) were reopened because
-their regressions covered less than the requirement; each reopening comment lists the gaps,
-and `VasoliClaude` owns finishing them. Close a reopened issue only when a green test job
-covers every listed gap. SAVE-09 (#52) is implemented by `VasoliClaude` and awaits verification.
+THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with
+[run 368](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44749991968/job/136335586504);
+THEME-06 (#53) stays open until its reserved geometries (EPUB-04, EDIT-13, EDIT-16) are
+connected. `VasoliClaude` closed VALID-01/02/05/07 and SAVE-03 (#47–#51) with run 379 and
+EPUB-09/10 (#45, #46) with
+[run 395](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44799020286/job/136509807600),
+whose `3acc45f` also makes the source pane role check compare each role with its own text
+width (the Draft role is narrower than Read-only). EPUB-08 contents editing (#44, `4d57a32`),
+EPUB-07 attribute editing (#43, `e5c643a`) and EPUB-03 file operations (#39, `fe7d0cf`)
+await verification. Book structure commands live in `Studio/Structure`, package writes go
+through `PackageDocument`, and Metadata, Contents, Attributes and file name dialogs share
+`StudioDialog.ScrollingForm`.
 Technical debt is tracked as `technical-debt` issues in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
 sign-off. The *Open code quality review* workflow opens a review issue with the
