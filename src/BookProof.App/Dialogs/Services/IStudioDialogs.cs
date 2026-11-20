@@ -19,6 +19,12 @@ internal interface IStudioDialogs
 
     Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content );
 
+    Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request );
+
+    Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview );
+
+    Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath );
+
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );
 
     Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current );

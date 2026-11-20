@@ -3,7 +3,7 @@ using Avalonia.Controls.Documents;
 
 namespace BookProof.App.Documents;
 
-internal sealed class DesignTextRenderer( Control theme, BookSide side, bool darkPaper, Comparison? comparison, DocumentPresentation presentation )
+internal sealed class DesignTextRenderer( Control theme, BookSide side, bool darkPaper, Comparison? comparison, DocumentPresentation presentation, WorkspaceState? workspace = null )
 {
     private readonly TextProjection? _projection = side == BookSide.Original ? comparison?.Before : comparison?.After;
     private readonly ( int Start, int End )[] _changes = comparison?.Changes.Select( change => side == BookSide.Original
@@ -23,8 +23,9 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         var proofing = presentation.Typography == DocumentTypography.Proofing;
         string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
         var fontSize = StylePresentation.Length( Value( CssProperties.FontSize ), StylePresentation.DefaultFontSize );
-        return new SelectableTextBlock
+        return new DesignTextBlock
         {
+            Guides = new( workspace?.ShowWhitespace == true, workspace?.ShowFormattingMarks == true, Ink ),
             FontFamily = presentation.Font switch
             {
                 ReadingFont.Serif => StudioControls.Serif,

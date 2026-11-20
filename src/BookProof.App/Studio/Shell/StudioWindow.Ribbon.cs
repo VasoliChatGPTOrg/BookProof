@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
 
     private Control HomeRibbonTab() => RibbonTab( StudioRibbonTab.Home,
         UiText.Home,
-        Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ) ),
+        Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "history", UiText.History, "history" ) ),
         Group( UiText.Clipboard, Cmd( "cut", UiText.Cut, "cut" ), Cmd( "copy", UiText.Copy, "copy" ), Cmd( "paste", UiText.Paste, "paste" ) ),
         Group( UiText.Font,
             new StackPanel
@@ -83,6 +83,7 @@ public sealed partial class StudioWindow
                     Row( ListEditingControls(), Cmd( "find", UiText.Find, "search" ) )
                 }
             } ),
+        Group( UiText.TypographyGroup, TypographyControls() ),
         Group( UiText.Styles, BuildStyleGallery() ) );
 
     private Control InsertRibbonTab() => RibbonTab( StudioRibbonTab.Insert,
@@ -100,6 +101,7 @@ public sealed partial class StudioWindow
             Cmd( "format-source", UiText.FormatSource, "format-source" ),
             Cmd( "clean-html", UiText.CleanHTML, "clean-html" ),
             Cmd( "apply-drafts", UiText.ApplyDrafts, "accept" ),
+            Cmd( "drafts", UiText.PendingDrafts, "document" ),
             Cmd( "discard-draft", UiText.DiscardDraft, "restore" ) ),
         Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ),
         Group( UiText.Proofing,
@@ -128,6 +130,8 @@ public sealed partial class StudioWindow
                 ( UiText.CurrentHtml, "current-html" ),
                 ( UiText.EntireEpub, "entire-epub" ),
                 ( UiText.Ruler, "ruler" ),
+                ( UiText.FormattingMarks, "formatting-marks" ),
+                ( UiText.Whitespace, "whitespace" ),
                 ( UiText.DocumentViewPreferences, "document-view-preferences" ),
                 ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
                 ( UiText.ResetPaperAndZoom, "reset-document-view" ) ) ),

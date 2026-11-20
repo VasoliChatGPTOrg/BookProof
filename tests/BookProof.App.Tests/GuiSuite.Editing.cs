@@ -5,11 +5,9 @@ internal sealed partial class GuiSuite
     {
         [ "align-right" ] = "EPUB-04",
         [ "line-spacing" ] = "EPUB-04",
-        [ "history" ] = "EDIT-16",
         [ "heading" ] = "EPUB-04",
         [ "text-color" ] = "EPUB-04",
         [ "highlight" ] = "EPUB-04",
-        [ "quote" ] = "EDIT-13"
     };
 
     // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly.

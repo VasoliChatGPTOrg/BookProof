@@ -4,6 +4,7 @@ using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Folding;
 using AvaloniaEdit.Rendering;
+using BookProof.App.Shell.Geometry;
 
 namespace BookProof.App.Editing;
 
@@ -230,15 +231,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         if ( _disposed || !textView.VisualLinesValid )
             return;
         IBrush? Brush( string key ) => _themeHost.FindResource( _themeHost.ActualThemeVariant, key ) as IBrush;
-        var visible = new Rect( textView.Bounds.Size );
-        foreach ( var ancestor in textView.GetVisualAncestors().OfType<Control>().Where( control => control is ScrollViewer || control.ClipToBounds ) )
-        {
-            if ( ancestor.TranslatePoint( default, textView ) is { } origin )
-            {
-                visible = visible.Intersect( new Rect( origin, ancestor.Bounds.Size ) );
-            }
-        }
-
+        var visible = ViewportClip.VisibleBounds( textView );
         if ( visible.Width <= 0 || visible.Height <= 0 )
             return;
         using var clip = context.PushClip( visible );

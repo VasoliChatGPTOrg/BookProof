@@ -258,7 +258,7 @@ internal sealed record BookPaneHeader( Border Heading, TextBlock File, TextBlock
             Icon.Data = IconGeometry( readOnly ? "lock" : "edit" );
         }
 
-        var role = readOnly ? UiText.ReadOnly : UiText.Editable;
+        var role = DocumentStatusText.EditState( readOnly, buffer?.Modified == true, buffer?.Error is not null );
         File.Text = path;
         Role.Text = role;
         Heading.Classes.Set( "studio-active-source", active );

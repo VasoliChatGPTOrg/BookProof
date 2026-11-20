@@ -18,6 +18,9 @@ internal sealed partial class DesignParagraphTextBox : TextBox
     [ StyledProperty( typeof( TextBlock ) ) ]
     public partial TextDecorationCollection? TextDecorations { get; set; }
 
+    [ StyledProperty( typeof( DesignTextBlock ) ) ]
+    public partial TextGuideOptions? Guides { get; set; }
+
     private static IReadOnlyList<DesignInlineSpan> NoInlineStyles => [];
 
     protected override Type StyleKeyOverride => typeof( TextBox );
@@ -40,6 +43,7 @@ internal sealed partial class DesignParagraphTextBox : TextBox
         TextDecorations = display.TextDecorations;
         TextWrapping = display.TextWrapping;
         LineHeight = display.LineHeight;
+        Guides = ( display as DesignTextBlock )?.Guides;
         AcceptsReturn = true;
         IsVisible = false;
         RefreshInlineStyles( element );

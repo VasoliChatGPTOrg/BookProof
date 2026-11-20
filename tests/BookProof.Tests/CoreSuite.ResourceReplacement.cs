@@ -1,3 +1,5 @@
+using BookProof.Core.Localization;
+
 internal sealed partial class CoreSuite
 {
     private async Task ResourceReplacements()

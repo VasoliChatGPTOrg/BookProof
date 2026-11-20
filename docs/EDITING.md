@@ -151,6 +151,62 @@ outside the selection. Paragraph styles and their CSS remain the shared style
 catalog's responsibility. Code, Design and Split share draft Undo/Redo; repeating
 an unchanged operation preserves selection and avoids a new history entry.
 
+Home > Typography provides explicit author-text corrections for a selection or
+the current HTML resource. Choose a BCP 47 language and enable the corrections
+you want, then inspect the before/after rows before applying them. Smart quotes
+offer English, low/high or guillemet conventions; language defaults cover English,
+Serbian, German and French. Word binding uses the configured comma-separated
+words. NFC normalizes combining diacritics, literal `old => new` rules correct
+OCR text, and soft-hyphen removal is a separate choice. Each changed option
+invalidates the preview. Saved project preferences never apply edits automatically.
+
+Corrections preserve inline owners, IDs, attributes, comments and unrelated
+source bytes. Explicitly different languages, unknown-language spans, code,
+preformatted content and note/page labels stay outside the correction range.
+Untagged author text uses the selected language. Code, Design and Split share
+the same draft Undo/Redo and stale-result guards. The adjacent Insert nonbreaking
+space and Insert soft hyphen commands insert the corresponding author character
+at the caret without rewriting the surrounding markup. Original remains read-only.
+
+View > Presentation offers separate Formatting marks and Whitespace toggles.
+Both are off by default and apply to Code, Design and Split, including Original
+reading. Design draws space dots, tab arrows and nonbreaking-space circles over
+the existing text, with soft-hyphen, line-break and paragraph-end guides. The
+native paragraph editor uses the same drawing and includes IME composition.
+Code uses its native whitespace, end-of-line and control-character guides.
+These options do not replace the editors or change their selection, caret,
+draft history, copied text or EPUB bytes. Deferred paragraphs use the current
+settings when opened. The two choices and the existing optional ruler persist
+with the project; the ruler remains off by default.
+
+Home > History shows the next Undo/Redo targets, retained Revision transaction
+counts and memory, and the syntax/draft status of open Revision sources. Toolbar,
+editor context menus and the overview use `EditingSession`'s same scope policy:
+step the active source's draft history first, shared by Code and Design. Once
+all drafts are resolved, step one committed Revision transaction. Unresolved
+drafts in inactive tabs or CSS resources also block committed history.
+
+Source context menus explicitly name committed Revision steps and keep Original
+read-only. The overview rechecks its source and session version before stepping;
+cancelled or stale answers change nothing. Applying valid drafts together with
+a structural operation keeps the preceding draft commit as its own checkpoint.
+Corrections, replacement, styles and structural transactions retain atomic
+Undo/Redo snapshots; a new committed branch clears Redo.
+
+EPUB > Pending drafts lists every unapplied Revision buffer, including CSS and
+inactive resources. Each row reports syntax status and its diagnostic location;
+Open selected draft navigates to the current error in Code or restores that
+source's Code view. Apply all uses the same validation and transaction as the
+existing Apply command. A changed list must be reopened before an action runs.
+
+The draft dot and the pane's Draft/Invalid draft label describe edits that have
+not reached the committed Revision. Applying them clears those markers and
+creates a shared history checkpoint. The project remains Unsaved until Save
+writes its current version; Export writes a Revision copy separately. The save
+indicator's accessible help reports pending and invalid counts. The history
+overview calls a clean buffer "no pending draft", which does not claim that
+the project has been saved. Source-state snapshots are shared by both overviews.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

@@ -3946,4 +3946,211 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>Slika ne može da se dekodira.</value>
   </data>
+  <data name="TypographyCorrections" xml:space="preserve">
+    <value>Tipografske korekcije</value>
+  </data>
+  <data name="TypographyScope" xml:space="preserve">
+    <value>Opseg korekcije</value>
+  </data>
+  <data name="TypographyLanguage" xml:space="preserve">
+    <value>Jezička oznaka</value>
+  </data>
+  <data name="QuotesFromLanguage" xml:space="preserve">
+    <value>Koristi konvenciju jezika</value>
+  </data>
+  <data name="EnglishQuotes" xml:space="preserve">
+    <value>Engleski tipografski navodnici</value>
+  </data>
+  <data name="LowHighQuotes" xml:space="preserve">
+    <value>Donji i gornji navodnici</value>
+  </data>
+  <data name="GuillemetQuotes" xml:space="preserve">
+    <value>Uglasti navodnici</value>
+  </data>
+  <data name="QuoteConvention" xml:space="preserve">
+    <value>Konvencija navodnika</value>
+  </data>
+  <data name="NonbreakingWords" xml:space="preserve">
+    <value>Reči za vezivanje, odvojene zarezima</value>
+  </data>
+  <data name="OcrSubstitutions" xml:space="preserve">
+    <value>Doslovne OCR zamene</value>
+  </data>
+  <data name="ReplaceStraightQuotes" xml:space="preserve">
+    <value>Zameni ravne navodnike</value>
+  </data>
+  <data name="BindNonbreakingWords" xml:space="preserve">
+    <value>Veži podešene reči sa sledećom rečju pomoću nerastavljivog razmaka</value>
+  </data>
+  <data name="NormalizeDiacritics" xml:space="preserve">
+    <value>Normalizuj rastavljene dijakritike (NFC)</value>
+  </data>
+  <data name="RemoveSoftHyphens" xml:space="preserve">
+    <value>Ukloni uslovne crtice za rastavljanje</value>
+  </data>
+  <data name="TypographyPreview" xml:space="preserve">
+    <value>Pregled korekcija</value>
+  </data>
+  <data name="ApplyTypographyCorrections" xml:space="preserve">
+    <value>Primeni pregledane korekcije</value>
+  </data>
+  <data name="PreviewTypographyCorrections" xml:space="preserve">
+    <value>Pregledaj korekcije</value>
+  </data>
+  <data name="TypographyCorrectionsHelp" xml:space="preserve">
+    <value>Izmene se izvršavaju tek posle pregleda i primene. Izaberite jezik za navodnike, vezivanje reči i OCR pravila; tekst označen drugim jezicima ostaje sačuvan. Tekst bez jezičke oznake koristi izabrani jezik. Engleski, srpski, nemački i francuski imaju podrazumevane konvencije navodnika. Kod, reference i oznake su zaštićeni.</value>
+  </data>
+  <data name="OcrSubstitutionHelp" xml:space="preserve">
+    <value>Opcione doslovne zamene, po jedna u redu: staro =&gt; novo. Pravila se izvršavaju redom i razlikuju velika i mala slova. Normalizacija dijakritika ne nagađa nedostajuće akcente.</value>
+  </data>
+  <data name="TypographyPreviewRequired" xml:space="preserve">
+    <value>Pregledajte trenutna podešavanja pre primene.</value>
+  </data>
+  <data name="PreparingTypographyPreview" xml:space="preserve">
+    <value>Priprema pregleda korekcija…</value>
+  </data>
+  <data name="TypographyChangeRow" xml:space="preserve">
+    <value>{0} → {1} · {2}</value>
+  </data>
+  <data name="TypographyPreviewCount" xml:space="preserve">
+    <value>Broj predloženih korekcija: {0}</value>
+  </data>
+  <data name="TypographyPreviewFailed" xml:space="preserve">
+    <value>Pregled korekcija nije moguć: {0}</value>
+  </data>
+  <data name="NonbreakingSpaceMarker" xml:space="preserve">
+    <value>[nerastavljivi razmak]</value>
+  </data>
+  <data name="SoftHyphenMarker" xml:space="preserve">
+    <value>[uslovna crtica]</value>
+  </data>
+  <data name="TypographyContextChanged" xml:space="preserve">
+    <value>Izvor, izbor ili profil se promenio dok su korekcije bile otvorene. Novije izmene su sačuvane.</value>
+  </data>
+  <data name="TypographyPreviewDoesNotMatchDraft" xml:space="preserve">
+    <value>Pregled korekcija ne odgovara trenutnom nacrtu izvora.</value>
+  </data>
+  <data name="TypographyApplied" xml:space="preserve">
+    <value>Broj korekcija primenjenih na nacrt revizije: {0}.</value>
+  </data>
+  <data name="InsertNonbreakingSpace" xml:space="preserve">
+    <value>Umetni nerastavljivi razmak</value>
+  </data>
+  <data name="InsertSoftHyphen" xml:space="preserve">
+    <value>Umetni uslovnu crticu za rastavljanje</value>
+  </data>
+  <data name="NonbreakingSpaceInserted" xml:space="preserve">
+    <value>Nerastavljivi razmak je umetnut u nacrt.</value>
+  </data>
+  <data name="SoftHyphenInserted" xml:space="preserve">
+    <value>Uslovna crtica za rastavljanje je umetnuta u nacrt.</value>
+  </data>
+  <data name="SelectedText" xml:space="preserve">
+    <value>Izabrani tekst</value>
+  </data>
+  <data name="TypographyGroup" xml:space="preserve">
+    <value>Tipografija</value>
+  </data>
+  <data name="FormattingMarks" xml:space="preserve">
+    <value>Oznake formatiranja</value>
+  </data>
+  <data name="Whitespace" xml:space="preserve">
+    <value>Beline</value>
+  </data>
+  <data name="FormattingMarksShown" xml:space="preserve">
+    <value>Oznake formatiranja su prikazane; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="FormattingMarksHidden" xml:space="preserve">
+    <value>Oznake formatiranja su sakrivene; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="WhitespaceShown" xml:space="preserve">
+    <value>Beline su prikazane; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="WhitespaceHidden" xml:space="preserve">
+    <value>Beline su sakrivene; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="EditingGuidesHelp" xml:space="preserve">
+    <value>Oznake samo za prikaz: · razmak, → tabulator, ° nerastavljivi razmak, ¬ meki prelom reči, ↵ prelom reda, ¶ kraj pasusa. Kopiranje i izvoz zadržavaju izvorni tekst.</value>
+  </data>
+  <data name="UndoRevisionTransaction" xml:space="preserve">
+    <value>Poništi potvrđenu transakciju revizije</value>
+  </data>
+  <data name="RedoRevisionTransaction" xml:space="preserve">
+    <value>Ponovi potvrđenu transakciju revizije</value>
+  </data>
+  <data name="DraftHistory" xml:space="preserve">
+    <value>Otvoreni izvori revizije</value>
+  </data>
+  <data name="HistoryDraftRow" xml:space="preserve">
+    <value>{0} · {1} · Poništi: {2} · Ponovi: {3}</value>
+  </data>
+  <data name="HistoryValidDraft" xml:space="preserve">
+    <value>draft bez sintaksnih grešaka</value>
+  </data>
+  <data name="HistoryInvalidDraft" xml:space="preserve">
+    <value>draft sa sintaksnim greškama</value>
+  </data>
+  <data name="HistoryCleanSource" xml:space="preserve">
+    <value>bez nepotvrđenog drafta</value>
+  </data>
+  <data name="HistoryStepAvailable" xml:space="preserve">
+    <value>dostupno</value>
+  </data>
+  <data name="HistoryStepUnavailable" xml:space="preserve">
+    <value>nedostupno</value>
+  </data>
+  <data name="HistoryPolicyHelp" xml:space="preserve">
+    <value>Code i Design dele istoriju drafta za aktivni izvor. Potvrđene transakcije revizije dele jednu ograničenu Undo/Redo istoriju ispravki, zamena i strukturnih izmena. Razrešite sve nepotvrđene draftove pre vraćanja potvrđene istorije.</value>
+  </data>
+  <data name="HistoryTransactionSummary" xml:space="preserve">
+    <value>Transakcije revizije: {0} za poništavanje, {1} za ponavljanje · sačuvano {2:0.0} MiB · odbačeno {3} starijih stanja.</value>
+  </data>
+  <data name="HistoryDraftTarget" xml:space="preserve">
+    <value>Draft aktivnog izvora: {0}</value>
+  </data>
+  <data name="HistoryRevisionTarget" xml:space="preserve">
+    <value>Potvrđena transakcija revizije</value>
+  </data>
+  <data name="HistoryPendingDrafts" xml:space="preserve">
+    <value>Potvrđena istorija je blokirana nerazrešenim draftovima.</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Nema dostupnog koraka istorije.</value>
+  </data>
+  <data name="HistoryContextChanged" xml:space="preserve">
+    <value>Istorija je promenjena dok je pregled bio otvoren. Otvorite ga ponovo pre izbora koraka.</value>
+  </data>
+  <data name="PendingDrafts" xml:space="preserve">
+    <value>Nepotvrđeni draftovi</value>
+  </data>
+  <data name="PendingDraftRow" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="DraftWithoutSyntaxErrors" xml:space="preserve">
+    <value>bez sintaksnih grešaka</value>
+  </data>
+  <data name="DraftWithSyntaxErrors" xml:space="preserve">
+    <value>sintaksne greške</value>
+  </data>
+  <data name="OpenSelectedDraft" xml:space="preserve">
+    <value>Otvori izabrani draft</value>
+  </data>
+  <data name="DraftAndProjectStateHelp" xml:space="preserve">
+    <value>Oznaka drafta znači da izmene izvora još nisu potvrđene. Primena posle validacije potvrđuje sve draftove revizije, uključujući CSS i neaktivne tabove. Save čuva projekat; Export zapisuje kopiju revizije. Primena drafta ne čuva projekat.</value>
+  </data>
+  <data name="PendingDraftSummary" xml:space="preserve">
+    <value>Nepotvrđenih draftova: {0} · sa sintaksnim greškama: {1}</value>
+  </data>
+  <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
+    <value>Nema otkrivenih sintaksnih grešaka. Ovaj draft i dalje zahteva primenu i mora biti dozvoljen aktivnim profilom validacije.</value>
+  </data>
+  <data name="NoPendingDrafts" xml:space="preserve">
+    <value>Nema nepotvrđenih draftova. Potvrđene izmene projekta i dalje mogu zahtevati čuvanje.</value>
+  </data>
+  <data name="PendingDraftListChanged" xml:space="preserve">
+    <value>Draftovi su promenjeni dok je spisak bio otvoren. Otvorite ga ponovo pre izbora radnje.</value>
+  </data>
+  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
+    <value>Projekat ima {0} nepotvrđenih draftova, od kojih {1} ima sintaksne greške. Otvorite Nepotvrđene draftove za pregled ili navigaciju. Primena potvrđuje izmene izvora; čuvanje zapisuje projekat.</value>
+  </data>
 </root>

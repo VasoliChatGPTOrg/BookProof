@@ -902,4 +902,37 @@ POSLE
   <data name="TheRevisionChangedBeforeWasReplaced" xml:space="preserve">
     <value>Revizija se promenila pre nego što je zamenjeno {0}. Ponovo izaberite zamenu.</value>
   </data>
+  <data name="PlaceCaretForAuthorCharacter" xml:space="preserve">
+    <value>Postavite kursor u tekst XHTML sadržaja da umetnete ovaj znak.</value>
+  </data>
+  <data name="UnsupportedAuthorCharacter" xml:space="preserve">
+    <value>Izaberite nerastavljivi razmak ili uslovnu crticu za rastavljanje.</value>
+  </data>
+  <data name="InvalidTypographyOptions" xml:space="preserve">
+    <value>Podešavanja tipografskih korekcija nisu važeća.</value>
+  </data>
+  <data name="SelectTypographyCorrections" xml:space="preserve">
+    <value>Izaberite bar jednu korekciju pre pregleda.</value>
+  </data>
+  <data name="TypographyLanguageRequired" xml:space="preserve">
+    <value>Izaberite važeću jezičku oznaku za korekcije navodnika, vezivanje reči ili OCR zamene.</value>
+  </data>
+  <data name="InvalidTypographySubstitution" xml:space="preserve">
+    <value>Unesite neprazan doslovan obrazac i važeću zamenu u obliku staro =&gt; novo.</value>
+  </data>
+  <data name="InvalidNonbreakingWord" xml:space="preserve">
+    <value>Reči za vezivanje moraju biti neprazni tokeni bez belina.</value>
+  </data>
+  <data name="SelectQuoteConvention" xml:space="preserve">
+    <value>Izaberite eksplicitnu konvenciju navodnika za ovaj jezik.</value>
+  </data>
+  <data name="SelectTypographyTextOrCurrentHtml" xml:space="preserve">
+    <value>Izaberite autorski tekst ili trenutni HTML resurs kao opseg korekcije.</value>
+  </data>
+  <data name="TypographyChangeLimit" xml:space="preserve">
+    <value>Pregled premašuje ograničenje broja korekcija. Izaberite manji raspon.</value>
+  </data>
+  <data name="ApplyTypographyCorrection" xml:space="preserve">
+    <value>Primeni pregledanu tipografsku korekciju</value>
+  </data>
 </root>

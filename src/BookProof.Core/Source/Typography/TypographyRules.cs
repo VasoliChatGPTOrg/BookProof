@@ -1,0 +1,136 @@
+using System.Globalization;
+using System.Text;
+
+namespace BookProof.Core;
+
+internal sealed record TypographyReplacement( int Start, int Length, string Text );
+
+internal static class TypographyRules
+{
+    private sealed record Quotes( char DoubleOpen, char DoubleClose, char SingleOpen, char SingleClose );
+
+    internal static IEnumerable<TypographyReplacement> Diacritics( string text )
+    {
+        var elements = StringInfo.GetTextElementEnumerator( text );
+        while ( elements.MoveNext() )
+        {
+            var before = elements.GetTextElement();
+            var after = before.Normalize( NormalizationForm.FormC );
+            if ( before != after )
+            {
+                yield return new( elements.ElementIndex, before.Length, after );
+            }
+        }
+    }
+
+    internal static IEnumerable<TypographyReplacement> Substitute( string text, OcrSubstitution rule )
+    {
+        for ( var offset = 0; offset <= text.Length - rule.From.Length; )
+        {
+            var found = text.IndexOf( rule.From, offset, StringComparison.Ordinal );
+            if ( found < 0 )
+            {
+                yield break;
+            }
+            if ( rule.From != rule.To )
+            {
+                yield return new( found, rule.From.Length, rule.To );
+            }
+            offset = found + rule.From.Length;
+        }
+    }
+
+    internal static IEnumerable<TypographyReplacement> SmartQuotes( string text, string language, QuoteConvention convention )
+    {
+        var quotes = QuoteCharacters( language, convention );
+        var doubleOpen = false;
+        var singleOpen = false;
+        for ( var index = 0; index < text.Length; index ++ )
+        {
+            var character = text[ index ];
+            if ( character == '"' )
+            {
+                doubleOpen = Opening( text, index, doubleOpen );
+                yield return new( index, 1, ( doubleOpen ? quotes.DoubleOpen : quotes.DoubleClose ).ToString() );
+            }
+            else if ( character == '\'' )
+            {
+                var contraction = index > 0 && index + 1 < text.Length && char.IsLetterOrDigit( text[ index - 1 ] ) && char.IsLetterOrDigit( text[ index + 1 ] );
+                var omittedYear = index + 1 < text.Length && char.IsDigit( text[ index + 1 ] );
+                if ( contraction || omittedYear )
+                {
+                    yield return new( index, 1, "’" );
+                    continue;
+                }
+                singleOpen = Opening( text, index, singleOpen );
+                yield return new( index, 1, ( singleOpen ? quotes.SingleOpen : quotes.SingleClose ).ToString() );
+            }
+            else if ( character == quotes.DoubleOpen )
+            {
+                doubleOpen = true;
+            }
+            else if ( character == quotes.DoubleClose )
+            {
+                doubleOpen = false;
+            }
+            else if ( character == quotes.SingleOpen )
+            {
+                singleOpen = true;
+            }
+            else if ( character == quotes.SingleClose )
+            {
+                singleOpen = false;
+            }
+        }
+    }
+
+    private static bool Opening( string text, int index, bool opened )
+    {
+        if ( index == 0 || char.IsWhiteSpace( text[ index - 1 ] ) || "([{—–".Contains( text[ index - 1 ] ) )
+            return true;
+        if ( index + 1 == text.Length || char.IsWhiteSpace( text[ index + 1 ] ) || ".,;:!?)]}".Contains( text[ index + 1 ] ) )
+            return false;
+        return !opened;
+    }
+
+    private static Quotes QuoteCharacters( string language, QuoteConvention convention )
+    {
+        if ( convention == QuoteConvention.LanguageDefault )
+        {
+            var primary = LanguageTag.Normalize( language ).Split( '-' )[ 0 ];
+            convention = primary switch
+            {
+                "en" => QuoteConvention.English,
+                "sr" or "de" => QuoteConvention.LowHigh,
+                "fr" => QuoteConvention.Guillemets,
+                _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+            };
+        }
+        return convention switch
+        {
+            QuoteConvention.English => new( '“', '”', '‘', '’' ),
+            QuoteConvention.LowHigh => new( '„', '“', '‚', '‘' ),
+            QuoteConvention.Guillemets => new( '«', '»', '‹', '›' ),
+            _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+        };
+    }
+
+    internal static IEnumerable<TypographyReplacement> NonbreakingWords( string text, ImmutableArray<string> words )
+    {
+        for ( var index = 1; index + 1 < text.Length; index ++ )
+        {
+            if ( text[ index ] != ' ' || char.IsWhiteSpace( text[ index + 1 ] ) )
+                continue;
+            if ( words.Any( word => index >= word.Length && text.AsSpan( index - word.Length, word.Length ).Equals( word, StringComparison.OrdinalIgnoreCase ) &&
+                ( index == word.Length || !char.IsLetterOrDigit( text[ index - word.Length - 1 ] ) ) ) )
+            {
+                yield return new( index, 1, SourceCharacters.NonbreakingSpace.ToString() );
+            }
+        }
+    }
+
+    internal static IEnumerable<TypographyReplacement> SoftHyphens( string text ) => text
+        .Select( ( character, index ) => ( character, index ) )
+        .Where( item => item.character == SourceCharacters.SoftHyphen )
+        .Select( item => new TypographyReplacement( item.index, 1, "" ) );
+}

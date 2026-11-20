@@ -118,9 +118,10 @@ public static partial class Inspector
                 }
             }
 
-            if ( !profile.AllowedElements.Contains( e.LocalName ) )
+            var profileName = ProfileElementName( e );
+            if ( !profile.AllowedElements.Contains( profileName ) )
             {
-                Issue( InspectionRule.UnapprovedElement, "<" + e.LocalName + ">", location, HtmlGrammar.IsExecutableElement( e.LocalName ) ? ErrorSeverity : WarningSeverity );
+                Issue( InspectionRule.UnapprovedElement, "<" + profileName + ">", location, HtmlGrammar.IsExecutableElement( profileName ) ? ErrorSeverity : WarningSeverity );
             }
 
             if ( !string.IsNullOrEmpty( e.Id ) && !ids.Add( e.Id ) )
@@ -161,6 +162,23 @@ public static partial class Inspector
             {
                 Issue( InspectionRule.HiddenContent, Clip( e.TextContent ), location );
             }
+        }
+
+        private static string ProfileElementName( IElement element )
+        {
+            // The tolerant HTML DOM retains an XML prefix inside LocalName.
+            // Only an in-scope XHTML declaration makes its local name an HTML profile name.
+            var name = element.LocalName;
+            var separator = name.IndexOf( ':' );
+            if ( separator < 1 )
+                return name;
+            var declaration = MarkupAttributes.Xmlns + ":" + name[ .. separator ];
+            for ( IElement? owner = element; owner is not null; owner = owner.ParentElement )
+            {
+                if ( owner.GetAttribute( declaration ) is { } ns )
+                    return ns == XmlNamespaces.Xhtml ? name[ ( separator + 1 ) .. ] : name;
+            }
+            return name;
         }
 
         private void InspectResourceReferences( IElement e, string location )

@@ -1,0 +1,49 @@
+internal sealed partial class CoreSuite
+{
+    private async Task PendingChangeStates()
+    {
+        await Test( "Pending source edits Apply and project Save have distinct immutable states across both history levels",
+            async () =>
+        {
+            var session = await SourceSession();
+            session.MarkSaved();
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            var clean = session.CaptureChanges();
+            Check( !clean.RequiresSave && clean.Drafts.IsEmpty );
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "Alpha", "Typed", StringComparison.Ordinal ) );
+            var draft = session.CaptureChanges();
+            Check( draft.RequiresSave && draft.ProjectDirty && draft.Drafts.Single() is { Modified: true, SyntaxValid: true, CanUndo: true } );
+            Check( clean.Drafts.IsEmpty && !clean.RequiresSave, "An immutable earlier change overview followed a live draft" );
+            await session.ApplyDraftsAsync();
+            var applied = session.CaptureChanges();
+            Check( applied.Drafts.IsEmpty && applied.ProjectDirty && applied.RequiresSave && !buffer.CaptureEditState().Modified );
+            Check( draft.Drafts.Single().Modified && session.DescribeHistory( buffer, false ).Scope == HistoryScope.Revision );
+            Check( session.MarkSaved( session.ChangeVersion ) && !session.CaptureChanges().RequiresSave );
+            await session.StepHistoryAsync( buffer, false );
+            Check( session.CaptureChanges() is { ProjectDirty: true, RequiresSave: true, Drafts.IsEmpty: true },
+                "Undo of a committed transaction was confused with an unapplied draft" );
+        } );
+
+        await Test( "CSS inactive and read-only source states use one fact snapshot without treating syntax as completed profile validation",
+            async () =>
+        {
+            var session = await SourceSession();
+            session.SetBook( BookSide.Original, await Sample( "original.html" ) );
+            session.Project.After!.Resources[ "state.css" ] = [ .. Encoding.UTF8.GetBytes( "p { color: black }" ) ];
+            var first = session.Open( BookSide.Revision, "book.xhtml" );
+            var css = session.Open( BookSide.Revision, "state.css" );
+            var original = session.Open( BookSide.Original, session.Project.Before!.Documents[ 0 ].Path );
+            session.UpdateDraft( first, first.Draft + "<!-- pending XHTML -->" );
+            session.UpdateDraft( css, "p {\ncontent: \"unfinished\n}" );
+            var changes = session.CaptureChanges();
+            Check( changes.Drafts.Length == 2 && changes.InvalidDrafts == 1 && changes.Drafts.All( draft => draft.Side == BookSide.Revision && !draft.ReadOnly ) );
+            var invalid = changes.Drafts.Single( draft => draft.Path == css.Path );
+            Check( !invalid.SyntaxValid && invalid.Error is not null && invalid.Line >= 1 && invalid.Column >= 1 );
+            Check( session.CaptureHistory( first ).Drafts.Single( draft => draft.Path == css.Path ) == invalid );
+            Check( original.CaptureEditState() is { ReadOnly: true, Modified: false, CanUndo: false, CanRedo: false } );
+            session.UpdateDraft( css, css.Baseline );
+            Check( changes.InvalidDrafts == 1 && !session.CaptureChanges().Drafts.Any( draft => draft.Path == css.Path ),
+                "A source-state snapshot was mutated by a later correction" );
+        } );
+    }
+}

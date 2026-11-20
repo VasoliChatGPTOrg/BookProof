@@ -4,6 +4,11 @@ namespace BookProof.App.Dialogs;
 
 internal class StudioDialog : Window
 {
+    protected sealed record DialogOption<T>( T Value, string Label )
+    {
+        public override string ToString() => Label;
+    }
+
     private readonly NameScope _names = new();
 
     internal StudioDialog()
@@ -47,6 +52,15 @@ internal class StudioDialog : Window
     {
         Text = value
     }, label );
+
+    protected ComboBox ChoiceField<T>( string name, DialogOption<T>[] options, T current, string label ) => Register( name,
+        new ComboBox
+        {
+            ItemsSource = options,
+            SelectedItem = options.FirstOrDefault( option => EqualityComparer<T>.Default.Equals( option.Value, current ) ) ?? options[ 0 ],
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+        },
+        label );
 
     protected static Control Pair( string left, Control leftControl, string right, Control rightControl )
     {

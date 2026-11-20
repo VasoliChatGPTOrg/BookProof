@@ -1,7 +1,7 @@
 namespace BookProof.App.Editing;
 
 /// <summary>
-/// The Code surface's context menu: draft history, copy and select-all, then navigation, folding and transform
+/// The Code surface's context menu: shared document history, copy and select-all, then navigation, folding and transform
 /// commands. Opening the menu activates the surface and enables only the commands that are available now.
 /// </summary>
 internal static class SourceContextMenu
@@ -87,6 +87,9 @@ internal static class SourceContextMenu
         ( UiText.ClearInlineFormatting, "clear-formatting" ),
         ( UiText.CopyInlineFormatting, "copy-formatting" ),
         ( UiText.ApplyCopiedInlineFormatting, "apply-formatting" ),
+        ( UiText.TypographyCorrections, "typography" ),
+        ( UiText.InsertNonbreakingSpace, "insert-nbsp" ),
+        ( UiText.InsertSoftHyphen, "insert-soft-hyphen" ),
         ( UiText.SourceCompleteXhtmlMenu, "source-complete" ),
         ( UiText.SourceFormatAttributesMenu, "format-source" ),
         ( UiText.SourceCleanHtmlMenu, "clean-html" ),

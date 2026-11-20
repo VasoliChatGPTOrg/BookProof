@@ -902,4 +902,37 @@ AFTER
   <data name="TheRevisionChangedBeforeWasReplaced" xml:space="preserve">
     <value>The revision changed before {0} was replaced. Choose the replacement again.</value>
   </data>
+  <data name="PlaceCaretForAuthorCharacter" xml:space="preserve">
+    <value>Place a single caret in XHTML body text to insert this character.</value>
+  </data>
+  <data name="UnsupportedAuthorCharacter" xml:space="preserve">
+    <value>Choose a nonbreaking space or discretionary soft hyphen.</value>
+  </data>
+  <data name="InvalidTypographyOptions" xml:space="preserve">
+    <value>The typography correction settings are invalid.</value>
+  </data>
+  <data name="SelectTypographyCorrections" xml:space="preserve">
+    <value>Select at least one explicit correction before previewing.</value>
+  </data>
+  <data name="TypographyLanguageRequired" xml:space="preserve">
+    <value>Choose a valid language tag for quote, word-binding or OCR corrections.</value>
+  </data>
+  <data name="InvalidTypographySubstitution" xml:space="preserve">
+    <value>Enter a nonempty literal pattern and a valid replacement using old =&gt; new.</value>
+  </data>
+  <data name="InvalidNonbreakingWord" xml:space="preserve">
+    <value>Binding words must be nonempty tokens without whitespace.</value>
+  </data>
+  <data name="SelectQuoteConvention" xml:space="preserve">
+    <value>Choose an explicit quote convention for this language.</value>
+  </data>
+  <data name="SelectTypographyTextOrCurrentHtml" xml:space="preserve">
+    <value>Select author text or choose the current HTML resource as the correction scope.</value>
+  </data>
+  <data name="TypographyChangeLimit" xml:space="preserve">
+    <value>The preview exceeds the correction limit. Select a smaller range.</value>
+  </data>
+  <data name="ApplyTypographyCorrection" xml:space="preserve">
+    <value>Apply reviewed typography correction</value>
+  </data>
 </root>

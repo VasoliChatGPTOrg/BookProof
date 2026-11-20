@@ -3946,4 +3946,211 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>The image cannot be decoded.</value>
   </data>
+  <data name="TypographyCorrections" xml:space="preserve">
+    <value>Typography corrections</value>
+  </data>
+  <data name="TypographyScope" xml:space="preserve">
+    <value>Correction scope</value>
+  </data>
+  <data name="TypographyLanguage" xml:space="preserve">
+    <value>Language tag</value>
+  </data>
+  <data name="QuotesFromLanguage" xml:space="preserve">
+    <value>Use the language convention</value>
+  </data>
+  <data name="EnglishQuotes" xml:space="preserve">
+    <value>English curly quotes</value>
+  </data>
+  <data name="LowHighQuotes" xml:space="preserve">
+    <value>Low/high quotes</value>
+  </data>
+  <data name="GuillemetQuotes" xml:space="preserve">
+    <value>Guillemets</value>
+  </data>
+  <data name="QuoteConvention" xml:space="preserve">
+    <value>Quote convention</value>
+  </data>
+  <data name="NonbreakingWords" xml:space="preserve">
+    <value>Words to bind, separated by commas</value>
+  </data>
+  <data name="OcrSubstitutions" xml:space="preserve">
+    <value>Literal OCR substitutions</value>
+  </data>
+  <data name="ReplaceStraightQuotes" xml:space="preserve">
+    <value>Replace straight quotes</value>
+  </data>
+  <data name="BindNonbreakingWords" xml:space="preserve">
+    <value>Bind configured words to the next word with a nonbreaking space</value>
+  </data>
+  <data name="NormalizeDiacritics" xml:space="preserve">
+    <value>Normalize decomposed diacritics (NFC)</value>
+  </data>
+  <data name="RemoveSoftHyphens" xml:space="preserve">
+    <value>Remove discretionary soft hyphens</value>
+  </data>
+  <data name="TypographyPreview" xml:space="preserve">
+    <value>Correction preview</value>
+  </data>
+  <data name="ApplyTypographyCorrections" xml:space="preserve">
+    <value>Apply reviewed corrections</value>
+  </data>
+  <data name="PreviewTypographyCorrections" xml:space="preserve">
+    <value>Preview corrections</value>
+  </data>
+  <data name="TypographyCorrectionsHelp" xml:space="preserve">
+    <value>Changes run only after Preview and Apply. Choose a language for quotes, word binding and OCR rules; other tagged languages stay intact. Unlabeled text uses the chosen language. English, Serbian, German and French have default quote conventions. Code, references and markup are protected.</value>
+  </data>
+  <data name="OcrSubstitutionHelp" xml:space="preserve">
+    <value>Optional literal substitutions, one per line: old =&gt; new. Rules run in order and match case exactly. Diacritic normalization never guesses missing accents.</value>
+  </data>
+  <data name="TypographyPreviewRequired" xml:space="preserve">
+    <value>Preview the current settings before applying.</value>
+  </data>
+  <data name="PreparingTypographyPreview" xml:space="preserve">
+    <value>Preparing correction preview…</value>
+  </data>
+  <data name="TypographyChangeRow" xml:space="preserve">
+    <value>{0} → {1} · {2}</value>
+  </data>
+  <data name="TypographyPreviewCount" xml:space="preserve">
+    <value>Proposed corrections: {0}</value>
+  </data>
+  <data name="TypographyPreviewFailed" xml:space="preserve">
+    <value>Unable to preview corrections: {0}</value>
+  </data>
+  <data name="NonbreakingSpaceMarker" xml:space="preserve">
+    <value>[nonbreaking space]</value>
+  </data>
+  <data name="SoftHyphenMarker" xml:space="preserve">
+    <value>[soft hyphen]</value>
+  </data>
+  <data name="TypographyContextChanged" xml:space="preserve">
+    <value>The source, selection or profile changed while corrections were open. Your newer edits were preserved.</value>
+  </data>
+  <data name="TypographyPreviewDoesNotMatchDraft" xml:space="preserve">
+    <value>The correction preview does not match the current source draft.</value>
+  </data>
+  <data name="TypographyApplied" xml:space="preserve">
+    <value>Applied corrections to the Revision draft: {0}.</value>
+  </data>
+  <data name="InsertNonbreakingSpace" xml:space="preserve">
+    <value>Insert nonbreaking space</value>
+  </data>
+  <data name="InsertSoftHyphen" xml:space="preserve">
+    <value>Insert discretionary soft hyphen</value>
+  </data>
+  <data name="NonbreakingSpaceInserted" xml:space="preserve">
+    <value>Nonbreaking space inserted in the draft.</value>
+  </data>
+  <data name="SoftHyphenInserted" xml:space="preserve">
+    <value>Discretionary soft hyphen inserted in the draft.</value>
+  </data>
+  <data name="SelectedText" xml:space="preserve">
+    <value>Selected text</value>
+  </data>
+  <data name="TypographyGroup" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="FormattingMarks" xml:space="preserve">
+    <value>Formatting marks</value>
+  </data>
+  <data name="Whitespace" xml:space="preserve">
+    <value>Whitespace</value>
+  </data>
+  <data name="FormattingMarksShown" xml:space="preserve">
+    <value>Formatting marks shown; book content unchanged.</value>
+  </data>
+  <data name="FormattingMarksHidden" xml:space="preserve">
+    <value>Formatting marks hidden; book content unchanged.</value>
+  </data>
+  <data name="WhitespaceShown" xml:space="preserve">
+    <value>Whitespace shown; book content unchanged.</value>
+  </data>
+  <data name="WhitespaceHidden" xml:space="preserve">
+    <value>Whitespace hidden; book content unchanged.</value>
+  </data>
+  <data name="EditingGuidesHelp" xml:space="preserve">
+    <value>View-only guides: · space, → tab, ° nonbreaking space, ¬ soft hyphen, ↵ line break, ¶ paragraph end. Copy and export retain the original text.</value>
+  </data>
+  <data name="UndoRevisionTransaction" xml:space="preserve">
+    <value>Undo committed Revision transaction</value>
+  </data>
+  <data name="RedoRevisionTransaction" xml:space="preserve">
+    <value>Redo committed Revision transaction</value>
+  </data>
+  <data name="DraftHistory" xml:space="preserve">
+    <value>Open Revision sources</value>
+  </data>
+  <data name="HistoryDraftRow" xml:space="preserve">
+    <value>{0} · {1} · Undo: {2} · Redo: {3}</value>
+  </data>
+  <data name="HistoryValidDraft" xml:space="preserve">
+    <value>draft without syntax errors</value>
+  </data>
+  <data name="HistoryInvalidDraft" xml:space="preserve">
+    <value>draft with syntax errors</value>
+  </data>
+  <data name="HistoryCleanSource" xml:space="preserve">
+    <value>no pending draft</value>
+  </data>
+  <data name="HistoryStepAvailable" xml:space="preserve">
+    <value>available</value>
+  </data>
+  <data name="HistoryStepUnavailable" xml:space="preserve">
+    <value>unavailable</value>
+  </data>
+  <data name="HistoryPolicyHelp" xml:space="preserve">
+    <value>Code and Design share draft history for the active source. Committed Revision transactions share one bounded Undo/Redo history for corrections, replacement and structural edits. Resolve all pending drafts before stepping committed history.</value>
+  </data>
+  <data name="HistoryTransactionSummary" xml:space="preserve">
+    <value>Revision transactions: {0} Undo, {1} Redo · {2:0.0} MiB retained · {3} older checkpoints trimmed.</value>
+  </data>
+  <data name="HistoryDraftTarget" xml:space="preserve">
+    <value>Active source draft: {0}</value>
+  </data>
+  <data name="HistoryRevisionTarget" xml:space="preserve">
+    <value>Committed Revision transaction</value>
+  </data>
+  <data name="HistoryPendingDrafts" xml:space="preserve">
+    <value>Committed history is blocked by unresolved drafts.</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>No available history step.</value>
+  </data>
+  <data name="HistoryContextChanged" xml:space="preserve">
+    <value>History changed while its overview was open. Reopen it before choosing a step.</value>
+  </data>
+  <data name="PendingDrafts" xml:space="preserve">
+    <value>Pending drafts</value>
+  </data>
+  <data name="PendingDraftRow" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="DraftWithoutSyntaxErrors" xml:space="preserve">
+    <value>no syntax errors</value>
+  </data>
+  <data name="DraftWithSyntaxErrors" xml:space="preserve">
+    <value>syntax errors</value>
+  </data>
+  <data name="OpenSelectedDraft" xml:space="preserve">
+    <value>Open selected draft</value>
+  </data>
+  <data name="DraftAndProjectStateHelp" xml:space="preserve">
+    <value>A draft marker means source edits are not yet applied. Apply commits every pending Revision draft, including CSS and inactive tabs, after validation. Save writes the project; Export writes a Revision copy. Applying a draft does not save the project.</value>
+  </data>
+  <data name="PendingDraftSummary" xml:space="preserve">
+    <value>{0} pending drafts · {1} with syntax errors</value>
+  </data>
+  <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
+    <value>No syntax errors detected. This draft still needs Apply and the active validation profile must permit it.</value>
+  </data>
+  <data name="NoPendingDrafts" xml:space="preserve">
+    <value>No pending drafts. Committed project changes may still need Save.</value>
+  </data>
+  <data name="PendingDraftListChanged" xml:space="preserve">
+    <value>Drafts changed while the list was open. Reopen it before choosing an action.</value>
+  </data>
+  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
+    <value>The project has {0} pending drafts, including {1} with syntax errors. Open Pending drafts to inspect or navigate them. Apply confirms source changes; Save writes the project.</value>
+  </data>
 </root>

@@ -143,15 +143,13 @@ internal sealed class FootnoteSources : IDisposable
         return edits;
     }
 
-    internal static bool IsNote( SourceElement element ) => element.InBody && element.Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsNote( Types( element ), element.Attribute( MarkupAttributes.Role, "" ) );
+    internal static bool IsNote( SourceElement element ) => element.IsNote;
 
-    internal static bool IsReference( SourceElement element ) => element.InBody && element.Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsReference( Types( element ), element.Attribute( MarkupAttributes.Role, "" ) );
+    internal static bool IsReference( SourceElement element ) => element.IsNoteReference;
 
-    internal static bool IsBacklink( SourceElement element ) => element.InBody && element.Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsBacklink( Types( element ), element.Attribute( MarkupAttributes.Role, "" ) );
+    internal static bool IsBacklink( SourceElement element ) => element.IsNoteBacklink;
 
     internal static bool IsBacklink( XElement element ) => NoteSemantics.IsBacklink( ( string? ) element.Attribute( XName.Get( MarkupAttributes.Type, XmlNamespaces.Epub ) ), ( string? ) element.Attribute( MarkupAttributes.Role ) );
-
-    private static string? Types( SourceElement element ) => element.Attribute( MarkupAttributes.Type, XmlNamespaces.Epub );
 
     public void Dispose()
     {

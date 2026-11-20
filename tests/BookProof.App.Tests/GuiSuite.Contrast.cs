@@ -79,9 +79,11 @@ internal sealed partial class GuiSuite
             }
 
             var menu = studio.Ribbon.GetLogicalDescendants().OfType<MenuItem>().First( item => item.ItemCount > 0 );
+            // This audits steady-state colors; headless rendering does not advance popup fades reliably.
             var tip = new ToolTip
             {
-                Content = UiText.SearchCommands
+                Content = UiText.SearchCommands,
+                Transitions = null
             };
             var tipOwner = studio.GetVisualDescendants().OfType<Button>().First( button => button.IsEffectivelyVisible );
             ToolTip.SetTip( tipOwner, tip );

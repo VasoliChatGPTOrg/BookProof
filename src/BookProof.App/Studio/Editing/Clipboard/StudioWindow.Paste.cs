@@ -26,39 +26,18 @@ public sealed partial class StudioWindow
         var applied = await TransformContentAsync( context.Selection,
             ( source, _, _, ct ) =>
             {
-                var range = PasteTextRange( context.Selection );
+                var range = ContentTextRange( context.Selection );
                 return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
             },
             UiText.PasteAddedToDraft,
             Current );
         if ( applied && resumeEditing )
         {
-            ResumePastedParagraph( context.Selection.Source.Buffer );
+            ResumeContentParagraph( context.Selection.Source.Buffer );
         }
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
-
-    private static SourceSelection PasteTextRange( ContentSelection input )
-    {
-        if ( input.Source is SourceContext || input.Range.Anchor != input.Range.Active || ( input.Design?.Active ?? input.Position ) is not { } location )
-            return input.Range;
-        using var model = new DesignDocument( input.Source.Text );
-        var offset = model.SourceOffsetAtLocation( location with
-        {
-            SourceOffset = null
-        }, preferPrevious: true );
-        return offset is { } caret ? new( caret, caret ) : input.Range;
-    }
-
-    private void ResumePastedParagraph( SourceBuffer buffer )
-    {
-        var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
-        if ( selection?.Active.BlockIndex is not { } index || selection.Anchor.BlockIndex != index ||
-            !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var control ) || control is not EditableDesignParagraph paragraph )
-            return;
-        paragraph.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset );
-    }
 
     private void RegisterPasteCommands() => _commandRouter.Register( "paste", PasteContentAsync, ContentEditingUnavailable );
 

@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
     private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
         editor.ContextMenu = SourceContextMenu.Create( editor,
             grammar,
-            menu => AddDraftHistoryMenu( menu, buffer, EditorView.Code ),
+            menu => AddDocumentHistoryMenu( menu, buffer, EditorView.Code ),
             () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ),
             CommandUnavailable,
             ExecuteAsync );
@@ -420,11 +420,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "source-replace", () => FindSourceAsync( true ), () => SourceNavigationUnavailable( "source-replace" ) );
         _commandRouter.Register( "source-complete", CompleteSourceAsync, () => SourceStructureUnavailable( false ) );
         _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );
-        _commandRouter.Register( FileCommandRules.Apply, async () =>
-        {
-            await Session.ApplyDraftsAsync();
-            await RefreshLiveAsync();
-        }, () => FileCommandUnavailable( FileCommandRules.Apply ) );
+        _commandRouter.Register( FileCommandRules.Apply, ApplySourceDraftsAsync, () => FileCommandUnavailable( FileCommandRules.Apply ) );
         _commandRouter.Register( "discard-draft",
             async () =>
         {
