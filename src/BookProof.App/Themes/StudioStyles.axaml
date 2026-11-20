@@ -93,6 +93,13 @@
         </ResourceDictionary>
         <!-- Maximum-contrast tokens for the OS high-contrast request; Fluent controls inherit Dark. -->
         <ResourceDictionary x:Key="{x:Static shell:StudioThemes.HighContrastDark}">
+          <!-- Fluent buttons draw a translucent fill; high contrast uses the surface with a full-contrast border. -->
+          <SolidColorBrush x:Key="ButtonBackground">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver">#1F1F1F</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrush">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver">#FFFF00</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonForeground">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Background">#000000</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Foreground">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Caret">#FFFF00</SolidColorBrush>
@@ -141,6 +148,13 @@
         </ResourceDictionary>
         <!-- Maximum-contrast tokens for the OS high-contrast request; Fluent controls inherit Light. -->
         <ResourceDictionary x:Key="{x:Static shell:StudioThemes.HighContrastLight}">
+          <!-- Fluent buttons draw a translucent fill; high contrast uses the surface with a full-contrast border. -->
+          <SolidColorBrush x:Key="ButtonBackground">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver">#E6E6E6</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrush">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver">#00009F</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonForeground">#000000</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver">#000000</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Background">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Foreground">#000000</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Caret">#000000</SolidColorBrush>
@@ -541,5 +555,24 @@
   </Style>
   <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:pointerover /template/ Border#ChangeCard">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+  </Style>
+  <!-- Selected rows and pressed buttons use the Studio selection surface, where text keeps 4.5:1 and semantic icons 3:1 in every theme. -->
+  <Style Selector="Window.studio ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+  </Style>
+  <Style Selector="Window.studio ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+  </Style>
+  <Style Selector="Window.studio Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+  </Style>
+  <!-- Tooltips open in their own popup, outside the window, and use the interface surface and ink. -->
+  <Style Selector="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
 </Styles>
