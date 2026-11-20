@@ -179,10 +179,7 @@ internal sealed partial class GuiSuite
     /// <summary>How far the strongest pixel of an area moves from the background toward the ink, and the summed coverage in pixels.</summary>
     private static ( double Peak, double Ink ) StrokeCoverage( byte[] pixels, int stride, PixelRect area, Color background, Color ink )
     {
-        var channels = new[]
-        {
-            ( Background: background.B, Ink: ink.B ), ( background.G, ink.G ), ( background.R, ink.R )
-        };
+        ( byte Background, byte Ink )[] channels = [ ( background.B, ink.B ), ( background.G, ink.G ), ( background.R, ink.R ) ];
         var channel = Array.FindIndex( channels, entry => Math.Abs( entry.Ink - entry.Background ) == channels.Max( item => Math.Abs( item.Ink - item.Background ) ) );
         var ( from, to ) = channels[ channel ];
         var peak = 0d;
