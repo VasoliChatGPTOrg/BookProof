@@ -36,10 +36,18 @@ public sealed partial class EditingSession
                 throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictIn, buffer.Buffer.Path ) );
             }
         }
+        var profile = Project.Profile;
         var prepared = await Task.Run( async () =>
         {
             var staged = await before.Book.RestoreAsync( ct ).ConfigureAwait( false );
-            staged = await staged.ApplyTextSourcesAsync( modified.Select( entry => new TextResourceEdit( entry.Buffer.Path, entry.Draft ) ), ct );
+            if ( modified.Length > 0 )
+            {
+                // Pending drafts committed with a transaction follow the same integrity and profile rules as Apply.
+                var existing = EditConformance.Findings( staged, profile, ct );
+                staged = await staged.ApplyTextSourcesAsync( modified.Select( entry => new TextResourceEdit( entry.Buffer.Path, entry.Draft ) ), ct );
+                EditConformance.ThrowIfIntroduced( existing, staged, profile, ct );
+            }
+
             // Valid drafts form a separate checkpoint so Undo retains preceding source edits.
             var checkpoint = modified.Length == 0 ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), before.Reviewed );
             staged = await edit( staged, ct ).ConfigureAwait( false );
