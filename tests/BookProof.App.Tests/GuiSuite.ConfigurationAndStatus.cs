@@ -15,7 +15,8 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             var announcer = studio.Announcer;
             Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( announcer.Region ) == Avalonia.Automation.AutomationLiveSetting.Polite );
-            foreach ( var status in new Control[] { studio.GlobalStatus, studio.PositionStatus, studio.SourcePositionStatus, studio.ZoomLabel, studio.DocumentStatus } )
+            Control[] quietStatus = [ studio.GlobalStatus, studio.PositionStatus, studio.SourcePositionStatus, studio.ZoomLabel, studio.DocumentStatus ];
+            foreach ( var status in quietStatus )
             {
                 Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( status ) == Avalonia.Automation.AutomationLiveSetting.Off, status.Name + " announces every update" );
             }

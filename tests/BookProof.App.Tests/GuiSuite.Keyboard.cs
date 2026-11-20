@@ -15,12 +15,19 @@ internal sealed partial class GuiSuite
             Execute( studio, "mode-edit", "view-code" );
             studio.UpdateLayout();
             var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-status" ) );
-            ( string Name, Visual Root )[] regions = [ ( "header", studio.Shell.Children[ 0 ] ), ( "ribbon", studio.Ribbon ), ( "navigator", studio.LeftHost ),
-                ( "document", studio.DocumentHost ), ( "inspector", studio.InspectorHost ), ( "status", status ) ];
+            ( string Name, Visual Root )[] regions =
+            [
+                ( "header", studio.Shell.Children[ 0 ] ),
+                ( "ribbon", studio.Ribbon ),
+                ( "navigator", studio.LeftHost ),
+                ( "document", studio.DocumentHost ),
+                ( "inspector", studio.InspectorHost ),
+                ( "status", status )
+            ];
             int Region( Visual visual ) => Array.FindIndex( regions, region => ReferenceEquals( visual, region.Root ) || visual.GetVisualAncestors().Contains( region.Root ) );
             IInputElement? Focused() => studio.FocusManager?.GetFocusedElement();
 
-            ( ( InputElement ) KeyboardNavigationHandler.GetNext( studio, NavigationDirection.Next )! ).Focus( NavigationMethod.Tab );
+            ( ( InputElement ) studio.FocusManager!.FindFirstFocusableElement()! ).Focus( NavigationMethod.Tab );
             var first = Focused();
             var visited = new List<( int Region, Control Control )>();
             var hidden = new List<string>();
@@ -44,8 +51,10 @@ internal sealed partial class GuiSuite
             var order = visited.Select( entry => entry.Region ).Where( region => region >= 0 ).ToArray();
             var reached = order.Distinct().Select( index => regions[ index ].Name ).ToArray();
             Check( ReferenceEquals( Focused(), first ), $"Tab did not return to the first control within {MaximumTabStops} stops" );
-            Check( new[] { "header", "ribbon", "document", "status" }.All( reached.Contains ), "Tab never reached: " + string.Join( ", ", new[] { "header", "ribbon", "document", "status" }.Except( reached ) ) );
-            Check( order.Zip( order.Skip( 1 ) ).All( pair => pair.First <= pair.Second ), "Tab order jumps between regions: " + string.Join( " → ", order.Select( index => regions[ index ].Name ).Distinct() ) );
+            Check( new[] { "header", "ribbon", "document", "status" }.All( reached.Contains ),
+                "Tab never reached: " + string.Join( ", ", new[] { "header", "ribbon", "document", "status" }.Except( reached ) ) );
+            Check( order.Zip( order.Skip( 1 ) ).All( pair => pair.First <= pair.Second ),
+                "Tab order jumps between regions: " + string.Join( " → ", order.Select( index => regions[ index ].Name ).Distinct() ) );
             Check( hidden.Count == 0, "Focused controls without a visible focus indicator: " + string.Join( ", ", hidden.Distinct().Take( 20 ) ) );
             Check( visited.Any( entry => entry.Control.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() ), "Tab never reached the Code editor" );
 

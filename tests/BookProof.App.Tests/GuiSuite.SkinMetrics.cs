@@ -41,7 +41,7 @@ internal sealed partial class GuiSuite
                 .ToArray();
             Check( clipped.Length == 0, "Status actions clipped larger text: " + string.Join( ", ", clipped ) );
             var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-status" ) );
-            Check( studio.Shell.RowDefinitions[ ^1 ].ActualHeight + tolerance >= status.DesiredSize.Height && status.Bounds.Height + tolerance >= studio.ValidationStatus.Bounds.Height,
+            Check( studio.Shell.RowDefinitions[ ^ 1 ].ActualHeight + tolerance >= status.DesiredSize.Height && status.Bounds.Height + tolerance >= studio.ValidationStatus.Bounds.Height,
                 "The status bar row clipped its larger text" );
             studio.CloseTestSession();
         } );

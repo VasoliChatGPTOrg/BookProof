@@ -12,6 +12,7 @@ internal sealed partial class GuiSuite
         var card = item.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-change-card" ) );
         return ( state.Children.OfType<TextBlock>().Single().Text, state.Children.OfType<Viewbox>().Any(), Avalonia.Automation.AutomationProperties.GetName( card ) );
     }
+
     private void ReviewAndPresentation()
     {
         Test( "Visual differences decorate precise text without serializing review markup",

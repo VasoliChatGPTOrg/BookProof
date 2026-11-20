@@ -38,6 +38,7 @@ public sealed partial class StudioWindow : Window
 
     /// <summary>The live region for save, validation and change-selection results; status lines never announce.</summary>
     internal StatusAnnouncer Announcer { get; } = new();
+
     internal TextBlock SourcePositionStatus = null!;
     internal TextBlock PositionStatus = null!;
     internal Button ValidationStatus = null!;

@@ -11,17 +11,21 @@ namespace BookProof.App.Shell;
 /// </summary>
 internal static class KeyboardEscape
 {
-    internal static void Attach( TopLevel window ) => window.AddHandler( InputElement.KeyDownEvent, ( _, e ) =>
+    internal static void Attach( TopLevel window ) => window.AddHandler( InputElement.KeyDownEvent, ( _, e ) => Escape( window, e ), RoutingStrategies.Tunnel );
+
+    private static void Escape( TopLevel window, KeyEventArgs e )
     {
-        if ( e.Key != Key.Tab || !e.KeyModifiers.HasFlag( KeyModifiers.Control ) || window.FocusManager?.GetFocusedElement() is not Visual focused || !KeepsTab( focused ) )
+        if ( e.Key != Key.Tab || !e.KeyModifiers.HasFlag( KeyModifiers.Control ) || window.FocusManager is not { } focus )
+            return;
+        if ( focus.GetFocusedElement() is not Visual focused || !KeepsTab( focused ) )
             return;
         var direction = e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? NavigationDirection.Previous : NavigationDirection.Next;
-        if ( KeyboardNavigationHandler.GetNext( ( IInputElement ) focused, direction ) is InputElement next )
+        if ( focus.FindNextElement( direction ) is InputElement next )
         {
             next.Focus( NavigationMethod.Tab );
             e.Handled = true;
         }
-    }, RoutingStrategies.Tunnel );
+    }
 
     private static bool KeepsTab( Visual focused ) => focused is TextBox { AcceptsTab: true } || focused.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any();
 }

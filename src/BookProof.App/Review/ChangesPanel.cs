@@ -29,8 +29,9 @@ internal sealed class ChangesPanel : ToolPanel
         Children.Add( _count = Named( "StudioChangeCount", Heading( mockup ? UiText.Label24Changes : UiText.Changes ) ) );
         Place( this, Query = Named( "StudioChangeSearch", Field( UiText.SearchChanges ) ), 1 );
         Place( this,
-            Row( glyph( "filter" ), Filter = Named( "StudioReviewFilter",
-                Choice( UiText.ReviewFilter, new ViewChoice<ChangeFilter>( ChangeFilter.All, UiText.AllChangesFilter ), new( ChangeFilter.Pending, UiText.PendingChangesFilter ), new( ChangeFilter.Reviewed, UiText.ReviewedChangesFilter ) ) ),
+            Row( glyph( "filter" ),
+                Filter = Named( "StudioReviewFilter",
+                    Choice( UiText.ReviewFilter, new ViewChoice<ChangeFilter>( ChangeFilter.All, UiText.AllChangesFilter ), new( ChangeFilter.Pending, UiText.PendingChangesFilter ), new( ChangeFilter.Reviewed, UiText.ReviewedChangesFilter ) ) ),
                 _reviewed = Named( "StudioReviewedCount", Text( mockup ? UiText.Label8Reviewed : "", "muted" ) ) ),
             2 );
         Results = Named( "StudioChanges", new ListBox
