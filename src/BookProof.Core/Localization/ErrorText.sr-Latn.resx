@@ -866,4 +866,10 @@ POSLE
   <data name="PasteRequiresParagraphText" xml:space="preserve">
     <value>Izaberite tekst u jednom podržanom pasusu. Zadržite postojeće oznake stranica, linkove fusnota i cele elemente sa ID-jem izvan zamenjenog raspona.</value>
   </data>
+  <data name="UnknownInlineFormatting" xml:space="preserve">
+    <value>Kopirano formatiranje teksta sadrži nepodržanu oznaku.</value>
+  </data>
+  <data name="ProfileDisallowsInlineFormatting" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava kopirane oznake formatiranja teksta.</value>
+  </data>
 </root>

@@ -15,6 +15,12 @@ Checkpoint 151 is reconciled and 158 design issues are verified. EDIT-08 through
 EDIT-10 and the eight integrated appearance/accessibility issues are closed with
 that tested SHA. EDIT-11 (#22, clipboard paste choices and sanitization) is
 assigned to `VasoliChatGPT` and implemented with five Core and ten GUI regressions;
+its GitHub verification is pending. Run 357 passed all 206 Core checks and
+323 of 324 GUI checks; `e72c4ec` resumes native Design editing after paste and
+updates the real clipboard/Serbian IME regression. Run 358 reached its final
+inline-span assertion; `90e2d8e` retains the preceding text affinity at Design
+caret boundaries so paste stays before the existing line break. EDIT-12 (#23) is implemented
+with five Core/four GUI regressions, plus an identical-paste history/focus check;
 its GitHub verification is pending.
 Technical debt is tracked as `technical-debt` issues in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual

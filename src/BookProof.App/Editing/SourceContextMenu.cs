@@ -84,6 +84,9 @@ internal static class SourceContextMenu
     private static ( string Title, string Id )[] TransformCommands =>
     [
         ( UiText.PasteWithOptions, "paste" ),
+        ( UiText.ClearInlineFormatting, "clear-formatting" ),
+        ( UiText.CopyInlineFormatting, "copy-formatting" ),
+        ( UiText.ApplyCopiedInlineFormatting, "apply-formatting" ),
         ( UiText.SourceCompleteXhtmlMenu, "source-complete" ),
         ( UiText.SourceFormatAttributesMenu, "format-source" ),
         ( UiText.SourceCleanHtmlMenu, "clean-html" ),

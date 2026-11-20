@@ -866,4 +866,10 @@ AFTER
   <data name="PasteRequiresParagraphText" xml:space="preserve">
     <value>Select text within one supported paragraph. Keep existing page markers, note links and complete ID owners outside the replaced range.</value>
   </data>
+  <data name="UnknownInlineFormatting" xml:space="preserve">
+    <value>The copied inline formatting contains an unsupported mark.</value>
+  </data>
+  <data name="ProfileDisallowsInlineFormatting" xml:space="preserve">
+    <value>The active validation profile does not allow the copied inline marks.</value>
+  </data>
 </root>

@@ -9,6 +9,10 @@ public enum InlineFormat
 /// <summary>The semantic marks shared by source commands and native text rendering.</summary>
 public static class InlineFormats
 {
+    public const InlineFormat All = InlineFormat.Bold | InlineFormat.Italic | InlineFormat.Underline | InlineFormat.Strikethrough;
+
+    public static ImmutableArray<InlineFormat> Individual { get; } = [ InlineFormat.Bold, InlineFormat.Italic, InlineFormat.Underline, InlineFormat.Strikethrough ];
+
     public static InlineFormat ForTag( string tag ) => tag switch
     {
         HtmlTags.Bold or HtmlTags.Strong => InlineFormat.Bold,

@@ -3764,4 +3764,31 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="PasteAddedToDraft" xml:space="preserve">
     <value>Clipboard content added to the Revision draft.</value>
   </data>
+  <data name="ClearInlineFormatting" xml:space="preserve">
+    <value>Clear direct inline formatting</value>
+  </data>
+  <data name="CopyInlineFormatting" xml:space="preserve">
+    <value>Copy inline formatting</value>
+  </data>
+  <data name="ApplyCopiedInlineFormatting" xml:space="preserve">
+    <value>Apply copied inline formatting</value>
+  </data>
+  <data name="InlineFormattingCopied" xml:space="preserve">
+    <value>Inline formatting copied. Select target text and choose Apply copied inline formatting.</value>
+  </data>
+  <data name="InlineFormattingCleared" xml:space="preserve">
+    <value>Direct inline formatting cleared in the active draft.</value>
+  </data>
+  <data name="CopiedFormattingApplied" xml:space="preserve">
+    <value>Copied inline formatting applied to the selected draft text.</value>
+  </data>
+  <data name="CopyInlineFormattingFirst" xml:space="preserve">
+    <value>Copy inline formatting from a text caret or selection first.</value>
+  </data>
+  <data name="SelectXhtmlForFormatting" xml:space="preserve">
+    <value>Select an XHTML paragraph in Design, Code or Split.</value>
+  </data>
+  <data name="ContentSelectionUnchanged" xml:space="preserve">
+    <value>The selected content is unchanged.</value>
+  </data>
 </root>

@@ -3,47 +3,91 @@ namespace BookProof.Core;
 /// <summary>Toggles semantic marks in exact text ranges without splitting links or duplicating element IDs.</summary>
 public static class SourceInlineFormatting
 {
-    public static SourceStructureResult Toggle( string source, int anchor, int active, InlineFormat format, CancellationToken ct = default )
-    {
-        ct.ThrowIfCancellationRequested();
-        SourceBuffer.ValidateXhtml( source );
-        var start = Math.Min( anchor, active );
-        var end = Math.Max( anchor, active );
-        if ( start < 0 || end > source.Length || start == end )
-        {
-            throw new InvalidDataException( ErrorText.SelectTextForInlineFormatting );
-        }
-        var tag = InlineFormats.TagFor( format );
-        var runs = SourceTextRuns.Read( source, start, end, ct )
-            .Where( run => !string.IsNullOrWhiteSpace( source[ run.Start .. run.End ] ) )
-            .ToArray();
-        var selected = runs.Where( run => run.Start < end && run.End > start ).ToArray();
-        if ( selected.Length == 0 || selected.Any( run => !run.Supported ) )
-        {
-            throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
-        }
-        foreach ( var offset in new[] { start, end } )
-        {
-            SourceTextRuns.CheckBoundary( source, offset );
-        }
+    private sealed record InlineRange( int Start, int End, SourceTextRun[] Runs, SourceTextRun[] Selected );
 
-        var changes = new List<SourceCleanupChange>();
-        if ( selected.All( run => run.Has( format ) ) )
+    public static SourceStructureResult Toggle( string source, int anchor, int active, InlineFormat format, CancellationToken ct = default )
+        => Change( source, anchor, active, format, false, ct );
+
+    /// <summary>Copies the direct semantic marks at the first selected text character, or at a text caret.</summary>
+    public static InlineFormat Capture( string source, int anchor, int active, CancellationToken ct = default )
+    {
+        var range = ReadSelection( source, anchor, active, true, ct );
+        return range.Selected[ 0 ].Ancestors.Aggregate( InlineFormat.None, ( formats, element ) => formats | InlineFormats.ForTag( element.Local ) );
+    }
+
+    public static SourceStructureResult Clear( string source, int anchor, int active, CancellationToken ct = default )
+    {
+        var result = new SourceStructureResult( source, anchor, active );
+        foreach ( var format in InlineFormats.Individual )
         {
-            RemoveFormat( source, runs, selected, format, start, end, changes );
+            result = Change( result.Text, result.Anchor, result.Active, format, true, ct );
+        }
+        return result;
+    }
+
+    public static SourceStructureResult Paint( string source, int anchor, int active, InlineFormat formats, ValidationProfile profile, CancellationToken ct = default )
+    {
+        profile.ValidateConfiguration();
+        if ( ( formats & ~ InlineFormats.All ) != InlineFormat.None )
+        {
+            throw new InvalidDataException( ErrorText.UnknownInlineFormatting );
+        }
+        var marks = InlineFormats.Individual.Where( format => formats.HasFlag( format ) ).ToArray();
+        if ( marks.Any( format => !profile.AllowedElements.Contains( InlineFormats.TagFor( format ) ) ) )
+        {
+            throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting );
+        }
+        var result = Clear( source, anchor, active, ct );
+        foreach ( var format in marks )
+        {
+            result = Toggle( result.Text, result.Anchor, result.Active, format, ct );
+        }
+        return result;
+    }
+
+    private static SourceStructureResult Change( string source, int anchor, int active, InlineFormat format, bool clear, CancellationToken ct )
+    {
+        var range = ReadSelection( source, anchor, active, false, ct );
+        var tag = InlineFormats.TagFor( format );
+        var changes = new List<SourceCleanupChange>();
+        if ( clear || range.Selected.All( run => run.Has( format ) ) )
+        {
+            RemoveFormat( source, range.Runs, range.Selected, format, range.Start, range.End, changes );
         }
         else
         {
-            foreach ( var run in selected.Where( run => !run.Has( format ) ) )
+            foreach ( var run in range.Selected.Where( run => !run.Has( format ) ) )
             {
-                Wrap( run, Math.Max( start, run.Start ), Math.Min( end, run.End ), tag, changes );
+                Wrap( run, Math.Max( range.Start, run.Start ), Math.Min( range.End, run.End ), tag, changes );
             }
         }
         var ordered = changes.OrderBy( change => change.Start ).ThenBy( change => change.Length );
         var preview = SourceCleanupPreview.Apply( source, ordered, ct );
-        var mappedStart = preview.MapOffset( start );
-        var mappedEnd = preview.MapOffset( end ) - changes.Where( change => change.Start == end && change.Length == 0 ).Sum( change => change.After.Length );
+        var mappedStart = preview.MapOffset( range.Start );
+        var mappedEnd = preview.MapOffset( range.End ) - changes.Where( change => change.Start == range.End && change.Length == 0 ).Sum( change => change.After.Length );
         return anchor < active ? new( preview.After, mappedStart, mappedEnd ) : new( preview.After, mappedEnd, mappedStart );
+    }
+
+    private static InlineRange ReadSelection( string source, int anchor, int active, bool allowCaret, CancellationToken ct )
+    {
+        SourceStructure.CheckRange( source, anchor, active, ct );
+        var start = Math.Min( anchor, active );
+        var end = Math.Max( anchor, active );
+        if ( start == end && !allowCaret )
+        {
+            throw new InvalidDataException( ErrorText.SelectTextForInlineFormatting );
+        }
+        var runs = SourceTextRuns.Read( source, start, end, ct )
+            .Where( run => !string.IsNullOrWhiteSpace( source[ run.Start .. run.End ] ) )
+            .ToArray();
+        var selected = runs.Where( run => start == end ? run.Start <= start && run.End >= start : run.Start < end && run.End > start ).ToArray();
+        if ( selected.Length == 0 || selected.Any( run => !run.Supported ) )
+        {
+            throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
+        }
+        SourceTextRuns.CheckBoundary( source, start );
+        SourceTextRuns.CheckBoundary( source, end );
+        return new( start, end, runs, selected );
     }
 
     private static void RemoveFormat( string source, IReadOnlyList<SourceTextRun> runs, IReadOnlyList<SourceTextRun> selected,

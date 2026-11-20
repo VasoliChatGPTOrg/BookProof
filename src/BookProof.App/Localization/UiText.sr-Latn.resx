@@ -3764,4 +3764,31 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="PasteAddedToDraft" xml:space="preserve">
     <value>Sadržaj ostave je dodat u nacrt revizije.</value>
   </data>
+  <data name="ClearInlineFormatting" xml:space="preserve">
+    <value>Ukloni direktno formatiranje teksta</value>
+  </data>
+  <data name="CopyInlineFormatting" xml:space="preserve">
+    <value>Kopiraj formatiranje teksta</value>
+  </data>
+  <data name="ApplyCopiedInlineFormatting" xml:space="preserve">
+    <value>Primeni kopirano formatiranje teksta</value>
+  </data>
+  <data name="InlineFormattingCopied" xml:space="preserve">
+    <value>Formatiranje teksta je kopirano. Izaberite odredišni tekst i komandu Primeni kopirano formatiranje teksta.</value>
+  </data>
+  <data name="InlineFormattingCleared" xml:space="preserve">
+    <value>Direktno formatiranje teksta je uklonjeno u aktivnom nacrtu.</value>
+  </data>
+  <data name="CopiedFormattingApplied" xml:space="preserve">
+    <value>Kopirano formatiranje teksta je primenjeno na izabrani tekst nacrta.</value>
+  </data>
+  <data name="CopyInlineFormattingFirst" xml:space="preserve">
+    <value>Prvo kopirajte formatiranje sa kursora u tekstu ili iz izabranog teksta.</value>
+  </data>
+  <data name="SelectXhtmlForFormatting" xml:space="preserve">
+    <value>Izaberite XHTML pasus u prikazu dizajna, koda ili podeljenom prikazu.</value>
+  </data>
+  <data name="ContentSelectionUnchanged" xml:space="preserve">
+    <value>Izabrani sadržaj nije promenjen.</value>
+  </data>
 </root>

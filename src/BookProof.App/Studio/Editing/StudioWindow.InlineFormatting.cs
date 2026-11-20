@@ -7,8 +7,14 @@ public sealed partial class StudioWindow
 {
     private static readonly ImmutableArray<string> InlineCommandIds = [ "bold", "italic", "underline", "strikethrough" ];
 
-    private Control InlineFormattingControls() => Row( InlineCommandIds.Select( id =>
-        IconCommand( id, StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Title, id ) ).ToArray() );
+    private Control InlineFormattingControls() => Row( InlineCommandIds
+        .Concat( CharacterFormattingCommandIds )
+        .Select( id =>
+    {
+        var definition = StudioCommandCatalog.Definitions.Single( definition => definition.Id == id );
+        return IconCommand( id, definition.Title, definition.Icon! );
+    } )
+        .ToArray() );
 
     private string? InlineFormattingUnavailable()
     {

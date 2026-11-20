@@ -151,10 +151,12 @@ public sealed partial class StudioWindow
     private static string[] EditorContextCommands =>
     [
         .. InlineCommandIds,
+        .. CharacterFormattingCommandIds,
         .. ListCommandIds,
         "insert-link",
         "insert-image",
-        "insert-footnote", "insert-page",
+        "insert-footnote",
+        "insert-page",
         .. TableEditingCommands.Ids,
         "language",
         "element-language",

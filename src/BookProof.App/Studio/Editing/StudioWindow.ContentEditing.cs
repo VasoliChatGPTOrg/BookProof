@@ -11,8 +11,15 @@ public sealed partial class StudioWindow
 
     private string? ContentEditingUnavailable()
     {
-        if ( _pdfFocused || !WritableHtmlSelected || ActiveBuffer is not { ReadOnly: false } buffer )
+        if ( _pdfFocused || !WritableHtmlSelected || ActiveBuffer is not { ReadOnly: false } )
             return UiText.SelectAWritableRevisionXHTMLResourceFirst;
+        return ContentSelectionUnavailable();
+    }
+
+    private string? ContentSelectionUnavailable()
+    {
+        if ( _pdfFocused || !HtmlSourceSelected || ActiveBuffer is not { } buffer )
+            return UiText.SelectXhtmlForFormatting;
         if ( buffer.Error is not null )
             return UiText.FixTheInvalidSourceDraftBeforeTransformingIt;
         if ( ContentUsesCode )
@@ -25,7 +32,7 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || !_actionsAttached || Session is null )
             return;
-        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image", "insert-footnote", "insert-page", "paste" ] ).Concat( TableEditingCommands.Ids ) )
+        foreach ( var id in InlineCommandIds.Concat( CharacterFormattingCommandIds ).Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image", "insert-footnote", "insert-page", "paste" ] ).Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -49,8 +56,11 @@ public sealed partial class StudioWindow
     }
 
     private bool CurrentContentSelection( ContentSelection input )
+        => ContentEditingUnavailable() is null && CurrentContentSourceSelection( input );
+
+    private bool CurrentContentSourceSelection( ContentSelection input )
     {
-        if ( !OwnsSource( input.Source ) || !input.Source.DraftUnchanged || ContentEditingUnavailable() is not null )
+        if ( !OwnsSource( input.Source ) || !input.Source.DraftUnchanged )
             return false;
         if ( input.Source is SourceContext code )
             return ContentUsesCode && CurrentSourceContext( code );
@@ -88,6 +98,12 @@ public sealed partial class StudioWindow
         }
         if ( !work.IsCurrent || !CurrentContentSelection( input ) || stillCurrent?.Invoke() == false )
             return false;
+        if ( result.Text == input.Source.Text )
+        {
+            RestoreContentResultSelection( input, result );
+            GlobalStatus.Text = UiText.ContentSelectionUnchanged;
+            return true;
+        }
         if ( !await ApplyContentResultAsync( input, result ) )
             return false;
         GlobalStatus.Text = status;
@@ -104,17 +120,29 @@ public sealed partial class StudioWindow
             if ( !ContentUsesCode || !CurrentSourceContext( code ) )
                 return false;
             code.Editor.Document.Replace( 0, code.Editor.Document.TextLength, result.Text );
-            new SourceSelection( result.Anchor, result.Active ).Restore( code.Editor, true );
+            RestoreContentResultSelection( input, result );
         }
         else
         {
             if ( ContentUsesCode || view.Selection != input.Design || view.Position != input.Position )
                 return false;
             Session.UpdateDraft( buffer, result.Text );
-            SetContentSelection( buffer, result );
+            RestoreContentResultSelection( input, result );
             await RefreshLiveAsync( false );
         }
         return true;
+    }
+
+    private void RestoreContentResultSelection( ContentSelection input, SourceStructureResult result )
+    {
+        if ( input.Source is SourceContext code )
+        {
+            new SourceSelection( result.Anchor, result.Active ).Restore( code.Editor, true );
+        }
+        else
+        {
+            SetContentSelection( input.Source.Buffer, result );
+        }
     }
 
     private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result )

@@ -44,7 +44,10 @@ public sealed partial class StudioWindow
         if ( input.Source is SourceContext || input.Range.Anchor != input.Range.Active || ( input.Design?.Active ?? input.Position ) is not { } location )
             return input.Range;
         using var model = new DesignDocument( input.Source.Text );
-        var offset = model.SourceOffsetAtLocation( location with { SourceOffset = null }, preferPrevious: true );
+        var offset = model.SourceOffsetAtLocation( location with
+        {
+            SourceOffset = null
+        }, preferPrevious: true );
         return offset is { } caret ? new( caret, caret ) : input.Range;
     }
 

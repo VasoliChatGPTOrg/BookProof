@@ -92,6 +92,22 @@ internal sealed partial class GuiSuite
             Check( XDocument.Parse( buffer.Draft ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "a" ).Value == "AlNEWpha bold" );
             studio.CloseTestSession();
         } );
+        Test( "Pasting identical text keeps the native editing caret and focus without adding draft history",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            Execute( studio, "view-design" );
+            var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
+            paragraph.OpenEditor( 0, 5 );
+            ( ( ScriptedClipboard ) studio.ClipboardService ).Content = new( "Alpha", null );
+            studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
+            Execute( studio, "paste" );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            Check( !buffer.Modified && !buffer.CanUndo );
+            Check( paragraph.Editor.IsKeyboardFocusWithin && paragraph.Editor.CaretIndex == 5 && paragraph.Editor.SelectionStart == paragraph.Editor.SelectionEnd );
+            studio.CloseTestSession();
+        } );
         Test( "The native paste dialog exposes all three accessible choices and an inert text preview with themed dimensions",
             () =>
         {

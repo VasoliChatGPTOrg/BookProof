@@ -140,6 +140,17 @@ partial inline owners, preserves surviving IDs once and uses the shared draft
 history. Page markers, note links and complete ID owners are protected from being
 removed by a replacement. Invalid or stale contexts leave current drafts intact.
 
+The Font group also clears direct inline formatting and provides the format
+painter's Copy inline formatting and Apply copied inline formatting actions.
+Copy reads bold, italic, underline and strikethrough from the first selected text
+character or caret, including valid Original XHTML. Apply replaces those marks
+on the selected Revision text; copying plain text supplies an explicit empty set.
+Clear removes those direct marks from the selection. Both operations retain
+links, footnote semantics, author attributes and IDs, along with formatting
+outside the selection. Paragraph styles and their CSS remain the shared style
+catalog's responsibility. Code, Design and Split share draft Undo/Redo; repeating
+an unchanged operation preserves selection and avoids a new history entry.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral
