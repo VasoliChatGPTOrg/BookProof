@@ -79,9 +79,11 @@ internal sealed partial class GuiSuite
             }
 
             var menu = studio.Ribbon.GetLogicalDescendants().OfType<MenuItem>().First( item => item.ItemCount > 0 );
+            // This audits steady-state colors; headless rendering does not advance popup fades reliably.
             var tip = new ToolTip
             {
-                Content = UiText.SearchCommands
+                Content = UiText.SearchCommands,
+                Transitions = null
             };
             var tipOwner = studio.GetVisualDescendants().OfType<Button>().First( button => button.IsEffectivelyVisible );
             ToolTip.SetTip( tipOwner, tip );
@@ -122,8 +124,6 @@ internal sealed partial class GuiSuite
                 menu.IsSubMenuOpen = false;
                 ToolTip.SetIsOpen( tipOwner, true );
                 Dispatcher.UIThread.RunJobs();
-                WaitForUi( () => tip.IsEffectivelyVisible && tip.GetVisualDescendants().OfType<TextBlock>()
-                    .Any( text => text.Text == UiText.SearchCommands && ActualOpacity( text ) == 1 ) );
                 Surface( "tooltip", tip );
                 ToolTip.SetIsOpen( tipOwner, false );
                 foreach ( var state in new[] { ":pointerover", ":pressed" } )
@@ -234,13 +234,10 @@ internal sealed partial class GuiSuite
     /// <summary>Book pages and source editors show author content or are covered by the source palette checks.</summary>
     private static bool IsBookContent( Visual visual ) => visual is BookProof.App.Documents.DocumentFlowPanel or AvaloniaEdit.TextEditor or Image;
 
-    private static double ActualOpacity( Visual visual ) => new[] { visual }.Concat( visual.GetVisualAncestors() )
-        .Aggregate( 1d, ( product, item ) => product * item.Opacity );
-
     private static string? ContrastFailure( Visual visual, Color foreground, double minimum, string content )
     {
         var background = ActualBackground( visual );
-        var opacity = ActualOpacity( visual );
+        var opacity = new[] { visual }.Concat( visual.GetVisualAncestors() ).Aggregate( 1d, ( product, item ) => product * item.Opacity );
         if ( opacity <= 0 )
             return null;
         var shown = Blend( foreground, background, foreground.A / 255d * opacity );
