@@ -36,14 +36,16 @@ public sealed partial class StudioWindow
                 };
             }
         }
+        CaptureWorkspaceReading();
         ActivateBookSource( location.Side, location.Path );
         if ( location.SourceOffset is { } offset )
         {
-            view.Position = location;
-            view.Selection = new( location, location );
+            var target = SourceLocation( buffer, offset );
+            view.Position = target;
+            view.Selection = new( target, target );
             view.SelectionStart = view.SelectionEnd = offset;
         }
-        await RefreshLiveAsync();
+        await RefreshLiveAsync( false );
         if ( location.SourceOffset is not null || location.ElementId is not null )
         {
             NavigateToBookLocation( location, buffer );
@@ -64,7 +66,8 @@ public sealed partial class StudioWindow
             {
                 if ( location.SourceOffset is { } offset )
                 {
-                    editor.Select( Math.Clamp( offset, 0, editor.Text.Length ), 0 );
+                    var target = Math.Clamp( offset, 0, editor.Text.Length );
+                    new SourceSelection( target, target ).Restore( editor );
                 }
 
                 editor.TextArea.Focus();

@@ -8,25 +8,20 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `afb579f` passed the strict Release build, formatting, all 215 Core and
-337 GUI checks, four packaging checks, 43 CI policy checks and the clone check in
-[run 379](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44760113082/job/136372156325).
-Checkpoint 151 is reconciled and 160 design issues are closed. EDIT-11 (#22,
-clipboard paste choices/sanitization) and EDIT-12 (#23, direct mark clearing and
-format painter) are verified and closed with that tested descendant. EDIT-13
-(#24), assigned to `VasoliChatGPT`, adds reviewed language-scoped typography
-corrections and explicit NBSP/soft-hyphen insertion at `91c24a2`, with seven Core
-and six GUI regressions; its GitHub verification is pending. EDIT-15 (#25) is
-assigned to `VasoliChatGPT` and adds view-only whitespace/formatting guides with
-five GUI regressions; its GitHub verification is pending. The shared profile
-regressions distinguish rejected drafts from committed validation findings, and
-XHTML namespace aliases use their declared local profile names.
-EDIT-16 (#26), assigned to `VasoliChatGPT`, centralizes history scope/stepping,
-connects the History overview and makes source context menus offer committed
-Revision steps. Three Core and five GUI regressions await GitHub verification.
-EDIT-17 (#27), assigned to `VasoliChatGPT`, adds the pending-draft overview,
-shared source-state snapshots and consistent draft/header/save help, with two
-Core and five GUI regressions awaiting GitHub verification.
+Source `3acc45fa74a7cfb6b944f565797357cb68cc9a49` passed the strict Release build,
+formatting, all 228 Core and 361 GUI checks, four packaging checks, 43 CI policy
+checks and the clone check in
+[run 395](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44799020286/job/136509807600).
+Checkpoints 161 and 171 are reconciled and 171 design issues are closed.
+`VasoliChatGPT` closed EDIT-13 (#24, reviewed language-scoped typography), EDIT-15
+(#25, view-only text guides), EDIT-16 (#26, shared history) and EDIT-17 (#27,
+consistent pending-draft state) with that tested descendant and published release.
+The latest shared source, `f64a4e6`, failed run 407 on projected source lines and
+DOM/CSS link navigation. The corrective commit reuses `InspectionSourceIndex`,
+preserves requested navigation during refresh and makes GUI checks read the
+current editor. It awaits GitHub verification and does not close the other
+runner's issues. DIFF-08 (#30, change overview/minimap) is assigned to
+`VasoliChatGPT` and is the next implementation.
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with
@@ -48,15 +43,15 @@ checklist of what to inspect on the first day of every month; run it by hand at
 a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
-[BookProof 0.3.0.379](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.379)
+[BookProof 0.3.0.395](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.395)
 is the last confirmed complete publication, with seven packages and four archive
-checksums for `afb579f`. Check
+checksums for `3acc45f`. Check
 tests and the final release job separately for each new source commit.
 The monthly quality workflow was dispatched for this checkpoint in
-[run 44649339341](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44720668102).
+[run 44808175054](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44808175054).
 Run 296 had its release draft refused once
 with HTTP 403 "Resource not accessible by integration", so check the release
-job of each run and record delivery separately from tests. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 161.
+job of each run and record delivery separately from tests. Take the next feature from the [open design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign). Each feature gets regression coverage and its own push. The next ten-feature checkpoint is 181.
 
 ## Verification for agents
 

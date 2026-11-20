@@ -29,6 +29,7 @@ internal sealed partial class GuiSuite
             breadcrumb.Children.OfType<Button>().ElementAt( 1 ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.DomStructureTask );
             Dispatcher.UIThread.RunJobs();
+            code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             // Split view keeps Code and Design on the chosen element; Design may place the Code caret in its text.
             bool Selects( string start, string end ) => code.Text.IndexOf( start, StringComparison.Ordinal ) is var from && code.CaretOffset >= from
                 && code.CaretOffset < code.Text.IndexOf( end, from, StringComparison.Ordinal ) + end.Length && view.Position?.SourceOffset is { } position && position >= from;
@@ -38,6 +39,7 @@ internal sealed partial class GuiSuite
             tree.SelectedItem = TreeNodes( tree ).Single( node => node.Header as string == "h2#target-heading" );
             Pump( studio.DomStructureTask );
             Dispatcher.UIThread.RunJobs();
+            code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( Selects( "<h2 id='target-heading'>", "</h2>" ) && Crumbs().SequenceEqual( new[] { "body", "h2#target-heading" } ),
                 $"Choosing a DOM tree node did not select the element in Code and Design: {string.Join( " ", Crumbs() )}, caret {code.CaretOffset}, position {view.Position?.SourceOffset}" );
             studio.CloseTestSession();

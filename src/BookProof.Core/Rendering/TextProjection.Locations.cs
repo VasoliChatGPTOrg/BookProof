@@ -6,6 +6,7 @@ public sealed record TextLocation( string Document, int Paragraph, int? Line, st
 public sealed partial class TextProjection
 {
     private IReadOnlyDictionary<string, int>? _firstBlocks;
+    private InspectionSourceIndex? _sourceLocations;
 
     /// <summary>The document, paragraph, source line and page of <paramref name="position"/>, or null in an empty projection.</summary>
     public TextLocation? LocationAt( int position )
@@ -15,8 +16,25 @@ public sealed partial class TextProjection
         _firstBlocks ??= Blocks
             .GroupBy( candidate => candidate.Document, StringComparer.Ordinal )
             .ToDictionary( group => group.Key, group => group.Min( candidate => candidate.Index ), StringComparer.Ordinal );
-        var line = SegmentAt( position ) is { } segment && segment.Document.Path == block.Document ? segment.Node.ParentElement?.SourceReference?.Position.Line : null;
+        var line = SourceLine( block, position );
         return new( block.Document, block.Index - _firstBlocks[ block.Document ] + 1, line, PageAt( position )?.Label );
+    }
+
+    private int? SourceLine( ReadingBlock block, int position )
+    {
+        if ( SegmentAt( position ) is not { } segment || segment.Document.Path != block.Document )
+            return null;
+        for ( var element = segment.Node.ParentElement; element is not null; element = element.ParentElement )
+        {
+            if ( element.LocalName != block.Kind )
+                continue;
+            // The index maps the current serialized tree, including DOM edits, instead of stale parser references.
+            _sourceLocations ??= new( Book, BookSide.Revision );
+            var source = _sourceLocations.Element( segment.Document, element );
+            return source.Offset is not null ? source.Line : null;
+        }
+
+        return null;
     }
 
     /// <summary>The text segment that holds <paramref name="position"/>, or the last one before it; segments are in projection order.</summary>

@@ -133,6 +133,26 @@ internal sealed partial class CoreSuite
                 && location.Paragraph == block.Index - projection.Blocks.First( candidate => candidate.Document == "book.xhtml" ).Index + 1,
                 $"The location was {location}" );
         } );
+
+        await Test( "Projected inline text uses its paragraph's current serialized line after a DOM edit",
+            async () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Locations</title></head><body>\n<p id='target'>Before\n<em>Nested</em> after</p>\n</body></html>";
+            var book = await Book.LoadBytesAsync( "locations.xhtml", System.Text.Encoding.UTF8.GetBytes( source ) );
+            var document = book.Documents.Single();
+            document.Edit( dom =>
+            {
+                dom.Body!.InsertBefore( dom.CreateTextNode( "\n\n" ), dom.Body.FirstChild );
+                dom.GetElementById( "target" )!.SetAttribute( "title", "Edited" );
+            } );
+            var serialized = document.Serialize();
+            var paragraph = serialized.IndexOf( "<p ", StringComparison.Ordinal );
+            var expectedLine = serialized[ .. paragraph ].Count( character => character == '\n' ) + 1;
+            var projection = TextProjection.Build( book, new CompareOptions() );
+            var position = projection.Text.IndexOf( "Nested", StringComparison.Ordinal );
+            Check( projection.LocationAt( position )?.Line == expectedLine, "Inline text did not use the current paragraph source line" );
+            Check( System.Text.Encoding.UTF8.GetString( book.OriginalContent.AsSpan() ) == source, "Location indexing changed the original bytes" );
+        } );
     }
 
     private async Task SourceComparisons()

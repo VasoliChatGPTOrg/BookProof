@@ -29,6 +29,7 @@ internal sealed partial class GuiSuite
             link.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CssSourceTask );
             Dispatcher.UIThread.RunJobs();
+            code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.CaretOffset == code.Text.IndexOf( "p{line-height", StringComparison.Ordinal ), $"The rule link did not open the rule in its source: caret {code.CaretOffset}" );
             studio.CloseTestSession();
         } );
