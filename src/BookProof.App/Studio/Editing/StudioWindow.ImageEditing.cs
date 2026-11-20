@@ -24,17 +24,7 @@ public sealed partial class StudioWindow
         if ( choice.Asset is not null || !BookImages.IsRegistered( input.Source.Book, choice.Image.Path ) )
         {
             var result = await Session.ImportImageAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, choice.Image, choice.Asset, work.Token );
-            if ( State.ActiveSide == input.Source.Buffer.Side && State.ActivePath == input.Source.Buffer.Path )
-            {
-                SetContentSelection( input.Source.Buffer, result );
-            }
-            await RefreshLiveAsync( false );
-            if ( ContentUsesCode && Views[ input.Source.Buffer.Side ].Editors.TryGetValue( input.Source.Buffer.Path, out var code ) &&
-                State.ActiveSide == input.Source.Buffer.Side && State.ActivePath == input.Source.Buffer.Path )
-            {
-                new SourceSelection( result.Anchor, result.Active ).Restore( code, true );
-            }
-            GlobalStatus.Text = UiText.ImageImportedWithManifest;
+            await ShowContentTransactionAsync( input, result, UiText.ImageImportedWithManifest );
             return;
         }
         var resource = resources.SingleOrDefault( item => item.Path == choice.Image.Path ) ?? throw new InvalidDataException( UiText.ChooseBookImage );

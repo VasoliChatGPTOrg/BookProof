@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || !_actionsAttached || Session is null )
             return;
-        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image" ] ).Concat( TableEditingCommands.Ids ) )
+        foreach ( var id in InlineCommandIds.Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image", "insert-footnote" ] ).Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -123,5 +123,20 @@ public sealed partial class StudioWindow
         view.Position = view.Selection.Active;
         view.SelectionStart = Math.Min( result.Anchor, result.Active );
         view.SelectionEnd = Math.Max( result.Anchor, result.Active );
+    }
+
+    private async Task ShowContentTransactionAsync( ContentSelection input, SourceStructureResult result, string status )
+    {
+        var buffer = input.Source.Buffer;
+        if ( State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
+        {
+            SetContentSelection( buffer, result );
+        }
+        await RefreshLiveAsync( false );
+        if ( ContentUsesCode && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
+        {
+            new SourceSelection( result.Anchor, result.Active ).Restore( code, true );
+        }
+        GlobalStatus.Text = status;
     }
 }

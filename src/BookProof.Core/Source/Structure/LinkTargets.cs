@@ -11,11 +11,7 @@ public sealed class LinkTargets
     {
         var book = session.Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
         _resources = book.Resources.Snapshot();
-        _sources = book.AllDocuments
-            .ToDictionary( document => document.Path, document => document.Serialize(), StringComparer.Ordinal )
-            .Concat( session.Buffers.Where( buffer => buffer.Side == BookSide.Revision ).Select( buffer => new KeyValuePair<string, string>( buffer.Path, buffer.Draft ) ) )
-            .GroupBy( entry => entry.Key, StringComparer.Ordinal )
-            .ToImmutableDictionary( group => group.Key, group => group.Last().Value, StringComparer.Ordinal );
+        _sources = session.CaptureRevisionSources();
         _xmlPaths = book.GetResourceCatalog()
             .Where( resource => resource.IsContent || resource.IsText && ResourceSource.SyntaxFor( resource ) == ResourceSyntax.Xml )
             .Select( resource => resource.Path )

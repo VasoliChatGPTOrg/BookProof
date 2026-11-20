@@ -5,14 +5,7 @@ public sealed partial class EditingSession
     /// <summary>Imports/registers the asset and edits its XHTML reference in one undoable private-book transaction.</summary>
     public async Task<SourceStructureResult> ImportImageAsync( SourceBuffer buffer, int anchor, int active, ImageEdit edit, ImageAsset? asset, CancellationToken ct = default )
     {
-        if ( !Buffers.Contains( buffer ) || buffer.Side != BookSide.Revision || buffer.ReadOnly || Project.After?.FindDocument( buffer.Path ) is null )
-        {
-            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
-        }
-        if ( buffer.Error is not null )
-        {
-            throw new InvalidDataException( ErrorText.ImageRequiresValidDrafts );
-        }
+        RequireRevisionContent( buffer );
         var profile = Project.Profile;
         var sourcePath = buffer.Path;
         SourceStructureResult? result = null;

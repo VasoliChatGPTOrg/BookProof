@@ -3680,4 +3680,34 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TableEditContextChanged" xml:space="preserve">
     <value>Izvor, izbor ili profil validacije je promenjen. Ponovo otvorite uređivač tabele za trenutni sadržaj.</value>
   </data>
+  <data name="InsertOrEditFootnote" xml:space="preserve">
+    <value>Umetni ili izmeni fusnotu</value>
+  </data>
+  <data name="FootnoteReferenceLabel" xml:space="preserve">
+    <value>Oznaka reference</value>
+  </data>
+  <data name="FootnoteBodyText" xml:space="preserve">
+    <value>Tekst fusnote</value>
+  </data>
+  <data name="FootnoteBacklinkLabel" xml:space="preserve">
+    <value>Oznaka povratnog linka</value>
+  </data>
+  <data name="ApplyFootnote" xml:space="preserve">
+    <value>Primeni fusnotu</value>
+  </data>
+  <data name="FootnoteEditingHelp" xml:space="preserve">
+    <value>Kreirajte ili zajedno izmenite referencu, tekst fusnote i uzajamne povratne linkove. Važeći nacrti se prvo primenjuju kao zaseban korak opozivanja. Postojeće formatiranje i ID oznake se čuvaju.</value>
+  </data>
+  <data name="ProfileDisallowsFootnoteHelp" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava elemente ili atribute potrebne za ovu fusnotu.</value>
+  </data>
+  <data name="FootnoteTargetContext" xml:space="preserve">
+    <value>Referenca: {0} · Fusnota: {1} · Dolazne reference: {2}</value>
+  </data>
+  <data name="FootnoteEditContextChanged" xml:space="preserve">
+    <value>Kontekst fusnote se promenio dok je uređivač bio otvoren. Novije izmene su sačuvane.</value>
+  </data>
+  <data name="FootnoteUpdated" xml:space="preserve">
+    <value>Referenca, tekst fusnote i povratni linkovi su ažurirani.</value>
+  </data>
 </root>

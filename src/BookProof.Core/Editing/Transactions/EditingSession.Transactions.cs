@@ -2,6 +2,18 @@ namespace BookProof.Core;
 
 public sealed partial class EditingSession
 {
+    private void RequireRevisionContent( SourceBuffer buffer )
+    {
+        if ( !Buffers.Contains( buffer ) || buffer.Side != BookSide.Revision || buffer.ReadOnly || Project.After?.FindDocument( buffer.Path ) is null )
+        {
+            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
+        }
+        if ( buffer.Error is not null )
+        {
+            throw new InvalidDataException( ErrorText.ContentRequiresValidDrafts );
+        }
+    }
+
     private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct )
     {
         var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionEPUBFirst );

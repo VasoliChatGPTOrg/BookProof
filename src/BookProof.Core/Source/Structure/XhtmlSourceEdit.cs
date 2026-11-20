@@ -5,6 +5,8 @@ namespace BookProof.Core;
 /// <summary>Edits a private XML tree, replaces only the affected source fragment and follows the selected text.</summary>
 internal sealed class XhtmlSourceEdit : IDisposable
 {
+    internal sealed record Fragment( XElement Element, int Start, int End );
+
     internal sealed record Pointer( XElement Owner, int TextOffset );
 
     internal sealed record Selection( Pointer Anchor, Pointer Active, bool Backward );
@@ -29,18 +31,21 @@ internal sealed class XhtmlSourceEdit : IDisposable
 
     internal int TextOffset( XElement element, int sourceOffset ) => _model.TextOffsetInElement( Span( element ).Start, sourceOffset );
 
-    internal void ReplaceText( XElement element, string value, CancellationToken ct )
+    internal void ReplaceText( XElement element, string value, CancellationToken ct ) => ReplaceText( element, value, null, ct );
+
+    internal void ReplaceText( XElement element, string value, Func<AngleSharp.Dom.IText, bool>? include, CancellationToken ct )
     {
         var opening = Span( element ).Start;
         var target = _model.Document.All.SingleOrDefault( node => node.SourceReference?.Position.Index == opening )
             ?? throw new InvalidDataException( ErrorText.DesignMarkupRequiresCodeEditing );
-        _model.ReplaceBlockText( target, value );
+        _model.ReplaceBlockText( target, value, include );
+        var currentOpening = _model.CurrentSourceOffset( target ) ?? opening;
         var source = _model.Source;
         using var reader = SourceText.ReadXml( source );
         var document = XDocument.Load( reader, LoadOptions.PreserveWhitespace );
         var spans = SourceXml.Read( source, ct ).OrderBy( span => span.Start );
-        var updated = document.Descendants().Zip( spans ).Single( pair => pair.Second.Start == opening ).First;
-        element.ReplaceNodes( updated.Nodes() );
+        var updated = document.Descendants().Zip( spans ).Single( pair => pair.Second.Start == currentOpening ).First;
+        XmlTextSync.Apply( element, updated, ct );
     }
 
     public void Dispose() => _model.Dispose();
@@ -86,8 +91,13 @@ internal sealed class XhtmlSourceEdit : IDisposable
     }
 
     internal SourceStructureResult Complete( XElement replacement, int start, int end, Selection selection, CancellationToken ct )
+        => Complete( [ new( replacement, start, end ) ], selection, ct );
+
+    internal SourceStructureResult Complete( IEnumerable<Fragment> fragments, Selection selection, CancellationToken ct )
     {
-        var source = SourceText.ApplyEdits( _source, [ ( start, end - start, replacement.ToString( SaveOptions.DisableFormatting ) ) ], ct );
+        var edits = fragments.OrderBy( fragment => fragment.Start ).Select( fragment =>
+            ( fragment.Start, fragment.End - fragment.Start, fragment.Element.ToString( SaveOptions.DisableFormatting ) ) );
+        var source = SourceText.ApplyEdits( _source, edits, ct );
         var positions = Bind( source, ct );
         using var model = new DesignDocument( source );
         return new( source, Locate( selection.Anchor, selection.Backward ), Locate( selection.Active, !selection.Backward ) );

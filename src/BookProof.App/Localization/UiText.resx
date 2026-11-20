@@ -3680,4 +3680,34 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TableEditContextChanged" xml:space="preserve">
     <value>The source, selection or validation profile changed. Reopen the table editor for the current content.</value>
   </data>
+  <data name="InsertOrEditFootnote" xml:space="preserve">
+    <value>Insert or edit footnote</value>
+  </data>
+  <data name="FootnoteReferenceLabel" xml:space="preserve">
+    <value>Reference label</value>
+  </data>
+  <data name="FootnoteBodyText" xml:space="preserve">
+    <value>Footnote text</value>
+  </data>
+  <data name="FootnoteBacklinkLabel" xml:space="preserve">
+    <value>Backlink label</value>
+  </data>
+  <data name="ApplyFootnote" xml:space="preserve">
+    <value>Apply footnote</value>
+  </data>
+  <data name="FootnoteEditingHelp" xml:space="preserve">
+    <value>Create or edit the note reference, body and reciprocal backlinks together. Valid pending drafts are applied first as a separate Undo step. Existing inline formatting and IDs are preserved.</value>
+  </data>
+  <data name="ProfileDisallowsFootnoteHelp" xml:space="preserve">
+    <value>The active validation profile does not allow the elements or attributes needed for this footnote.</value>
+  </data>
+  <data name="FootnoteTargetContext" xml:space="preserve">
+    <value>Reference: {0} · Note: {1} · Incoming references: {2}</value>
+  </data>
+  <data name="FootnoteEditContextChanged" xml:space="preserve">
+    <value>The footnote context changed while the editor was open. Your newer edits were preserved.</value>
+  </data>
+  <data name="FootnoteUpdated" xml:space="preserve">
+    <value>Footnote reference, body and backlinks updated.</value>
+  </data>
 </root>

@@ -4,15 +4,17 @@ namespace BookProof.Core;
 
 public static class Semantics
 {
-    public static bool HasType( IElement e, string type ) => ( e.GetAttribute( MarkupAttributes.EpubType ) ?? e.GetAttribute( MarkupAttributes.Type, XmlNamespaces.Epub ) ?? "" ).Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Contains( type );
+    private static string? Types( IElement element ) => element.GetAttribute( MarkupAttributes.EpubType ) ?? element.GetAttribute( MarkupAttributes.Type, XmlNamespaces.Epub );
+
+    public static bool HasType( IElement e, string type ) => NoteSemantics.HasType( Types( e ), type );
 
     public static bool IsPage( IElement e ) => HasType( e, "pagebreak" ) || ( e.GetAttribute( MarkupAttributes.Role ) ?? "" ).Split( ' ' ).Contains( "doc-pagebreak" );
 
-    public static bool IsNote( IElement e ) => HasType( e, "footnote" ) || HasType( e, "endnote" ) || e.GetAttribute( MarkupAttributes.Role ) is "doc-footnote" or "doc-endnote";
+    public static bool IsNote( IElement e ) => NoteSemantics.IsNote( Types( e ), e.GetAttribute( MarkupAttributes.Role ) );
 
-    public static bool IsNoteRef( IElement e ) => HasType( e, "noteref" ) || e.GetAttribute( MarkupAttributes.Role ) == "doc-noteref";
+    public static bool IsNoteRef( IElement e ) => NoteSemantics.IsReference( Types( e ), e.GetAttribute( MarkupAttributes.Role ) );
 
-    public static bool IsBacklink( IElement e ) => HasType( e, "backlink" ) || e.GetAttribute( MarkupAttributes.Role ) == "doc-backlink";
+    public static bool IsBacklink( IElement e ) => NoteSemantics.IsBacklink( Types( e ), e.GetAttribute( MarkupAttributes.Role ) );
 
     public static string PageLabel( IElement e ) => e.GetAttribute( MarkupAttributes.AriaLabel ) ?? e.GetAttribute( MarkupAttributes.Title ) ?? e.GetAttribute( MarkupAttributes.DataPage ) ?? e.TextContent.Trim();
 

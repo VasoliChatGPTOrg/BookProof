@@ -1,0 +1,200 @@
+using System.Globalization;
+using System.Xml.Linq;
+using AngleSharp.Dom;
+
+namespace BookProof.Core;
+
+public sealed record FootnoteEdit( string Label, string Text, string Backlink = NoteSemantics.BacklinkLabel );
+
+public sealed record SourceFootnoteTarget( bool Existing, string ReferencePath, string NotePath, string Label, string Text, string Backlink, int References );
+
+internal sealed record FootnoteChanges( IReadOnlyList<TextResourceEdit> Documents, SourceStructureResult Active );
+
+/// <summary>Creates and edits reciprocal EPUB note links on private source trees, including notes in other resources.</summary>
+public static class SourceFootnotes
+{
+    private sealed record NoteContext( NoteLocation Reference, NoteLocation Body, NoteLocation[] Incoming );
+
+    public static SourceFootnoteTarget Describe( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct = default )
+    {
+        using var sources = new FootnoteSources( catalog, path, anchor, active, ct );
+        var context = Context( sources, path, anchor, active );
+        if ( context is null )
+            return new( false, path, path, ( sources.NoteCount + 1 ).ToString( CultureInfo.InvariantCulture ), "", NoteSemantics.BacklinkLabel, 0 );
+        var ( reference, body, backlinks ) = Contents( sources, context );
+        var text = BodyText( body, backlinks );
+        return new( true, context.Reference.Path, context.Body.Path, reference.Value, text, backlinks.FirstOrDefault()?.Value ?? NoteSemantics.BacklinkLabel, context.Incoming.Length );
+    }
+
+    internal static FootnoteChanges Apply( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )
+    {
+        profile.ValidateConfiguration();
+        if ( string.IsNullOrWhiteSpace( edit.Label ) || string.IsNullOrWhiteSpace( edit.Text ) || string.IsNullOrWhiteSpace( edit.Backlink ) )
+        {
+            throw new InvalidDataException( ErrorText.FootnoteTextRequired );
+        }
+        using var sources = new FootnoteSources( catalog, path, anchor, active, ct );
+        var context = Context( sources, path, anchor, active );
+        return context is null ? Create( sources, path, anchor, active, edit, profile, ct ) : Update( sources, context, path, anchor, active, edit, profile, ct );
+    }
+
+    private static NoteContext? Context( FootnoteSources sources, string path, int anchor, int active )
+    {
+        var location = sources.At( path, anchor, active );
+        if ( location is null )
+            return null;
+        NoteLocation reference;
+        NoteLocation body;
+        if ( FootnoteSources.IsNote( location.Span ) )
+        {
+            body = location;
+            reference = sources.Incoming( body ).OrderBy( item => item.Path, StringComparer.Ordinal ).ThenBy( item => item.Span.Start ).FirstOrDefault()
+                ?? throw new InvalidDataException( ErrorText.FootnoteReferenceRequired );
+        }
+        else
+        {
+            reference = FootnoteSources.IsBacklink( location.Span ) ? sources.Resolve( path, location.Span.Attribute( MarkupAttributes.Href, "" ) ?? "" ) : location;
+            body = sources.Resolve( reference.Path, reference.Span.Attribute( MarkupAttributes.Href, "" ) ?? "" );
+        }
+        if ( reference.Span.Local != HtmlTags.Anchor || !FootnoteSources.IsReference( reference.Span ) || !FootnoteSources.IsNote( body.Span ) ||
+            !HtmlGrammar.CanCompleteChild( body.Span.Local, HtmlTags.Anchor ) ||
+            reference.Path == body.Path && reference.Span.Start >= body.Span.Start && reference.Span.End <= body.Span.End )
+        {
+            throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
+        }
+        return new( reference, body, sources.Incoming( body ) );
+    }
+
+    private static FootnoteChanges Create( FootnoteSources sources, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )
+    {
+        var source = sources.Source( path );
+        var elements = SourceStructure.ReadRange( source, anchor, active, ct );
+        var parent = SourceXml.At( elements, anchor, active );
+        if ( anchor != active || parent is null || parent.Namespace != XmlNamespaces.Xhtml || !( parent.InBody || parent.Local == HtmlTags.Body ) ||
+            !HtmlGrammar.PhrasingParents.Contains( parent.Local ) || anchor < parent.OpenEnd || anchor > parent.CloseStart ||
+            elements.Any( element => element.Local == HtmlTags.Anchor && element.Start <= anchor && element.End > anchor ) )
+        {
+            throw new InvalidDataException( ErrorText.FootnoteCaretRequired );
+        }
+        if ( elements.Any( SourceNavigation.DeclaresBase ) )
+        {
+            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
+        }
+        Require( profile, [ HtmlTags.Anchor, HtmlTags.Aside, HtmlTags.Paragraph ], [ MarkupAttributes.Id, MarkupAttributes.Href, MarkupAttributes.EpubType, MarkupAttributes.Role, MarkupAttributes.XmlnsEpub ] );
+        var body = elements.Single( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml );
+        var noteId = sources.UniqueId( "bookproof-note" );
+        var referenceId = sources.UniqueId( "bookproof-ref" );
+        var reference = Marked( HtmlTags.Anchor, referenceId, NoteSemantics.Reference, NoteSemantics.ReferenceRole );
+        reference.SetAttributeValue( MarkupAttributes.Href, "#" + noteId );
+        reference.Value = edit.Label;
+        var note = Marked( HtmlTags.Aside, noteId, NoteSemantics.Footnote, NoteSemantics.FootnoteRole );
+        note.Add( new XElement( note.Name.Namespace + HtmlTags.Paragraph, edit.Text ) );
+        note.Add( Backlink( "#" + referenceId, edit.Backlink ) );
+        var updated = SourceText.ApplyEdits( source, [ ( anchor, 0, reference.ToString( SaveOptions.DisableFormatting ) ), ( body.CloseStart, 0, note.ToString( SaveOptions.DisableFormatting ) ) ], ct );
+        var span = SourceXml.Read( updated, ct ).Single( element => element.Id == referenceId );
+        return new( [ new( path, updated ) ], new( updated, span.OpenEnd, span.CloseStart ) );
+    }
+
+    private static FootnoteChanges Update( FootnoteSources sources, NoteContext context, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )
+    {
+        Require( profile, [ context.Reference.Span.Local, context.Body.Span.Local ], [] );
+        var current = sources.At( path, anchor, active )!;
+        var selection = sources.Tree( path ).Capture( [ sources.Element( current ) ], anchor, active );
+        var ( reference, body, backlinks ) = Contents( sources, context );
+        if ( reference.Value != edit.Label )
+        {
+            sources.Tree( context.Reference.Path ).ReplaceText( reference, edit.Label, ct );
+            sources.Mark( context.Reference.Path, reference );
+        }
+        var text = BodyText( body, backlinks );
+        if ( text != edit.Text )
+        {
+            var backlinkStarts = backlinks.Select( element => XhtmlSourceEdit.Span( element ).Start ).ToHashSet();
+            sources.Tree( context.Body.Path ).ReplaceText( body,
+                edit.Text,
+                node => !node.Ancestors<IElement>().Any( element => element.SourceReference is { } source && backlinkStarts.Contains( source.Position.Index ) ),
+                ct );
+            sources.Mark( context.Body.Path, body );
+        }
+        foreach ( var backlink in backlinks )
+        {
+            if ( backlink.Value == edit.Backlink )
+                continue;
+            sources.Tree( context.Body.Path ).ReplaceText( backlink, edit.Backlink, ct );
+            sources.Mark( context.Body.Path, body );
+        }
+        RepairBacklinks( sources, context, body, edit.Backlink, profile );
+        var documents = sources.Complete( path, selection, out var result );
+        return new( documents, result );
+    }
+
+    private static ( XElement Reference, XElement Body, XElement[] Backlinks ) Contents( FootnoteSources sources, NoteContext context )
+    {
+        var body = sources.Element( context.Body );
+        return ( sources.Element( context.Reference ), body, Backlinks( sources, context, body ).ToArray() );
+    }
+
+    private static string BodyText( XElement body, XElement[] backlinks ) => string.Concat( body.DescendantNodes().OfType<XText>()
+        .Where( node => !node.Ancestors().Any( backlinks.Contains ) ).Select( node => node.Value ) );
+
+    private static IEnumerable<XElement> Backlinks( FootnoteSources sources, NoteContext context, XElement body ) => body.Descendants().Where( element =>
+        FootnoteSources.IsBacklink( element ) || element.Name.LocalName == HtmlTags.Anchor && context.Incoming.Any( reference => reference.Span.Id is { } id &&
+            sources.Matches( context.Body.Path, ( string? ) element.Attribute( MarkupAttributes.Href ), reference.Path, id ) ) );
+
+    private static void RepairBacklinks( FootnoteSources sources, NoteContext context, XElement body, string label, ValidationProfile profile )
+    {
+        foreach ( var reference in context.Incoming )
+        {
+            if ( reference.Span.Local != HtmlTags.Anchor || reference.Path == context.Body.Path &&
+                reference.Span.Start >= context.Body.Span.Start && reference.Span.End <= context.Body.Span.End )
+            {
+                throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
+            }
+            var element = sources.Element( reference );
+            var id = ( string? ) element.Attribute( MarkupAttributes.Id );
+            if ( string.IsNullOrEmpty( id ) )
+            {
+                Require( profile, [], [ MarkupAttributes.Id ] );
+                id = sources.UniqueId( "bookproof-ref" );
+                element.SetAttributeValue( MarkupAttributes.Id, id );
+                sources.Mark( reference.Path, element );
+            }
+            else
+            {
+                SourceNavigation.FindId( sources.Source( reference.Path ), id );
+            }
+            if ( body.Descendants().Any( link => link.Name.LocalName == HtmlTags.Anchor && sources.Matches( context.Body.Path, ( string? ) link.Attribute( MarkupAttributes.Href ), reference.Path, id ) ) )
+                continue;
+            Require( profile, [ HtmlTags.Anchor ], [ MarkupAttributes.Href, MarkupAttributes.EpubType, MarkupAttributes.Role, MarkupAttributes.XmlnsEpub ] );
+            var href = ( reference.Path == context.Body.Path ? "" : SourceNavigation.Relative( context.Body.Path, reference.Path ) ) + "#" + Uri.EscapeDataString( id );
+            body.Add( Backlink( href, label ) );
+            sources.Mark( context.Body.Path, body );
+        }
+    }
+
+    private static XElement Marked( string tag, string? id, string type, string role )
+    {
+        var element = new XElement( XName.Get( tag, XmlNamespaces.Xhtml ),
+            new XAttribute( XNamespace.Xmlns + "epub", XmlNamespaces.Epub ),
+            new XAttribute( XName.Get( MarkupAttributes.Type, XmlNamespaces.Epub ), type ),
+            new XAttribute( MarkupAttributes.Role, role ) );
+        element.SetAttributeValue( MarkupAttributes.Id, id );
+        return element;
+    }
+
+    private static XElement Backlink( string href, string label )
+    {
+        var link = Marked( HtmlTags.Anchor, null, NoteSemantics.Backlink, NoteSemantics.BacklinkRole );
+        link.SetAttributeValue( MarkupAttributes.Href, href );
+        link.Value = label;
+        return link;
+    }
+
+    private static void Require( ValidationProfile profile, string[] elements, string[] attributes )
+    {
+        if ( elements.Any( tag => !profile.AllowedElements.Contains( tag ) ) || attributes.Any( attribute => !profile.AllowedAttributes.Contains( attribute ) ) )
+        {
+            throw new InvalidDataException( ErrorText.ActiveProfileDisallowsFootnote );
+        }
+    }
+}

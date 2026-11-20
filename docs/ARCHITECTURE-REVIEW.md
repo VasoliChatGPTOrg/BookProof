@@ -54,10 +54,13 @@ owner. Open technical debt is tracked in the
 | Command definitions | One catalog definition per command with title, category, shortcut and tone; one handler registration in the owning module; startup verification of IDs, shortcuts, handlers and placements | `917ab29` |
 | Table column placement | `TableGeometry.FreeColumn` serves tolerant native rendering and strict `TableGrid` editing | EDIT-08 |
 | Table structure and metadata | `SourceTables`, `TableStructure` and `TableColumns` retain XML owners, spans, row groups and explicit header associations | EDIT-08 |
-| Shared form text fields | `StudioDialog.TextField` registers accessible image/table inputs | EDIT-08 |
+| Shared form text fields | `StudioDialog.TextField` registers accessible image/table/note inputs | EDIT-09 |
+| Note vocabulary and reciprocal links | `NoteSemantics`, `FootnoteSources` and `SourceFootnotes` share note recognition, immutable source indexing and atomic edits across resources | EDIT-09 |
+| XML text ownership | `XhtmlSourceEdit` and `XmlTextSync` retain XML element identities and source annotations while the Design text editor changes text | EDIT-09 |
+| Revision source snapshots and writable content | `CaptureRevisionSources` overlays drafts for link/note catalogs; `RequireRevisionContent` guards image/note transactions | EDIT-09 |
 | Resource manifest registration | `BookAssets` registers styles and images, shares relative reference rules and retains existing identities | EDIT-07 |
 | Valid-draft revision transactions | `RevisionTransactionAsync` stages immutable snapshots on a worker and retains a preceding draft checkpoint | EDIT-07 |
-| Content dialog snapshots | `ContentDialogContext` captures selection, source, profile and session version for links and images | EDIT-07 |
+| Content dialog snapshots | `ContentDialogContext` captures selection, source, profile and session version; `ShowContentTransactionAsync` restores image/note transaction selections | EDIT-09 |
 | Lexical attribute updates | `SourceAttributes` escapes values and preserves unrelated tag bytes | EDIT-07 |
 | Source edits that capture, ask, revalidate and apply | `SourceSnapshot` with `SourceLive` and `OwnsSource` | `87afc8c` |
 | Dialog headings and explanations | `DialogTitle` and `WrappedText` | `2bfba61` |

@@ -331,9 +331,9 @@ public sealed class DesignDocument : IDisposable
 
     public int? CurrentSourceOffset( IElement element ) => element.SourceReference?.Position.Index is { } offset ? _xhtml?.CurrentOffset( offset ) ?? offset : null;
 
-    public void ReplaceBlockText( IElement element, string value )
+    public void ReplaceBlockText( IElement element, string value, Func<IText, bool>? include = null )
     {
-        var nodes = TextNodes( element ).ToArray();
+        var nodes = TextNodes( element ).Where( node => include?.Invoke( node ) != false ).ToArray();
         var original = string.Concat( nodes.Select( n => n.Data ) );
         var prefix = 0;
         while ( prefix < original.Length && prefix < value.Length && original[ prefix ] == value[ prefix ] )

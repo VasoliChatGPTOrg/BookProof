@@ -779,8 +779,8 @@ AFTER
   <data name="ActiveProfileDisallowsImage" xml:space="preserve">
     <value>The active validation profile does not permit the requested image element or attributes.</value>
   </data>
-  <data name="ImageRequiresValidDrafts" xml:space="preserve">
-    <value>Fix invalid source drafts before importing an image.</value>
+  <data name="ContentRequiresValidDrafts" xml:space="preserve">
+    <value>Fix invalid source drafts before editing this content.</value>
   </data>
   <data name="ImageContextChanged" xml:space="preserve">
     <value>The Revision changed while importing an image. Your current book and drafts have been retained.</value>
@@ -802,5 +802,26 @@ AFTER
   </data>
   <data name="TableMustRetainRowAndColumn" xml:space="preserve">
     <value>A table must retain at least one row and one column.</value>
+  </data>
+  <data name="FootnoteTargetRequiresContentId" xml:space="preserve">
+    <value>A footnote link must target a unique ID in a local XHTML resource.</value>
+  </data>
+  <data name="FootnoteTextRequired" xml:space="preserve">
+    <value>Enter a reference label, footnote text and backlink label.</value>
+  </data>
+  <data name="FootnoteReferenceRequired" xml:space="preserve">
+    <value>This note has no incoming reference. Add a valid note reference in Code first.</value>
+  </data>
+  <data name="FootnoteTargetInvalid" xml:space="preserve">
+    <value>Select a valid note reference, footnote body or reciprocal backlink.</value>
+  </data>
+  <data name="FootnoteCaretRequired" xml:space="preserve">
+    <value>Place a single caret inside paragraph text, outside an existing link, to insert a footnote.</value>
+  </data>
+  <data name="ActiveProfileDisallowsFootnote" xml:space="preserve">
+    <value>The active validation profile does not allow this footnote structure.</value>
+  </data>
+  <data name="FootnoteContextChanged" xml:space="preserve">
+    <value>The Revision or its drafts changed while the footnote was prepared. Retry with the current source.</value>
   </data>
 </root>

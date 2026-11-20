@@ -8,6 +8,7 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     internal Func<LinkDialogRequest, Task<LinkEdit?>>? Link { get; set; }
     internal Func<ImageDialogRequest, Task<ImageDialogChoice?>>? Image { get; set; }
     internal Func<SourceTableTarget, TableOperation, Task<TableEdit?>>? Table { get; set; }
+    internal Func<SourceFootnoteTarget, bool, Task<FootnoteEdit?>>? Footnote { get; set; }
     internal Func<SourceLanguageTarget, Task<LanguageSetting?>>? Language { get; set; }
     internal Func<SourceLineChoice, Task<SourceLineChoice?>>? SourceLine { get; set; }
     internal Func<SourceViewChoice, Task<SourceViewChoice?>>? SourceView { get; set; }
@@ -24,6 +25,8 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request ) => Image?.Invoke( request ) ?? _native.ImageAsync( owner, request );
 
     public Task<TableEdit?> TableAsync( Window owner, SourceTableTarget target, TableOperation initial ) => Table?.Invoke( target, initial ) ?? _native.TableAsync( owner, target, initial );
+
+    public Task<FootnoteEdit?> FootnoteAsync( Window owner, SourceFootnoteTarget target, bool canSet ) => Footnote?.Invoke( target, canSet ) ?? _native.FootnoteAsync( owner, target, canSet );
 
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => Language?.Invoke( target ) ?? _native.LanguageAsync( owner, path, target, canSet );

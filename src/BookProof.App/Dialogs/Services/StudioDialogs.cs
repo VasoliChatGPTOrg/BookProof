@@ -13,6 +13,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<TableEdit?> TableAsync( Window owner, SourceTableTarget target, TableOperation initial ) => new SourceTableDialog( target, initial ).ShowDialog<TableEdit?>( owner );
 
+    public Task<FootnoteEdit?> FootnoteAsync( Window owner, SourceFootnoteTarget target, bool canSet ) => new FootnoteDialog( target, canSet ).ShowDialog<FootnoteEdit?>( owner );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );
 

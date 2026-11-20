@@ -105,6 +105,18 @@ one row and column. Incomplete, unsupported or excessive grids remain available
 in Code without automatic repair. Source outside the affected table and other
 EPUB resources remains unchanged.
 
+Insert > Footnote creates a note reference at a paragraph caret and a semantic
+footnote body with a reciprocal backlink at the end of that XHTML body. IDs avoid
+collisions across content resources. Selecting an existing reference, note body
+or backlink opens the same editor for its label, text and backlink labels. Notes
+in other local XHTML resources and notes shared by several references are edited
+atomically; missing reference IDs and reciprocal backlinks are added together.
+Existing inline formatting, IDs, author attributes and source outside the affected
+fragments remain intact. Valid pending drafts form a separate Undo checkpoint
+before the footnote transaction. Invalid drafts, ambiguous targets, incompatible
+structures, profile restrictions and stale dialog contexts leave the book intact.
+Code, Design and Split share the command and the committed Undo/Redo history.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral
