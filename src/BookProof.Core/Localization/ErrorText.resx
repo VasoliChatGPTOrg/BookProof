@@ -824,4 +824,25 @@ AFTER
   <data name="FootnoteContextChanged" xml:space="preserve">
     <value>The Revision or its drafts changed while the footnote was prepared. Retry with the current source.</value>
   </data>
+  <data name="EditPageMarker" xml:space="preserve">
+    <value>Edit page marker metadata</value>
+  </data>
+  <data name="PageMarkerCaretRequired" xml:space="preserve">
+    <value>Place a single caret in body text or select an existing page marker.</value>
+  </data>
+  <data name="PageMarkerLabelRequired" xml:space="preserve">
+    <value>Enter the printed page label.</value>
+  </data>
+  <data name="PageMarkerIdInvalid" xml:space="preserve">
+    <value>Enter a valid XML name for the marker ID, without spaces.</value>
+  </data>
+  <data name="PageMarkerIdDuplicate" xml:space="preserve">
+    <value>The marker ID must be unique within its XHTML document.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarker" xml:space="preserve">
+    <value>The active validation profile does not allow this page marker edit.</value>
+  </data>
+  <data name="PageMarkerContextChanged" xml:space="preserve">
+    <value>The Revision or its drafts changed while the page marker was prepared. Retry with the current source.</value>
+  </data>
 </root>

@@ -15,7 +15,10 @@ Checkpoint 141 is reconciled and 147 design issues are verified. EDIT-05,
 EDIT-06 and EDIT-07 are closed with passing CI evidence. EDIT-08 is implemented at `13333ff` and its six Core/four GUI regressions pass
 in run 349, whose remaining accessibility failures are being corrected. EDIT-09
 is assigned to `VasoliChatGPT` and implemented with seven Core/four GUI
-regressions; its GitHub verification is pending.
+regressions; its GitHub verification is pending. All four GUI scenarios passed
+in run 351; `d6b9644` registers the second XHTML fixture in the test manifest for
+the remaining Core scenarios. EDIT-10 is assigned and implemented with five
+Core/four GUI scenarios; verification is pending.
 Technical debt is tracked as `technical-debt` issues in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); the only open one, TD-12, needs a person's visual
 sign-off. The *Open code quality review* workflow opens a review issue with the

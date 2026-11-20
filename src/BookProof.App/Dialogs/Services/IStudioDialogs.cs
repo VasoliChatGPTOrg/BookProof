@@ -15,6 +15,8 @@ internal interface IStudioDialogs
 
     Task<FootnoteEdit?> FootnoteAsync( Window owner, SourceFootnoteTarget target, bool canSet );
 
+    Task<PageMarkerEdit?> PageMarkerAsync( Window owner, SourcePageMarkerTarget target, bool canSet );
+
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );
 
     Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current );

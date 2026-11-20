@@ -15,6 +15,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<FootnoteEdit?> FootnoteAsync( Window owner, SourceFootnoteTarget target, bool canSet ) => new FootnoteDialog( target, canSet ).ShowDialog<FootnoteEdit?>( owner );
 
+    public Task<PageMarkerEdit?> PageMarkerAsync( Window owner, SourcePageMarkerTarget target, bool canSet ) => new PageMarkerDialog( target, canSet ).ShowDialog<PageMarkerEdit?>( owner );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );
 

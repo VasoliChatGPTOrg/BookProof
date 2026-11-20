@@ -8,7 +8,7 @@ public static class Semantics
 
     public static bool HasType( IElement e, string type ) => NoteSemantics.HasType( Types( e ), type );
 
-    public static bool IsPage( IElement e ) => HasType( e, "pagebreak" ) || ( e.GetAttribute( MarkupAttributes.Role ) ?? "" ).Split( ' ' ).Contains( "doc-pagebreak" );
+    public static bool IsPage( IElement e ) => PageSemantics.IsMarker( Types( e ), e.GetAttribute( MarkupAttributes.Role ) );
 
     public static bool IsNote( IElement e ) => NoteSemantics.IsNote( Types( e ), e.GetAttribute( MarkupAttributes.Role ) );
 

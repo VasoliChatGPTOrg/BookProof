@@ -69,10 +69,8 @@ public static class SourceFootnotes
     {
         var source = sources.Source( path );
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
-        var parent = SourceXml.At( elements, anchor, active );
-        if ( anchor != active || parent is null || parent.Namespace != XmlNamespaces.Xhtml || !( parent.InBody || parent.Local == HtmlTags.Body ) ||
-            !HtmlGrammar.PhrasingParents.Contains( parent.Local ) || anchor < parent.OpenEnd || anchor > parent.CloseStart ||
-            elements.Any( element => element.Local == HtmlTags.Anchor && element.Start <= anchor && element.End > anchor ) )
+        SourceStructure.PhrasingParent( elements, anchor, active, ErrorText.FootnoteCaretRequired );
+        if ( elements.Any( element => element.Local == HtmlTags.Anchor && element.Start <= anchor && element.End > anchor ) )
         {
             throw new InvalidDataException( ErrorText.FootnoteCaretRequired );
         }

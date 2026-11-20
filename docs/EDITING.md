@@ -117,6 +117,16 @@ before the footnote transaction. Invalid drafts, ambiguous targets, incompatible
 structures, profile restrictions and stale dialog contexts leave the book intact.
 Code, Design and Split share the command and the committed Undo/Redo history.
 
+Insert > Page marker inserts an empty semantic `span` at the text caret. Its
+printed page label lives in `aria-label`; the marker adds no visible text or
+spaces, including inside a word or an emphasized run. Selecting an existing
+marker edits its label and unique XML ID while retaining its children and author
+attributes. Renaming an ID updates local fragment links in XHTML and XML
+navigation resources atomically, retaining URL paths, queries and external links.
+Valid drafts remain a separate Undo checkpoint. Duplicate IDs, invalid XML names,
+partial character references, invalid drafts, profile restrictions and ambiguous
+base URIs are refused without changing the book. Original stays read-only.
+
 ### CSS in Design
 
 Document view preferences provides EPUB typography and Neutral proofing. Neutral

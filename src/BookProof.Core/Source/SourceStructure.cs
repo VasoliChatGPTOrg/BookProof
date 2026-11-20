@@ -131,6 +131,17 @@ public static class SourceStructure
         }
     }
 
+    internal static SourceElement PhrasingParent( SourceElement[] elements, int anchor, int active, string refusal )
+    {
+        var parent = SourceXml.At( elements, anchor, active );
+        if ( anchor != active || parent is null || parent.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.PhrasingParents.Contains( parent.Local ) ||
+            !( parent.InBody || parent.Local == HtmlTags.Body ) || anchor < parent.OpenEnd || anchor > parent.CloseStart )
+        {
+            throw new InvalidDataException( refusal );
+        }
+        return parent;
+    }
+
     internal static SourceElement[] ReadRange( string source, int anchor, int active, CancellationToken ct )
     {
         CheckRange( source, anchor, active, ct );

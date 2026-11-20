@@ -28,6 +28,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<FootnoteEdit?> FootnoteAsync( Window owner, SourceFootnoteTarget target, bool canSet ) => Footnote?.Invoke( target, canSet ) ?? _native.FootnoteAsync( owner, target, canSet );
 
+    public Func<SourcePageMarkerTarget, bool, Task<PageMarkerEdit?>>? PageMarker { get; set; }
+
+    public Task<PageMarkerEdit?> PageMarkerAsync( Window owner, SourcePageMarkerTarget target, bool canSet ) => PageMarker?.Invoke( target, canSet ) ?? _native.PageMarkerAsync( owner, target, canSet );
+
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => Language?.Invoke( target ) ?? _native.LanguageAsync( owner, path, target, canSet );
 

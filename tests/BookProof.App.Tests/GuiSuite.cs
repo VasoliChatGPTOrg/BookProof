@@ -68,6 +68,7 @@ internal sealed partial class GuiSuite : IDisposable
         ImageEditing();
         TableEditing();
         FootnoteEditing();
+        PageMarkerEditing();
         FindAndHistory();
         Docking();
         IdentityAndLayouts();

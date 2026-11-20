@@ -14,7 +14,14 @@ public sealed partial class EditingSession
         }
     }
 
-    private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct )
+    private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct )
+        => RevisionTransactionAsync( async ( book, token ) =>
+        {
+            await edit( book, token ).ConfigureAwait( false );
+            return book;
+        }, staleMessage, ct );
+
+    private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
     {
         var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionEPUBFirst );
         var version = ChangeVersion;
@@ -35,7 +42,7 @@ public sealed partial class EditingSession
             staged = await staged.ApplyTextSourcesAsync( modified.Select( entry => new TextResourceEdit( entry.Buffer.Path, entry.Draft ) ), ct );
             // Valid drafts form a separate checkpoint so Undo retains preceding source edits.
             var checkpoint = modified.Length == 0 ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), before.Reviewed );
-            await edit( staged, ct ).ConfigureAwait( false );
+            staged = await edit( staged, ct ).ConfigureAwait( false );
             foreach ( var document in staged.AllDocuments.Where( d => d.Dirty ) )
             {
                 SourceBuffer.ValidateXhtml( document.Serialize() );

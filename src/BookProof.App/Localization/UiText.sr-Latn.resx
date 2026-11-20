@@ -3710,4 +3710,28 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FootnoteUpdated" xml:space="preserve">
     <value>Referenca, tekst fusnote i povratni linkovi su ažurirani.</value>
   </data>
+  <data name="InsertOrEditPageMarker" xml:space="preserve">
+    <value>Umetni ili izmeni oznaku stranice</value>
+  </data>
+  <data name="PrintedPageLabel" xml:space="preserve">
+    <value>Oznaka štampane stranice</value>
+  </data>
+  <data name="PageMarkerElementId" xml:space="preserve">
+    <value>ID oznake (XML ime)</value>
+  </data>
+  <data name="ApplyPageMarker" xml:space="preserve">
+    <value>Primeni oznaku stranice</value>
+  </data>
+  <data name="PageMarkerEditingHelp" xml:space="preserve">
+    <value>Umetnite praznu semantičku oznaku bez dodavanja razmaka ili vidljivog teksta. Izmenite oznaku štampane stranice i jedinstveni XML ID. Lokalni XML linkovi ka preimenovanom ID-ju ažuriraju se zajedno; važeći nacrti čine zaseban korak opozivanja.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarkerHelp" xml:space="preserve">
+    <value>Aktivni profil ne dozvoljava elemente ili atribute potrebne za ovu oznaku stranice.</value>
+  </data>
+  <data name="PageMarkerEditContextChanged" xml:space="preserve">
+    <value>Kontekst oznake stranice se promenio dok je uređivač bio otvoren. Novije izmene su sačuvane.</value>
+  </data>
+  <data name="PageMarkerUpdated" xml:space="preserve">
+    <value>Oznaka stranice je ažurirana; tekst i razmaci između reči su sačuvani.</value>
+  </data>
 </root>

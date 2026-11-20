@@ -24,6 +24,7 @@ internal sealed partial class CoreSuite
         await ImageEditing();
         await TableEditing();
         await FootnoteEditing();
+        await PageMarkerEditing();
         await Persistence();
         await NavigationAndValidation();
         await SourceTransforms();

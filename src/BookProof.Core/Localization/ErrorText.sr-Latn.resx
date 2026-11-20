@@ -824,4 +824,25 @@ POSLE
   <data name="FootnoteContextChanged" xml:space="preserve">
     <value>Revizija ili njeni nacrti su promenjeni tokom pripreme fusnote. Pokušajte ponovo sa trenutnim izvorom.</value>
   </data>
+  <data name="EditPageMarker" xml:space="preserve">
+    <value>Izmeni metapodatke oznake stranice</value>
+  </data>
+  <data name="PageMarkerCaretRequired" xml:space="preserve">
+    <value>Postavite kursor u tekst sadržaja ili izaberite postojeću oznaku stranice.</value>
+  </data>
+  <data name="PageMarkerLabelRequired" xml:space="preserve">
+    <value>Unesite oznaku štampane stranice.</value>
+  </data>
+  <data name="PageMarkerIdInvalid" xml:space="preserve">
+    <value>Unesite važeće XML ime za ID oznake, bez razmaka.</value>
+  </data>
+  <data name="PageMarkerIdDuplicate" xml:space="preserve">
+    <value>ID oznake mora biti jedinstven u okviru njenog XHTML dokumenta.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarker" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava ovu izmenu oznake stranice.</value>
+  </data>
+  <data name="PageMarkerContextChanged" xml:space="preserve">
+    <value>Revizija ili njeni nacrti su promenjeni tokom pripreme oznake stranice. Pokušajte ponovo sa trenutnim izvorom.</value>
+  </data>
 </root>

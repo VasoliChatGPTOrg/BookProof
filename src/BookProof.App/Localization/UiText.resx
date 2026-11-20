@@ -3710,4 +3710,28 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="FootnoteUpdated" xml:space="preserve">
     <value>Footnote reference, body and backlinks updated.</value>
   </data>
+  <data name="InsertOrEditPageMarker" xml:space="preserve">
+    <value>Insert or edit page marker</value>
+  </data>
+  <data name="PrintedPageLabel" xml:space="preserve">
+    <value>Printed page label</value>
+  </data>
+  <data name="PageMarkerElementId" xml:space="preserve">
+    <value>Marker ID (XML name)</value>
+  </data>
+  <data name="ApplyPageMarker" xml:space="preserve">
+    <value>Apply page marker</value>
+  </data>
+  <data name="PageMarkerEditingHelp" xml:space="preserve">
+    <value>Insert an empty semantic marker without adding spaces or visible text. Edit its printed label and unique XML ID. Renamed local XML links are updated together; valid drafts form a separate Undo step.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarkerHelp" xml:space="preserve">
+    <value>The active profile does not allow the elements or attributes needed for this page marker.</value>
+  </data>
+  <data name="PageMarkerEditContextChanged" xml:space="preserve">
+    <value>The page marker context changed while the editor was open. Your newer edits were preserved.</value>
+  </data>
+  <data name="PageMarkerUpdated" xml:space="preserve">
+    <value>Page marker updated; text and word spacing preserved.</value>
+  </data>
 </root>

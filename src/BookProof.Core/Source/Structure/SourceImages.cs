@@ -35,16 +35,7 @@ public static class SourceImages
             var preview = SourceCleanupPreview.Apply( source, changes, ct );
             return new( preview.After, preview.MapOffset( anchor ), preview.MapOffset( active ) );
         }
-        if ( anchor != active )
-        {
-            throw new InvalidDataException( ErrorText.PlaceImageCaretOrSelectImage );
-        }
-        var parent = SourceXml.At( elements, anchor, active );
-        if ( parent is null || parent.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.PhrasingParents.Contains( parent.Local ) ||
-            !( parent.InBody || parent.Local == HtmlTags.Body ) || anchor < parent.OpenEnd || anchor > parent.CloseStart )
-        {
-            throw new InvalidDataException( ErrorText.PlaceImageCaretOrSelectImage );
-        }
+        var parent = SourceStructure.PhrasingParent( elements, anchor, active, ErrorText.PlaceImageCaretOrSelectImage );
         var prefix = parent.Name[ .. ( parent.Name.IndexOf( ':' ) + 1 ) ];
         var tag = "<" + prefix + HtmlTags.Image + " " + string.Join( " ", attributes.Where( attribute => attribute.Value is not null )
             .Select( attribute => SourceAttributes.Assignment( attribute.Key, attribute.Value! ) ) ) + "/>";

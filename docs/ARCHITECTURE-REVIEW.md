@@ -58,8 +58,10 @@ owner. Open technical debt is tracked in the
 | Note vocabulary and reciprocal links | `NoteSemantics`, `FootnoteSources` and `SourceFootnotes` share note recognition, immutable source indexing and atomic edits across resources | EDIT-09 |
 | XML text ownership | `XhtmlSourceEdit` and `XmlTextSync` retain XML element identities and source annotations while the Design text editor changes text | EDIT-09 |
 | Revision source snapshots and writable content | `CaptureRevisionSources` overlays drafts for link/note catalogs; `RequireRevisionContent` guards image/note transactions | EDIT-09 |
+| Printed-page metadata and references | `PageSemantics`, `SourcePageMarkers` and `PageMarkerReferences` preserve word text and rename local XML links atomically | EDIT-10 |
+| Inline insertion carets | `SourceStructure.PhrasingParent` validates body text insertion for images, notes and printed-page markers | EDIT-10 |
 | Resource manifest registration | `BookAssets` registers styles and images, shares relative reference rules and retains existing identities | EDIT-07 |
-| Valid-draft revision transactions | `RevisionTransactionAsync` stages immutable snapshots on a worker and retains a preceding draft checkpoint | EDIT-07 |
+| Valid-draft revision transactions | `RevisionTransactionAsync` stages immutable snapshots, adopts reloaded edited books and retains a preceding draft checkpoint | EDIT-10 |
 | Content dialog snapshots | `ContentDialogContext` captures selection, source, profile and session version; `ShowContentTransactionAsync` restores image/note transaction selections | EDIT-09 |
 | Lexical attribute updates | `SourceAttributes` escapes values and preserves unrelated tag bytes | EDIT-07 |
 | Source edits that capture, ask, revalidate and apply | `SourceSnapshot` with `SourceLive` and `OwnsSource` | `87afc8c` |
