@@ -63,7 +63,9 @@ internal sealed class StudioAppearance( string settingsPath )
     {
         if ( app.PlatformSettings is { } settings )
         {
-            settings.ColorValuesChanged += ( _, platform ) => Show( Current, platform );
+            FollowPlatform( settings );
         }
     }
+
+    internal static void FollowPlatform( IPlatformSettings settings ) => settings.ColorValuesChanged += ( _, platform ) => Show( Current, platform );
 }

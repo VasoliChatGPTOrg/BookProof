@@ -66,6 +66,25 @@ internal sealed partial class GuiSuite
             }
 
             Check( Preserved( revision, bytes ), "Switching to high contrast changed the book" );
+
+            // A running workspace follows later OS changes into and out of high contrast for every preference.
+            var os = new ScriptedPlatformColors( standard );
+            StudioAppearance.FollowPlatform( os );
+            foreach ( var ( preference, changed, expected ) in new[]
+            {
+                ( AppearancePreference.Dark, light, StudioThemes.HighContrastDark ),
+                ( AppearancePreference.Dark, standard, ThemeVariant.Dark ),
+                ( AppearancePreference.System, light, StudioThemes.HighContrastLight ),
+                ( AppearancePreference.System, standard, ThemeVariant.Default )
+            } )
+            {
+                StudioAppearance.Show( preference, os.GetColorValues() );
+                os.Change( changed );
+                Dispatcher.UIThread.RunJobs();
+                Check( Application.Current!.RequestedThemeVariant == expected && StudioAppearance.Current == preference,
+                    $"{preference} did not follow the OS to {expected.Key}" );
+                Check( studio.AppearanceStatus.Text == ( StudioThemes.IsHighContrast( studio.ActualThemeVariant ) ? UiText.HighContrast : StudioThemes.IsDark( studio.ActualThemeVariant ) ? UiText.Dark : UiText.Light ) );
+            }
             StudioAppearance.Show( AppearancePreference.Light );
             Check( studio.ActualThemeVariant == ThemeVariant.Light && studio.AppearanceStatus.Text == UiText.Light );
             studio.CloseTestSession();
@@ -153,6 +172,20 @@ internal sealed partial class GuiSuite
             window.Close();
             Check( faint.Count == 0, faint.Count + " icon renderings are missing or too faint: " + string.Join( "; ", faint.Take( ReportedContrastFailures ) ) );
         } );
+    }
+
+    /// <summary>Platform settings whose color values a test changes, as the OS does when the user switches contrast.</summary>
+    private sealed class ScriptedPlatformColors( PlatformColorValues initial ) : DefaultPlatformSettings
+    {
+        private PlatformColorValues _values = initial;
+
+        public override PlatformColorValues GetColorValues() => _values;
+
+        internal void Change( PlatformColorValues values )
+        {
+            _values = values;
+            OnColorValuesChanged( values );
+        }
     }
 
     /// <summary>The visual rendered at a display scale, as premultiplied BGRA bytes.</summary>

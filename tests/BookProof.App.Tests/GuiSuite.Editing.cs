@@ -3,8 +3,8 @@ internal sealed partial class GuiSuite
     /// <summary>Supplied geometries kept for commands that are not implemented yet, with the design issue that will use each one.</summary>
     private static readonly Dictionary<string, string> ReservedIcons = new( StringComparer.Ordinal )
     {
-        [ "align-right" ] = "EDIT-04",
-        [ "line-spacing" ] = "EDIT-04",
+        [ "align-right" ] = "EPUB-04",
+        [ "line-spacing" ] = "EPUB-04",
         [ "history" ] = "EDIT-16",
         [ "heading" ] = "EPUB-04",
         [ "text-color" ] = "EPUB-04",
