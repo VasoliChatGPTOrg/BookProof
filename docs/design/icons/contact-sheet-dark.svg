@@ -199,6 +199,6 @@
 <text x="554" y="1268" font-size="11" fill="#B0BAC9">Reject #FF949E</text>
 <rect x="708" y="1258" width="10" height="10" rx="2" fill="#F3C06B"/>
 <text x="724" y="1268" font-size="11" fill="#B0BAC9">Warning #F3C06B</text>
-<rect x="878" y="1258" width="10" height="10" rx="2" fill="#596272"/>
-<text x="894" y="1268" font-size="11" fill="#B0BAC9">Disabled #596272</text>
+<rect x="878" y="1258" width="10" height="10" rx="2" fill="#7B8494"/>
+<text x="894" y="1268" font-size="11" fill="#B0BAC9">Disabled #7B8494</text>
 </g></svg>
