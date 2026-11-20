@@ -36,38 +36,38 @@ internal sealed class SourceViewDialog : StudioDialog
                 } );
             return field;
         }
-        var font = Field( UiText.SourceFontSize, new NumericUpDown
+        var font = Field( "SourceFontSize", new NumericUpDown
         {
             Minimum = DocumentViewState.MinimumFontSize,
             Maximum = DocumentViewState.MaximumFontSize,
             Value = ( decimal ) current.FontSize
         } );
-        var zoom = Field( UiText.SourceZoom,
+        var zoom = Field( "SourceZoom",
             new NumericUpDown
             {
                 Minimum = ( decimal ) DocumentViewState.MinimumZoom * DocumentViewState.PercentScale,
                 Maximum = ( decimal ) DocumentViewState.MaximumZoom * DocumentViewState.PercentScale,
                 Value = ( decimal ) ( current.Zoom * DocumentViewState.PercentScale )
             } );
-        var layout = Field( UiText.SourceLayout, new ComboBox
+        var layout = Field( "SourceLayout", new ComboBox
         {
             ItemsSource = SplitLayouts,
             SelectedItem = SplitLayouts.Single( choice => choice.Value == current.Stacked ),
             HorizontalAlignment = HorizontalAlignment.Stretch
         } );
-        var overview = Field( UiText.SourceOverview, new CheckBox
+        var overview = Field( "SourceOverview", new CheckBox
         {
             Content = UiText.ShowSourceOverviewLineMap,
             IsChecked = current.Overview
         } );
         AutomationProperties.SetName( overview, UiText.ShowSourceOverview );
         ToolTip.SetTip( overview, UiText.OptionalLineMapForThisResourceClickOrUse );
-        var wrap = Field( UiText.SourceWordWrap, new CheckBox
+        var wrap = Field( "SourceWordWrap", new CheckBox
         {
             Content = UiText.WrapSourceLines,
             IsChecked = current.WordWrap
         } );
-        var indent = Field( UiText.SourceIndentationSize,
+        var indent = Field( "SourceIndentationSize",
             new ComboBox
             {
                 ItemsSource = Enumerable.Range( DocumentViewState.MinimumIndentation, DocumentViewState.MaximumIndentation - DocumentViewState.MinimumIndentation + 1 ).ToArray(),
@@ -75,27 +75,27 @@ internal sealed class SourceViewDialog : StudioDialog
                 HorizontalAlignment = HorizontalAlignment.Stretch
             } );
         AutomationProperties.SetName( indent, UiText.IndentationSizeInColumns );
-        var spaces = Field( UiText.SourceTabsToSpaces, new CheckBox
+        var spaces = Field( "SourceTabsToSpaces", new CheckBox
         {
             Content = UiText.UseSpacesWhenIndenting,
             IsChecked = current.TabsToSpaces
         } );
-        var folding = Field( UiText.SourceFolding, new CheckBox
+        var folding = Field( "SourceFolding", new CheckBox
         {
             Content = UiText.EnableXMLCSSFolding,
             IsChecked = current.Folding
         } );
-        var guides = Field( UiText.SourceIndentationGuides, new CheckBox
+        var guides = Field( "SourceIndentationGuides", new CheckBox
         {
             Content = UiText.ShowIndentationGuides,
             IsChecked = current.Guides
         } );
-        var matching = Field( UiText.SourceMatchBrackets, new CheckBox
+        var matching = Field( "SourceMatchBrackets", new CheckBox
         {
             Content = UiText.HighlightMatchingXMLTagsCSSBrackets,
             IsChecked = current.MatchBrackets
         } );
-        var apply = Field( UiText.SourceViewApply, new Button
+        var apply = Field( "SourceViewApply", new Button
         {
             Content = UiText.ApplyView,
             IsDefault = true,

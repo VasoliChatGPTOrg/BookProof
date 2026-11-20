@@ -12,7 +12,8 @@ namespace BookProof.Core;
 
 public sealed record NamedStyle( string Id, string Name, string? Tag, string ClassName, Dictionary<string, string> Properties )
 {
-    public override string ToString() => Name;
+    /// <summary>The interface name, which list and choice controls show.</summary>
+    public override string ToString() => BookStyles.DisplayName( this );
 
     [ JsonIgnore ] public string Selector => ( Tag ?? "" ) + "." + CssIdentifier( ClassName );
 
@@ -60,6 +61,13 @@ public static class BookStyles
     private const string LegacyHeader = "/* BookProof named styles v1\n";
 
     public static IReadOnlyList<NamedStyle> Defaults { get; } = CreateDefaults();
+
+    /// <summary>
+    /// The interface name of a style. Default styles keep invariant names in the book, so a saved stylesheet never
+    /// depends on the interface language; a default style that still has its invariant name shows it translated.
+    /// </summary>
+    public static string DisplayName( NamedStyle style ) =>
+        Defaults.FirstOrDefault( entry => entry.Id == style.Id ) is { } template && template.Name == style.Name ? DefaultName( style.Id, CultureInfo.CurrentUICulture ) : style.Name;
 
     public static string HeadingId( int level ) => HeadingIdPrefix + level.ToString( CultureInfo.InvariantCulture );
 
@@ -381,7 +389,7 @@ public static class BookStyles
         var styles = new List<NamedStyle>
         {
             Managed( BodyId,
-                ErrorText.BodyTextStyle,
+                DefaultName( BodyId, CultureInfo.InvariantCulture ),
                 HtmlTags.Paragraph,
                 new()
             {
@@ -408,7 +416,7 @@ public static class BookStyles
         for ( var i = 1; i <= HtmlGrammar.Headings.Length; i ++ )
         {
             styles.Add( Managed( HeadingId( i ),
-                ErrorText.Format( ErrorText.HeadingStyle, i ),
+                DefaultName( HeadingId( i ), CultureInfo.InvariantCulture ),
                 HtmlGrammar.Headings[ i - 1 ],
                 new()
                 {
@@ -423,7 +431,7 @@ public static class BookStyles
         }
 
         styles.Add( Managed( QuoteId,
-            ErrorText.QuoteStyle,
+            DefaultName( QuoteId, CultureInfo.InvariantCulture ),
             HtmlTags.Blockquote,
             new()
             {
@@ -435,7 +443,7 @@ public static class BookStyles
                 [ CssProperties.MarginBottom ] = "0.75em"
             } ) );
         styles.Add( Managed( SubtitleId,
-            ErrorText.SubtitleStyle,
+            DefaultName( SubtitleId, CultureInfo.InvariantCulture ),
             HtmlTags.Paragraph,
             new()
             {
@@ -449,4 +457,12 @@ public static class BookStyles
 
         static NamedStyle Managed( string id, string name, string tag, Dictionary<string, string> properties ) => new( id, name, tag, ManagedClassPrefix + id, properties );
     }
+
+    private static string DefaultName( string id, CultureInfo culture ) => id switch
+    {
+        BodyId => ErrorText.Lookup( nameof( ErrorText.BodyTextStyle ), culture ),
+        QuoteId => ErrorText.Lookup( nameof( ErrorText.QuoteStyle ), culture ),
+        SubtitleId => ErrorText.Lookup( nameof( ErrorText.SubtitleStyle ), culture ),
+        _ => string.Format( culture, ErrorText.Lookup( nameof( ErrorText.HeadingStyle ), culture ), id[ HeadingIdPrefix.Length .. ] )
+    };
 }

@@ -1,6 +1,8 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
+using BookProof.Core.Localization;
 using SkiaSharp;
 
 namespace BookProof.App.Startup;
@@ -47,6 +49,13 @@ internal static class DistributionVerification
             throw new InvalidDataException( UiText.ABundledLicenseIsMissing );
         }
 
+        var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
+        if ( UiText.Resources.GetString( nameof( UiText.Saved ), serbian ) == UiText.Resources.GetString( nameof( UiText.Saved ), CultureInfo.InvariantCulture )
+            || ErrorText.Resources.GetString( nameof( ErrorText.AnXMLTagIsIncomplete ), serbian ) == ErrorText.Resources.GetString( nameof( ErrorText.AnXMLTagIsIncomplete ), CultureInfo.InvariantCulture ) )
+        {
+            throw new InvalidDataException( UiText.TheSerbianInterfaceCatalogIsMissing );
+        }
+
         var assembly = typeof( App ).Assembly;
         var process = Environment.ProcessPath!;
         var file = FileVersionInfo.GetVersionInfo( process );
@@ -63,6 +72,7 @@ internal static class DistributionVerification
             ImageWidth = image.Width,
             ImageHeight = image.Height,
             Font = typeface.FamilyName,
+            InterfaceLanguages = new[] { InterfaceLanguageSetting.EnglishTag, serbian.Name },
             Licenses = licenses
         },
             new JsonSerializerOptions

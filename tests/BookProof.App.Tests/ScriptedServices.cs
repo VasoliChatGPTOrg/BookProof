@@ -3,10 +3,11 @@ using Microsoft.Extensions.DependencyInjection;
 /// <summary>Registers the scripted test services and exposes them on the windows the suite opens with them.</summary>
 internal static class ScriptedServices
 {
-    /// <summary>Registers the scripted services and keeps appearance settings in <paramref name="directory"/>.</summary>
+    /// <summary>Registers the scripted services and keeps appearance and interface language settings in <paramref name="directory"/>.</summary>
     internal static void Register( IServiceCollection services, string directory )
     {
         services.AddSingleton( new StudioAppearance( Path.Combine( directory, "appearance.json" ) ) );
+        services.AddSingleton( new InterfaceLanguageSetting( Path.Combine( directory, "interface-language.json" ) ) );
         services.AddSingleton<IWorkspaceStorage, ScriptedStorage>();
         services.AddSingleton<IStudioChoices, ScriptedChoices>();
         services.AddSingleton<IStudioDialogs, ScriptedDialogs>();

@@ -25,6 +25,7 @@ public partial class App : Application
         var runtime = StudioRuntime.Create( configure: configure );
         try
         {
+            runtime.UiLanguage.Apply();
             return CreateMainWindow( args, runtime );
         }
         catch

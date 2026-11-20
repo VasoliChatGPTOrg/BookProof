@@ -30,11 +30,28 @@ internal static partial class UiText
         _ => ChangeChanged
     };
 
+    internal static string Caption( AppearancePreference preference ) => preference switch
+    {
+        AppearancePreference.Light => Light,
+        AppearancePreference.Dark => Dark,
+        _ => System
+    };
+
+    /// <summary>A language's name in that language, so a reader can find their own language in any interface language.</summary>
+    internal static string Caption( InterfaceLanguage language ) => language switch
+    {
+        InterfaceLanguage.English => EnglishLanguageName,
+        InterfaceLanguage.Serbian => SerbianLanguageName,
+        _ => System
+    };
+
     private static object? Present( object? argument ) => argument switch
     {
         BookSide side => Caption( side ),
         EditorView view => Caption( view ),
         ChangeKind kind => Caption( kind ),
+        AppearancePreference preference => Caption( preference ),
+        InterfaceLanguage language => Caption( language ),
         _ => argument
     };
 }

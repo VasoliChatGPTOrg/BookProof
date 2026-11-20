@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
         {
             var style = styles.First( s => s.Id == id );
             var command = SelectStyleCommand( style.Id );
-            var button = Cmd( command, style.Name );
+            var button = Cmd( command, BookStyles.DisplayName( style ) );
             commands.Add( ( command, button ) );
             button.Content = new StackPanel
             {
@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
                     StyleSpecimenText( style ),
                     new TextBlock
                     {
-                        Text = style.Name,
+                        Text = BookStyles.DisplayName( style ),
                         Classes = { "studio-style-card-name" }
                     }
                 }
@@ -339,7 +339,7 @@ public sealed partial class StudioWindow
         }
 
         await RefreshLiveAsync();
-        GlobalStatus.Text = UiText.Format( UiText.SavedStyleReusableCSS, selected.Name, selected.Selector );
+        GlobalStatus.Text = UiText.Format( UiText.SavedStyleReusableCSS, BookStyles.DisplayName( selected ), selected.Selector );
     }
 
     private void RegisterStyleCommands()

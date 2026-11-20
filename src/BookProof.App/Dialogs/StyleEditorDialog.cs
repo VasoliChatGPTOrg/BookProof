@@ -56,7 +56,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         };
         _name = Register( "StyleName", new TextBox
         {
-            Text = style.Name
+            Text = BookStyles.DisplayName( style )
         } );
         OptionalChoice[] tags = [ new( null, UiText.KeepExistingTag ), .. HtmlGrammar.StyleBlocks.Select( tag => new OptionalChoice( tag, UiText.KeepExistingTag ) ) ];
         _tag = Register( "StyleTag",
@@ -216,7 +216,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             }
             Candidate = BookStyles.Validate( _original with
             {
-                Name = _name.Text ?? "",
+                Name = _name.Text == BookStyles.DisplayName( _original ) ? _original.Name : _name.Text ?? "",
                 Tag = ( _tag.SelectedItem as OptionalChoice )?.Value,
                 Properties = properties
             } );

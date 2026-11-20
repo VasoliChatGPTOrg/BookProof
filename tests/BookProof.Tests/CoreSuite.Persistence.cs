@@ -686,6 +686,24 @@ internal sealed partial class CoreSuite
         {
             Check( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ).Name == ErrorText.BodyTextStyle );
             Check( BookStyles.Defaults.Single( style => style.Id == BookStyles.HeadingId( 2 ) ).Name == ErrorText.Format( ErrorText.HeadingStyle, 2 ) );
+            var interfaceCulture = System.Globalization.CultureInfo.CurrentUICulture;
+            try
+            {
+                System.Globalization.CultureInfo.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo( "sr-Latn-RS" );
+                var body = BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId );
+                Check( body.Name == ErrorText.Resources.GetString( nameof( ErrorText.BodyTextStyle ), System.Globalization.CultureInfo.InvariantCulture )
+                    && BookStyles.DisplayName( body ) == ErrorText.BodyTextStyle && BookStyles.DisplayName( body ) != body.Name,
+                    "Default style names in the book depend on the interface language or are not shown translated" );
+                var renamed = body with
+                {
+                    Name = "Uvod"
+                };
+                Check( BookStyles.DisplayName( renamed ) == renamed.Name, "A renamed default style lost its saved name" );
+            }
+            finally
+            {
+                System.Globalization.CultureInfo.CurrentUICulture = interfaceCulture;
+            }
             var xml = SourceLayout.Analyze( "<html>\n<body>\n<p>x</p>\n</body>\n</html>" );
             Check( xml.Pairs.Count > 0 && xml.Pairs.All( pair => pair.Kind == SourceBracketKind.XmlTag ) );
             var css = SourceLayout.Analyze( ".a {\n  color: red;\n}\n", true );

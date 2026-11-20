@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AReplacementCannotCrossXHTMLFileBoundariesReplaceEach" xml:space="preserve">
+    <value>Zamena ne može prelaziti granice XHTML datoteka. Zamenite svaku datoteku zasebno.</value>
+  </data>
+  <data name="ARetainedProjectAttachmentConflictsWithACurrentEntry" xml:space="preserve">
+    <value>Zadržani prilog projekta je u sukobu sa trenutnom stavkom: {0}</value>
+  </data>
+  <data name="AStyleNeedsASingleValidClassToken" xml:space="preserve">
+    <value>Stilu je potreban jedan ispravan token klase.</value>
+  </data>
+  <data name="AnEPUBContentDocumentMustHaveAnHtmlRoot" xml:space="preserve">
+    <value>Sadržajni dokument EPUB-a mora imati koren html u XHTML imenskom prostoru.</value>
+  </data>
+  <data name="AnXMLTagIsIncomplete" xml:space="preserve">
+    <value>XML oznaka je nepotpuna.</value>
+  </data>
+  <data name="AnotherNamedStyleAlreadyOwnsThisClass" xml:space="preserve">
+    <value>Drugi imenovani stil već poseduje ovu klasu.</value>
+  </data>
+  <data name="ApplyOrDiscardDraftsBeforeReplacingABook" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte pre zamene knjige.</value>
+  </data>
+  <data name="ApplyOrDiscardDraftsBeforeUndoRedo" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte pre opoziva ili ponavljanja.</value>
+  </data>
+  <data name="ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte izvora pre ispravljanja razlika.</value>
+  </data>
+  <data name="BodyTextStyle" xml:space="preserve">
+    <value>Osnovni tekst</value>
+  </data>
+  <data name="BufferBelongsToAnotherSession" xml:space="preserve">
+    <value>Bafer pripada drugoj sesiji.</value>
+  </data>
+  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
+    <value>URL-ovi sa CSS izbegavanjem zahtevaju eksplicitnu navigaciju do resursa u Knjizi.</value>
+  </data>
+  <data name="CalibrationAnchorAmbiguous" xml:space="preserve">
+    <value>Identitet kalibracionog sidra je višeznačan.</value>
+  </data>
+  <data name="CannotLocateTheExactSourceTagCleanupWasCancelled" xml:space="preserve">
+    <value>Tačna oznaka u izvoru nije pronađena; čišćenje je otkazano.</value>
+  </data>
+  <data name="CannotResolveTheExportPath" xml:space="preserve">
+    <value>Putanja izvoza ne može da se razreši: {0}</value>
+  </data>
+  <data name="ChooseAColumnWithinTheSelectedSourceLine" xml:space="preserve">
+    <value>Izaberite kolonu unutar izabranog reda izvora.</value>
+  </data>
+  <data name="ChooseAJsonDestinationForTheValidationReport" xml:space="preserve">
+    <value>Izaberite .json odredište za izveštaj validacije.</value>
+  </data>
+  <data name="ChooseALineWithinTheCurrentSource" xml:space="preserve">
+    <value>Izaberite red unutar trenutnog izvora.</value>
+  </data>
+  <data name="ChooseANonemptySupportedInlineElementToUnwrap" xml:space="preserve">
+    <value>Izaberite neprazan podržani inline element koji želite da uklonite.</value>
+  </data>
+  <data name="ChooseASupportedInlineWrapper" xml:space="preserve">
+    <value>Izaberite podržani inline omotač.</value>
+  </data>
+  <data name="ChooseAnEPUBHTMLOrXHTMLFile" xml:space="preserve">
+    <value>Izaberite EPUB, HTML ili XHTML datoteku.</value>
+  </data>
+  <data name="ChooseAnEpubDestinationForTheReviewedCopy" xml:space="preserve">
+    <value>Izaberite .epub odredište za pregledanu kopiju.</value>
+  </data>
+  <data name="ChooseAnXHTMLElementOrTheCurrentXHTMLDocument" xml:space="preserve">
+    <value>Izaberite XHTML element ili trenutni XHTML dokument.</value>
+  </data>
+  <data name="ChooseTagInheritOrUnknownLanguage" xml:space="preserve">
+    <value>Izaberite Oznaku, Nasledi ili Nepoznat jezik.</value>
+  </data>
+  <data name="CleanupWouldChangeTextContentSourceWasRetained" xml:space="preserve">
+    <value>Čišćenje bi promenilo tekstualni sadržaj; izvor je zadržan.</value>
+  </data>
+  <data name="CompatibilityCopyRequired" xml:space="preserve">
+    <value>Sačuvajte kompatibilnu kopiju pod drugim imenom datoteke. Originalni projekat je zaštićen od prepisivanja.</value>
+  </data>
+  <data name="CompletionAttributeHelp" xml:space="preserve">
+    <value>Atribut koji aktivni profil dozvoljava; unesite njegovu vrednost eksplicitno</value>
+  </data>
+  <data name="CompletionAttributeName" xml:space="preserve">
+    <value>Naziv atributa</value>
+  </data>
+  <data name="CompletionAttributeValue" xml:space="preserve">
+    <value>Vrednost {0}</value>
+  </data>
+  <data name="CompletionClassHelp" xml:space="preserve">
+    <value>Klasa iz aktivnog profila, knjige ili stilskog lista</value>
+  </data>
+  <data name="CompletionClosingTag" xml:space="preserve">
+    <value>Zatvarajuća oznaka</value>
+  </data>
+  <data name="CompletionElementHelp" xml:space="preserve">
+    <value>Naziv XHTML oznake; preostalu sintaksu oznake dovršite eksplicitno</value>
+  </data>
+  <data name="CompletionElementName" xml:space="preserve">
+    <value>Naziv elementa</value>
+  </data>
+  <data name="CompletionIdHelp" xml:space="preserve">
+    <value>ID u trenutnom resursu</value>
+  </data>
+  <data name="CompletionPathHelp" xml:space="preserve">
+    <value>Lokalni EPUB resurs ili cilj fragmenta</value>
+  </data>
+  <data name="CompletionUnusedIdHelp" xml:space="preserve">
+    <value>Neiskorišćen ID u trenutnom resursu</value>
+  </data>
+  <data name="CssBlockFold" xml:space="preserve">
+    <value>CSS blok</value>
+  </data>
+  <data name="DesignMarkupRequiresCodeEditing" xml:space="preserve">
+    <value>Uredite ovaj pasus u Kodu da sačuvate njegove XHTML oznake.</value>
+  </data>
+  <data name="CssSyntaxRule" xml:space="preserve">
+    <value>CSS sintaksa</value>
+  </data>
+  <data name="InvalidCssSyntax" xml:space="preserve">
+    <value>Neispravna CSS sintaksa.</value>
+  </data>
+  <data name="XmlSyntaxRule" xml:space="preserve">
+    <value>XML sintaksa</value>
+  </data>
+  <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
+    <value>Dokument premašuje ograničenje od 64 MiB.</value>
+  </data>
+  <data name="DraftConflictIn" xml:space="preserve">
+    <value>Sukob nacrta u {0}</value>
+  </data>
+  <data name="DraftConflictInReloadOrDiscardTheDraft" xml:space="preserve">
+    <value>Sukob nacrta u {0}; ponovo učitajte ili odbacite nacrt.</value>
+  </data>
+  <data name="DraftHistoryNoLongerMatchesTheSource" xml:space="preserve">
+    <value>Istorija nacrta više ne odgovara izvoru.</value>
+  </data>
+  <data name="DuplicateEPUBResource" xml:space="preserve">
+    <value>Dupli EPUB resurs: {0}</value>
+  </data>
+  <data name="DuplicateResource" xml:space="preserve">
+    <value>Dupli resurs: {0}</value>
+  </data>
+  <data name="EPUBExceedsTheDecompressedSizeLimit" xml:space="preserve">
+    <value>EPUB premašuje ograničenje veličine posle raspakivanja.</value>
+  </data>
+  <data name="EPUBHasNoReadableXHTMLDocumentsInItsSpine" xml:space="preserve">
+    <value>EPUB nema čitljivih XHTML dokumenata u kičmi.</value>
+  </data>
+  <data name="EPUBIsMissingMETAINFContainerXml" xml:space="preserve">
+    <value>EPUB-u nedostaje META-INF/container.xml.</value>
+  </data>
+  <data name="EPUBPackageFileIsMissing" xml:space="preserve">
+    <value>Nedostaje datoteka EPUB paketa.</value>
+  </data>
+  <data name="EPUBPackagePathIsMissing" xml:space="preserve">
+    <value>Nedostaje putanja EPUB paketa.</value>
+  </data>
+  <data name="EPUBSourceRequiresAnHtmlRootInTheXHTML" xml:space="preserve">
+    <value>EPUB izvor zahteva koren html u XHTML imenskom prostoru.</value>
+  </data>
+  <data name="EpubPageLandmark" xml:space="preserve">
+    <value>EPUB strana {0}</value>
+  </data>
+  <data name="ExportEPUBRequiresARevisionEPUB" xml:space="preserve">
+    <value>Izvoz EPUB-a zahteva EPUB revizije.</value>
+  </data>
+  <data name="ExportMustCreateASeparateReviewedCopyChooseA" xml:space="preserve">
+    <value>Izvoz mora napraviti zasebnu pregledanu kopiju. Izaberite putanju različitu od originala, revizije, PDF-a i ulaza projekta.</value>
+  </data>
+  <data name="FileExceedsThe512MiBInputLimit" xml:space="preserve">
+    <value>Datoteka premašuje ograničenje ulaza od 512 MiB.</value>
+  </data>
+  <data name="FixTheXHTMLDraftBeforeApplyingAParagraphStyle" xml:space="preserve">
+    <value>Ispravite XHTML nacrt pre primene stila pasusa.</value>
+  </data>
+  <data name="FootnoteBlockLabel" xml:space="preserve">
+    <value>Fusnota {0}</value>
+  </data>
+  <data name="FormattingWouldChangeXMLContentSourceWasRetained" xml:space="preserve">
+    <value>Formatiranje bi promenilo XML sadržaj; izvor je zadržan.</value>
+  </data>
+  <data name="HeadingStyle" xml:space="preserve">
+    <value>Naslov {0}</value>
+  </data>
+  <data name="InheritSourceLanguage" xml:space="preserve">
+    <value>Nasledi jezik</value>
+  </data>
+  <data name="InspectionCssImportHelp" xml:space="preserve">
+    <value>Uvezeni stilski listovi zahtevaju eksplicitan pregled; ugnežđeni resursi se ne preuzimaju.</value>
+  </data>
+  <data name="InspectionExternalCssResourceHelp" xml:space="preserve">
+    <value>CSS URL upućuje van knjige.</value>
+  </data>
+  <data name="InspectionGeneratedCssHelp" xml:space="preserve">
+    <value>{0}: pravila content/counter pregledajte odvojeno od leksičkih razlika.</value>
+  </data>
+  <data name="InspectionMetadataChangedName" xml:space="preserve">
+    <value>Metapodaci: {0}</value>
+  </data>
+  <data name="InspectionMetadataChangedValue" xml:space="preserve">
+    <value>Izmenjeno</value>
+  </data>
+  <data name="InspectionMissingFootnoteBacklinkHelp" xml:space="preserve">
+    <value>Nema povratne veze do ove reference.</value>
+  </data>
+  <data name="InspectionMissingHref" xml:space="preserve">
+    <value>Nedostaje href</value>
+  </data>
+  <data name="InspectionMissingId" xml:space="preserve">
+    <value>(bez ID-a)</value>
+  </data>
+  <data name="InspectionMissingPageIdHelp" xml:space="preserve">
+    <value>Strana se ne može povezati preko ID-a.</value>
+  </data>
+  <data name="InspectionMissingPageLabelHelp" xml:space="preserve">
+    <value>Dodajte aria-label ili title oznaci strane.</value>
+  </data>
+  <data name="InspectionNoteContext" xml:space="preserve">
+    <value>ORIGINALNA NAPOMENA
+{0}
+
+NAPOMENA REVIZIJE
+{1}</value>
+  </data>
+  <data name="InspectionPackageMetadataLocation" xml:space="preserve">
+    <value>Metapodaci paketa</value>
+  </data>
+  <data name="InspectionPageContextHelp" xml:space="preserve">
+    <value>{0} · proverite položaj oznake</value>
+  </data>
+  <data name="InspectionRepeatedPageLabelHelp" xml:space="preserve">
+    <value>{0}: {1} oznaka. Razlikovane po dokumentu i ID-u.</value>
+  </data>
+  <data name="InspectionRuleBrokenFootnoteReference" xml:space="preserve">
+    <value>Neispravna referenca fusnote</value>
+  </data>
+  <data name="InspectionRuleBrokenInternalLink" xml:space="preserve">
+    <value>Neispravna interna veza</value>
+  </data>
+  <data name="InspectionRuleCSSHidesContent" xml:space="preserve">
+    <value>CSS sakriva sadržaj</value>
+  </data>
+  <data name="InspectionRuleCSSImport" xml:space="preserve">
+    <value>CSS uvoz</value>
+  </data>
+  <data name="InspectionRuleCSSParse" xml:space="preserve">
+    <value>CSS raščlanjivanje</value>
+  </data>
+  <data name="InspectionRuleDuplicateID" xml:space="preserve">
+    <value>Dupli ID</value>
+  </data>
+  <data name="InspectionRuleEventHandler" xml:space="preserve">
+    <value>Obrađivač događaja</value>
+  </data>
+  <data name="InspectionRuleExecutableURL" xml:space="preserve">
+    <value>Izvršni URL</value>
+  </data>
+  <data name="InspectionRuleExternalCSSResource" xml:space="preserve">
+    <value>Spoljni CSS resurs</value>
+  </data>
+  <data name="InspectionRuleExternalResource" xml:space="preserve">
+    <value>Spoljni resurs</value>
+  </data>
+  <data name="InspectionRuleFootnoteAnchorContextChanged" xml:space="preserve">
+    <value>Kontekst sidra fusnote je izmenjen</value>
+  </data>
+  <data name="InspectionRuleFootnoteBodies" xml:space="preserve">
+    <value>Tela fusnota</value>
+  </data>
+  <data name="InspectionRuleFootnoteLabelChanged" xml:space="preserve">
+    <value>Oznaka fusnote je izmenjena</value>
+  </data>
+  <data name="InspectionRuleFootnoteReferences" xml:space="preserve">
+    <value>Reference fusnota</value>
+  </data>
+  <data name="InspectionRuleFootnoteTextAssociationChanged" xml:space="preserve">
+    <value>Tekst ili veza fusnote su izmenjeni</value>
+  </data>
+  <data name="InspectionRuleGeneratedCSSContent" xml:space="preserve">
+    <value>Generisani CSS sadržaj</value>
+  </data>
+  <data name="InspectionRuleHiddenContent" xml:space="preserve">
+    <value>Skriveni sadržaj</value>
+  </data>
+  <data name="InspectionRuleImport" xml:space="preserve">
+    <value>Uvoz</value>
+  </data>
+  <data name="InspectionRuleInlineStyle" xml:space="preserve">
+    <value>Inline stil</value>
+  </data>
+  <data name="InspectionRuleMissingFootnoteBacklink" xml:space="preserve">
+    <value>Nedostaje povratna veza fusnote</value>
+  </data>
+  <data name="InspectionRuleMissingStylesheet" xml:space="preserve">
+    <value>Nedostaje stilski list</value>
+  </data>
+  <data name="InspectionRulePageContextChanged" xml:space="preserve">
+    <value>Kontekst strane je izmenjen</value>
+  </data>
+  <data name="InspectionRulePageIDMissing" xml:space="preserve">
+    <value>Nedostaje ID strane</value>
+  </data>
+  <data name="InspectionRulePageLabelChanged" xml:space="preserve">
+    <value>Oznaka strane je izmenjena</value>
+  </data>
+  <data name="InspectionRulePageLabelMissing" xml:space="preserve">
+    <value>Nedostaje oznaka strane</value>
+  </data>
+  <data name="InspectionRulePageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>Cilj liste strana nije oznaka strane</value>
+  </data>
+  <data name="InspectionRulePageMarkerAdded" xml:space="preserve">
+    <value>Oznaka strane je dodata</value>
+  </data>
+  <data name="InspectionRulePageMarkerRemoved" xml:space="preserve">
+    <value>Oznaka strane je uklonjena</value>
+  </data>
+  <data name="InspectionRuleRepeatedPageLabel" xml:space="preserve">
+    <value>Ponovljena oznaka strane</value>
+  </data>
+  <data name="InspectionRuleUnapprovedAttribute" xml:space="preserve">
+    <value>Neodobren atribut</value>
+  </data>
+  <data name="InspectionRuleUnapprovedCSSProperty" xml:space="preserve">
+    <value>Neodobreno CSS svojstvo</value>
+  </data>
+  <data name="InspectionRuleUnapprovedClass" xml:space="preserve">
+    <value>Neodobrena klasa</value>
+  </data>
+  <data name="InspectionRuleUnapprovedElement" xml:space="preserve">
+    <value>Neodobren element</value>
+  </data>
+  <data name="InspectionRuleUnapprovedMetadata" xml:space="preserve">
+    <value>Neodobreni metapodaci</value>
+  </data>
+  <data name="InspectionRuleUnreferencedFootnote" xml:space="preserve">
+    <value>Fusnota bez reference</value>
+  </data>
+  <data name="InspectionSideBySideContext" xml:space="preserve">
+    <value>PRE
+{0}
+
+POSLE
+{1}</value>
+  </data>
+  <data name="InspectionWholeBookLocation" xml:space="preserve">
+    <value>Cela knjiga</value>
+  </data>
+  <data name="InvalidAbsoluteEPUBPath" xml:space="preserve">
+    <value>Neispravna apsolutna EPUB putanja.</value>
+  </data>
+  <data name="InvalidLanguageTag" xml:space="preserve">
+    <value>Unesite ispravno oblikovanu BCP 47 oznaku jezika, kao što su sr-Latn, sr-Cyrl ili en-GB. Za prazno podešavanje jezika koristite Nasledi ili Nepoznat.</value>
+  </data>
+  <data name="InvalidProfile" xml:space="preserve">
+    <value>Neispravan profil.</value>
+  </data>
+  <data name="InvalidProjectManifest" xml:space="preserve">
+    <value>Neispravan manifest projekta.</value>
+  </data>
+  <data name="InvalidWorkspaceSettings" xml:space="preserve">
+    <value>Neispravna podešavanja radnog prostora; vraćeni su podrazumevani prikazi.</value>
+  </data>
+  <data name="LandmarkIdSuffix" xml:space="preserve">
+    <value> · #{0}</value>
+  </data>
+  <data name="LanguageEditingRequiresOneXHTMLDocumentRoot" xml:space="preserve">
+    <value>Uređivanje jezika zahteva jedan koren XHTML dokumenta.</value>
+  </data>
+  <data name="LanguageTagLengthLimit" xml:space="preserve">
+    <value>Oznake jezika su ograničene na {0} znakova.</value>
+  </data>
+  <data name="LanguageTargetAtOffset" xml:space="preserve">
+    <value>{0} na pomeraju izvora {1}</value>
+  </data>
+  <data name="LineColumn" xml:space="preserve">
+    <value>Red {0}, kolona {1}: {2}</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="MissingBook" xml:space="preserve">
+    <value>Nedostaje knjiga: {0}</value>
+  </data>
+  <data name="MissingSpineDocument" xml:space="preserve">
+    <value>Nedostaje dokument kičme: {0}</value>
+  </data>
+  <data name="NamedStylesCanOnlyChangeTheRevisionEPUB" xml:space="preserve">
+    <value>Imenovani stilovi mogu menjati samo EPUB revizije.</value>
+  </data>
+  <data name="NeedsAnXHTMLHeadForItsStylesheetLink" xml:space="preserve">
+    <value>{0} zahteva XHTML head za vezu do stilskog lista.</value>
+  </data>
+  <data name="NonnumericLabelRequiresCalibration" xml:space="preserve">
+    <value>Nenumerička odštampana oznaka zahteva kalibraciju.</value>
+  </data>
+  <data name="NotABookProofProject" xml:space="preserve">
+    <value>Ovo nije BookProof projekat.</value>
+  </data>
+  <data name="OnlyHTMLXHTMLContentDocumentsCanBeEdited" xml:space="preserve">
+    <value>Mogu se uređivati samo HTML/XHTML sadržajni dokumenti.</value>
+  </data>
+  <data name="OnlyReferencesToResourcesInThisLoadedBookCan" xml:space="preserve">
+    <value>Ovde se mogu otvoriti samo reference na resurse u ovoj učitanoj knjizi.</value>
+  </data>
+  <data name="OpenABookFirst" xml:space="preserve">
+    <value>Prvo otvorite knjigu.</value>
+  </data>
+  <data name="OpenARevisionEPUBFirst" xml:space="preserve">
+    <value>Prvo otvorite EPUB revizije.</value>
+  </data>
+  <data name="OpenARevisionFirst" xml:space="preserve">
+    <value>Prvo otvorite reviziju.</value>
+  </data>
+  <data name="OpenAnEditableRevisionEPUBFirst" xml:space="preserve">
+    <value>Prvo otvorite EPUB revizije koji se može uređivati.</value>
+  </data>
+  <data name="OverlappingOrInvalidReplacementRangesIn" xml:space="preserve">
+    <value>Preklopljeni ili neispravni opsezi zamene u {0}</value>
+  </data>
+  <data name="OverlappingRenderedTextRangesIn" xml:space="preserve">
+    <value>Preklopljeni opsezi iscrtanog teksta u {0}</value>
+  </data>
+  <data name="PhysicalPdfIndexRequired" xml:space="preserve">
+    <value>Mapiranje ne daje pozitivan fizički PDF indeks.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
+    <value>Postavite kursor unutar potpune CSS url(...) reference ili @import reference pod navodnicima.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
+    <value>Postavite kursor unutar potpune vrednosti atributa href, src, poster ili data.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
+    <value>Postavite kursor unutar potpune vrednosti lokalne reference na resurs.</value>
+  </data>
+  <data name="PlaceTheCaretInsideAnXHTMLElementOrSelect" xml:space="preserve">
+    <value>Postavite kursor unutar XHTML elementa ili izaberite njegov sadržaj.</value>
+  </data>
+  <data name="PlaceTheCaretInsideAnXMLElementOrTag" xml:space="preserve">
+    <value>Postavite kursor unutar XML elementa ili oznake.</value>
+  </data>
+  <data name="ProjectComparisonScopeIsUnsupportedTheProjectHasNot" xml:space="preserve">
+    <value>Opseg poređenja projekta nije podržan. Projekat nije otvoren niti promenjen.</value>
+  </data>
+  <data name="ProjectContainsADuplicateArchiveEntry" xml:space="preserve">
+    <value>Projekat sadrži duplu stavku arhive: {0}</value>
+  </data>
+  <data name="ProjectContainsANoncanonicalArchivePath" xml:space="preserve">
+    <value>Projekat sadrži nekanonsku putanju arhive: {0}</value>
+  </data>
+  <data name="ProjectExceedsTheDecompressedSizeLimit" xml:space="preserve">
+    <value>Projekat premašuje ograničenje veličine posle raspakivanja.</value>
+  </data>
+  <data name="ProjectManifestContainsADuplicateField" xml:space="preserve">
+    <value>Manifest projekta sadrži duplo polje: {0}</value>
+  </data>
+  <data name="ProjectManifestIsIncompatibleOrMalformedAtTheProject" xml:space="preserve">
+    <value>Manifest projekta je nekompatibilan ili neispravno oblikovan na {0}. Projekat nije otvoren niti promenjen.</value>
+  </data>
+  <data name="ProjectPageMappingContainsANullCalibrationAnchorThe" xml:space="preserve">
+    <value>Mapiranje strana projekta sadrži prazno kalibraciono sidro. Projekat nije otvoren niti promenjen.</value>
+  </data>
+  <data name="ProjectReviewStateIsMissingOrInvalidOptionsProfile" xml:space="preserve">
+    <value>Stanje pregleda projekta nedostaje ili nije ispravno (Options, Profile, Mapping ili Reviewed). Projekat nije otvoren niti promenjen.</value>
+  </data>
+  <data name="ProjectValidationProfileIsInvalidTheProjectHasNot" xml:space="preserve">
+    <value>Profil validacije projekta nije ispravan: {0} Projekat nije otvoren niti promenjen.</value>
+  </data>
+  <data name="ProjectVersionIsMissingOrInvalidBookProofSupportsProject" xml:space="preserve">
+    <value>Verzija projekta nedostaje ili nije ispravna. BookProof podržava verzije projekta 1 i 2.</value>
+  </data>
+  <data name="ProjectVersionIsUnsupportedThisBookProofSupportsVersions1" xml:space="preserve">
+    <value>Verzija projekta {0} nije podržana. Ovaj BookProof podržava verzije 1 i 2. Otvorite ga kompatibilnom verzijom BookProof-a; datoteka i trenutni radni prostor su nepromenjeni.</value>
+  </data>
+  <data name="ProjectionTraversalRequiresADocument" xml:space="preserve">
+    <value>Obilazak projekcije zahteva dokument.</value>
+  </data>
+  <data name="QuoteStyle" xml:space="preserve">
+    <value>Citat</value>
+  </data>
+  <data name="ReferenceTargetIsNotAResourceInThisLoaded" xml:space="preserve">
+    <value>Cilj reference nije resurs u ovoj učitanoj knjizi: {0}</value>
+  </data>
+  <data name="RegexCaptureContextSubstitutionsAreNotSupportedInReplacement" xml:space="preserve">
+    <value>Regex zamene zahvaćenih grupa i konteksta nisu podržane u tekstu zamene. Koristite doslovnu zamenu bez $1, ${{name}}, $&amp;, $$ ili srodne sintakse zamene.</value>
+  </data>
+  <data name="RemoveClosingTag" xml:space="preserve">
+    <value>Ukloni zatvarajuću oznaku</value>
+  </data>
+  <data name="RemoveEmptyClass" xml:space="preserve">
+    <value>Ukloni prazan atribut class (selektori atributa se mogu promeniti)</value>
+  </data>
+  <data name="RemoveOpeningTag" xml:space="preserve">
+    <value>Ukloni otvarajuću oznaku</value>
+  </data>
+  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
+    <value>Ukloni ponovljene tokene klase (selektori tačne vrednosti se mogu promeniti)</value>
+  </data>
+  <data name="RenameClosingTag" xml:space="preserve">
+    <value>Preimenuj zatvarajuću oznaku</value>
+  </data>
+  <data name="RenameOpeningTag" xml:space="preserve">
+    <value>Preimenuj otvarajuću oznaku</value>
+  </data>
+  <data name="RenameWithinSupportedInlineTagsOrWithinParagraphHeading" xml:space="preserve">
+    <value>Preimenujte unutar podržanih inline oznaka ili unutar oznaka pasusa i naslova. Strukturni kontejneri i strani elementi zahtevaju eksplicitno uređivanje izvora.</value>
+  </data>
+  <data name="RenderedSearchSource" xml:space="preserve">
+    <value>Pretraga iscrtanog teksta</value>
+  </data>
+  <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
+    <value>Zamena ne može podeliti Unicode skalar. Prilagodite regex tako da poklapa cele znakove.</value>
+  </data>
+  <data name="ReplacementIsAvailableOnlyForEditableRevisionContent" xml:space="preserve">
+    <value>Zamena je dostupna samo za sadržaj revizije koji se može uređivati.</value>
+  </data>
+  <data name="ResourceContentMustBeInitialized" xml:space="preserve">
+    <value>Sadržaj resursa mora biti inicijalizovan.</value>
+  </data>
+  <data name="ResourceNoLongerExists" xml:space="preserve">
+    <value>Resurs više ne postoji: {0}</value>
+  </data>
+  <data name="ResourcePathEscapesTheBook" xml:space="preserve">
+    <value>Putanja resursa izlazi van knjige.</value>
+  </data>
+  <data name="SelectARevisionSearchResultFirst" xml:space="preserve">
+    <value>Prvo izaberite rezultat pretrage revizije.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLContentDocument" xml:space="preserve">
+    <value>Izaberite HTML/XHTML sadržajni dokument.</value>
+  </data>
+  <data name="SelectAnXHTMLParagraph" xml:space="preserve">
+    <value>Izaberite XHTML pasus.</value>
+  </data>
+  <data name="SelectSourceContentToWrapFirst" xml:space="preserve">
+    <value>Prvo izaberite sadržaj izvora koji želite da obuhvatite.</value>
+  </data>
+  <data name="SemanticEmphasisRename" xml:space="preserve">
+    <value>Preimenuj {0} u {1} (semantički naglasak; CSS selektori se mogu promeniti)</value>
+  </data>
+  <data name="SetSourceLanguage" xml:space="preserve">
+    <value>Postavi jezik</value>
+  </data>
+  <data name="SourceMarkerAmbiguous" xml:space="preserve">
+    <value>Identitet oznake izvora je višeznačan.</value>
+  </data>
+  <data name="SourceMarkerMissing" xml:space="preserve">
+    <value>Nedostaje oznaka izvora.</value>
+  </data>
+  <data name="StyleNameAndIdLimits" xml:space="preserve">
+    <value>Stilu je potreban naziv od najviše {0} znakova i stabilan ID.</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Podnaslov</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitBothLanguageAttributes" xml:space="preserve">
+    <value>Aktivni profil ne dozvoljava oba atributa jezika na ovom elementu. Nasledi može ukloniti postojeće atribute jezika.</value>
+  </data>
+  <data name="TheDocumentChangedWhileApplyingTheStyleYourDrafts" xml:space="preserve">
+    <value>Dokument se promenio tokom primene stila. Vaši nacrti su zadržani; izaberite pasus i pokušajte ponovo.</value>
+  </data>
+  <data name="TheDocumentLanguageTargetIsOutOfDate" xml:space="preserve">
+    <value>Cilj jezika dokumenta je zastareo.</value>
+  </data>
+  <data name="TheFragmentIDIsAmbiguousInTheCurrentTarget" xml:space="preserve">
+    <value>ID fragmenta je višeznačan u trenutnom ciljnom izvoru: {0}</value>
+  </data>
+  <data name="TheFragmentIDIsMissingInTheCurrentTarget" xml:space="preserve">
+    <value>ID fragmenta nedostaje u trenutnom ciljnom izvoru: {0}</value>
+  </data>
+  <data name="TheGeneratedNamedStylesheetWasChangedOutsideTheStyle" xml:space="preserve">
+    <value>Generisani imenovani stilski list je izmenjen van uređivača stilova; sačuvajte ga i pregledajte u izvoru pre uređivanja stilova: {0}</value>
+  </data>
+  <data name="TheLanguageTargetIsNoLongerAvailable" xml:space="preserve">
+    <value>Cilj jezika više nije dostupan.</value>
+  </data>
+  <data name="TheNamedStyleNoLongerExists" xml:space="preserve">
+    <value>Imenovani stil više ne postoji.</value>
+  </data>
+  <data name="TheNamedStylesCatalogIsDamaged" xml:space="preserve">
+    <value>Katalog imenovanih stilova je oštećen: {0}</value>
+  </data>
+  <data name="TheOriginalIsReadOnly" xml:space="preserve">
+    <value>Original je samo za čitanje.</value>
+  </data>
+  <data name="TheParagraphSelectionIsStaleSelectItAgain" xml:space="preserve">
+    <value>Izbor pasusa je zastareo; izaberite ga ponovo.</value>
+  </data>
+  <data name="TheProjectManifestMustBeAJSONObject" xml:space="preserve">
+    <value>Manifest projekta mora biti JSON objekat.</value>
+  </data>
+  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
+    <value>Atribut reference je dupliran; koristite jednoznačnu referencu.</value>
+  </data>
+  <data name="TheRenderedTextRangeIsNotSafelyMappedRun" xml:space="preserve">
+    <value>Opseg iscrtanog teksta nije bezbedno mapiran. Ponovo pokrenite Pronađi.</value>
+  </data>
+  <data name="TheReportMustUseADifferentPathFromThe" xml:space="preserve">
+    <value>Izveštaj mora koristiti putanju različitu od originala, revizije, PDF-a i ulaza projekta.</value>
+  </data>
+  <data name="TheRevisionChangedPreviewReplacementAgain" xml:space="preserve">
+    <value>Revizija se promenila. Ponovo pregledajte zamenu.</value>
+  </data>
+  <data name="TheRevisionChangedWhileApplyingDraftsRetryWithThe" xml:space="preserve">
+    <value>Revizija se promenila tokom primene nacrta; pokušajte ponovo sa trenutnom knjigom.</value>
+  </data>
+  <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
+    <value>Revizija mora biti EPUB.</value>
+  </data>
+  <data name="TheSelectedParagraphNoLongerExists" xml:space="preserve">
+    <value>Izabrani pasus više ne postoji.</value>
+  </data>
+  <data name="TheSelectionSplitsAUnicodeCharacter" xml:space="preserve">
+    <value>Izbor deli Unicode znak.</value>
+  </data>
+  <data name="TheSessionChangedWhileCorrectingTheDifferenceYourCurrent" xml:space="preserve">
+    <value>Sesija se promenila tokom ispravljanja razlike. Vaš trenutni rad je zadržan; ponovo uporedite.</value>
+  </data>
+  <data name="TheSessionChangedWhileRestoringHistoryYourCurrentWork" xml:space="preserve">
+    <value>Sesija se promenila tokom vraćanja istorije. Vaš trenutni rad je zadržan.</value>
+  </data>
+  <data name="TheSourceChangedNothingWasReplacedPreviewAgain" xml:space="preserve">
+    <value>Izvor se promenio. Ništa nije zamenjeno; ponovo pregledajte: {0}</value>
+  </data>
+  <data name="TheSourceChangedReopenTheLanguageDialogForThe" xml:space="preserve">
+    <value>Izvor se promenio. Ponovo otvorite dijalog jezika za trenutni cilj.</value>
+  </data>
+  <data name="TheSourceChangedSinceSearchRunFindAgain" xml:space="preserve">
+    <value>Izvor se promenio od pretrage. Ponovo pokrenite Pronađi: {0}</value>
+  </data>
+  <data name="TheSourceSelectionIsOutOfDate" xml:space="preserve">
+    <value>Izbor u izvoru je zastareo.</value>
+  </data>
+  <data name="TheValidationProfileIsMissing" xml:space="preserve">
+    <value>Profilu validacije nedostaje {0}.</value>
+  </data>
+  <data name="ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected" xml:space="preserve">
+    <value>Ova izmena prelazi granice XHTML dokumenata. Uredite pogođene dokumente zasebno.</value>
+  </data>
+  <data name="ThisChangeIsStaleCompareAgain" xml:space="preserve">
+    <value>Ova izmena je zastarela; ponovo uporedite.</value>
+  </data>
+  <data name="ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe" xml:space="preserve">
+    <value>Ova izmena utiče samo na generisane razdvajače blokova. Umesto toga uredite okolni tekst.</value>
+  </data>
+  <data name="ThisElementContainsBlockOrUnsupportedContentRenameIt" xml:space="preserve">
+    <value>Ovaj element sadrži blok ili nepodržan sadržaj; preimenujte ga eksplicitno u izvoru.</value>
+  </data>
+  <data name="ThisRenderedMatchIncludesAGeneratedSeparatorOrAn" xml:space="preserve">
+    <value>Ovo poklapanje iscrtanog teksta obuhvata generisani razdvajač ili nepodržanu ili delimičnu granicu teksta. Izaberite ceo tekst unutar jedne datoteke i pokušajte ponovo.</value>
+  </data>
+  <data name="ThisResourceIsReadOnly" xml:space="preserve">
+    <value>Ovaj resurs je samo za čitanje: {0}</value>
+  </data>
+  <data name="ThisSourceDeclaresABaseURIUseBookTo" xml:space="preserve">
+    <value>Ovaj izvor deklariše osnovni URI. Za navigaciju kroz njegove resurse koristite Knjigu; relativno razrešavanje se ne pretpostavlja.</value>
+  </data>
+  <data name="UnreferencedNoteLabel" xml:space="preserve">
+    <value>Napomena bez reference {0}</value>
+  </data>
+  <data name="UnsupportedDockingSettings" xml:space="preserve">
+    <value>Nepodržana podešavanja usidravanja; vraćene su bezbedne podrazumevane vrednosti alata. Sačuvajte kompatibilnu kopiju.</value>
+  </data>
+  <data name="UnsupportedParagraphStyleTag" xml:space="preserve">
+    <value>Nepodržana oznaka stila pasusa.</value>
+  </data>
+  <data name="UnsupportedSavedLayout" xml:space="preserve">
+    <value>Nepodržan sačuvani raspored radnog prostora; za taj raspored su vraćene bezbedne podrazumevane vrednosti.</value>
+  </data>
+  <data name="UnsupportedValue" xml:space="preserve">
+    <value>Nepodržana vrednost {0}: {1}</value>
+  </data>
+  <data name="UnsupportedWorkspaceSettings" xml:space="preserve">
+    <value>Nepodržana verzija podešavanja radnog prostora; vraćeni su podrazumevani prikazi.</value>
+  </data>
+  <data name="UnwrapOnlySupportedPhrasingContentInACompatibleParent" xml:space="preserve">
+    <value>Uklanjajte samo podržani frazni sadržaj u kompatibilnom roditelju.</value>
+  </data>
+  <data name="UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses" xml:space="preserve">
+    <value>Uklanjanje omotača bi uklonilo atribute kao što su ID-ovi, jezik, klase ili reference. Prvo ih eksplicitno uredite u izvoru.</value>
+  </data>
+  <data name="UseAnExplicitLocalReferenceWithoutLeadingOrTrailing" xml:space="preserve">
+    <value>Koristite eksplicitnu lokalnu referencu bez belina na početku ili kraju.</value>
+  </data>
+  <data name="WorkspaceSettingsCouldNotBeFullyRestoredSaveA" xml:space="preserve">
+    <value>Podešavanja radnog prostora nije moguće u potpunosti vratiti. Sačuvajte kompatibilnu kopiju pod drugim imenom datoteke; originalni projekat mora ostati nepromenjen.</value>
+  </data>
+  <data name="WrapOnlyCompletePhrasingContentInsideTheXHTMLBody" xml:space="preserve">
+    <value>Obuhvatajte samo potpun frazni sadržaj unutar XHTML tela; blok ili nepodržani elementi zahtevaju eksplicitno uređivanje izvora.</value>
+  </data>
+  <data name="XhtmlRootRule" xml:space="preserve">
+    <value>XHTML koren</value>
+  </data>
+  <data name="XhtmlSyntaxRule" xml:space="preserve">
+    <value>XHTML sintaksa</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Prvo izaberite tekst za formatiranje.</value>
+  </data>
+  <data name="InlineFormattingRequiresBodyText" xml:space="preserve">
+    <value>Izaberite podržani tekst XHTML tela bez presecanja oznaka.</value>
+  </data>
+  <data name="InlineFormattingChange" xml:space="preserve">
+    <value>Uključi ili isključi inline formatiranje</value>
+  </data>
+  <data name="InlineFormattingSplitsAnEntity" xml:space="preserve">
+    <value>Izbor deli XML referencu znaka. Izaberite ceo znak.</value>
+  </data>
+  <data name="SelectListItemsToChangeNesting" xml:space="preserve">
+    <value>Izaberite stavke liste za uvlačenje ili izvlačenje.</value>
+  </data>
+  <data name="SelectAdjacentParagraphsOrListItems" xml:space="preserve">
+    <value>Izaberite susedne pasuse ili stavke u jednoj XHTML listi.</value>
+  </data>
+  <data name="ListContainsUnsupportedChildren" xml:space="preserve">
+    <value>Ova lista sadrži decu koja nisu stavke liste. Pregledajte njenu strukturu u Kodu.</value>
+  </data>
+  <data name="FirstListItemCannotBeIndented" xml:space="preserve">
+    <value>Prvoj stavci je potrebna prethodna stavka liste da bi mogla da se uvuče.</value>
+  </data>
+  <data name="ListOutdentRequiresTrailingNestedList" xml:space="preserve">
+    <value>Izvlačenje zahteva da ugnežđena lista bude poslednji sadržaj u roditeljskoj stavci. Pregledajte sadržaj iza nje u Kodu.</value>
+  </data>
+  <data name="UnsupportedListCounter" xml:space="preserve">
+    <value>Brojač ove liste premašuje podržani opseg celih brojeva. Pregledajte njeno numerisanje u Kodu.</value>
+  </data>
+  <data name="LinkReferenceRequired" xml:space="preserve">
+    <value>Unesite referencu veze bez znakova na početku ili kraju i bez kontrolnih znakova.</value>
+  </data>
+  <data name="LinkProtocolNotAllowed" xml:space="preserve">
+    <value>Veze mogu koristiti lokalne resurse knjige ili eksplicitne http, https, mailto i tel URL-ove. Izvršne i druge URL šeme su blokirane.</value>
+  </data>
+  <data name="LinkFragmentRequiresXml" xml:space="preserve">
+    <value>Cilj fragmenta mora označavati postojeći ID u XML resursu.</value>
+  </data>
+  <data name="SelectLinkTextOrExistingAnchor" xml:space="preserve">
+    <value>Izaberite tekst za vezu ili postavite kursor unutar postojeće veze.</value>
+  </data>
+  <data name="ActiveProfileDisallowsLinks" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava elemente sidra i atribute href.</value>
+  </data>
+  <data name="LinkSelectionOverlapsAnchor" xml:space="preserve">
+    <value>Izaberite jednu postojeću vezu da je izmenite ili izaberite frazni sadržaj bez veze. Ugnežđene i preklopljene veze nisu podržane.</value>
+  </data>
+  <data name="UpdateSourceLink" xml:space="preserve">
+    <value>Ažuriraj vezu u izvoru</value>
+  </data>
+  <data name="ResourceCannotBeRegistered" xml:space="preserve">
+    <value>Ovaj resurs ne može da se registruje u manifestu EPUB-a revizije.</value>
+  </data>
+  <data name="ResourceManifestConflict" xml:space="preserve">
+    <value>Manifest ima sukobljene registracije za ovaj resurs. Razrešite ih u Kodu pre uređivanja.</value>
+  </data>
+  <data name="ImageExceedsResourceLimit" xml:space="preserve">
+    <value>Uvezena slika ne sme premašiti ograničenje resursa od 64 MiB.</value>
+  </data>
+  <data name="ImageFormatNotSupported" xml:space="preserve">
+    <value>Izaberite PNG, JPEG, GIF ili WebP sliku.</value>
+  </data>
+  <data name="ChooseAnImageInThisBook" xml:space="preserve">
+    <value>Izaberite resurs slike u ovoj učitanoj knjizi.</value>
+  </data>
+  <data name="UpdateSourceImage" xml:space="preserve">
+    <value>Ažuriraj sliku u izvoru</value>
+  </data>
+  <data name="PlaceImageCaretOrSelectImage" xml:space="preserve">
+    <value>Postavite kursor u tekst tela da umetnete sliku ili izaberite postojeću sliku da izmenite njene atribute.</value>
+  </data>
+  <data name="ImageDimensionsMustBePositive" xml:space="preserve">
+    <value>Dimenzije slike moraju biti pozitivni celi brojevi piksela ili prazne za automatsku veličinu.</value>
+  </data>
+  <data name="ActiveProfileDisallowsImage" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava traženi element slike ili atribute.</value>
+  </data>
+  <data name="ImageRequiresValidDrafts" xml:space="preserve">
+    <value>Ispravite neispravne nacrte izvora pre uvoza slike.</value>
+  </data>
+  <data name="ImageContextChanged" xml:space="preserve">
+    <value>Revizija se promenila tokom uvoza slike. Vaša trenutna knjiga i nacrti su zadržani.</value>
+  </data>
+</root>

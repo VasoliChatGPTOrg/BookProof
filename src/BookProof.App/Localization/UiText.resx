@@ -558,8 +558,8 @@ Preview and replacement unavailable.</value>
   <data name="Css" xml:space="preserve">
     <value>CSS</value>
   </data>
-  <data name="CtrlF1" xml:space="preserve">
-    <value>{0} (Ctrl+F1)</value>
+  <data name="CommandWithShortcut" xml:space="preserve">
+    <value>{0} ({1})</value>
   </data>
   <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
     <value>Current document · select an original/revision book source first. PDF is not a text search target.</value>
@@ -629,6 +629,9 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="DesignMediaOpenInCode" xml:space="preserve">
     <value>Open the &lt;{0}&gt; element in Code to view its content.</value>
+  </data>
+  <data name="InterfaceLanguageTitle" xml:space="preserve">
+    <value>Interface language</value>
   </data>
   <data name="OpenElementInCode" xml:space="preserve">
     <value>Open in Code</value>
@@ -797,6 +800,12 @@ Preview and replacement unavailable.</value>
   </data>
   <data name="EnableXMLCSSFolding" xml:space="preserve">
     <value>Enable XML/CSS folding</value>
+  </data>
+  <data name="EnglishInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: English</value>
+  </data>
+  <data name="EnglishLanguageName" xml:space="preserve">
+    <value>English</value>
   </data>
   <data name="EnterPercentagesOfTheScannedPageMeasuredFromIts" xml:space="preserve">
     <value>Enter percentages of the scanned page measured from its top-left corner. This is a manual reference, not OCR or proof of textual equivalence.</value>
@@ -1191,6 +1200,9 @@ Class: {2}</value>
   <data name="InspectorPanel" xml:space="preserve">
     <value>Inspector panel</value>
   </data>
+  <data name="InterfaceLanguageAppliesAtNextStart" xml:space="preserve">
+    <value>Interface language: {0} · applies when BookProof starts again · the book language is unchanged</value>
+  </data>
   <data name="InternalValidationSuffix" xml:space="preserve">
     <value> · BookProof internal checks · EPUBCheck not run</value>
   </data>
@@ -1459,8 +1471,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NextResult" xml:space="preserve">
     <value>Next result</value>
   </data>
-  <data name="NextVisibleChangeAltDown" xml:space="preserve">
-    <value>Next visible change (Alt+Down)</value>
+  <data name="NextVisibleChange" xml:space="preserve">
+    <value>Next visible change ({0})</value>
   </data>
   <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
     <value>No active draft edit to redo; apply/discard drafts before redoing a committed transaction.</value>
@@ -2006,8 +2018,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="PreviousResult" xml:space="preserve">
     <value>Previous result</value>
   </data>
-  <data name="PreviousVisibleChangeAltUp" xml:space="preserve">
-    <value>Previous visible change (Alt+Up)</value>
+  <data name="PreviousVisibleChange" xml:space="preserve">
+    <value>Previous visible change ({0})</value>
   </data>
   <data name="PrintedEPUBLabelThisIsNotAnEditorSheet" xml:space="preserve">
     <value>Printed EPUB label: {0}. This is not an editor sheet or physical PDF index.
@@ -2577,6 +2589,12 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SerbianCyrillic" xml:space="preserve">
     <value>Serbian (Cyrillic)</value>
   </data>
+  <data name="SerbianInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: Srpski</value>
+  </data>
+  <data name="SerbianLanguageName" xml:space="preserve">
+    <value>Srpski (latinica)</value>
+  </data>
   <data name="SerbianLatin" xml:space="preserve">
     <value>Serbian (Latin)</value>
   </data>
@@ -2736,9 +2754,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceFindMenu" xml:space="preserve">
     <value>Find in current source…</value>
   </data>
-  <data name="SourceFolding" xml:space="preserve">
-    <value>SourceFolding</value>
-  </data>
   <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
     <value>Source folding is refreshing; retry shortly.</value>
   </data>
@@ -2748,23 +2763,11 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Source folding updated · book text and draft history unchanged{0}</value>
   </data>
-  <data name="SourceFontSize" xml:space="preserve">
-    <value>SourceFontSize</value>
-  </data>
   <data name="SourceFormatAttributesMenu" xml:space="preserve">
     <value>Format source attributes</value>
   </data>
   <data name="SourceGoToLineMenu" xml:space="preserve">
     <value>Go to line and column…</value>
-  </data>
-  <data name="SourceIndentationGuides" xml:space="preserve">
-    <value>SourceIndentationGuides</value>
-  </data>
-  <data name="SourceIndentationSize" xml:space="preserve">
-    <value>SourceIndentationSize</value>
-  </data>
-  <data name="SourceLayout" xml:space="preserve">
-    <value>SourceLayout</value>
   </data>
   <data name="SourceLine" xml:space="preserve">
     <value>Source line</value>
@@ -2781,9 +2784,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SourceMatch" xml:space="preserve">
     <value>{0} · {1} · source match {2}:{3}</value>
-  </data>
-  <data name="SourceMatchBrackets" xml:space="preserve">
-    <value>SourceMatchBrackets</value>
   </data>
   <data name="SourceMatchCssBracketMenu" xml:space="preserve">
     <value>Go to matching CSS bracket</value>
@@ -2808,9 +2808,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
     <value>Source or target changed; reference navigation was not applied.</value>
-  </data>
-  <data name="SourceOverview" xml:space="preserve">
-    <value>SourceOverview</value>
   </data>
   <data name="SourceOverviewDescription" xml:space="preserve">
     <value>{0} · {1} · source overview · {2} lines · caret line {3}</value>
@@ -2849,9 +2846,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
     <value>Source syntax errors · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.</value>
   </data>
-  <data name="SourceTabsToSpaces" xml:space="preserve">
-    <value>SourceTabsToSpaces</value>
-  </data>
   <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
     <value>Source tag attributes formatted · text whitespace preserved · {0} undoes this edit</value>
   </data>
@@ -2861,17 +2855,8 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SourceUnwrapMenu" xml:space="preserve">
     <value>Unwrap containing inline element</value>
   </data>
-  <data name="SourceViewApply" xml:space="preserve">
-    <value>SourceViewApply</value>
-  </data>
-  <data name="SourceWordWrap" xml:space="preserve">
-    <value>SourceWordWrap</value>
-  </data>
   <data name="SourceWrapMenu" xml:space="preserve">
     <value>Wrap selection…</value>
-  </data>
-  <data name="SourceZoom" xml:space="preserve">
-    <value>SourceZoom</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
@@ -3035,6 +3020,9 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="System" xml:space="preserve">
     <value>System</value>
   </data>
+  <data name="SystemInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: System</value>
+  </data>
   <data name="SystemTheme" xml:space="preserve">
     <value>System theme</value>
   </data>
@@ -3125,6 +3113,9 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
     <value>The target source has an invalid draft. Fix it before navigating to a fragment.</value>
+  </data>
+  <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
+    <value>The Serbian interface catalog is missing from this build.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>

@@ -125,7 +125,7 @@ public sealed partial class StudioWindow
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = list.ItemCount > 0;
-                ToolTip.SetTip( control, id == "previous" ? UiText.PreviousVisibleChangeAltUp : UiText.NextVisibleChangeAltDown );
+                ToolTip.SetTip( control, UiText.Format( id == "previous" ? UiText.PreviousVisibleChange : UiText.NextVisibleChange, StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Shortcut ) );
             }
         }
     }

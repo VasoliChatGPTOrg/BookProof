@@ -137,7 +137,8 @@ public sealed partial class StudioWindow
                 ( UiText.ResetCurrentLayout, "layout-reset" ) ),
             Cmd( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" ) ),
         Group( UiText.Appearance,
-            Menu( UiText.Theme, ( UiText.Light, "theme-light" ), ( UiText.Dark, "theme-dark" ), ( UiText.System, "theme-system" ), ( UiText.DarkDocumentPaper, "paper-theme" ) ) ) );
+            Menu( UiText.Theme, ( UiText.Light, "theme-light" ), ( UiText.Dark, "theme-dark" ), ( UiText.System, "theme-system" ), ( UiText.DarkDocumentPaper, "paper-theme" ) ),
+            Menu( UiText.InterfaceLanguageTitle, ( UiText.System, "interface-language-system" ), ( UiText.EnglishLanguageName, "interface-language-english" ), ( UiText.SerbianLanguageName, "interface-language-serbian" ) ) ) );
 
     private Control BuildStyleGallery()
     {
@@ -273,7 +274,7 @@ public sealed partial class StudioWindow
 
             button.Content = button.Classes.Contains( "studio-ribbon-toggle" ) ? icon : Row( icon, Text( label ) );
             AutomationProperties.SetName( button, label );
-            ToolTip.SetTip( button, UiText.Format( UiText.CtrlF1, label ) );
+            ToolTip.SetTip( button, UiText.Format( UiText.CommandWithShortcut, label, ShortcutConvention.Current.Describe( Key.F1, ShortcutKeys.Command ) ) );
         }
     }
 }
