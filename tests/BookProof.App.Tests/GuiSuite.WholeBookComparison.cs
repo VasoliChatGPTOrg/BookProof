@@ -16,9 +16,9 @@ internal sealed partial class GuiSuite
             var tabs = studio.DocumentTabs.Items.OfType<TabItem>().ToArray();
             Check( tabs.Length == 2 && tabs.All( tab => tab.Tag is BookSide ), "Compare showed per-XHTML tabs" );
             Check( tabs.SelectMany( tab => tab.GetVisualDescendants().OfType<Button>() ).All( button => !button.IsEffectivelyVisible ), "A book tab exposed a resource-close button" );
-            var paths = studio.Views[ BookSide.Revision ].DesignBlocks.Keys.Select( key => key.Path ).Distinct().ToArray();
+            var paths = studio.Views[ BookSide.Revision ].DesignBlocks.Select( entry => entry.Key.Path ).Distinct().ToArray();
             Check( paths.SequenceEqual( revision.Documents.Select( document => document.Path ) ), "Compare omitted or reordered a spine resource" );
-            Check( studio.Views[ BookSide.Original ].DesignBlocks.Keys.Select( key => key.Path ).Distinct().Count() == 1, "Different source splits were forced to match files" );
+            Check( studio.Views[ BookSide.Original ].DesignBlocks.Select( entry => entry.Key.Path ).Distinct().Count() == 1, "Different source splits were forced to match files" );
             var scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
             scroll.Offset = new( 0, Math.Max( 0, scroll.Extent.Height - scroll.Viewport.Height ) );
             studio.UpdateLayout();
@@ -47,7 +47,7 @@ internal sealed partial class GuiSuite
             Check( studio.DocumentTabs.ItemCount == 2 && studio.DocumentTabs.Items.OfType<TabItem>().All( tab => tab.Tag is BookSide ), "Returning to Compare restored resource tabs" );
             Check( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "second.xhtml" ) && restored.SelectionStart == 12 && restored.SelectionLength == 4, "Compare lost a source or its selection" );
             Check( buffer.Draft == draft && buffer.Error is not null, "Switching modes overwrote an inactive invalid draft" );
-            Check( studio.CommandUnavailable( "current-html" ) == UiText.CompareReadsWholeBooks, "The current-HTML command did not explain Compare's book scope" );
+            Check( studio.SearchCommandsFor( UiText.CurrentHTMLFile ).Single( match => match.Id == "current-html" ).DisabledReason == UiText.CompareReadsWholeBooks, "The current-HTML command did not explain Compare's book scope" );
             studio.CloseTestSession();
         } );
 
