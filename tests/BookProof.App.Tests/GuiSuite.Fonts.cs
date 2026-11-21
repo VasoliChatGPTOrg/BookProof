@@ -73,7 +73,7 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && new[]
             {
                 UiText.SelectTextForInlineFormatting, UiText.SelectARevisionParagraphInDesignOrCodeFirst
-            }.Contains( studio.GlobalStatus.Text ),
+            }.Contains( studio.GlobalStatus.Text ?? "" ),
                 "A font pick without selected text changed the book or gave no reason: " + studio.GlobalStatus.Text );
 
             paragraph = InlineParagraph( studio );
