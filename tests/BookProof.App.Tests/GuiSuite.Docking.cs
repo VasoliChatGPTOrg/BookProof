@@ -229,14 +229,9 @@ internal sealed partial class GuiSuite
         Test( "Docked hidden and floating Find keeps live draft search controls and result navigation connected",
             () =>
         {
-            var studio = OpenStudio();
-            var original = NavigationBook();
-            var bytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var ( studio, original, bytes ) = OpenNavigationBooks();
             Execute( studio, "current-html", "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- unique-floating-needle -->" );
+            var ( buffer, _, _ ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- unique-floating-needle -->" );
             var field = Find<TextBox>( studio, "StudioFind" );
             var results = Find<ListBox>( studio, "StudioFindResults" );
             Pump( studio.ChangeToolDockAsync( "left", "find" ) );
@@ -492,17 +487,9 @@ internal sealed partial class GuiSuite
         Test( "Document close controls retain full source identity and close inactive clean tabs without changing the active draft",
             () =>
         {
-            var studio = OpenStudio();
-            var original = NavigationBook();
-            var bytes = Snapshot( original );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var ( studio, original, bytes ) = OpenNavigationBooks( "edit" );
             Execute( studio, "current-html", "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- keep active draft -->" );
-            var draft = buffer.Draft;
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            editor.Select( 12, 4 );
+            var ( buffer, editor, draft ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- keep active draft -->", 12, 4 );
             var prompts = 0;
             studio.Answers.CloseDocument = _ =>
                     {

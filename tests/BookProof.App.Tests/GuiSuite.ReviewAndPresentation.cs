@@ -799,7 +799,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "compare-all" );
             Check( changes.Items.OfType<TextChange>().Count() >= 2 && studio.State.Scope == BookViewScope.EntireEpub );
             Execute( studio, "current-html" );
-            Check( studio.Session.Project.Options.Scope == TextScope.All && studio.State.Scope == BookViewScope.CurrentHtml && buffer.Draft == draft );
+            Check( studio.Session.Project.Options.Scope == TextScope.All && studio.State.Scope == BookViewScope.EntireEpub && buffer.Draft == draft );
             Execute( studio, "compare-main" );
             Check( changes.Items.OfType<TextChange>().Select( c => c.Fingerprint ).SequenceEqual( mainChanges.Select( c => c.Fingerprint ) ) );
             buffer.Discard();

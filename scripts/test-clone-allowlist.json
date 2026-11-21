@@ -146,11 +146,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 113,
-    "code": ") ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , NavigationBook ( ) ) ) ; Execute ( studio , L , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
     "tokens": 43,
     "code": "== L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L ) ; var"
   },
@@ -191,11 +186,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 154,
-    "code": ") ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , NavigationBook ( ) ) ) ; Execute ( studio , L , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; var prompts = L ; studio . Answers ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
     "tokens": 40,
     "code": ". Draft == draft && studio . Views [ BookSide . Revision ] . Editors [ L ] . SelectionStart == L && studio . Views [ BookSide . Revision ] . Editors [ L ] . SelectionLength == L"
   },
@@ -206,8 +196,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 82,
-    "code": ". After ! . GetDocumentSource ( L ) . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ;"
+    "tokens": 47,
+    "code": ". After ! . GetDocumentSource ( L ) . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.DomStructure.cs",
@@ -946,8 +936,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 83,
-    "code": ". GetDocumentSource ( L ) == source ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , NavigationBook ( ) ) ) ; Execute ( studio , L"
+    "tokens": 78,
+    "code": ". GetDocumentSource ( L ) == source ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , NavigationBook ( ) ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
@@ -1001,8 +991,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 54,
-    "code": ". UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; var prompts = L ; studio . Answers ."
+    "tokens": 45,
+    "code": ". UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
@@ -1401,8 +1391,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewActions.cs",
-    "tokens": 42,
-    "code": ", L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ;"
+    "tokens": 41,
+    "code": "L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
@@ -2328,16 +2318,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.ImageEditing.cs",
     "tokens": 92,
     "code": "; } ) ; await Test ( L , async ( ) => { var session = await SourceSession ( ) ; var book = session . Project . After ! ; var baseline = book . Resources . ToDictionary ( entry => entry . Key , entry => entry . Value ) ; var buffer = session . Open ( BookSide . Revision , L ) ; var other = session . Open ( BookSide . Revision , L ) ; session . UpdateDraft ( other , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.ImageEditing.cs",
-    "tokens": 42,
-    "code": "rejected = false ; try { await session . ImportImageAsync ( buffer , caret , caret , new ( L , L ) , asset ) ; } catch ( InvalidDataException ) { rejected = true ; } Check ( rejected &&"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.ImageEditing.cs",
-    "tokens": 42,
-    "code": "rejected = false ; try { await session . ImportImageAsync ( buffer , caret , caret , new ( L , L ) , asset ) ; } catch ( InvalidDataException ) { rejected = true ; } Check ( rejected &&"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.InlineFormatting.cs",

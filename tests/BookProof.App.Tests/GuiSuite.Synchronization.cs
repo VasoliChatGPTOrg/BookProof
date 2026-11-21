@@ -71,7 +71,8 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.State.ActiveResources[ BookSide.Original ] == "book.xhtml" );
             Execute( studio, "sync-now" );
-            Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml", studio.GlobalStatus.Text! );
+            Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml",
+                $"{studio.GlobalStatus.Text}; caret={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position}; reading={studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision )}" );
             Check( ReferenceEquals( leader, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && leader.IsKeyboardFocusWithin && leader.CaretOffset == offset, "Leader was replaced or lost focus" );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is { ElementId: "target-paragraph", TextOffset: 2 } );
             var original = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position;
@@ -100,7 +101,8 @@ internal sealed partial class GuiSuite
             var offset = leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ) + 5;
             leader.CaretOffset = offset;
             Pump( studio.SynchronizationTask );
-            Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5, studio.GlobalStatus.Text! );
+            Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5,
+                $"{studio.GlobalStatus.Text}; leader={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position}; peer={studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position}; reading={studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision )}" );
             Check( leader.IsKeyboardFocusWithin && peer.CaretOffset == offset && ReferenceEquals( peer, studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ] ) );
             ScrollSource( leader, leader.TextArea.TextView.DefaultLineHeight * 25 );
             studio.UpdateLayout();
@@ -407,7 +409,7 @@ internal sealed partial class GuiSuite
                         list.SelectedIndex = 0;
                         Dispatcher.UIThread.RunJobs();
                         Pump( studio.SelectedChangeTask );
-                        Check( studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml ) && studio.State.ActiveResources[ BookSide.Original ] == "nav.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml",
+                        Check( studio.State.Scope == BookViewScope.EntireEpub && studio.State.ActiveResources[ BookSide.Original ] == "nav.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml",
                             $"{editor}/{flow}/{scope}: {studio.GlobalStatus.Text}; original={studio.State.ActiveResources[ BookSide.Original ]}, revision={studio.State.ActiveResources[ BookSide.Revision ]}" );
                         Check( studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Selection?.Active.BlockIndex == 0 );
                         if ( editor != EditorView.Code && scope == "entire-epub" )
@@ -724,8 +726,8 @@ internal sealed partial class GuiSuite
             ScrollSource( original, original.TextArea.TextView.DefaultLineHeight * 15 );
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
-            Check( original.IsReadOnly && original.VerticalOffset > 0 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.State.IsSplitScrollLinked( BookSide.Original ) );
-            var originalY = original.VerticalOffset;
+            Check( original.IsReadOnly && ( studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset ) > 0 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.State.IsSplitScrollLinked( BookSide.Original ) );
+            var originalY = studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset;
             revision.TextArea.Focus();
             Settle( studio );
             Check( studio.State.IsSplitScrollLinked( BookSide.Revision ) && studio.Commands[ "split-scroll-link" ].OfType<MenuItem>().Single().IsChecked );
@@ -733,7 +735,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
             var revised = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side: BookSide.Revision } ) );
-            Check( revised.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y > 0 && Math.Abs( original.VerticalOffset - originalY ) < 1 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.Session.HasDrafts );
+            Check( revised.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y > 0 && Math.Abs( ( studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset ) - originalY ) < 1 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
     }

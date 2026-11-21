@@ -30,6 +30,7 @@ public sealed partial class StudioWindow
         if ( editor.IsKeyboardFocusWithin )
         {
             LinkCodeSelection( buffer );
+            SuppressCaretViewportReads( buffer.Side );
             NavigationChanged( buffer.Side, false );
         }
     }

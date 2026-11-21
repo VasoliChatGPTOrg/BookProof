@@ -250,7 +250,7 @@ public sealed partial class StudioWindow
                 role: side == BookSide.Original ? UiText.ReadOnly : UiText.Editable );
         var buffers = State.ScopeFor( side, book ) == BookViewScope.EntireEpub
             ? book.Documents
-                .Concat( book.AuxiliaryDocuments.Where( d => State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )
+                .Concat( book.AuxiliaryDocuments.Where( d => d.Path == path || State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )
                 .Select( d => Session.Open( side, d.Path ) )
                 .ToArray()
             : [ Session.Open( side, path ) ];

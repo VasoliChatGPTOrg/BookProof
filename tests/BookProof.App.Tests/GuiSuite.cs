@@ -265,8 +265,10 @@ internal sealed partial class GuiSuite : IDisposable
 
     void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
     {
-        var scroll = editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First( s => s.GetVisualAncestors().Contains( editor ) );
-        scroll.Offset = new( scroll.Offset.X, y );
+        var outer = editor.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault( viewer => viewer.Content is StackPanel { Classes: var classes } && classes.Contains( "studio-resource-stack" ) );
+        var scroll = outer ?? editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First( viewer => viewer.GetVisualAncestors().Contains( editor ) );
+        var origin = outer?.Content is Control content && editor.TranslatePoint( default, content ) is { } point ? point.Y : 0;
+        scroll.Offset = new( scroll.Offset.X, origin + y );
     }
 
     byte[] PdfPng( int width )

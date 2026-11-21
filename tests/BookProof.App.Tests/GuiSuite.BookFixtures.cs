@@ -19,6 +19,27 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> OriginalBytes ) OpenNavigationBooks( string? screen = null )
+    {
+        var original = NavigationBook();
+        var bytes = Snapshot( original );
+        return ( OpenBooks( original, NavigationBook(), screen ), original, bytes );
+    }
+
+    private static ( SourceBuffer Buffer, AvaloniaEdit.TextEditor Editor, string Draft ) ArrangeCodeDraft( StudioWindow studio,
+        string path, string suffix, int? selectionStart = null, int selectionLength = 0 )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        studio.Session.UpdateDraft( buffer, buffer.Draft + suffix );
+        var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+        if ( selectionStart is { } start )
+        {
+            editor.Select( start, selectionLength );
+        }
+
+        return ( buffer, editor, buffer.Draft );
+    }
+
     private void PlaceLinkBookCaret( StudioWindow studio, string mode, int offset )
     {
         Execute( studio, mode );

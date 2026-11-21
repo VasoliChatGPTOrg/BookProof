@@ -74,7 +74,13 @@ There are eight: #37, #204–#208, #218 and #219. Prioritize their latest-build
 failures and passing verification before taking more work. Earlier routine
 cadence was five implementations between CI inspections; this explicit finish
 request now makes reconciliation of the owned backlog the active task. Never
-close another runner's issues. Last inspected run was 435.
+close another runner's issues. Latest build 440 (`44883291185`, test job
+`136783285259`) compiled with zero warnings/errors; 280 Core passed / 8 failed
+and 402 GUI passed / 17 failed. Fixes are being prepared for typed refusal tests,
+visual/semantic paste distinctions, generated-style profile lookup, unreadable
+CSS metadata scanning, synchronous dialog validation, auxiliary Compare content,
+continuous-Code caret/viewport coordination, font inspection and updated view
+contracts. No issue has been closed without green evidence.
 
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
