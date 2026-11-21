@@ -21,7 +21,9 @@ Revision text. Ctrl/Cmd+B, I and U also invoke the first three commands. A mixed
 selection gains the mark throughout; a fully marked selection loses it. The
 commands preserve other marks, links, IDs and author attributes, retain reverse
 selections, and use the same draft Undo history in Design, Code and Split.
-Formatting edits semantic `strong`, `em`, `u` and `s` marks and retains book CSS.
+Current implementation generates semantic `strong`, `em`, `u` and `s` marks and retains book CSS.
+The planned visual Bold/Italic default is `b`/`i` for more readable XHTML, while
+preserving author `strong`/`em` semantics; see [direct formatting below](#planned-direct-formatting-named-style-updates-and-optimization).
 Source selections must contain body text and complete XML character references.
 
 The paragraph Inspector shows computed author alignment, left/right and first-line
@@ -239,7 +241,8 @@ editor and Structure commands retain the element's original markup.
 
 ## Word-style named styles
 
-Home provides style previews, the full style selector, Modify and New. Select a
+The current Home ribbon provides style previews, the full style selector, Modify
+and New. Select a
 revision paragraph in Design or Code. Typography, colors, highlight, alignment,
 indentation and spacing have visual/CSS previews. Cancel leaves the book intact.
 A saved style has a stable class and one deterministic reusable CSS rule in a
@@ -257,6 +260,132 @@ Styles are validated transactions. Valid pending text drafts form a separate Und
 checkpoint; invalid/conflicting drafts block the transaction. Export retains
 actual style CSS. Dark paper and diff decorations remain view state. Copying text,
 Save and EPUB export never inject review marks into author markup.
+
+## Planned direct formatting, named-style updates and optimization
+
+This section records the desired authoring model and UI follow-ups; it is a
+**specification, not a claim of existing implementation**. See [ribbon
+reorganization](https://github.com/VasoliChatGPTOrg/BookProof/issues/217),
+[generated direct formatting](https://github.com/VasoliChatGPTOrg/BookProof/issues/218),
+[update style from selection](https://github.com/VasoliChatGPTOrg/BookProof/issues/219)
+and [style optimization](https://github.com/VasoliChatGPTOrg/BookProof/issues/220).
+
+### Separation of author styles and direct formatting
+
+Changing a selected font, size, line spacing, indentation, color, alignment,
+etc. in Design, Code or Split creates a **local override**. This must never
+change a shared named style until an explicit named-style update is invoked.
+Preserve three ownership domains: imported author CSS, reusable BookProof named
+styles and BookProof-generated direct-formatting overrides. The existing
+manifest-registered named-style sheet continues to own reusable style rules.
+Direct-formatting differences belong to a separate generated and
+manifest-registered override sheet (for example `bookproof-overrides.css`),
+created when needed. The ownership separation matters more than any particular
+physical filename, provided exported EPUBs retain the authoring semantics.
+
+Apply local character-range differences using generated `span` classes and
+paragraph-level differences using generated classes on paragraphs, headings
+and other supported elements. Avoid uncontrolled inline `style` attributes,
+new CSS classes for every click, and rewriting imported CSS. For example:
+
+```html
+<p class="body">Ovo je <span class="bp-d1">primer</span> teksta.</p>
+<p class="body bp-d2">Drugi pasus.</p>
+```
+
+```css
+.bp-d1 { font-family: Georgia, serif; font-size: 14pt; }
+.bp-d2 { text-align: justify; line-height: 1.5; }
+```
+
+The shared `.body` definition remains unchanged. Generated rule identities
+must be stable where possible and must not collide with imported names. Update
+EPUB manifest registrations and resource stylesheet links in every affected
+spine item; exports and reopened books must retain the same formatting.
+
+The author CSS cascade is not a simple three-layer priority stack. Generated
+direct overrides must account for selector specificity, order, inheritance,
+important declarations and pre-existing inline author styles. Do not
+indiscriminately attach `!important` to force results. Unsupported conflicts
+must remain diagnosable, and selection-level changes that cannot be expressed
+safely must not pretend to have applied. Author IDs, language, links, notes,
+page markers, arbitrary permitted attributes and unaffected source bytes
+remain intact. Review/diff decoration and reading/neutral display preferences
+remain non-author view state and must not enter the EPUB.
+
+### Visual bold/italic versus semantic emphasis
+
+Prefer short `<b>` and `<i>` elements for **newly authored visual** Bold and
+Italic operations in readable XHTML. `<strong>` and `<em>` have different
+semantic meanings and are not merely verbose synonyms. Retain existing
+semantic tags and provide separate operations where semantic importance or
+emphasis is actually intended; never silently normalize existing book markup
+from one form into the other. The previous Home Bold/Italic policy generated
+`strong`/`em`; its implementation and regressions must be revised explicitly,
+without changing other unrelated inline marks. Preserve correct mixed and
+reverse selections, existing links, IDs and shared draft Undo.
+
+### Update named style from selection
+
+The Styles ribbon and a named-style gallery item's context menu provide
+**Update [Style] to Match Selection**. The user may directly format a passage
+first, leaving other consumers of that style unaffected, and then explicitly
+promote chosen changes to a named style. This is distinct from **Apply Style**
+(apply the current definition) and **Modify Style** (edit its definition).
+
+Show the named-style target and the supported properties to be promoted,
+especially for mixed selections; do not copy every incidental computed CSS
+value into the shared definition. Apply the chosen delta to the reusable
+style rule, allowing all its consumers to inherit the change. Remove only
+those initiating selection overrides now made truly redundant, retaining
+unrelated local changes. Preserve the imported author rules, specificity,
+semantic element tags and styling of unaffected elements. This operation,
+including necessary cleanup, forms one atomic Undo/Redo transaction under
+existing draft validation/checkpoint rules, refreshes open views and persists
+through export/reopen.
+
+### Lazy local normalization and explicit Optimize Styles
+
+After a local edit or relevant draft commit, normalize only the affected
+generated markup/rules: reuse an equivalent safe class instead of minting a
+new one; remove stale/redundant generated overrides and empty wrappers; merge
+adjacent compatible spans where this does not cross semantic, link, language,
+ID, footnote or page-marker boundaries. Repeated changes such as
+Georgia → Arial → Georgia should not leave multiple unused generated rules.
+Do not scan or rewrite the whole EPUB on every selection-level operation.
+Declaration-text equality is not sufficient to prove effective CSS equivalence
+under inheritance and specificity.
+
+An explicit **Styles → Optimize Styles** command offers a preview, change
+counts, cancel, a single undoable transaction and Selection / Current XHTML /
+Entire EPUB scopes:
+
+1. **Conservative**: remove redundant or unused *generated* wrappers/classes
+   and equivalent local rules without altering effective styles or semantics.
+2. **Consolidate**: share generated formatting combinations across compatible
+   locations where cascade and semantics remain equivalent.
+3. **Refactor (suggestions)**: propose promoting common local patterns to
+   named styles, but only commit that restructuring after user approval.
+
+Skip and report cases whose visual and semantic equivalence cannot be
+established safely. Preserve unsupported author declarations and untouched
+resource bytes; verify large multi-spine books, high specificity, `!important`,
+inline author styles, Unicode, selection identity and Code/Design round-trips.
+
+### Styles ribbon and immediate formatting
+
+Keep Home focused on immediate selection-level editing, including compact
+Cut/Copy/Paste and a wider font-family selector (roughly 190–220 px where
+layout permits). Remove the redundant Home Find button while preserving
+Ctrl/Cmd+F for **document text search** and keeping top-row **command search**
+as a distinct action. Move the full style gallery, selector and named-style
+management into a dedicated **Styles** ribbon, with groups for Apply Style,
+Manage Styles (New, Modify, Duplicate, Delete, Update from selection and CSS
+editing) and **Book Themes** (collections of book typography/styles/palettes).
+Book themes affect authored EPUB content only when intentionally applied and
+are not the Light/Dark/System *application* theme or paper/reading preferences.
+Styles remain accessible through their gallery context menu and command search.
+Avoid interpreting a conceptual control sketch as a pixel-accurate layout.
 
 ## Find and replacement
 
