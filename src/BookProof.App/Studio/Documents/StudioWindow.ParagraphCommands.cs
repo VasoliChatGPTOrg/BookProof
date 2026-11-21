@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private const string ParagraphTagPrefix = "paragraph-tag:";
 
     /// <summary>The alignment commands and the CSS alignment each gives the selected paragraphs.</summary>
-    private static readonly ImmutableArray<( string Command, string Alignment )> AlignmentCommands = [ ( "align-left", "left" ), ( "align-center", "center" ), ( "justify", "justify" ) ];
+    private static readonly ImmutableArray<( string Command, string Alignment )> AlignmentCommands = [ ( "align-left", "left" ), ( "align-center", "center" ), ( "align-right", "right" ), ( "justify", "justify" ) ];
 
     private readonly ComboBox _paragraphTagChoice = new()
     {

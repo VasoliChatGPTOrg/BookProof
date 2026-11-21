@@ -319,6 +319,9 @@ public sealed partial class StudioWindow
         RegisterCharacterFormattingCommands();
         RegisterFontCommands();
         RegisterParagraphCommands();
+        RegisterFormatCommands();
+        RegisterCommandMenus();
+        RegisterClipboardCommands();
         RegisterTypographyCommands();
         RegisterListCommands();
         RegisterLinkCommands();

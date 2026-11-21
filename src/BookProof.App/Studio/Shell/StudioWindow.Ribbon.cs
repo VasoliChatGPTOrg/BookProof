@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
                 Classes = { "studio-ribbon-stack" },
                 Children =
                 {
-                    Row( FontFamilyChoice( "StudioFontFamily" ), FontSizeChoice( "StudioFontSize" ) ), InlineFormattingControls()
+                    Row( FontFamilyChoice( "StudioFontFamily" ), FontSizeChoice( "StudioFontSize" ) ), Row( InlineFormattingControls(), CharacterColorControls() )
                 }
             } ),
         Group( UiText.Paragraph,
@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
                         IconCommand( "align-center", UiText.Center, "align-center" ),
                         IconCommand( "justify", UiText.Justify, "justify" ),
                         IconCommand( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ) ),
-                    Row( ListEditingControls(), Cmd( "find", UiText.Find, "search" ) )
+                    Row( ListEditingControls(), ParagraphLayoutControls(), Cmd( "find", UiText.Find, "search" ) )
                 }
             } ),
         Group( UiText.TypographyGroup, TypographyControls() ),

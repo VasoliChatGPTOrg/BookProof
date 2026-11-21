@@ -79,7 +79,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     {
         var target = display.Inlines!;
         target.Clear();
-        var fonts = new InlineFonts( presentation, bookFaces, display, element );
+        var fonts = new InlineFonts( presentation, bookFaces, darkPaper, display, element );
         Append( element );
 
         void Append( INode node )
@@ -134,35 +134,45 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         return ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null, decorations );
     }
 
+    /// <summary>The family, size, color and highlight an inline element gives its text where they differ from its paragraph's.</summary>
+    private readonly record struct InlineFont( FontFamily? Family, double? Size, IBrush? Foreground, IBrush? Background );
+
     /// <summary>
-    /// The family and size that inline elements give their text where they differ from the paragraph's. Proofing typography and
-    /// a reading font override them as they override the paragraph's own; sizes scale with the paragraph's displayed size.
+    /// The family, size, color and highlight that inline elements give their text where they differ from the paragraph's. Proofing
+    /// typography overrides them all and a reading font the family, as they override the paragraph's own; dark paper keeps its ink
+    /// and paper; sizes scale with the paragraph's displayed size.
     /// </summary>
-    private sealed class InlineFonts( DocumentPresentation presentation, IReadOnlyDictionary<string, FontFamily>? bookFaces, SelectableTextBlock display, IElement block )
+    private sealed class InlineFonts( DocumentPresentation presentation, IReadOnlyDictionary<string, FontFamily>? bookFaces, bool darkPaper, SelectableTextBlock display, IElement block )
     {
-        private readonly Dictionary<IElement, ( FontFamily? Family, double? Size )> _elements = [];
+        private readonly Dictionary<IElement, InlineFont> _elements = [];
         private readonly string? _blockFamily = DesignDocument.ComputedValue( block, CssProperties.FontFamily );
         private readonly double _blockSize = StylePresentation.Length( DesignDocument.ComputedValue( block, CssProperties.FontSize ), StylePresentation.DefaultFontSize );
+        private readonly string? _blockColor = DesignDocument.ComputedValue( block, CssProperties.Color );
+        private readonly string? _blockBackground = DesignDocument.ComputedValue( block, CssProperties.BackgroundColor );
 
-        internal ( FontFamily? Family, double? Size ) Of( IText text )
+        internal InlineFont Of( IText text )
         {
             if ( presentation.Typography == DocumentTypography.Proofing || text.ParentElement is not { } parent || ReferenceEquals( parent, block ) )
-                return ( null, null );
+                return default;
             if ( _elements.TryGetValue( parent, out var font ) )
                 return font;
             var family = DesignDocument.ComputedValue( parent, CssProperties.FontFamily );
             var size = StylePresentation.Length( DesignDocument.ComputedValue( parent, CssProperties.FontSize ), _blockSize );
-            font = ( presentation.Font == ReadingFont.Book && family is not null && family != _blockFamily ? StylePresentation.Font( family, bookFaces ) : null,
-                size != _blockSize && _blockSize > 0 ? display.FontSize * size / _blockSize : null );
+            font = new( presentation.Font == ReadingFont.Book && family is not null && family != _blockFamily ? StylePresentation.Font( family, bookFaces ) : null,
+                size != _blockSize && _blockSize > 0 ? display.FontSize * size / _blockSize : null,
+                Differing( DesignDocument.ComputedValue( parent, CssProperties.Color ), _blockColor ),
+                Differing( DesignDocument.ComputedValue( parent, CssProperties.BackgroundColor ), _blockBackground ) );
             _elements[ parent ] = font;
             return font;
         }
+
+        private IBrush? Differing( string? value, string? paragraph ) => darkPaper || value is null || value == paragraph ? null : StylePresentation.ComputedBrush( value );
     }
 
     private void AddText( InlineCollection target,
         IText node,
         ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations ) typography,
-        ( FontFamily? Family, double? Size ) font,
+        InlineFont font,
         IReadOnlyDictionary<IText, int>? positions,
         TextDecorationCollection? inheritedDecorations )
     {
@@ -188,6 +198,14 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             if ( font.Size is { } size )
             {
                 run.FontSize = size;
+            }
+            if ( font.Foreground is { } foreground )
+            {
+                run.Foreground = foreground;
+            }
+            if ( font.Background is { } background )
+            {
+                run.Background = background;
             }
             if ( changed )
             {

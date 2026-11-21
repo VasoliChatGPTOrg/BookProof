@@ -90,11 +90,7 @@ internal sealed partial class GuiSuite
         Test( "Locked synchronization follows semantic caret and scrolling without replacing either current editor",
             () =>
         {
-            var studio = OpenBooks( NavigationBook(), NavigationBook() );
-            studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
-            Execute( studio, "view-code" );
-            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-            Execute( studio, "view-code", "sync-books", "sync-locked" );
+            var studio = OpenSecondChapterCode( "sync-locked" );
             var leader = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             var peer = studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ];
             var offset = leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ) + 5;

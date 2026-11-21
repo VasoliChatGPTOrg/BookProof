@@ -1146,11 +1146,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ParagraphFormatting.cs",
-    "tokens": 50,
-    "code": ". Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) ; var display = EditableDesignParagraph . DisplayOf ( paragraph . Value ) ! ; display . Focus ( ) ; display . SelectionStart = L ; display . SelectionEnd = L ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ParagraphFormatting.cs",
     "tokens": 41,
     "code": ") ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var"
   },
@@ -1158,21 +1153,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.ParagraphFormatting.cs",
     "tokens": 43,
     "code": "] . Editors [ L ] ; editor . CaretOffset = editor . Text . IndexOf ( L , StringComparison . Ordinal ) + L ; editor . TextArea . Focus ( ) ; CheckParagraphValues ( studio , L , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ParagraphFormatting.cs",
-    "tokens": 45,
-    "code": "( ) { Test ( L , ( ) => { var book = Sample ( L ) ; const string source = L ; Pump ( book . ReplaceDocumentSourceAsync ( L , source ) ) ; var studio = OpenRevision ( book ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ParagraphFormatting.cs",
-    "tokens": 50,
-    "code": ". Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) ; var display = EditableDesignParagraph . DisplayOf ( paragraph . Value ) ! ; display . Focus ( ) ; display . SelectionStart = L ; display . SelectionEnd = L ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ParagraphFormatting.cs",
-    "tokens": 40,
-    "code": ", L ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . TextArea . Focus ( ) ; editor . CaretOffset ="
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PasteEditing.cs",
@@ -1691,8 +1671,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 79,
-    "code": ", L ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . TextArea . Focus ( ) ; editor . CaretOffset = L ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; var"
+    "tokens": 42,
+    "code": ". CaretOffset = L ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
@@ -1878,11 +1858,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.TableEditing.cs",
     "tokens": 53,
     "code": "== L ) . Value == L ) ; Check ( GuiListElement ( xml , L ) . Name . LocalName == L && GuiListElement ( xml , L ) . Attribute ( L ) ?. Value == L ) ; Execute ( studio , L ) ; Check ( buffer . Draft"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.TextInspector.cs",
-    "tokens": 45,
-    "code": "( ) { Test ( L , ( ) => { var book = Sample ( L ) ; const string source = L ; Pump ( book . ReplaceDocumentSourceAsync ( L , source ) ) ; var studio = OpenRevision ( book ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ThemeAndPdf.cs",

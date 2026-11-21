@@ -176,9 +176,6 @@ internal static class StudioCommandCatalog
     /// rejects any other placement without a handler and requires removing an ID here once its feature registers one.
     /// </summary>
     internal static readonly ImmutableHashSet<string> PendingPlacements = [
-        "settings",
-        "cut",
-        "copy",
         "apply-style-choice",
         "semantic"
     ];

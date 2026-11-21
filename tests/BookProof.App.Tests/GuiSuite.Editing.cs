@@ -1,14 +1,8 @@
 internal sealed partial class GuiSuite
 {
     /// <summary>Supplied geometries kept for commands that are not implemented yet, with the design issue that will use each one.</summary>
-    private static readonly Dictionary<string, string> ReservedIcons = new( StringComparer.Ordinal )
-    {
-        [ "align-right" ] = "EPUB-04",
-        [ "line-spacing" ] = "EPUB-04",
-        [ "heading" ] = "EPUB-04",
-        [ "text-color" ] = "EPUB-04",
-        [ "highlight" ] = "EPUB-04",
-    };
+    /// <summary>Supplied icons that a feature reserves before it places them, by the feature that will; every icon is placed now.</summary>
+    private static readonly Dictionary<string, string> ReservedIcons = new( StringComparer.Ordinal );
 
     // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly.
     private static readonly System.Text.RegularExpressions.Regex PlacedIconSource = new(

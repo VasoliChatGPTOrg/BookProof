@@ -4806,4 +4806,67 @@ Revizija: {1}</value>
   <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
     <value>Neočekivana greška prekinula je „{0}”. Dijagnostički izveštaj nije mogao da bude sačuvan.</value>
   </data>
+  <data name="SettingsChoice" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Crna</value>
+  </data>
+  <data name="ColorDarkRed" xml:space="preserve">
+    <value>Tamnocrvena</value>
+  </data>
+  <data name="ColorDarkBlue" xml:space="preserve">
+    <value>Tamnoplava</value>
+  </data>
+  <data name="ColorDarkGreen" xml:space="preserve">
+    <value>Tamnozelena</value>
+  </data>
+  <data name="ColorGray" xml:space="preserve">
+    <value>Siva</value>
+  </data>
+  <data name="HighlightYellow" xml:space="preserve">
+    <value>Žuta</value>
+  </data>
+  <data name="HighlightGreen" xml:space="preserve">
+    <value>Zelena</value>
+  </data>
+  <data name="HighlightBlue" xml:space="preserve">
+    <value>Plava</value>
+  </data>
+  <data name="HighlightPink" xml:space="preserve">
+    <value>Ružičasta</value>
+  </data>
+  <data name="HighlightNone" xml:space="preserve">
+    <value>Bez isticanja</value>
+  </data>
+  <data name="LineSpacingSingle" xml:space="preserve">
+    <value>Jednostruki</value>
+  </data>
+  <data name="LineSpacingDouble" xml:space="preserve">
+    <value>Dvostruki</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Poravnaj desno</value>
+  </data>
+  <data name="Heading" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="HeadingLevel" xml:space="preserve">
+    <value>Naslov {0}</value>
+  </data>
+  <data name="LineSpacingApplied" xml:space="preserve">
+    <value>Prored izabranih pasusa je promenjen · Poništi ga vraća</value>
+  </data>
+  <data name="SelectTextToCopyOrCut" xml:space="preserve">
+    <value>Izaberite tekst u Kodu ili Dizajnu da biste ga kopirali ili isekli.</value>
+  </data>
+  <data name="OpenTheParagraphToCutText" xml:space="preserve">
+    <value>Otvorite pasus za uređivanje ili koristite Kod da biste isekli tekst.</value>
+  </data>
+  <data name="SelectionCut" xml:space="preserve">
+    <value>Izabrani tekst je isečen u klipbord.</value>
+  </data>
+  <data name="SelectionCopied" xml:space="preserve">
+    <value>Izabrani tekst je kopiran u klipbord.</value>
+  </data>
 </root>

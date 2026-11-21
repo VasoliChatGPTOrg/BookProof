@@ -4806,4 +4806,67 @@ Revision: {1}</value>
   <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
     <value>An unexpected error interrupted {0}. The diagnostic report could not be saved.</value>
   </data>
+  <data name="SettingsChoice" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="ColorDarkRed" xml:space="preserve">
+    <value>Dark red</value>
+  </data>
+  <data name="ColorDarkBlue" xml:space="preserve">
+    <value>Dark blue</value>
+  </data>
+  <data name="ColorDarkGreen" xml:space="preserve">
+    <value>Dark green</value>
+  </data>
+  <data name="ColorGray" xml:space="preserve">
+    <value>Gray</value>
+  </data>
+  <data name="HighlightYellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="HighlightGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="HighlightBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="HighlightPink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="HighlightNone" xml:space="preserve">
+    <value>No highlight</value>
+  </data>
+  <data name="LineSpacingSingle" xml:space="preserve">
+    <value>Single</value>
+  </data>
+  <data name="LineSpacingDouble" xml:space="preserve">
+    <value>Double</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Align right</value>
+  </data>
+  <data name="Heading" xml:space="preserve">
+    <value>Heading</value>
+  </data>
+  <data name="HeadingLevel" xml:space="preserve">
+    <value>Heading {0}</value>
+  </data>
+  <data name="LineSpacingApplied" xml:space="preserve">
+    <value>Changed the line spacing of the selected paragraphs · Undo restores it</value>
+  </data>
+  <data name="SelectTextToCopyOrCut" xml:space="preserve">
+    <value>Select text in Code or Design to copy or cut it.</value>
+  </data>
+  <data name="OpenTheParagraphToCutText" xml:space="preserve">
+    <value>Open the paragraph for editing, or use Code, to cut text.</value>
+  </data>
+  <data name="SelectionCut" xml:space="preserve">
+    <value>Cut the selected text to the clipboard.</value>
+  </data>
+  <data name="SelectionCopied" xml:space="preserve">
+    <value>Copied the selected text to the clipboard.</value>
+  </data>
 </root>

@@ -7,13 +7,7 @@ internal sealed partial class GuiSuite
         Test( "The sync control between compared panes syncs the other pane now and its hover lock switches locked and manual synchronization",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
-            studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
-            Execute( studio, "view-code" );
-            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-            Execute( studio, "view-code", "sync-books", "sync-manual" );
+            var studio = OpenSecondChapterCode( "sync-manual" );
             studio.UpdateLayout();
             var control = studio.EditorHost.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-divider-sync" ) );
             Check( control.Parent is Grid columns && columns.Classes.Contains( "studio-source-columns" ) && Grid.GetColumn( control ) == 1,

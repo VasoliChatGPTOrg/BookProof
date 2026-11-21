@@ -11,6 +11,10 @@ internal static partial class StylePresentation
     private const double MaximumPixels = 1000;
     private const double DefaultLineHeight = 1.5;
 
+    /// <summary>The computed CSS color form, rgb( r, g, b ) or rgba( r, g, b, a ).</summary>
+    [ GeneratedRegex( @"^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*(\d*\.?\d+)\s*)?\)$" ) ]
+    private static partial Regex CssRgb();
+
     [ GeneratedRegex( @"^(-?(?:\d+(?:\.\d+)?|\.\d+))(em|rem|pt|px|%)?$" ) ]
     private static partial Regex CssLength();
 
@@ -44,6 +48,17 @@ internal static partial class StylePresentation
         if ( value is { Length: 9 } && value[ 0 ] == '#' && uint.TryParse( value.AsSpan( 1 ), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgba ) )
             return new SolidColorBrush( Color.FromArgb( ( byte ) rgba, ( byte ) ( rgba >> 24 ), ( byte ) ( rgba >> 16 ), ( byte ) ( rgba >> 8 ) ) );
         return value is not null && Color.TryParse( value, out var color ) ? new SolidColorBrush( color ) : null;
+    }
+
+    /// <summary>A brush for a computed color, which AngleSharp writes as rgb() or rgba(); a fully transparent color paints nothing.</summary>
+    internal static IBrush? ComputedBrush( string? value ) => value is not null && CssRgb().Match( value ) is { Success: true } rgb ? RgbBrush( rgb ) : Brush( value );
+
+    /// <summary>A brush for a computed rgb() or rgba() color; a fully transparent color paints nothing.</summary>
+    private static IBrush? RgbBrush( Match rgb )
+    {
+        byte Channel( int group ) => ( byte ) Math.Clamp( int.Parse( rgb.Groups[ group ].Value, CultureInfo.InvariantCulture ), 0, byte.MaxValue );
+        var alpha = rgb.Groups[ 4 ].Success ? double.Parse( rgb.Groups[ 4 ].Value, CultureInfo.InvariantCulture ) : 1;
+        return alpha <= 0 ? null : new SolidColorBrush( Color.FromArgb( ( byte ) Math.Round( Math.Clamp( alpha, 0, 1 ) * byte.MaxValue ), Channel( 1 ), Channel( 2 ), Channel( 3 ) ) );
     }
 
     internal static TextAlignment Alignment( string? css ) => css switch

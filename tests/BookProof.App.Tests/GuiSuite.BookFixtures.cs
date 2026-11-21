@@ -19,6 +19,45 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>The sample revision with its book.xhtml replaced by <paramref name="source"/>, open in Edit.</summary>
+    private StudioWindow OpenRevisionSource( string source )
+    {
+        var book = Sample( "revision.epub" );
+        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
+        return OpenRevision( book );
+    }
+
+    /// <summary>Two navigation books with second.xhtml active in Code on both sides, synchronizing the books in <paramref name="mode"/>.</summary>
+    private StudioWindow OpenSecondChapterCode( string mode )
+    {
+        var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
+        Execute( studio, "view-code" );
+        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+        Execute( studio, "view-code", "sync-books", mode );
+        return studio;
+    }
+
+    /// <summary>Selects text of the Design paragraph with <paramref name="id"/> in its display.</summary>
+    private static EditableDesignParagraph SelectDesignText( StudioWindow studio, string id, int start, int end )
+    {
+        var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation location && location.ElementId == id ).Value;
+        paragraph.Display.Focus();
+        paragraph.Display.SelectionStart = start;
+        paragraph.Display.SelectionEnd = end;
+        Dispatcher.UIThread.RunJobs();
+        return paragraph;
+    }
+
+    /// <summary>Switches to Code and focuses the Revision editor of <paramref name="path"/>.</summary>
+    private static AvaloniaEdit.TextEditor FocusRevisionCode( StudioWindow studio, string path = "book.xhtml" )
+    {
+        Execute( studio, "view-code" );
+        var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+        editor.TextArea.Focus();
+        return editor;
+    }
+
     private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> OriginalBytes ) OpenNavigationBooks( string? screen = null )
     {
         var original = NavigationBook();

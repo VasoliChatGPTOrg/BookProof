@@ -245,7 +245,7 @@ public sealed partial class StudioWindow : Window
         search.Classes.Add( "studio-command-search" );
         search.HorizontalContentAlignment = HorizontalAlignment.Left;
         ToolTip.SetTip( search, UiText.Format( UiText.SearchCommandsWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );
-        Place( header, Row( search, IconCommand( "settings", UiText.Settings, "settings" ) ), 0, 3 );
+        Place( header, Row( search, SettingsCommand() ), 0, 3 );
         return header;
     }
 
@@ -462,10 +462,10 @@ public sealed partial class StudioWindow : Window
         fields.Children.Add( InspectorField( UiText.SelectedTextFont, Row( FontFamilyChoice( "StudioInspectorFontFamily" ), FontSizeChoice( "StudioInspectorFontSize" ) ) ) );
         fields.Children.Add( Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ) );
         fields.Children.Add( Cmd( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ) );
-        fields.Children.Add( InlineFormattingControls() );
+        fields.Children.Add( Row( InlineFormattingControls(), CharacterColorControls() ) );
         fields.Children.Add( ListEditingControls() );
         fields.Children.Add( TableEditingControls() );
-        fields.Children.Add( Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ) );
+        fields.Children.Add( Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ), ParagraphLayoutControls() ) );
         return fields;
     }
 
