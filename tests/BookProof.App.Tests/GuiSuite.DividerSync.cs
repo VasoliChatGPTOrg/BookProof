@@ -1,5 +1,3 @@
-using Avalonia.Controls.Primitives;
-
 internal sealed partial class GuiSuite
 {
     private void DividerSyncChecks()
@@ -9,12 +7,13 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenSecondChapterCode( "sync-manual" );
             studio.UpdateLayout();
-            var control = studio.EditorHost.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-divider-sync" ) );
-            Check( control.Parent is Grid columns && columns.Classes.Contains( "studio-source-columns" ) && Grid.GetColumn( control ) == 1,
-                "The sync control was not placed on the divider between the compared panes" );
-            var sync = control.Children.OfType<Button>().Single();
-            var locked = control.Children.OfType<ToggleButton>().Single();
-            Check( sync.IsEnabled && locked.IsChecked == false && !locked.IsVisible, "Manual synchronization did not show an enabled sync control with a hidden, unchecked lock" );
+            var control = studio.EditorHost.GetVisualDescendants().OfType<StackPanel>().Last( panel => panel.Classes.Contains( "studio-divider-sync" ) );
+            Check( control.Parent is Grid columns && columns.Classes.Contains( "studio-source-columns" ) && Grid.GetColumn( control ) == columns.ColumnDefinitions.Count - 2
+                && control.VerticalAlignment == Avalonia.Layout.VerticalAlignment.Top,
+                "The sync control was not placed at the top of the divider before the Revision pane" );
+            var sync = control.Children.OfType<Button>().Single( button => button.Classes.Contains( "studio-divider-sync-now" ) );
+            var locked = control.Children.OfType<Button>().Single( button => button.Classes.Contains( "studio-divider-sync-lock" ) );
+            Check( sync.IsEnabled && !locked.Classes.Contains( "locked" ) && !locked.IsVisible, "Manual synchronization did not show an enabled sync control with a hidden lock" );
 
             var leader = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             leader.TextArea.Focus();
@@ -25,10 +24,10 @@ internal sealed partial class GuiSuite
             Pump( studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5, "Sync now did not align the other pane: " + studio.GlobalStatus.Text );
 
-            locked.IsChecked = true;
+            locked.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );
-            Check( studio.State.EffectiveSyncMode == SynchronizationMode.Locked && locked.IsVisible, "The lock did not switch to locked synchronization or hid itself" );
-            locked.IsChecked = false;
+            Check( studio.State.EffectiveSyncMode == SynchronizationMode.Locked && locked.Classes.Contains( "locked" ) && locked.IsVisible, "The lock did not switch to locked synchronization or hid itself" );
+            locked.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );
             Check( studio.State.EffectiveSyncMode == SynchronizationMode.Manual, "The lock did not return to manual synchronization" );
             studio.CloseTestSession();
