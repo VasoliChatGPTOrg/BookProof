@@ -239,7 +239,7 @@ public sealed partial class StudioWindow
             value.Text = NoInspectorValue;
         }
         _paragraphTagControl.Text = NoInspectorValue;
-        ShowSelectionFont( _fontChoicesBook, null );
+        ShowSelectionCharacters( _fontChoicesBook, null, null );
 
         _paragraphStructureControl.Text = UiText.NoParagraphSelected;
         ClearDomStructure();
@@ -280,7 +280,7 @@ public sealed partial class StudioWindow
     /// <summary>Summarizes the paragraph's formatting and the inspected element's path, identity and computed CSS.</summary>
     private void ShowParagraphDetails( DesignDocument model, ParagraphSelection selection, IElement element, IElement inspected, bool named )
     {
-        var paragraphCount = UpdateParagraphFormatting( model, selection );
+        var paragraphCount = UpdateParagraphFormatting( model, selection, inspected );
         _paragraphSelectionControl.Text = paragraphCount > 1 ? UiText.Format( UiText.SelectedParagraphsSummary, selection.Side, paragraphCount ) : UiText.Format( UiText.SelectedParagraphSummary,
             selection.Side,
             selection.Index + 1,

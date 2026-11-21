@@ -25,4 +25,52 @@ internal sealed partial class CoreSuite
                 "The declared book fonts were wrong: " + string.Join( "; ", fonts ) );
         } );
     }
+
+    private async Task CharacterStyleChecks()
+    {
+        await Test( "A font class wraps each selected text run inside its marks, and replaces only the earlier font class of a span the selection covers exactly",
+            () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>Alpha <em>beta</em> gamma <span class='bp-font-old keep'>Word</span></p></body></html>";
+            bool Replaces( string token ) => token.StartsWith( "bp-font-", StringComparison.Ordinal );
+            var start = source.IndexOf( "pha", StringComparison.Ordinal );
+            var end = source.IndexOf( "beta", StringComparison.Ordinal ) + 2;
+            var wrapped = SourceInlineFormatting.ApplyClass( source, start, end, "bp-font-new", Replaces );
+            Check( wrapped.Text.Contains( "Al<span class=\"bp-font-new\">pha </span><em><span class=\"bp-font-new\">be</span>ta</em>", StringComparison.Ordinal )
+                && wrapped.Text[ wrapped.Anchor .. wrapped.Active ] == "pha </span><em><span class=\"bp-font-new\">be",
+                "The selected runs were not wrapped inside their marks: " + wrapped.Text );
+            var word = source.IndexOf( "Word", StringComparison.Ordinal );
+            var replaced = SourceInlineFormatting.ApplyClass( source, word + 4, word, "bp-font-new", Replaces );
+            Check( replaced.Text.Contains( "<span class='keep bp-font-new'>Word</span>", StringComparison.Ordinal ) && replaced.Text[ replaced.Active .. replaced.Anchor ] == "Word",
+                "The covered span did not take the new font class in place of the old one: " + replaced.Text );
+            return Task.CompletedTask;
+        } );
+
+        await Test( "Applying a font family to selected text adds its class rule to the BookProof stylesheet, links it, keeps it out of the paragraph styles and undoes as one step",
+            async () =>
+        {
+            var book = await ContentsBook( ContentsNavigation );
+            var session = new EditingSession( new ReviewProject
+            {
+                After = book
+            } );
+            var chapter = book.GetDocumentSource( "a.xhtml" );
+            var detail = chapter.IndexOf( "Detail", StringComparison.Ordinal );
+            var value = CharacterStyles.FamilyValue( "Proof Face" );
+            var style = CharacterStyles.For( CssProperties.FontFamily, value );
+            var result = await session.ApplyCharacterStyleAsync( new( "a.xhtml", chapter, detail, detail + 6 ), CssProperties.FontFamily, value );
+            var after = session.Project.After!;
+            var written = after.GetDocumentSource( "a.xhtml" );
+            var stylesheet = after.StylesheetPaths.Single( path => Book.Decode( after.Resources[ path ] ).Contains( style.Css, StringComparison.Ordinal ) );
+            Check( written == result.Text && written.Contains( $"<span class=\"{style.ClassName}\">Detail</span>", StringComparison.Ordinal ) && written[ result.Anchor .. result.Active ] == "Detail",
+                "The selected text did not take the font class: " + written );
+            Check( value == "\"Proof Face\"" && style.ClassName.StartsWith( "bp-font-proof-face-", StringComparison.Ordinal ) && style.Css.Contains( "font-family: \"Proof Face\";", StringComparison.Ordinal )
+                && Book.LocalStylesheetPaths( after.FindDocument( "a.xhtml" )!.Dom, "a.xhtml" ).Contains( stylesheet ),
+                "The font rule was not saved and linked: " + style.Css );
+            Check( BookStyles.Catalog( after ).All( named => named.ClassName != style.ClassName ), "A character style appeared among the paragraph styles" );
+            Check( CharacterStyles.For( CssProperties.FontSize, "14px" ).ClassName == "bp-size-14px", "A size class did not spell its value" );
+            await session.UndoAsync();
+            Check( session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter, "Undo did not restore the document" );
+        } );
+    }
 }

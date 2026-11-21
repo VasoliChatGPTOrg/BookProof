@@ -40,4 +40,65 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
     }
+
+    private void CharacterFontChecks()
+    {
+        Test( "Picking a font family and a size in the ribbon gives the Design selection managed classes, renders them inline, shows them as the selection's font and undoes each in one step",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            var book = Sample( "revision.epub" );
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Fonts</title></head><body><p id='p'>Zero <em>marked</em> tail</p></body></html>";
+            Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            Execute( studio, "view-design" );
+            var fonts = Find<ComboBox>( studio, "StudioFontFamily" );
+            var sizes = Find<ComboBox>( studio, "StudioFontSize" );
+            var paragraph = InlineParagraph( studio );
+            paragraph.Display.Focus();
+            paragraph.Display.SelectionStart = "Zero ".Length;
+            paragraph.Display.SelectionEnd = "Zero ".Length;
+            fonts.SelectedItem = new FontChoice( CssFontFamilies.Serif, FontSource.Generic );
+            Pump( studio.CommandTask );
+            Dispatcher.UIThread.RunJobs();
+            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && new[]
+            {
+                UiText.SelectTextForInlineFormatting, UiText.SelectARevisionParagraphInDesignOrCodeFirst
+            }.Contains( studio.GlobalStatus.Text ),
+                "A font pick without selected text changed the book or gave no reason: " + studio.GlobalStatus.Text );
+
+            paragraph = InlineParagraph( studio );
+            paragraph.Display.Focus();
+            paragraph.Display.SelectionStart = "Zero ".Length;
+            paragraph.Display.SelectionEnd = "Zero marked".Length;
+            fonts.SelectedItem = new FontChoice( CssFontFamilies.Monospace, FontSource.Generic );
+            Pump( studio.CommandTask );
+            Dispatcher.UIThread.RunJobs();
+            var after = studio.Session.Project.After!;
+            var written = after.GetDocumentSource( "book.xhtml" );
+            Check( written.Contains( "<em><span class=\"bp-font-monospace\">marked</span></em>", StringComparison.Ordinal )
+                && after.StylesheetPaths.Any( path => Book.Decode( after.Resources[ path ] ).Contains( ".bp-font-monospace {", StringComparison.Ordinal ) ),
+                "The font family was not applied as a managed class: " + written );
+            var marked = InlineParagraph( studio ).Display.Inlines!.OfType<Run>().Single( run => run.Text == "marked" );
+            Check( marked.FontFamily == StudioControls.Mono, "Design did not render the selected text in its new family" );
+            Check( fonts.SelectedItem is FontChoice { Family: CssFontFamilies.Monospace }, "The font choice did not show the selected text's family: " + fonts.SelectedItem );
+
+            sizes.SelectedItem = "24px";
+            Pump( studio.CommandTask );
+            Dispatcher.UIThread.RunJobs();
+            written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            var display = InlineParagraph( studio ).Display;
+            marked = display.Inlines!.OfType<Run>().Single( run => run.Text == "marked" );
+            Check( written.Contains( "<span class=\"bp-font-monospace bp-size-24px\">marked</span>", StringComparison.Ordinal ), "The size did not join the covered span's classes: " + written );
+            Check( Math.Abs( marked.FontSize - display.FontSize * 24 / 16 ) < .01 && Equals( sizes.SelectedItem, "24px" ),
+                $"The size was not rendered or shown: {marked.FontSize} in {display.FontSize}" );
+
+            Execute( studio, "undo" );
+            written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            Check( written.Contains( "bp-font-monospace", StringComparison.Ordinal ) && !written.Contains( "bp-size-24px", StringComparison.Ordinal ), "Undo did not remove only the size" );
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source, "Undo did not restore the document" );
+            studio.CloseTestSession();
+        } );
+    }
 }

@@ -4701,4 +4701,10 @@ Revision: {1}</value>
   <data name="MissingFontChoice" xml:space="preserve">
     <value>{0} — not installed</value>
   </data>
+  <data name="CharacterFormattingApplied" xml:space="preserve">
+    <value>Applied the font to the selected text in the revision.</value>
+  </data>
+  <data name="CharacterFormattingCouldNotBeApplied" xml:space="preserve">
+    <value>The font could not be applied: {0}</value>
+  </data>
 </root>

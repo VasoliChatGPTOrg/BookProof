@@ -1,6 +1,8 @@
+using System.Security;
+
 namespace BookProof.Core;
 
-/// <summary>Toggles semantic marks in exact text ranges without splitting links or duplicating element IDs.</summary>
+/// <summary>Toggles semantic marks and applies managed classes in exact text ranges without splitting links or duplicating element IDs.</summary>
 public static class SourceInlineFormatting
 {
     private sealed record InlineRange( int Start, int End, SourceTextRun[] Runs, SourceTextRun[] Selected );
@@ -45,6 +47,29 @@ public static class SourceInlineFormatting
         return result;
     }
 
+    /// <summary>
+    /// Gives the selected text one class. A span whose whole text the selection covers takes the class in place of the classes
+    /// <paramref name="replaces"/> accepts; any other selected text is wrapped in a new span with the class, inside its marks.
+    /// </summary>
+    public static SourceStructureResult ApplyClass( string source, int anchor, int active, string className, Func<string, bool> replaces, CancellationToken ct = default )
+    {
+        var range = ReadSelection( source, anchor, active, false, ct );
+        var changes = new List<SourceCleanupChange>();
+        if ( CoveredSpan( range ) is { } span )
+        {
+            ReplaceClasses( source, span, className, replaces, changes );
+        }
+        else
+        {
+            var attributes = " " + MarkupAttributes.Class + "=\"" + SecurityElement.Escape( className ) + "\"";
+            foreach ( var run in range.Selected )
+            {
+                Wrap( run, Math.Max( range.Start, run.Start ), Math.Min( range.End, run.End ), HtmlTags.Span, changes, attributes );
+            }
+        }
+        return Result( source, anchor, active, range, changes, ct );
+    }
+
     private static SourceStructureResult Change( string source, int anchor, int active, InlineFormat format, bool clear, CancellationToken ct )
     {
         var range = ReadSelection( source, anchor, active, false, ct );
@@ -61,6 +86,11 @@ public static class SourceInlineFormatting
                 Wrap( run, Math.Max( range.Start, run.Start ), Math.Min( range.End, run.End ), tag, changes );
             }
         }
+        return Result( source, anchor, active, range, changes, ct );
+    }
+
+    private static SourceStructureResult Result( string source, int anchor, int active, InlineRange range, List<SourceCleanupChange> changes, CancellationToken ct )
+    {
         var ordered = changes.OrderBy( change => change.Start ).ThenBy( change => change.Length );
         var preview = SourceCleanupPreview.Apply( source, ordered, ct );
         var mappedStart = preview.MapOffset( range.Start );
@@ -130,12 +160,35 @@ public static class SourceInlineFormatting
         changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, ErrorText.InlineFormattingChange ) );
     }
 
-    private static void Wrap( SourceTextRun run, int start, int end, string tag, List<SourceCleanupChange> changes )
+    /// <summary>The innermost XHTML span around the whole selection whose every nonblank text run lies inside the selection.</summary>
+    private static SourceElement? CoveredSpan( InlineRange range ) => range.Selected[ 0 ].Ancestors
+        .Where( element => element.Local == HtmlTags.Span && element.Namespace == XmlNamespaces.Xhtml && element.InBody )
+        .Where( span => range.Selected.All( run => run.Ancestors.Contains( span ) ) )
+        .Where( span => range.Runs.Where( run => run.Ancestors.Contains( span ) ).All( run => run.Start >= range.Start && run.End <= range.End ) )
+        .LastOrDefault();
+
+    private static void ReplaceClasses( string source, SourceElement span, string className, Func<string, bool> replaces, List<SourceCleanupChange> changes )
+    {
+        var written = span.Attributes.FirstOrDefault( attribute => attribute.Name == MarkupAttributes.Class );
+        if ( written is null )
+        {
+            var position = span.OpenEnd - ( span.Empty ? 2 : 1 );
+            changes.Add( new( position, 0, "", " " + MarkupAttributes.Class + "=\"" + SecurityElement.Escape( className ) + "\"", ErrorText.InlineFormattingChange ) );
+            return;
+        }
+        var tokens = written.Value
+            .Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries )
+            .Where( token => token != className && !replaces( token ) )
+            .Append( className );
+        changes.Add( new( written.ValueStart, written.ValueLength, source.Substring( written.ValueStart, written.ValueLength ), SecurityElement.Escape( string.Join( ' ', tokens ) ), ErrorText.InlineFormattingChange ) );
+    }
+
+    private static void Wrap( SourceTextRun run, int start, int end, string tag, List<SourceCleanupChange> changes, string attributes = "" )
     {
         if ( start >= end )
             return;
         var name = Qualified( run.Ancestors[ ^ 1 ].Name, tag );
-        changes.Add( new( start, 0, "", "<" + name + ">", ErrorText.InlineFormattingChange ) );
+        changes.Add( new( start, 0, "", "<" + name + attributes + ">", ErrorText.InlineFormattingChange ) );
         changes.Add( new( end, 0, "", "</" + name + ">", ErrorText.InlineFormattingChange ) );
     }
 

@@ -1064,4 +1064,7 @@ AFTER
   <data name="ReviewBatchIsStale" xml:space="preserve">
     <value>The approved review batch changed. Preview its current scope again.</value>
   </data>
+  <data name="TheTextChangedBeforeItsCharacterFormattingWasApplied" xml:space="preserve">
+    <value>The text changed before its character formatting was applied. Select it again.</value>
+  </data>
 </root>

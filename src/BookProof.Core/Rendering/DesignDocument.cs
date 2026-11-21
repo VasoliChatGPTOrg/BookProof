@@ -59,6 +59,9 @@ public sealed class DesignDocument : IDisposable
         .Where( e => !e.Ancestors<IElement>().Any( a => HtmlGrammar.DesignExcludedContainers.Contains( a.LocalName ) || a.HasAttribute( MarkupAttributes.Hidden ) ) )
         .ToList() ?? [];
 
+    /// <summary>One computed property of an element of a parsed document, or null when its style cannot be computed.</summary>
+    public static string? ComputedValue( IElement element, string property ) => CssEnvironment.ComputedStyle( element )?.GetPropertyValue( property );
+
     public IReadOnlyDictionary<string, string> Formatting( IElement element )
     {
         var css = CssEnvironment.ComputedStyle( element );

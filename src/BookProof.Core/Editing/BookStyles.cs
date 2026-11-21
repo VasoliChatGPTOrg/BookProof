@@ -89,7 +89,7 @@ public static class BookStyles
 
     public static IReadOnlyList<NamedStyle> Catalog( Book book )
     {
-        var managed = ReadCatalog( book );
+        var managed = ReadCatalog( book ).Where( style => !CharacterStyles.Owns( style ) ).ToList();
         var result = Defaults.Select( s => managed.FirstOrDefault( m => m.Id == s.Id ) ?? Copy( s ) ).ToList();
         result.AddRange( managed.Where( s => result.All( r => r.Id != s.Id ) ) );
         var classes = book.AllDocuments
@@ -252,6 +252,9 @@ public static class BookStyles
         }
         return path;
     }
+
+    /// <summary>The stylesheet that holds the named styles, or the path Save will create for it.</summary>
+    internal static string ManagedStylesheetPath( Book book ) => ReadManaged( book ).Path ?? NewPath( book );
 
     internal static void Apply( Book book, string path, int index, NamedStyle style )
     {

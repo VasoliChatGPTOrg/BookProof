@@ -1064,4 +1064,7 @@ POSLE
   <data name="ReviewBatchIsStale" xml:space="preserve">
     <value>Odobrena grupa pregleda se promenila. Ponovo pregledajte njen trenutni opseg.</value>
   </data>
+  <data name="TheTextChangedBeforeItsCharacterFormattingWasApplied" xml:space="preserve">
+    <value>Tekst se promenio pre nego što je primenjeno formatiranje znakova. Izaberite ga ponovo.</value>
+  </data>
 </root>

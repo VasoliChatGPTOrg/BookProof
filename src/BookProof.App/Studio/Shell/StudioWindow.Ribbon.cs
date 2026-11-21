@@ -67,11 +67,7 @@ public sealed partial class StudioWindow
             new StackPanel
             {
                 Classes = { "studio-ribbon-stack" },
-                Children =
-                {
-                    Row( FontFamilyChoice(), Choice( UiText.FontSize, "12", "14", "16" ) ),
-                    InlineFormattingControls()
-                }
+                Children = { Row( FontFamilyChoice(), FontSizeChoice() ), InlineFormattingControls() }
             } ),
         Group( UiText.Paragraph,
             new StackPanel

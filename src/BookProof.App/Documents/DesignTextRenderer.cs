@@ -78,13 +78,14 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     {
         var target = display.Inlines!;
         target.Clear();
+        var fonts = new InlineFonts( presentation, display, element );
         Append( element );
 
         void Append( INode node )
         {
             if ( node is IText text )
             {
-                AddText( target, text, InlineTypography( text, element ), positions, display.TextDecorations );
+                AddText( target, text, InlineTypography( text, element ), fonts.Of( text ), positions, display.TextDecorations );
                 return;
             }
             if ( node is IElement el )
@@ -132,8 +133,37 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         return ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null, decorations );
     }
 
-    private void AddText( InlineCollection target, IText node, ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations ) typography,
-        IReadOnlyDictionary<IText, int>? positions, TextDecorationCollection? inheritedDecorations )
+    /// <summary>
+    /// The family and size that inline elements give their text where they differ from the paragraph's. Proofing typography and
+    /// a reading font override them as they override the paragraph's own; sizes scale with the paragraph's displayed size.
+    /// </summary>
+    private sealed class InlineFonts( DocumentPresentation presentation, SelectableTextBlock display, IElement block )
+    {
+        private readonly Dictionary<IElement, ( FontFamily? Family, double? Size )> _elements = [];
+        private readonly string? _blockFamily = DesignDocument.ComputedValue( block, CssProperties.FontFamily );
+        private readonly double _blockSize = StylePresentation.Length( DesignDocument.ComputedValue( block, CssProperties.FontSize ), StylePresentation.DefaultFontSize );
+
+        internal ( FontFamily? Family, double? Size ) Of( IText text )
+        {
+            if ( presentation.Typography == DocumentTypography.Proofing || text.ParentElement is not { } parent || ReferenceEquals( parent, block ) )
+                return ( null, null );
+            if ( _elements.TryGetValue( parent, out var font ) )
+                return font;
+            var family = DesignDocument.ComputedValue( parent, CssProperties.FontFamily );
+            var size = StylePresentation.Length( DesignDocument.ComputedValue( parent, CssProperties.FontSize ), _blockSize );
+            font = ( presentation.Font == ReadingFont.Book && family is not null && family != _blockFamily ? StylePresentation.Font( family ) : null,
+                size != _blockSize && _blockSize > 0 ? display.FontSize * size / _blockSize : null );
+            _elements[ parent ] = font;
+            return font;
+        }
+    }
+
+    private void AddText( InlineCollection target,
+        IText node,
+        ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations ) typography,
+        ( FontFamily? Family, double? Size ) font,
+        IReadOnlyDictionary<IText, int>? positions,
+        TextDecorationCollection? inheritedDecorations )
     {
         var text = node.Data;
         if ( text.Length == 0 )
@@ -149,6 +179,14 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             if ( typography.Slant is { } slant )
             {
                 run.FontStyle = slant;
+            }
+            if ( font.Family is { } family )
+            {
+                run.FontFamily = family;
+            }
+            if ( font.Size is { } size )
+            {
+                run.FontSize = size;
             }
             if ( changed )
             {

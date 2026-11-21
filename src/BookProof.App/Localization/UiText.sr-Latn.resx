@@ -4701,4 +4701,10 @@ Revizija: {1}</value>
   <data name="MissingFontChoice" xml:space="preserve">
     <value>{0} — nije instaliran</value>
   </data>
+  <data name="CharacterFormattingApplied" xml:space="preserve">
+    <value>Font je primenjen na izabrani tekst u reviziji.</value>
+  </data>
+  <data name="CharacterFormattingCouldNotBeApplied" xml:space="preserve">
+    <value>Font nije mogao da se primeni: {0}</value>
+  </data>
 </root>

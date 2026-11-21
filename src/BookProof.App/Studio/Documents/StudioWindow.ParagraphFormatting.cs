@@ -1,11 +1,15 @@
+using AngleSharp.Dom;
+
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private int UpdateParagraphFormatting( DesignDocument model, ParagraphSelection selection )
+    private int UpdateParagraphFormatting( DesignDocument model, ParagraphSelection selection, IElement inspected )
     {
         var formatting = ParagraphFormatting.Read( model, State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
-        ShowSelectionFont( Session.BookFor( selection.Side ), formatting.Count == 0 ? null : formatting.Values[ CssProperties.FontFamily ] );
+        var characters = formatting.Count == 1 ? model.Formatting( inspected ) : null;
+        string? Shown( string property ) => characters is not null ? characters.GetValueOrDefault( property ) : formatting.Count > 1 && formatting.Values[ property ] is { Mixed: false } value ? value.Value : null;
+        ShowSelectionCharacters( Session.BookFor( selection.Side ), Shown( CssProperties.FontFamily ), Shown( CssProperties.FontSize ) );
         foreach ( var ( property, control ) in _paragraphFormattingControls )
         {
             if ( formatting.Count == 0 )
