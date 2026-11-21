@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is { ElementId: "target-paragraph", TextOffset: 2 } );
             var original = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position;
             leader.CaretOffset = leader.Text.IndexOf( "Paragraph 10", StringComparison.Ordinal );
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position == original, "Manual caret movement repositioned the peer" );
             var path = Path.Combine( temp, "manual-sync.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
@@ -103,21 +103,21 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( leader.TextArea.Focus(), "The revealed Code resource could not receive keyboard focus" );
             leader.CaretOffset = offset;
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5,
-                $"{studio.GlobalStatus.Text}; leader={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position}; peer={studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position}; reading={studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision )}" );
+                $"{studio.GlobalStatus.Text}; leader={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position}; peer={studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position}; reading={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}; task={studio.SynchronizationTask.Status}" );
             Check( leader.IsKeyboardFocusWithin && peer.CaretOffset == offset && ReferenceEquals( peer, studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ] ) );
             ScrollSource( leader, leader.TextArea.TextView.DefaultLineHeight * 25 );
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( SourceScrollY( leader ) > 0 && SourceScrollY( peer ) > 0 && Math.Abs( SourceScrollY( peer ) - SourceScrollY( leader ) ) < 2,
                 $"Locked source scrolling failed: leader={SourceScrollY( leader )}, peer={SourceScrollY( peer )}; native={leader.VerticalOffset}/{peer.VerticalOffset}; reading={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}/{studio.State.ViewFor( BookSide.Original, "second.xhtml" ).CodeReading}; {studio.GlobalStatus.Text}" );
             Execute( studio, "sync-manual" );
             var y = SourceScrollY( peer );
             ScrollSource( leader, 0 );
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( Math.Abs( SourceScrollY( peer ) - y ) < 2 );
             studio.CloseTestSession();
         } );
@@ -203,7 +203,7 @@ internal sealed partial class GuiSuite
                 scroll.Offset = new( 0, leader.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y + leader.Bounds.Height * .3 );
                 studio.UpdateLayout();
                 Dispatcher.UIThread.RunJobs();
-                Pump( studio.SynchronizationTask );
+                Pump( () => studio.SynchronizationTask );
                 var reading = studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Reading!;
                 var peer = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Reading;
                 Check( peer is not null && peer.Location.BlockIndex == reading.Location.BlockIndex && Math.Abs( peer.Fraction - reading.Fraction ) < .01, studio.GlobalStatus.Text! );
@@ -220,15 +220,15 @@ internal sealed partial class GuiSuite
             var before = studio.State.ViewFor( BookSide.Original, "original.html" ).Position;
             var pdfBytes = studio.Session.Project.PdfContent;
             Execute( studio, "pdf-previous" );
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.Session.Project.PdfPage == 1 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position is { BlockIndex: 1 },
                 $"{studio.GlobalStatus.Text}; PDF={studio.Session.Project.PdfPage}; position={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position}" );
             Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position == before && original.GetVisualAncestors().Any() );
             Execute( studio, "sync-manual", "pdf-next" );
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 1, "Manual PDF navigation moved a peer" );
             KeyStroke( studio, Key.J, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.J, "J" );
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 2 && studio.State.PdfFocused, studio.GlobalStatus.Text! );
             Check( studio.Commands[ "sync-manual" ].OfType<MenuItem>().Single().IsChecked && studio.Commands[ "sync-pdf-revision" ].OfType<MenuItem>().Single().IsChecked );
             Check( pdfBytes.SequenceEqual( studio.Session.Project.PdfContent ) && !studio.Session.HasDrafts );

@@ -2105,19 +2105,9 @@
     "code": ") ; var package = Book . ReadXml ( book . Resources [ book . PackagePath ! ] ) ; var ns = package . Root ! . Name . Namespace ; package . Descendants ( ns + L ) . Single ( ) . Add ( new System . Xml . Linq . XElement ( ns + L , new System . Xml . Linq . XAttribute ( L , L ) , new System . Xml . Linq . XAttribute ( L , L ) , new System . Xml . Linq . XAttribute ( L , L ) ) ) ; package . Descendants ( ns + L ) . Single ( ) . Add ( new System . Xml . Linq . XElement ( ns + L , new System . Xml . Linq . XAttribute ( L , L ) ) ) ; book . Resources [ book . PackagePath ! ] = [ .. System . Text . Encoding . UTF8 . GetBytes ( package . ToString ( ) ) ] ;"
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.cs",
-    "tokens": 91,
-    "code": "static void Pump ( Task task ) { var watch = System . Diagnostics . Stopwatch . StartNew ( ) ; while ( ! task . IsCompleted && watch . Elapsed < TimeSpan . FromSeconds ( L ) ) { Dispatcher . UIThread . RunJobs ( ) ; Thread . Sleep ( L ) ; } if ( ! task . IsCompleted ) { throw new TimeoutException ( L ) ; } task . GetAwaiter ( ) . GetResult ( ) ; Dispatcher . UIThread . RunJobs ( ) ; }"
-  },
-  {
     "path": "tests/BookProof.App.Tests/WorkspaceCapture.cs",
     "tokens": 43,
     "code": "var point = paragraph . TranslatePoint ( new Point ( L , L ) , studio ) ! . Value ; studio . MouseDown ( point , MouseButton . Left ) ; studio . MouseUp ( point , MouseButton . Left ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/WorkspaceCapture.cs",
-    "tokens": 91,
-    "code": "static void Pump ( Task task ) { var watch = System . Diagnostics . Stopwatch . StartNew ( ) ; while ( ! task . IsCompleted && watch . Elapsed < TimeSpan . FromSeconds ( L ) ) { Dispatcher . UIThread . RunJobs ( ) ; Thread . Sleep ( L ) ; } if ( ! task . IsCompleted ) { throw new TimeoutException ( L ) ; } task . GetAwaiter ( ) . GetResult ( ) ; Dispatcher . UIThread . RunJobs ( ) ; }"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Attributes.cs",

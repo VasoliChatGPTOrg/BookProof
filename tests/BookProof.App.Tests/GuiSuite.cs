@@ -352,21 +352,25 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
-    static void Pump( Task task )
+    static void Pump( Task task ) => Pump( () => task );
+
+    static void Pump( Func<Task> currentTask )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        while ( !task.IsCompleted && watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
+        while ( watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
         {
             Dispatcher.UIThread.RunJobs();
+            var task = currentTask();
+            if ( task.IsCompleted )
+            {
+                task.GetAwaiter().GetResult();
+                Dispatcher.UIThread.RunJobs();
+                if ( ReferenceEquals( task, currentTask() ) )
+                    return;
+            }
             Thread.Sleep( 1 );
         }
-        if ( !task.IsCompleted )
-        {
-            throw new TimeoutException( "UI task did not complete" );
-        }
-
-        task.GetAwaiter().GetResult();
-        Dispatcher.UIThread.RunJobs();
+        throw new TimeoutException( "UI task did not complete" );
     }
 
     void Settle( StudioWindow studio )
@@ -374,7 +378,7 @@ internal sealed partial class GuiSuite : IDisposable
         Dispatcher.UIThread.RunJobs();
         Pump( studio.CommandTask );
         Pump( studio.PreviewUpdateTask );
-        Pump( studio.SynchronizationTask );
+        Pump( () => studio.SynchronizationTask );
         PumpPosition( studio );
         Dispatcher.UIThread.RunJobs();
     }
