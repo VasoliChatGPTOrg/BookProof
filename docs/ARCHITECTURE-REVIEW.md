@@ -16,14 +16,14 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 ## Measurements
 
-| Application metric | Original `9c505b3` | Baseline `5c2a070` | Current `ba91227` |
+| Application metric | Original `9c505b3` | Baseline `5c2a070` | Verified `cc2f257` |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 229,956 | 224,056 |
-| C# syntax tokens | 159,342 | 194,044 | 187,846 |
-| Nonblank source/data lines | 10,537 | 30,946 | 30,280 |
-| Tokens per nonblank line | 15.42 | 7.43 | 7.40 |
-| 95th percentile tokens per code line | 46 | 23 | 24 |
-| Code lines above 40 tokens | 769 | 170 | 177 |
+| Syntax tokens | 162,485 | 229,956 | 383,757 |
+| C# syntax tokens | 159,342 | 194,044 | 295,660 |
+| Nonblank source/data lines | 10,537 | 30,946 | 51,472 |
+| Tokens per nonblank line | 15.42 | 7.43 | 7.46 |
+| 95th percentile tokens per code line | 46 | 23 | 25 |
+| Code lines above 40 tokens | 769 | 170 | 235 |
 
 Syntax tokens are a signal for repetition, not a size target: features may
 add code, and a change reduces repetition when a recurring pattern gets one
@@ -33,12 +33,24 @@ scope never count. The test job reports the measurement against `5c2a070`;
 committed source counts, including RESX/JSON and checked-in generated files,
 while build output in `obj` does not and its generator does. The
 [repetition-measurement skill](../.agents/skills/repetition-measurement/SKILL.md)
-explains how to read it. From `7cecd3a` to `ba91227` the count grew by 680
+explains how to read it. In the earlier `7cecd3a` to `ba91227` range, the count grew by 680
 tokens (0.3%) with p95 tokens per line unchanged: the styled-property
 generator, startup checks for repeated IDs and shortcuts, the snapshot owner
 and the clone check add behavior, and the removed accessors, clones and
 repeated condition chains offset most of it.
 [CLEANUP.md](CLEANUP.md)
+
+[Run 445](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44889460397/job/136802120991)
+verifies REVIEW-10 (#37), TD-19 through TD-22 (#204–#207), whole-book Compare
+(#208), direct formatting (#218) and named-style promotion (#219) at `cc2f257`.
+The range from verified `5372c0d` grows application syntax tokens by 20,434 and
+nonblank lines by 2,589; p95 stays 25. This is feature growth, not a reduction.
+Isolated TD-20 removes a layout policy copy (11 tokens / six nonblank lines).
+Isolated TD-22 reduces tests by 3,150 tokens / 197 nonblank lines, with `src`
+unchanged. Current tests measure 266,490 tokens / 25,601 nonblank lines, density
+10.4094 and p95 31. The clone lists now contain four source regions / 206 tokens
+and 585 test regions / 35,452 tokens. Later shrinkage also reflects changed test
+contracts and is not all structural reduction.
 
 ## Established owners
 

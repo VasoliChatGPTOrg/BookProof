@@ -2,18 +2,18 @@
 
 | Item | Current state |
 |---|---|
-| Features | 175 of 192 design tasks are closed with verification evidence. Checkpoints 161 and 171 are reconciled; the next checkpoint is 181. GitHub owns stable IDs, area labels and completion evidence. |
-| Verified source | `5372c0d5ba225c3c5a5be890ea1b3b681e51bf7f` |
+| Features | 188 of 196 design issues are closed in GitHub. Checkpoints 161 and 171 are recorded; run 445 reconciles the owned results at checkpoint 181. The next checkpoint is 191. GitHub owns stable IDs, area labels and completion evidence. |
+| Verified source | `cc2f257811a22cd520e06d1f616d3ff23a25b017` |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
-| Tests | 258 Core and 393 GUI checks, four packaging checks, 43 CI policy checks, formatting and the clone check passed in run 415 |
-| Repetition signals | Run 415 application scope: 363,323 syntax tokens, 48,883 nonblank lines, 7.43 tokens per nonblank line and p95 25 tokens per line. Baseline `5c2a070`: 229,956 tokens, 30,946 nonblank lines and p95 23. This feature/localization range grew 58.00% in tokens and 17,937 nonblank lines. Four existing clones retain 206 tokens; no new blocks. |
+| Tests | 288 Core and 419 GUI checks, four packaging checks, 47 CI policy checks, formatting and both clone checks passed in run 445 |
+| Repetition signals | Run 445 application scope: 383,757 syntax tokens, 51,472 nonblank lines, density 7.4556 and p95 25. Baseline `5c2a070`: 229,956 tokens / 30,946 nonblank lines / p95 23; the feature range grows by 66.88% in tokens and 20,526 nonblank lines. Tests: 266,490 tokens / 25,601 nonblank lines / density 10.4094 / p95 31. Four source regions retain 206 clone tokens; the separate shrink-only test list has 585 regions / 35,452 tokens. |
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
-| Distribution | The isolated Windows x64 single-file EXE passed `--verify-distribution` on the Windows guest at `f51757a`. |
+| Distribution | All seven packages and four archive checksums are published as 0.3.0.445. The isolated Windows x64 single-file EXE passed `--verify-distribution` in run 445. |
 | Earlier CI evidence | [Run 44631463637](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44631463637) passed build, formatter, Core, GUI, packaging, CI policy and clone checks for `698359b`, and its seven packages went to the published [BookProof 0.3.0.303](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.303) release. Run 296 had its release draft refused once with HTTP 403 "Resource not accessible by integration", so delivery is recorded per run. [Run 44538790765](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44538790765) passed build, formatter, Core, GUI, packaging and CI policy tests on the Linux guest for `913b084`, the first green commit after the package update; its seven packages went straight to the published [BookProof 0.3.0.253](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.253) release. [Run 44460148398](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44460148398) passed build, Core, GUI, packaging and CI policy tests on the Linux guest for `f31aefd`. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
-| Current verification | [Run 415, test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44825343055/job/136596874747) passed all checks for `5372c0d`. All seven packages and four archive checksums are published in [BookProof 0.3.0.415](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.415), including the [Windows x64 EXE](https://github.com/VasoliChatGPTOrg/BookProof/releases/download/build-0.3.0.415/BookProof-0.3.0.415-win-x64.exe). |
-| Current authoring batch | #218 (`74f19d1`) adds isolated direct formatting with nine Core/four GUI regressions; #219 adds explicit named-style promotion with six Core/three GUI regressions. Verification is pending. TD-19 (#204) adds centralized command failure/crash handling and three GUI regressions. The latest user request prioritizes fixing and finishing the eight claimed issues (#37, #204–#208, #218, #219) before taking more work. |
-| Feature batch | EDIT-13/15/16/17 (#24–#27), DIFF-08 (#30), DIFF-11 (#31), REVIEW-05 (#34) and REVIEW-08 (#35) are closed with their passing test jobs. REVIEW-10 (#37, eight Core/three GUI regressions) is implemented by `VasoliChatGPT` and awaits verification. The user requests five issue implementations between CI checks, then only the latest build and its fixes. Other runner ownership remains recorded on each issue. |
+| Current verification | [Run 445, test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44889460397/job/136802120991) passed all checks for `cc2f257`. All eight owned issues are closed with that descendant evidence. [BookProof 0.3.0.445](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.445) publishes all seven packages and four checksums, including the [Windows x64 EXE](https://github.com/VasoliChatGPTOrg/BookProof/releases/download/build-0.3.0.445/BookProof-0.3.0.445-win-x64.exe). |
+| Current authoring batch | #218 (`74f19d1`) isolates direct formatting from named styles; #219 (`c13e97b`) explicitly promotes selected properties with safe cleanup. #204 (`2a32c41`) centralizes command failures and crash reports. Together with #37 and #205–#208, all eight are verified and closed in run 445. No open issue remains assigned to `VasoliChatGPT`. |
+| Feature batch | REVIEW-10 (#37) retains stable review decisions across unrelated edits and invalidates changed content. #208 presents whole books in Compare while Edit retains resource tabs. Their new and existing regressions pass in run 445, including caret/focus/editor identity and strict viewport alignment. Other runner ownership remains on each issue. |
 | Accessibility batch | THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with run 368 evidence. THEME-06 (#53) is assigned to `VasoliClaude`; its remaining Text inspector command geometry depends on EPUB-04 (#40). |
 | Quality review | The [monthly quality workflow](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44808175054) passed for checkpoints 161/171. The open [November review](https://github.com/VasoliChatGPTOrg/BookProof/issues/202) remains the checklist for the broader audit. |
 
@@ -79,3 +79,10 @@ check. Technical debt is tracked in the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200); see also the
 [architecture review](../ARCHITECTURE-REVIEW.md) and
 [runner handoff](../RUNNER-HANDOFF.md).
+
+TD-19, TD-20, TD-21 and TD-22 are resolved with run 445 evidence: one command
+failure policy reports unexpected failures, Linked Split has one axis constructor,
+restore/source/search phases have explicit owners, and recurring GUI arrangements
+share fixtures. The clone check covers source and tests separately, with lists
+that may only shrink. Isolated TD-22 keeps all named cases and assertions and
+leaves application source unchanged.
