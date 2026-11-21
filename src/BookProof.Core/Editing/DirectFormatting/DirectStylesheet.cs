@@ -177,7 +177,7 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
 
     private static DirectStyleCatalog Normalize( DirectStyleCatalog value, string path )
     {
-        if ( !Regex.IsMatch( value.Namespace ?? "", "^bp-d-[0-9a-f]{8}-$", RegexOptions.CultureInvariant ) || value.NextClassId < 1 || value.Styles.IsDefault ||
+        if ( value.Namespace is not { } classNamespace || !Regex.IsMatch( classNamespace, "^bp-d-[0-9a-f]{8}-$", RegexOptions.CultureInvariant ) || value.NextClassId < 1 || value.Styles.IsDefault ||
             value.Styles.Any( style => style is null || string.IsNullOrEmpty( style.ClassName ) || style.Properties is null ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetDamaged, path ) );
@@ -188,8 +188,8 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
             Properties = DirectFormatting.ValidateProperties( style.Properties )
         } ).OrderBy( style => style.ClassName, StringComparer.Ordinal ).ToImmutableArray();
         if ( styles.Select( style => style.ClassName ).Distinct( StringComparer.Ordinal ).Count() != styles.Length || styles.Any( style =>
-            !style.ClassName.StartsWith( value.Namespace, StringComparison.Ordinal ) || style.Properties.Count == 0 ||
-            !int.TryParse( style.ClassName[ value.Namespace.Length .. ], NumberStyles.None, CultureInfo.InvariantCulture, out var id ) || id < 1 || id >= value.NextClassId ) )
+            !style.ClassName.StartsWith( classNamespace, StringComparison.Ordinal ) || style.Properties.Count == 0 ||
+            !int.TryParse( style.ClassName[ classNamespace.Length .. ], NumberStyles.None, CultureInfo.InvariantCulture, out var id ) || id < 1 || id >= value.NextClassId ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetDamaged, path ) );
         }
