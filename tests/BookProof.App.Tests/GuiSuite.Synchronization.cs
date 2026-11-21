@@ -111,7 +111,8 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
             Pump( studio.SynchronizationTask );
-            Check( SourceScrollY( leader ) > 0 && SourceScrollY( peer ) > 0 && Math.Abs( SourceScrollY( peer ) - SourceScrollY( leader ) ) < 2, "Locked source scrolling failed" );
+            Check( SourceScrollY( leader ) > 0 && SourceScrollY( peer ) > 0 && Math.Abs( SourceScrollY( peer ) - SourceScrollY( leader ) ) < 2,
+                $"Locked source scrolling failed: leader={SourceScrollY( leader )}, peer={SourceScrollY( peer )}; native={leader.VerticalOffset}/{peer.VerticalOffset}; reading={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}/{studio.State.ViewFor( BookSide.Original, "second.xhtml" ).CodeReading}; {studio.GlobalStatus.Text}" );
             Execute( studio, "sync-manual" );
             var y = SourceScrollY( peer );
             ScrollSource( leader, 0 );

@@ -167,10 +167,8 @@ internal sealed class BookPaneViews
             ScrollNativeCode( editor, horizontal, y );
             return;
         }
-        if ( horizontal is not null )
-        {
-            ScrollNativeCode( editor, x: 0 );
-        }
+        // The outer viewport owns this document position; retaining a native Y offset would add it a second time.
+        ScrollNativeCode( editor, x: horizontal is not null ? 0 : null, y: 0 );
         scroll.Offset = new( horizontal ?? scroll.Offset.X, ( editor.TranslatePoint( default, surface )?.Y ?? 0 ) + y );
     }
 

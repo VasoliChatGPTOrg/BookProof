@@ -74,11 +74,13 @@ There are eight: #37, #204–#208, #218 and #219. Prioritize their latest-build
 failures and passing verification before taking more work. Earlier routine
 cadence was five implementations between CI inspections; this explicit finish
 request now makes reconciliation of the owned backlog the active task. Never
-close another runner's issues. Latest build 442 (`44886498470`, test job
-`136793026363`) compiled with zero warnings/errors; all 288 Core checks and
-418 of 419 GUI checks passed. The remaining locked Code synchronization fixture
-must reveal the second resource in the continuous viewport before requesting
-keyboard focus; it retains the semantic caret, peer, scroll and focus assertions.
+close another runner's issues. Latest build 443 (`44887476972`, test job
+`136796074125`) compiled with zero warnings/errors; all 288 Core checks and
+418 of 419 GUI checks passed. Revealing the resource stabilized caret focus.
+The remaining strict scroll check exposes the native Code Y offset being added
+to an outer viewport position. `BookPaneViews.ScrollCodeLine` now resets native
+Y before placing that document line in the composite viewport. Pixel equality,
+semantic positions, focus and manual-mode retention assertions remain intact.
 All eight owned issues remain open pending a fully passing test job and release.
 
 
