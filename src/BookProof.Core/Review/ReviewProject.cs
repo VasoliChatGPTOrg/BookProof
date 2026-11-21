@@ -106,7 +106,7 @@ public sealed partial class ReviewProject
         init => _profile = value;
     }
 
-    /// <summary>Fingerprints of reviewed changes. EditingSession owns changes because transactions clear or restore them.</summary>
+    /// <summary>Stable baseline/content fingerprints. EditingSession retains only decisions matching the committed comparison.</summary>
     public ImmutableHashSet<string> Reviewed
     {
         get => _reviewed;

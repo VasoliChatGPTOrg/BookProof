@@ -33,6 +33,8 @@ public sealed partial class EditingSession
         var revision = BookRevision.Capture( after );
         var buffered = Buffers.Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline, Modified: b.Modified ) ).ToArray();
         var before = Capture( after, ct );
+        var decisions = CaptureReviewDecisions( ct );
+        var reviewInputs = decisions.Inputs;
         var modified = buffered.Where( b => b.Modified ).ToArray();
         foreach ( var buffer in modified )
         {
@@ -54,7 +56,8 @@ public sealed partial class EditingSession
             }
 
             // Valid drafts form a separate checkpoint so Undo retains preceding source edits.
-            var checkpoint = modified.Length == 0 ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), before.Reviewed );
+            var draftDecisions = modified.Length == 0 ? null : await reviewInputs.PrepareAsync( staged, ct ).ConfigureAwait( false );
+            var checkpoint = draftDecisions is null ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), [ .. draftDecisions.Reviewed ] );
             staged = await edit( staged, ct ).ConfigureAwait( false );
             foreach ( var document in staged.AllDocuments.Where( d => d.Dirty ) )
             {
@@ -62,11 +65,12 @@ public sealed partial class EditingSession
             }
 
             var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
-            return ( Book: committed, Checkpoint: checkpoint );
+            return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ), Checkpoint: checkpoint );
         },
             ct );
         ct.ThrowIfCancellationRequested();
-        if ( !revision.MatchesCurrent( Project.After ) || version != ChangeVersion || Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
+        if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion ||
+            Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
         {
             throw new InvalidOperationException( staleMessage );
         }
@@ -76,21 +80,14 @@ public sealed partial class EditingSession
             _history.Push( before );
         }
 
-        _history.Push( prepared.Checkpoint );
-        Project.ReplaceBook( BookSide.Revision, prepared.Book );
-        Touch();
-        if ( modified.Length > 0 )
-        {
-            Project.ReplaceReviewed( [] );
-        }
-
-        AcceptBuffers( () =>
+        CommitRevision( prepared.Checkpoint,
+            prepared.Revision,
+            () =>
         {
             foreach ( var buffer in modified )
             {
-                buffer.Buffer.Accept( prepared.Book.GetResourceSource( buffer.Buffer.Path ) );
+                buffer.Buffer.Accept( prepared.Revision.Book.GetResourceSource( buffer.Buffer.Path ) );
             }
         } );
-        RefreshCleanBuffers();
     }
 }

@@ -107,6 +107,7 @@ internal sealed partial class GuiSuite : IDisposable
         ChangeTypeChecks();
         ReviewActionChecks();
         ReviewBatchChecks();
+        ReviewDecisionChecks();
         SourceComparisonChecks();
         MergeDirectionChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );

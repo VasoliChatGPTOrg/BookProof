@@ -30,22 +30,22 @@ public sealed partial class EditingSession
         var after = Project.After;
         if ( previous.ReviewFlags.Length > 0 )
         {
-            RestoreReviewFlags( previous, after, redo, ct );
+            await RestoreReviewFlagsAsync( previous, after, redo, ct );
             return;
         }
 
         var version = ChangeVersion;
         var revision = BookRevision.Capture( after );
-        var staged = await previous.Book.RestoreAsync( ct );
+        var decisions = CaptureReviewDecisions( ct, previous.Reviewed );
+        var inputs = decisions.Inputs;
+        var book = previous.Book;
+        var staged = await Task.Run( () => RestoreReviewedHistoryAsync( book, inputs, ct ), ct );
         ct.ThrowIfCancellationRequested();
-        if ( !revision.MatchesCurrent( Project.After ) || version != ChangeVersion || HasDrafts )
-        {
-            throw new InvalidOperationException( ErrorText.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
-        }
+        RequireCurrentHistory( revision, version, decisions );
 
         _history.Move( Capture( after, ct ), redo );
-        Project.ReplaceBook( BookSide.Revision, staged );
-        Project.ReplaceReviewed( previous.Reviewed );
+        Project.ReplaceBook( BookSide.Revision, staged.Book );
+        Project.ReplaceReviewed( staged.Reviewed );
         Touch();
         RefreshCleanBuffers();
     }
@@ -59,28 +59,51 @@ public sealed partial class EditingSession
         internal ImmutableArray<ReviewFlag> ReviewFlags { get; init; } = [];
     }
 
-    private void RestoreReviewFlags( Snapshot previous, Book after, bool redo, CancellationToken ct )
+    private async Task RestoreReviewFlagsAsync( Snapshot previous, Book after, bool redo, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
         var current = Project.Reviewed;
         var inverse = previous.ReviewFlags.Select( flag => new ReviewFlag( flag.Fingerprint, current.Contains( flag.Fingerprint ) ) ).ToImmutableArray();
-        _history.Move( Capture( after, ct ) with
-        {
-            ReviewFlags = inverse
-        }, redo );
         foreach ( var flag in previous.ReviewFlags )
         {
             current = flag.Reviewed ? current.Add( flag.Fingerprint ) : current.Remove( flag.Fingerprint );
         }
 
-        if ( !current.SetEquals( Project.Reviewed ) )
+        var version = ChangeVersion;
+        var revision = BookRevision.Capture( after );
+        var decisions = CaptureReviewDecisions( ct, current );
+        var inputs = decisions.Inputs;
+        var snapshot = Capture( after, ct );
+        var book = snapshot.Book;
+        var retained = current.Count == 0 ? current : ( await Task.Run( () => RestoreReviewedHistoryAsync( book, inputs, ct ), ct ) ).Reviewed;
+        ct.ThrowIfCancellationRequested();
+        RequireCurrentHistory( revision, version, decisions );
+        _history.Move( snapshot with
         {
-            Project.ReplaceReviewed( current );
+            ReviewFlags = inverse
+        }, redo );
+        if ( !retained.SetEquals( Project.Reviewed ) )
+        {
+            Project.ReplaceReviewed( retained );
             Touch();
         }
         else
         {
             Changed?.Invoke( this, EventArgs.Empty );
+        }
+    }
+
+    private static async Task<PreparedRevision> RestoreReviewedHistoryAsync( BookSnapshot book, ReviewDecisionInputs inputs, CancellationToken ct )
+    {
+        var restored = await book.RestoreAsync( ct ).ConfigureAwait( false );
+        return await inputs.PrepareAsync( restored, ct ).ConfigureAwait( false );
+    }
+
+    private void RequireCurrentHistory( BookRevision revision, long version, ReviewDecisionContext decisions )
+    {
+        if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion || HasDrafts )
+        {
+            throw new InvalidOperationException( ErrorText.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
         }
     }
 

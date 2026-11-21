@@ -8,29 +8,29 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-Source `56a7814833f56661578d428aaf2784587e1078b1` passed the strict Release build,
-formatting, 251 Core and 388 GUI checks, four packaging checks, 43 CI policy checks
+Source `5372c0d5ba225c3c5a5be890ea1b3b681e51bf7f` passed the strict Release build,
+formatting, 258 Core and 393 GUI checks, four packaging checks, 43 CI policy checks
 and the clone check in
-[run 414](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44819592942/job/136582762539).
-All seven packages and four archive checksums are published as 0.3.0.414.
-Checkpoints 161 and 171 are reconciled; 174 design issues are closed and the next
+[run 415](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44825343055/job/136596874747).
+All seven packages and four archive checksums are published as 0.3.0.415.
+Checkpoints 161 and 171 are reconciled; 175 design issues are closed and the next
 checkpoint is 181. `VasoliChatGPT` closed EDIT-13/15/16/17 (#24–#27) with run 395,
-DIFF-08 (#30) with run 411, DIFF-11 (#31) with run 413 and REVIEW-05 (#34) with run 414.
+DIFF-08 (#30) with run 411, DIFF-11 (#31) with run 413, REVIEW-05 (#34) with run 414 and REVIEW-08 (#35) with run 415.
 
-REVIEW-08 (#35, assigned to `VasoliChatGPT`) adds explicit selected-file and visible
-queue batch previews, per-file/new/already-reviewed/excluded counts, immutable
-target validation and one decision-only Undo/Redo entry. History restores only the
-batch flags, retains later outside decisions and never reloads either book.
-Pending source drafts remain untouched; an unapplied correction field must be
-resolved before batch approval. Decision payloads also consume the history byte
-budget. Seven Core and five GUI regressions await GitHub verification.
-The shared dialog content-grid owner removes the repeated evidence/batch layout;
-clone counts stay at four blocks / 206 tokens.
+REVIEW-08 (#35) passed seven new Core and five new GUI regressions in run 415;
+its seven packages and four archive checksums are published. REVIEW-10 (#37,
+assigned to `VasoliChatGPT`) now stages matching review decisions with content,
+retains unchanged baseline/content identities across edits and file renames,
+and invalidates obsolete identities conservatively. History revalidates decisions
+against the current Original and comparison scope. Current analysis reconciles
+imported or externally changed decisions; drafts never become committed evidence.
+Eight Core and three GUI regressions await GitHub verification.
 
-Terminal GitHub authentication returns HTTP 401; the connected GitHub plugin
-remains authenticated. Publication uses its Git data API
-with a leased fast-forward update to main. Do not expose or reuse the rejected
-terminal token. Other runners own closure of their assigned issues.
+The user now requests at least five completed issue implementations between CI
+checks. After the fifth, inspect only the latest build, fix its reported failures,
+push and start the next five. Do not wait for builds or take another runner's issue.
+Terminal Git transport works again after the environment restart. Earlier API
+publication used a leased fast-forward; preserve the shared main history.
 
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
@@ -53,9 +53,9 @@ checklist of what to inspect on the first day of every month; run it by hand at
 a ten-feature checkpoint. The
 [architecture review](ARCHITECTURE-REVIEW.md#established-owners) lists the owner
 of each recurring pattern.
-[BookProof 0.3.0.414](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.414)
+[BookProof 0.3.0.415](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.415)
 is the last confirmed complete publication, with seven packages and four archive
-checksums for `56a7814`. Check
+checksums for `5372c0d`. Check
 tests and the final release job separately for each new source commit.
 The monthly quality workflow was dispatched for this checkpoint in
 [run 44808175054](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44808175054).

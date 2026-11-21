@@ -61,6 +61,7 @@ public sealed partial class StudioWindow
         var previousOriginal = _analysis.ComparedOriginal;
         if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
+        _analysis.ReconcileReviewDecisions( session );
         if ( captureLocations )
         {
             CaptureWorkspaceReading();

@@ -51,6 +51,7 @@ internal sealed partial class CoreSuite
         await ChangeClassification();
         await ReviewActions();
         await ReviewBatches();
+        await ReviewDecisions();
         await SplitComparison();
         await NavigationAndValidation();
         await SourceTransforms();
