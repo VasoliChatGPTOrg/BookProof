@@ -13,8 +13,8 @@ internal sealed partial class CoreSuite
             var sanitized = ClipboardSanitizer.Prepare( new( "native text", html ), PasteMode.SupportedFormatting, new() );
             var xml = PasteXml( sanitized.Xhtml );
             Check( sanitized.HasFormatting && sanitized.Text.Contains( "Bold italic", StringComparison.Ordinal ) );
-            Check( xml.Descendants().Single( element => element.Name.LocalName == "strong" ).Value == "Bold" );
-            Check( xml.Descendants().Single( element => element.Name.LocalName == "em" ).Value == "italic" );
+            Check( xml.Descendants().Single( element => element.Name.LocalName == "b" ).Value == "Bold" );
+            Check( xml.Descendants().Single( element => element.Name.LocalName == "i" ).Value == "italic" );
             var links = xml.Descendants().Where( element => element.Name.LocalName == "a" ).ToArray();
             Check( links.Length == 1 && links[ 0 ].Attribute( "href" )?.Value == "https://example.org/?a=1&b=2" );
             Check( xml.Descendants().Attributes().All( attribute => attribute.IsNamespaceDeclaration || attribute.Name.LocalName == "href" ) );

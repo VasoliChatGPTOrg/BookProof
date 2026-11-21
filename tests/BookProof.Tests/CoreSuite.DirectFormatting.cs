@@ -61,7 +61,7 @@ internal sealed partial class CoreSuite
         => Check( DirectValue( book, selector, property ) == expected, message );
 
     private static bool HasUnapprovedClass( Book book, ValidationProfile profile, string? value = null ) => EditConformance.Findings( book, profile ).Profile.Keys
-        .Any( finding => finding.Rule == "UnapprovedClass" && ( value is null || finding.Value == value ) );
+        .Any( finding => finding.Rule == "UnapprovedClass" && ( value is null || finding.Value == "." + value ) );
 
     private async Task DirectFormattingChecks()
     {

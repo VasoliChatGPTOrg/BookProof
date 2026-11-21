@@ -278,6 +278,11 @@ public sealed partial class StudioWindow
         var view = State.ViewFor( selection.Side, selection.Path );
         var location = view.Position;
         var inspectedOffset = location is null ? null : location.SourceOffset ?? model.SourceOffsetAtLocation( location, view.Selection?.Direction == SelectionDirection.Forward );
+        if ( view.Selection is { } range && range.Anchor != range.Active &&
+            model.SourceOffsetAtLocation( range.Anchor ) is { } anchor && model.SourceOffsetAtLocation( range.Active ) is { } active )
+        {
+            inspectedOffset = Math.Min( anchor, active );
+        }
         var inspected = inspectedOffset is { } offset ? model.ElementAtSourceOffset( offset ) : null;
         return inspected is null || inspected != element && !inspected.Ancestors<IElement>().Contains( element ) ? element : inspected;
     }

@@ -75,7 +75,7 @@ internal sealed partial class CoreSuite
             session.UpdateDraft( buffer, result.Text );
             Check( buffer.Error is null && buffer.Modified && book.GetDocumentSource( buffer.Path ) == source );
             var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
-            Check( xml.Descendants( XName.Get( "strong", "http://www.w3.org/1999/xhtml" ) ).Count() == 2 );
+            Check( xml.Descendants( XName.Get( "b", "http://www.w3.org/1999/xhtml" ) ).Count() == 2 );
             Check( result.Text.Contains( "<!-- exact -->", StringComparison.Ordinal ) );
             Check( session.UndoDraft( buffer ) && buffer.Draft == source );
             Check( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
@@ -84,9 +84,9 @@ internal sealed partial class CoreSuite
             Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
             Check( !Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" ),
                 "An XHTML namespace prefix changed the allowed element name" );
-            var foreign = result.Text.Replace( "<h:strong", "<h:strong xmlns:h='urn:foreign'", StringComparison.Ordinal );
+            var foreign = result.Text.Replace( "<h:b", "<h:b xmlns:h='urn:foreign'", StringComparison.Ordinal );
             await reloaded.ReplaceDocumentSourceAsync( buffer.Path, foreign );
-            Check( Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" && row.Value == "<h:strong>" ),
+            Check( Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" && row.Value == "<h:b>" ),
                 "A foreign namespace borrowed the XHTML profile permission" );
         } );
 

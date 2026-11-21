@@ -12,6 +12,7 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
     private const string StylesheetStem = "Styles/bookproof-overrides";
     private const string ClassNamespacePrefix = "bp-d-";
     private const int NamespaceIdLength = 8;
+    private static readonly byte[] HeaderBytes = Encoding.UTF8.GetBytes( Header );
 
     internal string Path { get; } = path;
     internal DirectStyleCatalog Catalog { get; private set; } = catalog;
@@ -144,9 +145,10 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
         foreach ( var path in book.StylesheetPaths )
         {
             ct.ThrowIfCancellationRequested();
-            var css = Book.Decode( book.Resources[ path ] );
-            if ( !css.StartsWith( Header, StringComparison.Ordinal ) )
+            var bytes = book.Resources[ path ];
+            if ( !bytes.AsSpan().StartsWith( HeaderBytes ) )
                 continue;
+            var css = Book.Decode( bytes );
             var end = css.IndexOf( "\n*/", Header.Length, StringComparison.Ordinal );
             if ( end < 0 )
             {
