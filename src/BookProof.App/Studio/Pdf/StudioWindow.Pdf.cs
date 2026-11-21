@@ -284,6 +284,7 @@ public sealed partial class StudioWindow
             return;
         var page = Math.Clamp( Session.Project.PdfPage, 1, _scan.PageCount );
         using var display = _pdfDisplayOperation.Begin();
+        using var report = Work.Begin( WorkKind.RenderingPdf, UiText.WorkRenderingPdf, _pdfDisplayOperation.Cancel );
         bool Current() => display.IsCurrent && !_pdfRetired && bytes == Session.Project.PdfContent;
         var night = State.PdfView.NightColors;
         MoveLivePdfToPage( page );

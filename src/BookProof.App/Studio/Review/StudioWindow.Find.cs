@@ -81,6 +81,7 @@ public sealed partial class StudioWindow
     private async Task RunFindAsync( LatestOperation.Ticket operation )
     {
         using var lifetime = operation;
+        using var report = Work.Begin( WorkKind.Searching, UiText.WorkSearching, CancelFind );
         var ct = operation.Token;
         try
         {

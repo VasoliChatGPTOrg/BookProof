@@ -4728,4 +4728,28 @@ Revision: {1}</value>
   <data name="ParagraphChangeCouldNotBeApplied" xml:space="preserve">
     <value>The paragraph change could not be applied: {0}</value>
   </data>
+  <data name="CancelRunningWork" xml:space="preserve">
+    <value>Cancel the running operations</value>
+  </data>
+  <data name="RunningWorkCanceled" xml:space="preserve">
+    <value>Canceled the running operations · the workspace keeps the results it shows</value>
+  </data>
+  <data name="WorkWithOthers" xml:space="preserve">
+    <value>{0} (+{1})</value>
+  </data>
+  <data name="WorkOpening" xml:space="preserve">
+    <value>Opening…</value>
+  </data>
+  <data name="WorkRefreshing" xml:space="preserve">
+    <value>Comparing and laying out…</value>
+  </data>
+  <data name="WorkValidating" xml:space="preserve">
+    <value>Validating…</value>
+  </data>
+  <data name="WorkRenderingPdf" xml:space="preserve">
+    <value>Rendering the PDF page…</value>
+  </data>
+  <data name="WorkSearching" xml:space="preserve">
+    <value>Searching…</value>
+  </data>
 </root>

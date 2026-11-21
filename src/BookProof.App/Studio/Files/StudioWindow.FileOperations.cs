@@ -6,8 +6,11 @@ public sealed partial class StudioWindow
 {
     private readonly LatestOperation _inputReplacement = new();
 
-    private Task ReplaceInputAsync( Func<LatestOperation.Ticket, Task> replace )
-        => _closed ? Task.CompletedTask : _inputReplacement.RunAsync( replace );
+    private Task ReplaceInputAsync( Func<LatestOperation.Ticket, Task> replace ) => _closed ? Task.CompletedTask : _inputReplacement.RunAsync( async request =>
+    {
+        using var report = Work.Begin( WorkKind.Opening, UiText.WorkOpening, _inputReplacement.Cancel );
+        await replace( request );
+    } );
 
     private EditingSession? _observedSession;
     private readonly InputGate _inputGate = new();

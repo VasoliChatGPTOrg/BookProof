@@ -45,7 +45,11 @@ public sealed partial class StudioWindow
     private readonly LatestOperation _reviewRefresh = new();
 
     internal Task RefreshLiveAsync( bool captureLocations = true )
-        => _closed ? Task.CompletedTask : _reviewRefresh.RunAsync( work => RefreshWorkspaceAsync( captureLocations, work ) );
+        => _closed ? Task.CompletedTask : _reviewRefresh.RunAsync( async work =>
+        {
+            using var report = Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, _reviewRefresh.Cancel );
+            await RefreshWorkspaceAsync( captureLocations, work );
+        } );
 
     private async Task RefreshWorkspaceAsync( bool captureLocations, LatestOperation.Ticket work )
     {

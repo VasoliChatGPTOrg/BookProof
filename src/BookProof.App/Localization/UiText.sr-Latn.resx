@@ -4728,4 +4728,28 @@ Revizija: {1}</value>
   <data name="ParagraphChangeCouldNotBeApplied" xml:space="preserve">
     <value>Izmena pasusa nije mogla da se primeni: {0}</value>
   </data>
+  <data name="CancelRunningWork" xml:space="preserve">
+    <value>Otkaži operacije u toku</value>
+  </data>
+  <data name="RunningWorkCanceled" xml:space="preserve">
+    <value>Operacije u toku su otkazane · radni prostor zadržava prikazane rezultate</value>
+  </data>
+  <data name="WorkWithOthers" xml:space="preserve">
+    <value>{0} (+{1})</value>
+  </data>
+  <data name="WorkOpening" xml:space="preserve">
+    <value>Otvaranje…</value>
+  </data>
+  <data name="WorkRefreshing" xml:space="preserve">
+    <value>Poređenje i raspoređivanje…</value>
+  </data>
+  <data name="WorkValidating" xml:space="preserve">
+    <value>Validacija…</value>
+  </data>
+  <data name="WorkRenderingPdf" xml:space="preserve">
+    <value>Prikaz PDF strane…</value>
+  </data>
+  <data name="WorkSearching" xml:space="preserve">
+    <value>Pretraga…</value>
+  </data>
 </root>

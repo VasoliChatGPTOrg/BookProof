@@ -213,7 +213,7 @@ public sealed partial class StudioWindow : Window
         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
         Place( status,
-            Row( localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus = Named( "StudioAppearanceStatus", Text( UiText.Light ) ), Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
+            Row( WorkStatus(), localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus = Named( "StudioAppearanceStatus", Text( UiText.Light ) ), Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
             0,
             1 );
         return status;

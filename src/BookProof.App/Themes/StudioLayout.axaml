@@ -211,6 +211,7 @@
       <x:Double x:Key="Studio.Layout.Status.ValidationMaxWidth">220</x:Double>
       <Thickness x:Key="Studio.Layout.Status.ValidationPadding">4,0</Thickness>
       <x:Double x:Key="Studio.Layout.Status.ZoomWidth">90</x:Double>
+      <x:Double x:Key="Studio.Layout.Status.ProgressWidth">72</x:Double>
       <CornerRadius x:Key="Studio.Layout.Title.BrandRadius">4</CornerRadius>
       <x:Double x:Key="Studio.Layout.Title.BrandSize">26</x:Double>
       <x:Double x:Key="Studio.Layout.Title.ColumnGap">8</x:Double>
@@ -577,6 +578,13 @@
   </Style>
   <Style Selector="Window.studio Grid.studio-status-messages">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
+  </Style>
+  <Style Selector="Window.studio ProgressBar.studio-status-progress">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Status.ProgressWidth}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-status-work">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
   </Style>
   <Style Selector="Window.studio Slider.studio-status-zoom">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Status.ZoomWidth}" />
