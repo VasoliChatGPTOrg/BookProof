@@ -78,6 +78,7 @@ owner. Open technical debt is tracked in the
 | Linked Split axis | `LinkedSplitLayout.CreateAxis` creates typed row or column definitions through the selected Avalonia length/minimum properties. One resize handler owns proportional minimums, and disposal detaches both resize and ratio observation | TD-20 |
 | Restore and source-reading phases | `DocumentViewRestore` owns location, selection and reading normalization; `DesignDocument.BlockContaining` owns element-to-block lookup. CSS references split scanning from value parsing, and `SourceXml` splits traversal, opening elements and attributes | TD-21 |
 | Search input boundary | `SearchInputCapture` owns live source/draft capture and emits immutable inputs and resource snapshots. `DocumentSearch` owns asynchronous matching and result assembly; workers do not read the captured live-book result map | TD-21 |
+| GUI test arrangements | `GuiSuite.BookFixtures` owns loaded book pairs, single Revision workspaces, the LinkBook caret in either editor and project-manifest rewrites. Named cases retain every assertion and choose their own actions | TD-22 |
 | Dialog content grids | `StudioDialog.DialogContentGrid` owns the themed heading/list/action grid shared by evidence and batch previews | REVIEW-08 |
 | Native clipboard lifetime | Injected `IWorkspaceClipboard` captures one disposable transfer; paste dialogs and workers use immutable `ClipboardContent` and stale-context guards | EDIT-11 |
 | Resource manifest registration | `BookAssets` registers styles and images, shares relative reference rules and retains existing identities | EDIT-07 |
@@ -91,13 +92,23 @@ owner. Open technical debt is tracked in the
 | Search preparation and comparison projection | `SourceSearch.Prepare` and `ComparisonEngine.Project` | `808e592` |
 
 The **Check duplicated code blocks** step runs `scripts/check_clones.py`. It
-fails when a run of at least 40 syntax tokens in `src` occurs in two places,
-with identifiers compared exactly and literals as placeholders, and when a
-clone listed in `scripts/clone-allowlist.json` disappears or shrinks without
-the list being updated. The listed pairs are the shared optional parameters of
+checks `src` and `tests` independently for runs of at least 40 syntax tokens,
+with identifiers compared exactly and literals as placeholders. Existing entries
+live in `scripts/clone-allowlist.json` and `scripts/test-clone-allowlist.json`;
+removed or shrunk entries must be recorded with `--write`. The listed source pairs are the shared optional parameters of
 the raw and rendered search entry points, which keep one public call shape,
 and the CSS declarations of the default body and heading styles, which are
-data. A clone recorded with `--accept-new` gets a row here with its reason.
+data. A source clone recorded with `--accept-new` gets a row here with its reason;
+that option cannot add test clones.
+
+TD-22 establishes the test list after consolidating 149 repeated workspace
+arrangements, four caret preparations and four project JSON rewrites. It retains
+592 legacy regions / 36,108 tokens from existing fixture and assertion contracts,
+down from 645 / 41,332 before the refactor. These named regression scenarios stay
+intact; remaining repetitions are reduced incrementally, and the list may only
+shrink. New test cases must use the shared fixtures or give repeated behavior an
+owner. The test-only change preserves every existing `Test` invocation and `Check`
+argument, and adds four CI policy checks for scope isolation and shrink-only rules.
 
 Command placements keep their own labels because the ribbon, inspector and
 placeholders name the same command differently, and command IDs stay stable

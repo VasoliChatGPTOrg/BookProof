@@ -29,9 +29,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var requested = Application.Current!.RequestedThemeVariant;
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 foreach ( var mode in new[] { "mode-edit", "mode-compare" } )
@@ -57,9 +55,7 @@ internal sealed partial class GuiSuite
         Test( "Dialogs, floating tools, PDF 3-way, menus, tooltips and pointer and pressed states keep contrast in every theme, and differences and the caret stay readable",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ), "edit" );
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "contrast.pdf" ) );
             Execute( studio, "layout-pdf", "tool:float:find" );

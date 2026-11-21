@@ -9,9 +9,7 @@ internal sealed partial class GuiSuite
         Test( "Tab reaches the header, ribbon, documents and status in reading order with a visible focus indicator, and Ctrl+Tab leaves Code",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             Execute( studio, "mode-edit", "view-code" );
             studio.UpdateLayout();
             var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-status" ) );
@@ -71,8 +69,7 @@ internal sealed partial class GuiSuite
         Test( "Document tabs switch with the command key and Page Up or Page Down, ribbon tabs with arrow keys, and ribbon menus open and close from the keyboard",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             studio.UpdateLayout();
             IInputElement? Focused() => studio.FocusManager?.GetFocusedElement();

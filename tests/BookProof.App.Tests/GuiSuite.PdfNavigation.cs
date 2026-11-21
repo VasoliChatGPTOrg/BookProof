@@ -56,8 +56,7 @@ internal sealed partial class GuiSuite
         Test( "Position status follows reading separately from the caret and never describes invalid Code as a known page",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "current-html" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-code" );
@@ -666,8 +665,7 @@ internal sealed partial class GuiSuite
                 return value;
             } ).GetAwaiter().GetResult();
             var bytes = Snapshot( book );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             foreach ( var editor in new[] { "view-design", "view-code", "view-split" } )
             {
                 foreach ( var scope in new[] { "current-html", "entire-epub" } )
@@ -760,8 +758,7 @@ internal sealed partial class GuiSuite
         Test( "Whole-book source selection and invalid typing remain inside one explained resource boundary",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code", "entire-epub" );
             var first = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var second = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -781,8 +778,7 @@ internal sealed partial class GuiSuite
         Test( "Split immediately labels invalid and updating previews without letting stale Design overwrite Code",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-split" );
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var original = source.Text;

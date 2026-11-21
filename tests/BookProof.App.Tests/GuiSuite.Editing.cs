@@ -95,8 +95,7 @@ internal sealed partial class GuiSuite
         Test( "Stacked Split resizes vertically and persists Code appearance without changing the shared draft",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             code.Text = code.Text.Replace( "OCR error", "Stacked draft" );
@@ -132,9 +131,7 @@ internal sealed partial class GuiSuite
         {
             var ( original, revision ) = ReviewBooks();
             var bytes = Snapshot( original );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            var studio = OpenBooks( original, revision );
             Execute( studio, "sync-manual", "view-code" );
             var list = Find<ListBox>( studio, "StudioChanges" );
             Check( list.ItemCount == 2 );
@@ -175,9 +172,7 @@ internal sealed partial class GuiSuite
         {
             var ( original, revision ) = ReviewBooks();
             var bytes = Snapshot( original );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            var studio = OpenBooks( original, revision );
             Execute( studio, "sync-manual", "view-code" );
             var list = Find<ListBox>( studio, "StudioChanges" );
             list.SelectedIndex = 1;
@@ -545,9 +540,7 @@ internal sealed partial class GuiSuite
             var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( icon => icon.GetProperty( "id" ).GetString()! ).ToHashSet( StringComparer.Ordinal );
             var commandIcons = StudioCommandCatalog.Definitions.Select( definition => definition.Icon ).OfType<string>().ToHashSet( StringComparer.Ordinal );
             Check( ids.Count == 92 && commandIcons.IsSubsetOf( ids ), "A command names an icon outside the supplied geometry" );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.UpdateLayout();
             var placed = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => path.Data ).ToHashSet();
 

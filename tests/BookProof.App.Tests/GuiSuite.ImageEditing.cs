@@ -59,8 +59,7 @@ internal sealed partial class GuiSuite
         Test( "Image dialogs discard source selection profile and resource changes before import",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var source = buffer.Draft;
@@ -156,18 +155,7 @@ internal sealed partial class GuiSuite
         var baseline = Snapshot( original );
         Pump( studio.LoadBookAsync( BookSide.Original, original ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
-        Execute( studio, mode );
-        if ( mode == "view-code" )
-        {
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2, 0 );
-            code.TextArea.Focus();
-        }
-        else
-        {
-            var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
-            paragraph.OpenEditor( 2, 2 );
-        }
+        PlaceLinkBookCaret( studio, mode, 2 );
         var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
         studio.Session.UpdateDraft( other, other.Draft + "<!-- other draft -->" );
         var preceding = other.Draft;

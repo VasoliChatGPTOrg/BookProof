@@ -16,8 +16,7 @@ internal sealed partial class GuiSuite
             var revision = NavigationBook();
             var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
             Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            var studio = OpenRevision( revision );
             Execute( studio, "current-html", "view-design" );
             var buffer = studio.Session.Open( BookSide.Revision, path );
             var other = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
@@ -51,8 +50,7 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             var source = book.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
             Pump( book.ReplaceDocumentSourceAsync( path, source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             var buffer = studio.Session.Open( BookSide.Revision, path );
 
             SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
@@ -109,8 +107,7 @@ internal sealed partial class GuiSuite
             revision.Resources[ "pictures/diagram.png" ] = [ .. Convert.FromBase64String( png ) ];
             var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
             Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            var studio = OpenRevision( revision );
             Execute( studio, "current-html", "view-design", "continuous" );
 
             var flow = studio.Views[ BookSide.Revision ].DesignFlow!;
@@ -159,8 +156,7 @@ internal sealed partial class GuiSuite
             var revision = NavigationBook();
             var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
             Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            var studio = OpenRevision( revision );
             Execute( studio, "current-html", "view-design" );
 
             var paragraphs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ToArray();

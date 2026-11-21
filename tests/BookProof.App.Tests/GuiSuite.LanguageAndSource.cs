@@ -318,9 +318,7 @@ internal sealed partial class GuiSuite
             var original = loading.GetAwaiter().GetResult();
             Check( original.Documents.Single().Dom.QuerySelector( "script[src]" ) is not null && original.Documents.Single().Dom.Body!.GetAttribute( "onload" ) is not null, "Remote-resource fixture was not loaded" );
             var baseline = Snapshot( original );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            var studio = OpenBooks( original, revision );
             studio.ActivateBookSource( BookSide.Original, "local-network-probe.html" );
             Execute( studio, "view-code" );
             var originalEditor = studio.Views[ BookSide.Original ].Editors[ "local-network-probe.html" ];
@@ -468,8 +466,7 @@ internal sealed partial class GuiSuite
             var path = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
             var css = "@media print {\n  .a[data-x='('] {\n    content: \"{}\";\n    margin:calc((2px + 1px));\n  }\n}\n/* ignored {} */";
             book.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( css ) ];
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             Execute( studio, "stylesheet" );
             studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( current with
             {
@@ -546,8 +543,7 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'>\n<head><title>Guides</title></head>\n<body>\n" + string.Join( "\n", Enumerable.Range( 1, 500 ).Select( index => $"    <p>Indented source line {index}</p>" ) ) + "\n</body></html>";
             Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             studio.State.Scope = BookViewScope.EntireEpub;
             studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).SourceIndentationGuides = true;
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
@@ -616,8 +612,7 @@ internal sealed partial class GuiSuite
         Test( "Project compatibility validates candidates before prompting or discarding the current session",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             var session = studio.Session;
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
@@ -637,20 +632,7 @@ internal sealed partial class GuiSuite
             };
             var path = Path.Combine( temp, "incompatible-candidate.bookproof" );
             Pump( candidate.SaveAsync( path ) );
-            using ( var zip = System.IO.Compression.ZipFile.Open( path, System.IO.Compression.ZipArchiveMode.Update ) )
-            {
-                var entry = zip.GetEntry( "project.json" )!;
-                System.Text.Json.Nodes.JsonObject node;
-                using ( var input = entry.Open() )
-                {
-                    node = System.Text.Json.Nodes.JsonNode.Parse( input )!.AsObject();
-                }
-
-                node[ "Version" ] = 999;
-                entry.Delete();
-                using var output = zip.CreateEntry( "project.json" ).Open();
-                output.Write( System.Text.Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-            }
+            RewriteProjectJson( path, node => node[ "Version" ] = 999 );
             var unchanged = File.ReadAllBytes( path );
             var rejected = false;
             try
@@ -665,15 +647,9 @@ internal sealed partial class GuiSuite
             foreach ( var field in new[] { "AllowedCssProperties", "null-anchor", "unknown-scope" } )
             {
                 Pump( candidate.SaveAsync( path ) );
-                using ( var zip = System.IO.Compression.ZipFile.Open( path, System.IO.Compression.ZipArchiveMode.Update ) )
+                RewriteProjectJson( path,
+                    node =>
                 {
-                    var entry = zip.GetEntry( "project.json" )!;
-                    System.Text.Json.Nodes.JsonNode node;
-                    using ( var input = entry.Open() )
-                    {
-                        node = System.Text.Json.Nodes.JsonNode.Parse( input )!;
-                    }
-
                     if ( field == "null-anchor" )
                     {
                         node[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
@@ -686,11 +662,7 @@ internal sealed partial class GuiSuite
                     {
                         node[ "Profile" ]![ field ] = null;
                     }
-
-                    entry.Delete();
-                    using var output = zip.CreateEntry( "project.json" ).Open();
-                    output.Write( System.Text.Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-                }
+                } );
                 unchanged = File.ReadAllBytes( path );
                 rejected = false;
                 try
@@ -742,20 +714,7 @@ internal sealed partial class GuiSuite
                 Reviewed = [ "retained" ]
             };
             Pump( project.SaveAsync( path ) );
-            using ( var zip = System.IO.Compression.ZipFile.Open( path, System.IO.Compression.ZipArchiveMode.Update ) )
-            {
-                var entry = zip.GetEntry( "project.json" )!;
-                System.Text.Json.Nodes.JsonObject node;
-                using ( var input = entry.Open() )
-                {
-                    node = System.Text.Json.Nodes.JsonNode.Parse( input )!.AsObject();
-                }
-
-                node[ "Workspace" ]![ "Version" ] = 999;
-                entry.Delete();
-                using var output = zip.CreateEntry( "project.json" ).Open();
-                output.Write( System.Text.Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-            }
+            RewriteProjectJson( path, node => node[ "Workspace" ]![ "Version" ] = 999 );
             var original = File.ReadAllBytes( path );
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadProjectLiveAsync( path ) );
@@ -794,20 +753,7 @@ internal sealed partial class GuiSuite
                     After = NavigationBook()
                 };
                 Pump( project.SaveAsync( path ) );
-                using ( var zip = System.IO.Compression.ZipFile.Open( path, System.IO.Compression.ZipArchiveMode.Update ) )
-                {
-                    var entry = zip.GetEntry( "project.json" )!;
-                    System.Text.Json.Nodes.JsonObject node;
-                    using ( var input = entry.Open() )
-                    {
-                        node = System.Text.Json.Nodes.JsonNode.Parse( input )!.AsObject();
-                    }
-
-                    node[ "Workspace" ]![ "Version" ] = 999;
-                    entry.Delete();
-                    using var output = zip.CreateEntry( "project.json" ).Open();
-                    output.Write( System.Text.Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-                }
+                RewriteProjectJson( path, node => node[ "Workspace" ]![ "Version" ] = 999 );
                 var original = File.ReadAllBytes( path );
                 var studio = OpenStudio( "edit" );
                 Pump( studio.LoadProjectLiveAsync( path ) );
@@ -835,8 +781,7 @@ internal sealed partial class GuiSuite
         Test( "Source navigation keyboard line dialog tag pairing and raw Find retain exact drafts and reject stale carets",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -927,8 +872,7 @@ internal sealed partial class GuiSuite
         Test( "Source navigation line dialog uses bounded source coordinates and cancellation leaves the editor unchanged",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Select( 3, 2 );

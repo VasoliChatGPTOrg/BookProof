@@ -26,8 +26,7 @@ internal sealed partial class GuiSuite
                     StringComparison.Ordinal );
             Pump( revision.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
             var baseline = Snapshot( revision );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            var studio = OpenRevision( revision );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             foreach ( var view in new[] { "view-design", "view-split" } )
             {

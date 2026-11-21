@@ -5,8 +5,7 @@ internal sealed partial class GuiSuite
         Test( "Book renames, reorders and adds revision documents with their links, refuses removing a linked file, follows the active document and undoes each step",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             var original = Snapshot( studio.Session.Project.After! );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             string[] Spine() => [ .. studio.Session.Project.After!.Documents.Select( document => document.Path ) ];

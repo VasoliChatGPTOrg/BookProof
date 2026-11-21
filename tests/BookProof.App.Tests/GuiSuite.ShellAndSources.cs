@@ -129,9 +129,7 @@ internal sealed partial class GuiSuite
                         input.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" ) ];
                         return await Book.LoadBytesAsync( name, await input.ExportBytesAsync() );
                     } ).GetAwaiter().GetResult();
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalContent.ToArray() ) ).GetAwaiter().GetResult() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenBooks( Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalContent.ToArray() ) ).GetAwaiter().GetResult(), book, "edit" );
             Execute( studio, "mode-edit" );
             studio.ActivateBookSource( BookSide.Revision, path );
             Execute( studio, "view-code" );
@@ -229,8 +227,7 @@ internal sealed partial class GuiSuite
         Test( "Ribbon shortcut and header expansion retain the pending editor context",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending ribbon edit" ) );
@@ -423,9 +420,7 @@ internal sealed partial class GuiSuite
         Test( "Edit and Compare switches retain the same pending revision draft",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending draft" ) );
             Execute( studio, "mode-edit", "mode-compare" );
@@ -440,9 +435,7 @@ internal sealed partial class GuiSuite
         Test( "Contextual editor switch changes one source and original stays read only",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var before = studio.Session.Project.Before!;
             studio.State.ActiveSide = BookSide.Original;
             studio.State.ActivePath = before.Documents[ 0 ].Path;
@@ -496,9 +489,7 @@ internal sealed partial class GuiSuite
         Test( "Source focus keeps independent files and background synchronization cannot steal context",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
@@ -571,8 +562,7 @@ internal sealed partial class GuiSuite
             book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
             book.Resources[ "second.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" ) ];
             book = Task.Run( async () => await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() ) ).GetAwaiter().GetResult();
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             Execute( studio, "continuous", "entire-epub" );
             Check( studio.Session.Buffers.Any( b => b.Path == "book.xhtml" ) && studio.Session.Buffers.Any( b => b.Path == "second.xhtml" ) );
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
@@ -606,8 +596,7 @@ internal sealed partial class GuiSuite
         Test( "Native code editor highlights XHTML, numbers lines and updates the shared draft",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( editor.ShowLineNumbers && editor.SyntaxHighlighting is not null && !editor.IsReadOnly );

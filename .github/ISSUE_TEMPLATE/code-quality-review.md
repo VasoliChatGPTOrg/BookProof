@@ -18,7 +18,7 @@ suspicion without evidence belongs in a comment, not in an issue.
 ## Measurements
 
 - [ ] Read the **Measure application syntax tokens** report of the reviewed run and compare `syntax_tokens`, `nonblank_lines` and `p95_tokens_per_line` with the previous review. Growth needs new behavior or a new owner to explain it; otherwise it is a repetition finding.
-- [ ] Read the **Check duplicated code blocks** output. Every entry in `scripts/clone-allowlist.json` still has its recorded reason, and a listed clone that could now get an owner is a finding.
+- [ ] Read both scopes in **Check duplicated code blocks**. Entries in `scripts/clone-allowlist.json` and `scripts/test-clone-allowlist.json` retain their recorded reasons. Both lists may shrink; the test list cannot accept new entries. A listed clone that could now get an owner is a finding.
 - [ ] Find silenced diagnostics: `#pragma warning disable`, `NoWarn`, `SuppressMessage`, and `!` used to quiet nullable analysis instead of stating an invariant.
 
 ## Repetition and ownership

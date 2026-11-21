@@ -151,8 +151,7 @@ internal sealed partial class GuiSuite
         var revision = NavigationBook();
         var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
         Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
-        var studio = OpenStudio( "edit" );
-        Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+        var studio = OpenRevision( revision );
         Execute( studio, "current-html", "view-design" );
         var paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
             .Single( item => item.Tag is DocumentLocation { ElementId: "design-input" } );

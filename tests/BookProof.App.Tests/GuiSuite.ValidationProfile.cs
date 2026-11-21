@@ -48,8 +48,7 @@ internal sealed partial class GuiSuite
         Test( "Wrap and list commands refuse elements the active profile does not permit before the draft changes, and Apply refuses typed ones by name",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             ChangeProfile( studio, profile => profile with
             {
                 AllowedElements = ValidationProfile.Set( profile.AllowedElements.Where( tag => tag is not ( HtmlTags.UnorderedList or HtmlTags.Superscript ) ) )

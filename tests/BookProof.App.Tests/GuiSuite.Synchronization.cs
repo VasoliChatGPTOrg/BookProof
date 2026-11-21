@@ -58,9 +58,7 @@ internal sealed partial class GuiSuite
         Test( "Manual synchronization aligns across resources only on demand and preserves leader focus",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-manual", "sync-books" );
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code" );
@@ -91,9 +89,7 @@ internal sealed partial class GuiSuite
         Test( "Locked synchronization follows semantic caret and scrolling without replacing either current editor",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
             Execute( studio, "view-code" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
@@ -183,9 +179,7 @@ internal sealed partial class GuiSuite
         Test( "Locked synchronization preserves semantic Design anchors through different zoom wrapping and both flows",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-books", "entire-epub" );
             foreach ( var document in studio.Session.Project.Before!.Documents )
             {
@@ -382,9 +376,7 @@ internal sealed partial class GuiSuite
                 await book.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body><aside id='outside' epub:type='footnote'><p>" + text + " note.</p></aside></body></html>" );
                 return book;
             } ).GetAwaiter().GetResult();
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, ExternalNote( "Original" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, ExternalNote( "Revised" ) ) );
+            var studio = OpenBooks( ExternalNote( "Original" ), ExternalNote( "Revised" ) );
             Execute( studio, "compare-notes" );
             var bytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             foreach ( var editor in Enum.GetValues<EditorView>() )
@@ -497,8 +489,7 @@ internal sealed partial class GuiSuite
         Test( "Linked element selection maps reverse Code and Design ranges without moving typing focus",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -551,8 +542,7 @@ internal sealed partial class GuiSuite
         Test( "Linked element selection refreshes valid previews and never maps an invalid draft to source",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -578,9 +568,7 @@ internal sealed partial class GuiSuite
         Test( "Linked element selection supports a read-only original without changing either book",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-manual" );
             var before = studio.Session.Project.Before!.Resources.ToDictionary( p => p.Key, p => p.Value.ToArray() );
             studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
@@ -603,8 +591,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling follows semantic positions in both directions without moving selection or focus",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "current-html" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split" );
@@ -650,8 +637,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling can stay independent across view rebuild and project reopen without losing a draft",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "current-html" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split", "split-scroll-link" );
@@ -695,8 +681,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling spans resources while retaining Split presentation and cannot follow invalid Code",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             code.TextArea.Focus();
@@ -723,9 +708,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling preferences remain independent per source with read-only originals",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-manual", "current-html" );
             studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
             Execute( studio, "view-split" );

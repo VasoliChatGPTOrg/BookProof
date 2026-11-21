@@ -19,9 +19,7 @@ internal sealed partial class GuiSuite
             } ) );
             var book = fixture.Project.After!;
             var cssPath = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenBooks( NavigationBook(), book );
             studio.State.ViewFor( BookSide.Original, "book.xhtml" ).Editor = EditorView.Code;
             Execute( studio, "view-split" );
             Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "book.xhtml", out var xml ), studio.GlobalStatus.Text! );
@@ -233,8 +231,7 @@ internal sealed partial class GuiSuite
         Test( "Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             var expander = Find<Expander>( studio, "StudioInspectorPdf" );
             var preview = Find<PdfReferenceImage>( studio, "StudioInspectorPdfImage" );
@@ -289,8 +286,7 @@ internal sealed partial class GuiSuite
         Test( "Inspector PDF preview hides stale pages offers retry and clears when opening a project without a scan",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             var expander = Find<Expander>( studio, "StudioInspectorPdf" );
             expander.IsExpanded = true;
             var preview = Find<PdfReferenceImage>( studio, "StudioInspectorPdfImage" );

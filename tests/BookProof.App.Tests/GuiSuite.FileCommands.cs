@@ -26,8 +26,7 @@ internal sealed partial class GuiSuite
         Test( "Saving a snapshot cannot mark a later draft as saved and restores editor input",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Saved snapshot" ) );
@@ -63,8 +62,7 @@ internal sealed partial class GuiSuite
         Test( "Failed save preserves the existing file and never displays Saved",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             var path = Path.Combine( temp, "failed-save.bookproof" );
             Pump( studio.Session.Project.SaveAsync( path ) );
             var previous = File.ReadAllBytes( path );
@@ -94,8 +92,7 @@ internal sealed partial class GuiSuite
         Test( "Closing during a save waits for the completed atomic project",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             studio.Files.SaveProject = async ( project, path ) =>
@@ -196,9 +193,8 @@ internal sealed partial class GuiSuite
             File.Copy( Path.Combine( root, "samples/revision.epub" ), original );
             File.Copy( original, revision );
             File.Copy( Path.Combine( root, "samples/source.pdf" ), pdf );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadAsync( original ) ).GetAwaiter().GetResult() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Task.Run( () => Book.LoadAsync( revision ) ).GetAwaiter().GetResult() ) );
+            var studio = OpenBooks( Task.Run( () => Book.LoadAsync( original ) ).GetAwaiter().GetResult(),
+                Task.Run( () => Book.LoadAsync( revision ) ).GetAwaiter().GetResult() );
             Pump( studio.LoadLivePdfAsync( File.ReadAllBytes( pdf ), "scan.pdf", sourcePath: pdf ) );
             var projectPath = Path.Combine( directory, "project.epub" );
             Pump( studio.SaveProjectToAsync( projectPath ) );
@@ -230,8 +226,7 @@ internal sealed partial class GuiSuite
         Test( "EPUB export writes a revision copy and malformed drafts cannot reach the destination",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Exported draft" ) );
             var path = Path.Combine( temp, "reviewed-copy.epub" );
@@ -350,8 +345,7 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", "<p id='export-duplicate'>A</p><p id='export-duplicate'>B</p></body>" );
             Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             Find<ComboBox>( studio, "StudioProblemFilter" ).SelectedIndex = 2;
             Execute( studio, "export" );
             Check( studio.State.ActivePath == "second.xhtml" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "<p id='export-duplicate'>" && studio.GlobalStatus.Text!.Contains( "Export blocked" ) && studio.GlobalStatus.Text.Contains( "No files were written" ) );
@@ -379,8 +373,7 @@ internal sealed partial class GuiSuite
         Test( "Busy export locks input and defers closing without losing a late draft",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Export snapshot" ) );
@@ -430,8 +423,7 @@ internal sealed partial class GuiSuite
         Test( "Export failure retains output and shows an accessible retry state until success",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.Session.MarkSaved();
             var path = Path.Combine( temp, "retry-export.epub" );
             File.WriteAllText( path, "Previous exported copy" );
@@ -497,8 +489,7 @@ internal sealed partial class GuiSuite
             var book = Sample( "revision.epub" );
             book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
             book.Resources[ "invalid.css" ] = [ 0xff, 0xff ];
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Explorer draft" ) );
@@ -531,8 +522,7 @@ internal sealed partial class GuiSuite
             {
                 foreach ( var scope in Enum.GetValues<BookViewScope>() )
                 {
-                    var studio = OpenStudio( "edit" );
-                    Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+                    var studio = OpenRevision( NavigationBook() );
                     studio.State.Flow = flow;
                     studio.State.Scope = scope;
                     Pump( studio.RefreshLiveAsync() );
@@ -555,8 +545,7 @@ internal sealed partial class GuiSuite
         Test( "Explorer navigation resolves shifted draft anchors and refuses invalid source positions",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Editor = EditorView.Code;
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             var target = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: "target-heading" } } );
@@ -586,8 +575,7 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             var draft = book.GetDocumentSource( "second.xhtml" ).Replace( "<h2 id='target-heading'>Shared title</h2>", "<h2>Duplicate</h2>\n<h2>Duplicate</h2>" );
             Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", draft ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-code" );
             var tree = Find<TreeView>( studio, "StudioBookTree" );

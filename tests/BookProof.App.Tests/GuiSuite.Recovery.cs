@@ -9,8 +9,7 @@ internal sealed partial class GuiSuite
         {
             var root = Path.Combine( temp, "recovery" );
             var projectPath = Path.Combine( temp, "work.bookproof" );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Pump( studio.SaveProjectToAsync( projectPath ) );
             var saved = File.ReadAllBytes( projectPath );
             var running = studio.RecoveryDirectory!;

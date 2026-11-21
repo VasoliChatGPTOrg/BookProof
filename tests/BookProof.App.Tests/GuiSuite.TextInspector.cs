@@ -8,8 +8,7 @@ internal sealed partial class GuiSuite
             var book = Sample( "revision.epub" );
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='sr' xml:lang='sr'><head><title>Inspector</title></head><body><p id='a'>Prvi pasus</p><p id='b' lang='la' xml:lang='la'>Sapere <em>aude</em></p></body></html>";
             Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 0 );
             Dispatcher.UIThread.RunJobs();

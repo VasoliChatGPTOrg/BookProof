@@ -7,8 +7,7 @@ internal sealed partial class GuiSuite
         Test( "The history overview steps the same active draft and committed transaction history as the toolbar",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var code = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ];
@@ -45,8 +44,7 @@ internal sealed partial class GuiSuite
         Test( "A source context menu offers the same committed transaction step and explicitly names its Revision scope",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var source = buffer.Draft;
@@ -69,8 +67,7 @@ internal sealed partial class GuiSuite
         Test( "A cancelled or stale history overview cannot step newer drafts or a different active source",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             code.Text += "<!-- initial draft -->";
@@ -110,8 +107,7 @@ internal sealed partial class GuiSuite
         Test( "The native history overview lists inactive invalid drafts and keeps committed steps disabled with accessible themed controls",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             var active = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( active, active.Draft + "<!-- committed -->" );
             Execute( studio, "apply-drafts" );
@@ -136,8 +132,7 @@ internal sealed partial class GuiSuite
         Test( "Original source context history stays read-only while the Revision retains its committed transactions",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- revision transaction -->" );
             Execute( studio, "apply-drafts" );

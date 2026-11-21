@@ -19,8 +19,7 @@ internal sealed partial class GuiSuite
             }
             Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
             var baseline = Snapshot( book );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var fonts = Find<ComboBox>( studio, "StudioFontFamily" );
             studio.SelectParagraph( buffer, 0 );

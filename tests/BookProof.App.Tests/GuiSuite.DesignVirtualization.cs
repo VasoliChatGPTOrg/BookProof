@@ -15,8 +15,7 @@ internal sealed partial class GuiSuite
                 Pump( book.ReplaceDocumentSourceAsync( path, source ) );
             }
             var baseline = Snapshot( book );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             foreach ( var flowMode in new[] { "continuous", "pages" } )
             {
                 foreach ( var scope in new[] { "current-html", "entire-epub" } )

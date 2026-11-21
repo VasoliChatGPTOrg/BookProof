@@ -22,9 +22,7 @@ internal sealed partial class GuiSuite
             var css = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
             var original = NavigationBook();
             var bytes = Snapshot( book );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenBooks( original, book );
             Execute( studio, "current-html" );
             studio.State.OpenDocuments[ BookSide.Revision ] = [ "nav.xhtml", css, "book.xhtml", "nav.xhtml", "missing.xhtml" ];
             studio.State.OpenDocuments[ BookSide.Original ] = [ "second.xhtml", "book.xhtml" ];
@@ -167,8 +165,7 @@ internal sealed partial class GuiSuite
         Test( "Document states keep keyboard focus selected tabs and hover distinct in both themes",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
@@ -347,9 +344,7 @@ internal sealed partial class GuiSuite
         Test( "Comparison, Find, Explorer and review labels come from the UI catalog and one command table",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             MenuItem Option( string command ) => studio.Commands[ command ].OfType<MenuItem>().Single();
             var options = Find<MenuItem>( studio, "StudioComparisonOptions" );
             foreach ( var ( command, label, caption ) in new[]
@@ -515,9 +510,7 @@ internal sealed partial class GuiSuite
             } ) );
             var book = seed.Project.After!;
             var path = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenBooks( NavigationBook(), book );
             studio.ActivateBookSource( BookSide.Revision, path );
             Pump( studio.RefreshLiveAsync( false ) );
             var source = studio.Views[ BookSide.Revision ].Editors[ path ];
@@ -586,9 +579,7 @@ internal sealed partial class GuiSuite
         Test( "Workspace tabs carry typed identities so saved layouts restore the same inspector ribbon and tool tabs after reordering",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             var inspector = Find<TabControl>( studio, "StudioInspectorTabs" );
             var tools = Find<TabControl>( studio, "StudioToolTabs" );
             Check( inspector.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<InspectorTab>().Cast<object>() ) );
@@ -619,9 +610,7 @@ internal sealed partial class GuiSuite
         Test( "Workspace layouts restore PDF slots reset without deleting presets and reopen saved tools without moving scan data",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             var bytes = SampleBytes( "source.pdf" );
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             Pump( studio.LoadLivePdfAsync( bytes, "layout.pdf" ) );

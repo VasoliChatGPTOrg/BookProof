@@ -10,9 +10,7 @@ internal sealed partial class GuiSuite
         Test( "Save, validation and change selection announce once after updates pause while caret, zoom and position status stay silent",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var announcer = studio.Announcer;
             Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( announcer.Region ) == Avalonia.Automation.AutomationLiveSetting.Polite );
             Control[] quietStatus = [ studio.GlobalStatus, studio.PositionStatus, studio.SourcePositionStatus, studio.ZoomLabel, studio.DocumentStatus ];

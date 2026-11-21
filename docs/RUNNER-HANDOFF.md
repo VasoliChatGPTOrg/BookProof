@@ -49,6 +49,14 @@ unchanged. `DesignDocument.BlockContaining` also removes repeated anchor lookup.
 The isolated application scope against `7ecf7df` grows by 348 syntax tokens and
 37 nonblank lines (density 7.4232 → 7.4247; p95 remains 25) for explicit phase
 owners and immutable search inputs. Verification is pending after the fifth issue.
+TD-22 (#207) is the fifth implementation. It consolidates 149 repeated window/book
+arrangements plus caret and project JSON helpers, with every existing Test call
+and Check argument retained and no changes under `src`. Tests measure 261,310 →
+258,160 syntax tokens (−3,150), 24,974 → 24,777 nonblank lines (−197), density
+10.4633 → 10.4193 and p95 32 → 32 against `dabccd2`. The clone checker now checks
+test C# independently with a shrink-only baseline of 592 regions / 36,108 tokens,
+down from 645 / 41,332. Four CI policy regressions cover that policy. After its
+push, inspect only the latest build, fix its reported failures, then start five more.
 
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
