@@ -96,7 +96,8 @@ internal sealed partial class GuiSuite
                 "The font family was not applied as a managed class: " + written );
             var marked = InlineParagraph( studio ).Display.Inlines!.OfType<Run>().Single( run => run.Text == "marked" );
             Check( marked.FontFamily == StudioControls.Mono, "Design did not render the selected text in its new family" );
-            Check( fonts.SelectedItem is FontChoice { Family: CssFontFamilies.Monospace }, "The font choice did not show the selected text's family: " + fonts.SelectedItem );
+            Check( fonts.SelectedItem is FontChoice { Family: CssFontFamilies.Monospace },
+                $"The font choice did not show the selected text's family: {fonts.SelectedItem}; paragraph={studio.StyleSelection}; revision={studio.Session.Open( BookSide.Revision, "book.xhtml" ).Revision}; range={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection}" );
 
             sizes.SelectedItem = "24px";
             Pump( studio.CommandTask );
