@@ -140,11 +140,16 @@ public sealed class DesignDocument : IDisposable
         if ( sourceOffset is { } offset && BlockAtSourceOffset( offset ) is { } sourceBlock )
             return sourceBlock;
         var target = string.IsNullOrEmpty( elementId ) ? null : _document.GetElementById( elementId );
+        return BlockContaining( Blocks, target );
+    }
+
+    internal static int? BlockContaining( IReadOnlyList<IElement> blocks, IElement? target )
+    {
         if ( target is null )
             return null;
-        for ( var i = 0; i < Blocks.Count; i ++ )
+        for ( var i = 0; i < blocks.Count; i ++ )
         {
-            if ( Blocks[ i ] == target || target.Ancestors<IElement>().Contains( Blocks[ i ] ) || Blocks[ i ].Ancestors<IElement>().Contains( target ) )
+            if ( blocks[ i ] == target || target.Ancestors<IElement>().Contains( blocks[ i ] ) || blocks[ i ].Ancestors<IElement>().Contains( target ) )
                 return i;
         }
 

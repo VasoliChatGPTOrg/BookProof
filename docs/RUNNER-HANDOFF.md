@@ -42,6 +42,13 @@ adds wide/narrow minimum coverage for both orientations; verification is pending
 Its isolated application measurement against `90917b1` is 373,170 → 373,159 syntax
 tokens (−11), 50,275 → 50,269 nonblank lines (−6), density 7.4226 → 7.4232 and
 p95 25 → 25. The gain is shared axis ownership, not a large size reduction.
+TD-21 (#206) splits workspace location/selection restoration, CSS reference
+parsing, source XML element/attribute reading and search input/matching/result
+phases. Its four target methods are 33, 43, 32 and 6 nonblank lines; tests remain
+unchanged. `DesignDocument.BlockContaining` also removes repeated anchor lookup.
+The isolated application scope against `7ecf7df` grows by 348 syntax tokens and
+37 nonblank lines (density 7.4232 → 7.4247; p95 remains 25) for explicit phase
+owners and immutable search inputs. Verification is pending after the fifth issue.
 
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.

@@ -62,53 +62,13 @@ internal static class SourceXml
         var lines = SourceText.LineStarts( source, ct );
         using var reader = SourceText.ReadXml( source );
         var stack = new Stack<SourceElement>();
-        int Offset()
-        {
-            var location = ( IXmlLineInfo ) reader;
-            return lines[ location.LineNumber - 1 ] + location.LinePosition - 1;
-        }
         while ( reader.Read() )
         {
             ct.ThrowIfCancellationRequested();
             if ( reader.NodeType == XmlNodeType.Element )
             {
-                var start = Offset() - 1;
-                var end = SourceFormatting.TagEnd( source, start );
-                var info = ( IXmlLineInfo ) reader;
-                var line = info.LineNumber;
-                var column = info.LinePosition - 1;
-                var attributes = new List<SourceAttribute>();
-                for ( var index = 0; index < reader.AttributeCount; index ++ )
-                {
-                    reader.MoveToAttribute( index );
-                    var attributeStart = Offset();
-                    var valueStart = source.IndexOf( '=', attributeStart ) + 1;
-                    while ( char.IsWhiteSpace( source[ valueStart ] ) )
-                    {
-                        valueStart ++;
-                    }
-
-                    var quote = source[ valueStart ++ ];
-                    var valueEnd = source.IndexOf( quote, valueStart );
-                    attributes.Add( new( reader.Name, reader.LocalName, reader.NamespaceURI, reader.Value, attributeStart, valueEnd + 1, valueStart, valueEnd - valueStart ) );
-                }
-                reader.MoveToElement();
                 stack.TryPeek( out var parent );
-                var element = new SourceElement( start,
-                    start + 1,
-                    reader.Name,
-                    reader.LocalName,
-                    reader.NamespaceURI,
-                    end,
-                    end,
-                    end,
-                    reader.IsEmptyElement,
-                    parent?.InBody == true || parent is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml },
-                    reader.Depth,
-                    line,
-                    column,
-                    attributes.ToArray(),
-                    parent?.Effective );
+                var element = ReadOpeningElement( source, reader, lines, parent );
                 if ( element.Empty )
                 {
                     yield return element;
@@ -120,7 +80,7 @@ internal static class SourceXml
             }
             else if ( reader.NodeType == XmlNodeType.EndElement )
             {
-                var start = Offset() - 2;
+                var start = Offset( reader, lines ) - 2;
                 yield return stack.Pop() with
                 {
                     CloseStart = start,
@@ -128,5 +88,57 @@ internal static class SourceXml
                 };
             }
         }
+    }
+
+    private static SourceElement ReadOpeningElement( string source, XmlReader reader, int[] lines, SourceElement? parent )
+    {
+        var start = Offset( reader, lines ) - 1;
+        var end = SourceFormatting.TagEnd( source, start );
+        var info = ( IXmlLineInfo ) reader;
+        var line = info.LineNumber;
+        var column = info.LinePosition - 1;
+        var attributes = ReadAttributes( source, reader, lines );
+        return new( start,
+            start + 1,
+            reader.Name,
+            reader.LocalName,
+            reader.NamespaceURI,
+            end,
+            end,
+            end,
+            reader.IsEmptyElement,
+            parent?.InBody == true || parent is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml },
+            reader.Depth,
+            line,
+            column,
+            attributes,
+            parent?.Effective );
+    }
+
+    private static SourceAttribute[] ReadAttributes( string source, XmlReader reader, int[] lines )
+    {
+        var attributes = new List<SourceAttribute>();
+        for ( var index = 0; index < reader.AttributeCount; index ++ )
+        {
+            reader.MoveToAttribute( index );
+            var attributeStart = Offset( reader, lines );
+            var valueStart = source.IndexOf( '=', attributeStart ) + 1;
+            while ( char.IsWhiteSpace( source[ valueStart ] ) )
+            {
+                valueStart ++;
+            }
+
+            var quote = source[ valueStart ++ ];
+            var valueEnd = source.IndexOf( quote, valueStart );
+            attributes.Add( new( reader.Name, reader.LocalName, reader.NamespaceURI, reader.Value, attributeStart, valueEnd + 1, valueStart, valueEnd - valueStart ) );
+        }
+        reader.MoveToElement();
+        return attributes.ToArray();
+    }
+
+    private static int Offset( XmlReader reader, int[] lines )
+    {
+        var location = ( IXmlLineInfo ) reader;
+        return lines[ location.LineNumber - 1 ] + location.LinePosition - 1;
     }
 }

@@ -1,5 +1,3 @@
-using AngleSharp.Dom;
-
 namespace BookProof.Core;
 
 public sealed partial class WorkspaceState
@@ -172,68 +170,18 @@ public sealed partial class WorkspaceState
         var document = book.FindDocument( path );
         var source = document?.Serialize() ?? Book.Decode( book.Resources[ path ] );
         var blocks = document is null ? [] : DesignDocument.GetBlocks( document.Dom );
-        DocumentLocation? NormalizeLocation( DocumentLocation? value )
-        {
-            if ( value is null )
-                return null;
-            var id = value.ElementId;
-            var target = string.IsNullOrEmpty( id ) ? null : document?.Dom.GetElementById( id );
-            int? index = value.BlockIndex is { } candidate && candidate >= 0 && candidate < blocks.Count && ( id is null || target is not null ) ? candidate : null;
-            if ( index is null && target is not null )
-            {
-                for ( var i = 0; i < blocks.Count; i ++ )
-                {
-                    if ( blocks[ i ] == target || target.Ancestors<IElement>().Contains( blocks[ i ] ) || blocks[ i ].Ancestors<IElement>().Contains( target ) )
-                    {
-                        index = i;
-                        break;
-                    }
-                }
-            }
-
-            var length = target?.TextContent.Length ?? ( index is { } block ? blocks[ block ].TextContent.Length : document?.Dom.Body?.TextContent.Length ?? source.Length );
-            return new( side, path, target?.Id, Math.Clamp( value.TextOffset, 0, length ) )
-            {
-                SourceOffset = value.SourceOffset is { } offset ? Math.Clamp( offset, 0, source.Length ) : null,
-                BlockIndex = index
-            };
-        }
-        var position = NormalizeLocation( view.Position );
-        DocumentSelection? selection = null;
-        if ( view.Selection is { Anchor: { } savedAnchor, Active: { } savedActive } && savedAnchor.Side == side && savedActive.Side == side && savedAnchor.Path == path && savedActive.Path == path )
-        {
-            selection = new( NormalizeLocation( savedAnchor )!, NormalizeLocation( savedActive )! );
-        }
-
-        var selectionStart = Math.Clamp( view.SelectionStart, 0, source.Length );
-        var selectionEnd = Math.Clamp( view.SelectionEnd, 0, source.Length );
-        if ( selection is null )
-        {
-            var start = Math.Min( selectionStart, selectionEnd );
-            var end = Math.Max( selectionStart, selectionEnd );
-            var backward = position?.SourceOffset == start && start < end;
-            selection = new( new( side, path )
-            {
-                SourceOffset = backward ? end : start
-            }, new( side, path )
-            {
-                SourceOffset = backward ? start : end
-            } );
-        }
-        if ( selection.Anchor.SourceOffset is { } anchor && selection.Active.SourceOffset is { } activeOffset )
-        {
-            selectionStart = Math.Min( anchor, activeOffset );
-            selectionEnd = Math.Max( anchor, activeOffset );
-        }
+        var restore = new DocumentViewRestore( side, path, source, document, blocks );
+        var position = restore.Location( view.Position );
+        var selection = restore.Selection( view, position );
         return new()
         {
             Editor = view.Editor is { } editor && Enum.IsDefined( editor ) ? editor : null,
-            SelectionStart = selectionStart,
-            SelectionEnd = selectionEnd,
-            Selection = selection,
-            Reading = view.Reading?.Location is { } reading ? new( NormalizeLocation( reading )!, Finite( view.Reading.Fraction, 0, 1, 0 ) ) : null,
-            CodeReading = view.CodeReading?.Location is { } codeReading ? new( NormalizeLocation( codeReading )!, Finite( view.CodeReading.Fraction, 0, 1, 0 ) ) : null,
-            DesignReading = view.DesignReading?.Location is { } designReading ? new( NormalizeLocation( designReading )!, Finite( view.DesignReading.Fraction, 0, 1, 0 ) ) : null,
+            SelectionStart = selection.Start,
+            SelectionEnd = selection.End,
+            Selection = selection.Value,
+            Reading = restore.Reading( view.Reading ),
+            CodeReading = restore.Reading( view.CodeReading ),
+            DesignReading = restore.Reading( view.DesignReading ),
             SourceHorizontalOffset = Finite( view.SourceHorizontalOffset, 0, 1e9, 0 ),
             ActiveSubview = view.ActiveSubview == EditorView.Code ? EditorView.Code : EditorView.Design,
             SourceZoom = DocumentViewState.NormalizeZoom( view.SourceZoom ),
