@@ -33,7 +33,7 @@ internal class CssPropertyDialog : StudioDialog
             var value = Register( "ParagraphValue_" + key, new TextBox
             {
                 Text = field.Mixed ? "" : field.Value ?? "",
-                Watermark = field.Mixed ? UiText.MixedFormattingValues : UiText.Inherited
+                PlaceholderText = field.Mixed ? UiText.MixedFormattingValues : UiText.Inherited
             }, field.Label );
             var row = new Grid
             {
@@ -49,7 +49,7 @@ internal class CssPropertyDialog : StudioDialog
 
         _error.Classes.Add( "studio-error" );
         fields.Children.Add( _error );
-        _apply = Register( "ParagraphFormattingApply", Primary( applyLabel, () => Candidate ), applyLabel );
+        _apply = Register( "ParagraphFormattingApply", PrimaryButton( applyLabel, () => Candidate ), applyLabel );
         Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( help ) ], _apply, fields );
         foreach ( var ( enabled, value ) in _fields.Values )
         {

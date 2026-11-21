@@ -60,6 +60,9 @@ internal sealed partial class CoreSuite
     private void CheckDirectValue( Book book, string selector, string property, string expected, string message )
         => Check( DirectValue( book, selector, property ) == expected, message );
 
+    private static bool HasUnapprovedClass( Book book, ValidationProfile profile, string? value = null ) => EditConformance.Findings( book, profile ).Profile.Keys
+        .Any( finding => finding.Rule == "UnapprovedClass" && ( value is null || finding.Value == value ) );
+
     private async Task DirectFormattingChecks()
     {
         await Test( "Direct text formatting keeps named CSS other paragraphs and other XHTML bytes unchanged through export and history",
@@ -193,20 +196,20 @@ internal sealed partial class CoreSuite
             var session = await DirectFontFixture();
             var after = session.Project.After!;
             var profile = session.Project.Profile;
-            Check( !Inspector.Inspect( after, profile ).Any( issue => issue.Rule == InspectionRule.UnapprovedClass ), "Verified generated classes were rejected by the default profile" );
+            Check( !HasUnapprovedClass( after, profile ), "Verified generated classes were rejected by the default profile" );
             var restricted = profile with
             {
                 AllowGeneratedStyleClasses = false
             };
-            Check( Inspector.Inspect( after, restricted ).Any( issue => issue.Rule == InspectionRule.UnapprovedClass ), "The profile could not forbid generated classes" );
+            Check( HasUnapprovedClass( after, restricted ), "The profile could not forbid generated classes" );
             var forbiddenFont = profile with
             {
                 AllowedCssProperties = ValidationProfile.Set( profile.AllowedCssProperties.Where( property => property != CssProperties.FontFamily ) )
             };
-            Check( Inspector.Inspect( after, forbiddenFont ).Any( issue => issue.Rule == InspectionRule.UnapprovedClass ), "Owned metadata bypassed a forbidden CSS property" );
+            Check( HasUnapprovedClass( after, forbiddenFont ), "Owned metadata bypassed a forbidden CSS property" );
             var source = after.GetDocumentSource( "a.xhtml" ).Replace( "word</span>", "word</span><span class='bp-d-forged-1'>forged</span>", StringComparison.Ordinal );
             await after.ReplaceDocumentSourceAsync( "a.xhtml", source );
-            Check( Inspector.Inspect( after, profile ).Any( issue => issue.Rule == InspectionRule.UnapprovedClass && issue.Value.Contains( "bp-d-forged-1", StringComparison.Ordinal ) ), "A class prefix bypassed profile validation" );
+            Check( HasUnapprovedClass( after, profile, "bp-d-forged-1" ), "A class prefix bypassed profile validation" );
 
             var blocked = await DirectFixture();
             blocked.ChangeValidationProfile( blocked.Project.Profile with
