@@ -74,14 +74,12 @@ There are eight: #37, #204–#208, #218 and #219. Prioritize their latest-build
 failures and passing verification before taking more work. Earlier routine
 cadence was five implementations between CI inspections; this explicit finish
 request now makes reconciliation of the owned backlog the active task. Never
-close another runner's issues. Latest build 441 (`44885258026`, test job
-`136789270680`) compiled with zero warnings/errors; 287 Core passed / 1 failed
-and 414 GUI passed / 5 failed. It verifies the first round of runtime fixes.
-The next fixes restrict the foreign-namespace b test to an exact opening tag,
-retain shared runtime ownership across language handoffs, refresh paragraph
-revision identity after character transactions, align saved Compare scope and
-resource-close Edit setup, and measure continuous Code scrolling in its owning
-viewport. All eight owned issues remain open pending green evidence.
+close another runner's issues. Latest build 442 (`44886498470`, test job
+`136793026363`) compiled with zero warnings/errors; all 288 Core checks and
+418 of 419 GUI checks passed. The remaining locked Code synchronization fixture
+must reveal the second resource in the continuous viewport before requesting
+keyboard focus; it retains the semantic caret, peer, scroll and focus assertions.
+All eight owned issues remain open pending a fully passing test job and release.
 
 
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only

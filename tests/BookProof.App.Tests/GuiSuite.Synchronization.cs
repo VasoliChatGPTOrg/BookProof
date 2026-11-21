@@ -97,8 +97,11 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code", "sync-books", "sync-locked" );
             var leader = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             var peer = studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ];
-            leader.TextArea.Focus();
             var offset = leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ) + 5;
+            studio.Views[ BookSide.Revision ].ScrollCodeLine( leader, offset, 0 );
+            studio.UpdateLayout();
+            Dispatcher.UIThread.RunJobs();
+            Check( leader.TextArea.Focus(), "The revealed Code resource could not receive keyboard focus" );
             leader.CaretOffset = offset;
             Pump( studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5,
