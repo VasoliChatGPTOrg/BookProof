@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         {
             if ( _findPanel.Scope == FindScope.Changes )
             {
-                QueueFind( true );
+                _changesPanel.Filter.AfterDropDownCloses( () => QueueFind( true ) );
             }
         };
         _changesPanel.Query.TextChanged += ( _, _ ) =>

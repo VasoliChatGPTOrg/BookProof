@@ -112,7 +112,7 @@ public sealed partial class StudioWindow
         {
             if ( !_rendering )
             {
-                FilterLiveChanges();
+                _changesPanel.Filter.AfterDropDownCloses( () => FilterLiveChanges() );
             }
         };
     }

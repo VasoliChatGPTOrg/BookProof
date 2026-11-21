@@ -3,6 +3,7 @@ global using static BookProof.App.Shell.StudioControls;
 using Avalonia.Automation;
 using Avalonia.Layout;
 using Avalonia.Platform;
+using Avalonia.Threading;
 using System.Text.Json;
 
 namespace BookProof.App.Shell;
@@ -121,6 +122,21 @@ internal static class StudioControls
     }
 
     internal static ComboBox Choice( string label, params string[] values ) => ChoiceItems( label, values );
+
+    /// <summary>
+    /// Runs a choice's consequences once its drop-down has closed. Avalonia raises SelectionChanged for an item picked in
+    /// the open drop-down before it closes the popup; replacing the box's items, its panel or the box itself at that point
+    /// changes visuals the closing popup is still detaching. Changes to a closed box, by code or keys, run at once.
+    /// </summary>
+    internal static void AfterDropDownCloses( this ComboBox box, Action consequence )
+    {
+        if ( !box.IsDropDownOpen )
+        {
+            consequence();
+            return;
+        }
+        Dispatcher.UIThread.Post( consequence );
+    }
 
     internal static ComboBox Choice<T>( string label, params ViewChoice<T>[] values ) => ChoiceItems( label, values );
 

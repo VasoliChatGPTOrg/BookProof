@@ -71,7 +71,7 @@ internal sealed class ProblemsPanel : ToolPanel
         {
             if ( !_setting )
             {
-                Render();
+                filter.AfterDropDownCloses( Render );
             }
         };
         return filter;

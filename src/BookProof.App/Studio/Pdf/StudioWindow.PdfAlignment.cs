@@ -136,14 +136,18 @@ public sealed partial class StudioWindow
         };
         AutomationProperties.SetName( _pdfAlignmentPageControl, UiText.PhysicalPDFPageForCalibration );
         AutomationProperties.SetName( _pdfOffsetControl, UiText.FallbackOffsetForNumericEPUBLabels );
-        _pdfMarkersControl.SelectionChanged += async ( _, _ ) =>
+        _pdfMarkersControl.SelectionChanged += ( _, _ ) =>
         {
             if ( _updatingPdfMarkers )
                 return;
-            _pdfCalibrationKey = ( _pdfMarkersControl.SelectedItem as PdfMarkerChoice )?.Marker?.Key;
-            _pdfSelectedAnchor = null;
-            RefreshPdfAnchorChoices();
-            await FollowLivePdfAsync( false );
+            var key = ( _pdfMarkersControl.SelectedItem as PdfMarkerChoice )?.Marker?.Key;
+            _pdfMarkersControl.AfterDropDownCloses( async () =>
+            {
+                _pdfCalibrationKey = key;
+                _pdfSelectedAnchor = null;
+                RefreshPdfAnchorChoices();
+                await FollowLivePdfAsync( false );
+            } );
         };
         _pdfAnchorsControl.SelectionChanged += async ( _, _ ) =>
         {

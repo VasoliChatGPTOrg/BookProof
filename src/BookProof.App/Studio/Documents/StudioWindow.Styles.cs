@@ -78,11 +78,11 @@ public sealed partial class StudioWindow
         Track( StyleChoiceCommand, choices );
         commands.Add( ( StyleChoiceCommand, choices ) );
         Avalonia.Automation.AutomationProperties.SetName( choices, UiText.AllParagraphStyles );
-        choices.SelectionChanged += async ( _, _ ) =>
+        choices.SelectionChanged += ( _, _ ) =>
         {
             if ( !_rendering && !_updatingStyleControls && choices.SelectedItem is NamedStyle style )
             {
-                await ExecuteAsync( SelectStyleCommand( style.Id ) );
+                choices.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
             }
         };
         var modify = Cmd( ModifyStyleCommand, UiText.Modify, "stylesheet" );
@@ -132,14 +132,11 @@ public sealed partial class StudioWindow
 
     private void AttachStyleActions()
     {
-        _inspectorStyleControl.SelectionChanged += async ( _, _ ) =>
+        _inspectorStyleControl.SelectionChanged += ( _, _ ) =>
         {
-            if ( _rendering || _updatingStyleControls )
+            if ( _rendering || _updatingStyleControls || _inspectorStyleControl.SelectedItem is not NamedStyle style )
                 return;
-            if ( _inspectorStyleControl.SelectedItem is NamedStyle style )
-            {
-                await ExecuteAsync( SelectStyleCommand( style.Id ) );
-            }
+            _inspectorStyleControl.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
         };
     }
 

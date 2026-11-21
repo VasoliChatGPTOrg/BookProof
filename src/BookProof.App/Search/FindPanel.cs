@@ -131,8 +131,8 @@ internal sealed class FindPanel : ToolPanel
     internal void Attach( Action changed, Func<string, Task> execute )
     {
         _query.TextChanged += ( _, _ ) => changed();
-        _scope.SelectionChanged += ( _, _ ) => changed();
-        _representation.SelectionChanged += ( _, _ ) => changed();
+        _scope.SelectionChanged += ( _, _ ) => _scope.AfterDropDownCloses( changed );
+        _representation.SelectionChanged += ( _, _ ) => _representation.AfterDropDownCloses( changed );
         foreach ( var option in _options )
         {
             option.PropertyChanged += ( _, e ) =>
