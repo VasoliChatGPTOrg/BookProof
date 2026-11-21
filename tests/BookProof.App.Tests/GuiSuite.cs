@@ -101,6 +101,7 @@ internal sealed partial class GuiSuite : IDisposable
         CharacterFontChecks();
         TextInspectorChecks();
         WorkStatusChecks();
+        LargeWorkChecks();
         ChangeLocationChecks();
         ChangeOverviewChecks();
         ChangeTypeChecks();
