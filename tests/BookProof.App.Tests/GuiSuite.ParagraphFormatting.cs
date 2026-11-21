@@ -83,6 +83,40 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    private void RelativeLengthChecks()
+    {
+        Test( "Design renders and the Paragraph Inspector follows Design and Code selections in a book whose CSS uses viewport, font-relative and percentage lengths",
+            () =>
+        {
+            var book = Sample( "revision.epub" );
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Units</title><style>h1 { min-height: 90vh; font-size: 2em; width: 50vw; margin-left: 1rem } p { margin-left: 5vw; text-indent: 2em; width: 50% }</style></head><body><h1 id='h'>Title</h1><p id='a'>Alpha paragraph</p></body></html>";
+            Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
+            var studio = OpenStudio( "edit" );
+            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            Execute( studio, "view-design" );
+            var blocks = studio.Views[ BookSide.Revision ].DesignBlocks;
+            Check( blocks.Any( item => item.Value.Tag is DocumentLocation { ElementId: "h" } ), "Design did not render the heading with viewport-relative lengths" );
+            var paragraph = blocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } );
+            var display = EditableDesignParagraph.DisplayOf( paragraph.Value )!;
+            display.Focus();
+            display.SelectionStart = 1;
+            display.SelectionEnd = 3;
+            Dispatcher.UIThread.RunJobs();
+            Check( Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text == "64px" && Find<TextBlock>( studio, "StudioParagraphFirstLineIndent" ).Text == "32px",
+                "The Paragraph Inspector did not compute viewport and font-relative indents for a Design selection" );
+
+            Execute( studio, "view-code" );
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            editor.TextArea.Focus();
+            editor.CaretOffset = editor.Text.IndexOf( "Title", StringComparison.Ordinal ) + 2;
+            Dispatcher.UIThread.RunJobs();
+            var css = Find<TextBox>( studio, "StudioParagraphCss" ).Text ?? "";
+            Check( Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text == "16px" && css.Contains( "min-height: 921.6px;", StringComparison.Ordinal ),
+                "The inspector did not follow the Code caret into the heading: " + css );
+            studio.CloseTestSession();
+        } );
+    }
+
     private Book ParagraphFormattingBook()
     {
         var book = Sample( "revision.epub" );

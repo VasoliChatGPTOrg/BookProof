@@ -68,7 +68,7 @@ public sealed partial class Book
         const string utf8Html = EpubFormat.Html + EpubFormat.Utf8Parameter;
         const string documentBase = EpubFormat.DocumentBase;
         // No resource loader is installed. Resources are supplied by the book.
-        var context = BrowsingContext.New( Configuration.Default.WithCss() );
+        var context = BrowsingContext.New( CssEnvironment.Configuration );
         var dom = await context.OpenAsync( request => request.Content( source ).Header( contentTypeHeader, utf8Html ).Address( documentBase + path ), ct ).ConfigureAwait( false );
         return new()
         {

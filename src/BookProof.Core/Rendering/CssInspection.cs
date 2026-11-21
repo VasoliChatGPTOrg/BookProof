@@ -29,7 +29,7 @@ public static class CssInspection
     {
         var rules = Rules( model, documentPath );
         var own = Winners( Candidates( rules, element, documentPath, model ) );
-        var computed = model.Document.DefaultView?.GetComputedStyle( element );
+        var computed = CssEnvironment.ComputedStyle( element );
         var properties = new SortedDictionary<string, CssPropertyInspection>( StringComparer.Ordinal );
         foreach ( var ( property, declarations ) in own )
         {

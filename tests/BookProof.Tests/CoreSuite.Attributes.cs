@@ -119,6 +119,30 @@ internal sealed partial class CoreSuite
         } );
     }
 
+    private async Task RelativeCssUnits()
+    {
+        await Test( "Viewport, font-relative and percentage lengths compute against the nominal reading viewport in Design formatting, CSS inspection, paragraph values and the text projection",
+            async () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Units</title><style>h1 { min-height: 90vh; font-size: 2em; width: 50vw; margin-left: 1rem } p { margin-left: 5vw; text-indent: 2em; width: 50% }</style></head><body><h1>Title</h1><p>Body text</p></body></html>";
+            var book = await ContentsBook( ContentsNavigation );
+            await book.ReplaceDocumentSourceAsync( "a.xhtml", source );
+            using var model = new DesignDocument( source, book, "a.xhtml" );
+            var heading = model.Blocks.Single( block => block.LocalName == "h1" );
+            var formatting = model.Formatting( heading );
+            Check( formatting.GetValueOrDefault( "min-height" ) == "921.6px" && formatting.GetValueOrDefault( "font-size" ) == "32px"
+                && formatting.GetValueOrDefault( "width" ) == "640px" && formatting.GetValueOrDefault( "margin-left" ) == "16px",
+                "Relative heading lengths were not computed: " + string.Join( "; ", formatting.Where( pair => pair.Key is "min-height" or "font-size" or "width" or "margin-left" ) ) );
+            var inspection = CssInspection.Inspect( model, heading, "a.xhtml" ).ToDictionary( property => property.Property );
+            Check( inspection[ "min-height" ] is { Specified: "90vh", Computed: "921.6px" }, "CSS inspection did not compute the viewport height" );
+            var paragraph = ParagraphFormatting.Read( model, null, model.Blocks.Count - 1 );
+            Check( paragraph.Values[ CssProperties.MarginLeft ] == new SelectedCssValue( "64px", false ) && paragraph.Values[ CssProperties.TextIndent ] == new SelectedCssValue( "32px", false ),
+                "Paragraph values did not compute viewport and font-relative indents" );
+            var projection = TextProjection.Build( book, new CompareOptions() );
+            Check( projection.Text.Contains( "Title", StringComparison.Ordinal ) && projection.Text.Contains( "Body text", StringComparison.Ordinal ), "The projection lost text styled with relative lengths" );
+        } );
+    }
+
     private async Task ChangeLocations()
     {
         await Test( "A projected position names its document, its paragraph number there, the paragraph's source line and the page before it",

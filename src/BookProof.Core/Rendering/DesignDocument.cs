@@ -25,7 +25,7 @@ public sealed class DesignDocument : IDisposable
         _document = new HtmlParser( new HtmlParserOptions
         {
             IsKeepingSourceReferences = true
-        }, BrowsingContext.New( Configuration.Default.WithCss() ) ).ParseDocument( source );
+        }, BrowsingContext.New( CssEnvironment.Configuration ) ).ParseDocument( source );
         _sourceEnds = ReadSourceEnds( source, out _xhtml );
         Blocks = GetBlocks( _document );
         var blockStarts = Blocks.Select( b => b.SourceReference?.Position.Index ?? source.Length ).ToArray();
@@ -61,7 +61,7 @@ public sealed class DesignDocument : IDisposable
 
     public IReadOnlyDictionary<string, string> Formatting( IElement element )
     {
-        var css = _document.DefaultView?.GetComputedStyle( element );
+        var css = CssEnvironment.ComputedStyle( element );
         return css?.ToDictionary( p => p.Name, p => p.Value, StringComparer.Ordinal ) ?? [];
     }
 
