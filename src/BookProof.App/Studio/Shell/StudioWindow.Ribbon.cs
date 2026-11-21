@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
                 Classes = { "studio-ribbon-stack" },
                 Children =
                 {
-                    Row( Choice( UiText.Font, "Georgia", UiText.SerifFontFamily, UiText.SansFontFamily ), Choice( UiText.FontSize, "12", "14", "16" ) ),
+                    Row( FontFamilyChoice(), Choice( UiText.FontSize, "12", "14", "16" ) ),
                     InlineFormattingControls()
                 }
             } ),

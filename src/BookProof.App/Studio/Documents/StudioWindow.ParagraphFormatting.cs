@@ -5,6 +5,7 @@ public sealed partial class StudioWindow
     private int UpdateParagraphFormatting( DesignDocument model, ParagraphSelection selection )
     {
         var formatting = ParagraphFormatting.Read( model, State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
+        ShowSelectionFont( Session.BookFor( selection.Side ), formatting.Count == 0 ? null : formatting.Values[ CssProperties.FontFamily ] );
         foreach ( var ( property, control ) in _paragraphFormattingControls )
         {
             if ( formatting.Count == 0 )

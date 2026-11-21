@@ -14,6 +14,7 @@ global using BookProof.App.Search;
 global using BookProof.App.Workspace;
 global using BookProof.App.Documents;
 global using BookProof.App.Documents.Images;
+global using BookProof.App.Documents.Fonts;
 global using BookProof.App.Documents.Virtualization;
 global using BookProof.App.Editing;
 global using BookProof.App.Editing.Clipboard;

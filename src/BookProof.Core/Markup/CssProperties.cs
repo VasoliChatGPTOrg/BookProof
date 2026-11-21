@@ -67,3 +67,18 @@ public static class CssProperties
     public const string Content = "content";
     public const string Src = "src";
 }
+
+/// <summary>The CSS generic font families, which every renderer maps to a face of its own.</summary>
+public static class CssFontFamilies
+{
+    public const string Serif = "serif";
+    public const string SansSerif = "sans-serif";
+    public const string Monospace = "monospace";
+    public const string Cursive = "cursive";
+    public const string Fantasy = "fantasy";
+    public const string SystemUi = "system-ui";
+
+    public static ImmutableArray<string> Generic { get; } = [ Serif, SansSerif, Monospace, Cursive, Fantasy, SystemUi ];
+
+    public static bool IsGeneric( string family ) => Generic.Contains( family, StringComparer.OrdinalIgnoreCase );
+}

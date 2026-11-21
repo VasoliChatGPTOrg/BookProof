@@ -4692,4 +4692,13 @@ Revizija: {1}</value>
   <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
     <value>Promene iz pregleda su već pregledane. Nije dodat novi korak poništavanja.</value>
   </data>
+  <data name="BookFontChoice" xml:space="preserve">
+    <value>{0} — u knjizi</value>
+  </data>
+  <data name="GenericFontChoice" xml:space="preserve">
+    <value>{0} — opšta CSS porodica</value>
+  </data>
+  <data name="MissingFontChoice" xml:space="preserve">
+    <value>{0} — nije instaliran</value>
+  </data>
 </root>

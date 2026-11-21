@@ -97,6 +97,7 @@ internal sealed partial class GuiSuite : IDisposable
         DomStructureChecks();
         CssCascadeChecks();
         DropDownChoiceChecks();
+        FontCatalogChecks();
         ChangeLocationChecks();
         ChangeOverviewChecks();
         ChangeTypeChecks();

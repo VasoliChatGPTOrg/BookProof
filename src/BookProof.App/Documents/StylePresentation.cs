@@ -54,7 +54,7 @@ internal static partial class StylePresentation
         _ => TextAlignment.Left
     };
 
-    internal static FontFamily Font( string? css ) => css?.Contains( "sans", StringComparison.OrdinalIgnoreCase ) == true ? FontFamily.Default : css?.Contains( "mono", StringComparison.OrdinalIgnoreCase ) == true ? StudioControls.Mono : StudioControls.Serif;
+    internal static FontFamily Font( string? css ) => FontCatalog.Resolve( css );
 
     internal static TextDecorationCollection? Decorations( string? css ) => css switch
     {

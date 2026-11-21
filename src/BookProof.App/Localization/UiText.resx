@@ -4692,4 +4692,13 @@ Revision: {1}</value>
   <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
     <value>The previewed hunks are already reviewed. No new Undo step was added.</value>
   </data>
+  <data name="BookFontChoice" xml:space="preserve">
+    <value>{0} — in this book</value>
+  </data>
+  <data name="GenericFontChoice" xml:space="preserve">
+    <value>{0} — generic CSS family</value>
+  </data>
+  <data name="MissingFontChoice" xml:space="preserve">
+    <value>{0} — not installed</value>
+  </data>
 </root>

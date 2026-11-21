@@ -239,6 +239,7 @@ public sealed partial class StudioWindow
             value.Text = NoInspectorValue;
         }
         _paragraphTagControl.Text = NoInspectorValue;
+        ShowSelectionFont( _fontChoicesBook, null );
 
         _paragraphStructureControl.Text = UiText.NoParagraphSelected;
         ClearDomStructure();
