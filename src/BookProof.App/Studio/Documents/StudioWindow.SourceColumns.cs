@@ -20,12 +20,14 @@ public sealed partial class StudioWindow
             {
                 State.TwoWayPaneWeights = [ .. weights ];
             }
-        } );
+        },
+            DividerSyncControl );
         _balanceSourceColumns = panes.Count > 1 ? layout.Balance : null;
         Views.Register( () =>
         {
             layout.Dispose();
             _balanceSourceColumns = null;
+            _dividerSyncControls.Clear();
         } );
         return layout.Grid;
     }

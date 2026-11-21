@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.VisualTree;
 
 namespace BookProof.App;
@@ -71,6 +73,61 @@ public sealed partial class StudioWindow
         return button;
     }
 
+    private readonly List<( Button Sync, ToggleButton Lock )> _dividerSyncControls = [];
+    private bool _showingDividerSync;
+
+    /// <summary>
+    /// The synchronization control on a divider between compared panes: clicking it aligns the other panes with the active one
+    /// now, and hovering or focusing it shows the lock that switches between locked and manual synchronization.
+    /// </summary>
+    private Control DividerSyncControl()
+    {
+        var sync = new Button
+        {
+            Content = Glyph( "sync" ),
+            Classes = { "studio-divider-sync-now" }
+        };
+        AutomationProperties.SetName( sync, UiText.SyncNow );
+        sync.Click += async ( _, _ ) => await ExecuteAsync( "sync-now" );
+        var locked = new ToggleButton
+        {
+            Content = Glyph( "lock" ),
+            Classes = { "studio-divider-sync-lock" }
+        };
+        AutomationProperties.SetName( locked, UiText.SyncLocked );
+        locked.IsCheckedChanged += async ( _, _ ) =>
+        {
+            if ( !_showingDividerSync )
+            {
+                await ExecuteAsync( locked.IsChecked == true ? "sync-locked" : "sync-manual" );
+            }
+        };
+        _dividerSyncControls.Add( ( sync, locked ) );
+        ShowDividerSync( sync, locked );
+        return new StackPanel
+        {
+            Classes = { "studio-divider-sync" },
+            Children = { sync, locked }
+        };
+    }
+
+    private void ShowDividerSync( Button sync, ToggleButton locked )
+    {
+        var unavailable = SyncUnavailable();
+        sync.IsEnabled = unavailable is null;
+        ToolTip.SetTip( sync, unavailable ?? UiText.SyncNowHelp );
+        _showingDividerSync = true;
+        try
+        {
+            locked.IsChecked = State.EffectiveSyncMode == SynchronizationMode.Locked;
+        }
+        finally
+        {
+            _showingDividerSync = false;
+        }
+        ToolTip.SetTip( locked, locked.IsChecked == true ? UiText.LockedSynchronizationFollowNavigation : UiText.ManualSynchronizationKeepIndependentPositions );
+    }
+
     private SyncPanes ActiveSyncPane => _pdfFocused ? SyncPanes.Pdf : PaneFor( State.ActiveSide );
 
     private void SelectSyncGroup( SyncPanes group )
@@ -94,6 +151,11 @@ public sealed partial class StudioWindow
         }
         UpdateSyncChoices( SyncGroups, group );
         UpdateSyncChoices( SyncModes, State.EffectiveSyncMode );
+
+        foreach ( var ( sync, locked ) in _dividerSyncControls )
+        {
+            ShowDividerSync( sync, locked );
+        }
 
         var unavailable = SyncUnavailable();
         foreach ( var control in Commands.GetValueOrDefault( "sync-now" ) ?? [] )
