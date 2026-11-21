@@ -96,9 +96,9 @@ public sealed partial class StudioWindow
         {
             return await operation( Session );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.FileOperationFailed, error.Message );
+            ShowOperationFailure( error, UiText.Book, UiText.FileOperationFailed );
             return null;
         }
     }

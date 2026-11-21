@@ -21,7 +21,7 @@ public static class DirectFormatting
     {
         if ( book.GetDocumentSource( target.Path ) != target.Source )
         {
-            throw new InvalidOperationException( ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied );
+            throw new BookOperationRefusedException( ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied );
         }
 
         var ( existing, layer, style, legacy ) = Prepare( book, properties, profile, ct );
@@ -60,7 +60,7 @@ public static class DirectFormatting
     {
         if ( !book.IsEpub )
         {
-            throw new InvalidOperationException( ErrorText.DirectFormattingRequiresRevision );
+            throw new BookOperationRefusedException( ErrorText.DirectFormattingRequiresRevision );
         }
 
         var findings = EditConformance.Findings( book, profile, ct );

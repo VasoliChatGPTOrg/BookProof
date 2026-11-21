@@ -62,14 +62,19 @@ The five pushes are `afe3b70` (#37), `90917b1` (#208), `7ecf7df` (#205),
 `dabccd2` (#206) and `e4f35c6` (#207). Latest run 435 (`44854152649`) was inspected
 after the fifth: prepare was running, with no failed steps yet. Do not chase old
 runs; the user requests the next build inspection after five more issue implementations.
-The second batch has one published issue: #218 at `74f19d1`, adding isolated direct
-CSS ownership, source-preserving links, cascade/profile checks, paragraph property
-approval and visual b/i semantic preservation (nine Core/four GUI regressions).
-#219 is assigned to `VasoliChatGPT` and prepared for delivery: explicit property
-promotion, mixed-value preview, shared named-rule update, computed-equivalence
-cleanup and context/Styles/search commands, with six Core and three GUI regressions.
-No local build or suite was run. Inspect only the latest build after five total
-issue implementations in this batch; the last inspection was run 435.
+The next authoring work is published as #218 (`74f19d1`, nine Core/four GUI
+regressions) and #219 (`c13e97b`, six Core/three GUI regressions). TD-19 (#204)
+is now implemented with typed intentional domain refusals, injected crash reports,
+one command/operation failure policy, silent cancellation and three GUI cases.
+Static checks pass; GitHub compilation/suites remain required. No local build
+or suite was run.
+
+The user's latest direction is to fix and finish every issue already claimed.
+There are eight: #37, #204–#208, #218 and #219. Prioritize their latest-build
+failures and passing verification before taking more work. Earlier routine
+cadence was five implementations between CI inspections; this explicit finish
+request now makes reconciliation of the owned backlog the active task. Never
+close another runner's issues. Last inspected run was 435.
 
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.

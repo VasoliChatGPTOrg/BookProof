@@ -60,7 +60,7 @@ public static class SourceLanguage
     {
         if ( source != target.Source )
         {
-            throw new InvalidOperationException( ErrorText.TheSourceChangedReopenTheLanguageDialogForThe );
+            throw new BookOperationRefusedException( ErrorText.TheSourceChangedReopenTheLanguageDialogForThe );
         }
 
         profile.ValidateConfiguration();

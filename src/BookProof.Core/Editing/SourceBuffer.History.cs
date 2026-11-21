@@ -66,7 +66,7 @@ public sealed partial class SourceBuffer
     {
         if ( ReadOnly )
         {
-            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
         }
 
         if ( redo ? !CanRedo : !CanUndo )
@@ -76,7 +76,7 @@ public sealed partial class SourceBuffer
         var replacement = redo ? edit.Inserted : edit.Removed;
         if ( edit.Offset > Draft.Length - expected.Length || !Draft.AsSpan( edit.Offset, expected.Length ).SequenceEqual( expected ) )
         {
-            throw new InvalidOperationException( ErrorText.DraftHistoryNoLongerMatchesTheSource );
+            throw new BookOperationRefusedException( ErrorText.DraftHistoryNoLongerMatchesTheSource );
         }
 
         Draft = Draft.Remove( edit.Offset, expected.Length ).Insert( edit.Offset, replacement );

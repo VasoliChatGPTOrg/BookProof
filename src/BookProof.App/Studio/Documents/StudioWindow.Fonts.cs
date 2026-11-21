@@ -73,9 +73,9 @@ public sealed partial class StudioWindow
         {
             result = await Session.ApplyCharacterStyleAsync( target, property, value, work.Token );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.CharacterFormattingCouldNotBeApplied, error.Message );
+            ShowOperationFailure( error, UiText.Font, UiText.CharacterFormattingCouldNotBeApplied );
             return;
         }
         await ShowContentTransactionAsync( input, result, UiText.CharacterFormattingApplied );

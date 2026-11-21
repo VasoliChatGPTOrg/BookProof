@@ -294,9 +294,10 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            if ( !ct.IsCancellationRequested )
+            var failure = OperationFailure( ex, UiText.SyncScrolling, UiText.SynchronizationFailed );
+            if ( !ct.IsCancellationRequested && failure is not null )
             {
-                SetSyncResult( UiText.Format( UiText.SynchronizationFailed, ex.Message ) );
+                SetSyncResult( failure );
             }
         }
     }

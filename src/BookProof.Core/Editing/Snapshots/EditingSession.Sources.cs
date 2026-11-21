@@ -5,7 +5,7 @@ public sealed partial class EditingSession
     /// <summary>Captures content source and current Revision drafts on their owner thread before a worker reads them.</summary>
     internal ImmutableDictionary<string, string> CaptureRevisionSources()
     {
-        var book = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
+        var book = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var sources = book.AllDocuments.ToImmutableDictionary( document => document.Path, document => document.Serialize(), StringComparer.Ordinal );
         return sources.SetItems( Buffers.Where( buffer => buffer.Side == BookSide.Revision ).Select( buffer => new KeyValuePair<string, string>( buffer.Path, buffer.Draft ) ) );
     }

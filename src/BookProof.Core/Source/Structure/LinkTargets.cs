@@ -9,7 +9,7 @@ public sealed class LinkTargets
 
     private LinkTargets( EditingSession session )
     {
-        var book = session.Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
+        var book = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         _resources = book.Resources.Snapshot();
         _sources = session.CaptureRevisionSources();
         _xmlPaths = book.GetResourceCatalog()

@@ -30,7 +30,7 @@ public sealed partial class EditingSession
         if ( preview.SessionId != _styleUpdateSessionId || preview.Version != ChangeVersion || !preview.Revision.MatchesCurrent( Project.After ) ||
             Open( selection.Side, selection.Path ).Revision != selection.Revision || Open( selection.Side, selection.Path ).Draft != preview.Inputs.Source )
         {
-            throw new InvalidOperationException( ErrorText.StyleUpdateTargetChanged );
+            throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
         }
 
         var changes = DirectFormatting.ValidateProperties( properties );

@@ -4797,4 +4797,13 @@ Revision: {1}</value>
   <data name="NamedStyleUpdatedFromSelection" xml:space="preserve">
     <value>Updated {0} from the selection. Independent local formatting is retained. Undo is available.</value>
   </data>
+  <data name="CommandFailedMessage" xml:space="preserve">
+    <value>Could not complete {0}: {1}</value>
+  </data>
+  <data name="UnexpectedCommandFailureWithReport" xml:space="preserve">
+    <value>An unexpected error interrupted {0}. A diagnostic report was saved to {1}.</value>
+  </data>
+  <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
+    <value>An unexpected error interrupted {0}. The diagnostic report could not be saved.</value>
+  </data>
 </root>

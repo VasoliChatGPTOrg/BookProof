@@ -97,9 +97,10 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            if ( !ct.IsCancellationRequested )
+            var failure = OperationFailure( ex, UiText.Document, UiText.PositionLookupFailed );
+            if ( !ct.IsCancellationRequested && failure is not null )
             {
-                SetPositionText( UiText.PositionUnavailable, UiText.Format( UiText.PositionLookupFailed, ex.Message ) );
+                SetPositionText( UiText.PositionUnavailable, failure );
             }
         }
     }

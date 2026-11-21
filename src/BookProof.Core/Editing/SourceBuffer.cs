@@ -27,7 +27,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     {
         if ( ReadOnly )
         {
-            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
         }
 
         if ( value == Draft )

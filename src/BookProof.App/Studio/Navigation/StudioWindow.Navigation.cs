@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         {
             if ( buffer.Error is not null && view.Editor is EditorView.Code or EditorView.Split )
             {
-                throw new InvalidOperationException( UiText.FixOrDiscardTheInvalidSourceDraftBeforeNavigating );
+                throw new BookOperationRefusedException( UiText.FixOrDiscardTheInvalidSourceDraftBeforeNavigating );
             }
 
             if ( buffer.Revision != landmark.Revision )
@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
                 if ( matches.Length != 1 )
                 {
                     RefreshBookOutline();
-                    throw new InvalidOperationException( UiText.ThisHeadingChangedOrIsAmbiguousInTheCurrent );
+                    throw new BookOperationRefusedException( UiText.ThisHeadingChangedOrIsAmbiguousInTheCurrent );
                 }
                 location = location with
                 {

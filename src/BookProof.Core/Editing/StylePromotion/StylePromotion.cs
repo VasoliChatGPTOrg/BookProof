@@ -93,7 +93,7 @@ internal static class StylePromotion
     {
         if ( book.GetDocumentSource( inputs.Path ) != inputs.Source )
         {
-            throw new InvalidOperationException( ErrorText.StyleUpdateTargetChanged );
+            throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
         }
 
         var findings = EditConformance.Findings( book, profile, ct );

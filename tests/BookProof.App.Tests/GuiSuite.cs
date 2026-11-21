@@ -112,6 +112,7 @@ internal sealed partial class GuiSuite : IDisposable
         SplitAxisChecks();
         DirectFormattingGuiChecks();
         StylePromotionGuiChecks();
+        CommandFailureChecks();
         SourceComparisonChecks();
         MergeDirectionChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );

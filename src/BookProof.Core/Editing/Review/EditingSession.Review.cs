@@ -24,7 +24,7 @@ public sealed partial class EditingSession
 
         if ( comparison.Options != Project.Options || !comparison.Changes.Contains( change ) )
         {
-            throw new InvalidOperationException( ErrorText.ThisChangeIsStaleCompareAgain );
+            throw new BookOperationRefusedException( ErrorText.ThisChangeIsStaleCompareAgain );
         }
 
         if ( action == ChangeReviewAction.AcceptRevision )
@@ -44,7 +44,7 @@ public sealed partial class EditingSession
         ct.ThrowIfCancellationRequested();
         if ( !context.IsCurrent( this ) )
         {
-            throw new InvalidOperationException( ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
+            throw new BookOperationRefusedException( ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
         }
 
         var decisionChanged = !Project.Reviewed.Contains( target.Fingerprint );
@@ -59,7 +59,7 @@ public sealed partial class EditingSession
     /// <summary>Replaces the fresh hunk in the staged Revision, after any pending drafts, and reports whether its text changed.</summary>
     private async Task<bool> CorrectChangeAsync( string fingerprint, ChangeReviewAction action, string correction, CancellationToken ct )
     {
-        var original = BookSnapshot.Capture( Project.Before ?? throw new InvalidOperationException( ErrorText.ReviewNeedsBothBooks ), ct );
+        var original = BookSnapshot.Capture( Project.Before ?? throw new BookOperationRefusedException( ErrorText.ReviewNeedsBothBooks ), ct );
         var options = Project.Options;
         var changed = false;
         await RevisionTransactionAsync( async ( staged, token ) =>

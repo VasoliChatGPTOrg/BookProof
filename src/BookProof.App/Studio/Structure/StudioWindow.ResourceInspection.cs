@@ -147,9 +147,9 @@ public sealed partial class StudioWindow
             bytes = await Storage.ReadResourceAsync( file, CancellationToken.None );
             await session.ReplaceResourceAsync( resource.Path, bytes );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException or IOException or UnauthorizedAccessException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.ResourceCouldNotBeReplaced, error.Message );
+            ShowOperationFailure( error, UiText.Book, UiText.ResourceCouldNotBeReplaced );
             return;
         }
 

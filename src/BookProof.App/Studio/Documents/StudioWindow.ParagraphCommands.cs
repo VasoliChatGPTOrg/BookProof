@@ -71,9 +71,9 @@ public sealed partial class StudioWindow
         {
             await change( selection, indices );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.ParagraphChangeCouldNotBeApplied, error.Message );
+            ShowOperationFailure( error, UiText.Paragraph, UiText.ParagraphChangeCouldNotBeApplied );
             return;
         }
 

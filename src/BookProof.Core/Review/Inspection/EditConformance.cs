@@ -52,12 +52,12 @@ public static class EditConformance
         var findings = Findings( edited, profile, cancellationToken );
         if ( Introduced( existing.Integrity, findings.Integrity ) is { Length: > 0 } broken )
         {
-            throw new InvalidOperationException( ErrorText.Format( ErrorText.TheDraftsWouldBreakTheBook, Named( broken ) ) );
+            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TheDraftsWouldBreakTheBook, Named( broken ) ) );
         }
 
         if ( Introduced( existing.Profile, findings.Profile ) is { Length: > 0 } unpermitted )
         {
-            throw new InvalidOperationException( ErrorText.Format( ErrorText.TheActiveProfileDoesNotPermitTheseDraftChanges, Named( unpermitted ) ) );
+            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TheActiveProfileDoesNotPermitTheseDraftChanges, Named( unpermitted ) ) );
         }
     }
 

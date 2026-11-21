@@ -51,6 +51,7 @@ owner. Open technical debt is tracked in the
 | Localization accessors | Build-time generator over the RESX catalogs | `0f3f3d3` |
 | Styled properties | `[ StyledProperty ]` partial properties; `BookProof.Generators` emits registration, shared ownership and accessors | `eef8f74` |
 | Duplicated blocks | CI clone check with a list that may only shrink | `808e592` |
+| Command failures | `CommandFailurePolicy` classifies cancellation, data/IO/XML errors and explicit `BookOperationRefusedException` domain refusals. Unexpected exceptions use injected `ICrashReports` and the production crash writer. Command entry covers guards/dialogs as well as handlers; asynchronous panel failures share the policy while retaining currency checks | TD-19 |
 | Command definitions | One catalog definition per command with title, category, shortcut and tone; one handler registration in the owning module; startup verification of IDs, shortcuts, handlers and placements | `917ab29` |
 | Table column placement | `TableGeometry.FreeColumn` serves tolerant native rendering and strict `TableGrid` editing | EDIT-08 |
 | Table structure and metadata | `SourceTables`, `TableStructure` and `TableColumns` retain XML owners, spans, row groups and explicit header associations | EDIT-08 |

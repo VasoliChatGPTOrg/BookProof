@@ -349,7 +349,7 @@ public sealed class DesignDocument : IDisposable
             return;
         if ( !CanEditBlock( element ) )
         {
-            throw new InvalidOperationException( ErrorText.DesignMarkupRequiresCodeEditing );
+            throw new BookOperationRefusedException( ErrorText.DesignMarkupRequiresCodeEditing );
         }
         if ( nodes.Length == 0 )
         {

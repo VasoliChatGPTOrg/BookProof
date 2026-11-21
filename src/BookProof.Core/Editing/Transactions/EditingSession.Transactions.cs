@@ -6,7 +6,7 @@ public sealed partial class EditingSession
     {
         if ( !Buffers.Contains( buffer ) || buffer.Side != BookSide.Revision || buffer.ReadOnly || Project.After?.FindDocument( buffer.Path ) is null )
         {
-            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
         }
         if ( buffer.Error is not null )
         {
@@ -23,10 +23,10 @@ public sealed partial class EditingSession
 
     private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
     {
-        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionEPUBFirst );
+        var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
         if ( DraftPolicy.RevisionChangeBlocked( Buffers ) is { } blocked )
         {
-            throw new InvalidOperationException( blocked );
+            throw new BookOperationRefusedException( blocked );
         }
 
         var version = ChangeVersion;
@@ -40,7 +40,7 @@ public sealed partial class EditingSession
         {
             if ( after.GetResourceSource( buffer.Buffer.Path ) != buffer.Baseline )
             {
-                throw new InvalidOperationException( DraftPolicy.Conflict( buffer.Buffer.Path ) );
+                throw new BookOperationRefusedException( DraftPolicy.Conflict( buffer.Buffer.Path ) );
             }
         }
         var profile = Project.Profile;
@@ -72,7 +72,7 @@ public sealed partial class EditingSession
         if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion ||
             Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
         {
-            throw new InvalidOperationException( staleMessage );
+            throw new BookOperationRefusedException( staleMessage );
         }
 
         if ( modified.Length > 0 )

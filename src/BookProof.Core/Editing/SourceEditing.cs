@@ -19,7 +19,7 @@ public sealed record SourceLandmark( string Label, string? Id, int Offset, int L
 public sealed partial class Book
 {
     public string GetDocumentSource( string path ) => FindDocument( path )?.Serialize()
-        ?? throw new InvalidOperationException( ErrorText.SelectAnHTMLXHTMLContentDocument );
+        ?? throw new BookOperationRefusedException( ErrorText.SelectAnHTMLXHTMLContentDocument );
 
     public string GetResourceSource( string path ) => FindDocument( path )?.Serialize() ?? Decode( Resources[ path ] );
 
@@ -68,7 +68,7 @@ public sealed partial class Book
     public async Task ReplaceDocumentSourceAsync( string path, string source, CancellationToken ct = default )
     {
         var previous = FindDocument( path )
-            ?? throw new InvalidOperationException( ErrorText.OnlyHTMLXHTMLContentDocumentsCanBeEdited );
+            ?? throw new BookOperationRefusedException( ErrorText.OnlyHTMLXHTMLContentDocumentsCanBeEdited );
         if ( Encoding.UTF8.GetByteCount( source ) > MaximumResourceBytes )
         {
             throw new InvalidDataException( ErrorText.DocumentExceedsThe64MiBLimit );

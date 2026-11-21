@@ -327,13 +327,13 @@ public sealed partial class StudioWindow
     {
         if ( StyleSelection is null || _pdfFocused )
         {
-            throw new InvalidOperationException( UiText.SelectARevisionParagraphInDesignOrCodeFirst );
+            throw new BookOperationRefusedException( UiText.SelectARevisionParagraphInDesignOrCodeFirst );
         }
 
         var selection = StyleSelection;
         if ( State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
         {
-            throw new InvalidOperationException( UiText.SelectAParagraphInTheActiveSourceFirst );
+            throw new BookOperationRefusedException( UiText.SelectAParagraphInTheActiveSourceFirst );
         }
 
         await Session.ApplyStyleAsync( selection, id );
@@ -348,7 +348,7 @@ public sealed partial class StudioWindow
 
     private async Task EditNamedStyleAsync( bool create )
     {
-        var book = Session.Project.After ?? throw new InvalidOperationException( UiText.OpenARevisionEPUBFirst );
+        var book = Session.Project.After ?? throw new BookOperationRefusedException( UiText.OpenARevisionEPUBFirst );
         var template = BookStyles.Catalog( book ).FirstOrDefault( s => s.Id == _selectedStyleId ) ?? BookStyles.Defaults[ 0 ];
         var style = create ? BookStyles.CreateUserStyle( template, UiText.NewStyle ) : template;
         var selected = await Dialogs.StyleAsync( this, style, create );

@@ -179,7 +179,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            GlobalStatus.Text = UiText.Format( UiText.CloseDocumentFailedMessage, ex.Message );
+            ShowOperationFailure( ex, UiText.Document, UiText.CloseDocumentFailedMessage );
         }
         finally
         {

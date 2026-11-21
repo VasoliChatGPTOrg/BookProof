@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         }
         catch ( InvalidDataException error )
         {
-            GlobalStatus.Text = error.Message;
+            ShowOperationFailure( error, UiText.Inspector, UiText.AttributesCouldNotBeChanged );
             return;
         }
 
@@ -44,9 +44,9 @@ public sealed partial class StudioWindow
         {
             await Session.EditElementAttributesAsync( target, desired.Value );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.AttributesCouldNotBeChanged, error.Message );
+            ShowOperationFailure( error, UiText.Inspector, UiText.AttributesCouldNotBeChanged );
             return;
         }
 

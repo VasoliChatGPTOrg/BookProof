@@ -41,13 +41,13 @@ public sealed partial class EditingSession
     {
         if ( selection.Side != BookSide.Revision )
         {
-            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
         }
 
         var buffer = Open( selection.Side, selection.Path );
         if ( buffer.Revision != selection.Revision )
         {
-            throw new InvalidOperationException( ErrorText.TheParagraphSelectionIsStaleSelectItAgain );
+            throw new BookOperationRefusedException( ErrorText.TheParagraphSelectionIsStaleSelectItAgain );
         }
 
         if ( buffer.Error is not null )

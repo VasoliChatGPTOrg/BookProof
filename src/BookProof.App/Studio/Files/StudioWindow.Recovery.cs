@@ -70,11 +70,14 @@ public sealed partial class StudioWindow
             await _recovery.SaveAsync( Session, _liveProjectPath );
             _recorded = signature;
         }
-        catch ( Exception error ) when ( error is IOException or UnauthorizedAccessException or InvalidDataException or ObjectDisposedException )
+        catch ( Exception error )
         {
-            if ( !_closed )
+            if ( _closed && error is ObjectDisposedException )
+                return;
+            var failure = OperationFailure( error, UiText.Project, UiText.RecoveryCopyCouldNotBeWritten );
+            if ( !_closed && failure is not null )
             {
-                GlobalStatus.Text = UiText.Format( UiText.RecoveryCopyCouldNotBeWritten, error.Message );
+                GlobalStatus.Text = failure;
             }
         }
     }
@@ -107,9 +110,9 @@ public sealed partial class StudioWindow
         {
             versions = RecoverySession.FindAbandoned( _runtime.Recovery.Root );
         }
-        catch ( Exception error ) when ( error is IOException or UnauthorizedAccessException )
+        catch ( Exception error )
         {
-            GlobalStatus.Text = UiText.Format( UiText.RecoveryCouldNotBeRestored, error.Message );
+            ShowOperationFailure( error, UiText.Project, UiText.RecoveryCouldNotBeRestored );
             return;
         }
 
@@ -140,9 +143,9 @@ public sealed partial class StudioWindow
             RecoverySession.Discard( offered );
             GlobalStatus.Text = UiText.Format( UiText.RecoveredVersionNotSaved, version.Created.ToLocalTime() );
         }
-        catch ( Exception error ) when ( error is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException )
+        catch ( Exception error )
         {
-            GlobalStatus.Text = UiText.Format( UiText.RecoveryCouldNotBeRestored, error.Message );
+            ShowOperationFailure( error, UiText.Project, UiText.RecoveryCouldNotBeRestored );
         }
     }
 

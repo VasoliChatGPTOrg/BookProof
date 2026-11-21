@@ -219,7 +219,7 @@ public static class BookStyles
     {
         if ( !book.IsEpub )
         {
-            throw new InvalidOperationException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
+            throw new BookOperationRefusedException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
         }
 
         var style = Validate( requested );

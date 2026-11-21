@@ -21,7 +21,7 @@ public sealed partial class EditingSession
     {
         if ( DraftPolicy.HistoryBlocked( Buffers ) is { } blocked )
         {
-            throw new InvalidOperationException( blocked );
+            throw new BookOperationRefusedException( blocked );
         }
 
         if ( !( redo ? CanRedo : CanUndo ) || Project.After is null )
@@ -103,7 +103,7 @@ public sealed partial class EditingSession
     {
         if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion || HasDrafts )
         {
-            throw new InvalidOperationException( ErrorText.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
+            throw new BookOperationRefusedException( ErrorText.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
         }
     }
 

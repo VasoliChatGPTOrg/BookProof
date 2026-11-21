@@ -43,7 +43,7 @@ public static class ElementAttributes
         var element = elements.FirstOrDefault( candidate => candidate.Start == target.Start && candidate.Name == target.Element );
         if ( element is null || !Written( element ).SequenceEqual( target.Attributes ) )
         {
-            throw new InvalidOperationException( ErrorText.TheElementChangedBeforeItsAttributesWereApplied );
+            throw new BookOperationRefusedException( ErrorText.TheElementChangedBeforeItsAttributesWereApplied );
         }
 
         Validate( desired, element, elements );

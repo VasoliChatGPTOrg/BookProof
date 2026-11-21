@@ -32,9 +32,9 @@ public sealed partial class StudioWindow
         {
             current = TableOfContents.Read( revision );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or XmlException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.TableOfContentsCouldNotBeChanged, error.Message );
+            ShowOperationFailure( error, UiText.Contents, UiText.TableOfContentsCouldNotBeChanged );
             return;
         }
 
@@ -52,9 +52,9 @@ public sealed partial class StudioWindow
         {
             await session.EditTableOfContentsAsync( changed );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.TableOfContentsCouldNotBeChanged, error.Message );
+            ShowOperationFailure( error, UiText.Contents, UiText.TableOfContentsCouldNotBeChanged );
             return;
         }
 

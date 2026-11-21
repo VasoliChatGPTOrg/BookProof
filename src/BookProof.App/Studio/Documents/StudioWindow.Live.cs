@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
     {
         if ( FileWriteInProgress )
         {
-            throw new InvalidOperationException( UiText.WaitForTheFileWriteBeforeReplacingABook );
+            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingABook );
         }
 
         CaptureWorkspaceReading();

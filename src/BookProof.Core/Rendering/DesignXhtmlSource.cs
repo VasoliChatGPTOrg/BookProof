@@ -34,7 +34,7 @@ internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElemen
 
     internal void SetText( IElement element, IText node, string value )
     {
-        var block = RangesFor( element ) ?? throw new InvalidOperationException( ErrorText.DesignMarkupRequiresCodeEditing );
+        var block = RangesFor( element ) ?? throw new BookOperationRefusedException( ErrorText.DesignMarkupRequiresCodeEditing );
         if ( !block.Text.TryGetValue( node, out var range ) )
         {
             range = block.Insertion;

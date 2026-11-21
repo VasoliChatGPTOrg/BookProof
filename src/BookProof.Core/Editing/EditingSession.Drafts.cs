@@ -21,7 +21,7 @@ public sealed partial class EditingSession
             .ToArray();
         if ( modified.Length == 0 )
             return;
-        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
+        var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var revision = BookRevision.Capture( after );
         var snapshot = Capture( after, ct );
         var decisions = CaptureReviewDecisions( ct );
@@ -36,7 +36,7 @@ public sealed partial class EditingSession
             {
                 if ( !input.MatchesBaseline )
                 {
-                    throw new InvalidOperationException( DraftPolicy.Conflict( input.Path ) );
+                    throw new BookOperationRefusedException( DraftPolicy.Conflict( input.Path ) );
                 }
             }
 
@@ -52,7 +52,7 @@ public sealed partial class EditingSession
         ct.ThrowIfCancellationRequested();
         if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) )
         {
-            throw new InvalidOperationException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
+            throw new BookOperationRefusedException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
         }
 
         CommitRevision( snapshot,
