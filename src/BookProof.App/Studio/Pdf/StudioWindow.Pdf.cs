@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
     {
         if ( FileWriteInProgress )
         {
-            throw new InvalidOperationException( UiText.WaitForTheFileWriteBeforeReplacingTheSource );
+            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingTheSource );
         }
 
         var ( count, identity ) = prepared ?? await _files.PreparePdfAsync( bytes, default );
@@ -305,7 +305,10 @@ public sealed partial class StudioWindow
             }
             ShowLivePdfPage( page, image );
         }
-        catch ( Exception ex )
+        catch ( OperationCanceledException ) when ( !Current() || display.Token.IsCancellationRequested || _closed )
+        {
+        }
+        catch ( Exception ex ) when ( ex is not OperationCanceledException )
         {
             if ( !Current() )
                 return;
@@ -445,7 +448,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error )
         {
-            GlobalStatus.Text = error.Message;
+            ShowOperationFailure( error, UiText.PDFSource );
         }
     }
 
@@ -549,7 +552,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            GlobalStatus.Text = UiText.Format( UiText.PDFRenderingFailedMessage, ex.Message );
+            ShowOperationFailure( ex, UiText.PDFSource, UiText.PDFRenderingFailedMessage );
         }
     }
 

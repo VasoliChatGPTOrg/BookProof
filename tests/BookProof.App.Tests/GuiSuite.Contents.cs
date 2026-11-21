@@ -16,8 +16,7 @@ internal sealed partial class GuiSuite
         Test( "Contents rewrites the table of contents from the dialog as one undoable step, keeps other navs, and leaves Cancel, refusals and a pending navigation draft unchanged",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, ContentsBook() ) );
+            var studio = OpenRevision( ContentsBook() );
             string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
             var version = studio.Session.ChangeVersion;
             TocDialogRequest? offered = null;

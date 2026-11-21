@@ -108,6 +108,12 @@ internal sealed partial class GuiSuite : IDisposable
         ChangeTypeChecks();
         ReviewActionChecks();
         ReviewBatchChecks();
+        ReviewDecisionChecks();
+        WholeBookComparisonChecks();
+        SplitAxisChecks();
+        DirectFormattingGuiChecks();
+        StylePromotionGuiChecks();
+        CommandFailureChecks();
         SourceComparisonChecks();
         MergeDirectionChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
@@ -258,10 +264,28 @@ internal sealed partial class GuiSuite : IDisposable
         throw new Exception( "Position status did not settle after queued view updates." );
     }
 
+    private static ( ScrollViewer Scroll, double Origin, bool Outer ) SourceViewport( AvaloniaEdit.TextEditor editor )
+    {
+        var outer = editor.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault( viewer => viewer.Content is StackPanel { Classes: var classes } && classes.Contains( "studio-resource-stack" ) );
+        if ( outer?.Content is Control content )
+        {
+            return ( outer, editor.TranslatePoint( default, content )?.Y ?? 0, true );
+        }
+
+        var inner = editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First( viewer => viewer.GetVisualAncestors().Contains( editor ) );
+        return ( inner, 0, false );
+    }
+
+    private static double SourceScrollY( AvaloniaEdit.TextEditor editor )
+    {
+        var ( scroll, origin, outer ) = SourceViewport( editor );
+        return scroll.Offset.Y - origin + ( outer ? editor.VerticalOffset : 0 );
+    }
+
     void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
     {
-        var scroll = editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First( s => s.GetVisualAncestors().Contains( editor ) );
-        scroll.Offset = new( scroll.Offset.X, y );
+        var ( scroll, origin, _ ) = SourceViewport( editor );
+        scroll.Offset = new( scroll.Offset.X, origin + y );
     }
 
     byte[] PdfPng( int width )
@@ -329,21 +353,25 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
-    static void Pump( Task task )
+    static void Pump( Task task ) => Pump( () => task );
+
+    static void Pump( Func<Task> currentTask )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        while ( !task.IsCompleted && watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
+        while ( watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
         {
             Dispatcher.UIThread.RunJobs();
+            var task = currentTask();
+            if ( task.IsCompleted )
+            {
+                task.GetAwaiter().GetResult();
+                Dispatcher.UIThread.RunJobs();
+                if ( ReferenceEquals( task, currentTask() ) )
+                    return;
+            }
             Thread.Sleep( 1 );
         }
-        if ( !task.IsCompleted )
-        {
-            throw new TimeoutException( "UI task did not complete" );
-        }
-
-        task.GetAwaiter().GetResult();
-        Dispatcher.UIThread.RunJobs();
+        throw new TimeoutException( "UI task did not complete" );
     }
 
     void Settle( StudioWindow studio )
@@ -351,7 +379,7 @@ internal sealed partial class GuiSuite : IDisposable
         Dispatcher.UIThread.RunJobs();
         Pump( studio.CommandTask );
         Pump( studio.PreviewUpdateTask );
-        Pump( studio.SynchronizationTask );
+        Pump( () => studio.SynchronizationTask );
         PumpPosition( studio );
         Dispatcher.UIThread.RunJobs();
     }

@@ -12,7 +12,7 @@ public sealed class FootnoteCatalog
         Paths = book.Resources.Keys.ToImmutableHashSet( StringComparer.Ordinal );
     }
 
-    public static FootnoteCatalog Capture( EditingSession session ) => new( session.Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst ), session.CaptureRevisionSources() );
+    public static FootnoteCatalog Capture( EditingSession session ) => new( session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst ), session.CaptureRevisionSources() );
 
     internal static FootnoteCatalog Capture( Book book ) => new( book, book.AllDocuments.ToImmutableDictionary( document => document.Path, document => document.Serialize(), StringComparer.Ordinal ) );
 }

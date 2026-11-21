@@ -48,8 +48,7 @@ internal sealed partial class GuiSuite
         Test( "Wrap and list commands refuse elements the active profile does not permit before the draft changes, and Apply refuses typed ones by name",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             ChangeProfile( studio, profile => profile with
             {
                 AllowedElements = ValidationProfile.Set( profile.AllowedElements.Where( tag => tag is not ( HtmlTags.UnorderedList or HtmlTags.Superscript ) ) )
@@ -90,8 +89,9 @@ internal sealed partial class GuiSuite
             Check( dialog.Candidate() is null && Find<TextBlock>( dialog, "ProfileError" ).IsVisible, "A name with whitespace was accepted" );
             elements.Text = elements.Text.Replace( "\nnot allowed", "\nmark", StringComparison.Ordinal );
             Find<CheckBox>( dialog, "ProfileBlockExport" ).IsChecked = false;
+            Find<CheckBox>( dialog, "ProfileGeneratedStyles" ).IsChecked = false;
             var changed = dialog.Candidate();
-            Check( changed is { BlockExportOnErrors: false } && changed.AllowedElements.Contains( "mark" ) && changed.AllowedClasses.SetEquals( current.AllowedClasses ) );
+            Check( changed is { BlockExportOnErrors: false, AllowGeneratedStyleClasses: false } && changed.AllowedElements.Contains( "mark" ) && changed.AllowedClasses.SetEquals( current.AllowedClasses ) );
             dialog.Close();
         } );
     }

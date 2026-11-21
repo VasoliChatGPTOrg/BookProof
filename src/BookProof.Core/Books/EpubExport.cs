@@ -7,7 +7,7 @@ public static class EpubExport
     {
         if ( !revision.IsEpub )
         {
-            throw new InvalidOperationException( ErrorText.ExportEPUBRequiresARevisionEPUB );
+            throw new BookOperationRefusedException( ErrorText.ExportEPUBRequiresARevisionEPUB );
         }
 
         var full = Path.GetFullPath( destination );

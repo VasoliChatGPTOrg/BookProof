@@ -19,14 +19,16 @@ internal sealed partial class CoreSuite
 
             await session.AlignParagraphsAsync( Selected(), [ 1 ], "center" );
             var after = session.Project.After!;
-            Check( ( string? ) Detail().Attribute( "class" ) == "bp-align-center"
-                && after.StylesheetPaths.Any( path => Book.Decode( after.Resources[ path ] ).Contains( ".bp-align-center {\n  text-align: center;\n}", StringComparison.Ordinal ) ),
+            var centered = Detail().Attribute( "class" )!.Value;
+            Check( centered.Split( ' ' ).All( token => token.StartsWith( "bp-d-", StringComparison.Ordinal ) )
+                && Book.Decode( after.Resources[ DirectSheet( after ) ] ).Contains( "text-align: center;", StringComparison.Ordinal ),
                 "The paragraph did not take the managed alignment class and its rule" );
             await session.AlignParagraphsAsync( Selected(), [ 1 ], "justify" );
-            Check( ( string? ) Detail().Attribute( "class" ) == "bp-align-justify", "A new alignment did not replace the earlier alignment class" );
+            var justified = Detail().Attribute( "class" )!.Value;
+            Check( justified != centered && DirectValue( session.Project.After!, "#detail", CssProperties.TextAlign ) == "justify", "A new alignment did not replace the earlier alignment class" );
 
             await session.RetagParagraphsAsync( Selected(), [ 1 ], "h2" );
-            Check( Detail() is { Name.LocalName: "h2" } heading && ( string? ) heading.Attribute( "class" ) == "bp-align-justify" && heading.Value == "Detail",
+            Check( Detail() is { Name.LocalName: "h2" } heading && ( string? ) heading.Attribute( "class" ) == justified && heading.Value == "Detail",
                 "Retagging lost the paragraph's attributes or content" );
 
             async Task<string?> Refusal( Func<Task> change )
@@ -49,7 +51,7 @@ internal sealed partial class CoreSuite
             Check( await Refusal( () => session.AlignParagraphsAsync( Selected(), [ 9 ], "left" ) ) == ErrorText.TheSelectedParagraphNoLongerExists, "A missing paragraph was aligned" );
 
             await session.UndoAsync();
-            Check( Detail() is { Name.LocalName: "p" } && ( string? ) Detail().Attribute( "class" ) == "bp-align-justify", "Undo did not restore the paragraph tag alone" );
+            Check( Detail() is { Name.LocalName: "p" } && ( string? ) Detail().Attribute( "class" ) == justified, "Undo did not restore the paragraph tag alone" );
             await session.UndoAsync();
             await session.UndoAsync();
             Check( session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter, "Undo did not restore the document" );

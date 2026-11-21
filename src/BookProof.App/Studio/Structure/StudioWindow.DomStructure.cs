@@ -159,9 +159,9 @@ public sealed partial class StudioWindow
                 SourceOffset = node.Start
             } );
         }
-        catch ( InvalidOperationException error )
+        catch ( Exception error )
         {
-            GlobalStatus.Text = error.Message;
+            ShowOperationFailure( error, UiText.Inspector );
         }
     }
 }

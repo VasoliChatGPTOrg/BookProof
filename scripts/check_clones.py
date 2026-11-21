@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject new duplicated C# blocks in src and keep the list of existing ones exact.
+"""Reject new duplicated C# blocks in src and tests, keeping separate lists of existing ones exact.
 
 A clone is a run of at least MINIMUM_TOKENS syntax tokens that occurs in two places, compared with string,
 character and number literals normalized and identifiers kept, so a copied block with changed messages or
@@ -7,9 +7,10 @@ constants still matches while differently named code does not. Comments, whitesp
 ignored. Windows that only repeat a short unit or use few distinct tokens, such as the entries of a uniform
 list, are data rather than copied logic and are skipped.
 
-Existing clones are listed in clone-allowlist.json by file and token text. The check fails for a clone that is
-not listed and for a listed clone that no longer exists or has shrunk; --write records removals and shrinkage,
-and only --accept-new records a new clone.
+Existing clones are listed by file and token text in clone-allowlist.json for src and test-clone-allowlist.json
+for tests. Each scope is checked independently. The check fails for a clone that is not listed and for a listed
+clone that no longer exists or has shrunk; --write records removals and shrinkage. Only source clones can be
+explicitly accepted with --accept-new; the test baseline may only shrink.
 """
 import argparse
 import collections
@@ -20,10 +21,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWLIST = ROOT / 'scripts' / 'clone-allowlist.json'
+ALLOWLISTS = {'src': ALLOWLIST, 'tests': ROOT / 'scripts' / 'test-clone-allowlist.json'}
 MINIMUM_TOKENS = 40
 # Fewer distinct tokens than this in a window means a list of uniform entries rather than copied logic.
 MINIMUM_DISTINCT_TOKENS = 12
-SCOPES = ('src',)
+SCOPES = tuple(ALLOWLISTS)
 EXCLUDED_PARTS = {'bin', 'obj', 'Assets'}
 OPERATORS = sorted('>>>= <<= >>= ??= => == != <= >= && || ?? ?. ++ -- += -= *= /= %= &= |= ^= << :: .. ->'.split(),
                    key=len, reverse=True)
@@ -126,16 +128,16 @@ def _hole_end(text, index):
         index += 1
 
 
-def sources(root):
-    for scope in SCOPES:
+def sources(root, scopes=None):
+    for scope in SCOPES if scopes is None else scopes:
         for path in sorted((root / scope).rglob('*.cs')):
             if not EXCLUDED_PARTS & set(path.relative_to(root).parts):
                 yield path
 
 
-def clones(root, minimum=MINIMUM_TOKENS):
+def clones(root, minimum=MINIMUM_TOKENS, scopes=None):
     """Every maximal duplicated region as { path, tokens, code, lines }, ordered by path and position."""
-    files = {path.relative_to(root).as_posix(): tokens(path.read_text(encoding='utf-8-sig')) for path in sources(root)}
+    files = {path.relative_to(root).as_posix(): tokens(path.read_text(encoding='utf-8-sig')) for path in sources(root, scopes)}
     texts = {path: [text for text, _ in items] for path, items in files.items()}
     buckets = collections.defaultdict(list)
     for path, items in texts.items():
@@ -195,29 +197,36 @@ def compare(regions, allowed):
     return new, shrunk, stale
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--write', action='store_true', help='Record removed and shrunk clones in the allowlist')
-    parser.add_argument('--accept-new', action='store_true', help='Also record new clones; justify them among the owners in docs/ARCHITECTURE-REVIEW.md')
-    parser.add_argument('--root', type=Path, default=ROOT)
-    args = parser.parse_args()
-    allowlist = args.root / ALLOWLIST.relative_to(ROOT)
+def check_scope(root, scope, *, write=False, accept_new=False):
+    accept_new = accept_new and scope == 'src'
+    allowlist = root / ALLOWLISTS[scope].relative_to(ROOT)
     allowed = json.loads(allowlist.read_text(encoding='utf-8')) if allowlist.exists() else []
-    regions = clones(args.root)
+    regions = clones(root, scopes=(scope,))
     new, shrunk, stale = compare(regions, allowed)
     for region in new:
         print(f'New duplicated block: {region["path"]}:{region["lines"]} ({region["tokens"]} tokens). '
               'Give the repeated behavior one owner instead of copying it.')
     if shrunk or stale:
         print(f'{len(stale)} listed clones were removed or shrank; run scripts/check_clones.py --write to record it.')
-    if args.write:
-        kept = regions if args.accept_new else [region for region in regions if region not in new]
+    if write:
+        kept = regions if accept_new else [region for region in regions if region not in new]
         allowlist.write_text(json.dumps([{key: region[key] for key in ('path', 'tokens', 'code')} for region in kept],
                                         ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        new, shrunk, stale = [] if args.accept_new else new, [], []
+        new, shrunk, stale = [] if accept_new else new, [], []
     total = sum(region['tokens'] for region in regions)
-    print(f'{len(regions)} duplicated blocks of at least {MINIMUM_TOKENS} tokens, {total} tokens in all.')
+    print(f'{scope}: {len(regions)} duplicated blocks of at least {MINIMUM_TOKENS} tokens, {total} tokens in all.')
     return 1 if new or shrunk or stale else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--write', action='store_true', help='Record removed and shrunk clones in each scope')
+    parser.add_argument('--accept-new', action='store_true', help='Accept new src clones only; justify them in docs/ARCHITECTURE-REVIEW.md')
+    parser.add_argument('--root', type=Path, default=ROOT)
+    args = parser.parse_args()
+    results = [check_scope(args.root, scope, write=args.write, accept_new=args.accept_new)
+               for scope in SCOPES]
+    return int(any(results))
 
 
 if __name__ == '__main__':

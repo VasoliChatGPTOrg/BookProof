@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
                 Classes = { "studio-muted" }
             } );
         }
-        if ( State.Scope == BookViewScope.EntireEpub )
+        if ( Session.BookFor( buffer.Side ) is { } book && State.ScopeFor( buffer.Side, book ) == BookViewScope.EntireEpub )
         {
             flow.Children.Add( ResourceBoundary( buffer, design: true ) );
         }

@@ -1064,4 +1064,43 @@ POSLE
   <data name="ApplyOrDiscardTheDraftsOfBeforeUndoRedo" xml:space="preserve">
     <value>Primenite ili odbacite nacrte za {0} pre poništavanja ili ponavljanja potvrđenih izmena.</value>
   </data>
+  <data name="SelectDirectFormattingProperties" xml:space="preserve">
+    <value>Izaberite bar jedno podržano svojstvo direktnog formatiranja i njegovu vrednost.</value>
+  </data>
+  <data name="DirectStylesheetDamaged" xml:space="preserve">
+    <value>Generisani CSS za direktno formatiranje „{0}” je oštećen. Ispravite ga u Kodu ili vratite prethodnu verziju pre daljeg direktnog formatiranja.</value>
+  </data>
+  <data name="DirectStylesheetChanged" xml:space="preserve">
+    <value>Generisani CSS za direktno formatiranje „{0}” promenjen je van komandi za formatiranje. Postojeći CSS je sačuvan.</value>
+  </data>
+  <data name="DirectFormattingCascadeConflict" xml:space="preserve">
+    <value>Nije moguće primeniti {0} u {1}: deklaracija iz {2} ({3}) određuje izgled izabranog sadržaja. Izmenite to pravilo ili izaberite drugu vrednost.</value>
+  </data>
+  <data name="DirectFormattingUnresolvedValue" xml:space="preserve">
+    <value>Tražena vrednost za {0} u {1} ne može se izračunati u podržanom CSS modelu. Ništa nije promenjeno.</value>
+  </data>
+  <data name="DirectFormattingRequiresRevision" xml:space="preserve">
+    <value>Direktno formatiranje zahteva EPUB revizije koji može da se uređuje.</value>
+  </data>
+  <data name="DirectStylesheetLinkChange" xml:space="preserve">
+    <value>Povezivanje CSS-a za direktno formatiranje iza ostalih stilova u zaglavlju knjige.</value>
+  </data>
+  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
+    <value>Pre ažuriranja izaberite pasuse koji svi koriste ciljni imenovani stil.</value>
+  </data>
+  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
+    <value>Izbor nema generisane lokalne izmene stila za prenošenje. Najpre primenite lokalno formatiranje.</value>
+  </data>
+  <data name="StyleUpdateTargetChanged" xml:space="preserve">
+    <value>Izabrani sadržaj ili imenovani stil promenjen je tokom pripreme ažuriranja. Ponovo pregledajte trenutni izbor.</value>
+  </data>
+  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
+    <value>Izaberite samo svojstva ponuđena u pregledu lokalnog formatiranja.</value>
+  </data>
+  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
+    <value>Imenovani stil ne može da odredi {0} u {1} jer važi jače autorsko pravilo. Izmene nisu potvrđene.</value>
+  </data>
+  <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
+    <value>Podržani CSS model nije mogao da utvrdi jednak izgled pri uklanjanju lokalnih svojstava. Izmene nisu potvrđene.</value>
+  </data>
 </root>

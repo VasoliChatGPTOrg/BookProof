@@ -58,9 +58,7 @@ internal sealed partial class GuiSuite
         Test( "Manual synchronization aligns across resources only on demand and preserves leader focus",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-manual", "sync-books" );
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code" );
@@ -73,12 +71,13 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.State.ActiveResources[ BookSide.Original ] == "book.xhtml" );
             Execute( studio, "sync-now" );
-            Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml", studio.GlobalStatus.Text! );
+            Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml",
+                $"{studio.GlobalStatus.Text}; caret={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position}; reading={studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision )}" );
             Check( ReferenceEquals( leader, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && leader.IsKeyboardFocusWithin && leader.CaretOffset == offset, "Leader was replaced or lost focus" );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is { ElementId: "target-paragraph", TextOffset: 2 } );
             var original = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position;
             leader.CaretOffset = leader.Text.IndexOf( "Paragraph 10", StringComparison.Ordinal );
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position == original, "Manual caret movement repositioned the peer" );
             var path = Path.Combine( temp, "manual-sync.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
@@ -91,32 +90,35 @@ internal sealed partial class GuiSuite
         Test( "Locked synchronization follows semantic caret and scrolling without replacing either current editor",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
             Execute( studio, "view-code" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-code", "sync-books", "sync-locked" );
             var leader = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             var peer = studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ];
-            leader.TextArea.Focus();
             var offset = leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ) + 5;
+            studio.Views[ BookSide.Revision ].ScrollCodeLine( leader, offset, 0 );
+            studio.UpdateLayout();
+            Dispatcher.UIThread.RunJobs();
+            Check( leader.TextArea.Focus(), "The revealed Code resource could not receive keyboard focus" );
             leader.CaretOffset = offset;
-            Pump( studio.SynchronizationTask );
-            Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5, studio.GlobalStatus.Text! );
+            Pump( () => studio.SynchronizationTask );
+            Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5,
+                $"{studio.GlobalStatus.Text}; leader={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position}; peer={studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position}; reading={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}; task={studio.SynchronizationTask.Status}" );
             Check( leader.IsKeyboardFocusWithin && peer.CaretOffset == offset && ReferenceEquals( peer, studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ] ) );
             ScrollSource( leader, leader.TextArea.TextView.DefaultLineHeight * 25 );
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SynchronizationTask );
-            Check( leader.VerticalOffset > 0 && peer.VerticalOffset > 0 && Math.Abs( peer.VerticalOffset - leader.VerticalOffset ) < 2, "Locked source scrolling failed" );
+            Pump( () => studio.SynchronizationTask );
+            Check( SourceScrollY( leader ) > 0 && SourceScrollY( peer ) > 0 && Math.Abs( SourceScrollY( peer ) - SourceScrollY( leader ) ) < 2,
+                $"Locked source scrolling failed: leader={SourceScrollY( leader )}, peer={SourceScrollY( peer )}; native={leader.VerticalOffset}/{peer.VerticalOffset}; reading={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}/{studio.State.ViewFor( BookSide.Original, "second.xhtml" ).CodeReading}; {studio.GlobalStatus.Text}" );
             Execute( studio, "sync-manual" );
-            var y = peer.VerticalOffset;
+            var y = SourceScrollY( peer );
             ScrollSource( leader, 0 );
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.SynchronizationTask );
-            Check( Math.Abs( peer.VerticalOffset - y ) < 2 );
+            Pump( () => studio.SynchronizationTask );
+            Check( Math.Abs( SourceScrollY( peer ) - y ) < 2 );
             studio.CloseTestSession();
         } );
         Test( "Manual synchronization supports every PDF pair and leaves the excluded book editor untouched",
@@ -183,9 +185,7 @@ internal sealed partial class GuiSuite
         Test( "Locked synchronization preserves semantic Design anchors through different zoom wrapping and both flows",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-books", "entire-epub" );
             foreach ( var document in studio.Session.Project.Before!.Documents )
             {
@@ -203,7 +203,7 @@ internal sealed partial class GuiSuite
                 scroll.Offset = new( 0, leader.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y + leader.Bounds.Height * .3 );
                 studio.UpdateLayout();
                 Dispatcher.UIThread.RunJobs();
-                Pump( studio.SynchronizationTask );
+                Pump( () => studio.SynchronizationTask );
                 var reading = studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Reading!;
                 var peer = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Reading;
                 Check( peer is not null && peer.Location.BlockIndex == reading.Location.BlockIndex && Math.Abs( peer.Fraction - reading.Fraction ) < .01, studio.GlobalStatus.Text! );
@@ -220,15 +220,15 @@ internal sealed partial class GuiSuite
             var before = studio.State.ViewFor( BookSide.Original, "original.html" ).Position;
             var pdfBytes = studio.Session.Project.PdfContent;
             Execute( studio, "pdf-previous" );
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.Session.Project.PdfPage == 1 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position is { BlockIndex: 1 },
                 $"{studio.GlobalStatus.Text}; PDF={studio.Session.Project.PdfPage}; position={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position}" );
             Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position == before && original.GetVisualAncestors().Any() );
             Execute( studio, "sync-manual", "pdf-next" );
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 1, "Manual PDF navigation moved a peer" );
             KeyStroke( studio, Key.J, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.J, "J" );
-            Pump( studio.SynchronizationTask );
+            Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 2 && studio.State.PdfFocused, studio.GlobalStatus.Text! );
             Check( studio.Commands[ "sync-manual" ].OfType<MenuItem>().Single().IsChecked && studio.Commands[ "sync-pdf-revision" ].OfType<MenuItem>().Single().IsChecked );
             Check( pdfBytes.SequenceEqual( studio.Session.Project.PdfContent ) && !studio.Session.HasDrafts );
@@ -368,7 +368,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             Check( studio.Views[ BookSide.Original ].Editors.TryGetValue( "second.xhtml", out var original ) && original.IsReadOnly, studio.GlobalStatus.Text! );
             Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision.IsKeyboardFocusWithin && revision.SelectedText == "twenty", studio.GlobalStatus.Text! );
-            Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } } );
+            Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: BookSide.Revision } && studio.State.ActivePath == "second.xhtml" );
             Check( studio.StyleSelection is { Side: BookSide.Revision, Path: "second.xhtml" } && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
             studio.CloseTestSession();
         } );
@@ -382,9 +382,7 @@ internal sealed partial class GuiSuite
                 await book.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body><aside id='outside' epub:type='footnote'><p>" + text + " note.</p></aside></body></html>" );
                 return book;
             } ).GetAwaiter().GetResult();
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, ExternalNote( "Original" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, ExternalNote( "Revised" ) ) );
+            var studio = OpenBooks( ExternalNote( "Original" ), ExternalNote( "Revised" ) );
             Execute( studio, "compare-notes" );
             var bytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             foreach ( var editor in Enum.GetValues<EditorView>() )
@@ -415,7 +413,7 @@ internal sealed partial class GuiSuite
                         list.SelectedIndex = 0;
                         Dispatcher.UIThread.RunJobs();
                         Pump( studio.SelectedChangeTask );
-                        Check( studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml ) && studio.State.ActiveResources[ BookSide.Original ] == "nav.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml",
+                        Check( studio.State.Scope == BookViewScope.EntireEpub && studio.State.ActiveResources[ BookSide.Original ] == "nav.xhtml" && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml",
                             $"{editor}/{flow}/{scope}: {studio.GlobalStatus.Text}; original={studio.State.ActiveResources[ BookSide.Original ]}, revision={studio.State.ActiveResources[ BookSide.Revision ]}" );
                         Check( studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Selection?.Active.BlockIndex == 0 );
                         if ( editor != EditorView.Code && scope == "entire-epub" )
@@ -497,8 +495,7 @@ internal sealed partial class GuiSuite
         Test( "Linked element selection maps reverse Code and Design ranges without moving typing focus",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -551,8 +548,7 @@ internal sealed partial class GuiSuite
         Test( "Linked element selection refreshes valid previews and never maps an invalid draft to source",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -578,9 +574,7 @@ internal sealed partial class GuiSuite
         Test( "Linked element selection supports a read-only original without changing either book",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-manual" );
             var before = studio.Session.Project.Before!.Resources.ToDictionary( p => p.Key, p => p.Value.ToArray() );
             studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
@@ -603,8 +597,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling follows semantic positions in both directions without moving selection or focus",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "current-html" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split" );
@@ -650,8 +643,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling can stay independent across view rebuild and project reopen without losing a draft",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "current-html" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split", "split-scroll-link" );
@@ -695,8 +687,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling spans resources while retaining Split presentation and cannot follow invalid Code",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             code.TextArea.Focus();
@@ -723,9 +714,7 @@ internal sealed partial class GuiSuite
         Test( "Split scrolling preferences remain independent per source with read-only originals",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-manual", "current-html" );
             studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
             Execute( studio, "view-split" );
@@ -741,8 +730,8 @@ internal sealed partial class GuiSuite
             ScrollSource( original, original.TextArea.TextView.DefaultLineHeight * 15 );
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
-            Check( original.IsReadOnly && original.VerticalOffset > 0 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.State.IsSplitScrollLinked( BookSide.Original ) );
-            var originalY = original.VerticalOffset;
+            Check( original.IsReadOnly && ( studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset ) > 0 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.State.IsSplitScrollLinked( BookSide.Original ) );
+            var originalY = studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset;
             revision.TextArea.Focus();
             Settle( studio );
             Check( studio.State.IsSplitScrollLinked( BookSide.Revision ) && studio.Commands[ "split-scroll-link" ].OfType<MenuItem>().Single().IsChecked );
@@ -750,7 +739,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
             var revised = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side: BookSide.Revision } ) );
-            Check( revised.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y > 0 && Math.Abs( original.VerticalOffset - originalY ) < 1 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.Session.HasDrafts );
+            Check( revised.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y > 0 && Math.Abs( ( studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset ) - originalY ) < 1 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
     }

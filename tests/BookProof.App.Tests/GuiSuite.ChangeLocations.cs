@@ -5,9 +5,7 @@ internal sealed partial class GuiSuite
         Test( "Each change entry shows its file, block, paragraph number, source line and page when they are known",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.UpdateLayout();
             var details = Find<ListBox>( studio, "StudioChanges" ).GetVisualDescendants().OfType<Border>()
                 .Where( border => border.Classes.Contains( "studio-change-card" ) )

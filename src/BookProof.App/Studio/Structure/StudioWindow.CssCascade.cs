@@ -69,9 +69,9 @@ public sealed partial class StudioWindow
                 SourceOffset = declaration.Offset
             } );
         }
-        catch ( Exception error ) when ( error is InvalidOperationException or InvalidDataException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = error.Message;
+            ShowOperationFailure( error, UiText.Stylesheet );
         }
     }
 }

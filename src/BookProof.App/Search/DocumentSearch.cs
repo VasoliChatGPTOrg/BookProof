@@ -16,77 +16,25 @@ internal sealed class DocumentSearch
 
     internal async Task<SearchSnapshot> FindAsync( EditingSession session, SearchRequest request, CancellationToken ct )
     {
-        var inputs = new List<SourceSearchInput>();
-        var skipped = new List<string>();
-        var books = new Dictionary<BookSide, Book>();
-        var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>();
-        void Add( BookSide side, Book book, string path )
-        {
-            try
-            {
-                books[ side ] = book;
-                var buffer = session.FindBuffer( side, path );
-                var document = book.FindDocument( path );
-                if ( request.Rendered && ( document is null || buffer?.Error is not null ) )
-                {
-                    skipped.Add( UiText.Format( UiText.FindSkippedResource, path, document is null ? UiText.RenderedSearchRequiresContent : UiText.RenderedSearchInvalidDraft ) );
-                    return;
-                }
-                if ( request.Rendered && !resources.ContainsKey( side ) )
-                {
-                    resources[ side ] = book.Resources.Snapshot();
-                }
+        var captured = new SearchInputCapture( session, request ).Capture();
+        var result = await MatchAsync( captured, request, ct );
+        return new( session, captured.Books, result, captured.Target, captured.Skipped.AddRange( result.SkippedResources ) );
+    }
 
-                inputs.Add( new( side, path, buffer?.Draft ?? book.GetResourceSource( path ), !session.CanEditSource( side, path ) )
-                {
-                    RequireXhtml = book.IsEpub && document is not null
-                } );
-            }
-            catch ( Exception error ) when ( error is ArgumentException or System.Text.DecoderFallbackException or InvalidDataException )
-            {
-                skipped.Add( UiText.Format( UiText.FindSkippedResource, path, error.Message ) );
-            }
-        }
-        string target;
-        if ( request.Scope == FindScope.CurrentDocument )
+    private async Task<SourceSearchResult> MatchAsync( CapturedSearch captured, SearchRequest request, CancellationToken ct )
+    {
+        var inputs = captured.Inputs;
+        var resources = captured.Resources;
+        if ( !request.Rendered )
+            return await Task.Run( () => SourceSearch.Find( inputs, request.Query, ct: ct, options: request.Settings ), ct );
+        await _rendered.WaitAsync( ct );
+        try
         {
-            var book = session.BookFor( request.Side );
-            if ( request.Pdf || book is null || request.Path is null )
-            {
-                throw new InvalidOperationException( UiText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst );
-            }
-
-            target = UiText.Format( UiText.FindCurrentDocumentTarget, request.Side, request.Path );
-            Add( request.Side, book, request.Path );
+            return await Task.Run( () => SourceSearch.FindRendered( inputs, request.Query, resources, ct: ct, options: request.Settings ), ct );
         }
-        else
+        finally
         {
-            var book = session.Project.After ?? throw new InvalidOperationException( UiText.RevisionEPUBOpenARevisionFirst );
-            target = UiText.Format( UiText.FindRevisionTarget, book.Name );
-            foreach ( var resource in book.GetResourceCatalog().Where( resource => request.Rendered ? resource.IsContent : resource.IsText ) )
-            {
-                Add( BookSide.Revision, book, resource.Path );
-            }
+            _rendered.Release();
         }
-        SourceSearchResult result;
-        if ( request.Rendered )
-        {
-            await _rendered.WaitAsync( ct );
-            try
-            {
-                result = await Task.Run( () => SourceSearch.FindRendered( inputs, request.Query, resources, ct: ct, options: request.Settings ), ct );
-            }
-            finally
-            {
-                _rendered.Release();
-            }
-        }
-        else
-        {
-            result = await Task.Run( () => SourceSearch.Find( inputs, request.Query, ct: ct, options: request.Settings ), ct );
-        }
-
-        skipped.AddRange( result.SkippedResources );
-        return new( session, books, result, target, skipped );
     }
 }

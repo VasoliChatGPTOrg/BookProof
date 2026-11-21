@@ -24,6 +24,7 @@ internal sealed class StudioRuntime : IDisposable
     internal StudioAppearance Appearance { get; }
     internal InterfaceLanguageSetting UiLanguage { get; }
     internal RecoveryLocation Recovery { get; }
+    internal CommandFailurePolicy Failures { get; }
 
     private StudioRuntime( ServiceProvider provider, IConfigurationRoot configuration )
     {
@@ -41,6 +42,7 @@ internal sealed class StudioRuntime : IDisposable
         Appearance = provider.GetRequiredService<StudioAppearance>();
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
         Recovery = provider.GetRequiredService<RecoveryLocation>();
+        Failures = provider.GetRequiredService<CommandFailurePolicy>();
     }
 
     /// <summary>Composes one workspace; <paramref name="configure"/> runs after the defaults so a test can substitute a service.</summary>
@@ -56,6 +58,8 @@ internal sealed class StudioRuntime : IDisposable
             .Validate( options => options.IsValid, UiText.InvalidConfiguration );
         services.AddSingleton( _ => analysis ?? new ReviewAnalysis() );
         services.AddSingleton<DocumentSearch>();
+        services.AddSingleton<ICrashReports, LocalCrashReports>();
+        services.AddSingleton<CommandFailurePolicy>();
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton( provider => new WorkspaceFiles( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton<IWorkspaceStorage, WorkspaceStorage>();

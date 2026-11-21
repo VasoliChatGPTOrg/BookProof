@@ -8,6 +8,20 @@ internal static class BookAssets
 {
     internal static bool IsRegistered( Book book, string path ) => Items( book ).Any( item => Target( book, item ) == path );
 
+    internal static string AvailablePath( Book book, string stem, string extension )
+    {
+        var package = book.PackagePath!;
+        var directory = package.Contains( '/' ) ? package[ .. ( package.LastIndexOf( '/' ) + 1 ) ] : "";
+        var path = directory + stem + extension;
+        var suffix = 1;
+        while ( book.Resources.ContainsKey( path ) )
+        {
+            path = directory + stem + "-" + suffix ++ + extension;
+        }
+
+        return path;
+    }
+
     internal static void Register( Book book, string path, string mediaType, string idStem )
     {
         if ( !book.IsEpub || book.PackagePath is not { } packagePath || !book.Resources.ContainsKey( path ) || Book.NormalizePath( path ) != path )

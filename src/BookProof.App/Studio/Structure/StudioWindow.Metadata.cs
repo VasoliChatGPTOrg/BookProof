@@ -31,9 +31,9 @@ public sealed partial class StudioWindow
         {
             current = PackageMetadata.Read( session.Project.After! );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or XmlException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.MetadataCouldNotBeChanged, error.Message );
+            ShowOperationFailure( error, UiText.Metadata, UiText.MetadataCouldNotBeChanged );
             return;
         }
 
@@ -50,9 +50,9 @@ public sealed partial class StudioWindow
         {
             await session.EditMetadataAsync( changed );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.MetadataCouldNotBeChanged, error.Message );
+            ShowOperationFailure( error, UiText.Metadata, UiText.MetadataCouldNotBeChanged );
             return;
         }
 

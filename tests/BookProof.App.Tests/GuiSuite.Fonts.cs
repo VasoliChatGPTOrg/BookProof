@@ -1,5 +1,10 @@
+using System.Xml.Linq;
+
 internal sealed partial class GuiSuite
 {
+    private static XElement WordSpan( string source, string word ) => XDocument.Parse( source ).Descendants()
+        .Single( element => element.Name.LocalName == HtmlTags.Span && element.Value == word );
+
     private void FontCatalogChecks()
     {
         Test( "The ribbon font choice offers the book's, the generic and every installed family, shows the selected paragraph's family, lists an unavailable one as not installed, and Design renders embedded and installed families",
@@ -19,8 +24,7 @@ internal sealed partial class GuiSuite
             }
             Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
             var baseline = Snapshot( book );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var fonts = Find<ComboBox>( studio, "StudioFontFamily" );
             studio.SelectParagraph( buffer, 0 );
@@ -85,12 +89,15 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var after = studio.Session.Project.After!;
             var written = after.GetDocumentSource( "book.xhtml" );
-            Check( written.Contains( "<em><span class=\"bp-font-monospace\">marked</span></em>", StringComparison.Ordinal )
-                && after.StylesheetPaths.Any( path => Book.Decode( after.Resources[ path ] ).Contains( ".bp-font-monospace {", StringComparison.Ordinal ) ),
+            var fontSpan = WordSpan( written, "marked" );
+            var fontClasses = fontSpan.Attribute( "class" )!.Value;
+            Check( fontSpan.Parent?.Name.LocalName == "em" && fontClasses.Split( ' ' ).All( token => token.StartsWith( "bp-d-", StringComparison.Ordinal ) )
+                && after.StylesheetPaths.Any( path => Book.Decode( after.Resources[ path ] ).Contains( "font-family: monospace;", StringComparison.Ordinal ) ),
                 "The font family was not applied as a managed class: " + written );
             var marked = InlineParagraph( studio ).Display.Inlines!.OfType<Run>().Single( run => run.Text == "marked" );
             Check( marked.FontFamily == StudioControls.Mono, "Design did not render the selected text in its new family" );
-            Check( fonts.SelectedItem is FontChoice { Family: CssFontFamilies.Monospace }, "The font choice did not show the selected text's family: " + fonts.SelectedItem );
+            Check( fonts.SelectedItem is FontChoice { Family: CssFontFamilies.Monospace },
+                $"The font choice did not show the selected text's family: {fonts.SelectedItem}; paragraph={studio.StyleSelection}; revision={studio.Session.Open( BookSide.Revision, "book.xhtml" ).Revision}; range={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection}" );
 
             sizes.SelectedItem = "24px";
             Pump( studio.CommandTask );
@@ -98,13 +105,14 @@ internal sealed partial class GuiSuite
             written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var display = InlineParagraph( studio ).Display;
             marked = display.Inlines!.OfType<Run>().Single( run => run.Text == "marked" );
-            Check( written.Contains( "<span class=\"bp-font-monospace bp-size-24px\">marked</span>", StringComparison.Ordinal ), "The size did not join the covered span's classes: " + written );
+            var sizedClasses = WordSpan( written, "marked" ).Attribute( "class" )!.Value.Split( ' ' );
+            Check( fontClasses.Split( ' ' ).All( sizedClasses.Contains ) && sizedClasses.Length > fontClasses.Split( ' ' ).Length, "The size did not join the covered span's classes: " + written );
             Check( Math.Abs( marked.FontSize - display.FontSize * 24 / 16 ) < .01 && Equals( sizes.SelectedItem, "24px" ),
                 $"The size was not rendered or shown: {marked.FontSize} in {display.FontSize}" );
 
             Execute( studio, "undo" );
             written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
-            Check( written.Contains( "bp-font-monospace", StringComparison.Ordinal ) && !written.Contains( "bp-size-24px", StringComparison.Ordinal ), "Undo did not remove only the size" );
+            Check( WordSpan( written, "marked" ).Attribute( "class" )?.Value == fontClasses, "Undo did not remove only the size" );
             Execute( studio, "undo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source, "Undo did not restore the document" );
             studio.CloseTestSession();

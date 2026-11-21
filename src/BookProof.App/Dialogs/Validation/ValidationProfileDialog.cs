@@ -8,7 +8,7 @@ namespace BookProof.App.Dialogs.Validation;
 internal sealed class ValidationProfileDialog : StudioDialog
 {
     private readonly ValidationProfile _current;
-    private readonly CheckBox _blockExport, _inlineStyles;
+    private readonly CheckBox _blockExport, _inlineStyles, _generatedStyles;
     private readonly ( string Label, TextBox Field, IReadOnlySet<string> Current )[] _sets;
     private readonly TextBlock _error;
     private readonly Button _apply;
@@ -30,6 +30,12 @@ internal sealed class ValidationProfileDialog : StudioDialog
                 Content = UiText.AllowInlineStyleAttributes,
                 IsChecked = current.AllowInlineStyles
             } );
+        _generatedStyles = Register( "ProfileGeneratedStyles", new CheckBox
+        {
+            Content = UiText.AllowVerifiedGeneratedStyles,
+            IsChecked = current.AllowGeneratedStyleClasses
+        } );
+        ToolTip.SetTip( _generatedStyles, UiText.VerifiedGeneratedStylesHelp );
         _sets =
         [
             NameList( "ProfileElements", UiText.AllowedElements, current.AllowedElements ),
@@ -86,7 +92,8 @@ internal sealed class ValidationProfileDialog : StudioDialog
                         DialogTitle( Title ),
                         WrappedText( UiText.ValidationProfileExplanation ),
                         _blockExport,
-                        _inlineStyles
+                        _inlineStyles,
+                        _generatedStyles
                     }
                 }, Avalonia.Controls.Dock.Top ),
                 Docked( StudioControls.Row( CancelButton(), _apply ), Avalonia.Controls.Dock.Bottom ),
@@ -124,6 +131,7 @@ internal sealed class ValidationProfileDialog : StudioDialog
         {
             BlockExportOnErrors = _blockExport.IsChecked == true,
             AllowInlineStyles = _inlineStyles.IsChecked == true,
+            AllowGeneratedStyleClasses = _generatedStyles.IsChecked == true,
             AllowedElements = sets[ 0 ],
             AllowedAttributes = sets[ 1 ],
             AllowedClasses = sets[ 2 ],

@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>
-    /// Gives the selected text the family or size as a managed class with its rule in the BookProof stylesheet. Pending drafts
+    /// Gives the selected text the family or size through the isolated direct-formatting stylesheet. Pending drafts
     /// commit with the change as one undoable transaction, and the selection keeps covering the same text.
     /// </summary>
     private Task ApplyCharacterStyleAsync( string command, string property, string value ) => _sourceEdits.RunAsync( async work =>
@@ -73,9 +73,9 @@ public sealed partial class StudioWindow
         {
             result = await Session.ApplyCharacterStyleAsync( target, property, value, work.Token );
         }
-        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.CharacterFormattingCouldNotBeApplied, error.Message );
+            ShowOperationFailure( error, UiText.Font, UiText.CharacterFormattingCouldNotBeApplied );
             return;
         }
         await ShowContentTransactionAsync( input, result, UiText.CharacterFormattingApplied );

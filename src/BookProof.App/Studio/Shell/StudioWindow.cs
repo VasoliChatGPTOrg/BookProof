@@ -160,7 +160,10 @@ public sealed partial class StudioWindow : Window
         {
             _draftReviewRefresh.Dispose();
             Announcer.Dispose();
-            _runtime.Dispose();
+            if ( !_handedOver )
+            {
+                _runtime.Dispose();
+            }
         };
     }
 
@@ -458,6 +461,7 @@ public sealed partial class StudioWindow : Window
         fields.Children.Add( InspectorField( UiText.Language, ParagraphLanguageField() ) );
         fields.Children.Add( InspectorField( UiText.SelectedTextFont, Row( FontFamilyChoice( "StudioInspectorFontFamily" ), FontSizeChoice( "StudioInspectorFontSize" ) ) ) );
         fields.Children.Add( Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ) );
+        fields.Children.Add( Cmd( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ) );
         fields.Children.Add( InlineFormattingControls() );
         fields.Children.Add( ListEditingControls() );
         fields.Children.Add( TableEditingControls() );

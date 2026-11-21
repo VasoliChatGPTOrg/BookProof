@@ -12,8 +12,8 @@ public sealed partial class EditingSession
 
     private ReviewContext CaptureReviewContext( CancellationToken ct )
     {
-        var before = Project.Before ?? throw new InvalidOperationException( ErrorText.ReviewNeedsBothBooks );
-        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionFirst );
+        var before = Project.Before ?? throw new BookOperationRefusedException( ErrorText.ReviewNeedsBothBooks );
+        var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var original = BookRevision.Capture( before );
         var revision = BookRevision.Capture( after );
         var checkpoint = Capture( after, ct );
@@ -30,5 +30,5 @@ public sealed partial class EditingSession
 
     private static TextChange RequireReviewTarget( IReadOnlyDictionary<string, TextChange> targets, string fingerprint ) =>
         targets.GetValueOrDefault( fingerprint )
-        ?? throw new InvalidOperationException( ErrorText.ThisChangeIsStaleCompareAgain );
+        ?? throw new BookOperationRefusedException( ErrorText.ThisChangeIsStaleCompareAgain );
 }

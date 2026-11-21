@@ -13,6 +13,15 @@ public sealed partial class StudioWindow
     private readonly Dictionary<( BookSide Side, EditorView Renderer ), int> _pendingViewportReads = [];
     private readonly HashSet<BookSide> _bookRevealReads = [];
     private int _viewportReadSequence;
+    private readonly HashSet<BookSide> _caretViewportReads = [];
+
+    private void SuppressCaretViewportReads( BookSide side )
+    {
+        _caretViewportReads.Add( side );
+        _pendingViewportReads.Remove( ( side, EditorView.Code ) );
+        // Layout scrolls caused by revealing a caret must not replace that caret with a viewport anchor.
+        Dispatcher.UIThread.Post( () => _caretViewportReads.Remove( side ), DispatcherPriority.Background );
+    }
 
     private void SuppressBookRevealReads( BookSide side )
     {
@@ -23,7 +32,7 @@ public sealed partial class StudioWindow
 
     private void QueueViewportReading( BookSide side, EditorView renderer )
     {
-        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _closed || _pdfFocused || _bookRevealReads.Contains( side ) || State.ActiveSide != side || ReadingInput( side ) != renderer )
+        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _closed || _pdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || ReadingInput( side ) != renderer )
             return;
         var key = ( side, renderer );
         if ( _pendingViewportReads.ContainsKey( key ) )
@@ -237,7 +246,7 @@ public sealed partial class StudioWindow
             if ( active is null )
                 continue;
             string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
-                State.Scope == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
+                State.ScopeFor( side, book ) == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
                 book.FindDocument( remembered ) is not null ? remembered : active;
             var path = ReadingResource( State.ReadingResources );
             var view = State.ViewFor( side, path );

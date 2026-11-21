@@ -170,13 +170,13 @@ public static class TextEditor
         }
         if ( affected.Count == 0 )
         {
-            throw new InvalidOperationException( ErrorText.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe );
+            throw new BookOperationRefusedException( ErrorText.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe );
         }
 
         var document = affected[ 0 ].Document;
         if ( affected.Any( segment => !ReferenceEquals( segment.Document, document ) ) )
         {
-            throw new InvalidOperationException( ErrorText.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected );
+            throw new BookOperationRefusedException( ErrorText.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected );
         }
 
         document.Edit( _ =>

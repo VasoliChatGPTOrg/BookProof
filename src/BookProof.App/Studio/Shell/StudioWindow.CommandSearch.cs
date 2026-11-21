@@ -14,6 +14,12 @@ public sealed partial class StudioWindow
             extra = extra.Concat( BookStyles.Catalog( book ).Select( style => new CommandDefinition( SelectStylePrefix + style.Id, UiText.Format( UiText.ApplyNamedStyleCommand, BookStyles.DisplayName( style ) ), UiText.Styles ) ) );
         }
 
+        if ( Session.Project.After is { } revision )
+        {
+            extra = extra.Concat( BookStyles.Catalog( revision ).Select( style => new CommandDefinition( UpdateStylePrefix + style.Id,
+                UiText.Format( UiText.UpdateStyleToMatchSelection, BookStyles.DisplayName( style ) ), UiText.Styles ) ) );
+        }
+
         return _commandRouter.Search( query, extra );
     }
 

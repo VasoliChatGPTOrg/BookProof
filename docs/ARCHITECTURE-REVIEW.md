@@ -16,14 +16,14 @@ StudioWindow still coordinates multiple lifecycles across partials.
 
 ## Measurements
 
-| Application metric | Original `9c505b3` | Baseline `5c2a070` | Current `ba91227` |
+| Application metric | Original `9c505b3` | Baseline `5c2a070` | Verified `cc2f257` |
 |---|---:|---:|---:|
-| Syntax tokens | 162,485 | 229,956 | 224,056 |
-| C# syntax tokens | 159,342 | 194,044 | 187,846 |
-| Nonblank source/data lines | 10,537 | 30,946 | 30,280 |
-| Tokens per nonblank line | 15.42 | 7.43 | 7.40 |
-| 95th percentile tokens per code line | 46 | 23 | 24 |
-| Code lines above 40 tokens | 769 | 170 | 177 |
+| Syntax tokens | 162,485 | 229,956 | 383,757 |
+| C# syntax tokens | 159,342 | 194,044 | 295,660 |
+| Nonblank source/data lines | 10,537 | 30,946 | 51,472 |
+| Tokens per nonblank line | 15.42 | 7.43 | 7.46 |
+| 95th percentile tokens per code line | 46 | 23 | 25 |
+| Code lines above 40 tokens | 769 | 170 | 235 |
 
 Syntax tokens are a signal for repetition, not a size target: features may
 add code, and a change reduces repetition when a recurring pattern gets one
@@ -33,12 +33,24 @@ scope never count. The test job reports the measurement against `5c2a070`;
 committed source counts, including RESX/JSON and checked-in generated files,
 while build output in `obj` does not and its generator does. The
 [repetition-measurement skill](../.agents/skills/repetition-measurement/SKILL.md)
-explains how to read it. From `7cecd3a` to `ba91227` the count grew by 680
+explains how to read it. In the earlier `7cecd3a` to `ba91227` range, the count grew by 680
 tokens (0.3%) with p95 tokens per line unchanged: the styled-property
 generator, startup checks for repeated IDs and shortcuts, the snapshot owner
 and the clone check add behavior, and the removed accessors, clones and
 repeated condition chains offset most of it.
 [CLEANUP.md](CLEANUP.md)
+
+[Run 445](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44889460397/job/136802120991)
+verifies REVIEW-10 (#37), TD-19 through TD-22 (#204–#207), whole-book Compare
+(#208), direct formatting (#218) and named-style promotion (#219) at `cc2f257`.
+The range from verified `5372c0d` grows application syntax tokens by 20,434 and
+nonblank lines by 2,589; p95 stays 25. This is feature growth, not a reduction.
+Isolated TD-20 removes a layout policy copy (11 tokens / six nonblank lines).
+Isolated TD-22 reduces tests by 3,150 tokens / 197 nonblank lines, with `src`
+unchanged. Current tests measure 266,490 tokens / 25,601 nonblank lines, density
+10.4094 and p95 31. The clone lists now contain four source regions / 206 tokens
+and 585 test regions / 35,452 tokens. Later shrinkage also reflects changed test
+contracts and is not all structural reduction.
 
 ## Established owners
 
@@ -51,6 +63,7 @@ owner. Open technical debt is tracked in the
 | Localization accessors | Build-time generator over the RESX catalogs | `0f3f3d3` |
 | Styled properties | `[ StyledProperty ]` partial properties; `BookProof.Generators` emits registration, shared ownership and accessors | `eef8f74` |
 | Duplicated blocks | CI clone check with a list that may only shrink | `808e592` |
+| Command failures | `CommandFailurePolicy` classifies cancellation, data/IO/XML errors and explicit `BookOperationRefusedException` domain refusals. Unexpected exceptions use injected `ICrashReports` and the production crash writer. Command entry covers guards/dialogs as well as handlers; asynchronous panel failures share the policy while retaining currency checks | TD-19 |
 | Command definitions | One catalog definition per command with title, category, shortcut and tone; one handler registration in the owning module; startup verification of IDs, shortcuts, handlers and placements | `917ab29` |
 | Table column placement | `TableGeometry.FreeColumn` serves tolerant native rendering and strict `TableGrid` editing | EDIT-08 |
 | Table structure and metadata | `SourceTables`, `TableStructure` and `TableColumns` retain XML owners, spans, row groups and explicit header associations | EDIT-08 |
@@ -61,6 +74,8 @@ owner. Open technical debt is tracked in the
 | Printed-page metadata and references | `PageSemantics`, `SourcePageMarkers` and `PageMarkerReferences` preserve word text and rename local XML links atomically | EDIT-10 |
 | Inline insertion carets | `SourceStructure.PhrasingParent` validates body text insertion for images, notes and printed-page markers | EDIT-10 |
 | Clipboard sanitization and source ranges | `ClipboardSanitizer` emits inert supported inline content; `SourcePaste` splits surviving owners without duplicate IDs; `SourceTextRuns` shares lexical spans and character-boundary checks with inline formatting | EDIT-11 |
+| Named-style promotion | `StylePromotion` derives explicit candidates from generated edits and checks shared-rule provenance; immutable `StyleUpdateInputs` cross the transaction boundary. `GeneratedStyleCleanup` proves computed equivalence before removing selected properties. `CssPropertyDialog` shares checked-field validation and `ParagraphDialogContext` shares stale-approval guards | #219 |
+| Direct CSS ownership | `DirectStylesheet` owns persistent namespaced local rules, residual property rewriting and metadata validation; `DirectFormatting` owns transaction preparation and conformance; `DirectFormattingCascade` verifies provenance and computed values in private models. `SourceStylesheetLink` preserves exact source offsets while linking only edited XHTML | #218 |
 | Direct inline mark changes | `SourceInlineFormatting` shares selection validation, mark neutralization and directional range mapping for toggle, clear, capture and paint; `InlineFormats` owns the four supported marks | EDIT-12 |
 | Author-text typography | `TypographyText` groups decoded language-scoped text and lexical origins; `TypographyPreviewBuilder` owns sequential correction passes and selection maps; `SourceCharacterUnits` shares entity/CRLF units with Design navigation | EDIT-13 |
 | Semantic source references | `SourceElement` shares namespace-aware page, note-reference and backlink recognition for source editing | EDIT-13 |
@@ -73,6 +88,12 @@ owner. Open technical debt is tracked in the
 | Change type evidence | `ChangeAssessment` distinguishes text evidence from possible omissions; `ComparisonClassifier` restores immutable book snapshots on its worker; `MatchedStructure` and `ProjectedCoverage` compare matched text owners without adding editable hunks; `OpenAnalyzedSourceAsync` guards exact-source navigation for evidence and validation | DIFF-11 |
 | Review action semantics | `EditingSession.ReviewChangeAsync` separates decision-only Accept from staged Restore/Apply, resolves the fresh baseline hunk and retains atomic history; `ReviewQueueCursor` preserves displayed queue order and filter scope while Apply advances after success | REVIEW-05 |
 | Scoped review batches | `PreviewAcceptBatch` captures only filter-visible targets and file identities; `AcceptBatchAsync` validates them on private snapshots; decision deltas share bounded Undo/Redo without replacing books or unrelated decisions. `ReviewContext` shares snapshot/guard policy, and history accounts for decision payloads as well as resource assets | REVIEW-08 |
+| Review decision retention | `ReviewDecisionInputs` and `PreparedRevision` stage the unique matching baseline/content identities with every committed edit; shared history revalidates restored decisions against the current Original/scope. `ReviewAnalysis` supplies currency before the session reconciles imported or external changes | REVIEW-10 |
+| Compared book identity | `WorkspaceState.ScopeFor` derives spine-wide Compare content without changing the stored Edit scope. `StudioWindow.BookTabs` owns source tabs and book-wide draft state; Edit retains resource tabs, and explicit auxiliary resources keep their Code views | #208 |
+| Linked Split axis | `LinkedSplitLayout.CreateAxis` creates typed row or column definitions through the selected Avalonia length/minimum properties. One resize handler owns proportional minimums, and disposal detaches both resize and ratio observation | TD-20 |
+| Restore and source-reading phases | `DocumentViewRestore` owns location, selection and reading normalization; `DesignDocument.BlockContaining` owns element-to-block lookup. CSS references split scanning from value parsing, and `SourceXml` splits traversal, opening elements and attributes | TD-21 |
+| Search input boundary | `SearchInputCapture` owns live source/draft capture and emits immutable inputs and resource snapshots. `DocumentSearch` owns asynchronous matching and result assembly; workers do not read the captured live-book result map | TD-21 |
+| GUI test arrangements | `GuiSuite.BookFixtures` owns loaded book pairs, single Revision workspaces, the LinkBook caret in either editor and project-manifest rewrites. Named cases retain every assertion and choose their own actions | TD-22 |
 | Dialog content grids | `StudioDialog.DialogContentGrid` owns the themed heading/list/action grid shared by evidence and batch previews | REVIEW-08 |
 | Native clipboard lifetime | Injected `IWorkspaceClipboard` captures one disposable transfer; paste dialogs and workers use immutable `ClipboardContent` and stale-context guards | EDIT-11 |
 | Resource manifest registration | `BookAssets` registers styles and images, shares relative reference rules and retains existing identities | EDIT-07 |
@@ -86,13 +107,23 @@ owner. Open technical debt is tracked in the
 | Search preparation and comparison projection | `SourceSearch.Prepare` and `ComparisonEngine.Project` | `808e592` |
 
 The **Check duplicated code blocks** step runs `scripts/check_clones.py`. It
-fails when a run of at least 40 syntax tokens in `src` occurs in two places,
-with identifiers compared exactly and literals as placeholders, and when a
-clone listed in `scripts/clone-allowlist.json` disappears or shrinks without
-the list being updated. The listed pairs are the shared optional parameters of
+checks `src` and `tests` independently for runs of at least 40 syntax tokens,
+with identifiers compared exactly and literals as placeholders. Existing entries
+live in `scripts/clone-allowlist.json` and `scripts/test-clone-allowlist.json`;
+removed or shrunk entries must be recorded with `--write`. The listed source pairs are the shared optional parameters of
 the raw and rendered search entry points, which keep one public call shape,
 and the CSS declarations of the default body and heading styles, which are
-data. A clone recorded with `--accept-new` gets a row here with its reason.
+data. A source clone recorded with `--accept-new` gets a row here with its reason;
+that option cannot add test clones.
+
+TD-22 establishes the test list after consolidating 149 repeated workspace
+arrangements, four caret preparations and four project JSON rewrites. It retains
+592 legacy regions / 36,108 tokens from existing fixture and assertion contracts,
+down from 645 / 41,332 before the refactor. These named regression scenarios stay
+intact; remaining repetitions are reduced incrementally, and the list may only
+shrink. New test cases must use the shared fixtures or give repeated behavior an
+owner. The test-only change preserves every existing `Test` invocation and `Check`
+argument, and adds four CI policy checks for scope isolation and shrink-only rules.
 
 Command placements keep their own labels because the ribbon, inspector and
 placeholders name the same command differently, and command IDs stay stable

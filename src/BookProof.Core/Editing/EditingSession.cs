@@ -48,7 +48,7 @@ public sealed partial class EditingSession
     {
         if ( HasDrafts && !CanAttachWithoutReplacement( side ) )
         {
-            throw new InvalidOperationException( ErrorText.ApplyOrDiscardDraftsBeforeReplacingABook );
+            throw new BookOperationRefusedException( ErrorText.ApplyOrDiscardDraftsBeforeReplacingABook );
         }
 
         if ( side == BookSide.Revision && !book.IsEpub )
@@ -104,7 +104,7 @@ public sealed partial class EditingSession
         var existing = FindBuffer( side, path );
         if ( existing is not null )
             return existing;
-        var book = BookFor( side ) ?? throw new InvalidOperationException( ErrorText.OpenABookFirst );
+        var book = BookFor( side ) ?? throw new BookOperationRefusedException( ErrorText.OpenABookFirst );
         if ( !book.Resources.TryGetValue( path, out var bytes ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.ResourceNoLongerExists, path ) );

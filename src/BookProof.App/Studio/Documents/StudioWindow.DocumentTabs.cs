@@ -12,6 +12,12 @@ public sealed partial class StudioWindow
 
     private void UpdateActiveDocumentTabs()
     {
+        if ( State.Mode == WorkMode.Compare )
+        {
+            UpdateBookTabs();
+            return;
+        }
+
         var side = State.ActiveSide;
         var paths = Session.BookFor( side ) is { } book ? State.OpenDocumentPathsFor( side, book ) : [];
         var existing = DocumentTabs.Items.OfType<TabItem>().ToArray();
@@ -173,7 +179,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            GlobalStatus.Text = UiText.Format( UiText.CloseDocumentFailedMessage, ex.Message );
+            ShowOperationFailure( ex, UiText.Document, UiText.CloseDocumentFailedMessage );
         }
         finally
         {

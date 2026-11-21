@@ -1064,4 +1064,43 @@ AFTER
   <data name="ApplyOrDiscardTheDraftsOfBeforeUndoRedo" xml:space="preserve">
     <value>Apply or discard the drafts of {0} before Undo or Redo of committed changes.</value>
   </data>
+  <data name="SelectDirectFormattingProperties" xml:space="preserve">
+    <value>Select at least one supported direct-formatting property with a value.</value>
+  </data>
+  <data name="DirectStylesheetDamaged" xml:space="preserve">
+    <value>The generated direct-formatting stylesheet '{0}' is damaged. Repair it in Code or restore it before applying more direct formatting.</value>
+  </data>
+  <data name="DirectStylesheetChanged" xml:space="preserve">
+    <value>The generated direct-formatting stylesheet '{0}' was changed outside the formatting commands. Its existing CSS has been preserved.</value>
+  </data>
+  <data name="DirectFormattingCascadeConflict" xml:space="preserve">
+    <value>Cannot apply {0} in {1}: the declaration in {2} ({3}) controls the selected content. Adjust that rule or choose another value.</value>
+  </data>
+  <data name="DirectFormattingUnresolvedValue" xml:space="preserve">
+    <value>The requested value for {0} in {1} cannot be resolved in the supported CSS model. Nothing was changed.</value>
+  </data>
+  <data name="DirectFormattingRequiresRevision" xml:space="preserve">
+    <value>Direct formatting requires an editable Revision EPUB.</value>
+  </data>
+  <data name="DirectStylesheetLinkChange" xml:space="preserve">
+    <value>Link the direct-formatting stylesheet after the book's other head styles.</value>
+  </data>
+  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
+    <value>Select paragraphs that all use the target named style before updating it.</value>
+  </data>
+  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
+    <value>The selection has no generated local style changes to promote. Apply local formatting first.</value>
+  </data>
+  <data name="StyleUpdateTargetChanged" xml:space="preserve">
+    <value>The selected content or named style changed while its update was being prepared. Preview the current selection again.</value>
+  </data>
+  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
+    <value>Choose only properties offered by the local-formatting preview.</value>
+  </data>
+  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
+    <value>The named style cannot determine {0} in {1} because a stronger author rule applies. No changes were committed.</value>
+  </data>
+  <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
+    <value>The supported CSS model could not establish equivalent appearance for the local override cleanup. No changes were committed.</value>
+  </data>
 </root>

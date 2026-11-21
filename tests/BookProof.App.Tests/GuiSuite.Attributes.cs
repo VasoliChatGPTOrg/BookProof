@@ -5,8 +5,7 @@ internal sealed partial class GuiSuite
         Test( "Attributes renames the selected element's ID with the links to it, adds a permitted class, refuses a duplicate ID and undoes both documents as one step",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];

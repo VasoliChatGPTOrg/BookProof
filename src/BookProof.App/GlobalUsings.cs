@@ -19,6 +19,7 @@ global using BookProof.App.Documents.Virtualization;
 global using BookProof.App.Editing;
 global using BookProof.App.Editing.Clipboard;
 global using BookProof.App.Dialogs;
+global using BookProof.App.Dialogs.Formatting;
 global using BookProof.App.Dialogs.Images;
 global using BookProof.App.Dialogs.Tables;
 global using BookProof.App.Dialogs.Notes;

@@ -23,7 +23,7 @@ internal sealed partial class GuiSuite
                 var translated = studio.Successor;
                 Check( translated is not null, "Choosing a language did not hand the workspace to a window in that language" );
                 Pump( translated!.AdoptionTask );
-                Check( setting.Saved == InterfaceLanguage.Serbian && CultureInfo.CurrentUICulture.Name == InterfaceLanguageSetting.SerbianLatinTag
+                Check( setting.Saved == InterfaceLanguage.Serbian && CultureInfo.DefaultThreadCurrentUICulture?.Name == InterfaceLanguageSetting.SerbianLatinTag
                     && Home( translated ) == UiText.Resources.GetString( nameof( UiText.Home ), serbian ),
                     "The open workspace did not switch to Serbian: " + Home( translated ) );
                 Check( ReferenceEquals( translated.Session, session ) && ReferenceEquals( translated.State, state ) && buffer.Draft == draft && buffer.Modified,

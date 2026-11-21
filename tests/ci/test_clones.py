@@ -35,8 +35,9 @@ class CloneCheckTests(unittest.TestCase):
         (self.root / 'src').mkdir()
         (self.root / 'scripts').mkdir()
 
-    def write(self, name, body):
-        (self.root / 'src' / name).write_text('namespace Sample;\n\ninternal static class ' + Path(name).stem
+    def write(self, name, body, scope='src'):
+        (self.root / scope).mkdir(exist_ok=True)
+        (self.root / scope / name).write_text('namespace Sample;\n\ninternal static class ' + Path(name).stem
                                               + '\n{\n' + body + '}\n', encoding='utf-8')
 
     def check(self, *arguments):
@@ -44,8 +45,13 @@ class CloneCheckTests(unittest.TestCase):
                                 capture_output=True, text=True)
         return result.returncode, result.stdout
 
-    def allowlist(self):
-        return json.loads((self.root / 'scripts' / 'clone-allowlist.json').read_text(encoding='utf-8'))
+    def allowlist(self, scope='src'):
+        return json.loads((self.root / 'scripts' / check_clones.ALLOWLISTS[scope].name).read_text(encoding='utf-8'))
+
+    def seed_test_baseline(self):
+        regions = check_clones.clones(self.root, scopes=('tests',))
+        entries = [{key: region[key] for key in ('path', 'tokens', 'code')} for region in regions]
+        (self.root / 'scripts' / check_clones.ALLOWLISTS['tests'].name).write_text(json.dumps(entries), encoding='utf-8')
 
     def test_a_copied_block_fails_until_it_is_explicitly_accepted(self):
         self.write('First.cs', COPIED)
@@ -83,6 +89,45 @@ class CloneCheckTests(unittest.TestCase):
         self.write('Lists.cs', f'    internal static readonly string[] First = [\n{entries}\n    ];\n'
                                f'    internal static readonly string[] Second = [\n{entries}\n    ];\n')
         self.assertEqual([], check_clones.clones(self.root))
+
+    def test_new_test_clones_fail_even_when_source_clones_are_accepted(self):
+        self.write('First.cs', COPIED, 'tests')
+        self.write('Second.cs', COPIED, 'tests')
+        code, output = self.check('--write', '--accept-new')
+        self.assertEqual(1, code)
+        self.assertIn('New duplicated block: tests/First.cs', output)
+        self.assertEqual([], self.allowlist('tests'))
+        self.assertEqual([], self.allowlist())
+
+    def test_test_baseline_can_shrink_but_cannot_expand(self):
+        self.write('First.cs', COPIED, 'tests')
+        self.write('Second.cs', COPIED, 'tests')
+        self.seed_test_baseline()
+        recorded = self.allowlist('tests')[0]['tokens']
+        self.assertEqual(0, self.check()[0])
+        self.write('Second.cs', COPIED.replace('        return total;\n', '        return total * 2 + Math.Max( total, 1 );\n'), 'tests')
+        self.assertEqual(1, self.check()[0])
+        self.assertEqual(0, self.check('--write')[0])
+        self.assertLess(self.allowlist('tests')[0]['tokens'], recorded)
+        self.write('Third.cs', COPIED, 'tests')
+        self.assertEqual(1, self.check('--write', '--accept-new')[0])
+
+    def test_source_and_test_matches_are_checked_independently(self):
+        self.write('First.cs', COPIED)
+        self.write('Second.cs', COPIED, 'tests')
+        self.assertEqual(0, self.check()[0])
+
+    def test_one_scopes_allowlist_cannot_whitelist_another_scopes_clone(self):
+        self.write('First.cs', COPIED, 'tests')
+        self.write('Second.cs', COPIED, 'tests')
+        self.seed_test_baseline()
+        source = self.root / 'scripts' / check_clones.ALLOWLISTS['src'].name
+        tests = self.root / 'scripts' / check_clones.ALLOWLISTS['tests'].name
+        tests.replace(source)
+        self.assertEqual(1, self.check()[0])
+        self.assertEqual(1, self.check('--write')[0])
+        self.assertEqual([], self.allowlist())
+        self.assertEqual([], self.allowlist('tests'))
 
     def test_tokens_skip_comments_directives_and_whole_literals(self):
         source = '''using System.Text;

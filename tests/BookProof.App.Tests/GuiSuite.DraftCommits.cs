@@ -7,8 +7,7 @@ internal sealed partial class GuiSuite
         Test( "Apply, Save and Export commit the same drafts in active, inactive and stylesheet resources, and all three refuse an invalid draft by name",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, StylesheetNavigationBook() ) );
+            var studio = OpenRevision( StylesheetNavigationBook() );
             Execute( studio, "view-code" );
             var round = 0;
             void DraftEverywhere()

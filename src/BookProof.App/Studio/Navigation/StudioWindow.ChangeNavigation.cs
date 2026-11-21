@@ -131,9 +131,10 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            if ( !ct.IsCancellationRequested )
+            var failure = OperationFailure( ex, UiText.Changes, UiText.ChangeNavigationFailedMessage );
+            if ( !ct.IsCancellationRequested && failure is not null )
             {
-                GlobalStatus.Text = UiText.Format( UiText.ChangeNavigationFailedMessage, ex.Message );
+                GlobalStatus.Text = failure;
                 UpdateSelectedChangeDetails( GlobalStatus.Text );
             }
         }

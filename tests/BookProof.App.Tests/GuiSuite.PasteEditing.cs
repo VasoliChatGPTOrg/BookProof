@@ -51,8 +51,7 @@ internal sealed partial class GuiSuite
         Test( "A superseded asynchronous clipboard read cannot open a paste dialog or overwrite newer source",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2, 0 );
@@ -77,8 +76,7 @@ internal sealed partial class GuiSuite
         Test( "The native Design Paste event routes through the injected clipboard and sanitized paste options exactly once",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-design" );
             var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
             paragraph.OpenEditor( 2, 2 );
@@ -95,8 +93,7 @@ internal sealed partial class GuiSuite
         Test( "Pasting identical text keeps the native editing caret and focus without adding draft history",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-design" );
             var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
             paragraph.OpenEditor( 0, 5 );

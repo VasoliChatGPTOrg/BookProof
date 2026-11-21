@@ -129,9 +129,7 @@ internal sealed partial class GuiSuite
             var revision = NavigationBook();
             var source = revision.GetDocumentSource( path ).Replace( "OCR error", markup );
             Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+            var studio = OpenBooks( original, revision, "edit" );
             studio.ActivateBookSource( BookSide.Revision, path );
             Execute( studio, "current-html", "view-design" );
 

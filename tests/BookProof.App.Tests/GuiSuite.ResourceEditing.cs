@@ -7,8 +7,7 @@ internal sealed partial class GuiSuite
         Test( "Code edits CSS and package XML with shared history and refreshes Design after Apply",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Pump( studio.Session.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults[ 0 ] ) ) );
             Pump( studio.RefreshLiveAsync() );
             var book = studio.Session.Project.After!;

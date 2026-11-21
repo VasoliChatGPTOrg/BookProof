@@ -36,8 +36,7 @@ internal sealed partial class GuiSuite
         Test( "Clearing plain text adds no Undo entry and copying plain formatting remains an applicable painter value",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, CharacterFormattingBook() ) );
+            var studio = OpenRevision( CharacterFormattingBook() );
             Execute( studio, "view-code" );
             SelectCharacterText( studio, "view-code", "plain", "Plain", 0, 5 );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );

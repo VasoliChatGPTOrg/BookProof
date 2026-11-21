@@ -332,52 +332,59 @@ public static class SourceNavigation
 
             if ( import && ( index >= source.Length || source[ index ] is not ( '\'' or '"' ) ) )
                 continue;
-            var quote = index < source.Length && source[ index ] is '\'' or '"' ? source[ index ++ ] : '\0';
-            var start = index;
-            var escaped = false;
-            while ( index < source.Length && ( quote != '\0' ? source[ index ] != quote : source[ index ] != ')' && !char.IsWhiteSpace( source[ index ] ) ) )
+            var value = ReadCssReferenceValue( source, ref index, !import );
+            if ( caret >= value.Start && caret <= value.End && value.Complete )
             {
-                if ( source[ index ] == '\\' )
-                {
-                    escaped = true;
-                    index = Math.Min( source.Length, index + 2 );
-                }
-                else
-                {
-                    index ++;
-                }
-            }
-            var end = index;
-            var complete = quote == '\0' || index < source.Length && source[ index ] == quote;
-            if ( quote != '\0' && complete )
-            {
-                index ++;
-            }
-
-            if ( !import )
-            {
-                while ( index < source.Length && char.IsWhiteSpace( source[ index ] ) )
-                {
-                    index ++;
-                }
-
-                complete &= index < source.Length && source[ index ] == ')';
-                if ( complete )
-                {
-                    index ++;
-                }
-            }
-            if ( caret >= start && caret <= end && complete )
-            {
-                if ( escaped )
+                if ( value.Escaped )
                 {
                     throw new InvalidDataException( ErrorText.CSSEscapedURLsRequireExplicitResourceNavigationInBook );
                 }
 
-                return new( source[ start .. end ], new( start, end - start ), import ? CssRules.ImportRule : CssRules.UrlFunctionName );
+                return new( source[ value.Start .. value.End ], new( value.Start, value.End - value.Start ), import ? CssRules.ImportRule : CssRules.UrlFunctionName );
             }
         }
         throw new InvalidDataException( ErrorText.PlaceTheCaretInsideACompleteCSSUrlOr );
+    }
+
+    private static ( int Start, int End, bool Complete, bool Escaped ) ReadCssReferenceValue( string source, ref int index, bool parenthesized )
+    {
+        var quote = index < source.Length && source[ index ] is '\'' or '"' ? source[ index ++ ] : '\0';
+        var start = index;
+        var escaped = false;
+        while ( index < source.Length && ( quote != '\0' ? source[ index ] != quote : source[ index ] != ')' && !char.IsWhiteSpace( source[ index ] ) ) )
+        {
+            if ( source[ index ] == '\\' )
+            {
+                escaped = true;
+                index = Math.Min( source.Length, index + 2 );
+            }
+            else
+            {
+                index ++;
+            }
+        }
+        var end = index;
+        var complete = quote == '\0' || index < source.Length && source[ index ] == quote;
+        if ( quote != '\0' && complete )
+        {
+            index ++;
+        }
+
+        if ( parenthesized )
+        {
+            while ( index < source.Length && char.IsWhiteSpace( source[ index ] ) )
+            {
+                index ++;
+            }
+
+            complete &= index < source.Length && source[ index ] == ')';
+            if ( complete )
+            {
+                index ++;
+            }
+        }
+
+        return ( start, end, complete, escaped );
     }
 
     private static void SkipString( string source, ref int index )

@@ -121,9 +121,10 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            if ( operation.IsCurrent && !_closed )
+            var failure = OperationFailure( ex, UiText.Find, UiText.SearchFailed );
+            if ( operation.IsCurrent && !_closed && failure is not null )
             {
-                _findPanel.ShowResults( [], UiText.Format( UiText.SearchFailed, ex.Message ) );
+                _findPanel.ShowResults( [], failure );
             }
         }
     }
@@ -307,12 +308,12 @@ public sealed partial class StudioWindow
         await FindTask;
         if ( !ReferenceEquals( _findSession, Session ) )
         {
-            throw new InvalidOperationException( UiText.RunFindInTheCurrentSessionBeforeReplacing );
+            throw new BookOperationRefusedException( UiText.RunFindInTheCurrentSessionBeforeReplacing );
         }
 
         if ( all && !_findReplacementComplete )
         {
-            throw new InvalidOperationException( UiText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
+            throw new BookOperationRefusedException( UiText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
         }
 
         var list = _findPanel.Results;

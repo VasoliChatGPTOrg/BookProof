@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         } );
         foreach ( var tab in new[]
         {
-            FileRibbonTab(), HomeRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
+            FileRibbonTab(), HomeRibbonTab(), StylesRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
         } )
         {
             Ribbon.Items.Add( tab );
@@ -78,12 +78,18 @@ public sealed partial class StudioWindow
                 Classes = { "studio-ribbon-stack" },
                 Children =
                 {
-                    Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.Center, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ),
+                    Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ),
+                        IconCommand( "align-center", UiText.Center, "align-center" ),
+                        IconCommand( "justify", UiText.Justify, "justify" ),
+                        IconCommand( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ) ),
                     Row( ListEditingControls(), Cmd( "find", UiText.Find, "search" ) )
                 }
             } ),
         Group( UiText.TypographyGroup, TypographyControls() ),
         Group( UiText.Styles, BuildStyleGallery() ) );
+
+    private Control StylesRibbonTab() => RibbonTab( StudioRibbonTab.Styles, UiText.Styles,
+        Group( UiText.Styles, Cmd( UpdateStyleCommand, UiText.UpdateStyleFromSelection, "stylesheet" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ) );
 
     private Control InsertRibbonTab() => RibbonTab( StudioRibbonTab.Insert,
         UiText.Insert,

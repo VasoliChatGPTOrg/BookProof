@@ -27,9 +27,10 @@ public sealed partial class StudioWindow
             }
             catch ( Exception error ) when ( error is not OperationCanceledException )
             {
-                if ( work.IsCurrent && !_closed )
+                var failure = OperationFailure( error, UiText.Review, UiText.DraftAnalysisFailed );
+                if ( work.IsCurrent && !_closed && failure is not null )
                 {
-                    GlobalStatus.Text = UiText.Format( UiText.DraftAnalysisFailed, error.Message );
+                    GlobalStatus.Text = failure;
                 }
                 return;
             }

@@ -10,9 +10,7 @@ internal sealed partial class GuiSuite
 
     private StudioWindow OpenComparison( Book original, Book revision )
     {
-        var studio = OpenStudio();
-        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-        Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+        var studio = OpenBooks( original, revision );
         Execute( studio, "view-code" );
         return studio;
     }

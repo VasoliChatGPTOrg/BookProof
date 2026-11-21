@@ -85,18 +85,7 @@ internal sealed partial class GuiSuite
         Pump( studio.LoadBookAsync( BookSide.Original, original ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
         var before = TextProjection.Build( studio.Session.Project.After!, new() ).Text;
-        Execute( studio, mode );
-        if ( mode == "view-code" )
-        {
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2, 0 );
-            code.TextArea.Focus();
-        }
-        else
-        {
-            var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } ).Value;
-            paragraph.OpenEditor( 2, 2 );
-        }
+        PlaceLinkBookCaret( studio, mode, 2 );
         studio.DialogAnswers.PageMarker = ( target, canSet ) =>
         {
             Check( !target.Existing && canSet );

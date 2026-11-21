@@ -63,13 +63,16 @@ internal sealed partial class CoreSuite
             var result = await session.ApplyCharacterStyleAsync( new( "a.xhtml", chapter, detail, detail + 6 ), CssProperties.FontFamily, value );
             var after = session.Project.After!;
             var written = after.GetDocumentSource( "a.xhtml" );
-            var stylesheet = after.StylesheetPaths.Single( path => Book.Decode( after.Resources[ path ] ).Contains( style.Css, StringComparison.Ordinal ) );
-            Check( written == result.Text && written.Contains( $"<span class=\"{style.ClassName}\">Detail</span>", StringComparison.Ordinal ) && written[ result.Anchor .. result.Active ] == "Detail",
+            var stylesheet = DirectSheet( after );
+            var css = Book.Decode( after.Resources[ stylesheet ] );
+            var span = XDocument.Parse( written ).Descendants().Single( element => element.Name.LocalName == "span" && element.Value == "Detail" );
+            var classes = span.Attribute( "class" )!.Value.Split( ' ' );
+            Check( written == result.Text && classes.All( token => token.StartsWith( "bp-d-", StringComparison.Ordinal ) ) && written[ result.Anchor .. result.Active ] == "Detail",
                 "The selected text did not take the font class: " + written );
             Check( value == "\"Proof Face\"" && style.ClassName.StartsWith( "bp-font-proof-face-", StringComparison.Ordinal ) && style.Css.Contains( "font-family: \"Proof Face\";", StringComparison.Ordinal )
-                && written.Contains( "href=\"" + SourceNavigation.Relative( "a.xhtml", stylesheet ) + "\"", StringComparison.Ordinal ),
-                "The font rule was not saved and linked: " + style.Css );
-            Check( BookStyles.Catalog( after ).All( named => named.ClassName != style.ClassName ), "A character style appeared among the paragraph styles" );
+                && written.Contains( "href=\"" + SourceNavigation.Relative( "a.xhtml", stylesheet ) + "\"", StringComparison.Ordinal ) && css.Contains( "font-family: \"Proof Face\";", StringComparison.Ordinal ),
+                "The font rule was not saved and linked: " + css );
+            Check( BookStyles.Catalog( after ).All( named => !classes.Contains( named.ClassName ) ), "A direct class appeared among the paragraph styles" );
             Check( CharacterStyles.For( CssProperties.FontSize, "14px" ).ClassName == "bp-size-14px", "A size class did not spell its value" );
             await session.UndoAsync();
             Check( session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter, "Undo did not restore the document" );

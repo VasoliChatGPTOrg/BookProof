@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            GlobalStatus.Text = UiText.Format( UiText.CouldNotOpenValidationProblemMessage, ex.Message );
+            ShowOperationFailure( ex, UiText.Validation, UiText.CouldNotOpenValidationProblemMessage );
         }
     }
 }

@@ -87,7 +87,7 @@ public static class TableOfContents
     {
         if ( NavigationPath( book ) != form.NavigationPath || book.GetDocumentSource( form.NavigationPath ) != form.Source )
         {
-            throw new InvalidOperationException( ErrorText.TheTableOfContentsChangedBeforeItWasApplied );
+            throw new BookOperationRefusedException( ErrorText.TheTableOfContentsChangedBeforeItWasApplied );
         }
 
         var original = Read( book );

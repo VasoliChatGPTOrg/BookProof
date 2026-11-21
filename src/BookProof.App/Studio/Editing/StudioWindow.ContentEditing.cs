@@ -160,6 +160,7 @@ public sealed partial class StudioWindow
         view.Position = view.Selection.Active;
         view.SelectionStart = Math.Min( result.Anchor, result.Active );
         view.SelectionEnd = Math.Max( result.Anchor, result.Active );
+        StyleSelection = view.Position.BlockIndex is { } index ? new( buffer.Side, buffer.Path, index, buffer.Revision ) : null;
     }
 
     private async Task ShowContentTransactionAsync( ContentSelection input, SourceStructureResult result, string status )

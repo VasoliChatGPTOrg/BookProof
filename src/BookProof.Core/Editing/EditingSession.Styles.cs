@@ -13,9 +13,20 @@ public sealed partial class EditingSession
 
     /// <summary>Aligns the selected paragraphs with a managed alignment class as one undoable transaction.</summary>
     public Task AlignParagraphsAsync( ParagraphSelection selection, ImmutableArray<int> indices, string alignment, CancellationToken ct = default )
+        => ApplyParagraphPropertiesAsync( selection, indices, new Dictionary<string, string>
+        {
+            [ CssProperties.TextAlign ] = alignment
+        }, ct );
+
+    /// <summary>Changes only the requested properties of the selected paragraphs, without changing their named styles.</summary>
+    public Task ApplyParagraphPropertiesAsync( ParagraphSelection selection, ImmutableArray<int> indices,
+        IReadOnlyDictionary<string, string> properties, CancellationToken ct = default )
     {
         CheckParagraphSelection( selection );
-        return StyleTransactionAsync( book => CharacterStyles.ApplyToParagraphs( book, selection.Path, indices, CssProperties.TextAlign, alignment ), ct );
+        var inputs = DirectFormatting.ValidateProperties( properties );
+        var profile = Project.Profile;
+        return RevisionTransactionAsync( ( book, token ) => DirectFormatting.ParagraphsAsync( book, selection.Path, indices, inputs, profile, token ),
+            ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
     }
 
     /// <summary>Gives the selected paragraphs another paragraph tag as one undoable transaction.</summary>
@@ -30,13 +41,13 @@ public sealed partial class EditingSession
     {
         if ( selection.Side != BookSide.Revision )
         {
-            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
         }
 
         var buffer = Open( selection.Side, selection.Path );
         if ( buffer.Revision != selection.Revision )
         {
-            throw new InvalidOperationException( ErrorText.TheParagraphSelectionIsStaleSelectItAgain );
+            throw new BookOperationRefusedException( ErrorText.TheParagraphSelectionIsStaleSelectItAgain );
         }
 
         if ( buffer.Error is not null )

@@ -18,9 +18,7 @@ internal sealed partial class GuiSuite
         Test( "Visual differences decorate precise text without serializing review markup",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( t => t.Inlines!.OfType<Run>() ).ToArray();
             Check( runs.Any( r => r.Text?.Contains( "eror" ) == true && r.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) );
@@ -32,9 +30,7 @@ internal sealed partial class GuiSuite
         Test( "Correction fields always refer to the same selected change",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var list = Find<ListBox>( studio, "StudioChanges" );
             foreach ( var change in list.Items.OfType<TextChange>().ToArray() )
             {
@@ -50,9 +46,7 @@ internal sealed partial class GuiSuite
         Test( "Reviewed toggles back to pending without editing either book",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var allCount = Find<ListBox>( studio, "StudioChanges" ).ItemCount;
             var selected = ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem!;
             var before = studio.Session.Project.Before!.GetDocumentSource( "original.html" );
@@ -81,9 +75,7 @@ internal sealed partial class GuiSuite
         Test( "Change kinds, Accept, Restore and review states carry an icon shape or text in addition to color",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.UpdateLayout();
             var list = Find<ListBox>( studio, "StudioChanges" );
             foreach ( var card in list.GetVisualDescendants().OfType<Border>().Where( border => border.Classes.Contains( "studio-change-card" ) ) )
@@ -107,9 +99,7 @@ internal sealed partial class GuiSuite
         Test( "Apply and next is atomic and an invalid draft keeps the current change",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var list = Find<ListBox>( studio, "StudioChanges" );
             var count = list.ItemCount;
             var selected = ( TextChange ) list.SelectedItem!;
@@ -130,8 +120,7 @@ internal sealed partial class GuiSuite
         Test( "Split refreshes valid source and keeps caret and invalid drafts intact",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-split" );
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             source.CaretOffset = 7;
@@ -156,8 +145,7 @@ internal sealed partial class GuiSuite
         Test( "Linked Split resizes by keyboard and mouse without replacing its shared editor or draft",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-split" );
             studio.UpdateLayout();
             var split = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) );
@@ -191,8 +179,7 @@ internal sealed partial class GuiSuite
         Test( "Linked Split edits both views in one buffer and restores its divider from the project",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio = .64;
             Execute( studio, "view-split" );
             studio.UpdateLayout();
@@ -244,9 +231,7 @@ internal sealed partial class GuiSuite
         Test( "Responsive workspace gives documents room without recreating the editor or losing pane sizes",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
             studio.Body.ColumnDefinitions[ 0 ].Width = new( 286 );
             studio.Body.ColumnDefinitions[ 4 ].Width = new( 230 );
@@ -278,8 +263,7 @@ internal sealed partial class GuiSuite
         Test( "Responsive workspace panels remain reachable from menus and retain explicit visibility in the project",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.Width = 980;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
@@ -369,8 +353,7 @@ internal sealed partial class GuiSuite
         Test( "New workspace Cancel preserves a dirty document and Discard closes it",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( draft, draft.Draft + "<!--unsaved-->" );
             studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Cancel );
@@ -386,8 +369,7 @@ internal sealed partial class GuiSuite
         Test( "Code context disables page and ruler commands without altering the document",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
             Check( studio.Commands[ "pages" ].All( c => !c.IsEnabled ) && studio.Commands[ "ruler" ].All( c => !c.IsEnabled ) );
             var flow = studio.State.Flow;
@@ -543,8 +525,7 @@ internal sealed partial class GuiSuite
             }
             var chosen = dialog.Candidate;
             dialog.Close();
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.DialogAnswers.Style = _ => Task.FromResult( chosen );
             studio.Ribbon.SelectedIndex = 1;
             studio.Commands[ "modify-style" ].OfType<Button>().Last().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -585,8 +566,7 @@ internal sealed partial class GuiSuite
                 "The inherit choice did not remove the declaration" );
             dialog.Close();
 
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 1 );
             Dispatcher.UIThread.RunJobs();
@@ -621,8 +601,7 @@ internal sealed partial class GuiSuite
         Test( "Design and Code paragraph selection apply semantic styles through the Home gallery",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.UpdateLayout();
             var paragraph = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
             var point = paragraph.TranslatePoint( new Point( 8, 8 ), studio )!.Value;
@@ -711,8 +690,7 @@ internal sealed partial class GuiSuite
         Test( "Opening a project restores editor mode, context, selection and ribbon preferences",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.State.Flow = DocumentFlow.Continuous;
             studio.State.Scope = BookViewScope.CurrentHtml;
             studio.State.DarkPaper = true;
@@ -758,8 +736,7 @@ internal sealed partial class GuiSuite
         Test( "Optional ruler stays hidden by default, preserves drafts and returns with the saved project",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Check( !studio.State.ShowRuler && !studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any() );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var committed = studio.Session.Project.After!.GetDocumentSource( buffer.Path );
@@ -805,9 +782,7 @@ internal sealed partial class GuiSuite
             var before = Task.Run( () => Book.LoadBytesAsync( "original.html", System.Text.Encoding.UTF8.GetBytes( Source( "Alpha main.", "Old note." ) ) ) ).GetAwaiter().GetResult();
             var after = Sample( "revision.epub" );
             Pump( after.ReplaceDocumentSourceAsync( "book.xhtml", Source( "Beta main.", "New note." ) ) );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, before ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, after ) );
+            var studio = OpenBooks( before, after );
             Execute( studio, "view-code", "entire-epub" );
             var changes = Find<ListBox>( studio, "StudioChanges" );
             Check( changes.Items.OfType<TextChange>().All( c => ( c.BeforeText + c.AfterText ).Contains( "main", StringComparison.OrdinalIgnoreCase ) || ( c.BeforeText + c.AfterText ).Contains( "Alpha" ) ) );
@@ -824,7 +799,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "compare-all" );
             Check( changes.Items.OfType<TextChange>().Count() >= 2 && studio.State.Scope == BookViewScope.EntireEpub );
             Execute( studio, "current-html" );
-            Check( studio.Session.Project.Options.Scope == TextScope.All && studio.State.Scope == BookViewScope.CurrentHtml && buffer.Draft == draft );
+            Check( studio.Session.Project.Options.Scope == TextScope.All && studio.State.Scope == BookViewScope.EntireEpub && buffer.Draft == draft );
             Execute( studio, "compare-main" );
             Check( changes.Items.OfType<TextChange>().Select( c => c.Fingerprint ).SequenceEqual( mainChanges.Select( c => c.Fingerprint ) ) );
             buffer.Discard();
@@ -833,7 +808,7 @@ internal sealed partial class GuiSuite
             Pump( studio.Session.Project.SaveAsync( path ) );
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );
-            Check( restored.Session.Project.Options.Scope == TextScope.Footnotes && restored.State.Scope == BookViewScope.CurrentHtml );
+            Check( restored.Session.Project.Options.Scope == TextScope.Footnotes && restored.State.Scope == BookViewScope.EntireEpub );
             studio.CloseTestSession();
             restored.CloseTestSession();
         } );

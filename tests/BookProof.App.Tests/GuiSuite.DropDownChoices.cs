@@ -29,8 +29,7 @@ internal sealed partial class GuiSuite
         Test( "A paragraph style picked in the open Inspector drop-down applies after the popup closes and stays selected",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 1 );
             Dispatcher.UIThread.RunJobs();

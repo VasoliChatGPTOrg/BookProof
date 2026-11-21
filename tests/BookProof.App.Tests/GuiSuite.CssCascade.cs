@@ -5,8 +5,7 @@ internal sealed partial class GuiSuite
         Test( "The CSS tab explains the inspected paragraph's cascade with each rule's location, and a rule link opens the rule in its source",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];

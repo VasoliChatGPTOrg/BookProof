@@ -44,9 +44,7 @@ internal sealed partial class GuiSuite
             Check( StudioThemes.Variant( AppearancePreference.Light, dark ) == StudioThemes.HighContrastLight && StudioThemes.Variant( AppearancePreference.Dark, light ) == StudioThemes.HighContrastDark );
             Check( StudioThemes.Variant( AppearancePreference.System, standard ) == ThemeVariant.Default && StudioThemes.Variant( AppearancePreference.Dark, standard ) == ThemeVariant.Dark );
 
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var revision = studio.Session.Project.After!;
             var bytes = Snapshot( revision );
             foreach ( var platform in new[] { dark, light } )

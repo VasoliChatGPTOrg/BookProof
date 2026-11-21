@@ -7,8 +7,7 @@ internal sealed partial class GuiSuite
         {
             var book = ParagraphFormattingBook();
             var baseline = Snapshot( book );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.CaretOffset = editor.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
@@ -91,8 +90,7 @@ internal sealed partial class GuiSuite
             var book = Sample( "revision.epub" );
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Units</title><style>h1 { min-height: 90vh; font-size: 2em; width: 50vw; margin-left: 1rem } p { margin-left: 5vw; text-indent: 2em; width: 50% }</style></head><body><h1 id='h'>Title</h1><p id='a'>Alpha paragraph</p></body></html>";
             Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var studio = OpenRevision( book );
             Execute( studio, "view-design" );
             var blocks = studio.Views[ BookSide.Revision ].DesignBlocks;
             Check( blocks.Any( item => item.Value.Tag is DocumentLocation { ElementId: "h" } ), "Design did not render the heading with viewport-relative lengths" );

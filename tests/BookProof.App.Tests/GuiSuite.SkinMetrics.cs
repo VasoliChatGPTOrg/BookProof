@@ -9,9 +9,7 @@ internal sealed partial class GuiSuite
         {
             const double target = 24;
             const double tolerance = .5;
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             static bool Measured( Button button ) => button.IsEffectivelyVisible && button.IsEffectivelyEnabled &&
                 button.TemplatedParent is not TreeViewItem &&
                 !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or BookProof.App.Documents.DocumentFlowPanel );
@@ -212,8 +210,7 @@ internal sealed partial class GuiSuite
         Test( "Find changes palette dock code and icon geometry come from skin roles and the icon manifest",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "find" );
             studio.UpdateLayout();
             Check( Find<TextBox>( studio, "StudioFind" ).Width == StudioLayout.Number( "FindPanel.Field.Width", studio ) && Find<Button>( studio, "StudioFindOptions" ).MinHeight == StudioLayout.Number( "FindPanel.Options.MinHeight", studio ) );

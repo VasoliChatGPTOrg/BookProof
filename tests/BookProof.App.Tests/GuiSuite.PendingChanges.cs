@@ -7,8 +7,7 @@ internal sealed partial class GuiSuite
         Test( "Code Design tab badges and source headers agree on pending drafts while Apply and Save remain separate states",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, StylesheetNavigationBook() ) );
+            var studio = OpenRevision( StylesheetNavigationBook() );
             studio.Session.MarkSaved();
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -94,8 +93,7 @@ internal sealed partial class GuiSuite
         Test( "A changed or cancelled pending overview cannot apply newer drafts",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, StylesheetNavigationBook() ) );
+            var studio = OpenRevision( StylesheetNavigationBook() );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- pending -->" );
             var source = buffer.Draft;
@@ -123,8 +121,7 @@ internal sealed partial class GuiSuite
         Test( "The native pending overview explains Apply separately from Save disables invalid bulk application and exposes accessible themed rows",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, StylesheetNavigationBook() ) );
+            var studio = OpenRevision( StylesheetNavigationBook() );
             var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var css = studio.Session.Open( BookSide.Revision, DraftStylesheet );
             studio.Session.UpdateDraft( first, first.Draft + "<!-- pending -->" );

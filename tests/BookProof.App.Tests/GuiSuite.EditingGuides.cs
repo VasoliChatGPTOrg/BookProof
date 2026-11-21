@@ -8,8 +8,7 @@ internal sealed partial class GuiSuite
         Test( "Code whitespace and formatting marks toggle independently without replacing the editor or changing invalid draft history and selection",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, GuideBook() ) );
+            var studio = OpenRevision( GuideBook() );
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -39,8 +38,7 @@ internal sealed partial class GuiSuite
         Test( "Native Design guides paint over the presenter while retaining focus caret Unicode copy and IME composition",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, GuideBook() ) );
+            var studio = OpenRevision( GuideBook() );
             Execute( studio, "view-design" );
             var paragraph = GuideParagraph( studio );
             paragraph.OpenEditor( 3, 3 );

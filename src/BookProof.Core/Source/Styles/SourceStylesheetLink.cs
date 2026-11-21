@@ -1,0 +1,44 @@
+using System.Security;
+
+namespace BookProof.Core;
+
+/// <summary>Places the owned override link last in head while retaining source and selection offsets.</summary>
+internal static class SourceStylesheetLink
+{
+    internal static SourceStructureResult EnsureLast( string path, SourceStructureResult source, string stylesheet, CancellationToken ct )
+    {
+        var elements = SourceXml.Read( source.Text, ct ).ToArray();
+        var head = elements.FirstOrDefault( element => element.Local == HtmlTags.Head && element.Namespace == XmlNamespaces.Xhtml && !element.Empty )
+            ?? throw new InvalidDataException( ErrorText.Format( ErrorText.NeedsAnXHTMLHeadForItsStylesheetLink, path ) );
+        var links = elements.Where( element => element.Start > head.Start && element.End <= head.End &&
+            element.Local == HtmlTags.Link && element.Namespace == XmlNamespaces.Xhtml &&
+            element.Attribute( MarkupAttributes.Rel, "" )?.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( HtmlGrammar.StylesheetRelation, StringComparer.OrdinalIgnoreCase ) == true &&
+            ResolvesTo( path, element.Attribute( MarkupAttributes.Href, "" ), stylesheet ) ).ToArray();
+        if ( links.Length == 1 && !elements.Any( element => element.Start > links[ 0 ].End && element.Start < head.CloseStart &&
+            element.Local is HtmlTags.Link or HtmlTags.Style ) )
+            return source;
+
+        var name = head.Name[ .. ( head.Name.IndexOf( ':' ) + 1 ) ] + HtmlTags.Link;
+        var link = links.FirstOrDefault() is { } existing ? source.Text[ existing.Start .. existing.End ] :
+            $"<{name} {MarkupAttributes.Rel}=\"{HtmlGrammar.StylesheetRelation}\" {MarkupAttributes.Type}=\"{EpubFormat.Css}\" {MarkupAttributes.Href}=\"{SecurityElement.Escape( SourceNavigation.Relative( path, stylesheet ) )}\"/>";
+        var changes = links.Select( element => new SourceCleanupChange( element.Start, element.End - element.Start,
+            source.Text[ element.Start .. element.End ], "", ErrorText.DirectStylesheetLinkChange ) ).ToList();
+        changes.Add( new( head.CloseStart, 0, "", link, ErrorText.DirectStylesheetLinkChange ) );
+        var preview = SourceCleanupPreview.Apply( source.Text, changes.OrderBy( change => change.Start ), ct );
+        return new( preview.After, preview.MapOffset( source.Anchor ), preview.MapOffset( source.Active ) );
+    }
+
+    private static bool ResolvesTo( string document, string? href, string stylesheet )
+    {
+        if ( string.IsNullOrEmpty( href ) || Book.IsRemote( href ) )
+            return false;
+        try
+        {
+            return Book.ResolvePath( document, href ) == stylesheet;
+        }
+        catch ( Exception error ) when ( error is ArgumentException or InvalidDataException or FormatException )
+        {
+            return false;
+        }
+    }
+}

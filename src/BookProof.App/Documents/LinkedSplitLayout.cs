@@ -15,6 +15,9 @@ internal sealed class LinkedSplitLayout : IDisposable
     private readonly bool _stacked;
     private readonly AvaloniaObject _first, _last;
     private readonly Action<double> _ratioChanged;
+    private readonly StyledProperty<GridLength> _lengthProperty;
+    private readonly StyledProperty<double> _minimumProperty;
+    private readonly double _minimumSize, _dividerWidth;
 
     internal Grid Grid { get; } = new()
     {
@@ -25,37 +28,14 @@ internal sealed class LinkedSplitLayout : IDisposable
     {
         _stacked = stacked;
         _ratioChanged = ratioChanged;
-        var dividerWidth = StudioLayout.Number( "Shell.Divider" );
-        if ( stacked )
-        {
-            var minimumHeight = StudioLayout.Number( "SourcePane.MinimumStackedHeight" );
-            var first = new RowDefinition( new GridLength( ratio, GridUnitType.Star ) )
-            {
-                MinHeight = minimumHeight
-            };
-            var last = new RowDefinition( new GridLength( 1 - ratio, GridUnitType.Star ) )
-            {
-                MinHeight = minimumHeight
-            };
-            Grid.RowDefinitions.AddRange( [ first, new RowDefinition( new GridLength( dividerWidth ) ), last ] );
-            Grid.SizeChanged += ( _, _ ) => first.MinHeight = last.MinHeight = Math.Max( minimumHeight, ( Grid.Bounds.Height - dividerWidth ) * DocumentViewState.MinimumSplitRatio );
-            ( _first, _last ) = ( first, last );
-        }
-        else
-        {
-            var minimumWidth = StudioLayout.Number( "SourcePane.MinimumWidth" );
-            var first = new ColumnDefinition( new GridLength( ratio, GridUnitType.Star ) )
-            {
-                MinWidth = minimumWidth
-            };
-            var last = new ColumnDefinition( new GridLength( 1 - ratio, GridUnitType.Star ) )
-            {
-                MinWidth = minimumWidth
-            };
-            Grid.ColumnDefinitions.AddRange( [ first, new ColumnDefinition( new GridLength( dividerWidth ) ), last ] );
-            Grid.SizeChanged += ( _, _ ) => first.MinWidth = last.MinWidth = Math.Max( minimumWidth, ( Grid.Bounds.Width - dividerWidth ) * DocumentViewState.MinimumSplitRatio );
-            ( _first, _last ) = ( first, last );
-        }
+        _lengthProperty = stacked ? RowDefinition.HeightProperty : ColumnDefinition.WidthProperty;
+        _minimumProperty = stacked ? RowDefinition.MinHeightProperty : ColumnDefinition.MinWidthProperty;
+        _minimumSize = StudioLayout.Number( stacked ? "SourcePane.MinimumStackedHeight" : "SourcePane.MinimumWidth" );
+        _dividerWidth = StudioLayout.Number( "Shell.Divider" );
+        ( _first, _last ) = stacked
+            ? CreateAxis<RowDefinition>( ratio, Grid.RowDefinitions.AddRange )
+            : CreateAxis<ColumnDefinition>( ratio, Grid.ColumnDefinitions.AddRange );
+        Grid.SizeChanged += Resize;
         _first.PropertyChanged += Remember;
         _last.PropertyChanged += Remember;
         Place( Grid, firstPane, 0, 0 );
@@ -65,8 +45,35 @@ internal sealed class LinkedSplitLayout : IDisposable
 
     public void Dispose()
     {
+        Grid.SizeChanged -= Resize;
         _first.PropertyChanged -= Remember;
         _last.PropertyChanged -= Remember;
+    }
+
+    private ( AvaloniaObject First, AvaloniaObject Last ) CreateAxis<TDefinition>( double ratio, Action<IEnumerable<TDefinition>> add )
+        where TDefinition : AvaloniaObject, new()
+    {
+        TDefinition Definition( double value, GridUnitType unit = GridUnitType.Star )
+        {
+            var definition = new TDefinition();
+            definition.SetValue( _lengthProperty, new( value, unit ) );
+            return definition;
+        }
+
+        var first = Definition( ratio );
+        var last = Definition( 1 - ratio );
+        first.SetValue( _minimumProperty, _minimumSize );
+        last.SetValue( _minimumProperty, _minimumSize );
+        add( [ first, Definition( _dividerWidth, GridUnitType.Pixel ), last ] );
+        return ( first, last );
+    }
+
+    private void Resize( object? sender, SizeChangedEventArgs args )
+    {
+        var available = _stacked ? Grid.Bounds.Height : Grid.Bounds.Width;
+        var minimum = Math.Max( _minimumSize, ( available - _dividerWidth ) * DocumentViewState.MinimumSplitRatio );
+        _first.SetValue( _minimumProperty, minimum );
+        _last.SetValue( _minimumProperty, minimum );
     }
 
     private GridSplitter Divider()
@@ -107,7 +114,7 @@ internal sealed class LinkedSplitLayout : IDisposable
 
     private void Remember( object? sender, AvaloniaPropertyChangedEventArgs args )
     {
-        if ( args.Property != ( _stacked ? RowDefinition.HeightProperty : ColumnDefinition.WidthProperty ) )
+        if ( args.Property != _lengthProperty )
             return;
         var first = Length( _first );
         var last = Length( _last );
@@ -118,17 +125,7 @@ internal sealed class LinkedSplitLayout : IDisposable
         }
     }
 
-    private GridLength Length( AvaloniaObject definition ) => _stacked ? ( ( RowDefinition ) definition ).Height : ( ( ColumnDefinition ) definition ).Width;
+    private GridLength Length( AvaloniaObject definition ) => definition.GetValue( _lengthProperty );
 
-    private void SetLength( AvaloniaObject definition, double value )
-    {
-        if ( _stacked )
-        {
-            ( ( RowDefinition ) definition ).Height = new( value, GridUnitType.Star );
-        }
-        else
-        {
-            ( ( ColumnDefinition ) definition ).Width = new( value, GridUnitType.Star );
-        }
-    }
+    private void SetLength( AvaloniaObject definition, double value ) => definition.SetValue( _lengthProperty, new( value, GridUnitType.Star ) );
 }

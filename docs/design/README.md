@@ -1,6 +1,6 @@
 # BookProof mockup catalog and design direction
 
-Updated: 2026-11-16. This is the design specification, not a claim that every
+Updated: 2026-11-21. This is the design specification, not a claim that every
 illustrated feature is implemented. Contemporary Word is the primary UX reference;
 comparison draws on WinMerge, the workspace on Visual Studio/JetBrains, EPUB tools
 on Calibre, and the discreet editor switch on Dreamweaver.
@@ -8,8 +8,10 @@ on Calibre, and the discreet editor switch on Dreamweaver.
 ## Current visual reference
 
 The primary workspace is the single-book EPUB editor shown in M03 and M04.
-Home opens first. Keep the compact ribbon and contextual document controls from
-M08 across workspaces. Compare is the entry point for optional OCR proofing,
+Home opens first. M08 is a useful compact-ribbon visual reference, but its
+separate contextual footer is superseded by the consolidated global status
+bar requirement in [#216](https://github.com/VasoliChatGPTOrg/BookProof/issues/216).
+Compare is the entry point for optional OCR proofing,
 including the two-source and three-source views shown below. EPUB validation,
 language and editing commands are available while editing a book on its own.
 
@@ -43,7 +45,7 @@ editor-token contrast; see [source themes](../EDITING.md).
 | M05 | [HTML source comparison](mockups/05-code-compare-entire-epub.png) | Source differences across separate resources with explicit file boundaries. Apply M08 command hierarchy. |
 | M06 | [Three-way comparison with PDF](mockups/06-three-way-pdf-compare.png) | Original PDF, original EPUB, and revised EPUB with independent zoom, anchors, and linked navigation. Apply M08 command hierarchy. |
 | M07 | [Compact ribbon and editor](mockups/07-compare-compact-ribbon.png) | Intermediate revision without the switchboard/rulers; its top Code/Split/Design strip was subsequently moved. |
-| M08 | [Contextual status line](mockups/08-compare-contextual-status.png) | **Current direction:** discreet Code/Split/Design below the text, scoped to the active document; no duplicated top row. |
+| M08 | [Contextual status line](mockups/08-compare-contextual-status.png) | Earlier compact-chrome reference; the local status/footer row is superseded by the single global status bar in #216. |
 
 Images are static generated mockups. Text, counts, button states, artifacts, and
 messages are not implementation evidence. In M05, diff styling is not a request
@@ -56,9 +58,10 @@ requires an explicit user decision, never an automatic assumption.
    icons/labels close instead of distributing them across the full width.
 2. Do not permanently display the large Mode/Editor/Layout/Scope switchboard.
    Keep capabilities discoverable through context, menus, and shortcuts.
-3. **Code/Split/Design belongs in the local status line below document content**,
-   above the bottom tool window. It affects the active EPUB source, not PDF, and
-   is not repeated in the global status line.
+3. **Code/Split/Design and contextual source details move into the global bottom
+   status bar**, driven by the active document/pane; remove the separate
+   per-document footer line. Original/PDF controls remain appropriately read-only.
+   This supersedes the older M08 local-status placement ([#216](https://github.com/VasoliChatGPTOrg/BookProof/issues/216)).
 4. Work mode, editor, pagination, and book scope are independent state axes, not
    four obligatory toolbar rows. Switching must preserve drafts and locations.
 5. Hide rulers by default and expose them as an optional View preference.
@@ -73,6 +76,27 @@ requires an explicit user decision, never an automatic assumption.
    Avalonia stroke brushes, or masks. Do not maintain duplicate light/dark paths.
 10. The new workspace is the actual application UI. The retired MainWindow and
     its styles are removed; incomplete actions are developed in this same UI.
+11. In the current follow-up, merge application/document identity, ribbon **tab
+    names** and top-right command search/status into one compact title/tab row;
+    ribbon commands remain on the next row. Remove the blank strip below the
+    ribbon, drop the permanent theme-name status text, and place panel visibility
+    toggle icons in View ([#216](https://github.com/VasoliChatGPTOrg/BookProof/issues/216)).
+12. **Compact Home**: group Cut/Copy/Paste without excessive empty padding; move
+    the duplicate Find action out of Home (keep Ctrl/Cmd+F document search distinct
+    from top-row command search); widen the font selector to approximately
+    190–220 px where the window permits ([#217](https://github.com/VasoliChatGPTOrg/BookProof/issues/217)).
+13. Move the named-style gallery and editing commands into a dedicated **Styles**
+    ribbon. Include apply/new/modify/duplicate/delete and a context-menu **Update
+    Style to Match Selection**; Book Themes affect EPUB author styles and are
+    distinct from Light/Dark/System app appearance. Direct formatting stays local
+    until explicit style promotion ([#217](https://github.com/VasoliChatGPTOrg/BookProof/issues/217),
+    [#218](https://github.com/VasoliChatGPTOrg/BookProof/issues/218),
+    [#219](https://github.com/VasoliChatGPTOrg/BookProof/issues/219)).
+14. Local direct-formatting classes belong to generated overrides separate from
+    named-style rules; provide lazy local cleanup and opt-in conservative,
+    consolidating or suggestive style optimization. Prefer visual `b`/`i` author
+    markup without erasing distinct `strong`/`em` semantics ([#218](https://github.com/VasoliChatGPTOrg/BookProof/issues/218),
+    [#220](https://github.com/VasoliChatGPTOrg/BookProof/issues/220)).
 
 ## Design assets
 

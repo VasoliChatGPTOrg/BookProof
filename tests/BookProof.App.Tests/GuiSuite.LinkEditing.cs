@@ -57,8 +57,7 @@ internal sealed partial class GuiSuite
         Test( "A link dialog rejects changed selection source target drafts profile and active resource",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+            var studio = OpenRevision( LinkBook() );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             foreach ( var change in new[]

@@ -93,11 +93,16 @@ public sealed partial class StudioWindow
         var location = ( DocumentLocation ) tab.Tag!;
         var draft = buffer?.Modified == true;
         var invalid = draft && buffer?.Error is not null;
+        SetDocumentTabState( tab, System.IO.Path.GetFileName( location.Path ), readOnly, draft, invalid );
+    }
+
+    private static void SetDocumentTabState( TabItem tab, string title, bool readOnly, bool draft, bool invalid )
+    {
         tab.Classes.Set( "studio-draft", draft );
         tab.Classes.Set( "studio-read-only", readOnly );
         if ( tab.Header is TextBlock label )
         {
-            label.Text = System.IO.Path.GetFileName( location.Path ) + ( draft ? " ●" : "" );
+            label.Text = title + ( draft ? " ●" : "" );
         }
 
         var state = readOnly ? UiText.ReadOnlyTabHelp : invalid ? UiText.InvalidDraftTabHelp : draft ? UiText.UnappliedDraftTabHelp : UiText.WritableTabHelp;
@@ -108,6 +113,12 @@ public sealed partial class StudioWindow
     {
         if ( Session is null )
             return;
+        if ( State.Mode == WorkMode.Compare )
+        {
+            UpdateBookTabStates();
+            return;
+        }
+
         var buffers = Session.Buffers.ToDictionary( buffer => ( buffer.Side, buffer.Path ) );
         var editable = Session.Project.After?.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal ) ?? [];
         foreach ( var tab in DocumentTabs.Items.OfType<TabItem>() )

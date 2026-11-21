@@ -177,13 +177,13 @@ public sealed partial class StudioWindow
     {
         if ( FileWriteInProgress )
         {
-            throw new InvalidOperationException( UiText.WaitForTheCurrentFileWriteBeforeExporting );
+            throw new BookOperationRefusedException( UiText.WaitForTheCurrentFileWriteBeforeExporting );
         }
 
         await WriteFileAsync( FileWrite.Revision,
             async () =>
         {
-            var book = Session.Project.After ?? throw new InvalidOperationException( UiText.OpenARevisionEPUBFirst );
+            var book = Session.Project.After ?? throw new BookOperationRefusedException( UiText.OpenARevisionEPUBFirst );
             var protectedPaths = ProtectedFileInputs();
             EpubExport.ValidateDestination( book, path, protectedPaths );
             await Session.ApplyDraftsAsync();
@@ -192,12 +192,12 @@ public sealed partial class StudioWindow
             var check = _analysis.Validation;
             if ( check.Failure is not null )
             {
-                throw new InvalidOperationException( UiText.Format( UiText.ValidationFailedError, check.Failure ) );
+                throw new BookOperationRefusedException( UiText.Format( UiText.ValidationFailedError, check.Failure ) );
             }
 
             if ( check.BlocksExport( Session.Project.Profile ) )
             {
-                throw new InvalidOperationException( UiText.ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe );
+                throw new BookOperationRefusedException( UiText.ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe );
             }
 
             var version = Session.ChangeVersion;
@@ -214,9 +214,9 @@ public sealed partial class StudioWindow
                 await ( _fileWrites.Pending ?? Task.CompletedTask );
                 return;
             case FileWrite.Revision:
-                throw new InvalidOperationException( UiText.WaitForTheEPUBExportBeforeSavingAProject );
+                throw new BookOperationRefusedException( UiText.WaitForTheEPUBExportBeforeSavingAProject );
             case FileWrite.Report:
-                throw new InvalidOperationException( UiText.WaitForTheReportExportBeforeSavingAProject );
+                throw new BookOperationRefusedException( UiText.WaitForTheReportExportBeforeSavingAProject );
         }
 
         Session.Project.ValidateSaveDestination( path );
@@ -259,6 +259,10 @@ public sealed partial class StudioWindow
             inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
             await write();
         }
+        catch ( OperationCanceledException )
+        {
+            throw;
+        }
         catch ( Exception error ) when ( kind != FileWrite.Project || !_closed )
         {
             _fileWrites.RecordFailure( kind, error.Message );
@@ -272,7 +276,7 @@ public sealed partial class StudioWindow
                 FileWrite.Revision => UiText.EPUBExportFailedMessage,
                 _ => UiText.ReportExportFailedMessage
             };
-            GlobalStatus.Text = UiText.Format( message, error.Message );
+            ShowOperationFailure( error, kind == FileWrite.Project ? UiText.Save : UiText.ExportEPUB, message );
             throw;
         }
         finally
@@ -293,7 +297,7 @@ public sealed partial class StudioWindow
     {
         if ( FileWriteInProgress )
         {
-            throw new InvalidOperationException( UiText.WaitForTheFileWriteBeforeOpeningAnotherProject );
+            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeOpeningAnotherProject );
         }
 
         var currentSession = Session;
@@ -531,7 +535,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            GlobalStatus.Text = UiText.Format( UiText.CouldNotOpenTheBlockingError, reason, ex.Message );
+            ShowOperationFailure( ex, UiText.Validation, UiText.CouldNotOpenValidationProblemMessage );
         }
         finally
         {
@@ -545,7 +549,7 @@ public sealed partial class StudioWindow
     {
         if ( _analysis.Validation.Report is null )
         {
-            throw new InvalidOperationException( UiText.NoValidationSnapshotIsAvailableRunValidationFirst );
+            throw new BookOperationRefusedException( UiText.NoValidationSnapshotIsAvailableRunValidationFirst );
         }
 
         var version = typeof( App ).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? typeof( App ).Assembly.GetName().Version?.ToString() ?? "unknown";
@@ -568,7 +572,7 @@ public sealed partial class StudioWindow
     {
         if ( ReportUnavailable() is { } reason )
         {
-            throw new InvalidOperationException( reason );
+            throw new BookOperationRefusedException( reason );
         }
 
         var report = CreateValidationReport();

@@ -131,8 +131,7 @@ internal sealed partial class GuiSuite
 
     private void CheckAuthorCharacters( string view )
     {
-        var studio = OpenStudio( "edit" );
-        Pump( studio.LoadBookAsync( BookSide.Revision, TypographyBook() ) );
+        var studio = OpenRevision( TypographyBook() );
         Execute( studio, view );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         var source = buffer.Draft;

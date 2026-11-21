@@ -43,6 +43,8 @@ internal sealed partial class CoreSuite
         await RelativeCssUnits();
         await FontFamilyChecks();
         await CharacterStyleChecks();
+        await DirectFormattingChecks();
+        await StylePromotionChecks();
         await ParagraphCommandChecks();
         await DraftPolicyChecks();
         await LargeBookChecks();
@@ -51,6 +53,7 @@ internal sealed partial class CoreSuite
         await ChangeClassification();
         await ReviewActions();
         await ReviewBatches();
+        await ReviewDecisions();
         await SplitComparison();
         await NavigationAndValidation();
         await SourceTransforms();

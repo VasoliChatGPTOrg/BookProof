@@ -49,6 +49,7 @@ public sealed partial class StudioWindow
             var command = SelectStyleCommand( style.Id );
             var button = Cmd( command, BookStyles.DisplayName( style ) );
             commands.Add( ( command, button ) );
+            button.ContextMenu = StyleUpdateContext( style, commands );
             button.Content = new StackPanel
             {
                 Classes = { "studio-style-card-content" },
@@ -75,6 +76,7 @@ public sealed partial class StudioWindow
             Classes = { "studio-style-gallery-choice" },
             IsEnabled = Mockup || CanApplyNamedStyle()
         };
+        choices.ContextMenu = StyleUpdateContext( choices.SelectedItem as NamedStyle ?? styles[ 0 ], commands );
         Track( StyleChoiceCommand, choices );
         commands.Add( ( StyleChoiceCommand, choices ) );
         Avalonia.Automation.AutomationProperties.SetName( choices, UiText.AllParagraphStyles );
@@ -99,6 +101,27 @@ public sealed partial class StudioWindow
             Children = { choices, Row( modify, create ) }
         } );
         return ( cards, [ .. commands ] );
+    }
+
+    private ContextMenu StyleUpdateContext( NamedStyle style, List<( string Id, Control Control )> commands )
+    {
+        var command = UpdateStylePrefix + style.Id;
+        var item = new MenuItem
+        {
+            Header = UiText.Format( UiText.UpdateStyleToMatchSelection, BookStyles.DisplayName( style ) ),
+            Tag = command
+        };
+        Track( command, item );
+        commands.Add( ( command, item ) );
+        if ( _actionsAttached )
+        {
+            item.Click += async ( _, _ ) => await ExecuteAsync( command );
+        }
+
+        return new ContextMenu
+        {
+            Items = { item }
+        };
     }
 
     private static TextBlock StyleSpecimenText( NamedStyle style )
@@ -255,6 +278,11 @@ public sealed partial class StudioWindow
         var view = State.ViewFor( selection.Side, selection.Path );
         var location = view.Position;
         var inspectedOffset = location is null ? null : location.SourceOffset ?? model.SourceOffsetAtLocation( location, view.Selection?.Direction == SelectionDirection.Forward );
+        if ( view.Selection is { } range && range.Anchor != range.Active &&
+            model.SourceOffsetAtLocation( range.Anchor ) is { } anchor && model.SourceOffsetAtLocation( range.Active ) is { } active )
+        {
+            inspectedOffset = Math.Min( anchor, active );
+        }
         var inspected = inspectedOffset is { } offset ? model.ElementAtSourceOffset( offset ) : null;
         return inspected is null || inspected != element && !inspected.Ancestors<IElement>().Contains( element ) ? element : inspected;
     }
@@ -304,13 +332,13 @@ public sealed partial class StudioWindow
     {
         if ( StyleSelection is null || _pdfFocused )
         {
-            throw new InvalidOperationException( UiText.SelectARevisionParagraphInDesignOrCodeFirst );
+            throw new BookOperationRefusedException( UiText.SelectARevisionParagraphInDesignOrCodeFirst );
         }
 
         var selection = StyleSelection;
         if ( State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
         {
-            throw new InvalidOperationException( UiText.SelectAParagraphInTheActiveSourceFirst );
+            throw new BookOperationRefusedException( UiText.SelectAParagraphInTheActiveSourceFirst );
         }
 
         await Session.ApplyStyleAsync( selection, id );
@@ -325,7 +353,7 @@ public sealed partial class StudioWindow
 
     private async Task EditNamedStyleAsync( bool create )
     {
-        var book = Session.Project.After ?? throw new InvalidOperationException( UiText.OpenARevisionEPUBFirst );
+        var book = Session.Project.After ?? throw new BookOperationRefusedException( UiText.OpenARevisionEPUBFirst );
         var template = BookStyles.Catalog( book ).FirstOrDefault( s => s.Id == _selectedStyleId ) ?? BookStyles.Defaults[ 0 ];
         var style = create ? BookStyles.CreateUserStyle( template, UiText.NewStyle ) : template;
         var selected = await Dialogs.StyleAsync( this, style, create );
@@ -349,6 +377,8 @@ public sealed partial class StudioWindow
     private void RegisterStyleCommands()
     {
         _commandRouter.Register( [ ModifyStyleCommand, NewStyleCommand ], id => EditNamedStyleAsync( id == NewStyleCommand ), _ => RevisionUnavailable() );
+        _commandRouter.Register( UpdateStyleCommand, () => UpdateNamedStyleAsync( _selectedStyleId ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
+        _commandRouter.RegisterPrefix( UpdateStylePrefix, id => UpdateNamedStyleAsync( id[ UpdateStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
     }
 }

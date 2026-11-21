@@ -26,6 +26,9 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
 
     public bool IsComparisonCurrent( ReviewProject project ) => Comparison is not null && project.Options == _options && IsContentCurrent( project );
 
+    /// <summary>Reconciles imported or externally changed review state only against a current committed comparison.</summary>
+    public bool ReconcileReviewDecisions( EditingSession session ) => IsComparisonCurrent( session.Project ) && session.RetainReviewed( Comparison! );
+
     public bool IsContentCurrent( ReviewProject project ) => _original?.MatchesCurrent( project.Before ) == true && _revision?.MatchesCurrent( project.After ) == true;
 
     public bool IsFindingCurrent( ReviewProject project, InspectionRow finding ) => IsContentCurrent( project ) &&

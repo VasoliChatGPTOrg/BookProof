@@ -57,9 +57,10 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            if ( !_closed && operation.IsCurrent )
+            var failure = OperationFailure( ex, UiText.Source, UiText.SourceNavigationUnavailableMessage );
+            if ( !_closed && operation.IsCurrent && failure is not null )
             {
-                GlobalStatus.Text = UiText.Format( UiText.SourceNavigationUnavailableMessage, ex.Message );
+                GlobalStatus.Text = failure;
             }
         }
     }

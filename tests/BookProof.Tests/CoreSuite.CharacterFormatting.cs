@@ -1,23 +1,29 @@
 internal sealed partial class CoreSuite
 {
+    private static SourceStructureResult InlineTextSelection( string source, string first, string last )
+    {
+        var start = source.IndexOf( first, StringComparison.Ordinal );
+        var finish = source.IndexOf( last, start, StringComparison.Ordinal ) + last.Length;
+        return new( source, start, finish );
+    }
+
     private async Task CharacterFormatting()
     {
         await Test( "Format capture reads the first selected text or caret and keeps plain formatting as an explicit empty set",
             () =>
         {
             var source = XhtmlSource( "<p><strong><em><u><s>Source</s></u></em></strong> plain</p>" );
-            var start = source.IndexOf( "Source", StringComparison.Ordinal );
-            var end = source.IndexOf( "plain", StringComparison.Ordinal ) + 5;
-            Check( SourceInlineFormatting.Capture( source, start + 1, start + 1 ) == InlineFormats.All );
-            Check( SourceInlineFormatting.Capture( source, end, start ) == InlineFormats.All );
-            Check( SourceInlineFormatting.Capture( source, end - 2, end - 2 ) == InlineFormat.None );
+            var selection = InlineTextSelection( source, "Source", "plain" );
+            Check( SourceInlineFormatting.Capture( source, selection.Anchor + 1, selection.Anchor + 1 ) == InlineFormats.All );
+            Check( SourceInlineFormatting.Capture( source, selection.Active, selection.Anchor ) == InlineFormats.All );
+            Check( SourceInlineFormatting.Capture( source, selection.Active - 2, selection.Active - 2 ) == InlineFormat.None );
             return Task.CompletedTask;
         } );
 
         await Test( "Clearing mixed nested marks retains links footnotes page markers every ID and the formatting outside a reverse selection",
             () =>
         {
-            var source = NoteSource( "<p id='paragraph'>before <strong id='bold'>Left <em id='italic'><u id='under'><s id='strike'>one <a id='ref' epub:type='noteref' href='#note'>1</a> two</s></u></em> Right</strong> after<span id='page' role='doc-pagebreak' aria-label='3'></span></p>" +
+            var source = NoteSource( "<p id='paragraph'>before <b id='bold'>Left <i id='italic'><u id='under'><s id='strike'>one <a id='ref' epub:type='noteref' href='#note'>1</a> two</s></u></i> Right</b> after<span id='page' role='doc-pagebreak' aria-label='3'></span></p>" +
                 "<aside id='note' epub:type='footnote'><p>Note</p><a id='back' role='doc-backlink' href='#ref'>return</a></aside>" );
             var start = source.IndexOf( "one ", StringComparison.Ordinal );
             var end = source.IndexOf( " two", StringComparison.Ordinal ) + 4;
@@ -61,7 +67,7 @@ internal sealed partial class CoreSuite
         {
             var session = await SourceSession();
             var book = session.Project.After!;
-            await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'><strong id='word'>Alpha</strong></p>" ) );
+            await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'><b id='word'>Alpha</b></p>" ) );
             var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             var source = buffer.Draft;

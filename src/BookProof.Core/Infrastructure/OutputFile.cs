@@ -12,7 +12,7 @@ internal static class OutputFile
         if ( inputs.Where( input => !string.IsNullOrWhiteSpace( input ) )
             .Any( input => resolved.Equals( ResolveLinks( Path.GetFullPath( input! ) ), comparison ) ) )
         {
-            throw new InvalidOperationException( message );
+            throw new BookOperationRefusedException( message );
         }
     }
 

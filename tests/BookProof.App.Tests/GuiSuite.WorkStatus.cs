@@ -17,8 +17,7 @@ internal sealed partial class GuiSuite
             search.Dispose();
             Check( canceled == 2 && progress.Running.Count == 0, "Cancel did not reach every reported run exactly once" );
 
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenRevision( Sample( "revision.epub" ) );
             var revision = studio.Session.Project.After;
             var opening = studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples", "revision.epub" ) );
             var work = Find<StackPanel>( studio, "StudioWork" );

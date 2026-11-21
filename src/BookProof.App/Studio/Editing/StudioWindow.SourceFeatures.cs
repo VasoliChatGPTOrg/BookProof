@@ -201,7 +201,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            GlobalStatus.Text = UiText.Format( UiText.CouldNotOpenSourceDiagnosticMessage, ex.Message );
+            ShowOperationFailure( ex, UiText.Source, UiText.CouldNotOpenSourceDiagnosticMessage );
         }
     }
 

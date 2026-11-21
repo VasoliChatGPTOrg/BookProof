@@ -163,8 +163,7 @@ internal sealed partial class GuiSuite
         Test( "Find options expose case word and regex modes without normalizing text or claiming invalid regex success",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var source = buffer.Draft;
             var offset = source.IndexOf( "judgement", StringComparison.Ordinal );
@@ -506,8 +505,7 @@ internal sealed partial class GuiSuite
         Test( "Validation JSON report write failures restore controls and concurrent edits do not change the exported snapshot",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var path = Path.Combine( temp, "report-failure.json" );
             var done = new TaskCompletionSource();
@@ -552,9 +550,7 @@ internal sealed partial class GuiSuite
             Pump( after.ReplaceDocumentSourceAsync( "book.xhtml", source.Replace( "judgement", "judgment" ) ) );
             var originalBytes = Snapshot( before );
             var revisionBytes = Snapshot( after );
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, before ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, after ) );
+            var studio = OpenBooks( before, after );
             Execute( studio, "current-html" );
             var paragraph = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( block => block.Tag is DocumentLocation location && location.Side == BookSide.Original && block.Inlines!.OfType<Run>().Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) );
             paragraph.Focus();
@@ -591,9 +587,7 @@ internal sealed partial class GuiSuite
         Test( "Difference shape cues and accessible legend remain explicit across themes Code and edited Design without changing book markup",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var book = studio.Session.Project.After!;
             var bytes = Snapshot( book );
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
@@ -616,8 +610,7 @@ internal sealed partial class GuiSuite
         Test( "Input opening picker cancellation invalid candidates and stale confirmation preserve every current draft and source",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             var book = studio.Session.Project.After!;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -659,8 +652,7 @@ internal sealed partial class GuiSuite
         Test( "Book input replacement honors Save picker cancellation Cancel and explicit scoped Discard after validation",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             var before = studio.Session.Project.After!;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save picker canceled -->" );
@@ -680,8 +672,7 @@ internal sealed partial class GuiSuite
         Test( "PDF replacement validates before prompting and retains unrelated valid or invalid book drafts on unsaved replacement",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenRevision( NavigationBook() );
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             var pdf = SampleBytes( "source.pdf" );
             Pump( studio.LoadLivePdfAsync( pdf, "old-scan.pdf" ) );

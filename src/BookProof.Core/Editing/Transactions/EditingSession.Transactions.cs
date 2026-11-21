@@ -6,7 +6,7 @@ public sealed partial class EditingSession
     {
         if ( !Buffers.Contains( buffer ) || buffer.Side != BookSide.Revision || buffer.ReadOnly || Project.After?.FindDocument( buffer.Path ) is null )
         {
-            throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
         }
         if ( buffer.Error is not null )
         {
@@ -23,22 +23,24 @@ public sealed partial class EditingSession
 
     private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
     {
-        var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionEPUBFirst );
+        var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
         if ( DraftPolicy.RevisionChangeBlocked( Buffers ) is { } blocked )
         {
-            throw new InvalidOperationException( blocked );
+            throw new BookOperationRefusedException( blocked );
         }
 
         var version = ChangeVersion;
         var revision = BookRevision.Capture( after );
         var buffered = Buffers.Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline, Modified: b.Modified ) ).ToArray();
         var before = Capture( after, ct );
+        var decisions = CaptureReviewDecisions( ct );
+        var reviewInputs = decisions.Inputs;
         var modified = buffered.Where( b => b.Modified ).ToArray();
         foreach ( var buffer in modified )
         {
             if ( after.GetResourceSource( buffer.Buffer.Path ) != buffer.Baseline )
             {
-                throw new InvalidOperationException( DraftPolicy.Conflict( buffer.Buffer.Path ) );
+                throw new BookOperationRefusedException( DraftPolicy.Conflict( buffer.Buffer.Path ) );
             }
         }
         var profile = Project.Profile;
@@ -54,7 +56,8 @@ public sealed partial class EditingSession
             }
 
             // Valid drafts form a separate checkpoint so Undo retains preceding source edits.
-            var checkpoint = modified.Length == 0 ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), before.Reviewed );
+            var draftDecisions = modified.Length == 0 ? null : await reviewInputs.PrepareAsync( staged, ct ).ConfigureAwait( false );
+            var checkpoint = draftDecisions is null ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), [ .. draftDecisions.Reviewed ] );
             staged = await edit( staged, ct ).ConfigureAwait( false );
             foreach ( var document in staged.AllDocuments.Where( d => d.Dirty ) )
             {
@@ -62,13 +65,14 @@ public sealed partial class EditingSession
             }
 
             var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
-            return ( Book: committed, Checkpoint: checkpoint );
+            return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ), Checkpoint: checkpoint );
         },
             ct );
         ct.ThrowIfCancellationRequested();
-        if ( !revision.MatchesCurrent( Project.After ) || version != ChangeVersion || Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
+        if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion ||
+            Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )
         {
-            throw new InvalidOperationException( staleMessage );
+            throw new BookOperationRefusedException( staleMessage );
         }
 
         if ( modified.Length > 0 )
@@ -76,21 +80,14 @@ public sealed partial class EditingSession
             _history.Push( before );
         }
 
-        _history.Push( prepared.Checkpoint );
-        Project.ReplaceBook( BookSide.Revision, prepared.Book );
-        Touch();
-        if ( modified.Length > 0 )
-        {
-            Project.ReplaceReviewed( [] );
-        }
-
-        AcceptBuffers( () =>
+        CommitRevision( prepared.Checkpoint,
+            prepared.Revision,
+            () =>
         {
             foreach ( var buffer in modified )
             {
-                buffer.Buffer.Accept( prepared.Book.GetResourceSource( buffer.Buffer.Path ) );
+                buffer.Buffer.Accept( prepared.Revision.Book.GetResourceSource( buffer.Buffer.Path ) );
             }
         } );
-        RefreshCleanBuffers();
     }
 }

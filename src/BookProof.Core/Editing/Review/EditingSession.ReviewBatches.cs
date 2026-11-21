@@ -11,14 +11,14 @@ public sealed partial class EditingSession
 
         if ( scope == ReviewBatchScope.SelectedFile && file is null )
         {
-            throw new InvalidOperationException( ErrorText.ReviewBatchNeedsFile );
+            throw new BookOperationRefusedException( ErrorText.ReviewBatchNeedsFile );
         }
 
         var candidates = visible.DistinctBy( change => change.Fingerprint ).ToArray();
         var known = comparison.Changes.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
         if ( comparison.Options != Project.Options || candidates.Any( change => !known.TryGetValue( change.Fingerprint, out var expected ) || expected != change ) )
         {
-            throw new InvalidOperationException( ErrorText.ThisChangeIsStaleCompareAgain );
+            throw new BookOperationRefusedException( ErrorText.ThisChangeIsStaleCompareAgain );
         }
 
         var targets = candidates
@@ -36,7 +36,7 @@ public sealed partial class EditingSession
             preview.Scope == ReviewBatchScope.SelectedFile && preview.File is null ||
             preview.Targets.Select( target => target.Change.Fingerprint ).Distinct( StringComparer.Ordinal ).Count() != preview.Targets.Length )
         {
-            throw new InvalidOperationException( ErrorText.ReviewBatchIsStale );
+            throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
         }
 
         var context = CaptureReviewContext( ct );
@@ -45,7 +45,7 @@ public sealed partial class EditingSession
         ct.ThrowIfCancellationRequested();
         if ( !context.IsCurrent( this ) )
         {
-            throw new InvalidOperationException( ErrorText.ReviewBatchIsStale );
+            throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
         }
 
         var flags = preview.Targets
@@ -76,7 +76,7 @@ public sealed partial class EditingSession
             var file = comparison.FileOf( current );
             if ( file != target.File || preview.Scope == ReviewBatchScope.SelectedFile && ( preview.File is null || file != preview.File ) )
             {
-                throw new InvalidOperationException( ErrorText.ReviewBatchIsStale );
+                throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
             }
         }
     }

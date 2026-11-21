@@ -2,7 +2,7 @@ using System.Security;
 
 namespace BookProof.Core;
 
-/// <summary>Toggles semantic marks and applies managed classes in exact text ranges without splitting links or duplicating element IDs.</summary>
+/// <summary>Toggles visual marks and applies managed classes without removing author emphasis, splitting links or duplicating IDs.</summary>
 public static class SourceInlineFormatting
 {
     private sealed record InlineRange( int Start, int End, SourceTextRun[] Runs, SourceTextRun[] Selected );
@@ -52,16 +52,21 @@ public static class SourceInlineFormatting
     /// <paramref name="replaces"/> accepts; any other selected text is wrapped in a new span with the class, inside its marks.
     /// </summary>
     public static SourceStructureResult ApplyClass( string source, int anchor, int active, string className, Func<string, bool> replaces, CancellationToken ct = default )
+        => ApplyClasses( source, anchor, active, [ className ], classes => classes
+            .Where( token => token != className && !replaces( token ) ).Append( className ).ToArray(), ct );
+
+    internal static SourceStructureResult ApplyClasses( string source, int anchor, int active, IReadOnlyList<string> classes,
+        Func<IReadOnlyList<string>, IReadOnlyList<string>> rewrite, CancellationToken ct )
     {
         var range = ReadSelection( source, anchor, active, false, ct );
         var changes = new List<SourceCleanupChange>();
         if ( CoveredSpan( range ) is { } span )
         {
-            ReplaceClasses( source, span, className, replaces, changes );
+            ReplaceClasses( source, span, classes, rewrite, changes );
         }
         else
         {
-            var attributes = " " + MarkupAttributes.Class + "=\"" + SecurityElement.Escape( className ) + "\"";
+            var attributes = " " + MarkupAttributes.Class + "=\"" + SecurityElement.Escape( string.Join( ' ', classes ) ) + "\"";
             foreach ( var run in range.Selected )
             {
                 Wrap( run, Math.Max( range.Start, run.Start ), Math.Min( range.End, run.End ), HtmlTags.Span, changes, attributes );
@@ -75,13 +80,14 @@ public static class SourceInlineFormatting
         var range = ReadSelection( source, anchor, active, false, ct );
         var tag = InlineFormats.TagFor( format );
         var changes = new List<SourceCleanupChange>();
-        if ( clear || range.Selected.All( run => run.Has( format ) ) )
+        bool Visual( SourceTextRun run ) => run.Ancestors.Any( element => InlineFormats.VisualForTag( element.Local ) == format );
+        if ( clear || range.Selected.All( Visual ) )
         {
             RemoveFormat( source, range.Runs, range.Selected, format, range.Start, range.End, changes );
         }
         else
         {
-            foreach ( var run in range.Selected.Where( run => !run.Has( format ) ) )
+            foreach ( var run in range.Selected.Where( run => !Visual( run ) ) )
             {
                 Wrap( run, Math.Max( range.Start, run.Start ), Math.Min( range.End, run.End ), tag, changes );
             }
@@ -125,7 +131,7 @@ public static class SourceInlineFormatting
     {
         var removed = selected
             .SelectMany( run => run.Ancestors )
-            .Where( element => InlineFormats.ForTag( element.Local ) == format )
+            .Where( element => InlineFormats.VisualForTag( element.Local ) == format )
             .DistinctBy( element => element.Start )
             .ToDictionary( element => element.Start );
         foreach ( var element in removed.Values )
@@ -135,7 +141,7 @@ public static class SourceInlineFormatting
         foreach ( var run in runs )
         {
             if ( !run.Ancestors.Any( element => removed.ContainsKey( element.Start ) ) ||
-                run.Ancestors.Any( element => InlineFormats.ForTag( element.Local ) == format && !removed.ContainsKey( element.Start ) ) )
+                run.Ancestors.Any( element => InlineFormats.VisualForTag( element.Local ) == format && !removed.ContainsKey( element.Start ) ) )
                 continue;
             if ( !run.Supported )
             {
@@ -167,19 +173,17 @@ public static class SourceInlineFormatting
         .Where( span => range.Runs.Where( run => run.Ancestors.Contains( span ) ).All( run => run.Start >= range.Start && run.End <= range.End ) )
         .LastOrDefault();
 
-    private static void ReplaceClasses( string source, SourceElement span, string className, Func<string, bool> replaces, List<SourceCleanupChange> changes )
+    private static void ReplaceClasses( string source, SourceElement span, IReadOnlyList<string> classes,
+        Func<IReadOnlyList<string>, IReadOnlyList<string>> rewrite, List<SourceCleanupChange> changes )
     {
         var written = span.Attributes.FirstOrDefault( attribute => attribute.Name == MarkupAttributes.Class );
         if ( written is null )
         {
             var position = span.OpenEnd - ( span.Empty ? 2 : 1 );
-            changes.Add( new( position, 0, "", " " + MarkupAttributes.Class + "=\"" + SecurityElement.Escape( className ) + "\"", ErrorText.InlineFormattingChange ) );
+            changes.Add( new( position, 0, "", " " + MarkupAttributes.Class + "=\"" + SecurityElement.Escape( string.Join( ' ', classes ) ) + "\"", ErrorText.InlineFormattingChange ) );
             return;
         }
-        var tokens = written.Value
-            .Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries )
-            .Where( token => token != className && !replaces( token ) )
-            .Append( className );
+        var tokens = rewrite( written.Value.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
         changes.Add( new( written.ValueStart, written.ValueLength, source.Substring( written.ValueStart, written.ValueLength ), SecurityElement.Escape( string.Join( ' ', tokens ) ), ErrorText.InlineFormattingChange ) );
     }
 

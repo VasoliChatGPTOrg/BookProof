@@ -59,7 +59,7 @@ public static class PackageMetadata
         var elements = metadata.Elements().ToArray();
         if ( form.Others.Any( entry => entry.Position >= elements.Length || primary.Contains( elements[ entry.Position ] ) || DisplayName( elements[ entry.Position ] ) != entry.Name ) )
         {
-            throw new InvalidOperationException( ErrorText.TheMetadataChangedBeforeItWasApplied );
+            throw new BookOperationRefusedException( ErrorText.TheMetadataChangedBeforeItWasApplied );
         }
 
         SetPrimary( metadata, primary.Title, EpubElements.Title, form.Title, value => Required( value, ErrorText.EnterABookTitle ), profile );

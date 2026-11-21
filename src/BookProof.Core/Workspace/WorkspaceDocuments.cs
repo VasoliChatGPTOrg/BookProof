@@ -78,6 +78,10 @@ public sealed partial class WorkspaceState
         return true;
     }
 
+    /// <summary>Compare reads one book across its spine; an explicitly opened non-content resource keeps its own Code view.</summary>
+    public BookViewScope ScopeFor( BookSide side, Book book ) => Mode == WorkMode.Compare && book.FindDocument( ResourceFor( side, book ) ) is not null
+        ? BookViewScope.EntireEpub : Scope;
+
     public string? ResourceFor( BookSide side, Book book )
     {
         bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.FindDocument( candidate ) is not null : IsTextResource( book, candidate );

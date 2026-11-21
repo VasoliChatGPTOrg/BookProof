@@ -67,7 +67,19 @@ public sealed partial class StudioWindow
     {
         DocumentTabs.SelectionChanged += async ( _, _ ) =>
         {
-            if ( _rendering || DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
+            if ( _rendering )
+                return;
+            if ( DocumentTabs.SelectedItem is TabItem { Tag: BookSide side } && Session.BookFor( side ) is { } book )
+            {
+                if ( State.ResourceFor( side, book ) is { } path )
+                {
+                    ActivateBookSource( side, path );
+                }
+
+                return;
+            }
+
+            if ( DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
                 return;
             if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
                 return;
@@ -89,7 +101,7 @@ public sealed partial class StudioWindow
             }
             catch ( Exception ex )
             {
-                GlobalStatus.Text = UiText.Format( UiText.CouldNotOpenResourceMessage, ex.Message );
+                ShowOperationFailure( ex, UiText.Book, UiText.CouldNotOpenResourceMessage );
             }
         };
         _changesPanel.Results.SelectionChanged += ( _, _ ) =>
@@ -216,7 +228,7 @@ public sealed partial class StudioWindow
             }
             catch ( Exception ex )
             {
-                GlobalStatus.Text = ex.Message;
+                ShowOperationFailure( ex, UiText.Project );
             }
             finally
             {
@@ -250,6 +262,19 @@ public sealed partial class StudioWindow
 
     internal async Task ExecuteAsync( string id )
     {
+        System.Globalization.CultureInfo.CurrentUICulture = _interfaceCulture;
+        try
+        {
+            await ExecuteCommandAsync( id );
+        }
+        catch ( Exception error )
+        {
+            ShowOperationFailure( error, CommandTitle( id ) );
+        }
+    }
+
+    private async Task ExecuteCommandAsync( string id )
+    {
         if ( FileWriteInProgress || _inputGate.IsLocked )
         {
             GlobalStatus.Text = FileWriteInProgress ? UiText.AFileWriteIsInProgressNewEditsRemain : UiText.WaitForTheDocumentChangeToFinish;
@@ -275,21 +300,14 @@ public sealed partial class StudioWindow
         }
         if ( _executing )
             return;
-        try
+        if ( _pdfFocused && id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler" )
         {
-            if ( _pdfFocused && id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler" )
-            {
-                GlobalStatus.Text = UiText.SelectAnEPUBSourceToChangeItsEditorOr;
-                return;
-            }
-            if ( await _commandRouter.ExecuteAsync( id ) is { } reason )
-            {
-                GlobalStatus.Text = reason;
-            }
+            GlobalStatus.Text = UiText.SelectAnEPUBSourceToChangeItsEditorOr;
+            return;
         }
-        catch ( Exception error )
+        if ( await _commandRouter.ExecuteAsync( id ) is { } reason )
         {
-            GlobalStatus.Text = error.Message;
+            GlobalStatus.Text = reason;
         }
     }
 

@@ -109,7 +109,7 @@ internal sealed partial class CoreSuite
             {
                 await session.ImportImageAsync( buffer, caret, caret, new( "", "Image" ), asset );
             }
-            catch ( InvalidDataException )
+            catch ( BookOperationRefusedException )
             {
                 rejected = true;
             }
