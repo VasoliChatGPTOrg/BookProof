@@ -263,11 +263,27 @@ internal sealed partial class GuiSuite : IDisposable
         throw new Exception( "Position status did not settle after queued view updates." );
     }
 
-    void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
+    private static ( ScrollViewer Scroll, double Origin, bool Outer ) SourceViewport( AvaloniaEdit.TextEditor editor )
     {
         var outer = editor.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault( viewer => viewer.Content is StackPanel { Classes: var classes } && classes.Contains( "studio-resource-stack" ) );
-        var scroll = outer ?? editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First( viewer => viewer.GetVisualAncestors().Contains( editor ) );
-        var origin = outer?.Content is Control content && editor.TranslatePoint( default, content ) is { } point ? point.Y : 0;
+        if ( outer?.Content is Control content )
+        {
+            return ( outer, editor.TranslatePoint( default, content )?.Y ?? 0, true );
+        }
+
+        var inner = editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().First( viewer => viewer.GetVisualAncestors().Contains( editor ) );
+        return ( inner, 0, false );
+    }
+
+    private static double SourceScrollY( AvaloniaEdit.TextEditor editor )
+    {
+        var ( scroll, origin, outer ) = SourceViewport( editor );
+        return scroll.Offset.Y - origin + ( outer ? editor.VerticalOffset : 0 );
+    }
+
+    void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
+    {
+        var ( scroll, origin, _ ) = SourceViewport( editor );
         scroll.Offset = new( scroll.Offset.X, origin + y );
     }
 

@@ -808,7 +808,7 @@ internal sealed partial class GuiSuite
             Pump( studio.Session.Project.SaveAsync( path ) );
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );
-            Check( restored.Session.Project.Options.Scope == TextScope.Footnotes && restored.State.Scope == BookViewScope.CurrentHtml );
+            Check( restored.Session.Project.Options.Scope == TextScope.Footnotes && restored.State.Scope == BookViewScope.EntireEpub );
             studio.CloseTestSession();
             restored.CloseTestSession();
         } );

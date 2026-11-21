@@ -108,13 +108,13 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
             Pump( studio.SynchronizationTask );
-            Check( leader.VerticalOffset > 0 && peer.VerticalOffset > 0 && Math.Abs( peer.VerticalOffset - leader.VerticalOffset ) < 2, "Locked source scrolling failed" );
+            Check( SourceScrollY( leader ) > 0 && SourceScrollY( peer ) > 0 && Math.Abs( SourceScrollY( peer ) - SourceScrollY( leader ) ) < 2, "Locked source scrolling failed" );
             Execute( studio, "sync-manual" );
-            var y = peer.VerticalOffset;
+            var y = SourceScrollY( peer );
             ScrollSource( leader, 0 );
             Dispatcher.UIThread.RunJobs();
             Pump( studio.SynchronizationTask );
-            Check( Math.Abs( peer.VerticalOffset - y ) < 2 );
+            Check( Math.Abs( SourceScrollY( peer ) - y ) < 2 );
             studio.CloseTestSession();
         } );
         Test( "Manual synchronization supports every PDF pair and leaves the excluded book editor untouched",

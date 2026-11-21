@@ -488,7 +488,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, original, bytes ) = OpenNavigationBooks( "edit" );
-            Execute( studio, "current-html", "view-code" );
+            Execute( studio, "mode-edit", "current-html", "view-code" );
             var ( buffer, editor, draft ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- keep active draft -->", 12, 4 );
             var prompts = 0;
             studio.Answers.CloseDocument = _ =>
