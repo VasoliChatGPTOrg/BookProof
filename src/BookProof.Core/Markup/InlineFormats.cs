@@ -6,7 +6,7 @@ public enum InlineFormat
     None = 0, Bold = 1, Italic = 2, Underline = 4, Strikethrough = 8
 }
 
-/// <summary>The semantic marks shared by source commands and native text rendering.</summary>
+/// <summary>Inline appearance shared by source commands and rendering, with visual tags separate from author semantics.</summary>
 public static class InlineFormats
 {
     public const InlineFormat All = InlineFormat.Bold | InlineFormat.Italic | InlineFormat.Underline | InlineFormat.Strikethrough;
@@ -24,10 +24,12 @@ public static class InlineFormats
 
     internal static string TagFor( InlineFormat format ) => format switch
     {
-        InlineFormat.Bold => HtmlTags.Strong,
-        InlineFormat.Italic => HtmlTags.Emphasis,
+        InlineFormat.Bold => HtmlTags.Bold,
+        InlineFormat.Italic => HtmlTags.Italic,
         InlineFormat.Underline => HtmlTags.Underline,
         InlineFormat.Strikethrough => HtmlTags.Strikethrough,
         _ => throw new ArgumentOutOfRangeException( nameof( format ) )
     };
+
+    internal static InlineFormat VisualForTag( string tag ) => tag is HtmlTags.Strong or HtmlTags.Emphasis ? InlineFormat.None : ForTag( tag );
 }

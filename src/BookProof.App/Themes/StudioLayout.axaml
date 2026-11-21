@@ -44,6 +44,12 @@
       <x:Double x:Key="Studio.Layout.ValidationProfileDialog.MinWidth">480</x:Double>
       <x:Double x:Key="Studio.Layout.ValidationProfileDialog.MinHeight">420</x:Double>
       <x:Double x:Key="Studio.Layout.MetadataDialog.Width">620</x:Double>
+      <x:Double x:Key="Studio.Layout.ParagraphFormattingDialog.Width">640</x:Double>
+      <x:Double x:Key="Studio.Layout.ParagraphFormattingDialog.Height">620</x:Double>
+      <x:Double x:Key="Studio.Layout.ParagraphFormattingDialog.MinWidth">440</x:Double>
+      <x:Double x:Key="Studio.Layout.ParagraphFormattingDialog.MinHeight">420</x:Double>
+      <x:Double x:Key="Studio.Layout.ParagraphFormattingDialog.FieldGap">8</x:Double>
+      <x:String x:Key="Studio.Layout.ParagraphFormattingDialog.Columns">180,*</x:String>
       <x:Double x:Key="Studio.Layout.MetadataDialog.Height">640</x:Double>
       <x:Double x:Key="Studio.Layout.MetadataDialog.MinWidth">480</x:Double>
       <x:Double x:Key="Studio.Layout.MetadataDialog.MinHeight">440</x:Double>
@@ -405,6 +411,15 @@
   </Style>
   <Style Selector="Window.studio-history-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.HistoryDialog.Width}" />
+  </Style>
+  <Style Selector="Window.studio-paragraph-formatting-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ParagraphFormattingDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ParagraphFormattingDialog.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.ParagraphFormattingDialog.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ParagraphFormattingDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-paragraph-formatting-dialog StackPanel.studio-paragraph-property-fields">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ParagraphFormattingDialog.FieldGap}" />
   </Style>
   <Style Selector="Window.studio-history-dialog ListBox.studio-history-drafts">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.HistoryDialog.ListHeight}" />

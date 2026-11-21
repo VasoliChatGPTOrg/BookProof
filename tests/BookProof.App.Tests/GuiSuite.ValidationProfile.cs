@@ -89,8 +89,9 @@ internal sealed partial class GuiSuite
             Check( dialog.Candidate() is null && Find<TextBlock>( dialog, "ProfileError" ).IsVisible, "A name with whitespace was accepted" );
             elements.Text = elements.Text.Replace( "\nnot allowed", "\nmark", StringComparison.Ordinal );
             Find<CheckBox>( dialog, "ProfileBlockExport" ).IsChecked = false;
+            Find<CheckBox>( dialog, "ProfileGeneratedStyles" ).IsChecked = false;
             var changed = dialog.Candidate();
-            Check( changed is { BlockExportOnErrors: false } && changed.AllowedElements.Contains( "mark" ) && changed.AllowedClasses.SetEquals( current.AllowedClasses ) );
+            Check( changed is { BlockExportOnErrors: false, AllowGeneratedStyleClasses: false } && changed.AllowedElements.Contains( "mark" ) && changed.AllowedClasses.SetEquals( current.AllowedClasses ) );
             dialog.Close();
         } );
     }

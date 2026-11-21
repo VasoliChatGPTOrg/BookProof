@@ -22,14 +22,17 @@ internal sealed partial class GuiSuite
             Execute( studio, "align-center" );
             Dispatcher.UIThread.RunJobs();
             var written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
-            Check( System.Text.RegularExpressions.Regex.IsMatch( written, "<p id=\"a\" class=\"bp-align-center\"" ) && Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "center",
+            var centered = GuiListElement( System.Xml.Linq.XDocument.Parse( written ), "a" );
+            var classes = centered.Attribute( "class" )!.Value;
+            Check( classes.Split( ' ' ).All( token => token.StartsWith( "bp-d-", StringComparison.Ordinal ) ) && Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "center",
                 "The paragraph was not centered with a managed class: " + written );
 
             tags.SelectedItem = "h2";
             Pump( studio.CommandTask );
             Dispatcher.UIThread.RunJobs();
             written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
-            Check( written.Contains( "<h2 id=\"a\" class=\"bp-align-center\">Prvi pasus</h2>", StringComparison.Ordinal ) && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2",
+            var heading = GuiListElement( System.Xml.Linq.XDocument.Parse( written ), "a" );
+            Check( heading.Name.LocalName == "h2" && heading.Attribute( "class" )?.Value == classes && heading.Value == "Prvi pasus" && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2",
                 "The paragraph was not retagged with its attributes: " + written );
 
             studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );

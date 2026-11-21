@@ -23,6 +23,7 @@ public sealed partial class StudioWindow
 
     private void RegisterParagraphCommands()
     {
+        _commandRouter.Register( DirectParagraphCommand, EditParagraphPropertiesAsync, ParagraphCommandUnavailable );
         _commandRouter.Register( [ .. AlignmentCommands.Select( entry => entry.Command ) ],
             command => ChangeParagraphsAsync( command, ( selection, indices ) => Session.AlignParagraphsAsync( selection, indices, AlignmentCommands.Single( entry => entry.Command == command ).Alignment ),
                 UiText.ParagraphAlignmentApplied ),

@@ -2136,11 +2136,6 @@
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.CharacterFormatting.cs",
-    "tokens": 44,
-    "code": "await Test ( L , ( ) => { var source = XhtmlSource ( L ) ; var start = source . IndexOf ( L , StringComparison . Ordinal ) ; var end = source . IndexOf ( L , StringComparison . Ordinal )"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.CharacterFormatting.cs",
     "tokens": 46,
     "code": ") ) ; Check ( ListElement ( xml , L ) . Name . LocalName == L && ListElement ( xml , L ) . Attribute ( L ) ?. Value == L ) ; Check ( ListElement ( xml , L ) . Attribute ("
   },
@@ -2841,8 +2836,8 @@
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Typography.cs",
-    "tokens": 77,
-    "code": "( L , StringComparison . Ordinal ) ) ; Check ( preview . After . Contains ( L , StringComparison . Ordinal ) ) ; return Task . CompletedTask ; } ) ; await Test ( L , ( ) => { var source = XhtmlSource ( L ) ; var start = source . IndexOf ( L , StringComparison . Ordinal ) ; var end = source . IndexOf ( L , StringComparison . Ordinal )"
+    "tokens": 48,
+    "code": "( L , StringComparison . Ordinal ) ) ; Check ( preview . After . Contains ( L , StringComparison . Ordinal ) ) ; return Task . CompletedTask ; } ) ; await Test ( L , ( ) => { var source = XhtmlSource ( L"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Typography.cs",

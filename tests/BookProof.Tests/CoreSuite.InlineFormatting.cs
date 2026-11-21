@@ -2,7 +2,7 @@ internal sealed partial class CoreSuite
 {
     private async Task InlineFormatting()
     {
-        await Test( "Mixed inline selections gain one semantic format and toggle off without changing links or anchors",
+        await Test( "Mixed inline selections gain one visual format and toggle off without changing links or anchors",
             () =>
         {
             foreach ( var ( format, tag ) in InlineFormatCases )
@@ -120,6 +120,6 @@ internal sealed partial class CoreSuite
 
     private static readonly ( InlineFormat Format, string Tag )[] InlineFormatCases =
     [
-        ( InlineFormat.Bold, "strong" ), ( InlineFormat.Italic, "em" ), ( InlineFormat.Underline, "u" ), ( InlineFormat.Strikethrough, "s" )
+        ( InlineFormat.Bold, "b" ), ( InlineFormat.Italic, "i" ), ( InlineFormat.Underline, "u" ), ( InlineFormat.Strikethrough, "s" )
     ];
 }

@@ -129,6 +129,7 @@ internal static class StudioCommandCatalog
         new( "file-move-up", UiText.MoveTheSelectedDocumentEarlier, UiText.EPUB, Icon: "previous" ),
         new( "file-move-down", UiText.MoveTheSelectedDocumentLater, UiText.EPUB, Icon: "next" ),
         new( "modify-style", UiText.ModifyNamedStyle, UiText.Styles, Icon: "stylesheet-rule" ),
+        new( "paragraph-properties", UiText.DirectParagraphFormatting, UiText.Paragraph, Icon: "settings" ),
         new( "new-style", UiText.CreateNamedStyle, UiText.Styles, Icon: "plus" ),
         new( "stylesheet", UiText.OpenStylesheetSource, UiText.EPUB, Icon: "stylesheet" ),
         new( "focus-changes", UiText.ChangesPanel, UiText.Panels ),

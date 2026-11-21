@@ -1064,4 +1064,25 @@ POSLE
   <data name="ApplyOrDiscardTheDraftsOfBeforeUndoRedo" xml:space="preserve">
     <value>Primenite ili odbacite nacrte za {0} pre poništavanja ili ponavljanja potvrđenih izmena.</value>
   </data>
+  <data name="SelectDirectFormattingProperties" xml:space="preserve">
+    <value>Izaberite bar jedno podržano svojstvo direktnog formatiranja i njegovu vrednost.</value>
+  </data>
+  <data name="DirectStylesheetDamaged" xml:space="preserve">
+    <value>Generisani CSS za direktno formatiranje „{0}” je oštećen. Ispravite ga u Kodu ili vratite prethodnu verziju pre daljeg direktnog formatiranja.</value>
+  </data>
+  <data name="DirectStylesheetChanged" xml:space="preserve">
+    <value>Generisani CSS za direktno formatiranje „{0}” promenjen je van komandi za formatiranje. Postojeći CSS je sačuvan.</value>
+  </data>
+  <data name="DirectFormattingCascadeConflict" xml:space="preserve">
+    <value>Nije moguće primeniti {0} u {1}: deklaracija iz {2} ({3}) određuje izgled izabranog sadržaja. Izmenite to pravilo ili izaberite drugu vrednost.</value>
+  </data>
+  <data name="DirectFormattingUnresolvedValue" xml:space="preserve">
+    <value>Tražena vrednost za {0} u {1} ne može se izračunati u podržanom CSS modelu. Ništa nije promenjeno.</value>
+  </data>
+  <data name="DirectFormattingRequiresRevision" xml:space="preserve">
+    <value>Direktno formatiranje zahteva EPUB revizije koji može da se uređuje.</value>
+  </data>
+  <data name="DirectStylesheetLinkChange" xml:space="preserve">
+    <value>Povezivanje CSS-a za direktno formatiranje iza ostalih stilova u zaglavlju knjige.</value>
+  </data>
 </root>

@@ -4755,4 +4755,28 @@ Revizija: {1}</value>
   <data name="CompareReadsWholeBooks" xml:space="preserve">
     <value>Poređenje prikazuje cele knjige preko granica XHTML fajlova. Pređite u Uređivanje za prikaz samo trenutnog HTML resursa.</value>
   </data>
+  <data name="DirectParagraphFormatting" xml:space="preserve">
+    <value>Formatiranje pasusa</value>
+  </data>
+  <data name="DirectParagraphFormattingHelp" xml:space="preserve">
+    <value>Izabrani pasusi: {0}. Menjaju se samo označena svojstva. Neoznačena svojstva i zajednički imenovani stilovi zadržavaju postojeće vrednosti. Za CSS dužine navedite jedinice gde su potrebne.</value>
+  </data>
+  <data name="ApplyParagraphProperty" xml:space="preserve">
+    <value>Primeni svojstvo: {0}</value>
+  </data>
+  <data name="ApplyToSelectedParagraphs" xml:space="preserve">
+    <value>Primeni na izabrane pasuse</value>
+  </data>
+  <data name="DirectParagraphTargetChanged" xml:space="preserve">
+    <value>Izbor pasusa ili njegov izvor promenjen je dok je dijalog bio otvoren. Ponovo otvorite formatiranje za trenutni izbor.</value>
+  </data>
+  <data name="DirectParagraphFormattingApplied" xml:space="preserve">
+    <value>Direktno formatiranje primenjeno je na izabrane pasuse.</value>
+  </data>
+  <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
+    <value>Dozvoli proverene generisane klase stilova</value>
+  </data>
+  <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
+    <value>Dozvoljene su klase iz neizmenjenih BookProof CSS fajlova za imenovane stilove i direktno formatiranje. Njihove deklaracije moraju koristiti CSS svojstva dozvoljena ovim profilom. Sam prefiks klase ne daje odobrenje.</value>
+  </data>
 </root>

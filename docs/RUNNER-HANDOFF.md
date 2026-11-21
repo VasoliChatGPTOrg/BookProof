@@ -58,6 +58,19 @@ test C# independently with a shrink-only baseline of 592 regions / 36,108 tokens
 down from 645 / 41,332. Four CI policy regressions cover that policy. After its
 push, inspect only the latest build, fix its reported failures, then start five more.
 
+The five pushes are `afe3b70` (#37), `90917b1` (#208), `7ecf7df` (#205),
+`dabccd2` (#206) and `e4f35c6` (#207). Latest run 435 (`44854152649`) was inspected
+after the fifth: prepare was running, with no failed steps yet. Do not chase old
+runs; the user requests the next build inspection after five more issue implementations.
+The next batch has zero published issues while #218 is prepared for delivery.
+It adds the isolated direct-style catalog, collision-checked scope/value classes,
+source-preserving last links, residual-property rewriting, private cascade and
+profile validation, a checked-field paragraph dialog and visual b/i commands
+that preserve semantic strong/em. Nine Core and four GUI regressions cover
+selection scope, multi-resource export, conflicts, history, profiles, dialogs and
+semantic boundaries. Static formatting and clone checks precede the commit;
+GitHub verification remains pending. No local build or suite was run.
+
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with

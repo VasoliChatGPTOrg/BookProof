@@ -1,4 +1,3 @@
-using System.Security;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -9,9 +8,8 @@ namespace BookProof.Core;
 public sealed record CharacterTarget( string Path, string Source, int Anchor, int Active );
 
 /// <summary>
-/// Font family and size of selected text and alignment of selected paragraphs. Each value is a managed class with one rule in
-/// the BookProof stylesheet, so a profile that forbids inline styles still holds, and an element takes the new class in place
-/// of an earlier one for the same property.
+/// Legacy character-style identities remain readable. New selected-text edits use the isolated direct-formatting layer
+/// instead of changing the named-styles stylesheet.
 /// </summary>
 public static partial class CharacterStyles
 {
@@ -41,70 +39,6 @@ public static partial class CharacterStyles
         {
             [ property ] = value
         } );
-    }
-
-    /// <summary>
-    /// Classes the selected text and saves the class rule. The selected document links the BookProof stylesheet in its own source
-    /// first, so its text changes only by the new markup and the returned selection covers the same text.
-    /// </summary>
-    internal static async Task<SourceStructureResult> ApplyAsync( Book book, CharacterTarget target, string property, string value, CancellationToken ct )
-    {
-        if ( !book.IsEpub )
-        {
-            throw new InvalidOperationException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
-        }
-        if ( book.GetDocumentSource( target.Path ) != target.Source )
-        {
-            throw new InvalidOperationException( ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied );
-        }
-
-        var style = BookStyles.Validate( For( property, value ) );
-        var prefix = ClassPrefix( property );
-        var classed = SourceInlineFormatting.ApplyClass( target.Source, target.Anchor, target.Active, style.ClassName, token => token.StartsWith( prefix, StringComparison.Ordinal ), ct );
-        var result = Linked( book, target.Path, classed, BookStyles.ManagedStylesheetPath( book ), ct );
-        await book.ReplaceDocumentSourceAsync( target.Path, result.Text, ct ).ConfigureAwait( false );
-        BookStyles.Save( book, style );
-        return result;
-    }
-
-    /// <summary>Gives the selected paragraphs the class of one value in place of their earlier class for the property, and saves its rule.</summary>
-    internal static void ApplyToParagraphs( Book book, string path, IEnumerable<int> indices, string property, string value )
-    {
-        if ( !book.IsEpub )
-        {
-            throw new InvalidOperationException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
-        }
-
-        var style = BookStyles.Validate( For( property, value ) );
-        var prefix = ClassPrefix( property );
-        var ( document, blocks ) = BookStyles.SelectedBlocks( book, path, indices );
-        document.Edit( _ =>
-        {
-            foreach ( var block in blocks )
-            {
-                block.ClassList.Remove( [ .. block.ClassList.Where( token => token.StartsWith( prefix, StringComparison.Ordinal ) ) ] );
-                block.ClassList.Add( style.ClassName );
-            }
-        } );
-        BookStyles.Save( book, style );
-    }
-
-    /// <summary>The source with a link to the stylesheet before its head closes, unless it links it already, and the selection moved past the link.</summary>
-    private static SourceStructureResult Linked( Book book, string documentPath, SourceStructureResult source, string stylesheetPath, CancellationToken ct )
-    {
-        var document = book.FindDocument( documentPath ) ?? throw new InvalidOperationException( ErrorText.SelectAnHTMLXHTMLContentDocument );
-        if ( Book.LocalStylesheetPaths( document.Dom, documentPath, ct ).Contains( stylesheetPath, StringComparer.Ordinal ) )
-            return source;
-        var head = SourceXml.Read( source.Text, ct ).FirstOrDefault( element => element.Local == HtmlTags.Head && element.Namespace == XmlNamespaces.Xhtml && !element.Empty );
-        if ( head is null )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.NeedsAnXHTMLHeadForItsStylesheetLink, documentPath ) );
-        }
-
-        var name = head.Name[ .. ( head.Name.IndexOf( ':' ) + 1 ) ] + HtmlTags.Link;
-        var link = $"<{name} {MarkupAttributes.Rel}=\"{HtmlGrammar.StylesheetRelation}\" {MarkupAttributes.Type}=\"{EpubFormat.Css}\" {MarkupAttributes.Href}=\"{SecurityElement.Escape( SourceNavigation.Relative( documentPath, stylesheetPath ) )}\"/>";
-        int Shift( int offset ) => offset >= head.CloseStart ? offset + link.Length : offset;
-        return new( source.Text.Insert( head.CloseStart, link ), Shift( source.Anchor ), Shift( source.Active ) );
     }
 
     private static string ClassPrefix( string property ) => property switch

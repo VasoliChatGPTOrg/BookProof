@@ -19,7 +19,7 @@ public sealed record NamedStyle( string Id, string Name, string? Tag, string Cla
 
     [ JsonIgnore ] public string Css => Rule( Selector );
 
-    internal string Rule( string selector ) => selector + " {\n" + string.Join( "\n", Properties.OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => $"  {p.Key}: {p.Value};" ) ) + "\n}";
+    internal string Rule( string selector ) => CssRules.SerializeRule( selector, Properties );
 
     public static string CssIdentifier( string value )
     {
@@ -90,6 +90,7 @@ public static class BookStyles
     public static IReadOnlyList<NamedStyle> Catalog( Book book )
     {
         var managed = ReadCatalog( book ).Where( style => !CharacterStyles.Owns( style ) ).ToList();
+        var directClasses = DirectStylesheet.ClassNames( book );
         var result = Defaults.Select( s => managed.FirstOrDefault( m => m.Id == s.Id ) ?? Copy( s ) ).ToList();
         result.AddRange( managed.Where( s => result.All( r => r.Id != s.Id ) ) );
         var classes = book.AllDocuments
@@ -101,7 +102,7 @@ public static class BookStyles
         foreach ( var group in classes )
         {
             var token = group.Key;
-            if ( result.Any( s => s.ClassName == token ) )
+            if ( directClasses.Contains( token ) || result.Any( s => s.ClassName == token ) )
                 continue;
             var tags = group.Select( x => x.Tag ).Distinct( StringComparer.Ordinal ).ToArray();
             var tag = tags.Length == 1 && HtmlGrammar.StyleBlocks.Contains( tags[ 0 ] ) ? tags[ 0 ] : null;
@@ -355,6 +356,26 @@ public static class BookStyles
         }
     }
 
+    /// <summary>Older character classes can be replaced without rewriting their named-styles stylesheet.</summary>
+    internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> LegacyDirectClasses( Book book ) => ReadCatalog( book )
+        .Where( CharacterStyles.Owns )
+        .ToDictionary( style => style.ClassName, style => ( IReadOnlyDictionary<string, string> ) style.Properties, StringComparer.Ordinal );
+
+    internal static ImmutableHashSet<string> ApprovedGeneratedClasses( Book book, ValidationProfile profile )
+    {
+        try
+        {
+            return ReadManaged( book ).Styles
+                .Where( style => style.Properties.Keys.All( profile.AllowedCssProperties.Contains ) )
+                .Select( style => style.ClassName )
+                .ToImmutableHashSet( StringComparer.Ordinal );
+        }
+        catch ( InvalidDataException )
+        {
+            return [];
+        }
+    }
+
     private static ( string? Path, List<NamedStyle> Styles ) ReadManaged( Book book, bool requireUnchanged = true )
     {
         foreach ( var ( path, bytes ) in book.StylesheetPaths.Select( path => ( path, book.Resources[ path ] ) ) )
@@ -400,18 +421,7 @@ public static class BookStyles
         return ( legacy ? LegacyHeader : Header ) + metadata + "\n*/\n\n" + string.Join( "\n\n", styles.Select( s => legacy ? s.Rule( "." + NamedStyle.CssIdentifier( s.ClassName ) ) : s.Css ) ) + "\n";
     }
 
-    private static string NewPath( Book book )
-    {
-        var directory = book.PackagePath!.Contains( '/' ) ? book.PackagePath[ .. ( book.PackagePath.LastIndexOf( '/' ) + 1 ) ] : "";
-        var path = directory + ManagedStylesheetStem + EpubFormat.CssExtension;
-        var suffix = 1;
-        while ( book.Resources.ContainsKey( path ) )
-        {
-            path = directory + ManagedStylesheetStem + "-" + suffix ++ + EpubFormat.CssExtension;
-        }
-
-        return path;
-    }
+    private static string NewPath( Book book ) => BookAssets.AvailablePath( book, ManagedStylesheetStem, EpubFormat.CssExtension );
 
     private static IReadOnlyList<NamedStyle> CreateDefaults()
     {

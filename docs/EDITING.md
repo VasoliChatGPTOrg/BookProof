@@ -28,9 +28,9 @@ Revision text. Ctrl/Cmd+B, I and U also invoke the first three commands. A mixed
 selection gains the mark throughout; a fully marked selection loses it. The
 commands preserve other marks, links, IDs and author attributes, retain reverse
 selections, and use the same draft Undo history in Design, Code and Split.
-Current implementation generates semantic `strong`, `em`, `u` and `s` marks and retains book CSS.
-The planned visual Bold/Italic default is `b`/`i` for more readable XHTML, while
-preserving author `strong`/`em` semantics; see [direct formatting below](#planned-direct-formatting-named-style-updates-and-optimization).
+Visual commands generate `b`, `i`, `u` and `s` and retain book CSS.
+Existing author `strong`/`em` semantics remain intact; semantic wrapping commands
+remain separate. See [direct formatting below](#direct-formatting-and-planned-style-workflows).
 Source selections must contain body text and complete XML character references.
 
 The paragraph Inspector shows computed author alignment, left/right and first-line
@@ -154,7 +154,8 @@ painter's Copy inline formatting and Apply copied inline formatting actions.
 Copy reads bold, italic, underline and strikethrough from the first selected text
 character or caret, including valid Original XHTML. Apply replaces those marks
 on the selected Revision text; copying plain text supplies an explicit empty set.
-Clear removes those direct marks from the selection. Both operations retain
+Clear removes visual `b`/`i`/`u`/`s` marks from the selection, preserving existing
+`strong`/`em` semantics. Both operations retain
 links, footnote semantics, author attributes and IDs, along with formatting
 outside the selection. Paragraph styles and their CSS remain the shared style
 catalog's responsibility. Code, Design and Split share draft Undo/Redo; repeating
@@ -268,10 +269,11 @@ checkpoint; invalid/conflicting drafts block the transaction. Export retains
 actual style CSS. Dark paper and diff decorations remain view state. Copying text,
 Save and EPUB export never inject review marks into author markup.
 
-## Planned direct formatting, named-style updates and optimization
+## Direct formatting and planned style workflows
 
-This section records the desired authoring model and UI follow-ups; it is a
-**specification, not a claim of existing implementation**. See [ribbon
+The isolated direct-formatting layer and visual b/i policy are implemented.
+The named-style promotion, ribbon reorganization and optimization sections remain
+planned follow-ups. See [ribbon
 reorganization](https://github.com/VasoliChatGPTOrg/BookProof/issues/217),
 [generated direct formatting](https://github.com/VasoliChatGPTOrg/BookProof/issues/218),
 [update style from selection](https://github.com/VasoliChatGPTOrg/BookProof/issues/219)
@@ -279,58 +281,43 @@ and [style optimization](https://github.com/VasoliChatGPTOrg/BookProof/issues/22
 
 ### Separation of author styles and direct formatting
 
-Changing a selected font, size, line spacing, indentation, color, alignment,
-etc. in Design, Code or Split creates a **local override**. This must never
-change a shared named style until an explicit named-style update is invoked.
-Preserve three ownership domains: imported author CSS, reusable BookProof named
-styles and BookProof-generated direct-formatting overrides. The existing
-manifest-registered named-style sheet continues to own reusable style rules.
-Direct-formatting differences belong to a separate generated and
-manifest-registered override sheet (for example `bookproof-overrides.css`),
-created when needed. The ownership separation matters more than any particular
-physical filename, provided exported EPUBs retain the authoring semantics.
+Selected text fonts/sizes and paragraph alignment use a persistent, generated
+`Styles/bookproof-overrides.css` layer. The Paragraph formatting dialog applies
+only checked properties, including spacing and indentation. Core transactions
+also accept validated character or paragraph property sets, such as color.
+These operations leave imported CSS and the reusable named-style stylesheet
+unchanged. Only edited XHTML gains an override link, placed last in its head;
+unrelated resource bytes remain unchanged. Export/reopen retains both the
+manifest registration and the effective formatting in every edited resource.
 
-Apply local character-range differences using generated `span` classes and
-paragraph-level differences using generated classes on paragraphs, headings
-and other supported elements. Avoid uncontrolled inline `style` attributes,
-new CSS classes for every click, and rewriting imported CSS. For example:
+Rules use a collision-checked `bp-d-<id>` scope class plus a stable value class,
+for example `.bp-d-12ab34cd.bp-d-12ab34cd-1`. Two class selectors override normal
+named paragraph rules without depending on the element tag. Equivalent property
+sets reuse a rule. Replacing one property keeps other local properties and author
+classes, IDs, language, links, notes and permitted markup. Character selections
+use spans; paragraph changes add classes to existing elements. No new inline
+style attributes or persistent `!important` declarations are added.
 
-```html
-<p class="body">Ovo je <span class="bp-d1">primer</span> teksta.</p>
-<p class="body bp-d2">Drugi pasus.</p>
-```
+A private Design model checks the computed values and winning declaration before
+adopting the edit. Stronger ID selectors, inline author styles, important rules
+and values the CSS engine cannot resolve produce a localized refusal and leave
+the book/history unchanged. Inherited important values do not block an explicit
+child declaration. Edited generated metadata/CSS is preserved and refused rather
+than overwritten. The validation profile can approve intact generated classes
+whose properties it allows, or disable that approval; an arbitrary class prefix
+never grants approval. Reading, theme and diff decoration remain view state.
 
-```css
-.bp-d1 { font-family: Georgia, serif; font-size: 14pt; }
-.bp-d2 { text-align: justify; line-height: 1.5; }
-```
-
-The shared `.body` definition remains unchanged. Generated rule identities
-must be stable where possible and must not collide with imported names. Update
-EPUB manifest registrations and resource stylesheet links in every affected
-spine item; exports and reopened books must retain the same formatting.
-
-The author CSS cascade is not a simple three-layer priority stack. Generated
-direct overrides must account for selector specificity, order, inheritance,
-important declarations and pre-existing inline author styles. Do not
-indiscriminately attach `!important` to force results. Unsupported conflicts
-must remain diagnosable, and selection-level changes that cannot be expressed
-safely must not pretend to have applied. Author IDs, language, links, notes,
-page markers, arbitrary permitted attributes and unaffected source bytes
-remain intact. Review/diff decoration and reading/neutral display preferences
-remain non-author view state and must not enter the EPUB.
+Local changes share the validated draft checkpoint and atomic Undo/Redo policy.
+Unused-rule and wrapper normalization remains the separate optimization follow-up.
 
 ### Visual bold/italic versus semantic emphasis
 
-Prefer short `<b>` and `<i>` elements for **newly authored visual** Bold and
-Italic operations in readable XHTML. `<strong>` and `<em>` have different
-semantic meanings and are not merely verbose synonyms. Retain existing
-semantic tags and provide separate operations where semantic importance or
-emphasis is actually intended; never silently normalize existing book markup
-from one form into the other. The previous Home Bold/Italic policy generated
-`strong`/`em`; its implementation and regressions must be revised explicitly,
-without changing other unrelated inline marks. Preserve correct mixed and
-reverse selections, existing links, IDs and shared draft Undo.
+New visual Bold/Italic operations author `<b>`/`<i>`. Toggle and Clear operate on
+visual marks while retaining existing `<strong>`/`<em>` semantics and their IDs,
+attributes and links. Copy formatting can read the appearance of semantic marks;
+painting authors visual marks. Explicit semantic wrapping commands remain
+available for importance and emphasis. Mixed and reverse selections retain text,
+semantic boundaries and the shared draft history.
 
 ### Update named style from selection
 

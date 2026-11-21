@@ -78,7 +78,10 @@ public sealed partial class StudioWindow
                 Classes = { "studio-ribbon-stack" },
                 Children =
                 {
-                    Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.Center, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ) ),
+                    Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ),
+                        IconCommand( "align-center", UiText.Center, "align-center" ),
+                        IconCommand( "justify", UiText.Justify, "justify" ),
+                        IconCommand( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ) ),
                     Row( ListEditingControls(), Cmd( "find", UiText.Find, "search" ) )
                 }
             } ),

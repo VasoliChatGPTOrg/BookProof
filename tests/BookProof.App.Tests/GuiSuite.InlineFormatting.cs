@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenStudio( "edit" );
         var book = Sample( "revision.epub" );
-        var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Formatting</title></head><body><p id='p'>Zero <strong id='mark'>bold</strong> and <em>italic</em> tail</p></body></html>";
+        var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Formatting</title></head><body><p id='p'>Zero <b id='mark'>bold</b> and <i>italic</i> tail</p></body></html>";
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
         var original = Snapshot( book );
         Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
@@ -60,8 +60,8 @@ internal sealed partial class GuiSuite
         var code = studio.Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path );
         if ( mode == "view-code" )
         {
-            var start = source.IndexOf( "bold</strong>", StringComparison.Ordinal );
-            var end = source.IndexOf( "italic</em>", StringComparison.Ordinal ) + "italic".Length;
+            var start = source.IndexOf( "bold</b>", StringComparison.Ordinal );
+            var end = source.IndexOf( "italic</i>", StringComparison.Ordinal ) + "italic".Length;
             new SourceSelection( end, start ).Restore( code!, true );
         }
         else

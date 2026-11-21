@@ -4755,4 +4755,28 @@ Revision: {1}</value>
   <data name="CompareReadsWholeBooks" xml:space="preserve">
     <value>Compare reads whole books across XHTML file boundaries. Switch to Edit to view only the current HTML resource.</value>
   </data>
+  <data name="DirectParagraphFormatting" xml:space="preserve">
+    <value>Paragraph formatting</value>
+  </data>
+  <data name="DirectParagraphFormattingHelp" xml:space="preserve">
+    <value>{0} selected paragraphs. Only checked properties change. Unchecked properties and shared named styles keep their existing values. Enter CSS lengths with units where required.</value>
+  </data>
+  <data name="ApplyParagraphProperty" xml:space="preserve">
+    <value>Apply property: {0}</value>
+  </data>
+  <data name="ApplyToSelectedParagraphs" xml:space="preserve">
+    <value>Apply to selected paragraphs</value>
+  </data>
+  <data name="DirectParagraphTargetChanged" xml:space="preserve">
+    <value>The paragraph selection or its source changed while the dialog was open. Open paragraph formatting again for the current selection.</value>
+  </data>
+  <data name="DirectParagraphFormattingApplied" xml:space="preserve">
+    <value>Direct formatting applied to the selected paragraphs.</value>
+  </data>
+  <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
+    <value>Allow verified generated style classes</value>
+  </data>
+  <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
+    <value>Allow classes from unchanged BookProof-generated named and direct-formatting stylesheets. Their declarations must use the CSS properties allowed by this profile. A class prefix alone does not grant approval.</value>
+  </data>
 </root>

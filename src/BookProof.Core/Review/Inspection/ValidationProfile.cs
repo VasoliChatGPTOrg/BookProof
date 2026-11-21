@@ -207,6 +207,7 @@ public sealed record ValidationProfile
         MarkupAttributes.DataPage
     ] );
     public bool AllowInlineStyles { get; init; }
+    public bool AllowGeneratedStyleClasses { get; init; } = true;
     public bool BlockExportOnErrors { get; init; } = true;
 
     /// <summary>An ordinal name set that keeps its listed order for stable JSON and cannot be changed through the profile.</summary>

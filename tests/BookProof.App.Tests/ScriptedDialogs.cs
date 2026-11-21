@@ -14,6 +14,7 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     internal Func<SourceViewChoice, Task<SourceViewChoice?>>? SourceView { get; set; }
     internal Func<DocumentPresentation, double, Task<PresentationChoice?>>? Presentation { get; set; }
     internal Func<NamedStyle, Task<NamedStyle?>>? Style { get; set; }
+    internal Func<ParagraphFormatRequest, Task<ImmutableDictionary<string, string>?>>? ParagraphFormatting { get; set; }
     internal Func<PdfReferenceRegion, Task<PdfReferenceRegion?>>? PdfRegion { get; set; }
 
     public Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source ) => Cleanup?.Invoke( source ) ?? _native.CleanupAsync( owner, source );
@@ -60,6 +61,9 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
         => Presentation?.Invoke( paper, zoom ) ?? _native.PresentationAsync( owner, paper, zoom );
 
     public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create ) => Style?.Invoke( style ) ?? _native.StyleAsync( owner, style, create );
+
+    public Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request )
+        => ParagraphFormatting?.Invoke( request ) ?? _native.ParagraphFormattingAsync( owner, request );
 
     public Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages )
         => PdfRegion?.Invoke( current ) ?? _native.PdfRegionAsync( owner, current, pages );

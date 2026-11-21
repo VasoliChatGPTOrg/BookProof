@@ -32,6 +32,8 @@ public static partial class Inspector
         private readonly Dictionary<string, ( string Css, InspectionSource? Source )> cssSources = [];
         private readonly HashSet<IElement> referenceTargets = [];
         private readonly List<( ContentDocument Doc, IElement Note )> allNotes = [];
+        private readonly ImmutableHashSet<string> generatedClasses = profile.AllowGeneratedStyleClasses
+            ? BookStyles.ApprovedGeneratedClasses( book, profile ).Union( DirectStylesheet.ApprovedGeneratedClasses( book, profile ) ) : [];
         private int noteNumber, pageNumber;
 
         private void Issue( InspectionRule rule, string message, string location, string severity = WarningSeverity, InspectionSource? source = null, InspectionMessage? caption = null )
@@ -323,14 +325,14 @@ public static partial class Inspector
 
                 foreach ( var ( name, count ) in classes.OrderBy( x => x.Key ) )
                 {
-                    var approved = profile.AllowedClasses.Contains( name );
+                    var approved = ApprovedClass( name );
                     rows.Add( new InspectionRow( "Classes", "." + name, count.ToString(), book.Name,
                         approved ? InformationSeverity : WarningSeverity,
                         approved ? "Allowed by the active profile." : "Not present in AllowedClasses." ) );
                 }
             }
 
-            foreach ( var name in classes.Keys.Where( x => !profile.AllowedClasses.Contains( x ) ) )
+            foreach ( var name in classes.Keys.Where( name => !ApprovedClass( name ) ) )
             {
                 Issue( InspectionRule.UnapprovedClass, "." + name, book.Name );
             }
@@ -342,6 +344,8 @@ public static partial class Inspector
                 rows.Add( new InspectionRow( "Attributes", name, count.ToString(), book.Name ) );
             }
         }
+
+        private bool ApprovedClass( string name ) => profile.AllowedClasses.Contains( name ) || generatedClasses.Contains( name );
 
         private void InspectMetadata()
         {
