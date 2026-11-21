@@ -586,7 +586,11 @@ public sealed partial class StudioWindow
         }
 
         _scan.ReleaseRaster();
-        PdfRenderer.Dispose();
+        // A successor window renders the same PDF through the shared page cache and releases it when it closes.
+        if ( !_handedOver )
+        {
+            PdfRenderer.Dispose();
+        }
     }
 
     private void RegisterPdfCommands()

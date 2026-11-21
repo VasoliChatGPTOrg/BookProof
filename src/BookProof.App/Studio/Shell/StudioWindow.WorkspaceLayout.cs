@@ -696,13 +696,7 @@ public sealed partial class StudioWindow
             UpdateAppearanceStatus();
             GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
         } );
-        _commandRouter.Register( [ "interface-language-system", "interface-language-english", "interface-language-serbian" ],
-            id =>
-        {
-            var language = id == "interface-language-english" ? InterfaceLanguage.English : id == "interface-language-serbian" ? InterfaceLanguage.Serbian : InterfaceLanguage.System;
-            UiLanguage.Choose( language );
-            GlobalStatus.Text = UiText.Format( UiText.InterfaceLanguageAppliesAtNextStart, language );
-        } );
+        RegisterInterfaceLanguageCommands();
         _commandRouter.Register( "paper-theme", async () =>
         {
             State.DarkPaper = !State.DarkPaper;

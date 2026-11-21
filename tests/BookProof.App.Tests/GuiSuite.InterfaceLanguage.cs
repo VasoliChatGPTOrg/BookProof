@@ -4,6 +4,49 @@ internal sealed partial class GuiSuite
 {
     private void InterfaceLanguageChecks()
     {
+        Test( "Choosing the interface language shows the open workspace in it at once, keeping its session, drafts and state, and saves the choice for the next start",
+            () =>
+        {
+            var interfaceCulture = CultureInfo.CurrentUICulture;
+            var defaultInterfaceCulture = CultureInfo.DefaultThreadCurrentUICulture;
+            var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
+            string Home( StudioWindow window ) => ( string ) window.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
+            try
+            {
+                var studio = OpenStudio();
+                var setting = studio.UiLanguage;
+                Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+                var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+                studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Numbers matter", "Numbers still matter", StringComparison.Ordinal ) );
+                var ( session, state, draft ) = ( studio.Session, studio.State, buffer.Draft );
+                Execute( studio, "interface-language-serbian" );
+                var translated = studio.Successor;
+                Check( translated is not null, "Choosing a language did not hand the workspace to a window in that language" );
+                Pump( translated!.AdoptionTask );
+                Check( setting.Saved == InterfaceLanguage.Serbian && CultureInfo.CurrentUICulture.Name == InterfaceLanguageSetting.SerbianLatinTag
+                    && Home( translated ) == UiText.Resources.GetString( nameof( UiText.Home ), serbian ),
+                    "The open workspace did not switch to Serbian: " + Home( translated ) );
+                Check( ReferenceEquals( translated.Session, session ) && ReferenceEquals( translated.State, state ) && buffer.Draft == draft && buffer.Modified,
+                    "The workspace or its draft did not survive the language change" );
+                Check( translated.GlobalStatus.Text?.Contains( UiText.SerbianLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
+
+                Execute( translated, "interface-language-english" );
+                var english = translated.Successor;
+                Check( english is not null, "Choosing English did not hand the workspace back" );
+                Pump( english!.AdoptionTask );
+                Check( setting.Saved == InterfaceLanguage.English && Home( english ) == UiText.Resources.GetString( nameof( UiText.Home ), CultureInfo.InvariantCulture )
+                    && ReferenceEquals( english.Session, session ) && buffer.Draft == draft,
+                    "The workspace did not return to English with its draft" );
+                english.CloseTestSession();
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = interfaceCulture;
+                CultureInfo.DefaultThreadCurrentUICulture = defaultInterfaceCulture;
+                File.Delete( Path.Combine( temp, "interface-language.json" ) );
+            }
+        } );
+
         Test( "The interface language is saved per user and applies English or Serbian text at the next start without changing the book language or bytes",
             () =>
         {
@@ -18,11 +61,6 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio();
             var setting = studio.UiLanguage;
             Check( setting.SettingsPath == Path.Combine( temp, "interface-language.json" ) && setting.Saved == InterfaceLanguage.System );
-            var saveLabel = studio.SaveLabel.Text;
-            Execute( studio, "interface-language-serbian" );
-            Check( setting.Saved == InterfaceLanguage.Serbian && Equals( CultureInfo.CurrentUICulture, interfaceCulture ) && studio.SaveLabel.Text == saveLabel,
-                "Choosing a language changed the open workspace instead of the next start" );
-            Check( studio.GlobalStatus.Text?.Contains( UiText.SerbianLanguageName, StringComparison.Ordinal ) == true, studio.GlobalStatus.Text ?? "" );
             studio.CloseTestSession();
             File.WriteAllText( setting.SettingsPath, "{ damaged" );
             Check( setting.Saved == InterfaceLanguage.System, "A damaged language setting did not fall back to System" );

@@ -4707,4 +4707,7 @@ Revision: {1}</value>
   <data name="CharacterFormattingCouldNotBeApplied" xml:space="preserve">
     <value>The font could not be applied: {0}</value>
   </data>
+  <data name="InterfaceLanguageApplied" xml:space="preserve">
+    <value>Interface language: {0} · the open workspace now uses it · the book language is unchanged</value>
+  </data>
 </root>

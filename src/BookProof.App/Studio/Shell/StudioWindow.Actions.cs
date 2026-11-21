@@ -231,7 +231,6 @@ public sealed partial class StudioWindow
             _changeTypesWork.Dispose();
             _reviewActions.Dispose();
             _reviewBatches.Dispose();
-            _analysis.Clear();
             CancelSourceWork();
             CancelFind();
             DisposeSynchronization();
@@ -241,6 +240,11 @@ public sealed partial class StudioWindow
             }
             CleanupLiveViews();
             DisposeLivePdf();
+            // A successor window shows the same comparison; it clears it when it closes.
+            if ( !_handedOver )
+            {
+                _analysis.Clear();
+            }
         };
     }
 

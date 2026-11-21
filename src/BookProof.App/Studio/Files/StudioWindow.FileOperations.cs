@@ -300,14 +300,43 @@ public sealed partial class StudioWindow
         if ( confirmReplacement && !await ConfirmLiveReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return false;
 
+        await PresentWorkspaceAsync( () => AdoptProject( project, path ),
+            () => ShowProjectAsync( project, pdf ),
+            () =>
+        {
+            if ( recovery is null )
+            {
+                Session.MarkSaved();
+            }
+            else
+            {
+                RestoreRecoveredDrafts( recovery );
+            }
+
+            UpdateFileCommands();
+            if ( project.LoadWarnings.Count > 0 )
+            {
+                GlobalStatus.Text = string.Join( " ", project.LoadWarnings );
+            }
+        } );
+        return true;
+    }
+
+    /// <summary>
+    /// Retires the current views, makes another workspace current and shows it with its saved mode, docking, ribbon, PDF focus,
+    /// tool layout and reading positions. Opening a project and handing a workspace to a window in another interface language
+    /// share it; <paramref name="finish"/> runs while the restored tool layout is still being applied.
+    /// </summary>
+    private async Task PresentWorkspaceAsync( Action adopt, Func<Task> show, Action finish )
+    {
         using var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
         RetireLiveWorkspace();
-        var savedTools = project.Workspace.ToolLayout;
-        var savedDocking = project.Workspace.Docking;
         _restoringToolLayout = true;
         try
         {
-            AdoptProject( project, path );
+            adopt();
+            var savedTools = State.ToolLayout;
+            var savedDocking = State.Docking;
             var ribbon = State.RibbonTab;
             var collapsed = State.RibbonCollapsed;
             var pdfFocus = State.PdfFocused;
@@ -315,7 +344,7 @@ public sealed partial class StudioWindow
             State.FollowPdf = false;
             SetWorkMode( State.Mode );
             RestoreToolDockState( savedDocking );
-            await ShowProjectAsync( project, pdf );
+            await show();
             State.FollowPdf = follow;
             UpdateLivePdfControls();
             State.PdfFocused = pdfFocus;
@@ -335,22 +364,7 @@ public sealed partial class StudioWindow
                 FocusActiveCode();
             }
 
-            if ( recovery is null )
-            {
-                Session.MarkSaved();
-            }
-            else
-            {
-                RestoreRecoveredDrafts( recovery );
-            }
-
-            UpdateFileCommands();
-            if ( project.LoadWarnings.Count > 0 )
-            {
-                GlobalStatus.Text = string.Join( " ", project.LoadWarnings );
-            }
-
-            return true;
+            finish();
         }
         finally
         {

@@ -9,12 +9,15 @@ public enum InterfaceLanguage
 }
 
 /// <summary>
-/// Persists the interface language at one settings path and applies it to the interface culture before the main
-/// window is built. Number formatting, book language, validation of book content and saved book bytes do not depend
-/// on it. A changed choice applies when BookProof starts again, so an open workspace never mixes two languages.
+/// Persists the interface language at one settings path and applies it to the interface culture. Number formatting, book
+/// language, validation of book content and saved book bytes do not depend on it. The main window is built after it applies;
+/// a changed choice hands the open workspace to a window built in the new language, so no window mixes two languages.
 /// </summary>
 internal sealed class InterfaceLanguageSetting( string settingsPath )
 {
+    /// <summary>The operating system's interface culture as it was before any choice applied, which System returns to.</summary>
+    private readonly CultureInfo _system = CultureInfo.CurrentUICulture;
+
     internal const string EnglishTag = "en";
     internal const string SerbianLatinTag = "sr-Latn-RS";
     private const string SerbianLanguageCode = "sr";
@@ -43,10 +46,13 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
         };
     }
 
+    /// <summary>The interface culture the saved language selects on this system.</summary>
+    internal CultureInfo SavedCulture => Culture( Saved, _system );
+
     /// <summary>Applies the saved language to the interface culture of this process.</summary>
     internal void Apply()
     {
-        var culture = Culture( Saved, CultureInfo.CurrentUICulture );
+        var culture = SavedCulture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
         CultureInfo.CurrentUICulture = culture;
     }

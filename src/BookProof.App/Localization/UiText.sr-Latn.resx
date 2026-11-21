@@ -4707,4 +4707,7 @@ Revizija: {1}</value>
   <data name="CharacterFormattingCouldNotBeApplied" xml:space="preserve">
     <value>Font nije mogao da se primeni: {0}</value>
   </data>
+  <data name="InterfaceLanguageApplied" xml:space="preserve">
+    <value>Jezik interfejsa: {0} · otvoreni radni prostor ga sada koristi · jezik knjige je nepromenjen</value>
+  </data>
 </root>
