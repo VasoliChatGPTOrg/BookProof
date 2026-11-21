@@ -9,13 +9,17 @@ public sealed partial class StudioWindow
     private const string StyleChoiceCommand = "apply-style-choice";
     private const string ModifyStyleCommand = "modify-style";
     private const string NewStyleCommand = "new-style";
+    private const string DuplicateStyleCommand = "duplicate-style";
+    private const string DeleteStyleCommand = "delete-style";
+    private const string ModifyStylePrefix = ModifyStyleCommand + ":";
+    private const string DuplicateStylePrefix = DuplicateStyleCommand + ":";
+    private const string DeleteStylePrefix = DeleteStyleCommand + ":";
     private const string NoInspectorValue = "—";
     private const string StyleSpecimen = "AaBbCc";
     private const string HeadingStyleSpecimen = "AaBb";
     private const double StyleSpecimenBasisSize = 14;
     private const double StyleSpecimenMinimumSize = 12;
     private const double StyleSpecimenMaximumSize = 21;
-    private static readonly ImmutableArray<string> GalleryStyleIds = [ BookStyles.BodyId, BookStyles.HeadingId( 1 ), BookStyles.QuoteId ];
 
     private string _selectedStyleId = BookStyles.BodyId;
     private ImmutableArray<( string Id, Control Control )> _styleGalleryCommands = [];
@@ -43,13 +47,12 @@ public sealed partial class StudioWindow
             Orientation = Orientation.Horizontal,
             Classes = { "studio-style-gallery" }
         };
-        foreach ( var id in GalleryStyleIds )
+        foreach ( var style in styles )
         {
-            var style = styles.First( s => s.Id == id );
             var command = SelectStyleCommand( style.Id );
             var button = Cmd( command, BookStyles.DisplayName( style ) );
             commands.Add( ( command, button ) );
-            button.ContextMenu = StyleUpdateContext( style, commands );
+            button.ContextMenu = StyleContextMenu( style, commands );
             button.Content = new StackPanel
             {
                 Classes = { "studio-style-card-content" },
@@ -65,18 +68,21 @@ public sealed partial class StudioWindow
             };
             button.Classes.Remove( "studio-command" );
             button.Classes.Add( "studio-style-card" );
-            button.Classes.Set( "selected", _selectedStyleId == id );
+            button.Classes.Set( "selected", _selectedStyleId == style.Id );
             button.IsEnabled = Mockup || CanApplyNamedStyle();
             cards.Children.Add( button );
         }
         var choices = new ComboBox
         {
             ItemsSource = styles,
+            VerticalAlignment = VerticalAlignment.Center,
+            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<NamedStyle>( ( style, _ ) =>
+                style is null ? new TextBlock() : Row( StyleSpecimenText( style ), Text( BookStyles.DisplayName( style ) ) ) ),
             SelectedItem = styles.FirstOrDefault( s => s.Id == _selectedStyleId ),
             Classes = { "studio-style-gallery-choice" },
             IsEnabled = Mockup || CanApplyNamedStyle()
         };
-        choices.ContextMenu = StyleUpdateContext( choices.SelectedItem as NamedStyle ?? styles[ 0 ], commands );
+        choices.ContextMenu = StyleContextMenu( choices.SelectedItem as NamedStyle ?? styles[ 0 ], commands );
         Track( StyleChoiceCommand, choices );
         commands.Add( ( StyleChoiceCommand, choices ) );
         Avalonia.Automation.AutomationProperties.SetName( choices, UiText.AllParagraphStyles );
@@ -87,41 +93,44 @@ public sealed partial class StudioWindow
                 choices.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
             }
         };
-        var modify = Cmd( ModifyStyleCommand, UiText.Modify, "stylesheet" );
-        var create = Cmd( NewStyleCommand, UiText.New, "plus" );
-        commands.Add( ( ModifyStyleCommand, modify ) );
-        commands.Add( ( NewStyleCommand, create ) );
-        foreach ( var button in new[] { modify, create } )
+        return ( new StackPanel
         {
-            button.Classes.Add( "studio-style-gallery-action" );
-        }
-        cards.Children.Add( new StackPanel
-        {
+            Orientation = Orientation.Horizontal,
             Classes = { "studio-style-gallery-actions" },
-            Children = { choices, Row( modify, create ) }
-        } );
-        return ( cards, [ .. commands ] );
+            Children =
+            {
+                new ScrollViewer
+                {
+                    Classes = { "studio-style-gallery-viewport" },
+                    HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden,
+                    VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+                    Content = cards
+                },
+                choices
+            }
+        }, [ .. commands ] );
     }
 
-    private ContextMenu StyleUpdateContext( NamedStyle style, List<( string Id, Control Control )> commands )
+    private ContextMenu StyleContextMenu( NamedStyle style, List<( string Id, Control Control )> commands )
     {
-        var command = UpdateStylePrefix + style.Id;
-        var item = new MenuItem
+        var menu = new ContextMenu();
+        foreach ( var definition in NamedStyleCommands( style ) )
         {
-            Header = UiText.Format( UiText.UpdateStyleToMatchSelection, BookStyles.DisplayName( style ) ),
-            Tag = command
-        };
-        Track( command, item );
-        commands.Add( ( command, item ) );
-        if ( _actionsAttached )
-        {
-            item.Click += async ( _, _ ) => await ExecuteAsync( command );
+            var command = definition.Id;
+            var item = new MenuItem
+            {
+                Header = definition.Title,
+                Tag = command
+            };
+            Track( command, item );
+            commands.Add( ( command, item ) );
+            if ( _actionsAttached )
+            {
+                item.Click += async ( _, _ ) => await ExecuteAsync( command );
+            }
+            menu.Items.Add( item );
         }
-
-        return new ContextMenu
-        {
-            Items = { item }
-        };
+        return menu;
     }
 
     private static TextBlock StyleSpecimenText( NamedStyle style )
@@ -351,32 +360,15 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.ParagraphStyleAppliedReusableCSSUndoAvailable;
     }
 
-    private async Task EditNamedStyleAsync( bool create )
-    {
-        var book = Session.Project.After ?? throw new BookOperationRefusedException( UiText.OpenARevisionEPUBFirst );
-        var template = BookStyles.Catalog( book ).FirstOrDefault( s => s.Id == _selectedStyleId ) ?? BookStyles.Defaults[ 0 ];
-        var style = create ? BookStyles.CreateUserStyle( template, UiText.NewStyle ) : template;
-        var selected = await Dialogs.StyleAsync( this, style, create );
-        if ( selected is null )
-            return;
-        var currentSelection = StyleSelection is { } selection && Session.Open( selection.Side, selection.Path ).Revision == selection.Revision ? selection : null;
-        await Session.ModifyStyleAsync( selected );
-        _selectedStyleId = selected.Id;
-        if ( currentSelection is not null )
-        {
-            StyleSelection = currentSelection with
-            {
-                Revision = Session.Open( currentSelection.Side, currentSelection.Path ).Revision
-            };
-        }
-
-        await RefreshLiveAsync();
-        GlobalStatus.Text = UiText.Format( UiText.SavedStyleReusableCSS, BookStyles.DisplayName( selected ), selected.Selector );
-    }
-
     private void RegisterStyleCommands()
     {
-        _commandRouter.Register( [ ModifyStyleCommand, NewStyleCommand ], id => EditNamedStyleAsync( id == NewStyleCommand ), _ => RevisionUnavailable() );
+        _commandRouter.Register( [ ModifyStyleCommand, NewStyleCommand, DuplicateStyleCommand ],
+            id => EditNamedStyleAsync( id, _selectedStyleId ), _ => RevisionUnavailable() );
+        _commandRouter.Register( DeleteStyleCommand, () => DeleteNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
+        _commandRouter.Register( BookThemesCommand, ManageBookThemesAsync, RevisionUnavailable );
+        _commandRouter.RegisterPrefix( ModifyStylePrefix, id => EditNamedStyleAsync( ModifyStyleCommand, id[ ModifyStylePrefix.Length .. ] ), RevisionUnavailable );
+        _commandRouter.RegisterPrefix( DuplicateStylePrefix, id => EditNamedStyleAsync( DuplicateStyleCommand, id[ DuplicateStylePrefix.Length .. ] ), RevisionUnavailable );
+        _commandRouter.RegisterPrefix( DeleteStylePrefix, id => DeleteNamedStyleAsync( id[ DeleteStylePrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.Register( UpdateStyleCommand, () => UpdateNamedStyleAsync( _selectedStyleId ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( UpdateStylePrefix, id => UpdateNamedStyleAsync( id[ UpdateStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );

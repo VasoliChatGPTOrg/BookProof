@@ -16,10 +16,20 @@ public sealed partial class StudioWindow
     private bool _showingSelectionCharacters;
 
     /// <summary>A font family choice of the ribbon or the Inspector: the book's declared families, the generic families and the installed families.</summary>
-    private ComboBox FontFamilyChoice( string name ) => CharacterChoice( name, UiText.Font, _fontFamilyControls, item => item is FontChoice choice ? FontFamilyCommandPrefix + choice.Family : null );
+    private ComboBox FontFamilyChoice( string name )
+    {
+        var choice = CharacterChoice( name, UiText.Font, _fontFamilyControls, item => item is FontChoice font ? FontFamilyCommandPrefix + font.Family : null );
+        choice.Classes.Add( "studio-font-family-choice" );
+        return choice;
+    }
 
     /// <summary>A font size choice of the ribbon or the Inspector.</summary>
-    private ComboBox FontSizeChoice( string name ) => CharacterChoice( name, UiText.FontSize, _fontSizeControls, item => item is string size ? FontSizeCommandPrefix + size : null );
+    private ComboBox FontSizeChoice( string name )
+    {
+        var choice = CharacterChoice( name, UiText.FontSize, _fontSizeControls, item => item is string size ? FontSizeCommandPrefix + size : null );
+        choice.Classes.Add( "studio-font-size-choice" );
+        return choice;
+    }
 
     /// <summary>A choice that shows the inspected text's value and applies a picked value to the selected text once its drop-down closes.</summary>
     private ComboBox CharacterChoice( string name, string label, List<ComboBox> owners, Func<object?, string?> command )

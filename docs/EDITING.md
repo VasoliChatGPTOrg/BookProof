@@ -249,8 +249,8 @@ editor and Structure commands retain the element's original markup.
 
 ## Word-style named styles
 
-The current Home ribbon provides style previews, the full style selector, Modify
-and New. Select a
+The Styles ribbon provides previews for built-in and imported styles, the full
+style selector and a compact management menu. Select a
 revision paragraph in Design or Code. Typography, colors, highlight, alignment,
 indentation and spacing have visual/CSS previews. Cancel leaves the book intact.
 A saved style has a stable class and one deterministic reusable CSS rule in a
@@ -273,7 +273,8 @@ Save and EPUB export never inject review marks into author markup.
 
 The isolated direct-formatting layer and visual b/i policy are implemented.
 Named-style promotion is implemented with an explicit property preview. Ribbon
-reorganization and general optimization remain planned follow-ups. See [ribbon
+reorganization and book theme management are implemented; general optimization
+remains a planned follow-up. See [ribbon
 reorganization](https://github.com/VasoliChatGPTOrg/BookProof/issues/217),
 [generated direct formatting](https://github.com/VasoliChatGPTOrg/BookProof/issues/218),
 [update style from selection](https://github.com/VasoliChatGPTOrg/BookProof/issues/219)
@@ -377,18 +378,29 @@ inline author styles, Unicode, selection identity and Code/Design round-trips.
 
 ### Styles ribbon and immediate formatting
 
-Keep Home focused on immediate selection-level editing, including compact
-Cut/Copy/Paste and a wider font-family selector (roughly 190–220 px where
-layout permits). Remove the redundant Home Find button while preserving
-Ctrl/Cmd+F for **document text search** and keeping top-row **command search**
-as a distinct action. Move the full style gallery, selector and named-style
-management into a dedicated **Styles** ribbon, with groups for Apply Style,
-Manage Styles (New, Modify, Duplicate, Delete, Update from selection and CSS
-editing) and **Book Themes** (collections of book typography/styles/palettes).
-Book themes affect authored EPUB content only when intentionally applied and
-are not the Light/Dark/System *application* theme or paper/reading preferences.
-Styles remain accessible through their gallery context menu and command search.
-Avoid interpreting a conceptual control sketch as a pixel-accurate layout.
+Home keeps immediate selection-level editing, a primary Paste with compact
+Cut/Copy actions, a themed 210-DIP font-family choice and a compact font-size
+choice. Document Find is in View and remains available through Ctrl/Cmd+F;
+top-row command search remains a distinct action.
+
+Styles owns the full gallery and selector. Every built-in and imported style
+has a specimen, with scrolling and the full dropdown available at narrow
+widths. Its management menu provides New, Modify, Duplicate, Delete, Update
+from selection and CSS inspection. Each style's context menu targets that
+style for Apply, Modify, Duplicate, Delete and Update. Duplicate starts
+a new independent identity in the style editor. Delete removes only unused
+BookProof user styles; reassign existing paragraphs before deleting a used
+style. Built-in and imported definitions remain protected.
+
+Book Themes offers Classic and Modern typography/palettes, plus named sets
+captured from the book's owned styles. Applying a set updates shared property
+definitions while retaining current style names, tags and classes. Imported
+author CSS and direct overrides remain. Saving stores an immutable set in a
+manifest-registered theme library; deleting a library entry leaves applied CSS
+intact. These are explicit undoable EPUB transactions, separate from the
+Light/Dark/System application theme and reading preferences. Dialog approval
+is refused after a book or draft changes. All actions remain searchable, and
+gallery context actions retain the chosen style identity.
 
 ## Find and replacement
 

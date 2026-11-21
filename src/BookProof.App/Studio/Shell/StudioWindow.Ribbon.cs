@@ -62,7 +62,16 @@ public sealed partial class StudioWindow
     private Control HomeRibbonTab() => RibbonTab( StudioRibbonTab.Home,
         UiText.Home,
         Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "history", UiText.History, "history" ) ),
-        Group( UiText.Clipboard, Cmd( "cut", UiText.Cut, "cut" ), Cmd( "copy", UiText.Copy, "copy" ), Cmd( "paste", UiText.Paste, "paste" ) ),
+        Group( UiText.Clipboard,
+            Cmd( "paste", UiText.Paste, "paste" ),
+            new StackPanel
+            {
+                Classes = { "studio-clipboard-actions" },
+                Children =
+                {
+                    IconCommand( "cut", UiText.Cut, "cut" ), IconCommand( "copy", UiText.Copy, "copy" )
+                }
+            } ),
         Group( UiText.Font,
             new StackPanel
             {
@@ -82,14 +91,23 @@ public sealed partial class StudioWindow
                         IconCommand( "align-center", UiText.Center, "align-center" ),
                         IconCommand( "justify", UiText.Justify, "justify" ),
                         IconCommand( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ) ),
-                    Row( ListEditingControls(), ParagraphLayoutControls(), Cmd( "find", UiText.Find, "search" ) )
+                    Row( ListEditingControls(), ParagraphLayoutControls() )
                 }
             } ),
-        Group( UiText.TypographyGroup, TypographyControls() ),
-        Group( UiText.Styles, BuildStyleGallery() ) );
+        Group( UiText.TypographyGroup, TypographyControls() ) );
 
-    private Control StylesRibbonTab() => RibbonTab( StudioRibbonTab.Styles, UiText.Styles,
-        Group( UiText.Styles, Cmd( UpdateStyleCommand, UiText.UpdateStyleFromSelection, "stylesheet" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ) );
+    private Control StylesRibbonTab() => RibbonTab( StudioRibbonTab.Styles,
+        UiText.Styles,
+        Group( UiText.ApplyStyle, BuildStyleGallery() ),
+        Group( UiText.ManageStyles,
+            Menu( UiText.ManageStyles,
+                ( UiText.CreateNamedStyle, NewStyleCommand ),
+                ( UiText.ModifyNamedStyle, ModifyStyleCommand ),
+                ( UiText.DuplicateStyle, DuplicateStyleCommand ),
+                ( UiText.DeleteStyle, DeleteStyleCommand ),
+                ( UiText.UpdateStyleFromSelection, UpdateStyleCommand ),
+                ( UiText.Stylesheet, "stylesheet" ) ) ),
+        Group( UiText.BookThemes, Cmd( BookThemesCommand, UiText.BookThemes, "stylesheet" ) ) );
 
     private Control InsertRibbonTab() => RibbonTab( StudioRibbonTab.Insert,
         UiText.Insert,
@@ -133,6 +151,7 @@ public sealed partial class StudioWindow
     private Control ViewRibbonTab() => RibbonTab( StudioRibbonTab.View,
         UiText.View,
         Group( UiText.Document,
+            Cmd( "focus-find", UiText.FindInEPUB, "search" ),
             Menu( UiText.Presentation,
                 ( UiText.Pages, "pages" ),
                 ( UiText.Continuous, "continuous" ),

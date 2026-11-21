@@ -14,6 +14,7 @@ public static class EpubFormat
     internal const string PackageExtension = ".opf";
     internal const string NcxExtension = ".ncx";
     internal const string XmlExtension = ".xml";
+    internal const string JsonExtension = ".json";
     internal const string ContainerDirectory = "META-INF/";
     internal const string ContainerPath = ContainerDirectory + "container.xml";
     internal const string MimetypePath = "mimetype";
@@ -22,6 +23,7 @@ public static class EpubFormat
     internal const string Xhtml = "application/xhtml+xml";
     internal const string Css = "text/css";
     internal const string Xml = "application/xml";
+    internal const string Json = "application/json";
     internal const string Utf8Parameter = "; charset=utf-8";
     internal const string ImageMediaPrefix = "image/";
     internal const string FontMediaPrefix = "font/";
@@ -50,7 +52,8 @@ public static class EpubFormat
         [ ".woff2" ] = "font/woff2",
         [ PackageExtension ] = "application/oebps-package+xml",
         [ NcxExtension ] = "application/x-dtbncx+xml",
-        [ XmlExtension ] = Xml
+        [ XmlExtension ] = Xml,
+        [ JsonExtension ] = Json
     }.ToFrozenDictionary( StringComparer.Ordinal );
 
     /// <summary>Infers a media type from a lowercase extension when the manifest does not declare one.</summary>

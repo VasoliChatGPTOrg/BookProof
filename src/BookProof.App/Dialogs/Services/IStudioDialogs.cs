@@ -35,6 +35,8 @@ internal interface IStudioDialogs
 
     Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create );
 
+    Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request );
+
     Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request );
 
     Task<ImmutableDictionary<string, string>?> StyleUpdateAsync( Window owner, StyleUpdatePreview preview );

@@ -62,6 +62,19 @@ public sealed partial class EditingSession
         return StyleTransactionAsync( book => BookStyles.Save( book, validated ), ct );
     }
 
+    public Task DeleteStyleAsync( string id, CancellationToken ct = default )
+        => StyleTransactionAsync( book => BookStyles.Delete( book, id ), ct );
+
+    /// <summary>Applies or manages one immutable theme as a revision transaction, retaining valid draft checkpoints.</summary>
+    public Task ChangeBookThemeAsync( BookThemeChange change, CancellationToken ct = default )
+    {
+        var captured = change with
+        {
+            Theme = BookThemes.Validate( change.Theme )
+        };
+        return StyleTransactionAsync( book => BookThemes.Change( book, captured ), ct );
+    }
+
     private Task StyleTransactionAsync( Action<Book> edit, CancellationToken ct ) => RevisionTransactionAsync( ( book, _ ) =>
     {
         edit( book );

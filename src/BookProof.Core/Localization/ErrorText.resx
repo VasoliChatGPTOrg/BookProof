@@ -1103,4 +1103,31 @@ AFTER
   <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
     <value>The supported CSS model could not establish equivalent appearance for the local override cleanup. No changes were committed.</value>
   </data>
+  <data name="OnlyUnusedUserStylesCanBeDeleted" xml:space="preserve">
+    <value>Only unused styles created in BookProof can be deleted. Duplicate an imported style to manage a separate copy.</value>
+  </data>
+  <data name="StyleIsStillUsed" xml:space="preserve">
+    <value>This style is still used in the book. Apply another style to those paragraphs before deleting it.</value>
+  </data>
+  <data name="ClassicBookTheme" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ModernBookTheme" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="InvalidBookTheme" xml:space="preserve">
+    <value>A book theme needs a valid identity, at least one style and a name of at most {0} characters.</value>
+  </data>
+  <data name="InvalidBookThemeStyles" xml:space="preserve">
+    <value>The book theme contains invalid or repeated named-style definitions.</value>
+  </data>
+  <data name="DamagedBookThemes" xml:space="preserve">
+    <value>The saved book theme catalog is damaged: {0}.</value>
+  </data>
+  <data name="BuiltinBookThemesAreReadOnly" xml:space="preserve">
+    <value>Built-in book themes cannot be deleted or overwritten. Save the current styles as a new theme instead.</value>
+  </data>
+  <data name="BookThemeNameAlreadyExists" xml:space="preserve">
+    <value>A saved book theme already has this name. Choose another name or delete the earlier saved set explicitly.</value>
+  </data>
 </root>

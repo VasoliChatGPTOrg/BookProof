@@ -38,6 +38,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create ) => new StyleEditorDialog( style, create ).ShowDialog<NamedStyle?>( owner );
 
+    public Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request )
+        => new BookThemesDialog( request ).ShowDialog<BookThemeChange?>( owner );
+
     public Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request )
         => new ParagraphFormattingDialog( request ).ShowDialog<ImmutableDictionary<string, string>?>( owner );
 

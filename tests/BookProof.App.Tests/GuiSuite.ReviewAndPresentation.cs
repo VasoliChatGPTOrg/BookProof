@@ -527,8 +527,8 @@ internal sealed partial class GuiSuite
             dialog.Close();
             var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.DialogAnswers.Style = _ => Task.FromResult( chosen );
-            studio.Ribbon.SelectedIndex = 1;
-            studio.Commands[ "modify-style" ].OfType<Button>().Last().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            SelectRibbonPage( studio, StudioRibbonTab.Styles );
+            studio.Commands[ "modify-style" ].OfType<MenuItem>().Single().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Pump( studio.CommandTask );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( s => s.Id == "body" ).Properties[ "font-size" ] == "18pt" );
@@ -574,6 +574,7 @@ internal sealed partial class GuiSuite
             Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == UiText.Inherited && Find<TextBlock>( studio, "StudioParagraphSpacing" ).Text == "1.5" );
             studio.DialogAnswers.Style = _ => Task.FromResult<NamedStyle?>( heavy );
             Execute( studio, "modify-style" );
+            SelectRibbonPage( studio, StudioRibbonTab.Styles );
             var cards = studio.Commands[ "select-style:" + BookStyles.BodyId ].OfType<Button>().ToArray();
             var gallery = ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().ToHashSet();
             Check( cards.Length == 1 && studio.Commands[ "apply-style-choice" ].All( gallery.Contains ), "Replaced gallery controls stayed registered as commands" );
@@ -598,7 +599,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "Design and Code paragraph selection apply semantic styles through the Home gallery",
+        Test( "Design and Code paragraph selection apply semantic styles through the Styles gallery",
             () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );

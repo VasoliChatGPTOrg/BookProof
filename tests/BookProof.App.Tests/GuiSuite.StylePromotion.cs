@@ -28,6 +28,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = PromotionWorkspace();
+            SelectRibbonPage( studio, StudioRibbonTab.Styles );
             var before = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var inspected = false;
             studio.DialogAnswers.StyleUpdate = preview =>
@@ -38,7 +39,7 @@ internal sealed partial class GuiSuite
             };
             var gallery = Find<ContentControl>( studio, "StudioStyleGallery" );
             var card = gallery.GetVisualDescendants().OfType<Button>().First( button => button.ContextMenu is not null );
-            var item = card.ContextMenu!.Items.OfType<MenuItem>().Single();
+            var item = card.ContextMenu!.Items.OfType<MenuItem>().Single( item => Equals( item.Tag, "update-style:body" ) );
             Check( Equals( item.Tag, "update-style:body" ), "The gallery did not retain the tile's style identity" );
             item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );

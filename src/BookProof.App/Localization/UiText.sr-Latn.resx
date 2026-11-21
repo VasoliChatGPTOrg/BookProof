@@ -4869,4 +4869,70 @@ Revizija: {1}</value>
   <data name="SelectionCopied" xml:space="preserve">
     <value>Izabrani tekst je kopiran u klipbord.</value>
   </data>
+  <data name="ApplyStyle" xml:space="preserve">
+    <value>Primeni stil</value>
+  </data>
+  <data name="ManageStyles" xml:space="preserve">
+    <value>Upravljanje stilovima</value>
+  </data>
+  <data name="BookThemes" xml:space="preserve">
+    <value>Teme knjige</value>
+  </data>
+  <data name="DuplicateStyle" xml:space="preserve">
+    <value>Napravi kopiju</value>
+  </data>
+  <data name="DeleteStyle" xml:space="preserve">
+    <value>Obriši stil</value>
+  </data>
+  <data name="ModifyNamedStyleAction" xml:space="preserve">
+    <value>Izmeni stil {0}…</value>
+  </data>
+  <data name="DuplicateNamedStyleAction" xml:space="preserve">
+    <value>Napravi kopiju stila {0}…</value>
+  </data>
+  <data name="DeleteNamedStyleAction" xml:space="preserve">
+    <value>Obriši stil {0}</value>
+  </data>
+  <data name="NamedStyleCopy" xml:space="preserve">
+    <value>Kopija stila {0}</value>
+  </data>
+  <data name="BookStyleTargetChanged" xml:space="preserve">
+    <value>Knjiga ili njene radne izmene su promenjene dok je dijalog za stilove bio otvoren. Ponovo otvorite dijalog da pregledate trenutne stilove.</value>
+  </data>
+  <data name="NamedStyleDeleted" xml:space="preserve">
+    <value>Nekorišćeni imenovani stil je obrisan. Možete opozvati izmenu.</value>
+  </data>
+  <data name="NewBookTheme" xml:space="preserve">
+    <value>Sačuvana tema knjige</value>
+  </data>
+  <data name="BookThemeApplied" xml:space="preserve">
+    <value>Tema knjige je primenjena na imenovane stilove EPUB-a. Lokalno oblikovanje i uvezeni autorski CSS su sačuvani. Možete opozvati izmenu.</value>
+  </data>
+  <data name="BookThemeSaved" xml:space="preserve">
+    <value>Trenutni skup imenovanih stilova je sačuvan u ovom EPUB-u. Možete opozvati izmenu.</value>
+  </data>
+  <data name="BookThemeDeleted" xml:space="preserve">
+    <value>Sačuvana tema knjige je uklonjena. Trenutno oblikovanje teksta je sačuvano; možete opozvati izmenu.</value>
+  </data>
+  <data name="AvailableBookThemes" xml:space="preserve">
+    <value>Dostupne teme knjige</value>
+  </data>
+  <data name="BookThemeName" xml:space="preserve">
+    <value>Naziv sačuvanog skupa stilova</value>
+  </data>
+  <data name="ApplyBookTheme" xml:space="preserve">
+    <value>Primeni na knjigu</value>
+  </data>
+  <data name="SaveBookThemeAs" xml:space="preserve">
+    <value>Sačuvaj trenutne stilove kao novu temu</value>
+  </data>
+  <data name="DeleteBookTheme" xml:space="preserve">
+    <value>Obriši sačuvanu temu</value>
+  </data>
+  <data name="BookThemesExplanation" xml:space="preserve">
+    <value>Ove teme menjaju definicije imenovanih stilova EPUB-a tek kada ih primenite. Čuvanje beleži trenutne stilove kojima upravlja aplikacija; brisanje sačuvanog skupa zadržava primenjeni CSS. Izgled aplikacije i podešavanja čitanja su odvojeni.</value>
+  </data>
+  <data name="BookThemePreviewSummary" xml:space="preserve">
+    <value>Broj definicija stilova u ovom skupu: {0}. Primena ažurira ove zajedničke definicije u celoj knjizi; lokalne izmene i uvezeni CSS ostaju sačuvani.</value>
+  </data>
 </root>

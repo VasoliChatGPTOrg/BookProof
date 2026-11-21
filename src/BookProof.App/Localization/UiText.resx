@@ -4869,4 +4869,70 @@ Revision: {1}</value>
   <data name="SelectionCopied" xml:space="preserve">
     <value>Copied the selected text to the clipboard.</value>
   </data>
+  <data name="ApplyStyle" xml:space="preserve">
+    <value>Apply style</value>
+  </data>
+  <data name="ManageStyles" xml:space="preserve">
+    <value>Manage styles</value>
+  </data>
+  <data name="BookThemes" xml:space="preserve">
+    <value>Book themes</value>
+  </data>
+  <data name="DuplicateStyle" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="DeleteStyle" xml:space="preserve">
+    <value>Delete style</value>
+  </data>
+  <data name="ModifyNamedStyleAction" xml:space="preserve">
+    <value>Modify {0}…</value>
+  </data>
+  <data name="DuplicateNamedStyleAction" xml:space="preserve">
+    <value>Duplicate {0}…</value>
+  </data>
+  <data name="DeleteNamedStyleAction" xml:space="preserve">
+    <value>Delete {0}</value>
+  </data>
+  <data name="NamedStyleCopy" xml:space="preserve">
+    <value>Copy of {0}</value>
+  </data>
+  <data name="BookStyleTargetChanged" xml:space="preserve">
+    <value>The book or its drafts changed while the style dialog was open. Reopen the dialog to review the current styles.</value>
+  </data>
+  <data name="NamedStyleDeleted" xml:space="preserve">
+    <value>The unused named style was deleted. Undo is available.</value>
+  </data>
+  <data name="NewBookTheme" xml:space="preserve">
+    <value>Saved book theme</value>
+  </data>
+  <data name="BookThemeApplied" xml:space="preserve">
+    <value>Book theme applied to the EPUB named styles. Local formatting and imported author CSS were retained. Undo is available.</value>
+  </data>
+  <data name="BookThemeSaved" xml:space="preserve">
+    <value>The current named-style set was saved in this EPUB. Undo is available.</value>
+  </data>
+  <data name="BookThemeDeleted" xml:space="preserve">
+    <value>The saved book theme was removed. The current text formatting is unchanged; Undo is available.</value>
+  </data>
+  <data name="AvailableBookThemes" xml:space="preserve">
+    <value>Available book themes</value>
+  </data>
+  <data name="BookThemeName" xml:space="preserve">
+    <value>Name for a saved style set</value>
+  </data>
+  <data name="ApplyBookTheme" xml:space="preserve">
+    <value>Apply to book</value>
+  </data>
+  <data name="SaveBookThemeAs" xml:space="preserve">
+    <value>Save current styles as new theme</value>
+  </data>
+  <data name="DeleteBookTheme" xml:space="preserve">
+    <value>Delete saved theme</value>
+  </data>
+  <data name="BookThemesExplanation" xml:space="preserve">
+    <value>These themes change EPUB named-style definitions only when you apply one. Save captures the current owned styles; deleting a saved set leaves the applied CSS intact. Application appearance and reading preferences are separate.</value>
+  </data>
+  <data name="BookThemePreviewSummary" xml:space="preserve">
+    <value>Style definitions in this set: {0}. Applying updates these shared definitions throughout the book; local overrides and imported CSS remain.</value>
+  </data>
 </root>

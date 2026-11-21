@@ -11,13 +11,7 @@ public sealed partial class StudioWindow
         var extra = ToolDockCommandDefinitions();
         if ( Session.Project.After is { } book )
         {
-            extra = extra.Concat( BookStyles.Catalog( book ).Select( style => new CommandDefinition( SelectStylePrefix + style.Id, UiText.Format( UiText.ApplyNamedStyleCommand, BookStyles.DisplayName( style ) ), UiText.Styles ) ) );
-        }
-
-        if ( Session.Project.After is { } revision )
-        {
-            extra = extra.Concat( BookStyles.Catalog( revision ).Select( style => new CommandDefinition( UpdateStylePrefix + style.Id,
-                UiText.Format( UiText.UpdateStyleToMatchSelection, BookStyles.DisplayName( style ) ), UiText.Styles ) ) );
+            extra = extra.Concat( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );
         }
 
         return _commandRouter.Search( query, extra );

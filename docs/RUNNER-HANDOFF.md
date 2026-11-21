@@ -8,6 +8,16 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+The user resumed the feature loop. #217 is assigned to `VasoliChatGPT`: compact
+Home, 210-DIP family choice, a dedicated Styles gallery/management menu and
+explicit book theme sets. Five new Core and four GUI regressions cover identity,
+direct/imported formatting, library/export/history, refusals, responsive controls,
+document Find, dialog cancellation and stale drafts. Implementation and static
+checks are complete; passing GitHub verification is pending. This starts a new
+five-implementation batch. Take the next free issue while Actions runs, and
+inspect only the latest build after at least five implementations. Never take
+or close the other runner's assigned work.
+
 Source `cc2f257811a22cd520e06d1f616d3ff23a25b017` passed the strict Release build with zero warnings/errors,
 formatting, 288 Core and 419 GUI checks, four packaging checks, 47 CI policy
 checks and both source/test clone checks in

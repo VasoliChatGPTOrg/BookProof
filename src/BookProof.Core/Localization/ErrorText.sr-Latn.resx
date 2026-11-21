@@ -1103,4 +1103,31 @@ POSLE
   <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
     <value>Podržani CSS model nije mogao da utvrdi jednak izgled pri uklanjanju lokalnih svojstava. Izmene nisu potvrđene.</value>
   </data>
+  <data name="OnlyUnusedUserStylesCanBeDeleted" xml:space="preserve">
+    <value>Mogu se obrisati samo nekorišćeni stilovi napravljeni u BookProof-u. Napravite kopiju uvezenog stila da upravljate odvojenom verzijom.</value>
+  </data>
+  <data name="StyleIsStillUsed" xml:space="preserve">
+    <value>Ovaj stil se još koristi u knjizi. Primenite drugi stil na te pasuse pre brisanja.</value>
+  </data>
+  <data name="ClassicBookTheme" xml:space="preserve">
+    <value>Klasična</value>
+  </data>
+  <data name="ModernBookTheme" xml:space="preserve">
+    <value>Savremena</value>
+  </data>
+  <data name="InvalidBookTheme" xml:space="preserve">
+    <value>Tema knjige mora da ima ispravan identitet, bar jedan stil i naziv od najviše {0} znakova.</value>
+  </data>
+  <data name="InvalidBookThemeStyles" xml:space="preserve">
+    <value>Tema knjige sadrži neispravne ili ponovljene definicije imenovanih stilova.</value>
+  </data>
+  <data name="DamagedBookThemes" xml:space="preserve">
+    <value>Katalog sačuvanih tema knjige je oštećen: {0}.</value>
+  </data>
+  <data name="BuiltinBookThemesAreReadOnly" xml:space="preserve">
+    <value>Ugrađene teme knjige se ne mogu obrisati ni prepisati. Sačuvajte trenutne stilove kao novu temu.</value>
+  </data>
+  <data name="BookThemeNameAlreadyExists" xml:space="preserve">
+    <value>Sačuvana tema knjige već ima ovaj naziv. Izaberite drugi naziv ili izričito obrišite ranije sačuvani skup.</value>
+  </data>
 </root>

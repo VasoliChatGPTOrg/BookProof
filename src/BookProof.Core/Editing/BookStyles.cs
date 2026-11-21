@@ -217,19 +217,31 @@ public static class BookStyles
 
     public static string Save( Book book, NamedStyle requested )
     {
+        return SaveMany( book, [ requested ] );
+    }
+
+    internal static string SaveMany( Book book, IEnumerable<NamedStyle> requested )
+    {
+        var replacements = requested.Select( Validate ).ToArray();
+        var ids = replacements.Select( style => style.Id ).ToHashSet( StringComparer.Ordinal );
+        return SaveCatalog( book, ReadManaged( book ).Styles.Where( style => !ids.Contains( style.Id ) ).Concat( replacements ) );
+    }
+
+    internal static string SaveCatalog( Book book, IEnumerable<NamedStyle> requested )
+    {
         if ( !book.IsEpub )
         {
             throw new BookOperationRefusedException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
         }
 
-        var style = Validate( requested );
         var managed = ReadManaged( book );
-        if ( managed.Styles.Any( s => s.Id != style.Id && s.ClassName == style.ClassName ) )
+        var styles = requested.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
+        if ( styles.Select( s => s.Id ).Distinct( StringComparer.Ordinal ).Count() != styles.Count
+            || styles.Select( s => s.ClassName ).Distinct( StringComparer.Ordinal ).Count() != styles.Count )
         {
             throw new InvalidDataException( ErrorText.AnotherNamedStyleAlreadyOwnsThisClass );
         }
 
-        var styles = managed.Styles.Where( s => s.Id != style.Id ).Append( style ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
         var path = managed.Path ?? NewPath( book );
         book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( Serialize( styles ) ) ];
         BookAssets.Register( book, path, EpubFormat.Css, "bookproof-styles" );
@@ -252,6 +264,32 @@ public static class BookStyles
             } );
         }
         return path;
+    }
+
+    /// <summary>Owned named styles and default roles, excluding imported classes and direct formatting.</summary>
+    internal static IReadOnlyList<NamedStyle> OwnedCatalog( Book book )
+    {
+        var managed = ReadManaged( book ).Styles.Where( style => !CharacterStyles.Owns( style ) ).ToArray();
+        return [ .. Defaults.Select( style => Copy( managed.FirstOrDefault( owned => owned.Id == style.Id ) ?? style ) ),
+            .. managed.Where( style => Defaults.All( role => role.Id != style.Id ) ).Select( Copy ) ];
+    }
+
+    public static bool IsUserStyle( NamedStyle style ) => style.Id.StartsWith( UserStyleIdPrefix, StringComparison.Ordinal );
+
+    /// <summary>Removes an unused owned user style. Existing consumers must be reassigned explicitly first.</summary>
+    public static void Delete( Book book, string id )
+    {
+        var managed = ReadManaged( book ).Styles;
+        var style = managed.FirstOrDefault( style => style.Id == id );
+        if ( style is null || !IsUserStyle( style ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.OnlyUnusedUserStylesCanBeDeleted );
+        }
+        if ( book.AllDocuments.Any( document => document.Dom.QuerySelectorAll( "." + NamedStyle.CssIdentifier( style.ClassName ) ).Length > 0 ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.StyleIsStillUsed );
+        }
+        SaveCatalog( book, managed.Where( entry => entry.Id != id ) );
     }
 
     /// <summary>The stylesheet that holds the named styles, or the path Save will create for it.</summary>

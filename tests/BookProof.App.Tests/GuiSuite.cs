@@ -114,6 +114,7 @@ internal sealed partial class GuiSuite : IDisposable
         SplitAxisChecks();
         DirectFormattingGuiChecks();
         StylePromotionGuiChecks();
+        BookThemeGuiChecks();
         CommandFailureChecks();
         SourceComparisonChecks();
         MergeDirectionChecks();
