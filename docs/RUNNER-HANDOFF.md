@@ -26,6 +26,14 @@ with that descendant test-job evidence:
 | #218 | Persistent generated direct CSS, cascade conflict checks and visual b/i preserving author semantics | `74f19d1` |
 | #219 | Explicit checked-property named-style promotion with proven redundant-override cleanup | `c13e97b` |
 
+`VasoliClaude` closed #213, #214, #210, #211, #212, #38 (REVIEW-12), #61 (QUALITY-07) and
+#62 (QUALITY-08) with the same run 445 test job; their commits are `7e0fefc`, `622d92f`,
+`885164a`–`0f4e2c7`, `2e6ce4a`, `6949fbc`, `a22efc5` and `2c46c32`. `DraftPolicy` owns the
+pending-draft rules for corrections, transactions and Undo; `WorkProgress` reports and cancels
+long operations; `LargeBookBudgets`/`LargeWorkBudgets` hold the large-input budgets. #40
+(EPUB-04), #53 (THEME-06) and #209 (divider sync control) wait for the run that tests `c924c34`:
+every supplied icon is now placed and `ReservedIcons` is empty.
+
 GitHub reports 188 of 196 design issues closed. Run 445 reconciles the owned
 results at checkpoint 181; the next checkpoint is 191.
 
