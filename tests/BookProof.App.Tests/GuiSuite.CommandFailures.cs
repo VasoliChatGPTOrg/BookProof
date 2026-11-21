@@ -41,6 +41,7 @@ internal sealed partial class GuiSuite
                         studio.Files.Pick = ( _, _ ) => Task.FromException<string?>( error );
                         Execute( studio, "open-revision" );
                         var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "open-revision" ).Title;
+                        Check( title == UiText.OpenEpub, "The command catalog retained another interface language" );
                         Check( studio.GlobalStatus.Text == UiText.Format( UiText.CommandFailedMessage, title, error.Message ), "An expected failure lost localized command context" );
                     }
 

@@ -326,7 +326,7 @@ internal sealed partial class CoreSuite
             {
                 await session.ModifyStyleAsync( style );
             }
-            catch ( Exception ex ) when ( ex is InvalidDataException or System.Xml.XmlException )
+            catch ( BookOperationRefusedException )
             {
                 rejected = true;
             }

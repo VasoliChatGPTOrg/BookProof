@@ -8,6 +8,8 @@ public sealed partial class StudioWindow
     private bool _handedOver;
 
     /// <summary>The window that took over this workspace in another interface language, once one has.</summary>
+    private readonly CultureInfo _interfaceCulture = CultureInfo.CurrentUICulture;
+
     internal StudioWindow? Successor { get; private set; }
 
     /// <summary>The successor's adoption of this window's workspace; tests wait for it.</summary>
@@ -29,7 +31,7 @@ public sealed partial class StudioWindow
     private void ChooseInterfaceLanguage( InterfaceLanguage language )
     {
         UiLanguage.Choose( language );
-        if ( Mockup || Equals( UiLanguage.SavedCulture, CultureInfo.CurrentUICulture ) )
+        if ( Mockup || Equals( UiLanguage.SavedCulture, _interfaceCulture ) )
         {
             GlobalStatus.Text = UiText.Format( Mockup ? UiText.InterfaceLanguageAppliesAtNextStart : UiText.InterfaceLanguageApplied, language );
             return;

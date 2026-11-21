@@ -19,7 +19,7 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
             var book = session.BookFor( request.Side );
             if ( request.Pdf || book is null || request.Path is null )
             {
-                throw new InvalidOperationException( UiText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst );
+                throw new BookOperationRefusedException( UiText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst );
             }
 
             target = UiText.Format( UiText.FindCurrentDocumentTarget, request.Side, request.Path );
@@ -27,7 +27,7 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
         }
         else
         {
-            var book = session.Project.After ?? throw new InvalidOperationException( UiText.RevisionEPUBOpenARevisionFirst );
+            var book = session.Project.After ?? throw new BookOperationRefusedException( UiText.RevisionEPUBOpenARevisionFirst );
             target = UiText.Format( UiText.FindRevisionTarget, book.Name );
             foreach ( var resource in book.GetResourceCatalog().Where( resource => request.Rendered ? resource.IsContent : resource.IsText ) )
             {

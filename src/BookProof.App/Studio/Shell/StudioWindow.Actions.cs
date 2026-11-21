@@ -262,6 +262,7 @@ public sealed partial class StudioWindow
 
     internal async Task ExecuteAsync( string id )
     {
+        System.Globalization.CultureInfo.CurrentUICulture = _interfaceCulture;
         try
         {
             await ExecuteCommandAsync( id );

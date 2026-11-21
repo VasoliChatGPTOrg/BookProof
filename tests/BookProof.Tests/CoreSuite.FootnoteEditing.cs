@@ -168,7 +168,7 @@ internal sealed partial class CoreSuite
                     await session.EditFootnoteAsync( buffer, caret, refusal == "selection" ? caret + 2 : caret,
                         new( "1", refusal == "empty" ? "" : "Note" ), cancellation.Token );
                 }
-                catch ( Exception error ) when ( error is InvalidDataException or OperationCanceledException )
+                catch ( Exception error ) when ( error is InvalidDataException or BookOperationRefusedException or OperationCanceledException )
                 {
                     rejected = true;
                 }

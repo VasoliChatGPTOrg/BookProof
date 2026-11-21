@@ -305,6 +305,9 @@ public sealed partial class StudioWindow
             }
             ShowLivePdfPage( page, image );
         }
+        catch ( OperationCanceledException ) when ( !Current() || display.Token.IsCancellationRequested || _closed )
+        {
+        }
         catch ( Exception ex ) when ( ex is not OperationCanceledException )
         {
             if ( !Current() )

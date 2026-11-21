@@ -16,7 +16,8 @@ internal sealed class LocalCrashReports : ICrashReports
 internal sealed class CommandFailurePolicy( ICrashReports reports )
 {
     internal static bool IsExpected( Exception error ) => error is InvalidDataException or IOException or UnauthorizedAccessException or
-        XmlException or BookOperationRefusedException or OperationCanceledException;
+        XmlException or System.Text.DecoderFallbackException or System.Text.RegularExpressions.RegexParseException or
+        System.Text.RegularExpressions.RegexMatchTimeoutException or BookOperationRefusedException or OperationCanceledException;
 
     internal string? Describe( Exception error, string operation, string? expectedContext = null )
     {

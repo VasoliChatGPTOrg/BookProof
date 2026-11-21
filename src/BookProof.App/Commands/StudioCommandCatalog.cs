@@ -1,10 +1,16 @@
+using System.Globalization;
+using System.Runtime.CompilerServices;
 using Avalonia.Input;
 
 namespace BookProof.App.Commands;
 
 internal static class StudioCommandCatalog
 {
-    internal static readonly CommandDefinition[] Definitions = [
+    private static readonly ConditionalWeakTable<CultureInfo, CommandDefinition[]> Catalogs = new();
+
+    internal static CommandDefinition[] Definitions => Catalogs.GetValue( CultureInfo.CurrentUICulture, _ => CreateDefinitions() );
+
+    private static CommandDefinition[] CreateDefinitions() => [
         new( "bold", UiText.Bold, UiText.Font, new( Key.B, ShortcutKeys.Command ), Icon: "bold" ),
         new( "italic", UiText.Italic, UiText.Font, new( Key.I, ShortcutKeys.Command ), Icon: "italic" ),
         new( "underline", UiText.Underline, UiText.Font, new( Key.U, ShortcutKeys.Command ), Icon: "underline" ),

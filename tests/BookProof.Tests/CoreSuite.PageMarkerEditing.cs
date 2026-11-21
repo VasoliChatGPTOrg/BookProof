@@ -130,7 +130,7 @@ internal sealed partial class CoreSuite
                 {
                     await session.EditPageMarkerAsync( buffer, caret, caret, new( "2", "page-new" ) );
                 }
-                catch ( InvalidDataException )
+                catch ( Exception error ) when ( error is InvalidDataException or BookOperationRefusedException )
                 {
                     rejected = true;
                 }
