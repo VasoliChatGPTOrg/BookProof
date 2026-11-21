@@ -12,6 +12,12 @@ public sealed partial class StudioWindow
 
     private void UpdateActiveDocumentTabs()
     {
+        if ( State.Mode == WorkMode.Compare )
+        {
+            UpdateBookTabs();
+            return;
+        }
+
         var side = State.ActiveSide;
         var paths = Session.BookFor( side ) is { } book ? State.OpenDocumentPathsFor( side, book ) : [];
         var existing = DocumentTabs.Items.OfType<TabItem>().ToArray();

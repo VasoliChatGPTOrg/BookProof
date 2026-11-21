@@ -237,7 +237,7 @@ public sealed partial class StudioWindow
             if ( active is null )
                 continue;
             string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
-                State.Scope == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
+                State.ScopeFor( side, book ) == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
                 book.FindDocument( remembered ) is not null ? remembered : active;
             var path = ReadingResource( State.ReadingResources );
             var view = State.ViewFor( side, path );

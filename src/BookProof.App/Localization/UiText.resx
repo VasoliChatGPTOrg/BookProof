@@ -4752,4 +4752,7 @@ Revision: {1}</value>
   <data name="WorkSearching" xml:space="preserve">
     <value>Searching…</value>
   </data>
+  <data name="CompareReadsWholeBooks" xml:space="preserve">
+    <value>Compare reads whole books across XHTML file boundaries. Switch to Edit to view only the current HTML resource.</value>
+  </data>
 </root>

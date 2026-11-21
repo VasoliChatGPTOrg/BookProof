@@ -30,7 +30,7 @@ internal sealed partial class GuiSuite
             studio.State.OpenDocuments[ BookSide.Original ] = [ "second.xhtml", "book.xhtml" ];
             studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Editor = EditorView.Code;
             Pump( studio.RefreshLiveAsync() );
-            string[] Tabs( StudioWindow window ) => window.DocumentTabs.Items.OfType<TabItem>().Select( tab => ( ( DocumentLocation ) tab.Tag! ).Path ).ToArray();
+            string[] Tabs( StudioWindow window ) => window.State.OpenDocumentPathsFor( window.State.ActiveSide, window.Session.BookFor( window.State.ActiveSide )! ).ToArray();
             Check( Tabs( studio ).SequenceEqual( new[] { "nav.xhtml", css, "book.xhtml" } ) );
             studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
             Pump( studio.RefreshLiveAsync() );
@@ -146,15 +146,15 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var source = buffer.Draft;
             studio.Session.UpdateDraft( buffer, source + "<!-- visible draft -->" );
+            var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Revision );
+            Check( tab.Classes.Contains( "studio-draft" ) && ( ( TextBlock ) tab.Header! ).Text!.EndsWith( " ●" ) && Avalonia.Automation.AutomationProperties.GetHelpText( tab )!.Contains( "Unapplied draft" ) );
             var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
-            TabItem Tab( string path ) => studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation location && location.Path == path );
             Check( Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) && Header( BookSide.Revision ).BorderThickness.Bottom == 2 && Header( BookSide.Revision ).Classes.Contains( "studio-read-only" ) == false,
                 $"Active revision classes {string.Join( ",", Header( BookSide.Revision ).Classes )}, border {Header( BookSide.Revision ).BorderThickness}" );
-            Check( Tab( "book.xhtml" ).Classes.Contains( "studio-draft" ) && ( ( TextBlock ) Tab( "book.xhtml" ).Header! ).Text!.EndsWith( " ●" ) && Avalonia.Automation.AutomationProperties.GetHelpText( Tab( "book.xhtml" ) )!.Contains( "Unapplied draft" ) );
-            Check( Tab( "second.xhtml" ).Classes.Contains( "studio-draft" ) && Avalonia.Automation.AutomationProperties.GetHelpText( Tab( "second.xhtml" ) )!.Contains( "Invalid unapplied draft" ) );
+            Check( tab.Classes.Contains( "studio-draft" ) && Avalonia.Automation.AutomationProperties.GetHelpText( tab )!.Contains( "Invalid unapplied draft" ) );
             Execute( studio, "undo" );
-            Check( buffer.Draft == source && !Tab( "book.xhtml" ).Classes.Contains( "studio-draft" ) && ( ( TextBlock ) Tab( "book.xhtml" ).Header! ).Text == "book.xhtml" && sibling.Draft == "<invalid" && Tab( "second.xhtml" ).Classes.Contains( "studio-draft" ) && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
+            Check( buffer.Draft == source && sibling.Draft == "<invalid" && tab.Classes.Contains( "studio-draft" ) && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "state-scan.pdf" ) );
             Execute( studio, "three-way" );

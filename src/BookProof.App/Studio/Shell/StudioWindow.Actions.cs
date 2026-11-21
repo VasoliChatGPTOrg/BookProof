@@ -67,7 +67,19 @@ public sealed partial class StudioWindow
     {
         DocumentTabs.SelectionChanged += async ( _, _ ) =>
         {
-            if ( _rendering || DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
+            if ( _rendering )
+                return;
+            if ( DocumentTabs.SelectedItem is TabItem { Tag: BookSide side } && Session.BookFor( side ) is { } book )
+            {
+                if ( State.ResourceFor( side, book ) is { } path )
+                {
+                    ActivateBookSource( side, path );
+                }
+
+                return;
+            }
+
+            if ( DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
                 return;
             if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
                 return;

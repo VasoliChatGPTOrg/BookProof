@@ -204,8 +204,8 @@ internal sealed partial class GuiSuite
             studio.Views[ BookSide.Original ].Editors[ path ].TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            var activeTab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation location && location.Side == BookSide.Original && location.Path == path );
-            Check( activeTab.Header is TextBlock activeLabel && activeLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( activeTab ) as string == "Original · " + path && activeTab.Bounds.Width <= 230.1 );
+            var activeTab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Original );
+            Check( activeTab.Header is TextBlock activeLabel && activeLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( activeTab ) as string == "Original · original-" + name && activeTab.Bounds.Width <= 230.1 );
             Check( buffer.Draft == draft && Preserved( book, baseline ) );
             studio.CloseTestSession();
         } );

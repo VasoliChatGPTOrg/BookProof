@@ -371,7 +371,8 @@ public sealed partial class StudioWindow
             UpdateActiveDocumentTabs();
         }
         var rendered = Views[ side ].Editors.ContainsKey( path ) || Views[ side ].HasDesign( path );
-        if ( resourceChanged && State.Scope == BookViewScope.CurrentHtml || State.Scope == BookViewScope.EntireEpub && !rendered )
+        var scope = State.ScopeFor( side, Session.BookFor( side )! );
+        if ( resourceChanged && scope == BookViewScope.CurrentHtml || scope == BookViewScope.EntireEpub && !rendered )
         {
             RebuildBookPane( side );
         }

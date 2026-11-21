@@ -10,9 +10,10 @@ public sealed partial class StudioWindow
 
         var path = State.ActivePath;
         var buffer = ActiveBuffer;
+        var scope = Session.BookFor( State.ActiveSide ) is { } book ? State.ScopeFor( State.ActiveSide, book ) : State.Scope;
         var text = _pdfFocused
             ? DocumentStatusText.Pdf( Session.Project, _scan.PageCount, State.PdfView.NightColors )
-            : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, State.Scope );
+            : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, scope );
 
         DocumentStatus.Text = text;
         Describe( DocumentStatus, text );

@@ -32,6 +32,11 @@ push and start the next five. Do not wait for builds or take another runner's is
 Terminal Git transport works again after the environment restart. Earlier API
 publication used a leased fast-forward; preserve the shared main history.
 
+Current five-issue batch: REVIEW-10 (#37, `afe3b70`) is published. #208 changes
+Compare to whole-book source tabs and spine-wide rendering, with three GUI
+regressions for different splits, boundary scrolling, Edit transitions and explicit
+stylesheet access. Both await verification after five issue implementations.
+
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with

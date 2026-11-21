@@ -2,6 +2,13 @@
 
 ## Source and Design
 
+Compare presents each loaded book as one source in spine order, across internal
+XHTML boundaries. Its tabs select whole books; the status line identifies the
+underlying resource. Edit retains resource tabs and the Current HTML / Entire
+EPUB choice. Compare preserves that Edit preference while displaying the whole
+book. Explicitly selecting a stylesheet or other non-content resource still opens
+its Code editor. These views never merge or rewrite the EPUB's files.
+
 Code uses AvaloniaEdit; Design edits linked book paragraphs. Split shares one
 draft and Undo history. Revision XHTML, CSS and textual EPUB resources can be
 edited. Original sources and binary resources remain read-only. XML requires

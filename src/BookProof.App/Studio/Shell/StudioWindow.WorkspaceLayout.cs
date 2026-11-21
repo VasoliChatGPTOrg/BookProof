@@ -787,7 +787,7 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterPrefix( FocusPanelPrefix, id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
     }
 
-    private bool HasActiveBookTab => !_pdfFocused && State.ActivePath is not null;
+    private bool HasActiveBookTab => State.Mode == WorkMode.Edit && !_pdfFocused && State.ActivePath is not null;
 
     private string? RevisionUnavailable() => Session.Project.After is null ? UiText.OpenARevisionEPUBFirst : null;
 

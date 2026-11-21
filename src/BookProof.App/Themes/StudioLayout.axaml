@@ -806,7 +806,7 @@
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.EmptyInset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.SourcePane.EmptyGap}" />
   </Style>
-  <Style Selector="Window.studio TabItem.studio-document-tab">
+  <Style Selector="Window.studio TabItem.studio-document-tab, Window.studio TabItem.studio-book-tab">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.DocumentTab.MaxWidth}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-document-tab-title">

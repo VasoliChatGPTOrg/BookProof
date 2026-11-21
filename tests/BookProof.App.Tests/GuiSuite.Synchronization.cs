@@ -368,7 +368,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             Check( studio.Views[ BookSide.Original ].Editors.TryGetValue( "second.xhtml", out var original ) && original.IsReadOnly, studio.GlobalStatus.Text! );
             Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision.IsKeyboardFocusWithin && revision.SelectedText == "twenty", studio.GlobalStatus.Text! );
-            Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } } );
+            Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: BookSide.Revision } && studio.State.ActivePath == "second.xhtml" );
             Check( studio.StyleSelection is { Side: BookSide.Revision, Path: "second.xhtml" } && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
             studio.CloseTestSession();
         } );
