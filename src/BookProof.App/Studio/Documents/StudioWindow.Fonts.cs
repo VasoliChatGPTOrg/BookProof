@@ -8,46 +8,37 @@ public sealed partial class StudioWindow
     /// <summary>The font sizes the ribbon offers, in CSS pixels; the selection's own size is listed first when it is not one of them.</summary>
     private static readonly ImmutableArray<string> OfferedFontSizes = [ "10px", "12px", "14px", "16px", "18px", "20px", "24px", "28px", "32px" ];
 
-    private readonly ComboBox _fontFamilyControl = new()
-    {
-        Classes = { "studio-choice" }
-    };
-
-    private readonly ComboBox _fontSizeControl = new()
-    {
-        Classes = { "studio-choice" }
-    };
+    private readonly List<ComboBox> _fontFamilyControls = [];
+    private readonly List<ComboBox> _fontSizeControls = [];
 
     private Book? _fontChoicesBook;
     private ImmutableArray<FontChoice> _fontChoices = [];
     private bool _showingSelectionCharacters;
 
-    /// <summary>The ribbon's font family choice: the book's declared families, the generic families and the installed families.</summary>
-    private ComboBox FontFamilyChoice()
-    {
-        Avalonia.Automation.AutomationProperties.SetName( _fontFamilyControl, UiText.Font );
-        _fontFamilyControl.SelectionChanged += ( _, _ ) =>
-        {
-            if ( !_showingSelectionCharacters && _fontFamilyControl.SelectedItem is FontChoice choice )
-            {
-                _fontFamilyControl.AfterDropDownCloses( async () => await ApplyChosenCharactersAsync( FontFamilyCommandPrefix + choice.Family ) );
-            }
-        };
-        ShowSelectionCharacters( null, null, null );
-        return Named( "StudioFontFamily", _fontFamilyControl );
-    }
+    /// <summary>A font family choice of the ribbon or the Inspector: the book's declared families, the generic families and the installed families.</summary>
+    private ComboBox FontFamilyChoice( string name ) => CharacterChoice( name, UiText.Font, _fontFamilyControls, item => item is FontChoice choice ? FontFamilyCommandPrefix + choice.Family : null );
 
-    private ComboBox FontSizeChoice()
+    /// <summary>A font size choice of the ribbon or the Inspector.</summary>
+    private ComboBox FontSizeChoice( string name ) => CharacterChoice( name, UiText.FontSize, _fontSizeControls, item => item is string size ? FontSizeCommandPrefix + size : null );
+
+    /// <summary>A choice that shows the inspected text's value and applies a picked value to the selected text once its drop-down closes.</summary>
+    private ComboBox CharacterChoice( string name, string label, List<ComboBox> owners, Func<object?, string?> command )
     {
-        Avalonia.Automation.AutomationProperties.SetName( _fontSizeControl, UiText.FontSize );
-        _fontSizeControl.SelectionChanged += ( _, _ ) =>
+        var box = new ComboBox
         {
-            if ( !_showingSelectionCharacters && _fontSizeControl.SelectedItem is string size )
+            Classes = { "studio-choice" }
+        };
+        Avalonia.Automation.AutomationProperties.SetName( box, label );
+        box.SelectionChanged += ( _, _ ) =>
+        {
+            if ( !_showingSelectionCharacters && command( box.SelectedItem ) is { } id )
             {
-                _fontSizeControl.AfterDropDownCloses( async () => await ApplyChosenCharactersAsync( FontSizeCommandPrefix + size ) );
+                box.AfterDropDownCloses( async () => await ApplyChosenCharactersAsync( id ) );
             }
         };
-        return Named( "StudioFontSize", _fontSizeControl );
+        owners.Add( box );
+        ShowSelectionCharacters( _fontChoicesBook, null, null );
+        return Named( name, box );
     }
 
     private void RegisterFontCommands()
@@ -105,8 +96,14 @@ public sealed partial class StudioWindow
         _showingSelectionCharacters = true;
         try
         {
-            ShowChoice( _fontFamilyControl, _fontChoices, font, font is { Source: FontSource.Missing } );
-            ShowChoice( _fontSizeControl, OfferedFontSizes, size, size is not null && !OfferedFontSizes.Contains( size ) );
+            foreach ( var box in _fontFamilyControls )
+            {
+                ShowChoice( box, _fontChoices, font, font is { Source: FontSource.Missing } );
+            }
+            foreach ( var box in _fontSizeControls )
+            {
+                ShowChoice( box, OfferedFontSizes, size, size is not null && !OfferedFontSizes.Contains( size ) );
+            }
         }
         finally
         {

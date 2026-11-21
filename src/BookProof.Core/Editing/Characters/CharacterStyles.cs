@@ -9,14 +9,16 @@ namespace BookProof.Core;
 public sealed record CharacterTarget( string Path, string Source, int Anchor, int Active );
 
 /// <summary>
-/// Font family and size of selected text. Each value is a managed class with one rule in the BookProof stylesheet, so a profile
-/// that forbids inline styles still holds, and a span the selection covers takes the new class in place of an earlier one.
+/// Font family and size of selected text and alignment of selected paragraphs. Each value is a managed class with one rule in
+/// the BookProof stylesheet, so a profile that forbids inline styles still holds, and an element takes the new class in place
+/// of an earlier one for the same property.
 /// </summary>
 public static partial class CharacterStyles
 {
     private const string IdPrefix = "character-";
     private const string FontClassPrefix = "bp-font-";
     private const string SizeClassPrefix = "bp-size-";
+    private const string AlignmentClassPrefix = "bp-align-";
     private const int MaximumSlugLength = 40;
     /// <summary>Bytes of the value's hash that keep classes of values with the same slug apart.</summary>
     private const int DistinguishingHashBytes = 3;
@@ -65,6 +67,28 @@ public static partial class CharacterStyles
         return result;
     }
 
+    /// <summary>Gives the selected paragraphs the class of one value in place of their earlier class for the property, and saves its rule.</summary>
+    internal static void ApplyToParagraphs( Book book, string path, IEnumerable<int> indices, string property, string value )
+    {
+        if ( !book.IsEpub )
+        {
+            throw new InvalidOperationException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
+        }
+
+        var style = BookStyles.Validate( For( property, value ) );
+        var prefix = ClassPrefix( property );
+        var ( document, blocks ) = BookStyles.SelectedBlocks( book, path, indices );
+        document.Edit( _ =>
+        {
+            foreach ( var block in blocks )
+            {
+                block.ClassList.Remove( [ .. block.ClassList.Where( token => token.StartsWith( prefix, StringComparison.Ordinal ) ) ] );
+                block.ClassList.Add( style.ClassName );
+            }
+        } );
+        BookStyles.Save( book, style );
+    }
+
     /// <summary>The source with a link to the stylesheet before its head closes, unless it links it already, and the selection moved past the link.</summary>
     private static SourceStructureResult Linked( Book book, string documentPath, SourceStructureResult source, string stylesheetPath, CancellationToken ct )
     {
@@ -87,6 +111,7 @@ public static partial class CharacterStyles
     {
         CssProperties.FontFamily => FontClassPrefix,
         CssProperties.FontSize => SizeClassPrefix,
+        CssProperties.TextAlign => AlignmentClassPrefix,
         _ => throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedValue, property, "" ) )
     };
 

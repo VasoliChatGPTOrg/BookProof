@@ -99,6 +99,7 @@ internal sealed partial class GuiSuite : IDisposable
         DropDownChoiceChecks();
         FontCatalogChecks();
         CharacterFontChecks();
+        TextInspectorChecks();
         ChangeLocationChecks();
         ChangeOverviewChecks();
         ChangeTypeChecks();

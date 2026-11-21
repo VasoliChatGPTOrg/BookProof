@@ -6,6 +6,28 @@ public sealed partial class EditingSession
 {
     public Task ApplyStyleAsync( ParagraphSelection selection, string styleId, CancellationToken ct = default )
     {
+        CheckParagraphSelection( selection );
+        var style = BookStyles.Catalog( Project.After! ).FirstOrDefault( s => s.Id == styleId ) ?? throw new InvalidDataException( ErrorText.TheNamedStyleNoLongerExists );
+        return StyleTransactionAsync( book => BookStyles.Apply( book, selection.Path, selection.Index, style ), ct );
+    }
+
+    /// <summary>Aligns the selected paragraphs with a managed alignment class as one undoable transaction.</summary>
+    public Task AlignParagraphsAsync( ParagraphSelection selection, ImmutableArray<int> indices, string alignment, CancellationToken ct = default )
+    {
+        CheckParagraphSelection( selection );
+        return StyleTransactionAsync( book => CharacterStyles.ApplyToParagraphs( book, selection.Path, indices, CssProperties.TextAlign, alignment ), ct );
+    }
+
+    /// <summary>Gives the selected paragraphs another paragraph tag as one undoable transaction.</summary>
+    public Task RetagParagraphsAsync( ParagraphSelection selection, ImmutableArray<int> indices, string tag, CancellationToken ct = default )
+    {
+        CheckParagraphSelection( selection );
+        return StyleTransactionAsync( book => BookStyles.Retag( book, selection.Path, indices, tag ), ct );
+    }
+
+    /// <summary>Refuses a paragraph selection in the Original, in an older revision of its document or in an invalid draft.</summary>
+    private void CheckParagraphSelection( ParagraphSelection selection )
+    {
         if ( selection.Side != BookSide.Revision )
         {
             throw new InvalidOperationException( ErrorText.TheOriginalIsReadOnly );
@@ -21,9 +43,6 @@ public sealed partial class EditingSession
         {
             throw new InvalidDataException( ErrorText.FixTheXHTMLDraftBeforeApplyingAParagraphStyle );
         }
-
-        var style = BookStyles.Catalog( Project.After! ).FirstOrDefault( s => s.Id == styleId ) ?? throw new InvalidDataException( ErrorText.TheNamedStyleNoLongerExists );
-        return StyleTransactionAsync( book => BookStyles.Apply( book, selection.Path, selection.Index, style ), ct );
     }
 
     public Task ModifyStyleAsync( NamedStyle style, CancellationToken ct = default )

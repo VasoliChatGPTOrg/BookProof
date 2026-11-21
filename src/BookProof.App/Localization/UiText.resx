@@ -4710,4 +4710,22 @@ Revision: {1}</value>
   <data name="InterfaceLanguageApplied" xml:space="preserve">
     <value>Interface language: {0} · the open workspace now uses it · the book language is unchanged</value>
   </data>
+  <data name="ParagraphAlignmentApplied" xml:space="preserve">
+    <value>Aligned the selected paragraphs with a reusable CSS class · Undo restores them</value>
+  </data>
+  <data name="ParagraphTagChanged" xml:space="preserve">
+    <value>Changed the tag of the selected paragraphs · Undo restores it</value>
+  </data>
+  <data name="ChangeParagraphTag" xml:space="preserve">
+    <value>Change tag</value>
+  </data>
+  <data name="ChangeLanguage" xml:space="preserve">
+    <value>Change…</value>
+  </data>
+  <data name="SelectedTextFont" xml:space="preserve">
+    <value>Text font</value>
+  </data>
+  <data name="ParagraphChangeCouldNotBeApplied" xml:space="preserve">
+    <value>The paragraph change could not be applied: {0}</value>
+  </data>
 </root>

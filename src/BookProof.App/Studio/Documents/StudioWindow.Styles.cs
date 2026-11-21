@@ -198,7 +198,7 @@ public sealed partial class StudioWindow
         try
         {
             var canApply = CanApplyNamedStyle();
-            foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Concat( Commands.GetValueOrDefault( StyleChoiceCommand ) ?? [] ) )
+            foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Concat( Commands.GetValueOrDefault( StyleChoiceCommand ) ?? [] ).Concat( AlignmentControls ) )
             {
                 control.IsEnabled = canApply;
             }
@@ -224,6 +224,7 @@ public sealed partial class StudioWindow
             SelectParagraphStyle( catalog, style?.Id ?? BookStyles.DefaultIdFor( element.LocalName ) );
             choice.IsEnabled = selection.Side == BookSide.Revision && buffer.Error is null;
             ShowParagraphDetails( model, selection, element, inspected, style is not null );
+            ShowParagraphIdentity( element, inspected, choice.IsEnabled );
         }
         finally
         {
@@ -240,6 +241,7 @@ public sealed partial class StudioWindow
         }
         _paragraphTagControl.Text = NoInspectorValue;
         ShowSelectionCharacters( _fontChoicesBook, null, null );
+        ClearParagraphIdentity();
 
         _paragraphStructureControl.Text = UiText.NoParagraphSelected;
         ClearDomStructure();

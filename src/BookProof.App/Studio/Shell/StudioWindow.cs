@@ -454,6 +454,9 @@ public sealed partial class StudioWindow : Window
             fields.Children.Add( InspectorField( label, value ) );
         }
         fields.Children.Add( InspectorField( UiText.Tag, _paragraphTagControl = Named( "StudioParagraphTag", Text( NoInspectorValue ) ) ) );
+        fields.Children.Add( InspectorField( UiText.ChangeParagraphTag, ParagraphTagChoice() ) );
+        fields.Children.Add( InspectorField( UiText.Language, ParagraphLanguageField() ) );
+        fields.Children.Add( InspectorField( UiText.SelectedTextFont, Row( FontFamilyChoice( "StudioInspectorFontFamily" ), FontSizeChoice( "StudioInspectorFontSize" ) ) ) );
         fields.Children.Add( Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ) );
         fields.Children.Add( InlineFormattingControls() );
         fields.Children.Add( ListEditingControls() );

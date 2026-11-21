@@ -171,9 +171,6 @@ internal static class StudioCommandCatalog
         "settings",
         "cut",
         "copy",
-        "align-left",
-        "align-center",
-        "justify",
         "apply-style-choice",
         "semantic"
     ];

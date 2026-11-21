@@ -256,14 +256,40 @@ public static class BookStyles
     /// <summary>The stylesheet that holds the named styles, or the path Save will create for it.</summary>
     internal static string ManagedStylesheetPath( Book book ) => ReadManaged( book ).Path ?? NewPath( book );
 
-    internal static void Apply( Book book, string path, int index, NamedStyle style )
+    /// <summary>The document and its Design paragraphs at <paramref name="indices"/>, which must all still exist.</summary>
+    internal static ( ContentDocument Document, IElement[] Blocks ) SelectedBlocks( Book book, string path, IEnumerable<int> indices )
     {
         var document = book.FindDocument( path ) ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
         var blocks = DesignDocument.GetBlocks( document.Dom );
-        if ( index < 0 || index >= blocks.Count )
+        int[] selected = [ .. indices ];
+        if ( selected.Length == 0 || selected.Any( index => index < 0 || index >= blocks.Count ) )
         {
             throw new InvalidDataException( ErrorText.TheSelectedParagraphNoLongerExists );
         }
+        return ( document, [ .. selected.Distinct().Select( index => blocks[ index ] ) ] );
+    }
+
+    /// <summary>Gives the selected paragraphs another paragraph tag, keeping their attributes, classes and content.</summary>
+    internal static void Retag( Book book, string path, IEnumerable<int> indices, string tag )
+    {
+        if ( !HtmlGrammar.StyleBlocks.Contains( tag ) )
+        {
+            throw new InvalidDataException( ErrorText.UnsupportedParagraphStyleTag );
+        }
+
+        var ( document, blocks ) = SelectedBlocks( book, path, indices );
+        document.Edit( dom =>
+        {
+            foreach ( var block in blocks )
+            {
+                RetagStyledBlock( dom, block, tag );
+            }
+        } );
+    }
+
+    internal static void Apply( Book book, string path, int index, NamedStyle style )
+    {
+        var ( document, blocks ) = SelectedBlocks( book, path, [ index ] );
 
         var owned = ReadManaged( book ).Styles
             .Select( entry => entry.ClassName )
@@ -272,7 +298,7 @@ public static class BookStyles
             .ToArray();
         document.Edit( dom =>
         {
-            var element = RetagStyledBlock( dom, blocks[ index ], style.Tag );
+            var element = RetagStyledBlock( dom, blocks[ 0 ], style.Tag );
             foreach ( var token in owned )
             {
                 element.ClassList.Remove( token );

@@ -4710,4 +4710,22 @@ Revizija: {1}</value>
   <data name="InterfaceLanguageApplied" xml:space="preserve">
     <value>Jezik interfejsa: {0} · otvoreni radni prostor ga sada koristi · jezik knjige je nepromenjen</value>
   </data>
+  <data name="ParagraphAlignmentApplied" xml:space="preserve">
+    <value>Izabrani pasusi su poravnati višekratnom CSS klasom · Poništi ih vraća</value>
+  </data>
+  <data name="ParagraphTagChanged" xml:space="preserve">
+    <value>Tag izabranih pasusa je promenjen · Poništi ga vraća</value>
+  </data>
+  <data name="ChangeParagraphTag" xml:space="preserve">
+    <value>Promeni tag</value>
+  </data>
+  <data name="ChangeLanguage" xml:space="preserve">
+    <value>Promeni…</value>
+  </data>
+  <data name="SelectedTextFont" xml:space="preserve">
+    <value>Font teksta</value>
+  </data>
+  <data name="ParagraphChangeCouldNotBeApplied" xml:space="preserve">
+    <value>Izmena pasusa nije mogla da se primeni: {0}</value>
+  </data>
 </root>
