@@ -140,7 +140,8 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     /// <summary>
     /// The family, size, color and highlight that inline elements give their text where they differ from the paragraph's. Proofing
     /// typography overrides them all and a reading font the family, as they override the paragraph's own; dark paper keeps its ink
-    /// and paper; sizes scale with the paragraph's displayed size.
+    /// and paper; sizes scale with the paragraph's displayed size. Colors apply only below an authored element, one with a class
+    /// or style other than a link, so the user agent's link color never replaces the paper's ink.
     /// </summary>
     private sealed class InlineFonts( DocumentPresentation presentation, IReadOnlyDictionary<string, FontFamily>? bookFaces, bool darkPaper, SelectableTextBlock display, IElement block )
     {
@@ -160,10 +161,21 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             var size = StylePresentation.Length( DesignDocument.ComputedValue( parent, CssProperties.FontSize ), _blockSize );
             font = new( presentation.Font == ReadingFont.Book && family is not null && family != _blockFamily ? StylePresentation.Font( family, bookFaces ) : null,
                 size != _blockSize && _blockSize > 0 ? display.FontSize * size / _blockSize : null,
-                Differing( DesignDocument.ComputedValue( parent, CssProperties.Color ), _blockColor ),
-                Differing( DesignDocument.ComputedValue( parent, CssProperties.BackgroundColor ), _blockBackground ) );
+                Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.Color ), _blockColor ) : null,
+                Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.BackgroundColor ), _blockBackground ) : null );
             _elements[ parent ] = font;
             return font;
+        }
+
+        /// <summary>Whether a class or style on a non-link element between the text and its paragraph can author the text's colors.</summary>
+        private bool Authored( IElement element )
+        {
+            for ( var current = element; current is not null && !ReferenceEquals( current, block ); current = current.ParentElement )
+            {
+                if ( current.LocalName != HtmlTags.Anchor && ( current.HasAttribute( MarkupAttributes.Class ) || current.HasAttribute( MarkupAttributes.Style ) ) )
+                    return true;
+            }
+            return false;
         }
 
         private IBrush? Differing( string? value, string? paragraph ) => darkPaper || value is null || value == paragraph ? null : StylePresentation.ComputedBrush( value );
