@@ -36,6 +36,12 @@ Current five-issue batch: REVIEW-10 (#37, `afe3b70`) is published. #208 changes
 Compare to whole-book source tabs and spine-wide rendering, with three GUI
 regressions for different splits, boundary scrolling, Edit transitions and explicit
 stylesheet access. Both await verification after five issue implementations.
+TD-20 (#205) consolidates row/column construction and proportional pane minimums
+in `LinkedSplitLayout`, retaining keyboard/mouse/ratio behavior. One GUI regression
+adds wide/narrow minimum coverage for both orientations; verification is pending.
+Its isolated application measurement against `90917b1` is 373,170 → 373,159 syntax
+tokens (−11), 50,275 → 50,269 nonblank lines (−6), density 7.4226 → 7.4232 and
+p95 25 → 25. The gain is shared axis ownership, not a large size reduction.
 
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
