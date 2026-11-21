@@ -34,7 +34,7 @@ public sealed partial class EditingSession
         var step = DescribeHistory( active, redo );
         if ( step.Scope == HistoryScope.PendingDrafts )
         {
-            throw new InvalidOperationException( ErrorText.ApplyOrDiscardDraftsBeforeUndoRedo );
+            throw new InvalidOperationException( DraftPolicy.HistoryBlocked( Buffers )! );
         }
         if ( step.Scope == HistoryScope.Draft && active is not null )
         {

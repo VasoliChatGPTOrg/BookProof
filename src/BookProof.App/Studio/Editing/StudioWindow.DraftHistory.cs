@@ -161,8 +161,11 @@ public sealed partial class StudioWindow
 
     private string? HistoryUnavailable( bool redo )
     {
-        if ( Session.DescribeHistory( ActiveDraftBuffer, redo ).CanStep )
+        var step = Session.DescribeHistory( ActiveDraftBuffer, redo );
+        if ( step.CanStep )
             return null;
+        if ( step.Scope == HistoryScope.PendingDrafts )
+            return DraftPolicy.HistoryBlocked( Session.Buffers );
 
         return redo ? UiText.NoActiveDraftEditToRedoApplyDiscardDrafts : UiText.NoActiveDraftEditToUndoApplyDiscardDrafts;
     }

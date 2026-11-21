@@ -44,6 +44,7 @@ internal sealed partial class CoreSuite
         await FontFamilyChecks();
         await CharacterStyleChecks();
         await ParagraphCommandChecks();
+        await DraftPolicyChecks();
         await ChangeLocations();
         await SourceComparisons();
         await ChangeClassification();

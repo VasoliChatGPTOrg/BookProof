@@ -104,7 +104,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "Apply and next is atomic and a blocked draft keeps the current change",
+        Test( "Apply and next is atomic and an invalid draft keeps the current change",
             () =>
         {
             var studio = OpenStudio();
@@ -119,7 +119,7 @@ internal sealed partial class GuiSuite
             var next = ( TextChange ) list.SelectedItem!;
             var book = studio.Session.Project.After!;
             var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( draft, draft.Draft + "<!--pending-->" );
+            studio.Session.UpdateDraft( draft, draft.Draft + "<broken>" );
             Find<TextBox>( studio, "StudioAfterChange" ).Text = "should not be applied";
             Execute( studio, "apply-next" );
             Check( ReferenceEquals( book, studio.Session.Project.After ) && ReferenceEquals( list.SelectedItem, next ) );

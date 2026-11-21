@@ -1,5 +1,3 @@
-using BookProof.Core.Localization;
-
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
@@ -16,8 +14,7 @@ public sealed partial class StudioWindow
         } )
         {
             _commandRouter.Register( id, () => ApplyReviewActionAsync( action ),
-                () => VisibleChangeUnavailable() ?? ( action != ChangeReviewAction.AcceptRevision && Session.HasDrafts
-                    ? ErrorText.ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences : null ) );
+                () => VisibleChangeUnavailable() ?? ( action != ChangeReviewAction.AcceptRevision ? DraftPolicy.RevisionChangeBlocked( Session.Buffers ) : null ) );
         }
     }
 

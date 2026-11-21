@@ -27,12 +27,6 @@
   <data name="ApplyOrDiscardDraftsBeforeReplacingABook" xml:space="preserve">
     <value>Primenite ili odbacite nacrte pre zamene knjige.</value>
   </data>
-  <data name="ApplyOrDiscardDraftsBeforeUndoRedo" xml:space="preserve">
-    <value>Primenite ili odbacite nacrte pre opoziva ili ponavljanja.</value>
-  </data>
-  <data name="ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences" xml:space="preserve">
-    <value>Primenite ili odbacite nacrte izvora pre ispravljanja razlika.</value>
-  </data>
   <data name="BodyTextStyle" xml:space="preserve">
     <value>Osnovni tekst</value>
   </data>
@@ -131,9 +125,6 @@
   </data>
   <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
     <value>Dokument premašuje ograničenje od 64 MiB.</value>
-  </data>
-  <data name="DraftConflictIn" xml:space="preserve">
-    <value>Sukob nacrta u {0}</value>
   </data>
   <data name="DraftConflictInReloadOrDiscardTheDraft" xml:space="preserve">
     <value>Sukob nacrta u {0}; ponovo učitajte ili odbacite nacrt.</value>
@@ -1066,5 +1057,11 @@ POSLE
   </data>
   <data name="TheTextChangedBeforeItsCharacterFormattingWasApplied" xml:space="preserve">
     <value>Tekst se promenio pre nego što je primenjeno formatiranje znakova. Izaberite ga ponovo.</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidDraftOf" xml:space="preserve">
+    <value>{0} ima nevalidan nacrt. Ispravite ga ili odbacite pre izmene Revizije; validni nacrti se potvrđuju zajedno sa izmenom.</value>
+  </data>
+  <data name="ApplyOrDiscardTheDraftsOfBeforeUndoRedo" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte za {0} pre poništavanja ili ponavljanja potvrđenih izmena.</value>
   </data>
 </root>

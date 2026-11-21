@@ -1,3 +1,5 @@
+using BookProof.Core.Localization;
+
 internal sealed partial class CoreSuite
 {
     private static async Task<( EditingSession Session, Comparison Comparison )> ReviewFixture()
@@ -110,7 +112,7 @@ internal sealed partial class CoreSuite
             Check( book.GetDocumentSource( "chapter.xhtml" ) == current && !session.CanUndo, "A stale hunk replaced the newer book" );
         } );
 
-        await Test( "Cancelled review actions and pending drafts refuse content changes without partial history",
+        await Test( "Cancelled review actions and invalid drafts refuse content changes without partial history",
             async () =>
         {
             var ( session, comparison ) = await ReviewFixture();
@@ -135,14 +137,56 @@ internal sealed partial class CoreSuite
             try
             {
                 await session.ReviewChangeAsync( comparison, comparison.Changes.Single(), ChangeReviewAction.RestoreOriginal );
-                Check( false, "Restore accepted an unresolved source draft" );
+                Check( false, "Restore accepted an invalid source draft" );
             }
-            catch ( InvalidOperationException )
+            catch ( InvalidOperationException error )
             {
+                Check( error.Message == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "chapter.xhtml" ), "The refusal did not name the invalid draft: " + error.Message );
             }
 
             Check( ReferenceEquals( revision, session.Project.After ) && !session.CanUndo && session.Project.Reviewed.Count == 0, "A refused action changed committed state" );
             Check( buffer.Draft == draft, "A refused action changed the draft" );
+        } );
+    }
+
+    private async Task DraftPolicyChecks()
+    {
+        await Test( "A correction commits valid pending drafts with it in one step after them, refuses a hunk the drafts changed, and Undo waits for drafts naming their files",
+            async () =>
+        {
+            var ( session, comparison ) = await ReviewFixture();
+            var change = comparison.Changes.Single();
+            var revisionSource = session.Project.After!.GetDocumentSource( "chapter.xhtml" );
+            var buffer = session.Open( BookSide.Revision, "chapter.xhtml" );
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "omega</p>", "omega</p><p>Draft paragraph</p>", StringComparison.Ordinal ) );
+            Check( session.DescribeHistory( null, false ).Scope == HistoryScope.PendingDrafts
+                && DraftPolicy.HistoryBlocked( session.Buffers ) == ErrorText.Format( ErrorText.ApplyOrDiscardTheDraftsOfBeforeUndoRedo, "chapter.xhtml" ),
+                "Pending drafts did not hold Undo with the files named" );
+
+            var result = await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, "corrected" );
+            var written = session.Project.After!.GetDocumentSource( "chapter.xhtml" );
+            Check( result.ContentChanged && !buffer.Modified && written.Contains( "Alpha corrected omega", StringComparison.Ordinal ) && written.Contains( "Draft paragraph", StringComparison.Ordinal ),
+                "The correction did not commit the valid draft with it: " + written );
+            await session.UndoAsync();
+            var undone = session.Project.After!.GetDocumentSource( "chapter.xhtml" );
+            Check( undone.Contains( "Alpha revised omega", StringComparison.Ordinal ) && undone.Contains( "Draft paragraph", StringComparison.Ordinal ), "The first Undo did not keep the committed draft: " + undone );
+            await session.UndoAsync();
+            Check( session.Project.After!.GetDocumentSource( "chapter.xhtml" ) == revisionSource, "The second Undo did not restore the source before the draft" );
+
+            buffer = session.Open( BookSide.Revision, "chapter.xhtml" );
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "revised", "rewritten", StringComparison.Ordinal ) );
+            var pending = buffer.Draft;
+            try
+            {
+                await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.RestoreOriginal );
+                Check( false, "A hunk the draft changed was restored" );
+            }
+            catch ( InvalidOperationException error )
+            {
+                Check( error.Message == ErrorText.ThisChangeIsStaleCompareAgain, "The changed hunk was not refused as stale: " + error.Message );
+            }
+            Check( buffer.Draft == pending && buffer.Modified && session.Project.After!.GetDocumentSource( "chapter.xhtml" ) == revisionSource && session.CanRedo,
+                "A refused correction committed the draft or changed history" );
         } );
     }
 }

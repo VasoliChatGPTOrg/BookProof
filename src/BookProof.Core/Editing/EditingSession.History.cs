@@ -19,9 +19,9 @@ public sealed partial class EditingSession
 
     private async Task RestoreAsync( bool redo, CancellationToken ct )
     {
-        if ( HasDrafts )
+        if ( DraftPolicy.HistoryBlocked( Buffers ) is { } blocked )
         {
-            throw new InvalidOperationException( ErrorText.ApplyOrDiscardDraftsBeforeUndoRedo );
+            throw new InvalidOperationException( blocked );
         }
 
         if ( !( redo ? CanRedo : CanUndo ) || Project.After is null )

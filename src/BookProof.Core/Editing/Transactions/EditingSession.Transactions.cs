@@ -24,6 +24,11 @@ public sealed partial class EditingSession
     private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
     {
         var after = Project.After ?? throw new InvalidOperationException( ErrorText.OpenARevisionEPUBFirst );
+        if ( DraftPolicy.RevisionChangeBlocked( Buffers ) is { } blocked )
+        {
+            throw new InvalidOperationException( blocked );
+        }
+
         var version = ChangeVersion;
         var revision = BookRevision.Capture( after );
         var buffered = Buffers.Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline, Modified: b.Modified ) ).ToArray();
@@ -33,7 +38,7 @@ public sealed partial class EditingSession
         {
             if ( after.GetResourceSource( buffer.Buffer.Path ) != buffer.Baseline )
             {
-                throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictIn, buffer.Buffer.Path ) );
+                throw new InvalidOperationException( DraftPolicy.Conflict( buffer.Buffer.Path ) );
             }
         }
         var profile = Project.Profile;

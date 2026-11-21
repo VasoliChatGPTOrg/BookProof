@@ -27,12 +27,6 @@
   <data name="ApplyOrDiscardDraftsBeforeReplacingABook" xml:space="preserve">
     <value>Apply or discard drafts before replacing a book.</value>
   </data>
-  <data name="ApplyOrDiscardDraftsBeforeUndoRedo" xml:space="preserve">
-    <value>Apply or discard drafts before Undo/Redo.</value>
-  </data>
-  <data name="ApplyOrDiscardSourceDraftsBeforeCorrectingDifferences" xml:space="preserve">
-    <value>Apply or discard source drafts before correcting differences.</value>
-  </data>
   <data name="BodyTextStyle" xml:space="preserve">
     <value>Body text</value>
   </data>
@@ -131,9 +125,6 @@
   </data>
   <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
     <value>Document exceeds the 64 MiB limit.</value>
-  </data>
-  <data name="DraftConflictIn" xml:space="preserve">
-    <value>Draft conflict in {0}</value>
   </data>
   <data name="DraftConflictInReloadOrDiscardTheDraft" xml:space="preserve">
     <value>Draft conflict in {0}; reload or discard the draft.</value>
@@ -1066,5 +1057,11 @@ AFTER
   </data>
   <data name="TheTextChangedBeforeItsCharacterFormattingWasApplied" xml:space="preserve">
     <value>The text changed before its character formatting was applied. Select it again.</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidDraftOf" xml:space="preserve">
+    <value>{0} has an invalid draft. Fix or discard it before the Revision changes; valid drafts are committed with the change.</value>
+  </data>
+  <data name="ApplyOrDiscardTheDraftsOfBeforeUndoRedo" xml:space="preserve">
+    <value>Apply or discard the drafts of {0} before Undo or Redo of committed changes.</value>
   </data>
 </root>

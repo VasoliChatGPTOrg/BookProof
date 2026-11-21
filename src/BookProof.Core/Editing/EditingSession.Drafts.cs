@@ -34,7 +34,7 @@ public sealed partial class EditingSession
             {
                 if ( !input.MatchesBaseline )
                 {
-                    throw new InvalidOperationException( ErrorText.Format( ErrorText.DraftConflictInReloadOrDiscardTheDraft, input.Path ) );
+                    throw new InvalidOperationException( DraftPolicy.Conflict( input.Path ) );
                 }
             }
 
