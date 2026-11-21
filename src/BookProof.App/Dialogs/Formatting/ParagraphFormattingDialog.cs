@@ -5,7 +5,7 @@ internal sealed record ParagraphFormatField( string Property, string Label, stri
 internal sealed record ParagraphFormatRequest( int Paragraphs, ImmutableArray<ParagraphFormatField> Fields );
 
 /// <summary>Only explicitly checked properties become local paragraph overrides.</summary>
-internal sealed class ParagraphFormattingDialog : StudioDialog
+internal class CssPropertyDialog : StudioDialog
 {
     private readonly Dictionary<string, ( CheckBox Enabled, TextBox Value )> _fields = [];
     private readonly TextBlock _error;
@@ -13,17 +13,17 @@ internal sealed class ParagraphFormattingDialog : StudioDialog
 
     internal ImmutableDictionary<string, string>? Candidate { get; private set; }
 
-    internal ParagraphFormattingDialog( ParagraphFormatRequest request )
+    protected CssPropertyDialog( string title, string help, string applyLabel, ImmutableArray<ParagraphFormatField> requestedFields )
     {
         Classes.Add( "studio-paragraph-formatting-dialog" );
-        Title = UiText.DirectParagraphFormatting;
+        Title = title;
         CanResize = true;
         _error = Register( "ParagraphFormattingError", StudioControls.WrappedText( "" ) );
         var fields = new StackPanel
         {
             Classes = { "studio-paragraph-property-fields" }
         };
-        foreach ( var field in request.Fields )
+        foreach ( var field in requestedFields )
         {
             var key = field.Property.Replace( '-', '_' );
             var enabled = Register( "ParagraphUse_" + key, new CheckBox
@@ -49,8 +49,8 @@ internal sealed class ParagraphFormattingDialog : StudioDialog
 
         _error.Classes.Add( "studio-error" );
         fields.Children.Add( _error );
-        _apply = Register( "ParagraphFormattingApply", Primary( UiText.ApplyToSelectedParagraphs, () => Candidate ), UiText.ApplyToSelectedParagraphs );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.DirectParagraphFormattingHelp, request.Paragraphs ) ) ], _apply, fields );
+        _apply = Register( "ParagraphFormattingApply", Primary( applyLabel, () => Candidate ), applyLabel );
+        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( help ) ], _apply, fields );
         foreach ( var ( enabled, value ) in _fields.Values )
         {
             enabled.PropertyChanged += ( _, args ) =>
@@ -91,4 +91,10 @@ internal sealed class ParagraphFormattingDialog : StudioDialog
 
         _apply.IsEnabled = Candidate is not null;
     }
+}
+
+internal sealed class ParagraphFormattingDialog( ParagraphFormatRequest request ) : CssPropertyDialog(
+    UiText.DirectParagraphFormatting, UiText.Format( UiText.DirectParagraphFormattingHelp, request.Paragraphs ),
+    UiText.ApplyToSelectedParagraphs, request.Fields )
+{
 }

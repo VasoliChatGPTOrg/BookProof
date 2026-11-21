@@ -62,14 +62,14 @@ The five pushes are `afe3b70` (#37), `90917b1` (#208), `7ecf7df` (#205),
 `dabccd2` (#206) and `e4f35c6` (#207). Latest run 435 (`44854152649`) was inspected
 after the fifth: prepare was running, with no failed steps yet. Do not chase old
 runs; the user requests the next build inspection after five more issue implementations.
-The next batch has zero published issues while #218 is prepared for delivery.
-It adds the isolated direct-style catalog, collision-checked scope/value classes,
-source-preserving last links, residual-property rewriting, private cascade and
-profile validation, a checked-field paragraph dialog and visual b/i commands
-that preserve semantic strong/em. Nine Core and four GUI regressions cover
-selection scope, multi-resource export, conflicts, history, profiles, dialogs and
-semantic boundaries. Static formatting and clone checks precede the commit;
-GitHub verification remains pending. No local build or suite was run.
+The second batch has one published issue: #218 at `74f19d1`, adding isolated direct
+CSS ownership, source-preserving links, cascade/profile checks, paragraph property
+approval and visual b/i semantic preservation (nine Core/four GUI regressions).
+#219 is assigned to `VasoliChatGPT` and prepared for delivery: explicit property
+promotion, mixed-value preview, shared named-rule update, computed-equivalence
+cleanup and context/Styles/search commands, with six Core and three GUI regressions.
+No local build or suite was run. Inspect only the latest build after five total
+issue implementations in this batch; the last inspection was run 435.
 
 Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.

@@ -585,7 +585,7 @@ internal sealed partial class GuiSuite
             Check( inspector.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<InspectorTab>().Cast<object>() ) );
             Check( studio.Ribbon.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( new object[]
             {
-                StudioRibbonTab.File, StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.Epub, StudioRibbonTab.Compare, StudioRibbonTab.View
+                StudioRibbonTab.File, StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.Insert, StudioRibbonTab.Epub, StudioRibbonTab.Compare, StudioRibbonTab.View
             } ) );
             Check( tools.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ) ) );
             var css = inspector.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, InspectorTab.Css ) );

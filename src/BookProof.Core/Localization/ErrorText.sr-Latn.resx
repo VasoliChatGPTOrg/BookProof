@@ -1085,4 +1085,22 @@ POSLE
   <data name="DirectStylesheetLinkChange" xml:space="preserve">
     <value>Povezivanje CSS-a za direktno formatiranje iza ostalih stilova u zaglavlju knjige.</value>
   </data>
+  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
+    <value>Pre ažuriranja izaberite pasuse koji svi koriste ciljni imenovani stil.</value>
+  </data>
+  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
+    <value>Izbor nema generisane lokalne izmene stila za prenošenje. Najpre primenite lokalno formatiranje.</value>
+  </data>
+  <data name="StyleUpdateTargetChanged" xml:space="preserve">
+    <value>Izabrani sadržaj ili imenovani stil promenjen je tokom pripreme ažuriranja. Ponovo pregledajte trenutni izbor.</value>
+  </data>
+  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
+    <value>Izaberite samo svojstva ponuđena u pregledu lokalnog formatiranja.</value>
+  </data>
+  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
+    <value>Imenovani stil ne može da odredi {0} u {1} jer važi jače autorsko pravilo. Izmene nisu potvrđene.</value>
+  </data>
+  <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
+    <value>Podržani CSS model nije mogao da utvrdi jednak izgled pri uklanjanju lokalnih svojstava. Izmene nisu potvrđene.</value>
+  </data>
 </root>

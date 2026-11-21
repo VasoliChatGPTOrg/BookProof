@@ -272,8 +272,8 @@ Save and EPUB export never inject review marks into author markup.
 ## Direct formatting and planned style workflows
 
 The isolated direct-formatting layer and visual b/i policy are implemented.
-The named-style promotion, ribbon reorganization and optimization sections remain
-planned follow-ups. See [ribbon
+Named-style promotion is implemented with an explicit property preview. Ribbon
+reorganization and general optimization remain planned follow-ups. See [ribbon
 reorganization](https://github.com/VasoliChatGPTOrg/BookProof/issues/217),
 [generated direct formatting](https://github.com/VasoliChatGPTOrg/BookProof/issues/218),
 [update style from selection](https://github.com/VasoliChatGPTOrg/BookProof/issues/219)
@@ -321,22 +321,31 @@ semantic boundaries and the shared draft history.
 
 ### Update named style from selection
 
-The Styles ribbon and a named-style gallery item's context menu provide
-**Update [Style] to Match Selection**. The user may directly format a passage
-first, leaving other consumers of that style unaffected, and then explicitly
-promote chosen changes to a named style. This is distinct from **Apply Style**
-(apply the current definition) and **Modify Style** (edit its definition).
+Right-click a named style tile or the gallery's current choice and select
+**Update [Style] to Match Selection**. The Styles tab and command search also
+expose this operation separately from Apply and Modify. Selected paragraphs must
+already use the target style. A caret uses the current paragraph; a text range
+limits the initiating local edits and cleanup. The preview identifies the style,
+selector, selected paragraph count and book-wide consumer count.
 
-Show the named-style target and the supported properties to be promoted,
-especially for mixed selections; do not copy every incidental computed CSS
-value into the shared definition. Apply the chosen delta to the reusable
-style rule, allowing all its consumers to inherit the change. Remove only
-those initiating selection overrides now made truly redundant, retaining
-unrelated local changes. Preserve the imported author rules, specificity,
-semantic element tags and styling of unaffected elements. This operation,
-including necessary cleanup, forms one atomic Undo/Redo transaction under
-existing draft validation/checkpoint rules, refreshes open views and persists
-through export/reopen.
+Only properties contributed by generated local edits are offered. Every property
+starts unchecked; mixed or missing local values are listed and require an explicit
+value. The chosen delta updates the deterministic named-style rule. Author CSS
+remains intact; stronger conflicting author rules refuse the transaction. Other
+consumers inherit the new definition while retaining their independent local edits.
+
+Cleanup examines only completely selected local owners and only the approved
+property keys. It retains residual properties such as color when promoting a font.
+Before removing a declaration, it compares the supported computed appearance of
+all elements in that XHTML. A relative value or selector dependency that would
+change appearance stays local, even when the declaration text matches the named
+rule. Unsupported computed appearance refuses adoption. Empty-wrapper and unused
+rule cleanup remain the optimization follow-up.
+
+The update and its necessary cleanup form one atomic Undo/Redo transaction. Valid
+pending drafts retain a separate preceding checkpoint. Cancel and stale previews
+preserve the book and newer drafts. All live views refresh, and EPUB export/reopen
+retains both shared styles and independent local changes.
 
 ### Lazy local normalization and explicit Optimize Styles
 

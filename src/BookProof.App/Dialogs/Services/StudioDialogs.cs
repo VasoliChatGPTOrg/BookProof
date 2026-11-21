@@ -41,6 +41,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request )
         => new ParagraphFormattingDialog( request ).ShowDialog<ImmutableDictionary<string, string>?>( owner );
 
+    public Task<ImmutableDictionary<string, string>?> StyleUpdateAsync( Window owner, StyleUpdatePreview preview )
+        => new StyleUpdateDialog( preview ).ShowDialog<ImmutableDictionary<string, string>?>( owner );
+
     public Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages )
         => new PdfRegionDialog( current, pages ).ShowDialog<PdfReferenceRegion?>( owner );
 

@@ -37,6 +37,8 @@ internal interface IStudioDialogs
 
     Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request );
 
+    Task<ImmutableDictionary<string, string>?> StyleUpdateAsync( Window owner, StyleUpdatePreview preview );
+
     Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages );
 
     /// <summary>Edits the active validation profile; null leaves it unchanged.</summary>

@@ -1085,4 +1085,22 @@ AFTER
   <data name="DirectStylesheetLinkChange" xml:space="preserve">
     <value>Link the direct-formatting stylesheet after the book's other head styles.</value>
   </data>
+  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
+    <value>Select paragraphs that all use the target named style before updating it.</value>
+  </data>
+  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
+    <value>The selection has no generated local style changes to promote. Apply local formatting first.</value>
+  </data>
+  <data name="StyleUpdateTargetChanged" xml:space="preserve">
+    <value>The selected content or named style changed while its update was being prepared. Preview the current selection again.</value>
+  </data>
+  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
+    <value>Choose only properties offered by the local-formatting preview.</value>
+  </data>
+  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
+    <value>The named style cannot determine {0} in {1} because a stronger author rule applies. No changes were committed.</value>
+  </data>
+  <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
+    <value>The supported CSS model could not establish equivalent appearance for the local override cleanup. No changes were committed.</value>
+  </data>
 </root>

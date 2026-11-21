@@ -4779,4 +4779,22 @@ Revision: {1}</value>
   <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
     <value>Allow classes from unchanged BookProof-generated named and direct-formatting stylesheets. Their declarations must use the CSS properties allowed by this profile. A class prefix alone does not grant approval.</value>
   </data>
+  <data name="UpdateStyleToMatchSelection" xml:space="preserve">
+    <value>Update {0} to Match Selection</value>
+  </data>
+  <data name="UpdateStyleFromSelection" xml:space="preserve">
+    <value>Update style from selection</value>
+  </data>
+  <data name="StyleUpdateHelp" xml:space="preserve">
+    <value>Update the shared style {0} ({1}) from {2} selected paragraphs. It is used by {3} elements across the book. Only checked local properties are promoted; mixed fields require an explicit value. Independent local overrides remain. Cancel leaves the book unchanged.</value>
+  </data>
+  <data name="UpdateNamedStyle" xml:space="preserve">
+    <value>Update named style</value>
+  </data>
+  <data name="MixedStylePropertyValues" xml:space="preserve">
+    <value>{0} — mixed: {1}</value>
+  </data>
+  <data name="NamedStyleUpdatedFromSelection" xml:space="preserve">
+    <value>Updated {0} from the selection. Independent local formatting is retained. Undo is available.</value>
+  </data>
 </root>

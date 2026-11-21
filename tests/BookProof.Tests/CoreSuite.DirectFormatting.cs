@@ -25,9 +25,9 @@ internal sealed partial class CoreSuite
         } );
     }
 
-    private static async Task<EditingSession> DirectFontFixture()
+    private static async Task<EditingSession> DirectFontFixture( string? body = null, string css = "" )
     {
-        var session = await DirectFixture();
+        var session = await DirectFixture( body, css );
         await session.ApplyCharacterStyleAsync( DirectTarget( session ), CssProperties.FontFamily, CssFontFamilies.Monospace );
         return session;
     }
@@ -48,6 +48,17 @@ internal sealed partial class CoreSuite
         var target = model.Body!.QuerySelector( selector )!;
         return DesignDocument.ComputedValue( target, property );
     }
+
+    private async Task StyleHistoryRoundtripAsync( EditingSession session, Dictionary<string, byte[]> before, string selector, bool onlyEdit = false )
+    {
+        await session.UndoAsync();
+        Check( await HistoryMatchesAsync( session.Project.After!, before ) && ( !onlyEdit || !session.CanUndo ), "One Undo did not restore the complete preceding book" );
+        await session.RedoAsync();
+        CheckDirectValue( session.Project.After!, selector, CssProperties.FontFamily, CssFontFamilies.Monospace, "Redo lost the requested font" );
+    }
+
+    private void CheckDirectValue( Book book, string selector, string property, string expected, string message )
+        => Check( DirectValue( book, selector, property ) == expected, message );
 
     private async Task DirectFormattingChecks()
     {
@@ -71,10 +82,7 @@ internal sealed partial class CoreSuite
             var reopened = await Book.LoadBytesAsync( "roundtrip.epub", await after.ExportBytesAsync() );
             Check( DirectValue( reopened, "#meaning span", CssProperties.FontFamily ) == CssFontFamilies.Monospace, "Export lost the selected font" );
             Check( await HistoryMatchesAsync( original, before ), "Formatting changed the Original book" );
-            await session.UndoAsync();
-            Check( await HistoryMatchesAsync( session.Project.After!, before ) && !session.CanUndo, "One Undo did not restore the complete preceding book" );
-            await session.RedoAsync();
-            Check( DirectValue( session.Project.After!, "#meaning span", CssProperties.FontFamily ) == CssFontFamilies.Monospace, "Redo lost the direct font" );
+            await StyleHistoryRoundtripAsync( session, before, "#meaning span", onlyEdit: true );
         } );
 
         await Test( "A shared direct layer links each edited XHTML and round trips both files while Undo isolates the last edit",
@@ -174,8 +182,7 @@ internal sealed partial class CoreSuite
         await Test( "An inherited important declaration does not prevent a normal local declaration on the selected child",
             async () =>
         {
-            var session = await DirectFixture( css: "#one { font-family: serif !important; }" );
-            await session.ApplyCharacterStyleAsync( DirectTarget( session ), CssProperties.FontFamily, CssFontFamilies.Monospace );
+            var session = await DirectFontFixture( css: "#one { font-family: serif !important; }" );
             Check( DirectValue( session.Project.After!, "#meaning span", CssProperties.FontFamily ) == CssFontFamilies.Monospace, "Inherited importance was mistaken for a child-level cascade conflict" );
             Check( DirectValue( session.Project.After!, "#one", CssProperties.FontFamily ) == CssFontFamilies.Serif, "The local style changed the ancestor" );
         } );

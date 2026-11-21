@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         } );
         foreach ( var tab in new[]
         {
-            FileRibbonTab(), HomeRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
+            FileRibbonTab(), HomeRibbonTab(), StylesRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
         } )
         {
             Ribbon.Items.Add( tab );
@@ -87,6 +87,9 @@ public sealed partial class StudioWindow
             } ),
         Group( UiText.TypographyGroup, TypographyControls() ),
         Group( UiText.Styles, BuildStyleGallery() ) );
+
+    private Control StylesRibbonTab() => RibbonTab( StudioRibbonTab.Styles, UiText.Styles,
+        Group( UiText.Styles, Cmd( UpdateStyleCommand, UiText.UpdateStyleFromSelection, "stylesheet" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ) );
 
     private Control InsertRibbonTab() => RibbonTab( StudioRibbonTab.Insert,
         UiText.Insert,

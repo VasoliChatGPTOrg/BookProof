@@ -4779,4 +4779,22 @@ Revizija: {1}</value>
   <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
     <value>Dozvoljene su klase iz neizmenjenih BookProof CSS fajlova za imenovane stilove i direktno formatiranje. Njihove deklaracije moraju koristiti CSS svojstva dozvoljena ovim profilom. Sam prefiks klase ne daje odobrenje.</value>
   </data>
+  <data name="UpdateStyleToMatchSelection" xml:space="preserve">
+    <value>Ažuriraj stil {0} prema izboru</value>
+  </data>
+  <data name="UpdateStyleFromSelection" xml:space="preserve">
+    <value>Ažuriraj stil prema izboru</value>
+  </data>
+  <data name="StyleUpdateHelp" xml:space="preserve">
+    <value>Ažuriranje zajedničkog stila {0} ({1}) iz izabranih pasusa: {2}. Koristi ga {3} elemenata u knjizi. Prenose se samo označena lokalna svojstva; mešovita polja zahtevaju izričit izbor vrednosti. Nezavisna lokalna svojstva ostaju. Otkazivanje ne menja knjigu.</value>
+  </data>
+  <data name="UpdateNamedStyle" xml:space="preserve">
+    <value>Ažuriraj imenovani stil</value>
+  </data>
+  <data name="MixedStylePropertyValues" xml:space="preserve">
+    <value>{0} — mešovito: {1}</value>
+  </data>
+  <data name="NamedStyleUpdatedFromSelection" xml:space="preserve">
+    <value>Stil {0} ažuriran je prema izboru. Nezavisno lokalno formatiranje je sačuvano. Poništavanje je dostupno.</value>
+  </data>
 </root>

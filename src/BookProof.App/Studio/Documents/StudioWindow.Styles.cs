@@ -49,6 +49,7 @@ public sealed partial class StudioWindow
             var command = SelectStyleCommand( style.Id );
             var button = Cmd( command, BookStyles.DisplayName( style ) );
             commands.Add( ( command, button ) );
+            button.ContextMenu = StyleUpdateContext( style, commands );
             button.Content = new StackPanel
             {
                 Classes = { "studio-style-card-content" },
@@ -75,6 +76,7 @@ public sealed partial class StudioWindow
             Classes = { "studio-style-gallery-choice" },
             IsEnabled = Mockup || CanApplyNamedStyle()
         };
+        choices.ContextMenu = StyleUpdateContext( choices.SelectedItem as NamedStyle ?? styles[ 0 ], commands );
         Track( StyleChoiceCommand, choices );
         commands.Add( ( StyleChoiceCommand, choices ) );
         Avalonia.Automation.AutomationProperties.SetName( choices, UiText.AllParagraphStyles );
@@ -99,6 +101,27 @@ public sealed partial class StudioWindow
             Children = { choices, Row( modify, create ) }
         } );
         return ( cards, [ .. commands ] );
+    }
+
+    private ContextMenu StyleUpdateContext( NamedStyle style, List<( string Id, Control Control )> commands )
+    {
+        var command = UpdateStylePrefix + style.Id;
+        var item = new MenuItem
+        {
+            Header = UiText.Format( UiText.UpdateStyleToMatchSelection, BookStyles.DisplayName( style ) ),
+            Tag = command
+        };
+        Track( command, item );
+        commands.Add( ( command, item ) );
+        if ( _actionsAttached )
+        {
+            item.Click += async ( _, _ ) => await ExecuteAsync( command );
+        }
+
+        return new ContextMenu
+        {
+            Items = { item }
+        };
     }
 
     private static TextBlock StyleSpecimenText( NamedStyle style )
@@ -349,6 +372,8 @@ public sealed partial class StudioWindow
     private void RegisterStyleCommands()
     {
         _commandRouter.Register( [ ModifyStyleCommand, NewStyleCommand ], id => EditNamedStyleAsync( id == NewStyleCommand ), _ => RevisionUnavailable() );
+        _commandRouter.Register( UpdateStyleCommand, () => UpdateNamedStyleAsync( _selectedStyleId ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
+        _commandRouter.RegisterPrefix( UpdateStylePrefix, id => UpdateNamedStyleAsync( id[ UpdateStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
     }
 }

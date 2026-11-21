@@ -8,14 +8,9 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( DirectParagraphCommand ) )
             return;
-        var selection = StyleSelection!;
-        var buffer = Session.Open( selection.Side, selection.Path );
-        var source = CaptureSource( buffer );
-        var committed = source.Book.GetDocumentSource( buffer.Path );
-        var version = Session.ChangeVersion;
-        var range = State.ViewFor( selection.Side, selection.Path ).Selection;
-        var model = SourceLocationModel( buffer );
-        var formatting = ParagraphFormatting.Read( model, range, selection.Index );
+        var context = CaptureParagraphDialog();
+        var model = SourceLocationModel( context.Source.Buffer );
+        var formatting = ParagraphFormatting.Read( model, context.Range, context.Selection.Index );
         var fields = ParagraphFormattingFields.Select( field =>
         {
             var value = formatting.Values[ field.Property ];
@@ -24,8 +19,7 @@ public sealed partial class StudioWindow
         var requested = await Dialogs.ParagraphFormattingAsync( this, new( formatting.Count, fields ) );
         if ( requested is null || !work.IsCurrent )
             return;
-        if ( !OwnsSource( source ) || !source.DraftUnchanged || Session.ChangeVersion != version || StyleSelection != selection ||
-            State.ViewFor( selection.Side, selection.Path ).Selection != range || source.Book.GetDocumentSource( buffer.Path ) != committed )
+        if ( !ParagraphDialogCurrent( context ) )
         {
             GlobalStatus.Text = UiText.DirectParagraphTargetChanged;
             return;

@@ -50,23 +50,7 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
     internal IReadOnlyList<string> RewriteClasses( IReadOnlyList<string> classes, DirectStyle requested,
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> legacy )
     {
-        var result = new List<string>();
-        foreach ( var token in classes )
-        {
-            IReadOnlyDictionary<string, string>? properties = _byClass.TryGetValue( token, out var owned ) ? owned.Properties : legacy.GetValueOrDefault( token );
-            if ( properties is null || !properties.Keys.Any( requested.Properties.ContainsKey ) )
-            {
-                result.Add( token );
-                continue;
-            }
-
-            var remaining = properties.Where( pair => !requested.Properties.ContainsKey( pair.Key ) ).ToDictionary( StringComparer.Ordinal );
-            if ( remaining.Count > 0 )
-            {
-                result.Add( ForProperties( remaining ).ClassName );
-            }
-        }
-
+        var result = WithoutProperties( classes, requested.Properties.Keys.ToImmutableHashSet( StringComparer.Ordinal ), legacy ).ToList();
         if ( !result.Contains( Catalog.ScopeClass, StringComparer.Ordinal ) )
         {
             result.Add( Catalog.ScopeClass );
@@ -76,6 +60,51 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
             result.Add( requested.ClassName );
         }
 
+        return result;
+    }
+
+    internal IReadOnlyDictionary<string, string> PropertiesFor( IReadOnlyList<string> classes )
+    {
+        var properties = new Dictionary<string, string>( StringComparer.Ordinal );
+        if ( !classes.Contains( Catalog.ScopeClass, StringComparer.Ordinal ) )
+            return properties;
+        foreach ( var style in Catalog.Styles.OrderBy( style => style.ClassName, StringComparer.Ordinal ).Where( style => classes.Contains( style.ClassName, StringComparer.Ordinal ) ) )
+        {
+            foreach ( var ( property, value ) in style.Properties )
+            {
+                properties[ property ] = value;
+            }
+        }
+
+        return properties;
+    }
+
+    internal DirectStylesheet Fork() => new( Path, Catalog );
+
+    internal IReadOnlyList<string> WithoutProperties( IReadOnlyList<string> classes, IReadOnlySet<string> removed,
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? legacy = null )
+    {
+        var result = new List<string>();
+        foreach ( var token in classes )
+        {
+            IReadOnlyDictionary<string, string>? properties = _byClass.TryGetValue( token, out var owned ) ? owned.Properties : legacy?.GetValueOrDefault( token );
+            if ( properties is null || !properties.Keys.Any( removed.Contains ) )
+            {
+                result.Add( token );
+                continue;
+            }
+
+            var remaining = properties.Where( pair => !removed.Contains( pair.Key ) ).ToDictionary( StringComparer.Ordinal );
+            if ( remaining.Count > 0 )
+            {
+                result.Add( ForProperties( remaining ).ClassName );
+            }
+        }
+
+        if ( !result.Any( _byClass.ContainsKey ) )
+        {
+            result.RemoveAll( token => token == Catalog.ScopeClass );
+        }
         return result;
     }
 
