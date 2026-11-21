@@ -160,7 +160,10 @@ public sealed partial class StudioWindow : Window
         {
             _draftReviewRefresh.Dispose();
             Announcer.Dispose();
-            _runtime.Dispose();
+            if ( !_handedOver )
+            {
+                _runtime.Dispose();
+            }
         };
     }
 
