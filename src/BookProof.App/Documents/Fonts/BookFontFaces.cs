@@ -15,13 +15,13 @@ internal sealed class BookFontCollection( Uri key ) : FontCollectionBase
     {
         // The platform typeface keeps reading its tables from the stream, so the stream lives as long as the face.
         var stream = new MemoryStream( bytes.ToArray(), false );
-        if ( !FontManager.Current.PlatformImpl.TryCreateGlyphTypeface( stream, FontSimulations.None, out var platform ) )
+        if ( !TryAddGlyphTypeface( stream, out var face ) )
         {
             stream.Dispose();
             return false;
         }
-        var face = new GlyphTypeface( platform, FontSimulations.None );
-        return TryAddGlyphTypeface( family, new FontCollectionKey( face.Style, face.Weight, face.Stretch ), face );
+        // The face is listed under the family its file names as well; Design asks only for the CSS family.
+        return face.FamilyName == family || TryAddGlyphTypeface( family, new FontCollectionKey( face.Style, face.Weight, face.Stretch ), face );
     }
 }
 
