@@ -3,7 +3,8 @@ using Avalonia.Controls.Documents;
 
 namespace BookProof.App.Documents;
 
-internal sealed class DesignTextRenderer( Control theme, BookSide side, bool darkPaper, Comparison? comparison, DocumentPresentation presentation, WorkspaceState? workspace = null )
+internal sealed class DesignTextRenderer( Control theme, BookSide side, bool darkPaper, Comparison? comparison, DocumentPresentation presentation, WorkspaceState? workspace = null,
+    IReadOnlyDictionary<string, FontFamily>? bookFaces = null )
 {
     private readonly TextProjection? _projection = side == BookSide.Original ? comparison?.Before : comparison?.After;
     private readonly ( int Start, int End )[] _changes = comparison?.Changes.Select( change => side == BookSide.Original
@@ -31,7 +32,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
                 ReadingFont.Serif => StudioControls.Serif,
                 ReadingFont.SansSerif => FontFamily.Default,
                 ReadingFont.Monospace => StudioControls.Mono,
-                _ => StylePresentation.Font( Value( CssProperties.FontFamily ) )
+                _ => StylePresentation.Font( Value( CssProperties.FontFamily ), bookFaces )
             },
             FontSize = Math.Max( 1, fontSize * zoom ),
             LineHeight = StylePresentation.LineHeight( Value( CssProperties.LineHeight ), fontSize ) * zoom,
@@ -78,7 +79,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     {
         var target = display.Inlines!;
         target.Clear();
-        var fonts = new InlineFonts( presentation, display, element );
+        var fonts = new InlineFonts( presentation, bookFaces, display, element );
         Append( element );
 
         void Append( INode node )
@@ -137,7 +138,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     /// The family and size that inline elements give their text where they differ from the paragraph's. Proofing typography and
     /// a reading font override them as they override the paragraph's own; sizes scale with the paragraph's displayed size.
     /// </summary>
-    private sealed class InlineFonts( DocumentPresentation presentation, SelectableTextBlock display, IElement block )
+    private sealed class InlineFonts( DocumentPresentation presentation, IReadOnlyDictionary<string, FontFamily>? bookFaces, SelectableTextBlock display, IElement block )
     {
         private readonly Dictionary<IElement, ( FontFamily? Family, double? Size )> _elements = [];
         private readonly string? _blockFamily = DesignDocument.ComputedValue( block, CssProperties.FontFamily );
@@ -151,7 +152,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
                 return font;
             var family = DesignDocument.ComputedValue( parent, CssProperties.FontFamily );
             var size = StylePresentation.Length( DesignDocument.ComputedValue( parent, CssProperties.FontSize ), _blockSize );
-            font = ( presentation.Font == ReadingFont.Book && family is not null && family != _blockFamily ? StylePresentation.Font( family ) : null,
+            font = ( presentation.Font == ReadingFont.Book && family is not null && family != _blockFamily ? StylePresentation.Font( family, bookFaces ) : null,
                 size != _blockSize && _blockSize > 0 ? display.FontSize * size / _blockSize : null );
             _elements[ parent ] = font;
             return font;

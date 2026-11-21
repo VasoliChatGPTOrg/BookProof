@@ -54,7 +54,7 @@ internal static partial class StylePresentation
         _ => TextAlignment.Left
     };
 
-    internal static FontFamily Font( string? css ) => FontCatalog.Resolve( css );
+    internal static FontFamily Font( string? css, IReadOnlyDictionary<string, FontFamily>? bookFaces = null ) => FontCatalog.Resolve( css, bookFaces );
 
     internal static TextDecorationCollection? Decorations( string? css ) => css switch
     {

@@ -5,8 +5,8 @@ using AngleSharp.Css.Parser;
 
 namespace BookProof.Core;
 
-/// <summary>A font family a book declares with @font-face, and the book resource its first url() source names when the book holds it.</summary>
-public sealed record BookFont( string Family, string? Resource );
+/// <summary>A font family a book declares with @font-face, and the book resources its rules' local url() sources name, in declaration order.</summary>
+public sealed record BookFont( string Family, ImmutableArray<string> Resources );
 
 /// <summary>Reads CSS font-family lists and the font families a book's stylesheets declare.</summary>
 public static partial class FontFamilies
@@ -66,22 +66,28 @@ public static partial class FontFamilies
         }
     }
 
-    /// <summary>The families declared with @font-face in the book's stylesheets and style elements, once each, by name.</summary>
+    /// <summary>The families declared with @font-face in the book's stylesheets and style elements, once each by name, with every face they name.</summary>
     public static ImmutableArray<BookFont> Declared( Book book, CancellationToken cancellationToken = default )
     {
         var parser = new CssParser();
-        var fonts = new Dictionary<string, BookFont>( StringComparer.OrdinalIgnoreCase );
+        var fonts = new Dictionary<string, ( string Family, List<string> Resources )>( StringComparer.OrdinalIgnoreCase );
         foreach ( var ( path, css ) in Stylesheets( book ) )
         {
             var rules = CssRules.Descendants( parser.ParseStyleSheet( css ).Rules, cancellationToken ).OfType<ICssFontFaceRule>();
             foreach ( var rule in rules )
             {
-                if ( Parse( rule.Family ) is not [ var family, .. ] || fonts.ContainsKey( family ) )
+                if ( Parse( rule.Family ) is not [ var family, .. ] )
                     continue;
-                fonts[ family ] = new( family, SourceResource( book, path, rule.Source ) );
+                if ( !fonts.TryGetValue( family, out var font ) )
+                {
+                    fonts[ family ] = font = ( family, [] );
+                }
+                font.Resources.AddRange( [ .. SourceResources( book, path, rule.Source ).Except( font.Resources ) ] );
             }
         }
-        return [ .. fonts.Values.OrderBy( font => font.Family, StringComparer.OrdinalIgnoreCase ) ];
+        return [ .. fonts.Values
+            .OrderBy( font => font.Family, StringComparer.OrdinalIgnoreCase )
+            .Select( font => new BookFont( font.Family, [ .. font.Resources ] ) ) ];
     }
 
     private static IEnumerable<( string Path, string Css )> Stylesheets( Book book )
@@ -117,17 +123,29 @@ public static partial class FontFamilies
         }
     }
 
-    private static string? SourceResource( Book book, string stylesheetPath, string? source )
+    /// <summary>The book resources that the local url() sources of one @font-face rule name, in their order.</summary>
+    private static IEnumerable<string> SourceResources( Book book, string stylesheetPath, string? source )
     {
-        if ( source is null || SourceUrl().Match( source ) is not { Success: true } match )
-            return null;
-        var url = match.Groups[ 1 ].Value.Trim();
+        if ( source is null )
+        {
+            yield break;
+        }
+        foreach ( Match match in SourceUrl().Matches( source ) )
+        {
+            if ( Resolve( stylesheetPath, match.Groups[ 1 ].Value.Trim() ) is { } path && book.Resources.ContainsKey( path ) )
+            {
+                yield return path;
+            }
+        }
+    }
+
+    private static string? Resolve( string stylesheetPath, string url )
+    {
         if ( Book.IsRemote( url ) )
             return null;
         try
         {
-            var path = Book.ResolvePath( stylesheetPath, url );
-            return book.Resources.ContainsKey( path ) ? path : null;
+            return Book.ResolvePath( stylesheetPath, url );
         }
         catch ( InvalidDataException )
         {

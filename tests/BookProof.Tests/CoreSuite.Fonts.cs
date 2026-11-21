@@ -2,7 +2,7 @@ internal sealed partial class CoreSuite
 {
     private async Task FontFamilyChecks()
     {
-        await Test( "Font-family lists keep quoted and unquoted names in order, and a book's @font-face families resolve local url() sources to its resources",
+        await Test( "Font-family lists keep quoted and unquoted names in order, and a book's @font-face families collect every local url() source its rules name",
             async () =>
         {
             Check( FontFamilies.Parse( "\"Book Serif\", Georgia ,  Times   New Roman,'Noto, Sans',serif" ).SequenceEqual( new[]
@@ -15,14 +15,16 @@ internal sealed partial class CoreSuite
 
             var book = await ContentsBook( ContentsNavigation );
             book.Resources[ "fonts/proof.woff2" ] = [ .. "wOF2"u8.ToArray() ];
+            book.Resources[ "fonts/proof.ttf" ] = [ 0, 1, 0, 0 ];
             book.Resources[ "styles/book.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "@font-face { font-family: 'Proof Face'; src: url(\"../fonts/proof.woff2\") format('woff2') } @media screen { @font-face { font-family: Remote Face; src: url(https://example.com/r.woff) } }" ) ];
-            await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><style>@font-face { font-family: \"Inline Face\"; src: url(missing.ttf) } @font-face { font-family: 'proof face'; src: url(other.ttf) }</style></head><body><p>A</p></body></html>" );
+            await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><style>@font-face { font-family: \"Inline Face\"; src: url(missing.ttf) } @font-face { font-family: 'proof face'; font-weight: bold; src: url(missing.ttf), url(fonts/proof.ttf) }</style></head><body><p>A</p></body></html>" );
             var fonts = FontFamilies.Declared( book );
-            Check( fonts.SequenceEqual( new BookFont[]
+            var declared = fonts.Select( font => ( font.Family, string.Join( "|", font.Resources ) ) ).ToArray();
+            Check( declared.SequenceEqual( new[]
             {
-                new( "Inline Face", null ), new( "Proof Face", "fonts/proof.woff2" ), new( "Remote Face", null )
+                ( "Inline Face", "" ), ( "Proof Face", "fonts/proof.woff2|fonts/proof.ttf" ), ( "Remote Face", "" )
             } ),
-                "The declared book fonts were wrong: " + string.Join( "; ", fonts ) );
+                "The declared book fonts were wrong: " + string.Join( "; ", declared ) );
         } );
     }
 
@@ -65,7 +67,7 @@ internal sealed partial class CoreSuite
             Check( written == result.Text && written.Contains( $"<span class=\"{style.ClassName}\">Detail</span>", StringComparison.Ordinal ) && written[ result.Anchor .. result.Active ] == "Detail",
                 "The selected text did not take the font class: " + written );
             Check( value == "\"Proof Face\"" && style.ClassName.StartsWith( "bp-font-proof-face-", StringComparison.Ordinal ) && style.Css.Contains( "font-family: \"Proof Face\";", StringComparison.Ordinal )
-                && Book.LocalStylesheetPaths( after.FindDocument( "a.xhtml" )!.Dom, "a.xhtml" ).Contains( stylesheet ),
+                && written.Contains( "href=\"" + SourceNavigation.Relative( "a.xhtml", stylesheet ) + "\"", StringComparison.Ordinal ),
                 "The font rule was not saved and linked: " + style.Css );
             Check( BookStyles.Catalog( after ).All( named => named.ClassName != style.ClassName ), "A character style appeared among the paragraph styles" );
             Check( CharacterStyles.For( CssProperties.FontSize, "14px" ).ClassName == "bp-size-14px", "A size class did not spell its value" );

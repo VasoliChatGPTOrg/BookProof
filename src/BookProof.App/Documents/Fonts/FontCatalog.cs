@@ -47,15 +47,17 @@ internal static class FontCatalog
         : null;
 
     /// <summary>
-    /// The face that renders a CSS font-family value: the first generic or installed family in the list. Book fonts that are not
-    /// installed fall through to the families after them, as in a reader without the font, and the bundled serif ends the list.
+    /// The face that renders a CSS font-family value: the first family in the list that is generic, embedded in the book with
+    /// faces that load, or installed. Other families fall through as in a reader without them, and the bundled serif ends the list.
     /// </summary>
-    internal static FontFamily Resolve( string? css )
+    internal static FontFamily Resolve( string? css, IReadOnlyDictionary<string, FontFamily>? bookFaces = null )
     {
         foreach ( var family in FontFamilies.Parse( css ) )
         {
             if ( Generic( family ) is { } face )
                 return face;
+            if ( bookFaces?.GetValueOrDefault( family ) is { } embedded )
+                return embedded;
             if ( IsInstalled( family ) )
                 return new FontFamily( family );
         }
