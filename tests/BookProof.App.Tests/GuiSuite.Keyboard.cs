@@ -49,9 +49,19 @@ internal sealed partial class GuiSuite
             var order = visited.Select( entry => entry.Region ).Where( region => region >= 0 ).ToArray();
             var reached = order.Distinct().Select( index => regions[ index ].Name ).ToArray();
             string StopName( ( int Region, Control Control ) entry ) => $"{( entry.Region >= 0 ? regions[ entry.Region ].Name : "outside" )}:{entry.Control.Name ?? entry.Control.GetType().Name}";
+            string TreePath( Control control ) => string.Join( "/",
+                control.GetSelfAndVisualAncestors().OfType<Control>().TakeWhile( visual => !ReferenceEquals( visual, studio.Ribbon ) ).Reverse()
+                .Select( visual => visual.GetType().Name + ( visual.Name is { Length: > 0 } name ? "#" + name : "" ) + ( visual.Classes.Count > 0 ? "." + string.Join( ".", visual.Classes ) : "" ) ) );
+            var ribbonStops = visited
+                .Where( entry => entry.Region == 0 )
+                .Select( entry => entry.Control )
+                .Distinct()
+                .Take( 60 )
+                .Select( control => TreePath( control ) + "[" + Avalonia.Automation.AutomationProperties.GetName( control ) + "]" );
             Check( ReferenceEquals( Focused(), first ),
                 $"Tab did not return to the first control within {MaximumTabStops} stops; first {StopName( ( Region( ( Control ) first! ), ( Control ) first! ) )}, last stops "
-                + string.Join( " → ", visited.TakeLast( 40 ).Select( StopName ) ) );
+                + string.Join( " → ", visited.TakeLast( 40 ).Select( StopName ) )
+                + $"; ribbon once element {KeyboardNavigation.GetTabOnceActiveElement( studio.Ribbon )}; ribbon stops " + string.Join( " | ", ribbonStops ) );
             var required = regions.Select( region => region.Name ).ToArray();
             Check( required.All( reached.Contains ), "Tab never reached: " + string.Join( ", ", required.Except( reached ) ) );
             Check( order.Zip( order.Skip( 1 ) ).All( pair => pair.First <= pair.Second ),
