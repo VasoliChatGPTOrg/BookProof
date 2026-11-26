@@ -50,7 +50,9 @@ runner has been offline since 2026-11-22, so this correction is untested.
 Also untested and assigned to `VasoliClaude`: #221 (`6def199`, parser-implied elements
 have no source start), #222 (`59e301c`, grouped `BookProof-error-*` reports) and #216
 (`cbde657`, `f00608c`, `4a8af58`: View panel toggles, document context in the global
-status bar, window chrome on the ribbon tab row). #223 (UI-14 Search Everywhere) is open.
+status bar, window chrome on the ribbon tab row), #223 (`84bf36b`, UI-14 Search Everywhere)
+and #63 (`fcb754c`, QUALITY-09 save extensions, owned tool windows, `docs/PLATFORMS.md`;
+closing it also needs a manual macOS pass). #215 waits for the user's Kant corpus files.
 
 GitHub reports 188 of 196 design issues closed. Run 445 reconciles the owned
 results at checkpoint 181; the next checkpoint is 191.

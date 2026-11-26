@@ -171,7 +171,8 @@ internal sealed class CommandPaletteWindow : StudioDialog
 
     private void Show( IReadOnlyList<CommandMatch> commands, IReadOnlyList<PlaceMatch> places )
     {
-        Results.ItemsSource = ( object[] ) [ .. commands, .. places ];
+        object[] results = [ .. commands, .. places ];
+        Results.ItemsSource = results;
         Results.SelectedIndex = Results.ItemCount > 0 ? 0 : - 1;
         _hint.Text = ( Results.ItemCount, _places ) switch
         {
