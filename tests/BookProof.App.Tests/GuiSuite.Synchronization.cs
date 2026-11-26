@@ -90,8 +90,7 @@ internal sealed partial class GuiSuite
         Test( "Locked synchronization follows semantic caret and scrolling without replacing either current editor",
             () =>
         {
-            var studio = OpenSecondChapterCode( "sync-locked" );
-            var leader = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
+            var ( studio, leader ) = OpenLockedSecondChapter();
             var peer = studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ];
             var offset = leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ) + 5;
             studio.Views[ BookSide.Revision ].ScrollCodeLine( leader, offset, 0 );
@@ -101,12 +100,10 @@ internal sealed partial class GuiSuite
             leader.CaretOffset = offset;
             Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.TextOffset == 5,
-                $"{studio.GlobalStatus.Text}; leader={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position}; peer={studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position}; reading={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}; task={studio.SynchronizationTask.Status}" );
+                $"{studio.GlobalStatus.Text}; leader={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position}; peer={studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position}; reading={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}; logical={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Reading}; leaderY={SourceScrollY( leader )}; current={ReferenceEquals( leader, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] )}; task={studio.SynchronizationTask.Status}" );
             Check( leader.IsKeyboardFocusWithin && peer.CaretOffset == offset && ReferenceEquals( peer, studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ] ) );
             ScrollSource( leader, leader.TextArea.TextView.DefaultLineHeight * 25 );
-            studio.UpdateLayout();
-            Dispatcher.UIThread.RunJobs();
-            Pump( () => studio.SynchronizationTask );
+            SettleSynchronization( studio );
             Check( SourceScrollY( leader ) > 0 && SourceScrollY( peer ) > 0 && Math.Abs( SourceScrollY( peer ) - SourceScrollY( leader ) ) < 2,
                 $"Locked source scrolling failed: leader={SourceScrollY( leader )}, peer={SourceScrollY( peer )}; native={leader.VerticalOffset}/{peer.VerticalOffset}; reading={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}/{studio.State.ViewFor( BookSide.Original, "second.xhtml" ).CodeReading}; {studio.GlobalStatus.Text}" );
             Execute( studio, "sync-manual" );
@@ -115,6 +112,29 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( () => studio.SynchronizationTask );
             Check( Math.Abs( SourceScrollY( peer ) - y ) < 2 );
+            studio.CloseTestSession();
+        } );
+        Test( "Locked synchronization keeps following the caret when scrolling returns to the same reading",
+            () =>
+        {
+            var ( studio, leader ) = OpenLockedSecondChapter();
+            var lineHeight = leader.TextArea.TextView.DefaultLineHeight;
+            ScrollSource( leader, lineHeight * 12 );
+            SettleSynchronization( studio );
+            var reading = studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading;
+            Check( reading?.Location.BlockIndex is not null, "Scrolling the leader recorded no Code reading" );
+            Check( leader.TextArea.Focus(), "The Code resource could not receive keyboard focus" );
+            leader.CaretOffset = leader.Text.IndexOf( "Paragraph 14", StringComparison.Ordinal ) + 5;
+            Dispatcher.UIThread.RunJobs();
+
+            // A layout pass may move the viewport and restore it before its reading is taken; the caret still leads.
+            ScrollSource( leader, lineHeight * 20 );
+            ScrollSource( leader, lineHeight * 12 );
+            Pump( () => studio.SynchronizationTask );
+            Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading == reading,
+                $"The restored viewport changed the reading: {reading} -> {studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}" );
+            Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position is { TextOffset: 5, BlockIndex: 15 },
+                $"An unmoved reading replaced the caret: peer={studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position}; {studio.GlobalStatus.Text}" );
             studio.CloseTestSession();
         } );
         Test( "Manual synchronization supports every PDF pair and leaves the excluded book editor untouched",
@@ -197,9 +217,7 @@ internal sealed partial class GuiSuite
                 var leader = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } && c.Children.OfType<SelectableTextBlock>().Any( t => t.Text?.StartsWith( "Paragraph 20:" ) == true || t.Inlines?.OfType<Run>().Any( r => r.Text?.StartsWith( "Paragraph 20:" ) == true ) == true ) );
                 var scroll = leader.GetVisualAncestors().OfType<ScrollViewer>().First();
                 scroll.Offset = new( 0, leader.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y + leader.Bounds.Height * .3 );
-                studio.UpdateLayout();
-                Dispatcher.UIThread.RunJobs();
-                Pump( () => studio.SynchronizationTask );
+                SettleSynchronization( studio );
                 var reading = studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Reading!;
                 var peer = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Reading;
                 Check( peer is not null && peer.Location.BlockIndex == reading.Location.BlockIndex && Math.Abs( peer.Fraction - reading.Fraction ) < .01, studio.GlobalStatus.Text! );

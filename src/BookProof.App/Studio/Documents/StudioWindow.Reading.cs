@@ -9,6 +9,9 @@ public sealed partial class StudioWindow
     /// <summary>Reading probes sit slightly below the top edge so a partly hidden first line is skipped.</summary>
     private const double ReadingProbeFraction = .1;
 
+    /// <summary>Readings of one anchor closer than this share of its height come from the same scroll position, differing only by rounding.</summary>
+    private const double UnmovedReadingFraction = 1e-6;
+
     private bool _restoringLocations, _focusRestoredDocument, _capturingWorkspaceReading;
     private readonly Dictionary<( BookSide Side, EditorView Renderer ), int> _pendingViewportReads = [];
     private readonly HashSet<BookSide> _bookRevealReads = [];
@@ -212,12 +215,29 @@ public sealed partial class StudioWindow
         PublishReading( reading, EditorView.Code );
     }
 
+    private ReadingPosition? LastRendererReading( BookSide side, EditorView renderer )
+    {
+        var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
+        if ( !resources.TryGetValue( side, out var path ) )
+            return null;
+        var view = State.ViewFor( side, path );
+        return renderer == EditorView.Code ? view.CodeReading : view.DesignReading;
+    }
+
+    private static bool SameViewportReading( ReadingPosition? previous, ReadingPosition current ) =>
+        previous is not null && previous.Location == current.Location && Math.Abs( previous.Fraction - current.Fraction ) < UnmovedReadingFraction;
+
+    /// <summary>
+    /// Records a renderer's viewport reading. Only a reading that moved navigates: layout passes and restored viewports raise
+    /// scroll events at an unchanged reading, and those must not replace a caret that locked synchronization follows.
+    /// </summary>
     private void PublishReading( ReadingPosition reading, EditorView renderer )
     {
         var side = reading.Location.Side;
         var active = ReadingInput( side ) == renderer;
+        var moved = !SameViewportReading( LastRendererReading( side, renderer ), reading );
         StoreRendererReading( reading, renderer, active );
-        if ( !active )
+        if ( !active || !moved )
             return;
         FollowSplitViewport( reading, renderer );
         NavigationChanged( side, true );

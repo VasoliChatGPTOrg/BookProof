@@ -41,8 +41,12 @@ with that descendant test-job evidence:
 `885164a`–`0f4e2c7`, `2e6ce4a`, `6949fbc`, `a22efc5` and `2c46c32`. `DraftPolicy` owns the
 pending-draft rules for corrections, transactions and Undo; `WorkProgress` reports and cancels
 long operations; `LargeBookBudgets`/`LargeWorkBudgets` hold the large-input budgets. #40
-(EPUB-04), #53 (THEME-06) and #209 (divider sync control) wait for the run that tests `c924c34`:
-every supplied icon is now placed and `ReservedIcons` is empty.
+(EPUB-04), #53 (THEME-06) and #209 (divider sync control) wait for a passing test job that
+contains `c924c34` and `509d4f9`: every supplied icon is now placed and `ReservedIcons` is empty.
+Runs 446–451 (including docs-only `55e9946`) failed only the locked caret synchronization
+regression: a scroll event at an unchanged reading switched synchronization from the caret to
+the viewport. `PublishReading` now navigates only when the reading moved. The Linux build
+runner has been offline since 2026-11-22, so this correction is untested.
 
 GitHub reports 188 of 196 design issues closed. Run 445 reconciles the owned
 results at checkpoint 181; the next checkpoint is 191.

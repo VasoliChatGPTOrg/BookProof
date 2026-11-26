@@ -46,6 +46,21 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>Second chapters in locked synchronization with the Revision Code editor that leads them.</summary>
+    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Leader ) OpenLockedSecondChapter()
+    {
+        var studio = OpenSecondChapterCode( "sync-locked" );
+        return ( studio, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] );
+    }
+
+    /// <summary>Lays out pending viewport changes, publishes their readings and waits for the synchronization they start.</summary>
+    private static void SettleSynchronization( StudioWindow studio )
+    {
+        studio.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
+        Pump( () => studio.SynchronizationTask );
+    }
+
     /// <summary>Selects text of the Design paragraph with <paramref name="id"/> in its display.</summary>
     private static EditableDesignParagraph SelectDesignText( StudioWindow studio, string id, int start, int end )
     {
