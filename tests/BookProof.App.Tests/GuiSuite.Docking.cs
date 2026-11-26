@@ -30,7 +30,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "toggle-panel:inspector" );
             studio.UpdateLayout();
             Check( !studio.InspectorHost.IsVisible && !Marked( "inspector" ) && dock.RegionFor( "inspector" ) == DockRegion.Right
-                && Avalonia.Automation.AutomationProperties.GetName( Toggle( "inspector" ) ).StartsWith( UiText.Show, StringComparison.Ordinal ),
+                && Avalonia.Automation.AutomationProperties.GetName( Toggle( "inspector" ) )?.StartsWith( UiText.Show, StringComparison.Ordinal ) == true,
                 "Hiding the Inspector did not unmark its toggle or lost its dock region" );
             Execute( studio, "toggle-panel:inspector" );
             studio.UpdateLayout();
