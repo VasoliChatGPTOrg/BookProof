@@ -69,9 +69,6 @@
   <data name="AnyText" xml:space="preserve">
     <value>Any text</value>
   </data>
-  <data name="AppAppearance" xml:space="preserve">
-    <value>App appearance: </value>
-  </data>
   <data name="Appearance" xml:space="preserve">
     <value>Appearance</value>
   </data>
@@ -1094,9 +1091,6 @@
   </data>
   <data name="HidePanelReopenFromView" xml:space="preserve">
     <value>Hide panel (reopen from View)</value>
-  </data>
-  <data name="HighContrast" xml:space="preserve">
-    <value>High contrast</value>
   </data>
   <data name="Highlight" xml:space="preserve">
     <value>Highlight</value>

@@ -163,6 +163,7 @@ public sealed partial class StudioWindow
                 ( UiText.DocumentViewPreferences, "document-view-preferences" ),
                 ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
                 ( UiText.ResetPaperAndZoom, "reset-document-view" ) ) ),
+        Group( UiText.Panels, PanelToggleControls() ),
         Group( UiText.Workspace,
             Cmd( "tool-docking", UiText.DockTools, "dock" ),
             Menu( UiText.Layouts,
@@ -170,7 +171,10 @@ public sealed partial class StudioWindow
                 ( UiText.Compare, "layout-compare" ),
                 ( UiText.PDF3Way, "layout-pdf" ),
                 ( UiText.SaveCurrentLayout, "layout-save" ),
-                ( UiText.ResetCurrentLayout, "layout-reset" ) ),
+                ( UiText.ResetCurrentLayout, "layout-reset" ),
+                ( UiText.AutomaticPanelLayout, "auto-panels" ),
+                ( UiText.ResizeSourceColumns, "focus-source-divider" ),
+                ( UiText.BalanceSourceColumns, "balance-source-columns" ) ),
             Cmd( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" ) ),
         Group( UiText.Appearance,
             Menu( UiText.Theme, ( UiText.Light, "theme-light" ), ( UiText.Dark, "theme-dark" ), ( UiText.System, "theme-system" ), ( UiText.DarkDocumentPaper, "paper-theme" ) ),
@@ -182,19 +186,6 @@ public sealed partial class StudioWindow
         ReplaceStyleGallery( BookStyles.Defaults );
         return _styleGalleryControl;
     }
-
-    private Menu PanelMenu() => Menu( UiText.Panels,
-        ( UiText.Changes, "focus-changes" ),
-        ( UiText.Book, "focus-book" ),
-        ( UiText.Inspector, "focus-inspector" ),
-        ( UiText.HideInspector, "hide-inspector" ),
-        ( UiText.Correction, "focus-correction" ),
-        ( UiText.Validation, "focus-validation" ),
-        ( UiText.FindInEPUB, "focus-find" ),
-        ( UiText.PDFAlignment, "focus-pdf-alignment" ),
-        ( UiText.ResizeSourceColumns, "focus-source-divider" ),
-        ( UiText.BalanceSourceColumns, "balance-source-columns" ),
-        ( UiText.AutomaticPanelLayout, "auto-panels" ) );
 
     private Button IconCommand( string id, string label, string icon, string surface = "studio-icon-command" )
     {
@@ -238,26 +229,20 @@ public sealed partial class StudioWindow
 
     private void SelectRibbonTab( StudioRibbonTab tab ) => SelectTab( Ribbon, tab );
 
-    private Control RibbonTab( StudioRibbonTab tab, string name, params Control[] groups )
+    private static TabItem RibbonTab( StudioRibbonTab tab, string name, params Control[] groups )
     {
-        var content = new Grid
-        {
-            ColumnDefinitions = new( "*,Auto" )
-        };
         var strip = Row( groups );
         strip.Classes.Add( "studio-ribbon-groups" );
-        content.Children.Add( new ScrollViewer
-        {
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Content = strip
-        } );
-        Place( content, PanelMenu(), 0, 1 );
         return new TabItem
         {
             Header = name,
             Tag = tab,
-            Content = content
+            Content = new ScrollViewer
+            {
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                Content = strip
+            }
         };
     }
 

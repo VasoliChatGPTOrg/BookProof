@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
                 StudioAppearance.Show( AppearancePreference.System, platform );
                 Dispatcher.UIThread.RunJobs();
                 var variant = StudioThemes.Variant( AppearancePreference.System, platform );
-                Check( StudioAppearance.Current == AppearancePreference.System && studio.ActualThemeVariant == variant && studio.AppearanceStatus.Text == UiText.HighContrast,
+                Check( StudioAppearance.Current == AppearancePreference.System && studio.ActualThemeVariant == variant && StudioThemes.IsHighContrast( studio.ActualThemeVariant ),
                     $"{variant.Key} was not shown for System" );
                 foreach ( var mode in new[] { "mode-edit", "mode-compare" } )
                 {
@@ -80,10 +80,9 @@ internal sealed partial class GuiSuite
                 Dispatcher.UIThread.RunJobs();
                 Check( Application.Current!.RequestedThemeVariant == expected && StudioAppearance.Current == preference,
                     $"{preference} did not follow the OS to {expected.Key}" );
-                Check( studio.AppearanceStatus.Text == ( StudioThemes.IsHighContrast( studio.ActualThemeVariant ) ? UiText.HighContrast : StudioThemes.IsDark( studio.ActualThemeVariant ) ? UiText.Dark : UiText.Light ) );
             }
             StudioAppearance.Show( AppearancePreference.Light );
-            Check( studio.ActualThemeVariant == ThemeVariant.Light && studio.AppearanceStatus.Text == UiText.Light );
+            Check( studio.ActualThemeVariant == ThemeVariant.Light );
             studio.CloseTestSession();
         } );
 

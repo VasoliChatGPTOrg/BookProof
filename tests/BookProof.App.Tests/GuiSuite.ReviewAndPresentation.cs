@@ -243,38 +243,28 @@ internal sealed partial class GuiSuite
             editor.CaretOffset = 18;
             var draft = buffer.Draft;
             var version = studio.Session.ChangeVersion;
-            studio.Width = 1220;
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
+            ResizeStudio( studio, 1220 );
             Check( studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && studio.DocumentHost.Bounds.Width > 900 );
-            studio.Width = 980;
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
+            ResizeStudio( studio, 980 );
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && studio.DocumentHost.Bounds.Width > 950 );
             Check( studio.Body.ColumnDefinitions[ 1 ].Width.Value == 0 && studio.Body.ColumnDefinitions[ 3 ].Width.Value == 0 );
             Check( ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && editor.SelectionLength == 8 && editor.CaretOffset == 18 && buffer.Draft == draft && studio.Session.ChangeVersion == version );
-            studio.Width = 1480;
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
+            ResizeStudio( studio, 1480 );
             Check( studio.LeftHost.IsVisible && studio.InspectorHost.IsVisible && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 286 && studio.Body.ColumnDefinitions[ 4 ].Width.Value == 230 );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) && buffer.Modified );
             studio.CloseTestSession();
         } );
-        Test( "Responsive workspace panels remain reachable from menus and retain explicit visibility in the project",
+        Test( "Responsive workspace panels remain reachable from the View ribbon and retain explicit visibility in the project",
             () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
-            studio.Width = 980;
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
+            ResizeStudio( studio, 980 );
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible );
-            studio.Commands[ "focus-book" ].OfType<MenuItem>().First().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
+            ClickCommandButton( studio, "toggle-panel:book" );
             Check( studio.LeftHost.IsVisible && studio.State.NavigatorPinned && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
             var path = Path.Combine( temp, "responsive-panels.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
-            studio.Commands[ "focus-inspector" ].OfType<MenuItem>().First().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
+            ClickCommandButton( studio, "toggle-panel:inspector" );
             Check( studio.InspectorHost.IsVisible && studio.State.InspectorPinned );
             studio.Commands[ "auto-panels" ].OfType<MenuItem>().First().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
@@ -292,9 +282,7 @@ internal sealed partial class GuiSuite
             var studio = StartupDemo();
             Execute( studio, "three-way" );
             var pdf = studio.Session.Project.PdfContent;
-            studio.Width = 980;
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
+            ResizeStudio( studio, 980 );
             var sources = ( Grid ) studio.EditorHost.Content!;
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && sources.ColumnDefinitions.Count == 5 );
             Check( new[] { 0, 2, 4 }.All( i => sources.ColumnDefinitions[ i ].ActualWidth > 300 ) );
@@ -405,8 +393,7 @@ internal sealed partial class GuiSuite
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "live-three-way.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
             }
             var currentPage = studio.Session.Project.PdfPage;
-            studio.Commands[ "pdf-zoom-in" ].OfType<Button>().Single().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
+            ClickCommandButton( studio, "pdf-zoom-in" );
             Check( studio.Session.Project.PdfPage == currentPage && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
             studio.ActivatePdfSource();
             var editor = studio.State.Editor;
@@ -661,7 +648,7 @@ internal sealed partial class GuiSuite
             var canUndo = studio.Session.CanUndo;
             Execute( studio, "theme-dark" );
             studio.UpdateLayout();
-            Check( Find<TextBlock>( studio, "StudioAppearanceStatus" ).Text == "Dark" );
+            Check( StudioThemes.IsDark( studio.ActualThemeVariant ) && studio.FindControl<TextBlock>( "StudioAppearanceStatus" ) is null );
             Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().Paper! ).Color == Avalonia.Media.Colors.White );
             Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 ).Foreground! ).Color == Avalonia.Media.Color.Parse( "#334455" ) );
             Capture( "dark-light-paper.png" );

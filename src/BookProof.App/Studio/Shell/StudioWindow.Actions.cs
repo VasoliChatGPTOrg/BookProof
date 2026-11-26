@@ -28,7 +28,6 @@ public sealed partial class StudioWindow
         ObserveFileSession();
         _inputGate.Changed += UpdateFileCommands;
         Appearance.Load();
-        UpdateAppearanceStatus();
         foreach ( var ( id, controls ) in Commands )
         {
             foreach ( var control in controls )

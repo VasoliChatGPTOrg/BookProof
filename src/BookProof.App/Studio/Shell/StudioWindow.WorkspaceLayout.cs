@@ -57,6 +57,10 @@ public sealed partial class StudioWindow
         ToolDock.Show( InspectorPane, false );
         ToolDock.Show( WorkspaceTabs.PaneId( _lastBottomTool ), false );
         ToolDock.LayoutChanged += UpdateDockRegions;
+        foreach ( var region in new[] { _navigatorControl, right, _toolTabsControl } )
+        {
+            region.SelectionChanged += ( _, _ ) => UpdatePanelToggles();
+        }
         ToolDock.LayoutChanging += BeginDockReadingScope;
         ToolDock.LayoutMutationCompleted += EndDockReadingScope;
         ToolDock.PinChanged += ( id, _ ) => RememberDockPins( id );
@@ -621,6 +625,7 @@ public sealed partial class StudioWindow
         ConstrainPanelWidths( width, hideNavigator, hideInspector );
         ApplyPanel( LeftHost, 0, 1, hideNavigator, ref _navigatorPanelWidth );
         ApplyPanel( InspectorHost, 4, 3, hideInspector, ref _inspectorPanelWidth );
+        UpdatePanelToggles();
     }
 
     private void ConstrainPanelWidths( double width, bool hideNavigator, bool hideInspector )
@@ -693,7 +698,6 @@ public sealed partial class StudioWindow
         {
             var theme = id == "theme-light" ? AppearancePreference.Light : id == "theme-dark" ? AppearancePreference.Dark : AppearancePreference.System;
             Appearance.Choose( theme );
-            UpdateAppearanceStatus();
             GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
         } );
         RegisterInterfaceLanguageCommands();
@@ -785,6 +789,7 @@ public sealed partial class StudioWindow
         },
             () => ToolDock is null || _closingDocument ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
         _commandRouter.RegisterPrefix( FocusPanelPrefix, id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
+        RegisterPanelToggleCommands();
     }
 
     private bool HasActiveBookTab => State.Mode == WorkMode.Edit && !_pdfFocused && State.ActivePath is not null;

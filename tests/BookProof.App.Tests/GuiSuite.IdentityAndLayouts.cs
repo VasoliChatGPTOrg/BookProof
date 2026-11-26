@@ -476,9 +476,7 @@ internal sealed partial class GuiSuite
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
-                studio.Width = 980;
-                Dispatcher.UIThread.RunJobs();
-                studio.UpdateLayout();
+                ResizeStudio( studio, 980 );
                 // Roles such as Draft are shorter than Read-only, so the check compares each role with its own text width.
                 foreach ( var role in studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where( item => item.Classes.Contains( "studio-source-role" ) ) )
                 {
@@ -570,9 +568,7 @@ internal sealed partial class GuiSuite
             source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( source.SelectionStart == 15 && source.SelectionLength == 5, "Code selection changed across layout presets" );
             Check( buffer.Draft == draft && buffer.Modified && sibling.Draft == "<invalid" && sibling.Modified && Preserved( original, bytes ) && studio.Session.ChangeVersion == version + 1, "Layout applied or changed book drafts" );
-            studio.Width = 980;
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
+            ResizeStudio( studio, 980 );
             Check( studio.Body.ColumnDefinitions[ 0 ].Width.Value + studio.Body.ColumnDefinitions[ 4 ].Width.Value <= 478.01 && studio.EditorHost.Bounds.Width >= 470, "Pinned panels starved the editor" );
             studio.CloseTestSession();
         } );

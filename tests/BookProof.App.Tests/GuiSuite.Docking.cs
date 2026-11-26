@@ -14,6 +14,40 @@ internal sealed partial class GuiSuite
             Rect?[] headers = [ new Rect( 0, 0, 100, 20 ), null, new Rect( 200, 0, 100, 20 ) ];
             Check( DockDropTargets.InsertionIndex( 10, headers ) == 0 && DockDropTargets.InsertionIndex( 60, headers ) == 2 && DockDropTargets.InsertionIndex( 260, headers ) == 3 );
         } );
+        Test( "View panel toggles follow each panel's visibility, hide visible panels where they are docked and show hidden ones",
+            () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            ResizeStudio( studio, 1480 );
+            var dock = studio.ToolDock!;
+            Button Toggle( string pane ) => studio.Commands[ "toggle-panel:" + pane ].OfType<Button>().Single();
+            bool Marked( string pane ) => Toggle( pane ).Classes.Contains( "studio-panel-shown" );
+            Check( !studio.Commands.ContainsKey( "focus-changes" ) && studio.FindControl<TextBlock>( "StudioAppearanceStatus" ) is null,
+                "The Panels drop-down or the theme name remained in the workspace chrome" );
+            Check( studio.InspectorHost.IsVisible && Marked( "inspector" ) && Marked( dock.SelectedId( DockRegion.Left )! ),
+                "Visible panels were not marked in the View ribbon" );
+
+            Execute( studio, "toggle-panel:inspector" );
+            studio.UpdateLayout();
+            Check( !studio.InspectorHost.IsVisible && !Marked( "inspector" ) && dock.RegionFor( "inspector" ) == DockRegion.Right
+                && Avalonia.Automation.AutomationProperties.GetName( Toggle( "inspector" ) ).StartsWith( UiText.Show, StringComparison.Ordinal ),
+                "Hiding the Inspector did not unmark its toggle or lost its dock region" );
+            Execute( studio, "toggle-panel:inspector" );
+            studio.UpdateLayout();
+            Check( studio.InspectorHost.IsVisible && Marked( "inspector" ) && dock.RegionFor( "inspector" ) == DockRegion.Right, "The Inspector toggle did not show it again" );
+
+            var behind = new[] { "book", "changes" }.Single( pane => dock.SelectedId( DockRegion.Left ) != pane );
+            var front = behind == "book" ? "changes" : "book";
+            Execute( studio, "toggle-panel:" + behind );
+            Check( dock.SelectedId( DockRegion.Left ) == behind && Marked( behind ) && !Marked( front ), "A panel behind another tab was not brought forward" );
+
+            Execute( studio, "toggle-panel:validation" );
+            Pump( studio.ChangeToolDockAsync( "float", "validation" ) );
+            Check( dock.IsFloating( "validation" ) && Marked( "validation" ), "A floating panel was not marked as visible" );
+            Execute( studio, "toggle-panel:validation" );
+            Check( dock.IsHidden( "validation" ) && !Marked( "validation" ), "The toggle did not hide the floating panel" );
+            studio.CloseTestSession();
+        } );
         Test( "Inspector content renders in the single pane dock before and after redocking",
             () =>
         {

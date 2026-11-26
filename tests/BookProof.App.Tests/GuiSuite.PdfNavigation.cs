@@ -552,13 +552,10 @@ internal sealed partial class GuiSuite
             Execute( studio, "focus-inspector" );
             studio.UpdateLayout();
             Check( studio.InspectorHost.IsVisible );
-            studio.Commands[ "hide-inspector" ].OfType<Button>().Single().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
+            ClickCommandButton( studio, "hide-inspector" );
             studio.UpdateLayout();
             Check( !studio.InspectorHost.IsVisible && studio.State.InspectorHidden && ReferenceEquals( columns, studio.EditorHost.Content ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
-            studio.Width = 980;
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
+            ResizeStudio( studio, 980 );
             Check( columns.ColumnDefinitions.Where( ( _, i ) => i % 2 == 0 ).All( c => c.ActualWidth >= 179 ) && !studio.LeftHost.IsVisible );
             Check( buffer.Modified && buffer.Draft == draft && source.SelectionLength == 7 && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && original.SequenceEqual( studio.Session.Project.Before.OriginalContent ) );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )

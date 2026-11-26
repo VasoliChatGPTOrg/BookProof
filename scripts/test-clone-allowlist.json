@@ -1426,16 +1426,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 43,
-    "code": ") ; studio . Commands [ L ] . OfType < MenuItem > ( ) . First ( ) . RaiseEvent ( new RoutedEventArgs ( MenuItem . ClickEvent ) ) ; Dispatcher . UIThread . RunJobs ( ) ; Check ( studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 43,
-    "code": ") ; studio . Commands [ L ] . OfType < MenuItem > ( ) . First ( ) . RaiseEvent ( new RoutedEventArgs ( MenuItem . ClickEvent ) ) ; Dispatcher . UIThread . RunJobs ( ) ; Check ( studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
     "tokens": 83,
     "code": "&& ! studio . Session . HasDrafts ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
   },

@@ -46,6 +46,21 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>Resizes the workspace window and lays out the responsive panels for the new width.</summary>
+    private static void ResizeStudio( StudioWindow studio, double width )
+    {
+        studio.Width = width;
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+    }
+
+    /// <summary>Clicks the single button of a command, as a pointer would, and runs the work it queues.</summary>
+    private static void ClickCommandButton( StudioWindow studio, string id )
+    {
+        studio.Commands[ id ].OfType<Button>().Single().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Dispatcher.UIThread.RunJobs();
+    }
+
     /// <summary>Second chapters in locked synchronization with the Revision Code editor that leads them.</summary>
     private ( StudioWindow Studio, AvaloniaEdit.TextEditor Leader ) OpenLockedSecondChapter()
     {

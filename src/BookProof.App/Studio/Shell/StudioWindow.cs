@@ -41,7 +41,7 @@ public sealed partial class StudioWindow : Window
     internal ContentControl LeftHost = null!, DocumentHost = null!, InspectorHost = null!, BottomHost = null!, EditorHost = null!;
     internal TabControl DocumentTabs = null!;
     internal TabControl Ribbon = null!;
-    internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!, AppearanceStatus = null!;
+    internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!;
 
     /// <summary>The live region for save, validation and change-selection results; status lines never announce.</summary>
     internal StatusAnnouncer Announcer { get; } = new();
@@ -147,8 +147,6 @@ public sealed partial class StudioWindow : Window
         Place( Shell, Body, 2 );
         Place( Shell, BuildGlobalStatus(), 3 );
         Content = Shell;
-        ActualThemeVariantChanged += ( _, _ ) => UpdateAppearanceStatus();
-        UpdateAppearanceStatus();
         SizeChanged += ( _, _ ) => ApplyResponsiveWorkspace();
         ApplyResponsiveWorkspace();
         if ( !Mockup )
@@ -216,16 +214,10 @@ public sealed partial class StudioWindow : Window
         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
         Place( status,
-            Row( WorkStatus(), localProcessing, Text( "│", "muted" ), PositionStatus, AppearanceStatus = Named( "StudioAppearanceStatus", Text( UiText.Light ) ), Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
+            Row( WorkStatus(), localProcessing, Text( "│", "muted" ), PositionStatus, Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
             0,
             1 );
         return status;
-    }
-
-    private void UpdateAppearanceStatus()
-    {
-        AppearanceStatus.Text = StudioThemes.IsHighContrast( ActualThemeVariant ) ? UiText.HighContrast : StudioThemes.IsDark( ActualThemeVariant ) ? UiText.Dark : UiText.Light;
-        ToolTip.SetTip( AppearanceStatus, UiText.AppAppearance + UiText.Caption( StudioAppearance.Current ) );
     }
 
     private Control BuildTitle()

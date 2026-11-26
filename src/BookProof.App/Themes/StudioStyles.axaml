@@ -342,7 +342,7 @@
   <Style Selector="edit|TextEditor:disabled">
     <Setter Property="Opacity" Value="0.55" />
   </Style>
-  <Style Selector="Window.studio Button.studio-editor-active">
+  <Style Selector="Window.studio Button.studio-editor-active, Window.studio Button.studio-panel-shown">
     <Setter Property="BorderThickness" Value="0,0,0,1" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="FontWeight" Value="SemiBold" />
@@ -506,7 +506,7 @@
   <Style Selector="Window.studio Button.studio-danger-command Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-editor-active Path.studio-icon">
+  <Style Selector="Window.studio Button.studio-editor-active Path.studio-icon, Window.studio Button.studio-panel-shown Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}" />
   </Style>
   <Style Selector="Window.studio Button:disabled Path.studio-icon">
