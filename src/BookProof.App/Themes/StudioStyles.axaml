@@ -574,6 +574,11 @@
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
+  <!-- The primary command keeps its primary surface while hovered or pressed, where its ink is designed to stay readable. -->
+  <Style Selector="Window.studio Button.studio-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Window.studio Button.studio-primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
+  </Style>
   <!-- Tooltips open in their own popup, outside the window, and use the interface surface and ink. -->
   <Style Selector="ToolTip">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />

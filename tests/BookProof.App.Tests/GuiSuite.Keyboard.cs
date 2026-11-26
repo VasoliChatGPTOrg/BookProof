@@ -48,7 +48,10 @@ internal sealed partial class GuiSuite
 
             var order = visited.Select( entry => entry.Region ).Where( region => region >= 0 ).ToArray();
             var reached = order.Distinct().Select( index => regions[ index ].Name ).ToArray();
-            Check( ReferenceEquals( Focused(), first ), $"Tab did not return to the first control within {MaximumTabStops} stops" );
+            string StopName( ( int Region, Control Control ) entry ) => $"{( entry.Region >= 0 ? regions[ entry.Region ].Name : "outside" )}:{entry.Control.Name ?? entry.Control.GetType().Name}";
+            Check( ReferenceEquals( Focused(), first ),
+                $"Tab did not return to the first control within {MaximumTabStops} stops; first {StopName( ( Region( ( Control ) first! ), ( Control ) first! ) )}, last stops "
+                + string.Join( " → ", visited.TakeLast( 40 ).Select( StopName ) ) );
             var required = regions.Select( region => region.Name ).ToArray();
             Check( required.All( reached.Contains ), "Tab never reached: " + string.Join( ", ", required.Except( reached ) ) );
             Check( order.Zip( order.Skip( 1 ) ).All( pair => pair.First <= pair.Second ),
