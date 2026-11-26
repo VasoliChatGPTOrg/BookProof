@@ -80,6 +80,48 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        Test( "Repeated recovered errors share one counted error report while distinct and fatal errors keep their own",
+            () =>
+        {
+            const string origin = "Workspace operation: Repeated fixture";
+            using var reports = new CommandFailureReports( Path.Combine( temp, "repeated-errors" ) );
+            static Exception Thrown( string message )
+            {
+                try
+                {
+                    throw new InvalidOperationException( message );
+                }
+                catch ( InvalidOperationException error )
+                {
+                    return error;
+                }
+            }
+
+            var first = Thrown( "Repeated fixture failure" );
+            var path = reports.Record( first, origin );
+            Check( path is not null && reports.Record( first, origin ) == path, "Reporting one exception again did not reuse its report" );
+            for ( var occurrence = 2; occurrence <= 300; occurrence ++ )
+            {
+                Check( reports.Record( Thrown( "Repeated fixture failure" ), origin ) == path, "A repeated recovered error wrote another report" );
+            }
+
+            var distinct = reports.Record( Thrown( "Different fixture failure" ), origin );
+            Check( distinct is not null && distinct != path, "A distinct recovered error was merged into another report" );
+            CrashReporting.WriteRepeatedErrors();
+            var folder = Path.GetDirectoryName( path )!;
+            var text = File.ReadAllText( path! );
+            Check( Directory.GetFiles( folder, "BookProof-error-*.txt" ).Length == 2 && Directory.GetFiles( folder, "BookProof-crash-*.txt" ).Length == 0,
+                "Recovered errors were not grouped into one error report per failure" );
+            Check( text.StartsWith( "BookProof error report", StringComparison.Ordinal ) && text.Contains( "Occurrences: 300", StringComparison.Ordinal )
+                && text.Contains( "Process terminating: False", StringComparison.Ordinal ) && text.Contains( first.ToString(), StringComparison.Ordinal ),
+                "The grouped report lost its count, recovered state or complete stack" );
+
+            var fatal = CrashReporting.Record( first, origin, true );
+            Check( fatal is not null && fatal != path && Path.GetFileName( fatal ).StartsWith( "BookProof-crash-", StringComparison.Ordinal )
+                && File.ReadAllText( fatal ).Contains( "Process terminating: True", StringComparison.Ordinal ) && CrashReporting.Record( first, origin, true ) == fatal,
+                "A terminating failure did not keep its own crash report" );
+        } );
+
         Test( "Canceled commands preserve status books and command availability without reporting failure",
             () =>
         {

@@ -102,7 +102,8 @@ internal static class CrashReportChecks
             process.Kill( true );
             throw new TimeoutException( "Crash probe timed out: " + scenario );
         }
-        var files = Directory.GetFiles( blockedPrimary ? fallback : primary, "BookProof-crash-*.txt" );
+        // A faulted task the application survives is a recovered error, not a crash.
+        var files = Directory.GetFiles( blockedPrimary ? fallback : primary, scenario == "task" ? "BookProof-error-*.txt" : "BookProof-crash-*.txt" );
         if ( files.Length != 1 )
         {
             throw new Exception( $"Expected one crash report for {scenario}; got {files.Length}. {error.GetAwaiter().GetResult()}" );

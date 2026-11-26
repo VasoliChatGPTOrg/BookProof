@@ -82,7 +82,7 @@ def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> 
                "Run ./BookProof.sh on an X11/XWayland desktop (glibc, fontconfig and X11 libraries required).\n")
             + "This build opens the new workspace UI by default; no preview flag is required.\n"
             + "Use --demo to load the included samples. See README.md for editing and workspace controls.\n"
-            + "After a managed crash, look for BookProof-crash-*.txt beside the application. If this folder is not writable, reports use the local BookProof/CrashReports data folder.\n",
+            + "After a managed crash, look for BookProof-crash-*.txt beside the application; errors BookProof recovered from are counted in BookProof-error-*.txt. If this folder is not writable, reports use the local BookProof/CrashReports data folder.\n",
             encoding="utf-8")
         if archive_path.suffix == ".gz":
             with tarfile.open(archive_path, "w:gz") as archive:
