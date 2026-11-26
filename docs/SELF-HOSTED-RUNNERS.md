@@ -72,9 +72,10 @@ with the chosen password, wait for `/srv/runner-setup/READY`, then run:
 Obtain a **separate fresh token for each OS** from repository Settings → Actions →
 Runners → New self-hosted runner. Paste just the registration token into the guest's
 prompt. Do not paste a PAT. Registration installs autostart guest services. The
-Windows service uses NETWORK SERVICE; Linux runs as runner. Expected custom labels
-are `bookproof-windows` and `bookproof-linux`; default self-hosted/OS/X64 labels
-are retained. Verify both runners show Idle before enabling their workflow mode.
+Windows service uses NETWORK SERVICE; Linux runs as runner. The guests receive the
+custom labels `bookproof-windows` and `bookproof-linux` and keep the default
+self-hosted/OS/X64 labels. Linux jobs require `bookproof-linux`; Windows jobs require
+only the default labels. Verify both runners show Idle before enabling their workflow mode.
 
 Guest setup logs: `C:\RunnerSetup\setup.log` and
 `/var/log/bookproof-runner-setup.log`. Failed preparation does not create READY.
@@ -91,8 +92,10 @@ Secrets and variables → Actions → Variables to restore hosted runner selecti
 removing the variable returns to the guests.
 
 In this mode prepare/tests and Linux/macOS cross-publishes use the Linux VM. Windows
-publishes and x64/x86 executable checks use the Windows VM. Preinstalled guest
-.NET/Python replace hosted setup actions. Only trusted main/tag runs are eligible;
+publishes and x64/x86 executable checks run on any self-hosted Windows X64 runner
+available to the repository: the Windows VM or the organization runner `BP-WIN-RUNNER`
+that replaces it while the VM is offline. Such a runner needs the guest's preinstalled
+.NET SDKs, Python and PowerShell 7, which replace hosted setup actions. Only trusted main/tag runs are eligible;
 pull requests and arbitrary branch pushes do not execute on personal VMs.
 One active workflow still finishes while the newest pending run batches pushes.
 
