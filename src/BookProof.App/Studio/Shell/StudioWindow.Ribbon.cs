@@ -33,6 +33,12 @@ public sealed partial class StudioWindow
             ( "PART_RibbonDocument", RibbonDocumentTitle() ),
             ( "PART_RibbonActions", RibbonActions() ) ];
         Ribbon.TemplateApplied += ( _, e ) => PlaceRibbonChrome( e.NameScope, chrome );
+        // An items control remembers its last focused descendant as the place where Tab enters it again; Tab would then skip
+        // the ribbon tabs, the window chrome and every command before that one. Tab always enters at the selected ribbon tab.
+        Ribbon.AddHandler( GotFocusEvent,
+            ( _, _ ) => KeyboardNavigation.SetTabOnceActiveElement( Ribbon, Ribbon.ContainerFromIndex( Ribbon.SelectedIndex ) ),
+            RoutingStrategies.Bubble,
+            true );
         SelectRibbonTab( State.RibbonTab );
         SetRibbonCollapsed( State.RibbonCollapsed );
         return Ribbon;
