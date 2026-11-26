@@ -116,8 +116,7 @@ public sealed partial class StudioWindow : Window
         {
             RowDefinitions = StudioLayout.Rows( "Shell.Rows" )
         };
-        Shell.Children.Add( BuildTitle() );
-        Place( Shell, BuildRibbon(), 1 );
+        Shell.Children.Add( BuildRibbon() );
         Body = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns" ),
@@ -144,8 +143,8 @@ public sealed partial class StudioWindow : Window
         Place( Body, DocumentHost, 0, 2 );
         Place( Body, Splitter(), 0, 3 );
         Place( Body, InspectorHost, 0, 4 );
-        Place( Shell, Body, 2 );
-        Place( Shell, BuildGlobalStatus(), 3 );
+        Place( Shell, Body, 1 );
+        Place( Shell, BuildGlobalStatus(), 2 );
         Content = Shell;
         SizeChanged += ( _, _ ) => ApplyResponsiveWorkspace();
         ApplyResponsiveWorkspace();
@@ -244,25 +243,28 @@ public sealed partial class StudioWindow : Window
         return document;
     }
 
-    private Control BuildTitle()
+    /// <summary>The application mark and name lead the ribbon's tab row; the name gives way to the tabs in narrow windows.</summary>
+    private StackPanel RibbonIdentity()
     {
-        var header = new Grid
+        _applicationName = Text( UiText.ApplicationName, "brand" );
+        var identity = Row( Named( "StudioBrandMark", BrandMark.Create() ), _applicationName );
+        identity.Classes.Add( "studio-ribbon-identity" );
+        return identity;
+    }
+
+    /// <summary>After the ribbon tabs, the book title shortens as the row narrows and keeps its save state beside it.</summary>
+    private Grid RibbonDocumentTitle()
+    {
+        var title = new Grid
         {
-            ColumnDefinitions = new( "Auto,*,Auto,Auto" ),
+            ColumnDefinitions = new( "*,Auto" ),
             Classes = { "studio-title-bar" }
         };
-        var logo = Named( "StudioBrandMark", BrandMark.Create() );
         ProjectLabel = Named( "StudioProjectTitle", ChromeText( Mockup ? Preview.Title : UiText.StartOpenBook ) );
         SaveLabel = Named( "StudioSaveState", Text( Mockup ? UiText.Preview : UiText.Saved, "muted" ) );
-        header.Children.Add( Row( logo, Text( UiText.ApplicationName, "brand" ), Text( "│", "muted" ) ) );
-        Place( header, ProjectLabel, 0, 1 );
-        Place( header, SaveLabel, 0, 2 );
-        var search = OutlineCommand( "command-search", UiText.SearchCommands, "search" );
-        search.Classes.Add( "studio-command-search" );
-        search.HorizontalContentAlignment = HorizontalAlignment.Left;
-        ToolTip.SetTip( search, UiText.Format( UiText.SearchCommandsWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );
-        Place( header, Row( search, SettingsCommand() ), 0, 3 );
-        return header;
+        title.Children.Add( ProjectLabel );
+        Place( title, SaveLabel, 0, 1 );
+        return title;
     }
 
     private Control BuildNavigation()

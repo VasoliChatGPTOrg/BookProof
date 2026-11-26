@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -10,6 +11,8 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private ContentControl _styleGalleryControl = null!;
+    private TextBlock _applicationName = null!;
+    private Button _commandSearch = null!;
 
     private Control BuildRibbon()
     {
@@ -25,31 +28,56 @@ public sealed partial class StudioWindow
             Ribbon.Items.Add( tab );
         }
 
-        var host = new Grid
-        {
-            Children = { Ribbon, RibbonQuickActions() }
-        };
+        ( string Part, Control Content )[] chrome = [
+            ( "PART_RibbonIdentity", RibbonIdentity() ),
+            ( "PART_RibbonDocument", RibbonDocumentTitle() ),
+            ( "PART_RibbonActions", RibbonActions() ) ];
+        Ribbon.TemplateApplied += ( _, e ) => PlaceRibbonChrome( e.NameScope, chrome );
         SelectRibbonTab( State.RibbonTab );
         SetRibbonCollapsed( State.RibbonCollapsed );
-        return host;
+        return Ribbon;
     }
 
-    /// <summary>Collapse, Save and Export stay reachable beside every ribbon tab.</summary>
-    private StackPanel RibbonQuickActions()
+    /// <summary>
+    /// The ribbon's tab row carries the window's chrome: the application identity before the tabs, then the book title and save
+    /// state, then the command actions. A re-applied template takes the same controls from the presenters of the previous one.
+    /// </summary>
+    private static void PlaceRibbonChrome( INameScope parts, IEnumerable<( string Part, Control Content )> chrome )
     {
+        foreach ( var ( part, content ) in chrome )
+        {
+            if ( content.Parent is ContentPresenter previous )
+            {
+                previous.Content = null;
+            }
+
+            if ( parts.Find<ContentPresenter>( part ) is { } presenter )
+            {
+                presenter.Content = content;
+            }
+        }
+    }
+
+    /// <summary>Command search, settings, ribbon collapse, Save and Export stay reachable at the end of the tab row.</summary>
+    private StackPanel RibbonActions()
+    {
+        var search = _commandSearch = OutlineCommand( "command-search", UiText.SearchCommands, "search" );
+        search.Classes.Add( "studio-command-search" );
+        search.HorizontalContentAlignment = HorizontalAlignment.Left;
+        ToolTip.SetTip( search, UiText.Format( UiText.SearchCommandsWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );
         var collapse = IconCommand( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" );
         collapse.Classes.Add( "studio-ribbon-toggle" );
         return new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Classes = { "studio-ribbon-quick-actions" },
-            HorizontalAlignment = HorizontalAlignment.Right,
-            VerticalAlignment = VerticalAlignment.Top,
             Children =
             {
+                search,
+                SettingsCommand(),
                 collapse,
-                OutlineCommand( "save", UiText.Save, "save" ),
-                Cmd( "export", UiText.ExportEPUB, "export-epub", true )
+                IconCommand( "save", UiText.Save, "save" ),
+                IconCommand( "export", UiText.ExportEPUB, "export-epub" )
             }
         };
     }

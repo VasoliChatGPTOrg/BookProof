@@ -413,7 +413,12 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Grid RowDefinitions="Auto,Auto">
-          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="{DynamicResource Studio.Layout.Ribbon.HeaderMargin}" />
+          <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+            <ContentPresenter Name="PART_RibbonIdentity" VerticalAlignment="Center" />
+            <ItemsPresenter Grid.Column="1" Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="{DynamicResource Studio.Layout.Ribbon.HeaderMargin}" />
+            <ContentPresenter Grid.Column="2" Name="PART_RibbonDocument" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Column="3" Name="PART_RibbonActions" VerticalAlignment="Center" />
+          </Grid>
           <Border Grid.Row="1" Background="{DynamicResource Studio.Source}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="1" CornerRadius="6" Margin="2,0,2,6" Padding="2,4">
             <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
           </Border>

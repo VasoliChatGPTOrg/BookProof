@@ -151,6 +151,11 @@ internal sealed partial class GuiSuite
                     Check( studio.ProjectLabel.Text == title && studio.ProjectLabel.Bounds.Width > 20 && studio.ProjectLabel.Bounds.Width < studio.Bounds.Width - 450 && Bounds( studio.ProjectLabel ).Right <= Bounds( studio.SaveLabel ).X + .1 && Bounds( studio.SaveLabel ).Right <= Bounds( search ).X + .1 && Bounds( search ).Right <= studio.Bounds.Width,
                         $"Title/search overlap at {theme} {width}" );
                     Check( ToolTip.GetTip( studio.ProjectLabel ) as string == title && Avalonia.Automation.AutomationProperties.GetName( studio.ProjectLabel ) == title );
+                    var ribbonTabs = studio.Ribbon.Items.OfType<TabItem>().Select( Bounds ).ToArray();
+                    Check( ribbonTabs.All( header => header.Y < Bounds( search ).Bottom && header.Bottom > Bounds( search ).Y ) && ribbonTabs.Max( header => header.Right ) <= Bounds( studio.ProjectLabel ).X + .1,
+                        $"The ribbon tabs left the title and search row at {theme} {width}" );
+                    Check( !studio.LeftHost.IsVisible || Math.Abs( Bounds( studio.LeftHost ).Y - Bounds( studio.DocumentTabs ).Y ) < 1,
+                        $"An empty strip remained above the side panels at {theme} {width}" );
                     var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation location && location.Path == path );
                     Check( tab.Bounds.Width <= 230.1 && tab.Header is TextBlock tabLabel && tabLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( tab ) as string == "Revision · " + path && Avalonia.Automation.AutomationProperties.GetName( tab ) == "Revision · " + path );
                     studio.GlobalStatus.Text = title + path;
