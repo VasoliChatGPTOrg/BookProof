@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
         var choices = new ComboBox
         {
             ItemsSource = styles,
-            VerticalAlignment = VerticalAlignment.Center,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
             ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<NamedStyle>( ( style, _ ) =>
                 style is null ? new TextBlock() : Row( StyleSpecimenText( style ), Text( BookStyles.DisplayName( style ) ) ) ),
             SelectedItem = styles.FirstOrDefault( s => s.Id == _selectedStyleId ),

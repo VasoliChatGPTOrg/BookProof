@@ -69,7 +69,7 @@ internal sealed class CommandPaletteWindow : StudioDialog
         StudioControls.Place( root, _hint, 3 );
         Content = root;
         Query.TextChanged += ( _, _ ) => Refresh();
-        KeyDown += ( _, e ) => OnKeyDown( e );
+        KeyDown += ( _, e ) => HandleKeyDown( e );
         Results.DoubleTapped += ( _, _ ) => Choose();
         Opened += ( _, _ ) =>
         {
@@ -102,7 +102,7 @@ internal sealed class CommandPaletteWindow : StudioDialog
         return strip;
     }
 
-    private void OnKeyDown( KeyEventArgs e )
+    private void HandleKeyDown( KeyEventArgs e )
     {
         if ( e.Key == Key.Escape )
         {
