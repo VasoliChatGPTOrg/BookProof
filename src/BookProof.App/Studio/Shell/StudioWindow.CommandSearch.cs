@@ -34,9 +34,11 @@ public sealed partial class StudioWindow
 
     private void AttachCommandSearch()
     {
+        var doubleShift = new DoubleShiftGesture( TimeSpan.FromMilliseconds( Options.Timing.DoubleShiftMilliseconds ) );
         AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
+            doubleShift.KeyDown( e.Key );
             if ( CommandRouter.Shortcut( e ) != "command-search" )
                 return;
             e.Handled = true;
@@ -44,23 +46,44 @@ public sealed partial class StudioWindow
         },
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
+        AddHandler( KeyUpEvent,
+            async ( _, e ) =>
+        {
+            if ( !doubleShift.KeyUp( e.Key, TimeSpan.FromMilliseconds( Environment.TickCount64 ) ) )
+                return;
+            e.Handled = true;
+            await ExecuteAsync( "search-everywhere" );
+        },
+            Avalonia.Interactivity.RoutingStrategies.Tunnel,
+            true );
     }
 
-    private async Task ShowCommandSearchAsync()
+    /// <summary>
+    /// Opens Search Everywhere on a category: the command-search shortcuts open Actions, double Shift and the top search open
+    /// All. A chosen command runs; a chosen place opens where it was found.
+    /// </summary>
+    private async Task ShowCommandSearchAsync( SearchCategory category = SearchCategory.Actions )
     {
         if ( _executing || ActiveCommandPalette is not null )
             return;
-        string? command;
+        object? choice;
         try
         {
-            ActiveCommandPalette = new CommandPaletteWindow( SearchCommandsFor );
-            command = await ActiveCommandPalette.ShowDialog<string?>( this );
+            ActiveCommandPalette = new CommandPaletteWindow( SearchCommandsFor, SearchPlacesAsync, category );
+            choice = await ActiveCommandPalette.ShowDialog<object?>( this );
         }
         finally
         {
             ActiveCommandPalette = null;
         }
-        if ( command is null || _closed )
+        if ( choice is null || _closed )
+            return;
+        if ( choice is PlaceMatch place )
+        {
+            await OpenSearchPlaceAsync( place );
+            return;
+        }
+        if ( choice is not string command )
             return;
         var reason = CommandUnavailable( command );
         if ( reason is not null )
@@ -73,6 +96,111 @@ public sealed partial class StudioWindow
         {
             editor.TextArea.Focus();
         }
+    }
+
+    /// <summary>
+    /// The places of a Search Everywhere query after the Find pause: rendered text of every loaded book, outline headings, IDs and
+    /// printed pages, text resources, and comparison changes. All takes the first few of each group.
+    /// </summary>
+    private async Task<IReadOnlyList<PlaceMatch>> SearchPlacesAsync( string query, SearchCategory category, CancellationToken ct )
+    {
+        await Task.Delay( Options.Timing.FindMilliseconds, ct );
+        var limit = category == SearchCategory.All ? SearchEverywhere.GroupPreviewLimit : SearchEverywhere.GroupLimit;
+        bool Wants( SearchCategory group ) => category == SearchCategory.All || category == group;
+        var places = new List<PlaceMatch>();
+        try
+        {
+            var request = new SearchRequest( State.ActiveSide, null, false, FindScope.LoadedBooks, true, new(), query );
+            if ( Wants( SearchCategory.Text ) )
+            {
+                var snapshot = await _search.FindAsync( Session, request, ct );
+                places.AddRange( snapshot.Result.Matches
+                    .Take( limit )
+                    .Select( match => new PlaceMatch( SearchCategory.Text, match.Excerpt, FindResults.Location( match ), match )
+                    {
+                        SearchedBooks = snapshot.Books
+                    } ) );
+            }
+
+            if ( Wants( SearchCategory.Structure ) )
+            {
+                var documents = new SearchInputCapture( Session, request ).Capture().Inputs;
+                places.AddRange( await Task.Run( () => SearchEverywhere.Structure( documents, query, limit, ct ), ct ) );
+            }
+
+            if ( Wants( SearchCategory.Files ) )
+            {
+                places.AddRange( SearchEverywhere.Files( LoadedBooks(), query, limit ) );
+            }
+
+            if ( Wants( SearchCategory.Changes ) && _liveComparison is { } comparison )
+            {
+                places.AddRange( SearchEverywhere.Changes( comparison.Changes, ContentScopeLabel( Session.Project.Options.Scope ), query, limit ) );
+            }
+        }
+        catch ( Exception error ) when ( error is not OperationCanceledException )
+        {
+            GlobalStatus.Text = OperationFailure( error, UiText.SearchEverywhere, UiText.SearchFailed ) ?? UiText.SearchFailed;
+        }
+
+        return places;
+    }
+
+    private IEnumerable<( BookSide Side, Book Book )> LoadedBooks()
+    {
+        foreach ( var side in new[] { BookSide.Revision, BookSide.Original } )
+        {
+            if ( Session.BookFor( side ) is { } book )
+            {
+                yield return ( side, book );
+            }
+        }
+    }
+
+    /// <summary>Opens a Search Everywhere place: text where Find would, a landmark or resource in its book pane, a change in Changes.</summary>
+    private async Task OpenSearchPlaceAsync( PlaceMatch place )
+    {
+        try
+        {
+            switch ( place.Target )
+            {
+                case SourceSearchMatch hit:
+                    await NavigateSourceMatchAsync( hit, place.SearchedBooks );
+                    break;
+                case DocumentLocation location when Session.BookFor( location.Side )?.Resources.ContainsKey( location.Path ) == true:
+                    await OpenExplorerLocationAsync( location );
+                    break;
+                case TextChange change:
+                    await SelectSearchedChangeAsync( change );
+                    break;
+                default:
+                    GlobalStatus.Text = UiText.SearchEverywherePlaceUnavailable;
+                    break;
+            }
+        }
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        {
+            ShowOperationFailure( error, UiText.SearchEverywhere );
+        }
+    }
+
+    /// <summary>Selects a searched change in Changes, clearing the Changes text filter when it hides the change.</summary>
+    private async Task SelectSearchedChangeAsync( TextChange change )
+    {
+        TextChange? Listed() => _changesPanel.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
+        if ( Listed() is null && !string.IsNullOrEmpty( _changesPanel.Query.Text ) )
+        {
+            _changesPanel.Query.Text = "";
+            FilterLiveChanges( false );
+        }
+
+        if ( Listed() is not { } current )
+        {
+            GlobalStatus.Text = UiText.SearchEverywhereChangeHidden;
+            return;
+        }
+        await FocusToolAsync( WorkspaceDockingState.ChangesPane );
+        _changesPanel.Results.SelectedItem = current;
     }
 
     private async Task FocusToolAsync( string pane )

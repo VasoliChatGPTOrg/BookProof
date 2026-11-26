@@ -187,7 +187,7 @@ internal sealed partial class GuiSuite
                 var outline = tab.GetVisualDescendants().OfType<Border>().Single( border => border.Name == "FocusOutline" );
                 var line = tab.GetVisualDescendants().OfType<Border>().Single( border => border.Name == "SelectionLine" );
                 Check( outline.IsVisible && outline.BorderThickness.Left == 2 && line.IsVisible, "Keyboard focus outline and selected-tab line were not distinct" );
-                var command = studio.Commands[ "command-search" ].OfType<Button>().Single();
+                var command = studio.Commands[ "search-everywhere" ].OfType<Button>().Single();
                 Check( command.Focus( NavigationMethod.Tab ) );
                 Dispatcher.UIThread.RunJobs();
                 studio.UpdateLayout();

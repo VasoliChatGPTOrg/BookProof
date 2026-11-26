@@ -4929,4 +4929,52 @@ Revizija: {1}</value>
   <data name="BookThemePreviewSummary" xml:space="preserve">
     <value>Broj definicija stilova u ovom skupu: {0}. Primena ažurira ove zajedničke definicije u celoj knjizi; lokalne izmene i uvezeni CSS ostaju sačuvani.</value>
   </data>
+  <data name="SearchEverywhere" xml:space="preserve">
+    <value>Pretraži sve</value>
+  </data>
+  <data name="SearchEverywherePrompt" xml:space="preserve">
+    <value>Pretražite tekst, komande, naslove, fajlove i izmene…</value>
+  </data>
+  <data name="SearchEverywhereResults" xml:space="preserve">
+    <value>Rezultati pretrage</value>
+  </data>
+  <data name="SearchEverywhereSearching" xml:space="preserve">
+    <value>Pretraga je u toku…</value>
+  </data>
+  <data name="SearchEverywhereNoResults" xml:space="preserve">
+    <value>Nema odgovarajućih rezultata</value>
+  </data>
+  <data name="SearchEverywhereHint" xml:space="preserve">
+    <value>Enter otvara izabrani rezultat · traka kategorija sužava rezultate · Esc zatvara</value>
+  </data>
+  <data name="SearchEverywhereWithShortcuts" xml:space="preserve">
+    <value>Pretraži sve (dvostruki Shift); samo komande: {0}</value>
+  </data>
+  <data name="SearchCategories" xml:space="preserve">
+    <value>Kategorije pretrage</value>
+  </data>
+  <data name="SearchAll" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="SearchActions" xml:space="preserve">
+    <value>Akcije</value>
+  </data>
+  <data name="BookStructure" xml:space="preserve">
+    <value>Struktura knjige</value>
+  </data>
+  <data name="SearchFiles" xml:space="preserve">
+    <value>Fajlovi</value>
+  </data>
+  <data name="SearchStructureDetail" xml:space="preserve">
+    <value>{0} · {1} · red {2}</value>
+  </data>
+  <data name="SearchLoadedBooks" xml:space="preserve">
+    <value>učitane knjige</value>
+  </data>
+  <data name="SearchEverywherePlaceUnavailable" xml:space="preserve">
+    <value>Taj rezultat više nije dostupan; pretražite ponovo.</value>
+  </data>
+  <data name="SearchEverywhereChangeHidden" xml:space="preserve">
+    <value>Izmena više nije na listi izmena; pretražite ponovo.</value>
+  </data>
 </root>

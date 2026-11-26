@@ -147,7 +147,7 @@ internal sealed partial class GuiSuite
                     studio.Height = 800;
                     Dispatcher.UIThread.RunJobs();
                     studio.UpdateLayout();
-                    var search = studio.Commands[ "command-search" ].OfType<Button>().Single();
+                    var search = studio.Commands[ "search-everywhere" ].OfType<Button>().Single();
                     Check( studio.ProjectLabel.Text == title && studio.ProjectLabel.Bounds.Width > 20 && studio.ProjectLabel.Bounds.Width < studio.Bounds.Width - 450 && Bounds( studio.ProjectLabel ).Right <= Bounds( studio.SaveLabel ).X + .1 && Bounds( studio.SaveLabel ).Right <= Bounds( search ).X + .1 && Bounds( search ).Right <= studio.Bounds.Width,
                         $"Title/search overlap at {theme} {width}" );
                     Check( ToolTip.GetTip( studio.ProjectLabel ) as string == title && Avalonia.Automation.AutomationProperties.GetName( studio.ProjectLabel ) == title );

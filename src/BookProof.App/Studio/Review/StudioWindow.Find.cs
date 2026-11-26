@@ -192,6 +192,11 @@ public sealed partial class StudioWindow
         _navigatingFind = true;
         try
         {
+            if ( result.Target is SourceSearchMatch hit )
+            {
+                await NavigateSourceMatchAsync( hit, _search.Current?.Books );
+                return;
+            }
             if ( result.Target is TextChange change )
             {
                 var current = _changesPanel.Results.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
@@ -203,42 +208,47 @@ public sealed partial class StudioWindow
                 }
                 await FocusToolAsync( WorkspaceDockingState.ChangesPane );
                 _changesPanel.Results.SelectedItem = current;
-                return;
             }
-            if ( result.Target is not SourceSearchMatch hit )
-                return;
-            var buffer = Session.Open( hit.Document.Side, hit.Document.Path );
-            if ( buffer.Draft != hit.Document.Source )
-            {
-                GlobalStatus.Text = UiText.TheSourceChangedSinceThisSearchRunFindAgain;
-                return;
-            }
-            if ( hit.Selection is not null )
-            {
-                if ( !ReferenceEquals( _search.Current?.Books.GetValueOrDefault( hit.Document.Side ), Session.BookFor( hit.Document.Side ) ) )
-                {
-                    GlobalStatus.Text = UiText.TheBookChangedSinceRenderedSearchRunFindAgain;
-                    return;
-                }
-                await NavigateRenderedFindAsync( hit, buffer );
-                return;
-            }
-            State.ViewFor( hit.Document.Side, hit.Document.Path ).Editor = EditorView.Code;
-            await OpenExplorerLocationAsync( new DocumentLocation( hit.Document.Side, hit.Document.Path )
-            {
-                SourceOffset = hit.Offset
-            } );
-            var editor = Views[ hit.Document.Side ].Editors[ hit.Document.Path ];
-            editor.Select( hit.Offset, hit.Length );
-            editor.TextArea.Focus();
-            RevealCodeCaret( hit.Document.Side, editor );
-            GlobalStatus.Text = UiText.Format( UiText.SourceMatch, hit.Document.Side, hit.Document.Path, hit.Line, hit.Column );
         }
         finally
         {
             _navigatingFind = false;
             _findContext = FindContext;
         }
+    }
+
+    /// <summary>
+    /// Opens a source match where it was found: rendered matches select their text in the current view and raw matches select
+    /// their source in Code. A match whose source or book changed after the search is refused.
+    /// </summary>
+    private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )
+    {
+        var buffer = Session.Open( hit.Document.Side, hit.Document.Path );
+        if ( buffer.Draft != hit.Document.Source )
+        {
+            GlobalStatus.Text = UiText.TheSourceChangedSinceThisSearchRunFindAgain;
+            return;
+        }
+        if ( hit.Selection is not null )
+        {
+            if ( !ReferenceEquals( searchedBooks?.GetValueOrDefault( hit.Document.Side ), Session.BookFor( hit.Document.Side ) ) )
+            {
+                GlobalStatus.Text = UiText.TheBookChangedSinceRenderedSearchRunFindAgain;
+                return;
+            }
+            await NavigateRenderedFindAsync( hit, buffer );
+            return;
+        }
+        State.ViewFor( hit.Document.Side, hit.Document.Path ).Editor = EditorView.Code;
+        await OpenExplorerLocationAsync( new DocumentLocation( hit.Document.Side, hit.Document.Path )
+        {
+            SourceOffset = hit.Offset
+        } );
+        var editor = Views[ hit.Document.Side ].Editors[ hit.Document.Path ];
+        editor.Select( hit.Offset, hit.Length );
+        editor.TextArea.Focus();
+        RevealCodeCaret( hit.Document.Side, editor );
+        GlobalStatus.Text = UiText.Format( UiText.SourceMatch, hit.Document.Side, hit.Document.Path, hit.Line, hit.Column );
     }
 
     private async Task NavigateRenderedFindAsync( SourceSearchMatch hit, SourceBuffer buffer )

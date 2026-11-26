@@ -279,9 +279,9 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = FileWriteInProgress ? UiText.AFileWriteIsInProgressNewEditsRemain : UiText.WaitForTheDocumentChangeToFinish;
             return;
         }
-        if ( id == "command-search" )
+        if ( id is "command-search" or "search-everywhere" )
         {
-            await ShowCommandSearchAsync();
+            await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
             return;
         }
         if ( ( id is "save" or "export" ) && FileCommandUnavailable( id ) is { } unavailable )
@@ -347,6 +347,7 @@ public sealed partial class StudioWindow
         RegisterSynchronizationCommands();
         _commandRouter.Register( "licenses", () => ShowLicensesAsync() );
         _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
+        _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );
         _commandRouter.VerifyCatalog( Commands.Keys );
     }
 

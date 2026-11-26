@@ -25,17 +25,33 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
             target = UiText.Format( UiText.FindCurrentDocumentTarget, request.Side, request.Path );
             Add( request.Side, book, request.Path );
         }
+        else if ( request.Scope == FindScope.LoadedBooks )
+        {
+            target = UiText.SearchLoadedBooks;
+            foreach ( var side in new[] { BookSide.Revision, BookSide.Original } )
+            {
+                if ( session.BookFor( side ) is { } book )
+                {
+                    AddResources( side, book );
+                }
+            }
+        }
         else
         {
             var book = session.Project.After ?? throw new BookOperationRefusedException( UiText.RevisionEPUBOpenARevisionFirst );
             target = UiText.Format( UiText.FindRevisionTarget, book.Name );
-            foreach ( var resource in book.GetResourceCatalog().Where( resource => request.Rendered ? resource.IsContent : resource.IsText ) )
-            {
-                Add( BookSide.Revision, book, resource.Path );
-            }
+            AddResources( BookSide.Revision, book );
         }
 
         return new( [ .. _inputs ], _books.ToImmutableDictionary(), _resources.ToImmutableDictionary(), target, [ .. _skipped ] );
+    }
+
+    private void AddResources( BookSide side, Book book )
+    {
+        foreach ( var resource in book.GetResourceCatalog().Where( resource => request.Rendered ? resource.IsContent : resource.IsText ) )
+        {
+            Add( side, book, resource.Path );
+        }
     }
 
     private void Add( BookSide side, Book book, string path )
