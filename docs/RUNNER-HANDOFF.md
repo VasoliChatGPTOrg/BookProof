@@ -40,22 +40,34 @@ with that descendant test-job evidence:
 #62 (QUALITY-08) with the same run 445 test job; their commits are `7e0fefc`, `622d92f`,
 `885164a`–`0f4e2c7`, `2e6ce4a`, `6949fbc`, `a22efc5` and `2c46c32`. `DraftPolicy` owns the
 pending-draft rules for corrections, transactions and Undo; `WorkProgress` reports and cancels
-long operations; `LargeBookBudgets`/`LargeWorkBudgets` hold the large-input budgets. #40
-(EPUB-04), #53 (THEME-06) and #209 (divider sync control) wait for a passing test job that
-contains `c924c34` and `509d4f9`: every supplied icon is now placed and `ReservedIcons` is empty.
-Runs 446–451 (including docs-only `55e9946`) failed only the locked caret synchronization
-regression: a scroll event at an unchanged reading switched synchronization from the caret to
-the viewport. `PublishReading` now navigates only when the reading moved. The Linux build
-runner has been offline since 2026-11-22, so this correction is untested.
-Also untested and assigned to `VasoliClaude`: #221 (`6def199`, parser-implied elements
-have no source start), #222 (`59e301c`, grouped `BookProof-error-*` reports) and #216
-(`cbde657`, `f00608c`, `4a8af58`: View panel toggles, document context in the global
-status bar, window chrome on the ribbon tab row), #223 (`84bf36b`, UI-14 Search Everywhere)
-and #63 (`fcb754c`, QUALITY-09 save extensions, owned tool windows, `docs/PLATFORMS.md`;
-closing it also needs a manual macOS pass). #215 waits for the user's Kant corpus files.
+long operations; `LargeBookBudgets`/`LargeWorkBudgets` hold the large-input budgets.
 
-GitHub reports 188 of 196 design issues closed. Run 445 reconciles the owned
-results at checkpoint 181; the next checkpoint is 191.
+Source `fff10b4361dd9561597ef86304892f0c85d16727` passed the Release build, formatting,
+Core, GUI, packaging, CI policy and clone checks in
+[run 468](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45842841375/job/139989295993)
+(locally at the same commit: Core 294/294, GUI 431/431). Its Linux and macOS packages reached the
+draft release; the three Windows desktop jobs waited for the Windows runner, so delivery is not
+yet recorded. `VasoliClaude` closed these issues with that test job:
+
+| Issue | Result | Implementation |
+|---|---|---|
+| #40 / EPUB-04, #53 / THEME-06 | Every supplied icon is placed; `ReservedIcons` is empty | `f4f220e`, `eada87c`, `509d4f9` |
+| #209 | Divider sync control; navigation by viewport readings only when the reading moved | `77dbc13`, `c924c34`, `7d05e18` |
+| #221 | Parser-implied elements have no source start (`DesignDocument.SourceStart`) | `6def199` |
+| #222 | Repeated recovered errors grouped into counted `BookProof-error-*` reports | `59e301c` |
+| #216 | View panel toggles, document context in the global status bar, window chrome on the ribbon tab row | `cbde657`–`fff10b4` |
+| #223 / UI-14 | Search Everywhere over actions, text, structure, files and changes | `84bf36b`, `a4bed73`, `fe65dba` |
+
+Runs 464–467 found three shell regressions that are now covered: AvaloniaEdit's caret
+bring-into-view request scrolled the stacked Code view's outer viewer (`ReplaceCaretLineRequest`
+answers it inside the editor), the primary Export command lost contrast while hovered, and the
+ribbon remembered its last focused command as its Tab entry point (it now re-enters at the
+selected ribbon tab). #63 (QUALITY-09, `fcb754c`) passed the same job but stays open for the
+manual macOS pass in `docs/PLATFORMS.md`. #215 waits for the user's Kant corpus files.
+
+GitHub reports 194 of 197 design issues closed; the open ones are #63 and `VasoliChatGPT`'s
+#217 and #220. No unassigned design issue remains; technical-debt issues are excluded from
+this runner's loop until the user resumes them. The next checkpoint is 201.
 
 The same tested source includes CI follow-ups for clipboard semantics, generated
 CSS metadata, checked-field validation, content-selection revisions, typed input
@@ -89,7 +101,7 @@ Two runners work in parallel: `VasoliChatGPT` and `VasoliClaude`. Take only
 unassigned issues, assign yourself first, and leave the other runner's assigned issues alone.
 THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with
 [run 368](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44749991968/job/136335586504);
-THEME-06 (#53) stays open until its reserved geometries (EPUB-04, EDIT-13, EDIT-16) are
+THEME-06 (#53) was closed with run 468 once its reserved geometries were
 connected. `VasoliClaude` closed VALID-01/02/05/07 and SAVE-03 (#47–#51) with run 379 and
 EPUB-09/10 (#45, #46) with
 [run 395](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44799020286/job/136509807600),
