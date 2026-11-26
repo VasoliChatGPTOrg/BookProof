@@ -550,20 +550,20 @@ internal sealed partial class GuiSuite
             studio.Body.ColumnDefinitions[ 0 ].Width = new( 300 );
             studio.Body.ColumnDefinitions[ 4 ].Width = new( 280 );
             var host = ( Grid ) studio.DocumentHost.Content!;
-            host.RowDefinitions[ 4 ].Height = new( 220 );
+            host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height = new( 220 );
             Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex = 1;
             Find<TabControl>( studio, "StudioInspectorTabs" ).SelectedIndex = 2;
             Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex = 2;
             studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Epub ) );
-            host.RowDefinitions[ 4 ].Height = new( 220 );
+            host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height = new( 220 );
             Execute( studio, "layout-save" );
             var saved = studio.State.LayoutPresets[ WorkspaceLayoutKind.Compare ];
             Check( saved.Tools.NavigatorWidth == 300 && saved.Tools.InspectorWidth == 280 && saved.Tools.BottomHeight == 220 && saved.Tools.ToolTab == BottomTool.Find && saved.RibbonTab == StudioRibbonTab.Epub && saved.Sources[ BookSide.Original ].Editor == EditorView.Code && saved.Sources[ BookSide.Revision ].Editor == EditorView.Split,
                 $"Saved tools {saved.Tools.NavigatorWidth}/{saved.Tools.InspectorWidth}/{saved.Tools.BottomHeight}/tab{saved.Tools.ToolTab}, sources {saved.Sources[ BookSide.Original ].Editor}/{saved.Sources[ BookSide.Revision ].Editor}" );
             Execute( studio, "layout-edit" );
-            Check( studio.State.Mode == WorkMode.Edit && !studio.BottomHost.IsVisible && host.RowDefinitions[ 4 ].Height.Value == 0 && host.RowDefinitions[ 3 ].Height.Value == 0 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
+            Check( studio.State.Mode == WorkMode.Edit && !studio.BottomHost.IsVisible && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 0 && host.RowDefinitions[ StudioWindow.DocumentToolDividerRow ].Height.Value == 0 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
             Execute( studio, "layout-compare" );
-            Check( studio.State.Mode == WorkMode.Compare && !studio.State.ThreeWay && studio.State.NavigatorPinned && studio.State.InspectorPinned && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 300 && studio.Body.ColumnDefinitions[ 4 ].Width.Value == 280 && studio.BottomHost.IsVisible && host.RowDefinitions[ 4 ].Height.Value == 220 && studio.State.RibbonTab == StudioRibbonTab.Epub );
+            Check( studio.State.Mode == WorkMode.Compare && !studio.State.ThreeWay && studio.State.NavigatorPinned && studio.State.InspectorPinned && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 300 && studio.Body.ColumnDefinitions[ 4 ].Width.Value == 280 && studio.BottomHost.IsVisible && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 220 && studio.State.RibbonTab == StudioRibbonTab.Epub );
             Check( Find<TabControl>( studio, "StudioInspectorTabs" ).SelectedIndex == 2 && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 2 && studio.State.TwoWayPaneWeights.SequenceEqual( new[] { .35, .65 } ) && studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .4 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.3 );
             source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( source.SelectionStart == 15 && source.SelectionLength == 5, "Code selection changed across layout presets" );
@@ -620,25 +620,25 @@ internal sealed partial class GuiSuite
             var zoom = studio.State.PdfView.Zoom;
             Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex = 1;
             var host = ( Grid ) studio.DocumentHost.Content!;
-            host.RowDefinitions[ 4 ].Height = new( 210 );
+            host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height = new( 210 );
             Execute( studio, "layout-save" );
             var page = studio.Session.Project.PdfPage;
             Execute( studio, "layout-reset" );
             Check( studio.State.ThreeWay && studio.State.InspectorHidden && !studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Design && studio.State.LayoutPresets.ContainsKey( WorkspaceLayoutKind.PdfCompare ) );
             Execute( studio, "layout-pdf" );
-            Check( !studio.State.InspectorHidden && studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ 4 ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfContent.SequenceEqual( bytes ),
-                $"PDF restored hidden={studio.State.InspectorHidden}, pinned={studio.State.InspectorPinned}, source={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor}, weights={string.Join( ",", studio.State.ThreeWayPaneWeights )}, tools={host.RowDefinitions[ 4 ].Height.Value}, zoom={studio.State.PdfView.Zoom}, night={studio.State.PdfView.NightColors}, page={studio.Session.Project.PdfPage}/{page}" );
+            Check( !studio.State.InspectorHidden && studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfContent.SequenceEqual( bytes ),
+                $"PDF restored hidden={studio.State.InspectorHidden}, pinned={studio.State.InspectorPinned}, source={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor}, weights={string.Join( ",", studio.State.ThreeWayPaneWeights )}, tools={host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value}, zoom={studio.State.PdfView.Zoom}, night={studio.State.PdfView.NightColors}, page={studio.Session.Project.PdfPage}/{page}" );
             var path = Path.Combine( temp, "saved-workspace-layout.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );
             reopened.PdfRenderer = new PdfPageCache( reopened.Options.Pdf, ( _, p ) => PdfPng( 80 + p ) );
             Pump( reopened.LoadProjectLiveAsync( path ) );
-            Check( reopened.State.ThreeWay && reopened.State.LayoutPresets.Count == 1 && reopened.State.InspectorPinned && !reopened.State.InspectorHidden && Find<TabControl>( reopened, "StudioToolTabs" ).SelectedIndex == 1 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ 4 ].Height.Value == 210 && reopened.State.PdfView.Zoom == zoom && reopened.State.PdfView.NightColors && reopened.Session.Project.PdfContent.SequenceEqual( bytes ) );
+            Check( reopened.State.ThreeWay && reopened.State.LayoutPresets.Count == 1 && reopened.State.InspectorPinned && !reopened.State.InspectorHidden && Find<TabControl>( reopened, "StudioToolTabs" ).SelectedIndex == 1 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && reopened.State.PdfView.Zoom == zoom && reopened.State.PdfView.NightColors && reopened.Session.Project.PdfContent.SequenceEqual( bytes ) );
             Execute( reopened, "layout-edit" );
             Check( !reopened.BottomHost.IsVisible );
             Execute( reopened, "focus-find" );
-            Check( reopened.BottomHost.IsVisible && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ 4 ].Height.Value >= 240 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ 3 ].Height.Value == 5 );
+            Check( reopened.BottomHost.IsVisible && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value >= 240 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ StudioWindow.DocumentToolDividerRow ].Height.Value == 5 );
             reopened.CloseTestSession();
         } );
         Test( "Workspace layouts explain unavailable sources and keep empty and revision-only workspaces safe",

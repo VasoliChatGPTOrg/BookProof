@@ -186,8 +186,8 @@ public sealed partial class StudioWindow
         {
             _dockBottomCollapsed = true;
             BottomHost.IsVisible = false;
-            document.RowDefinitions[ 4 ].Height = new( 0 );
-            document.RowDefinitions[ 3 ].Height = new( 0 );
+            document.RowDefinitions[ DocumentToolRow ].Height = new( 0 );
+            document.RowDefinitions[ DocumentToolDividerRow ].Height = new( 0 );
         }
         else if ( hasBottom && _dockBottomCollapsed )
         {
@@ -406,7 +406,7 @@ public sealed partial class StudioWindow
         {
             NavigatorWidth = Width( 0, _navigatorPanelWidth, WorkspaceToolLayout.DefaultNavigatorWidth ),
             InspectorWidth = Width( 4, _inspectorPanelWidth, WorkspaceToolLayout.DefaultInspectorWidth ),
-            BottomHeight = editor.RowDefinitions[ 4 ].Height.Value > 0 ? editor.RowDefinitions[ 4 ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
+            BottomHeight = editor.RowDefinitions[ DocumentToolRow ].Height.Value > 0 ? editor.RowDefinitions[ DocumentToolRow ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
             BottomVisible = BottomHost.IsVisible,
             NavigatorTab = ToolDock is null ? WorkspaceTabs.NavigatorFor( SelectedPane( _navigatorControl ) ) ?? _lastNavigatorTool : _lastNavigatorTool,
             InspectorTab = SelectedTab( _inspectorTabsControl, InspectorTab.Text ),
@@ -437,9 +437,9 @@ public sealed partial class StudioWindow
         SelectBottomTool( WorkspaceTabs.Available( tools.ToolTab, State.Mode ) );
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = tools.BottomVisible;
-        editor.RowDefinitions[ 4 ].Height = new( tools.BottomVisible ? tools.BottomHeight : 0 );
-        editor.RowDefinitions[ 3 ].Height = new( tools.BottomVisible ? 5 : 0 );
-        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == 3 ) )
+        editor.RowDefinitions[ DocumentToolRow ].Height = new( tools.BottomVisible ? tools.BottomHeight : 0 );
+        editor.RowDefinitions[ DocumentToolDividerRow ].Height = new( tools.BottomVisible ? 5 : 0 );
+        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == DocumentToolDividerRow ) )
         {
             splitter.IsVisible = tools.BottomVisible;
         }
@@ -454,9 +454,9 @@ public sealed partial class StudioWindow
             return;
 
         var height = StudioLayout.Number( minimumHeight, this );
-        if ( DocumentHost.Content is Grid document && document.RowDefinitions[ 4 ].Height.Value < height )
+        if ( DocumentHost.Content is Grid document && document.RowDefinitions[ DocumentToolRow ].Height.Value < height )
         {
-            document.RowDefinitions[ 4 ].Height = new( height );
+            document.RowDefinitions[ DocumentToolRow ].Height = new( height );
         }
     }
 
@@ -464,13 +464,13 @@ public sealed partial class StudioWindow
     {
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = true;
-        if ( editor.RowDefinitions[ 4 ].Height.Value < WorkspaceToolLayout.MinimumBottomHeight )
+        if ( editor.RowDefinitions[ DocumentToolRow ].Height.Value < WorkspaceToolLayout.MinimumBottomHeight )
         {
-            editor.RowDefinitions[ 4 ].Height = new( State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight );
+            editor.RowDefinitions[ DocumentToolRow ].Height = new( State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight );
         }
 
-        editor.RowDefinitions[ 3 ].Height = new( 5 );
-        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == 3 ) )
+        editor.RowDefinitions[ DocumentToolDividerRow ].Height = new( 5 );
+        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == DocumentToolDividerRow ) )
         {
             splitter.IsVisible = true;
         }

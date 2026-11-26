@@ -504,6 +504,10 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "original.html" );
             Check( studio.DocumentStatus.Text!.Contains( "Original · original.html · Read-only" ) && ToolTip.GetTip( studio.DocumentStatus )?.ToString() == studio.DocumentStatus.Text );
+            var statusBar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( "studio-status" ) );
+            Control[] documentContext = [ studio.DocumentStatus, studio.SourcePositionStatus, .. studio.Commands[ "view-code" ], .. studio.Commands[ "view-design" ] ];
+            Check( documentContext.All( control => control.GetVisualAncestors().Contains( statusBar ) ) && ( ( Grid ) studio.DocumentHost.Content! ).RowDefinitions.Count == 4,
+                "The document footer kept its own row instead of joining the global status bar" );
             Check( buffer.Modified && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml" );
             studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
             Check( studio.DocumentStatus.Text!.Contains( "Revision · nav.xhtml · Draft" ) );

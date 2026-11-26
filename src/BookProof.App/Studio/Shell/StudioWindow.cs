@@ -165,11 +165,15 @@ public sealed partial class StudioWindow : Window
         };
     }
 
+    /// <summary>
+    /// One status row: messages and validation, then the active document's side, resource, editability and source position
+    /// with its Code, Split and Design views and synchronization, then work progress, reading position and zoom.
+    /// </summary>
     private Grid BuildGlobalStatus()
     {
         var status = new Grid
         {
-            ColumnDefinitions = new( "*,Auto" ),
+            ColumnDefinitions = new( "*,*,Auto,Auto" ),
             Classes = { "studio-status" }
         };
         GlobalStatus = Named( "StudioStatus", ChromeText( Mockup ? UiText.StaticPreviewStatus : UiText.LocalProcessing, "muted" ) );
@@ -190,6 +194,7 @@ public sealed partial class StudioWindow : Window
         Place( messages, GlobalStatus, 0, 1 );
         Place( messages, Announcer.Region, 0, 1 );
         status.Children.Add( messages );
+        Place( status, BuildDocumentStatus(), 0, 1 );
         ZoomLabel = Named( "StudioZoomLabel", Text( "100%" ) );
         ZoomSlider = Named( "StudioZoom", new Slider
         {
@@ -213,11 +218,30 @@ public sealed partial class StudioWindow : Window
         var localProcessing = Named( "StudioLocalProcessing", Text( UiText.LocalProcessing, "muted" ) );
         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
+        Place( status, Row( EditorModeButton( "view-code", UiText.Code ), EditorModeButton( "view-split", UiText.Split ), EditorModeButton( "view-design", UiText.Design ), SyncControl() ), 0, 2 );
         Place( status,
             Row( WorkStatus(), localProcessing, Text( "│", "muted" ), PositionStatus, Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
             0,
-            1 );
+            3 );
         return status;
+    }
+
+    /// <summary>The active pane's document identity, which shortens before the source position beside it.</summary>
+    private Grid BuildDocumentStatus()
+    {
+        var document = new Grid
+        {
+            ColumnDefinitions = new( "*,Auto" ),
+            Classes = { "studio-status-document" }
+        };
+        DocumentStatus = Named( "StudioDocumentStatus", Text( Mockup ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", "muted" ) );
+        DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
+        document.Children.Add( DocumentStatus );
+        SourcePositionStatus = Named( "StudioSourcePosition", Text( "", "muted" ) );
+        SourcePositionStatus.IsVisible = false;
+        SourcePositionStatus.Classes.Add( "studio-source-position" );
+        Place( document, SourcePositionStatus, 0, 1 );
+        return document;
     }
 
     private Control BuildTitle()
@@ -312,6 +336,9 @@ public sealed partial class StudioWindow : Window
         ItemsSource = children
     };
 
+    /// <summary>The document area's rows after its tabs and editors: the divider above the bottom tools and the bottom tool region.</summary>
+    internal const int DocumentToolDividerRow = 2, DocumentToolRow = 3;
+
     private Control BuildDocument( string screen )
     {
         var editor = new Grid
@@ -339,26 +366,12 @@ public sealed partial class StudioWindow : Window
         {
             Content = Mockup ? PreviewDocument( screen ) : null
         } ), 1 );
-        var local = new Grid
-        {
-            ColumnDefinitions = new( "*,Auto,Auto" ),
-            Classes = { "studio-document-status" }
-        };
-        DocumentStatus = Named( "StudioDocumentStatus", Text( Mockup ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", "muted" ) );
-        DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
-        local.Children.Add( DocumentStatus );
-        SourcePositionStatus = Named( "StudioSourcePosition", Text( "", "muted" ) );
-        SourcePositionStatus.IsVisible = false;
-        SourcePositionStatus.Classes.Add( "studio-source-position" );
-        Place( local, SourcePositionStatus, 0, 1 );
-        Place( local, Row( EditorModeButton( "view-code", UiText.Code ), EditorModeButton( "view-split", UiText.Split ), EditorModeButton( "view-design", UiText.Design ), SyncControl() ), 0, 2 );
-        Place( editor, local, 2 );
-        Place( editor, Splitter( true ), 3 );
+        Place( editor, Splitter( true ), DocumentToolDividerRow );
         BottomHost = Named( "StudioBottom", new ContentControl
         {
             Content = BuildBottom()
         } );
-        Place( editor, BottomHost, 4 );
+        Place( editor, BottomHost, DocumentToolRow );
         return editor;
     }
 
