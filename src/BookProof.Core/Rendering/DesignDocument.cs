@@ -28,18 +28,7 @@ public sealed class DesignDocument : IDisposable
         }, BrowsingContext.New( CssEnvironment.Configuration ) ).ParseDocument( source );
         _sourceEnds = ReadSourceEnds( source, out _xhtml );
         Blocks = GetBlocks( _document );
-        var blockStarts = Blocks.Select( b => b.SourceReference?.Position.Index ?? source.Length ).ToArray();
-        for ( var blockIndex = 0; blockIndex < Blocks.Count; blockIndex ++ )
-        {
-            var block = Blocks[ blockIndex ];
-            if ( block.SourceReference?.Position.Index is { } opening && !_sourceEnds.ContainsKey( opening ) )
-            {
-                var next = blockIndex + 1 < blockStarts.Length ? blockStarts[ blockIndex + 1 ] : source.Length;
-                var closing = source.IndexOf( "</" + block.LocalName, opening, Math.Max( 0, next - opening ), StringComparison.OrdinalIgnoreCase );
-                var end = closing < 0 ? next : source.IndexOf( '>', closing ) + 1;
-                _sourceEnds[ opening ] = Math.Clamp( Math.Min( end, next ), opening, source.Length );
-            }
-        }
+        EstimateBlockEnds();
         if ( book is not null && path is not null )
         {
             foreach ( var resource in Book.LocalStylesheetPaths( _document, path ) )
@@ -51,6 +40,31 @@ public sealed class DesignDocument : IDisposable
                 style.TextContent = Book.Decode( bytes );
                 _document.Head?.AppendChild( style );
             }
+        }
+    }
+
+    /// <summary>
+    /// The source index of an element's start tag, or null for an element the HTML parser implied, such as the empty
+    /// paragraph a stray end tag creates; AngleSharp reports a negative position for those.
+    /// </summary>
+    public static int? SourceStart( IElement element ) => element.SourceReference?.Position.Index is { } index && index >= 0 ? index : null;
+
+    /// <summary>
+    /// Ends each block the XHTML reader did not measure at its end tag or, without one, where the next block in the source
+    /// starts. Source order bounds the search because parser recovery may move elements away from their document order.
+    /// </summary>
+    private void EstimateBlockEnds()
+    {
+        int[] starts = [ .. Blocks.Select( SourceStart ).OfType<int>().Distinct().Order() ];
+        foreach ( var block in Blocks )
+        {
+            if ( SourceStart( block ) is not { } opening || _sourceEnds.ContainsKey( opening ) )
+                continue;
+            var following = Array.BinarySearch( starts, opening ) + 1;
+            var next = following < starts.Length ? starts[ following ] : _source.Length;
+            var closing = _source.IndexOf( "</" + block.LocalName, opening, next - opening, StringComparison.OrdinalIgnoreCase );
+            var end = closing < 0 ? next : _source.IndexOf( '>', closing ) + 1;
+            _sourceEnds[ opening ] = Math.Clamp( Math.Min( end, next ), opening, _source.Length );
         }
     }
 
@@ -98,7 +112,7 @@ public sealed class DesignDocument : IDisposable
         var end = Math.Max( a, b );
         return [ .. Blocks
             .Select( ( element, index ) => ( Element: element, Index: index ) )
-            .Where( item => item.Element.SourceReference?.Position.Index is { } opening && opening < end && ElementSourceEnd( item.Element, opening ) > start )
+            .Where( item => SourceStart( item.Element ) is { } opening && opening < end && ElementSourceEnd( item.Element, opening ) > start )
             .Select( item => item.Index ) ];
     }
 
@@ -123,7 +137,7 @@ public sealed class DesignDocument : IDisposable
     {
         for ( var i = 0; i < Blocks.Count; i ++ )
         {
-            if ( Blocks[ i ].SourceReference?.Position.Index is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
+            if ( SourceStart( Blocks[ i ] ) is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
                 return i;
         }
 
@@ -131,8 +145,8 @@ public sealed class DesignDocument : IDisposable
     }
 
     public IElement? ElementAtSourceOffset( int offset ) => _document.All
-        .Where( e => e.SourceReference?.Position.Index is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
-        .OrderByDescending( e => e.SourceReference!.Position.Index ).FirstOrDefault()
+        .Where( e => SourceStart( e ) is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
+        .OrderByDescending( SourceStart ).FirstOrDefault()
         ?? ( BlockAtSourceOffset( offset ) is { } block ? Blocks[ block ] : null );
 
     public int? BlockAtAnchor( string? elementId, int? sourceOffset )
@@ -179,7 +193,7 @@ public sealed class DesignDocument : IDisposable
     {
         if ( !TryResolveElement( location, out var element ) )
             return null;
-        if ( element?.SourceReference?.Position.Index is not { } start )
+        if ( element is null || SourceStart( element ) is not { } start )
             return location.SourceOffset is { } raw ? Math.Clamp( raw, 0, _source.Length ) : null;
         var end = Math.Clamp( ElementSourceEnd( element, start ), start, _source.Length );
         if ( location.SourceOffset is { } existing && existing >= start && existing <= end && RenderedLength( start, existing ) == location.TextOffset )
@@ -213,7 +227,7 @@ public sealed class DesignDocument : IDisposable
         if ( _sourceEnds.TryGetValue( start, out var end ) )
             return end;
         var closing = _source.IndexOf( "</" + element.LocalName, start, StringComparison.OrdinalIgnoreCase );
-        return closing >= 0 ? _source.IndexOf( '>', closing ) + 1 : Blocks.Select( b => b.SourceReference?.Position.Index ?? int.MaxValue ).FirstOrDefault( p => p > start, _source.Length );
+        return closing >= 0 ? _source.IndexOf( '>', closing ) + 1 : Blocks.Select( b => SourceStart( b ) ?? int.MaxValue ).FirstOrDefault( p => p > start, _source.Length );
     }
 
     private int RenderedLength( int start, int end )
@@ -325,7 +339,7 @@ public sealed class DesignDocument : IDisposable
 
     public bool CanEditBlock( IElement element ) => _xhtml?.CanEdit( element ) != false;
 
-    public int? CurrentSourceOffset( IElement element ) => element.SourceReference?.Position.Index is { } offset ? _xhtml?.CurrentOffset( offset ) ?? offset : null;
+    public int? CurrentSourceOffset( IElement element ) => SourceStart( element ) is { } offset ? _xhtml?.CurrentOffset( offset ) ?? offset : null;
 
     public void ReplaceBlockText( IElement element, string value, Func<IText, bool>? include = null )
     {

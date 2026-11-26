@@ -13,6 +13,39 @@ internal sealed partial class CoreSuite
             Check( Enum.GetNames( rules ).All( rule => ErrorText.Resources.GetString( "InspectionRule" + rule, CultureInfo.InvariantCulture ) is { Length: > 0 } ) );
             return Task.CompletedTask;
         } );
+        await Test( "Design source mapping gives parser-implied paragraphs no source range and keeps their neighbors mapped",
+            async () =>
+        {
+            // A block inside a paragraph closes it, so the paragraph's own end tag implies an empty paragraph without a source position.
+            var source = XhtmlSource( "<p id='before'>Alpha <div>block</div> tail</p><p id='after'>Omega</p>" );
+            using var model = new DesignDocument( source );
+            var implied = model.Blocks
+                .Select( ( block, index ) => ( Block: block, Index: index ) )
+                .Where( item => DesignDocument.SourceStart( item.Block ) is null )
+                .ToArray();
+            Check( implied is [ { Block.LocalName: "p" } ], "The stray end tag did not imply exactly one paragraph" );
+            Check( model.CurrentSourceOffset( implied[ 0 ].Block ) is null
+                && model.SourceOffsetAtLocation( new( BookSide.Revision, "book.xhtml" )
+                {
+                    BlockIndex = implied[ 0 ].Index
+                } ) is null,
+                "The implied paragraph received a source position" );
+            var alpha = source.IndexOf( "Alpha", StringComparison.Ordinal );
+            var omega = source.IndexOf( "Omega", StringComparison.Ordinal );
+            Check( model.LocationAtSource( BookSide.Revision, "book.xhtml", alpha + 2 ) is { ElementId: "before", TextOffset: 2 }
+                && model.LocationAtSource( BookSide.Revision, "book.xhtml", omega + 3 ) is { ElementId: "after", TextOffset: 3 },
+                "The paragraphs around the implied one lost their source ranges" );
+
+            async Task<Book> StrayEndTagBook()
+            {
+                var book = await Sample( "revision.epub" );
+                await book.ReplaceDocumentSourceAsync( "book.xhtml", source );
+                return book;
+            }
+            using var map = new NavigationMap( NavigationInput.Capture( await StrayEndTagBook(), [] ), NavigationInput.Capture( await StrayEndTagBook(), [] ) );
+            Check( map.Map( new( BookSide.Original, "book.xhtml", "after", 2 ), BookSide.Revision )?.Location is { Path: "book.xhtml", ElementId: "after", TextOffset: 2 },
+                "Navigation did not map across documents with an implied paragraph" );
+        } );
         await Test( "Shared markup policies retain distinct structural Design projection and completion boundaries",
             () =>
         {

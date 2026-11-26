@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
             var blockIndex = index;
             var location = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null : element.Id )
             {
-                SourceOffset = element.SourceReference?.Position.Index
+                SourceOffset = DesignDocument.SourceStart( element )
             };
             Control Build() => CreateDesignParagraph( document, blockIndex, renderer, positions, zoom, formatting, location );
             Control block;

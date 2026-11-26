@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
                 DesignTextSelection.Select( display, backward ? b : a, backward ? a : b );
             }
             if ( expandCaretElement && selection.Direction == SelectionDirection.None && selection.Active.SourceOffset is { } offset && model.ElementAtSourceOffset( offset ) is { } inline &&
-                inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && inline.SourceReference?.Position.Index is { } opening )
+                inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && DesignDocument.SourceStart( inline ) is { } opening )
             {
                 var display = EditableDesignParagraph.DisplayOf( target );
                 var begin = model.LocationAtSource( buffer.Side, buffer.Path, opening ).TextOffset;

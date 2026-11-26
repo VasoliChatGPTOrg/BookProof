@@ -364,7 +364,7 @@ public sealed partial class StudioWindow
         }
 
         using var model = new DesignDocument( context.Text );
-        if ( context.Paragraph is null || context.Paragraph.Index < 0 || context.Paragraph.Index >= model.Blocks.Count || model.Blocks[ context.Paragraph.Index ].SourceReference?.Position.Index is not { } offset || offset < 0 )
+        if ( context.Paragraph is null || context.Paragraph.Index < 0 || context.Paragraph.Index >= model.Blocks.Count || DesignDocument.SourceStart( model.Blocks[ context.Paragraph.Index ] ) is not { } offset )
         {
             throw new InvalidDataException( UiText.TheSelectedParagraphHasNoExactSourceTarget );
         }

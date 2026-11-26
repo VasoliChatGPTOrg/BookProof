@@ -205,7 +205,7 @@ public sealed partial class StudioWindow
         var sourceLocation = SourceLocation( buffer, raw );
         if ( sourceLocation.BlockIndex is null && buffer.Error is null && Session.BookFor( side )?.FindDocument( buffer.Path ) is not null )
         {
-            var opening = SourceLocationModel( buffer ).Blocks.Select( b => b.SourceReference?.Position.Index ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
+            var opening = SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
             if ( opening is { } start )
             {
                 sourceLocation = SourceLocation( buffer, start );
