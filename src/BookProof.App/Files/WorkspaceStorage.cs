@@ -49,15 +49,19 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
     }
 
     public async Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
-        => ( await storage.SaveFilePickerAsync( new FilePickerSaveOptions
+    {
+        var picked = await storage.SaveFilePickerAsync( new FilePickerSaveOptions
         {
             SuggestedFileName = name,
+            DefaultExtension = FilePatterns.Extension( pattern ).TrimStart( '.' ),
             ShowOverwritePrompt = true,
             FileTypeChoices = [ new( pattern )
             {
                 Patterns = [ pattern ]
             } ]
-        } ) )?.TryGetLocalPath();
+        } );
+        return picked?.TryGetLocalPath() is { } path ? FilePatterns.WithExtension( path, pattern, File.Exists ) : null;
+    }
 
     public Task SaveProjectAsync( ReviewProject project, string path ) => project.SaveAsync( path );
 

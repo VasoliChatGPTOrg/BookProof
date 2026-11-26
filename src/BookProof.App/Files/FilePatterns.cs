@@ -30,4 +30,21 @@ internal static class FilePatterns
         Path.GetFileNameWithoutExtension( bookName ) + ( mode == WorkMode.Edit ? EditedBookSuffix : ReviewedBookSuffix ) + EpubFormat.Extension;
 
     private static string Pattern( string extension ) => "*" + extension;
+
+    /// <summary>The extension, with its dot, that a picker pattern such as <c>*.epub</c> requires.</summary>
+    internal static string Extension( string pattern ) => pattern.StartsWith( "*.", StringComparison.Ordinal ) ? pattern[ 1 .. ] : "";
+
+    /// <summary>
+    /// The save path a dialog returned, with the format's extension. Some platform dialogs return the typed name unchanged, and
+    /// a suggested name such as <c>book.reviewed</c> already contains a dot, so any other ending gains the extension. When a
+    /// file with the extended name already exists, the confirmed name is kept so that no unconfirmed file is replaced.
+    /// </summary>
+    internal static string WithExtension( string path, string pattern, Func<string, bool> exists )
+    {
+        var extension = Extension( pattern );
+        if ( extension.Length == 0 || path.EndsWith( extension, StringComparison.OrdinalIgnoreCase ) )
+            return path;
+        var extended = path + extension;
+        return exists( extended ) ? path : extended;
+    }
 }

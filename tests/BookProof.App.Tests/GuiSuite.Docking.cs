@@ -65,6 +65,7 @@ internal sealed partial class GuiSuite
             var floating = dock.FloatingWindow( "inspector" )!;
             floating.UpdateLayout();
             Check( floating.GetVisualDescendants().Contains( cssPreview ) && cssPreview.FontSize == 11 && cssPreview.MinHeight == 180 );
+            Check( ReferenceEquals( floating.Owner, studio ) && !floating.ShowInTaskbar, "A floating tool window left its workspace or took a taskbar entry" );
             Pump( studio.ChangeToolDockAsync( "right", "inspector" ) );
             studio.UpdateLayout();
             Check( studio.GetVisualDescendants().Contains( inspector ) && inspector.IsEffectivelyVisible && inspector.Bounds.Height > 0 );

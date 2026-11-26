@@ -9,6 +9,8 @@ internal sealed class FloatingToolWindow : Window
     {
         Title = UiText.Format( UiText.BookProof, title );
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        // A tool window belongs to the workspace that owns it: it stays with that window instead of adding its own taskbar entry.
+        ShowInTaskbar = false;
         Classes.AddRange( [ "studio", "studio-floating-tool-window" ] );
         var chrome = new Border
         {

@@ -113,6 +113,19 @@ internal sealed partial class GuiSuite
             Check( !studio.IsVisible && File.Exists( path ) );
         } );
 
+        Test( "Save paths keep the format extension that a platform dialog omitted without replacing an unconfirmed file",
+            () =>
+        {
+            var directory = Directory.CreateDirectory( Path.Combine( temp, "save-extensions" ) ).FullName;
+            var exported = Path.Combine( directory, "book.reviewed" );
+            Check( FilePatterns.Extension( FilePatterns.Epub ) == ".epub" && FilePatterns.Extension( "*" ) == "" );
+            Check( FilePatterns.WithExtension( exported, FilePatterns.Epub, File.Exists ) == exported + ".epub", "A typed export name lost the EPUB extension" );
+            Check( FilePatterns.WithExtension( exported + ".EPUB", FilePatterns.Epub, File.Exists ) == exported + ".EPUB", "An existing extension was doubled" );
+            var project = Path.Combine( directory, "book" );
+            File.WriteAllText( project + ReviewProject.FileExtension, "existing" );
+            Check( FilePatterns.WithExtension( project, FilePatterns.Project, File.Exists ) == project && File.ReadAllText( project + ReviewProject.FileExtension ) == "existing",
+                "An unconfirmed existing project would have been replaced" );
+        } );
         Test( "Command search opens by keyboard and explains unavailable commands",
             () =>
         {
