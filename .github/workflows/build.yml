@@ -121,7 +121,7 @@ jobs:
       fail-fast: false
       matrix:
         rid: ${{ fromJSON(needs.prepare.outputs.runtimes) }}
-    runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && (startsWith(matrix.rid, 'win-') && '["self-hosted","Windows","X64","bookproof-windows"]' || '["self-hosted","Linux","X64","bookproof-linux"]') || (startsWith(matrix.rid, 'win-') && '["windows-latest"]' || '["ubuntu-latest"]')) }}
+    runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && (startsWith(matrix.rid, 'win-') && '["self-hosted","Windows","X64","BP-WIN-RUNNER"]' || '["self-hosted","Linux","X64","bookproof-linux"]') || (startsWith(matrix.rid, 'win-') && '["windows-latest"]' || '["ubuntu-latest"]')) }}
     steps:
       - uses: actions/checkout@v7
         with:
