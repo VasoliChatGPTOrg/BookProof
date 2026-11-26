@@ -6,16 +6,16 @@ internal sealed partial class GuiSuite
 
     private void KeyboardChecks()
     {
-        Test( "Tab reaches the header, ribbon, documents and status in reading order with a visible focus indicator, and Ctrl+Tab leaves Code",
+        Test( "Tab reaches the ribbon with the window chrome, documents and status in reading order with a visible focus indicator, and Ctrl+Tab leaves Code",
             () =>
         {
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             Execute( studio, "mode-edit", "view-code" );
             studio.UpdateLayout();
             var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-status" ) );
+            // The window chrome shares the ribbon's tab row, so the ribbon region begins with the selected ribbon tab.
             ( string Name, Visual Root )[] regions =
             [
-                ( "header", studio.Shell.Children[ 0 ] ),
                 ( "ribbon", studio.Ribbon ),
                 ( "navigator", studio.LeftHost ),
                 ( "document", studio.DocumentHost ),
@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
             int Region( Visual visual ) => Array.FindIndex( regions, region => ReferenceEquals( visual, region.Root ) || visual.GetVisualAncestors().Contains( region.Root ) );
             IInputElement? Focused() => studio.FocusManager?.GetFocusedElement();
 
-            ( ( InputElement ) studio.FocusManager!.FindFirstFocusableElement()! ).Focus( NavigationMethod.Tab );
+            ( ( TabItem ) studio.Ribbon.SelectedItem! ).Focus( NavigationMethod.Tab );
             var first = Focused();
             var visited = new List<( int Region, Control Control )>();
             var hidden = new List<string>();
@@ -93,7 +93,7 @@ internal sealed partial class GuiSuite
             KeyStroke( studio, Key.Left, RawInputModifiers.None, PhysicalKey.ArrowLeft, null );
             Check( studio.Ribbon.SelectedIndex == ribbonIndex && ReferenceEquals( Focused(), studio.Ribbon.SelectedItem ), "Left did not return to the previous ribbon tab" );
 
-            studio.UpdateLayout();
+            SelectRibbonPage( studio, StudioRibbonTab.View );
             var menu = studio.Ribbon.GetVisualDescendants().OfType<MenuItem>().First( item => item.ItemCount > 0 && item.IsEffectivelyVisible );
             menu.Focus( NavigationMethod.Tab );
             KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );

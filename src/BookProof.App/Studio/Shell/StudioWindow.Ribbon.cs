@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
 {
     private ContentControl _styleGalleryControl = null!;
     private TextBlock _applicationName = null!;
-    private Button _commandSearch = null!;
+    private Button[] _compactingActions = [];
 
     private Control BuildRibbon()
     {
@@ -61,23 +61,23 @@ public sealed partial class StudioWindow
     /// <summary>Command search, settings, ribbon collapse, Save and Export stay reachable at the end of the tab row.</summary>
     private StackPanel RibbonActions()
     {
-        var search = _commandSearch = OutlineCommand( "search-everywhere", UiText.SearchEverywhere, "search" );
+        var search = OutlineCommand( "search-everywhere", UiText.SearchEverywhere, "search" );
         search.Classes.Add( "studio-command-search" );
         search.HorizontalContentAlignment = HorizontalAlignment.Left;
         ToolTip.SetTip( search, UiText.Format( UiText.SearchEverywhereWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );
         var collapse = IconCommand( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" );
         collapse.Classes.Add( "studio-ribbon-toggle" );
+        var save = OutlineCommand( "save", UiText.Save, "save" );
+        var export = Cmd( "export", UiText.ExportEPUB, "export-epub", true );
+        // Narrow windows keep these commands but show only their icons; their accessible names keep the labels.
+        _compactingActions = [ search, save, export ];
         return new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Classes = { "studio-ribbon-quick-actions" },
             Children =
             {
-                search,
-                SettingsCommand(),
-                collapse,
-                IconCommand( "save", UiText.Save, "save" ),
-                IconCommand( "export", UiText.ExportEPUB, "export-epub" )
+                search, SettingsCommand(), collapse, save, export
             }
         };
     }

@@ -42,6 +42,7 @@ public sealed partial class StudioWindow : Window
     internal TabControl DocumentTabs = null!;
     internal TabControl Ribbon = null!;
     internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!;
+    private Grid _statusMessages = null!, _statusDocument = null!;
 
     /// <summary>The live region for save, validation and change-selection results; status lines never announce.</summary>
     internal StatusAnnouncer Announcer { get; } = new();
@@ -165,14 +166,16 @@ public sealed partial class StudioWindow : Window
     }
 
     /// <summary>
-    /// One status row: messages and validation, then the active document's side, resource, editability and source position
-    /// with its Code, Split and Design views and synchronization, then work progress, reading position and zoom.
+    /// The global status: messages and validation, the active document's side, resource, editability and source position with
+    /// its Code, Split and Design views and synchronization, then work progress, reading position and zoom. Wide windows show
+    /// one row; narrower ones give the document context a second row of the status bar, so no cell is squeezed out.
     /// </summary>
     private Grid BuildGlobalStatus()
     {
         var status = new Grid
         {
-            ColumnDefinitions = new( "*,*,Auto,Auto" ),
+            ColumnDefinitions = new( "*,2*,Auto" ),
+            RowDefinitions = new( "Auto,Auto" ),
             Classes = { "studio-status" }
         };
         GlobalStatus = Named( "StudioStatus", ChromeText( Mockup ? UiText.StaticPreviewStatus : UiText.LocalProcessing, "muted" ) );
@@ -184,7 +187,7 @@ public sealed partial class StudioWindow : Window
             Classes = { "studio-status-action" }
         } );
         Track( "validation", ValidationStatus );
-        var messages = new Grid
+        var messages = _statusMessages = new Grid
         {
             ColumnDefinitions = new( "Auto,*" ),
             Classes = { "studio-status-messages" }
@@ -193,7 +196,7 @@ public sealed partial class StudioWindow : Window
         Place( messages, GlobalStatus, 0, 1 );
         Place( messages, Announcer.Region, 0, 1 );
         status.Children.Add( messages );
-        Place( status, BuildDocumentStatus(), 0, 1 );
+        Place( status, _statusDocument = BuildDocumentStatus(), 0, 1 );
         ZoomLabel = Named( "StudioZoomLabel", Text( "100%" ) );
         ZoomSlider = Named( "StudioZoom", new Slider
         {
@@ -217,20 +220,32 @@ public sealed partial class StudioWindow : Window
         var localProcessing = Named( "StudioLocalProcessing", Text( UiText.LocalProcessing, "muted" ) );
         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
-        Place( status, Row( EditorModeButton( "view-code", UiText.Code ), EditorModeButton( "view-split", UiText.Split ), EditorModeButton( "view-design", UiText.Design ), SyncControl() ), 0, 2 );
         Place( status,
             Row( WorkStatus(), localProcessing, Text( "│", "muted" ), PositionStatus, Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
             0,
-            3 );
+            2 );
         return status;
     }
 
-    /// <summary>The active pane's document identity, which shortens before the source position beside it.</summary>
+    /// <summary>Gives the document context its own status row below the width at which one row holds every status cell.</summary>
+    private void ArrangeGlobalStatus( double width )
+    {
+        var oneRow = width >= StudioLayout.Number( "Status.SingleRowWidth" );
+        Grid.SetRow( _statusDocument, oneRow ? 0 : 1 );
+        Grid.SetColumn( _statusDocument, oneRow ? 1 : 0 );
+        Grid.SetColumnSpan( _statusDocument, oneRow ? 1 : 3 );
+        Grid.SetColumnSpan( _statusMessages, oneRow ? 1 : 2 );
+    }
+
+    /// <summary>
+    /// The active pane's document identity, which shortens before the source position beside it, followed by the Code, Split
+    /// and Design views and synchronization of that pane.
+    /// </summary>
     private Grid BuildDocumentStatus()
     {
         var document = new Grid
         {
-            ColumnDefinitions = new( "*,Auto" ),
+            ColumnDefinitions = new( "*,Auto,Auto" ),
             Classes = { "studio-status-document" }
         };
         DocumentStatus = Named( "StudioDocumentStatus", Text( Mockup ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", "muted" ) );
@@ -240,6 +255,7 @@ public sealed partial class StudioWindow : Window
         SourcePositionStatus.IsVisible = false;
         SourcePositionStatus.Classes.Add( "studio-source-position" );
         Place( document, SourcePositionStatus, 0, 1 );
+        Place( document, Row( EditorModeButton( "view-code", UiText.Code ), EditorModeButton( "view-split", UiText.Split ), EditorModeButton( "view-design", UiText.Design ), SyncControl() ), 0, 2 );
         return document;
     }
 

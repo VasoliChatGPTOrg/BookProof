@@ -461,7 +461,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "Edit chrome hides review tools and contextual editor actions remain below the document",
+        Test( "Edit chrome hides review tools and contextual editor actions sit in the global status bar below the document",
             () =>
         {
             var studio = StartupDemo();
@@ -474,13 +474,13 @@ internal sealed partial class GuiSuite
             Check( !Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex != 0 );
             Check( studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( t => t.Inlines ?? [] ).OfType<Run>().All( r => r.Background is null ),
                 "Compare decoration leaked into Edit mode" );
-            var contentBottom = studio.EditorHost.TranslatePoint( default, studio )!.Value.Y + studio.EditorHost.Bounds.Height;
-            var toolsTop = studio.BottomHost.TranslatePoint( default, studio )!.Value.Y;
+            var documentBottom = studio.DocumentHost.TranslatePoint( default, studio )!.Value.Y + studio.DocumentHost.Bounds.Height;
+            var statusBar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( "studio-status" ) );
             foreach ( var id in new[] { "view-code", "view-split", "view-design" } )
             {
                 var button = studio.Commands[ id ].OfType<Button>().Single();
                 var y = button.TranslatePoint( default, studio )!.Value.Y;
-                Check( y >= contentBottom && y < toolsTop && button.Bounds.Height <= 24, "Editor switch escaped the discreet document status line" );
+                Check( button.GetVisualAncestors().Contains( statusBar ) && y >= documentBottom && button.Bounds.Height <= 24, "Editor switch left the discreet global status bar" );
             }
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending edit" ) );

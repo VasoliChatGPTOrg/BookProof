@@ -622,7 +622,12 @@ public sealed partial class StudioWindow
         // Narrow windows keep the ribbon tabs and the book title on the top row by dropping the application name and the search label.
         var compactChrome = width < StudioLayout.Number( "Title.CompactBelow" );
         _applicationName.IsVisible = !compactChrome;
-        _commandSearch.Classes.Set( "studio-compact", compactChrome );
+        foreach ( var action in _compactingActions )
+        {
+            action.Classes.Set( "studio-compact", compactChrome );
+        }
+
+        ArrangeGlobalStatus( width );
         var triple = State.Mode == WorkMode.Compare && State.ThreeWay;
         var hideNavigator = ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;
         var hideInspector = ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < StudioLayout.Number( "Shell.InspectorHideBelow" ) || triple ) && !State.InspectorPinned;

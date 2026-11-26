@@ -346,6 +346,26 @@ public sealed partial class StudioWindow
             SelectCodeParagraph( buffer, source.CaretOffset );
         };
         source.TextArea.TextView.ScrollOffsetChanged += ( _, _ ) => QueueViewportReading( buffer.Side, EditorView.Code );
+        source.AddHandler( RequestBringIntoViewEvent, ( _, e ) => ReplaceCaretLineRequest( source, e ) );
+    }
+
+    /// <summary>
+    /// Requests to show an editor's text area stop at the editor. AvaloniaEdit asks for the caret's line with the line number as
+    /// a pixel offset, and focus asks for the whole text area; an outer viewport that stacks a book's editors would scroll to
+    /// the wrong place for either and record it as a reading. A focused editor's caret request becomes a request for its
+    /// actual caret rectangle; focus itself and editors placed by synchronization or a restored reading keep the viewport.
+    /// </summary>
+    private static void ReplaceCaretLineRequest( NativeCodeEditor source, RequestBringIntoViewEventArgs e )
+    {
+        if ( !ReferenceEquals( e.TargetObject, source.TextArea ) )
+            return;
+        e.Handled = true;
+        var caretLineRequest = e.TargetRect is { Width: 0, Height: 1 };
+        if ( !caretLineRequest || !source.TextArea.IsKeyboardFocusWithin )
+            return;
+        var textView = source.TextArea.TextView;
+        var caret = textView.GetVisualPosition( source.TextArea.Caret.Position, AvaloniaEdit.Rendering.VisualYPosition.LineTop ) - textView.ScrollOffset;
+        textView.BringIntoView( new Rect( caret.X, caret.Y, 1, textView.DefaultLineHeight ) );
     }
 
     /// <summary>Keeps the Code surface and its draft equal in both directions and publishes the selection after either changes.</summary>

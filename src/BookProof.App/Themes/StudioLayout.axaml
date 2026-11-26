@@ -213,6 +213,7 @@
       <x:Double x:Key="Studio.Layout.SourcePane.PreferredMinimumWidth">180</x:Double>
       <Thickness x:Key="Studio.Layout.Status.Margin">8,0</Thickness>
       <x:Double x:Key="Studio.Layout.Status.MessageGap">12</x:Double>
+      <x:Double x:Key="Studio.Layout.Status.SingleRowWidth">1440</x:Double>
       <x:Double x:Key="Studio.Layout.Status.ValidationHeight">24</x:Double>
       <x:Double x:Key="Studio.Layout.Status.ValidationMaxWidth">220</x:Double>
       <Thickness x:Key="Studio.Layout.Status.ValidationPadding">4,0</Thickness>
@@ -648,7 +649,7 @@
   <Style Selector="Window.studio Button.studio-command-search.studio-compact">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-command-search.studio-compact TextBlock">
+  <Style Selector="Window.studio Button.studio-compact TextBlock">
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Window.studio Grid.studio-status-document">
