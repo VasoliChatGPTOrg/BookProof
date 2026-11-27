@@ -54,8 +54,8 @@ contracts and is not all structural reduction.
 
 The [November review](quality/2026-11-review.md) records the whole-codebase pass
 at `1ac3234`, the comparison with the earlier finding snapshot, retained pins,
-resolved debt and the TD-23/24 follow-ups. Native macOS launch verification is
-separate from successful cross-publication.
+resolved debt and the TD-23/24/25 follow-ups, closed with run 500 at `4afe789`.
+Native macOS launch verification is separate from successful cross-publication.
 
 ## Established owners
 

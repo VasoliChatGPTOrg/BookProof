@@ -1,27 +1,28 @@
 # Verification and architecture checkpoint
 
-Latest interval check: run 499 (`ae23265`) passed strict Release, formatting,
-318 Core, ten packaging and 47 CI policy checks, measurements and clones. Two
-older GUI tests queried the removed gallery command ID; the test-only follow-up
-uses one shared selector fixture and checks actual style buttons. Two new GUI
-regressions passed; full descendant GUI verification remains pending.
+Latest interval check: [run 500](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46045670949/job/140664586969)
+at `4afe789` passes strict Release, formatting, 318 Core / 448 GUI, ten packaging /
+47 CI policy checks, measurements and clones. Its test-only follow-up fixes the
+two obsolete gallery queries reported by run 499 through one shared selector
+fixture and actual style-button assertions. Production source is unchanged by
+that follow-up. Native macOS verification remains separately blocked in #235.
 
 | Item | Current state |
 |---|---|
-| Features | 204 of 209 design issues are closed in GitHub. Run 490 reconciles the owned results beyond checkpoint 201; the next checkpoint is 211. GitHub owns stable IDs, area labels and completion evidence. |
-| Verified source | `1ac323477a5bae2f1fe29469c828a105289220bc` (latest inspected passing run 490) |
+| Features | 205 of 209 design issues are closed in GitHub. Run 500 reconciles the current owned fixes and debt findings; the next feature checkpoint is 211. GitHub owns stable IDs, area labels and completion evidence. |
+| Verified source | `4afe7896ce21ff0fd95fee5fb8710bf34b51a202` (latest inspected passing test job, run 500) |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
-| Tests | 316 Core and 445 GUI checks, four packaging checks, 47 CI policy checks, formatting and both clone checks passed in run 490 |
-| Repetition signals | Run 490: application 427,711 syntax tokens / 57,207 nonblank lines / density 7.4766 / p95 25; tests 289,701 / 27,658 / density 10.4744 / p95 32. Source clones: four regions / 206 tokens; tests: 574 regions / 34,834 tokens. Feature growth remains distinct from structural reduction. |
+| Tests | 318 Core and 448 GUI checks, ten packaging checks, 47 CI policy checks, formatting and both clone checks passed in run 500 |
+| Repetition signals | Run 500: application 432,733 syntax tokens / 57,855 nonblank lines / density 7.4796 / p95 25; tests 292,241 / 27,959 / density 10.4525 / p95 32. Source clones: four regions / 206 tokens; tests: 574 regions / 34,834 tokens. Feature growth remains distinct from structural reduction. |
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
-| Distribution | Run 490 published seven packages and four archive checksums as 0.3.0.490; all native Windows and package jobs passed. The observed latest publication is 0.3.0.491. #235 separately tracks macOS first launch and its native verification blocked by GitHub billing (neither job in run 46040726126 started). |
+| Distribution | All seven packages and four archive checksums are published in [0.3.0.500](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.500) from tested source `4afe789`. The macOS first-launch fix is retained from 0.3.0.492; #235 separately tracks native verification blocked by GitHub billing (neither job in run 46040726126 started). |
 | Earlier CI evidence | [Run 44631463637](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44631463637) passed build, formatter, Core, GUI, packaging, CI policy and clone checks for `698359b`, and its seven packages went to the published [BookProof 0.3.0.303](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.303) release. Run 296 had its release draft refused once with HTTP 403 "Resource not accessible by integration", so delivery is recorded per run. [Run 44538790765](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44538790765) passed build, formatter, Core, GUI, packaging and CI policy tests on the Linux guest for `913b084`, the first green commit after the package update; its seven packages went straight to the published [BookProof 0.3.0.253](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.253) release. [Run 44460148398](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44460148398) passed build, Core, GUI, packaging and CI policy tests on the Linux guest for `f31aefd`. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
 | Current verification | [Run 445, test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44889460397/job/136802120991) passed all checks for `cc2f257`. All eight owned issues are closed with that descendant evidence. [BookProof 0.3.0.445](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.445) publishes all seven packages and four checksums, including the [Windows x64 EXE](https://github.com/VasoliChatGPTOrg/BookProof/releases/download/build-0.3.0.445/BookProof-0.3.0.445-win-x64.exe). |
-| Current authoring batch | #203, #220 and #230–#233 are closed with latest run 490 at `1ac3234`: strict Release, 316 Core / 445 GUI, four packaging / 47 CI policy tests, formatting and clones pass. All seven packages and four checksums are published as 0.3.0.490. #234 now uses the shared Compare command, with one GUI regression and pending GitHub execution; quality review #202 remains in progress. Its TD-23 finding #236 centralizes the four unchanged Avalonia version references; GitHub verification is pending. TD-24 / #237 gives the gallery typed state and removes the final fake pending-command placement, with one GUI regression. User-reported #235 adds localized per-copy macOS quarantine approval, six packaging regressions and a native Intel/ARM64 release-verification workflow; GitHub and native execution for that fix are pending. |
+| Current authoring batch | #234 and TD-23/24/25 (#236–#238) are closed with run 500 at `4afe789`. They share the Compare command, centralize unchanged Avalonia pins, give the gallery typed state and update the shipped coding skill. #202 records the whole-codebase review at run 490 plus these verified follow-ups. #235's localized first-launch script and six new packaging regressions pass portable CI; its native Mac confirmation remains blocked. #203, #220 and #230–#233 retain their run 490 evidence. |
 | Feature batch | REVIEW-10 (#37) retains stable review decisions across unrelated edits and invalidates changed content. #208 presents whole books in Compare while Edit retains resource tabs. Their new and existing regressions pass in run 445, including caret/focus/editor identity and strict viewport alignment. Other runner ownership remains on each issue. |
-| Accessibility batch | THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) are closed with run 368 evidence. THEME-06 (#53) is assigned to `VasoliClaude`; its remaining Text inspector command geometry depends on EPUB-04 (#40). |
-| Quality review | The [monthly quality workflow](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44808175054) passed for checkpoints 161/171. The open [November review](https://github.com/VasoliChatGPTOrg/BookProof/issues/202) remains the checklist for the broader audit. |
+| Accessibility batch | THEME-10 (#54), THEME-11 (#55), QUALITY-01 (#57) and SAVE-09 (#52) retain run 368 evidence. `VasoliClaude` closed THEME-06 (#53) and EPUB-04 (#40) with run 468; supplied icon geometry is placed and `ReservedIcons` is empty. |
+| Quality review | The [November review](https://github.com/VasoliChatGPTOrg/BookProof/issues/202) covers snapshot `1ac3234`; [its report](../quality/2026-11-review.md) records measurements against `e9986a5`, retained pins, resolved findings and run 500 follow-up verification. |
 
 The main Inspector uses themed spacing, margins and CSS preview sizing.
 The docking regression verifies these dimensions in the main and floating
@@ -31,8 +32,8 @@ during saving, and reopening workspaces with and without a PDF.
 
 TD-02 is addressed: workspace tabs are selected by identity, confirmation
 prompts return typed choices, and window construction verifies that every
-catalog entry and placed command control has a handler, with placeholders
-for unimplemented features listed once as pending placements. TD-04 is
+catalog entry and placed command control has a handler. TD-24 removes the final
+obsolete pending placement; the pending list is empty. TD-04 is
 addressed: in-flight PDF page requests cancel when their source retires, and
 the remaining owner-thread serialization, native render and atomic write
 boundaries are deliberate. TD-09 is reduced further: the session owns every

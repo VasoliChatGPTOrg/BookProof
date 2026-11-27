@@ -8,22 +8,26 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-On 2026-11-27 main was refreshed to `1ac323477a5bae2f1fe29469c828a105289220bc`.
-The latest [run 490 test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46030245836/job/140612809748)
-passed Release with zero warnings/errors, 316 Core and 445 GUI checks, formatting,
-packaging, CI policy and clone verification (four packaging and 47 CI policy tests).
-All desktop jobs and publication succeeded: seven packages and four checksums in
-[BookProof 0.3.0.490](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.490).
+On 2026-11-27 main was verified at `4afe7896ce21ff0fd95fee5fb8710bf34b51a202`.
+The latest [run 500 test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46045670949/job/140664586969)
+passed Release with zero warnings/errors, 318 Core and 448 GUI checks, formatting,
+ten packaging and 47 CI policy tests, measurements and both clone checks.
+Application: 432,733 syntax tokens / 57,855 nonblank lines / density 7.4796 / p95 25;
+tests: 292,241 / 27,959 / density 10.4525 / p95 32. Source clones remain four
+regions / 206 tokens; tests 574 / 34,834. All seven packages and four archive
+checksums are published in [BookProof 0.3.0.500](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.500)
+from that exact tested source. Merge `1f9339a` has the same Git tree hash as
+`4afe789`; it introduces no file changes. This reconciliation changes Markdown only.
 
-The owned #203, #220 and #230–#233 issues are closed with that passing descendant
-SHA and test job. Their implementation/fix commits are ancestors of `1ac3234`.
+The owned #234 and TD-23/24/25 (#236–#238) are closed with that passing descendant.
+#203, #220 and #230–#233 retain their run 490 evidence at `1ac3234`.
 #217 remains closed with the previously recorded run 468 evidence. Other runner
 issues remain theirs even when this run contains their implementation. #234 now routes
 Semantic Text through the existing Compare-mode command and removes its obsolete
 pending placement. One GUI regression preserves three-way mode, an invalid draft,
-book identities and committed history when returning from Edit. Static parsing,
-formatting and clones pass; GitHub execution remains pending.
-#202 is this runner's ongoing review, now with a confirmed latest passing baseline.
+book identities and committed history when returning from Edit; it passes in run 500.
+#202's whole-codebase review uses the run 490 baseline and records its follow-up
+verification separately at run 500 in `docs/quality/2026-11-review.md`.
 
 The user's new priority is #235: Firefox's downloaded macOS x64 package reports
 “BookProof is damaged” before launch. The release archive matches its published
@@ -38,9 +42,10 @@ Six additional packaging tests cover the shell decisions, arguments and paths
 with spaces; existing archive tests verify the generated localized launcher.
 The manual `verify-macos.yml` workflow checks an exact released archive on Intel
 and ARM64 macOS hosts, including native startup/version/crash-report metadata.
-Dispatch it for the new published tag after the main build finishes. No local
-build or suite ran. Python/shell/YAML syntax and catalog parity pass; GitHub
-execution and native verification are pending. Against `6e7da23` (the other runner's overview-click test fix was retained):
+Its native run for 0.3.0.492 was blocked before either job started, as recorded
+below. No local build or suite ran. Python/shell/YAML syntax, catalog parity and
+all ten portable packaging tests pass; native verification remains blocked.
+Against `6e7da23` (the other runner's overview-click test fix was retained):
 application: tokens 427,711 → 427,939; nonblank lines 57,207 → 57,243; density 7.4766 → 7.4758; p95 25 → 25.
 tests: tokens 289,736 → 289,736; nonblank lines 27,664 → 27,767; density 10.4734 → 10.4345; p95 32 → 32.
 Python packaging coverage adds test lines outside the C# syntax-token count;
@@ -60,7 +65,7 @@ all resolve to the same unchanged 12.1.6 release. Static XML resolution confirms
 all other declared package versions are unchanged too. Application/test C# and
 its syntax-token/nonblank-line scope are unchanged; this is build configuration
 ownership, not an application code reduction. Existing GitHub restore/build/GUI
-and native-dependency checks are pending. No local build or suite ran.
+and native-dependency checks pass in run 500. No local build or suite ran.
 
 TD-24 / #237 removes the implemented gallery ComboBox's fake pending-command ID.
 `StyleGalleryPresentation` carries its content, typed choice and actual command
@@ -69,11 +74,11 @@ constructor. Replacements retire the old real command controls; selector updates
 no longer cast controls recovered by a string key. There are no remaining pending
 command placements. One GUI regression refreshes the gallery and applies a named
 style through its current selector while checking registration retirement. Static
-parsing, formatting and clones pass; GitHub execution is pending. Against `93296ec` (the other runner's moved-footnote comparison was retained):
+parsing, formatting, clones and GitHub execution pass in run 500. Against `93296ec` (the other runner's moved-footnote comparison was retained):
 application: tokens 432,744 → 432,733; nonblank lines 57,857 → 57,855; density 7.4795 → 7.4796; p95 25 → 25.
 tests: tokens 291,863 → 292,258; nonblank lines 27,923 → 27,955; density 10.4524 → 10.4546; p95 32 → 32.
 
-#235's first-launch fix is delivered in 0.3.0.492. Native workflow run
+#235's first-launch fix is delivered in 0.3.0.492 and retained in 0.3.0.500. Native workflow run
 [46040726126](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46040726126)
 was dispatched for that exact tag, but neither macOS job started: GitHub reports
 failed account payments or a spending limit. No native verification pass is
@@ -83,25 +88,28 @@ work; do not change account billing or another runner's ownership.
 
 The whole-codebase review #202 is recorded in `docs/quality/2026-11-review.md`
 against the confirmed run 490 snapshot, with the earlier `e9986a5` measurements,
-retained dependency reasons and all findings linked. TD-23/24 and #234 await a
-passing descendant before closure; #235 remains blocked on native verification.
-The review's source/documentation work completes the fifth task in the current
-implementation interval. Inspect only the latest main/push run next and fix its
-actual failures, preserving the other runner's moved-footnote work.
+retained dependency reasons and all findings linked. TD-23/24/25 and #234 are
+verified and closed with run 500; #235 remains blocked on native verification.
+The five-task interval was respected before the routine CI inspection. No free
+feature or bug remains; the unassigned #201 requires human visual sign-off.
+Refresh live ownership before taking new work. Inspect only the latest main/push
+run and preserve the other runner's moved-footnote work.
 
 TD-25 / #238 updates the repository BookProof skill and its downloadable ZIP to
 #216's approved global status bar. Their bytes match; the design README remains
 authoritative. No C# or application behavior changes. Cloud-installed skill copies
 are managed separately. This is a documentation correction with static archive
-verification; no local build or suite ran.
+verification and passing descendant run 500; no local build or suite ran.
 
 Run 499 at `ae23265` passed strict Release, formatting, 318 Core checks, ten
 packaging and 47 CI policy tests, measurements and clones. Two of 448 GUI checks
 failed because older gallery tests still queried the removed `apply-style-choice`
 command ID. The follow-up keeps production source unchanged: a shared fixture
 finds the displayed gallery selector, and retirement checks inspect the real style
-buttons. Static syntax, formatting and clones pass; descendant GUI verification
-is pending. Both new #234/#237 GUI regressions passed in run 499.
+buttons. Follow-up `4afe789` passes all 448 GUI checks in run 500, including both
+older cases and the new #234/#237 regressions. The test-only correction changes
+292,258 → 292,241 syntax tokens and 27,955 → 27,959 nonblank lines, density
+10.4546 → 10.4525 and p95 32; production source is unchanged.
 
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
