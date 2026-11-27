@@ -184,7 +184,5 @@ internal static class StudioCommandCatalog
     /// Ribbon, header and inspector controls placed for features that are not implemented yet. Startup verification
     /// rejects any other placement without a handler and requires removing an ID here once its feature registers one.
     /// </summary>
-    internal static readonly ImmutableHashSet<string> PendingPlacements = [
-        "apply-style-choice"
-    ];
+    internal static readonly ImmutableHashSet<string> PendingPlacements = [];
 }

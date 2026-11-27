@@ -1,5 +1,7 @@
 namespace BookProof.App.Shell.Panels;
 
+internal sealed record StyleGalleryPresentation( Control Content, ImmutableArray<( string Id, Control Control )> Commands, ComboBox Choice );
+
 /// <summary>Keeps the ribbon and its persistent document chrome together across template changes.</summary>
 internal sealed class RibbonPanel
 {
@@ -11,14 +13,19 @@ internal sealed class RibbonPanel
     internal MenuItem ComparisonOptions { get; }
     internal StackPanel Identity { get; }
     internal Grid DocumentTitle { get; }
+    internal StyleGalleryPresentation CurrentGallery { get; private set; }
 
-    internal RibbonPanel( INameScope names, string title, bool preview )
+    internal RibbonPanel( INameScope names, string title, bool preview, StyleGalleryPresentation gallery )
     {
         Tabs = RegisterControl( names, "StudioRibbon", new TabControl
         {
             Classes = { "studio-ribbon" }
         } );
-        Gallery = RegisterControl( names, "StudioStyleGallery", new ContentControl() );
+        CurrentGallery = gallery;
+        Gallery = RegisterControl( names, "StudioStyleGallery", new ContentControl
+        {
+            Content = gallery.Content
+        } );
         ApplicationName = Text( UiText.ApplicationName, "brand" );
         Project = RegisterControl( names, "StudioProjectTitle", ChromeText( title ) );
         Save = RegisterControl( names, "StudioSaveState", Text( preview ? UiText.Preview : UiText.Saved, "muted" ) );
@@ -35,5 +42,11 @@ internal sealed class RibbonPanel
         };
         DocumentTitle.Children.Add( Project );
         Place( DocumentTitle, Save, 0, 1 );
+    }
+
+    internal void ReplaceGallery( StyleGalleryPresentation gallery )
+    {
+        CurrentGallery = gallery;
+        Gallery.Content = gallery.Content;
     }
 }

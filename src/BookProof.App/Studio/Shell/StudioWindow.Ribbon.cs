@@ -212,11 +212,7 @@ public sealed partial class StudioWindow
             Menu( UiText.Theme, ( UiText.Light, "theme-light" ), ( UiText.Dark, "theme-dark" ), ( UiText.System, "theme-system" ), ( UiText.DarkDocumentPaper, "paper-theme" ) ),
             Menu( UiText.InterfaceLanguageTitle, ( UiText.System, "interface-language-system" ), ( UiText.EnglishLanguageName, "interface-language-english" ), ( UiText.SerbianLanguageName, "interface-language-serbian" ) ) ) );
 
-    private Control BuildStyleGallery()
-    {
-        ReplaceStyleGallery( BookStyles.Defaults );
-        return _ribbon.Gallery;
-    }
+    private Control BuildStyleGallery() => _ribbon.Gallery;
 
     private Button IconCommand( string id, string label, string icon, string surface = "studio-icon-command" )
     {

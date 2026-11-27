@@ -1,10 +1,43 @@
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
+using System.Xml.Linq;
 
 internal sealed partial class GuiSuite
 {
     private void BookThemeGuiChecks()
     {
+        Test( "Replacing the style gallery retires its commands while its typed selector keeps applying named styles",
+            () =>
+        {
+            var studio = DirectWorkspace();
+            var wanted = BookStyles.Copy( BookStyles.Defaults.First( style => style.Id != BookStyles.BodyId ) );
+            Pump( studio.Session.ModifyStyleAsync( wanted ) );
+            Pump( studio.RefreshLiveAsync() );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            studio.SelectParagraph( buffer, 0 );
+            SelectRibbonPage( studio, StudioRibbonTab.Styles );
+            var gallery = Find<ContentControl>( studio, "StudioStyleGallery" );
+            ComboBox Choice() => gallery.GetVisualDescendants().OfType<ComboBox>().Single( choice => choice.Classes.Contains( "studio-style-gallery-choice" ) );
+            studio.UpdateLayout();
+            var previous = Choice();
+            var command = "select-style:" + wanted.Id;
+            var registrations = studio.Commands[ command ].Count;
+            Pump( studio.RefreshLiveAsync() );
+            studio.SelectParagraph( buffer, 0 );
+            studio.UpdateLayout();
+            var current = Choice();
+            Check( !ReferenceEquals( previous, current ) && current.IsEnabled && studio.Commands[ command ].Count == registrations,
+                "Gallery replacement retained old command controls or disabled the current selector" );
+            current.SelectedItem = current.Items.OfType<NamedStyle>().Single( style => style.Id == wanted.Id );
+            Pump( studio.CommandTask );
+            var book = studio.Session.Project.After!;
+            var applied = BookStyles.Catalog( book ).Single( style => style.Id == wanted.Id );
+            var element = XDocument.Parse( book.GetDocumentSource( buffer.Path ) ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "a" );
+            Check( ( ( string? ) element.Attribute( "class" ) )?.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Contains( applied.ClassName ) == true,
+                "The replacement selector did not dispatch the real named-style command" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Home uses compact clipboard and themed font choices while Styles owns previews management and separate book themes",
             () =>
         {

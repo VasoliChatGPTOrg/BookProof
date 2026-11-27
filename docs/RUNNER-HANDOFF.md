@@ -62,6 +62,25 @@ its syntax-token/nonblank-line scope are unchanged; this is build configuration
 ownership, not an application code reduction. Existing GitHub restore/build/GUI
 and native-dependency checks are pending. No local build or suite ran.
 
+TD-24 / #237 removes the implemented gallery ComboBox's fake pending-command ID.
+`StyleGalleryPresentation` carries its content, typed choice and actual command
+registrations, and `RibbonPanel` owns the complete current presentation from its
+constructor. Replacements retire the old real command controls; selector updates
+no longer cast controls recovered by a string key. There are no remaining pending
+command placements. One GUI regression refreshes the gallery and applies a named
+style through its current selector while checking registration retirement. Static
+parsing, formatting and clones pass; GitHub execution is pending. Against `93296ec` (the other runner's moved-footnote comparison was retained):
+application: tokens 432,744 → 432,733; nonblank lines 57,857 → 57,855; density 7.4795 → 7.4796; p95 25 → 25.
+tests: tokens 291,863 → 292,258; nonblank lines 27,923 → 27,955; density 10.4524 → 10.4546; p95 32 → 32.
+
+#235's first-launch fix is delivered in 0.3.0.492. Native workflow run
+[46040726126](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46040726126)
+was dispatched for that exact tag, but neither macOS job started: GitHub reports
+failed account payments or a spending limit. No native verification pass is
+claimed; keep #235 open until an actual native result. The manual workflow is
+ready for rerun after billing/runner availability is restored. Continue independent
+work; do not change account billing or another runner's ownership.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an

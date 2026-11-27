@@ -6,7 +6,6 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private const string SelectStylePrefix = "select-style:";
-    private const string StyleChoiceCommand = "apply-style-choice";
     private const string ModifyStyleCommand = "modify-style";
     private const string NewStyleCommand = "new-style";
     private const string DuplicateStyleCommand = "duplicate-style";
@@ -21,7 +20,6 @@ public sealed partial class StudioWindow
     private const double StyleSpecimenMaximumSize = 21;
 
     private string _selectedStyleId = BookStyles.BodyId;
-    private ImmutableArray<( string Id, Control Control )> _styleGalleryCommands = [];
 
     internal ParagraphSelection? StyleSelection { get; private set; }
 
@@ -30,15 +28,15 @@ public sealed partial class StudioWindow
     /// <summary>Retires the previous gallery's command controls, including those built before actions were attached.</summary>
     private void ReplaceStyleGallery( IReadOnlyList<NamedStyle> styles )
     {
-        foreach ( var ( id, control ) in _styleGalleryCommands )
+        foreach ( var ( id, control ) in _ribbon.CurrentGallery.Commands )
         {
             Commands.GetValueOrDefault( id )?.Remove( control );
         }
 
-        ( _ribbon.Gallery.Content, _styleGalleryCommands ) = StyleGallery( styles );
+        _ribbon.ReplaceGallery( StyleGallery( styles ) );
     }
 
-    private ( Control Content, ImmutableArray<( string Id, Control Control )> Commands ) StyleGallery( IReadOnlyList<NamedStyle> styles )
+    private StyleGalleryPresentation StyleGallery( IReadOnlyList<NamedStyle> styles )
     {
         List<( string Id, Control Control )> commands = [];
         var cards = new StackPanel
@@ -82,8 +80,6 @@ public sealed partial class StudioWindow
             IsEnabled = Mockup || CanApplyNamedStyle()
         };
         choices.ContextMenu = StyleContextMenu( choices.SelectedItem as NamedStyle ?? styles[ 0 ], commands );
-        Track( StyleChoiceCommand, choices );
-        commands.Add( ( StyleChoiceCommand, choices ) );
         Avalonia.Automation.AutomationProperties.SetName( choices, UiText.AllParagraphStyles );
         choices.SelectionChanged += ( _, _ ) =>
         {
@@ -92,7 +88,7 @@ public sealed partial class StudioWindow
                 choices.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
             }
         };
-        return ( new StackPanel
+        return new( new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Classes = { "studio-style-gallery-actions" },
@@ -107,7 +103,9 @@ public sealed partial class StudioWindow
                 },
                 choices
             }
-        }, [ .. commands ] );
+        },
+            [ .. commands ],
+            choices );
     }
 
     private ContextMenu StyleContextMenu( NamedStyle style, List<( string Id, Control Control )> commands )
@@ -229,7 +227,7 @@ public sealed partial class StudioWindow
         try
         {
             var canApply = CanApplyNamedStyle();
-            foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Concat( Commands.GetValueOrDefault( StyleChoiceCommand ) ?? [] ).Concat( AlignmentControls ) )
+            foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Append( _ribbon.CurrentGallery.Choice ).Concat( AlignmentControls ) )
             {
                 control.IsEnabled = canApply;
             }
@@ -299,13 +297,8 @@ public sealed partial class StudioWindow
     private void SelectParagraphStyle( IReadOnlyList<NamedStyle> catalog, string styleId )
     {
         _selectedStyleId = styleId;
-        foreach ( var control in Commands.GetValueOrDefault( StyleChoiceCommand ) ?? [] )
-        {
-            if ( control is ComboBox all )
-            {
-                all.SelectedItem = all.Items.OfType<NamedStyle>().FirstOrDefault( s => s.Id == styleId );
-            }
-        }
+        var all = _ribbon.CurrentGallery.Choice;
+        all.SelectedItem = all.Items.OfType<NamedStyle>().FirstOrDefault( style => style.Id == styleId );
 
         _inspector.Style.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
         var selectedCommand = SelectStyleCommand( styleId );
