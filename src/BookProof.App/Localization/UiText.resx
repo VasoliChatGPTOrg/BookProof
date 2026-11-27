@@ -5097,4 +5097,22 @@ Revision: {1}</value>
   <data name="ApplyOptimization" xml:space="preserve">
     <value>Apply optimization</value>
   </data>
+  <data name="MacLaunchPermissionPrompt" xml:space="preserve">
+    <value>macOS has quarantined this unsigned copy of BookProof. If you trust its source, allow only this copy to open? [y/N]</value>
+  </data>
+  <data name="MacLaunchNeedsTerminal" xml:space="preserve">
+    <value>Run BookProof.sh in Terminal to review and allow this downloaded copy before opening it.</value>
+  </data>
+  <data name="MacLaunchCanceled" xml:space="preserve">
+    <value>BookProof launch canceled.</value>
+  </data>
+  <data name="MacLaunchPreparationFailed" xml:space="preserve">
+    <value>macOS could not allow this copy of BookProof. Check that you can modify its folder, then run BookProof.sh again.</value>
+  </data>
+  <data name="MacLaunchInvalidSignature" xml:space="preserve">
+    <value>The BookProof executable failed its macOS integrity check. Download and extract a new copy from the official GitHub release.</value>
+  </data>
+  <data name="MacLaunchReadme" xml:space="preserve">
+    <value>First launch on macOS: run BookProof.sh in Terminal. This build has no Apple Developer ID signature and is not notarized. macOS may describe an unsigned downloaded app as damaged. The launcher checks the executable signature, then asks before removing quarantine from this BookProof.app only. Approve only a download whose source you trust. After approval, BookProof.app can be opened normally.</value>
+  </data>
 </root>

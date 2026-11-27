@@ -8,115 +8,45 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-On 2026-11-27 this runner refreshed main through `56704cc` and pushed #220 at
-`30c3d4b`, preserving #221's corrected source positions. #217 (`df47678`) is now
-closed with the already recorded passing descendant `fff10b4` and run 468 test
-job; ancestry was checked without inspecting an older Actions run. Delivery for
-that range is already recorded below at 0.3.0.472.
+On 2026-11-27 main was refreshed to `1ac323477a5bae2f1fe29469c828a105289220bc`.
+The latest [run 490 test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46030245836/job/140612809748)
+passed Release with zero warnings/errors, 316 Core and 445 GUI checks, ten-stage
+formatting/packaging/CI/clone verification (four packaging and 47 CI policy tests).
+All desktop jobs and publication succeeded: seven packages and four checksums in
+[BookProof 0.3.0.490](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.490).
 
-#203 / TD-18 is the third implementation in this five-implementation batch.
-Eight panel owners construct permanent controls in their constructors; existing
-Find/Problems owners, shell hosts and the editing session are assigned by the
-window constructor. All 51 late-initializer declarations in the Studio partials
-are gone, with control names, layout and the GUI suite unchanged. Against
-`30c3d4b`, application tokens grow 423,270 → 424,243 (+973), nonblank lines
-56,665 → 56,766 (+101), density 7.4697 → 7.4735 and p95 stays 25. This is growth
-for explicit ownership, not code reduction. Tests remain 286,347 tokens /
-27,356 nonblank lines, density 10.4674 and p95 32. Clones remain four source
-regions / 206 tokens and 578 test regions / 35,099 tokens. Static C# parsing,
-named-control inventory, formatting and clone checks pass; no local build or
-suite ran. GitHub execution for #203 and #220 remains pending. Inspect only the
-latest Actions run after five implementations, then retain the actual tested
-SHA/job before closing either issue.
+The owned #203, #220 and #230–#233 issues are closed with that passing descendant
+SHA and test job. Their implementation/fix commits are ancestors of `1ac3234`.
+#217 remains closed with the previously recorded run 468 evidence. Other runner
+issues remain theirs even when this run contains their implementation. #234 is
+assigned to this runner: route Semantic Text to the existing Compare-mode command
+and remove its obsolete pending placement; its implementation is still pending.
+#202 is this runner's ongoing review, now with a confirmed latest passing baseline.
 
-#216 and #225 are closed. #63/#215/#224 and #226–#229 belong to `VasoliClaude`;
-check live ownership before choosing another task. Main includes that runner's
-continuous PDF and smooth synchronization work. Never take or close another
-runner's issue.
+The user's new priority is #235: Firefox's downloaded macOS x64 package reports
+“BookProof is damaged” before launch. The release archive matches its published
+SHA-256 (`d8212c2037f850e0b62d8cccdb254f2b8b665ac30ad5ff01ebea8dd8f16e0e33`);
+its apphost's 22 SHA-256 code pages match the ad hoc signature. This does not
+establish Apple Developer ID/notarization or a native Gatekeeper pass.
 
-#230 is the fourth implementation: unusual-extension XML resources now enter
-the class-reference index when their UTF-16/UTF-32 opening bytes or big-endian
-UTF-32 BOM identify possible markup, including encoded leading whitespace.
-Uncertain decoding retains rules conservatively. One Core regression covers
-ten encoding/whitespace cases and exact resource bytes. Static parsing,
-formatting and clones pass; GitHub execution remains pending. Against
-`42f92e7`, application tokens 424,243 → 424,378, nonblank lines 56,766 → 56,772,
-density 7.4735 → 7.4751, p95 25; tests 286,347 → 286,575 tokens,
-27,356 → 27,385 lines, density 10.4674 → 10.4647, p95 32 → 31.
-
-#231 is implementation five: the appearance-proof gate compares XML element,
-namespace and attribute names with the HTML model before normalization or named
-style suggestions. Uppercase and prefixed names that change under parsing are
-skipped with localized text. One Core regression covers three source contexts
-in all three modes. Existing lowercase XHTML tests remain unchanged. Static
-syntax, resource parity, formatting and clones pass; no local build or suite ran.
-application: tokens 424,378 → 424,468, nonblank lines 56,772 → 56,777, density 7.4751 → 7.4761, p95 25 → 25.
-tests: tokens 286,575 → 286,803, nonblank lines 27,385 → 27,412, density 10.4647 → 10.4627, p95 31 → 31.
-The five-implementation threshold is now reached. Inspect only the latest
-main/push Actions run, fix its actual failures and reconcile owned issues with
-its tested SHA and test job. Do not close the other runner's issues.
-
-Latest run 481 (`110b645`) failed its Release build at
-`ClassReferenceIndex.WideXmlPrefix`: collection-expression inference chose
-`int` for the BOM bytes. The `StartsWith<byte>` call now states the byte element
-type. Formatting, packaging policy, CI policy and both clone checks passed in
-[test job 140496059438](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45996058946/job/140496059438);
-Core/GUI were skipped after compilation failed. No issue is closed from this run.
-
-The #203 follow-up also constructs the permanent PDF inspector through
-`PdfInspectorPanel`, removing seven nullable UI fields, their use-site
-assertions and the stale session-construction comment. PDF absence remains
-runtime state; controls exist for the full window lifetime. Nine panel owners
-now cover the permanent shell controls. Existing GUI tests are unchanged;
-static parsing, formatting and clones pass. Against `00727cd`:
-application: tokens 424,471 → 424,543; nonblank lines 56,777 → 56,777; density 7.4761 → 7.4774; p95 25 → 25.
-tests: tokens 286,803 → 286,803; nonblank lines 27,412 → 27,412; density 10.4627 → 10.4627; p95 31 → 31.
-
-#232 keeps unsupported encoding declarations in foreign XML within the existing
-uncertainty policy instead of aborting style cleanup. Its Core regression checks
-the localized notice, retained rules and exact resource bytes; the shared
-foreign-resource Apply assertion removes a repeated protocol without weakening
-coverage. Against `7401357`, application tokens/lines are unchanged at
-424,543 / 56,777 (density 7.4774, p95 25); tests grow 286,803 → 286,973 tokens
-and 27,412 → 27,429 lines (density 10.4627 → 10.4624, p95 31).
-Static C# parsing, formatting and clones pass. No local build or suite ran.
-This is the first new implementation after the five-implementation inspection.
-Run 481's repair is `00727cd`; the latest observed pending run is 483 for
-`7401357`. Only latest main/push runs are inspected.
-
-The free monthly review #202 is assigned to this runner. Whole-graph inventory,
-source clone reasons, diagnostic suppression search, service/Core boundaries,
-local-only operation and packaged skill parity are prepared. Tree-sitter's
-single full-repository parse error is the valid C# 15 labeled `continue` in
-`Comparison.Update.cs`, not a compiler diagnosis. No new verified review
-finding or passing review baseline is claimed before the current test job passes.
-
-#233 bounds `DraftStyleOptimizer` tracking to the session's current buffers,
-removes retired/invalid pending entries and cancels work when no eligible entry
-remains. One GUI regression defers cleanup, replaces the book in the same
-session, verifies zero retired tracking and then normalizes a replacement draft
-without committed history. Static parsing, formatting and clone checks pass;
-GitHub execution is pending. Against `84f2d4f`:
-application: tokens 424,543 → 424,632; nonblank lines 56,777 → 56,787; density 7.4774 → 7.4776; p95 25 → 25.
-tests: tokens 286,973 → 287,252; nonblank lines 27,429 → 27,460; density 10.4624 → 10.4607; p95 31 → 31.
-This is implementation two after the initial five-implementation inspection.
-
-Latest run 485 for `1dbdf99` failed compilation in
-[test job 140502974584](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45998104696/job/140502974584).
-It found the duplicate `StatusPanel.ZoomSlider` declaration, a static test helper
-calling the instance `Check`, and a missing test localization import. All three
-are corrected together; no assertion changed. A static panel-member inventory
-also confirms there are no duplicate property names. Core/GUI execution remains
-pending; no issue is closed from a failed build.
-
-The #231 follow-up excludes namespace-qualified/wildcard XML attribute selectors
-from the HTML appearance proof; HTML parsing does not preserve those attribute
-namespaces. The existing source-model regression now covers five contexts in
-three modes (15 cases), and the successful refactor case retains the ordinary
-`[lang|='sr']` dash-match selector. Static parsing, formatting and clones pass.
-No local build or suite ran. Against `022121d`:
-application: tokens 424,625 → 424,654; nonblank lines 56,786 → 56,789; density 7.4776 → 7.4778; p95 25 → 25.
-tests: tokens 287,258 → 287,310; nonblank lines 27,461 → 27,468; density 10.4606 → 10.4598; p95 31 → 31.
+#235 gives the macOS launcher localized first-launch consent. It verifies the
+executable with codesign, refuses noninteractive or declined quarantine approval,
+and removes quarantine only from its own app bundle after explicit consent.
+Six additional packaging tests cover the shell decisions, arguments and paths
+with spaces; existing archive tests verify the generated localized launcher.
+The manual `verify-macos.yml` workflow checks an exact released archive on Intel
+and ARM64 macOS hosts, including native startup/version/crash-report metadata.
+Dispatch it for the new published tag after the main build finishes. No local
+build or suite ran. Python/shell/YAML syntax and catalog parity pass; GitHub
+execution and native verification are pending. Against `6e7da23` (the other runner's overview-click test fix was retained):
+application: tokens 427,711 → 427,939; nonblank lines 57,207 → 57,243; density 7.4766 → 7.4758; p95 25 → 25.
+tests: tokens 289,736 → 289,736; nonblank lines 27,664 → 27,767; density 10.4734 → 10.4345; p95 32 → 32.
+Python packaging coverage adds test lines outside the C# syntax-token count;
+the density change is coverage growth, not code reduction. C# clone scopes are
+unchanged by #235. The run 490 baseline has four source regions / 206 tokens and
+574 test regions / 34,834 tokens. Initial run 481/485 compilation errors were
+fixed before this verified baseline. Refresh ownership before taking more work;
+never close another runner's issues.
 
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
