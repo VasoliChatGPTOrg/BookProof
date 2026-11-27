@@ -169,11 +169,8 @@ internal sealed partial class GuiSuite
             var book = studio.Session.Project.After!;
             var sheet = book.StylesheetPaths.Single( path => Book.Decode( book.Resources[ path ] )
                 .StartsWith( "/* BookProof direct formatting v1", StringComparison.Ordinal ) );
-            studio.State.ActiveSide = BookSide.Revision;
-            studio.State.ActivePath = sheet;
-            studio.State.Editor = EditorView.Code;
-            studio.State.ViewFor( BookSide.Revision, sheet ).Editor = EditorView.Code;
-            Pump( studio.RefreshLiveAsync() );
+            studio.ActivateBookSource( BookSide.Revision, sheet );
+            Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Revision ].Editors[ sheet ];
             var declaration = code.Text.LastIndexOf( "font-family: monospace;", StringComparison.Ordinal );
             code.CaretOffset = declaration + 5;
