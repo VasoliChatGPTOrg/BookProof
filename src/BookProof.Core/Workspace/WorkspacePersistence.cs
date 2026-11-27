@@ -49,6 +49,7 @@ public sealed partial class WorkspaceState
         Mode = Known( saved?.Mode, fallbackMode ),
         Editor = Known( saved?.Editor, EditorView.Design ),
         Flow = Known( saved?.Flow, DocumentFlow.Pages ),
+        PageBreaks = Known( saved?.PageBreaks, PageBreakDisplay.Zigzag ),
         Scope = Known( saved?.Scope, BookViewScope.CurrentHtml ),
         ActiveSide = Known( saved?.ActiveSide, after is not null ? BookSide.Revision : BookSide.Original ),
         ActivePath = saved?.ActivePath,

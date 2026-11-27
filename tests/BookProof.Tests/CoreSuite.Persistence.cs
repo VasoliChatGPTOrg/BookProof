@@ -71,6 +71,7 @@ internal sealed partial class CoreSuite
                 Mode = WorkMode.Compare,
                 Editor = EditorView.Code,
                 Flow = DocumentFlow.Continuous,
+                PageBreaks = PageBreakDisplay.Line,
                 Scope = BookViewScope.EntireEpub,
                 ActiveSide = BookSide.Original,
                 ActivePath = "original.html",
@@ -109,7 +110,8 @@ internal sealed partial class CoreSuite
                 await project.SaveAsync( path );
                 var loaded = await ReviewProject.LoadAsync( path );
                 var restored = loaded.Workspace;
-                Check( restored.Mode == WorkMode.Compare && restored.Editor == EditorView.Code && restored.Flow == DocumentFlow.Continuous && restored.Scope == BookViewScope.EntireEpub );
+                Check( restored.Mode == WorkMode.Compare && restored.Editor == EditorView.Code && restored.Flow == DocumentFlow.Continuous && restored.PageBreaks == PageBreakDisplay.Line
+                    && restored.Scope == BookViewScope.EntireEpub );
                 Check( restored.ActiveSide == BookSide.Original && restored.ActivePath == "original.html" && restored.ThreeWay && restored.PdfFocused );
                 Check( !restored.FollowPdf && !restored.SyncScrolling && restored.ShowRuler && restored.DarkPaper && restored.RibbonCollapsed && restored.RibbonTab == StudioRibbonTab.Epub && restored.InspectorPinned && restored.NavigatorPinned );
                 var view = restored.ViewFor( BookSide.Original, "original.html" );

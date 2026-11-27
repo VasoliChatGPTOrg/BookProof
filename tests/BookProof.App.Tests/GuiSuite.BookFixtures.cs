@@ -46,6 +46,9 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>Whether every menu item of a command shows it checked.</summary>
+    private static bool MenuChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<MenuItem>().All( item => item.IsChecked );
+
     /// <summary>Resizes the workspace window and lays out the responsive panels for the new width.</summary>
     private static void ResizeStudio( StudioWindow studio, double width )
     {

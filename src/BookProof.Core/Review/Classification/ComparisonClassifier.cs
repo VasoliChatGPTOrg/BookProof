@@ -42,8 +42,9 @@ public static class ComparisonClassifier
             ct.ThrowIfCancellationRequested();
             if ( finding.Severity == InspectionRow.InformationSeverity )
                 continue;
-            observations.Add( new( ChangeAspect.Semantic,
-                ChangeEvidence.SemanticFinding,
+            var pageBreak = PageBreakEvidence( finding );
+            observations.Add( new( pageBreak is null ? ChangeAspect.Semantic : ChangeAspect.PageBreak,
+                pageBreak ?? ChangeEvidence.SemanticFinding,
                 finding.Value,
                 finding.Source?.Side == BookSide.Original ? finding.Source : null,
                 finding.Source?.Side == BookSide.Revision ? finding.Source : null,
@@ -54,6 +55,16 @@ public static class ComparisonClassifier
         ct.ThrowIfCancellationRequested();
         return new( comparison.Options, observations.ToImmutable() );
     }
+
+    /// <summary>Printed page marker findings are page break changes of their own kind; other audit findings stay semantic.</summary>
+    private static ChangeEvidence? PageBreakEvidence( InspectionRow finding ) => finding.Rule switch
+    {
+        InspectionRule.PageMarkerRemoved => ChangeEvidence.PageBreakMissing,
+        InspectionRule.PageMarkerAdded => ChangeEvidence.PageBreakAdded,
+        InspectionRule.PageLabelChanged => ChangeEvidence.PageBreakRelabeled,
+        InspectionRule.PageContextChanged => ChangeEvidence.PageBreakMoved,
+        _ => null
+    };
 
     private static string Excerpt( string value )
     {

@@ -2,6 +2,7 @@ using AngleSharp.Dom;
 using System.Runtime.CompilerServices;
 using Avalonia.Automation;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using BookProof.Core.Localization;
 
 namespace BookProof.App;
@@ -17,6 +18,7 @@ public sealed partial class StudioWindow
         var flow = new DocumentFlowPanel
         {
             Flow = State.Flow,
+            PageBreaks = State.PageBreaks,
             Presentation = presentation,
             Paper = renderer.Paper,
             Edge = renderer.Edge,
@@ -126,7 +128,64 @@ public sealed partial class StudioWindow
         {
             var structure = new DesignStructureRenderer( document, renderer, presented, zoom, element => OpenDesignSourceAsync( document, element ),
                 element => SelectDesignImage( document, element ) );
-            flow.Children.AddRange( structure.Children( body ) );
+            var items = structure.Children( body ).ToList();
+            flow.Children.AddRange( items );
+            AddPrintedPageMarks( flow, document, items );
+        }
+    }
+
+    /// <summary>
+    /// Places the document's own printed page markers on the flow items that show their blocks; a document without markers has
+    /// none. A marker in a hidden block opens the next shown block.
+    /// </summary>
+    private static void AddPrintedPageMarks( DocumentFlowPanel flow, RenderedDesignDocument document, IReadOnlyList<Control> items )
+    {
+        var breaks = PrintedPageBreaks.Of( document.Model );
+        if ( breaks.Count == 0 )
+            return;
+        var shown = new Dictionary<int, List<PrintedBreak>>();
+        foreach ( var mark in breaks )
+        {
+            var index = mark.BlockIndex;
+            while ( index < document.Model.Blocks.Count && !document.Blocks.ContainsKey( index ) )
+            {
+                index ++;
+            }
+
+            if ( index == document.Model.Blocks.Count )
+                continue;
+            var placed = index == mark.BlockIndex ? mark : mark with
+            {
+                BlockIndex = index,
+                TextOffset = 0
+            };
+            if ( !shown.TryGetValue( index, out var marks ) )
+            {
+                shown[ index ] = marks = [];
+            }
+
+            marks.Add( placed );
+        }
+
+        var indexes = new Dictionary<Control, int>( ReferenceEqualityComparer.Instance );
+        foreach ( var ( index, block ) in document.Blocks )
+        {
+            indexes[ block ] = index;
+        }
+
+        foreach ( var item in items )
+        {
+            var first = true;
+            foreach ( var block in item.GetLogicalDescendants().Prepend( item ).OfType<Control>().Where( indexes.ContainsKey ) )
+            {
+                var index = indexes[ block ];
+                foreach ( var mark in shown.GetValueOrDefault( index ) ?? [] )
+                {
+                    flow.PrintedMarks.Add( new( item, block, mark, document.Model.Blocks[ index ].TextContent.Length, first && mark.TextOffset == 0 ) );
+                }
+
+                first = false;
+            }
         }
     }
 

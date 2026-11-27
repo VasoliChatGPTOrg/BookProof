@@ -89,6 +89,23 @@ public sealed partial class PdfTextAlignment
         return _anchorPages[ index ] + 1;
     }
 
-    /// <summary>The projection offset of the first matched word of a physical page (1-based), if the page is located.</summary>
-    public int? OffsetOf( int page ) => page >= 1 && page <= _pageStarts.Length && _pageStarts[ page - 1 ] >= 0 ? _pageStarts[ page - 1 ] : null;
+    /// <summary>
+    /// The projection offset of the first matched word of a physical page (1-based). A page with too few matched words, such as
+    /// a plate or a page of notes, stands between the located pages around it in proportion to its place among them; before the
+    /// first or after the last located page it has no offset.
+    /// </summary>
+    public int? OffsetOf( int page )
+    {
+        if ( page < 1 || page > _pageStarts.Length )
+            return null;
+        var index = page - 1;
+        if ( _pageStarts[ index ] >= 0 )
+            return _pageStarts[ index ];
+        var previous = Array.FindLastIndex( _pageStarts, index, start => start >= 0 );
+        var next = Array.FindIndex( _pageStarts, index, start => start >= 0 );
+        if ( previous < 0 || next < 0 )
+            return null;
+        var share = ( index - previous ) / ( double ) ( next - previous );
+        return _pageStarts[ previous ] + ( int ) ( ( _pageStarts[ next ] - _pageStarts[ previous ] ) * share );
+    }
 }

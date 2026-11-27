@@ -18,6 +18,17 @@ versus Continuous and Current HTML versus Entire EPUB are independent choices.
 Code always has continuous source lines. Rulers are optional. Reflow/fixed paper,
 margins and reading zoom are view preferences, independent of exported CSS.
 
+Printed page breaks come only from the book's own markers (`doc-pagebreak` or
+`epub:type="pagebreak"`); BookProof never invents one, so a book without markers
+stays one sheet in Pages. Pages opens a sheet at each flow item that holds a
+marker and labels it with that printed page: a page that begins inside a
+paragraph opens its sheet with that paragraph, and the exact break is drawn in it.
+View > Presentation draws the markers in both flows as zigzag lines (the default),
+plain lines or not at all, with the page label in the right margin. Paragraph ends
+are shown with Formatting marks. Change types report merged and split paragraphs
+under Paragraph structure and missing, added, relabelled or moved printed page
+breaks under Printed page breaks; neither joins the editable text changes.
+
 Tabs show filename, draft state, full-path tooltip, source identity and permissions.
 Close via the close button, context menu, Ctrl/Cmd+W or command search. A modified
 tab offers Save project / Discard this draft / Cancel; closing the last tab leaves

@@ -15,6 +15,12 @@ public enum DocumentFlow
     Pages, Continuous
 }
 
+/// <summary>How the book's own printed page markers are drawn in the Design flow: a zigzag line, a plain line or not at all.</summary>
+public enum PageBreakDisplay
+{
+    Zigzag, Line, Hidden
+}
+
 public enum BookViewScope
 {
     CurrentHtml, EntireEpub
@@ -143,6 +149,7 @@ public sealed partial class WorkspaceState
     public WorkMode Mode { get; set; } = WorkMode.Compare;
     public EditorView Editor { get; set; } = EditorView.Design;
     public DocumentFlow Flow { get; set; } = DocumentFlow.Pages;
+    public PageBreakDisplay PageBreaks { get; set; } = PageBreakDisplay.Zigzag;
     public BookViewScope Scope { get; set; } = BookViewScope.CurrentHtml;
     public BookSide ActiveSide { get; set; } = BookSide.Revision;
     public string? ActivePath { get; set; }

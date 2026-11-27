@@ -199,8 +199,14 @@ public static partial class Inspector
             }
         }
 
-        return string.Join( " ", p.Tokens.Skip( Math.Max( 0, low - ContextTokens ) ).Take( ContextTokens * 2 ).Select( token => token.Key ) );
+        // The words before and after the position are kept apart, so a marker that moves within the same words is a change.
+        var start = Math.Max( 0, low - ContextTokens );
+        return string.Join( " ", p.Tokens.Skip( start ).Take( low - start ).Select( token => token.Key ) ) + ContextSeparator
+            + string.Join( " ", p.Tokens.Skip( low ).Take( ContextTokens ).Select( token => token.Key ) );
     }
+
+    /// <summary>Stands for the compared position between the words before and after it.</summary>
+    private const string ContextSeparator = " | ";
 
     private static string Clip( string value ) => Regex.Replace( value, @"\s+", " " ).Trim() is var t && t.Length > MaximumInspectionExcerpt
         ? t[ .. MaximumInspectionExcerpt ] + "…" : t;

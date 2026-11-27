@@ -139,6 +139,7 @@ public sealed partial class StudioWindow
             State.Flow = DocumentFlow.Continuous;
             await RefreshLiveAsync();
         }, BookViewUnavailable );
+        _commandRouter.Register( [ .. PageBreakCommands.Select( command => command.Id ) ], ShowPageBreaksAsync, _ => BookViewUnavailable() );
         _commandRouter.Register( "ruler",
             async () =>
         {
@@ -153,6 +154,20 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "split-scroll-link", ToggleSplitScrolling, SplitScrollingUnavailable );
         _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ) );
         _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
+    }
+
+    /// <summary>The commands that choose how the book's printed page breaks are drawn.</summary>
+    private static readonly ( string Id, PageBreakDisplay Display )[] PageBreakCommands =
+    [
+        ( "page-breaks-zigzag", PageBreakDisplay.Zigzag ),
+        ( "page-breaks-line", PageBreakDisplay.Line ),
+        ( "page-breaks-hidden", PageBreakDisplay.Hidden )
+    ];
+
+    private async Task ShowPageBreaksAsync( string command )
+    {
+        State.PageBreaks = PageBreakCommands.Single( entry => entry.Id == command ).Display;
+        await RefreshLiveAsync();
     }
 
     private Book? SelectedSourceBook => _pdfFocused ? null : Session.BookFor( State.ActiveSide );

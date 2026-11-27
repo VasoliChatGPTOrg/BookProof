@@ -1,11 +1,19 @@
 using System.Globalization;
+using BookProof.App.Documents.Guides;
 
 namespace BookProof.App.Documents;
 
-/// <summary>View-only paper geometry: source documents never acquire pagination markup.</summary>
+/// <summary>
+/// View-only paper geometry: source documents never acquire pagination markup. In the Pages flow a sheet starts only at a flow
+/// item that holds one of the book's own printed page markers: a page that begins inside a paragraph opens its sheet with that
+/// paragraph and its exact break is drawn in it. A book without markers stays one sheet.
+/// </summary>
 public sealed partial class DocumentFlowPanel : Panel
 {
     internal List<DeferredDesignParagraph> DeferredBlocks { get; } = [];
+
+    /// <summary>The book's printed page markers in document order.</summary>
+    internal List<PrintedPageMark> PrintedMarks { get; } = [];
 
     [ StyledProperty ]
     public partial IBrush? ChangeAccent { get; set; }
@@ -36,6 +44,7 @@ public sealed partial class DocumentFlowPanel : Panel
     public partial IBrush? Ink { get; set; }
 
     public DocumentFlow Flow { get; init; }
+    public PageBreakDisplay PageBreaks { get; init; }
     public DocumentPresentation Presentation { get; init; } = new();
 
     private readonly PageBackdrop _backdrop;
@@ -50,9 +59,14 @@ public sealed partial class DocumentFlowPanel : Panel
     }
 
     private readonly List<Rect> _papers = [];
+    private readonly List<string?> _sheetLabels = [];
     private readonly List<Rect> _positions = [];
+    private double _columnLeft, _columnRight, _paragraphGap;
 
     public int PageCount => _papers.Count;
+
+    /// <summary>The printed page label each sheet opens with; a sheet before the book's first marker has none.</summary>
+    internal IReadOnlyList<string?> SheetLabels => _sheetLabels;
 
     internal int? SheetAt( double y ) => Flow == DocumentFlow.Pages && _papers.Count > 0 ? Math.Clamp( _papers.FindLastIndex( p => p.Top <= y ) + 1, 1, _papers.Count ) : null;
 
@@ -61,13 +75,14 @@ public sealed partial class DocumentFlowPanel : Panel
     protected override Size MeasureOverride( Size availableSize )
     {
         _papers.Clear();
+        _sheetLabels.Clear();
         _positions.Clear();
         var settings = DocumentPresentation.Normalize( Presentation );
         var outerInset = StudioLayout.Number( "Paper.OuterInset", this );
         var spreadInset = outerInset * 2;
         var minimumFitWidth = StudioLayout.Number( "Paper.MinimumFitWidth", this );
         var footer = StudioLayout.Number( "Paper.FooterHeight", this );
-        var paragraphGap = StudioLayout.Number( "Paper.ParagraphGap", this );
+        var paragraphGap = _paragraphGap = StudioLayout.Number( "Paper.ParagraphGap", this );
         var pageGap = StudioLayout.Number( "Paper.SheetGap", this );
         var width = settings.FitToPane ? Math.Min( settings.Width, Math.Max( minimumFitWidth, double.IsFinite( availableSize.Width ) ? availableSize.Width - spreadInset : settings.Width ) ) : settings.Width;
         var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + spreadInset, availableSize.Width ) : width + spreadInset;
@@ -77,33 +92,52 @@ public sealed partial class DocumentFlowPanel : Panel
         var insetBottom = Math.Min( settings.Bottom, pageHeight * DocumentPresentation.MaximumMarginFraction );
         var insetLeft = Math.Min( settings.Left, width * DocumentPresentation.MaximumMarginFraction );
         var insetRight = Math.Min( settings.Right, width * DocumentPresentation.MaximumMarginFraction );
-        var top = outerInset;
-        var cursor = top + insetTop;
-        var start = top;
-        var currentHeight = pageHeight;
+        _columnLeft = left + insetLeft;
+        _columnRight = left + width - insetRight;
+        var openings = SheetOpenings();
+        var start = outerInset;
+        var cursor = start + insetTop;
+        _sheetLabels.Add( null );
         foreach ( var child in Children.Skip( 1 ) )
         {
             child.Measure( new Size( width - insetLeft - insetRight, double.PositiveInfinity ) );
             var h = child.DesiredSize.Height;
-            if ( Flow == DocumentFlow.Pages && cursor > start + insetTop && cursor + h > start + currentHeight - insetBottom - footer )
+            if ( openings.TryGetValue( child, out var label ) )
             {
-                _papers.Add( new Rect( left, start, width, currentHeight ) );
-                start += currentHeight + pageGap;
-                cursor = start + insetTop;
-                currentHeight = pageHeight;
-            }
-            // A nonbreaking table/paragraph can be taller than a normal sheet; retain its content.
-            if ( Flow == DocumentFlow.Pages )
-            {
-                currentHeight = Math.Max( currentHeight, h + insetTop + insetBottom + footer );
+                if ( cursor > start + insetTop )
+                {
+                    var height = SheetHeight( start, cursor );
+                    _papers.Add( new Rect( left, start, width, height ) );
+                    _sheetLabels.Add( null );
+                    start += height + pageGap;
+                    cursor = start + insetTop;
+                }
+                _sheetLabels[ ^ 1 ] ??= label;
             }
 
-            _positions.Add( new Rect( left + insetLeft, cursor, width - insetLeft - insetRight, h ) );
+            _positions.Add( new Rect( _columnLeft, cursor, width - insetLeft - insetRight, h ) );
             cursor += h + paragraphGap;
         }
-        var lastHeight = Flow == DocumentFlow.Pages ? currentHeight : Math.Max( StudioLayout.Number( "Paper.MinimumContinuousHeight", this ), cursor - start + insetBottom );
+        var lastHeight = Flow == DocumentFlow.Pages ? SheetHeight( start, cursor ) : Math.Max( StudioLayout.Number( "Paper.MinimumContinuousHeight", this ), cursor - start + insetBottom );
         _papers.Add( new Rect( left, start, width, lastHeight ) );
         return new Size( viewport, start + lastHeight + outerInset );
+
+        // A printed page holds all of its content, however tall, and is never shorter than the presentation's sheet.
+        double SheetHeight( double top, double end ) => Math.Max( pageHeight, end - top + insetBottom + footer );
+    }
+
+    /// <summary>The flow items that hold a printed page marker, with the first one's label; only the Pages flow starts a sheet at them.</summary>
+    private Dictionary<Control, string> SheetOpenings()
+    {
+        var openings = new Dictionary<Control, string>( ReferenceEqualityComparer.Instance );
+        if ( Flow != DocumentFlow.Pages )
+            return openings;
+        foreach ( var mark in PrintedMarks )
+        {
+            openings.TryAdd( mark.Item, mark.Break.Label );
+        }
+
+        return openings;
     }
 
     protected override Size ArrangeOverride( Size finalSize )
@@ -141,11 +175,24 @@ public sealed partial class DocumentFlowPanel : Panel
         {
             var p = _papers[ i ];
             context.DrawRectangle( Paper, Edge is null ? null : new Pen( Edge, 1 ), p, radius, radius );
-            if ( Flow != DocumentFlow.Pages )
+            if ( Flow != DocumentFlow.Pages || _sheetLabels.ElementAtOrDefault( i ) is not { } label )
                 continue;
-            var number = new FormattedText( ( i + 1 ).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, fontSize, Ink );
+            var number = new FormattedText( label, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, fontSize, Ink );
             context.DrawText( number, new Point( p.X + ( p.Width - number.Width ) / 2, p.Bottom - footer ) );
         }
+
+        // A sheet that opens before its page's first text already shows that page; other markers are drawn where they fall in the text.
+        PrintedPageBreakPainter.Draw( context,
+            this,
+            PageBreaks,
+            PrintedMarks
+                .Where( mark => Flow != DocumentFlow.Pages || !mark.OpensItem )
+                .Select( mark => ( Position: BreakPosition( mark ), mark.Break.Label ) )
+                .Where( mark => mark.Position is not null )
+                .Select( mark => ( mark.Position!.Value, mark.Label ) ),
+            _columnLeft,
+            _columnRight,
+            Ink );
         if ( ChangeAccent is not null && BoundsInPaper( SelectedChangeBlock ) is { } bounds )
         {
             context.DrawRectangle( ChangeAccent, null, new Rect( bounds.X - 10, bounds.Y, 3, Math.Max( 12, bounds.Height ) ), 1, 1 );
@@ -158,4 +205,26 @@ public sealed partial class DocumentFlowPanel : Panel
 
     private Rect? BoundsInPaper( Control? control ) => control is not null && control.TranslatePoint( default, this ) is { } origin
         ? new( origin, control.Bounds.Size ) : null;
+
+    /// <summary>
+    /// Where a printed page break falls: in the paragraph gap above a block it opens, otherwise at the top of the rendered line
+    /// that holds its text offset. A paragraph that is not realized places it by its share of the paragraph's text.
+    /// </summary>
+    internal PrintedBreakPosition? BreakPosition( PrintedPageMark mark )
+    {
+        if ( mark.Block.TranslatePoint( default, this ) is not { } origin )
+            return null;
+        var offset = mark.Break.TextOffset;
+        if ( offset == 0 )
+            return new( origin.Y - _paragraphGap / 2, null, 0 );
+        var block = mark.Block is DeferredDesignParagraph deferred ? deferred.Child : mark.Block;
+        if ( EditableDesignParagraph.DisplayOf( block ) is { } display && display.TranslatePoint( default, this ) is { } text )
+        {
+            var length = DesignTextSelection.Length( display );
+            var line = display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, Math.Clamp( offset, 0, length ) ) );
+            return new( text.Y + display.Padding.Top + line.Top, text.X + display.Padding.Left + line.X, line.Height );
+        }
+
+        return new( origin.Y + mark.Block.Bounds.Height * Math.Clamp( offset / ( double ) Math.Max( 1, mark.BlockTextLength ), 0, 1 ), null, 0 );
+    }
 }

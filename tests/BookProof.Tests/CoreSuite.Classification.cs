@@ -2,6 +2,21 @@ using System.Text;
 
 internal sealed partial class CoreSuite
 {
+    /// <summary>The observations between two one-chapter books whose texts match, after checking that no editable text hunk appeared.</summary>
+    private async Task<ImmutableArray<ComparisonObservation>> MatchedTextObservations( string before, string after, string unchangedMessage )
+    {
+        var comparison = ComparisonEngine.Compare( await ChapterBook( ( "chapter.xhtml", before ) ), await ChapterBook( ( "chapter.xhtml", after ) ), new() );
+        Check( comparison.Changes.Count == 0, unchangedMessage );
+        return ComparisonClassifier.Describe( comparison ).Observations;
+    }
+
+    /// <summary>Checks that matched text crosses exactly one paragraph break, observed as the expected merge or split and never as the other.</summary>
+    private void CheckParagraphBreak( ImmutableArray<ComparisonObservation> rows, ChangeEvidence expected )
+    {
+        var other = expected == ChangeEvidence.ParagraphMerged ? ChangeEvidence.ParagraphSplit : ChangeEvidence.ParagraphMerged;
+        Check( rows.Count( row => row.Evidence == expected ) == 1 && rows.All( row => row.Evidence != other ), $"The matched paragraph break was not observed as {expected}" );
+    }
+
     private async Task ChangeClassification()
     {
         await Test( "Text type evidence distinguishes punctuation and possible omitted words without inferring OCR correctness",
@@ -31,27 +46,51 @@ internal sealed partial class CoreSuite
         await Test( "Matched text exposes a paragraph boundary and partial-word inline formatting without adding editable text hunks",
             async () =>
         {
-            var before = await ChapterBook( ( "chapter.xhtml", "<p><b>ab</b>c one two</p>" ) );
-            var after = await ChapterBook( ( "chapter.xhtml", "<p>a<b>bc</b> one</p><p>two</p>" ) );
-            var comparison = ComparisonEngine.Compare( before, after, new() );
-            Check( comparison.Changes.Count == 0, "Formatting or paragraph structure changed the semantic text queue" );
-            var report = ComparisonClassifier.Describe( comparison );
-            Check( report.Observations.Count( row => row.Evidence == ChangeEvidence.InlineFormatting ) == 1, "Partial-word formatting coverage was lost" );
-            Check( report.Observations.Count( row => row.Evidence == ChangeEvidence.ParagraphBoundary ) == 1, "The matched paragraph split was not observed" );
-            foreach ( var source in report.Observations.SelectMany( row => new[] { row.Original, row.Revision } ).OfType<InspectionSource>() )
+            var rows = await MatchedTextObservations( "<p><b>ab</b>c one two</p>", "<p>a<b>bc</b> one</p><p>two</p>", "Formatting or paragraph structure changed the semantic text queue" );
+            Check( rows.Count( row => row.Evidence == ChangeEvidence.InlineFormatting ) == 1, "Partial-word formatting coverage was lost" );
+            CheckParagraphBreak( rows, ChangeEvidence.ParagraphSplit );
+            foreach ( var source in rows.SelectMany( row => new[] { row.Original, row.Revision } ).OfType<InspectionSource>() )
             {
                 Check( source.Offset is { } start && source.Text[ start ] == '<', "Evidence navigation did not capture an exact source owner" );
             }
         } );
 
+        await Test( "Merged paragraphs and moved or missing printed page breaks are break changes of their own kinds, never text changes",
+            async () =>
+        {
+            var rows = await MatchedTextObservations(
+                "<p>Alpha beta<span id='p5' role='doc-pagebreak' aria-label='5'></span> gamma delta.</p><p>Epsilon zeta.</p><p><span id='p6' role='doc-pagebreak' aria-label='6'></span>Eta theta.</p>",
+                "<p>Alpha beta gamma<span id='p5' role='doc-pagebreak' aria-label='5'></span> delta. Epsilon zeta.</p><p>Eta theta.</p>",
+                "Paragraph or page breaks changed the semantic text queue" );
+            CheckParagraphBreak( rows, ChangeEvidence.ParagraphMerged );
+            var pages = rows.Where( row => row.Aspect == ChangeAspect.PageBreak ).ToArray();
+            Check( pages.Any( row => row.Evidence == ChangeEvidence.PageBreakMoved && row.Finding?.Value.Contains( '5' ) == true )
+                && pages.Any( row => row.Evidence == ChangeEvidence.PageBreakMissing && row.Finding?.Value == "6" ) && pages.All( row => row.Suggested ),
+                "The moved and missing printed page breaks were not observed: " + string.Join( "; ", pages.Select( row => $"{row.Evidence} {row.Excerpt}" ) ) );
+            Check( rows.All( row => row.Aspect != ChangeAspect.Semantic || row.Finding?.Name.Contains( "page", StringComparison.OrdinalIgnoreCase ) != true ),
+                "A printed page break finding stayed among semantic changes" );
+        } );
+
+        await Test( "Printed page breaks come only from the book's markers and stand at the text before them in their block",
+            () =>
+        {
+            const string Head = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Pages</title></head><body>";
+            using var marked = new DesignDocument( Head
+                + "<p>First <em>page</em><span epub:type='pagebreak' title='12'>12</span> continues.</p><span role='doc-pagebreak' aria-label='xiii'></span><p>Next page.</p></body></html>" );
+            var breaks = PrintedPageBreaks.Of( marked );
+            Check( breaks.SequenceEqual( [ new PrintedBreak( 0, "First page".Length, "12" ), new PrintedBreak( 1, 0, "xiii" ) ] ),
+                "Printed page markers were not placed at their text offsets: " + string.Join( ", ", breaks ) );
+            using var unmarked = new DesignDocument( Head + "<p>One long paragraph.</p><p>Another paragraph.</p></body></html>" );
+            Check( PrintedPageBreaks.Of( unmarked ).Count == 0, "A book without page markers received invented page breaks" );
+            return Task.CompletedTask;
+        } );
+
         await Test( "Declared styles language link targets and semantic block roles are reported with reviewable evidence",
             async () =>
         {
-            var before = await ChapterBook( ( "chapter.xhtml", "<p class='first' style='color:red' lang='en'><b>word</b> <a href='#old'>link</a></p>" ) );
-            var after = await ChapterBook( ( "chapter.xhtml", "<h2 class='second' style='color:blue' lang='sr'><strong>word</strong> <a href='#new'>link</a></h2>" ) );
-            var comparison = ComparisonEngine.Compare( before, after, new() );
-            Check( comparison.Changes.Count == 0, "Source roles were mixed into editable text differences" );
-            var rows = ComparisonClassifier.Describe( comparison ).Observations;
+            var rows = await MatchedTextObservations( "<p class='first' style='color:red' lang='en'><b>word</b> <a href='#old'>link</a></p>",
+                "<h2 class='second' style='color:blue' lang='sr'><strong>word</strong> <a href='#new'>link</a></h2>",
+                "Source roles were mixed into editable text differences" );
             Check( rows.Any( row => row.Evidence == ChangeEvidence.StyleDeclarations ), "Class or inline style declarations were not observed" );
             Check( rows.Any( row => row.Evidence == ChangeEvidence.BlockRole && !row.Suggested ), "A changed block role was not observed" );
             Check( rows.Any( row => row.Evidence == ChangeEvidence.InlineSemantics && row.Suggested ), "Semantic source matching did not require review" );

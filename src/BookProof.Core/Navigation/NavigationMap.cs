@@ -205,7 +205,30 @@ public sealed partial class NavigationMap : IDisposable
             }
             text += node.Data.Length;
         }
-        return nearest;
+        return nearest ?? NeighbourOffset( model, location, segments );
+    }
+
+    /// <summary>
+    /// A block without compared text, such as a footnote shown where it stands, takes the end of the nearest earlier block that
+    /// has compared text, or the start of the nearest later one, so a reader inside it still synchronizes.
+    /// </summary>
+    private static int? NeighbourOffset( DesignDocument model, DocumentLocation location, Dictionary<IText, TextSegment> segments )
+    {
+        if ( location.BlockIndex is not { } index || index < 0 || index >= model.Blocks.Count )
+            return null;
+        for ( var earlier = index - 1; earlier >= 0; earlier -- )
+        {
+            if ( DesignDocument.TextNodes( model.Blocks[ earlier ] ).LastOrDefault( segments.ContainsKey ) is { } last )
+                return segments[ last ].Start + segments[ last ].Length;
+        }
+
+        for ( var later = index + 1; later < model.Blocks.Count; later ++ )
+        {
+            if ( DesignDocument.TextNodes( model.Blocks[ later ] ).FirstOrDefault( segments.ContainsKey ) is { } first )
+                return segments[ first ].Start;
+        }
+
+        return null;
     }
 
     public NavigationTarget? LocationAt( BookSide side, int offset, bool approximate = false, bool preferPrevious = false )
@@ -230,9 +253,18 @@ public sealed partial class NavigationMap : IDisposable
         var blocks = ReferenceEquals( segment.Document.Dom, model.Document )
             ? model.Blocks
             : DesignDocument.GetBlocks( segment.Document.Dom );
-        var block = blocks.FirstOrDefault( b => segment.Node.Ancestors<IElement>().Contains( b ) );
+        var block = BlockOf( segment, blocks );
         if ( block is null )
-            return null;
+        {
+            // Text outside every Design block, such as loose text of a converted page, takes the nearest text in a block.
+            var loose = IndexOf( segments, segment );
+            var nearest = segments.Skip( loose + 1 ).Take( NearestBlockSegments ).Concat( segments.Take( loose ).Reverse().Take( NearestBlockSegments ) )
+                .FirstOrDefault( candidate => candidate.Document == segment.Document && BlockOf( candidate, blocks ) is not null );
+            if ( nearest is null )
+                return null;
+            ( segment, block, approximate ) = ( nearest, BlockOf( nearest, blocks )!, true );
+            offset = nearest.Start;
+        }
         var textOffset = 0;
         foreach ( var node in DesignDocument.TextNodes( block ) )
         {
@@ -257,6 +289,26 @@ public sealed partial class NavigationMap : IDisposable
             SourceOffset = model.SourceOffsetAtLocation( location, preferPrevious )
         };
         return new( location, approximate, approximate ? NavigationMatch.NearestTextBoundary : NavigationMatch.MatchedText );
+    }
+
+    /// <summary>How many text segments on each side of loose text are searched for text inside a Design block.</summary>
+    private const int NearestBlockSegments = 64;
+
+    private static IElement? BlockOf( TextSegment segment, IReadOnlyList<IElement> blocks )
+    {
+        var ancestors = segment.Node.Ancestors<IElement>().ToHashSet( ReferenceEqualityComparer.Instance );
+        return blocks.FirstOrDefault( ancestors.Contains );
+    }
+
+    private static int IndexOf( IReadOnlyList<TextSegment> segments, TextSegment segment )
+    {
+        for ( var index = 0; index < segments.Count; index ++ )
+        {
+            if ( ReferenceEquals( segments[ index ], segment ) )
+                return index;
+        }
+
+        return - 1;
     }
 
     public string? ProjectionText( BookSide side ) => For( side )?.Projection.Text;

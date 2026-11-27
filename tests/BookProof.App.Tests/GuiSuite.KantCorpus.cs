@@ -46,7 +46,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Saves the rendered workspace for a visual check when a capture folder is named.</summary>
-    private static void SaveCorpusCapture( StudioWindow studio, string name )
+    private static void SaveCapture( StudioWindow studio, string name )
     {
         var folder = Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" );
         if ( string.IsNullOrEmpty( folder ) )
@@ -157,12 +157,12 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveSide == BookSide.Original && Math.Abs( follower.Offset.Y - before ) > follower.Viewport.Height && reading is not null && reading != revision.Documents[ 0 ].Path,
                 $"Scrolling the intermediate HTML did not move the EPUB: offset {before:0} → {follower.Offset.Y:0}, reading {reading} · {studio.GlobalStatus.Text}" );
 
-            SaveCorpusCapture( studio, "kant-compare-locked.png" );
+            SaveCapture( studio, "kant-compare-locked.png" );
             var leader = DesignScrollOf( studio, BookSide.Original );
             var originalBefore = leader.Offset.Y;
             ScrollCorpusPane( studio, BookSide.Revision, .15 );
             Check( studio.State.ActiveSide == BookSide.Revision && Math.Abs( leader.Offset.Y - originalBefore ) > leader.Viewport.Height,
-                $"Scrolling the EPUB did not move the intermediate HTML: offset {originalBefore:0} → {leader.Offset.Y:0} · {studio.GlobalStatus.Text}" );
+                $"Scrolling the EPUB did not move the intermediate HTML: offset {originalBefore:0} → {leader.Offset.Y:0} from {studio.State.ViewFor( BookSide.Revision, studio.State.ReadingResources[ BookSide.Revision ] ).Reading} · {studio.GlobalStatus.Text}" );
 
             Execute( studio, "pages" );
             leader = DesignScrollOf( studio, BookSide.Original );
@@ -180,6 +180,47 @@ internal sealed partial class GuiSuite
             Pump( studio.CommandTask );
             PumpCorpus( () => studio.SynchronizationTask );
             Check( Math.Abs( leader.Offset.Y - originalBefore ) > leader.Viewport.Height, $"Sync now did not align the intermediate HTML: {studio.GlobalStatus.Text}" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Kant corpus: the final EPUB opens a sheet at each printed page marker and its break changes against the intermediate HTML are their own kinds",
+            () =>
+        {
+            var ( studio, original, revision ) = OpenKantCorpus( directory, KantCorpus[ 0 ].Name );
+            Execute( studio, "mode-compare", "sync-manual", "pages" );
+            var markers = revision.Documents.Sum( document => document.Dom.All.Count( Semantics.IsPage ) );
+            var flow = ( DocumentFlowPanel ) DesignScrollOf( studio, BookSide.Revision ).Content!;
+            var openings = flow.PrintedMarks.DistinctBy( mark => mark.Item ).ToArray();
+            Console.WriteLine( $"  Kant corpus: {markers} printed page markers, {flow.PrintedMarks.Count} placed, {flow.PageCount} sheets" );
+            Check( markers > 300 && flow.PrintedMarks.Count == markers && flow.PageCount >= openings.Length && flow.PageCount <= openings.Length + 1,
+                $"The EPUB was not paged at its printed page markers: {markers} markers, {flow.PrintedMarks.Count} placed, {openings.Length} opening, {flow.PageCount} sheets" );
+            foreach ( var share in new[] { .3, .7 } )
+            {
+                var opening = openings[ ( int ) ( openings.Length * share ) ];
+                var sheet = flow.SheetAt( opening.Item.TranslatePoint( default, flow )!.Value.Y );
+                Check( sheet is { } index && flow.SheetLabels[ index - 1 ] == opening.Break.Label,
+                    $"The sheet at {share:P0} of the EPUB does not open with printed page {opening.Break.Label}: sheet {sheet}" );
+            }
+
+            var inside = flow.PrintedMarks.Where( mark => !mark.OpensItem ).ElementAt( flow.PrintedMarks.Count( mark => !mark.OpensItem ) / 2 );
+            var block = new Rect( inside.Block.TranslatePoint( default, flow )!.Value, inside.Block.Bounds.Size );
+            Check( flow.BreakPosition( inside ) is { } position && position.Top >= block.Top - 1 && position.Top <= block.Bottom,
+                $"Printed page {inside.Break.Label} inside a paragraph was not drawn in it: {flow.BreakPosition( inside )} in {block}" );
+            var unmarked = ( DocumentFlowPanel ) DesignScrollOf( studio, BookSide.Original ).Content!;
+            var originalMarkers = original.Documents.Sum( document => document.Dom.All.Count( Semantics.IsPage ) );
+            Check( originalMarkers > 0 || unmarked.PageCount == 1, $"The intermediate HTML without page markers was split into {unmarked.PageCount} sheets" );
+
+            var comparison = ComparisonEngine.Compare( original, revision, new() );
+            var rows = ComparisonClassifier.Describe( comparison ).Observations;
+            var breaks = rows
+                .Where( row => row.Aspect is ChangeAspect.Paragraph or ChangeAspect.PageBreak )
+                .GroupBy( row => row.Evidence )
+                .ToDictionary( group => group.Key, group => group.Count() );
+            Console.WriteLine( "  Kant corpus: break changes " + string.Join( ", ", breaks.Select( entry => $"{entry.Key} {entry.Value}" ) ) );
+            Check( breaks.Keys.Any( evidence => evidence is ChangeEvidence.ParagraphMerged or ChangeEvidence.ParagraphSplit )
+                && breaks.Keys.Any( evidence => evidence is ChangeEvidence.PageBreakAdded or ChangeEvidence.PageBreakMoved or ChangeEvidence.PageBreakMissing )
+                && rows.Where( row => row.Aspect == ChangeAspect.Semantic ).All( row => row.Finding?.Name.StartsWith( "Page ", StringComparison.Ordinal ) != true ),
+                "The corpus comparison did not report paragraph and printed page breaks as their own kinds" );
             studio.CloseTestSession();
         } );
 

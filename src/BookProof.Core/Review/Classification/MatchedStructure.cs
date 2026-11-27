@@ -36,7 +36,9 @@ internal sealed class MatchedStructure( Comparison comparison, CancellationToken
                 if ( previous is { } prior && prior.Before.Document == before.Document && prior.After.Document == after.Document &&
                     ( prior.Before.Index != before.Index ) != ( prior.After.Index != after.Index ) )
                 {
-                    Add( ChangeAspect.Paragraph, ChangeEvidence.ParagraphBoundary, left, right, before, after );
+                    // Matched text that crosses a paragraph break on one side only: the revision merged the original's
+                    // paragraphs or split one of them.
+                    Add( ChangeAspect.Paragraph, prior.Before.Index != before.Index ? ChangeEvidence.ParagraphMerged : ChangeEvidence.ParagraphSplit, left, right, before, after );
                 }
 
                 previous = ( before, after );

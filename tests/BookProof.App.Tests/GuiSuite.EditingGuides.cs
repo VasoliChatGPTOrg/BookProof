@@ -24,8 +24,7 @@ internal sealed partial class GuiSuite
             Check( code.Options.ShowEndOfLine && code.Options.ShowBoxForControlCharacters );
             Check( ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && code.IsKeyboardFocusWithin );
             Check( code.SelectionLength == 8 && code.CaretOffset == 10 && buffer.Draft == draft && studio.Session.ChangeVersion == version );
-            Check( studio.Commands[ "whitespace" ].OfType<MenuItem>().All( item => item.IsChecked )
-                && studio.Commands[ "formatting-marks" ].OfType<MenuItem>().All( item => item.IsChecked ) );
+            Check( MenuChecked( studio, "whitespace" ) && MenuChecked( studio, "formatting-marks" ) );
             Execute( studio, "whitespace" );
             Check( !code.Options.ShowSpaces && !code.Options.ShowTabs && code.Options.ShowEndOfLine );
             Execute( studio, "undo" );

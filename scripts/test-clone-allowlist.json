@@ -2101,33 +2101,13 @@
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Classification.cs",
-    "tokens": 70,
-    "code": "; } ) ; await Test ( L , async ( ) => { var before = await ChapterBook ( ( L , L ) ) ; var after = await ChapterBook ( ( L , L ) ) ; var comparison = ComparisonEngine . Compare ( before , after , new ( ) ) ; Check ( comparison . Changes . Count == L , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Classification.cs",
-    "tokens": 85,
-    "code": "} } ) ; await Test ( L , async ( ) => { var before = await ChapterBook ( ( L , L ) ) ; var after = await ChapterBook ( ( L , L ) ) ; var comparison = ComparisonEngine . Compare ( before , after , new ( ) ) ; Check ( comparison . Changes . Count == L , L ) ; var rows = ComparisonClassifier . Describe ( comparison ) . Observations ; Check ( rows ."
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Classification.cs",
     "tokens": 41,
     "code": ", L ) ; } ) ; await Test ( L , async ( ) => { var before = await ChapterBook ( ( L , L ) ) ; var after = await ChapterBook ( ( L , L )"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Classification.cs",
-    "tokens": 52,
-    "code": "( L , L ) ) ; var comparison = ComparisonEngine . Compare ( before , after , new ( ) ) ; Check ( comparison . Changes . Count == L , L ) ; var rows = ComparisonClassifier . Describe ( comparison ) . Observations ; Check ( rows ."
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Classification.cs",
-    "tokens": 43,
-    "code": ", L ) ; } ) ; await Test ( L , async ( ) => { var before = await ChapterBook ( ( L , L ) ) ; var after = await ChapterBook ( ( L , L ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Classification.cs",
-    "tokens": 56,
-    "code": "} } ) ; await Test ( L , async ( ) => { var before = await ChapterBook ( ( L , L ) ) ; var after = await ChapterBook ( ( L , L ) ) ; var comparison = ComparisonEngine . Compare ( before , after , new ( ) ) ;"
+    "tokens": 41,
+    "code": ", L ) ; } ) ; await Test ( L , async ( ) => { var before = await ChapterBook ( ( L , L ) ) ; var after = await ChapterBook ( ( L , L )"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Contents.cs",

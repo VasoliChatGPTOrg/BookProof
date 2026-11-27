@@ -167,6 +167,11 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
+        foreach ( var ( id, display ) in PageBreakCommands )
+        {
+            ShowCommandToggle( id, State.PageBreaks == display, UiText.PageBreaksHelp );
+        }
+
         UpdateRenderedLayoutCommands();
         UpdateEditorViewCommands();
     }
@@ -195,7 +200,8 @@ public sealed partial class StudioWindow
         "reset-document-view",
         "current-html",
         "entire-epub",
-        "continuous"
+        "continuous",
+        .. PageBreakCommands.Select( command => command.Id )
     ];
 
     private void ShowCommandToggle( string id, bool isChecked, string? tip = null )

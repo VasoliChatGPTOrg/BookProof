@@ -161,6 +161,12 @@
       <x:Double x:Key="Studio.Layout.Paper.OuterInset">8</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.ParagraphGap">12</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.SheetGap">18</x:Double>
+      <x:Double x:Key="Studio.Layout.PageBreak.LabelGap">3</x:Double>
+      <x:Double x:Key="Studio.Layout.PageBreak.LabelSize">10</x:Double>
+      <x:Double x:Key="Studio.Layout.PageBreak.Opacity">0.55</x:Double>
+      <x:Double x:Key="Studio.Layout.PageBreak.Thickness">1</x:Double>
+      <x:Double x:Key="Studio.Layout.PageBreak.ZigzagAmplitude">2.5</x:Double>
+      <x:Double x:Key="Studio.Layout.PageBreak.ZigzagPeriod">8</x:Double>
       <x:String x:Key="Studio.Layout.SourcePane.Rows">30,*</x:String>
       <Thickness x:Key="Studio.Layout.SourcePane.HeaderPadding">10,5</Thickness>
       <Thickness x:Key="Studio.Layout.SourcePane.LabelInset">8,0,0,0</Thickness>

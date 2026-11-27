@@ -7,6 +7,7 @@ internal static class ChangeTypeText
         ChangeAspect.Punctuation => UiText.ChangeAspectPunctuation,
         ChangeAspect.MissingWords => UiText.ChangeAspectMissingWords,
         ChangeAspect.Paragraph => UiText.ChangeAspectParagraph,
+        ChangeAspect.PageBreak => UiText.ChangeAspectPageBreak,
         ChangeAspect.Style => UiText.ChangeAspectStyle,
         ChangeAspect.Semantic => UiText.ChangeAspectSemantic,
         _ => UiText.ChangeAspectText
@@ -16,7 +17,12 @@ internal static class ChangeTypeText
     {
         ChangeEvidence.PunctuationOnly => UiText.ChangeEvidencePunctuation,
         ChangeEvidence.OneSidedWords => UiText.ChangeEvidenceWords,
-        ChangeEvidence.ParagraphBoundary => UiText.ChangeEvidenceParagraph,
+        ChangeEvidence.ParagraphMerged => UiText.ChangeEvidenceParagraphMerged,
+        ChangeEvidence.ParagraphSplit => UiText.ChangeEvidenceParagraphSplit,
+        ChangeEvidence.PageBreakMissing => UiText.ChangeEvidencePageBreakMissing,
+        ChangeEvidence.PageBreakAdded => UiText.ChangeEvidencePageBreakAdded,
+        ChangeEvidence.PageBreakRelabeled => UiText.ChangeEvidencePageBreakRelabeled,
+        ChangeEvidence.PageBreakMoved => UiText.ChangeEvidencePageBreakMoved,
         ChangeEvidence.InlineFormatting => UiText.ChangeEvidenceInlineStyle,
         ChangeEvidence.StyleDeclarations => UiText.ChangeEvidenceStyleDeclarations,
         ChangeEvidence.InlineSemantics => UiText.ChangeEvidenceInlineSemantics,

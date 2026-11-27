@@ -25,6 +25,9 @@ internal sealed partial class CoreSuite
                 "A page did not start at its first sentence" );
             Check( alignment.PageAt( Offset( 12 ) + 20 ) == 2 && alignment.PageAt( Offset( 35 ) ) == 4 && alignment.PageAt( Offset( 59 ) ) == 5,
                 "A book position did not resolve to the page that shows its text" );
+            var plate = PdfTextAlignment.Build( projection, new( [ .. Enumerable.Range( 1, 5 ).Select( page => Page( page == 3 ? 6 : page ) ) ] ), options );
+            Check( plate.LocatedPages == 4 && plate.OffsetOf( 3 ) is { } between && between > plate.OffsetOf( 2 ) && between < plate.OffsetOf( 4 ),
+                "A plate between located pages did not stand between them" );
         } );
 
         await Test( "Design anchors resolve exact duplicate headings, inline IDs and containers without inventing hidden blocks",
@@ -593,6 +596,24 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        await Test( "Loose text outside Design blocks and blocks without compared text still synchronize to the nearest compared text",
+            async () =>
+        {
+            var original = await Book.LoadBytesAsync( "loose.html",
+                System.Text.Encoding.UTF8.GetBytes( "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>" ) );
+            var revision = await ChapterBook( ( "one.xhtml",
+                "<p>Alpha beta gamma.</p><aside id='n1' role='doc-footnote'><p>A shown note.</p></aside><p>Delta epsilon zeta.</p><p>Eta theta iota.</p>" ) );
+            using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+            var loose = map.ProjectionText( BookSide.Original )!.IndexOf( "epsilon", StringComparison.Ordinal );
+            Check( map.LocationAt( BookSide.Original, loose )?.Location is { BlockIndex: 1, Path: "loose.html" },
+                "Loose text did not resolve to the nearest Design block" );
+            var note = map.Map( new( BookSide.Revision, "one.xhtml" )
+            {
+                BlockIndex = 1
+            }, BookSide.Original );
+            Check( note?.Location is { BlockIndex: 0 or 1 }, $"A shown footnote did not synchronize to the nearest compared text: {note?.Location}" );
+        } );
+
         await Test( "Auxiliary source navigation resolves its own blocks and repeated no-ID page labels outside lexical comparison",
             () =>
         {

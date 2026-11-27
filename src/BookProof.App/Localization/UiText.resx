@@ -2689,7 +2689,7 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
     <value>Show at least two source columns first.</value>
   </data>
   <data name="ShowDocumentPages" xml:space="preserve">
-    <value>Show document pages</value>
+    <value>Split the book into its printed pages at its own page markers; a book without markers stays one sheet</value>
   </data>
   <data name="ShowIndentationGuides" xml:space="preserve">
     <value>Show indentation guides</value>
@@ -4566,9 +4566,6 @@ Revision: {5}</value>
   <data name="ChangeEvidenceWords" xml:space="preserve">
     <value>Words occur on only one side. A possible omission is an automatic suggestion; an intentional addition or deletion is also possible.</value>
   </data>
-  <data name="ChangeEvidenceParagraph" xml:space="preserve">
-    <value>A paragraph boundary differs within matched text. A resource boundary alone is excluded.</value>
-  </data>
   <data name="ChangeEvidenceInlineStyle" xml:space="preserve">
     <value>Bold, italic, superscript or subscript coverage differs in identical matched text.</value>
   </data>
@@ -4582,7 +4579,7 @@ Revision: {5}</value>
     <value>Matched text has different block tags. The semantic role changed; author intent still requires review.</value>
   </data>
   <data name="ChangeEvidenceSemantic" xml:space="preserve">
-    <value>The page, note or metadata audit found a difference. Automatic matching and its significance require review.</value>
+    <value>The note or metadata audit found a difference. Automatic matching and its significance require review.</value>
   </data>
   <data name="ChangeTypeSuggestion" xml:space="preserve">
     <value>Suggestion — review required</value>
@@ -5006,5 +5003,38 @@ Revision: {1}</value>
   </data>
   <data name="SearchEverywhereChangeHidden" xml:space="preserve">
     <value>The change is no longer listed in Changes; search again.</value>
+  </data>
+  <data name="PageBreaksZigzag" xml:space="preserve">
+    <value>Page breaks as zigzag lines</value>
+  </data>
+  <data name="PageBreaksLine" xml:space="preserve">
+    <value>Page breaks as plain lines</value>
+  </data>
+  <data name="PageBreaksHidden" xml:space="preserve">
+    <value>Hide page breaks</value>
+  </data>
+  <data name="PageBreaksHelp" xml:space="preserve">
+    <value>Draws the book's own printed page markers (doc-pagebreak) with their page labels. BookProof never invents page breaks: a book without markers shows none.</value>
+  </data>
+  <data name="ChangeAspectPageBreak" xml:space="preserve">
+    <value>Printed page breaks</value>
+  </data>
+  <data name="ChangeEvidenceParagraphMerged" xml:space="preserve">
+    <value>Paragraphs were merged: matched text crosses an original paragraph break within one revision paragraph. A resource boundary alone is excluded.</value>
+  </data>
+  <data name="ChangeEvidenceParagraphSplit" xml:space="preserve">
+    <value>A paragraph was split: matched text crosses a revision paragraph break within one original paragraph. A resource boundary alone is excluded.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakMissing" xml:space="preserve">
+    <value>A printed page break of the Original has no match in the Revision. Automatic matching requires review.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakAdded" xml:space="preserve">
+    <value>The Revision has a printed page break without a match in the Original. Automatic matching requires review.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakRelabeled" xml:space="preserve">
+    <value>A matched printed page break has a different page label.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
+    <value>A matched printed page break stands in different text: the break moved.</value>
   </data>
 </root>

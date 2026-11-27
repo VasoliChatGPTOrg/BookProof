@@ -2,14 +2,16 @@ using System.Text;
 
 namespace BookProof.Core;
 
+/// <summary>Kinds of difference. Paragraph and printed page breaks are their own kinds and never text changes.</summary>
 public enum ChangeAspect
 {
-    Text, Punctuation, MissingWords, Paragraph, Style, Semantic
+    Text, Punctuation, MissingWords, Paragraph, PageBreak, Style, Semantic
 }
 
 public enum ChangeEvidence
 {
-    TextDifferent, PunctuationOnly, OneSidedWords, ParagraphBoundary, InlineFormatting, StylesheetSource, EmbeddedStyleSource, BlockRole, SemanticFinding, StyleDeclarations, InlineSemantics
+    TextDifferent, PunctuationOnly, OneSidedWords, ParagraphMerged, ParagraphSplit, InlineFormatting, StylesheetSource, EmbeddedStyleSource, BlockRole, SemanticFinding,
+    StyleDeclarations, InlineSemantics, PageBreakMissing, PageBreakAdded, PageBreakRelabeled, PageBreakMoved
 }
 
 /// <summary>An observation about the changed text; a possible omission never establishes which author intended it.</summary>
