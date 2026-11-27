@@ -18,7 +18,43 @@ public sealed partial class SourceBuffer
 
     public bool CanRedo => !ReadOnly && _historyPosition < _history.Count;
 
+    internal SourceSpan? LatestDraftChange => _historyPosition == _history.Count && _historyPosition > 0
+        ? new( _history[ ^ 1 ].Offset, _history[ ^ 1 ].Inserted.Length ) : null;
+
+    /// <summary>Folds proven background cleanup into the latest user edit instead of adding an Undo step.</summary>
+    internal void NormalizeLatestDraft( SourceFileTransformation transformation )
+    {
+        var source = transformation.After;
+        if ( ReadOnly || Error is not null || LatestDraftChange is null )
+        {
+            throw new BookOperationRefusedException( ErrorText.OptimizationTargetChanged );
+        }
+        var edit = _history[ ^ 1 ];
+        var before = Draft.Remove( edit.Offset, edit.Inserted.Length ).Insert( edit.Offset, edit.Removed );
+        RequireValidSource( source );
+        _history.RemoveAt( _history.Count - 1 );
+        _historyPosition --;
+        _historyBytes -= edit.Bytes;
+        Draft = source;
+        Revision ++;
+        ValidateCurrent();
+        RecordDraftEdit( before, edit.BeforeXhtml, edit.BeforePreview );
+        NotifySourceChanged( transformation );
+    }
+
     private static DraftEdit Difference( string before, string after, bool beforeXhtml, bool afterXhtml, string? beforePreview, string? afterPreview )
+    {
+        var range = ChangedRange( before, after );
+        return new( range.Offset,
+            before.Substring( range.Offset, range.Length + before.Length - after.Length ),
+            after.Substring( range.Offset, range.Length ),
+            beforeXhtml,
+            afterXhtml,
+            beforePreview,
+            afterPreview );
+    }
+
+    internal static SourceSpan ChangedRange( string before, string after )
     {
         var start = 0;
         while ( start < before.Length && start < after.Length && before[ start ] == after[ start ] )
@@ -32,7 +68,7 @@ public sealed partial class SourceBuffer
             suffix ++;
         }
 
-        return new( start, before.Substring( start, before.Length - start - suffix ), after.Substring( start, after.Length - start - suffix ), beforeXhtml, afterXhtml, beforePreview, afterPreview );
+        return new( start, after.Length - start - suffix );
     }
 
     private void RecordDraftEdit( string before, bool beforeXhtml, string? beforePreview )

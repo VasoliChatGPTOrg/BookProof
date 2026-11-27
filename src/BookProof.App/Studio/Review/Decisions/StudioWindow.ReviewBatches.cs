@@ -8,18 +8,18 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "accept-file", () => AcceptReviewBatchAsync( ReviewBatchScope.SelectedFile ), () => ReviewBatchUnavailable( ReviewBatchScope.SelectedFile ) );
         _commandRouter.Register( "accept-visible", () => AcceptReviewBatchAsync( ReviewBatchScope.VisibleQueue ), () => ReviewBatchUnavailable( ReviewBatchScope.VisibleQueue ) );
-        _afterChangeControl.TextChanged += ( _, _ ) => UpdateReviewBatchAvailability();
+        _correction.After.TextChanged += ( _, _ ) => UpdateReviewBatchAvailability();
     }
 
     private string? ReviewBatchUnavailable( ReviewBatchScope scope )
     {
-        if ( _liveComparison is null || _changesPanel.Results.ItemCount == 0 )
+        if ( _liveComparison is null || _navigation.Changes.Results.ItemCount == 0 )
             return UiText.NoChangesMatchTheCurrentFilters;
         if ( !_analysis.IsComparisonCurrent( Session.Project ) )
             return UiText.ReviewBatchChanged;
         if ( scope == ReviewBatchScope.SelectedFile && ( _liveChange is null || _liveComparison.FileOf( _liveChange ) is null ) )
             return UiText.ReviewBatchSelectFile;
-        return _liveChange is not null && _afterChangeControl.Text != _liveChange.AfterText ? UiText.ReviewBatchPendingCorrection : null;
+        return _liveChange is not null && _correction.After.Text != _liveChange.AfterText ? UiText.ReviewBatchPendingCorrection : null;
     }
 
     private Task AcceptReviewBatchAsync( ReviewBatchScope scope ) => _reviewBatches.RunAsync( async work =>
@@ -33,13 +33,13 @@ public sealed partial class StudioWindow
 
         var session = Session;
         var file = _liveChange is { } change ? comparison.FileOf( change ) : null;
-        var visible = _changesPanel.Results.Items.OfType<TextChange>().ToImmutableArray();
+        var visible = _navigation.Changes.Results.Items.OfType<TextChange>().ToImmutableArray();
         var preview = session.PreviewAcceptBatch( comparison, visible, scope, file );
-        var filter = _changesPanel.Filter.SelectedItem;
-        var query = _changesPanel.Query.Text ?? "";
+        var filter = _navigation.Changes.Filter.SelectedItem;
+        var query = _navigation.Changes.Query.Text ?? "";
         var filters = UiText.Format( UiText.ReviewBatchFilters, filter, string.IsNullOrEmpty( query ) ? UiText.ReviewBatchNoSearch : query, ContentScopeLabel( comparison.Options.Scope ) );
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == preview.Version &&
-            ReferenceEquals( comparison, _liveComparison ) && Equals( filter, _changesPanel.Filter.SelectedItem ) && query == ( _changesPanel.Query.Text ?? "" ) &&
+            ReferenceEquals( comparison, _liveComparison ) && Equals( filter, _navigation.Changes.Filter.SelectedItem ) && query == ( _navigation.Changes.Query.Text ?? "" ) &&
             ( scope != ReviewBatchScope.SelectedFile || _liveChange is { } selected && comparison.FileOf( selected ) == file ) && ReviewBatchUnavailable( scope ) is null;
         if ( !await Dialogs.ReviewBatchAsync( this, new( preview, filters, session.CaptureChanges().Drafts.Length ) ) )
             return;
@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         ReviewBatchResult result;
         try
         {
-            using var gate = _inputGate.Lock( _afterChangeControl, _changesPanel );
+            using var gate = _inputGate.Lock( _correction.After, _navigation.Changes );
             GlobalStatus.Text = UiText.ProcessingReviewAction;
             result = await session.AcceptBatchAsync( preview, work.Token );
         }

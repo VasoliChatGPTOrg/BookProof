@@ -23,13 +23,13 @@ public sealed partial class StudioWindow
         if ( _liveComparison is not { } comparison || _liveChange is not { } change )
             return;
         var session = Session;
-        var correction = _afterChangeControl.Text ?? "";
+        var correction = _correction.After.Text ?? "";
         GlobalStatus.Text = UiText.ProcessingReviewAction;
         var result = await session.ReviewChangeAsync( comparison, change, action, correction, work.Token );
         if ( !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
         var advance = _liveChange?.Fingerprint == change.Fingerprint;
-        var cursor = ReviewQueueCursor.Capture( _changesPanel.Results.Items.OfType<TextChange>(), change );
+        var cursor = ReviewQueueCursor.Capture( _navigation.Changes.Results.Items.OfType<TextChange>(), change );
         var version = session.ChangeVersion;
         if ( result.ContentChanged )
         {
@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
             result.ContentChanged ? UiText.CorrectionApplied : UiText.CorrectionUnchanged;
         if ( !advance )
             return;
-        var queue = _changesPanel.Results;
+        var queue = _navigation.Changes.Results;
         var visible = queue.Items.OfType<TextChange>().ToArray();
         queue.SelectedItem = cursor.After( visible, _liveChange );
         if ( queue.SelectedItem is not null )

@@ -5037,4 +5037,64 @@ Revizija: {1}</value>
   <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
     <value>Upareni prelom štampane strane stoji u drugačijem tekstu: prelom je pomeren.</value>
   </data>
+  <data name="OptimizeStyles" xml:space="preserve">
+    <value>Optimizuj stilove</value>
+  </data>
+  <data name="OptimizationSelection" xml:space="preserve">
+    <value>Selekcija</value>
+  </data>
+  <data name="OptimizationCurrentHtml" xml:space="preserve">
+    <value>Trenutni XHTML</value>
+  </data>
+  <data name="OptimizationEntireEpub" xml:space="preserve">
+    <value>Ceo EPUB</value>
+  </data>
+  <data name="OptimizationConservative" xml:space="preserve">
+    <value>Konzervativno čišćenje</value>
+  </data>
+  <data name="OptimizationConsolidate" xml:space="preserve">
+    <value>Objedini generisano oblikovanje</value>
+  </data>
+  <data name="OptimizationRefactor" xml:space="preserve">
+    <value>Predlozi preuređenja</value>
+  </data>
+  <data name="OptimizationMode" xml:space="preserve">
+    <value>Režim optimizacije</value>
+  </data>
+  <data name="OptimizationExplanation" xml:space="preserve">
+    <value>Pregledajte čišćenje generisanih stilova u izabranom opsegu. Autorski stilovi, semantika i tekst se čuvaju. Neizvesni slučajevi se preskaču. Režim preuređenja predlaže imenovane stilove i uvek traži odobrenje.</value>
+  </data>
+  <data name="OptimizationStyleName" xml:space="preserve">
+    <value>Ime odobrenog stila</value>
+  </data>
+  <data name="OptimizationAffectedFiles" xml:space="preserve">
+    <value>Obuhvaćeni fajlovi</value>
+  </data>
+  <data name="OptimizationBefore" xml:space="preserve">
+    <value>Pre</value>
+  </data>
+  <data name="OptimizationAfter" xml:space="preserve">
+    <value>Posle</value>
+  </data>
+  <data name="OptimizationSummary" xml:space="preserve">
+    <value>Uklonjenih svojstava: {0} · Uklonjenih span elemenata: {1} · Spojenih span elemenata: {2} · Uklonjenih nekorišćenih pravila: {3} · Objedinjenih obrazaca: {4} · Preskočeno: {5}</value>
+  </data>
+  <data name="OptimizationRefactorApproval" xml:space="preserve">
+    <value>Izaberite ponovljen obrazac pasusa i odobrite ime novog stila. Pregled prikazuje zajednički CSS i tačne XHTML izmene. Uvezeni CSS ostaje sačuvan. Primena pravi jednu povratnu transakciju.</value>
+  </data>
+  <data name="OptimizationPreviewExplanation" xml:space="preserve">
+    <value>Pregledajte tačne predložene izmene izvora. Otkaži čuva reviziju bez izmena. Primena je celovita; Poništi vraća prethodnu reviziju.</value>
+  </data>
+  <data name="OptimizationPreparing" xml:space="preserve">
+    <value>Priprema pregleda optimizacije stilova…</value>
+  </data>
+  <data name="OptimizationApplied" xml:space="preserve">
+    <value>Optimizacija stilova je primenjena na {0} fajlova. Dostupno je poništavanje.</value>
+  </data>
+  <data name="OptimizationScope" xml:space="preserve">
+    <value>Opseg</value>
+  </data>
+  <data name="ApplyOptimization" xml:space="preserve">
+    <value>Primeni optimizaciju</value>
+  </data>
 </root>

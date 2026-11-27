@@ -41,6 +41,12 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request )
         => new BookThemesDialog( request ).ShowDialog<BookThemeChange?>( owner );
 
+    public Task<StyleOptimizationSettings?> StyleOptimizationOptionsAsync( Window owner, bool currentAvailable, bool selectionAvailable )
+        => new StyleOptimizationOptionsDialog( currentAvailable, selectionAvailable ).ShowDialog<StyleOptimizationSettings?>( owner );
+
+    public Task<StyleOptimizationChoice?> StyleOptimizationPreviewAsync( Window owner, StyleOptimizationPreview preview )
+        => new StyleOptimizationPreviewDialog( preview ).ShowDialog<StyleOptimizationChoice?>( owner );
+
     public Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request )
         => new ParagraphFormattingDialog( request ).ShowDialog<ImmutableDictionary<string, string>?>( owner );
 

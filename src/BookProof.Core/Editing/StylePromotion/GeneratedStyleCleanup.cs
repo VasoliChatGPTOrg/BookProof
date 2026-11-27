@@ -26,11 +26,11 @@ internal static class GeneratedStyleCleanup
             var replacement = classes.Count == 0 ? null : string.Join( ' ', classes );
             if ( previous == replacement )
                 continue;
-            var appearance = CaptureAppearance( book, path, ct );
+            var appearance = GeneratedStyleAppearance.Capture( book, path, ct );
             var css = book.Resources[ layer.Path ];
             document.Edit( _ => SetClass( element, replacement ) );
             trial.Save( book );
-            if ( appearance.SequenceEqual( CaptureAppearance( book, path, ct ) ) )
+            if ( appearance.Matches( GeneratedStyleAppearance.Capture( book, path, ct ) ) )
             {
                 layer = trial;
                 continue;
@@ -40,24 +40,6 @@ internal static class GeneratedStyleCleanup
             document.Edit( _ => SetClass( element, previous ) );
             book.Resources[ layer.Path ] = css;
         }
-    }
-
-    private static ImmutableArray<string> CaptureAppearance( Book book, string path, CancellationToken ct )
-    {
-        using var model = new DesignDocument( book.GetDocumentSource( path ), book, path );
-        var body = model.Body ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
-        return body.QuerySelectorAll( "*" ).Prepend( body ).Select( element =>
-        {
-            ct.ThrowIfCancellationRequested();
-            var computed = model.Formatting( element );
-            if ( computed.Count == 0 )
-            {
-                throw new InvalidDataException( ErrorText.StyleUpdateAppearanceUnavailable );
-            }
-
-            return string.Concat( computed.OrderBy( pair => pair.Key, StringComparer.Ordinal )
-                .Select( pair => pair.Key.Length + ":" + pair.Key + pair.Value.Length + ":" + pair.Value ) );
-        } ).ToImmutableArray();
     }
 
     private static void SetClass( IElement element, string? value )

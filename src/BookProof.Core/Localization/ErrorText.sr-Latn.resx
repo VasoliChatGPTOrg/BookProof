@@ -1130,4 +1130,49 @@ POSLE
   <data name="BookThemeNameAlreadyExists" xml:space="preserve">
     <value>Sačuvana tema knjige već ima ovaj naziv. Izaberite drugi naziv ili izričito obrišite ranije sačuvani skup.</value>
   </data>
+  <data name="OptimizationUnsupportedCss" xml:space="preserve">
+    <value>Preskočeno: izvorni markup, autorski selektori, uslovna pravila ili nepodržan CSS sprečavaju pouzdan dokaz očuvanja izgleda.</value>
+  </data>
+  <data name="OptimizationAppearanceChanged" xml:space="preserve">
+    <value>Preskočene su izmene za koje nije potvrđeno očuvanje izgleda.</value>
+  </data>
+  <data name="OptimizationUncertainReferences" xml:space="preserve">
+    <value>Nekorišćena pravila su sačuvana jer skripte ili nečitljiv XML mogu upućivati na generisane klase.</value>
+  </data>
+  <data name="OptimizationRemoveSpan" xml:space="preserve">
+    <value>Ukloni suvišan generisani span</value>
+  </data>
+  <data name="OptimizationMergeSpans" xml:space="preserve">
+    <value>Spoji susedne generisane span elemente istog izgleda</value>
+  </data>
+  <data name="OptimizationNormalizeClasses" xml:space="preserve">
+    <value>Normalizuj generisane klase oblikovanja</value>
+  </data>
+  <data name="OptimizationVisualEmphasis" xml:space="preserve">
+    <value>Podeli generisanu osnovu uz vizuelne oznake za podebljano ili kurziv</value>
+  </data>
+  <data name="OptimizationPromotePattern" xml:space="preserve">
+    <value>Promoviši odobren ponovljen obrazac pasusa</value>
+  </data>
+  <data name="OptimizationSuggestionCount" xml:space="preserve">
+    <value>{0} odgovarajućih pasusa</value>
+  </data>
+  <data name="OptimizationSuggestedName" xml:space="preserve">
+    <value>Optimizovan stil</value>
+  </data>
+  <data name="OptimizationNoSafePatterns" xml:space="preserve">
+    <value>U ovom opsegu nema ponovljenog obrasca pasusa koji se može bezbedno promovisati.</value>
+  </data>
+  <data name="OptimizationTargetChanged" xml:space="preserve">
+    <value>Revizija, nacrti ili profil su promenjeni. Ponovo pregledajte optimizaciju.</value>
+  </data>
+  <data name="OptimizationChooseScope" xml:space="preserve">
+    <value>Izaberite važeći opseg i režim optimizacije.</value>
+  </data>
+  <data name="OptimizationApproveName" xml:space="preserve">
+    <value>Izaberite ponuđen obrazac i odobrite ime njegovog novog stila.</value>
+  </data>
+  <data name="StyleUsageCannotBeVerified" xml:space="preserve">
+    <value>Korišćenje stila nije moguće proveriti dok skripte ili nečitljiv XML mogu upućivati na njega.</value>
+  </data>
 </root>

@@ -28,7 +28,7 @@ public static class BookThemes
     public static ImmutableArray<BookTheme> Catalog( Book book ) => [ .. Presets, .. BookThemeStore.Read( book ).Themes ];
 
     public static BookTheme Capture( Book book, string name ) => Validate( new( UserIdPrefix + Guid.NewGuid().ToString( "N" ), name,
-        [ .. BookStyles.OwnedCatalog( book ).Select( BookThemeStyle.Capture ) ] ) );
+        [ .. BookStyles.OwnedCatalog( book ).Select( NamedStyleSnapshot.Capture ) ] ) );
 
     public static BookTheme Validate( BookTheme theme )
     {
@@ -52,7 +52,7 @@ public static class BookThemes
         return theme with
         {
             Name = theme.Name.Trim(),
-            Styles = [ .. styles.OrderBy( style => style.Id, StringComparer.Ordinal ).Select( BookThemeStyle.Capture ) ]
+            Styles = [ .. styles.OrderBy( style => style.Id, StringComparer.Ordinal ).Select( NamedStyleSnapshot.Capture ) ]
         };
     }
 
@@ -104,6 +104,6 @@ public static class BookThemes
             style.Properties[ CssProperties.Color ] = style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? accent : color;
         }
         var name = ErrorText.Lookup( id == ClassicId ? nameof( ErrorText.ClassicBookTheme ) : nameof( ErrorText.ModernBookTheme ), CultureInfo.InvariantCulture );
-        return new( id, name, [ .. styles.Select( BookThemeStyle.Capture ) ] );
+        return new( id, name, [ .. styles.Select( NamedStyleSnapshot.Capture ) ] );
     }
 }

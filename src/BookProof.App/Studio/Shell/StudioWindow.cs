@@ -11,48 +11,48 @@ namespace BookProof.App;
 /// <summary>The new native workspace. The mockup entry point has no book actions.</summary>
 public sealed partial class StudioWindow : Window
 {
-    private ComboBox _inspectorStyleControl = null!;
-    private TextBlock _paragraphSelectionControl = null!;
-    private TextBlock _paragraphStructureControl = null!;
-    private StackPanel _paragraphStructurePanel = null!;
-    private WrapPanel _breadcrumbControl = null!;
-    private TreeView _domTreeControl = null!;
-    private TextBox _paragraphCssControl = null!;
-    private StackPanel _cssCascadeControl = null!;
-    private readonly Dictionary<string, TextBlock> _paragraphFormattingControls = [];
-    private TextBlock _paragraphTagControl = null!;
-    private TabControl _navigatorControl = null!;
-    private TabControl _toolTabsControl = null!;
-    private TabControl _inspectorTabsControl = null!;
-    private TreeView _bookTreeControl = null!;
-    private TextBox _afterChangeControl = null!;
-    private StackPanel _resourceInspectionControl = null!;
-    private SelectableTextBlock _resourceDetailsControl = null!;
-    private Image _resourcePreviewControl = null!;
-    private TextBlock _resourcePreviewStatusControl = null!;
-    private TextBlock _selectedChangeDetailsControl = null!;
-    private TabItem _correctionTabControl = null!;
-    private TextBox _beforeChangeControl = null!;
-    private TextBlock _correctionCaptionControl = null!;
+    private readonly NavigationPanel _navigation;
+    private readonly DocumentSurface _document;
+    private readonly RibbonPanel _ribbon;
+    private readonly ValidationPanel _validation;
+    private readonly StatusPanel _status;
 
     internal readonly Dictionary<string, List<Control>> Commands = new( StringComparer.Ordinal );
     private readonly NameScope _names = new();
-    internal Grid Shell = null!, Body = null!;
-    internal ContentControl LeftHost = null!, DocumentHost = null!, InspectorHost = null!, BottomHost = null!, EditorHost = null!;
-    internal TabControl DocumentTabs = null!;
-    internal TabControl Ribbon = null!;
-    internal TextBlock ProjectLabel = null!, SaveLabel = null!, GlobalStatus = null!, DocumentStatus = null!;
-    private Grid _statusMessages = null!, _statusDocument = null!;
+    private readonly InspectorPanel _inspector;
+    private readonly CorrectionPanel _correction;
+    internal readonly Grid Shell, Body;
+    internal readonly ContentControl LeftHost, DocumentHost, InspectorHost;
+
+    internal ContentControl BottomHost => _document.Bottom;
+
+    internal ContentControl EditorHost => _document.Editor;
+
+    internal TabControl DocumentTabs => _document.Documents;
+
+    internal TabControl Ribbon => _ribbon.Tabs;
+
+    internal TextBlock ProjectLabel => _ribbon.Project;
+
+    internal TextBlock SaveLabel => _ribbon.Save;
+
+    internal TextBlock GlobalStatus => _status.GlobalStatus;
+
+    internal TextBlock DocumentStatus => _status.DocumentStatus;
+
+    internal TextBlock SourcePositionStatus => _status.SourcePositionStatus;
+
+    internal TextBlock PositionStatus => _status.PositionStatus;
+
+    internal Button ValidationStatus => _status.ValidationStatus;
+
+    internal TextBlock ZoomLabel => _status.ZoomLabel;
+
+    internal Slider ZoomSlider => _status.ZoomSlider;
 
     /// <summary>The live region for save, validation and change-selection results; status lines never announce.</summary>
     internal StatusAnnouncer Announcer { get; } = new();
 
-    internal TextBlock SourcePositionStatus = null!;
-    internal TextBlock PositionStatus = null!;
-    internal Button ValidationStatus = null!;
-    private TextBlock _globalValidationText = null!;
-    internal TextBlock ZoomLabel = null!;
-    internal Slider ZoomSlider = null!;
     internal WorkspaceState State;
     internal bool Mockup;
     private bool _actionsAttached;
@@ -105,6 +105,7 @@ public sealed partial class StudioWindow : Window
                 RibbonTab = StudioRibbonTab.Home
             }
             : WorkspaceState.ForPreview( screen );
+        Session = new EditingSession( workspace: State );
         Mockup = mockup;
         NameScope.SetNameScope( this, _names );
         Title = mockup ? UiText.PreviewWindowTitle : UiText.ApplicationName;
@@ -113,6 +114,12 @@ public sealed partial class StudioWindow : Window
         MinWidth = Options.Window.MinimumWidth;
         MinHeight = Options.Window.MinimumHeight;
         Classes.Add( "studio" );
+        _navigation = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
+        _document = new( _names );
+        _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup );
+        _validation = new( _names );
+        _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
+        _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ) );
         Shell = new Grid
         {
             RowDefinitions = StudioLayout.Rows( "Shell.Rows" )
@@ -130,13 +137,34 @@ public sealed partial class StudioWindow : Window
             Content = BuildNavigation(),
             Classes = { "studio-side-panel" }
         } );
+        _correction = BuildCorrection();
+        _pdfAlignment = new( _names,
+            Cmd( "set-anchor", UiText.SetUpdateAnchor, "page-anchor" ),
+            Cmd( "remove-anchor", UiText.RemoveAnchor ),
+            Cmd( "reset-anchors", UiText.ResetAnchors ),
+            Cmd( "verify-pdf", UiText.VerifySelectedChange, "reviewed" ) );
         DocumentHost = Named( "StudioDocument", new ContentControl
         {
             Content = BuildDocument( screen ?? "edit" )
         } );
+        _pdfInspection = new( _names,
+            PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
+            PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ),
+            Cmd( "pdf-retry", UiText.RetryPage, "redo" ),
+            Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ),
+            Cmd( "three-way", UiText.Label3Way, "three-way" ) );
+        _pdfInspection.Image.Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
+        _pdfInspection.Root.PropertyChanged += ( _, e ) =>
+        {
+            if ( e.Property == Expander.IsExpandedProperty )
+            {
+                UpdatePdfInspector();
+            }
+        };
+        _inspector = BuildInspector();
         InspectorHost = Named( "StudioInspector", new ContentControl
         {
-            Content = BuildInspector(),
+            Content = _inspector.Root,
             Classes = { "studio-side-panel" }
         } );
         Place( Body, LeftHost, 0, 0 );
@@ -145,7 +173,14 @@ public sealed partial class StudioWindow : Window
         Place( Body, Splitter(), 0, 3 );
         Place( Body, InspectorHost, 0, 4 );
         Place( Shell, Body, 1 );
-        Place( Shell, BuildGlobalStatus(), 2 );
+        _status = new( _names,
+            Mockup,
+            Announcer.Region,
+            Row( EditorModeButton( "view-code", UiText.Code ), EditorModeButton( "view-split", UiText.Split ), EditorModeButton( "view-design", UiText.Design ), SyncControl() ),
+            WorkStatus() );
+        Track( "validation", _status.ValidationStatus );
+        Track( "zoom-reset", _status.ResetZoom );
+        Place( Shell, _status.Root, 2 );
         Content = Shell;
         SizeChanged += ( _, _ ) => ApplyResponsiveWorkspace();
         ApplyResponsiveWorkspace();
@@ -165,142 +200,18 @@ public sealed partial class StudioWindow : Window
         };
     }
 
-    /// <summary>
-    /// The global status: messages and validation, the active document's side, resource, editability and source position with
-    /// its Code, Split and Design views and synchronization, then work progress, reading position and zoom. Wide windows show
-    /// one row; narrower ones give the document context a second row of the status bar, so no cell is squeezed out.
-    /// </summary>
-    private Grid BuildGlobalStatus()
-    {
-        var status = new Grid
-        {
-            ColumnDefinitions = new( "*,2*,Auto" ),
-            RowDefinitions = new( "Auto,Auto" ),
-            Classes = { "studio-status" }
-        };
-        GlobalStatus = Named( "StudioStatus", ChromeText( Mockup ? UiText.StaticPreviewStatus : UiText.LocalProcessing, "muted" ) );
-        _globalValidationText = Named( "StudioValidationStatusText", Text( UiText.ValidationPending, "muted" ) );
-        _globalValidationText.TextTrimming = TextTrimming.CharacterEllipsis;
-        ValidationStatus = Named( "StudioValidationStatus", new Button
-        {
-            Content = _globalValidationText,
-            Classes = { "studio-status-action" }
-        } );
-        Track( "validation", ValidationStatus );
-        var messages = _statusMessages = new Grid
-        {
-            ColumnDefinitions = new( "Auto,*" ),
-            Classes = { "studio-status-messages" }
-        };
-        messages.Children.Add( ValidationStatus );
-        Place( messages, GlobalStatus, 0, 1 );
-        Place( messages, Announcer.Region, 0, 1 );
-        status.Children.Add( messages );
-        Place( status, _statusDocument = BuildDocumentStatus(), 0, 1 );
-        ZoomLabel = Named( "StudioZoomLabel", Text( "100%" ) );
-        ZoomSlider = Named( "StudioZoom", new Slider
-        {
-            Minimum = DocumentViewState.MinimumZoom * DocumentViewState.PercentScale,
-            Maximum = DocumentViewState.MaximumZoom * DocumentViewState.PercentScale,
-            Value = DocumentViewState.PercentScale,
-            Classes = { "studio-status-zoom" }
-        } );
-        AutomationProperties.SetName( ZoomSlider, UiText.ActiveSourceZoom );
-        var resetZoom = new MenuItem
-        {
-            Header = UiText.ResetZoom
-        };
-        Track( "zoom-reset", resetZoom );
-        ZoomSlider.ContextMenu = new ContextMenu
-        {
-            Items = { resetZoom }
-        };
-        PositionStatus = Named( "StudioPositionStatus", Text( "", "muted" ) );
-        PositionStatus.TextTrimming = TextTrimming.CharacterEllipsis;
-        var localProcessing = Named( "StudioLocalProcessing", Text( UiText.LocalProcessing, "muted" ) );
-        AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
-        ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
-        Place( status,
-            Row( WorkStatus(), localProcessing, Text( "│", "muted" ), PositionStatus, Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
-            0,
-            2 );
-        return status;
-    }
-
-    /// <summary>Gives the document context its own status row below the width at which one row holds every status cell.</summary>
-    private void ArrangeGlobalStatus( double width )
-    {
-        var oneRow = width >= StudioLayout.Number( "Status.SingleRowWidth" );
-        Grid.SetRow( _statusDocument, oneRow ? 0 : 1 );
-        Grid.SetColumn( _statusDocument, oneRow ? 1 : 0 );
-        Grid.SetColumnSpan( _statusDocument, oneRow ? 1 : 3 );
-        Grid.SetColumnSpan( _statusMessages, oneRow ? 1 : 2 );
-    }
-
-    /// <summary>
-    /// The active pane's document identity, which shortens before the source position beside it, followed by the Code, Split
-    /// and Design views and synchronization of that pane.
-    /// </summary>
-    private Grid BuildDocumentStatus()
-    {
-        var document = new Grid
-        {
-            ColumnDefinitions = new( "*,Auto,Auto" ),
-            Classes = { "studio-status-document" }
-        };
-        DocumentStatus = Named( "StudioDocumentStatus", Text( Mockup ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", "muted" ) );
-        DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
-        document.Children.Add( DocumentStatus );
-        SourcePositionStatus = Named( "StudioSourcePosition", Text( "", "muted" ) );
-        SourcePositionStatus.IsVisible = false;
-        SourcePositionStatus.Classes.Add( "studio-source-position" );
-        Place( document, SourcePositionStatus, 0, 1 );
-        Place( document, Row( EditorModeButton( "view-code", UiText.Code ), EditorModeButton( "view-split", UiText.Split ), EditorModeButton( "view-design", UiText.Design ), SyncControl() ), 0, 2 );
-        return document;
-    }
-
-    /// <summary>The application mark and name lead the ribbon's tab row; the name gives way to the tabs in narrow windows.</summary>
-    private StackPanel RibbonIdentity()
-    {
-        _applicationName = Text( UiText.ApplicationName, "brand" );
-        var identity = Row( Named( "StudioBrandMark", BrandMark.Create() ), _applicationName );
-        identity.Classes.Add( "studio-ribbon-identity" );
-        return identity;
-    }
-
-    /// <summary>After the ribbon tabs, the book title shortens as the row narrows and keeps its save state beside it.</summary>
-    private Grid RibbonDocumentTitle()
-    {
-        var title = new Grid
-        {
-            ColumnDefinitions = new( "*,Auto" ),
-            Classes = { "studio-title-bar" }
-        };
-        ProjectLabel = Named( "StudioProjectTitle", ChromeText( Mockup ? Preview.Title : UiText.StartOpenBook ) );
-        SaveLabel = Named( "StudioSaveState", Text( Mockup ? UiText.Preview : UiText.Saved, "muted" ) );
-        title.Children.Add( ProjectLabel );
-        Place( title, SaveLabel, 0, 1 );
-        return title;
-    }
+    private void ArrangeGlobalStatus( double width ) => _status.Arrange( width );
 
     private Control BuildNavigation()
     {
-        var tabs = _navigatorControl = Named( "StudioNavigator", new TabControl
-        {
-            Classes = { "studio-tool-tabs" }
-        } );
-        _changesPanel = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
+        var tabs = _navigation.Tabs;
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Changes,
             Tag = ChangesPane,
-            Content = _changesPanel
+            Content = _navigation.Changes
         } );
-        var tree = _bookTreeControl = Named( "StudioBookTree", new TreeView
-        {
-            Classes = { "studio-book-tree" },
-            ClipToBounds = true
-        } );
+        var tree = _navigation.Tree;
         var refresh = new MenuItem
         {
             Header = UiText.RefreshOutline,
@@ -359,15 +270,7 @@ public sealed partial class StudioWindow : Window
 
     private Control BuildDocument( string screen )
     {
-        var editor = new Grid
-        {
-            RowDefinitions = StudioLayout.Rows( "Document.Rows" )
-        };
-        var documents = DocumentTabs = Named( "StudioDocumentTabs", new TabControl
-        {
-            SelectedIndex = 0,
-            Classes = { "studio-documents" }
-        } );
+        var documents = DocumentTabs;
         if ( Mockup )
         {
             documents.Items.Add( new TabItem
@@ -379,18 +282,9 @@ public sealed partial class StudioWindow : Window
                 Header = "Uvod.xhtml"
             } );
         }
-        editor.Children.Add( documents );
-        Place( editor, EditorHost = Named( "StudioEditorContent", new ContentControl
-        {
-            Content = Mockup ? PreviewDocument( screen ) : null
-        } ), 1 );
-        Place( editor, Splitter( true ), DocumentToolDividerRow );
-        BottomHost = Named( "StudioBottom", new ContentControl
-        {
-            Content = BuildBottom()
-        } );
-        Place( editor, BottomHost, DocumentToolRow );
-        return editor;
+        EditorHost.Content = Mockup ? PreviewDocument( screen ) : null;
+        BottomHost.Content = BuildBottom();
+        return _document.Root;
     }
 
     private Control PreviewDocument( string screen ) => screen switch
@@ -405,34 +299,27 @@ public sealed partial class StudioWindow : Window
             SourcePane( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, false ) ) )
     };
 
-    private Control BuildInspector()
-    {
-        var stack = new StackPanel
-        {
-            Classes = { "studio-inspector-content" }
-        };
-        stack.Children.Add( InspectorHeader() );
-        stack.Children.Add( _selectedChangeDetailsControl = Named( "StudioSelectedChangeDetails", new TextBlock
-        {
-            Text = UiText.NoSelectedChange,
-            TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
-        } ) );
-        var tabs = _inspectorTabsControl = Named( "StudioInspectorTabs", new TabControl
-        {
-            Classes = { "studio-tool-tabs" }
-        } );
-        tabs.Items.Add( InspectorTabItem( UiText.Text, InspectorTab.Text, InspectorTextFields() ) );
-        tabs.Items.Add( InspectorTabItem( UiText.Structure, InspectorTab.Structure, InspectorStructure() ) );
-        tabs.Items.Add( InspectorTabItem( UiText.Css, InspectorTab.Css, InspectorCss() ) );
-        stack.Children.Add( tabs );
-        stack.Children.Add( BuildValidationInspector() );
-        stack.Children.Add( BuildPdfInspector() );
-        return Surface( new ScrollViewer
-        {
-            Content = stack
-        } );
-    }
+    private InspectorPanel BuildInspector() => new( _names,
+        InspectorHeader(),
+        ParagraphFormattingFields,
+        [
+            ( UiText.ChangeParagraphTag, ParagraphTagChoice() ),
+            ( UiText.Language, ParagraphLanguageField() ),
+            ( UiText.SelectedTextFont, Row( FontFamilyChoice( "StudioInspectorFontFamily" ), FontSizeChoice( "StudioInspectorFontSize" ) ) )
+        ],
+        [
+            Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ),
+            Cmd( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ),
+            Row( InlineFormattingControls(), CharacterColorControls() ),
+            ListEditingControls(),
+            TableEditingControls(),
+            Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ),
+                IconCommand( "justify", UiText.Justify, "justify" ), ParagraphLayoutControls() )
+        ],
+        Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" ),
+        Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" ),
+        _validation.Inspector,
+        BuildPdfInspector() );
 
     private Grid InspectorHeader()
     {
@@ -445,141 +332,11 @@ public sealed partial class StudioWindow : Window
         return header;
     }
 
-    private static TabItem InspectorTabItem( string header, InspectorTab tab, Control content ) => new()
-    {
-        Header = header,
-        Tag = tab,
-        Content = content
-    };
-
-    /// <summary>The selected paragraph's style, computed typography and formatting commands.</summary>
-    private StackPanel InspectorTextFields()
-    {
-        var fields = new StackPanel
-        {
-            Classes = { "studio-inspector-text" }
-        };
-        fields.Children.Add( _paragraphSelectionControl = Named( "StudioParagraphSelection", new TextBlock
-        {
-            Text = UiText.SelectAParagraphToInspectOrStyleIt,
-            TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
-        } ) );
-        fields.Children.Add( InspectorField( UiText.Style, _inspectorStyleControl = Named( "StudioInspectorStyle", new ComboBox
-        {
-            ItemsSource = BookStyles.Defaults,
-            PlaceholderText = UiText.SelectAParagraph,
-            IsEnabled = false
-        } ) ) );
-        foreach ( var ( property, label, name ) in ParagraphFormattingFields )
-        {
-            var value = Named( name, Text( NoInspectorValue ) );
-            value.TextWrapping = TextWrapping.Wrap;
-            ToolTip.SetTip( value, UiText.ParagraphFormattingValuesHelp );
-            _paragraphFormattingControls[ property ] = value;
-            fields.Children.Add( InspectorField( label, value ) );
-        }
-        fields.Children.Add( InspectorField( UiText.Tag, _paragraphTagControl = Named( "StudioParagraphTag", Text( NoInspectorValue ) ) ) );
-        fields.Children.Add( InspectorField( UiText.ChangeParagraphTag, ParagraphTagChoice() ) );
-        fields.Children.Add( InspectorField( UiText.Language, ParagraphLanguageField() ) );
-        fields.Children.Add( InspectorField( UiText.SelectedTextFont, Row( FontFamilyChoice( "StudioInspectorFontFamily" ), FontSizeChoice( "StudioInspectorFontSize" ) ) ) );
-        fields.Children.Add( Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ) );
-        fields.Children.Add( Cmd( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ) );
-        fields.Children.Add( Row( InlineFormattingControls(), CharacterColorControls() ) );
-        fields.Children.Add( ListEditingControls() );
-        fields.Children.Add( TableEditingControls() );
-        fields.Children.Add( Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ), IconCommand( "justify", UiText.Justify, "justify" ), ParagraphLayoutControls() ) );
-        return fields;
-    }
-
-    /// <summary>The selected paragraph's element path, or a binary resource's metadata, preview and replacement from the explorer.</summary>
-    private Grid InspectorStructure() => new()
-    {
-        Classes = { "studio-inspector-detail" },
-        Children =
-        {
-            ( _paragraphStructurePanel = Named( "StudioParagraphStructurePanel",
-                new StackPanel
-            {
-                Classes = { "studio-dom-structure" },
-                Children =
-                {
-                    ( _paragraphStructureControl = Named( "StudioParagraphStructure", WrappedText( UiText.SelectAParagraphToInspectItsStructure ) ) ),
-                    ( _breadcrumbControl = Named( "StudioBreadcrumb", new WrapPanel
-                    {
-                        Classes = { "studio-breadcrumb" }
-                    } ) ),
-                    ( _domTreeControl = Named( "StudioDomTree", new TreeView
-                    {
-                        Classes = { "studio-dom-tree" }
-                    } ) )
-                }
-            } ) ),
-            ( _resourceInspectionControl = Named( "StudioResourceInspection", ResourceInspection() ) )
-        }
-    };
-
-    /// <summary>A binary resource's committed metadata, its preview and the command that replaces it.</summary>
-    private StackPanel ResourceInspection() => new()
-    {
-        IsVisible = false,
-        Classes = { "studio-resource-inspection" },
-        Children =
-        {
-            ( _resourceDetailsControl = Named( "StudioResourceDetails", new SelectableTextBlock
-            {
-                TextWrapping = TextWrapping.Wrap
-            } ) ),
-            ( _resourcePreviewControl = Named( "StudioResourcePreview", new Image
-            {
-                IsVisible = false,
-                Stretch = Stretch.Uniform,
-                StretchDirection = StretchDirection.DownOnly,
-                Classes = { "studio-resource-preview" }
-            } ) ),
-            ( _resourcePreviewStatusControl = Named( "StudioResourcePreviewStatus", WrappedText( "" ) ) ),
-            Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" )
-        }
-    };
-
-    /// <summary>The computed CSS preview of the selected paragraph and a link to its stylesheet.</summary>
-    private StackPanel InspectorCss() => new()
-    {
-        Classes = { "studio-inspector-detail", "studio-inspector-css" },
-        Children =
-        {
-            Text( UiText.ComputedPreview, "muted" ),
-            ( _paragraphCssControl = Named( "StudioParagraphCss", new TextBox
-            {
-                IsReadOnly = true,
-                AcceptsReturn = true,
-                FontFamily = Mono,
-                TextWrapping = TextWrapping.Wrap,
-                Classes = { "studio-inspector-css-preview" }
-            } ) ),
-            Text( UiText.CssCascade, "muted" ),
-            ( _cssCascadeControl = Named( "StudioCssCascade", new StackPanel
-            {
-                Classes = { "studio-css-cascade" }
-            } ) ),
-            Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" )
-        }
-    };
-
     private TabControl BuildBottom()
     {
-        var tabs = _toolTabsControl = Named( "StudioToolTabs", new TabControl
-        {
-            Classes = { "studio-tool-tabs" }
-        } );
-        tabs.Items.Add( _correctionTabControl = Named( "StudioCorrectionTab", new TabItem
-        {
-            Header = UiText.Correction,
-            Tag = CorrectionPane,
-            Content = BuildCorrection(),
-            IsVisible = State.Mode == WorkMode.Compare
-        } ) );
-        var problems = BuildProblems();
+        var tabs = _document.Tools;
+        tabs.Items.Add( _correction.Tab );
+        var problems = _problems;
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Validation,
@@ -591,7 +348,7 @@ public sealed partial class StudioWindow : Window
                     VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                     Content = new StackPanel
                     {
-                        Children = { BuildValidationScope(), BuildSourceDiagnostics(), problems }
+                        Children = { _validation.Scope, BuildSourceDiagnostics(), problems }
                     }
                 } )
         } );
@@ -599,13 +356,13 @@ public sealed partial class StudioWindow : Window
         {
             Header = UiText.FindInEPUB,
             Tag = FindPane,
-            Content = BuildFindPanel()
+            Content = _findPanel
         } );
         tabs.Items.Add( new TabItem
         {
             Header = UiText.PDFAlignment,
             Tag = PdfAlignmentPane,
-            Content = BuildPdfAlignmentPanel()
+            Content = _pdfAlignment.Root
         } );
         SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultBottom( State.Mode ) ) );
         return tabs;
@@ -698,12 +455,7 @@ public sealed partial class StudioWindow : Window
         }
     };
 
-    internal T Named<T>( string name, T control ) where T : Control
-    {
-        control.Name = name;
-        _names.Register( name, control );
-        return control;
-    }
+    internal T Named<T>( string name, T control ) where T : Control => RegisterControl( _names, name, control );
 
     private Button EditorModeButton( string id, string label )
     {

@@ -16,6 +16,9 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     public SourceDiagnostic? Diagnostic { get; private set; }
     public int Revision { get; private set; }
 
+    /// <summary>Exact offset mapping available only while a proven source transformation raises Changed.</summary>
+    public SourceFileTransformation? CurrentTransformation { get; private set; }
+
     public bool Modified => !ReadOnly && Draft != Baseline;
 
     private bool _requireXhtml = true;
@@ -115,22 +118,36 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         Changed?.Invoke( this, EventArgs.Empty );
     }
 
-    internal void Accept( string source )
+    internal void Accept( string source, SourceFileTransformation? transformation = null )
     {
+        var previous = Draft;
         ClearDraftHistory();
         Baseline = source;
         Draft = source;
         ValidPreview = source;
         ValidateCurrent();
         Revision ++;
-        Changed?.Invoke( this, EventArgs.Empty );
+        NotifySourceChanged( transformation is not null && transformation.Before == previous && transformation.After == source ? transformation : null );
     }
 
-    internal void CommitBaseline( string source, int stagedRevision )
+    private void NotifySourceChanged( SourceFileTransformation? transformation )
+    {
+        CurrentTransformation = transformation;
+        try
+        {
+            Changed?.Invoke( this, EventArgs.Empty );
+        }
+        finally
+        {
+            CurrentTransformation = null;
+        }
+    }
+
+    internal void CommitBaseline( string source, int stagedRevision, SourceFileTransformation? transformation = null )
     {
         if ( Revision == stagedRevision )
         {
-            Accept( source );
+            Accept( source, transformation );
             return;
         }
         Baseline = source;

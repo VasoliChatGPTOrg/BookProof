@@ -187,10 +187,10 @@ public sealed partial class StudioWindow
     /// <summary>Selects a searched change in Changes, clearing the Changes text filter when it hides the change.</summary>
     private async Task SelectSearchedChangeAsync( TextChange change )
     {
-        TextChange? Listed() => _changesPanel.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
-        if ( Listed() is null && !string.IsNullOrEmpty( _changesPanel.Query.Text ) )
+        TextChange? Listed() => _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
+        if ( Listed() is null && !string.IsNullOrEmpty( _navigation.Changes.Query.Text ) )
         {
-            _changesPanel.Query.Text = "";
+            _navigation.Changes.Query.Text = "";
             FilterLiveChanges( false );
         }
 
@@ -200,7 +200,7 @@ public sealed partial class StudioWindow
             return;
         }
         await FocusToolAsync( WorkspaceDockingState.ChangesPane );
-        _changesPanel.Results.SelectedItem = current;
+        _navigation.Changes.Results.SelectedItem = current;
     }
 
     private async Task FocusToolAsync( string pane )

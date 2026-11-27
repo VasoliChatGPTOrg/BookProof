@@ -10,11 +10,11 @@ public sealed partial class StudioWindow
         var characters = formatting.Count == 1 ? model.Formatting( inspected ) : null;
         string? Shown( string property ) => characters is not null ? characters.GetValueOrDefault( property ) : formatting.Count > 1 && formatting.Values[ property ] is { Mixed: false } value ? value.Value : null;
         ShowSelectionCharacters( Session.BookFor( selection.Side ), Shown( CssProperties.FontFamily ), Shown( CssProperties.FontSize ) );
-        foreach ( var ( property, control ) in _paragraphFormattingControls )
+        foreach ( var ( property, control ) in _inspector.Formatting )
         {
             if ( formatting.Count == 0 )
             {
-                control.Text = NoInspectorValue;
+                control.Text = InspectorPanel.NoValue;
                 continue;
             }
             var value = formatting.Values[ property ];

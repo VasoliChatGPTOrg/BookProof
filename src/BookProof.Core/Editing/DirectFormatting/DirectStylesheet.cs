@@ -18,14 +18,20 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
     internal DirectStyleCatalog Catalog { get; private set; } = catalog;
 
     private readonly Dictionary<string, DirectStyle> _byClass = catalog.Styles.ToDictionary( style => style.ClassName, StringComparer.Ordinal );
+    private readonly Dictionary<string, DirectStyle> _byProperties = catalog.Styles
+        .GroupBy( style => CssRules.PropertyIdentity( style.Properties ), StringComparer.Ordinal )
+        .ToDictionary( group => group.Key, group => group.OrderBy( style => style.ClassName, StringComparer.Ordinal ).First(), StringComparer.Ordinal );
 
-    internal static DirectStylesheet Open( Book book, CancellationToken ct ) => Read( book, true, ct ) ?? new(
+    internal static DirectStylesheet? Existing( Book book, CancellationToken ct ) => Read( book, true, ct );
+
+    internal static DirectStylesheet Open( Book book, CancellationToken ct ) => Existing( book, ct ) ?? new(
         BookAssets.AvailablePath( book, StylesheetStem, EpubFormat.CssExtension ), new( NewNamespace( book ), 1, [] ) );
 
     internal DirectStyle ForProperties( IReadOnlyDictionary<string, string> properties )
     {
         var normalized = DirectFormatting.ValidateProperties( properties );
-        if ( Catalog.Styles.FirstOrDefault( style => style.Properties.SequenceEqual( normalized ) ) is { } existing )
+        var identity = CssRules.PropertyIdentity( normalized );
+        if ( _byProperties.TryGetValue( identity, out var existing ) )
             return existing;
         var created = new DirectStyle( Catalog.Namespace + Catalog.NextClassId.ToString( CultureInfo.InvariantCulture ), normalized );
         Catalog = Catalog with
@@ -34,19 +40,27 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
             Styles = Catalog.Styles.Add( created )
         };
         _byClass.Add( created.ClassName, created );
+        _byProperties.Add( identity, created );
         return created;
     }
 
     internal void Save( Book book )
     {
-        var bytes = Encoding.UTF8.GetBytes( Serialize( Catalog ) );
-        if ( !book.Resources.TryGetValue( Path, out var previous ) || !previous.AsSpan().SequenceEqual( bytes ) )
+        var bytes = Bytes();
+        if ( !book.Resources.TryGetValue( Path, out var previous ) || !previous.AsSpan().SequenceEqual( bytes.AsSpan() ) )
         {
-            book.Resources[ Path ] = [ .. bytes ];
+            book.Resources[ Path ] = bytes;
         }
 
         BookAssets.Register( book, Path, EpubFormat.Css, "bookproof-overrides" );
     }
+
+    internal ImmutableArray<byte> Bytes() => [ .. Encoding.UTF8.GetBytes( Serialize( Catalog ) ) ];
+
+    internal bool IsOwnedClass( string token ) => _byClass.ContainsKey( token );
+
+    internal DirectStyle? Find( IReadOnlyDictionary<string, string> properties )
+        => _byProperties.GetValueOrDefault( CssRules.PropertyIdentity( properties ) );
 
     internal IReadOnlyList<string> RewriteClasses( IReadOnlyList<string> classes, DirectStyle requested,
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> legacy )
@@ -69,7 +83,8 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
         var properties = new Dictionary<string, string>( StringComparer.Ordinal );
         if ( !classes.Contains( Catalog.ScopeClass, StringComparer.Ordinal ) )
             return properties;
-        foreach ( var style in Catalog.Styles.OrderBy( style => style.ClassName, StringComparer.Ordinal ).Where( style => classes.Contains( style.ClassName, StringComparer.Ordinal ) ) )
+        foreach ( var style in classes.Select( token => _byClass.GetValueOrDefault( token ) ).OfType<DirectStyle>()
+            .OrderBy( style => style.ClassName, StringComparer.Ordinal ) )
         {
             foreach ( var ( property, value ) in style.Properties )
             {
@@ -81,6 +96,37 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
     }
 
     internal DirectStylesheet Fork() => new( Path, Catalog );
+
+    internal int RemoveUnused( Book book, CancellationToken ct )
+    {
+        if ( Catalog.Styles.IsEmpty )
+            return 0;
+        return RemoveUnused( book.ClassReferences( ct ) );
+    }
+
+    internal int RemoveUnused( ClassReferenceIndex.Snapshot references )
+    {
+        if ( !references.UncertainResources.IsEmpty )
+            return 0;
+        var removed = Catalog.Styles.Where( style => !references.Counts.ContainsKey( style.ClassName ) ).ToArray();
+        if ( removed.Length == 0 )
+            return 0;
+        var names = removed.Select( style => style.ClassName ).ToHashSet( StringComparer.Ordinal );
+        Catalog = Catalog with
+        {
+            Styles = [ .. Catalog.Styles.Where( style => !names.Contains( style.ClassName ) ) ]
+        };
+        foreach ( var name in names )
+        {
+            _byClass.Remove( name );
+        }
+        _byProperties.Clear();
+        foreach ( var remaining in Catalog.Styles.OrderBy( style => style.ClassName, StringComparer.Ordinal ) )
+        {
+            _byProperties.TryAdd( CssRules.PropertyIdentity( remaining.Properties ), remaining );
+        }
+        return removed.Length;
+    }
 
     internal IReadOnlyList<string> WithoutProperties( IReadOnlyList<string> classes, IReadOnlySet<string> removed,
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? legacy = null )
@@ -132,7 +178,7 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
                 return [];
             var classes = catalog.Styles.Where( style => style.Properties.Keys.All( profile.AllowedCssProperties.Contains ) )
                 .Select( style => style.ClassName ).ToImmutableHashSet( StringComparer.Ordinal );
-            return classes.Count == 0 ? classes : classes.Add( catalog.ScopeClass );
+            return classes.Add( catalog.ScopeClass );
         }
         catch ( InvalidDataException )
         {

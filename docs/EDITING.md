@@ -269,12 +269,12 @@ checkpoint; invalid/conflicting drafts block the transaction. Export retains
 actual style CSS. Dark paper and diff decorations remain view state. Copying text,
 Save and EPUB export never inject review marks into author markup.
 
-## Direct formatting and planned style workflows
+## Direct formatting and style workflows
 
 The isolated direct-formatting layer and visual b/i policy are implemented.
 Named-style promotion is implemented with an explicit property preview. Ribbon
-reorganization and book theme management are implemented; general optimization
-remains a planned follow-up. See [ribbon
+reorganization, book theme management and conservative style optimization are
+implemented. See [ribbon
 reorganization](https://github.com/VasoliChatGPTOrg/BookProof/issues/217),
 [generated direct formatting](https://github.com/VasoliChatGPTOrg/BookProof/issues/218),
 [update style from selection](https://github.com/VasoliChatGPTOrg/BookProof/issues/219)
@@ -309,7 +309,7 @@ whose properties it allows, or disable that approval; an arbitrary class prefix
 never grants approval. Reading, theme and diff decoration remain view state.
 
 Local changes share the validated draft checkpoint and atomic Undo/Redo policy.
-Unused-rule and wrapper normalization remains the separate optimization follow-up.
+Local normalization and generated-rule collection share that same user transaction.
 
 ### Visual bold/italic versus semantic emphasis
 
@@ -340,8 +340,8 @@ property keys. It retains residual properties such as color when promoting a fon
 Before removing a declaration, it compares the supported computed appearance of
 all elements in that XHTML. A relative value or selector dependency that would
 change appearance stays local, even when the declaration text matches the named
-rule. Unsupported computed appearance refuses adoption. Empty-wrapper and unused
-rule cleanup remain the optimization follow-up.
+rule. Unsupported computed appearance refuses adoption. The separate Optimize
+Styles command can preview broader wrapper and unused-rule cleanup.
 
 The update and its necessary cleanup form one atomic Undo/Redo transaction. Valid
 pending drafts retain a separate preceding checkpoint. Cancel and stale previews
@@ -350,15 +350,29 @@ retains both shared styles and independent local changes.
 
 ### Lazy local normalization and explicit Optimize Styles
 
-After a local edit or relevant draft commit, normalize only the affected
-generated markup/rules: reuse an equivalent safe class instead of minting a
-new one; remove stale/redundant generated overrides and empty wrappers; merge
-adjacent compatible spans where this does not cross semantic, link, language,
-ID, footnote or page-marker boundaries. Repeated changes such as
-Georgia → Arial → Georgia should not leave multiple unused generated rules.
-Do not scan or rewrite the whole EPUB on every selection-level operation.
-Declaration-text equality is not sufficient to prove effective CSS equivalence
-under inheritance and specificity.
+Direct formatting normalizes the affected paragraph range on its transaction's
+worker. Draft changes also schedule delayed background analysis, configured by
+`Studio:Timing:StyleOptimizationMilliseconds` (750 ms by default). Code adopts a
+current result without replacing its editor; the cleanup folds into the latest
+source Undo step. Design keeps its active DOM nodes while typing and adopts its
+pending cleanup with Apply. Apply prepares both the captured sources and an
+optional normalized candidate. Newer drafts select the captured version with
+its rules intact, retaining the newer draft instead of adopting stale cleanup.
+
+Only generated declarations and wrappers are candidates. Class and tag changes
+are lexical patches; text, IDs, language, comments, links, notes, page markers and
+unrelated source bytes remain intact. Local analysis examines affected paragraphs,
+and immutable class-reference facts survive snapshots so later collection reparses
+only changed XML resources. An initial liveness scan also includes foreign SVG/XML;
+scripts or unreadable resources prevent unused-rule deletion. Georgia → Arial →
+Georgia retires unused overrides within the same formatting transactions.
+
+Canonical classes share declarations only after a computed-appearance proof in
+their actual context. Adjacent compatible generated spans merge and redundant
+nesting flattens without crossing author boundaries. A pure generated text span
+may share an existing base plus visual `<b>`/`<i>` for ordinary bold/700 or italic
+differences. Semantic ancestors, meaningful attributes, oblique or other weight
+semantics remain intact. New visual wrappers must also retain neutral inline boxes.
 
 An explicit **Styles → Optimize Styles** command offers a preview, change
 counts, cancel, a single undoable transaction and Selection / Current XHTML /
@@ -368,13 +382,20 @@ Entire EPUB scopes:
    and equivalent local rules without altering effective styles or semantics.
 2. **Consolidate**: share generated formatting combinations across compatible
    locations where cascade and semantics remain equivalent.
-3. **Refactor (suggestions)**: propose promoting common local patterns to
-   named styles, but only commit that restructuring after user approval.
+3. **Refactor (suggestions)**: propose complete paragraph patterns occurring at
+   least twice, preserving their saved named-style basis and local deltas.
+   Choose one offered pattern and approve its new name before committing it.
+   Imported classes remain attached and imported CSS is never rewritten.
 
-Skip and report cases whose visual and semantic equivalence cannot be
-established safely. Preserve unsupported author declarations and untouched
-resource bytes; verify large multi-spine books, high specificity, `!important`,
-inline author styles, Unicode, selection identity and Code/Design round-trips.
+The dry run shows exact source changes, counts and skipped cases. Conditional or
+pseudo selectors, unresolved external/missing stylesheets and unsupported CSS are
+conservatively reported rather than guessed. Supported inline and important rules
+remain part of the actual cascade proof. Cancel and stale source/profile/session
+approvals preserve the book. Explicit optimization is one reversible transaction;
+valid pending drafts retain their preceding checkpoint. Exact XHTML mappings and
+bounded CSS diff mappings preserve selections, carets and reading anchors, including
+an inactive CSS editor. Regressions cover multi-spine books, Unicode, comparison,
+export/reopen, stale workers and draft/committed Undo.
 
 ### Styles ribbon and immediate formatting
 

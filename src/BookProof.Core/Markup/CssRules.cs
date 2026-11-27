@@ -1,10 +1,15 @@
 using AngleSharp.Css.Dom;
+using System.Globalization;
 
 namespace BookProof.Core.Markup;
 
 internal static class CssRules
 {
+    internal static readonly ImmutableArray<string> BasicColorFunctions = [ "rgb(", "rgba(", "hsl(", "hsla(" ];
     internal const string ImportRule = "@import";
+    internal const string FontFaceRule = "@font-face";
+    internal const string NamespaceRule = "@namespace";
+    internal const string CharsetRule = "@charset";
     internal const string UrlFunctionName = "url";
     internal const string UrlFunction = UrlFunctionName + "(";
     private const string BeforePseudoElement = "::before";
@@ -17,6 +22,11 @@ internal static class CssRules
 
     internal static string SerializeRule( string selector, IReadOnlyDictionary<string, string> properties ) => selector + " {\n" +
         string.Join( "\n", properties.OrderBy( property => property.Key, StringComparer.Ordinal ).Select( property => $"  {property.Key}: {property.Value};" ) ) + "\n}";
+
+    /// <summary>A stable identity for a property set, independent of display culture and CSS formatting.</summary>
+    internal static string PropertyIdentity( IEnumerable<KeyValuePair<string, string>> properties ) => string.Concat(
+        properties.OrderBy( pair => pair.Key, StringComparer.Ordinal )
+            .Select( pair => string.Create( CultureInfo.InvariantCulture, $"{pair.Key.Length}:{pair.Key}{pair.Value.Length}:{pair.Value}" ) ) );
 
     internal static IEnumerable<ICssRule> Descendants( IEnumerable<ICssRule> rules, CancellationToken cancellationToken = default )
     {

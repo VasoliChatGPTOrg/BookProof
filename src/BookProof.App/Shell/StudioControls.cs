@@ -15,6 +15,13 @@ internal sealed record ViewChoice<T>( T Value, string Caption )
 
 internal static class StudioControls
 {
+    internal static T RegisterControl<T>( INameScope names, string name, T control ) where T : Control
+    {
+        control.Name = name;
+        names.Register( name, control );
+        return control;
+    }
+
     /// <summary>Pointer travel, in device-independent pixels, before a press becomes a drag.</summary>
     private const double DragThreshold = 8;
 

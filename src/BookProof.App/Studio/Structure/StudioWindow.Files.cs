@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The revision file selected in Book, or the document of a selected heading.</summary>
-    private string? SelectedRevisionFile() => ( _bookTreeControl.SelectedItem as TreeViewItem )?.Tag switch
+    private string? SelectedRevisionFile() => ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag switch
     {
         DocumentLocation { Side: BookSide.Revision } location => location.Path,
         ExplorerResource { Side: BookSide.Revision } resource => resource.Path,

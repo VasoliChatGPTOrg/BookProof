@@ -144,7 +144,7 @@ internal sealed partial class GuiSuite
             Find<TextBox>( dialog, "BookThemeName" ).Text = "";
             Check( !Find<Button>( dialog, "BookThemeSave" ).IsEnabled, "An empty theme name could be saved" );
             Find<TextBox>( dialog, "BookThemeName" ).Text = "Tema Ћ";
-            Check( Find<Button>( dialog, "BookThemeSave" ).IsEnabled && Find<TextBox>( dialog, "BookThemePreview" ).Text!.Contains( CssProperties.FontFamily, StringComparison.Ordinal ),
+            Check( Find<Button>( dialog, "BookThemeSave" ).IsEnabled && ShowsFontDeclaration( dialog, "BookThemePreview" ),
                 "The theme preview or synchronous name validation is missing" );
             dialog.Close();
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );

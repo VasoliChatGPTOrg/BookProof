@@ -8,15 +8,134 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-The user resumed the feature loop. #217 is assigned to `VasoliChatGPT`: compact
-Home, 210-DIP family choice, a dedicated Styles gallery/management menu and
-explicit book theme sets. Five new Core and four GUI regressions cover identity,
-direct/imported formatting, library/export/history, refusals, responsive controls,
-document Find, dialog cancellation and stale drafts. Implementation and static
-checks are complete; passing GitHub verification is pending. This starts a new
-five-implementation batch. Take the next free issue while Actions runs, and
-inspect only the latest build after at least five implementations. Never take
-or close the other runner's assigned work.
+On 2026-11-27 this runner refreshed main through `56704cc` and pushed #220 at
+`30c3d4b`, preserving #221's corrected source positions. #217 (`df47678`) is now
+closed with the already recorded passing descendant `fff10b4` and run 468 test
+job; ancestry was checked without inspecting an older Actions run. Delivery for
+that range is already recorded below at 0.3.0.472.
+
+#203 / TD-18 is the third implementation in this five-implementation batch.
+Eight panel owners construct permanent controls in their constructors; existing
+Find/Problems owners, shell hosts and the editing session are assigned by the
+window constructor. All 51 late-initializer declarations in the Studio partials
+are gone, with control names, layout and the GUI suite unchanged. Against
+`30c3d4b`, application tokens grow 423,270 → 424,243 (+973), nonblank lines
+56,665 → 56,766 (+101), density 7.4697 → 7.4735 and p95 stays 25. This is growth
+for explicit ownership, not code reduction. Tests remain 286,347 tokens /
+27,356 nonblank lines, density 10.4674 and p95 32. Clones remain four source
+regions / 206 tokens and 578 test regions / 35,099 tokens. Static C# parsing,
+named-control inventory, formatting and clone checks pass; no local build or
+suite ran. GitHub execution for #203 and #220 remains pending. Inspect only the
+latest Actions run after five implementations, then retain the actual tested
+SHA/job before closing either issue.
+
+#216 and #225 are closed. #63/#215/#224 and #226–#229 belong to `VasoliClaude`;
+check live ownership before choosing another task. Main includes that runner's
+continuous PDF and smooth synchronization work. Never take or close another
+runner's issue.
+
+#230 is the fourth implementation: unusual-extension XML resources now enter
+the class-reference index when their UTF-16/UTF-32 opening bytes or big-endian
+UTF-32 BOM identify possible markup, including encoded leading whitespace.
+Uncertain decoding retains rules conservatively. One Core regression covers
+ten encoding/whitespace cases and exact resource bytes. Static parsing,
+formatting and clones pass; GitHub execution remains pending. Against
+`42f92e7`, application tokens 424,243 → 424,378, nonblank lines 56,766 → 56,772,
+density 7.4735 → 7.4751, p95 25; tests 286,347 → 286,575 tokens,
+27,356 → 27,385 lines, density 10.4674 → 10.4647, p95 32 → 31.
+
+#231 is implementation five: the appearance-proof gate compares XML element,
+namespace and attribute names with the HTML model before normalization or named
+style suggestions. Uppercase and prefixed names that change under parsing are
+skipped with localized text. One Core regression covers three source contexts
+in all three modes. Existing lowercase XHTML tests remain unchanged. Static
+syntax, resource parity, formatting and clones pass; no local build or suite ran.
+application: tokens 424,378 → 424,468, nonblank lines 56,772 → 56,777, density 7.4751 → 7.4761, p95 25 → 25.
+tests: tokens 286,575 → 286,803, nonblank lines 27,385 → 27,412, density 10.4647 → 10.4627, p95 31 → 31.
+The five-implementation threshold is now reached. Inspect only the latest
+main/push Actions run, fix its actual failures and reconcile owned issues with
+its tested SHA and test job. Do not close the other runner's issues.
+
+Latest run 481 (`110b645`) failed its Release build at
+`ClassReferenceIndex.WideXmlPrefix`: collection-expression inference chose
+`int` for the BOM bytes. The `StartsWith<byte>` call now states the byte element
+type. Formatting, packaging policy, CI policy and both clone checks passed in
+[test job 140496059438](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45996058946/job/140496059438);
+Core/GUI were skipped after compilation failed. No issue is closed from this run.
+
+The #203 follow-up also constructs the permanent PDF inspector through
+`PdfInspectorPanel`, removing seven nullable UI fields, their use-site
+assertions and the stale session-construction comment. PDF absence remains
+runtime state; controls exist for the full window lifetime. Nine panel owners
+now cover the permanent shell controls. Existing GUI tests are unchanged;
+static parsing, formatting and clones pass. Against `00727cd`:
+application: tokens 424,471 → 424,543; nonblank lines 56,777 → 56,777; density 7.4761 → 7.4774; p95 25 → 25.
+tests: tokens 286,803 → 286,803; nonblank lines 27,412 → 27,412; density 10.4627 → 10.4627; p95 31 → 31.
+
+#232 keeps unsupported encoding declarations in foreign XML within the existing
+uncertainty policy instead of aborting style cleanup. Its Core regression checks
+the localized notice, retained rules and exact resource bytes; the shared
+foreign-resource Apply assertion removes a repeated protocol without weakening
+coverage. Against `7401357`, application tokens/lines are unchanged at
+424,543 / 56,777 (density 7.4774, p95 25); tests grow 286,803 → 286,973 tokens
+and 27,412 → 27,429 lines (density 10.4627 → 10.4624, p95 31).
+Static C# parsing, formatting and clones pass. No local build or suite ran.
+This is the first new implementation after the five-implementation inspection.
+Run 481's repair is `00727cd`; the latest observed pending run is 483 for
+`7401357`. Only latest main/push runs are inspected.
+
+The free monthly review #202 is assigned to this runner. Whole-graph inventory,
+source clone reasons, diagnostic suppression search, service/Core boundaries,
+local-only operation and packaged skill parity are prepared. Tree-sitter's
+single full-repository parse error is the valid C# 15 labeled `continue` in
+`Comparison.Update.cs`, not a compiler diagnosis. No new verified review
+finding or passing review baseline is claimed before the current test job passes.
+
+#233 bounds `DraftStyleOptimizer` tracking to the session's current buffers,
+removes retired/invalid pending entries and cancels work when no eligible entry
+remains. One GUI regression defers cleanup, replaces the book in the same
+session, verifies zero retired tracking and then normalizes a replacement draft
+without committed history. Static parsing, formatting and clone checks pass;
+GitHub execution is pending. Against `84f2d4f`:
+application: tokens 424,543 → 424,632; nonblank lines 56,777 → 56,787; density 7.4774 → 7.4776; p95 25 → 25.
+tests: tokens 286,973 → 287,252; nonblank lines 27,429 → 27,460; density 10.4624 → 10.4607; p95 31 → 31.
+This is implementation two after the initial five-implementation inspection.
+
+Latest run 485 for `1dbdf99` failed compilation in
+[test job 140502974584](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45998104696/job/140502974584).
+It found the duplicate `StatusPanel.ZoomSlider` declaration, a static test helper
+calling the instance `Check`, and a missing test localization import. All three
+are corrected together; no assertion changed. A static panel-member inventory
+also confirms there are no duplicate property names. Core/GUI execution remains
+pending; no issue is closed from a failed build.
+
+The #231 follow-up excludes namespace-qualified/wildcard XML attribute selectors
+from the HTML appearance proof; HTML parsing does not preserve those attribute
+namespaces. The existing source-model regression now covers five contexts in
+three modes (15 cases), and the successful refactor case retains the ordinary
+`[lang|='sr']` dash-match selector. Static parsing, formatting and clones pass.
+No local build or suite ran. Against `022121d`:
+application: tokens 424,625 → 424,654; nonblank lines 56,786 → 56,789; density 7.4776 → 7.4778; p95 25 → 25.
+tests: tokens 287,258 → 287,310; nonblank lines 27,461 → 27,468; density 10.4606 → 10.4598; p95 31 → 31.
+
+The optimizer preserves author markup through lexical stages and a conservative
+computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
+Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an
+unnormalized captured candidate when a newer draft arrives, preserving its class
+definitions. CSS/OPF transformations retain current native Code carets through the
+buffer's synchronous mapping event, and map stored readings through the session.
+
+Against `56704cc`, application syntax tokens grow from 404,708 to 423,270;
+nonblank lines from 54,541 to 56,665, density 7.4203 to 7.4697 and p95 stays 25.
+Tests grow from 280,247 to 286,347 tokens and 26,781 to 27,356 nonblank lines;
+density is 10.4644 to 10.4674 and p95 stays 32. The feature grows overall.
+Clone checks retain four source regions / 206 tokens and 578 test regions /
+35,099 tokens, with no new allowed clones. No local build or suite ran.
+
+#217's compact Home, dedicated Styles gallery and book theme sets are closed
+with the recorded run 468 evidence below. Its five Core and four GUI regressions
+retain identity, direct/imported formatting, library/export/history, refusals,
+responsive controls, Find, dialog cancellation and stale drafts.
 
 Source `cc2f257811a22cd520e06d1f616d3ff23a25b017` passed the strict Release build with zero warnings/errors,
 formatting, 288 Core and 419 GUI checks, four packaging checks, 47 CI policy
@@ -81,9 +200,9 @@ The corpus files are not committed: `GuiSuite.KantCorpus.cs` verifies their SHA-
 only when `BOOKPROOF_KANT_CORPUS` names their folder (with the old code the EPUB followed
 22 s after continuous scrolling; now 0.2 s).
 
-GitHub reports 194 of 197 design issues closed before #209 was reopened; the open ones are
-#63, #209 and `VasoliChatGPT`'s #217 and #220, and `VasoliClaude` holds #215. Technical-debt
-issues are excluded from this runner's loop until the user resumes them. The next checkpoint is 201.
+The earlier handoff counted 194 of 197 design issues closed before #209 was
+reopened. That count is historical; use live issues for ownership and scope.
+The user resumed outstanding work, including the unassigned TD-18 item.
 
 The same tested source includes CI follow-ups for clipboard semantics, generated
 CSS metadata, checked-field validation, content-selection revisions, typed input

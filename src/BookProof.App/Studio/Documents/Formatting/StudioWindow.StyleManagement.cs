@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
         await CompleteStyleManagementAsync( context, message );
     } );
 
-    private async Task CompleteStyleManagementAsync( StyleManagementContext context, string message )
+    private async Task CompleteStyleManagementAsync( StyleManagementContext context, string message, bool captureLocations = true )
     {
         if ( _closed || !ReferenceEquals( Session, context.Session ) )
             return;
@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
                 Revision = Session.Open( selection.Side, selection.Path ).Revision
             };
         }
-        await RefreshLiveAsync();
+        await RefreshLiveAsync( captureLocations );
         GlobalStatus.Text = message;
     }
 }

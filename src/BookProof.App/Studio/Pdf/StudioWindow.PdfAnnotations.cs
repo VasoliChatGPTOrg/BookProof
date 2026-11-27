@@ -146,102 +146,33 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.ManualPDFVerificationRecordedForChangePhysicalPDFPage, _liveChange!.Number, context.Page );
     }
 
-    private Expander? _pdfInspector;
-    private PdfReferenceImage? _pdfInspectorImage;
-    private Viewbox? _pdfInspectorPreview;
-    private TextBlock? _pdfInspectorStatus;
-    private Button? _pdfInspectorPrevious, _pdfInspectorNext, _pdfInspectorRetry;
-
-    private Control BuildPdfInspector()
-    {
-        _pdfInspectorImage = Named( "StudioInspectorPdfImage", new PdfReferenceImage
-        {
-            Stretch = Stretch.Uniform,
-            IsVisible = false
-        } );
-        _pdfInspectorImage.Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
-        _pdfInspectorStatus = Named( "StudioInspectorPdfStatus", new TextBlock
-        {
-            Text = UiText.NoPDFLoaded,
-            TextWrapping = TextWrapping.Wrap,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            Classes = { "studio-muted", "studio-pdf-inspector-status" }
-        } );
-        _pdfInspectorPrevious = Named( "StudioInspectorPdfPrevious", PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ) );
-        _pdfInspectorNext = Named( "StudioInspectorPdfNext", PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ) );
-        _pdfInspectorRetry = Named( "StudioInspectorPdfRetry", Cmd( "pdf-retry", UiText.RetryPage, "redo" ) );
-        _pdfInspectorRetry.IsVisible = false;
-        _pdfInspectorPreview = new Viewbox
-        {
-            Classes = { "studio-pdf-inspector-preview" },
-            Stretch = Stretch.Uniform,
-            Child = _pdfInspectorImage,
-            IsVisible = false
-        };
-        var controls = new WrapPanel
-        {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Classes = { "studio-pdf-actions" },
-            Children =
-            {
-                _pdfInspectorPrevious,
-                _pdfInspectorNext,
-                Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ),
-                Cmd( "three-way", UiText.Label3Way, "three-way" )
-            }
-        };
-        var content = new StackPanel
-        {
-            Classes = { "studio-pdf-inspector-content" },
-            Children = { _pdfInspectorStatus, _pdfInspectorPreview, controls, _pdfInspectorRetry }
-        };
-        _pdfInspector = Named( "StudioInspectorPdf", new Expander
-        {
-            Header = UiText.PDFSource,
-            IsExpanded = false,
-            Content = content
-        } );
-        AutomationProperties.SetName( _pdfInspector, UiText.PDFSourcePreview );
-        AutomationProperties.SetHelpText( _pdfInspector, UiText.OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF );
-        _pdfInspector.PropertyChanged += ( _, e ) =>
-        {
-            if ( e.Property == Expander.IsExpandedProperty )
-            {
-                UpdatePdfInspector();
-            }
-        };
-        // Construction precedes the live EditingSession; initial controls deliberately remain empty.
-        _pdfInspectorPrevious.IsEnabled = _pdfInspectorNext.IsEnabled = false;
-        return _pdfInspector;
-    }
+    private readonly PdfInspectorPanel _pdfInspection;
 
     private void UpdatePdfInspector()
     {
-        if ( _pdfInspector is null || _pdfInspectorImage is null || _pdfInspectorStatus is null )
-            return;
-        var loaded = !_pdfRetired && Session?.Project.PdfContent.IsDefault == false && _scan.PageCount > 0;
-        var ready = loaded && !_scan.Rendering && _scan.RenderError is null && _scan.Raster is not null && _scan.RenderedPage == Session!.Project.PdfPage;
+        var loaded = !_pdfRetired && !Session.Project.PdfContent.IsDefault && _scan.PageCount > 0;
+        var ready = loaded && !_scan.Rendering && _scan.RenderError is null && _scan.Raster is not null && _scan.RenderedPage == Session.Project.PdfPage;
         // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
-        var visible = ready && _pdfInspector.IsExpanded;
-        _pdfInspectorImage.Source = visible ? _scan.Raster : null;
-        _pdfInspectorImage.IsVisible = visible;
-        _pdfInspectorPreview!.IsVisible = visible;
+        var visible = ready && _pdfInspection.Root.IsExpanded;
+        _pdfInspection.Image.Source = visible ? _scan.Raster : null;
+        _pdfInspection.Image.IsVisible = visible;
+        _pdfInspection.Preview.IsVisible = visible;
         if ( visible )
         {
-            _pdfInspectorImage.Width = _scan.Raster!.Size.Width;
-            _pdfInspectorImage.Height = _scan.Raster.Size.Height;
+            _pdfInspection.Image.Width = _scan.Raster!.Size.Width;
+            _pdfInspection.Image.Height = _scan.Raster.Size.Height;
         }
-        _pdfInspectorImage.Region = visible ? DisplayedPdfRegion : null;
+        _pdfInspection.Image.Region = visible ? DisplayedPdfRegion : null;
         var appearance = State.PdfView.NightColors ? UiText.PdfNightColors : UiText.PdfOriginalColors;
         var status = !loaded ? UiText.PdfInspectorEmpty :
-            _scan.Rendering ? UiText.Format( UiText.RenderingPDFPage, Session!.Project.PdfPage ) : _scan.RenderError ?? UiText.Format( UiText.PdfInspectorStatus, Session!.Project.PdfName, Session.Project.PdfPage, _scan.PageCount, appearance );
-        _pdfInspectorStatus.Text = status;
-        Describe( _pdfInspectorStatus, status );
-        var help = loaded ? UiText.Format( UiText.PdfInspectorHelp, Session!.Project.PdfPage, _scan.PageCount, appearance ) + ( _pdfInspectorImage.Region is null ? UiText.PdfInspectorNoRegion : UiText.PdfInspectorRegion ) : UiText.PdfInspectorUnavailable;
-        Describe( _pdfInspectorImage, help, help );
-        _pdfInspectorPrevious!.IsEnabled = loaded && Session!.Project.PdfPage > 1;
-        _pdfInspectorNext!.IsEnabled = loaded && Session!.Project.PdfPage < _scan.PageCount;
-        _pdfInspectorRetry!.IsVisible = loaded && _scan.RenderError is not null;
+            _scan.Rendering ? UiText.Format( UiText.RenderingPDFPage, Session.Project.PdfPage ) : _scan.RenderError ?? UiText.Format( UiText.PdfInspectorStatus, Session.Project.PdfName, Session.Project.PdfPage, _scan.PageCount, appearance );
+        _pdfInspection.Status.Text = status;
+        Describe( _pdfInspection.Status, status );
+        var help = loaded ? UiText.Format( UiText.PdfInspectorHelp, Session.Project.PdfPage, _scan.PageCount, appearance ) + ( _pdfInspection.Image.Region is null ? UiText.PdfInspectorNoRegion : UiText.PdfInspectorRegion ) : UiText.PdfInspectorUnavailable;
+        Describe( _pdfInspection.Image, help, help );
+        _pdfInspection.Previous.IsEnabled = loaded && Session.Project.PdfPage > 1;
+        _pdfInspection.Next.IsEnabled = loaded && Session.Project.PdfPage < _scan.PageCount;
+        _pdfInspection.Retry.IsVisible = loaded && _scan.RenderError is not null;
     }
 
     private readonly SemaphoreSlim _pdfDisplayGate = new( 1, 1 );

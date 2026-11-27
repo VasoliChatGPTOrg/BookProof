@@ -28,6 +28,7 @@ public sealed partial class StudioWindow
         }
 
         _observedSession = Session;
+        _runtime.StyleOptimizer.Reset();
         Session.Changed += OnFileSessionChanged;
         _fileWrites.ClearFailures();
         _analysis.Clear();
@@ -48,6 +49,10 @@ public sealed partial class StudioWindow
             return;
         void Update()
         {
+            if ( !_optimizingStyles && !_applyingDraftStyles )
+            {
+                BackgroundStyleTask = QueueDraftStylesAsync();
+            }
             CancelSynchronization();
             UpdateSelectedChangeDetails();
             UpdateComparisonFreshness();

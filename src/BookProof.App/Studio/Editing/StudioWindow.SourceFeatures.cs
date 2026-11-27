@@ -17,9 +17,6 @@ internal sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, 
 
 public sealed partial class StudioWindow
 {
-    private ListBox _sourceDiagnosticsControl = null!;
-    private StackPanel _sourceDiagnosticsPanelControl = null!;
-
     internal readonly Dictionary<TextEditor, SourceEditorFeatures> SourceFeatures = [];
 
     private void AttachSourceFeatures( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
@@ -107,26 +104,7 @@ public sealed partial class StudioWindow
 
     private Control BuildSourceDiagnostics()
     {
-        var list = _sourceDiagnosticsControl = Named( "StudioSourceDiagnostics",
-            new ListBox
-            {
-                Classes = { "studio-source-diagnostics" },
-                ItemTemplate = new FuncDataTemplate<SourceDiagnosticRow>( ( row, _ ) =>
-                        {
-                            if ( row is null )
-                                return new TextBlock();
-                            var text = new TextBlock
-                            {
-                                Text = row.ToString(),
-                                TextWrapping = TextWrapping.Wrap,
-                                Classes = { "studio-source-diagnostic" }
-                            };
-                            AutomationProperties.SetName( text, row.ToString() );
-                            ToolTip.SetTip( text, row.ToString() );
-                            return text;
-                        } )
-            } );
-        AutomationProperties.SetName( list, UiText.SourceSyntaxDiagnostics );
+        var list = _validation.Diagnostics;
         list.SelectionChanged += ( _, _ ) =>
         {
             if ( !_settingSourceDiagnostics && list.SelectedItem is SourceDiagnosticRow row )
@@ -134,26 +112,12 @@ public sealed partial class StudioWindow
                 DiagnosticNavigationTask = NavigateSourceDiagnosticAsync( row );
             }
         };
-        return _sourceDiagnosticsPanelControl = Named( "StudioSourceDiagnosticsPanel",
-            new StackPanel
-            {
-                IsVisible = false,
-                Children =
-                {
-                    new TextBlock
-                {
-                    Text = UiText.SourceSyntaxErrorsSelectToOpenTheExactRange,
-                    TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-source-diagnostics-heading" }
-                },
-                    list
-                }
-            } );
+        return _validation.SourceDiagnostics;
     }
 
     private void UpdateSourceDiagnostics()
     {
-        var list = _sourceDiagnosticsControl;
+        var list = _validation.Diagnostics;
         var old = list.SelectedItem as SourceDiagnosticRow;
         var rows = Session.Buffers
             .Where( b => b.Diagnostic is not null )
@@ -170,7 +134,7 @@ public sealed partial class StudioWindow
         {
             _settingSourceDiagnostics = false;
         }
-        _sourceDiagnosticsPanelControl.IsVisible = rows.Length > 0;
+        _validation.SourceDiagnostics.IsVisible = rows.Length > 0;
     }
 
     internal async Task NavigateSourceDiagnosticAsync( SourceDiagnosticRow row )

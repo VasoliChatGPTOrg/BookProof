@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         {
             {
                 DockRegion.Left,
-                _navigatorControl
+                _navigation.Tabs
             },
             {
                 DockRegion.Right,
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
             },
             {
                 DockRegion.Bottom,
-                _toolTabsControl
+                _document.Tools
             }
         },
             DockPanes( right ) );
@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
         ToolDock.Show( InspectorPane, false );
         ToolDock.Show( WorkspaceTabs.PaneId( _lastBottomTool ), false );
         ToolDock.LayoutChanged += UpdateDockRegions;
-        foreach ( var region in new[] { _navigatorControl, right, _toolTabsControl } )
+        foreach ( var region in new[] { _navigation.Tabs, right, _document.Tools } )
         {
             region.SelectionChanged += ( _, _ ) => UpdatePanelToggles();
         }
@@ -72,8 +72,8 @@ public sealed partial class StudioWindow
     /// <summary>Navigator and bottom tool tabs keep their pane IDs; the Inspector moves into its own right-hand tab.</summary>
     private ( string Id, string Title, TabItem Tab, DockRegion Region )[] DockPanes( TabControl right )
     {
-        var navTabs = _navigatorControl.Items.OfType<TabItem>().ToArray();
-        var bottomTabs = _toolTabsControl.Items.OfType<TabItem>().ToArray();
+        var navTabs = _navigation.Tabs.Items.OfType<TabItem>().ToArray();
+        var bottomTabs = _document.Tools.Items.OfType<TabItem>().ToArray();
         var inspectorContent = InspectorHost.Content;
         InspectorHost.Content = null;
         var inspector = new TabItem
@@ -128,7 +128,7 @@ public sealed partial class StudioWindow
         await FloatingToolCommandTask;
     }
 
-    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && SelectedPane( _toolTabsControl ) == FindPane );
+    private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && SelectedPane( _document.Tools ) == FindPane );
 
     private void SelectNavigatorTool( NavigatorTool tool ) => SelectToolPane( WorkspaceTabs.PaneId( tool ), false );
 
@@ -138,7 +138,7 @@ public sealed partial class StudioWindow
     {
         if ( ToolDock is null )
         {
-            SelectTab( WorkspaceTabs.NavigatorFor( id ) is null ? _toolTabsControl : _navigatorControl, id );
+            SelectTab( WorkspaceTabs.NavigatorFor( id ) is null ? _document.Tools : _navigation.Tabs, id );
 
             return;
         }
@@ -408,9 +408,9 @@ public sealed partial class StudioWindow
             InspectorWidth = Width( 4, _inspectorPanelWidth, WorkspaceToolLayout.DefaultInspectorWidth ),
             BottomHeight = editor.RowDefinitions[ DocumentToolRow ].Height.Value > 0 ? editor.RowDefinitions[ DocumentToolRow ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
             BottomVisible = BottomHost.IsVisible,
-            NavigatorTab = ToolDock is null ? WorkspaceTabs.NavigatorFor( SelectedPane( _navigatorControl ) ) ?? _lastNavigatorTool : _lastNavigatorTool,
-            InspectorTab = SelectedTab( _inspectorTabsControl, InspectorTab.Text ),
-            ToolTab = ToolDock is null ? WorkspaceTabs.BottomFor( SelectedPane( _toolTabsControl ) ) ?? _lastBottomTool : _lastBottomTool
+            NavigatorTab = ToolDock is null ? WorkspaceTabs.NavigatorFor( SelectedPane( _navigation.Tabs ) ) ?? _lastNavigatorTool : _lastNavigatorTool,
+            InspectorTab = SelectedTab( _inspector.Tabs, InspectorTab.Text ),
+            ToolTab = ToolDock is null ? WorkspaceTabs.BottomFor( SelectedPane( _document.Tools ) ) ?? _lastBottomTool : _lastBottomTool
         } );
         if ( !_restoringToolLayout )
         {
@@ -433,7 +433,7 @@ public sealed partial class StudioWindow
         Body.ColumnDefinitions[ 0 ].Width = _navigatorPanelWidth;
         Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
         SelectNavigatorTool( tools.NavigatorTab );
-        SelectTab( _inspectorTabsControl, tools.InspectorTab );
+        SelectTab( _inspector.Tabs, tools.InspectorTab );
         SelectBottomTool( WorkspaceTabs.Available( tools.ToolTab, State.Mode ) );
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = tools.BottomVisible;
@@ -621,7 +621,7 @@ public sealed partial class StudioWindow
         var width = ClientSize.Width > 0 ? ClientSize.Width : Width;
         // Narrow windows keep the ribbon tabs and the book title on the top row by dropping the application name and the search label.
         var compactChrome = width < StudioLayout.Number( "Title.CompactBelow" );
-        _applicationName.IsVisible = !compactChrome;
+        _ribbon.ApplicationName.IsVisible = !compactChrome;
         foreach ( var action in _compactingActions )
         {
             action.Classes.Set( "studio-compact", compactChrome );

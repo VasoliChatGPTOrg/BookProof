@@ -2,11 +2,9 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private ProblemsPanel _problems = null!;
+    private readonly ProblemsPanel _problems;
 
     internal Task ProblemNavigationTask { get; private set; } = Task.CompletedTask;
-
-    private Control BuildProblems() => _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ) );
 
     internal async Task NavigateProblemAsync( InspectionRow row )
     {

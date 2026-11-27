@@ -176,15 +176,12 @@ public static class SourceInlineFormatting
     private static void ReplaceClasses( string source, SourceElement span, IReadOnlyList<string> classes,
         Func<IReadOnlyList<string>, IReadOnlyList<string>> rewrite, List<SourceCleanupChange> changes )
     {
-        var written = span.Attributes.FirstOrDefault( attribute => attribute.Name == MarkupAttributes.Class );
-        if ( written is null )
+        var written = span.Attribute( MarkupAttributes.Class, "" );
+        var tokens = written is null ? classes : rewrite( written.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
+        if ( SourceClassEditing.Replace( source, span, tokens, ErrorText.InlineFormattingChange ) is { } change )
         {
-            var position = span.OpenEnd - ( span.Empty ? 2 : 1 );
-            changes.Add( new( position, 0, "", " " + MarkupAttributes.Class + "=\"" + SecurityElement.Escape( string.Join( ' ', classes ) ) + "\"", ErrorText.InlineFormattingChange ) );
-            return;
+            changes.Add( change );
         }
-        var tokens = rewrite( written.Value.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
-        changes.Add( new( written.ValueStart, written.ValueLength, source.Substring( written.ValueStart, written.ValueLength ), SecurityElement.Escape( string.Join( ' ', tokens ) ), ErrorText.InlineFormattingChange ) );
     }
 
     private static void Wrap( SourceTextRun run, int start, int end, string tag, List<SourceCleanupChange> changes, string attributes = "" )

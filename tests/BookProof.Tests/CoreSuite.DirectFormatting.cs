@@ -2,11 +2,11 @@ using AngleSharp.Dom;
 
 internal sealed partial class CoreSuite
 {
-    private static async Task<EditingSession> DirectFixture( string? body = null, string css = "" )
+    private static async Task<EditingSession> DirectFixture( string? body = null, string css = "", ( string Path, string Body )[]? additional = null )
     {
-        var book = await ChapterBook(
+        var book = await ChapterBook( [
             ( "a.xhtml", body ?? "<p id='one' class='bp-body'>Alpha <strong id='meaning'>word</strong> tail.</p><p id='two' class='bp-body'>Other paragraph.</p>" ),
-            ( "b.xhtml", "<p id='three' class='bp-body'>Other file.</p>" ) );
+            ( "b.xhtml", "<p id='three' class='bp-body'>Other file.</p>" ), .. ( additional ?? [] ) ] );
         if ( css.Length > 0 )
         {
             await book.ReplaceDocumentSourceAsync( "a.xhtml", book.GetDocumentSource( "a.xhtml" ).Replace( "</head>", "<style>" + css + "</style></head>", StringComparison.Ordinal ) );
@@ -129,8 +129,7 @@ internal sealed partial class CoreSuite
             Check( DirectValue( after, "#two", CssProperties.MarginTop ) == DirectValue( session.Project.Before!, "#two", CssProperties.MarginTop ), "Spacing propagated to another paragraph" );
             Check( XDocument.Parse( after.GetDocumentSource( "a.xhtml" ) ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "meaning" ).Name.LocalName == "strong",
                 "Paragraph formatting removed author semantics" );
-            await session.UndoAsync();
-            Check( await HistoryMatchesAsync( session.Project.After!, before ), "Undo did not remove only the paragraph transaction" );
+            await CheckStyleUndoAsync( session, before );
         } );
 
         await Test( "Replacing one local property retains independent properties classes IDs and author attributes on the same span",

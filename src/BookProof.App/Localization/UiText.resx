@@ -5037,4 +5037,64 @@ Revision: {1}</value>
   <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
     <value>A matched printed page break stands in different text: the break moved.</value>
   </data>
+  <data name="OptimizeStyles" xml:space="preserve">
+    <value>Optimize Styles</value>
+  </data>
+  <data name="OptimizationSelection" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="OptimizationCurrentHtml" xml:space="preserve">
+    <value>Current XHTML</value>
+  </data>
+  <data name="OptimizationEntireEpub" xml:space="preserve">
+    <value>Entire EPUB</value>
+  </data>
+  <data name="OptimizationConservative" xml:space="preserve">
+    <value>Conservative cleanup</value>
+  </data>
+  <data name="OptimizationConsolidate" xml:space="preserve">
+    <value>Consolidate generated formatting</value>
+  </data>
+  <data name="OptimizationRefactor" xml:space="preserve">
+    <value>Refactor suggestions</value>
+  </data>
+  <data name="OptimizationMode" xml:space="preserve">
+    <value>Optimization mode</value>
+  </data>
+  <data name="OptimizationExplanation" xml:space="preserve">
+    <value>Preview generated style cleanup in the chosen scope. Author styles, semantics and text are preserved. Uncertain cases are skipped. Refactor mode proposes named styles and always asks for approval.</value>
+  </data>
+  <data name="OptimizationStyleName" xml:space="preserve">
+    <value>Name for the approved style</value>
+  </data>
+  <data name="OptimizationAffectedFiles" xml:space="preserve">
+    <value>Affected files</value>
+  </data>
+  <data name="OptimizationBefore" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="OptimizationAfter" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="OptimizationSummary" xml:space="preserve">
+    <value>Properties removed: {0} · Spans removed: {1} · Spans merged: {2} · Unused rules removed: {3} · Consolidated patterns: {4} · Skipped: {5}</value>
+  </data>
+  <data name="OptimizationRefactorApproval" xml:space="preserve">
+    <value>Select a repeated paragraph pattern and approve its new style name. The preview shows its shared CSS and exact XHTML changes. Imported CSS stays intact. Applying creates one reversible transaction.</value>
+  </data>
+  <data name="OptimizationPreviewExplanation" xml:space="preserve">
+    <value>Review the exact proposed source changes. Cancel keeps the revision unchanged. Apply commits atomically; Undo restores the preceding revision.</value>
+  </data>
+  <data name="OptimizationPreparing" xml:space="preserve">
+    <value>Preparing style optimization preview…</value>
+  </data>
+  <data name="OptimizationApplied" xml:space="preserve">
+    <value>Style optimization applied to {0} files. Undo is available.</value>
+  </data>
+  <data name="OptimizationScope" xml:space="preserve">
+    <value>Scope</value>
+  </data>
+  <data name="ApplyOptimization" xml:space="preserve">
+    <value>Apply optimization</value>
+  </data>
 </root>

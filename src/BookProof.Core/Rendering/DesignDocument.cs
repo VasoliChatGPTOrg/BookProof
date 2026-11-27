@@ -12,6 +12,7 @@ public sealed class DesignDocument : IDisposable
     private readonly Dictionary<int, int> _sourceEnds;
     private readonly DesignXhtmlSource? _xhtml;
     private readonly string _source;
+    private readonly HashSet<IElement> _injectedStylesheets = [];
 
     public IReadOnlyList<IElement> Blocks { get; }
 
@@ -19,7 +20,20 @@ public sealed class DesignDocument : IDisposable
 
     internal IDocument Document => _document;
 
+    internal bool HasUnresolvedStylesheets { get; }
+
+    internal bool IsInjectedStylesheet( IElement element ) => _injectedStylesheets.Contains( element );
+
     public DesignDocument( string source, Book? book = null, string? path = null )
+        : this( source, path, book?.Resources.Snapshot() )
+    {
+    }
+
+    /// <summary>Builds a proof model from immutable resource inputs without changing a live book.</summary>
+    internal static DesignDocument WithResources( string source, string path, IReadOnlyDictionary<string, ImmutableArray<byte>> resources )
+        => new( source, path, resources );
+
+    private DesignDocument( string source, string? path, IReadOnlyDictionary<string, ImmutableArray<byte>>? resources )
     {
         _source = source;
         _document = new HtmlParser( new HtmlParserOptions
@@ -29,17 +43,19 @@ public sealed class DesignDocument : IDisposable
         _sourceEnds = ReadSourceEnds( source, out _xhtml );
         Blocks = GetBlocks( _document );
         EstimateBlockEnds();
-        if ( book is not null && path is not null )
+        if ( resources is not null && path is not null )
         {
             foreach ( var resource in Book.LocalStylesheetPaths( _document, path ) )
             {
-                if ( !book.Resources.TryGetValue( resource, out var bytes ) )
+                if ( !resources.TryGetValue( resource, out var bytes ) )
                     continue;
                 var style = _document.CreateElement( HtmlTags.Style );
                 style.SetAttribute( MarkupAttributes.DataBookproofInjected, resource );
                 style.TextContent = Book.Decode( bytes );
                 _document.Head?.AppendChild( style );
+                _injectedStylesheets.Add( style );
             }
+            HasUnresolvedStylesheets = _document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ).Length != _injectedStylesheets.Count;
         }
     }
 
@@ -72,6 +88,16 @@ public sealed class DesignDocument : IDisposable
         .Where( e => !e.QuerySelectorAll( HtmlGrammar.DesignBlockSelector ).Any() )
         .Where( e => !e.Ancestors<IElement>().Any( a => HtmlGrammar.DesignExcludedContainers.Contains( a.LocalName ) || a.HasAttribute( MarkupAttributes.Hidden ) ) )
         .ToList() ?? [];
+
+    internal static IElement[] RequireBlocks( IReadOnlyList<IElement> blocks, IEnumerable<int> indices )
+    {
+        int[] selected = [ .. indices ];
+        if ( selected.Length == 0 || selected.Any( index => index < 0 || index >= blocks.Count ) )
+        {
+            throw new InvalidDataException( ErrorText.TheSelectedParagraphNoLongerExists );
+        }
+        return [ .. selected.Distinct().Select( index => blocks[ index ] ) ];
+    }
 
     /// <summary>One computed property of an element of a parsed document, or null when its style cannot be computed.</summary>
     public static string? ComputedValue( IElement element, string property ) => CssEnvironment.ComputedStyle( element )?.GetPropertyValue( property );

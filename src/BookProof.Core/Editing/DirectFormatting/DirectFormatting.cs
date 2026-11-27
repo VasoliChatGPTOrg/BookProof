@@ -31,6 +31,7 @@ public static class DirectFormatting
         await book.ReplaceDocumentSourceAsync( target.Path, linked.Text, ct ).ConfigureAwait( false );
         layer.Save( book );
         DirectFormattingCascade.Text( book, target.Path, layer, style, linked, ct );
+        linked = await StyleOptimizer.NormalizeLocalAsync( book, target.Path, linked, layer, profile, ct ).ConfigureAwait( false );
         EditConformance.ThrowIfIntroduced( existing, book, profile, ct );
         return linked;
     }
@@ -39,20 +40,30 @@ public static class DirectFormatting
         IReadOnlyDictionary<string, string> properties, ValidationProfile profile, CancellationToken ct )
     {
         var ( existing, layer, style, legacy ) = Prepare( book, properties, profile, ct );
-        var ( document, blocks ) = BookStyles.SelectedBlocks( book, path, indices );
-        document.Edit( _ =>
+        var source = book.GetDocumentSource( path );
+        using var model = new DesignDocument( source, book, path );
+        var elements = SourceXml.Read( source, ct ).ToDictionary( element => element.Start );
+        var changes = new List<SourceCleanupChange>();
+        foreach ( var block in DesignDocument.RequireBlocks( model.Blocks, indices ) )
         {
-            foreach ( var block in blocks )
+            ct.ThrowIfCancellationRequested();
+            if ( DesignDocument.SourceStart( block ) is not { } start || !elements.TryGetValue( start, out var written )
+                || written.Namespace != XmlNamespaces.Xhtml || !written.InBody )
             {
-                ct.ThrowIfCancellationRequested();
-                var classes = layer.RewriteClasses( block.ClassList.ToArray(), style, legacy );
-                block.SetAttribute( MarkupAttributes.Class, string.Join( ' ', classes ) );
+                throw new InvalidDataException( ErrorText.TheSelectedParagraphNoLongerExists );
             }
-        } );
-        var linked = SourceStylesheetLink.EnsureLast( path, new( document.Serialize(), 0, 0 ), layer.Path, ct );
+            var classes = layer.RewriteClasses( block.ClassList.ToArray(), style, legacy );
+            if ( SourceClassEditing.Replace( source, written, classes, ErrorText.InlineFormattingChange ) is { } change )
+            {
+                changes.Add( change );
+            }
+        }
+        var classed = SourceCleanupPreview.Apply( source, changes, ct );
+        var linked = SourceStylesheetLink.EnsureLast( path, new( classed.After, 0, 0 ), layer.Path, ct );
         await book.ReplaceDocumentSourceAsync( path, linked.Text, ct ).ConfigureAwait( false );
         layer.Save( book );
         DirectFormattingCascade.Paragraphs( book, path, layer, style, indices, ct );
+        await StyleOptimizer.NormalizeLocalAsync( book, path, linked, layer, profile, ct, indices.ToImmutableHashSet() ).ConfigureAwait( false );
         EditConformance.ThrowIfIntroduced( existing, book, profile, ct );
     }
 

@@ -5,33 +5,13 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Grid BuildCorrection()
-    {
-        var correction = new Grid
-        {
-            RowDefinitions = StudioLayout.Rows( "Correction.Rows" ),
-            ColumnDefinitions = StudioLayout.Columns( "Correction.Columns" ),
-            Classes = { "studio-correction" }
-        };
-        var caption = _correctionCaptionControl = Named( "StudioCorrectionCaption", Text( Mockup ? UiText.Change1Of24OCRCorrection : UiText.NoSelectedChange, "muted" ) );
-        Grid.SetColumnSpan( caption, 3 );
-        correction.Children.Add( caption );
-        Place( correction, Labeled( UiText.Original, _beforeChangeControl = Named( "StudioBeforeChange", new TextBox
-        {
-            Text = Mockup ? Preview.OriginalSnippet : "",
-            IsReadOnly = true
-        } ) ), 1 );
-        Place( correction, Labeled( UiText.Revision, _afterChangeControl = Named( "StudioAfterChange", new TextBox
-        {
-            Text = Mockup ? Preview.RevisionSnippet : ""
-        } ) ), 1, 1 );
-        var actions = Row( Cmd( "restore", UiText.RestoreOriginal, "restore" ),
-            Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ),
-            Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) );
-        actions.VerticalAlignment = VerticalAlignment.Bottom;
-        Place( correction, actions, 1, 2 );
-        return correction;
-    }
+    private CorrectionPanel BuildCorrection() => new( _names,
+        Mockup ? UiText.Change1Of24OCRCorrection : UiText.NoSelectedChange,
+        Mockup ? Preview.OriginalSnippet : "",
+        Mockup ? Preview.RevisionSnippet : "",
+        State.Mode == WorkMode.Compare,
+        Row( Cmd( "restore", UiText.RestoreOriginal, "restore" ), Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ),
+            Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ) );
 
     /// <summary>
     /// States on every Accept, Restore and Apply control which way text moves: Accept keeps the revision and copies
@@ -75,15 +55,13 @@ public sealed partial class StudioWindow
 
     private void UpdateWorkModeControls()
     {
-        _correctionTabControl.IsVisible = State.Mode == WorkMode.Compare;
-        var tools = _toolTabsControl;
+        _correction.Tab.IsVisible = State.Mode == WorkMode.Compare;
+        var tools = _document.Tools;
         if ( State.Mode == WorkMode.Edit && ( ToolDock?.IsSelected( WorkspaceDockingState.CorrectionPane ) ?? SelectedPane( tools ) == WorkspaceDockingState.CorrectionPane ) )
         {
             SelectBottomTool( WorkspaceTabs.Available( BottomTool.Correction, State.Mode ) );
         }
     }
-
-    private ChangesPanel _changesPanel = null!;
 
     private void FilterLiveChanges( bool selectFirst = true )
     {
@@ -96,7 +74,7 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
-            _liveChange = _changesPanel.Refresh( _liveComparison, Session.Project.Reviewed, State.GroupChangesByFile, _liveChange, selectFirst );
+            _liveChange = _navigation.Changes.Refresh( _liveComparison, Session.Project.Reviewed, State.GroupChangesByFile, _liveChange, selectFirst );
         }
         finally
         {
@@ -111,7 +89,7 @@ public sealed partial class StudioWindow
 
     private void UpdateComparisonFreshness()
     {
-        _changesPanel.ShowCurrency( _liveComparison?.Changes.Count ?? 0,
+        _navigation.Changes.ShowCurrency( _liveComparison?.Changes.Count ?? 0,
             Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Modified ),
             _liveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
             CurrentDraftReview );
@@ -121,9 +99,9 @@ public sealed partial class StudioWindow
     private void UpdateLiveCorrection()
     {
         UpdateSelectedChangeDetails();
-        _beforeChangeControl.Text = _liveChange?.BeforeText ?? "";
-        _afterChangeControl.Text = _liveChange?.AfterText ?? "";
-        _correctionCaptionControl.Text = _liveChange is null ? UiText.NoSelectedChange2 : UiText.Format( UiText.ChangeOf,
+        _correction.Before.Text = _liveChange?.BeforeText ?? "";
+        _correction.After.Text = _liveChange?.AfterText ?? "";
+        _correction.Caption.Text = _liveChange is null ? UiText.NoSelectedChange2 : UiText.Format( UiText.ChangeOf,
             _liveChange.Number,
             _liveComparison?.Changes.Count ?? 0,
             _liveChange.Category,
@@ -131,7 +109,7 @@ public sealed partial class StudioWindow
             ContentScopeLabel( Session.Project.Options.Scope ) );
         if ( _liveChange is not null )
         {
-            Announcer.Announce( AnnouncementTopic.Selection, _correctionCaptionControl.Text );
+            Announcer.Announce( AnnouncementTopic.Selection, _correction.Caption.Text );
         }
         foreach ( var button in ( Commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
         {
@@ -141,7 +119,7 @@ public sealed partial class StudioWindow
         }
         UpdateReviewCommandAvailability();
 
-        var list = _changesPanel.Results;
+        var list = _navigation.Changes.Results;
         foreach ( var id in new[] { "previous", "next" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
@@ -268,7 +246,7 @@ public sealed partial class StudioWindow
 
     private async Task MoveLiveChangeAsync( int delta )
     {
-        var list = _changesPanel.Results;
+        var list = _navigation.Changes.Results;
         if ( list.ItemCount == 0 )
         {
             GlobalStatus.Text = UiText.NoChangesMatchTheCurrentFilters;
@@ -350,7 +328,7 @@ public sealed partial class StudioWindow
     private string? ComparisonContentUnavailable() =>
         Session.Project.After is null || Session.Project.Before is null ? UiText.OpenAnOriginalAndRevisionToCompareContent : null;
 
-    private string? ChangeQueueUnavailable() => _changesPanel.Results.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null;
+    private string? ChangeQueueUnavailable() => _navigation.Changes.Results.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null;
 
     private string? VisibleChangeUnavailable() => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null;
 
