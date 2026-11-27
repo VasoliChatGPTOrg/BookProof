@@ -56,6 +56,13 @@ The five-implementation threshold is now reached. Inspect only the latest
 main/push Actions run, fix its actual failures and reconcile owned issues with
 its tested SHA and test job. Do not close the other runner's issues.
 
+Latest run 481 (`110b645`) failed its Release build at
+`ClassReferenceIndex.WideXmlPrefix`: collection-expression inference chose
+`int` for the BOM bytes. The `StartsWith<byte>` call now states the byte element
+type. Formatting, packaging policy, CI policy and both clone checks passed in
+[test job 140496059438](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45996058946/job/140496059438);
+Core/GUI were skipped after compilation failed. No issue is closed from this run.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an

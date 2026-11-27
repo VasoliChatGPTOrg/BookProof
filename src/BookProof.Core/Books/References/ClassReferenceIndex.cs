@@ -80,7 +80,7 @@ internal sealed class ClassReferenceIndex
     }
 
     // An unknown wide-encoded XML resource must enter the index even if decoding later makes its references uncertain.
-    private static bool WideXmlPrefix( ReadOnlySpan<byte> source ) => source.StartsWith( [ 0, 0, 0xfe, 0xff ] )
+    private static bool WideXmlPrefix( ReadOnlySpan<byte> source ) => source.StartsWith<byte>( [ 0, 0, 0xfe, 0xff ] )
         || source.Length >= 4 && ( source[ 0 ] == 0 && XmlOpeningByte( source[ 1 ] )
             || source[ 1 ] == 0 && XmlOpeningByte( source[ 0 ] )
             || source[ 0 ] == 0 && source[ 1 ] == 0 && source[ 2 ] == 0 && XmlOpeningByte( source[ 3 ] ) );
