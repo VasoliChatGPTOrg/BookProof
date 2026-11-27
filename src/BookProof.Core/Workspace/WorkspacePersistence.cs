@@ -103,6 +103,7 @@ public sealed partial class WorkspaceState
     private static PdfViewState RestorePdfView( PdfViewState? pdf, bool hasPdf ) => new()
     {
         NightColors = hasPdf && ( pdf?.NightColors ?? false ),
+        Continuous = pdf?.Continuous ?? false,
         Zoom = PdfViewState.NormalizeZoom( pdf?.Zoom ?? PdfViewState.DefaultZoom ),
         FitWidth = pdf?.FitPage != true && ( pdf?.FitWidth ?? true ),
         FitPage = pdf?.FitPage ?? false,

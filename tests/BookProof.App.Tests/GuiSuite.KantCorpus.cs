@@ -216,6 +216,28 @@ internal sealed partial class GuiSuite
                 var followed = ScanPageShare( scan, shown, BlockText( original, position ) );
                 Console.WriteLine( $"  Kant corpus: scan page {shown} → {name} block {position.BlockIndex}, {followed:P0} of its words on the page" );
                 Check( followed >= KantCorpusPageShare, $"{name} did not follow scan page {shown}: block {position.BlockIndex}, {followed:P0} · {studio.GlobalStatus.Text}" );
+
+                // The continuous scan follows the book to the matching page, and scrolling it leads the book in turn.
+                Execute( studio, "pdf-continuous" );
+                ScrollCorpusPane( studio, BookSide.Original, shares[ 0 ] + .05 );
+                var column = studio.EditorHost.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-pdf-continuous" ) );
+                var reached = studio.State.ViewFor( BookSide.Original, original.Documents[ 0 ].Path ).Reading!.Location;
+                var continuousPage = studio.Session.Project.PdfPage;
+                var shownShare = ScanPageShare( scan, continuousPage, BlockText( original, reached ) );
+                var pageTop = ( ( Control ) column.Children[ continuousPage - 1 ] ).Bounds.Y;
+                var viewport = column.GetVisualAncestors().OfType<ScrollViewer>().First();
+                Console.WriteLine( $"  Kant corpus: continuous scan shows page {continuousPage} for {name}, {shownShare:P0}" );
+                Check( shownShare >= KantCorpusPageShare && Math.Abs( viewport.Offset.Y - pageTop ) < viewport.Viewport.Height,
+                    $"The continuous scan did not show page {continuousPage} for the passage: {shownShare:P0}, offset {viewport.Offset.Y} vs {pageTop}" );
+                WheelOver( studio, viewport );
+                viewport.Offset = new( 0, ( ( Control ) column.Children[ continuousPage + 4 ] ).Bounds.Y );
+                Dispatcher.UIThread.RunJobs();
+                PumpCorpus( () => studio.SynchronizationTask );
+                var led = studio.State.ViewFor( BookSide.Original, original.Documents[ 0 ].Path ).Position!;
+                var ledShare = ScanPageShare( scan, studio.Session.Project.PdfPage, BlockText( original, led ) );
+                Console.WriteLine( $"  Kant corpus: continuous scan page {studio.Session.Project.PdfPage} → {name} block {led.BlockIndex}, {ledShare:P0}" );
+                Check( studio.Session.Project.PdfPage == continuousPage + 5 && ledShare >= KantCorpusPageShare,
+                    $"Scrolling the continuous scan did not lead {name}: page {studio.Session.Project.PdfPage}, {ledShare:P0} · {studio.GlobalStatus.Text}" );
                 studio.CloseTestSession();
             } );
         }

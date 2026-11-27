@@ -399,6 +399,12 @@
   <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover">
     <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
   </Style>
+  <Style Selector="Window.studio Border.studio-pdf-continuous-page">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-pdf-icon-command.selected">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+  </Style>
   <Style Selector="Window.studio Border.studio-divider-sync">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />

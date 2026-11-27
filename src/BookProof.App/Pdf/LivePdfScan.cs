@@ -23,11 +23,15 @@ internal sealed class LivePdfScan : IDisposable
 
     internal Bitmap? Raster { get; private set; }
 
-    internal void Bind( int pageCount, string identity, string? sourcePath )
+    /// <summary>Each page's size at zoom 1, in the units of its rendered raster.</summary>
+    internal IReadOnlyList<Size> PageSizes { get; private set; } = [];
+
+    internal void Bind( int pageCount, string identity, string? sourcePath, IReadOnlyList<Size> pageSizes )
     {
         PageCount = pageCount;
         Identity = identity;
         SourcePath = sourcePath;
+        PageSizes = pageSizes;
     }
 
     internal void BeginRender()
@@ -56,6 +60,7 @@ internal sealed class LivePdfScan : IDisposable
     /// <summary>Forgets the scan identity, page count and render state; the raster is released separately after the view detaches it.</summary>
     internal void Clear()
     {
+        PageSizes = [];
         Identity = null;
         RenderedPage = 0;
         PageCount = 0;

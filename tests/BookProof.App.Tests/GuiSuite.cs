@@ -120,6 +120,7 @@ internal sealed partial class GuiSuite : IDisposable
         SourceComparisonChecks();
         MergeDirectionChecks();
         PdfTextSyncChecks();
+        PdfContinuousChecks();
         KantCorpusChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
         return failed == 0 ? 0 : 1;

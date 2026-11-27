@@ -5,7 +5,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? PdfRegionUnavailable() => !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfContent.IsDefault ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
+    private string? PdfRegionUnavailable() => State.PdfView.Continuous ? UiText.PdfRegionNeedsSinglePage : !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfContent.IsDefault ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
         _scan.Rendering || _scan.RenderError is not null || _scan.Raster is null || _scan.RenderedPage != Session.Project.PdfPage || _scan.Identity is null ? UiText.WaitForTheSelectedPDFPageToRenderSuccessfully : null;
 
     private PdfReferenceRegion? DisplayedPdfRegion => Session.Project.PdfRegions.LastOrDefault( region =>
@@ -274,6 +274,7 @@ public sealed partial class StudioWindow
         State.PdfView.NightColors = !State.PdfView.NightColors;
         Session.Touch();
         UpdatePdfAppearanceControls();
+        _livePdfContinuous?.RenderAgain();
         await RenderLivePdfAsync();
         GlobalStatus.Text = State.PdfView.NightColors ? UiText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged : UiText.PDFOriginalColorsRestoredOriginalPDFUnchanged;
     }

@@ -163,6 +163,7 @@ internal static class StudioCommandCatalog
         new( "pdf-next", UiText.NextPDFPage, UiText.PDF, Icon: "next" ),
         new( "pdf-fit", UiText.FitPDFWidth, UiText.PDF, Icon: "fit-width" ),
         new( "pdf-fit-page", UiText.FitPDFPage, UiText.PDF, Icon: "pages" ),
+        new( "pdf-continuous", UiText.ContinuousPdfView, UiText.PDF, Icon: "continuous" ),
         new( "pdf-zoom-in", UiText.ZoomInPDF, UiText.PDF, Icon: "zoom-in" ),
         new( "pdf-zoom-out", UiText.ZoomOutPDF, UiText.PDF, Icon: "zoom-out" ),
         new( "pdf-retry", UiText.RenderThisPDFPageAgain, UiText.PDF, Icon: "redo" ),

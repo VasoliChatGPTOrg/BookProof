@@ -47,6 +47,14 @@ anchored comparison, so running headers, page numbers, OCR errors and other
 paragraph or file splits do not prevent a match. A page needs eight matched words
 to be located; an unmatched passage is reported instead of guessed.
 
+The PDF toolbar switches between one page at a time and a continuous column of
+every page. The column sizes each page from the PDF before rendering, renders only
+pages near the viewport and releases distant ones; the page under the upper
+quarter of the viewport is the shown page, so scrolling the column leads locked
+synchronization and page navigation moves the column. Zoom, fit, night colors and
+the reading position carry over between the views; reference rectangles are drawn
+in the single-page view.
+
 The selected Changes item links Code/Design ranges, Correction, Inspector and the
 calibrated PDF page, honoring Manual/Locked groups. Queries, file grouping and
 review filters define the visible queue; Alt+Up/Down moves within it. Unapplied

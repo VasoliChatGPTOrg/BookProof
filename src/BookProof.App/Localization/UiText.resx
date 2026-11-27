@@ -3035,6 +3035,18 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="PdfTextUnreadable" xml:space="preserve">
     <value>The PDF text layer could not be read; the scan synchronizes only by calibrated page markers.</value>
   </data>
+  <data name="ContinuousPdfView" xml:space="preserve">
+    <value>Continuous PDF view</value>
+  </data>
+  <data name="PdfContinuousShown" xml:space="preserve">
+    <value>PDF pages are shown in one continuous column.</value>
+  </data>
+  <data name="PdfSinglePageShown" xml:space="preserve">
+    <value>The PDF is shown one page at a time.</value>
+  </data>
+  <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
+    <value>Switch the PDF to the single-page view to set or clear a reference rectangle.</value>
+  </data>
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: invalid Code draft retained</value>
   </data>

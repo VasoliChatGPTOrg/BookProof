@@ -3035,6 +3035,18 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="PdfTextUnreadable" xml:space="preserve">
     <value>Tekstualni sloj PDF-a nije mogao da se pročita; sken se sinhronizuje samo preko kalibrisanih oznaka strana.</value>
   </data>
+  <data name="ContinuousPdfView" xml:space="preserve">
+    <value>Kontinuirani prikaz PDF-a</value>
+  </data>
+  <data name="PdfContinuousShown" xml:space="preserve">
+    <value>Strane PDF-a su prikazane u jednoj neprekidnoj koloni.</value>
+  </data>
+  <data name="PdfSinglePageShown" xml:space="preserve">
+    <value>PDF je prikazan stranu po stranu.</value>
+  </data>
+  <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
+    <value>Prebacite PDF na prikaz jedne strane da biste postavili ili uklonili referentni pravougaonik.</value>
+  </data>
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: neispravan nacrt Koda je zadržan</value>
   </data>

@@ -75,6 +75,9 @@ public sealed class PdfViewState
     public static double NormalizeZoom( double zoom ) => double.IsFinite( zoom ) ? Math.Clamp( zoom, MinimumZoom, MaximumZoom ) : DefaultZoom;
 
     public bool NightColors { get; set; }
+
+    /// <summary>Shows every page in one scrolling column instead of one page at a time.</summary>
+    public bool Continuous { get; set; }
     public double Zoom { get; set; } = DefaultZoom;
     public bool FitWidth { get; set; } = true;
     public bool FitPage { get; set; }

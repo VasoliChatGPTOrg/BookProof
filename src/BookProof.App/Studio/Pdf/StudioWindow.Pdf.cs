@@ -37,6 +37,7 @@ public sealed partial class StudioWindow
         }
 
         var ( count, identity ) = prepared ?? await _files.PreparePdfAsync( bytes, default );
+        var pageSizes = await Task.Run( () => PdfPageSizes( bytes ) );
         if ( _pdfRetired )
             return;
         var replaced = !Session.Project.PdfContent.IsDefault && !preserveMapping;
@@ -47,7 +48,7 @@ public sealed partial class StudioWindow
 
         _pdfDisplayOperation.Cancel();
         PdfRenderer.Bind( bytes );
-        _scan.Bind( count, identity, sourcePath );
+        _scan.Bind( count, identity, sourcePath, pageSizes );
         ReadPdfText( bytes );
         if ( !preserveMapping )
         {
@@ -85,7 +86,8 @@ public sealed partial class StudioWindow
             RowDefinitions = new( "Auto,*" )
         };
         grid.Children.Add( LivePdfToolbar() );
-        Place( grid, LivePdfViewport( LivePdfImage() ), 1 );
+        var continuous = State.PdfView.Continuous && _scan.PageCount > 0 && _scan.PageSizes.Count == _scan.PageCount;
+        Place( grid, continuous ? LivePdfContinuous() : LivePdfViewport( LivePdfImage() ), 1 );
         Place( grid, LivePdfRenderStatus(), 1 );
         UpdatePdfRenderStatus();
         var pane = SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, Session.Project.PdfName ?? UiText.PDF, grid, role: UiText.ReadOnly );
@@ -126,6 +128,7 @@ public sealed partial class StudioWindow
             PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ),
             PdfIconButton( "pdf-fit", UiText.FitWidth, "fit-width" ),
             PdfIconButton( "pdf-fit-page", UiText.FitPDFPage, "pages" ),
+            PdfIconButton( "pdf-continuous", UiText.ContinuousPdfView, "continuous" ),
             PdfIconButton( "pdf-zoom-out", UiText.ZoomOutPDF, "zoom-out" ),
             PdfIconButton( "pdf-zoom-in", UiText.ZoomInPDF, "zoom-in" ),
             _livePdfZoomLabel
@@ -284,6 +287,12 @@ public sealed partial class StudioWindow
         if ( bytes.IsDefault || _scan.PageCount == 0 )
             return;
         var page = Math.Clamp( Session.Project.PdfPage, 1, _scan.PageCount );
+        if ( _livePdfContinuous is { } continuous )
+        {
+            ShowShownPageContinuously( continuous, page );
+            return;
+        }
+
         using var display = _pdfDisplayOperation.Begin();
         using var report = Work.Begin( WorkKind.RenderingPdf, UiText.WorkRenderingPdf, _pdfDisplayOperation.Cancel );
         bool Current() => display.IsCurrent && !_pdfRetired && bytes == Session.Project.PdfContent;
@@ -411,6 +420,12 @@ public sealed partial class StudioWindow
 
     private void ApplyLivePdfZoom()
     {
+        if ( _livePdfContinuous is { } continuous )
+        {
+            ApplyContinuousPdfZoom( continuous );
+            return;
+        }
+
         if ( _livePdfImage is null || _scan.Raster is null )
             return;
         var view = State.PdfView;
@@ -499,6 +514,7 @@ public sealed partial class StudioWindow
 
     private void UpdateLivePdfControls()
     {
+        UpdatePdfContinuousControls();
         _settingPdfAlignment = true;
         try
         {
@@ -612,6 +628,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "pdf-clear-region", () => EditPdfRegionAsync( true ), PdfRegionUnavailable );
         _commandRouter.Register( "pdf-retry", () => RenderLivePdfAsync(), PdfUnavailable );
         _commandRouter.Register( "pdf-night-colors", TogglePdfNightColorsAsync, PdfUnavailable );
+        _commandRouter.Register( "pdf-continuous", TogglePdfContinuousAsync, PdfUnavailable );
         _commandRouter.Register( [ "pdf-fit", "pdf-fit-page" ], FitLivePdf, _ => PdfUnavailable() );
         _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
             id => SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, id == "pdf-zoom-in" ) ), _ => PdfUnavailable() );
