@@ -53,7 +53,7 @@ public static class BookStyles
     private const string UserStyleIdPrefix = "user-";
     private const string ManagedClassPrefix = "bp-";
     private const int MaximumIdentifierLength = 150;
-    private const int MaximumNameLength = 100;
+    public const int MaximumNameLength = 100;
     private const string ManagedStylesheetStem = "Styles/bookproof";
     /// <summary>Identity of the transient style used only to validate one imported declaration.</summary>
     private const string ImportProbeId = "import";
@@ -229,22 +229,9 @@ public static class BookStyles
 
     internal static string SaveCatalog( Book book, IEnumerable<NamedStyle> requested )
     {
-        if ( !book.IsEpub )
-        {
-            throw new BookOperationRefusedException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
-        }
-
-        var managed = ReadManaged( book );
-        var styles = requested.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
-        if ( styles.Select( s => s.Id ).Distinct( StringComparer.Ordinal ).Count() != styles.Count
-            || styles.Select( s => s.ClassName ).Distinct( StringComparer.Ordinal ).Count() != styles.Count )
-        {
-            throw new InvalidDataException( ErrorText.AnotherNamedStyleAlreadyOwnsThisClass );
-        }
-
-        var path = managed.Path ?? NewPath( book );
-        book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( Serialize( styles ) ) ];
-        BookAssets.Register( book, path, EpubFormat.Css, "bookproof-styles" );
+        var definition = PrepareCatalog( book, requested, preserveSelectors: false );
+        SaveDefinition( book, definition );
+        var path = definition.Path;
         foreach ( var document in book.AllDocuments )
         {
             if ( document.Dom.Head is not { } head )
@@ -266,6 +253,39 @@ public static class BookStyles
         return path;
     }
 
+    internal sealed record Definition( string Path, ImmutableArray<byte> Bytes );
+
+    internal static IReadOnlyList<NamedStyle> SavedCatalog( Book book ) => ReadManaged( book ).Styles.Select( Copy ).ToArray();
+
+    internal static Definition PrepareDefinition( Book book, NamedStyle requested )
+        => PrepareCatalog( book, SavedCatalog( book ).Where( style => style.Id != requested.Id ).Append( requested ), preserveSelectors: true );
+
+    internal static void SaveDefinition( Book book, Definition definition )
+    {
+        book.Resources[ definition.Path ] = definition.Bytes;
+        BookAssets.Register( book, definition.Path, EpubFormat.Css, "bookproof-styles" );
+    }
+
+    private static Definition PrepareCatalog( Book book, IEnumerable<NamedStyle> requested, bool preserveSelectors )
+    {
+        if ( !book.IsEpub )
+        {
+            throw new BookOperationRefusedException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
+        }
+
+        var managed = ReadManaged( book );
+        var styles = requested.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
+        if ( styles.Select( s => s.Id ).Distinct( StringComparer.Ordinal ).Count() != styles.Count
+            || styles.Select( s => s.ClassName ).Distinct( StringComparer.Ordinal ).Count() != styles.Count )
+        {
+            throw new InvalidDataException( ErrorText.AnotherNamedStyleAlreadyOwnsThisClass );
+        }
+
+        var path = managed.Path ?? NewPath( book );
+        var legacy = preserveSelectors && managed.Path is not null && Book.Decode( book.Resources[ managed.Path ] ).StartsWith( LegacyHeader, StringComparison.Ordinal );
+        return new( path, [ .. Encoding.UTF8.GetBytes( Serialize( styles, legacy ) ) ] );
+    }
+
     /// <summary>Owned named styles and default roles, excluding imported classes and direct formatting.</summary>
     internal static IReadOnlyList<NamedStyle> OwnedCatalog( Book book )
     {
@@ -285,7 +305,12 @@ public static class BookStyles
         {
             throw new BookOperationRefusedException( ErrorText.OnlyUnusedUserStylesCanBeDeleted );
         }
-        if ( book.AllDocuments.Any( document => document.Dom.QuerySelectorAll( "." + NamedStyle.CssIdentifier( style.ClassName ) ).Length > 0 ) )
+        var references = book.ClassReferences( default );
+        if ( !references.UncertainResources.IsEmpty )
+        {
+            throw new BookOperationRefusedException( ErrorText.StyleUsageCannotBeVerified );
+        }
+        if ( references.Counts.ContainsKey( style.ClassName ) )
         {
             throw new BookOperationRefusedException( ErrorText.StyleIsStillUsed );
         }
@@ -300,12 +325,7 @@ public static class BookStyles
     {
         var document = book.FindDocument( path ) ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
         var blocks = DesignDocument.GetBlocks( document.Dom );
-        int[] selected = [ .. indices ];
-        if ( selected.Length == 0 || selected.Any( index => index < 0 || index >= blocks.Count ) )
-        {
-            throw new InvalidDataException( ErrorText.TheSelectedParagraphNoLongerExists );
-        }
-        return ( document, [ .. selected.Distinct().Select( index => blocks[ index ] ) ] );
+        return ( document, DesignDocument.RequireBlocks( blocks, indices ) );
     }
 
     /// <summary>Gives the selected paragraphs another paragraph tag, keeping their attributes, classes and content.</summary>

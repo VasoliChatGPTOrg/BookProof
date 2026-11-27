@@ -42,6 +42,7 @@ internal sealed class OperationTimingOptions
     private const int MaximumDelayMilliseconds = 60_000;
 
     public int DraftPreviewMilliseconds { get; init; }
+    public int StyleOptimizationMilliseconds { get; init; }
     public int FindMilliseconds { get; init; }
     public int PositionMilliseconds { get; init; }
     public int ChangeNavigationMilliseconds { get; init; }
@@ -57,7 +58,7 @@ internal sealed class OperationTimingOptions
 
     internal bool IsValid => new[]
     {
-        DraftPreviewMilliseconds, FindMilliseconds, PositionMilliseconds, ChangeNavigationMilliseconds, SynchronizationMilliseconds, SourceAnalysisMilliseconds
+        DraftPreviewMilliseconds, StyleOptimizationMilliseconds, FindMilliseconds, PositionMilliseconds, ChangeNavigationMilliseconds, SynchronizationMilliseconds, SourceAnalysisMilliseconds
     }
         .All( value => value is >= 0 and <= MaximumDelayMilliseconds ) && DockScreenPollMilliseconds is > 0 and <= MaximumDelayMilliseconds
         && RecoveryMilliseconds is > 0 and <= MaximumDelayMilliseconds && DoubleShiftMilliseconds is > 0 and <= MaximumDelayMilliseconds;

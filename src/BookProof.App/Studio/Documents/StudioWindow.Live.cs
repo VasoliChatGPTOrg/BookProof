@@ -385,13 +385,18 @@ public sealed partial class StudioWindow
             if ( source.Text == buffer.Draft )
                 return;
             var selection = SourceSelection.Capture( source );
-            var anchor = selection.Anchor;
-            var caret = selection.Active;
+            var transformation = buffer.CurrentTransformation is { } mapping && mapping.Before == source.Text ? mapping : null;
+            var anchor = transformation?.MapOffset( selection.Anchor ) ?? selection.Anchor;
+            var caret = transformation?.MapOffset( selection.Active ) ?? selection.Active;
             syncing = true;
             try
             {
                 source.Text = buffer.Draft;
                 new SourceSelection( Math.Min( anchor, source.Text.Length ), Math.Min( caret, source.Text.Length ) ).Restore( source );
+                if ( transformation is not null )
+                {
+                    RestoreCodeViewport( buffer.Side, transformation.MapReading( state.CodeReading ) );
+                }
             }
             finally
             {

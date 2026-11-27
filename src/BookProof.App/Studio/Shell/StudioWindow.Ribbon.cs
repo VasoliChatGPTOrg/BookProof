@@ -140,6 +140,7 @@ public sealed partial class StudioWindow
                 ( UiText.DuplicateStyle, DuplicateStyleCommand ),
                 ( UiText.DeleteStyle, DeleteStyleCommand ),
                 ( UiText.UpdateStyleFromSelection, UpdateStyleCommand ),
+                ( UiText.OptimizeStyles, OptimizeStylesCommand ),
                 ( UiText.Stylesheet, "stylesheet" ) ) ),
         Group( UiText.BookThemes, Cmd( BookThemesCommand, UiText.BookThemes, "stylesheet" ) ) );
 

@@ -12,12 +12,13 @@ internal sealed class BookSnapshot
     private readonly ImmutableDictionary<string, ImmutableArray<byte>> _resources;
     private readonly ImmutableArray<MetadataItem> _metadata;
     private readonly string[] _warnings;
+    private readonly ClassReferenceIndex.Snapshot? _classReferences;
 
     internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
 
     internal IEnumerable<KeyValuePair<string, ImmutableArray<byte>>> StandaloneAssets => _epub ? [] : _resources.Where( entry => entry.Key != _main );
 
-    private BookSnapshot( Book book, ImmutableDictionary<string, ImmutableArray<byte>> resources )
+    private BookSnapshot( Book book, ImmutableDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
     {
         _name = book.Name;
         _sourcePath = book.SourcePath;
@@ -27,21 +28,12 @@ internal sealed class BookSnapshot
         _resources = resources;
         _metadata = book.Metadata;
         _warnings = book.ImportWarnings.ToArray();
+        _classReferences = book.CaptureClassReferences( resources, ct );
     }
 
     internal static BookSnapshot Capture( Book book, CancellationToken ct = default )
     {
-        ct.ThrowIfCancellationRequested();
-        var resources = book.Resources.Snapshot();
-        foreach ( var document in book.AllDocuments.Where( document => document.Dirty ) )
-        {
-            ct.ThrowIfCancellationRequested();
-            if ( resources.ContainsKey( document.Path ) )
-            {
-                resources = resources.SetItem( document.Path, document.SerializeUtf8() );
-            }
-        }
-        return new( book, resources );
+        return new( book, book.CaptureSourceResources( ct ), ct );
     }
 
     internal Task<byte[]> ExportAsync( CancellationToken ct = default ) => Task.Run( async () =>
@@ -79,6 +71,7 @@ internal sealed class BookSnapshot
             book.ReplaceMetadata( _metadata );
         }
         book.RestoreImportWarnings( _warnings );
+        book.RestoreClassReferences( _classReferences );
         return book;
     }
 }

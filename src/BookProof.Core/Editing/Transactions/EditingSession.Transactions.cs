@@ -2,6 +2,8 @@ namespace BookProof.Core;
 
 public sealed partial class EditingSession
 {
+    private sealed record RevisionEdit( Book Book, ImmutableArray<SourceFileTransformation> Transformations );
+
     private void RequireRevisionContent( SourceBuffer buffer )
     {
         if ( !Buffers.Contains( buffer ) || buffer.Side != BookSide.Revision || buffer.ReadOnly || Project.After?.FindDocument( buffer.Path ) is null )
@@ -21,13 +23,13 @@ public sealed partial class EditingSession
             return book;
         }, staleMessage, ct );
 
-    private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
+    private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
+        => RevisionTransactionAsync( async ( book, token ) => new RevisionEdit( await edit( book, token ).ConfigureAwait( false ), [] ), staleMessage, ct );
+
+    private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<RevisionEdit>> edit, string staleMessage, CancellationToken ct )
     {
         var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
-        if ( DraftPolicy.RevisionChangeBlocked( Buffers ) is { } blocked )
-        {
-            throw new BookOperationRefusedException( blocked );
-        }
+        var drafts = CaptureRevisionDrafts( after );
 
         var version = ChangeVersion;
         var revision = BookRevision.Capture( after );
@@ -36,36 +38,26 @@ public sealed partial class EditingSession
         var decisions = CaptureReviewDecisions( ct );
         var reviewInputs = decisions.Inputs;
         var modified = buffered.Where( b => b.Modified ).ToArray();
-        foreach ( var buffer in modified )
-        {
-            if ( after.GetResourceSource( buffer.Buffer.Path ) != buffer.Baseline )
-            {
-                throw new BookOperationRefusedException( DraftPolicy.Conflict( buffer.Buffer.Path ) );
-            }
-        }
         var profile = Project.Profile;
         var prepared = await Task.Run( async () =>
         {
-            var staged = await before.Book.RestoreAsync( ct ).ConfigureAwait( false );
-            if ( modified.Length > 0 )
-            {
-                // Pending drafts committed with a transaction follow the same integrity and profile rules as Apply.
-                var existing = EditConformance.Findings( staged, profile, ct );
-                staged = await staged.ApplyTextSourcesAsync( modified.Select( entry => new TextResourceEdit( entry.Buffer.Path, entry.Draft ) ), ct );
-                EditConformance.ThrowIfIntroduced( existing, staged, profile, ct );
-            }
+            var staged = await StageRevisionDraftsAsync( before.Book, drafts, profile, ct ).ConfigureAwait( false );
 
             // Valid drafts form a separate checkpoint so Undo retains preceding source edits.
             var draftDecisions = modified.Length == 0 ? null : await reviewInputs.PrepareAsync( staged, ct ).ConfigureAwait( false );
             var checkpoint = draftDecisions is null ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), [ .. draftDecisions.Reviewed ] );
-            staged = await edit( staged, ct ).ConfigureAwait( false );
+            var sourceInputs = staged.CaptureSourceResources( ct );
+            var edited = await edit( staged, ct ).ConfigureAwait( false );
+            staged = edited.Book;
+            var transformations = edited.Transformations.AddRange( SourceOffsetMapping.MetadataChanges( sourceInputs, staged, ct )
+                .Where( file => !edited.Transformations.Any( existing => existing.Path == file.Path ) ) );
             foreach ( var document in staged.AllDocuments.Where( d => d.Dirty ) )
             {
                 SourceBuffer.ValidateXhtml( document.Serialize() );
             }
 
             var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
-            return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ), Checkpoint: checkpoint );
+            return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ), Checkpoint: checkpoint, Transformations: transformations );
         },
             ct );
         ct.ThrowIfCancellationRequested();
@@ -86,8 +78,9 @@ public sealed partial class EditingSession
         {
             foreach ( var buffer in modified )
             {
-                buffer.Buffer.Accept( prepared.Revision.Book.GetResourceSource( buffer.Buffer.Path ) );
+                buffer.Buffer.Accept( prepared.Revision.Book.GetResourceSource( buffer.Buffer.Path ), prepared.Transformations.FirstOrDefault( file => file.Path == buffer.Buffer.Path ) );
             }
-        } );
+        },
+            prepared.Transformations );
     }
 }

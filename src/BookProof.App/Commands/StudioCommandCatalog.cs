@@ -141,6 +141,7 @@ internal static class StudioCommandCatalog
         new( "duplicate-style", UiText.DuplicateStyle, UiText.Styles, Icon: "copy" ),
         new( "delete-style", UiText.DeleteStyle, UiText.Styles, Icon: "close" ),
         new( "book-themes", UiText.BookThemes, UiText.Styles, Icon: "stylesheet" ),
+        new( "optimize-styles", UiText.OptimizeStyles, UiText.Styles, Icon: "stylesheet" ),
         new( "stylesheet", UiText.OpenStylesheetSource, UiText.EPUB, Icon: "stylesheet" ),
         new( "focus-changes", UiText.ChangesPanel, UiText.Panels ),
         new( "focus-book", UiText.BookExplorerPanel, UiText.Panels, Icon: "outline" ),

@@ -237,6 +237,7 @@ public sealed partial class StudioWindow
         Closed += ( _, _ ) =>
         {
             _closed = true;
+            _runtime.StyleOptimizer.Reset();
             _inputReplacement.Dispose();
             _reviewRefresh.Dispose();
             _changeTypesWork.Dispose();
@@ -269,6 +270,13 @@ public sealed partial class StudioWindow
         catch ( Exception error )
         {
             ShowOperationFailure( error, CommandTitle( id ) );
+        }
+        finally
+        {
+            if ( !_closed && !_optimizingStyles && !_applyingDraftStyles )
+            {
+                BackgroundStyleTask = QueueDraftStylesAsync();
+            }
         }
     }
 

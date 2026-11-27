@@ -46,8 +46,7 @@ internal sealed partial class GuiSuite
             Check( Find<TextBlock>( studio, "StudioParagraphSpaceBefore" ).Text == "12px" && Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "justify", "The Inspector did not reflect the local paragraph values" );
             var changed = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
             Check( GuiListElement( changed, "b" ).Attribute( "class" )?.Value == "bp-body", "The local command changed another paragraph" );
-            Execute( studio, "undo" );
-            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && !studio.Session.CanUndo, "One Undo did not restore the paragraph transaction" );
+            UndoSingleStyleChange( studio, "book.xhtml", source );
             studio.CloseTestSession();
         } );
 

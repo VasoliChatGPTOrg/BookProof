@@ -8,6 +8,33 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+On 2026-11-27 this runner fast-forwarded main through `56704cc` and retained its #220
+work, resolving the DesignDocument overlap with #221's corrected source positions.
+#217 remains implemented at `df47678`; #220 adds background/local generated CSS
+normalization, exact scope previews and explicitly approved named-style suggestions,
+with fourteen Core and five GUI regressions. Static syntax, localization, formatting
+and clone checks are recorded with the implementation; GitHub execution is pending.
+This is implementation two of the current five-implementation batch. Do not inspect
+Actions until at least five implementations; then inspect only the latest run.
+Do not close either owned issue without its passing descendant test-job evidence.
+#216 is closed and #63/#215/#224 belong to `VasoliClaude`. Main also includes that
+runner's continuous PDF (#225) and smooth synchronization (#229). Check live issue
+ownership before selecting the next feature.
+
+The optimizer preserves author markup through lexical stages and a conservative
+computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
+Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an
+unnormalized captured candidate when a newer draft arrives, preserving its class
+definitions. CSS/OPF transformations retain current native Code carets through the
+buffer's synchronous mapping event, and map stored readings through the session.
+
+Against `56704cc`, application syntax tokens grow from 404,708 to 423,270;
+nonblank lines from 54,541 to 56,665, density 7.4203 to 7.4697 and p95 stays 25.
+Tests grow from 280,247 to 286,347 tokens and 26,781 to 27,356 nonblank lines;
+density is 10.4644 to 10.4674 and p95 stays 32. The feature grows overall.
+Clone checks retain four source regions / 206 tokens and 578 test regions /
+35,099 tokens, with no new allowed clones. No local build or suite ran.
+
 The user resumed the feature loop. #217 is assigned to `VasoliChatGPT`: compact
 Home, 210-DIP family choice, a dedicated Styles gallery/management menu and
 explicit book theme sets. Five new Core and four GUI regressions cover identity,

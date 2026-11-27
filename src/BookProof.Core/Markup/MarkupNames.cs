@@ -84,6 +84,7 @@ public static class MarkupAttributes
 {
     public const string Id = "id";
     public const string Class = "class";
+    public const string EventHandlerPrefix = "on";
     public const string Href = "href";
     public const string Src = "src";
     public const string Alt = "alt";

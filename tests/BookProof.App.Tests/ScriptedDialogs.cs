@@ -15,6 +15,8 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     internal Func<DocumentPresentation, double, Task<PresentationChoice?>>? Presentation { get; set; }
     internal Func<NamedStyle, Task<NamedStyle?>>? Style { get; set; }
     internal Func<BookThemeRequest, Task<BookThemeChange?>>? BookThemes { get; set; }
+    internal Func<bool, bool, Task<StyleOptimizationSettings?>>? StyleOptimizationOptions { get; set; }
+    internal Func<StyleOptimizationPreview, Task<StyleOptimizationChoice?>>? StyleOptimizationPreview { get; set; }
     internal Func<ParagraphFormatRequest, Task<ImmutableDictionary<string, string>?>>? ParagraphFormatting { get; set; }
     internal Func<StyleUpdatePreview, Task<ImmutableDictionary<string, string>?>>? StyleUpdate { get; set; }
     internal Func<PdfReferenceRegion, Task<PdfReferenceRegion?>>? PdfRegion { get; set; }
@@ -66,6 +68,12 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request )
         => BookThemes?.Invoke( request ) ?? _native.BookThemesAsync( owner, request );
+
+    public Task<StyleOptimizationSettings?> StyleOptimizationOptionsAsync( Window owner, bool currentAvailable, bool selectionAvailable )
+        => StyleOptimizationOptions?.Invoke( currentAvailable, selectionAvailable ) ?? _native.StyleOptimizationOptionsAsync( owner, currentAvailable, selectionAvailable );
+
+    public Task<StyleOptimizationChoice?> StyleOptimizationPreviewAsync( Window owner, StyleOptimizationPreview preview )
+        => StyleOptimizationPreview?.Invoke( preview ) ?? _native.StyleOptimizationPreviewAsync( owner, preview );
 
     public Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request )
         => ParagraphFormatting?.Invoke( request ) ?? _native.ParagraphFormattingAsync( owner, request );

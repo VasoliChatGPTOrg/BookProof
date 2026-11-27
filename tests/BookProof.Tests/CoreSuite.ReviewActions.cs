@@ -157,8 +157,7 @@ internal sealed partial class CoreSuite
             var ( session, comparison ) = await ReviewFixture();
             var change = comparison.Changes.Single();
             var revisionSource = session.Project.After!.GetDocumentSource( "chapter.xhtml" );
-            var buffer = session.Open( BookSide.Revision, "chapter.xhtml" );
-            session.UpdateDraft( buffer, buffer.Draft.Replace( "omega</p>", "omega</p><p>Draft paragraph</p>", StringComparison.Ordinal ) );
+            var buffer = ReplaceRevisionDraftText( session, "chapter.xhtml", "omega</p>", "omega</p><p>Draft paragraph</p>" );
             Check( session.DescribeHistory( null, false ).Scope == HistoryScope.PendingDrafts
                 && DraftPolicy.HistoryBlocked( session.Buffers ) == ErrorText.Format( ErrorText.ApplyOrDiscardTheDraftsOfBeforeUndoRedo, "chapter.xhtml" ),
                 "Pending drafts did not hold Undo with the files named" );

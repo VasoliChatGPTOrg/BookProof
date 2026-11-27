@@ -2,7 +2,7 @@ namespace BookProof.App.Status;
 
 internal enum WorkKind
 {
-    Opening, Refreshing, Validating, RenderingPdf, Searching
+    Opening, Refreshing, Validating, RenderingPdf, Searching, OptimizingStyles
 }
 
 /// <summary>A long operation the status bar reports, with what cancels it.</summary>

@@ -37,6 +37,10 @@ internal interface IStudioDialogs
 
     Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request );
 
+    Task<StyleOptimizationSettings?> StyleOptimizationOptionsAsync( Window owner, bool currentAvailable, bool selectionAvailable );
+
+    Task<StyleOptimizationChoice?> StyleOptimizationPreviewAsync( Window owner, StyleOptimizationPreview preview );
+
     Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request );
 
     Task<ImmutableDictionary<string, string>?> StyleUpdateAsync( Window owner, StyleUpdatePreview preview );

@@ -21,6 +21,7 @@ public sealed partial class EditingSession
             .ToArray();
         if ( modified.Length == 0 )
             return;
+        var buffered = Buffers.Select( buffer => ( Buffer: buffer, Revision: buffer.Revision ) ).ToArray();
         var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var revision = BookRevision.Capture( after );
         var snapshot = Capture( after, ct );
@@ -28,6 +29,7 @@ public sealed partial class EditingSession
         var reviewInputs = decisions.Inputs;
         var inputs = modified.Select( entry =>
             ( Path: entry.Buffer.Path, entry.Draft, MatchesBaseline: after.Resources.ContainsKey( entry.Buffer.Path ) && after.GetResourceSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
+        ImmutableArray<DraftStyleInput> styleInputs = [ .. modified.Select( entry => new DraftStyleInput( entry.Buffer.Path, entry.Baseline, entry.Draft ) ) ];
         var profile = Project.Profile;
         var staged = await Task.Run( async () =>
         {
@@ -45,7 +47,14 @@ public sealed partial class EditingSession
             var existing = EditConformance.Findings( book, profile, ct );
             var applied = await book.ApplyTextSourcesAsync( inputs.Select( input => new TextResourceEdit( input.Path, input.Draft ) ), ct ).ConfigureAwait( false );
             EditConformance.ThrowIfIntroduced( existing, applied, profile, ct );
-            return await reviewInputs.PrepareAsync( applied, ct ).ConfigureAwait( false );
+            var raw = await reviewInputs.PrepareAsync( applied, ct ).ConfigureAwait( false );
+            var normalized = await DraftStyleNormalization.PrepareAsync( applied, styleInputs, profile, ct ).ConfigureAwait( false );
+            if ( !normalized.Transformations.IsEmpty )
+            {
+                EditConformance.ThrowIfIntroduced( existing, normalized.Book, profile, ct );
+            }
+            var prepared = normalized.Transformations.IsEmpty ? raw : await reviewInputs.PrepareAsync( normalized.Book, ct ).ConfigureAwait( false );
+            return ( Raw: raw, Normalized: prepared, normalized.Transformations );
         },
             ct ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding );
 
@@ -55,22 +64,30 @@ public sealed partial class EditingSession
             throw new BookOperationRefusedException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
         }
 
+        // A newer draft still commits the original captured sources, with their original rules intact.
+        // Optional cleanup is adopted only when every captured buffer remains current.
+        var current = buffered.Length == Buffers.Count && buffered.All( entry => entry.Buffer.Revision == entry.Revision );
+        var committed = current ? staged.Normalized : staged.Raw;
+        ImmutableArray<SourceFileTransformation> transformations = current ? staged.Transformations : [];
         CommitRevision( snapshot,
-            staged,
+            committed,
             () =>
         {
             foreach ( var buffer in modified )
             {
-                buffer.Buffer.CommitBaseline( staged.Book.GetResourceSource( buffer.Buffer.Path ), buffer.Revision );
+                buffer.Buffer.CommitBaseline( committed.Book.GetResourceSource( buffer.Buffer.Path ), buffer.Revision,
+                    transformations.FirstOrDefault( file => file.Path == buffer.Buffer.Path ) );
             }
-        } );
+        },
+            transformations );
     }
 
     public Task ReplaceChangeAsync( Comparison comparison, TextChange change, string replacement, CancellationToken ct = default )
         => ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, replacement, ct );
 
     /// <summary>Adopts the staged content and its matching review decisions as one history transaction.</summary>
-    private void CommitRevision( Snapshot snapshot, PreparedRevision staged, Action? acceptCommittedBuffers = null )
+    private void CommitRevision( Snapshot snapshot, PreparedRevision staged, Action? acceptCommittedBuffers = null,
+        ImmutableArray<SourceFileTransformation> transformations = default )
     {
         _history.Push( snapshot );
         Project.ReplaceBook( BookSide.Revision, staged.Book );
@@ -81,10 +98,17 @@ public sealed partial class EditingSession
             AcceptBuffers( acceptCommittedBuffers );
         }
 
-        RefreshCleanBuffers();
+        RefreshCleanBuffers( transformations );
+        if ( !transformations.IsDefaultOrEmpty )
+        {
+            foreach ( var transformation in transformations )
+            {
+                transformation.MapView( Workspace.ViewFor( BookSide.Revision, transformation.Path ) );
+            }
+        }
     }
 
-    private void RefreshCleanBuffers()
+    private void RefreshCleanBuffers( ImmutableArray<SourceFileTransformation> transformations = default )
     {
         AcceptBuffers( () =>
         {
@@ -92,7 +116,8 @@ public sealed partial class EditingSession
             {
                 if ( Project.After?.FindResource( buffer.Path ) is { IsText: true } )
                 {
-                    buffer.Accept( Project.After.GetResourceSource( buffer.Path ) );
+                    buffer.Accept( Project.After.GetResourceSource( buffer.Path ), transformations.IsDefaultOrEmpty ? null
+                        : transformations.FirstOrDefault( file => file.Path == buffer.Path ) );
                 }
             }
         } );

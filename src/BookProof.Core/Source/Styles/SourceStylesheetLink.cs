@@ -7,7 +7,13 @@ internal static class SourceStylesheetLink
 {
     internal static SourceStructureResult EnsureLast( string path, SourceStructureResult source, string stylesheet, CancellationToken ct )
     {
-        var elements = SourceXml.Read( source.Text, ct ).ToArray();
+        var preview = Preview( path, source.Text, stylesheet, ct );
+        return new( preview.After, preview.MapOffset( source.Anchor ), preview.MapOffset( source.Active ) );
+    }
+
+    internal static SourceCleanupPreview Preview( string path, string source, string stylesheet, CancellationToken ct )
+    {
+        var elements = SourceXml.Read( source, ct ).ToArray();
         var head = elements.FirstOrDefault( element => element.Local == HtmlTags.Head && element.Namespace == XmlNamespaces.Xhtml && !element.Empty )
             ?? throw new InvalidDataException( ErrorText.Format( ErrorText.NeedsAnXHTMLHeadForItsStylesheetLink, path ) );
         var links = elements.Where( element => element.Start > head.Start && element.End <= head.End &&
@@ -16,16 +22,15 @@ internal static class SourceStylesheetLink
             ResolvesTo( path, element.Attribute( MarkupAttributes.Href, "" ), stylesheet ) ).ToArray();
         if ( links.Length == 1 && !elements.Any( element => element.Start > links[ 0 ].End && element.Start < head.CloseStart &&
             element.Local is HtmlTags.Link or HtmlTags.Style ) )
-            return source;
+            return SourceCleanupPreview.Apply( source, [], ct );
 
         var name = head.Name[ .. ( head.Name.IndexOf( ':' ) + 1 ) ] + HtmlTags.Link;
-        var link = links.FirstOrDefault() is { } existing ? source.Text[ existing.Start .. existing.End ] :
+        var link = links.FirstOrDefault() is { } existing ? source[ existing.Start .. existing.End ] :
             $"<{name} {MarkupAttributes.Rel}=\"{HtmlGrammar.StylesheetRelation}\" {MarkupAttributes.Type}=\"{EpubFormat.Css}\" {MarkupAttributes.Href}=\"{SecurityElement.Escape( SourceNavigation.Relative( path, stylesheet ) )}\"/>";
         var changes = links.Select( element => new SourceCleanupChange( element.Start, element.End - element.Start,
-            source.Text[ element.Start .. element.End ], "", ErrorText.DirectStylesheetLinkChange ) ).ToList();
+            source[ element.Start .. element.End ], "", ErrorText.DirectStylesheetLinkChange ) ).ToList();
         changes.Add( new( head.CloseStart, 0, "", link, ErrorText.DirectStylesheetLinkChange ) );
-        var preview = SourceCleanupPreview.Apply( source.Text, changes.OrderBy( change => change.Start ), ct );
-        return new( preview.After, preview.MapOffset( source.Anchor ), preview.MapOffset( source.Active ) );
+        return SourceCleanupPreview.Apply( source, changes, ct );
     }
 
     private static bool ResolvesTo( string document, string? href, string stylesheet )
