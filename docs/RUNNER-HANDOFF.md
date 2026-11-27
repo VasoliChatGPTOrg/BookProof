@@ -34,6 +34,16 @@ check live ownership before choosing another task. Main includes that runner's
 continuous PDF and smooth synchronization work. Never take or close another
 runner's issue.
 
+#230 is the fourth implementation: unusual-extension XML resources now enter
+the class-reference index when their UTF-16/UTF-32 opening bytes or big-endian
+UTF-32 BOM identify possible markup, including encoded leading whitespace.
+Uncertain decoding retains rules conservatively. One Core regression covers
+ten encoding/whitespace cases and exact resource bytes. Static parsing,
+formatting and clones pass; GitHub execution remains pending. Against
+`42f92e7`, application tokens 424,243 → 424,378, nonblank lines 56,766 → 56,772,
+density 7.4735 → 7.4751, p95 25; tests 286,347 → 286,575 tokens,
+27,356 → 27,385 lines, density 10.4674 → 10.4647, p95 32 → 31.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an

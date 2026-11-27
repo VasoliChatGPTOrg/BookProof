@@ -354,6 +354,36 @@ internal sealed partial class CoreSuite
                 "Optional cleanup dropped a newer draft or its required class definition" );
         } );
 
+        await Test( "Wide XML resources with unusual extensions keep generated rules and their exact bytes",
+            async () =>
+        {
+            Encoding[] encodings =
+            [
+                new UnicodeEncoding( true, false, true ),
+                new UnicodeEncoding( false, false, true ),
+                new UTF32Encoding( true, false, true ),
+                new UTF32Encoding( false, false, true ),
+                new UTF32Encoding( true, true, true )
+            ];
+            foreach ( var encoding in encodings )
+            {
+                foreach ( var leading in new[] { "", " \n\t" } )
+                {
+                    var session = await OptimizationFixture( $"<p><span class='{OptimizationClasses( 2 )}'>word</span></p>",
+                        [ OptimizationProperties(), OptimizationProperties() ] );
+                    var bytes = encoding.GetPreamble().Concat( encoding.GetBytes( leading +
+                        $"<svg xmlns='http://www.w3.org/2000/svg'><text class='{OptimizationClass( 2 )}'>Čć Ћ</text></svg>" ) ).ToImmutableArray();
+                    const string path = "foreign-markup.data";
+                    session.Project.After!.Resources[ path ] = bytes;
+                    var preview = await OptimizationPreview( session );
+                    await session.ApplyStyleOptimizationAsync( preview );
+                    Check( OptimizationRuleCount( session.Project.After! ) == 2
+                        && session.Project.After!.Resources[ path ].SequenceEqual( bytes ),
+                        "Optimization collected a wide XML reference or changed the foreign resource" );
+                }
+            }
+        } );
+
         await Test( "Class liveness retains foreign SVG references and history invalidates cached counts after a copied resource is removed",
             async () =>
         {

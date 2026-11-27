@@ -76,8 +76,16 @@ internal sealed class ClassReferenceIndex
         }
         return prefix.TrimStart( " \t\r\n"u8 ).StartsWith( "<"u8 )
             || prefix.StartsWith( Encoding.Unicode.Preamble ) || prefix.StartsWith( Encoding.BigEndianUnicode.Preamble )
-            || prefix.StartsWith( Encoding.UTF32.Preamble );
+            || prefix.StartsWith( Encoding.UTF32.Preamble ) || WideXmlPrefix( prefix );
     }
+
+    // An unknown wide-encoded XML resource must enter the index even if decoding later makes its references uncertain.
+    private static bool WideXmlPrefix( ReadOnlySpan<byte> source ) => source.StartsWith( [ 0, 0, 0xfe, 0xff ] )
+        || source.Length >= 4 && ( source[ 0 ] == 0 && XmlOpeningByte( source[ 1 ] )
+            || source[ 1 ] == 0 && XmlOpeningByte( source[ 0 ] )
+            || source[ 0 ] == 0 && source[ 1 ] == 0 && source[ 2 ] == 0 && XmlOpeningByte( source[ 3 ] ) );
+
+    private static bool XmlOpeningByte( byte value ) => value is ( byte ) '<' or ( byte ) ' ' or ( byte ) '\t' or ( byte ) '\r' or ( byte ) '\n';
 
     private static Entry Read( ImmutableArray<byte> source, CancellationToken ct )
     {
