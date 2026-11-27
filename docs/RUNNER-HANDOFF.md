@@ -45,9 +45,13 @@ long operations; `LargeBookBudgets`/`LargeWorkBudgets` hold the large-input budg
 Source `fff10b4361dd9561597ef86304892f0c85d16727` passed the Release build, formatting,
 Core, GUI, packaging, CI policy and clone checks in
 [run 468](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45842841375/job/139989295993)
-(locally at the same commit: Core 294/294, GUI 431/431). Its Linux and macOS packages reached the
-draft release; the three Windows desktop jobs waited for the Windows runner, so delivery is not
-yet recorded. `VasoliClaude` closed these issues with that test job:
+(locally at the same commit: Core 294/294, GUI 431/431). Its Windows desktop jobs never ran
+because the Windows guest went offline. Delivery is recorded for descendant `84caf32`:
+[run 472](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45913807881) passed its
+test job, built the Windows packages on `BP-WIN-RUNNER` (both standalone x64/x86 EXEs passed
+`--verify-distribution`) and published all seven packages and four archive checksums as
+[BookProof 0.3.0.472](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.472).
+`VasoliClaude` closed these issues with the run 468 test job:
 
 | Issue | Result | Implementation |
 |---|---|---|
