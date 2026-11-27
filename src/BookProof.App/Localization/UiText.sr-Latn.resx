@@ -3029,6 +3029,12 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SyncPreparing" xml:space="preserve">
     <value>Priprema se sinhronizacija ovih knjiga…</value>
   </data>
+  <data name="SyncPdfTextUnmatched" xml:space="preserve">
+    <value>PDF: nijedna strana teksta skena ne odgovara ovom odlomku</value>
+  </data>
+  <data name="PdfTextUnreadable" xml:space="preserve">
+    <value>Tekstualni sloj PDF-a nije mogao da se pročita; sken se sinhronizuje samo preko kalibrisanih oznaka strana.</value>
+  </data>
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: neispravan nacrt Koda je zadržan</value>
   </data>

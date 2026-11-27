@@ -14,6 +14,15 @@ internal sealed partial class GuiSuite
 
     private const string KantCorpusVariable = "BOOKPROOF_KANT_CORPUS";
 
+    /// <summary>Words of at least this length identify a passage on a scan page; shorter ones occur on every page.</summary>
+    private const int KantCorpusWordLength = 6;
+
+    /// <summary>A passage is the synchronized block and the blocks after it, up to this many.</summary>
+    private const int KantCorpusPassageBlocks = 3;
+
+    /// <summary>The share of a synchronized passage's words that must occur on the scan page shown beside it.</summary>
+    private const double KantCorpusPageShare = .5;
+
     /// <summary>Loading and comparing the whole corpus takes longer than an ordinary GUI step may.</summary>
     private static readonly TimeSpan KantCorpusStepLimit = TimeSpan.FromMinutes( 3 );
 
@@ -64,6 +73,51 @@ internal sealed partial class GuiSuite
         PumpCorpus( () => studio.SynchronizationTask );
     }
 
+    /// <summary>Opens a corpus HTML as the Original and the final EPUB as the Revision, after checking every corpus file.</summary>
+    private ( StudioWindow Studio, Book Original, Book Revision ) OpenKantCorpus( string directory, string originalName )
+    {
+        foreach ( var ( name, sha256 ) in KantCorpus )
+        {
+            var actual = Convert.ToHexStringLower( SHA256.HashData( File.ReadAllBytes( Path.Combine( directory, name ) ) ) );
+            Check( actual == sha256, $"{name} is not the #215 corpus file: {actual}" );
+        }
+
+        var original = Task.Run( () => Book.LoadAsync( Path.Combine( directory, originalName ) ) ).GetAwaiter().GetResult();
+        var revision = Task.Run( () => Book.LoadAsync( Path.Combine( directory, KantCorpus[ 3 ].Name ) ) ).GetAwaiter().GetResult();
+        var studio = OpenStudio();
+        foreach ( var ( side, book ) in new[]
+        {
+            ( BookSide.Original, original ), ( BookSide.Revision, revision )
+        } )
+        {
+            var load = studio.LoadBookAsync( side, book );
+            PumpCorpus( () => load );
+        }
+
+        return ( studio, original, revision );
+    }
+
+    /// <summary>The share of a passage's longer words that occur on a scan page or the pages beside it.</summary>
+    private static double ScanPageShare( PdfTextLayer scan, int page, string passage )
+    {
+        var words = passage.Split( [ ' ', '\n', '\t', ',', '.', ';', ':' ], StringSplitOptions.RemoveEmptyEntries )
+            .Where( word => word.Length >= KantCorpusWordLength )
+            .Distinct()
+            .ToArray();
+        var nearby = string.Join( " ",
+            Enumerable.Range( page - 1, 3 ).Where( index => index >= 1 && index <= scan.Pages.Length ).Select( index => scan.Pages[ index - 1 ].Replace( "\u00AD\r\n", "" ) ) );
+        return words.Length == 0 ? 0 : words.Count( word => nearby.Contains( word, StringComparison.Ordinal ) ) / ( double ) words.Length;
+    }
+
+    /// <summary>The text of the Design block a book location names and the blocks after it, so a heading still has a passage of words.</summary>
+    private static string BlockText( Book book, DocumentLocation location )
+    {
+        using var model = new DesignDocument( book.GetDocumentSource( location.Path ), book, location.Path );
+        return location.BlockIndex is { } index
+            ? string.Join( " ", model.Blocks.Skip( index ).Take( KantCorpusPassageBlocks ).Select( block => block.TextContent ) )
+            : "";
+    }
+
     private void KantCorpusChecks()
     {
         var directory = Environment.GetEnvironmentVariable( KantCorpusVariable );
@@ -72,24 +126,7 @@ internal sealed partial class GuiSuite
         Test( "Kant corpus: the intermediate HTML and the final EPUB stay synchronized in both directions and Sync now aligns manual panes",
             () =>
         {
-            foreach ( var ( name, sha256 ) in KantCorpus )
-            {
-                var actual = Convert.ToHexStringLower( SHA256.HashData( File.ReadAllBytes( Path.Combine( directory, name ) ) ) );
-                Check( actual == sha256, $"{name} is not the #215 corpus file: {actual}" );
-            }
-
-            var original = Task.Run( () => Book.LoadAsync( Path.Combine( directory, KantCorpus[ 0 ].Name ) ) ).GetAwaiter().GetResult();
-            var revision = Task.Run( () => Book.LoadAsync( Path.Combine( directory, KantCorpus[ 3 ].Name ) ) ).GetAwaiter().GetResult();
-            var studio = OpenStudio();
-            foreach ( var ( side, book ) in new[]
-            {
-                ( BookSide.Original, original ), ( BookSide.Revision, revision )
-            } )
-            {
-                var load = studio.LoadBookAsync( side, book );
-                PumpCorpus( () => load );
-            }
-
+            var ( studio, _, revision ) = OpenKantCorpus( directory, KantCorpus[ 0 ].Name );
             Execute( studio, "mode-compare", "sync-books", "sync-locked" );
             Check( revision.Documents.Count == 18 && studio.State.ScopeFor( BookSide.Revision, revision ) == BookViewScope.EntireEpub,
                 "The final EPUB did not open as one continuous book of 18 spine documents" );
@@ -145,5 +182,42 @@ internal sealed partial class GuiSuite
             Check( Math.Abs( leader.Offset.Y - originalBefore ) > leader.Viewport.Height, $"Sync now did not align the intermediate HTML: {studio.GlobalStatus.Text}" );
             studio.CloseTestSession();
         } );
+
+        // The partially corrected HTML is broken from about its middle, so its scan alignment is checked before it.
+        foreach ( var ( name, shares ) in new[]
+        {
+            ( KantCorpus[ 0 ].Name, new[] { .3 } ), ( KantCorpus[ 1 ].Name, new[] { .3, .7 } )
+        } )
+        {
+            Test( $"Kant corpus: the scan and {name} follow each other by the scan's text layer",
+                () =>
+            {
+                var ( studio, original, _ ) = OpenKantCorpus( directory, name );
+                var pdf = File.ReadAllBytes( Path.Combine( directory, KantCorpus[ 2 ].Name ) );
+                var scan = PdfTextReader.Read( [ .. pdf ], default );
+                var load = studio.LoadLivePdfAsync( pdf, KantCorpus[ 2 ].Name );
+                PumpCorpus( () => load );
+                PumpCorpus( () => studio.PdfTextTask );
+                Execute( studio, "mode-compare", "three-way", "sync-pdf-original", "sync-locked" );
+                foreach ( var share in shares )
+                {
+                    ScrollCorpusPane( studio, BookSide.Original, share );
+                    var reading = studio.State.ViewFor( BookSide.Original, original.Documents[ 0 ].Path ).Reading!.Location;
+                    var page = studio.Session.Project.PdfPage;
+                    var found = ScanPageShare( scan, page, BlockText( original, reading ) );
+                    Console.WriteLine( $"  Kant corpus: {name} at {share:P0} → scan page {page}, {found:P0} of the passage's words" );
+                    Check( found >= KantCorpusPageShare, $"The scan page {page} does not show the passage at {share:P0} of {name}: {found:P0} · {studio.GlobalStatus.Text}" );
+                }
+
+                Execute( studio, "pdf-next", "pdf-next", "pdf-next" );
+                PumpCorpus( () => studio.SynchronizationTask );
+                var position = studio.State.ViewFor( BookSide.Original, original.Documents[ 0 ].Path ).Position!;
+                var shown = studio.Session.Project.PdfPage;
+                var followed = ScanPageShare( scan, shown, BlockText( original, position ) );
+                Console.WriteLine( $"  Kant corpus: scan page {shown} → {name} block {position.BlockIndex}, {followed:P0} of its words on the page" );
+                Check( followed >= KantCorpusPageShare, $"{name} did not follow scan page {shown}: block {position.BlockIndex}, {followed:P0} · {studio.GlobalStatus.Text}" );
+                studio.CloseTestSession();
+            } );
+        }
     }
 }

@@ -1,35 +1,42 @@
+using DiffPlex;
+
 namespace BookProof.Core;
 
-public static partial class ComparisonEngine
+/// <summary>A range of each of two token sequences that is diffed as one unit.</summary>
+internal readonly record struct TokenRegion( int Before, int BeforeCount, int After, int AfterCount )
 {
-    /// <summary>
-    /// Regions with up to this many tokens on both sides together are diffed exactly. A larger region is first divided at its
-    /// common anchors, so a book-length comparison with many differences takes seconds instead of a quadratic search.
-    /// </summary>
-    private const int ExactDiffMaximumTokens = 4000;
+    internal int Size => BeforeCount + AfterCount;
 
-    /// <summary>A token range of each projection that is diffed as one unit.</summary>
-    private readonly record struct TokenRegion( int Before, int BeforeCount, int After, int AfterCount )
-    {
-        internal int Size => BeforeCount + AfterCount;
-    }
+    internal static TokenRegion Whole( int beforeCount, int afterCount ) => new( 0, beforeCount, 0, afterCount );
+}
+
+/// <summary>
+/// Diffs two token sequences by their keys. Regions with up to <see cref="ExactDiffMaximumTokens"/> tokens on both sides together
+/// are diffed exactly. A larger region is first divided at its common anchors, so a book-length comparison with many differences
+/// takes seconds instead of a quadratic search.
+/// </summary>
+internal static class AnchoredTokenDiff
+{
+    internal const int ExactDiffMaximumTokens = 4000;
 
     /// <summary>
     /// The hunks of a token region in order. Regions above <see cref="ExactDiffMaximumTokens"/> are split at tokens that occur
     /// exactly once on each side, keeping the longest sequence of such tokens in the same order on both sides (the patience
     /// diff anchors); the parts between anchors are split again or diffed exactly. A region without anchors is diffed exactly.
     /// </summary>
-    private static List<TokenHunk> DiffTokens( TextProjection left, TextProjection right, TokenRegion region, CompareOptions options, CancellationToken ct )
+    /// <param name="exact">Diffs a region exactly; it receives regions with tokens on both sides.</param>
+    internal static List<TokenHunk> Hunks( IReadOnlyList<string> left, IReadOnlyList<string> right, TokenRegion region,
+        Func<TokenRegion, IEnumerable<TokenHunk>> exact, CancellationToken ct )
     {
         if ( region.Size <= ExactDiffMaximumTokens )
-            return DiffRegion( left, right, region.Before, region.BeforeCount, region.After, region.AfterCount, options, ct );
+            return [ .. exact( region ) ];
         var hunks = new List<TokenHunk>();
         var pending = new Stack<TokenRegion>();
         pending.Push( region );
         while ( pending.TryPop( out var next ) )
         {
             ct.ThrowIfCancellationRequested();
-            var trimmed = WithoutCommonEnds( left.Tokens, right.Tokens, next );
+            var trimmed = WithoutCommonEnds( left, right, next );
             if ( trimmed.Size == 0 )
                 continue;
             if ( trimmed.BeforeCount == 0 || trimmed.AfterCount == 0 )
@@ -38,10 +45,10 @@ public static partial class ComparisonEngine
                 continue;
             }
 
-            var anchors = trimmed.Size > ExactDiffMaximumTokens ? CommonOrderAnchors( left.Tokens, right.Tokens, trimmed, ct ) : [];
+            var anchors = trimmed.Size > ExactDiffMaximumTokens ? CommonOrderAnchors( left, right, trimmed, ct ) : [];
             if ( anchors.Count == 0 )
             {
-                hunks.AddRange( DiffRegion( left, right, trimmed.Before, trimmed.BeforeCount, trimmed.After, trimmed.AfterCount, options, ct ) );
+                hunks.AddRange( exact( trimmed ) );
                 continue;
             }
 
@@ -55,11 +62,42 @@ public static partial class ComparisonEngine
         return hunks;
     }
 
+    /// <summary>The exact (Myers) diff of a region of two key sequences, for keys without line breaks.</summary>
+    internal static IEnumerable<TokenHunk> ExactKeys( IReadOnlyList<string> left, IReadOnlyList<string> right, TokenRegion region )
+    {
+        if ( region.BeforeCount == 0 || region.AfterCount == 0 )
+            return region.Size == 0 ? [] : [ new( region.Before, region.BeforeCount, region.After, region.AfterCount ) ];
+        string Joined( IReadOnlyList<string> keys, int start, int count ) => string.Join( '\n', Enumerable.Range( start, count ).Select( index => keys[ index ] ) );
+        var diff = new Differ().CreateCustomDiffs( Joined( left, region.Before, region.BeforeCount ), Joined( right, region.After, region.AfterCount ), false, text => text.Split( '\n' ) );
+        return diff.DiffBlocks.Select( block => new TokenHunk( region.Before + block.DeleteStartA, block.DeleteCountA, region.After + block.InsertStartB, block.InsertCountB ) );
+    }
+
+    /// <summary>The token pairs that the hunks leave equal, as runs in order.</summary>
+    internal static IEnumerable<TokenMatchRun> MatchedRuns( IReadOnlyList<TokenHunk> hunks, int beforeCount )
+    {
+        var before = 0;
+        var after = 0;
+        foreach ( var hunk in hunks )
+        {
+            if ( hunk.BeforeIndex > before )
+            {
+                yield return new( before, after, hunk.BeforeIndex - before );
+            }
+            before = hunk.BeforeIndex + hunk.BeforeCount;
+            after = hunk.AfterIndex + hunk.AfterCount;
+        }
+
+        if ( before < beforeCount )
+        {
+            yield return new( before, after, beforeCount - before );
+        }
+    }
+
     /// <summary>The region without the tokens it starts and ends with on both sides.</summary>
-    private static TokenRegion WithoutCommonEnds( IReadOnlyList<TextToken> left, IReadOnlyList<TextToken> right, TokenRegion region )
+    private static TokenRegion WithoutCommonEnds( IReadOnlyList<string> left, IReadOnlyList<string> right, TokenRegion region )
     {
         var ( before, beforeCount, after, afterCount ) = region;
-        while ( beforeCount > 0 && afterCount > 0 && left[ before ].Key == right[ after ].Key )
+        while ( beforeCount > 0 && afterCount > 0 && left[ before ] == right[ after ] )
         {
             before ++;
             after ++;
@@ -67,7 +105,7 @@ public static partial class ComparisonEngine
             afterCount --;
         }
 
-        while ( beforeCount > 0 && afterCount > 0 && left[ before + beforeCount - 1 ].Key == right[ after + afterCount - 1 ].Key )
+        while ( beforeCount > 0 && afterCount > 0 && left[ before + beforeCount - 1 ] == right[ after + afterCount - 1 ] )
         {
             beforeCount --;
             afterCount --;
@@ -77,7 +115,7 @@ public static partial class ComparisonEngine
     }
 
     /// <summary>Token pairs that occur exactly once on each side of the region, the longest run of them in the same order on both sides.</summary>
-    private static List<( int Before, int After )> CommonOrderAnchors( IReadOnlyList<TextToken> left, IReadOnlyList<TextToken> right, TokenRegion region, CancellationToken ct )
+    private static List<( int Before, int After )> CommonOrderAnchors( IReadOnlyList<string> left, IReadOnlyList<string> right, TokenRegion region, CancellationToken ct )
     {
         var beforeOnce = SingleOccurrences( left, region.Before, region.BeforeCount, ct );
         var afterOnce = SingleOccurrences( right, region.After, region.AfterCount, ct );
@@ -89,14 +127,14 @@ public static partial class ComparisonEngine
     }
 
     /// <summary>The position of every token key that occurs exactly once in the range.</summary>
-    private static Dictionary<string, int> SingleOccurrences( IReadOnlyList<TextToken> tokens, int start, int count, CancellationToken ct )
+    private static Dictionary<string, int> SingleOccurrences( IReadOnlyList<string> keys, int start, int count, CancellationToken ct )
     {
         var positions = new Dictionary<string, int>( StringComparer.Ordinal );
         var repeated = new HashSet<string>( StringComparer.Ordinal );
         for ( var index = start; index < start + count; index ++ )
         {
             ct.ThrowIfCancellationRequested();
-            var key = tokens[ index ].Key;
+            var key = keys[ index ];
             if ( !repeated.Contains( key ) && !positions.TryAdd( key, index ) )
             {
                 positions.Remove( key );

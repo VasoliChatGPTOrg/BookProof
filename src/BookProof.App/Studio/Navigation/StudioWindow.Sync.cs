@@ -216,6 +216,7 @@ public sealed partial class StudioWindow
     private Task<NavigationMap>? _navigationMapBuild;
     private CancellationTokenSource? _navigationMapWork;
     private NavigationInput? _navigationBefore, _navigationAfter;
+    private PdfTextLayer? _navigationPdf;
     internal Task SynchronizationTask = Task.CompletedTask;
 
     private void CancelSynchronization()
@@ -307,13 +308,16 @@ public sealed partial class StudioWindow
         NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
         var before = Capture( BookSide.Original );
         var after = Capture( BookSide.Revision );
-        if ( _navigationMapBuild is { IsFaulted: false, IsCanceled: false } current && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter ) )
+        var pdf = _pdfText;
+        if ( _navigationMapBuild is { IsFaulted: false, IsCanceled: false } current && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter )
+            && ReferenceEquals( pdf, _navigationPdf ) )
             return current;
         RetireNavigationMap();
         var work = _navigationMapWork = new CancellationTokenSource();
         _navigationBefore = before;
         _navigationAfter = after;
-        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, work.Token ), work.Token );
+        _navigationPdf = pdf;
+        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, work.Token, pdf ), work.Token );
     }
 
     /// <summary>The navigation map build that synchronization currently waits for, if any.</summary>
@@ -340,6 +344,7 @@ public sealed partial class StudioWindow
         _navigationMapBuild = null;
         _navigationMapWork = null;
         _navigationBefore = _navigationAfter = null;
+        _navigationPdf = null;
     }
 
     private async Task SynchronizeAsync( bool manual, LatestOperation.Ticket operation )

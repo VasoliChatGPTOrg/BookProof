@@ -41,6 +41,9 @@ public sealed partial class NavigationMap : IDisposable
         public Dictionary<string, DesignDocument> Models { get; } = [];
         public TextProjection Projection { get; set; } = null!;
 
+        /// <summary>Where the pages of the scanned PDF's text layer fall in this book, when the PDF has text.</summary>
+        public PdfTextAlignment? PdfAlignment { get; set; }
+
         public Source( NavigationInput input, CancellationToken ct )
         {
             Book = new()
@@ -91,7 +94,8 @@ public sealed partial class NavigationMap : IDisposable
     public Comparison? Comparison { get; }
     public IReadOnlyList<PageMarker> OriginalPages { get; }
 
-    public NavigationMap( NavigationInput? before, NavigationInput? after, CancellationToken ct = default )
+    /// <param name="pdf">The scanned PDF's text layer; with text, each book is aligned to its physical pages by matched words.</param>
+    public NavigationMap( NavigationInput? before, NavigationInput? after, CancellationToken ct = default, PdfTextLayer? pdf = null )
     {
         try
         {
@@ -122,6 +126,13 @@ public sealed partial class NavigationMap : IDisposable
 
             // Notes can inherit page markers at another projection offset.
             OriginalPages = _before?.Projection.Pages.DistinctBy( page => ( page.Key, page.Order ) ).ToImmutableArray() ?? [];
+            if ( pdf is { HasText: true } )
+            {
+                foreach ( var source in new[] { _before, _after }.OfType<Source>() )
+                {
+                    source.PdfAlignment = PdfTextAlignment.Build( source.Projection, pdf, options, ct );
+                }
+            }
         }
         catch
         {
@@ -149,6 +160,17 @@ public sealed partial class NavigationMap : IDisposable
         var inherited = projected is null ? null : source.Projection.PageAt( projected.Value );
         return inherited is null ? null : new( inherited.Key, inherited.Label, inherited.Document, null );
     }
+
+    /// <summary>The physical PDF page whose text matches the location, when the PDF has a text layer aligned to this book.</summary>
+    public int? PdfPageAt( DocumentLocation location ) =>
+        For( location.Side )?.PdfAlignment is { } alignment && ProjectionOffset( location ) is { } offset ? alignment.PageAt( offset ) : null;
+
+    /// <summary>The book location where the text of a physical PDF page starts, when that page is located in the book.</summary>
+    public NavigationTarget? FromPdfPage( int page, BookSide side ) =>
+        For( side )?.PdfAlignment?.OffsetOf( page ) is { } offset ? LocationAt( side, offset ) : null;
+
+    /// <summary>Whether the PDF's text layer is aligned to the book on this side.</summary>
+    public bool HasPdfText( BookSide side ) => For( side )?.PdfAlignment is { LocatedPages: > 0 };
 
     public int? ProjectionOffset( DocumentLocation location )
     {

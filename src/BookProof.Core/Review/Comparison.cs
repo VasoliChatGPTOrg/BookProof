@@ -60,9 +60,19 @@ public static partial class ComparisonEngine
 
     private static Comparison CompareProjected( TextProjection left, TextProjection right, CompareOptions options, CancellationToken ct )
     {
-        var hunks = DiffTokens( left, right, new( 0, left.Tokens.Count, 0, right.Tokens.Count ), options, ct );
+        var hunks = DiffTokens( left, right, TokenRegion.Whole( left.Tokens.Count, right.Tokens.Count ), options, ct );
         return Build( left, right, options, hunks, left.Tokens.Count + right.Tokens.Count, ct );
     }
+
+    /// <summary>The hunks of a region of two projections, anchored when it is large and diffed exactly between anchors.</summary>
+    private static List<TokenHunk> DiffTokens( TextProjection left, TextProjection right, TokenRegion region, CompareOptions options, CancellationToken ct ) =>
+        AnchoredTokenDiff.Hunks( Keys( left ),
+            Keys( right ),
+            region,
+            part => DiffRegion( left, right, part.Before, part.BeforeCount, part.After, part.AfterCount, options, ct ),
+            ct );
+
+    private static string[] Keys( TextProjection projection ) => [ .. projection.Tokens.Select( token => token.Key ) ];
 
     private static List<TokenHunk> DiffRegion( TextProjection left, TextProjection right, int l, int lc, int r, int rc, CompareOptions options, CancellationToken ct )
     {

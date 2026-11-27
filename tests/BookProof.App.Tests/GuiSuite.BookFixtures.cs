@@ -68,6 +68,18 @@ internal sealed partial class GuiSuite
         return ( studio, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] );
     }
 
+    /// <summary>Shows a book source in a Code view, focuses its editor and puts the caret a few characters into a text.</summary>
+    private static AvaloniaEdit.TextEditor PlaceCodeCaret( StudioWindow studio, BookSide side, string path, string text, int into, string view = "view-code" )
+    {
+        studio.ActivateBookSource( side, path );
+        Execute( studio, view );
+        var code = studio.Views[ side ].Editors[ path ];
+        code.TextArea.Focus();
+        code.CaretOffset = code.Text.IndexOf( text, StringComparison.Ordinal ) + into;
+        Dispatcher.UIThread.RunJobs();
+        return code;
+    }
+
     /// <summary>The menu items of a command in every menu that offers it, such as the ribbon and divider synchronization menus.</summary>
     private static MenuItem[] CommandMenuItems( StudioWindow studio, string id ) =>
         studio.Commands[ id ].OfType<MenuItem>().ToArray() is { Length: > 0 } items ? items : throw new InvalidOperationException( "No menu offers " + id );

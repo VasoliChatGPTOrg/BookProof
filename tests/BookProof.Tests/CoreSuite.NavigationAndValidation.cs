@@ -3,6 +3,30 @@ internal sealed partial class CoreSuite
 {
     private async Task NavigationAndValidation()
     {
+        await Test( "Scan pages align to a book by their text despite headers, page numbers, OCR errors and hyphenated line breaks",
+            async () =>
+        {
+            string Sentence( int index ) => $"Sentence {index} reasons about judgement{index} and taste{index} with care.";
+            var html = "<html><body>" + string.Concat( Enumerable.Range( 0, 60 ).Select( index => $"<p>{Sentence( index )}</p>" ) ) + "</body></html>";
+            var book = await Book.LoadBytesAsync( "aligned.html", System.Text.Encoding.UTF8.GetBytes( html ) );
+            var options = new CompareOptions( Scope: TextScope.All );
+            var projection = TextProjection.Build( book, options );
+            // Six pages of ten sentences; each repeats a running header and ends with its page number. Page 2 breaks a word
+            // with a soft hyphen at a line end, page 4 has OCR errors, and page 6 is an unrelated insert.
+            string Page( int page ) => page == 6
+                ? "Plate: an engraving without any of the book's words."
+                : "Critique of Judgement\n" + string.Join( "\n", Enumerable.Range( ( page - 1 ) * 10, 10 ).Select( Sentence ) )
+                    .Replace( "judgement12", "judge\u00AD\nment12" )
+                    .Replace( "with care", page == 4 ? "w1th caer" : "with care" ) + $"\n{page}";
+            var alignment = PdfTextAlignment.Build( projection, new( [ .. Enumerable.Range( 1, 6 ).Select( Page ) ] ), options );
+            int Offset( int sentence ) => projection.Text.IndexOf( $"Sentence {sentence} ", StringComparison.Ordinal );
+            Check( alignment.LocatedPages == 5 && alignment.OffsetOf( 6 ) is null, $"{alignment.LocatedPages} pages were located" );
+            Check( Enumerable.Range( 1, 5 ).All( page => alignment.OffsetOf( page ) is { } start && start >= Offset( ( page - 1 ) * 10 ) && start < Offset( ( page - 1 ) * 10 + 1 ) ),
+                "A page did not start at its first sentence" );
+            Check( alignment.PageAt( Offset( 12 ) + 20 ) == 2 && alignment.PageAt( Offset( 35 ) ) == 4 && alignment.PageAt( Offset( 59 ) ) == 5,
+                "A book position did not resolve to the page that shows its text" );
+        } );
+
         await Test( "Design anchors resolve exact duplicate headings, inline IDs and containers without inventing hidden blocks",
             () =>
         {

@@ -4,8 +4,9 @@ namespace BookProof.App.Workspace;
 internal sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? PdfPage, IReadOnlyList<string> Messages );
 
 /// <summary>
-/// Maps the leader's position to every other member of the sync group. Books follow semantic anchors; the PDF
-/// follows only a printed page marker that the page mapping resolves to a physical page of the scan.
+/// Maps the leader's position to every other member of the sync group. Books follow semantic anchors. The PDF follows a
+/// printed page marker that the page mapping resolves to a physical page of the scan, or else the page whose text layer
+/// matches the passage; a book without markers and a scan without calibration still synchronize by text.
 /// </summary>
 internal static class SyncPlanner
 {
@@ -23,7 +24,7 @@ internal static class SyncPlanner
             if ( pane == leader || !group.HasFlag( pane ) )
                 continue;
             var target = leader == SyncPanes.Pdf
-                ? pdfMarker is null ? null : map.FromPrintedPage( pdfMarker, side )
+                ? ( pdfMarker is null ? null : map.FromPrintedPage( pdfMarker, side ) ) ?? map.FromPdfPage( shownPdfPage, side )
                 : map.Map( location!, side );
             if ( target is null )
             {
@@ -45,7 +46,10 @@ internal static class SyncPlanner
         var resolved = marker is null ? null : mapping.Resolve( marker, map.OriginalPages );
         if ( resolved is >= 1 && resolved <= pdfPageCount )
             return resolved;
-        messages.Add( marker is null ? UiText.SyncNoPdfMarker : UiText.SyncNeedsPdfCalibration );
+        var matched = map.PdfPageAt( location );
+        if ( matched is >= 1 && matched <= pdfPageCount )
+            return matched;
+        messages.Add( map.HasPdfText( location.Side ) ? UiText.SyncPdfTextUnmatched : marker is null ? UiText.SyncNoPdfMarker : UiText.SyncNeedsPdfCalibration );
         return null;
     }
 }

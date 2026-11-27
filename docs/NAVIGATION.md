@@ -39,6 +39,14 @@ scroll guesses. Optional per-source Split scrolling links semantic reading ancho
 disabling it retains independent Code and Design viewports. Unresolved positions
 stay unresolved. Original, Revision and PDF keep their own zoom and layout.
 
+The scan follows a book through a printed page marker that the page calibration
+resolves. Without a marker or calibration it follows the page whose text layer
+matches the passage: the scan's text is read once in the background (PDFium's
+line-break hyphens rejoin words) and its words are aligned to each book with the
+anchored comparison, so running headers, page numbers, OCR errors and other
+paragraph or file splits do not prevent a match. A page needs eight matched words
+to be located; an unmatched passage is reported instead of guessed.
+
 The selected Changes item links Code/Design ranges, Correction, Inspector and the
 calibrated PDF page, honoring Manual/Locked groups. Queries, file grouping and
 review filters define the visible queue; Alt+Up/Down moves within it. Unapplied

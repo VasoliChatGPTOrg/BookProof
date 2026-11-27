@@ -48,6 +48,7 @@ public sealed partial class StudioWindow
         _pdfDisplayOperation.Cancel();
         PdfRenderer.Bind( bytes );
         _scan.Bind( count, identity, sourcePath );
+        ReadPdfText( bytes );
         if ( !preserveMapping )
         {
             State.PdfView = new();
@@ -559,6 +560,7 @@ public sealed partial class StudioWindow
     private void ClearLivePdfData()
     {
         _scan.Clear();
+        ForgetPdfText();
         _pdfDisplayOperation.Cancel();
         PdfRenderer.Bind( default );
         if ( _livePdfImage is not null )

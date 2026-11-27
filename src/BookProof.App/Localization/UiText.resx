@@ -3029,6 +3029,12 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SyncPreparing" xml:space="preserve">
     <value>Preparing synchronization for these books…</value>
   </data>
+  <data name="SyncPdfTextUnmatched" xml:space="preserve">
+    <value>PDF: no page of the scan&apos;s text matches this passage</value>
+  </data>
+  <data name="PdfTextUnreadable" xml:space="preserve">
+    <value>The PDF text layer could not be read; the scan synchronizes only by calibrated page markers.</value>
+  </data>
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: invalid Code draft retained</value>
   </data>
