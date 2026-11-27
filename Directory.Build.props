@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <LangVersion>15.0</LangVersion>
+    <AvaloniaVersion>12.1.6</AvaloniaVersion>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
   <ItemGroup>
