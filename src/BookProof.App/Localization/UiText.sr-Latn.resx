@@ -5142,10 +5142,10 @@ Revizija: {1}</value>
   <data name="MacLaunchPreparationFailed" xml:space="preserve">
     <value>macOS nije mogao da odobri ovu kopiju programa BookProof. Proverite da li možete da menjate njegovu fasciklu, pa ponovo pokrenite BookProof.sh.</value>
   </data>
-  <data name="MacLaunchInvalidSignature" xml:space="preserve">
-    <value>Izvršni fajl programa BookProof nije prošao macOS proveru ispravnosti. Preuzmite i raspakujte novu kopiju sa zvanične GitHub stranice izdanja.</value>
+  <data name="MacLaunchIntegrityFailed" xml:space="preserve">
+    <value>Paket BookProof nije prošao proveru integriteta datoteka. Proverite detalje iznad, pa preuzmite i raspakujte novu kopiju sa zvanične GitHub stranice izdanja.</value>
   </data>
   <data name="MacLaunchReadme" xml:space="preserve">
-    <value>Prvo otvaranje na macOS-u: pokrenite BookProof.sh u Terminalu. Ovo izdanje nema Apple Developer ID potpis i nije notarizovano. macOS može da prikaže preuzetu nepotpisanu aplikaciju kao oštećenu. Pokretač proverava potpis izvršnog fajla, pa traži odobrenje pre uklanjanja zabrane samo sa ove aplikacije BookProof.app. Odobrite samo preuzimanje čijem izvoru verujete. Posle odobrenja možete uobičajeno da otvarate BookProof.app.</value>
+    <value>Prvo otvaranje na macOS-u: pokrenite BookProof.sh u Terminalu. Ovo izdanje nema Apple Developer ID potpis i nije notarizovano. macOS može da prikaže preuzetu nepotpisanu aplikaciju kao oštećenu. Pokretač proverava sve datoteke u paketu aplikacije, pa traži odobrenje pre uklanjanja zabrane samo sa ove aplikacije BookProof.app. Odobrite samo preuzimanje čijem izvoru verujete. Posle odobrenja možete uobičajeno da otvarate BookProof.app.</value>
   </data>
 </root>

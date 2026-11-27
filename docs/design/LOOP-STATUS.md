@@ -1,5 +1,11 @@
 # Verification and architecture checkpoint
 
+Active #235 follow-up: 0.3.0.502's native retest confirms the embedded apphost
+signature is not a valid resource seal for the generated app bundle. Replace the
+strict codesign gate with final-file SHA-256 verification, preserving per-copy
+quarantine consent. New real-shasum regressions and native metadata-tamper checks
+are pending GitHub execution; native first-launch confirmation is still required.
+
 Latest interval check: [run 500](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46045670949/job/140664586969)
 at `4afe789` passes strict Release, formatting, 318 Core / 448 GUI, ten packaging /
 47 CI policy checks, measurements and clones. Its test-only follow-up fixes the

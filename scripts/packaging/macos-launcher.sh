@@ -11,17 +11,22 @@ if [ "$(uname -s)" = Darwin ]; then
             terminal=@MacLaunchNeedsTerminal_sr@
             canceled=@MacLaunchCanceled_sr@
             failed=@MacLaunchPreparationFailed_sr@
-            damaged=@MacLaunchInvalidSignature_sr@
+            damaged=@MacLaunchIntegrityFailed_sr@
             ;;
         *)
             prompt=@MacLaunchPermissionPrompt_en@
             terminal=@MacLaunchNeedsTerminal_en@
             canceled=@MacLaunchCanceled_en@
             failed=@MacLaunchPreparationFailed_en@
-            damaged=@MacLaunchInvalidSignature_en@
+            damaged=@MacLaunchIntegrityFailed_en@
             ;;
     esac
-    if ! codesign --verify --strict "$executable" 2>/dev/null; then
+    verify_checksums() {
+        LC_ALL=C shasum -a 256 --check --quiet --strict "$@"
+    }
+    # The final bundle is cross-published; its .NET apphost signature does not seal its resources.
+    if ! printf '%s  %s\n' @MacIntegrityDigest@ @MacIntegrityManifest@ | verify_checksums ||
+       ! verify_checksums @MacIntegrityManifest@; then
         printf '%s\n' "$damaged" >&2
         exit 1
     fi
@@ -42,7 +47,7 @@ if [ "$(uname -s)" = Darwin ]; then
                 ;;
         esac
         # Consent applies only to this app bundle; the system Gatekeeper policy stays in place.
-        if ! xattr -dr com.apple.quarantine "$app" 2>/dev/null; then
+        if ! xattr -dr com.apple.quarantine "$app"; then
             printf '%s\n' "$failed" >&2
             exit 1
         fi

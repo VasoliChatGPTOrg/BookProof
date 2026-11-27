@@ -26,30 +26,41 @@ def distribution_report(path, directory, version):
     return report
 
 
+def approve_launch(command):
+    return subprocess.run(["/usr/bin/script", "-q", "/dev/null", *command], input="y\n",
+                          capture_output=True, text=True, timeout=PROCESS_TIMEOUT_SECONDS)
+
+
 def verify(directory, version):
     if platform.system() != "Darwin":
         raise RuntimeError("Native macOS is required for distribution verification")
     directory = directory.resolve()
     app = directory / "BookProof.app"
-    executable = app / "Contents/MacOS/BookProof"
     launcher = directory / "BookProof.sh"
     # Mach-O has no Windows PE version resource; the bundle and managed versions own this contract.
-    metadata = plistlib.loads((app / "Contents/Info.plist").read_bytes())
+    metadata_path = app / "Contents/Info.plist"
+    metadata_source = metadata_path.read_bytes()
+    metadata = plistlib.loads(metadata_source)
     if metadata["BookProofBuildVersion"] != version or \
             metadata["CFBundleShortVersionString"] + "." + metadata["CFBundleVersion"] != version:
         raise RuntimeError("Native bundle version differs from the release")
-    subprocess.run(["codesign", "--verify", "--strict", str(executable)], check=True, timeout=PROCESS_TIMEOUT_SECONDS)
     quarantine = f"0083;{int(time.time()):x};BookProof verification;"
     subprocess.run(["xattr", "-wr", "com.apple.quarantine", quarantine, str(app)], check=True, timeout=PROCESS_TIMEOUT_SECONDS)
     with tempfile.TemporaryDirectory(prefix="bookproof-native-report-") as temporary:
         report_path = Path(temporary) / "verification.json"
         command = ["/bin/sh", str(launcher), "--verify-distribution", str(report_path)]
+        try:
+            metadata_path.write_bytes(metadata_source + b"\n")
+            approve_launch(command)
+            if report_path.exists() or not has_quarantine(app):
+                raise RuntimeError("A modified bundle was allowed despite its integrity failure")
+        finally:
+            metadata_path.write_bytes(metadata_source)
         blocked = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                                  timeout=PROCESS_TIMEOUT_SECONDS)
         if blocked.returncode == 0 or report_path.exists() or not has_quarantine(app):
             raise RuntimeError("A quarantined copy launched without interactive consent")
-        allowed = subprocess.run(["/usr/bin/script", "-q", "/dev/null", *command], input="y\n",
-                                 capture_output=True, text=True, timeout=PROCESS_TIMEOUT_SECONDS)
+        allowed = approve_launch(command)
         print(allowed.stdout)
         if not report_path.is_file():
             raise RuntimeError("Approved native launch did not produce its report: " + allowed.stderr)

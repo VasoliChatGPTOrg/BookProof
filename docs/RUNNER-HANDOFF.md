@@ -8,6 +8,25 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+Priority follow-up #235: the user retested 0.3.0.502 on macOS x64. The launcher's
+strict codesign gate failed with `code has no resources but signature indicates
+they must be present`. The .NET apphost signature predates bundle construction;
+the inspected 0.3.0.500 archive has an unbound Info.plist slot and no resource
+envelope. Source for 0.3.0.502 changes only Markdown from that tested payload.
+The follow-up replaces that incorrect gate with a SHA-256 manifest generated
+after the final app files and metadata are staged, with its digest sealed into
+the launcher. Real-shasum regressions cover
+healthy bundles with that signature limitation, modified/missing files, malformed
+or missing manifests, consent/refusal and escaped filenames. The native verifier
+also tests modified metadata before its positive launch. GitHub verification and
+the user's new native first launch remain pending; no local suite/build ran.
+Static Python/rendered-shell syntax and EN/SR catalog parity pass. Against
+`833a68a`, application tokens/nonblank lines remain 432,733 / 57,855 (density
+7.4796, p95 25); test C# tokens remain 292,241 while Python coverage adds 44
+nonblank lines (27,959 → 28,003; density 10.4525 → 10.4361; p95 32). The three
+packaging/verification scripts add 36 nonblank lines outside the C# syntax scope.
+This is packaging/coverage growth, not a code reduction.
+
 On 2026-11-27 main was verified at `4afe7896ce21ff0fd95fee5fb8710bf34b51a202`.
 The latest [run 500 test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46045670949/job/140664586969)
 passed Release with zero warnings/errors, 318 Core and 448 GUI checks, formatting,

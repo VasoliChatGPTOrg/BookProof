@@ -113,7 +113,7 @@ No .NET installation is needed. Windows filenames use
 `BookProof-major.minor.modification.build-win-architecture.exe`; native dependencies
 extract to the runtime bundle cache. Linux needs X11/XWayland, fontconfig and X11
 libraries. Extract the whole Linux/macOS archive. For the unsigned, unnotarized
-macOS package, first run `BookProof.sh` in Terminal. It checks the executable and
+macOS package, first run `BookProof.sh` in Terminal. It checks the packaged app files and
 asks before allowing that downloaded copy of `BookProof.app`; after approval,
 the app can be opened normally. The launcher accepts `--demo` for the samples.
 

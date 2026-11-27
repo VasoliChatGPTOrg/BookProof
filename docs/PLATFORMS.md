@@ -39,7 +39,8 @@ platform-specific parts are kept small and named here.
   folder with `--verify-distribution`, which checks the version metadata,
   single-file layout and crash-report location.
 - **macOS:** both macOS packages are unsigned application bundles. First run
-  `BookProof.sh` in Terminal: it verifies the executable's code signature and,
+  `BookProof.sh` in Terminal: it verifies the SHA-256 manifest of the final app's
+  files, including managed/native binaries and `Info.plist`, and,
   for a quarantined download, asks before removing quarantine from that app
   bundle. Declining, a noninteractive launch or an integrity failure keeps the
   app blocked. Later launches use the approved copy without another prompt.
@@ -48,9 +49,11 @@ platform-specific parts are kept small and named here.
 
   The manually dispatched **Verify macOS release launch** workflow downloads an
   exact published tag and checks its SHA-256 on native Intel and ARM64 runners.
-  It exercises executable integrity, a quarantined noninteractive refusal,
+  It exercises refusal of altered bundle metadata, a quarantined noninteractive refusal,
   explicit consent, native `--verify-distribution`, bundle/managed versions,
   crash-report paths, repeated launch and the normal Launch Services app entry.
-  The Linux packaging suite covers the same shell decisions
-  with substituted macOS tools. Native dialogs, Cmd shortcuts and floating
+  The Linux packaging suite uses the real `shasum` to check file integrity and
+  substitutes only the macOS platform/quarantine tools. The embedded .NET apphost
+  signature predates the generated bundle and cannot establish its resource seal;
+  it is not the launcher's file-integrity gate. Native dialogs, Cmd shortcuts and floating
   windows retain their separate manual platform checks in #63.

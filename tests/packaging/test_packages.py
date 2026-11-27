@@ -56,8 +56,17 @@ class PackageTests(unittest.TestCase):
                                 self.assertEqual(plist["CFBundleExecutable"], "BookProof")
                                 launcher = next(x for x in z.infolist() if x.filename.endswith("/BookProof.sh"))
                                 self.assertTrue((launcher.external_attr >> 16) & stat.S_IXUSR)
-                                self.assertIn(b"codesign --verify --strict", z.read(launcher))
-                                self.assertNotIn(b"@MacLaunch", z.read(launcher))
+                                self.assertNotIn(b"@Mac", z.read(launcher))
+                                manifest = next(p for p in z.namelist() if p.endswith("/" + packaging.MACOS_INTEGRITY_MANIFEST))
+                                self.assertIn(hashlib.sha256(z.read(manifest)).hexdigest().encode(), z.read(launcher))
+                                prefix = manifest.rsplit("/", 1)[0] + "/"
+                                recorded = {name: digest for digest, name in
+                                            (line.split("  ", 1) for line in z.read(manifest).decode().splitlines())}
+                                payload = {name[len(prefix):]: z.read(name) for name in z.namelist()
+                                           if name.startswith(prefix + "BookProof.app/")}
+                                self.assertEqual(set(recorded), set(payload))
+                                for name, contents in payload.items():
+                                    self.assertEqual(recorded[name], hashlib.sha256(contents).hexdigest(), name)
                                 self.assertIn(packaging.macos_messages()["sr"]["MacLaunchReadme"].encode(), z.read(start))
                             else:
                                 self.assertTrue(any(p.endswith("/BookProof.cmd") for p in z.namelist()))
@@ -94,16 +103,25 @@ class MacLauncherTests(unittest.TestCase):
         self.binary = self.app / "Contents/MacOS/BookProof"
         self.binary.parent.mkdir(parents=True)
         self.log = self.root / "launch.log"
+        self.log.write_text("", encoding="utf-8")
         self.messages = packaging.macos_messages()
         self.launcher = self.root / "BookProof.sh"
-        self.launcher.write_text(packaging.macos_launcher(self.messages), encoding="utf-8")
         self.write_executable(self.binary, 'printf "app:%s\\n" "$*" >> "$BOOKPROOF_TEST_LOG"\nprintf "%s\\n" "$@"\n')
+        self.metadata = self.app / "Contents/Info.plist"
+        self.metadata.write_bytes(plistlib.dumps({"CFBundleExecutable": "BookProof"}))
+        for name in ("BookProof.dll", "libhostfxr.dylib", "files/Čitanje with spaces.txt", "files/back\\slash.txt", "files/line\nbreak.txt"):
+            file = self.binary.parent / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(b"packaged payload")
+        self.manifest = packaging.write_macos_manifest(self.root)
+        self.launcher.write_text(packaging.macos_launcher(self.messages, self.manifest), encoding="utf-8")
         self.tools = self.root / "tools"
         self.tools.mkdir()
         self.write_executable(self.tools / "uname", 'printf "Darwin\\n"\n')
         self.write_executable(self.tools / "codesign",
                               'printf "codesign:%s\\n" "$*" >> "$BOOKPROOF_TEST_LOG"\n'
-                              'test "$BOOKPROOF_TEST_SIGNATURE_VALID" = 1\n')
+                              'printf "code has no resources but signature indicates they must be present\\n" >&2\n'
+                              'exit 1\n')
         self.write_executable(self.tools / "xattr",
                               'printf "xattr:%s\\n" "$*" >> "$BOOKPROOF_TEST_LOG"\n'
                               'case "$1" in\n'
@@ -119,8 +137,7 @@ class MacLauncherTests(unittest.TestCase):
 
     def run_launcher(self, answer=None, **settings):
         environment = dict(os.environ, PATH=str(self.tools) + os.pathsep + os.defpath,
-                           LC_ALL="en_US.UTF-8", BOOKPROOF_TEST_LOG=str(self.log),
-                           BOOKPROOF_TEST_SIGNATURE_VALID="1", BOOKPROOF_TEST_QUARANTINED="0",
+                           LC_ALL="en_US.UTF-8", BOOKPROOF_TEST_LOG=str(self.log), BOOKPROOF_TEST_QUARANTINED="0",
                            BOOKPROOF_TEST_PREPARE_FAIL="0")
         environment.update(settings)
         arguments = ["/bin/sh", str(self.launcher), "--demo", "source with spaces.xhtml"]
@@ -178,9 +195,40 @@ class MacLauncherTests(unittest.TestCase):
                                  [f"xattr:-dr com.apple.quarantine {self.app}"])
                 self.assertEqual(result.stdout.splitlines(), ["--demo", "source with spaces.xhtml"])
 
-    def test_an_invalid_executable_is_never_allowed(self):
-        result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1", BOOKPROOF_TEST_SIGNATURE_VALID="0")
-        self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchInvalidSignature"])
+    def test_changed_bundle_files_are_never_allowed(self):
+        for file in (self.binary, self.metadata, self.binary.parent / "BookProof.dll", self.binary.parent / "libhostfxr.dylib"):
+            with self.subTest(file=file.name):
+                original = file.read_bytes()
+                try:
+                    file.write_bytes(original + b"changed bytes")
+                    result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1")
+                    self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchIntegrityFailed"])
+                    self.assertIn(file.name, result.stdout + result.stderr)
+                finally:
+                    file.write_bytes(original)
+
+    def test_a_missing_manifest_is_never_allowed(self):
+        self.manifest.unlink()
+        result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1")
+        self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchIntegrityFailed"])
+
+    def test_a_missing_bundle_file_is_never_allowed(self):
+        (self.binary.parent / "BookProof.dll").unlink()
+        result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1")
+        self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchIntegrityFailed"])
+
+    def test_a_truncated_manifest_is_never_allowed(self):
+        self.manifest.write_bytes(self.manifest.read_bytes().splitlines(keepends=True)[0])
+        result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1")
+        self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchIntegrityFailed"])
+
+    def test_an_empty_or_malformed_manifest_is_never_allowed(self):
+        original = self.manifest.read_bytes()
+        for contents in (b"", original + b"not a checksum line\n"):
+            with self.subTest(contents=contents[-30:]):
+                self.manifest.write_bytes(contents)
+                result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1")
+                self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchIntegrityFailed"])
 
     def test_failed_preparation_does_not_launch_the_app(self):
         result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1", BOOKPROOF_TEST_PREPARE_FAIL="1")

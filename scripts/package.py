@@ -15,8 +15,14 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIMES = ("win-x64", "win-arm64", "win-x86", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64")
+MACOS_INTEGRITY_MANIFEST = "BookProof.app.sha256"
 MAC_LAUNCH_MESSAGES = ("MacLaunchPermissionPrompt", "MacLaunchNeedsTerminal", "MacLaunchCanceled",
-                       "MacLaunchPreparationFailed", "MacLaunchInvalidSignature", "MacLaunchReadme")
+                       "MacLaunchPreparationFailed", "MacLaunchIntegrityFailed", "MacLaunchReadme")
+
+
+def sha256_file(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def macos_messages():
@@ -28,12 +34,29 @@ def macos_messages():
     return result
 
 
-def macos_launcher(messages):
+def macos_launcher(messages, manifest):
     script = (ROOT / "scripts/packaging/macos-launcher.sh").read_text(encoding="utf-8")
+    script = script.replace("@MacIntegrityManifest@", shlex.quote(MACOS_INTEGRITY_MANIFEST))
+    script = script.replace("@MacIntegrityDigest@", sha256_file(manifest))
     for language, values in messages.items():
         for key, value in values.items():
             script = script.replace(f"@{key}_{language}@", shlex.quote(value))
     return script
+
+
+def write_macos_manifest(staging):
+    lines = []
+    for file in sorted((staging / "BookProof.app").rglob("*")):
+        if not file.is_file():
+            continue
+        checksum = sha256_file(file)
+        name = file.relative_to(staging).as_posix()
+        prefix = "\\" if "\\" in name or "\n" in name else ""
+        name = name.replace("\\", "\\\\").replace("\n", "\\n")
+        lines.append(f"{prefix}{checksum}  {name}\n")
+    manifest = staging / MACOS_INTEGRITY_MANIFEST
+    manifest.write_text("".join(lines), encoding="utf-8")
+    return manifest
 
 
 def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> Path:
@@ -93,8 +116,12 @@ def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> 
             shutil.copy2(ROOT / doc, staging / doc)
         shutil.copy2(ROOT / "src/BookProof.App/Assets/Fonts/LICENSE.txt", staging / "FONT-LICENSE.txt")
         (binaries / executable).chmod(0o755)
+        if mac_text is not None:
+            manifest = write_macos_manifest(staging)
+            script = macos_launcher(mac_text, manifest)
+        else:
+            script = '#!/bin/sh\nset -eu\ncd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "./BookProof" "$@"\n'
         launcher = staging / "BookProof.sh"
-        script = macos_launcher(mac_text) if mac_text is not None else '#!/bin/sh\nset -eu\ncd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "./BookProof" "$@"\n'
         launcher.write_text(script, encoding="utf-8")
         launcher.chmod(0o755)
         (staging / "START-HERE.txt").write_text(
@@ -116,8 +143,7 @@ def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> 
                         info.create_system = 3
                         info.external_attr = (stat.S_IFREG | file.stat().st_mode & 0o777) << 16
                         archive.writestr(info, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
-    with archive_path.open("rb") as stream:
-        checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+    checksum = sha256_file(archive_path)
     archive_path.with_name(archive_path.name + ".sha256").write_text(f"{checksum}  {archive_path.name}\n", encoding="ascii")
     return archive_path
 
