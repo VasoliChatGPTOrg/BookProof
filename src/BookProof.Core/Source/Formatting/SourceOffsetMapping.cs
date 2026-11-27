@@ -2,7 +2,10 @@ using DiffPlex;
 
 namespace BookProof.Core;
 
-/// <summary>Line anchors retain unchanged CSS rules; character refinement is bounded within each changed region.</summary>
+/// <summary>
+/// Line anchors retain unchanged CSS rules; character refinement is bounded within each changed region. The mapped sources are
+/// CSS and package documents, so their edits are spliced without XHTML validation.
+/// </summary>
 internal static class SourceOffsetMapping
 {
     private const int MaximumCharacterDiffLength = 16_384;
@@ -32,11 +35,11 @@ internal static class SourceOffsetMapping
     {
         ct.ThrowIfCancellationRequested();
         if ( before == after )
-            return SourceCleanupPreview.Apply( before, [], ct );
+            return SourceCleanupPreview.Splice( before, [], ct );
         var changed = SourceBuffer.ChangedRange( before, after );
         var oldLength = changed.Length + before.Length - after.Length;
         if ( oldLength + changed.Length <= MaximumCharacterDiffLength )
-            return SourceCleanupPreview.Apply( before, Refine( changed.Offset, before.Substring( changed.Offset, oldLength ),
+            return SourceCleanupPreview.Splice( before, Refine( changed.Offset, before.Substring( changed.Offset, oldLength ),
                 after.Substring( changed.Offset, changed.Length ) ), ct );
         var original = Lines( before, ct );
         var updated = Lines( after, ct );
@@ -56,7 +59,7 @@ internal static class SourceOffsetMapping
             }
             changes.AddRange( Refine( start, oldText, newText ) );
         }
-        return SourceCleanupPreview.Apply( before, changes, ct );
+        return SourceCleanupPreview.Splice( before, changes, ct );
 
         IEnumerable<SourceCleanupChange> Refine( int start, string oldText, string newText )
         {

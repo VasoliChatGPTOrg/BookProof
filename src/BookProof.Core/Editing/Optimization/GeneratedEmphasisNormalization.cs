@@ -21,7 +21,7 @@ internal static class GeneratedEmphasisNormalization
             if ( DesignDocument.SourceStart( element ) is not { } position || !lexical.TryGetValue( position, out var written )
                 || written.Empty || !GeneratedSpanNormalization.OnlyOwnedAttributes( written, layer )
                 || !StyleOptimizationSafety.NeutralInlineBox( element ) || element.ChildNodes.Any( node => node is not IText )
-                || element.Ancestors<IElement>().Any( ancestor => InlineFormats.VisualForTag( ancestor.LocalName ) != InlineFormat.None ) )
+                || element.Ancestors<IElement>().Any( ancestor => InlineFormats.ForTag( ancestor.LocalName ) != InlineFormat.None ) )
                 continue;
             var properties = layer.PropertiesFor( GeneratedStyleNormalization.Tokens( written ) );
             var bold = properties.GetValueOrDefault( CssProperties.FontWeight ) is "bold" or "700";

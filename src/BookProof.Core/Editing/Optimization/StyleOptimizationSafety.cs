@@ -152,8 +152,12 @@ internal static class StyleOptimizationSafety
         return true;
     }
 
+    /// <summary>
+    /// Every declaration names an allowed property with a value the appearance proof can compare. The body's computed style holds
+    /// only values the cascade sets on it, so it cannot tell whether a property is supported.
+    /// </summary>
     private static bool SafeProperties( ICssStyleDeclaration style, IElement body ) => style.All( property =>
-        Properties.Contains( property.Name ) && !string.IsNullOrEmpty( DesignDocument.ComputedValue( body, property.Name ) )
+        Properties.Contains( property.Name )
         && ( !property.Value.Contains( '(' ) || property.Name is CssProperties.Color or CssProperties.BackgroundColor
             && CssRules.BasicColorFunctions.Any( function => property.Value.StartsWith( function, StringComparison.OrdinalIgnoreCase ) )
             && property.Value.IndexOf( '(', property.Value.IndexOf( '(' ) + 1 ) < 0 )
@@ -164,9 +168,13 @@ internal static class StyleOptimizationSafety
     internal static bool SameText( IElement first, IElement second ) => TextProperties.All( property =>
         DesignDocument.ComputedValue( first, property ) == DesignDocument.ComputedValue( second, property ) );
 
+    /// <summary>
+    /// Whether an inline element draws nothing of its own. The computed style holds only values the cascade sets, so an unset
+    /// property keeps its initial value: inline display, no margin and no padding.
+    /// </summary>
     internal static bool NeutralInlineBox( IElement element )
     {
-        if ( DesignDocument.ComputedValue( element, CssProperties.Display ) != "inline" )
+        if ( DesignDocument.ComputedValue( element, CssProperties.Display ) is not ( null or "" or "inline" ) )
             return false;
         if ( DesignDocument.ComputedValue( element, CssProperties.VerticalAlign ) is not ( null or "" or "baseline" or "0" or "0px" )
             || DesignDocument.ComputedValue( element, CssProperties.TextDecoration ) is not ( null or "" or "none" )
@@ -186,7 +194,7 @@ internal static class StyleOptimizationSafety
             CssProperties.PaddingTop, CssProperties.PaddingRight, CssProperties.PaddingBottom, CssProperties.PaddingLeft
         } )
         {
-            if ( DesignDocument.ComputedValue( element, property ) is not ( "0" or "0px" ) )
+            if ( DesignDocument.ComputedValue( element, property ) is not ( null or "" or "0" or "0px" ) )
                 return false;
         }
         var border = DesignDocument.ComputedValue( element, CssProperties.BorderStyle );
