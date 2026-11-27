@@ -354,6 +354,34 @@ internal sealed partial class CoreSuite
                 "Optional cleanup dropped a newer draft or its required class definition" );
         } );
 
+        await Test( "Optimization refuses XML names changed by the HTML proof model",
+            async () =>
+        {
+            ( string Open, string Close, string Css )[] contexts =
+            [
+                ( "<DIV>", "</DIV>", "div { font-family: monospace; }" ),
+                ( "<div CLASS='inherited'>", "</div>", ".inherited { font-family: monospace; }" ),
+                ( "<h:div xmlns:h='http://www.w3.org/1999/xhtml'>", "</h:div>", "div { font-family: monospace; }" )
+            ];
+            foreach ( var context in contexts )
+            {
+                var paragraphs = $"<p class='{OptimizationClasses( 1 )}'>word</p><p class='{OptimizationClasses( 1 )}'>tail</p>";
+                var session = await OptimizationFixture( context.Open + paragraphs + context.Close );
+                var book = session.Project.After!;
+                await book.ReplaceDocumentSourceAsync( "a.xhtml", book.GetDocumentSource( "a.xhtml" ).Replace( "</head>",
+                    "<style>" + context.Css + "</style></head>", StringComparison.Ordinal ) );
+                var before = await HistoryResourcesAsync( book );
+                foreach ( var mode in Enum.GetValues<StyleOptimizationMode>() )
+                {
+                    var preview = await OptimizationPreview( session, mode, StyleOptimizationScope.CurrentHtml );
+                    Check( preview.Files.IsEmpty && preview.Suggestions.IsEmpty
+                        && ( mode == StyleOptimizationMode.RefactorSuggestions || preview.Summary.Skipped > 0 )
+                        && await HistoryMatchesAsync( session.Project.After!, before ),
+                        "Optimization trusted HTML-normalized XML names or changed the rejected source" );
+                }
+            }
+        } );
+
         await Test( "Wide XML resources with unusual extensions keep generated rules and their exact bytes",
             async () =>
         {

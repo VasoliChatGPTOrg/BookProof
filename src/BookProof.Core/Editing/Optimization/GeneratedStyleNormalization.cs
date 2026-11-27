@@ -24,7 +24,7 @@ internal static class GeneratedStyleNormalization
     internal static Result Preview( Inputs inputs, DirectStylesheet layer, CancellationToken ct )
     {
         using var model = DesignDocument.WithResources( inputs.Source, inputs.Path, inputs.Resources );
-        if ( !StyleOptimizationSafety.CanNormalize( model, layer, inputs.Blocks, inputs.Local, ct ) )
+        if ( !StyleOptimizationSafety.CanNormalize( inputs.Source, model, layer, inputs.Blocks, inputs.Local, ct ) )
             return new( new( inputs.Source, [], new( Skipped: 1 ), [ new( inputs.Path, ErrorText.OptimizationUnsupportedCss ) ] ), layer );
 
         var targets = Targets( inputs.Source, inputs.Range, ct );

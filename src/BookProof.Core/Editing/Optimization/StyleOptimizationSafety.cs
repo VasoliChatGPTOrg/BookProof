@@ -87,15 +87,20 @@ internal static class StyleOptimizationSafety
         CssProperties.VerticalAlign
     ];
 
-    internal static bool CanNormalize( DesignDocument model, DirectStylesheet layer, IReadOnlySet<int>? blocks, bool local, CancellationToken ct )
+    internal static bool CanNormalize( string source, DesignDocument model, DirectStylesheet layer, IReadOnlySet<int>? blocks, bool local, CancellationToken ct )
     {
         if ( model.Body is not { } body || model.HasUnresolvedStylesheets )
             return false;
+        var written = SourceXml.Read( source, ct ).ToDictionary( element => element.Start );
         var starts = new HashSet<int>();
         foreach ( var element in model.Document.All )
         {
             ct.ThrowIfCancellationRequested();
-            if ( DesignDocument.SourceStart( element ) is { } start && !starts.Add( start ) )
+            if ( DesignDocument.SourceStart( element ) is not { } start )
+                continue;
+            if ( !starts.Add( start ) || !written.TryGetValue( start, out var original )
+                || original.Local != element.LocalName || original.Namespace != element.NamespaceUri
+                || original.Attributes.Any( attribute => !element.Attributes.Any( rendered => rendered.Name == attribute.Name ) ) )
                 return false;
         }
         if ( model.Document.QuerySelector( HtmlTags.Script ) is not null || model.Document.All.Any( element =>

@@ -1131,7 +1131,7 @@ POSLE
     <value>Sačuvana tema knjige već ima ovaj naziv. Izaberite drugi naziv ili izričito obrišite ranije sačuvani skup.</value>
   </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
-    <value>Preskočeno: autorski selektori, uslovna pravila ili nepodržani CSS sprečavaju pouzdanu proveru izgleda.</value>
+    <value>Preskočeno: izvorni markup, autorski selektori, uslovna pravila ili nepodržan CSS sprečavaju pouzdan dokaz očuvanja izgleda.</value>
   </data>
   <data name="OptimizationAppearanceChanged" xml:space="preserve">
     <value>Preskočene su izmene za koje nije potvrđeno očuvanje izgleda.</value>

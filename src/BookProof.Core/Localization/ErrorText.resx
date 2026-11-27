@@ -1131,7 +1131,7 @@ AFTER
     <value>A saved book theme already has this name. Choose another name or delete the earlier saved set explicitly.</value>
   </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
-    <value>Skipped: authored selectors, conditional rules or unsupported CSS prevent a reliable appearance proof.</value>
+    <value>Skipped: source markup, authored selectors, conditional rules or unsupported CSS prevent a reliable appearance proof.</value>
   </data>
   <data name="OptimizationAppearanceChanged" xml:space="preserve">
     <value>Skipped transformations whose computed appearance could not be preserved.</value>

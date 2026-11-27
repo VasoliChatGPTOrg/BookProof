@@ -44,6 +44,18 @@ formatting and clones pass; GitHub execution remains pending. Against
 density 7.4735 → 7.4751, p95 25; tests 286,347 → 286,575 tokens,
 27,356 → 27,385 lines, density 10.4674 → 10.4647, p95 32 → 31.
 
+#231 is implementation five: the appearance-proof gate compares XML element,
+namespace and attribute names with the HTML model before normalization or named
+style suggestions. Uppercase and prefixed names that change under parsing are
+skipped with localized text. One Core regression covers three source contexts
+in all three modes. Existing lowercase XHTML tests remain unchanged. Static
+syntax, resource parity, formatting and clones pass; no local build or suite ran.
+application: tokens 424,378 → 424,468, nonblank lines 56,772 → 56,777, density 7.4751 → 7.4761, p95 25 → 25.
+tests: tokens 286,575 → 286,803, nonblank lines 27,385 → 27,412, density 10.4647 → 10.4627, p95 31 → 31.
+The five-implementation threshold is now reached. Inspect only the latest
+main/push Actions run, fix its actual failures and reconcile owned issues with
+its tested SHA and test job. Do not close the other runner's issues.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an

@@ -21,7 +21,7 @@ internal static class StyleRefactoring
             ct.ThrowIfCancellationRequested();
             var source = book.GetDocumentSource( path );
             using var model = DesignDocument.WithResources( source, path, resources );
-            if ( !StyleOptimizationSafety.CanNormalize( model, layer, null, false, ct ) )
+            if ( !StyleOptimizationSafety.CanNormalize( source, model, layer, null, false, ct ) )
                 continue;
             var targets = GeneratedStyleNormalization.Targets( source, range, ct );
             foreach ( var block in model.Blocks )
