@@ -285,6 +285,9 @@ internal sealed partial class CoreSuite
             async () =>
         {
             var session = await OptimizationFixture( $"<p id='one' class='bp-body {OptimizationClasses( 1 )}'>word</p><p id='two' class='bp-body {OptimizationClasses( 1 )}'>Čitanje</p>" );
+            var book = session.Project.After!;
+            await book.ReplaceDocumentSourceAsync( "a.xhtml", book.GetDocumentSource( "a.xhtml" ).Replace( "</head>",
+                "<style>[lang|='sr'] { white-space: normal; }</style></head>", StringComparison.Ordinal ) );
             var before = await HistoryResourcesAsync( session.Project.After! );
             var preview = await OptimizationPreview( session, StyleOptimizationMode.RefactorSuggestions );
             var suggestion = preview.Suggestions.Single();
@@ -370,7 +373,11 @@ internal sealed partial class CoreSuite
             [
                 ( "<DIV>", "</DIV>", "div { font-family: monospace; }" ),
                 ( "<div CLASS='inherited'>", "</div>", ".inherited { font-family: monospace; }" ),
-                ( "<h:div xmlns:h='http://www.w3.org/1999/xhtml'>", "</h:div>", "div { font-family: monospace; }" )
+                ( "<h:div xmlns:h='http://www.w3.org/1999/xhtml'>", "</h:div>", "div { font-family: monospace; }" ),
+                ( "<div xmlns:epub='http://www.idpf.org/2007/ops' epub:type='chapter'>", "</div>",
+                    "@namespace epub 'http://www.idpf.org/2007/ops'; [epub|type] { font-family: monospace; }" ),
+                ( "<div xmlns:epub='http://www.idpf.org/2007/ops' epub:type='chapter'>", "</div>",
+                    "[*|type] { font-family: monospace; }" )
             ];
             foreach ( var context in contexts )
             {

@@ -109,6 +109,15 @@ are corrected together; no assertion changed. A static panel-member inventory
 also confirms there are no duplicate property names. Core/GUI execution remains
 pending; no issue is closed from a failed build.
 
+The #231 follow-up excludes namespace-qualified/wildcard XML attribute selectors
+from the HTML appearance proof; HTML parsing does not preserve those attribute
+namespaces. The existing source-model regression now covers five contexts in
+three modes (15 cases), and the successful refactor case retains the ordinary
+`[lang|='sr']` dash-match selector. Static parsing, formatting and clones pass.
+No local build or suite ran. Against `022121d`:
+application: tokens 424,625 → 424,654; nonblank lines 56,786 → 56,789; density 7.4776 → 7.4778; p95 25 → 25.
+tests: tokens 287,258 → 287,310; nonblank lines 27,461 → 27,468; density 10.4606 → 10.4598; p95 31 → 31.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an

@@ -1,12 +1,15 @@
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
+using System.Text.RegularExpressions;
 
 namespace BookProof.Core;
 
 /// <summary>Normalization needs a narrower proof than accepting authored CSS for reading or validation.</summary>
 internal static class StyleOptimizationSafety
 {
+    private const string NamespacedAttributeSelector = @"\[\s*(?:[\w-]+|\*)\s*\|(?![=])";
+
     private static readonly ImmutableHashSet<string> Properties =
     [
         CssProperties.FontFamily,
@@ -127,6 +130,7 @@ internal static class StyleOptimizationSafety
                     return false;
                 }
                 if ( declaration.SelectorText.IndexOfAny( [ ':', '\\' ] ) >= 0
+                    || Regex.IsMatch( declaration.SelectorText, NamespacedAttributeSelector, RegexOptions.CultureInvariant )
                     || declaration.SelectorText.Contains( layer.Catalog.ScopeClass, StringComparison.Ordinal )
                     || declaration.Rules.Length > 0 || !SafeProperties( declaration.Style, body ) )
                     return false;
