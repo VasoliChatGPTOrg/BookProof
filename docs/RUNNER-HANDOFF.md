@@ -67,11 +67,23 @@ bring-into-view request scrolled the stacked Code view's outer viewer (`ReplaceC
 answers it inside the editor), the primary Export command lost contrast while hovered, and the
 ribbon remembered its last focused command as its Tab entry point (it now re-enters at the
 selected ribbon tab). #63 (QUALITY-09, `fcb754c`) passed the same job but stays open for the
-manual macOS pass in `docs/PLATFORMS.md`. #215 waits for the user's Kant corpus files.
+manual macOS pass in `docs/PLATFORMS.md`.
 
-GitHub reports 194 of 197 design issues closed; the open ones are #63 and `VasoliChatGPT`'s
-#217 and #220. No unassigned design issue remains; technical-debt issues are excluded from
-this runner's loop until the user resumes them. The next checkpoint is 201.
+#209 was reopened after a user test of 0.3.0.472 with the #215 Kant corpus: the compared
+panes scrolled independently, and the divider control sat at the top of the divider with
+its hover lock unreachable. The comparison of the whole HTML against the 18-file EPUB took
+about 20 s (Myers diff over 63k against 165k tokens), and every scroll cancelled the
+navigation map build that synchronization waited for. Large comparison regions are now split
+at common unique tokens (`ComparisonEngine.DiffTokens`, exact diff up to 4,000 tokens), and
+one background map build serves every request until its inputs change. The divider control
+sits in the divider's middle with Sync now, a lock that stays visible, and an options menu.
+The corpus files are not committed: `GuiSuite.KantCorpus.cs` verifies their SHA-256 and runs
+only when `BOOKPROOF_KANT_CORPUS` names their folder (with the old code the EPUB followed
+22 s after continuous scrolling; now 0.2 s).
+
+GitHub reports 194 of 197 design issues closed before #209 was reopened; the open ones are
+#63, #209 and `VasoliChatGPT`'s #217 and #220, and `VasoliClaude` holds #215. Technical-debt
+issues are excluded from this runner's loop until the user resumes them. The next checkpoint is 201.
 
 The same tested source includes CI follow-ups for clipboard semantics, generated
 CSS metadata, checked-field validation, content-selection revisions, typed input

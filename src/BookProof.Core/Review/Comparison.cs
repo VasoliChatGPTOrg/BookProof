@@ -60,7 +60,7 @@ public static partial class ComparisonEngine
 
     private static Comparison CompareProjected( TextProjection left, TextProjection right, CompareOptions options, CancellationToken ct )
     {
-        var hunks = DiffRegion( left, right, 0, left.Tokens.Count, 0, right.Tokens.Count, options, ct );
+        var hunks = DiffTokens( left, right, new( 0, left.Tokens.Count, 0, right.Tokens.Count ), options, ct );
         return Build( left, right, options, hunks, left.Tokens.Count + right.Tokens.Count, ct );
     }
 

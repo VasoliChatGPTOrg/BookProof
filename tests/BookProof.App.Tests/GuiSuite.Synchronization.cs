@@ -40,7 +40,7 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( id ) );
                 Check( studio.State.EffectiveSyncGroup == group );
                 Check( ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && editor.IsKeyboardFocusWithin && buffer.Modified && buffer.Draft.Contains( "Group draft" ) );
-                Check( studio.Commands[ id ].OfType<MenuItem>().Single().IsChecked && studio.Session.Project.PdfPage == page );
+                Check( CommandMenuItems( studio, id ).All( item => item.IsChecked ) && studio.Session.Project.PdfPage == page );
                 Check( studio.SearchCommandsFor( "sync group" ).Any( c => c.Id == id ) );
             }
             Execute( studio, "sync-pdf-original" );
@@ -244,7 +244,7 @@ internal sealed partial class GuiSuite
             KeyStroke( studio, Key.J, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.J, "J" );
             Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 2 && studio.State.PdfFocused, studio.GlobalStatus.Text! );
-            Check( studio.Commands[ "sync-manual" ].OfType<MenuItem>().Single().IsChecked && studio.Commands[ "sync-pdf-revision" ].OfType<MenuItem>().Single().IsChecked );
+            Check( CommandMenuItems( studio, "sync-manual" ).All( item => item.IsChecked ) && CommandMenuItems( studio, "sync-pdf-revision" ).All( item => item.IsChecked ) );
             Check( pdfBytes.SequenceEqual( studio.Session.Project.PdfContent ) && !studio.Session.HasDrafts );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
@@ -661,7 +661,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-split", "split-scroll-link" );
-            Check( !studio.State.IsSplitScrollLinked( BookSide.Revision ) && !studio.Commands[ "split-scroll-link" ].OfType<MenuItem>().Single().IsChecked );
+            Check( !studio.State.IsSplitScrollLinked( BookSide.Revision ) && CommandMenuItems( studio, "split-scroll-link" ).All( item => !item.IsChecked ) );
             var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             code.TextArea.Focus();
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
@@ -748,7 +748,7 @@ internal sealed partial class GuiSuite
             var originalY = studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset;
             revision.TextArea.Focus();
             Settle( studio );
-            Check( studio.State.IsSplitScrollLinked( BookSide.Revision ) && studio.Commands[ "split-scroll-link" ].OfType<MenuItem>().Single().IsChecked );
+            Check( studio.State.IsSplitScrollLinked( BookSide.Revision ) && CommandMenuItems( studio, "split-scroll-link" ).All( item => item.IsChecked ) );
             ScrollSource( revision, revision.TextArea.TextView.DefaultLineHeight * 15 );
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();

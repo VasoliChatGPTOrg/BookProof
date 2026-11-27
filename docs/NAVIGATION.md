@@ -22,6 +22,16 @@ Locked follows navigation; Manual retains independent positions until Sync now
 hidden members retain their preference. The active source supplies the request;
 selection ownership and typing focus remain local. Late requests cannot overwrite
 newer navigation, edits, source replacement or a changed synchronization context.
+The control in the middle of the divider between compared panes holds Sync now, a
+lock that switches Locked and Manual and stays highlighted while locked, and an
+options menu with the modes, groups and Split scrolling link. The pane a reader
+scrolls or clicks leads. The navigation map of both books is built once in the
+background per set of books and drafts; requests wait for that build, report that
+synchronization is being prepared, and later scrolls do not restart it.
+
+Book comparisons diff regions of up to 4,000 tokens exactly. Larger regions are
+first split at words that occur once in each book, in their common order, so a
+whole-book comparison with many differences stays within seconds.
 
 Book-to-book alignment uses unique semantic IDs/text context and conservative
 range mapping. Code/Design use source-linked blocks and text, not proportional

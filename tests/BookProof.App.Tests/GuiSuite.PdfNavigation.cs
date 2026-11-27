@@ -537,7 +537,8 @@ internal sealed partial class GuiSuite
             KeyStroke( studio, Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null );
             studio.UpdateLayout();
             Check( columns.ColumnDefinitions[ 0 ].ActualWidth > start + 10 && studio.State.ThreeWayPaneWeights[ 0 ] > 1d / 3 );
-            var point = dividers[ 0 ].TranslatePoint( new Point( 2, dividers[ 0 ].Bounds.Height / 2 ), studio )!.Value;
+            // The synchronization control occupies the middle of the divider; the divider is dragged above it.
+            var point = dividers[ 0 ].TranslatePoint( new Point( 2, dividers[ 0 ].Bounds.Height / 4 ), studio )!.Value;
             studio.MouseDown( point, MouseButton.Left );
             studio.MouseMove( point + new Vector( - 36, 0 ) );
             studio.MouseUp( point + new Vector( - 36, 0 ), MouseButton.Left );

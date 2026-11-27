@@ -3026,6 +3026,9 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SyncPdfRevisionLabel" xml:space="preserve">
     <value>PDF + Revision</value>
   </data>
+  <data name="SyncPreparing" xml:space="preserve">
+    <value>Preparing synchronization for these books…</value>
+  </data>
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: invalid Code draft retained</value>
   </data>

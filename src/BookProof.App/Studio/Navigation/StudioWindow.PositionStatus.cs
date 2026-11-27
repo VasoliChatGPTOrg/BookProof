@@ -172,7 +172,7 @@ public sealed partial class StudioWindow
 
     private ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading )
     {
-        if ( location.BlockIndex is not { } index || !Views[ location.Side ].TryGetDesignBlock( ( location.Path, index ), out var target )
+        if ( location.BlockIndex is not { } index || !Views[ location.Side ].TryGetLaidOutDesignBlock( ( location.Path, index ), out var target )
             || target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault() is not { } flow )
             return default;
         var y = reading ? target.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault()?.Offset.Y ?? 0 : target.TranslatePoint( default, flow )?.Y ?? 0;

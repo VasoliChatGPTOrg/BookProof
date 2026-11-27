@@ -68,6 +68,16 @@ internal sealed partial class GuiSuite
         return ( studio, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] );
     }
 
+    /// <summary>The menu items of a command in every menu that offers it, such as the ribbon and divider synchronization menus.</summary>
+    private static MenuItem[] CommandMenuItems( StudioWindow studio, string id ) =>
+        studio.Commands[ id ].OfType<MenuItem>().ToArray() is { Length: > 0 } items ? items : throw new InvalidOperationException( "No menu offers " + id );
+
+    /// <summary>Turns the wheel over the middle of a pane's viewport, as a reader does when starting to scroll it.</summary>
+    private static void WheelOver( StudioWindow studio, ScrollViewer scroll ) =>
+        studio.MouseWheel( scroll.TranslatePoint( new Point( scroll.Bounds.Width / 2, scroll.Bounds.Height / 2 ), studio )!.Value,
+            new Vector( 0, - 1 ),
+            RawInputModifiers.None );
+
     /// <summary>Lays out pending viewport changes, publishes their readings and waits for the synchronization they start.</summary>
     private static void SettleSynchronization( StudioWindow studio )
     {

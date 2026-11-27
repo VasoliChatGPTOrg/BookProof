@@ -3026,6 +3026,9 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SyncPdfRevisionLabel" xml:space="preserve">
     <value>PDF + Revizija</value>
   </data>
+  <data name="SyncPreparing" xml:space="preserve">
+    <value>Priprema se sinhronizacija ovih knjiga…</value>
+  </data>
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: neispravan nacrt Koda je zadržan</value>
   </data>

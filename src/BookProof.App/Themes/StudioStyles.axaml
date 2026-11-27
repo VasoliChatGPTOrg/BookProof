@@ -399,6 +399,17 @@
   <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover">
     <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
   </Style>
+  <Style Selector="Window.studio Border.studio-divider-sync">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-sync-lock.locked">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+  </Style>
   <Style Selector="Window.studio GridSplitter.studio-linked-divider:focus">
     <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
   </Style>

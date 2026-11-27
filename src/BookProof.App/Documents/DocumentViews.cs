@@ -143,9 +143,21 @@ internal sealed class BookPaneViews
 
     internal bool HasCurrentDesign( SourceBuffer buffer ) => _currentDesign.GetValueOrDefault( buffer.Path )?.IsCurrent == true;
 
-    internal bool TryGetDesignBlock( ( string Path, int Index ) location, [ NotNullWhen( true ) ] out Control? block )
+    /// <summary>
+    /// The block as it is laid out in its flow, without realizing a deferred paragraph: its placeholder has the paragraph's
+    /// place, so positions can be measured without keeping a paragraph that the viewport recycled.
+    /// </summary>
+    internal bool TryGetLaidOutDesignBlock( ( string Path, int Index ) location, [ NotNullWhen( true ) ] out Control? block )
     {
         block = _currentDesign.GetValueOrDefault( location.Path )?.Blocks.GetValueOrDefault( location.Index );
+        return block is not null;
+    }
+
+    /// <summary>The block's paragraph control, realizing a deferred paragraph so it can be selected or edited.</summary>
+    internal bool TryGetDesignBlock( ( string Path, int Index ) location, [ NotNullWhen( true ) ] out Control? block )
+    {
+        if ( !TryGetLaidOutDesignBlock( location, out block ) )
+            return false;
         if ( block is DeferredDesignParagraph deferred )
         {
             var unloaded = deferred.Child is null;

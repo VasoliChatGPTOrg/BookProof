@@ -56,7 +56,7 @@ public static partial class ComparisonEngine
         if ( start is not { } a || end is not { } b || a.Before > b.Before || a.After > b.After )
             return CompareProjected( left, right, options, ct );
         var hunks = previous.TokenHunks.Where( h => h.BeforeIndex + h.BeforeCount <= a.Before && h.AfterIndex + h.AfterCount <= a.After ).ToList();
-        hunks.AddRange( DiffRegion( left, right, a.Before, b.Before - a.Before, a.After, b.After + delta - a.After, options, ct ) );
+        hunks.AddRange( DiffTokens( left, right, new( a.Before, b.Before - a.Before, a.After, b.After + delta - a.After ), options, ct ) );
         hunks.AddRange( previous.TokenHunks.Where( h => h.BeforeIndex >= b.Before && h.AfterIndex >= b.After ).Select( h => h with
         {
             AfterIndex = h.AfterIndex + delta

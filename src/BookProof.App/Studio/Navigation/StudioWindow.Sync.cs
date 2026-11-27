@@ -17,21 +17,44 @@ public sealed partial class StudioWindow
 
     private static SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 
-    private void AddSyncChoices<T>( ContextMenu menu, ( string Id, string Label, T Value )[] choices )
+    /// <summary>A synchronization menu item for a command; items made after the actions are attached also run it and leave with their view.</summary>
+    private MenuItem SyncMenuItem( string id, string label, MenuItemToggleType toggle = MenuItemToggleType.None )
     {
-        foreach ( var ( id, label, _ ) in choices )
+        var item = new MenuItem
         {
-            var item = new MenuItem
-            {
-                Header = label,
-                Tag = id,
-                ToggleType = MenuItemToggleType.Radio
-            };
-            Track( id, item );
-            menu.Items.Add( item );
+            Header = label,
+            Tag = id,
+            ToggleType = toggle
+        };
+        Track( id, item );
+        if ( _actionsAttached )
+        {
+            item.Click += async ( _, _ ) => await ExecuteAsync( id );
+            Views.Register( () => Commands[ id ].Remove( item ) );
         }
 
-        menu.Items.Add( new Separator() );
+        return item;
+    }
+
+    /// <summary>The synchronization modes, pane groups, Sync now and the Code and Design scrolling link, as one menu.</summary>
+    private void FillSyncMenu( ItemCollection items )
+    {
+        foreach ( var ( id, label, _ ) in SyncModes )
+        {
+            items.Add( SyncMenuItem( id, label, MenuItemToggleType.Radio ) );
+        }
+
+        items.Add( new Separator() );
+        foreach ( var ( id, label, _ ) in SyncGroups )
+        {
+            items.Add( SyncMenuItem( id, label, MenuItemToggleType.Radio ) );
+        }
+
+        items.Add( new Separator() );
+        var now = SyncMenuItem( "sync-now", UiText.SyncNow );
+        now.InputGesture = new Avalonia.Input.KeyGesture( Avalonia.Input.Key.J, ShortcutConvention.Current.CommandKey | Avalonia.Input.KeyModifiers.Shift );
+        items.Add( now );
+        items.Add( SyncMenuItem( "split-scroll-link", UiText.LinkCodeAndDesignScrolling, MenuItemToggleType.CheckBox ) );
     }
 
     private void UpdateSyncChoices<T>( ( string Id, string Label, T Value )[] choices, T current ) where T : Enum
@@ -52,22 +75,7 @@ public sealed partial class StudioWindow
         {
             Placement = PlacementMode.TopEdgeAlignedRight
         };
-        AddSyncChoices( menu, SyncModes );
-        AddSyncChoices( menu, SyncGroups );
-        var now = new MenuItem
-        {
-            Header = UiText.SyncNow,
-            InputGesture = new Avalonia.Input.KeyGesture( Avalonia.Input.Key.J, ShortcutConvention.Current.CommandKey | Avalonia.Input.KeyModifiers.Shift )
-        };
-        Track( "sync-now", now );
-        menu.Items.Add( now );
-        var split = new MenuItem
-        {
-            Header = UiText.LinkCodeAndDesignScrolling,
-            ToggleType = MenuItemToggleType.CheckBox
-        };
-        Track( "split-scroll-link", split );
-        menu.Items.Add( split );
+        FillSyncMenu( menu.Items );
         button.ContextMenu = menu;
         return button;
     }
@@ -75,33 +83,47 @@ public sealed partial class StudioWindow
     private readonly List<( Button Sync, Button Lock )> _dividerSyncControls = [];
 
     /// <summary>
-    /// The synchronization control at the top of a divider between compared panes, clear of the divider's middle where it is
-    /// dragged: clicking it aligns the other panes with the active one now, and hovering or focusing it shows the lock that
-    /// switches between locked and manual synchronization; the lock stays visible while synchronization is locked.
+    /// The synchronization control in the middle of a divider between compared panes, where the panes it aligns meet. The sync
+    /// button aligns the other panes with the active one now; the lock switches between locked and manual synchronization and
+    /// is highlighted while synchronization is locked; the options button opens the synchronization menu. The divider stays
+    /// draggable above and below the control.
     /// </summary>
     private Control DividerSyncControl()
     {
-        var sync = new Button
-        {
-            Content = Glyph( "sync" ),
-            Classes = { "studio-divider-sync-now" }
-        };
-        AutomationProperties.SetName( sync, UiText.SyncNow );
+        var sync = DividerSyncButton( "sync", UiText.SyncNow, "studio-divider-sync-now" );
         sync.Click += async ( _, _ ) => await ExecuteAsync( "sync-now" );
-        var locked = new Button
-        {
-            Content = Glyph( "lock" ),
-            Classes = { "studio-divider-sync-lock" }
-        };
-        AutomationProperties.SetName( locked, UiText.SyncLocked );
+        var locked = DividerSyncButton( "lock", UiText.SyncLocked, "studio-divider-sync-lock" );
         locked.Click += async ( _, _ ) => await ExecuteAsync( State.EffectiveSyncMode == SynchronizationMode.Locked ? "sync-manual" : "sync-locked" );
+        var options = DividerSyncButton( "more", UiText.SynchronizationOptions, "studio-divider-sync-options" );
+        var menu = new MenuFlyout
+        {
+            Placement = PlacementMode.RightEdgeAlignedTop
+        };
+        FillSyncMenu( menu.Items );
+        options.Flyout = menu;
+        ToolTip.SetTip( options, UiText.SynchronizationOptions );
         _dividerSyncControls.Add( ( sync, locked ) );
         ShowDividerSync( sync, locked );
-        return new StackPanel
+        UpdateSyncControls();
+        return new Border
         {
             Classes = { "studio-divider-sync" },
-            Children = { sync, locked }
+            Child = new StackPanel
+            {
+                Children = { sync, locked, options }
+            }
         };
+    }
+
+    private static Button DividerSyncButton( string icon, string name, string role )
+    {
+        var button = new Button
+        {
+            Content = Glyph( icon ),
+            Classes = { role }
+        };
+        AutomationProperties.SetName( button, name );
+        return button;
     }
 
     private void ShowDividerSync( Button sync, Button locked )
@@ -191,7 +213,8 @@ public sealed partial class StudioWindow
     private bool _synchronizing;
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
-    private NavigationMap? _navigationMap;
+    private Task<NavigationMap>? _navigationMapBuild;
+    private CancellationTokenSource? _navigationMapWork;
     private NavigationInput? _navigationBefore, _navigationAfter;
     internal Task SynchronizationTask = Task.CompletedTask;
 
@@ -205,9 +228,7 @@ public sealed partial class StudioWindow
     {
         CancelSynchronization();
         CancelPositionStatus();
-        _navigationMap?.Dispose();
-        _navigationMap = null;
-        _navigationBefore = _navigationAfter = null;
+        RetireNavigationMap();
         _syncReading.Clear();
         _bookRevealReads.Clear();
         _syncDetail = null;
@@ -260,24 +281,65 @@ public sealed partial class StudioWindow
     private static bool SameNavigationInput( NavigationInput? a, NavigationInput? b ) => a is null || b is null ? a == b :
         a.Name == b.Name && a.Documents.SequenceEqual( b.Documents ) && ReferenceEquals( a.Resources, b.Resources );
 
-    private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct )
+    /// <summary>
+    /// The navigation map of the current books and valid drafts. Synchronization, position status and change navigation wait
+    /// for one background build: cancelling any of them leaves the build running, so a book that takes seconds to map still
+    /// synchronizes while its panes keep scrolling. Only new inputs or closing the books retire a build.
+    /// </summary>
+    private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, string? waitingStatus = null )
+    {
+        while ( true )
+        {
+            var build = CurrentNavigationMapBuild();
+            if ( !build.IsCompleted && waitingStatus is not null )
+            {
+                GlobalStatus.Text = waitingStatus;
+            }
+
+            var map = await build.WaitAsync( ct );
+            if ( ReferenceEquals( build, _navigationMapBuild ) )
+                return map;
+        }
+    }
+
+    private Task<NavigationMap> CurrentNavigationMapBuild()
     {
         NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
         var before = Capture( BookSide.Original );
         var after = Capture( BookSide.Revision );
-        if ( _navigationMap is not null && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter ) )
-            return _navigationMap;
-        var map = await Task.Run( () => new NavigationMap( before, after, ct ), ct );
-        if ( ct.IsCancellationRequested )
-        {
-            map.Dispose();
-            ct.ThrowIfCancellationRequested();
-        }
-        _navigationMap?.Dispose();
-        _navigationMap = map;
+        if ( _navigationMapBuild is { IsFaulted: false, IsCanceled: false } current && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter ) )
+            return current;
+        RetireNavigationMap();
+        var work = _navigationMapWork = new CancellationTokenSource();
         _navigationBefore = before;
         _navigationAfter = after;
-        return map;
+        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, work.Token ), work.Token );
+    }
+
+    /// <summary>The navigation map build that synchronization currently waits for, if any.</summary>
+    internal Task<NavigationMap>? NavigationMapBuild => _navigationMapBuild;
+
+    /// <summary>Cancels the current map build and disposes its map once the build has finished; callers waiting for it build again.</summary>
+    private void RetireNavigationMap()
+    {
+        if ( _navigationMapBuild is not { } build || _navigationMapWork is not { } work )
+            return;
+        work.Cancel();
+        _ = build.ContinueWith( finished =>
+        {
+            if ( finished.IsCompletedSuccessfully )
+            {
+                finished.Result.Dispose();
+            }
+
+            work.Dispose();
+        },
+            CancellationToken.None,
+            TaskContinuationOptions.ExecuteSynchronously,
+            TaskScheduler.Default );
+        _navigationMapBuild = null;
+        _navigationMapWork = null;
+        _navigationBefore = _navigationAfter = null;
     }
 
     private async Task SynchronizeAsync( bool manual, LatestOperation.Ticket operation )
@@ -321,7 +383,7 @@ public sealed partial class StudioWindow
                 SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning );
                 return;
             }
-            var map = await GetNavigationMapAsync( ct );
+            var map = await GetNavigationMapAsync( ct, UiText.SyncPreparing );
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
                 return;
