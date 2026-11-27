@@ -21,7 +21,7 @@ Use this skill for `VasoliChatGPTOrg/BookProof`. Apply the general, C#, and Aval
 ## Editor behavior
 
 - Preserve Original and PDF bytes, valid and invalid Revision drafts, unrelated edits, selections, and reading positions across editing and navigation. Keep external exports and saved project compatibility intact when changing internal behavior.
-- Follow `docs/design/README.md` for Studio UI decisions. Group related ribbon commands close together. Put Design, Code, and Split in the active EPUB pane's local status line below the text. Keep rulers off by default and preserve Light, Dark, and System themes with shared icon geometry.
+- Follow `docs/design/README.md` for Studio UI decisions. Group related ribbon commands close together. Keep one global status bar driven by the active document/pane, with its document context, Design/Code/Split choices and synchronization controls (#216). Keep rulers off by default and preserve Light, Dark, and System themes with shared icon geometry.
 - Trace the affected Edit or Compare workflow. Where relevant, check single documents and Original/Revision/PDF layouts, paged and continuous views, and manual and locked sync for the chosen pair or group. Preserve the scope distinction between the current HTML resource and the entire EPUB. For Word-style editing, produce clean CSS rules for each style.
 
 ## Delivery and technical debt

@@ -89,6 +89,12 @@ The review's source/documentation work completes the fifth task in the current
 implementation interval. Inspect only the latest main/push run next and fix its
 actual failures, preserving the other runner's moved-footnote work.
 
+TD-25 / #238 updates the repository BookProof skill and its downloadable ZIP to
+#216's approved global status bar. Their bytes match; the design README remains
+authoritative. No C# or application behavior changes. Cloud-installed skill copies
+are managed separately. This is a documentation correction with static archive
+verification; no local build or suite ran.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an
