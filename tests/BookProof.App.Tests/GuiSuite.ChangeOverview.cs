@@ -56,14 +56,20 @@ internal sealed partial class GuiSuite
             var studio = ComparisonWorkspace();
             var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
             var list = Find<ListBox>( studio, "StudioChanges" );
+            // Start from a middle hunk, so each click has to change the selection to its own hunk.
+            list.SelectedItem = map.Data.Entries[ 1 ].Change;
+            Pump( () => studio.SelectedChangeTask );
             foreach ( var original in new[] { true, false } )
             {
                 var entry = original ? map.Data.Entries[ 0 ] : map.Data.Entries[ ^ 1 ];
                 var range = original ? entry.Before : entry.After;
                 var point = map.TranslatePoint( new Point( 3 + range.Center * ( map.Bounds.Width - 6 ), map.Bounds.Height * ( original ? .25 : .75 ) ), studio )!.Value;
+                // A reader moves the pointer to the track before clicking; a press at a new position without that move is not
+                // always delivered to the overview in the headless platform.
+                studio.MouseMove( point );
                 studio.MouseDown( point, MouseButton.Left );
                 studio.MouseUp( point, MouseButton.Left );
-                Pump( studio.SelectedChangeTask );
+                Pump( () => studio.SelectedChangeTask );
                 Check( ReferenceEquals( list.SelectedItem, entry.Change ), "A track selected the wrong hunk" );
                 var peer = ControlAutomationPeer.CreatePeerForElement( map )!;
                 Check( peer.GetName().Contains( "Original:" ) && peer.GetName().Contains( "Revision:" ), "The overview hid a source location from assistive technology" );
