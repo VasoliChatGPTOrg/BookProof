@@ -52,6 +52,11 @@ unchanged. Current tests measure 266,490 tokens / 25,601 nonblank lines, density
 and 585 test regions / 35,452 tokens. Later shrinkage also reflects changed test
 contracts and is not all structural reduction.
 
+The [November review](quality/2026-11-review.md) records the whole-codebase pass
+at `1ac3234`, the comparison with the earlier finding snapshot, retained pins,
+resolved debt and the TD-23/24 follow-ups. Native macOS launch verification is
+separate from successful cross-publication.
+
 ## Established owners
 
 Look here before writing a pattern again, and add a row when a pattern gets an

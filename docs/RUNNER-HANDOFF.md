@@ -81,6 +81,14 @@ claimed; keep #235 open until an actual native result. The manual workflow is
 ready for rerun after billing/runner availability is restored. Continue independent
 work; do not change account billing or another runner's ownership.
 
+The whole-codebase review #202 is recorded in `docs/quality/2026-11-review.md`
+against the confirmed run 490 snapshot, with the earlier `e9986a5` measurements,
+retained dependency reasons and all findings linked. TD-23/24 and #234 await a
+passing descendant before closure; #235 remains blocked on native verification.
+The review's source/documentation work completes the fifth task in the current
+implementation interval. Inspect only the latest main/push run next and fix its
+actual failures, preserving the other runner's moved-footnote work.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an
