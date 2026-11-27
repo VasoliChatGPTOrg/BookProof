@@ -65,6 +65,7 @@ owner. Open technical debt is tracked in the
 
 | Pattern | Owner | Commit |
 | --- | --- | --- |
+| macOS package integrity | `package.py` owns final-file manifests and their launcher digest; `sha256_file` shares hashing and `macos_launcher` renders catalog text. The launcher verifies the sealed file list before per-copy consent; `verify_macos.py` owns native tamper/refusal/startup verification. Embedded apphost signatures are not the generated bundle's resource seal | #235 / `4bcb97f` |
 | Avalonia release family | `Directory.Build.props` owns `AvaloniaVersion`; Desktop, Fluent, Inter and Headless consume that one verified release. AvaloniaEdit keeps its independent package version | TD-23 / #236 |
 | Localization accessors | Build-time generator over the RESX catalogs | `0f3f3d3` |
 | Window control construction | `InspectorPanel`, `CorrectionPanel`, `NavigationPanel`, `DocumentSurface`, `RibbonPanel`, `StatusPanel`, `ValidationPanel`, `PdfAlignmentPanel` and `PdfInspectorPanel` construct permanent controls in their constructors. Existing `FindPanel` and `ProblemsPanel` are created once by the window constructor; shell hosts and `EditingSession` are assigned there. Named controls and handlers retain their existing identities | TD-18 / #203 |

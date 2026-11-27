@@ -40,8 +40,8 @@ platform-specific parts are kept small and named here.
   single-file layout and crash-report location.
 - **macOS:** both macOS packages are unsigned application bundles. First run
   `BookProof.sh` in Terminal: it verifies the SHA-256 manifest of the final app's
-  files, including managed/native binaries and `Info.plist`, and,
-  for a quarantined download, asks before removing quarantine from that app
+  files, including managed/native binaries and `Info.plist`. For a quarantined
+  download, it asks before removing quarantine from that app
   bundle. Declining, a noninteractive launch or an integrity failure keeps the
   app blocked. Later launches use the approved copy without another prompt.
   Developer ID signing and Apple notarization remain required for releases that

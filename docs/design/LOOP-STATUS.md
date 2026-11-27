@@ -3,8 +3,11 @@
 Active #235 follow-up: 0.3.0.502's native retest confirms the embedded apphost
 signature is not a valid resource seal for the generated app bundle. Replace the
 strict codesign gate with final-file SHA-256 verification, preserving per-copy
-quarantine consent. New real-shasum regressions and native metadata-tamper checks
-are pending GitHub execution; native first-launch confirmation is still required.
+quarantine consent. [Run 503](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46074542515/job/140759401619)
+passes all 14 packaging regressions with the real checksum tool; the native
+metadata-tamper/startup verifier awaits native execution. First-launch confirmation
+is still required before #235 closes. Native run 46076475796 for 0.3.0.503 did
+not start either job because GitHub billing/spending limits still block the hosts.
 
 Latest interval check: [run 500](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46045670949/job/140664586969)
 at `4afe789` passes strict Release, formatting, 318 Core / 448 GUI, ten packaging /
@@ -16,13 +19,13 @@ that follow-up. Native macOS verification remains separately blocked in #235.
 | Item | Current state |
 |---|---|
 | Features | 205 of 209 design issues are closed in GitHub. Run 500 reconciles the current owned fixes and debt findings; the next feature checkpoint is 211. GitHub owns stable IDs, area labels and completion evidence. |
-| Verified source | `4afe7896ce21ff0fd95fee5fb8710bf34b51a202` (latest inspected passing test job, run 500) |
+| Verified source | `4bcb97fd1b3b83c906376bb15b78b4d8b29809e2` (latest inspected passing test job, run 503) |
 | Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
-| Tests | 318 Core and 448 GUI checks, ten packaging checks, 47 CI policy checks, formatting and both clone checks passed in run 500 |
-| Repetition signals | Run 500: application 432,733 syntax tokens / 57,855 nonblank lines / density 7.4796 / p95 25; tests 292,241 / 27,959 / density 10.4525 / p95 32. Source clones: four regions / 206 tokens; tests: 574 regions / 34,834 tokens. Feature growth remains distinct from structural reduction. |
+| Tests | 318 Core and 448 GUI checks, 14 packaging checks, 47 CI policy checks, formatting and both clone checks passed in run 503 |
+| Repetition signals | Run 503: application 432,733 syntax tokens / 57,855 nonblank lines / density 7.4796 / p95 25; tests 292,241 / 28,003 / density 10.4361 / p95 32. Source clones: four regions / 206 tokens; tests: 574 regions / 34,834 tokens. Packaging scripts grow outside the C# counter; this is behavior/coverage growth. |
 | Other checks | Formatter, typed resources, runner parser, actionlint, icons and feature checklist passed |
-| Distribution | All seven packages and four archive checksums are published in [0.3.0.500](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.500) from tested source `4afe789`. The macOS first-launch fix is retained from 0.3.0.492; #235 separately tracks native verification blocked by GitHub billing (neither job in run 46040726126 started). |
+| Distribution | All seven packages and four archive checksums are published in [0.3.0.503](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.503) from tested source `4bcb97f`; every desktop job and the final release job succeeded. #235 awaits the user's new native result after correcting the invalid codesign gate exposed by 0.3.0.502. Earlier native run 46040726126 could not start because of GitHub billing. |
 | Earlier CI evidence | [Run 44631463637](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44631463637) passed build, formatter, Core, GUI, packaging, CI policy and clone checks for `698359b`, and its seven packages went to the published [BookProof 0.3.0.303](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.303) release. Run 296 had its release draft refused once with HTTP 403 "Resource not accessible by integration", so delivery is recorded per run. [Run 44538790765](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44538790765) passed build, formatter, Core, GUI, packaging and CI policy tests on the Linux guest for `913b084`, the first green commit after the package update; its seven packages went straight to the published [BookProof 0.3.0.253](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.253) release. [Run 44460148398](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44460148398) passed build, Core, GUI, packaging and CI policy tests on the Linux guest for `f31aefd`. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020) passed tests and seven distribution jobs on the VMware guests for `f51757a`. [Run for `42d7cfb`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44442150592) is separate. |
 | Current verification | [Run 445, test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44889460397/job/136802120991) passed all checks for `cc2f257`. All eight owned issues are closed with that descendant evidence. [BookProof 0.3.0.445](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.445) publishes all seven packages and four checksums, including the [Windows x64 EXE](https://github.com/VasoliChatGPTOrg/BookProof/releases/download/build-0.3.0.445/BookProof-0.3.0.445-win-x64.exe). |
 | Current authoring batch | #234 and TD-23/24/25 (#236–#238) are closed with run 500 at `4afe789`. They share the Compare command, centralize unchanged Avalonia pins, give the gallery typed state and update the shipped coding skill. #202 records the whole-codebase review at run 490 plus these verified follow-ups. #235's localized first-launch script and six new packaging regressions pass portable CI; its native Mac confirmation remains blocked. #203, #220 and #230–#233 retain their run 490 evidence. |

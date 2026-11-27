@@ -18,8 +18,18 @@ after the final app files and metadata are staged, with its digest sealed into
 the launcher. Real-shasum regressions cover
 healthy bundles with that signature limitation, modified/missing files, malformed
 or missing manifests, consent/refusal and escaped filenames. The native verifier
-also tests modified metadata before its positive launch. GitHub verification and
-the user's new native first launch remain pending; no local suite/build ran.
+also tests modified metadata before its positive launch. Corrective
+[run 503 / test job 140759401619](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46074542515/job/140759401619)
+passes at `4bcb97fd1b3b83c906376bb15b78b4d8b29809e2`: zero warnings/errors,
+formatting, 318 Core / 448 GUI, all 14 packaging / 47 CI policy checks, measurements
+and both clone checks. All desktop jobs and publication succeeded: seven packages
+and four archive checksums in [0.3.0.503](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.503).
+The user's new native first launch remains pending; no local suite/build ran.
+Native [run 46076475796](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46076475796)
+was dispatched for this exact tag and corrected source. Neither Intel nor ARM64
+job started: GitHub again reports failed payments or a spending limit. Keep #235
+open until an actual native result; the user was asked to test both the launcher
+and the approved app's normal entry. Do not retry billing-blocked jobs repeatedly.
 Static Python/rendered-shell syntax and EN/SR catalog parity pass. Against
 `833a68a`, application tokens/nonblank lines remain 432,733 / 57,855 (density
 7.4796, p95 25); test C# tokens remain 292,241 while Python coverage adds 44
@@ -28,7 +38,7 @@ packaging/verification scripts add 36 nonblank lines outside the C# syntax scope
 This is packaging/coverage growth, not a code reduction.
 
 On 2026-11-27 main was verified at `4afe7896ce21ff0fd95fee5fb8710bf34b51a202`.
-The latest [run 500 test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46045670949/job/140664586969)
+That batch's [run 500 test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46045670949/job/140664586969)
 passed Release with zero warnings/errors, 318 Core and 448 GUI checks, formatting,
 ten packaging and 47 CI policy tests, measurements and both clone checks.
 Application: 432,733 syntax tokens / 57,855 nonblank lines / density 7.4796 / p95 25;
