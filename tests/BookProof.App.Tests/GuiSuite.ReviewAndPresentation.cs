@@ -564,11 +564,11 @@ internal sealed partial class GuiSuite
             SelectRibbonPage( studio, StudioRibbonTab.Styles );
             var cards = studio.Commands[ "select-style:" + BookStyles.BodyId ].OfType<Button>().ToArray();
             var gallery = ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().ToHashSet();
-            Check( cards.Length == 1 && studio.Commands[ "apply-style-choice" ].All( gallery.Contains ), "Replaced gallery controls stayed registered as commands" );
+            Check( cards.Length == 1 && gallery.Contains( StyleChoice( studio ) ), "Replaced gallery controls stayed registered as commands" );
             Check( cards.All( card => ( ( StackPanel ) card.Content! ).Children.OfType<TextBlock>().First() is { FontWeight: var weight, FontStyle: var style } && weight == Avalonia.Media.FontWeight.Bold && style == Avalonia.Media.FontStyle.Italic ),
                 "Gallery specimen ignored numeric weight or oblique slant" );
             studio.UpdateLayout();
-            var choice = studio.Commands[ "apply-style-choice" ].OfType<ComboBox>().Single();
+            var choice = StyleChoice( studio );
             Check( cards[ 0 ].MinWidth == StudioLayout.Number( "StyleGallery.Card.MinWidth", studio ) && choice.Width == StudioLayout.Number( "StyleGallery.Choice.Width", studio ),
                 "Style gallery geometry did not come from the theme" );
             Execute( studio, "select-style:" + BookStyles.BodyId );
@@ -597,7 +597,7 @@ internal sealed partial class GuiSuite
             studio.MouseUp( point, MouseButton.Left );
             Dispatcher.UIThread.RunJobs();
             Check( studio.StyleSelection is { Side: BookSide.Revision, Index: 1 }, "Design click did not select its paragraph: " + studio.StyleSelection + " at " + point + " bounds " + paragraph.Bounds );
-            var gallery = ( ComboBox ) studio.Commands[ "apply-style-choice" ].Last();
+            var gallery = StyleChoice( studio );
             Check( gallery.IsEnabled );
             gallery.SelectedItem = gallery.Items.OfType<NamedStyle>().Single( s => s.Id == "heading-2" );
             Pump( studio.CommandTask );
