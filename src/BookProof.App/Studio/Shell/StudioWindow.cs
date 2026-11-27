@@ -319,7 +319,7 @@ public sealed partial class StudioWindow : Window
         Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" ),
         Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" ),
         _validation.Inspector,
-        BuildPdfInspector() );
+        _pdfInspection.Root );
 
     private Grid InspectorHeader()
     {
