@@ -95,6 +95,14 @@ authoritative. No C# or application behavior changes. Cloud-installed skill copi
 are managed separately. This is a documentation correction with static archive
 verification; no local build or suite ran.
 
+Run 499 at `ae23265` passed strict Release, formatting, 318 Core checks, ten
+packaging and 47 CI policy tests, measurements and clones. Two of 448 GUI checks
+failed because older gallery tests still queried the removed `apply-style-choice`
+command ID. The follow-up keeps production source unchanged: a shared fixture
+finds the displayed gallery selector, and retirement checks inspect the real style
+buttons. Static syntax, formatting and clones pass; descendant GUI verification
+is pending. Both new #234/#237 GUI regressions passed in run 499.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an
