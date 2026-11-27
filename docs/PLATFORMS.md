@@ -49,7 +49,8 @@ platform-specific parts are kept small and named here.
   The manually dispatched **Verify macOS release launch** workflow downloads an
   exact published tag and checks its SHA-256 on native Intel and ARM64 runners.
   It exercises executable integrity, a quarantined noninteractive refusal,
-  explicit consent, native `--verify-distribution`, version/crash-report paths
-  and repeated launch. The Linux packaging suite covers the same shell decisions
+  explicit consent, native `--verify-distribution`, bundle/managed versions,
+  crash-report paths, repeated launch and the normal Launch Services app entry.
+  The Linux packaging suite covers the same shell decisions
   with substituted macOS tools. Native dialogs, Cmd shortcuts and floating
   windows retain their separate manual platform checks in #63.
