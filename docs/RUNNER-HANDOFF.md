@@ -10,8 +10,8 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 On 2026-11-27 main was refreshed to `1ac323477a5bae2f1fe29469c828a105289220bc`.
 The latest [run 490 test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46030245836/job/140612809748)
-passed Release with zero warnings/errors, 316 Core and 445 GUI checks, ten-stage
-formatting/packaging/CI/clone verification (four packaging and 47 CI policy tests).
+passed Release with zero warnings/errors, 316 Core and 445 GUI checks, formatting,
+packaging, CI policy and clone verification (four packaging and 47 CI policy tests).
 All desktop jobs and publication succeeded: seven packages and four checksums in
 [BookProof 0.3.0.490](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.490).
 
@@ -53,6 +53,14 @@ never close another runner's issues.
 #234 measurement against `a4b5372`:
 application: tokens 427,939 → 427,937; nonblank lines 57,243 → 57,242; density 7.4758 → 7.4759; p95 25 → 25.
 tests: tokens 289,736 → 290,019; nonblank lines 27,767 → 27,789; density 10.4345 → 10.4365; p95 32 → 32.
+
+TD-23 / #236 addresses the review's four copied Avalonia framework pins. One
+`AvaloniaVersion` MSBuild property now owns Desktop, Fluent, Inter and Headless;
+all resolve to the same unchanged 12.1.6 release. Static XML resolution confirms
+all other declared package versions are unchanged too. Application/test C# and
+its syntax-token/nonblank-line scope are unchanged; this is build configuration
+ownership, not an application code reduction. Existing GitHub restore/build/GUI
+and native-dependency checks are pending. No local build or suite ran.
 
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;

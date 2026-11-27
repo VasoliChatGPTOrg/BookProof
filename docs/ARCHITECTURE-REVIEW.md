@@ -60,6 +60,7 @@ owner. Open technical debt is tracked in the
 
 | Pattern | Owner | Commit |
 | --- | --- | --- |
+| Avalonia release family | `Directory.Build.props` owns `AvaloniaVersion`; Desktop, Fluent, Inter and Headless consume that one verified release. AvaloniaEdit keeps its independent package version | TD-23 / #236 |
 | Localization accessors | Build-time generator over the RESX catalogs | `0f3f3d3` |
 | Window control construction | `InspectorPanel`, `CorrectionPanel`, `NavigationPanel`, `DocumentSurface`, `RibbonPanel`, `StatusPanel`, `ValidationPanel`, `PdfAlignmentPanel` and `PdfInspectorPanel` construct permanent controls in their constructors. Existing `FindPanel` and `ProblemsPanel` are created once by the window constructor; shell hosts and `EditingSession` are assigned there. Named controls and handlers retain their existing identities | TD-18 / #203 |
 | Styled properties | `[ StyledProperty ]` partial properties; `BookProof.Generators` emits registration, shared ownership and accessors | `eef8f74` |
