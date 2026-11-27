@@ -11,7 +11,6 @@ internal sealed class StatusPanel
     internal Button ValidationStatus { get; }
     internal MenuItem ResetZoom { get; }
     internal Slider ZoomSlider { get; }
-    internal Slider ZoomSlider { get; }
     internal TextBlock GlobalStatus { get; }
     internal TextBlock DocumentStatus { get; }
     internal TextBlock SourcePositionStatus { get; }

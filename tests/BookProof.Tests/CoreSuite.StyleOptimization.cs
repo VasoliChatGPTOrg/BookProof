@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
+using BookProof.Core.Localization;
 
 internal sealed partial class CoreSuite
 {
@@ -85,7 +86,7 @@ internal sealed partial class CoreSuite
         StyleOptimizationMode mode = StyleOptimizationMode.Conservative, StyleOptimizationScope scope = StyleOptimizationScope.EntireEpub, CharacterTarget? selection = null )
         => session.PreviewStyleOptimizationAsync( new( scope, mode, selection?.Path ?? "a.xhtml", selection ) );
 
-    private static async Task CheckRetainedForeignStylesAsync( EditingSession session, StyleOptimizationPreview preview,
+    private async Task CheckRetainedForeignStylesAsync( EditingSession session, StyleOptimizationPreview preview,
         string path, ImmutableArray<byte> bytes )
     {
         await session.ApplyStyleOptimizationAsync( preview );

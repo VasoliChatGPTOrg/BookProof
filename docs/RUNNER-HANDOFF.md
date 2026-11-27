@@ -101,6 +101,14 @@ application: tokens 424,543 → 424,632; nonblank lines 56,777 → 56,787; densi
 tests: tokens 286,973 → 287,252; nonblank lines 27,429 → 27,460; density 10.4624 → 10.4607; p95 31 → 31.
 This is implementation two after the initial five-implementation inspection.
 
+Latest run 485 for `1dbdf99` failed compilation in
+[test job 140502974584](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45998104696/job/140502974584).
+It found the duplicate `StatusPanel.ZoomSlider` declaration, a static test helper
+calling the instance `Check`, and a missing test localization import. All three
+are corrected together; no assertion changed. A static panel-member inventory
+also confirms there are no duplicate property names. Core/GUI execution remains
+pending; no issue is closed from a failed build.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an
