@@ -8,18 +8,31 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
-On 2026-11-27 this runner fast-forwarded main through `56704cc` and retained its #220
-work, resolving the DesignDocument overlap with #221's corrected source positions.
-#217 remains implemented at `df47678`; #220 adds background/local generated CSS
-normalization, exact scope previews and explicitly approved named-style suggestions,
-with fourteen Core and five GUI regressions. Static syntax, localization, formatting
-and clone checks are recorded with the implementation; GitHub execution is pending.
-This is implementation two of the current five-implementation batch. Do not inspect
-Actions until at least five implementations; then inspect only the latest run.
-Do not close either owned issue without its passing descendant test-job evidence.
-#216 is closed and #63/#215/#224 belong to `VasoliClaude`. Main also includes that
-runner's continuous PDF (#225) and smooth synchronization (#229). Check live issue
-ownership before selecting the next feature.
+On 2026-11-27 this runner refreshed main through `56704cc` and pushed #220 at
+`30c3d4b`, preserving #221's corrected source positions. #217 (`df47678`) is now
+closed with the already recorded passing descendant `fff10b4` and run 468 test
+job; ancestry was checked without inspecting an older Actions run. Delivery for
+that range is already recorded below at 0.3.0.472.
+
+#203 / TD-18 is the third implementation in this five-implementation batch.
+Eight panel owners construct permanent controls in their constructors; existing
+Find/Problems owners, shell hosts and the editing session are assigned by the
+window constructor. All 51 late-initializer declarations in the Studio partials
+are gone, with control names, layout and the GUI suite unchanged. Against
+`30c3d4b`, application tokens grow 423,270 → 424,243 (+973), nonblank lines
+56,665 → 56,766 (+101), density 7.4697 → 7.4735 and p95 stays 25. This is growth
+for explicit ownership, not code reduction. Tests remain 286,347 tokens /
+27,356 nonblank lines, density 10.4674 and p95 32. Clones remain four source
+regions / 206 tokens and 578 test regions / 35,099 tokens. Static C# parsing,
+named-control inventory, formatting and clone checks pass; no local build or
+suite ran. GitHub execution for #203 and #220 remains pending. Inspect only the
+latest Actions run after five implementations, then retain the actual tested
+SHA/job before closing either issue.
+
+#216 and #225 are closed. #63/#215/#224 and #226–#229 belong to `VasoliClaude`;
+check live ownership before choosing another task. Main includes that runner's
+continuous PDF and smooth synchronization work. Never take or close another
+runner's issue.
 
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
@@ -35,15 +48,10 @@ density is 10.4644 to 10.4674 and p95 stays 32. The feature grows overall.
 Clone checks retain four source regions / 206 tokens and 578 test regions /
 35,099 tokens, with no new allowed clones. No local build or suite ran.
 
-The user resumed the feature loop. #217 is assigned to `VasoliChatGPT`: compact
-Home, 210-DIP family choice, a dedicated Styles gallery/management menu and
-explicit book theme sets. Five new Core and four GUI regressions cover identity,
-direct/imported formatting, library/export/history, refusals, responsive controls,
-document Find, dialog cancellation and stale drafts. Implementation and static
-checks are complete; passing GitHub verification is pending. This starts a new
-five-implementation batch. Take the next free issue while Actions runs, and
-inspect only the latest build after at least five implementations. Never take
-or close the other runner's assigned work.
+#217's compact Home, dedicated Styles gallery and book theme sets are closed
+with the recorded run 468 evidence below. Its five Core and four GUI regressions
+retain identity, direct/imported formatting, library/export/history, refusals,
+responsive controls, Find, dialog cancellation and stale drafts.
 
 Source `cc2f257811a22cd520e06d1f616d3ff23a25b017` passed the strict Release build with zero warnings/errors,
 formatting, 288 Core and 419 GUI checks, four packaging checks, 47 CI policy
@@ -108,9 +116,9 @@ The corpus files are not committed: `GuiSuite.KantCorpus.cs` verifies their SHA-
 only when `BOOKPROOF_KANT_CORPUS` names their folder (with the old code the EPUB followed
 22 s after continuous scrolling; now 0.2 s).
 
-GitHub reports 194 of 197 design issues closed before #209 was reopened; the open ones are
-#63, #209 and `VasoliChatGPT`'s #217 and #220, and `VasoliClaude` holds #215. Technical-debt
-issues are excluded from this runner's loop until the user resumes them. The next checkpoint is 201.
+The earlier handoff counted 194 of 197 design issues closed before #209 was
+reopened. That count is historical; use live issues for ownership and scope.
+The user resumed outstanding work, including the unassigned TD-18 item.
 
 The same tested source includes CI follow-ups for clipboard semantics, generated
 CSS metadata, checked-field validation, content-selection revisions, typed input

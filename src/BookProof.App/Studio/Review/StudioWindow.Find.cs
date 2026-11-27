@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private readonly LatestOperation _findWork = new();
     private readonly DocumentSearch _search;
-    private FindPanel _findPanel = null!;
+    private readonly FindPanel _findPanel;
     private bool _navigatingFind, _syncingChangeSearch;
 
     private readonly record struct SearchContext( long Version, BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings );
@@ -20,12 +20,10 @@ public sealed partial class StudioWindow
 
     private void EnsureFindPaneSpace() => EnsureBottomToolSpace( WorkspaceDockingState.FindPane, "Panel.FindMinimumHeight" );
 
-    private Control BuildFindPanel() => _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
-
     private void AttachFindActions()
     {
         _findPanel.Attach( () => QueueFind( true ), ExecuteAsync );
-        var tabs = _toolTabsControl;
+        var tabs = _document.Tools;
         tabs.SelectionChanged += ( _, e ) =>
         {
             if ( ReferenceEquals( e.Source, tabs ) && ToolPaneSelected( "find" ) )
@@ -34,16 +32,16 @@ public sealed partial class StudioWindow
                 QueueFind( true );
             }
         };
-        _changesPanel.Filter.SelectionChanged += ( _, _ ) =>
+        _navigation.Changes.Filter.SelectionChanged += ( _, _ ) =>
         {
             if ( _findPanel.Scope == FindScope.Changes )
             {
-                _changesPanel.Filter.AfterDropDownCloses( () => QueueFind( true ) );
+                _navigation.Changes.Filter.AfterDropDownCloses( () => QueueFind( true ) );
             }
         };
-        _changesPanel.Query.TextChanged += ( _, _ ) =>
+        _navigation.Changes.Query.TextChanged += ( _, _ ) =>
         {
-            var text = _changesPanel.Query.Text ?? "";
+            var text = _navigation.Changes.Query.Text ?? "";
             if ( _findPanel.Scope != FindScope.Changes || _syncingChangeSearch || text == _findAppliedChangeQuery )
                 return;
             _findAppliedChangeQuery = text;
@@ -136,7 +134,7 @@ public sealed partial class StudioWindow
         _syncingChangeSearch = true;
         try
         {
-            _changesPanel.Query.Text = query;
+            _navigation.Changes.Query.Text = query;
             FilterLiveChanges();
         }
         finally
@@ -155,8 +153,8 @@ public sealed partial class StudioWindow
         }
 
         ApplyFindChangeQuery( query );
-        var changes = FindResults.ChangeRows( _changesPanel.Results.Items.OfType<TextChange>(), ContentScopeLabel( Session.Project.Options.Scope ) );
-        var filter = _changesPanel.Filter.SelectedItem;
+        var changes = FindResults.ChangeRows( _navigation.Changes.Results.Items.OfType<TextChange>(), ContentScopeLabel( Session.Project.Options.Scope ) );
+        var filter = _navigation.Changes.Filter.SelectedItem;
         ct.ThrowIfCancellationRequested();
         _search.Current = new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), UiText.Changes, [] );
         _findPanel.ShowResults( changes, UiText.Format( UiText.FindChangesStatus, filter, changes.Length ) );
@@ -199,7 +197,7 @@ public sealed partial class StudioWindow
             }
             if ( result.Target is TextChange change )
             {
-                var current = _changesPanel.Results.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
+                var current = _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
                 if ( current is null )
                 {
                     QueueFind( true );
@@ -207,7 +205,7 @@ public sealed partial class StudioWindow
                     return;
                 }
                 await FocusToolAsync( WorkspaceDockingState.ChangesPane );
-                _changesPanel.Results.SelectedItem = current;
+                _navigation.Changes.Results.SelectedItem = current;
             }
         }
         finally

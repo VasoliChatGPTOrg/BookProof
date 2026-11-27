@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
     private void UpdateSelectedChangeDetails( string? navigation = null )
     {
         UpdatePdfVerificationControls();
-        var label = _selectedChangeDetailsControl;
+        var label = _inspector.ChangeDetails;
         var change = _liveChange;
         var comparison = _liveComparison;
         if ( change is null || comparison is null )

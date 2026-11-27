@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private void ShowCssCascade( BookSide side, string path, DesignDocument model, IElement inspected )
     {
-        _cssCascadeControl.Children.Clear();
+        _inspector.Cascade.Children.Clear();
         foreach ( var property in CssInspection.Inspect( model, inspected, path ) )
         {
             var row = new StackPanel
@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
             }
 
             AutomationProperties.SetName( row, UiText.Format( UiText.CssPropertyAccessibleName, property.Property, property.Computed, property.Specified, property.InheritedFrom ?? "" ) );
-            _cssCascadeControl.Children.Add( row );
+            _inspector.Cascade.Children.Add( row );
         }
     }
 

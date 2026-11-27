@@ -24,7 +24,6 @@ public sealed partial class StudioWindow
 
     private void AttachActions()
     {
-        Session = new EditingSession( workspace: State );
         ObserveFileSession();
         _inputGate.Changed += UpdateFileCommands;
         Appearance.Load();
@@ -85,9 +84,9 @@ public sealed partial class StudioWindow
             ActivateBookSource( location.Side, location.Path );
             await RefreshLiveAsync();
         };
-        _bookTreeControl.SelectionChanged += async ( _, _ ) =>
+        _navigation.Tree.SelectionChanged += async ( _, _ ) =>
         {
-            if ( !_rendering && _bookTreeControl.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
+            if ( !_rendering && _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
             {
                 ShowResourceInspection( resource );
                 return;
@@ -96,52 +95,52 @@ public sealed partial class StudioWindow
                 return;
             try
             {
-                await OpenExplorerLocationAsync( ( _bookTreeControl.SelectedItem as TreeViewItem )?.Tag );
+                await OpenExplorerLocationAsync( ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag );
             }
             catch ( Exception ex )
             {
                 ShowOperationFailure( ex, UiText.Book, UiText.CouldNotOpenResourceMessage );
             }
         };
-        _changesPanel.Results.SelectionChanged += ( _, _ ) =>
+        _navigation.Changes.Results.SelectionChanged += ( _, _ ) =>
         {
             if ( _rendering )
                 return;
-            _liveChange = _changesPanel.Results.SelectedItem as TextChange;
+            _liveChange = _navigation.Changes.Results.SelectedItem as TextChange;
             UpdateLiveCorrection();
             QueueSelectedChange();
         };
-        _changesPanel.OverviewInvoked += QueueSelectedChange;
-        _changesPanel.Query.TextChanged += ( _, _ ) =>
+        _navigation.Changes.OverviewInvoked += QueueSelectedChange;
+        _navigation.Changes.Query.TextChanged += ( _, _ ) =>
         {
             if ( !_rendering )
             {
                 FilterLiveChanges();
             }
         };
-        _changesPanel.Filter.SelectionChanged += ( _, _ ) =>
+        _navigation.Changes.Filter.SelectionChanged += ( _, _ ) =>
         {
             if ( !_rendering )
             {
-                _changesPanel.Filter.AfterDropDownCloses( () => FilterLiveChanges() );
+                _navigation.Changes.Filter.AfterDropDownCloses( () => FilterLiveChanges() );
             }
         };
     }
 
     private void AttachPdfInputEvents()
     {
-        _pdfAlignmentPageControl.ValueChanged += async ( _, _ ) =>
+        _pdfAlignment.Page.ValueChanged += async ( _, _ ) =>
         {
             if ( !_settingPdfAlignment )
             {
-                await SetLivePdfPageAsync( ( int ) ( _pdfAlignmentPageControl.Value ?? 1 ), synchronize: false );
+                await SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false );
             }
         };
-        _pdfOffsetControl.ValueChanged += async ( _, _ ) =>
+        _pdfAlignment.Offset.ValueChanged += async ( _, _ ) =>
         {
             if ( _settingPdfAlignment )
                 return;
-            var offset = ( int ) ( _pdfOffsetControl.Value ?? 0 );
+            var offset = ( int ) ( _pdfAlignment.Offset.Value ?? 0 );
             if ( offset == Session.Project.PageMapping.Offset )
                 return;
             CancelSynchronization();
@@ -149,11 +148,11 @@ public sealed partial class StudioWindow
             SaveLabel.Text = UiText.Unsaved;
             await FollowLivePdfAsync();
         };
-        _pdfFollowControl.IsCheckedChanged += ( _, _ ) =>
+        _pdfAlignment.Follow.IsCheckedChanged += ( _, _ ) =>
         {
             if ( _settingPdfAlignment )
                 return;
-            State.FollowPdf = _pdfFollowControl.IsChecked == true;
+            State.FollowPdf = _pdfAlignment.Follow.IsChecked == true;
             if ( !State.FollowPdf )
             {
                 SelectSyncGroup( SyncPanes.Books );
@@ -183,7 +182,7 @@ public sealed partial class StudioWindow
             true );
         KeyDown += async ( _, e ) =>
         {
-            if ( e.Key == Key.F5 && _bookTreeControl.IsKeyboardFocusWithin )
+            if ( e.Key == Key.F5 && _navigation.Tree.IsKeyboardFocusWithin )
             {
                 e.Handled = true;
                 await ExecuteAsync( "refresh-outline" );

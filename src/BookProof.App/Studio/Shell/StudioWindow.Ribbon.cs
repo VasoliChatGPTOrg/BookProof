@@ -10,16 +10,10 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private ContentControl _styleGalleryControl = null!;
-    private TextBlock _applicationName = null!;
     private Button[] _compactingActions = [];
 
     private Control BuildRibbon()
     {
-        Ribbon = Named( "StudioRibbon", new TabControl
-        {
-            Classes = { "studio-ribbon" }
-        } );
         foreach ( var tab in new[]
         {
             FileRibbonTab(), HomeRibbonTab(), StylesRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
@@ -29,8 +23,8 @@ public sealed partial class StudioWindow
         }
 
         ( string Part, Control Content )[] chrome = [
-            ( "PART_RibbonIdentity", RibbonIdentity() ),
-            ( "PART_RibbonDocument", RibbonDocumentTitle() ),
+            ( "PART_RibbonIdentity", _ribbon.Identity ),
+            ( "PART_RibbonDocument", _ribbon.DocumentTitle ),
             ( "PART_RibbonActions", RibbonActions() ) ];
         Ribbon.TemplateApplied += ( _, e ) => PlaceRibbonChrome( e.NameScope, chrome );
         // An items control remembers its last focused descendant as the place where Tab enters it again; Tab would then skip
@@ -217,9 +211,8 @@ public sealed partial class StudioWindow
 
     private Control BuildStyleGallery()
     {
-        _styleGalleryControl = Named( "StudioStyleGallery", new ContentControl() );
         ReplaceStyleGallery( BookStyles.Defaults );
-        return _styleGalleryControl;
+        return _ribbon.Gallery;
     }
 
     private Button IconCommand( string id, string label, string icon, string surface = "studio-icon-command" )

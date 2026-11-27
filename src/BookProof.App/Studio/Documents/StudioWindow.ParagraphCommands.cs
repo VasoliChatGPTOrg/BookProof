@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         IsEnabled = false
     };
 
-    private readonly TextBlock _paragraphLanguageControl = Text( NoInspectorValue );
+    private readonly TextBlock _paragraphLanguageControl = Text( InspectorPanel.NoValue );
     private bool _showingParagraphTag;
 
     private IEnumerable<Control> AlignmentControls => AlignmentCommands.SelectMany( entry => Commands.GetValueOrDefault( entry.Command ) ?? [] );
@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
         {
             _showingParagraphTag = false;
         }
-        _paragraphLanguageControl.Text = EffectiveLanguage( inspected ) ?? NoInspectorValue;
+        _paragraphLanguageControl.Text = EffectiveLanguage( inspected ) ?? InspectorPanel.NoValue;
     }
 
     private void ClearParagraphIdentity() => ShowParagraphIdentity( null, null, false );

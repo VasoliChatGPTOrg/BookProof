@@ -34,6 +34,7 @@ global using BookProof.App.Dialogs.Publication;
 global using BookProof.App.Dialogs.Comparison;
 global using BookProof.App.Pdf;
 global using BookProof.App.Shell;
+global using BookProof.App.Shell.Panels;
 global using BookProof.App.Status;
 global using BookProof.App.Review;
 global using BookProof.App.Review.Classification;

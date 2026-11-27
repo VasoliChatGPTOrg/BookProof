@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
 
         _inspectedResource = selected;
         var unavailable = ResourceReplacementUnavailable();
-        _resourceDetailsControl.Text = UiText.Format( UiText.CommittedResourceDetails,
+        _inspector.ResourceDetails.Text = UiText.Format( UiText.CommittedResourceDetails,
             selected.Side,
             book.Name,
             resource.Path,
@@ -43,8 +43,8 @@ public sealed partial class StudioWindow
             resource.MediaType,
             resource.ByteLength,
             unavailable ?? UiText.ReplacementKeepsThePathReferencesAndManifestEntry );
-        _resourceInspectionControl.IsVisible = true;
-        _paragraphStructurePanel.IsVisible = false;
+        _inspector.Resource.IsVisible = true;
+        _inspector.StructurePanel.IsVisible = false;
         foreach ( var control in Commands.GetValueOrDefault( "replace-resource" ) ?? [] )
         {
             control.IsEnabled = unavailable is null;
@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
         State.InspectorHidden = false;
         State.InspectorPinned = true;
         ApplyResponsiveWorkspace();
-        SelectTab( _inspectorTabsControl, InspectorTab.Structure );
+        SelectTab( _inspector.Tabs, InspectorTab.Structure );
         GlobalStatus.Text = UiText.Format( UiText.ResourceMetadataInInspector, selected.Side, resource.Path );
     }
 
@@ -66,8 +66,8 @@ public sealed partial class StudioWindow
         _previewedResource = null;
         _resourcePreviewWork.Cancel();
         ShowResourcePreview( null );
-        _resourceInspectionControl.IsVisible = false;
-        _paragraphStructurePanel.IsVisible = true;
+        _inspector.Resource.IsVisible = false;
+        _inspector.StructurePanel.IsVisible = true;
     }
 
     /// <summary>Decodes a preview off the UI thread unless the same committed bytes are already shown.</summary>
@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
             return;
         _previewedResource = ( selected, bytes );
         ShowResourcePreview( null );
-        _resourcePreviewStatusControl.Text = UiText.LoadingResourcePreview;
+        _inspector.ResourceStatus.Text = UiText.LoadingResourcePreview;
         ResourcePreviewTask = LoadResourcePreviewAsync( _resourcePreviewWork.Begin(), resource, bytes );
     }
 
@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
         }
 
         ShowResourcePreview( preview );
-        AutomationProperties.SetName( _resourcePreviewControl, UiText.Format( UiText.PreviewOfResource, resource.Path ) );
+        AutomationProperties.SetName( _inspector.ResourcePreview, UiText.Format( UiText.PreviewOfResource, resource.Path ) );
     }
 
     /// <summary>Shows a decoded preview, or none, and releases the bitmap it replaces.</summary>
@@ -109,9 +109,9 @@ public sealed partial class StudioWindow
     {
         var previous = _resourcePreview;
         _resourcePreview = preview;
-        _resourcePreviewControl.Source = preview?.Image;
-        _resourcePreviewControl.IsVisible = preview?.Image is not null;
-        _resourcePreviewStatusControl.Text = preview?.Description ?? "";
+        _inspector.ResourcePreview.Source = preview?.Image;
+        _inspector.ResourcePreview.IsVisible = preview?.Image is not null;
+        _inspector.ResourceStatus.Text = preview?.Description ?? "";
         previous?.Dispose();
     }
 

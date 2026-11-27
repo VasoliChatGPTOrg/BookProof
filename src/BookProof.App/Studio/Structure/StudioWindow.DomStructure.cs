@@ -51,10 +51,10 @@ public sealed partial class StudioWindow
         if ( !_domTreeAttached )
         {
             _domTreeAttached = true;
-            _domTreeControl.SelectionChanged += ( _, _ ) =>
+            _inspector.DomTree.SelectionChanged += ( _, _ ) =>
             {
                 // Selecting the inspected element again, also when the tree is rebuilt, never navigates.
-                if ( !_showingDom && _domTreeControl.SelectedItem is TreeViewItem { Tag: DomNode node } && _domInspected is { } inspected && node != inspected.Node )
+                if ( !_showingDom && _inspector.DomTree.SelectedItem is TreeViewItem { Tag: DomNode node } && _domInspected is { } inspected && node != inspected.Node )
                 {
                     DomStructureTask = SelectDomNodeAsync( inspected.Side, inspected.Path, node );
                 }
@@ -64,12 +64,12 @@ public sealed partial class StudioWindow
         _showingDom = true;
         try
         {
-            _breadcrumbControl.Children.Clear();
+            _inspector.Breadcrumb.Children.Clear();
             foreach ( var node in trail )
             {
-                if ( _breadcrumbControl.Children.Count > 0 )
+                if ( _inspector.Breadcrumb.Children.Count > 0 )
                 {
-                    _breadcrumbControl.Children.Add( Text( UiText.BreadcrumbSeparator, "muted" ) );
+                    _inspector.Breadcrumb.Children.Add( Text( UiText.BreadcrumbSeparator, "muted" ) );
                 }
 
                 var crumb = new Button
@@ -80,11 +80,11 @@ public sealed partial class StudioWindow
                 };
                 Describe( crumb, UiText.Format( UiText.SelectElement, DomLabel( node ) ) );
                 crumb.Click += ( _, _ ) => DomStructureTask = SelectDomNodeAsync( side, path, node );
-                _breadcrumbControl.Children.Add( crumb );
+                _inspector.Breadcrumb.Children.Add( crumb );
             }
 
-            _domTreeControl.Items.Clear();
-            _domTreeControl.Items.Add( DomItem( outline.Nodes, trail, 0 ) );
+            _inspector.DomTree.Items.Clear();
+            _inspector.DomTree.Items.Add( DomItem( outline.Nodes, trail, 0 ) );
         }
         finally
         {
@@ -135,8 +135,8 @@ public sealed partial class StudioWindow
     private void ClearDomStructure()
     {
         _domInspected = null;
-        _breadcrumbControl.Children.Clear();
-        _domTreeControl.Items.Clear();
+        _inspector.Breadcrumb.Children.Clear();
+        _inspector.DomTree.Items.Clear();
     }
 
     private static string DomLabel( DomNode node )

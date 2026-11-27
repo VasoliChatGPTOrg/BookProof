@@ -5,7 +5,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    internal EditingSession Session = null!;
+    internal EditingSession Session;
 
     private Comparison? _liveComparison => _analysis.Comparison;
 

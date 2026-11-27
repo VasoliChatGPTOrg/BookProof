@@ -15,14 +15,9 @@ public sealed partial class StudioWindow
     ];
     private static readonly ImmutableArray<string> ComparisonToggleCommands = [ IgnoreWhitespaceCommand, IgnoreSoftHyphensCommand, IncludeHiddenCommand ];
 
-    private MenuItem _comparisonOptionsControl = null!;
-
     private Menu CompareOptionsMenu()
     {
-        var root = _comparisonOptionsControl = Named( "StudioComparisonOptions", new MenuItem
-        {
-            Header = UiText.Options
-        } );
+        var root = _ribbon.ComparisonOptions;
         var scope = new MenuItem
         {
             Header = UiText.TextContent
@@ -137,7 +132,7 @@ public sealed partial class StudioWindow
             item.IsEnabled = CommandUnavailable( "change-types" ) is null;
         }
 
-        var parent = _comparisonOptionsControl;
+        var parent = _ribbon.ComparisonOptions;
         var custom = !options.IgnoreWhitespace || !options.IgnoreSoftHyphens || options.IncludeHidden;
         parent.Header = ScopeOptionsCaption( scope ) + ( custom ? UiText.CustomOptionsSuffix : "" ) + MenuIndicator;
         var summary = UiText.Format( UiText.ComparisonOptionsSummary,

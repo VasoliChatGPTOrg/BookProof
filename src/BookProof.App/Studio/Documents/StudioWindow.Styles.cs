@@ -14,7 +14,6 @@ public sealed partial class StudioWindow
     private const string ModifyStylePrefix = ModifyStyleCommand + ":";
     private const string DuplicateStylePrefix = DuplicateStyleCommand + ":";
     private const string DeleteStylePrefix = DeleteStyleCommand + ":";
-    private const string NoInspectorValue = "—";
     private const string StyleSpecimen = "AaBbCc";
     private const string HeadingStyleSpecimen = "AaBb";
     private const double StyleSpecimenBasisSize = 14;
@@ -36,7 +35,7 @@ public sealed partial class StudioWindow
             Commands.GetValueOrDefault( id )?.Remove( control );
         }
 
-        ( _styleGalleryControl.Content, _styleGalleryCommands ) = StyleGallery( styles );
+        ( _ribbon.Gallery.Content, _styleGalleryCommands ) = StyleGallery( styles );
     }
 
     private ( Control Content, ImmutableArray<( string Id, Control Control )> Commands ) StyleGallery( IReadOnlyList<NamedStyle> styles )
@@ -164,11 +163,11 @@ public sealed partial class StudioWindow
 
     private void AttachStyleActions()
     {
-        _inspectorStyleControl.SelectionChanged += ( _, _ ) =>
+        _inspector.Style.SelectionChanged += ( _, _ ) =>
         {
-            if ( _rendering || _updatingStyleControls || _inspectorStyleControl.SelectedItem is not NamedStyle style )
+            if ( _rendering || _updatingStyleControls || _inspector.Style.SelectedItem is not NamedStyle style )
                 return;
-            _inspectorStyleControl.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
+            _inspector.Style.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
         };
     }
 
@@ -235,7 +234,7 @@ public sealed partial class StudioWindow
                 control.IsEnabled = canApply;
             }
 
-            var choice = _inspectorStyleControl;
+            var choice = _inspector.Style;
             var catalog = CurrentStyleCatalog();
             choice.ItemsSource = catalog;
             choice.SelectedItem = null;
@@ -266,19 +265,19 @@ public sealed partial class StudioWindow
 
     private void ClearParagraphInspector()
     {
-        _paragraphSelectionControl.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
-        foreach ( var value in _paragraphFormattingControls.Values )
+        _inspector.Selection.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
+        foreach ( var value in _inspector.Formatting.Values )
         {
-            value.Text = NoInspectorValue;
+            value.Text = InspectorPanel.NoValue;
         }
-        _paragraphTagControl.Text = NoInspectorValue;
+        _inspector.Tag.Text = InspectorPanel.NoValue;
         ShowSelectionCharacters( _fontChoicesBook, null, null );
         ClearParagraphIdentity();
 
-        _paragraphStructureControl.Text = UiText.NoParagraphSelected;
+        _inspector.Structure.Text = UiText.NoParagraphSelected;
         ClearDomStructure();
-        _paragraphCssControl.Text = "";
-        _cssCascadeControl.Children.Clear();
+        _inspector.Css.Text = "";
+        _inspector.Cascade.Children.Clear();
     }
 
     /// <summary>The element at the selection's source position when it lies inside the paragraph; otherwise the paragraph.</summary>
@@ -308,7 +307,7 @@ public sealed partial class StudioWindow
             }
         }
 
-        _inspectorStyleControl.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
+        _inspector.Style.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
         var selectedCommand = SelectStyleCommand( styleId );
         foreach ( var ( id, control ) in StyleSelectionControls() )
         {
@@ -320,17 +319,17 @@ public sealed partial class StudioWindow
     private void ShowParagraphDetails( DesignDocument model, ParagraphSelection selection, IElement element, IElement inspected, bool named )
     {
         var paragraphCount = UpdateParagraphFormatting( model, selection, inspected );
-        _paragraphSelectionControl.Text = paragraphCount > 1 ? UiText.Format( UiText.SelectedParagraphsSummary, selection.Side, paragraphCount ) : UiText.Format( UiText.SelectedParagraphSummary,
+        _inspector.Selection.Text = paragraphCount > 1 ? UiText.Format( UiText.SelectedParagraphsSummary, selection.Side, paragraphCount ) : UiText.Format( UiText.SelectedParagraphSummary,
             selection.Side,
             selection.Index + 1,
             named ? "" : UiText.NoNamedClassSuffix,
             inspected != element ? UiText.Format( UiText.InspectedElementSuffix, inspected.LocalName ) : "" );
-        _paragraphTagControl.Text = element.LocalName;
-        _paragraphStructureControl.Text = UiText.Format( UiText.IDClass,
+        _inspector.Tag.Text = element.LocalName;
+        _inspector.Structure.Text = UiText.Format( UiText.IDClass,
             string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
-            ( inspected.Id ?? NoInspectorValue ),
+            ( inspected.Id ?? InspectorPanel.NoValue ),
             inspected.ClassName );
-        _paragraphCssControl.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
+        _inspector.Css.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
         ShowDomStructure( selection.Side, selection.Path, model, inspected );
         ShowCssCascade( selection.Side, selection.Path, model, inspected );
     }

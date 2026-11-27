@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
 
     private void RefreshBookExplorer()
     {
-        var tree = _bookTreeControl;
+        var tree = _navigation.Tree;
         var build = new ExplorerBuild( tree,
             tree.ItemCount == 0,
             ExplorerNodes( tree ).Where( n => n.IsExpanded && n.Tag is not null ).Select( n => n.Tag! ).ToHashSet() );

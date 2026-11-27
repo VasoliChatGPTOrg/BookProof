@@ -530,14 +530,14 @@ public sealed partial class StudioWindow
         _settingPdfAlignment = true;
         try
         {
-            var page = _pdfAlignmentPageControl;
+            var page = _pdfAlignment.Page;
             page.Maximum = Math.Max( 1, _scan.PageCount );
             page.Value = Session.Project.PdfPage;
             page.IsEnabled = _scan.PageCount > 0;
-            var offset = _pdfOffsetControl;
+            var offset = _pdfAlignment.Offset;
             offset.Value = Session.Project.PageMapping.Offset;
             offset.IsEnabled = _scan.PageCount > 0;
-            var follow = _pdfFollowControl;
+            var follow = _pdfAlignment.Follow;
             follow.IsChecked = State.FollowPdf;
             follow.IsEnabled = _scan.PageCount > 0;
         }
@@ -555,7 +555,7 @@ public sealed partial class StudioWindow
         if ( _pdfRetired )
             return;
         RefreshPdfAnchorChoices();
-        var label = _pdfMappingControl;
+        var label = _pdfAlignment.Mapping;
         var marker = SelectedLiveSourceMarker();
         if ( Session.Project.PdfContent.IsDefault )
         {
