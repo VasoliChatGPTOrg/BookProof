@@ -1,4 +1,3 @@
-using Avalonia.LogicalTree;
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -46,12 +45,6 @@ internal sealed partial class GuiSuite
         Execute( studio, "view-code", "sync-books", mode );
         return studio;
     }
-
-    /// <summary>The style gallery's choice of every paragraph style, which the current gallery owns.</summary>
-    private static ComboBox StyleChoice( StudioWindow studio ) => ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! )
-        .GetLogicalDescendants()
-        .OfType<ComboBox>()
-        .Single();
 
     /// <summary>Whether every menu item of a command shows it checked.</summary>
     private static bool MenuChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<MenuItem>().All( item => item.IsChecked );
