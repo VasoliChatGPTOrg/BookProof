@@ -72,6 +72,25 @@ static parsing, formatting and clones pass. Against `00727cd`:
 application: tokens 424,471 → 424,543; nonblank lines 56,777 → 56,777; density 7.4761 → 7.4774; p95 25 → 25.
 tests: tokens 286,803 → 286,803; nonblank lines 27,412 → 27,412; density 10.4627 → 10.4627; p95 31 → 31.
 
+#232 keeps unsupported encoding declarations in foreign XML within the existing
+uncertainty policy instead of aborting style cleanup. Its Core regression checks
+the localized notice, retained rules and exact resource bytes; the shared
+foreign-resource Apply assertion removes a repeated protocol without weakening
+coverage. Against `7401357`, application tokens/lines are unchanged at
+424,543 / 56,777 (density 7.4774, p95 25); tests grow 286,803 → 286,973 tokens
+and 27,412 → 27,429 lines (density 10.4627 → 10.4624, p95 31).
+Static C# parsing, formatting and clones pass. No local build or suite ran.
+This is the first new implementation after the five-implementation inspection.
+Run 481's repair is `00727cd`; the latest observed pending run is 483 for
+`7401357`. Only latest main/push runs are inspected.
+
+The free monthly review #202 is assigned to this runner. Whole-graph inventory,
+source clone reasons, diagnostic suppression search, service/Core boundaries,
+local-only operation and packaged skill parity are prepared. Tree-sitter's
+single full-repository parse error is the valid C# 15 labeled `continue` in
+`Comparison.Update.cs`, not a compiler diagnosis. No new verified review
+finding or passing review baseline is claimed before the current test job passes.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an

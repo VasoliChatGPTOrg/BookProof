@@ -85,6 +85,14 @@ internal sealed partial class CoreSuite
         StyleOptimizationMode mode = StyleOptimizationMode.Conservative, StyleOptimizationScope scope = StyleOptimizationScope.EntireEpub, CharacterTarget? selection = null )
         => session.PreviewStyleOptimizationAsync( new( scope, mode, selection?.Path ?? "a.xhtml", selection ) );
 
+    private static async Task CheckRetainedForeignStylesAsync( EditingSession session, StyleOptimizationPreview preview,
+        string path, ImmutableArray<byte> bytes )
+    {
+        await session.ApplyStyleOptimizationAsync( preview );
+        Check( OptimizationRuleCount( session.Project.After! ) == 2 && session.Project.After!.Resources[ path ].SequenceEqual( bytes ),
+            "Optimization collected a foreign class reference or changed its resource bytes" );
+    }
+
     private static async Task<( EditingSession Session, SourceBuffer Buffer )> OptimizationDraftFixture( string body, string replacement,
         bool duplicateRule = false )
     {
@@ -382,6 +390,20 @@ internal sealed partial class CoreSuite
             }
         } );
 
+        await Test( "Unknown foreign XML encodings retain uncertain rules without aborting optimization",
+            async () =>
+        {
+            var session = await OptimizationFixture( $"<p class='{OptimizationClasses( 2 )}'>word</p>",
+                [ OptimizationProperties(), OptimizationProperties() ] );
+            const string path = "unknown-encoding.xml";
+            var bytes = Encoding.UTF8.GetBytes( $"<?xml version='1.0' encoding='bookproof-unknown-encoding'?><foreign class='{OptimizationClass( 2 )}' />" ).ToImmutableArray();
+            session.Project.After!.Resources[ path ] = bytes;
+            var preview = await OptimizationPreview( session );
+            Check( preview.Notices.Any( notice => notice.Path == path && notice.Message == ErrorText.OptimizationUncertainReferences ),
+                "An unsupported resource encoding did not report uncertain class references" );
+            await CheckRetainedForeignStylesAsync( session, preview, path, bytes );
+        } );
+
         await Test( "Wide XML resources with unusual extensions keep generated rules and their exact bytes",
             async () =>
         {
@@ -404,10 +426,7 @@ internal sealed partial class CoreSuite
                     const string path = "foreign-markup.data";
                     session.Project.After!.Resources[ path ] = bytes;
                     var preview = await OptimizationPreview( session );
-                    await session.ApplyStyleOptimizationAsync( preview );
-                    Check( OptimizationRuleCount( session.Project.After! ) == 2
-                        && session.Project.After!.Resources[ path ].SequenceEqual( bytes ),
-                        "Optimization collected a wide XML reference or changed the foreign resource" );
+                    await CheckRetainedForeignStylesAsync( session, preview, path, bytes );
                 }
             }
         } );

@@ -115,7 +115,7 @@ internal sealed class ClassReferenceIndex
                 reader.MoveToElement();
             }
         }
-        catch ( Exception error ) when ( error is XmlException or InvalidDataException or DecoderFallbackException )
+        catch ( Exception error ) when ( error is XmlException or InvalidDataException or ArgumentException )
         {
             uncertain = true;
         }
