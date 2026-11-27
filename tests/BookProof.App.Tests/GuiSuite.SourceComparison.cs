@@ -2,6 +2,29 @@ internal sealed partial class GuiSuite
 {
     private void SourceComparisonChecks()
     {
+        Test( "Semantic Text enters Compare through its shared command while retaining the source arrangement and invalid draft",
+            () =>
+        {
+            var studio = ComparisonWorkspace();
+            Execute( studio, "three-way", "mode-edit", "view-code" );
+            var before = studio.Session.Project.Before;
+            var after = studio.Session.Project.After;
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var draft = buffer.Draft + "<";
+            studio.Session.UpdateDraft( buffer, draft );
+            studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Compare ) );
+            var semantic = studio.Commands[ "mode-compare" ].OfType<MenuItem>().Single( item => Equals( item.Header, UiText.SemanticText ) );
+            Check( semantic.IsEnabled && !studio.Commands.ContainsKey( "semantic" ), "Semantic Text remained an unimplemented placement" );
+            semantic.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Pump( studio.CommandTask );
+            Check( studio.State.Mode == WorkMode.Compare && studio.State.ThreeWay && Find<ListBox>( studio, "StudioChanges" ).ItemCount > 0,
+                "Semantic Text did not activate the existing comparison arrangement" );
+            Check( buffer.Draft == draft && buffer.Modified && !studio.Session.CanUndo
+                && ReferenceEquals( before, studio.Session.Project.Before ) && ReferenceEquals( after, studio.Session.Project.After ),
+                "Choosing Semantic Text changed a book, a draft or committed history" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Compare sources lists the changed XHTML and CSS files of the Original and the revision without changing either book",
             () =>
         {

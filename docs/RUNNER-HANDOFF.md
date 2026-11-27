@@ -18,9 +18,11 @@ All desktop jobs and publication succeeded: seven packages and four checksums in
 The owned #203, #220 and #230–#233 issues are closed with that passing descendant
 SHA and test job. Their implementation/fix commits are ancestors of `1ac3234`.
 #217 remains closed with the previously recorded run 468 evidence. Other runner
-issues remain theirs even when this run contains their implementation. #234 is
-assigned to this runner: route Semantic Text to the existing Compare-mode command
-and remove its obsolete pending placement; its implementation is still pending.
+issues remain theirs even when this run contains their implementation. #234 now routes
+Semantic Text through the existing Compare-mode command and removes its obsolete
+pending placement. One GUI regression preserves three-way mode, an invalid draft,
+book identities and committed history when returning from Edit. Static parsing,
+formatting and clones pass; GitHub execution remains pending.
 #202 is this runner's ongoing review, now with a confirmed latest passing baseline.
 
 The user's new priority is #235: Firefox's downloaded macOS x64 package reports
@@ -47,6 +49,10 @@ unchanged by #235. The run 490 baseline has four source regions / 206 tokens and
 574 test regions / 34,834 tokens. Initial run 481/485 compilation errors were
 fixed before this verified baseline. Refresh ownership before taking more work;
 never close another runner's issues.
+
+#234 measurement against `a4b5372`:
+application: tokens 427,939 → 427,937; nonblank lines 57,243 → 57,242; density 7.4758 → 7.4759; p95 25 → 25.
+tests: tokens 289,736 → 290,019; nonblank lines 27,767 → 27,789; density 10.4345 → 10.4365; p95 32 → 32.
 
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
