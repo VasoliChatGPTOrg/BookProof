@@ -45,6 +45,38 @@ internal sealed partial class GuiSuite
 
     private void StyleOptimizationGuiChecks()
     {
+        Test( "Background style tracking releases retired buffers and keeps cleanup working after book replacement",
+            () =>
+        {
+            var workspace = OptimizationWorkspace();
+            var book = workspace.Session.Project.After!;
+            workspace.CloseTestSession();
+            using var runtime = StudioRuntime.Create();
+            var optimizer = runtime.StyleOptimizer;
+            var session = new EditingSession( new ReviewProject
+            {
+                After = book
+            } );
+            var retired = session.Open( BookSide.Revision, "book.xhtml" );
+            session.UpdateDraft( retired, retired.Draft.Replace( "word", "deferred", StringComparison.Ordinal ) );
+            var deferred = 0;
+            Pump( optimizer.QueueAsync( session, _ =>
+            {
+                deferred ++;
+                return false;
+            } ) );
+            Check( deferred == 1 && optimizer.TrackedBufferCount == 1, "The initial draft did not retain its deferred cleanup" );
+            retired.Discard();
+            session.SetBook( BookSide.Revision, book );
+            Pump( optimizer.QueueAsync( session, _ => throw new InvalidOperationException( "A retired cleanup was adopted" ) ) );
+            Check( session.Buffers.Count == 0 && optimizer.TrackedBufferCount == 0, "Retired draft strings remained in optimizer tracking" );
+            var current = session.Open( BookSide.Revision, "book.xhtml" );
+            session.UpdateDraft( current, current.Draft.Replace( "word", "current", StringComparison.Ordinal ) );
+            Pump( optimizer.QueueAsync( session, session.ApplyDraftStyleOptimization ) );
+            Check( optimizer.TrackedBufferCount == 1 && current.Draft.Contains( ">current tail</span>", StringComparison.Ordinal )
+                && !session.CanUndo, "Replacement-book cleanup failed or introduced committed history" );
+        } );
+
         Test( "Styles optimization exposes a dry run with exact source counts themed geometry and cancel before one reversible apply",
             () =>
         {

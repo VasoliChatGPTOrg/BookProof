@@ -91,6 +91,16 @@ single full-repository parse error is the valid C# 15 labeled `continue` in
 `Comparison.Update.cs`, not a compiler diagnosis. No new verified review
 finding or passing review baseline is claimed before the current test job passes.
 
+#233 bounds `DraftStyleOptimizer` tracking to the session's current buffers,
+removes retired/invalid pending entries and cancels work when no eligible entry
+remains. One GUI regression defers cleanup, replaces the book in the same
+session, verifies zero retired tracking and then normalizes a replacement draft
+without committed history. Static parsing, formatting and clone checks pass;
+GitHub execution is pending. Against `84f2d4f`:
+application: tokens 424,543 → 424,632; nonblank lines 56,777 → 56,787; density 7.4774 → 7.4776; p95 25 → 25.
+tests: tokens 286,973 → 287,252; nonblank lines 27,429 → 27,460; density 10.4624 → 10.4607; p95 31 → 31.
+This is implementation two after the initial five-implementation inspection.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an

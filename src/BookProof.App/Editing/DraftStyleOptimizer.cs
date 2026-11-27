@@ -10,6 +10,8 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
     private readonly HashSet<SourceBuffer> _pending = [];
     private EditingSession? _session;
 
+    internal int TrackedBufferCount => _revisions.Count;
+
     internal Task QueueAsync( EditingSession session, Func<DraftStyleOptimization, bool> apply )
     {
         if ( !ReferenceEquals( _session, session ) )
@@ -17,6 +19,12 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
             Reset();
             _session = session;
         }
+        var current = session.Buffers.ToHashSet();
+        foreach ( var retired in _revisions.Keys.Where( buffer => !current.Contains( buffer ) ).ToArray() )
+        {
+            _revisions.Remove( retired );
+        }
+        _pending.RemoveWhere( buffer => !current.Contains( buffer ) || !buffer.Modified || buffer.Error is not null );
         foreach ( var buffer in session.Buffers )
         {
             if ( _revisions.TryGetValue( buffer, out var previous ) && previous == buffer.Revision )
@@ -28,7 +36,10 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
             }
         }
         if ( _pending.Count == 0 )
+        {
+            _work.Cancel();
             return Task.CompletedTask;
+        }
         return _work.RunAsync( async ticket =>
         {
             await Task.Delay( options.Value.Timing.StyleOptimizationMilliseconds, ticket.Token );
