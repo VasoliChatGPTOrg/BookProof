@@ -147,6 +147,20 @@ public sealed partial class StudioWindow : Window
         {
             Content = BuildDocument( screen ?? "edit" )
         } );
+        _pdfInspection = new( _names,
+            PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
+            PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ),
+            Cmd( "pdf-retry", UiText.RetryPage, "redo" ),
+            Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ),
+            Cmd( "three-way", UiText.Label3Way, "three-way" ) );
+        _pdfInspection.Image.Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
+        _pdfInspection.Root.PropertyChanged += ( _, e ) =>
+        {
+            if ( e.Property == Expander.IsExpandedProperty )
+            {
+                UpdatePdfInspector();
+            }
+        };
         _inspector = BuildInspector();
         InspectorHost = Named( "StudioInspector", new ContentControl
         {

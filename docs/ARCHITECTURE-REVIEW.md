@@ -61,7 +61,7 @@ owner. Open technical debt is tracked in the
 | Pattern | Owner | Commit |
 | --- | --- | --- |
 | Localization accessors | Build-time generator over the RESX catalogs | `0f3f3d3` |
-| Window control construction | `InspectorPanel`, `CorrectionPanel`, `NavigationPanel`, `DocumentSurface`, `RibbonPanel`, `StatusPanel`, `ValidationPanel` and `PdfAlignmentPanel` construct permanent controls in their constructors. Existing `FindPanel` and `ProblemsPanel` are created once by the window constructor; shell hosts and `EditingSession` are assigned there. Named controls and handlers retain their existing identities | TD-18 / #203 |
+| Window control construction | `InspectorPanel`, `CorrectionPanel`, `NavigationPanel`, `DocumentSurface`, `RibbonPanel`, `StatusPanel`, `ValidationPanel`, `PdfAlignmentPanel` and `PdfInspectorPanel` construct permanent controls in their constructors. Existing `FindPanel` and `ProblemsPanel` are created once by the window constructor; shell hosts and `EditingSession` are assigned there. Named controls and handlers retain their existing identities | TD-18 / #203 |
 | Styled properties | `[ StyledProperty ]` partial properties; `BookProof.Generators` emits registration, shared ownership and accessors | `eef8f74` |
 | Duplicated blocks | CI clone check with a list that may only shrink | `808e592` |
 | Command failures | `CommandFailurePolicy` classifies cancellation, data/IO/XML errors and explicit `BookOperationRefusedException` domain refusals. Unexpected exceptions use injected `ICrashReports` and the production crash writer. Command entry covers guards/dialogs as well as handlers; asynchronous panel failures share the policy while retaining currency checks | TD-19 |

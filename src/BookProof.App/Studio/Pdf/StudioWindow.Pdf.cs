@@ -596,10 +596,7 @@ public sealed partial class StudioWindow
             _livePdfImage.Source = null;
         }
 
-        if ( _pdfInspectorImage is not null )
-        {
-            _pdfInspectorImage.Source = null;
-        }
+        _pdfInspection.Image.Source = null;
 
         _scan.ReleaseRaster();
         UpdatePdfInspector();
@@ -614,10 +611,7 @@ public sealed partial class StudioWindow
             _livePdfImage.Source = null;
         }
 
-        if ( _pdfInspectorImage is not null )
-        {
-            _pdfInspectorImage.Source = null;
-        }
+        _pdfInspection.Image.Source = null;
 
         _scan.ReleaseRaster();
         // A successor window renders the same PDF through the shared page cache and releases it when it closes.

@@ -63,6 +63,15 @@ type. Formatting, packaging policy, CI policy and both clone checks passed in
 [test job 140496059438](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/45996058946/job/140496059438);
 Core/GUI were skipped after compilation failed. No issue is closed from this run.
 
+The #203 follow-up also constructs the permanent PDF inspector through
+`PdfInspectorPanel`, removing seven nullable UI fields, their use-site
+assertions and the stale session-construction comment. PDF absence remains
+runtime state; controls exist for the full window lifetime. Nine panel owners
+now cover the permanent shell controls. Existing GUI tests are unchanged;
+static parsing, formatting and clones pass. Against `00727cd`:
+application: tokens 424,471 → 424,543; nonblank lines 56,777 → 56,777; density 7.4761 → 7.4774; p95 25 → 25.
+tests: tokens 286,803 → 286,803; nonblank lines 27,412 → 27,412; density 10.4627 → 10.4627; p95 31 → 31.
+
 The optimizer preserves author markup through lexical stages and a conservative
 computed-appearance/text proof. Code cleanup folds into its latest draft Undo;
 Design cleanup is deferred to Apply to retain its active DOM nodes. Apply keeps an
