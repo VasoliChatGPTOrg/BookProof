@@ -5097,4 +5097,37 @@ Revizija: {1}</value>
   <data name="ApplyOptimization" xml:space="preserve">
     <value>Primeni optimizaciju</value>
   </data>
+  <data name="ChangeAspectFootnote" xml:space="preserve">
+    <value>Fusnote</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMoved" xml:space="preserve">
+    <value>Fusnota je premeštena unutar svoje datoteke ili u drugu datoteku; par se nalazi po tekstu i referenci, a izmena teksta u njoj prikazana je ovde. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMovedIntoText" xml:space="preserve">
+    <value>Fusnota iz originala stoji u tekućem tekstu revizije. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMovedOutOfText" xml:space="preserve">
+    <value>Tekući tekst originala je fusnota u reviziji. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteRenumbered" xml:space="preserve">
+    <value>Referenca uparene fusnote ima drugačiji broj ili oznaku.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteReferenceMoved" xml:space="preserve">
+    <value>Referenca uparene fusnote stoji u drugačijem tekstu.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteTextChanged" xml:space="preserve">
+    <value>Tekst uparene fusnote se razlikuje.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMissing" xml:space="preserve">
+    <value>Fusnota iz originala nema par u beleškama ni u tekućem tekstu revizije. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteAdded" xml:space="preserve">
+    <value>Fusnota iz revizije nema par u beleškama ni u tekućem tekstu originala. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="OpenOriginalReference" xml:space="preserve">
+    <value>Otvori referencu u originalu</value>
+  </data>
+  <data name="OpenRevisionReference" xml:space="preserve">
+    <value>Otvori referencu u reviziji</value>
+  </data>
 </root>

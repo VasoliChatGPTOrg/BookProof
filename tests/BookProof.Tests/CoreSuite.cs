@@ -53,6 +53,7 @@ internal sealed partial class CoreSuite
         await ChangeLocations();
         await SourceComparisons();
         await ChangeClassification();
+        await FootnoteComparison();
         await ReviewActions();
         await ReviewBatches();
         await ReviewDecisions();

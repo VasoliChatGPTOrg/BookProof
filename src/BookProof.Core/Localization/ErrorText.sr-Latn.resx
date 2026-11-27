@@ -271,8 +271,8 @@ NAPOMENA REVIZIJE
   <data name="InspectionRuleFootnoteReferences" xml:space="preserve">
     <value>Reference fusnota</value>
   </data>
-  <data name="InspectionRuleFootnoteTextAssociationChanged" xml:space="preserve">
-    <value>Tekst ili veza fusnote su izmenjeni</value>
+  <data name="InspectionRuleFootnoteTextChanged" xml:space="preserve">
+    <value>Tekst fusnote je izmenjen</value>
   </data>
   <data name="InspectionRuleGeneratedCSSContent" xml:space="preserve">
     <value>Generisani CSS sadržaj</value>
@@ -1174,5 +1174,20 @@ POSLE
   </data>
   <data name="StyleUsageCannotBeVerified" xml:space="preserve">
     <value>Korišćenje stila nije moguće proveriti dok skripte ili nečitljiv XML mogu upućivati na njega.</value>
+  </data>
+  <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
+    <value>Fusnota je dodata</value>
+  </data>
+  <data name="InspectionRuleFootnoteRemoved" xml:space="preserve">
+    <value>Fusnota je uklonjena</value>
+  </data>
+  <data name="InspectionRuleFootnoteMoved" xml:space="preserve">
+    <value>Fusnota je premeštena</value>
+  </data>
+  <data name="InspectionRuleFootnoteMovedIntoText" xml:space="preserve">
+    <value>Fusnota je premeštena u tekući tekst</value>
+  </data>
+  <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
+    <value>Fusnota je premeštena iz tekućeg teksta</value>
   </data>
 </root>

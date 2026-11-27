@@ -4,6 +4,23 @@ using BookProof.App.Review.Classification;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>The change type report the Change types command produces, captured instead of shown.</summary>
+    private static ComparisonDetails? CaptureChangeTypes( StudioWindow studio )
+    {
+        ComparisonDetails? captured = null;
+        studio.DialogAnswers.ComparisonDetails = report =>
+        {
+            captured = report;
+            return Task.FromResult<InspectionSource?>( null );
+        };
+        Execute( studio, "change-types" );
+        return captured;
+    }
+
+    private static Border[] ChangeCards( StudioWindow studio ) => Find<ListBox>( studio, "StudioChanges" ).GetVisualDescendants().OfType<Border>()
+        .Where( border => border.Classes.Contains( "studio-change-card" ) )
+        .ToArray();
+
     private void ChangeTypeChecks()
     {
         Test( "Change type reports use committed evidence without changing the correction queue drafts or saved state",
@@ -16,20 +33,13 @@ internal sealed partial class GuiSuite
             var revisionBytes = Snapshot( revision );
             var dirty = studio.Session.Dirty;
             var count = Find<ListBox>( studio, "StudioChanges" ).ItemCount;
-            ComparisonDetails? captured = null;
-            studio.DialogAnswers.ComparisonDetails = report =>
-            {
-                captured = report;
-                return Task.FromResult<InspectionSource?>( null );
-            };
-            Execute( studio, "change-types" );
+            var captured = CaptureChangeTypes( studio );
             Check( captured is { Observations.Length: > 0 }, "The comparison report did not reach the injected dialog service" );
             Check( captured!.Observations.Any( row => row.Aspect == ChangeAspect.Semantic ), "The semantic audit was absent from change types" );
             Check( Find<ListBox>( studio, "StudioChanges" ).ItemCount == count, "Style or semantic findings became editable text hunks" );
             Check( !studio.Session.HasDrafts && studio.Session.Dirty == dirty, "Read-only analysis changed draft or saved state" );
             Check( Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ), "Type analysis wrote source bytes" );
-            var cards = Find<ListBox>( studio, "StudioChanges" ).GetVisualDescendants().OfType<Border>()
-                .Where( border => border.Classes.Contains( "studio-change-card" ) ).ToArray();
+            var cards = ChangeCards( studio );
             Check( cards.Length > 0, "The change type cards were not visible" );
             foreach ( var card in cards )
             {

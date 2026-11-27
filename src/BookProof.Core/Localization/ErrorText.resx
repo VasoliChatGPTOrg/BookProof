@@ -271,8 +271,8 @@ REVISION NOTE
   <data name="InspectionRuleFootnoteReferences" xml:space="preserve">
     <value>Footnote references</value>
   </data>
-  <data name="InspectionRuleFootnoteTextAssociationChanged" xml:space="preserve">
-    <value>Footnote text / association changed</value>
+  <data name="InspectionRuleFootnoteTextChanged" xml:space="preserve">
+    <value>Footnote text changed</value>
   </data>
   <data name="InspectionRuleGeneratedCSSContent" xml:space="preserve">
     <value>Generated CSS content</value>
@@ -1174,5 +1174,20 @@ AFTER
   </data>
   <data name="StyleUsageCannotBeVerified" xml:space="preserve">
     <value>Style usage cannot be verified while scripts or unreadable XML may reference it.</value>
+  </data>
+  <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
+    <value>Footnote added</value>
+  </data>
+  <data name="InspectionRuleFootnoteRemoved" xml:space="preserve">
+    <value>Footnote removed</value>
+  </data>
+  <data name="InspectionRuleFootnoteMoved" xml:space="preserve">
+    <value>Footnote moved</value>
+  </data>
+  <data name="InspectionRuleFootnoteMovedIntoText" xml:space="preserve">
+    <value>Footnote moved into the running text</value>
+  </data>
+  <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
+    <value>Footnote moved out of the running text</value>
   </data>
 </root>

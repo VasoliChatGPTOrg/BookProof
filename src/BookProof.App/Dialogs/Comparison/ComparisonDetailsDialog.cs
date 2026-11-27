@@ -9,7 +9,7 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
     private readonly ComboBox _filter;
     private readonly ListBox _rows;
     private readonly TextBlock _position;
-    private readonly Button _original, _revision;
+    private readonly Button _original, _revision, _originalReference, _revisionReference;
 
     internal ComparisonDetailsDialog( ComparisonDetails report )
     {
@@ -27,6 +27,10 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
         _position = Register( "ComparisonObservationPosition", WrappedText( "" ) );
         _original = ActionButton( "ComparisonObservationOriginal", UiText.OpenOriginalSource, () => Close( ( _rows.SelectedItem as ComparisonObservation )?.Original ) );
         _revision = ActionButton( "ComparisonObservationRevision", UiText.OpenRevisionSource, () => Close( ( _rows.SelectedItem as ComparisonObservation )?.Revision ) );
+        _originalReference = ActionButton( "ComparisonObservationOriginalReference", UiText.OpenOriginalReference,
+            () => Close( ( _rows.SelectedItem as ComparisonObservation )?.OriginalReference ) );
+        _revisionReference = ActionButton( "ComparisonObservationRevisionReference", UiText.OpenRevisionReference,
+            () => Close( ( _rows.SelectedItem as ComparisonObservation )?.RevisionReference ) );
         var close = ActionButton( "ComparisonDetailsClose", UiText.Close, () => Close( null ) );
         close.IsCancel = true;
         var content = DialogContentGrid( "ComparisonDetails.Rows",
@@ -38,7 +42,7 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
         Place( content, StudioControls.Labeled( UiText.ChangeTypeFilter, _filter ), 1 );
         Place( content, _rows, 2 );
         Place( content, _position, 3 );
-        Place( content, StudioControls.Row( close, _original, _revision ), 4 );
+        Place( content, StudioControls.Row( close, _original, _revision, _originalReference, _revisionReference ), 4 );
         Content = content;
         _filter.SelectionChanged += ( _, _ ) => ShowRows();
         _rows.SelectionChanged += ( _, _ ) => ShowSelection();
@@ -58,6 +62,10 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
         var observation = _rows.SelectedItem as ComparisonObservation;
         _original.IsEnabled = observation?.Original is not null;
         _revision.IsEnabled = observation?.Revision is not null;
+        // A footnote observation also reaches the reference in each book; other observations have none to show.
+        _originalReference.IsVisible = _revisionReference.IsVisible = observation?.Aspect == ChangeAspect.Footnote;
+        _originalReference.IsEnabled = observation?.OriginalReference is not null;
+        _revisionReference.IsEnabled = observation?.RevisionReference is not null;
         _position.Text = observation is null ? UiText.NoComparisonObservations : UiText.Format( UiText.ChangeObservationLocations,
             observation.Original?.Path ?? UiText.NoChangeTextAnchor, observation.Revision?.Path ?? UiText.NoChangeTextAnchor );
         Describe( _position, _position.Text );

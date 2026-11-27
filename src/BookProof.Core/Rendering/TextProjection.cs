@@ -41,6 +41,41 @@ public sealed partial class TextProjection
     public IReadOnlyDictionary<string, int> ReferencePositions { get; init; } = ImmutableDictionary<string, int>.Empty;
     public IReadOnlyList<InlineAnnotation> Annotations { get; init; } = [];
 
+    /// <summary>Where the running text ends; footnotes projected with it follow.</summary>
+    public int MainTextLength { get; init; }
+
+    /// <summary>Words before the compared position in a context.</summary>
+    private const int ContextTokens = 5;
+
+    /// <summary>Stands for the compared position between the words before and after it.</summary>
+    private const string ContextSeparator = " | ";
+
+    /// <summary>
+    /// The words just before and after a position, kept apart, so a marker or reference that moves within the same words has a
+    /// different context.
+    /// </summary>
+    internal string ContextAt( int position )
+    {
+        var low = 0;
+        var high = Tokens.Count;
+        while ( low < high )
+        {
+            var middle = low + ( high - low ) / 2;
+            if ( Tokens[ middle ].End <= position )
+            {
+                low = middle + 1;
+            }
+            else
+            {
+                high = middle;
+            }
+        }
+
+        var start = Math.Max( 0, low - ContextTokens );
+        return string.Join( " ", Tokens.Skip( start ).Take( low - start ).Select( token => token.Key ) ) + ContextSeparator
+            + string.Join( " ", Tokens.Skip( low ).Take( ContextTokens ).Select( token => token.Key ) );
+    }
+
     public PageMarker? PageAt( int position ) => Pages.LastOrDefault( p => p.Position <= position );
 
     public ReadingBlock? BlockAt( int position ) => Blocks.FirstOrDefault( b => position >= b.Start && position <= b.Start + b.Length ) ?? Blocks.LastOrDefault();

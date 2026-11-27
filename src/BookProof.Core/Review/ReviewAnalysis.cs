@@ -200,6 +200,11 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             comparison = before is null || after is null ? null : comparison is null
                 ? ComparisonEngine.Compare( before, after, input.Options, cancellationToken )
                 : ComparisonEngine.Update( comparison, before, after, input.Options, cancellationToken );
+            if ( comparison is not null )
+            {
+                // The Changes list asks each change's kind; footnote pairing reads both books once, here off the UI thread.
+                FootnotePairing.Of( comparison, cancellationToken );
+            }
         }
 
         var pages = !input.OriginalChanged ? input.PriorPages : before is null ? [] :

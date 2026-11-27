@@ -12,6 +12,13 @@ public static partial class Inspector
     private const int MaximumInspectionExcerpt = 180;
 
     public static List<InspectionRow> CompareSemantics( Book before, Book after, CancellationToken cancellationToken = default )
+        => Audit( before, after, cancellationToken ).Rows;
+
+    /// <summary>The semantic findings between two books, with the footnote pairs and the running-text projections they rest on.</summary>
+    internal sealed record SemanticAudit( List<InspectionRow> Rows, IReadOnlyList<FootnotePair> Footnotes, TextProjection Before, TextProjection After,
+        InspectionSourceIndex BeforeSource, InspectionSourceIndex AfterSource );
+
+    internal static SemanticAudit Audit( Book before, Book after, CancellationToken cancellationToken = default )
         => new SemanticComparison( before, after, cancellationToken ).Run();
 
     /// <summary>Compares page markers, footnotes and package metadata between the original and the revision.</summary>
@@ -23,12 +30,12 @@ public static partial class Inspector
         private readonly TextProjection _left = TextProjection.Build( before, new(), cancellationToken );
         private readonly TextProjection _right = TextProjection.Build( after, new(), cancellationToken );
 
-        internal List<InspectionRow> Run()
+        internal SemanticAudit Run()
         {
             ComparePages();
-            CompareFootnotes();
+            var footnotes = CompareFootnotes();
             CompareMetadata();
-            return _rows;
+            return new( _rows, footnotes, _left, _right, _beforeSource, _afterSource );
         }
 
         /// <summary>Matches each original page by key, then by an unused equal label, and reports removed, relabeled, moved and added pages.</summary>
@@ -84,8 +91,11 @@ public static partial class Inspector
             } );
         }
 
-        /// <summary>Reports reference and body counts, then pairs references by location or order to compare labels, notes and anchors.</summary>
-        private void CompareFootnotes()
+        /// <summary>
+        /// Reports reference and body counts, then each footnote pair once per change: a note moved within or between files or into or
+        /// out of the running text, a renumbered or moved reference, a changed note text, and notes without a pair.
+        /// </summary>
+        private IReadOnlyList<FootnotePair> CompareFootnotes()
         {
             var sourceRefs = FootnoteReferences( before );
             var resultRefs = FootnoteReferences( after );
@@ -94,57 +104,44 @@ public static partial class Inspector
             _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteReferences, $"{sourceRefs.Count} → {resultRefs.Count}", WholeBook,
                 sourceRefs.Count == resultRefs.Count ? InformationSeverity : ErrorSeverity ) );
             _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteBodies, $"{beforeNotes} → {afterNotes}", WholeBook, beforeNotes == afterNotes ? InformationSeverity : ErrorSeverity ) );
-            var referencesByKey = resultRefs
-                .GroupBy( reference => Semantics.Key( reference.Doc.Path, reference.Element ) )
-                .ToDictionary( group => group.Key, group => group.First() );
-            for ( var i = 0; i < Math.Min( sourceRefs.Count, resultRefs.Count ); i ++ )
+            var pairs = FootnotePairing.Pair( _left, _right, cancellationToken );
+            foreach ( var pair in pairs )
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                var original = sourceRefs[ i ];
-                var location = Semantics.Key( original.Doc.Path, original.Element );
-                CompareFootnote( original, referencesByKey.GetValueOrDefault( location, resultRefs[ i ] ), location );
+                ReportFootnote( pair );
             }
+
+            return pairs;
         }
 
-        private void CompareFootnote( ( ContentDocument Doc, IElement Element ) original, ( ContentDocument Doc, IElement Element ) revised, string location )
+        private void ReportFootnote( FootnotePair pair )
         {
-            var label = original.Element.TextContent.Trim();
-            var revisedLabel = revised.Element.TextContent.Trim();
-            var referenceSource = _afterSource.Element( revised.Doc, revised.Element );
-            if ( label != revisedLabel )
-            {
-                _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteLabelChanged, $"{label} → {revisedLabel}", location, WarningSeverity ) with
-                {
-                    Source = referenceSource
-                } );
-            }
+            var original = pair.Original is { } note ? _beforeSource.Element( note.Document, note.Body ) : null;
+            var revised = pair.Revision is { } revision ? _afterSource.Element( revision.Document, revision.Body ) : null;
+            var location = pair.Revision is { } located ? Semantics.Key( located.Document.Path, located.Body ) : Semantics.Key( pair.Original!.Document.Path, pair.Original.Body );
+            var changes = pair.Changes;
+            Report( FootnoteChange.Missing, InspectionRule.FootnoteRemoved, pair.Label, ErrorSeverity, original );
+            Report( FootnoteChange.Added, InspectionRule.FootnoteAdded, pair.Label, WarningSeverity, revised );
+            Report( FootnoteChange.Moved, InspectionRule.FootnoteMoved, pair.Label, WarningSeverity, revised,
+                ContextText( pair.Original?.Document.Path ?? "", pair.Revision?.Document.Path ?? "" ) );
+            Report( FootnoteChange.IntoText, InspectionRule.FootnoteMovedIntoText, pair.Label, WarningSeverity, original );
+            Report( FootnoteChange.OutOfText, InspectionRule.FootnoteMovedOutOfText, pair.Label, WarningSeverity, revised );
+            Report( FootnoteChange.Renumbered, InspectionRule.FootnoteLabelChanged, $"{pair.Original?.Label} → {pair.Revision?.Label}", WarningSeverity, revised );
+            Report( FootnoteChange.ReferenceMoved,
+                InspectionRule.FootnoteAnchorContextChanged,
+                pair.Label,
+                WarningSeverity,
+                pair.Revision is { Reference: { } reference, ReferenceDocument: { } document } ? _afterSource.Element( document, reference ) : revised );
+            Report( FootnoteChange.TextChanged, InspectionRule.FootnoteTextChanged, pair.Label, WarningSeverity, revised,
+                new InspectionMessage( nameof( ErrorText.InspectionNoteContext ), pair.Original?.Text, pair.Revision?.Text ) );
 
-            var originalNote = Semantics.ResolveLink( before, original.Doc, original.Element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-            var revisedNote = Semantics.ResolveLink( after, revised.Doc, revised.Element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-            if ( Normalize( originalNote?.TextContent ?? "" ) != Normalize( revisedNote?.TextContent ?? "" ) )
+            void Report( FootnoteChange change, InspectionRule rule, string value, string severity, InspectionSource? source, InspectionMessage? detail = null )
             {
-                _rows.Add( InspectionRow.ForRule( ChangeCategory,
-                    InspectionRule.FootnoteTextAssociationChanged,
-                    label,
-                    location,
-                    WarningSeverity,
-                    new InspectionMessage( nameof( ErrorText.InspectionNoteContext ), originalNote?.TextContent, revisedNote?.TextContent ) ) with
+                if ( !changes.HasFlag( change ) )
+                    return;
+                _rows.Add( InspectionRow.ForRule( ChangeCategory, rule, value, location, severity, detail ) with
                 {
-                    Source = referenceSource
-                } );
-            }
-
-            if ( !_left.ReferencePositions.TryGetValue( location, out var originalPosition ) ||
-                !_right.ReferencePositions.TryGetValue( Semantics.Key( revised.Doc.Path, revised.Element ), out var revisedPosition ) )
-                return;
-            var originalContext = Context( _left, originalPosition );
-            var revisedContext = Context( _right, revisedPosition );
-            if ( originalContext != revisedContext )
-            {
-                _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteAnchorContextChanged, label, location,
-                    WarningSeverity, ContextText( originalContext, revisedContext ) ) with
-                {
-                    Source = referenceSource
+                    Source = source
                 } );
             }
         }
@@ -181,32 +178,7 @@ public static partial class Inspector
     private static InspectionMessage ContextText( string before, string after ) =>
         new( nameof( ErrorText.InspectionSideBySideContext ), before, after );
 
-    private static string Context( TextProjection p, int position )
-    {
-        const int ContextTokens = 5;
-        var low = 0;
-        var high = p.Tokens.Count;
-        while ( low < high )
-        {
-            var middle = low + ( high - low ) / 2;
-            if ( p.Tokens[ middle ].End <= position )
-            {
-                low = middle + 1;
-            }
-            else
-            {
-                high = middle;
-            }
-        }
-
-        // The words before and after the position are kept apart, so a marker that moves within the same words is a change.
-        var start = Math.Max( 0, low - ContextTokens );
-        return string.Join( " ", p.Tokens.Skip( start ).Take( low - start ).Select( token => token.Key ) ) + ContextSeparator
-            + string.Join( " ", p.Tokens.Skip( low ).Take( ContextTokens ).Select( token => token.Key ) );
-    }
-
-    /// <summary>Stands for the compared position between the words before and after it.</summary>
-    private const string ContextSeparator = " | ";
+    private static string Context( TextProjection p, int position ) => p.ContextAt( position );
 
     private static string Clip( string value ) => Regex.Replace( value, @"\s+", " " ).Trim() is var t && t.Length > MaximumInspectionExcerpt
         ? t[ .. MaximumInspectionExcerpt ] + "…" : t;

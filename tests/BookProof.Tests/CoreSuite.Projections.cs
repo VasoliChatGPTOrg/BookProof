@@ -257,7 +257,7 @@ internal sealed partial class CoreSuite
         {
             var a = await Html( "<p>Text" + reference + ".</p>" + note );
             var b = await Html( "<p>Text" + reference + ".</p>" + note.Replace( "Tekst", "Drugi tekst" ) );
-            Check( Inspector.CompareSemantics( a, b ).Any( x => x.Name == "Footnote text / association changed" ) );
+            Check( Inspector.CompareSemantics( a, b ).Any( x => x.Name == "Footnote text changed" ) );
         } );
         await Test( "Declared legacy encodings are decoded without mojibake",
             async () =>

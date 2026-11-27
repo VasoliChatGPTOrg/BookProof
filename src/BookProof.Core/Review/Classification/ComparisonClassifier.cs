@@ -26,7 +26,7 @@ public static class ComparisonClassifier
         foreach ( var change in comparison.Changes )
         {
             ct.ThrowIfCancellationRequested();
-            var assessment = change.Assessment;
+            var assessment = comparison.AssessmentOf( change );
             observations.Add( new( assessment.Aspect,
                 assessment.Evidence,
                 Excerpt( change.BeforeText ) + " → " + Excerpt( change.AfterText ),
@@ -37,10 +37,12 @@ public static class ComparisonClassifier
 
         observations.AddRange( new MatchedStructure( comparison, ct ).Read() );
         observations.AddRange( ComparedStyles.Read( comparison, ct ) );
-        foreach ( var finding in Inspector.CompareSemantics( comparison.Before.Book, comparison.After.Book, ct ) )
+        var audit = Inspector.Audit( comparison.Before.Book, comparison.After.Book, ct );
+        observations.AddRange( FootnoteObservations.Read( audit, ct ) );
+        foreach ( var finding in audit.Rows )
         {
             ct.ThrowIfCancellationRequested();
-            if ( finding.Severity == InspectionRow.InformationSeverity )
+            if ( finding.Severity == InspectionRow.InformationSeverity || FootnoteObservations.Describes( finding ) )
                 continue;
             var pageBreak = PageBreakEvidence( finding );
             observations.Add( new( pageBreak is null ? ChangeAspect.Semantic : ChangeAspect.PageBreak,

@@ -29,6 +29,15 @@ are shown with Formatting marks. Change types report merged and split paragraphs
 under Paragraph structure and missing, added, relabelled or moved printed page
 breaks under Printed page breaks; neither joins the editable text changes.
 
+Footnotes are paired by their text, their identity and then similar words, never
+by position, so a note moved within its file, to the end of a chapter, into
+another file or renumbered is one Footnotes change of kind moved, with any text
+change inside it shown on the paired note. A renumbered or moved reference is its
+own change, and change types open the note and the reference in each book. A
+note without a pair is looked for in the other book's running text, where an
+unmarked edition keeps its notes: that running-text change is listed as a moved
+footnote instead of missing words.
+
 Tabs show filename, draft state, full-path tooltip, source identity and permissions.
 Close via the close button, context menu, Ctrl/Cmd+W or command search. A modified
 tab offers Save project / Discard this draft / Cancel; closing the last tab leaves

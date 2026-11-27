@@ -5097,4 +5097,37 @@ Revision: {1}</value>
   <data name="ApplyOptimization" xml:space="preserve">
     <value>Apply optimization</value>
   </data>
+  <data name="ChangeAspectFootnote" xml:space="preserve">
+    <value>Footnotes</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMoved" xml:space="preserve">
+    <value>A footnote moved within its file or into another file; its pair is found by its text and reference, and any text change inside it is shown here. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMovedIntoText" xml:space="preserve">
+    <value>A footnote of the Original stands in the Revision's running text. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMovedOutOfText" xml:space="preserve">
+    <value>Running text of the Original is a footnote in the Revision. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteRenumbered" xml:space="preserve">
+    <value>The reference to a paired footnote has a different number or label.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteReferenceMoved" xml:space="preserve">
+    <value>The reference to a paired footnote stands in different text.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteTextChanged" xml:space="preserve">
+    <value>The text of a paired footnote differs.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMissing" xml:space="preserve">
+    <value>A footnote of the Original has no pair in the Revision's notes or running text. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteAdded" xml:space="preserve">
+    <value>A footnote of the Revision has no pair in the Original's notes or running text. Automatic pairing requires review.</value>
+  </data>
+  <data name="OpenOriginalReference" xml:space="preserve">
+    <value>Open Original reference</value>
+  </data>
+  <data name="OpenRevisionReference" xml:space="preserve">
+    <value>Open Revision reference</value>
+  </data>
 </root>

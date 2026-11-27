@@ -36,6 +36,7 @@ public sealed partial class TextProjection
             {
                 AppendMainText();
             }
+            var mainTextLength = options.Scope == TextScope.Footnotes ? 0 : _text.Length;
             if ( options.Scope != TextScope.MainText )
             {
                 AppendNotes();
@@ -51,7 +52,8 @@ public sealed partial class TextProjection
                 Tokens = Tokenize( raw, options, cancellationToken ).AsReadOnly(),
                 ReferencePages = new ReadOnlyDictionary<string, PageMarker?>( _referencePages ),
                 ReferencePositions = new ReadOnlyDictionary<string, int>( _referencePositions ),
-                Annotations = _annotations.AsReadOnly()
+                Annotations = _annotations.AsReadOnly(),
+                MainTextLength = mainTextLength
             };
         }
 

@@ -23,6 +23,12 @@ internal sealed partial class GuiSuite
     /// <summary>The share of a synchronized passage's words that must occur on the scan page shown beside it.</summary>
     private const double KantCorpusPageShare = .5;
 
+    /// <summary>EPUB footnotes with at least half their four-word sequences in the intermediate HTML's running text.</summary>
+    private const int KantCorpusNotesInHtml = 7;
+
+    /// <summary>EPUB footnotes with at least a fifth of their four-word sequences there; no more may be found in it.</summary>
+    private const int KantCorpusNotesPartlyInHtml = 12;
+
     /// <summary>Loading and comparing the whole corpus takes longer than an ordinary GUI step may.</summary>
     private static readonly TimeSpan KantCorpusStepLimit = TimeSpan.FromMinutes( 3 );
 
@@ -221,6 +227,15 @@ internal sealed partial class GuiSuite
                 && breaks.Keys.Any( evidence => evidence is ChangeEvidence.PageBreakAdded or ChangeEvidence.PageBreakMoved or ChangeEvidence.PageBreakMissing )
                 && rows.Where( row => row.Aspect == ChangeAspect.Semantic ).All( row => row.Finding?.Name.StartsWith( "Page ", StringComparison.Ordinal ) != true ),
                 "The corpus comparison did not report paragraph and printed page breaks as their own kinds" );
+
+            // The EPUB makes footnotes of the notes the intermediate HTML keeps in its running text; most of its notes are
+            // editorial and absent from the HTML.
+            var footnotes = FootnotePairing.Of( comparison );
+            var outOfText = footnotes.Count( pair => pair.Changes.HasFlag( FootnoteChange.OutOfText ) );
+            var noteChanges = comparison.Changes.Count( change => comparison.AssessmentOf( change ).Aspect == ChangeAspect.Footnote );
+            Console.WriteLine( $"  Kant corpus: {footnotes.Count} EPUB footnotes, {outOfText} found in the HTML running text, {noteChanges} running-text changes are moved footnotes" );
+            Check( footnotes.Count == 80 && outOfText >= KantCorpusNotesInHtml && outOfText <= KantCorpusNotesPartlyInHtml && noteChanges > 0,
+                $"The corpus notes kept in the HTML running text were not paired: {outOfText} of {footnotes.Count}" );
             studio.CloseTestSession();
         } );
 

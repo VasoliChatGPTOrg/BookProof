@@ -158,7 +158,7 @@ internal sealed class ChangesPanel : ToolPanel
                     Children =
                     {
                         Text( title, "strong" ),
-                        TypeLabel( change ),
+                        TypeLabel( AssessmentOf( change ) ),
                         LocationLabel( change ),
                         new TextBlock
                     {
@@ -172,7 +172,7 @@ internal sealed class ChangesPanel : ToolPanel
                 } )
         };
         border.Classes.Set( "reviewed", reviewed );
-        var accessibleTitle = UiText.Format( UiText.TwoPartDetail, title, ChangeTypeText.Caption( change.Assessment.Aspect ) );
+        var accessibleTitle = UiText.Format( UiText.TwoPartDetail, title, ChangeTypeText.Caption( AssessmentOf( change ).Aspect ) );
         AutomationProperties.SetName( border, UiText.Format( UiText.FourPartDetail, groupLabel, accessibleTitle, state, text ) );
         ToolTip.SetTip( border, groupLabel );
         row.Children.Add( border );
@@ -188,9 +188,11 @@ internal sealed class ChangesPanel : ToolPanel
         return label;
     }
 
-    private static Control TypeLabel( TextChange change )
+    /// <summary>A change's kind in its comparison: running text that holds the other book's footnote is a moved footnote.</summary>
+    private ChangeAssessment AssessmentOf( TextChange change ) => _comparison?.AssessmentOf( change ) ?? change.Assessment;
+
+    private static Control TypeLabel( ChangeAssessment assessment )
     {
-        var assessment = change.Assessment;
         var label = Text( ChangeTypeText.Caption( assessment.Aspect ), "muted" );
         label.Classes.Add( "studio-change-type" );
         Describe( label, label.Text, ChangeTypeText.Evidence( assessment.Evidence ) );
