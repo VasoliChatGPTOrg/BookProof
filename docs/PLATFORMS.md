@@ -38,7 +38,19 @@ platform-specific parts are kept small and named here.
   and starts the standalone `win-x64` and `win-x86` executables in a separate
   folder with `--verify-distribution`, which checks the version metadata,
   single-file layout and crash-report location.
-- **macOS:** both macOS packages are published and packaged as unsigned
-  application bundles, but no macOS runner executes them. Native dialogs,
-  Cmd shortcuts, floating windows and bundle crash-report placement on macOS are
-  checked by hand before a release.
+- **macOS:** both macOS packages are unsigned application bundles. First run
+  `BookProof.sh` in Terminal: it verifies the executable's code signature and,
+  for a quarantined download, asks before removing quarantine from that app
+  bundle. Declining, a noninteractive launch or an integrity failure keeps the
+  app blocked. Later launches use the approved copy without another prompt.
+  Developer ID signing and Apple notarization remain required for releases that
+  open without first-launch approval.
+
+  The manually dispatched **Verify macOS release launch** workflow downloads an
+  exact published tag and checks its SHA-256 on native Intel and ARM64 runners.
+  It exercises executable integrity, a quarantined noninteractive refusal,
+  explicit consent, native `--verify-distribution`, bundle/managed versions,
+  crash-report paths, repeated launch and the normal Launch Services app entry.
+  The Linux packaging suite covers the same shell decisions
+  with substituted macOS tools. Native dialogs, Cmd shortcuts and floating
+  windows retain their separate manual platform checks in #63.

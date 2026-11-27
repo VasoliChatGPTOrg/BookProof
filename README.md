@@ -112,8 +112,10 @@ local-data/temp fallbacks: see [crash reports](docs/CRASH-REPORTS.md).
 No .NET installation is needed. Windows filenames use
 `BookProof-major.minor.modification.build-win-architecture.exe`; native dependencies
 extract to the runtime bundle cache. Linux needs X11/XWayland, fontconfig and X11
-libraries. macOS packages are unsigned/unnotarized. Extract the whole Linux/macOS
-archive; launch the app or launcher, optionally with `--demo`.
+libraries. Extract the whole Linux/macOS archive. For the unsigned, unnotarized
+macOS package, first run `BookProof.sh` in Terminal. It checks the executable and
+asks before allowing that downloaded copy of `BookProof.app`; after approval,
+the app can be opened normally. The launcher accepts `--demo` for the samples.
 
 Download the verified packages from [GitHub Releases](https://github.com/VasoliChatGPTOrg/BookProof/releases/latest).
 Each successful main build publishes direct Windows EXEs and Linux/macOS archives.

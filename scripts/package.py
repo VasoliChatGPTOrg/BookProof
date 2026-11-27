@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 import plistlib
 import re
+import shlex
 import shutil
 import stat
 import tarfile
@@ -14,6 +15,25 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIMES = ("win-x64", "win-arm64", "win-x86", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64")
+MAC_LAUNCH_MESSAGES = ("MacLaunchPermissionPrompt", "MacLaunchNeedsTerminal", "MacLaunchCanceled",
+                       "MacLaunchPreparationFailed", "MacLaunchInvalidSignature", "MacLaunchReadme")
+
+
+def macos_messages():
+    result = {}
+    for language, filename in (("en", "UiText.resx"), ("sr", "UiText.sr-Latn.resx")):
+        root = ET.parse(ROOT / "src/BookProof.App/Localization" / filename)
+        values = {item.attrib["name"]: item.findtext("value") for item in root.findall("data")}
+        result[language] = {key: values[key] for key in MAC_LAUNCH_MESSAGES}
+    return result
+
+
+def macos_launcher(messages):
+    script = (ROOT / "scripts/packaging/macos-launcher.sh").read_text(encoding="utf-8")
+    for language, values in messages.items():
+        for key, value in values.items():
+            script = script.replace(f"@{key}_{language}@", shlex.quote(value))
+    return script
 
 
 def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> Path:
@@ -49,6 +69,7 @@ def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> 
             raise ValueError(f"Incomplete self-contained publish for {runtime}: missing {required}")
     output_dir.mkdir(parents=True, exist_ok=True)
     archive_path = output_dir / (name + (".tar.gz" if runtime.startswith("linux-") else ".zip"))
+    mac_text = macos_messages() if runtime.startswith("osx-") else None
     with tempfile.TemporaryDirectory(prefix="bookproof-package-") as temp:
         staging = Path(temp) / name
         staging.mkdir()
@@ -73,12 +94,12 @@ def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> 
         shutil.copy2(ROOT / "src/BookProof.App/Assets/Fonts/LICENSE.txt", staging / "FONT-LICENSE.txt")
         (binaries / executable).chmod(0o755)
         launcher = staging / "BookProof.sh"
-        target = "BookProof.app/Contents/MacOS/BookProof" if runtime.startswith("osx-") else "BookProof"
-        launcher.write_text('#!/bin/sh\nset -eu\ncd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "./' + target + '" "$@"\n', encoding="utf-8")
+        script = macos_launcher(mac_text) if mac_text is not None else '#!/bin/sh\nset -eu\ncd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"\nexec "./BookProof" "$@"\n'
+        launcher.write_text(script, encoding="utf-8")
         launcher.chmod(0o755)
         (staging / "START-HERE.txt").write_text(
             f"BookProof {version} - {runtime}\n\nExtract the entire archive before starting. .NET installation is not required.\n"
-            + ("Open BookProof.app or run ./BookProof.sh. This build is unsigned and not notarized.\n" if runtime.startswith("osx-") else
+            + (mac_text["en"]["MacLaunchReadme"] + "\n\n" + mac_text["sr"]["MacLaunchReadme"] + "\n" if mac_text is not None else
                "Run ./BookProof.sh on an X11/XWayland desktop (glibc, fontconfig and X11 libraries required).\n")
             + "This build opens the new workspace UI by default; no preview flag is required.\n"
             + "Use --demo to load the included samples. See README.md for editing and workspace controls.\n"

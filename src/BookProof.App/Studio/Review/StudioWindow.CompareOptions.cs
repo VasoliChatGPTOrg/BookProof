@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
         root.Items.Add( grouping );
         foreach ( var ( label, id ) in new[]
         {
-            ( UiText.SemanticText, "semantic" ), ( UiText.SourceDiff, "source-diff" ), ( UiText.ChangeTypes, "change-types" )
+            ( UiText.SemanticText, "mode-compare" ), ( UiText.SourceDiff, "source-diff" ), ( UiText.ChangeTypes, "change-types" )
         } )
         {
             var item = new MenuItem

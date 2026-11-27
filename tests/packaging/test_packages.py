@@ -1,8 +1,10 @@
 import hashlib
 import importlib.util
+import os
 from pathlib import Path
 import plistlib
 import stat
+import subprocess
 import tarfile
 import tempfile
 import unittest
@@ -52,6 +54,11 @@ class PackageTests(unittest.TestCase):
                                 self.assertTrue((binary.external_attr >> 16) & stat.S_IXUSR)
                                 plist = plistlib.loads(z.read(next(p for p in z.namelist() if p.endswith("/Contents/Info.plist"))))
                                 self.assertEqual(plist["CFBundleExecutable"], "BookProof")
+                                launcher = next(x for x in z.infolist() if x.filename.endswith("/BookProof.sh"))
+                                self.assertTrue((launcher.external_attr >> 16) & stat.S_IXUSR)
+                                self.assertIn(b"codesign --verify --strict", z.read(launcher))
+                                self.assertNotIn(b"@MacLaunch", z.read(launcher))
+                                self.assertIn(packaging.macos_messages()["sr"]["MacLaunchReadme"].encode(), z.read(start))
                             else:
                                 self.assertTrue(any(p.endswith("/BookProof.cmd") for p in z.namelist()))
 
@@ -72,6 +79,114 @@ class PackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(ValueError, "Incomplete self-contained publish"):
                 packaging.package("linux-x64", Path(temp), Path(temp) / "downloads")
+
+
+@unittest.skipUnless(os.name == "posix", "The macOS launcher requires a POSIX shell")
+class MacLauncherTests(unittest.TestCase):
+    PROCESS_TIMEOUT_SECONDS = 10
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="bookproof-mac-launch-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name) / "package with spaces"
+        self.root.mkdir()
+        self.app = self.root / "BookProof.app"
+        self.binary = self.app / "Contents/MacOS/BookProof"
+        self.binary.parent.mkdir(parents=True)
+        self.log = self.root / "launch.log"
+        self.messages = packaging.macos_messages()
+        self.launcher = self.root / "BookProof.sh"
+        self.launcher.write_text(packaging.macos_launcher(self.messages), encoding="utf-8")
+        self.write_executable(self.binary, 'printf "app:%s\\n" "$*" >> "$BOOKPROOF_TEST_LOG"\nprintf "%s\\n" "$@"\n')
+        self.tools = self.root / "tools"
+        self.tools.mkdir()
+        self.write_executable(self.tools / "uname", 'printf "Darwin\\n"\n')
+        self.write_executable(self.tools / "codesign",
+                              'printf "codesign:%s\\n" "$*" >> "$BOOKPROOF_TEST_LOG"\n'
+                              'test "$BOOKPROOF_TEST_SIGNATURE_VALID" = 1\n')
+        self.write_executable(self.tools / "xattr",
+                              'printf "xattr:%s\\n" "$*" >> "$BOOKPROOF_TEST_LOG"\n'
+                              'case "$1" in\n'
+                              '  -pr) test "$BOOKPROOF_TEST_QUARANTINED" = 1 && printf "0083;downloaded-copy\\n" ;;\n'
+                              '  -dr) test "$BOOKPROOF_TEST_PREPARE_FAIL" = 0 ;;\n'
+                              '  *) exit 2 ;;\n'
+                              'esac\n')
+
+    @staticmethod
+    def write_executable(path, body):
+        path.write_text("#!/bin/sh\n" + body, encoding="utf-8")
+        path.chmod(0o755)
+
+    def run_launcher(self, answer=None, **settings):
+        environment = dict(os.environ, PATH=str(self.tools) + os.pathsep + os.defpath,
+                           LC_ALL="en_US.UTF-8", BOOKPROOF_TEST_LOG=str(self.log),
+                           BOOKPROOF_TEST_SIGNATURE_VALID="1", BOOKPROOF_TEST_QUARANTINED="0",
+                           BOOKPROOF_TEST_PREPARE_FAIL="0")
+        environment.update(settings)
+        arguments = ["/bin/sh", str(self.launcher), "--demo", "source with spaces.xhtml"]
+        if answer is None:
+            return subprocess.run(arguments, env=environment, stdin=subprocess.DEVNULL,
+                                  capture_output=True, text=True, encoding="utf-8", timeout=self.PROCESS_TIMEOUT_SECONDS)
+        import pty
+        master, slave = pty.openpty()
+        try:
+            with subprocess.Popen(arguments, env=environment, stdin=slave, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE, text=True, encoding="utf-8") as process:
+                os.write(master, (answer + "\n").encode())
+                try:
+                    stdout, stderr = process.communicate(timeout=self.PROCESS_TIMEOUT_SECONDS)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.communicate()
+                    raise
+                return subprocess.CompletedProcess(arguments, process.returncode, stdout, stderr)
+        finally:
+            os.close(master)
+            os.close(slave)
+
+    def assert_not_allowed_or_started(self, result, message):
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(message, result.stderr)
+        actions = self.log.read_text(encoding="utf-8")
+        self.assertNotIn("xattr:-dr", actions)
+        self.assertNotIn("app:", actions)
+
+    def test_valid_unquarantined_copy_runs_without_a_prompt(self):
+        result = self.run_launcher()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ["--demo", "source with spaces.xhtml"])
+        self.assertEqual(result.stderr, "")
+        self.assertNotIn("xattr:-dr", self.log.read_text())
+
+    def test_quarantined_copy_requires_an_interactive_terminal(self):
+        result = self.run_launcher(BOOKPROOF_TEST_QUARANTINED="1")
+        self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchNeedsTerminal"])
+
+    def test_declining_keeps_quarantine_and_cancels_launch(self):
+        result = self.run_launcher("n", BOOKPROOF_TEST_QUARANTINED="1")
+        self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchCanceled"])
+
+    def test_approval_is_localized_and_only_allows_this_app(self):
+        for language, answer in (("en", "y"), ("sr", "d")):
+            with self.subTest(language=language):
+                self.log.write_text("")
+                result = self.run_launcher(answer, BOOKPROOF_TEST_QUARANTINED="1", LC_ALL=language + "_RS.UTF-8")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(self.messages[language]["MacLaunchPermissionPrompt"], result.stderr)
+                actions = self.log.read_text().splitlines()
+                self.assertEqual([line for line in actions if line.startswith("xattr:-dr")],
+                                 [f"xattr:-dr com.apple.quarantine {self.app}"])
+                self.assertEqual(result.stdout.splitlines(), ["--demo", "source with spaces.xhtml"])
+
+    def test_an_invalid_executable_is_never_allowed(self):
+        result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1", BOOKPROOF_TEST_SIGNATURE_VALID="0")
+        self.assert_not_allowed_or_started(result, self.messages["en"]["MacLaunchInvalidSignature"])
+
+    def test_failed_preparation_does_not_launch_the_app(self):
+        result = self.run_launcher("y", BOOKPROOF_TEST_QUARANTINED="1", BOOKPROOF_TEST_PREPARE_FAIL="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(self.messages["en"]["MacLaunchPreparationFailed"], result.stderr)
+        self.assertNotIn("app:", self.log.read_text())
 
 
 if __name__ == "__main__":
