@@ -197,11 +197,24 @@ internal sealed class BookPaneViews
 
     internal Control? ScrollDesignBlock( string path, int index, double fraction )
     {
+        if ( DesignScroll is not { } scroll || DesignBlockOffset( path, index, fraction ) is not { } offset )
+            return null;
+        scroll.Offset = new( scroll.Offset.X, offset );
+        TryGetDesignBlock( ( path, index ), out var target );
+        return target;
+    }
+
+    /// <summary>
+    /// The Design viewport offset that shows a block with the given share of it above the viewport, within the scrollable
+    /// range; it realizes a deferred paragraph so the offset is measured on its laid-out height.
+    /// </summary>
+    internal double? DesignBlockOffset( string path, int index, double fraction )
+    {
         if ( DesignScroll is not { Content: DocumentFlowPanel flow } scroll ||
              !TryGetDesignBlock( ( path, index ), out var target ) || !target.GetVisualAncestors().Contains( flow ) )
             return null;
-        scroll.Offset = new( scroll.Offset.X, ( target.TranslatePoint( default, flow )?.Y ?? 0 ) + fraction * target.Bounds.Height );
-        return target;
+        var offset = ( target.TranslatePoint( default, flow )?.Y ?? 0 ) + fraction * target.Bounds.Height;
+        return Math.Clamp( offset, 0, Math.Max( 0, scroll.Extent.Height - scroll.Viewport.Height ) );
     }
 
     internal void ReleaseDesign( RenderedDesignDocument document )

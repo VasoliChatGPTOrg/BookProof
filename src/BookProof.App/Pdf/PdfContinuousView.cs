@@ -115,6 +115,32 @@ internal sealed class PdfContinuousView : IDisposable
         Update( false );
     }
 
+    /// <summary>Makes a page the current one without moving the column, before a motion brings it into view.</summary>
+    internal void ShowPage( int page ) => CurrentPage = Math.Clamp( page, 1, Math.Max( 1, _pageSizes.Count ) );
+
+    /// <summary>The offset that shows a page with the given share of it above the viewport, within the scrollable range.</summary>
+    internal double OffsetOf( int page, double fraction = 0 )
+    {
+        Viewport.UpdateLayout();
+        var slot = Slot( Math.Clamp( page, 1, _slots.Length ) );
+        return Math.Clamp( slot.Y + Math.Clamp( fraction, 0, 1 ) * slot.Height, 0, Math.Max( 0, Viewport.Extent.Height - Viewport.Viewport.Height ) );
+    }
+
+    /// <summary>Moves the column for the window, without reporting a page change.</summary>
+    internal void MoveTo( double offset )
+    {
+        _moving = true;
+        try
+        {
+            Viewport.Offset = new( Viewport.Offset.X, offset );
+        }
+        finally
+        {
+            _moving = false;
+        }
+        Update( false );
+    }
+
     /// <summary>Renders the pages around the viewport again, for example after the display colors change.</summary>
     internal void RenderAgain()
     {

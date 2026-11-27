@@ -55,6 +55,7 @@ public sealed partial class StudioWindow
         now.InputGesture = new Avalonia.Input.KeyGesture( Avalonia.Input.Key.J, ShortcutConvention.Current.CommandKey | Avalonia.Input.KeyModifiers.Shift );
         items.Add( now );
         items.Add( SyncMenuItem( "split-scroll-link", UiText.LinkCodeAndDesignScrolling, MenuItemToggleType.CheckBox ) );
+        items.Add( SyncMenuItem( "sync-smooth", UiText.SmoothSynchronizedScrolling, MenuItemToggleType.CheckBox ) );
     }
 
     private void UpdateSyncChoices<T>( ( string Id, string Label, T Value )[] choices, T current ) where T : Enum
@@ -159,6 +160,10 @@ public sealed partial class StudioWindow
         }
         UpdateSyncChoices( SyncGroups, group );
         UpdateSyncChoices( SyncModes, State.EffectiveSyncMode );
+        foreach ( var item in ( Commands.GetValueOrDefault( "sync-smooth" ) ?? [] ).OfType<MenuItem>() )
+        {
+            item.IsChecked = State.SmoothSync;
+        }
 
         foreach ( var ( sync, locked ) in _dividerSyncControls )
         {
@@ -176,6 +181,18 @@ public sealed partial class StudioWindow
         {
             Describe( control, UiText.SynchronizationOptions, text );
         }
+    }
+
+    private void ToggleSmoothSync()
+    {
+        State.SmoothSync = !State.SmoothSync;
+        if ( !State.SmoothSync )
+        {
+            _syncScroll.StopAll();
+        }
+
+        UpdateSyncControls();
+        GlobalStatus.Text = State.SmoothSync ? UiText.SmoothSyncOn : UiText.SmoothSyncOff;
     }
 
     private static string SyncModeCaption( SynchronizationMode mode ) => mode == SynchronizationMode.Locked ? UiText.SyncLocked : UiText.SyncManual;
@@ -210,7 +227,11 @@ public sealed partial class StudioWindow
     }
 
     private readonly LatestOperation _syncWork = new();
+    private readonly SyncScrollAnimator _syncScroll = new();
     private bool _synchronizing;
+
+    /// <summary>A locked synchronization is waiting for its interval; later scrolls let it take their reading instead of restarting it.</summary>
+    private bool _syncWaiting;
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
     private Task<NavigationMap>? _navigationMapBuild;
@@ -221,6 +242,7 @@ public sealed partial class StudioWindow
 
     private void CancelSynchronization()
     {
+        _syncWaiting = false;
         _syncWork.Cancel();
         CancelChangeNavigation();
     }
@@ -228,6 +250,7 @@ public sealed partial class StudioWindow
     private void DisposeSynchronization()
     {
         CancelSynchronization();
+        _syncScroll.StopAll();
         CancelPositionStatus();
         RetireNavigationMap();
         _syncReading.Clear();
@@ -268,6 +291,10 @@ public sealed partial class StudioWindow
     {
         if ( State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && SyncUnavailable() is null )
         {
+            // While the reader keeps scrolling, the waiting synchronization takes the latest reading when its interval ends,
+            // so followers move at that pace during the scroll instead of only after it stops.
+            if ( _syncWaiting && !SynchronizationTask.IsCompleted )
+                return;
             StartSynchronization( false );
         }
     }
@@ -355,7 +382,15 @@ public sealed partial class StudioWindow
         {
             if ( !manual )
             {
-                await Task.Delay( Options.Timing.SynchronizationMilliseconds, ct );
+                _syncWaiting = true;
+                try
+                {
+                    await Task.Delay( Options.Timing.SynchronizationMilliseconds, ct );
+                }
+                finally
+                {
+                    _syncWaiting = false;
+                }
             }
 
             if ( SyncUnavailable() is { } unavailable )
@@ -394,12 +429,21 @@ public sealed partial class StudioWindow
                 return;
             var plan = SyncPlanner.Plan( map, leader, group, location, Session.Project.PdfPage, Session.Project.PageMapping, _scan.PageCount );
             var messages = plan.Messages.ToList();
-            ApplySyncTargets( plan.Targets, fraction, reading, messages );
+            var motions = ApplySyncTargets( plan.Targets, fraction, reading, messages );
             if ( plan.PdfPage is { } page && page != Session.Project.PdfPage )
             {
                 Session.ShowPdfPage( page );
-                await RenderLivePdfAsync();
+                if ( State.SmoothSync && _livePdfContinuous is { } continuous )
+                {
+                    motions.Add( MoveContinuousPdfAsync( continuous, page ) );
+                }
+                else
+                {
+                    await RenderLivePdfAsync();
+                }
             }
+
+            await Task.WhenAll( motions ).WaitAsync( ct );
             if ( ct.IsCancellationRequested || !operation.IsCurrent )
                 return;
             SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ) );
@@ -417,8 +461,10 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void ApplySyncTargets( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages )
+    /// <summary>Positions the followers and returns the motions that bring smooth followers onto their targets.</summary>
+    private List<Task> ApplySyncTargets( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages )
     {
+        var motions = new List<Task>();
         _synchronizing = true;
         _restoringLocations = true;
         try
@@ -437,7 +483,11 @@ public sealed partial class StudioWindow
                     messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
                     continue;
                 }
-                PositionSynchronizedBook( buffer, target.Location, fraction, !reading );
+                if ( PositionSynchronizedBook( buffer, target.Location, fraction, !reading ) is { } motion )
+                {
+                    motions.Add( motion );
+                }
+
                 if ( target.Approximate )
                 {
                     messages.Add( UiText.Format( UiText.SyncApproximateMatch, SideCaption( target.Location.Side ) ) );
@@ -450,6 +500,8 @@ public sealed partial class StudioWindow
             _restoringLocations = false;
             _synchronizing = false;
         }
+
+        return motions;
     }
 
     private void SetSyncResult( string text )
@@ -463,7 +515,8 @@ public sealed partial class StudioWindow
         Session.BookFor( location.Side )?.FindDocument( location.Path ) is null ?
             UiText.Format( UiText.HTMLSourceIsUnavailable, location.Side, location.Path ) : null;
 
-    private void PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection )
+    /// <summary>Positions a follower book; a smooth Design follower returns the motion that brings it onto the target.</summary>
+    private Task? PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection )
     {
         var side = location.Side;
         var path = location.Path;
@@ -510,14 +563,31 @@ public sealed partial class StudioWindow
             }
             Views[ side ].ScrollCodeLine( code, offset, fraction );
         }
-        if ( location.BlockIndex is { } block )
+        if ( location.BlockIndex is not { } block )
+            return null;
+        var views = Views[ side ];
+        Task? motion = null;
+        Control? target;
+        if ( State.SmoothSync && views.DesignScroll is { } scroll && views.DesignBlockOffset( path, block, fraction ) is not null )
         {
-            var target = Views[ side ].ScrollDesignBlock( path, block, fraction );
-            if ( selection && EditableDesignParagraph.DisplayOf( target ) is { } display )
-            {
-                DesignTextSelection.Select( display, location.TextOffset, location.TextOffset );
-            }
+            views.TryGetDesignBlock( ( path, block ), out target );
+            motion = _syncScroll.MoveAsync( scroll,
+                () => scroll.Offset.Y,
+                offset => scroll.Offset = new( scroll.Offset.X, offset ),
+                () => ReferenceEquals( views.DesignScroll, scroll ) ? views.DesignBlockOffset( path, block, fraction ) : null,
+                () => scroll.Viewport.Height );
         }
+        else
+        {
+            target = views.ScrollDesignBlock( path, block, fraction );
+        }
+
+        if ( selection && EditableDesignParagraph.DisplayOf( target ) is { } display )
+        {
+            DesignTextSelection.Select( display, location.TextOffset, location.TextOffset );
+        }
+
+        return motion;
     }
 
     private void RegisterSynchronizationCommands()
@@ -537,5 +607,6 @@ public sealed partial class StudioWindow
             _commandRouter.Register( id, () => SetSyncMode( mode ) );
         }
         _commandRouter.Register( "sync-now", () => StartSynchronization( true ), SyncUnavailable );
+        _commandRouter.Register( "sync-smooth", ToggleSmoothSync );
     }
 }

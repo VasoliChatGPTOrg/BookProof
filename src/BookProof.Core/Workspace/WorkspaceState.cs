@@ -149,6 +149,9 @@ public sealed partial class WorkspaceState
     public bool GroupChangesByFile { get; set; }
     public bool ThreeWay { get; set; }
     public bool SyncScrolling { get; set; } = true;
+
+    /// <summary>Synchronized followers glide to their targets instead of jumping; off shows the target at once.</summary>
+    public bool SmoothSync { get; set; } = true;
     public bool FollowPdf { get; set; } = true;
     public SyncPanes? SyncGroup { get; set; }
     public SynchronizationMode? SyncMode { get; set; }

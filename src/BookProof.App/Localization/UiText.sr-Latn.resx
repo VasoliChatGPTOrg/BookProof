@@ -3047,6 +3047,15 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
     <value>Prebacite PDF na prikaz jedne strane da biste postavili ili uklonili referentni pravougaonik.</value>
   </data>
+  <data name="SmoothSynchronizedScrolling" xml:space="preserve">
+    <value>Glatko sinhronizovano skrolovanje</value>
+  </data>
+  <data name="SmoothSyncOn" xml:space="preserve">
+    <value>Sinhronizovani panoi klize do odlomka vodećeg panoa.</value>
+  </data>
+  <data name="SmoothSyncOff" xml:space="preserve">
+    <value>Sinhronizovani panoi odmah prikazuju odlomak vodećeg panoa.</value>
+  </data>
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: neispravan nacrt Koda je zadržan</value>
   </data>

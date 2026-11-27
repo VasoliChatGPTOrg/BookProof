@@ -545,6 +545,7 @@ public sealed partial class StudioWindow
 
     private void CleanupLiveViews()
     {
+        _syncScroll.StopAll();
         _sourceEdits.Cancel();
         _pendingViewportReads.Clear();
         Views.Clear();

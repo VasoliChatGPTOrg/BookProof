@@ -89,6 +89,27 @@ public sealed partial class StudioWindow
         UpdateSelectedChangeDetails();
     }
 
+    /// <summary>Glides the continuous column to the page synchronization shows, which becomes the shown page at once.</summary>
+    private Task MoveContinuousPdfAsync( PdfContinuousView view, int page )
+    {
+        State.PdfView.Page = page;
+        State.PdfView.ViewportY = 0;
+        view.ShowPage( page );
+        if ( _livePdfPageInput is not null )
+        {
+            _livePdfPageInput.Value = page;
+        }
+
+        QueuePositionStatus();
+        UpdateSelectedChangeDetails();
+        var viewport = view.Viewport;
+        return _syncScroll.MoveAsync( viewport,
+            () => viewport.Offset.Y,
+            view.MoveTo,
+            () => ReferenceEquals( _livePdfContinuous, view ) ? view.OffsetOf( page ) : null,
+            () => viewport.Viewport.Height );
+    }
+
     private void ApplyContinuousPdfZoom( PdfContinuousView view )
     {
         var state = State.PdfView;

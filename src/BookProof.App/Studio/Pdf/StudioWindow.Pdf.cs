@@ -228,6 +228,12 @@ public sealed partial class StudioWindow
 
     internal void ActivatePdfSource()
     {
+        // The reader takes the scan over from a synchronization that is still moving it.
+        if ( _livePdfContinuous is { } continuous )
+        {
+            _syncScroll.Stop( continuous.Viewport );
+        }
+
         if ( !_pdfFocused )
         {
             CancelSynchronization();
@@ -247,6 +253,12 @@ public sealed partial class StudioWindow
         if ( _pdfFocused || State.ActiveSide != side )
         {
             CancelSynchronization();
+        }
+
+        // The reader takes the pane over from a synchronization that is still moving it.
+        if ( Views[ side ].DesignScroll is { } designScroll )
+        {
+            _syncScroll.Stop( designScroll );
         }
 
         ClearResourceInspection();

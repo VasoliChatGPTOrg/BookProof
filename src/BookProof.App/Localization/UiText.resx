@@ -3047,6 +3047,15 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
     <value>Switch the PDF to the single-page view to set or clear a reference rectangle.</value>
   </data>
+  <data name="SmoothSynchronizedScrolling" xml:space="preserve">
+    <value>Smooth synchronized scrolling</value>
+  </data>
+  <data name="SmoothSyncOn" xml:space="preserve">
+    <value>Synchronized panes glide to the passage of the leading pane.</value>
+  </data>
+  <data name="SmoothSyncOff" xml:space="preserve">
+    <value>Synchronized panes show the passage of the leading pane at once.</value>
+  </data>
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: invalid Code draft retained</value>
   </data>

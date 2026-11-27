@@ -28,6 +28,14 @@ options menu with the modes, groups and Split scrolling link. The pane a reader
 scrolls or clicks leads. The navigation map of both books is built once in the
 background per set of books and drafts; requests wait for that build, report that
 synchronization is being prepared, and later scrolls do not restart it.
+While the leader keeps scrolling, a waiting locked synchronization takes the
+latest reading when its interval ends, so followers move during the scroll. With
+Smooth synchronized scrolling (on by default, in the synchronization menu)
+followers glide: each frame closes a share of the remaining distance, never more
+than a third of the viewport, a target more than three viewports away is
+approached from one viewport short, and the target is measured again every frame,
+so the follower lands exactly on it. A reader who scrolls a gliding follower takes
+it over. Off, followers show their target at once.
 
 Book comparisons diff regions of up to 4,000 tokens exactly. Larger regions are
 first split at words that occur once in each book, in their common order, so a

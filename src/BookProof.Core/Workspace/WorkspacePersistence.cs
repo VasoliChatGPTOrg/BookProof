@@ -55,6 +55,7 @@ public sealed partial class WorkspaceState
         GroupChangesByFile = saved?.GroupChangesByFile ?? false,
         ThreeWay = saved?.ThreeWay ?? false,
         SyncScrolling = saved?.SyncScrolling ?? true,
+        SmoothSync = saved?.SmoothSync ?? true,
         FollowPdf = saved?.FollowPdf ?? true,
         SyncGroup = saved?.SyncGroup is SyncPanes.Books or ( SyncPanes.Pdf | SyncPanes.Original ) or ( SyncPanes.Pdf | SyncPanes.Revision ) or SyncPanes.All ? saved.SyncGroup : null,
         SyncMode = saved?.SyncMode is { } syncMode && Enum.IsDefined( syncMode ) ? syncMode : null,
