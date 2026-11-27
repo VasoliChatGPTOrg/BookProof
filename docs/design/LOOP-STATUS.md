@@ -1,5 +1,11 @@
 # Verification and architecture checkpoint
 
+Latest interval check: run 499 (`ae23265`) passed strict Release, formatting,
+318 Core, ten packaging and 47 CI policy checks, measurements and clones. Two
+older GUI tests queried the removed gallery command ID; the test-only follow-up
+uses one shared selector fixture and checks actual style buttons. Two new GUI
+regressions passed; full descendant GUI verification remains pending.
+
 | Item | Current state |
 |---|---|
 | Features | 204 of 209 design issues are closed in GitHub. Run 490 reconciles the owned results beyond checkpoint 201; the next checkpoint is 211. GitHub owns stable IDs, area labels and completion evidence. |

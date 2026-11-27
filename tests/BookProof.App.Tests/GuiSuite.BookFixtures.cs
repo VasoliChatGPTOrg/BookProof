@@ -12,6 +12,12 @@ internal sealed partial class GuiSuite
         return tab;
     }
 
+    private static ComboBox StyleGalleryChoice( StudioWindow studio ) =>
+        Find<ContentControl>( studio, "StudioStyleGallery" )
+            .GetVisualDescendants()
+            .OfType<ComboBox>()
+            .Single( choice => choice.Classes.Contains( "studio-style-gallery-choice" ) );
+
     private StudioWindow OpenBooks( Book original, Book revision, string? screen = null )
     {
         var studio = screen is null ? OpenStudio() : OpenStudio( screen );

@@ -16,16 +16,14 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 0 );
             SelectRibbonPage( studio, StudioRibbonTab.Styles );
-            var gallery = Find<ContentControl>( studio, "StudioStyleGallery" );
-            ComboBox Choice() => gallery.GetVisualDescendants().OfType<ComboBox>().Single( choice => choice.Classes.Contains( "studio-style-gallery-choice" ) );
             studio.UpdateLayout();
-            var previous = Choice();
+            var previous = StyleGalleryChoice( studio );
             var command = "select-style:" + wanted.Id;
             var registrations = studio.Commands[ command ].Count;
             Pump( studio.RefreshLiveAsync() );
             studio.SelectParagraph( buffer, 0 );
             studio.UpdateLayout();
-            var current = Choice();
+            var current = StyleGalleryChoice( studio );
             Check( !ReferenceEquals( previous, current ) && current.IsEnabled && studio.Commands[ command ].Count == registrations,
                 "Gallery replacement retained old command controls or disabled the current selector" );
             current.SelectedItem = current.Items.OfType<NamedStyle>().Single( style => style.Id == wanted.Id );
