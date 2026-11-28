@@ -7,6 +7,8 @@ on Calibre, and the discreet editor switch on Dreamweaver.
 
 ## Current visual reference
 
+**Current ribbon and chrome redesign:** [V7.1 interactive reference](ribbon-v7.1/BookProof-v7.1.html) (download and open locally; includes HTML, CSS, SVG and interaction logic). Tracked in [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). V7.1 supersedes earlier ribbon/header/appearance layouts, while retaining the established document/workspace contracts. All missing backend operations must be inventoried and individually tracked; the mockup is not implementation evidence.
+
 The primary workspace is the single-book EPUB editor shown in M03 and M04.
 Home opens first. M08 is a useful compact-ribbon visual reference, but its
 separate contextual footer is superseded by the consolidated global status
