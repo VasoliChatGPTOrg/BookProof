@@ -6165,4 +6165,19 @@ Revizija: {1}</value>
   <data name="Ribbon" xml:space="preserve">
     <value>Traka</value>
   </data>
+  <data name="RenameNamedStyleAction" xml:space="preserve">
+    <value>Preimenuj {0}</value>
+  </data>
+  <data name="BookDesignBefore" xml:space="preserve">
+    <value>Razmak pre</value>
+  </data>
+  <data name="BookDesignAfter" xml:space="preserve">
+    <value>Razmak posle</value>
+  </data>
+  <data name="BookDesignMargin" xml:space="preserve">
+    <value>Razmak pasusa</value>
+  </data>
+  <data name="ChangeIndexTotal" xml:space="preserve">
+    <value>{0} od {1}</value>
+  </data>
 </root>

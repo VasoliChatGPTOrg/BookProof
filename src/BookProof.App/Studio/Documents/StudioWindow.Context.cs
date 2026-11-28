@@ -7,7 +7,8 @@ public sealed partial class StudioWindow
     private void UpdateDocumentStatus()
     {
         RefreshDocumentCommands();
-        UpdateRibbonContext();
+        var element = RibbonElement();
+        UpdateRibbonContext( element );
 
         var path = State.ActivePath;
         var buffer = ActiveBuffer;
@@ -16,6 +17,19 @@ public sealed partial class StudioWindow
             ? DocumentStatusText.Pdf( Session.Project, _scan.PageCount, State.PdfView.NightColors )
             : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, scope );
 
+        if ( EffectiveLanguage( element ) is { Length: > 0 } language )
+        {
+            text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
+        }
+        var drafts = Session.Buffers.Count( source => source.Modified );
+        if ( drafts > 0 )
+        {
+            text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.RibbonDraftCount, drafts ) );
+        }
+        if ( State.Mode == WorkMode.Compare && _liveComparison is not null )
+        {
+            text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.ReviewedCount, Session.Project.Reviewed.Count ) );
+        }
         DocumentStatus.Text = text;
         Describe( DocumentStatus, text );
         AutomationProperties.SetHelpText( DocumentStatus, DocumentStatusText.ComparisonHelp( State.Mode, _liveComparison is not null, _pdfFocused, State.Editor, buffer ) );

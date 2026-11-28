@@ -1,0 +1,85 @@
+using Avalonia.Automation;
+using Avalonia.Media.Imaging;
+
+internal sealed partial class GuiSuite
+{
+    private void CaptureRibbonSurfaces()
+    {
+        var output = Environment.GetEnvironmentVariable( "BOOKPROOF_RIBBON_CAPTURE_DIR" );
+        if ( string.IsNullOrEmpty( output ) )
+            return;
+        Directory.CreateDirectory( output );
+        Test( "The live StudioWindow renders the ribbon, galleries, appearance and definition editors",
+            () =>
+        {
+            var studio = StartupDemo();
+            ResizeStudio( studio, 1440 );
+            Execute( studio, "mode-edit" );
+            var initial = Snapshot( studio.Session.Project.After! );
+
+            void Frame( TopLevel surface, string name )
+            {
+                Dispatcher.UIThread.RunJobs();
+                surface.UpdateLayout();
+                using var bitmap = surface.CaptureRenderedFrame() ?? throw new InvalidOperationException( "No rendered frame for " + name );
+                bitmap.Save( Path.Combine( output, name + ".png" ), PngBitmapEncoderOptions.Default );
+            }
+
+            void FlyoutFrame( Control content, string name )
+            {
+                var top = TopLevel.GetTopLevel( content ) ?? throw new InvalidOperationException( "Detached popup " + name );
+                Frame( studio, name );
+                if ( top != studio )
+                {
+                    Frame( top, name + "-popup" );
+                }
+            }
+
+            void OpenGallery( StudioRibbonTab tab, string title, string name )
+            {
+                SelectRibbonPage( studio, tab );
+                var trigger = studio.Ribbon.GetVisualDescendants().OfType<Button>()
+                    .First( button => AutomationProperties.GetName( button ) == title && button.Flyout is Flyout );
+                var menu = ( Flyout ) trigger.Flyout!;
+                menu.ShowAt( trigger );
+                Dispatcher.UIThread.RunJobs();
+                FlyoutFrame( ( Control ) menu.Content!, name );
+                menu.Hide();
+            }
+
+            void DialogFrame( Window dialog, string name )
+            {
+                Track( dialog ).Show( studio );
+                Frame( dialog, name );
+                dialog.Close();
+            }
+
+            foreach ( var ( id, scheme ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
+            {
+                Execute( studio, id );
+                SelectRibbonPage( studio, StudioRibbonTab.Home );
+                Frame( studio, "home-" + scheme.ToString().ToLowerInvariant() );
+            }
+            Execute( studio, "theme-light", "application-menu" );
+            var save = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
+            FlyoutFrame( save, "application-menu" );
+            KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            OpenGallery( StudioRibbonTab.Styles, UiText.RibbonMoreStyles, "styles-expanded" );
+            OpenGallery( StudioRibbonTab.Design, UiText.RibbonMoreThemes, "design-expanded" );
+            OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, "book-colors" );
+            OpenGallery( StudioRibbonTab.View, UiText.ApplicationTheme, "appearance" );
+            DialogFrame( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ), "style-editor" );
+            DialogFrame( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ), "design-editor" );
+            DialogFrame( new ReadingSettingsDialog( new() ), "reading-settings" );
+            SelectRibbonPage( studio, StudioRibbonTab.Proofing );
+            Frame( studio, "review" );
+            Execute( studio, "two-way" );
+            SelectRibbonPage( studio, StudioRibbonTab.Compare );
+            Frame( studio, "compare-two-way" );
+            Execute( studio, "three-way" );
+            Frame( studio, "compare-three-way" );
+            Check( Preserved( studio.Session.Project.After!, initial ) );
+            studio.CloseTestSession();
+        } );
+    }
+}

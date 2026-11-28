@@ -40,6 +40,13 @@ public sealed partial class StudioWindow
         var recent = new StackPanel();
         _applicationMenu.Opening += ( _, _ ) =>
         {
+            foreach ( var action in actions.Children.OfType<Button>() )
+            {
+                if ( action.Tag is string id )
+                {
+                    action.IsEnabled = CommandUnavailable( id ) is null;
+                }
+            }
             recent.Children.Clear();
             var entries = _runtime.RecentFiles.Read();
             AddRecentSection( recent, UiText.RecentProjects, entries.Where( item => item.Kind == RecentFileKind.Project ) );

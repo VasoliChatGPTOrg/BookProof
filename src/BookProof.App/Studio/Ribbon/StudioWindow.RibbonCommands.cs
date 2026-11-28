@@ -72,6 +72,17 @@ public sealed partial class StudioWindow
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
+        _commandRouter.RegisterPrefix( "rename-style:",
+            id =>
+        {
+            var gap = _ribbonGaps[ "rename-style" ];
+            var style = CurrentStyleCatalog().FirstOrDefault( entry => entry.Id == id[ "rename-style:".Length .. ] );
+            return style is null ? Task.CompletedTask : ShowRibbonGapAsync( gap with
+            {
+                Title = UiText.Format( UiText.RenameNamedStyleAction, BookStyles.DisplayName( style ) )
+            } );
+        },
+            RevisionUnavailable );
         RegisterRibbonChoices();
         RegisterRibbonAppearance();
         RegisterBookDesignCommands();

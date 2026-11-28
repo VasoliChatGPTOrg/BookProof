@@ -150,14 +150,14 @@ public sealed partial class StudioWindow
 
     private readonly HashSet<StudioRibbonTab> _availableContexts = [];
 
-    private void UpdateRibbonContext()
+    private void UpdateRibbonContext( IElement? selected )
     {
         _availableContexts.Clear();
         if ( !_pdfFocused && ActiveBuffer is not null && ContentUsesCode )
         {
             _availableContexts.Add( StudioRibbonTab.Source );
         }
-        for ( var element = RibbonElement(); element is not null; element = element.ParentElement )
+        for ( var element = selected; element is not null; element = element.ParentElement )
         {
             var types = element.GetAttribute( MarkupAttributes.EpubType );
             var role = element.GetAttribute( MarkupAttributes.Role );

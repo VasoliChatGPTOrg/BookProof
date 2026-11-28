@@ -16,16 +16,26 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         var family = TextField( "DesignFamily", body.Properties.GetValueOrDefault( CssProperties.FontFamily ) ?? "serif", UiText.DesignFont );
         var size = TextField( "DesignSize", body.Properties.GetValueOrDefault( CssProperties.FontSize ) ?? "12pt", UiText.FontSize );
         var leading = TextField( "DesignLineSpacing", body.Properties.GetValueOrDefault( CssProperties.LineHeight ) ?? "1.5", UiText.LineSpacing );
+        var before = TextField( "DesignBefore", body.Properties.GetValueOrDefault( CssProperties.MarginTop ) ?? "0", UiText.BookDesignBefore );
+        var after = TextField( "DesignAfter", body.Properties.GetValueOrDefault( CssProperties.MarginBottom ) ?? "0", UiText.BookDesignAfter );
         var preview = new ContentControl();
         var save = PrimaryButton( UiText.Save, () => Candidate() );
         var fields = new StackPanel
         {
             Classes = { "studio-dialog-form" }
         };
-        fields.Children.AddRange( [ StudioControls.Text( UiText.BookThemeName ), name, StudioControls.Text( UiText.DesignFont ), family,
-            Pair( UiText.FontSize, size, UiText.LineSpacing, leading ), preview ] );
+        fields.Children.AddRange( [ StudioControls.Text( UiText.BookThemeName ),
+            name,
+            StudioControls.Text( UiText.DesignFont ),
+            family,
+            Pair( UiText.FontSize, size, UiText.LineSpacing, leading ),
+            Pair( UiText.BookDesignBefore, before, UiText.BookDesignAfter, after ),
+            preview ] );
         Content = ScrollingForm( [ DialogTitle( Title ) ], save, fields );
-        foreach ( var field in new[] { name, family, size, leading } )
+        foreach ( var field in new[]
+        {
+            name, family, size, leading, before, after
+        } )
         {
             field.TextChanged += ( _, _ ) => Update();
         }
@@ -37,6 +47,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             {
                 Properties = body.Properties.SetItem( CssProperties.FontFamily, family.Text!.Trim() )
                 .SetItem( CssProperties.FontSize, size.Text!.Trim() ).SetItem( CssProperties.LineHeight, leading.Text!.Trim() )
+                    .SetItem( CssProperties.MarginTop, before.Text?.Trim() ?? "" ).SetItem( CssProperties.MarginBottom, after.Text?.Trim() ?? "" )
             };
             return initial with
             {
@@ -85,6 +96,9 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             line.FontStyle = tag == HtmlTags.Blockquote ? FontStyle.Italic : StylePresentation.Slant( properties.GetValueOrDefault( CssProperties.FontStyle ) );
             line.Foreground = StylePresentation.Brush( properties.GetValueOrDefault( CssProperties.Color ) ) ?? Brushes.Black;
             line.LineHeight = StylePresentation.LineHeight( properties.GetValueOrDefault( CssProperties.LineHeight ), line.FontSize );
+            line.LineHeight = StylePresentation.LineHeight( properties.GetValueOrDefault( CssProperties.LineHeight ), line.FontSize );
+            line.Margin = new Thickness( 0, StylePresentation.Length( properties.GetValueOrDefault( CssProperties.MarginTop ), 0 ),
+                0, StylePresentation.Length( properties.GetValueOrDefault( CssProperties.MarginBottom ), 0 ) );
             page.Children.Add( line );
         }
         var paper = new Border

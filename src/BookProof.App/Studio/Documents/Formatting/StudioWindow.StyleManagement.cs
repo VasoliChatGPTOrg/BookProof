@@ -21,6 +21,7 @@ public sealed partial class StudioWindow
         yield return new( SelectStylePrefix + style.Id, UiText.Format( UiText.ApplyNamedStyleCommand, name ), UiText.Styles );
         yield return new( ModifyStylePrefix + style.Id, UiText.Format( UiText.ModifyNamedStyleAction, name ), UiText.Styles );
         yield return new( DuplicateStylePrefix + style.Id, UiText.Format( UiText.DuplicateNamedStyleAction, name ), UiText.Styles );
+        yield return new( "rename-style:" + style.Id, UiText.Format( UiText.RenameNamedStyleAction, name ), UiText.Styles );
         yield return new( DeleteStylePrefix + style.Id, UiText.Format( UiText.DeleteNamedStyleAction, name ), UiText.Styles );
         yield return new( UpdateStylePrefix + style.Id, UiText.Format( UiText.UpdateStyleToMatchSelection, name ), UiText.Styles );
     }

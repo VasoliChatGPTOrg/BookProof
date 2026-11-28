@@ -71,8 +71,17 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet run --project tests/BookProof.Tests -c Release --no-build
       - name: Run GUI tests
+        env:
+          BOOKPROOF_RIBBON_CAPTURE_DIR: artifacts/ribbon-v7.1
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
+      - name: Upload native ribbon captures
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ribbon-v7.1
+          path: artifacts/ribbon-v7.1/*.png
+          if-no-files-found: warn
       - name: Run packaging tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/packaging -v

@@ -4,6 +4,7 @@ internal sealed partial class GuiSuite
 {
     private void RibbonMigration()
     {
+        CaptureRibbonSurfaces();
         Test( "An eligible missing ribbon action identifies its issue and leaves the revision and undo state intact",
             () =>
         {

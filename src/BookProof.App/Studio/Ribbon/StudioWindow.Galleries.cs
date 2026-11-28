@@ -203,8 +203,10 @@ public sealed partial class StudioWindow
             {
                 grid.Children.Add( DesignCard( theme, flyout ) );
             }
-            return Column( grid, Row( GalleryAction( "new-book-design", UiText.RibbonNewTheme, null, flyout ),
-                GalleryAction( "edit-book-design", UiText.RibbonEditTheme, null, flyout ) ) );
+            return Column( grid,
+                Row( GalleryAction( "new-book-design", UiText.RibbonNewTheme, null, flyout ),
+                    GalleryAction( "import-book-design", UiText.RibbonImportTheme, null, flyout ),
+                    GalleryAction( "export-book-design", UiText.RibbonExportTheme, null, flyout ) ) );
         },
             ClearGalleryPreview );
     }
@@ -213,7 +215,30 @@ public sealed partial class StudioWindow
     {
         var name = BookThemes.DisplayName( theme );
         var button = GalleryAction( "apply-design:" + theme.Id, name, Column( DesignDefinitionDialog.PageSample( theme, true ), Text( name ) ), flyout );
+        button.IsEnabled = Mockup || RevisionUnavailable() is null;
         button.Classes.Set( "selected", _candidateDesign == theme.Id );
+        var menu = new ContextMenu();
+        foreach ( var ( id, label ) in new[]
+        {
+            ( "edit-book-design", UiText.RibbonEditTheme ), ( "duplicate-book-design", UiText.DuplicateStyle ),
+            ( "rename-book-design", UiText.RibbonRename ), ( "delete-book-design", UiText.RibbonDelete )
+        } )
+        {
+            var item = new MenuItem
+            {
+                Header = label,
+                IsEnabled = RevisionUnavailable() is null && ( id != "delete-book-design" || !BookThemes.IsPreset( theme ) )
+            };
+            item.Click += async ( _, _ ) =>
+            {
+                ClearGalleryPreview();
+                _candidateDesign = theme.Id;
+                flyout?.Hide();
+                await ExecuteAsync( id );
+            };
+            menu.Items.Add( item );
+        }
+        button.ContextMenu = menu;
         PreviewOn( button, () => PreviewDesign( theme ) );
         return button;
     }
