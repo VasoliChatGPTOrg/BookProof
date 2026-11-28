@@ -23,6 +23,7 @@ internal sealed class StudioRuntime : IDisposable
     internal IWorkspaceClipboard ClipboardService { get; }
     internal StudioAppearance Appearance { get; }
     internal InterfaceLanguageSetting UiLanguage { get; }
+    internal RecentWorkspaceFiles RecentFiles { get; }
     internal RecoveryLocation Recovery { get; }
     internal CommandFailurePolicy Failures { get; }
     internal DraftStyleOptimizer StyleOptimizer { get; }
@@ -41,6 +42,7 @@ internal sealed class StudioRuntime : IDisposable
         Dialogs = provider.GetRequiredService<IStudioDialogs>();
         ClipboardService = provider.GetRequiredService<IWorkspaceClipboard>();
         Appearance = provider.GetRequiredService<StudioAppearance>();
+        RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
         Recovery = provider.GetRequiredService<RecoveryLocation>();
         Failures = provider.GetRequiredService<CommandFailurePolicy>();
@@ -71,6 +73,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
         services.AddSingleton( _ => new StudioAppearance( StudioAppearance.DefaultSettingsPath ) );
         services.AddSingleton( _ => new InterfaceLanguageSetting( InterfaceLanguageSetting.DefaultSettingsPath ) );
+        services.AddSingleton( provider => new RecentWorkspaceFiles( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "recent-files.json" ) ) );
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
         configure?.Invoke( services );
         ServiceProvider? provider = null;

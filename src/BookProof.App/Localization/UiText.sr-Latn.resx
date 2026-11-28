@@ -5157,4 +5157,37 @@ Revizija: {1}</value>
   <data name="ApplicationTheme" xml:space="preserve">
     <value>Tema aplikacije</value>
   </data>
+  <data name="ApplicationMenu" xml:space="preserve">
+    <value>Meni aplikacije</value>
+  </data>
+  <data name="RecentProjects" xml:space="preserve">
+    <value>Nedavni projekti</value>
+  </data>
+  <data name="RecentFiles" xml:space="preserve">
+    <value>Nedavne datoteke</value>
+  </data>
+  <data name="NoRecentFiles" xml:space="preserve">
+    <value>Nema nedavnih stavki</value>
+  </data>
+  <data name="NewProject" xml:space="preserve">
+    <value>Novi projekat</value>
+  </data>
+  <data name="CloseProject" xml:space="preserve">
+    <value>Zatvori projekat</value>
+  </data>
+  <data name="SaveProjectAs" xml:space="preserve">
+    <value>Sačuvaj projekat kao…</value>
+  </data>
+  <data name="RevertProject" xml:space="preserve">
+    <value>Vrati sačuvani projekat</value>
+  </data>
+  <data name="ProjectProperties" xml:space="preserve">
+    <value>Svojstva projekta</value>
+  </data>
+  <data name="NoSavedProject" xml:space="preserve">
+    <value>Prvo sačuvajte ili otvorite projekat.</value>
+  </data>
+  <data name="MoreTabs" xml:space="preserve">
+    <value>Još kartica</value>
+  </data>
 </root>

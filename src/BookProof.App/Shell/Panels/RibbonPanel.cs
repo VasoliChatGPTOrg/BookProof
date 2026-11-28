@@ -7,11 +7,10 @@ internal sealed class RibbonPanel
 {
     internal TabControl Tabs { get; }
     internal ContentControl Gallery { get; }
-    internal TextBlock ApplicationName { get; }
+    internal Border Mark { get; }
     internal TextBlock Project { get; }
     internal TextBlock Save { get; }
     internal MenuItem ComparisonOptions { get; }
-    internal StackPanel Identity { get; }
     internal Grid DocumentTitle { get; }
     internal StyleGalleryPresentation CurrentGallery { get; private set; }
 
@@ -26,15 +25,13 @@ internal sealed class RibbonPanel
         {
             Content = gallery.Content
         } );
-        ApplicationName = Text( UiText.ApplicationName, "brand" );
+        Mark = RegisterControl( names, "StudioBrandMark", BrandMark.Create() );
         Project = RegisterControl( names, "StudioProjectTitle", ChromeText( title ) );
         Save = RegisterControl( names, "StudioSaveState", Text( preview ? UiText.Preview : UiText.Saved, "muted" ) );
         ComparisonOptions = RegisterControl( names, "StudioComparisonOptions", new MenuItem
         {
             Header = UiText.Options
         } );
-        Identity = Row( RegisterControl( names, "StudioBrandMark", BrandMark.Create() ), ApplicationName );
-        Identity.Classes.Add( "studio-ribbon-identity" );
         DocumentTitle = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),

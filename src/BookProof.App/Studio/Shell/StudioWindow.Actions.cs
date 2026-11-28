@@ -320,6 +320,7 @@ public sealed partial class StudioWindow
     private void RegisterCommands()
     {
         RegisterFileCommands();
+        RegisterApplicationMenu();
         RegisterSourceCommands();
         RegisterInlineFormattingCommands();
         RegisterCharacterFormattingCommands();

@@ -224,10 +224,9 @@ internal sealed partial class GuiSuite
             Check( window.Ribbon.Bounds.Height < expanded - 40 );
             Execute( window, "collapse-ribbon" );
             Check( !window.Ribbon.Classes.Contains( "collapsed" ) );
-            foreach ( var id in new[] { "save", "export" } )
-            {
-                Check( window.Commands[ id ].OfType<Button>().Any( b => b.IsEffectivelyVisible && b.TranslatePoint( default, window )?.Y < 80 ), id + " is missing from the permanent command row" );
-            }
+            var save = window.Commands[ "save" ].OfType<Button>().First( button => button.IsEffectivelyVisible && button.TranslatePoint( default, window ) is { Y: < 80 } );
+            Check( !string.IsNullOrWhiteSpace( Avalonia.Automation.AutomationProperties.GetName( save ) ) );
+            Check( Find<Button>( window, "StudioApplicationMenu" ).IsEffectivelyVisible );
         } );
         Test( "Ribbon shortcut and header expansion retain the pending editor context",
             () =>

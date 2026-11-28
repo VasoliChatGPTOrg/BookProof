@@ -50,6 +50,7 @@ internal sealed partial class GuiSuite : IDisposable
         ValidationStatePresentation();
         SkinMetrics();
         ShellAndSources();
+        RibbonMigration();
         DocumentViewOwnership();
         DesignStructure();
         DesignInput();

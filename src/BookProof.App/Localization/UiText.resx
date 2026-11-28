@@ -5157,4 +5157,37 @@ Revision: {1}</value>
   <data name="ApplicationTheme" xml:space="preserve">
     <value>Application theme</value>
   </data>
+  <data name="ApplicationMenu" xml:space="preserve">
+    <value>Application menu</value>
+  </data>
+  <data name="RecentProjects" xml:space="preserve">
+    <value>Recent projects</value>
+  </data>
+  <data name="RecentFiles" xml:space="preserve">
+    <value>Recent files</value>
+  </data>
+  <data name="NoRecentFiles" xml:space="preserve">
+    <value>No recent items</value>
+  </data>
+  <data name="NewProject" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="CloseProject" xml:space="preserve">
+    <value>Close project</value>
+  </data>
+  <data name="SaveProjectAs" xml:space="preserve">
+    <value>Save project as…</value>
+  </data>
+  <data name="RevertProject" xml:space="preserve">
+    <value>Revert to saved project</value>
+  </data>
+  <data name="ProjectProperties" xml:space="preserve">
+    <value>Project properties</value>
+  </data>
+  <data name="NoSavedProject" xml:space="preserve">
+    <value>Save or open a project first.</value>
+  </data>
+  <data name="MoreTabs" xml:space="preserve">
+    <value>More tabs</value>
+  </data>
 </root>

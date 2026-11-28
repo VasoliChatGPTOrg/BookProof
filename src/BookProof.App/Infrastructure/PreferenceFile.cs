@@ -26,11 +26,16 @@ internal static class PreferenceFile
     internal static void Write<TPreference>( string path, TPreference preference ) where TPreference : struct, Enum
     {
         Validate( preference );
+        WriteJson( path, preference );
+    }
+
+    internal static void WriteJson<T>( string path, T value )
+    {
         Directory.CreateDirectory( Path.GetDirectoryName( path )! );
         var temporary = path + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";
         try
         {
-            File.WriteAllText( temporary, JsonSerializer.Serialize( preference ) );
+            File.WriteAllText( temporary, JsonSerializer.Serialize( value ) );
             File.Move( temporary, path, true );
         }
         finally

@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
         }
 
         ( string Part, Control Content )[] chrome = [
-            ( "PART_RibbonIdentity", _ribbon.Identity ),
+            ( "PART_RibbonIdentity", HeaderQuickAccess() ),
             ( "PART_RibbonDocument", _ribbon.DocumentTitle ),
             ( "PART_RibbonActions", RibbonActions() ) ];
         Ribbon.TemplateApplied += ( _, e ) => PlaceRibbonChrome( e.NameScope, chrome );
@@ -67,19 +67,8 @@ public sealed partial class StudioWindow
         ToolTip.SetTip( search, UiText.Format( UiText.SearchEverywhereWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );
         var collapse = IconCommand( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" );
         collapse.Classes.Add( "studio-ribbon-toggle" );
-        var save = OutlineCommand( "save", UiText.Save, "save" );
-        var export = Cmd( "export", UiText.ExportEPUB, "export-epub", true );
-        // Narrow windows keep these commands but show only their icons; their accessible names keep the labels.
-        _compactingActions = [ search, save, export ];
-        return new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Classes = { "studio-ribbon-quick-actions" },
-            Children =
-            {
-                search, SettingsCommand(), collapse, save, export
-            }
-        };
+        _compactingActions = [ search ];
+        return Row( search, collapse );
     }
 
     private Control FileRibbonTab() => RibbonTab( StudioRibbonTab.File,

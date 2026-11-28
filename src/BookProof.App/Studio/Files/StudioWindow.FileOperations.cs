@@ -237,6 +237,7 @@ public sealed partial class StudioWindow
             if ( ReferenceEquals( Session, session ) )
             {
                 _liveProjectPath = path;
+                _runtime.RecentFiles.Remember( RecentFileKind.Project, path );
             }
 
             if ( current )
@@ -331,6 +332,10 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = string.Join( " ", project.LoadWarnings );
             }
         } );
+        if ( recovery is null )
+        {
+            _runtime.RecentFiles.Remember( RecentFileKind.Project, path );
+        }
         return true;
     }
 
@@ -395,7 +400,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Makes the opened project's workspace and a new session current; a compatibility copy keeps no save path.</summary>
-    private void AdoptProject( ReviewProject project, string path )
+    private void AdoptProject( ReviewProject project, string? path )
     {
         State = project.Workspace;
         Session = new EditingSession( project );
@@ -449,6 +454,7 @@ public sealed partial class StudioWindow
         if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
             return;
         await LoadBookAsync( side, candidate );
+        _runtime.RecentFiles.Remember( side == BookSide.Revision ? RecentFileKind.Revision : RecentFileKind.Original, path );
     }
 
     internal Task OpenPdfFromPathAsync( string path )
@@ -483,6 +489,7 @@ public sealed partial class StudioWindow
         if ( request.IsCurrent && ReplacementSessionCurrent( session ) )
         {
             await LoadLivePdfContentAsync( bytes, Path.GetFileName( path ), sourcePath: path, prepared: prepared );
+            _runtime.RecentFiles.Remember( RecentFileKind.Pdf, path );
         }
     }
 

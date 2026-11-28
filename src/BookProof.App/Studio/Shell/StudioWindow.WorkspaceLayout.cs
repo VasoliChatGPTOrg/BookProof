@@ -621,7 +621,6 @@ public sealed partial class StudioWindow
         var width = ClientSize.Width > 0 ? ClientSize.Width : Width;
         // Narrow windows keep the ribbon tabs and the book title on the top row by dropping the application name and the search label.
         var compactChrome = width < StudioLayout.Number( "Title.CompactBelow" );
-        _ribbon.ApplicationName.IsVisible = !compactChrome;
         foreach ( var action in _compactingActions )
         {
             action.Classes.Set( "studio-compact", compactChrome );
