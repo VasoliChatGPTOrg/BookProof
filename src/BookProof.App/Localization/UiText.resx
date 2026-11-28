@@ -5190,4 +5190,928 @@ Revision: {1}</value>
   <data name="MoreTabs" xml:space="preserve">
     <value>More tabs</value>
   </data>
+  <data name="RibbonPasteAsPlainText" xml:space="preserve">
+    <value>Paste as plain text</value>
+  </data>
+  <data name="RibbonPasteSpecial" xml:space="preserve">
+    <value>Paste special…</value>
+  </data>
+  <data name="RibbonFormatPainter" xml:space="preserve">
+    <value>Format painter</value>
+  </data>
+  <data name="RibbonSuperscript" xml:space="preserve">
+    <value>Superscript</value>
+  </data>
+  <data name="RibbonSubscript" xml:space="preserve">
+    <value>Subscript</value>
+  </data>
+  <data name="RibbonDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="RibbonRed" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="RibbonCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Ribbon10" xml:space="preserve">
+    <value>1.0</value>
+  </data>
+  <data name="Ribbon115" xml:space="preserve">
+    <value>1.15</value>
+  </data>
+  <data name="Ribbon15" xml:space="preserve">
+    <value>1.5</value>
+  </data>
+  <data name="Ribbon20" xml:space="preserve">
+    <value>2.0</value>
+  </data>
+  <data name="RibbonDecreaseIndent" xml:space="preserve">
+    <value>Decrease indent</value>
+  </data>
+  <data name="RibbonIncreaseIndent" xml:space="preserve">
+    <value>Increase indent</value>
+  </data>
+  <data name="RibbonBefore" xml:space="preserve">
+    <value>Before…</value>
+  </data>
+  <data name="RibbonAfter" xml:space="preserve">
+    <value>After…</value>
+  </data>
+  <data name="RibbonParagraphSpacing" xml:space="preserve">
+    <value>Paragraph spacing</value>
+  </data>
+  <data name="RibbonBlockProperties" xml:space="preserve">
+    <value>Block properties</value>
+  </data>
+  <data name="RibbonUpdateFromSelection" xml:space="preserve">
+    <value>Update from selection</value>
+  </data>
+  <data name="RibbonClearFormatting" xml:space="preserve">
+    <value>Clear formatting</value>
+  </data>
+  <data name="RibbonActiveStyle" xml:space="preserve">
+    <value>Active style</value>
+  </data>
+  <data name="RibbonSentenceCase" xml:space="preserve">
+    <value>Sentence case</value>
+  </data>
+  <data name="RibbonLowercase" xml:space="preserve">
+    <value>lowercase</value>
+  </data>
+  <data name="RibbonUppercase" xml:space="preserve">
+    <value>UPPERCASE</value>
+  </data>
+  <data name="RibbonChangeCase" xml:space="preserve">
+    <value>Change case</value>
+  </data>
+  <data name="RibbonQuotes" xml:space="preserve">
+    <value>Quotes</value>
+  </data>
+  <data name="RibbonDash" xml:space="preserve">
+    <value>Dash</value>
+  </data>
+  <data name="RibbonLigatures" xml:space="preserve">
+    <value>Ligatures</value>
+  </data>
+  <data name="RibbonSpecialCharacter" xml:space="preserve">
+    <value>Special character</value>
+  </data>
+  <data name="RibbonStyleGallery" xml:space="preserve">
+    <value>Style gallery</value>
+  </data>
+  <data name="RibbonModify" xml:space="preserve">
+    <value>Modify</value>
+  </data>
+  <data name="RibbonRename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="RibbonCreateFromSelection" xml:space="preserve">
+    <value>Create from selection</value>
+  </data>
+  <data name="RibbonFindInstances" xml:space="preserve">
+    <value>Find instances</value>
+  </data>
+  <data name="RibbonDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="RibbonDefinitions" xml:space="preserve">
+    <value>Definitions</value>
+  </data>
+  <data name="RibbonMergeSimilar" xml:space="preserve">
+    <value>Merge similar</value>
+  </data>
+  <data name="RibbonReplace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="RibbonRemoveUnused" xml:space="preserve">
+    <value>Remove unused</value>
+  </data>
+  <data name="RibbonStyleUsage" xml:space="preserve">
+    <value>Style usage</value>
+  </data>
+  <data name="RibbonOptimization" xml:space="preserve">
+    <value>Optimization</value>
+  </data>
+  <data name="RibbonImport" xml:space="preserve">
+    <value>Import…</value>
+  </data>
+  <data name="RibbonExport" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="RibbonLibrary" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="RibbonBookThemeGallery" xml:space="preserve">
+    <value>Book theme gallery</value>
+  </data>
+  <data name="RibbonCustomizeColors" xml:space="preserve">
+    <value>Customize colors</value>
+  </data>
+  <data name="RibbonUseDesignColors" xml:space="preserve">
+    <value>Use design colors</value>
+  </data>
+  <data name="RibbonColors" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="RibbonApplyTheme" xml:space="preserve">
+    <value>Apply theme</value>
+  </data>
+  <data name="RibbonNewTheme" xml:space="preserve">
+    <value>New theme</value>
+  </data>
+  <data name="RibbonEditTheme" xml:space="preserve">
+    <value>Edit theme</value>
+  </data>
+  <data name="RibbonThemeProperties" xml:space="preserve">
+    <value>Theme properties</value>
+  </data>
+  <data name="RibbonThemeDefinitions" xml:space="preserve">
+    <value>Theme definitions</value>
+  </data>
+  <data name="RibbonImportTheme" xml:space="preserve">
+    <value>Import theme</value>
+  </data>
+  <data name="RibbonExportTheme" xml:space="preserve">
+    <value>Export theme</value>
+  </data>
+  <data name="RibbonInsertTable" xml:space="preserve">
+    <value>Insert table…</value>
+  </data>
+  <data name="RibbonFromClipboard" xml:space="preserve">
+    <value>From clipboard</value>
+  </data>
+  <data name="RibbonSpecialCharacters" xml:space="preserve">
+    <value>Special characters…</value>
+  </data>
+  <data name="RibbonUnicode" xml:space="preserve">
+    <value>Unicode…</value>
+  </data>
+  <data name="RibbonSymbol" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="RibbonEndnote" xml:space="preserve">
+    <value>Endnote</value>
+  </data>
+  <data name="RibbonCrossReference" xml:space="preserve">
+    <value>Cross-reference</value>
+  </data>
+  <data name="RibbonIndexEntry" xml:space="preserve">
+    <value>Index entry</value>
+  </data>
+  <data name="RibbonTocEntry" xml:space="preserve">
+    <value>TOC entry</value>
+  </data>
+  <data name="RibbonReferences" xml:space="preserve">
+    <value>References</value>
+  </data>
+  <data name="RibbonInsertMarker" xml:space="preserve">
+    <value>Insert marker</value>
+  </data>
+  <data name="RibbonAutoIncrement" xml:space="preserve">
+    <value>Auto increment</value>
+  </data>
+  <data name="RibbonUsePdfPage" xml:space="preserve">
+    <value>Use PDF page…</value>
+  </data>
+  <data name="RibbonSectionBreak" xml:space="preserve">
+    <value>Section break</value>
+  </data>
+  <data name="RibbonThematicBreak" xml:space="preserve">
+    <value>Thematic break</value>
+  </data>
+  <data name="RibbonPageBreak" xml:space="preserve">
+    <value>Page break</value>
+  </data>
+  <data name="RibbonHyperlink" xml:space="preserve">
+    <value>Hyperlink</value>
+  </data>
+  <data name="RibbonAnchor" xml:space="preserve">
+    <value>Anchor</value>
+  </data>
+  <data name="RibbonLinks" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="RibbonEditHtml" xml:space="preserve">
+    <value>Edit HTML</value>
+  </data>
+  <data name="RibbonEditCss" xml:space="preserve">
+    <value>Edit CSS</value>
+  </data>
+  <data name="RibbonWholeBook" xml:space="preserve">
+    <value>Whole book</value>
+  </data>
+  <data name="RibbonSourceScope" xml:space="preserve">
+    <value>Source scope</value>
+  </data>
+  <data name="RibbonApplySelected" xml:space="preserve">
+    <value>Apply selected</value>
+  </data>
+  <data name="RibbonApplyAll" xml:space="preserve">
+    <value>Apply all</value>
+  </data>
+  <data name="RibbonDrafts" xml:space="preserve">
+    <value>Drafts</value>
+  </data>
+  <data name="RibbonEditToc" xml:space="preserve">
+    <value>Edit TOC</value>
+  </data>
+  <data name="RibbonGenerateToc" xml:space="preserve">
+    <value>Generate TOC</value>
+  </data>
+  <data name="RibbonSpineOrder" xml:space="preserve">
+    <value>Spine order</value>
+  </data>
+  <data name="RibbonPageList" xml:space="preserve">
+    <value>Page list</value>
+  </data>
+  <data name="RibbonBookLanguage" xml:space="preserve">
+    <value>Book language</value>
+  </data>
+  <data name="RibbonCover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="RibbonResources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="RibbonManifest" xml:space="preserve">
+    <value>Manifest</value>
+  </data>
+  <data name="RibbonIdentifiers" xml:space="preserve">
+    <value>Identifiers</value>
+  </data>
+  <data name="RibbonPackage" xml:space="preserve">
+    <value>Package</value>
+  </data>
+  <data name="RibbonEpub3" xml:space="preserve">
+    <value>EPUB 3</value>
+  </data>
+  <data name="RibbonEpub2" xml:space="preserve">
+    <value>EPUB 2</value>
+  </data>
+  <data name="RibbonJson" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="RibbonExportReport" xml:space="preserve">
+    <value>Export report</value>
+  </data>
+  <data name="RibbonCheck" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="RibbonEntireBook" xml:space="preserve">
+    <value>Entire book</value>
+  </data>
+  <data name="RibbonCurrentSection" xml:space="preserve">
+    <value>Current section</value>
+  </data>
+  <data name="RibbonCheckScope" xml:space="preserve">
+    <value>Check scope</value>
+  </data>
+  <data name="RibbonLiveCheck" xml:space="preserve">
+    <value>Live check</value>
+  </data>
+  <data name="RibbonSpelling" xml:space="preserve">
+    <value>Spelling</value>
+  </data>
+  <data name="RibbonGrammar" xml:space="preserve">
+    <value>Grammar</value>
+  </data>
+  <data name="RibbonOcrErrors" xml:space="preserve">
+    <value>OCR errors</value>
+  </data>
+  <data name="RibbonProofingOptions" xml:space="preserve">
+    <value>Proofing options</value>
+  </data>
+  <data name="RibbonProofingRules" xml:space="preserve">
+    <value>Proofing rules</value>
+  </data>
+  <data name="RibbonChecks" xml:space="preserve">
+    <value>Checks</value>
+  </data>
+  <data name="RibbonExcludeSelectionFromProofing" xml:space="preserve">
+    <value>Exclude selection from proofing</value>
+  </data>
+  <data name="RibbonSelectionLanguage" xml:space="preserve">
+    <value>Selection language</value>
+  </data>
+  <data name="RibbonDetectLanguage" xml:space="preserve">
+    <value>Detect language</value>
+  </data>
+  <data name="RibbonBookLanguages" xml:space="preserve">
+    <value>Book languages</value>
+  </data>
+  <data name="RibbonManageLanguages" xml:space="preserve">
+    <value>Manage languages</value>
+  </data>
+  <data name="RibbonProjectDictionary" xml:space="preserve">
+    <value>Project dictionary</value>
+  </data>
+  <data name="RibbonPersonalDictionary" xml:space="preserve">
+    <value>Personal dictionary</value>
+  </data>
+  <data name="RibbonAddWord" xml:space="preserve">
+    <value>Add word</value>
+  </data>
+  <data name="RibbonManageDictionaries" xml:space="preserve">
+    <value>Manage dictionaries</value>
+  </data>
+  <data name="RibbonDictionaries" xml:space="preserve">
+    <value>Dictionaries</value>
+  </data>
+  <data name="RibbonIgnoreOnce" xml:space="preserve">
+    <value>Ignore once</value>
+  </data>
+  <data name="RibbonIgnoreAll" xml:space="preserve">
+    <value>Ignore all</value>
+  </data>
+  <data name="RibbonManageIgnoreList" xml:space="preserve">
+    <value>Manage ignore list</value>
+  </data>
+  <data name="RibbonIgnore" xml:space="preserve">
+    <value>Ignore</value>
+  </data>
+  <data name="RibbonReplacementLists" xml:space="preserve">
+    <value>Replacement lists…</value>
+  </data>
+  <data name="RibbonAutocorrectOptions" xml:space="preserve">
+    <value>AutoCorrect options</value>
+  </data>
+  <data name="RibbonAutocorrect" xml:space="preserve">
+    <value>AutoCorrect</value>
+  </data>
+  <data name="RibbonFixOcrErrors" xml:space="preserve">
+    <value>Fix OCR errors</value>
+  </data>
+  <data name="RibbonDehyphenate" xml:space="preserve">
+    <value>Dehyphenate</value>
+  </data>
+  <data name="RibbonNormalizeTypography" xml:space="preserve">
+    <value>Normalize typography</value>
+  </data>
+  <data name="RibbonUnicodeNormalization" xml:space="preserve">
+    <value>Unicode normalization</value>
+  </data>
+  <data name="RibbonWhitespaceCleanup" xml:space="preserve">
+    <value>Whitespace cleanup</value>
+  </data>
+  <data name="RibbonMixedAlphabets" xml:space="preserve">
+    <value>Mixed alphabets</value>
+  </data>
+  <data name="RibbonRepeatedText" xml:space="preserve">
+    <value>Repeated text</value>
+  </data>
+  <data name="RibbonConfusableCharacters" xml:space="preserve">
+    <value>Confusable characters</value>
+  </data>
+  <data name="RibbonCleanup" xml:space="preserve">
+    <value>Cleanup</value>
+  </data>
+  <data name="RibbonLatinCyrillic" xml:space="preserve">
+    <value>Latin → Cyrillic</value>
+  </data>
+  <data name="RibbonCyrillicLatin" xml:space="preserve">
+    <value>Cyrillic → Latin</value>
+  </data>
+  <data name="RibbonOptions" xml:space="preserve">
+    <value>Options…</value>
+  </data>
+  <data name="RibbonTransliterate" xml:space="preserve">
+    <value>Transliterate</value>
+  </data>
+  <data name="RibbonTextCleanup" xml:space="preserve">
+    <value>Text cleanup</value>
+  </data>
+  <data name="RibbonPreviousIssue" xml:space="preserve">
+    <value>Previous issue</value>
+  </data>
+  <data name="RibbonNextIssue" xml:space="preserve">
+    <value>Next issue</value>
+  </data>
+  <data name="RibbonAllIssues" xml:space="preserve">
+    <value>All issues</value>
+  </data>
+  <data name="RibbonOcr" xml:space="preserve">
+    <value>OCR</value>
+  </data>
+  <data name="RibbonUnresolved" xml:space="preserve">
+    <value>Unresolved</value>
+  </data>
+  <data name="RibbonIssueFilter" xml:space="preserve">
+    <value>Issue filter</value>
+  </data>
+  <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
+    <value>Replace proofing suggestion</value>
+  </data>
+  <data name="RibbonReplaceAllMatchingFindings" xml:space="preserve">
+    <value>Replace all matching findings</value>
+  </data>
+  <data name="RibbonIssues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="RibbonChooseFile" xml:space="preserve">
+    <value>Choose file…</value>
+  </data>
+  <data name="RibbonSourceProperties" xml:space="preserve">
+    <value>Source properties</value>
+  </data>
+  <data name="RibbonRemoveSource" xml:space="preserve">
+    <value>Remove source</value>
+  </data>
+  <data name="RibbonOriginalOcr" xml:space="preserve">
+    <value>Original OCR</value>
+  </data>
+  <data name="RibbonCurrentEpub" xml:space="preserve">
+    <value>Current EPUB</value>
+  </data>
+  <data name="RibbonScannedPdf" xml:space="preserve">
+    <value>Scanned PDF</value>
+  </data>
+  <data name="RibbonTextGranularity" xml:space="preserve">
+    <value>Text granularity</value>
+  </data>
+  <data name="RibbonStyleComparison" xml:space="preserve">
+    <value>Style comparison</value>
+  </data>
+  <data name="RibbonHtmlStructure" xml:space="preserve">
+    <value>HTML structure</value>
+  </data>
+  <data name="RibbonDiffOptions" xml:space="preserve">
+    <value>Diff options</value>
+  </data>
+  <data name="RibbonFirstChange" xml:space="preserve">
+    <value>First change</value>
+  </data>
+  <data name="RibbonLastChange" xml:space="preserve">
+    <value>Last change</value>
+  </data>
+  <data name="RibbonAllChanges" xml:space="preserve">
+    <value>All changes</value>
+  </data>
+  <data name="RibbonConfirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="RibbonRestored" xml:space="preserve">
+    <value>Restored</value>
+  </data>
+  <data name="RibbonSkipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="RibbonChangeStatus" xml:space="preserve">
+    <value>Change status</value>
+  </data>
+  <data name="RibbonFormatting" xml:space="preserve">
+    <value>Formatting</value>
+  </data>
+  <data name="RibbonPageMarkers" xml:space="preserve">
+    <value>Page markers</value>
+  </data>
+  <data name="RibbonTypes" xml:space="preserve">
+    <value>Types</value>
+  </data>
+  <data name="RibbonConfirmChange" xml:space="preserve">
+    <value>Confirm change</value>
+  </data>
+  <data name="RibbonEditManually" xml:space="preserve">
+    <value>Edit manually</value>
+  </data>
+  <data name="RibbonSkipChange" xml:space="preserve">
+    <value>Skip change</value>
+  </data>
+  <data name="RibbonMarkUnresolved" xml:space="preserve">
+    <value>Mark unresolved</value>
+  </data>
+  <data name="RibbonSelectedChanges" xml:space="preserve">
+    <value>Selected changes</value>
+  </data>
+  <data name="RibbonVisibleChanges" xml:space="preserve">
+    <value>Visible changes</value>
+  </data>
+  <data name="RibbonReviewReport" xml:space="preserve">
+    <value>Review report</value>
+  </data>
+  <data name="RibbonBatch" xml:space="preserve">
+    <value>Batch</value>
+  </data>
+  <data name="RibbonReading" xml:space="preserve">
+    <value>Reading</value>
+  </data>
+  <data name="RibbonPaginated" xml:space="preserve">
+    <value>Paginated</value>
+  </data>
+  <data name="RibbonBlockBoundaries" xml:space="preserve">
+    <value>Block boundaries</value>
+  </data>
+  <data name="RibbonDirectFormatting" xml:space="preserve">
+    <value>Direct formatting</value>
+  </data>
+  <data name="RibbonOcrDifferences" xml:space="preserve">
+    <value>OCR differences</value>
+  </data>
+  <data name="RibbonDisplay" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="RibbonBookmarks" xml:space="preserve">
+    <value>Bookmarks</value>
+  </data>
+  <data name="RibbonSearchPanel" xml:space="preserve">
+    <value>Search panel</value>
+  </data>
+  <data name="RibbonSourceEditor" xml:space="preserve">
+    <value>Source editor</value>
+  </data>
+  <data name="RibbonSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="RibbonMorePanels" xml:space="preserve">
+    <value>More panels</value>
+  </data>
+  <data name="RibbonEditing" xml:space="preserve">
+    <value>Editing</value>
+  </data>
+  <data name="RibbonSourceEditing" xml:space="preserve">
+    <value>Source editing</value>
+  </data>
+  <data name="RibbonProofreading" xml:space="preserve">
+    <value>Proofreading</value>
+  </data>
+  <data name="RibbonFullComparison" xml:space="preserve">
+    <value>Full comparison</value>
+  </data>
+  <data name="RibbonLayoutPreset" xml:space="preserve">
+    <value>Layout preset</value>
+  </data>
+  <data name="RibbonManageLayouts" xml:space="preserve">
+    <value>Manage layouts</value>
+  </data>
+  <data name="RibbonSaveLayout" xml:space="preserve">
+    <value>Save layout</value>
+  </data>
+  <data name="RibbonResetLayout" xml:space="preserve">
+    <value>Reset layout</value>
+  </data>
+  <data name="RibbonInsertRow" xml:space="preserve">
+    <value>Insert row</value>
+  </data>
+  <data name="RibbonDeleteRow" xml:space="preserve">
+    <value>Delete row</value>
+  </data>
+  <data name="RibbonInsertColumn" xml:space="preserve">
+    <value>Insert column</value>
+  </data>
+  <data name="RibbonDeleteColumn" xml:space="preserve">
+    <value>Delete column</value>
+  </data>
+  <data name="RibbonRowsColumns" xml:space="preserve">
+    <value>Rows &amp; columns</value>
+  </data>
+  <data name="RibbonMergeCells" xml:space="preserve">
+    <value>Merge cells</value>
+  </data>
+  <data name="RibbonSplitCell" xml:space="preserve">
+    <value>Split cell</value>
+  </data>
+  <data name="RibbonCellProperties" xml:space="preserve">
+    <value>Cell properties</value>
+  </data>
+  <data name="RibbonCells" xml:space="preserve">
+    <value>Cells</value>
+  </data>
+  <data name="RibbonHeaderRow" xml:space="preserve">
+    <value>Header row</value>
+  </data>
+  <data name="RibbonTableProperties" xml:space="preserve">
+    <value>Table properties</value>
+  </data>
+  <data name="RibbonDeleteTable" xml:space="preserve">
+    <value>Delete table</value>
+  </data>
+  <data name="RibbonReplaceImage" xml:space="preserve">
+    <value>Replace image</value>
+  </data>
+  <data name="RibbonAltText" xml:space="preserve">
+    <value>Alt text</value>
+  </data>
+  <data name="RibbonRemoveImage" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="RibbonLayout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="RibbonGoToReference" xml:space="preserve">
+    <value>Go to reference</value>
+  </data>
+  <data name="RibbonRenumber" xml:space="preserve">
+    <value>Renumber</value>
+  </data>
+  <data name="RibbonEditReference" xml:space="preserve">
+    <value>Edit reference</value>
+  </data>
+  <data name="RibbonRemoveFootnote" xml:space="preserve">
+    <value>Remove footnote</value>
+  </data>
+  <data name="RibbonEditLink" xml:space="preserve">
+    <value>Edit link</value>
+  </data>
+  <data name="RibbonOpenTarget" xml:space="preserve">
+    <value>Open target</value>
+  </data>
+  <data name="RibbonApplyDraft" xml:space="preserve">
+    <value>Apply draft</value>
+  </data>
+  <data name="RibbonFindInSource" xml:space="preserve">
+    <value>Find in source</value>
+  </data>
+  <data name="RibbonValidateSource" xml:space="preserve">
+    <value>Validate source</value>
+  </data>
+  <data name="RibbonNavigation" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="RibbonRenameStyle" xml:space="preserve">
+    <value>Rename style</value>
+  </data>
+  <data name="RibbonCreateStyleFromSelection" xml:space="preserve">
+    <value>Create style from selection</value>
+  </data>
+  <data name="RibbonMergeSimilarStyles" xml:space="preserve">
+    <value>Merge similar styles</value>
+  </data>
+  <data name="RibbonReplaceStyle" xml:space="preserve">
+    <value>Replace style</value>
+  </data>
+  <data name="RibbonRemoveUnusedStyles" xml:space="preserve">
+    <value>Remove unused styles</value>
+  </data>
+  <data name="RibbonImportStyleLibrary" xml:space="preserve">
+    <value>Import style library</value>
+  </data>
+  <data name="RibbonExportStyleLibrary" xml:space="preserve">
+    <value>Export style library</value>
+  </data>
+  <data name="RibbonApplyBookColors" xml:space="preserve">
+    <value>Apply book colors</value>
+  </data>
+  <data name="RibbonCustomizeBookColors" xml:space="preserve">
+    <value>Customize book colors</value>
+  </data>
+  <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
+    <value>Restore original book design</value>
+  </data>
+  <data name="RibbonRenameBookDesign" xml:space="preserve">
+    <value>Rename book design</value>
+  </data>
+  <data name="RibbonImportBookDesign" xml:space="preserve">
+    <value>Import book design</value>
+  </data>
+  <data name="RibbonExportBookDesign" xml:space="preserve">
+    <value>Export book design</value>
+  </data>
+  <data name="RibbonTableFromClipboard" xml:space="preserve">
+    <value>Table from clipboard</value>
+  </data>
+  <data name="RibbonInsertCaption" xml:space="preserve">
+    <value>Insert caption</value>
+  </data>
+  <data name="RibbonAutoIncrementPrintedPage" xml:space="preserve">
+    <value>Auto-increment printed page</value>
+  </data>
+  <data name="RibbonUsePdfPageForMarker" xml:space="preserve">
+    <value>Use PDF page for marker</value>
+  </data>
+  <data name="RibbonBookCover" xml:space="preserve">
+    <value>Book cover</value>
+  </data>
+  <data name="RibbonSourceOperationScope" xml:space="preserve">
+    <value>Source operation scope</value>
+  </data>
+  <data name="RibbonApplySelectedDrafts" xml:space="preserve">
+    <value>Apply selected drafts</value>
+  </data>
+  <data name="RibbonEpub2ValidationProfile" xml:space="preserve">
+    <value>EPUB 2 validation profile</value>
+  </data>
+  <data name="RibbonEpub3ValidationProfile" xml:space="preserve">
+    <value>EPUB 3 validation profile</value>
+  </data>
+  <data name="RibbonExportHtmlValidationReport" xml:space="preserve">
+    <value>Export HTML validation report</value>
+  </data>
+  <data name="RibbonExportTextValidationReport" xml:space="preserve">
+    <value>Export text validation report</value>
+  </data>
+  <data name="RibbonCheckProofingScope" xml:space="preserve">
+    <value>Check proofing scope</value>
+  </data>
+  <data name="RibbonTypographyChecks" xml:space="preserve">
+    <value>Typography checks</value>
+  </data>
+  <data name="RibbonOcrChecks" xml:space="preserve">
+    <value>OCR checks</value>
+  </data>
+  <data name="RibbonManageProofingLanguages" xml:space="preserve">
+    <value>Manage proofing languages</value>
+  </data>
+  <data name="RibbonAddWordToProjectDictionary" xml:space="preserve">
+    <value>Add word to project dictionary</value>
+  </data>
+  <data name="RibbonAddWordToPersonalDictionary" xml:space="preserve">
+    <value>Add word to personal dictionary</value>
+  </data>
+  <data name="RibbonImportDictionary" xml:space="preserve">
+    <value>Import dictionary</value>
+  </data>
+  <data name="RibbonExportDictionary" xml:space="preserve">
+    <value>Export dictionary</value>
+  </data>
+  <data name="RibbonIgnoreAllOccurrences" xml:space="preserve">
+    <value>Ignore all occurrences</value>
+  </data>
+  <data name="RibbonAutocorrectReplacementLists" xml:space="preserve">
+    <value>AutoCorrect replacement lists</value>
+  </data>
+  <data name="RibbonCleanUpLigaturesInScope" xml:space="preserve">
+    <value>Clean up ligatures in scope</value>
+  </data>
+  <data name="RibbonTransliterateSerbianText" xml:space="preserve">
+    <value>Transliterate Serbian text</value>
+  </data>
+  <data name="RibbonNavigateProofingIssues" xml:space="preserve">
+    <value>Navigate proofing issues</value>
+  </data>
+  <data name="RibbonRemoveOriginalOcrSource" xml:space="preserve">
+    <value>Remove original OCR source</value>
+  </data>
+  <data name="RibbonRemoveCurrentEpubSource" xml:space="preserve">
+    <value>Remove current EPUB source</value>
+  </data>
+  <data name="RibbonRemoveScannedPdf" xml:space="preserve">
+    <value>Remove scanned PDF</value>
+  </data>
+  <data name="RibbonFilterChangeStatuses" xml:space="preserve">
+    <value>Filter change statuses</value>
+  </data>
+  <data name="RibbonReviewSelectedChanges" xml:space="preserve">
+    <value>Review selected changes</value>
+  </data>
+  <data name="RibbonReviewChangesInEntireBook" xml:space="preserve">
+    <value>Review changes in entire book</value>
+  </data>
+  <data name="RibbonComparisonReviewReport" xml:space="preserve">
+    <value>Comparison review report</value>
+  </data>
+  <data name="RibbonDirectFormattingMarks" xml:space="preserve">
+    <value>Direct formatting marks</value>
+  </data>
+  <data name="RibbonOcrDifferenceMarks" xml:space="preserve">
+    <value>OCR difference marks</value>
+  </data>
+  <data name="RibbonStylesPanel" xml:space="preserve">
+    <value>Styles panel</value>
+  </data>
+  <data name="RibbonProofingIssuesPanel" xml:space="preserve">
+    <value>Proofing issues panel</value>
+  </data>
+  <data name="RibbonBookmarksPanel" xml:space="preserve">
+    <value>Bookmarks panel</value>
+  </data>
+  <data name="RibbonSourcePanel" xml:space="preserve">
+    <value>Source panel</value>
+  </data>
+  <data name="RibbonDictionariesPanel" xml:space="preserve">
+    <value>Dictionaries panel</value>
+  </data>
+  <data name="RibbonDockableHistoryPanel" xml:space="preserve">
+    <value>Dockable history panel</value>
+  </data>
+  <data name="RibbonImageAlignment" xml:space="preserve">
+    <value>Image alignment</value>
+  </data>
+  <data name="RibbonRenumberFootnotes" xml:space="preserve">
+    <value>Renumber footnotes</value>
+  </data>
+  <data name="FeatureNotImplemented" xml:space="preserve">
+    <value>Feature not implemented</value>
+  </data>
+  <data name="FeatureNotImplementedDetail" xml:space="preserve">
+    <value>{0} is not implemented yet. This feature needs to be implemented. Tracked in GitHub issue #{1}.</value>
+  </data>
+  <data name="SelectMatchingDocumentObject" xml:space="preserve">
+    <value>Select the corresponding object in the document.</value>
+  </data>
+  <data name="RibbonDraftCount" xml:space="preserve">
+    <value>Drafts ({0})</value>
+  </data>
+  <data name="SourceHasNoDiagnostics" xml:space="preserve">
+    <value>No source diagnostics in {0}.</value>
+  </data>
+  <data name="WindowMinimize" xml:space="preserve">
+    <value>Minimize window</value>
+  </data>
+  <data name="WindowMaximizeRestore" xml:space="preserve">
+    <value>Maximize or restore window</value>
+  </data>
+  <data name="WindowClose" xml:space="preserve">
+    <value>Close window</value>
+  </data>
+  <data name="ReadingSepia" xml:space="preserve">
+    <value>Sepia</value>
+  </data>
+  <data name="FollowBookCss" xml:space="preserve">
+    <value>Follow book CSS</value>
+  </data>
+  <data name="GalleryChapterSample" xml:space="preserve">
+    <value>Chapter I</value>
+  </data>
+  <data name="GalleryQuoteSample" xml:space="preserve">
+    <value>A quotation</value>
+  </data>
+  <data name="GalleryBodySample" xml:space="preserve">
+    <value>Sample paragraph</value>
+  </data>
+  <data name="GalleryNoteSample" xml:space="preserve">
+    <value>1. Footnote</value>
+  </data>
+  <data name="BookPaletteOcean" xml:space="preserve">
+    <value>Ocean</value>
+  </data>
+  <data name="BookPaletteForest" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="BookPaletteWarm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="ColorCssValue" xml:space="preserve">
+    <value>CSS color (#RRGGBB)</value>
+  </data>
+  <data name="DesignFont" xml:space="preserve">
+    <value>Body font</value>
+  </data>
+  <data name="DesignLeading" xml:space="preserve">
+    <value>Line spacing</value>
+  </data>
+  <data name="DesignFontSize" xml:space="preserve">
+    <value>Body size (pt)</value>
+  </data>
+  <data name="PreviewBookDesign" xml:space="preserve">
+    <value>Preview book design</value>
+  </data>
+  <data name="ApplyBookDesign" xml:space="preserve">
+    <value>Apply book design</value>
+  </data>
+  <data name="ReadingSettings" xml:space="preserve">
+    <value>Reading settings</value>
+  </data>
+  <data name="ReadingSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="ReadingSans" xml:space="preserve">
+    <value>Sans-serif</value>
+  </data>
+  <data name="ReadingMono" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="ReadingMargins" xml:space="preserve">
+    <value>Reading margins</value>
+  </data>
+  <data name="RibbonMoreThemes" xml:space="preserve">
+    <value>More book designs</value>
+  </data>
+  <data name="RibbonMoreStyles" xml:space="preserve">
+    <value>More styles</value>
+  </data>
+  <data name="RibbonNextGalleryItems" xml:space="preserve">
+    <value>Next gallery items</value>
+  </data>
+  <data name="RibbonPreviousGalleryItems" xml:space="preserve">
+    <value>Previous gallery items</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="RibbonReadingStyle" xml:space="preserve">
+    <value>Reading style</value>
+  </data>
 </root>

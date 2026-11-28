@@ -23,17 +23,20 @@ public sealed partial class StudioWindow
 
     private static ( string Header, string Command )[] MenuItems( ( string Value, string Label )[] choices, string prefix ) => [ .. choices.Select( choice => ( choice.Label, prefix + choice.Value ) ) ];
 
-    /// <summary>The text color and highlight commands for selected text.</summary>
-    private Control CharacterColorControls() => Row(
-        WithCommandMenu( IconCommand( "text-color", UiText.TextColor, "text-color" ), MenuItems( TextColors, TextColorPrefix ) ),
-        WithCommandMenu( IconCommand( "highlight", UiText.Highlight, "highlight" ), MenuItems( Highlights, HighlightPrefix ) ) );
+    private Button TextColorMenu() => WithCommandMenu( IconCommand( "text-color", UiText.TextColor, "text-color" ),
+        [ .. MenuItems( TextColors, TextColorPrefix ), ( UiText.RibbonDefault, "color-default" ), ( UiText.RibbonCustom, "custom-text-color" ), ( UiText.RibbonRed, "text-color:#ff0000" ) ] );
 
-    /// <summary>The right alignment, line spacing and heading commands for selected paragraphs.</summary>
+    private Button HighlightMenu() => WithCommandMenu( IconCommand( "highlight", UiText.Highlight, "highlight" ), [ .. MenuItems( Highlights, HighlightPrefix ), ( UiText.RibbonCustom, "custom-highlight" ) ] );
+
+    private Button LineSpacingMenu() => WithCommandMenu( IconCommand( "line-spacing", UiText.LineSpacing, "line-spacing" ), MenuItems( LineSpacings, LineSpacingPrefix ) );
+
+    private Control CharacterColorControls() => Row( TextColorMenu(), HighlightMenu() );
+
     private Control ParagraphLayoutControls() => Row(
-        IconCommand( "align-right", UiText.AlignRight, "align-right" ),
-        WithCommandMenu( IconCommand( "line-spacing", UiText.LineSpacing, "line-spacing" ), MenuItems( LineSpacings, LineSpacingPrefix ) ),
-        WithCommandMenu( IconCommand( "heading", UiText.Heading, "heading" ),
-            [ .. HtmlGrammar.Headings.Select( ( tag, index ) => ( UiText.Format( UiText.HeadingLevel, index + 1 ), ParagraphTagPrefix + tag ) ) ] ) );
+        IconCommand( "align-right", UiText.AlignRight, "align-right" ), LineSpacingMenu(), HeadingMenu() );
+
+    private Button HeadingMenu() => WithCommandMenu( IconCommand( "heading", UiText.Heading, "heading" ),
+        [ .. HtmlGrammar.Headings.Select( ( tag, index ) => ( UiText.Format( UiText.HeadingLevel, index + 1 ), ParagraphTagPrefix + tag ) ) ] );
 
     private void RegisterFormatCommands()
     {

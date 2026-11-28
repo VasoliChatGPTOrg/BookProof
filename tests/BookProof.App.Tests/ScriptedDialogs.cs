@@ -66,6 +66,12 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create ) => Style?.Invoke( style ) ?? _native.StyleAsync( owner, style, create );
 
+    public Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current ) => _native.ReadingAsync( owner, current );
+
+    public Task<string?> ColorAsync( Window owner ) => _native.ColorAsync( owner );
+
+    public Task<BookTheme?> DesignDefinitionAsync( Window owner, BookTheme initial, bool create ) => _native.DesignDefinitionAsync( owner, initial, create );
+
     public Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request )
         => BookThemes?.Invoke( request ) ?? _native.BookThemesAsync( owner, request );
 

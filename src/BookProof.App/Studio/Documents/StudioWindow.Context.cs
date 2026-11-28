@@ -7,6 +7,7 @@ public sealed partial class StudioWindow
     private void UpdateDocumentStatus()
     {
         RefreshDocumentCommands();
+        UpdateRibbonContext();
 
         var path = State.ActivePath;
         var buffer = ActiveBuffer;

@@ -626,6 +626,7 @@ public sealed partial class StudioWindow
             action.Classes.Set( "studio-compact", compactChrome );
         }
 
+        FitRibbonHeader();
         ArrangeGlobalStatus( width );
         var triple = State.Mode == WorkMode.Compare && State.ThreeWay;
         var hideNavigator = ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;

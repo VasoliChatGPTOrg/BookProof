@@ -285,6 +285,9 @@
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
       <x:Double x:Key="TextControlPlaceholderOpacity">1</x:Double>
+      <SolidColorBrush x:Key="Studio.Document.SepiaPaper">#F1E7CF</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.SepiaInk">#493D2C</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.SepiaEdge">#B6A88C</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.ScanPaper">#E9E4DA</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.LightPaper">#FFFFFF</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.LightInk">#202020</SolidColorBrush>
@@ -512,13 +515,14 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Grid RowDefinitions="Auto,Auto">
-          <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+          <Grid Height="{DynamicResource Studio.Layout.Ribbon.TabHeight}" ColumnDefinitions="Auto,Auto,Auto,*,Auto">
             <ContentPresenter Name="PART_RibbonIdentity" VerticalAlignment="Center" />
             <ItemsPresenter Grid.Column="1" Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="{DynamicResource Studio.Layout.Ribbon.HeaderMargin}" />
-            <ContentPresenter Grid.Column="2" Name="PART_RibbonDocument" VerticalAlignment="Center" />
-            <ContentPresenter Grid.Column="3" Name="PART_RibbonActions" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Column="2" Name="PART_RibbonOverflow" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Column="3" Name="PART_RibbonDocument" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Column="4" Name="PART_RibbonActions" VerticalAlignment="Center" />
           </Grid>
-          <Border Grid.Row="1" Background="{DynamicResource Studio.Source}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="1" CornerRadius="6" Margin="2,0,2,6" Padding="2,4">
+          <Border Name="RibbonBand" Grid.Row="1" Height="{DynamicResource Studio.Layout.Ribbon.Height}" Background="{DynamicResource Studio.Source}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1" Padding="2,3,2,4">
             <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
           </Border>
         </Grid>
@@ -630,7 +634,7 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="BorderThickness" Value="0,1,0,0" />
   </Style>
-  <Style Selector="Window.studio TabControl.collapsed /template/ ContentPresenter#PART_SelectedContentHost">
+  <Style Selector="Window.studio TabControl.collapsed:not(.peeking) /template/ Border#RibbonBand">
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Window.studio ListBoxItem">

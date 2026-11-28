@@ -244,7 +244,11 @@ internal sealed partial class GuiSuite
                 resources[ keys[ 1 ] ] = 1120d;
                 resources[ keys[ 2 ] ] = 390d;
                 Dispatcher.UIThread.RunJobs();
-                Check( studio.Commands[ "save" ].OfType<Button>().All( button => button.MinHeight == 38 ) );
+                var menuSave = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
+                Check( studio.Commands[ "save" ].OfType<Button>().Any( button => button.Classes.Contains( "studio-icon-command" ) ) );
+                Execute( studio, "application-menu" );
+                Dispatcher.UIThread.RunJobs();
+                Check( menuSave.MinHeight == 38 && menuSave.IsEffectivelyVisible, "The application menu lost the shared command height" );
                 var root = new Grid();
                 var owner = Track( new Window
                 {

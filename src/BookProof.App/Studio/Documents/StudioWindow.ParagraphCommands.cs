@@ -93,6 +93,8 @@ public sealed partial class StudioWindow
         {
             _paragraphTagChoice.SelectedItem = paragraph?.LocalName is { } tag && HtmlGrammar.StyleBlocks.Contains( tag ) ? tag : null;
             _paragraphTagChoice.IsEnabled = editable;
+            _homeBlock.SelectedItem = _paragraphTagChoice.SelectedItem;
+            _homeBlock.IsEnabled = editable;
         }
         finally
         {

@@ -1,0 +1,202 @@
+using AngleSharp.Dom;
+using Avalonia.Controls.Chrome;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.VisualTree;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private TabItem[] _contextTabs = [];
+    private readonly Button _tabOverflow = new();
+    private readonly Dictionary<TabItem, double> _tabWidths = [];
+    private bool _fittingHeader;
+
+    private void ConfigureRibbonTitleBar()
+    {
+        if ( OperatingSystem.IsMacOS() )
+            return;
+        WindowDecorations = WindowDecorations.BorderOnly;
+        ExtendClientAreaToDecorationsHint = true;
+        ExtendClientAreaTitleBarHeightHint = StudioLayout.Number( "Ribbon.TabHeight" );
+    }
+
+    private void AddWindowButtons( Panel actions )
+    {
+        if ( OperatingSystem.IsMacOS() )
+            return;
+        WindowDecorationProperties.SetElementRole( _ribbon.DocumentTitle, WindowDecorationsElementRole.TitleBar );
+        _ribbon.DocumentTitle.Background = Brushes.Transparent;
+        foreach ( var ( label, glyph, role ) in new[]
+        {
+            ( UiText.WindowMinimize, "−", WindowDecorationsElementRole.MinimizeButton ),
+            ( UiText.WindowMaximizeRestore, "□", WindowDecorationsElementRole.MaximizeButton ),
+            ( UiText.WindowClose, "×", WindowDecorationsElementRole.CloseButton )
+        } )
+        {
+            var button = new Button
+            {
+                Content = glyph,
+                Width = StudioLayout.Number( "Ribbon.CaptionWidth" ),
+                Classes = { "studio-command" }
+            };
+            Describe( button, label );
+            WindowDecorationProperties.SetElementRole( button, role );
+            button.Click += ( _, _ ) =>
+            {
+                if ( role == WindowDecorationsElementRole.CloseButton )
+                {
+                    Close();
+                }
+                else
+                {
+                    WindowState = role == WindowDecorationsElementRole.MinimizeButton ? WindowState.Minimized :
+                        WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+                }
+            };
+            actions.Children.Add( button );
+        }
+    }
+
+    private Button RibbonOverflow()
+    {
+        _tabOverflow.Content = Glyph( "chevron-down" );
+        Describe( _tabOverflow, UiText.MoreTabs );
+        var menu = new MenuFlyout();
+        menu.Opening += ( _, _ ) =>
+        {
+            menu.Items.Clear();
+            foreach ( var tab in Ribbon.Items.OfType<TabItem>().Where( tab => !tab.IsVisible ) )
+            {
+                var item = new MenuItem
+                {
+                    Header = tab.Header
+                };
+                item.Click += ( _, _ ) =>
+                {
+                    SelectRibbonTab( ( StudioRibbonTab ) tab.Tag! );
+                    if ( State.RibbonCollapsed )
+                    {
+                        PeekRibbon( true );
+                    }
+                    tab.Focus();
+                };
+                menu.Items.Add( item );
+            }
+        };
+        _tabOverflow.Flyout = menu;
+        return _tabOverflow;
+    }
+
+    private void FitRibbonHeader()
+    {
+        if ( _fittingHeader || Ribbon.Items.Count == 0 )
+            return;
+        _fittingHeader = true;
+        try
+        {
+            var available = ClientSize.Width > 0 ? ClientSize.Width : Width;
+            var actionWidth = _compactingActions.FirstOrDefault()?.Parent is Control actions ? actions.Bounds.Width : 0;
+            var leftWidth = _ribbon.Mark.GetVisualAncestors().OfType<Button>().FirstOrDefault()?.Parent is Control quickAccess ? quickAccess.Bounds.Width : 0;
+            var reserved = Math.Max( leftWidth, 120 ) + Math.Max( actionWidth, OperatingSystem.IsMacOS() ? 82 : 180 )
+                + StudioLayout.Number( "Ribbon.HeaderMinimumTitle" );
+            var budget = Math.Max( 0, available - reserved );
+            var tabs = Ribbon.Items.OfType<TabItem>().ToArray();
+            foreach ( var tab in tabs.Where( tab => !_tabWidths.ContainsKey( tab ) ) )
+            {
+                var text = Text( ( string ) tab.Header! );
+                text.Measure( Size.Infinity );
+                _tabWidths[ tab ] = Math.Ceiling( text.DesiredSize.Width + StudioLayout.Metric<Thickness>( "Ribbon.TabPadding" ).Left * 2 + 5 );
+            }
+            var total = tabs.Sum( tab => _tabWidths[ tab ] );
+            var overflow = total > budget;
+            if ( overflow )
+            {
+                budget -= StudioLayout.Number( "Ribbon.CaptionWidth" );
+            }
+            var used = Ribbon.SelectedItem is TabItem selected ? _tabWidths.GetValueOrDefault( selected ) : 0;
+            foreach ( var tab in tabs )
+            {
+                var active = ReferenceEquals( Ribbon.SelectedItem, tab );
+                tab.IsVisible = active || used + _tabWidths[ tab ] <= budget;
+                if ( tab.IsVisible && !active )
+                {
+                    used += _tabWidths[ tab ];
+                }
+            }
+            _tabOverflow.IsVisible = tabs.Any( tab => !tab.IsVisible );
+        }
+        finally
+        {
+            _fittingHeader = false;
+        }
+    }
+
+    private IElement? RibbonElement()
+    {
+        if ( _pdfFocused || ActiveBuffer is not { Error: null } buffer || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
+            return null;
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        var position = view.Selection?.Active ?? view.Position;
+        if ( position is null )
+            return null;
+        var model = SourceLocationModel( buffer );
+        var offset = position.SourceOffset ?? model.SourceOffsetAtLocation( position );
+        return offset is { } value ? model.ElementAtSourceOffset( value ) :
+            position.BlockIndex is { } index && index >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;
+    }
+
+    private readonly HashSet<StudioRibbonTab> _availableContexts = [];
+
+    private void UpdateRibbonContext()
+    {
+        _availableContexts.Clear();
+        if ( !_pdfFocused && ActiveBuffer is not null && ContentUsesCode )
+        {
+            _availableContexts.Add( StudioRibbonTab.Source );
+        }
+        for ( var element = RibbonElement(); element is not null; element = element.ParentElement )
+        {
+            var types = element.GetAttribute( MarkupAttributes.EpubType );
+            var role = element.GetAttribute( MarkupAttributes.Role );
+            if ( NoteSemantics.IsNote( types, role ) || NoteSemantics.IsReference( types, role ) )
+            {
+                _availableContexts.Add( StudioRibbonTab.Footnote );
+            }
+            if ( element.LocalName == HtmlTags.Table )
+            {
+                _availableContexts.Add( StudioRibbonTab.Table );
+            }
+            if ( element.LocalName == HtmlTags.Image )
+            {
+                _availableContexts.Add( StudioRibbonTab.Image );
+            }
+            if ( element.LocalName == HtmlTags.Anchor && element.HasAttribute( MarkupAttributes.Href ) )
+            {
+                _availableContexts.Add( StudioRibbonTab.Link );
+            }
+        }
+        foreach ( var tab in _contextTabs )
+        {
+            var available = _availableContexts.Contains( ( StudioRibbonTab ) tab.Tag! );
+            if ( available == Ribbon.Items.Contains( tab ) )
+                continue;
+            if ( available )
+            {
+                Ribbon.Items.Add( tab );
+            }
+            else
+            {
+                if ( ReferenceEquals( tab, Ribbon.SelectedItem ) )
+                {
+                    SelectRibbonTab( WorkspaceTabs.DefaultRibbon( State.Mode ) );
+                }
+                Ribbon.Items.Remove( tab );
+            }
+        }
+        FitRibbonHeader();
+        UpdateRibbonAvailability();
+    }
+}

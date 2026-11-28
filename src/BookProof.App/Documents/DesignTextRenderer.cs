@@ -4,7 +4,7 @@ using Avalonia.Controls.Documents;
 namespace BookProof.App.Documents;
 
 internal sealed class DesignTextRenderer( Control theme, BookSide side, bool darkPaper, Comparison? comparison, DocumentPresentation presentation, WorkspaceState? workspace = null,
-    IReadOnlyDictionary<string, FontFamily>? bookFaces = null )
+    IReadOnlyDictionary<string, FontFamily>? bookFaces = null, ReadingPreferences? reading = null )
 {
     private readonly TextProjection? _projection = side == BookSide.Original ? comparison?.Before : comparison?.After;
     private readonly ( int Start, int End )[] _changes = comparison?.Changes.Select( change => side == BookSide.Original
@@ -17,10 +17,23 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
 
     internal IBrush Paper => PaperBrush( "Paper" );
 
-    private IBrush PaperBrush( string role ) => ( IBrush ) theme.FindResource( $"Studio.Document.{( darkPaper ? "Dark" : "Light" )}{role}" )!;
+    private bool ReaderColors => reading?.Scheme is ReadingScheme.Light or ReadingScheme.Sepia or ReadingScheme.Dark || darkPaper;
+
+    private IBrush PaperBrush( string role )
+    {
+        var scheme = reading?.Scheme switch
+        {
+            ReadingScheme.Light => "Light",
+            ReadingScheme.Sepia => "Sepia",
+            ReadingScheme.Dark => "Dark",
+            _ => darkPaper ? "Dark" : "Light"
+        };
+        return ( IBrush ) theme.FindResource( $"Studio.Document.{scheme}{role}" )!;
+    }
 
     internal SelectableTextBlock CreateBlock( IReadOnlyDictionary<string, string> css, IElement element, double zoom )
     {
+        zoom *= reading?.Scale ?? 1;
         var proofing = presentation.Typography == DocumentTypography.Proofing;
         string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
         var fontSize = StylePresentation.Length( Value( CssProperties.FontSize ), StylePresentation.DefaultFontSize );
@@ -35,11 +48,11 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
                 _ => StylePresentation.Font( Value( CssProperties.FontFamily ), bookFaces )
             },
             FontSize = Math.Max( 1, fontSize * zoom ),
-            LineHeight = StylePresentation.LineHeight( Value( CssProperties.LineHeight ), fontSize ) * zoom,
+            LineHeight = ( reading?.Leading is { } leading ? leading * fontSize : StylePresentation.LineHeight( Value( CssProperties.LineHeight ), fontSize ) ) * zoom,
             TextWrapping = TextWrapping.Wrap,
-            Foreground = darkPaper ? Ink : StylePresentation.Brush( Value( CssProperties.Color ) ) ?? Ink,
-            Background = darkPaper ? Brushes.Transparent : StylePresentation.Brush( Value( CssProperties.BackgroundColor ) ),
-            TextAlignment = StylePresentation.Alignment( Value( CssProperties.TextAlign ) ),
+            Foreground = ReaderColors ? Ink : StylePresentation.Brush( Value( CssProperties.Color ) ) ?? Ink,
+            Background = ReaderColors ? Brushes.Transparent : StylePresentation.Brush( Value( CssProperties.BackgroundColor ) ),
+            TextAlignment = reading?.Alignment ?? StylePresentation.Alignment( Value( CssProperties.TextAlign ) ),
             TextDecorations = StylePresentation.Decorations( Value( CssProperties.TextDecoration ) ),
             FontWeight = proofing && HtmlGrammar.Headings.Contains( element.LocalName ) ? FontWeight.Bold : StylePresentation.Weight( Value( CssProperties.FontWeight ) ),
             FontStyle = StylePresentation.Slant( Value( CssProperties.FontStyle ) )
@@ -79,7 +92,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     {
         var target = display.Inlines!;
         target.Clear();
-        var fonts = new InlineFonts( presentation, bookFaces, darkPaper, display, element );
+        var fonts = new InlineFonts( presentation, bookFaces, ReaderColors, display, element );
         Append( element );
 
         void Append( INode node )

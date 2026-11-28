@@ -5,7 +5,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task PasteContentAsync() => RunContentDialogAsync( "paste",
+    private Task PasteContentAsync( PasteMode? requested = null ) => RunContentDialogAsync( "paste",
         async ( context, work ) =>
     {
         var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
         var preview = await Task.Run( () => ClipboardSanitizer.Prepare( content, PasteMode.SupportedFormatting, context.Profile, work.Token ), work.Token );
         if ( !Current() )
             return;
-        var mode = await Dialogs.PasteAsync( this, preview );
+        var mode = requested ?? await Dialogs.PasteAsync( this, preview );
         if ( mode is null )
             return;
         if ( !Current() )
@@ -39,7 +39,11 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
-    private void RegisterPasteCommands() => _commandRouter.Register( "paste", PasteContentAsync, ContentEditingUnavailable );
+    private void RegisterPasteCommands()
+    {
+        _commandRouter.Register( "paste", () => PasteContentAsync(), ContentEditingUnavailable );
+        _commandRouter.Register( "paste-plain", () => PasteContentAsync( PasteMode.PlainText ), ContentEditingUnavailable );
+    }
 
     private void AttachPasteShortcuts()
     {

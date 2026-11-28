@@ -1,0 +1,165 @@
+using AngleSharp.Dom;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private readonly Dictionary<string, RibbonGap> _ribbonGaps = RibbonGaps.Create().ToDictionary( gap => gap.Id, StringComparer.Ordinal );
+
+    private void RegisterRibbonCommands()
+    {
+        foreach ( var gap in _ribbonGaps.Values )
+        {
+            _commandRouter.Register( gap.Id, () => ShowRibbonGapAsync( gap ), () => RibbonGapUnavailable( gap ) );
+        }
+        _commandRouter.Register( "first-change", () => MoveLiveChangeAsync( - _navigation.Changes.Results.ItemCount ), ChangeQueueUnavailable );
+        _commandRouter.Register( "last-change", () => MoveLiveChangeAsync( _navigation.Changes.Results.ItemCount ), ChangeQueueUnavailable );
+        _commandRouter.Register( "reading-fit-width",
+            async () =>
+        {
+            State.PresentationFor( State.ActiveSide ).FitToPane = true;
+            await RefreshLiveAsync();
+        },
+            () => State.ActivePath is null || _pdfFocused ? UiText.NoDocumentSelected : null );
+        _commandRouter.Register( "toggle-page-markers", async () =>
+        {
+            State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
+            await RefreshLiveAsync();
+        } );
+        _commandRouter.Register( "open-link-target", () => FollowRibbonLinkAsync( false ), () => ContextUnavailable( StudioRibbonTab.Link ) );
+        _commandRouter.Register( "footnote-go-reference", () => FollowRibbonLinkAsync( true ), () => ContextUnavailable( StudioRibbonTab.Footnote ) );
+        _commandRouter.Register( "validate-active-source",
+            async () =>
+        {
+            var buffer = ActiveBuffer!;
+            if ( buffer.Diagnostic is { } diagnostic )
+            {
+                await NavigateSourceDiagnosticAsync( new( buffer, buffer.Draft, diagnostic, buffer.Modified ) );
+            }
+            else
+            {
+                await new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ).ShowDialog( this );
+            }
+        },
+            () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
+        RegisterRibbonAppearance();
+        RegisterBookDesignCommands();
+        RegisterRibbonLayouts();
+        RegisterColorCommands();
+    }
+
+    private Task ShowRibbonGapAsync( RibbonGap gap ) => new RibbonNoticeDialog( UiText.FeatureNotImplemented,
+        UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ).ShowDialog( this );
+
+    private string? ContextUnavailable( StudioRibbonTab tab ) => _availableContexts.Contains( tab ) ? null : UiText.SelectMatchingDocumentObject;
+
+    private string? RibbonGapUnavailable( RibbonGap gap )
+    {
+        if ( gap.Id is "remove-original-source" or "remove-revision-source" or "remove-pdf-source" )
+        {
+            var present = gap.Id switch
+            {
+                "remove-original-source" => Session.Project.Before is not null,
+                "remove-revision-source" => Session.Project.After is not null,
+                _ => !Session.Project.PdfContent.IsDefault
+            };
+            return present ? null : UiText.NoBookSelected;
+        }
+        return gap.Eligibility switch
+        {
+            RibbonEligibility.Book => _pdfFocused || Session.BookFor( State.ActiveSide ) is null ? UiText.NoBookSelected : null,
+            RibbonEligibility.Revision => RevisionUnavailable(),
+            RibbonEligibility.Comparison => gap.Id is "skip-change" or "mark-unresolved" ? VisibleChangeUnavailable() : ComparisonContentUnavailable(),
+            RibbonEligibility.Editable => ContentEditingUnavailable(),
+            RibbonEligibility.Selection => InlineFormattingUnavailable(),
+            RibbonEligibility.Table => ContextUnavailable( StudioRibbonTab.Table ) ?? ContentEditingUnavailable(),
+            RibbonEligibility.Image => ContextUnavailable( StudioRibbonTab.Image ) ?? ContentEditingUnavailable(),
+            RibbonEligibility.Footnote => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable(),
+            _ => null
+        };
+    }
+
+    private void UpdateRibbonAvailability()
+    {
+        if ( !_actionsAttached )
+            return;
+        foreach ( var gap in _ribbonGaps.Values )
+        {
+            if ( Commands.TryGetValue( gap.Id, out var controls ) )
+            {
+                var enabled = CommandUnavailable( gap.Id ) is null;
+                foreach ( var control in controls )
+                {
+                    control.IsEnabled = enabled;
+                }
+            }
+        }
+        var count = Session.Buffers.Count( b => b.Modified );
+        foreach ( var button in ( Commands.GetValueOrDefault( "drafts" ) ?? [] ).OfType<Button>() )
+        {
+            if ( button.Content is StackPanel row && row.Children.OfType<TextBlock>().LastOrDefault() is { } caption )
+            {
+                caption.Text = UiText.Format( UiText.RibbonDraftCount, count );
+            }
+        }
+    }
+
+    private async Task FollowRibbonLinkAsync( bool backlink )
+    {
+        if ( ActiveBuffer is not { } buffer || Session.BookFor( buffer.Side ) is not { } book )
+            return;
+        var element = RibbonElement();
+        IElement? anchor = null;
+        for ( var current = element; current is not null && anchor is null; current = current.ParentElement )
+        {
+            if ( current.LocalName == HtmlTags.Anchor )
+            {
+                anchor = current;
+            }
+            else if ( backlink && NoteSemantics.IsNote( current.GetAttribute( MarkupAttributes.EpubType ), current.GetAttribute( MarkupAttributes.Role ) ) )
+            {
+                anchor = current.QuerySelectorAll( HtmlTags.Anchor ).FirstOrDefault( a =>
+                    NoteSemantics.IsBacklink( a.GetAttribute( MarkupAttributes.EpubType ), a.GetAttribute( MarkupAttributes.Role ) ) );
+            }
+        }
+        if ( anchor?.GetAttribute( MarkupAttributes.Href ) is not { } href )
+        {
+            GlobalStatus.Text = UiText.SelectMatchingDocumentObject;
+            return;
+        }
+        var target = BookProof.Core.SourceNavigation.Resolve( book, buffer.Path, href );
+        await OpenExplorerLocationAsync( new DocumentLocation( buffer.Side, target.Path )
+        {
+            ElementId = target.Fragment
+        } );
+    }
+
+    private void RegisterRibbonLayouts()
+    {
+        _commandRouter.Register( [ "layout-reading", "layout-source", "layout-proofreading", "layout-validation", "layout-custom" ],
+            async id =>
+        {
+            if ( id == "layout-custom" )
+            {
+                await ChangeWorkspaceLayoutAsync( WorkspaceLayouts.Current( State ) switch
+                {
+                    WorkspaceLayoutKind.PdfCompare => "layout-pdf",
+                    WorkspaceLayoutKind.Compare => "layout-compare",
+                    _ => "layout-edit"
+                } );
+                return;
+            }
+            await ChangeWorkspaceLayoutAsync( "layout-edit" );
+            await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
+            if ( id is "layout-proofreading" or "layout-validation" )
+            {
+                SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
+                if ( id == "layout-validation" )
+                {
+                    await FocusToolAsync( WorkspaceDockingState.ValidationPane );
+                }
+            }
+        },
+            _ => RevisionUnavailable() );
+    }
+}

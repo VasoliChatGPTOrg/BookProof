@@ -14,17 +14,21 @@ public sealed partial class StudioWindow
 
     private Control BuildRibbon()
     {
+        Ribbon.VerticalAlignment = VerticalAlignment.Top;
+        Ribbon.ZIndex = 1;
         foreach ( var tab in new[]
         {
-            FileRibbonTab(), HomeRibbonTab(), StylesRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
+            HomeRibbonTab(), StylesRibbonTab(), DesignRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), ProofingRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
         } )
         {
             Ribbon.Items.Add( tab );
         }
 
+        _contextTabs = [ TableRibbonTab(), ImageRibbonTab(), FootnoteRibbonTab(), LinkRibbonTab(), SourceRibbonTab() ];
         ( string Part, Control Content )[] chrome = [
             ( "PART_RibbonIdentity", HeaderQuickAccess() ),
             ( "PART_RibbonDocument", _ribbon.DocumentTitle ),
+            ( "PART_RibbonOverflow", RibbonOverflow() ),
             ( "PART_RibbonActions", RibbonActions() ) ];
         Ribbon.TemplateApplied += ( _, e ) => PlaceRibbonChrome( e.NameScope, chrome );
         // An items control remembers its last focused descendant as the place where Tab enters it again; Tab would then skip
@@ -68,144 +72,10 @@ public sealed partial class StudioWindow
         var collapse = IconCommand( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" );
         collapse.Classes.Add( "studio-ribbon-toggle" );
         _compactingActions = [ search ];
-        return Row( search, collapse );
+        var actions = Row( search, collapse );
+        AddWindowButtons( actions );
+        return actions;
     }
-
-    private Control FileRibbonTab() => RibbonTab( StudioRibbonTab.File,
-        UiText.File,
-        Group( UiText.Book, Cmd( "open-revision", UiText.OpenEpub, "open", true ) ),
-        Group( UiText.Project, Cmd( "open-project", UiText.OpenProject, "folder" ), Cmd( "save", UiText.Save, "save" ), Cmd( "export", UiText.ExportEPUB, "export-epub", true ) ) );
-
-    private Control HomeRibbonTab() => RibbonTab( StudioRibbonTab.Home,
-        UiText.Home,
-        Group( UiText.History, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "history", UiText.History, "history" ) ),
-        Group( UiText.Clipboard,
-            Cmd( "paste", UiText.Paste, "paste" ),
-            new StackPanel
-            {
-                Classes = { "studio-clipboard-actions" },
-                Children =
-                {
-                    IconCommand( "cut", UiText.Cut, "cut" ), IconCommand( "copy", UiText.Copy, "copy" )
-                }
-            } ),
-        Group( UiText.Font,
-            new StackPanel
-            {
-                Classes = { "studio-ribbon-stack" },
-                Children =
-                {
-                    Row( FontFamilyChoice( "StudioFontFamily" ), FontSizeChoice( "StudioFontSize" ) ), Row( InlineFormattingControls(), CharacterColorControls() )
-                }
-            } ),
-        Group( UiText.Paragraph,
-            new StackPanel
-            {
-                Classes = { "studio-ribbon-stack" },
-                Children =
-                {
-                    Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ),
-                        IconCommand( "align-center", UiText.Center, "align-center" ),
-                        IconCommand( "justify", UiText.Justify, "justify" ),
-                        IconCommand( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ) ),
-                    Row( ListEditingControls(), ParagraphLayoutControls() )
-                }
-            } ),
-        Group( UiText.TypographyGroup, TypographyControls() ) );
-
-    private Control StylesRibbonTab() => RibbonTab( StudioRibbonTab.Styles,
-        UiText.Styles,
-        Group( UiText.ApplyStyle, BuildStyleGallery() ),
-        Group( UiText.ManageStyles,
-            Menu( UiText.ManageStyles,
-                ( UiText.CreateNamedStyle, NewStyleCommand ),
-                ( UiText.ModifyNamedStyle, ModifyStyleCommand ),
-                ( UiText.DuplicateStyle, DuplicateStyleCommand ),
-                ( UiText.DeleteStyle, DeleteStyleCommand ),
-                ( UiText.UpdateStyleFromSelection, UpdateStyleCommand ),
-                ( UiText.OptimizeStyles, OptimizeStylesCommand ),
-                ( UiText.Stylesheet, "stylesheet" ) ) ),
-        Group( UiText.BookThemes, Cmd( BookThemesCommand, UiText.BookThemes, "stylesheet" ) ) );
-
-    private Control InsertRibbonTab() => RibbonTab( StudioRibbonTab.Insert,
-        UiText.Insert,
-        Group( UiText.Content,
-            Cmd( "insert-link", UiText.Link, "link" ),
-            Cmd( "insert-image", UiText.Image, "image" ),
-            Cmd( "insert-table", UiText.Table, "table" ),
-            Cmd( "insert-footnote", UiText.Footnote, "footnote" ),
-            Cmd( "insert-page", UiText.PageMarker, "page-anchor" ) ) );
-
-    private Control EpubRibbonTab() => RibbonTab( StudioRibbonTab.Epub,
-        UiText.EPUB,
-        Group( UiText.Source,
-            Cmd( "format-source", UiText.FormatSource, "format-source" ),
-            Cmd( "clean-html", UiText.CleanHTML, "clean-html" ),
-            Cmd( "apply-drafts", UiText.ApplyDrafts, "accept" ),
-            Cmd( "drafts", UiText.PendingDrafts, "document" ),
-            Cmd( "discard-draft", UiText.DiscardDraft, "restore" ) ),
-        Group( UiText.Book, Cmd( "toc", UiText.Contents, "outline" ), Cmd( "metadata", UiText.Metadata, "metadata" ), Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) ),
-        Group( UiText.Proofing,
-            Cmd( "validation", UiText.Validation, "validation" ),
-            Cmd( "validation-profile", UiText.ValidationProfileCommand, "settings" ),
-            Cmd( "report", UiText.ReportJSON, "report" ),
-            LanguageMenu() ) );
-
-    private Control CompareRibbonTab() => RibbonTab( StudioRibbonTab.Compare,
-        UiText.Compare,
-        Group( UiText.Sources, Cmd( "open-original", UiText.Original, "open" ), Cmd( "open-revision", UiText.Revision, "document" ), Cmd( "open-pdf", UiText.PDFSource, "pdf-source" ) ),
-        Group( UiText.Comparison,
-            Cmd( "two-way", UiText.Label2Way, "compare" ),
-            Cmd( "three-way", UiText.Label3Way, "three-way" ),
-            CompareOptionsMenu() ),
-        Group( UiText.Changes, IconCommand( "previous", UiText.Previous, "previous" ), IconCommand( "next", UiText.Next, "next" ) ),
-        Group( UiText.Review,
-            Cmd( "accept", UiText.AcceptRevision, "accept" ),
-            Cmd( "restore", UiText.RestoreOriginal, "restore" ),
-            Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ),
-            Menu( UiText.BatchReview, ( UiText.AcceptVisibleInFile, "accept-file" ), ( UiText.AcceptVisibleQueue, "accept-visible" ) ) ),
-        Group( UiText.Workspace, Cmd( "sync", UiText.SyncScrolling, "sync" ), Cmd( "mode-edit", UiText.ReturnToEditor, "edit" ) ) );
-
-    private Control ViewRibbonTab() => RibbonTab( StudioRibbonTab.View,
-        UiText.View,
-        Group( UiText.Document,
-            Cmd( "focus-find", UiText.FindInEPUB, "search" ),
-            Menu( UiText.Presentation,
-                ( UiText.Pages, "pages" ),
-                ( UiText.Continuous, "continuous" ),
-                ( UiText.PageBreaksZigzag, "page-breaks-zigzag" ),
-                ( UiText.PageBreaksLine, "page-breaks-line" ),
-                ( UiText.PageBreaksHidden, "page-breaks-hidden" ),
-                ( UiText.CurrentHtml, "current-html" ),
-                ( UiText.EntireEpub, "entire-epub" ),
-                ( UiText.Ruler, "ruler" ),
-                ( UiText.FormattingMarks, "formatting-marks" ),
-                ( UiText.Whitespace, "whitespace" ),
-                ( UiText.DocumentViewPreferences, "document-view-preferences" ),
-                ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
-                ( UiText.ResetPaperAndZoom, "reset-document-view" ) ) ),
-        Group( UiText.Panels, PanelToggleControls() ),
-        Group( UiText.Workspace,
-            Cmd( "tool-docking", UiText.DockTools, "dock" ),
-            Menu( UiText.Layouts,
-                ( UiText.Edit, "layout-edit" ),
-                ( UiText.Compare, "layout-compare" ),
-                ( UiText.PDF3Way, "layout-pdf" ),
-                ( UiText.SaveCurrentLayout, "layout-save" ),
-                ( UiText.ResetCurrentLayout, "layout-reset" ),
-                ( UiText.AutomaticPanelLayout, "auto-panels" ),
-                ( UiText.ResizeSourceColumns, "focus-source-divider" ),
-                ( UiText.BalanceSourceColumns, "balance-source-columns" ) ),
-            Cmd( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" ) ),
-        Group( UiText.Appearance,
-            Menu( UiText.Theme,
-                ( UiText.Light, "theme-light" ),
-                ( UiText.Dark, "theme-dark" ),
-                ( UiText.Graphite, "theme-graphite" ),
-                ( UiText.WarmLight, "theme-warm-light" ),
-                ( UiText.System, "theme-system" ),
-                ( UiText.DarkDocumentPaper, "paper-theme" ) ),
-            Menu( UiText.InterfaceLanguageTitle, ( UiText.System, "interface-language-system" ), ( UiText.EnglishLanguageName, "interface-language-english" ), ( UiText.SerbianLanguageName, "interface-language-serbian" ) ) ) );
 
     private Control BuildStyleGallery() => _ribbon.Gallery;
 
@@ -225,55 +95,33 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private static Control Group( string label, params Control[] controls )
-    {
-        var grid = new Grid
-        {
-            RowDefinitions = StudioLayout.Rows( "Ribbon.GroupRows" )
-        };
-        var commands = Row( controls );
-        commands.Classes.Add( "studio-ribbon-commands" );
-        grid.Children.Add( commands );
-        Place( grid, new TextBlock
-        {
-            Text = label,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Classes = { "studio-muted", "studio-ribbon-group-label" }
-        }, 1 );
-        return new Border
-        {
-            Classes = { "studio-group" },
-            Child = grid
-        };
-    }
-
     private StudioRibbonTab SelectedRibbonTab => SelectedTab( Ribbon, WorkspaceTabs.DefaultRibbon( State.Mode ) );
 
-    private void SelectRibbonTab( StudioRibbonTab tab ) => SelectTab( Ribbon, tab );
-
-    private static TabItem RibbonTab( StudioRibbonTab tab, string name, params Control[] groups )
+    private void SelectRibbonTab( StudioRibbonTab tab )
     {
-        var strip = Row( groups );
-        strip.Classes.Add( "studio-ribbon-groups" );
-        return new TabItem
+        tab = WorkspaceTabs.NormalizeRibbon( tab );
+        var selected = Ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, tab ) );
+        if ( selected is null )
         {
-            Header = name,
-            Tag = tab,
-            Content = new ScrollViewer
-            {
-                HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-                VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                Content = strip
-            }
-        };
+            SelectTab( Ribbon, WorkspaceTabs.DefaultRibbon( State.Mode ) );
+            return;
+        }
+        selected.IsVisible = true;
+        Ribbon.SelectedItem = selected;
     }
 
     private void AttachRibbonActions()
     {
-        Ribbon.SelectionChanged += ( _, _ ) =>
+        Ribbon.SelectionChanged += ( _, e ) =>
         {
+            if ( !ReferenceEquals( e.Source, Ribbon ) )
+                return;
             State.RibbonTab = SelectedRibbonTab;
-            SetRibbonCollapsed( false );
+            FitRibbonHeader();
+            if ( State.RibbonCollapsed && Ribbon.IsKeyboardFocusWithin )
+            {
+                PeekRibbon( true );
+            }
         };
         Ribbon.AddHandler( PointerPressedEvent,
             ( _, e ) =>
@@ -281,9 +129,13 @@ public sealed partial class StudioWindow
             var header = ( e.Source as Visual )?.GetSelfAndVisualAncestors().OfType<TabItem>().FirstOrDefault( t => Ribbon.Items.Contains( t ) );
             if ( header is null )
                 return;
-            SetRibbonCollapsed( e.ClickCount == 2 ? !State.RibbonCollapsed : false );
+            if ( e.ClickCount == 1 && State.RibbonCollapsed )
+            {
+                PeekRibbon( true );
+            }
             if ( e.ClickCount == 2 )
             {
+                SetRibbonCollapsed( !State.RibbonCollapsed );
                 e.Handled = true;
             }
         },
@@ -292,6 +144,12 @@ public sealed partial class StudioWindow
         AddHandler( KeyDownEvent,
             ( _, e ) =>
         {
+            if ( e.Key == Key.Escape && Ribbon.Classes.Contains( "peeking" ) )
+            {
+                PeekRibbon( false );
+                e.Handled = true;
+                return;
+            }
             if ( e.Key != Key.F1 || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
                 return;
             e.Handled = true;
@@ -299,12 +157,31 @@ public sealed partial class StudioWindow
         },
             RoutingStrategies.Tunnel,
             true );
+        AddHandler( PointerPressedEvent,
+            ( _, e ) =>
+        {
+            if ( e.Source is Visual target && !target.GetSelfAndVisualAncestors().Contains( Ribbon ) )
+            {
+                PeekRibbon( false );
+            }
+        },
+            RoutingStrategies.Tunnel,
+            true );
+        Deactivated += ( _, _ ) => PeekRibbon( false );
         SetRibbonCollapsed( State.RibbonCollapsed );
+    }
+
+    private void PeekRibbon( bool open )
+    {
+        Ribbon.Classes.Set( "peeking", open && State.RibbonCollapsed );
+        Grid.SetRowSpan( Ribbon, open && State.RibbonCollapsed ? 2 : 1 );
     }
 
     private void SetRibbonCollapsed( bool collapsed )
     {
         State.RibbonCollapsed = collapsed;
+        PeekRibbon( false );
+        Shell.RowDefinitions[ 0 ].Height = new( StudioLayout.Number( "Ribbon.TabHeight" ) + ( collapsed ? 0 : StudioLayout.Number( "Ribbon.Height" ) ) );
         Ribbon.Classes.Set( "collapsed", collapsed );
         var label = collapsed ? UiText.ExpandRibbon : UiText.CollapseRibbon;
         foreach ( var button in ( Commands.GetValueOrDefault( "collapse-ribbon" ) ?? [] ).OfType<Button>() )

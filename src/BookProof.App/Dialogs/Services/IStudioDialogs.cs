@@ -35,6 +35,12 @@ internal interface IStudioDialogs
 
     Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create );
 
+    Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current );
+
+    Task<string?> ColorAsync( Window owner );
+
+    Task<BookTheme?> DesignDefinitionAsync( Window owner, BookTheme initial, bool create );
+
     Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request );
 
     Task<StyleOptimizationSettings?> StyleOptimizationOptionsAsync( Window owner, bool currentAvailable, bool selectionAvailable );

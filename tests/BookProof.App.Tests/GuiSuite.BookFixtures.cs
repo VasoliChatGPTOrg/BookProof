@@ -63,6 +63,13 @@ internal sealed partial class GuiSuite
         studio.UpdateLayout();
     }
 
+    private static void ClickAt( Window window, Point point )
+    {
+        window.MouseDown( point, MouseButton.Left );
+        window.MouseUp( point, MouseButton.Left );
+        Dispatcher.UIThread.RunJobs();
+    }
+
     /// <summary>Clicks the single button of a command, as a pointer would, and runs the work it queues.</summary>
     private static void ClickCommandButton( StudioWindow studio, string id )
     {

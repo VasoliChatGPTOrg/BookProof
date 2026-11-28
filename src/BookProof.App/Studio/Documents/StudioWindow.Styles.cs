@@ -1,5 +1,6 @@
 using Avalonia.Layout;
 using AngleSharp.Dom;
+using BookProof.App.Shell.Ribbon;
 
 namespace BookProof.App;
 
@@ -33,7 +34,9 @@ public sealed partial class StudioWindow
             Commands.GetValueOrDefault( id )?.Remove( control );
         }
 
+        ClearGalleryPreview();
         _ribbon.ReplaceGallery( StyleGallery( styles ) );
+        RefreshDesignGallery();
     }
 
     private StyleGalleryPresentation StyleGallery( IReadOnlyList<NamedStyle> styles )
@@ -67,6 +70,7 @@ public sealed partial class StudioWindow
             button.Classes.Add( "studio-style-card" );
             button.Classes.Set( "selected", _selectedStyleId == style.Id );
             button.IsEnabled = Mockup || CanApplyNamedStyle();
+            PreviewOn( button, () => PreviewStyle( style ) );
             cards.Children.Add( button );
         }
         var choices = new ComboBox
@@ -94,13 +98,7 @@ public sealed partial class StudioWindow
             Classes = { "studio-style-gallery-actions" },
             Children =
             {
-                new ScrollViewer
-                {
-                    Classes = { "studio-style-gallery-viewport" },
-                    HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden,
-                    VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
-                    Content = cards
-                },
+                RibbonGallery.Create( cards, UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview ),
                 choices
             }
         },
@@ -234,6 +232,8 @@ public sealed partial class StudioWindow
 
             var choice = _inspector.Style;
             var catalog = CurrentStyleCatalog();
+            _homeStyle.IsEnabled = canApply;
+            _homeStyle.ItemsSource = catalog;
             choice.ItemsSource = catalog;
             choice.SelectedItem = null;
             choice.IsEnabled = false;
@@ -297,6 +297,7 @@ public sealed partial class StudioWindow
     private void SelectParagraphStyle( IReadOnlyList<NamedStyle> catalog, string styleId )
     {
         _selectedStyleId = styleId;
+        _homeStyle.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
         var all = _ribbon.CurrentGallery.Choice;
         all.SelectedItem = all.Items.OfType<NamedStyle>().FirstOrDefault( style => style.Id == styleId );
 

@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
             int Region( Visual visual ) => Array.FindIndex( regions, region => ReferenceEquals( visual, region.Root ) || visual.GetVisualAncestors().Contains( region.Root ) );
             IInputElement? Focused() => studio.FocusManager?.GetFocusedElement();
 
-            ( ( TabItem ) studio.Ribbon.SelectedItem! ).Focus( NavigationMethod.Tab );
+            Find<Button>( studio, "StudioApplicationMenu" ).Focus( NavigationMethod.Tab );
             var first = Focused();
             var visited = new List<( int Region, Control Control )>();
             var hidden = new List<string>();

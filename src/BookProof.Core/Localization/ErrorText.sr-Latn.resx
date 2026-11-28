@@ -1190,4 +1190,16 @@ POSLE
   <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
     <value>Fusnota je premeštena iz tekućeg teksta</value>
   </data>
+  <data name="AcademicBookTheme" xml:space="preserve">
+    <value>Akademski</value>
+  </data>
+  <data name="MinimalBookTheme" xml:space="preserve">
+    <value>Svedeni</value>
+  </data>
+  <data name="LiteraryBookTheme" xml:space="preserve">
+    <value>Književni</value>
+  </data>
+  <data name="TechnicalBookTheme" xml:space="preserve">
+    <value>Tehnički</value>
+  </data>
 </root>

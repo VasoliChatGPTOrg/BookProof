@@ -6,26 +6,34 @@ namespace BookProof.Core;
 public static class BookThemes
 {
     public const int MaximumNameLength = 128;
-    private const string ClassicId = "classic";
-    private const string ModernId = "modern";
     private const string UserIdPrefix = "theme-";
+
+    private static readonly Dictionary<string, string> PresetNames = new( StringComparer.Ordinal );
 
     public static ImmutableArray<BookTheme> Presets { get; } =
     [
-        Preset( ClassicId, "Georgia, serif", "#202124", "#314e52" ),
-        Preset( ModernId, "Arial, sans-serif", "#202124", "#145da0" )
+        Preset( "classic", nameof( ErrorText.ClassicBookTheme ), "Georgia, serif", "#202124", "#314e52" ),
+        Preset( "academic", nameof( ErrorText.AcademicBookTheme ), "Cambria, serif", "#292822", "#493952" ),
+        Preset( "modern", nameof( ErrorText.ModernBookTheme ), "Arial, sans-serif", "#202124", "#145da0" ),
+        Preset( "minimal", nameof( ErrorText.MinimalBookTheme ), "Helvetica, sans-serif", "#303030", "#333333" ),
+        Preset( "literary", nameof( ErrorText.LiteraryBookTheme ), "Palatino, serif", "#332b25", "#724735" ),
+        Preset( "technical", nameof( ErrorText.TechnicalBookTheme ), "Consolas, monospace", "#242b32", "#15526c" )
     ];
 
-    public static string DisplayName( BookTheme theme ) => theme.Id switch
-    {
-        ClassicId => ErrorText.ClassicBookTheme,
-        ModernId => ErrorText.ModernBookTheme,
-        _ => theme.Name
-    };
+    public static string DisplayName( BookTheme theme ) => IsPreset( theme )
+        ? ErrorText.Lookup( PresetNames[ theme.Id ], CultureInfo.CurrentUICulture )
+        : theme.Name;
 
     public static bool IsPreset( BookTheme theme ) => Presets.Any( preset => preset.Id == theme.Id );
 
     public static ImmutableArray<BookTheme> Catalog( Book book ) => [ .. Presets, .. BookThemeStore.Read( book ).Themes ];
+
+    public static BookTheme Duplicate( BookTheme theme, string name ) =>
+        Validate( theme with
+        {
+            Id = UserIdPrefix + Guid.NewGuid().ToString( "N" ),
+            Name = name
+        } );
 
     public static BookTheme Capture( Book book, string name ) => Validate( new( UserIdPrefix + Guid.NewGuid().ToString( "N" ), name,
         [ .. BookStyles.OwnedCatalog( book ).Select( NamedStyleSnapshot.Capture ) ] ) );
@@ -95,7 +103,7 @@ public static class BookThemes
         BookStyles.SaveMany( book, styles );
     }
 
-    private static BookTheme Preset( string id, string family, string color, string accent )
+    private static BookTheme Preset( string id, string nameKey, string family, string color, string accent )
     {
         var styles = BookStyles.Defaults.Select( BookStyles.Copy ).ToArray();
         foreach ( var style in styles )
@@ -103,7 +111,8 @@ public static class BookThemes
             style.Properties[ CssProperties.FontFamily ] = family;
             style.Properties[ CssProperties.Color ] = style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? accent : color;
         }
-        var name = ErrorText.Lookup( id == ClassicId ? nameof( ErrorText.ClassicBookTheme ) : nameof( ErrorText.ModernBookTheme ), CultureInfo.InvariantCulture );
+        PresetNames.Add( id, nameKey );
+        var name = ErrorText.Lookup( nameKey, CultureInfo.InvariantCulture );
         return new( id, name, [ .. styles.Select( NamedStyleSnapshot.Capture ) ] );
     }
 }

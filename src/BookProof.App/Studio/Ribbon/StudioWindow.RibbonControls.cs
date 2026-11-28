@@ -1,0 +1,126 @@
+using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
+using BookProof.App.Shell.Ribbon;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private static StackPanel Column( params Control[] controls )
+    {
+        var panel = new StackPanel
+        {
+            Classes = { "studio-ribbon-stack" }
+        };
+        panel.Children.AddRange( controls );
+        return panel;
+    }
+
+    private static RibbonGroup Group( string caption, int priority, params Control[] controls )
+    {
+        var row = Row( controls );
+        row.Classes.Add( "studio-ribbon-commands" );
+        return new( caption, priority, row );
+    }
+
+    private static TabItem RibbonTab( StudioRibbonTab id, string title, params RibbonGroup[] groups )
+    {
+        var strip = new RibbonStrip();
+        strip.Children.AddRange( groups );
+        return new TabItem
+        {
+            Header = title,
+            Tag = id,
+            Content = strip
+        };
+    }
+
+    private Button RibbonSmall( string id, string label, string icon )
+    {
+        var button = Cmd( id, label, icon );
+        button.Classes.Add( "studio-ribbon-small" );
+        return button;
+    }
+
+    private Button RibbonLarge( string id, string label, string icon )
+    {
+        var button = Cmd( id, label );
+        button.Content = Column( Glyph( icon ), Text( label ) );
+        button.Classes.Add( "studio-ribbon-large" );
+        return button;
+    }
+
+    private MenuFlyout RibbonChoices( ( string Label, string Id )[] options )
+    {
+        var menu = new MenuFlyout();
+        foreach ( var ( label, id ) in options )
+        {
+            var item = new MenuItem
+            {
+                Header = label,
+                Tag = id
+            };
+            Track( id, item );
+            menu.Items.Add( item );
+        }
+        menu.Opening += ( _, _ ) =>
+        {
+            foreach ( var item in menu.Items.OfType<MenuItem>() )
+            {
+                item.IsEnabled = CommandUnavailable( ( string ) item.Tag! ) is null;
+            }
+        };
+        return menu;
+    }
+
+    private Button RibbonMenu( string label, string icon, params ( string Label, string Id )[] options )
+    {
+        var button = new Button
+        {
+            Content = Row( Glyph( icon ), ChromeText( label ), Glyph( "chevron-down" ) ),
+            Flyout = RibbonChoices( options ),
+            Classes = { "studio-command", "studio-ribbon-small" }
+        };
+        Describe( button, label );
+        return button;
+    }
+
+    private Control RibbonSplit( string id, string label, string icon, params ( string Label, string Id )[] options )
+    {
+        var split = new SplitButton
+        {
+            Tag = id,
+            Content = Column( Glyph( icon ), Text( label ) ),
+            Flyout = RibbonChoices( options ),
+            Classes = { "studio-ribbon-large" }
+        };
+        Describe( split, label );
+        Track( id, split );
+        split.Click += async ( _, _ ) => await ExecuteAsync( id );
+        return split;
+    }
+
+    private Control WorkspaceOptionsMenu() => Menu( UiText.Layouts,
+        ( UiText.Edit, "layout-edit" ),
+        ( UiText.Compare, "layout-compare" ),
+        ( UiText.PDF3Way, "layout-pdf" ),
+        ( UiText.AutomaticPanelLayout, "auto-panels" ),
+        ( UiText.ResizeSourceColumns, "focus-source-divider" ),
+        ( UiText.BalanceSourceColumns, "balance-source-columns" ),
+        ( UiText.DockTools, "tool-docking" ) );
+
+    private Control PresentationOptionsMenu() => Menu( UiText.Presentation,
+        ( UiText.PageBreaksZigzag, "page-breaks-zigzag" ),
+        ( UiText.PageBreaksLine, "page-breaks-line" ),
+        ( UiText.PageBreaksHidden, "page-breaks-hidden" ),
+        ( UiText.CurrentHtml, "current-html" ),
+        ( UiText.EntireEpub, "entire-epub" ),
+        ( UiText.Ruler, "ruler" ),
+        ( UiText.DarkDocumentPaper, "paper-theme" ),
+        ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
+        ( UiText.DocumentViewPreferences, "document-view-preferences" ),
+        ( UiText.ResetPaperAndZoom, "reset-document-view" ),
+        ( UiText.ContinuousPdfView, "pdf-continuous" ),
+        ( UiText.FitWidth, "pdf-fit" ) );
+}

@@ -6,7 +6,10 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly Flyout _applicationMenu = new() { Placement = PlacementMode.BottomEdgeAlignedLeft };
+    private readonly Flyout _applicationMenu = new()
+    {
+        Placement = PlacementMode.BottomEdgeAlignedLeft
+    };
 
     private Control HeaderQuickAccess()
     {
@@ -15,13 +18,20 @@ public sealed partial class StudioWindow
         var actions = new StackPanel();
         foreach ( var ( id, label ) in new[]
         {
-            ( "new-project", UiText.NewProject ), ( "open-project", UiText.OpenProject ), ( "open-revision", UiText.OpenEpub ),
-            ( "close-project", UiText.CloseProject ), ( "save", UiText.SaveProject ), ( "save-project-as", UiText.SaveProjectAs ),
-            ( "export", UiText.ExportEPUB ), ( "open-original", UiText.OpenOriginalBook ), ( "open-pdf", UiText.OpenOriginalPDF ),
-            ( "project-properties", UiText.ProjectProperties ), ( "revert-project", UiText.RevertProject )
+            ( "new-project", UiText.NewProject ),
+            ( "open-project", UiText.OpenProject ),
+            ( "open-revision", UiText.OpenEpub ),
+            ( "close-project", UiText.CloseProject ),
+            ( "save", UiText.SaveProject ),
+            ( "save-project-as", UiText.SaveProjectAs ),
+            ( "export", UiText.ExportEPUB ),
+            ( "open-original", UiText.OpenOriginalBook ),
+            ( "open-pdf", UiText.OpenOriginalPDF ),
+            ( "project-properties", UiText.ProjectProperties ),
+            ( "revert-project", UiText.RevertProject )
         } )
         {
-            var button = Cmd( id, label, StudioCommandCatalog.Definitions.Single( entry => entry.Id == id ).Icon );
+            var button = Cmd( id, label, StudioCommandCatalog.Definitions.Single( entry => entry.Id == id ).Icon, primary: id == "export" );
             button.HorizontalContentAlignment = HorizontalAlignment.Left;
             button.Click += ( _, _ ) => _applicationMenu.Hide();
             actions.Children.Add( button );
@@ -35,15 +45,20 @@ public sealed partial class StudioWindow
             AddRecentSection( recent, UiText.RecentProjects, entries.Where( item => item.Kind == RecentFileKind.Project ) );
             AddRecentSection( recent, UiText.RecentFiles, entries.Where( item => item.Kind != RecentFileKind.Project ) );
         };
-        _applicationMenu.Content = new ScrollViewer { Content = Row( actions, recent ) };
-        AddHandler( KeyDownEvent, async ( _, e ) =>
+        _applicationMenu.Content = new ScrollViewer
+        {
+            Content = Row( actions, recent )
+        };
+        AddHandler( KeyDownEvent,
+            async ( _, e ) =>
         {
             if ( e.Key == Key.F && e.KeyModifiers == KeyModifiers.Alt )
             {
                 e.Handled = true;
                 await ExecuteAsync( "application-menu" );
             }
-        }, Avalonia.Interactivity.RoutingStrategies.Tunnel );
+        },
+            Avalonia.Interactivity.RoutingStrategies.Tunnel );
         return Row( trigger, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) );
     }
 
@@ -57,7 +72,11 @@ public sealed partial class StudioWindow
         }
         foreach ( var entry in items )
         {
-            var button = new Button { Content = ChromeText( Path.GetFileName( entry.Path ) ), HorizontalContentAlignment = HorizontalAlignment.Left };
+            var button = new Button
+            {
+                Content = ChromeText( Path.GetFileName( entry.Path ) ),
+                HorizontalContentAlignment = HorizontalAlignment.Left
+            };
             Describe( button, entry.Path );
             button.Click += async ( _, _ ) =>
             {
@@ -75,15 +94,18 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "application-menu", () => _applicationMenu.ShowAt( _names.Find<Button>( "StudioApplicationMenu" )! ) );
         _commandRouter.Register( "new-project", ResetProjectAsync );
         _commandRouter.Register( "close-project", ResetProjectAsync, () => HasProject ? null : UiText.NoBookSelected );
-        _commandRouter.Register( "save-project-as", async () =>
+        _commandRouter.Register( "save-project-as",
+            async () =>
         {
             var session = Session;
             if ( await SaveLivePathAsync( FilePatterns.ProjectFileName( session.Project ), FilePatterns.Project ) is { } path && ReplacementSessionCurrent( session ) )
             {
                 await SaveProjectToAsync( path );
             }
-        }, () => FileCommandUnavailable( "save" ) );
-        _commandRouter.Register( "revert-project", async () =>
+        },
+            () => FileCommandUnavailable( "save" ) );
+        _commandRouter.Register( "revert-project",
+            async () =>
         {
             var session = Session;
             var path = _liveProjectPath;
@@ -91,9 +113,11 @@ public sealed partial class StudioWindow
             {
                 await LoadProjectLiveAsync( path );
             }
-        }, () => _liveProjectPath is null ? UiText.NoSavedProject : null );
+        },
+            () => _liveProjectPath is null ? UiText.NoSavedProject : null );
         _commandRouter.Register( "project-properties", () => ShowProjectPropertiesAsync(), () => HasProject ? null : UiText.NoBookSelected );
-        _commandRouter.RegisterPrefix( "recent:", async id =>
+        _commandRouter.RegisterPrefix( "recent:",
+            async id =>
         {
             var entry = _runtime.RecentFiles.Read().FirstOrDefault( item => RecentCommand( item ) == id );
             if ( entry is null )
@@ -125,10 +149,13 @@ public sealed partial class StudioWindow
         var project = Session.Project;
         var fields = new[]
         {
-            ( UiText.Project, _liveProjectPath ), ( UiText.Original, project.Before?.Name ),
-            ( UiText.Revision, project.After?.Name ), ( UiText.PDF, project.PdfName )
+            ( UiText.Project, _liveProjectPath ),
+            ( UiText.Original, project.Before?.Name ),
+            ( UiText.Revision, project.After?.Name ),
+            ( UiText.PDF, project.PdfName )
         };
-        return new RibbonNoticeDialog( UiText.ProjectProperties, string.Join( Environment.NewLine,
-            fields.Where( field => field.Item2 is not null ).Select( field => UiText.Format( UiText.SettingsChoice, field.Item1, field.Item2 ) ) ) ).ShowDialog( this );
+        return new RibbonNoticeDialog( UiText.ProjectProperties,
+            string.Join( Environment.NewLine,
+                fields.Where( field => field.Item2 is not null ).Select( field => UiText.Format( UiText.SettingsChoice, field.Item1, field.Item2 ) ) ) ).ShowDialog( this );
     }
 }

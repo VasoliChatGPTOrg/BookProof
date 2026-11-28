@@ -1190,4 +1190,16 @@ AFTER
   <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
     <value>Footnote moved out of the running text</value>
   </data>
+  <data name="AcademicBookTheme" xml:space="preserve">
+    <value>Academic</value>
+  </data>
+  <data name="MinimalBookTheme" xml:space="preserve">
+    <value>Minimal</value>
+  </data>
+  <data name="LiteraryBookTheme" xml:space="preserve">
+    <value>Literary</value>
+  </data>
+  <data name="TechnicalBookTheme" xml:space="preserve">
+    <value>Technical</value>
+  </data>
 </root>

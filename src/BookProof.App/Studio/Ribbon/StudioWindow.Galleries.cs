@@ -1,0 +1,286 @@
+using Avalonia.Controls.Primitives;
+using Avalonia.Data;
+using Avalonia.Layout;
+using BookProof.App.Shell.Ribbon;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private readonly List<IDisposable> _galleryPreview = [];
+    private Button? _previewOwner;
+    private readonly ComboBox _homeStyle = new()
+    {
+        Classes = { "studio-style-gallery-choice" }
+    };
+    private readonly ComboBox _homeBlock = new()
+    {
+        ItemsSource = HtmlGrammar.StyleBlocks,
+        Classes = { "studio-choice" }
+    };
+    private readonly ContentControl _designGallery = new();
+    private string? _candidateDesign;
+    private Book? _designBook;
+
+    private ComboBox RibbonBlockChoice()
+    {
+        Describe( _homeBlock, UiText.ChangeParagraphTag );
+        _homeBlock.SelectionChanged += ( _, _ ) =>
+        {
+            if ( !_showingParagraphTag && _homeBlock.SelectedItem is string tag )
+            {
+                _homeBlock.AfterDropDownCloses( () => ExecuteAsync( ParagraphTagPrefix + tag ) );
+            }
+        };
+        return _homeBlock;
+    }
+
+    private ComboBox RibbonStyleChoice()
+    {
+        Describe( _homeStyle, UiText.AllParagraphStyles );
+        _homeStyle.SelectionChanged += ( _, _ ) =>
+        {
+            if ( !_rendering && !_updatingStyleControls && _homeStyle.SelectedItem is NamedStyle style )
+            {
+                _homeStyle.AfterDropDownCloses( () => ExecuteAsync( SelectStyleCommand( style.Id ) ) );
+            }
+        };
+        return _homeStyle;
+    }
+
+    private void ClearGalleryPreview()
+    {
+        foreach ( var property in _galleryPreview )
+        {
+            property.Dispose();
+        }
+        _galleryPreview.Clear();
+        _previewOwner = null;
+    }
+
+    private void PreviewOn( Button button, Action show )
+    {
+        void Begin()
+        {
+            ClearGalleryPreview();
+            _previewOwner = button;
+            show();
+        }
+        void End()
+        {
+            if ( _previewOwner == button )
+            {
+                ClearGalleryPreview();
+            }
+        }
+        button.PointerEntered += ( _, _ ) => Begin();
+        button.GotFocus += ( _, _ ) => Begin();
+        button.PointerExited += ( _, _ ) => End();
+        button.LostFocus += ( _, _ ) => End();
+        button.DetachedFromVisualTree += ( _, _ ) => End();
+    }
+
+    private void PreviewValue<T>( AvaloniaObject target, StyledProperty<T> property, T value )
+    {
+        if ( target.SetValue( property, value, BindingPriority.Animation ) is { } lease )
+        {
+            _galleryPreview.Add( lease );
+        }
+    }
+
+    private void PreviewStyle( NamedStyle style )
+    {
+        if ( StyleSelection is not { Side: BookSide.Revision } selection || !Views[ selection.Side ].TryGetDesignBlock( ( selection.Path, selection.Index ), out var block ) )
+            return;
+        if ( EditableDesignParagraph.DisplayOf( block ) is { } display )
+        {
+            PreviewText( display, style.Properties );
+        }
+    }
+
+    private void PreviewText( TextBlock display, IReadOnlyDictionary<string, string> css )
+    {
+        PreviewValue( display, TextBlock.FontFamilyProperty, StylePresentation.Font( css.GetValueOrDefault( CssProperties.FontFamily ) ) );
+        PreviewValue( display, TextBlock.FontSizeProperty, StylePresentation.Length( css.GetValueOrDefault( CssProperties.FontSize ), display.FontSize ) );
+        PreviewValue( display, TextBlock.FontWeightProperty, StylePresentation.Weight( css.GetValueOrDefault( CssProperties.FontWeight ) ) );
+        PreviewValue( display, TextBlock.FontStyleProperty, StylePresentation.Slant( css.GetValueOrDefault( CssProperties.FontStyle ) ) );
+        if ( StylePresentation.Brush( css.GetValueOrDefault( CssProperties.Color ) ) is { } brush )
+        {
+            PreviewValue( display, TextBlock.ForegroundProperty, brush );
+        }
+    }
+
+    private Button GalleryAction( string id, string title, Control? sample, Flyout? flyout = null )
+    {
+        var button = new Button
+        {
+            Tag = id,
+            Content = sample ?? Text( title ),
+            IsEnabled = Mockup || CommandUnavailable( id ) is null,
+            Classes = { "studio-style-card" }
+        };
+        Describe( button, title );
+        button.Click += async ( _, _ ) =>
+        {
+            ClearGalleryPreview();
+            flyout?.Hide();
+            await ExecuteAsync( id );
+        };
+        return button;
+    }
+
+    private Control ExpandedStyles( IReadOnlyList<NamedStyle> styles, Flyout flyout )
+    {
+        var panel = new StackPanel();
+        foreach ( var group in styles.GroupBy( style => style.Tag is null || HtmlGrammar.StyleBlocks.Contains( style.Tag ) ? UiText.Paragraph : UiText.Font ) )
+        {
+            panel.Children.Add( Text( group.Key, "brand" ) );
+            var grid = new WrapPanel
+            {
+                MaxWidth = StudioLayout.Number( "Ribbon.GalleryWidth" )
+            };
+            foreach ( var style in group )
+            {
+                var name = BookStyles.DisplayName( style );
+                var button = GalleryAction( SelectStyleCommand( style.Id ), name, Column( StyleSpecimenText( style ), Text( name ) ), flyout );
+                var menu = new ContextMenu();
+                foreach ( var definition in NamedStyleCommands( style ).Skip( 1 ) )
+                {
+                    var item = new MenuItem
+                    {
+                        Header = definition.Title,
+                        IsEnabled = CommandUnavailable( definition.Id ) is null
+                    };
+                    item.Click += async ( _, _ ) =>
+                    {
+                        flyout.Hide();
+                        await ExecuteAsync( definition.Id );
+                    };
+                    menu.Items.Add( item );
+                }
+                button.ContextMenu = menu;
+                PreviewOn( button, () => PreviewStyle( style ) );
+                grid.Children.Add( button );
+            }
+            panel.Children.Add( grid );
+        }
+        panel.Children.Add( Row( GalleryAction( NewStyleCommand, UiText.NewStyle, null, flyout ), GalleryAction( ModifyStyleCommand, UiText.ManageStyles, null, flyout ),
+            GalleryAction( "clear-formatting", UiText.RibbonClearFormatting, null, flyout ) ) );
+        return new ScrollViewer
+        {
+            Content = panel,
+            MaxHeight = StudioLayout.Number( "Ribbon.GalleryWidth" )
+        };
+    }
+
+    private Control BuildDesignGallery()
+    {
+        RefreshDesignGallery();
+        return _designGallery;
+    }
+
+    private IReadOnlyList<BookTheme> DesignCatalog() => Session.Project.After is { } book ? BookThemes.Catalog( book ) : BookThemes.Presets;
+
+    private void RefreshDesignGallery()
+    {
+        var current = Session.Project.After;
+        if ( !ReferenceEquals( _designBook, current ) )
+        {
+            _candidateDesign = null;
+            _designBook = current;
+        }
+        var themes = DesignCatalog();
+        var cards = Row( [ .. themes.Select( theme => ( Control ) DesignCard( theme ) ) ] );
+        _designGallery.Content = RibbonGallery.Create( cards,
+            UiText.RibbonMoreThemes,
+            flyout =>
+        {
+            var grid = new WrapPanel
+            {
+                MaxWidth = StudioLayout.Number( "Ribbon.GalleryWidth" )
+            };
+            foreach ( var theme in themes )
+            {
+                grid.Children.Add( DesignCard( theme, flyout ) );
+            }
+            return Column( grid, Row( GalleryAction( "new-book-design", UiText.RibbonNewTheme, null, flyout ),
+                GalleryAction( "edit-book-design", UiText.RibbonEditTheme, null, flyout ) ) );
+        },
+            ClearGalleryPreview );
+    }
+
+    private Button DesignCard( BookTheme theme, Flyout? flyout = null )
+    {
+        var name = BookThemes.DisplayName( theme );
+        var button = GalleryAction( "apply-design:" + theme.Id, name, Column( DesignDefinitionDialog.PageSample( theme, true ), Text( name ) ), flyout );
+        button.Classes.Set( "selected", _candidateDesign == theme.Id );
+        PreviewOn( button, () => PreviewDesign( theme ) );
+        return button;
+    }
+
+    private void PreviewDesign( BookTheme theme )
+    {
+        var css = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId )?.Properties;
+        if ( css is null )
+            return;
+        foreach ( var block in Views[ BookSide.Revision ].DesignBlocks.Values )
+        {
+            if ( EditableDesignParagraph.DisplayOf( block ) is { } display )
+            {
+                PreviewText( display, css );
+            }
+        }
+    }
+
+    private static readonly ( string Name, string[] Colors )[] BookPalettes =
+    [
+        ( nameof( UiText.BookPaletteOcean ), [ "#F1F6FA", "#203340", "#245678", "#327C93", "#254EA1" ] ),
+        ( nameof( UiText.BookPaletteForest ), [ "#F5F6EF", "#26352B", "#30583B", "#76874E", "#246461" ] ),
+        ( nameof( UiText.BookPaletteWarm ), [ "#FAF5E9", "#493B2D", "#784F33", "#9F693C", "#805527" ] )
+    ];
+
+    private Control BookColorsGallery()
+    {
+        var list = new StackPanel();
+        var flyout = new Flyout
+        {
+            Content = list
+        };
+        foreach ( var ( key, colors ) in BookPalettes )
+        {
+            var title = UiText.Resources.GetString( key )!;
+            var swatches = Row( [ .. colors.Select( color => ( Control ) new Border
+            {
+                Background = Brush.Parse( color ), Classes = { "studio-palette-sample" }
+            } ) ] );
+            var button = GalleryAction( "book-colors", title, Row( Text( title ), swatches ), flyout );
+            PreviewOn( button,
+                () =>
+            {
+                if ( Views[ BookSide.Revision ].DesignFlow is { } flow )
+                {
+                    PreviewValue( flow, DocumentFlowPanel.PaperProperty, ( IBrush ) Brush.Parse( colors[ 0 ] ) );
+                    foreach ( var block in Views[ BookSide.Revision ].DesignBlocks.Values )
+                    {
+                        if ( EditableDesignParagraph.DisplayOf( block ) is { } text )
+                        {
+                            PreviewValue( text, TextBlock.ForegroundProperty, ( IBrush ) Brush.Parse( colors[ 1 ] ) );
+                        }
+                    }
+                }
+            } );
+            list.Children.Add( button );
+        }
+        list.Children.Add( GalleryAction( "custom-book-colors", UiText.RibbonCustomizeColors, null, flyout ) );
+        list.Children.Add( GalleryAction( "use-design-colors", UiText.RibbonUseDesignColors, null, flyout ) );
+        flyout.Opening += ( _, _ ) =>
+        {
+            foreach ( var button in list.Children.OfType<Button>() )
+            {
+                button.IsEnabled = CommandUnavailable( ( string ) button.Tag! ) is null;
+            }
+        };
+        flyout.Closed += ( _, _ ) => ClearGalleryPreview();
+        return GalleryTrigger( UiText.RibbonColors, "text-color", flyout );
+    }
+}

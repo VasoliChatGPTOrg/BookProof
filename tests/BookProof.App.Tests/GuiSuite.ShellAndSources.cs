@@ -151,7 +151,7 @@ internal sealed partial class GuiSuite
                     Check( studio.ProjectLabel.Text == title && studio.ProjectLabel.Bounds.Width > 20 && studio.ProjectLabel.Bounds.Width < studio.Bounds.Width - 450 && Bounds( studio.ProjectLabel ).Right <= Bounds( studio.SaveLabel ).X + .1 && Bounds( studio.SaveLabel ).Right <= Bounds( search ).X + .1 && Bounds( search ).Right <= studio.Bounds.Width,
                         $"Title/search overlap at {theme} {width}" );
                     Check( ToolTip.GetTip( studio.ProjectLabel ) as string == title && Avalonia.Automation.AutomationProperties.GetName( studio.ProjectLabel ) == title );
-                    var ribbonTabs = studio.Ribbon.Items.OfType<TabItem>().Select( Bounds ).ToArray();
+                    var ribbonTabs = studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( Bounds ).ToArray();
                     Check( ribbonTabs.All( header => header.Y < Bounds( search ).Bottom && header.Bottom > Bounds( search ).Y ) && ribbonTabs.Max( header => header.Right ) <= Bounds( studio.ProjectLabel ).X + .1,
                         $"The ribbon tabs left the title and search row at {theme} {width}" );
                     Check( !studio.LeftHost.IsVisible || Math.Abs( Bounds( studio.LeftHost ).Y - Bounds( studio.DocumentTabs ).Y ) < 1,
@@ -247,13 +247,12 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var header = ( TabItem ) studio.Ribbon.SelectedItem!;
             var point = header.TranslatePoint( new Point( header.Bounds.Width / 2, 16 ), studio )!.Value;
-            studio.MouseDown( point, MouseButton.Left );
-            studio.MouseUp( point, MouseButton.Left );
-            Dispatcher.UIThread.RunJobs();
-            Check( !studio.State.RibbonCollapsed, "Clicking the already selected header did not expand the ribbon" );
+            ClickAt( studio, point );
+            Check( studio.State.RibbonCollapsed && studio.Ribbon.Classes.Contains( "peeking" ), "Selecting a collapsed tab did not open its temporary overlay" );
+            KeyStroke( studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            Check( studio.State.RibbonCollapsed && !studio.Ribbon.Classes.Contains( "peeking" ) );
             Check( ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && editor.SelectionLength == 5 && editor.CaretOffset == 15 );
             Check( buffer.Modified && buffer.Draft.Contains( "Pending ribbon edit" ) && buffer.Revision == revision && studio.State.ActivePath == location && studio.Ribbon.SelectedIndex == tab );
-            Execute( studio, "collapse-ribbon" );
             studio.Commands[ "collapse-ribbon" ].OfType<Button>().Single( b => b.Classes.Contains( "studio-ribbon-toggle" ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Check( !studio.State.RibbonCollapsed );
@@ -529,9 +528,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var zoom = studio.Commands[ "pdf-zoom-in" ].OfType<Button>().Single();
             var point = zoom.TranslatePoint( new Point( 10, 10 ), studio )!.Value;
-            studio.MouseDown( point, MouseButton.Left );
-            studio.MouseUp( point, MouseButton.Left );
-            Dispatcher.UIThread.RunJobs();
+            ClickAt( studio, point );
             Check( studio.State.PdfFocused && studio.DocumentStatus.Text!.Contains( "PDF · source.pdf · Read-only · PDF page" ) );
             Check( studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );

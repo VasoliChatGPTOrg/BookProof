@@ -1,3 +1,5 @@
+using Avalonia.VisualTree;
+
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
@@ -24,7 +26,10 @@ public sealed partial class StudioWindow
     {
         Button[] buttons = [ .. ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<Button>().Where( button => button.ContextMenu is not null ) ];
         var button = buttons.FirstOrDefault( candidate => candidate.IsFocused || candidate.IsPointerOver ) ?? buttons.FirstOrDefault( candidate => candidate.IsEffectivelyVisible ) ?? buttons.FirstOrDefault();
-        button?.ContextMenu!.Open( button );
+        if ( button?.ContextMenu is { } menu )
+        {
+            menu.Open( button.IsEffectivelyVisible && button.GetVisualRoot() is not null ? button : _names.Find<Button>( "StudioApplicationMenu" )! );
+        }
     }
 
     /// <summary>The header's settings button, whose menu holds the appearance, interface language and view preferences.</summary>

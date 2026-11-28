@@ -46,9 +46,8 @@ internal sealed partial class GuiSuite
             var homeControls = home.GetLogicalDescendants().OfType<Control>().ToArray();
             Check( homeControls.All( control => control.Name != "StudioStyleGallery"
                 && !Equals( control.Tag, "find" ) && !Equals( control.Tag, "focus-find" ) ), "Home retained the full gallery or duplicate document Find action" );
-            var paste = homeControls.OfType<Button>().Single( button => Equals( button.Tag, "paste" ) );
-            var clipboard = paste.GetVisualAncestors().OfType<Border>().First( border => border.Classes.Contains( "studio-group" ) );
-            Check( clipboard.Bounds.Width > 0 && clipboard.Bounds.Width < paste.Bounds.Width * 3, "Clipboard retained three equally wide primary controls" );
+            var paste = homeControls.OfType<SplitButton>().Single( button => Equals( button.Tag, "paste" ) );
+            Check( paste.Flyout is MenuFlyout { Items.Count: 3 }, "Paste lost its independently accessible options" );
             foreach ( var id in new[] { "cut", "copy" } )
             {
                 var action = homeControls.OfType<Button>().Single( button => Equals( button.Tag, id ) );

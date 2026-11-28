@@ -1,0 +1,54 @@
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private BookTheme CurrentBookDesign()
+    {
+        var themes = DesignCatalog();
+        return themes.FirstOrDefault( item => item.Id == _candidateDesign ) ?? themes[ 0 ];
+    }
+
+    private void RegisterBookDesignCommands()
+    {
+        _commandRouter.RegisterPrefix( "apply-design:", id => ChangeDesignAsync( id[ "apply-design:".Length .. ], BookThemeOperation.Apply ), RevisionUnavailable );
+        _commandRouter.Register( "apply-book-design", () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Apply ), RevisionUnavailable );
+        _commandRouter.Register( "delete-book-design",
+            () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Delete ),
+            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
+        _commandRouter.Register( [ "new-book-design", "edit-book-design", "duplicate-book-design" ], EditDesignDefinitionAsync, _ => RevisionUnavailable() );
+        _commandRouter.Register( "preview-book-design",
+            async () =>
+        {
+            var design = CurrentBookDesign();
+            var dialog = new RibbonNoticeDialog( UiText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) );
+            await dialog.ShowDialog( this );
+        },
+            RevisionUnavailable );
+    }
+
+    private async Task ChangeDesignAsync( string id, BookThemeOperation operation )
+    {
+        var context = CaptureStyleManagement();
+        var definition = DesignCatalog().FirstOrDefault( theme => theme.Id == id );
+        if ( definition is null )
+            return;
+        await Session.ChangeBookThemeAsync( new( operation, definition ) );
+        _candidateDesign = operation == BookThemeOperation.Delete ? null : id;
+        await CompleteStyleManagementAsync( context, operation == BookThemeOperation.Delete ? UiText.BookThemeDeleted : UiText.BookThemeApplied );
+    }
+
+    private async Task EditDesignDefinitionAsync( string command )
+    {
+        var context = CaptureStyleManagement();
+        var selected = CurrentBookDesign();
+        var create = command == "new-book-design" || command == "duplicate-book-design" || BookThemes.IsPreset( selected );
+        var initial = command == "new-book-design" ? BookThemes.Capture( context.Book, UiText.NewBookTheme )
+            : create ? BookThemes.Duplicate( selected, UiText.Format( UiText.NamedStyleCopy, BookThemes.DisplayName( selected ) ) ) : selected;
+        var result = await Dialogs.DesignDefinitionAsync( this, initial, create );
+        if ( result is null || !StyleManagementCurrent( context ) )
+            return;
+        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, result ) );
+        _candidateDesign = result.Id;
+        await CompleteStyleManagementAsync( context, UiText.BookThemeSaved );
+    }
+}

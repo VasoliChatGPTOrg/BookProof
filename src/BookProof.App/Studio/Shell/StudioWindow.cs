@@ -114,6 +114,7 @@ public sealed partial class StudioWindow : Window
         MinWidth = Options.Window.MinimumWidth;
         MinHeight = Options.Window.MinimumHeight;
         Classes.Add( "studio" );
+        ConfigureRibbonTitleBar();
         _navigation = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
         _document = new( _names );
         _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, StyleGallery( BookStyles.Defaults ) );
