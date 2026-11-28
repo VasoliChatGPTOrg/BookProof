@@ -468,7 +468,7 @@ internal sealed partial class GuiSuite
             var original = studio.Session.Project.Before!.GetDocumentSource( "original.html" );
             Execute( studio, "mode-edit" );
             studio.UpdateLayout();
-            Check( studio.Ribbon.SelectedIndex == 1 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
+            Check( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.Home } && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
             Check( !Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex != 0 );
             Check( studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( t => t.Inlines ?? [] ).OfType<Run>().All( r => r.Background is null ),
                 "Compare decoration leaked into Edit mode" );
@@ -476,7 +476,7 @@ internal sealed partial class GuiSuite
             var statusBar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( "studio-status" ) );
             foreach ( var id in new[] { "view-code", "view-split", "view-design" } )
             {
-                var button = studio.Commands[ id ].OfType<Button>().Single();
+                var button = StatusViewButton( studio, id );
                 var y = button.TranslatePoint( default, studio )!.Value.Y;
                 Check( button.GetVisualAncestors().Contains( statusBar ) && y >= documentBottom && button.Bounds.Height <= 24, "Editor switch left the discreet global status bar" );
             }
@@ -508,7 +508,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "original.html" );
             Check( studio.DocumentStatus.Text!.Contains( "Original · original.html · Read-only" ) && ToolTip.GetTip( studio.DocumentStatus )?.ToString() == studio.DocumentStatus.Text );
             var statusBar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( "studio-status" ) );
-            Control[] documentContext = [ studio.DocumentStatus, studio.SourcePositionStatus, .. studio.Commands[ "view-code" ], .. studio.Commands[ "view-design" ] ];
+            Control[] documentContext = [ studio.DocumentStatus, studio.SourcePositionStatus, StatusViewButton( studio, "view-code" ), StatusViewButton( studio, "view-design" ) ];
             Check( documentContext.All( control => control.GetVisualAncestors().Contains( statusBar ) ) && ( ( Grid ) studio.DocumentHost.Content! ).RowDefinitions.Count == 4,
                 "The document footer kept its own row instead of joining the global status bar" );
             Check( buffer.Modified && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml" );

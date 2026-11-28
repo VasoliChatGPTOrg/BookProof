@@ -23,6 +23,8 @@ try
         return 0;
     }
     using var suite = new GuiSuite( root, temp );
+    if ( args.Length == 2 && args[ 0 ] == "--capture-ribbon" )
+        return suite.RenderRibbonCaptures( args[ 1 ] );
     return suite.Run();
 }
 finally

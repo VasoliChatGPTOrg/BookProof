@@ -1361,8 +1361,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewActions.cs",
-    "tokens": 56,
-    "code": ") , L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var list = Find < ListBox > ( studio , L ) ;"
+    "tokens": 53,
+    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewActions.cs",

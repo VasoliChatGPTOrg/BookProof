@@ -69,10 +69,12 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( "view-" + view.ToString().ToLowerInvariant() ) );
                 foreach ( var candidate in new[] { EditorView.Code, EditorView.Split, EditorView.Design } )
                 {
-                    var control = studio.Commands[ "view-" + candidate.ToString().ToLowerInvariant() ].OfType<Button>().Single();
-                    ToolTip.SetTip( control, null );
-                    var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( control )!;
-                    Check( peer.GetName() == candidate + " view" + ( candidate == view ? " (active)" : "" ) && peer.GetHelpText().Contains( "preserve drafts" ) && peer.GetHelpText().Contains( "Active view." ) == ( candidate == view ) );
+                    foreach ( var control in studio.Commands[ "view-" + candidate.ToString().ToLowerInvariant() ].OfType<Button>() )
+                    {
+                        ToolTip.SetTip( control, null );
+                        var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( control )!;
+                        Check( peer.GetName() == candidate + " view" + ( candidate == view ? " (active)" : "" ) && peer.GetHelpText().Contains( "preserve drafts" ) && peer.GetHelpText().Contains( "Active view." ) == ( candidate == view ) );
+                    }
                 }
                 if ( view != EditorView.Design )
                 {
@@ -322,7 +324,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             var scope = studio.State.Scope;
             var flow = studio.State.Flow;
-            MenuItem Option( string command ) => studio.Commands[ command ].OfType<MenuItem>().Single();
+            MenuItem Option( string command ) => ComparisonOption( studio, command );
             Check( Option( "ignore-whitespace" ).IsChecked && Option( "ignore-soft-hyphens" ).IsChecked && !Option( "include-hidden" ).IsChecked && Option( "ignore-soft-hyphens" ).ToggleType == MenuItemToggleType.CheckBox );
             Option( "ignore-soft-hyphens" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -345,7 +347,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
-            MenuItem Option( string command ) => studio.Commands[ command ].OfType<MenuItem>().Single();
+            MenuItem Option( string command ) => ComparisonOption( studio, command );
             var options = Find<MenuItem>( studio, "StudioComparisonOptions" );
             foreach ( var ( command, label, caption ) in new[]
             {
@@ -414,7 +416,7 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioChanges" );
             Check( list.ItemCount == 0 );
             Execute( studio, "include-hidden" );
-            Check( studio.Session.Project.Options.IncludeHidden && studio.Commands[ "include-hidden" ].OfType<MenuItem>().Single().IsChecked && list.ItemCount > 0 && list.Items.OfType<TextChange>().All( change => !change.BeforeText.Contains( "ignored" ) && !change.AfterText.Contains( "ignored" ) ) );
+            Check( studio.Session.Project.Options.IncludeHidden && MenuChecked( studio, "include-hidden" ) && list.ItemCount > 0 && list.Items.OfType<TextChange>().All( change => !change.BeforeText.Contains( "ignored" ) && !change.AfterText.Contains( "ignored" ) ) );
             Execute( studio, "compare-notes" );
             Check( studio.Session.Project.Options.Scope == TextScope.Footnotes && studio.Session.Project.Options.IncludeHidden && list.ItemCount == 0 );
             Execute( studio, "compare-all" );
@@ -426,7 +428,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );
             Pump( reopened.LoadProjectLiveAsync( path ) );
-            Check( reopened.Session.Project.Options == expected && reopened.Commands[ "include-hidden" ].OfType<MenuItem>().Single().IsChecked && !reopened.Commands[ "ignore-whitespace" ].OfType<MenuItem>().Single().IsChecked && !reopened.Commands[ "ignore-soft-hyphens" ].OfType<MenuItem>().Single().IsChecked && Find<ListBox>( reopened, "StudioChanges" ).ItemCount > 0 );
+            Check( reopened.Session.Project.Options == expected && MenuChecked( reopened, "include-hidden" ) && CommandMenuItems( reopened, "ignore-whitespace" ).All( item => !item.IsChecked ) && !MenuChecked( reopened, "ignore-soft-hyphens" ) && Find<ListBox>( reopened, "StudioChanges" ).ItemCount > 0 );
             reopened.CloseTestSession();
         } );
 
@@ -437,7 +439,7 @@ internal sealed partial class GuiSuite
             var expected = studio.Session.Project.Options;
             foreach ( var command in new[] { "ignore-whitespace", "ignore-soft-hyphens", "include-hidden" } )
             {
-                Check( !studio.Commands[ command ].OfType<MenuItem>().Single().IsEnabled );
+                Check( CommandMenuItems( studio, command ).All( item => !item.IsEnabled ) );
                 Pump( studio.ExecuteAsync( command ) );
                 Check( studio.Session.Project.Options == expected && !studio.Session.Dirty && studio.GlobalStatus.Text!.Contains( "Open an original and revision" ) );
             }

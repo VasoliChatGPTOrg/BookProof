@@ -3,12 +3,15 @@ using Avalonia.Media.Imaging;
 
 internal sealed partial class GuiSuite
 {
-    private void CaptureRibbonSurfaces()
+    internal int RenderRibbonCaptures( string output )
     {
-        var output = Environment.GetEnvironmentVariable( "BOOKPROOF_RIBBON_CAPTURE_DIR" );
-        if ( string.IsNullOrEmpty( output ) )
-            return;
         Directory.CreateDirectory( output );
+        CaptureRibbonSurfaces( output );
+        return failed == 0 ? 0 : 1;
+    }
+
+    private void CaptureRibbonSurfaces( string? output = null )
+    {
         Test( "The live StudioWindow renders the ribbon, galleries, appearance and definition editors",
             () =>
         {
@@ -21,6 +24,8 @@ internal sealed partial class GuiSuite
             {
                 Dispatcher.UIThread.RunJobs();
                 surface.UpdateLayout();
+                if ( output is null )
+                    return;
                 using var bitmap = surface.CaptureRenderedFrame() ?? throw new InvalidOperationException( "No rendered frame for " + name );
                 bitmap.Save( Path.Combine( output, name + ".png" ), PngBitmapEncoderOptions.Default );
             }
@@ -35,10 +40,10 @@ internal sealed partial class GuiSuite
                 }
             }
 
-            void OpenGallery( StudioRibbonTab tab, string title, string name )
+            void OpenGallery( StudioRibbonTab tab, string groupName, string title, string name )
             {
-                SelectRibbonPage( studio, tab );
-                var trigger = studio.Ribbon.GetVisualDescendants().OfType<Button>()
+                var group = OpenRibbonGroup( SelectRibbonPage( studio, tab ), groupName );
+                var trigger = group.GetVisualDescendants().OfType<Button>()
                     .First( button => AutomationProperties.GetName( button ) == title && button.Flyout is Flyout );
                 var menu = ( Flyout ) trigger.Flyout!;
                 menu.ShowAt( trigger );
@@ -64,10 +69,10 @@ internal sealed partial class GuiSuite
             var save = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
             FlyoutFrame( save, "application-menu" );
             KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
-            OpenGallery( StudioRibbonTab.Styles, UiText.RibbonMoreStyles, "styles-expanded" );
-            OpenGallery( StudioRibbonTab.Design, UiText.RibbonMoreThemes, "design-expanded" );
-            OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, "book-colors" );
-            OpenGallery( StudioRibbonTab.View, UiText.ApplicationTheme, "appearance" );
+            OpenGallery( StudioRibbonTab.Styles, UiText.RibbonStyleGallery, UiText.RibbonMoreStyles, "styles-expanded" );
+            OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, UiText.RibbonMoreThemes, "design-expanded" );
+            OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, UiText.RibbonColors, "book-colors" );
+            OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
             DialogFrame( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ), "style-editor" );
             DialogFrame( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ), "design-editor" );
             DialogFrame( new ReadingSettingsDialog( new() ), "reading-settings" );

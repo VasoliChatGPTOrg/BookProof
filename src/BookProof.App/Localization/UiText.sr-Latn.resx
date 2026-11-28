@@ -6117,7 +6117,7 @@ Revizija: {1}</value>
   <data name="BookPaletteOffice" xml:space="preserve">
     <value>Kancelarijska</value>
   </data>
-  <data name="BookPaletteClassicink" xml:space="preserve">
+  <data name="BookPaletteClassicInk" xml:space="preserve">
     <value>Klasično mastilo</value>
   </data>
   <data name="BookPaletteSlate" xml:space="preserve">

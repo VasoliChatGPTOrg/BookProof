@@ -122,6 +122,8 @@ public sealed partial class StudioWindow
         {
             foreach ( var item in CommandMenuItems( id ) )
             {
+                item.ToggleType = MenuItemToggleType.CheckBox;
+                Explain( item, ComparisonToggleText( id ).Help );
                 item.IsChecked = ComparisonToggleValue( options, id );
                 item.IsEnabled = CommandUnavailable( id ) is null;
             }

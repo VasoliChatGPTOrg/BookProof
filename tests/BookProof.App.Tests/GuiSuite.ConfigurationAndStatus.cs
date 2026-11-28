@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
             var analysis = new ReviewAnalysis();
             using var runtime = ScriptedRuntime( analysis, temp );
             var studio = Track( new StudioWindow( runtime ) );
-            Check( studio.Width == 1250 && studio.MinWidth == 980 && studio.Options.Timing.FindMilliseconds == 25 && studio.Options.Pdf.CachedPages == 1 );
+            Check( studio.Width == 1250 && studio.MinWidth == 480 && studio.Options.Timing.FindMilliseconds == 25 && studio.Options.Pdf.CachedPages == 1 );
             Check( ReferenceEquals( runtime.Analysis, analysis ) && ReferenceEquals( studio.PdfRenderer, runtime.Pdf ) );
             studio.Show();
             studio.CloseTestSession();

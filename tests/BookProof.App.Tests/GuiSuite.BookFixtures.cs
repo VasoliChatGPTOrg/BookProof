@@ -12,6 +12,24 @@ internal sealed partial class GuiSuite
         return tab;
     }
 
+    private static MenuItem ComparisonOption( StudioWindow studio, string command ) => Find<MenuItem>( studio, "StudioComparisonOptions" ).Items.OfType<MenuItem>().Single( item => Equals( item.Tag, command ) );
+
+    private static Button StatusViewButton( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<Button>()
+        .Single( button => button.Classes.Contains( "studio-editor-mode" ) );
+
+    private static Control OpenRibbonGroup( TabItem tab, string caption )
+    {
+        var strip = ( BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
+        var group = strip.Children.OfType<BookProof.App.Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
+        if ( group.Child is Button { Flyout: Flyout menu } trigger )
+        {
+            menu.ShowAt( trigger );
+            Dispatcher.UIThread.RunJobs();
+            return ( Control ) menu.Content!;
+        }
+        return group.Child!;
+    }
+
     private static ComboBox StyleGalleryChoice( StudioWindow studio ) =>
         Find<ContentControl>( studio, "StudioStyleGallery" )
             .GetVisualDescendants()

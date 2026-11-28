@@ -514,8 +514,9 @@ internal sealed partial class GuiSuite
             dialog.Close();
             var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.DialogAnswers.Style = _ => Task.FromResult( chosen );
-            SelectRibbonPage( studio, StudioRibbonTab.Styles );
-            studio.Commands[ "modify-style" ].OfType<MenuItem>().Single().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            var definitions = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Styles ), UiText.RibbonDefinitions );
+            var modify = definitions.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "modify-style" ) );
+            modify.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Pump( studio.CommandTask );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( s => s.Id == "body" ).Properties[ "font-size" ] == "18pt" );

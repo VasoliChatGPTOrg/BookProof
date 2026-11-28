@@ -100,6 +100,17 @@ internal sealed class BookPaneViews
         .SelectMany( entry => entry.Value.Blocks.Select( block => ( ( entry.Key, block.Key ),
             block.Value is DeferredDesignParagraph { Child: { } child } ? child : block.Value ) ) );
 
+    internal IEnumerable<( AngleSharp.Dom.IElement Element, SelectableTextBlock Display )> VisibleDesignText()
+    {
+        foreach ( var ( key, block ) in DesignBlocks )
+        {
+            if ( EditableDesignParagraph.DisplayOf( block ) is { } display )
+            {
+                yield return ( _currentDesign[ key.Path ].Model.Blocks[ key.Index ], display );
+            }
+        }
+    }
+
     private readonly Dictionary<SourceBuffer, ( int Revision, DesignDocument Model )> _sourceModels = [];
     private readonly List<Action> _cleanup = [];
     internal ScrollViewer? CodeScroll;

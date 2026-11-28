@@ -92,7 +92,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             var line = StudioControls.Text( text );
             line.FontFamily = StylePresentation.Font( properties.GetValueOrDefault( CssProperties.FontFamily ) );
             line.FontSize = StylePresentation.Length( properties.GetValueOrDefault( CssProperties.FontSize ), 14 );
-            line.FontWeight = tag == HtmlTags.Heading1 ? FontWeight.Bold : StylePresentation.Weight( properties.GetValueOrDefault( CssProperties.FontWeight ) );
+            line.FontWeight = StylePresentation.Weight( properties.GetValueOrDefault( CssProperties.FontWeight ) );
             line.FontStyle = tag == HtmlTags.Blockquote ? FontStyle.Italic : StylePresentation.Slant( properties.GetValueOrDefault( CssProperties.FontStyle ) );
             line.Foreground = StylePresentation.Brush( properties.GetValueOrDefault( CssProperties.Color ) ) ?? Brushes.Black;
             line.LineHeight = StylePresentation.LineHeight( properties.GetValueOrDefault( CssProperties.LineHeight ), line.FontSize );
@@ -104,7 +104,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         var paper = new Border
         {
             Child = page,
-            Background = Brushes.White,
+            Background = StylePresentation.Brush( body.Properties.GetValueOrDefault( CssProperties.BackgroundColor ) ) ?? Brushes.White,
             Classes = { "studio-design-paper" }
         };
         return small ? new Viewbox

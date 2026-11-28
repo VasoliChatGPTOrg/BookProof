@@ -8,20 +8,22 @@ public static class BookThemes
     public const int MaximumNameLength = 128;
     private const string UserIdPrefix = "theme-";
 
-    private static readonly Dictionary<string, string> PresetNames = new( StringComparer.Ordinal );
+    private sealed record DesignPreset( string Id, string NameKey, string Family, string Paper, string Ink, string HeadingWeight, string Leading );
 
-    public static ImmutableArray<BookTheme> Presets { get; } =
+    private static readonly DesignPreset[] Definitions =
     [
-        Preset( "classic", nameof( ErrorText.ClassicBookTheme ), "Georgia, serif", "#202124", "#314e52" ),
-        Preset( "academic", nameof( ErrorText.AcademicBookTheme ), "Cambria, serif", "#292822", "#493952" ),
-        Preset( "modern", nameof( ErrorText.ModernBookTheme ), "Arial, sans-serif", "#202124", "#145da0" ),
-        Preset( "minimal", nameof( ErrorText.MinimalBookTheme ), "Helvetica, sans-serif", "#303030", "#333333" ),
-        Preset( "literary", nameof( ErrorText.LiteraryBookTheme ), "Palatino, serif", "#332b25", "#724735" ),
-        Preset( "technical", nameof( ErrorText.TechnicalBookTheme ), "Consolas, monospace", "#242b32", "#15526c" )
+        new( "classic", nameof( ErrorText.ClassicBookTheme ), "Georgia, serif", "#eee3cd", "#514639", "700", "1.6" ),
+        new( "academic", nameof( ErrorText.AcademicBookTheme ), "Times New Roman, serif", "#ffffff", "#242424", "700", "1.7" ),
+        new( "modern", nameof( ErrorText.ModernBookTheme ), "Arial, sans-serif", "#edf3f8", "#25364a", "700", "1.65" ),
+        new( "minimal", nameof( ErrorText.MinimalBookTheme ), "Arial, sans-serif", "#ffffff", "#222222", "400", "1.55" ),
+        new( "literary", nameof( ErrorText.LiteraryBookTheme ), "Georgia, serif", "#f5ead8", "#48392e", "400", "1.85" ),
+        new( "technical", nameof( ErrorText.TechnicalBookTheme ), "Arial, sans-serif", "#f4f6fa", "#273b4d", "700", "1.45" )
     ];
 
-    public static string DisplayName( BookTheme theme ) => IsPreset( theme )
-        ? ErrorText.Lookup( PresetNames[ theme.Id ], CultureInfo.CurrentUICulture )
+    public static ImmutableArray<BookTheme> Presets { get; } = [ .. Definitions.Select( Preset ) ];
+
+    public static string DisplayName( BookTheme theme ) => Definitions.FirstOrDefault( definition => definition.Id == theme.Id ) is { } preset
+        ? ErrorText.Lookup( preset.NameKey, CultureInfo.CurrentUICulture )
         : theme.Name;
 
     public static bool IsPreset( BookTheme theme ) => Presets.Any( preset => preset.Id == theme.Id );
@@ -103,16 +105,23 @@ public static class BookThemes
         BookStyles.SaveMany( book, styles );
     }
 
-    private static BookTheme Preset( string id, string nameKey, string family, string color, string accent )
+    private static BookTheme Preset( DesignPreset design )
     {
         var styles = BookStyles.Defaults.Select( BookStyles.Copy ).ToArray();
         foreach ( var style in styles )
         {
-            style.Properties[ CssProperties.FontFamily ] = family;
-            style.Properties[ CssProperties.Color ] = style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? accent : color;
+            style.Properties[ CssProperties.FontFamily ] = design.Family;
+            style.Properties[ CssProperties.Color ] = design.Ink;
+            style.Properties[ CssProperties.LineHeight ] = design.Leading;
+            if ( style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) )
+            {
+                style.Properties[ CssProperties.FontWeight ] = design.HeadingWeight;
+            }
+            if ( style.Id == BookStyles.BodyId )
+            {
+                style.Properties[ CssProperties.BackgroundColor ] = design.Paper;
+            }
         }
-        PresetNames.Add( id, nameKey );
-        var name = ErrorText.Lookup( nameKey, CultureInfo.InvariantCulture );
-        return new( id, name, [ .. styles.Select( NamedStyleSnapshot.Capture ) ] );
+        return new( design.Id, ErrorText.Lookup( design.NameKey, CultureInfo.InvariantCulture ), [ .. styles.Select( NamedStyleSnapshot.Capture ) ] );
     }
 }

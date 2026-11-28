@@ -48,6 +48,10 @@ public sealed partial class StudioWindow
         var button = Cmd( id, label );
         button.Content = Column( Glyph( icon ), Text( label ) );
         button.Classes.Add( "studio-ribbon-large" );
+        if ( id == "accept" )
+        {
+            Explain( button, UiText.AcceptKeepsTheRevision );
+        }
         return button;
     }
 

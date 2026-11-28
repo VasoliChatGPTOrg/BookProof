@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         ( PdfAlignmentPane, "page-anchor" ) ];
 
     /// <summary>One icon per panel: it shows a hidden panel and hides a visible one, and its marked state follows the panel.</summary>
-    private StackPanel PanelToggleControls() => Row( [ .. ToggledPanels.Select( panel => ( Control ) IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ] );
+    private StackPanel PanelToggleControls() => Row( [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( panel => ( Control ) IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ] );
 
     private void RegisterPanelToggleCommands() => _commandRouter.RegisterPrefix( TogglePanelPrefix,
         id => TogglePanelAsync( id[ TogglePanelPrefix.Length .. ] ),

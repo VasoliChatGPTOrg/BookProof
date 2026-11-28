@@ -245,22 +245,24 @@ public sealed partial class StudioWindow
 
     private void PreviewDesign( BookTheme theme )
     {
-        var css = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId )?.Properties;
-        if ( css is null )
-            return;
-        foreach ( var ( _, block ) in Views[ BookSide.Revision ].DesignBlocks )
+        var body = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId ) ?? theme.Styles[ 0 ];
+        var pane = Views[ BookSide.Revision ];
+        if ( pane.DesignFlow is { } flow && StylePresentation.Brush( body.Properties.GetValueOrDefault( CssProperties.BackgroundColor ) ) is { } paper )
         {
-            if ( EditableDesignParagraph.DisplayOf( block ) is { } display )
-            {
-                PreviewText( display, css );
-            }
+            PreviewValue( flow, DocumentFlowPanel.PaperProperty, paper );
+        }
+        foreach ( var ( element, display ) in pane.VisibleDesignText() )
+        {
+            var definition = theme.Styles.FirstOrDefault( style => element.ClassList.Contains( style.ClassName ) )
+                ?? theme.Styles.FirstOrDefault( style => style.Tag == element.LocalName ) ?? body;
+            PreviewText( display, definition.Properties );
         }
     }
 
     private static readonly ( string Name, string[] Colors )[] BookPalettes =
     [
         ( nameof( UiText.BookPaletteOffice ), [ "#ffffff", "#242a31", "#234e78", "#147c91", "#255da5" ] ),
-        ( nameof( UiText.BookPaletteClassicink ), [ "#faf5e8", "#3c3028", "#654535", "#9a613e", "#81542f" ] ),
+        ( nameof( UiText.BookPaletteClassicInk ), [ "#faf5e8", "#3c3028", "#654535", "#9a613e", "#81542f" ] ),
         ( nameof( UiText.BookPaletteSlate ), [ "#f3f5f8", "#263340", "#344e69", "#567b98", "#265c92" ] ),
         ( nameof( UiText.BookPaletteForest ), [ "#f7faf5", "#273a2c", "#285e42", "#5a8050", "#216b57" ] ),
         ( nameof( UiText.BookPaletteBurgundy ), [ "#fffaf8", "#38262b", "#78394d", "#a35f70", "#923951" ] ),
@@ -289,12 +291,19 @@ public sealed partial class StudioWindow
             {
                 if ( Views[ BookSide.Revision ].DesignFlow is { } flow )
                 {
-                    PreviewValue( flow, DocumentFlowPanel.PaperProperty, ( IBrush ) Brush.Parse( colors[ 0 ] ) );
-                    foreach ( var ( _, block ) in Views[ BookSide.Revision ].DesignBlocks )
+                    var brushes = colors.Select( color => ( IBrush ) Brush.Parse( color ) ).ToArray();
+                    PreviewValue( flow, DocumentFlowPanel.PaperProperty, brushes[ 0 ] );
+                    PreviewValue( flow, DocumentFlowPanel.ChangeAccentProperty, brushes[ 3 ] );
+                    foreach ( var ( element, text ) in Views[ BookSide.Revision ].VisibleDesignText() )
                     {
-                        if ( EditableDesignParagraph.DisplayOf( block ) is { } text )
+                        var ink = HtmlGrammar.Headings.Contains( element.LocalName ) ? brushes[ 2 ] : brushes[ 1 ];
+                        PreviewValue( text, TextBlock.ForegroundProperty, ink );
+                        if ( element.QuerySelector( HtmlTags.Anchor ) is not null && text.Inlines is { } inlines )
                         {
-                            PreviewValue( text, TextBlock.ForegroundProperty, ( IBrush ) Brush.Parse( colors[ 1 ] ) );
+                            foreach ( var inline in inlines.OfType<Avalonia.Controls.Documents.Run>().Where( run => run.TextDecorations == TextDecorations.Underline ) )
+                            {
+                                PreviewValue( inline, Avalonia.Controls.Documents.TextElement.ForegroundProperty, brushes[ 4 ] );
+                            }
                         }
                     }
                 }

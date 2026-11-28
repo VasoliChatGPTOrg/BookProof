@@ -33,7 +33,8 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( revision, studio.Session.Project.After ) && !studio.Session.HasDrafts, "Accept applied content or created drafts" );
             var labels = studio.Commands[ "accept" ].OfType<Button>().Select( button => button.Content ).OfType<Panel>()
                 .SelectMany( panel => panel.Children.OfType<TextBlock>() );
-            Check( labels.Any( label => label.Text == UiText.AcceptRevision ), "The visible Accept label did not name Revision" );
+            Check( labels.Any( label => label.Text == UiText.RibbonConfirmChange ), "The visible review action did not identify confirmation" );
+            Check( studio.Commands[ "accept" ].OfType<Button>().Any( button => Avalonia.Automation.AutomationProperties.GetHelpText( button ) == UiText.AcceptKeepsTheRevision ) );
             studio.CloseTestSession();
         } );
 

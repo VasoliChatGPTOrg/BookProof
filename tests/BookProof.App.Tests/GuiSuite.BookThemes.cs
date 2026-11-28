@@ -40,10 +40,10 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ribbon</title><style>.prose { font-family: serif; }</style></head><body><p class='prose'>Alpha</p></body></html>" );
-            studio.Width = studio.MinWidth;
-            studio.UpdateLayout();
-            var home = ( Control ) SelectRibbonPage( studio, StudioRibbonTab.Home ).Content!;
-            var homeControls = home.GetLogicalDescendants().OfType<Control>().ToArray();
+            ResizeStudio( studio, studio.MinWidth );
+            var homeTab = SelectRibbonPage( studio, StudioRibbonTab.Home );
+            var clipboard = OpenRibbonGroup( homeTab, UiText.Clipboard );
+            var homeControls = clipboard.GetLogicalDescendants().OfType<Control>().ToArray();
             Check( homeControls.All( control => control.Name != "StudioStyleGallery"
                 && !Equals( control.Tag, "find" ) && !Equals( control.Tag, "focus-find" ) ), "Home retained the full gallery or duplicate document Find action" );
             var paste = homeControls.OfType<SplitButton>().Single( button => Equals( button.Tag, "paste" ) );
@@ -54,22 +54,29 @@ internal sealed partial class GuiSuite
                 Check( action.Classes.Contains( "studio-icon-command" ) && !string.IsNullOrWhiteSpace( AutomationProperties.GetName( action ) )
                     && action.Bounds.Height >= StudioLayout.Number( "Target.Minimum", studio ), "A compact clipboard action lost its name or hit target" );
             }
+            ResizeStudio( studio, 1440 );
+            OpenRibbonGroup( homeTab, UiText.Font );
             var family = Find<ComboBox>( studio, "StudioFontFamily" );
             var size = Find<ComboBox>( studio, "StudioFontSize" );
             Check( family.Width == StudioLayout.Number( "FontFamilyChoice.Width", studio ) && family.Bounds.Width is >= 190 and <= 220
                 && size.Bounds.Width < family.Bounds.Width / 2, "The family or size choice ignored its themed geometry" );
             var styles = SelectRibbonPage( studio, StudioRibbonTab.Styles );
+            var galleryGroup = OpenRibbonGroup( styles, UiText.RibbonStyleGallery );
             var gallery = Find<ContentControl>( studio, "StudioStyleGallery" );
-            Check( ( ( Control ) styles.Content! ).GetLogicalDescendants().Contains( gallery ) && studio.Commands[ "select-style:class:prose" ].OfType<Button>().Any(),
+            Check( galleryGroup.GetLogicalDescendants().Contains( gallery ) && studio.Commands[ "select-style:class:prose" ].OfType<Button>().Any(),
                 "Styles did not own the imported style preview" );
+            var definitions = OpenRibbonGroup( styles, UiText.RibbonDefinitions );
             foreach ( var id in new[]
             {
-                "new-style", "modify-style", "duplicate-style", "delete-style", "update-style-from-selection", "stylesheet", "book-themes"
+                "new-style", "modify-style", "duplicate-style", "delete-style", "update-style-from-selection"
             } )
             {
-                Check( studio.Commands[ id ].Any( control => ( ( Control ) styles.Content! ).GetLogicalDescendants().Contains( control ) ),
+                Check( studio.Commands[ id ].Any( control => definitions.GetLogicalDescendants().Contains( control ) ),
                     "A style management command is absent from its ribbon: " + id );
             }
+            var library = OpenRibbonGroup( styles, UiText.RibbonLibrary );
+            var management = library.GetLogicalDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == UiText.ManageStyles );
+            Check( management.Flyout is MenuFlyout choices && choices.Items.OfType<MenuItem>().Select( item => item.Tag ).SequenceEqual( new[] { "stylesheet", "book-themes" } ) );
             SelectRibbonPage( studio, StudioRibbonTab.Home );
             Check( family.Focus(), "The Home font choice could not receive focus" );
             KeyStroke( studio, Key.F, RawInputModifiers.Control, PhysicalKey.F, "f" );

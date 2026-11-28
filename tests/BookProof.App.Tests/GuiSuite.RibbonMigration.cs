@@ -5,6 +5,53 @@ internal sealed partial class GuiSuite
     private void RibbonMigration()
     {
         CaptureRibbonSurfaces();
+        Test( "Ribbon groups stay inside the fixed band from 480 to 1440 DIP",
+            () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            var tab = SelectRibbonPage( studio, StudioRibbonTab.Home );
+            var strip = ( BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
+            foreach ( var width in new[]
+            {
+                1440, 1280, 1024, 800, 480
+            } )
+            {
+                ResizeStudio( studio, width );
+                Check( Math.Abs( studio.Ribbon.Bounds.Height - 108 ) < 1, $"Header and ribbon height at {width}: {studio.Ribbon.Bounds.Height}" );
+                Check( strip.Children.All( group => group.Bounds.X >= 0 && group.Bounds.Right <= strip.Bounds.Width + 1 ), $"A ribbon group exceeds {width} DIP" );
+                var clipboard = OpenRibbonGroup( tab, UiText.Clipboard );
+                Check( clipboard.GetVisualDescendants().OfType<SplitButton>().Any( button => Equals( button.Tag, "paste" ) ) );
+            }
+            studio.CloseTestSession();
+        } );
+
+        Test( "Real source selections expose only the matching contextual tabs",
+            () =>
+        {
+            const string path = "book.xhtml";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contexts</title></head><body>"
+                + "<table><tr><td>Cell</td></tr></table><p><img alt='Picture' src='image.png'/><a href='#note'>Local link</a></p>"
+                + "<aside id='note' role='doc-footnote'><p>Note content</p></aside><p>Plain paragraph</p></body></html>";
+            var studio = OpenRevisionSource( source );
+            var code = PlaceCodeCaret( studio, BookSide.Revision, path, "Cell", 1 );
+            bool Has( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Any( tab => Equals( tab.Tag, kind ) );
+            Check( Has( StudioRibbonTab.Source ) && Has( StudioRibbonTab.Table ) );
+            foreach ( var ( marker, expected ) in new[]
+            {
+                ( "Picture", StudioRibbonTab.Image ), ( "Local link", StudioRibbonTab.Link ), ( "Note content", StudioRibbonTab.Footnote )
+            } )
+            {
+                code.CaretOffset = code.Text.IndexOf( marker, StringComparison.Ordinal ) + 1;
+                Dispatcher.UIThread.RunJobs();
+                Check( Has( expected ) && !Has( StudioRibbonTab.Table ), marker );
+            }
+            code.CaretOffset = code.Text.IndexOf( "Plain paragraph", StringComparison.Ordinal ) + 1;
+            Dispatcher.UIThread.RunJobs();
+            Check( Has( StudioRibbonTab.Source ) && !Has( StudioRibbonTab.Footnote ) );
+            Check( code.Text == source );
+            studio.CloseTestSession();
+        } );
+
         Test( "An eligible missing ribbon action identifies its issue and leaves the revision and undo state intact",
             () =>
         {
@@ -23,7 +70,8 @@ internal sealed partial class GuiSuite
             Check( notice.Title == UiText.FeatureNotImplemented );
             var expected = UiText.Format( UiText.FeatureNotImplementedDetail, cover.Title, cover.Issue );
             Check( notice.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == expected ) );
-            KeyStroke( notice, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            notice.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            Dispatcher.UIThread.RunJobs();
             Pump( action );
             Check( Preserved( book, original ) );
             Check( buffer.Draft == draft && buffer.CanUndo == undo );

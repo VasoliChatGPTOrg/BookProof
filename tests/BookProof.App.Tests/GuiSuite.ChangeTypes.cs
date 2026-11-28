@@ -165,7 +165,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "change-types" );
             Check( !called && studio.GlobalStatus.Text == UiText.ChangeTypesUnavailable, "An unavailable comparison opened an evidence dialog" );
-            Check( !studio.Commands[ "change-types" ].OfType<MenuItem>().Single().IsEnabled, "The comparison menu offered unavailable analysis" );
+            Check( CommandMenuItems( studio, "change-types" ).All( item => !item.IsEnabled ), "The comparison menu offered unavailable analysis" );
             studio.CloseTestSession();
         } );
     }

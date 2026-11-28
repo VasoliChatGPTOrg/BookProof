@@ -167,7 +167,8 @@ internal sealed partial class GuiSuite
             Check( shown.Inlines!.OfType<Run>().Single().Text == "Preview keeps this text.", "Design changed the literal book content" );
             Check( paragraphs.All( paragraph => paragraph.Tag is not DocumentLocation { ElementId: "css-hidden" } ), "Design showed a hidden paragraph" );
 
-            var mode = studio.Commands[ "view-design" ].Single( command => command.Classes.Contains( "studio-editor-active" ) );
+            var mode = StatusViewButton( studio, "view-design" );
+            Check( studio.Commands[ "view-design" ].All( command => command.Classes.Contains( "studio-editor-active" ) ) );
             Check( ToolTip.GetTip( mode ) as string == UiText.DesignViewHelp );
             Check( AutomationProperties.GetHelpText( mode )?.Contains( UiText.DesignViewHelp, StringComparison.Ordinal ) == true );
 

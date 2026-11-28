@@ -74,6 +74,7 @@ internal sealed class RibbonGroup : Border
     internal RibbonGroup( string label, int priority, Control commands )
     {
         Priority = priority;
+        AutomationProperties.SetName( this, label );
         Classes.Add( "studio-group" );
         _full = new Grid
         {

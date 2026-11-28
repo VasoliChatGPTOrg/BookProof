@@ -6117,7 +6117,7 @@ Revision: {1}</value>
   <data name="BookPaletteOffice" xml:space="preserve">
     <value>Office</value>
   </data>
-  <data name="BookPaletteClassicink" xml:space="preserve">
+  <data name="BookPaletteClassicInk" xml:space="preserve">
     <value>Classic ink</value>
   </data>
   <data name="BookPaletteSlate" xml:space="preserve">
