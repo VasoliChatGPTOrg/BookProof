@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
         {
             if ( !_showingParagraphTag && _homeBlock.SelectedItem is string tag )
             {
-                _homeBlock.AfterDropDownCloses( () => ExecuteAsync( ParagraphTagPrefix + tag ) );
+                _homeBlock.AfterDropDownCloses( async () => await ExecuteAsync( ParagraphTagPrefix + tag ) );
             }
         };
         return _homeBlock;
@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
         {
             if ( !_rendering && !_updatingStyleControls && _homeStyle.SelectedItem is NamedStyle style )
             {
-                _homeStyle.AfterDropDownCloses( () => ExecuteAsync( SelectStyleCommand( style.Id ) ) );
+                _homeStyle.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
             }
         };
         return _homeStyle;
@@ -223,7 +223,7 @@ public sealed partial class StudioWindow
         var css = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId )?.Properties;
         if ( css is null )
             return;
-        foreach ( var block in Views[ BookSide.Revision ].DesignBlocks.Values )
+        foreach ( var ( _, block ) in Views[ BookSide.Revision ].DesignBlocks )
         {
             if ( EditableDesignParagraph.DisplayOf( block ) is { } display )
             {
@@ -234,9 +234,14 @@ public sealed partial class StudioWindow
 
     private static readonly ( string Name, string[] Colors )[] BookPalettes =
     [
-        ( nameof( UiText.BookPaletteOcean ), [ "#F1F6FA", "#203340", "#245678", "#327C93", "#254EA1" ] ),
-        ( nameof( UiText.BookPaletteForest ), [ "#F5F6EF", "#26352B", "#30583B", "#76874E", "#246461" ] ),
-        ( nameof( UiText.BookPaletteWarm ), [ "#FAF5E9", "#493B2D", "#784F33", "#9F693C", "#805527" ] )
+        ( nameof( UiText.BookPaletteOffice ), [ "#ffffff", "#242a31", "#234e78", "#147c91", "#255da5" ] ),
+        ( nameof( UiText.BookPaletteClassicink ), [ "#faf5e8", "#3c3028", "#654535", "#9a613e", "#81542f" ] ),
+        ( nameof( UiText.BookPaletteSlate ), [ "#f3f5f8", "#263340", "#344e69", "#567b98", "#265c92" ] ),
+        ( nameof( UiText.BookPaletteForest ), [ "#f7faf5", "#273a2c", "#285e42", "#5a8050", "#216b57" ] ),
+        ( nameof( UiText.BookPaletteBurgundy ), [ "#fffaf8", "#38262b", "#78394d", "#a35f70", "#923951" ] ),
+        ( nameof( UiText.BookPaletteMonochrome ), [ "#ffffff", "#242424", "#181818", "#626262", "#424242" ] ),
+        ( nameof( UiText.BookPaletteOcean ), [ "#f1f8fa", "#173847", "#205e78", "#3b889c", "#176c91" ] ),
+        ( nameof( UiText.BookPaletteSandstone ), [ "#f7edda", "#493d2f", "#765329", "#a17040", "#82531c" ] )
     ];
 
     private Control BookColorsGallery()
@@ -260,7 +265,7 @@ public sealed partial class StudioWindow
                 if ( Views[ BookSide.Revision ].DesignFlow is { } flow )
                 {
                     PreviewValue( flow, DocumentFlowPanel.PaperProperty, ( IBrush ) Brush.Parse( colors[ 0 ] ) );
-                    foreach ( var block in Views[ BookSide.Revision ].DesignBlocks.Values )
+                    foreach ( var ( _, block ) in Views[ BookSide.Revision ].DesignBlocks )
                     {
                         if ( EditableDesignParagraph.DisplayOf( block ) is { } text )
                         {
@@ -271,7 +276,7 @@ public sealed partial class StudioWindow
             } );
             list.Children.Add( button );
         }
-        list.Children.Add( GalleryAction( "custom-book-colors", UiText.RibbonCustomizeColors, null, flyout ) );
+        list.Children.Add( GalleryAction( "edit-book-palette", UiText.RibbonCustomizeColors, null, flyout ) );
         list.Children.Add( GalleryAction( "use-design-colors", UiText.RibbonUseDesignColors, null, flyout ) );
         flyout.Opening += ( _, _ ) =>
         {

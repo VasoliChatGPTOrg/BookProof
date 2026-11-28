@@ -1,5 +1,3 @@
-using Avalonia.VisualTree;
-
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
@@ -28,7 +26,7 @@ public sealed partial class StudioWindow
         var button = buttons.FirstOrDefault( candidate => candidate.IsFocused || candidate.IsPointerOver ) ?? buttons.FirstOrDefault( candidate => candidate.IsEffectivelyVisible ) ?? buttons.FirstOrDefault();
         if ( button?.ContextMenu is { } menu )
         {
-            menu.Open( button.IsEffectivelyVisible && button.GetVisualRoot() is not null ? button : _names.Find<Button>( "StudioApplicationMenu" )! );
+            menu.Open( button.IsEffectivelyVisible && TopLevel.GetTopLevel( button ) is not null ? button : _names.Find<Button>( "StudioApplicationMenu" )! );
         }
     }
 

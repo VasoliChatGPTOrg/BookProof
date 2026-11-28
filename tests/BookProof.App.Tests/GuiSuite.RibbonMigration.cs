@@ -4,7 +4,8 @@ internal sealed partial class GuiSuite
 {
     private void RibbonMigration()
     {
-        Test( "An eligible missing ribbon action identifies its issue and leaves the revision and undo state intact", () =>
+        Test( "An eligible missing ribbon action identifies its issue and leaves the revision and undo state intact",
+            () =>
         {
             var studio = OpenStudio();
             var cover = RibbonGaps.Create().Single( gap => gap.Id == "book-cover" );
@@ -28,14 +29,19 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "Reading settings survive reopening independently of the document presentation", () =>
+        Test( "Reading settings survive reopening independently of the document presentation",
+            () =>
         {
             var path = Path.Combine( temp, "reading.json" );
             var settings = new ReadingPreferenceStore( path );
             var preferences = new ReadingPreferences( ReadingScheme.Sepia, ReadingFont.Serif, 1.5, 1.8, 760, 42 );
             settings.Choose( preferences );
             Check( new ReadingPreferenceStore( path ).Current == preferences );
-            var original = new DocumentPresentation { Width = 980, Font = ReadingFont.Book };
+            var original = new DocumentPresentation
+            {
+                Width = 980,
+                Font = ReadingFont.Book
+            };
             var display = preferences.ApplyTo( original );
             Check( display.Width == 760 && display.Font == ReadingFont.Serif && display.Left == 42 );
             Check( original.Width == 980 && original.Font == ReadingFont.Book );

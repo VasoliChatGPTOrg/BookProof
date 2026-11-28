@@ -14,7 +14,15 @@ public sealed partial class StudioWindow
             extra = extra.Concat( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );
         }
 
-        return _commandRouter.Search( query, extra );
+        var known = StudioCommandCatalog.Definitions.Concat( extra ).Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
+        var controls = Commands.Where( entry => !known.Contains( entry.Key ) && _commandRouter.HasHandler( entry.Key ) );
+        var additional = controls.Select( entry =>
+        {
+            var title = entry.Value.Select( control => control is MenuItem { Header: string label } ? label : Avalonia.Automation.AutomationProperties.GetName( control ) )
+                .FirstOrDefault( label => !string.IsNullOrWhiteSpace( label ) );
+            return title is null ? null : new CommandDefinition( entry.Key, title, UiText.Ribbon );
+        } ).OfType<CommandDefinition>();
+        return _commandRouter.Search( query, extra.Concat( additional ) );
     }
 
     private string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );

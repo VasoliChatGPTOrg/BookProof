@@ -6,6 +6,36 @@ public sealed partial class StudioWindow
 {
     private readonly Dictionary<string, RibbonGap> _ribbonGaps = RibbonGaps.Create().ToDictionary( gap => gap.Id, StringComparer.Ordinal );
 
+    private string _proofScope = "proof-scope-book";
+
+    private void RegisterRibbonChoices()
+    {
+        _commandRouter.Register( "scope-current-xhtml", () => GlobalStatus.Text = UiText.OptimizationCurrentHtml, ContentEditingUnavailable );
+        _commandRouter.Register( [ "proof-scope-book", "proof-scope-section", "proof-scope-selection" ],
+            id => _proofScope = id, id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
+        _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed" ],
+            id =>
+        {
+            var value = id switch
+            {
+                "review-filter-pending" => ChangeFilter.Pending,
+                "review-filter-reviewed" => ChangeFilter.Reviewed,
+                _ => ChangeFilter.All
+            };
+            _navigation.Changes.Filter.SelectedItem = _navigation.Changes.Filter.Items.OfType<ViewChoice<ChangeFilter>>().Single( item => item.Value == value );
+        },
+            _ => ComparisonContentUnavailable() );
+    }
+
+    private bool? RibbonChoiceState( string id )
+    {
+        if ( id.StartsWith( "proof-scope-", StringComparison.Ordinal ) )
+            return id == _proofScope;
+        if ( id.StartsWith( "review-filter-", StringComparison.Ordinal ) && _navigation.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected )
+            return string.Equals( id[ "review-filter-".Length .. ], selected.Value.ToString(), StringComparison.OrdinalIgnoreCase );
+        return id == "scope-current-xhtml" ? true : null;
+    }
+
     private void RegisterRibbonCommands()
     {
         foreach ( var gap in _ribbonGaps.Values )
@@ -42,6 +72,7 @@ public sealed partial class StudioWindow
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
+        RegisterRibbonChoices();
         RegisterRibbonAppearance();
         RegisterBookDesignCommands();
         RegisterRibbonLayouts();

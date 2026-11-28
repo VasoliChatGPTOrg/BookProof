@@ -68,7 +68,13 @@ public sealed partial class StudioWindow
         {
             foreach ( var item in menu.Items.OfType<MenuItem>() )
             {
-                item.IsEnabled = CommandUnavailable( ( string ) item.Tag! ) is null;
+                var id = ( string ) item.Tag!;
+                item.IsEnabled = CommandUnavailable( id ) is null;
+                if ( RibbonChoiceState( id ) is { } selected )
+                {
+                    item.ToggleType = MenuItemToggleType.Radio;
+                    item.IsChecked = selected;
+                }
             }
         };
         return menu;

@@ -6114,4 +6114,55 @@ Revision: {1}</value>
   <data name="RibbonReadingStyle" xml:space="preserve">
     <value>Reading style</value>
   </data>
+  <data name="BookPaletteOffice" xml:space="preserve">
+    <value>Office</value>
+  </data>
+  <data name="BookPaletteClassicink" xml:space="preserve">
+    <value>Classic ink</value>
+  </data>
+  <data name="BookPaletteSlate" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="BookPaletteBurgundy" xml:space="preserve">
+    <value>Burgundy</value>
+  </data>
+  <data name="BookPaletteMonochrome" xml:space="preserve">
+    <value>Monochrome</value>
+  </data>
+  <data name="BookPaletteSandstone" xml:space="preserve">
+    <value>Sandstone</value>
+  </data>
+  <data name="BookColorPaper" xml:space="preserve">
+    <value>Page background</value>
+  </data>
+  <data name="BookColorText" xml:space="preserve">
+    <value>Body text</value>
+  </data>
+  <data name="BookColorHeading" xml:space="preserve">
+    <value>Headings</value>
+  </data>
+  <data name="BookColorAccent" xml:space="preserve">
+    <value>Accent</value>
+  </data>
+  <data name="BookColorLink" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="BookColorInvalid" xml:space="preserve">
+    <value>Enter a six-digit hexadecimal color for each role.</value>
+  </data>
+  <data name="BookColorEdit" xml:space="preserve">
+    <value>Customize book colors</value>
+  </data>
+  <data name="BookPalettePreview" xml:space="preserve">
+    <value>Book color preview</value>
+  </data>
+  <data name="StatusProofLanguage" xml:space="preserve">
+    <value>Language {0}</value>
+  </data>
+  <data name="ProofScopeLabel" xml:space="preserve">
+    <value>Proofing scope</value>
+  </data>
+  <data name="Ribbon" xml:space="preserve">
+    <value>Ribbon</value>
+  </data>
 </root>

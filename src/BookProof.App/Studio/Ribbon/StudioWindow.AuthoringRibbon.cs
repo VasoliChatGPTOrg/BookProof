@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
             BuildDesignGallery() ),
         Group( UiText.RibbonColors, 0,
             BookColorsGallery(),
-            Column( RibbonSmall( "custom-book-colors", UiText.RibbonCustomizeColors, "edit" ), RibbonSmall( "use-design-colors", UiText.RibbonUseDesignColors, "restore" ) ) ),
+            Column( RibbonSmall( "edit-book-palette", UiText.RibbonCustomizeColors, "edit" ), RibbonSmall( "use-design-colors", UiText.RibbonUseDesignColors, "restore" ) ) ),
         Group( UiText.ApplyFileName,
             0,
             RibbonLarge( "apply-book-design", UiText.RibbonApplyTheme, "accept" ),

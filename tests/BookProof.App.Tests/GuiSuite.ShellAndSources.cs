@@ -231,11 +231,11 @@ internal sealed partial class GuiSuite
         Test( "Ribbon shortcut and header expansion retain the pending editor context",
             () =>
         {
+            const string path = "book.xhtml";
             var studio = OpenRevision( Sample( "revision.epub" ) );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var buffer = studio.Session.Open( BookSide.Revision, path );
+            var editor = PlaceCodeCaret( studio, BookSide.Revision, path, "OCR error", 1 );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending ribbon edit" ) );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Select( 10, 5 );
             editor.CaretOffset = 15;
             editor.Focus();

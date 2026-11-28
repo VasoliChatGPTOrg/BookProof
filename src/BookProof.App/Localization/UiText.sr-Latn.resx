@@ -6114,4 +6114,55 @@ Revizija: {1}</value>
   <data name="RibbonReadingStyle" xml:space="preserve">
     <value>Stil čitanja</value>
   </data>
+  <data name="BookPaletteOffice" xml:space="preserve">
+    <value>Kancelarijska</value>
+  </data>
+  <data name="BookPaletteClassicink" xml:space="preserve">
+    <value>Klasično mastilo</value>
+  </data>
+  <data name="BookPaletteSlate" xml:space="preserve">
+    <value>Škriljac</value>
+  </data>
+  <data name="BookPaletteBurgundy" xml:space="preserve">
+    <value>Bordo</value>
+  </data>
+  <data name="BookPaletteMonochrome" xml:space="preserve">
+    <value>Jednobojna</value>
+  </data>
+  <data name="BookPaletteSandstone" xml:space="preserve">
+    <value>Peščar</value>
+  </data>
+  <data name="BookColorPaper" xml:space="preserve">
+    <value>Pozadina stranice</value>
+  </data>
+  <data name="BookColorText" xml:space="preserve">
+    <value>Tekst pasusa</value>
+  </data>
+  <data name="BookColorHeading" xml:space="preserve">
+    <value>Naslovi</value>
+  </data>
+  <data name="BookColorAccent" xml:space="preserve">
+    <value>Akcenat</value>
+  </data>
+  <data name="BookColorLink" xml:space="preserve">
+    <value>Veze</value>
+  </data>
+  <data name="BookColorInvalid" xml:space="preserve">
+    <value>Za svaku ulogu unesite šestocifrenu heksadecimalnu vrednost boje.</value>
+  </data>
+  <data name="BookColorEdit" xml:space="preserve">
+    <value>Prilagodi boje knjige</value>
+  </data>
+  <data name="BookPalettePreview" xml:space="preserve">
+    <value>Pregled boja knjige</value>
+  </data>
+  <data name="StatusProofLanguage" xml:space="preserve">
+    <value>Jezik {0}</value>
+  </data>
+  <data name="ProofScopeLabel" xml:space="preserve">
+    <value>Opseg jezičke provere</value>
+  </data>
+  <data name="Ribbon" xml:space="preserve">
+    <value>Traka</value>
+  </data>
 </root>
