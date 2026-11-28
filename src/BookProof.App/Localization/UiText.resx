@@ -5148,4 +5148,13 @@ Revision: {1}</value>
   <data name="MacLaunchReadme" xml:space="preserve">
     <value>First launch on macOS: run BookProof.sh in Terminal. This build has no Apple Developer ID signature and is not notarized. macOS may describe an unsigned downloaded app as damaged. The launcher checks all packaged application files, then asks before removing quarantine from this BookProof.app only. Approve only a download whose source you trust. After approval, BookProof.app can be opened normally.</value>
   </data>
+  <data name="Graphite" xml:space="preserve">
+    <value>Graphite</value>
+  </data>
+  <data name="WarmLight" xml:space="preserve">
+    <value>Warm Light</value>
+  </data>
+  <data name="ApplicationTheme" xml:space="preserve">
+    <value>Application theme</value>
+  </data>
 </root>

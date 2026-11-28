@@ -157,6 +157,8 @@ internal static class StudioCommandCatalog
         new( "auto-panels", UiText.AutomaticPanelLayout, UiText.Panels, Icon: "panels" ),
         new( "theme-light", UiText.LightTheme, UiText.Appearance, Icon: "light" ),
         new( "theme-dark", UiText.DarkTheme, UiText.Appearance, Icon: "dark" ),
+        new( "theme-graphite", UiText.Graphite, UiText.Appearance, Icon: "dark" ),
+        new( "theme-warm-light", UiText.WarmLight, UiText.Appearance, Icon: "light" ),
         new( "theme-system", UiText.SystemTheme, UiText.Appearance, Icon: "system-theme" ),
         new( "paper-theme", UiText.ToggleDarkDocumentPaper, UiText.Appearance ),
         new( "interface-language-system", UiText.SystemInterfaceLanguage, UiText.InterfaceLanguageTitle ),

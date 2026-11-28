@@ -5,7 +5,7 @@ namespace BookProof.App.Shell;
 
 public enum AppearancePreference
 {
-    System, Light, Dark
+    System, Light, Dark, Graphite, WarmLight
 }
 
 /// <summary>
@@ -28,6 +28,10 @@ internal sealed class StudioAppearance( string settingsPath )
             var variant = Application.Current?.RequestedThemeVariant;
             if ( StudioThemes.IsHighContrast( variant ) )
                 return _shownWithHighContrast;
+            if ( StudioThemes.Graphite.Equals( variant ) )
+                return AppearancePreference.Graphite;
+            if ( StudioThemes.WarmLight.Equals( variant ) )
+                return AppearancePreference.WarmLight;
             return ThemeVariant.Light.Equals( variant ) ? AppearancePreference.Light : ThemeVariant.Dark.Equals( variant ) ? AppearancePreference.Dark : AppearancePreference.System;
         }
     }

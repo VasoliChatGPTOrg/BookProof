@@ -26,7 +26,13 @@ internal sealed record ShortcutConvention( bool MacOS )
         return ( command ? UiText.ShortcutControlPrefix : "" ) + ( alt ? UiText.ShortcutAltPrefix : "" ) + ( shift ? UiText.ShortcutShiftPrefix : "" ) + key;
     }
 
-    /// <summary>The command search shortcuts: Ctrl+Q or Ctrl+Shift+P, and only ⇧⌘P on macOS, where Cmd+Q quits.</summary>
-    internal string CommandSearchShortcuts => MacOS ? Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift )
-        : UiText.Format( UiText.ShortcutAlternatives, Describe( Key.Q, ShortcutKeys.Command ), Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) );
+    internal string CommandSearchShortcuts
+    {
+        get
+        {
+            var palette = Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift );
+            var alternatives = MacOS ? palette : UiText.Format( UiText.ShortcutAlternatives, Describe( Key.Q, ShortcutKeys.Command ), palette );
+            return UiText.Format( UiText.ShortcutAlternatives, Describe( Key.K, ShortcutKeys.Command ), alternatives );
+        }
+    }
 }

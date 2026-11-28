@@ -9,6 +9,16 @@ namespace BookProof.App.Shell;
 /// </summary>
 internal static class StudioThemes
 {
+    public static ThemeVariant Graphite { get; } = new( nameof( Graphite ), ThemeVariant.Dark );
+    public static ThemeVariant WarmLight { get; } = new( nameof( WarmLight ), ThemeVariant.Light );
+
+    internal static readonly ( string Command, AppearancePreference Preference )[] Choices =
+    [
+        ( "theme-dark", AppearancePreference.Dark ), ( "theme-light", AppearancePreference.Light ),
+        ( "theme-graphite", AppearancePreference.Graphite ), ( "theme-warm-light", AppearancePreference.WarmLight ),
+        ( "theme-system", AppearancePreference.System )
+    ];
+
     public static ThemeVariant HighContrastLight { get; } = new( "HighContrastLight", ThemeVariant.Light );
     public static ThemeVariant HighContrastDark { get; } = new( "HighContrastDark", ThemeVariant.Dark );
 
@@ -29,11 +39,13 @@ internal static class StudioThemes
             {
                 AppearancePreference.Light => ThemeVariant.Light,
                 AppearancePreference.Dark => ThemeVariant.Dark,
+                AppearancePreference.Graphite => Graphite,
+                AppearancePreference.WarmLight => WarmLight,
                 _ => ThemeVariant.Default
             };
         }
 
-        var dark = preference == AppearancePreference.Dark || preference == AppearancePreference.System && platform.ThemeVariant == PlatformThemeVariant.Dark;
+        var dark = preference is AppearancePreference.Dark or AppearancePreference.Graphite || preference == AppearancePreference.System && platform.ThemeVariant == PlatformThemeVariant.Dark;
         return dark ? HighContrastDark : HighContrastLight;
     }
 }

@@ -531,6 +531,14 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
+            foreach ( var ( command, preference ) in StudioThemes.Choices )
+            {
+                Execute( studio, command );
+                StudioAppearance.Show( AppearancePreference.Light );
+                studio.Appearance.Load();
+                Check( StudioAppearance.Current == preference, $"Lost the saved appearance {preference}" );
+                Check( !studio.Session.Dirty, "Application appearance marked the book as edited" );
+            }
             Execute( studio, "theme-dark" );
             Check( studio.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark );
             StudioAppearance.Show( AppearancePreference.Light );

@@ -34,6 +34,8 @@ internal static partial class UiText
     {
         AppearancePreference.Light => Light,
         AppearancePreference.Dark => Dark,
+        AppearancePreference.Graphite => Graphite,
+        AppearancePreference.WarmLight => WarmLight,
         _ => System
     };
 

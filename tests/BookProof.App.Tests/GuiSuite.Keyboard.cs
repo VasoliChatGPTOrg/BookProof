@@ -127,7 +127,7 @@ internal sealed partial class GuiSuite
                 windows.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) );
             Check( mac.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) == "⇧⌘P" && mac.Describe( Key.F, ShortcutKeys.Command | ShortcutKeys.Alt ) == "⌥⌘F",
                 mac.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) );
-            Check( windows.CommandSearchShortcuts == "Ctrl+Q or Ctrl+Shift+P" && mac.CommandSearchShortcuts == "⇧⌘P", windows.CommandSearchShortcuts + " / " + mac.CommandSearchShortcuts );
+            Check( windows.CommandSearchShortcuts == "Ctrl+K or Ctrl+Q or Ctrl+Shift+P" && mac.CommandSearchShortcuts == "⌘K or ⇧⌘P", windows.CommandSearchShortcuts + " / " + mac.CommandSearchShortcuts );
             Check( windows.IsCommand( KeyModifiers.Control ) && !windows.IsCommand( KeyModifiers.Meta ) && mac.IsCommand( KeyModifiers.Meta ) && !mac.IsCommand( KeyModifiers.Control ) );
 
             KeyEventArgs Press( Key key, KeyModifiers modifiers ) => new()

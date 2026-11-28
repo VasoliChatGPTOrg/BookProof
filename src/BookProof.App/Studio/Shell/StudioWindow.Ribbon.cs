@@ -209,7 +209,13 @@ public sealed partial class StudioWindow
                 ( UiText.BalanceSourceColumns, "balance-source-columns" ) ),
             Cmd( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" ) ),
         Group( UiText.Appearance,
-            Menu( UiText.Theme, ( UiText.Light, "theme-light" ), ( UiText.Dark, "theme-dark" ), ( UiText.System, "theme-system" ), ( UiText.DarkDocumentPaper, "paper-theme" ) ),
+            Menu( UiText.Theme,
+                ( UiText.Light, "theme-light" ),
+                ( UiText.Dark, "theme-dark" ),
+                ( UiText.Graphite, "theme-graphite" ),
+                ( UiText.WarmLight, "theme-warm-light" ),
+                ( UiText.System, "theme-system" ),
+                ( UiText.DarkDocumentPaper, "paper-theme" ) ),
             Menu( UiText.InterfaceLanguageTitle, ( UiText.System, "interface-language-system" ), ( UiText.EnglishLanguageName, "interface-language-english" ), ( UiText.SerbianLanguageName, "interface-language-serbian" ) ) ) );
 
     private Control BuildStyleGallery() => _ribbon.Gallery;

@@ -183,7 +183,7 @@ internal sealed class CommandRouter( Func<string?> unavailable )
         {
             if ( key.Key == Key.Y )
                 return "redo";
-            if ( key.Key == Key.Q && !ShortcutConvention.Current.MacOS || key.Key == Key.P && key.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
+            if ( key.Key == Key.K && key.KeyModifiers == ShortcutConvention.Current.CommandKey || key.Key == Key.Q && !ShortcutConvention.Current.MacOS || key.Key == Key.P && key.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
                 return "command-search";
         }
         var scope = source ? ShortcutScope.Source : ShortcutScope.Workspace;

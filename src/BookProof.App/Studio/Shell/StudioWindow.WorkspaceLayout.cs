@@ -702,10 +702,10 @@ public sealed partial class StudioWindow
     private void RegisterLayoutAndAppearanceCommands()
     {
         _commandRouter.Register( [ "layout-edit", "layout-compare", "layout-pdf", "layout-save", "layout-reset" ], ChangeWorkspaceLayoutAsync, WorkspaceLayoutUnavailable );
-        _commandRouter.Register( [ "theme-light", "theme-dark", "theme-system" ],
+        _commandRouter.Register( StudioThemes.Choices.Select( choice => choice.Command ).ToArray(),
             id =>
         {
-            var theme = id == "theme-light" ? AppearancePreference.Light : id == "theme-dark" ? AppearancePreference.Dark : AppearancePreference.System;
+            var theme = StudioThemes.Choices.Single( choice => choice.Command == id ).Preference;
             Appearance.Choose( theme );
             GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
         } );
