@@ -105,9 +105,7 @@ internal sealed partial class GuiSuite
 
             var named = BookStyles.Catalog( after ).Single( style => style.Id == BookStyles.BodyId );
             Check( named.Properties[ CssProperties.FontFamily ] == CssFontFamilies.Monospace && !named.Properties.ContainsKey( CssProperties.Color ), "The dialog promoted an unchecked local color" );
-            Execute( studio, "undo" );
-            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == before, "GUI Undo did not restore the local override markup" );
-            studio.CloseTestSession();
+            UndoRestoresBook( studio, before, "GUI Undo did not restore the local override markup" );
         } );
 
         Test( "A style approval whose source selection changes leaves the current book and draft untouched",

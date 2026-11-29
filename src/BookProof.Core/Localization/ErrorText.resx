@@ -1283,4 +1283,13 @@ AFTER
   <data name="ThematicBreaksBelongBetweenBlocks" xml:space="preserve">
     <value>A thematic break goes in paragraph text or between blocks of the body or a section, not inside headings, lists, tables or inline formatting.</value>
   </data>
+  <data name="AnchorIdInvalid" xml:space="preserve">
+    <value>An anchor name must be a valid XML ID: a letter or underscore followed by letters, digits, hyphens, periods or underscores.</value>
+  </data>
+  <data name="AnchorIdAlreadyUsed" xml:space="preserve">
+    <value>The ID {0} is already used in this document.</value>
+  </data>
+  <data name="PlaceTheCaretInTextForAnAnchor" xml:space="preserve">
+    <value>Place the caret in paragraph or heading text to insert an anchor.</value>
+  </data>
 </root>

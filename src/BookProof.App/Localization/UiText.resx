@@ -6462,4 +6462,19 @@ Revision: {1}</value>
   <data name="PageBreakInserted" xml:space="preserve">
     <value>The selected paragraphs now start a new page in paginated readers; Undo removes the break.</value>
   </data>
+  <data name="AnchorId" xml:space="preserve">
+    <value>Anchor ID</value>
+  </data>
+  <data name="InsertAnchorAction" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="AnchorHelp" xml:space="preserve">
+    <value>The anchor becomes a link target in {0}. Its ID must be unique in this document; the surrounding text and IDs stay unchanged.</value>
+  </data>
+  <data name="AnchorTargetChanged" xml:space="preserve">
+    <value>The source or caret changed while the anchor was being named; nothing was inserted.</value>
+  </data>
+  <data name="AnchorInserted" xml:space="preserve">
+    <value>Inserted the anchor {0} in the draft; links can now target it.</value>
+  </data>
 </root>

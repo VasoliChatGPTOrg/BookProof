@@ -25,6 +25,7 @@ internal static class StudioCommandCatalog
         new( "insert-page", UiText.InsertOrEditPageMarker, UiText.Edit, Icon: "page-anchor" ),
         new( "insert-thematic-break", UiText.RibbonThematicBreak, UiText.Insert, Icon: "dash" ),
         new( "insert-page-break", UiText.RibbonPageBreak, UiText.Insert, Icon: "section-break" ),
+        new( "insert-anchor", UiText.RibbonAnchor, UiText.Insert, Icon: "anchor" ),
         new( "paste", UiText.PasteWithOptions, UiText.Edit, Icon: "paste" ),
         new( "clear-formatting", UiText.ClearInlineFormatting, UiText.Edit, Icon: "clear-formatting" ),
         new( "copy-formatting", UiText.CopyInlineFormatting, UiText.Edit, Icon: "copy" ),

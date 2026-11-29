@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 342 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 268 | 6 | 68 | 74 |
+| 269 | 6 | 67 | 73 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -222,7 +222,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Structure / Thematic break | `insert-thematic-break` | Editable | `StudioWindow.TableEditing` | Implemented [#268](https://github.com/VasoliChatGPTOrg/BookProof/issues/268) |
 | Structure / Page break | `insert-page-break` | Editable | `StudioWindow.TableEditing` | Implemented [#269](https://github.com/VasoliChatGPTOrg/BookProof/issues/269) |
 | Links / Hyperlink | `insert-link` | Editable revision at a valid caret | `StudioWindow.LinkEditing` | Implemented |
-| Links / Anchor | `insert-anchor` | Editable | `StudioWindow.TableEditing` | Missing [#270](https://github.com/VasoliChatGPTOrg/BookProof/issues/270) |
+| Links / Anchor | `insert-anchor` | Editable | `StudioWindow.TableEditing` | Implemented [#270](https://github.com/VasoliChatGPTOrg/BookProof/issues/270) |
 
 ## EPUB
 

@@ -118,5 +118,40 @@ internal sealed partial class CoreSuite
 
             return Task.CompletedTask;
         } );
+
+        await Test( "An anchor inserts an empty target with a unique ID at the caret, keeps existing IDs and becomes a link picker target",
+            async () =>
+        {
+            var book = await ChapterBook( ( "one.xhtml", "<p id='first'>Before after.</p><ul><li id='item'>Item</li></ul>" ) );
+            var source = book.GetDocumentSource( "one.xhtml" );
+            var caret = source.IndexOf( " after", StringComparison.Ordinal );
+            Check( SourceAnchors.UsedIds( source ).SetEquals( [ "first", "item" ] ), "The used IDs were not read" );
+            var inserted = SourceAnchors.Insert( source, caret, caret, "mark" );
+            Check( inserted.Text.Contains( "<p id='first'>Before<span id=\"mark\"></span> after.</p>", StringComparison.Ordinal ), "The anchor was not inserted at the caret: " + inserted.Text );
+            foreach ( var ( id, offset ) in new[]
+            {
+                ( "first", caret ), ( "1bad", caret ), ( "mark", source.IndexOf( "<ul>", StringComparison.Ordinal ) )
+            } )
+            {
+                var refused = false;
+                try
+                {
+                    SourceAnchors.Insert( source, offset, offset, id );
+                }
+                catch ( InvalidDataException )
+                {
+                    refused = true;
+                }
+
+                Check( refused, $"The anchor {id} at {offset} was not refused" );
+            }
+
+            await book.ReplaceDocumentSourceAsync( "one.xhtml", inserted.Text );
+            var targets = LinkTargets.Capture( new EditingSession( new ReviewProject
+            {
+                After = book
+            } ) );
+            Check( targets.Suggestions( "one.xhtml" ).Contains( "#mark" ), "The link picker did not offer the anchor" );
+        } );
     }
 }

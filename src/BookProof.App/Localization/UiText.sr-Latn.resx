@@ -6462,4 +6462,19 @@ Revizija: {1}</value>
   <data name="PageBreakInserted" xml:space="preserve">
     <value>Izabrani pasusi sada počinju novu stranu u čitačima sa stranicama; Poništi uklanja prelom.</value>
   </data>
+  <data name="AnchorId" xml:space="preserve">
+    <value>ID sidra</value>
+  </data>
+  <data name="InsertAnchorAction" xml:space="preserve">
+    <value>Umetni</value>
+  </data>
+  <data name="AnchorHelp" xml:space="preserve">
+    <value>Sidro postaje cilj veze u {0}. Njegov ID mora biti jedinstven u ovom dokumentu; okolni tekst i ID-ovi ostaju nepromenjeni.</value>
+  </data>
+  <data name="AnchorTargetChanged" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili dok je sidro imenovano; ništa nije umetnuto.</value>
+  </data>
+  <data name="AnchorInserted" xml:space="preserve">
+    <value>Sidro {0} je umetnuto u nacrt; veze sada mogu da ga ciljaju.</value>
+  </data>
 </root>

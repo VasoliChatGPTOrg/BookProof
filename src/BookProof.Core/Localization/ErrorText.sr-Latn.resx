@@ -1283,4 +1283,13 @@ POSLE
   <data name="ThematicBreaksBelongBetweenBlocks" xml:space="preserve">
     <value>Tematski prelom ide u tekst pasusa ili između blokova tela ili odeljka, ne unutar naslova, lista, tabela ili formatiranja u redu.</value>
   </data>
+  <data name="AnchorIdInvalid" xml:space="preserve">
+    <value>Ime sidra mora biti važeći XML ID: slovo ili donja crta, zatim slova, cifre, crtice, tačke ili donje crte.</value>
+  </data>
+  <data name="AnchorIdAlreadyUsed" xml:space="preserve">
+    <value>ID {0} se već koristi u ovom dokumentu.</value>
+  </data>
+  <data name="PlaceTheCaretInTextForAnAnchor" xml:space="preserve">
+    <value>Postavite kursor u tekst pasusa ili naslova da biste umetnuli sidro.</value>
+  </data>
 </root>

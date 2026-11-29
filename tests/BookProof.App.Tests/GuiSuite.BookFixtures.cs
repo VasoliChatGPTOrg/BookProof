@@ -55,6 +55,14 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>Runs Undo, checks that the Revision's book.xhtml is <paramref name="before"/> again and closes the session.</summary>
+    private void UndoRestoresBook( StudioWindow studio, string before, string message )
+    {
+        Execute( studio, "undo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == before, message );
+        studio.CloseTestSession();
+    }
+
     /// <summary>The sample revision with its book.xhtml replaced by <paramref name="source"/>, open in Edit.</summary>
     private StudioWindow OpenRevisionSource( string source )
     {

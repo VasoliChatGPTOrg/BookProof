@@ -46,8 +46,39 @@ internal sealed partial class GuiSuite
             }
 
             Check( studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.PageBreakInserted, "The page break was not one step: " + studio.GlobalStatus.Text );
+            UndoRestoresBook( studio, before, "Undo did not remove the page break" );
+        } );
+
+        Test( "Insert anchor names a unique target at the Code caret, refuses an ID the document uses and leaves the draft on cancel",
+            () =>
+        {
+            const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Anchors</title></head><body><p id='first'>Before after.</p></body></html>";
+            var studio = OpenRevisionSource( chapter );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
+            ImmutableHashSet<string> offered = [];
+            string? suggestion = null;
+            studio.DialogAnswers.Anchor = ( used, suggested ) =>
+            {
+                offered = used;
+                suggestion = suggested;
+                return Task.FromResult<string?>( null );
+            };
+            Execute( studio, "insert-anchor" );
+            Check( offered.SetEquals( [ "first" ] ) && suggestion == "anchor-1" && buffer.Draft == chapter, "Cancelling the anchor changed the draft or offered wrong IDs" );
+
+            studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "first" );
+            Execute( studio, "insert-anchor" );
+            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.AnchorIdAlreadyUsed, "first" ) ),
+                "A duplicate anchor ID was accepted: " + studio.GlobalStatus.Text );
+
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
+            studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "intro-mark" );
+            Execute( studio, "insert-anchor" );
+            Check( buffer.Draft.Contains( "<p id='first'>Before<span id=\"intro-mark\"></span> after.</p>", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( UiText.AnchorInserted, "intro-mark" ),
+                "The anchor was not inserted at the caret: " + buffer.Draft );
             Execute( studio, "undo" );
-            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == before, "Undo did not remove the page break" );
+            Check( buffer.Draft == chapter, "Undo did not remove the anchor" );
             studio.CloseTestSession();
         } );
     }
