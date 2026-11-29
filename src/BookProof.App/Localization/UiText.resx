@@ -6222,4 +6222,31 @@ Revision: {1}</value>
   <data name="SelectedImageRemoved" xml:space="preserve">
     <value>Selected image removed</value>
   </data>
+  <data name="StyleUsageRow" xml:space="preserve">
+    <value>{0} — {1} uses</value>
+  </data>
+  <data name="StyleUseRow" xml:space="preserve">
+    <value>{0} · paragraph {1} · &lt;{2}&gt; {3}</value>
+  </data>
+  <data name="StyleUsageLocations" xml:space="preserve">
+    <value>Uses of the selected style</value>
+  </data>
+  <data name="StyleUsageNone" xml:space="preserve">
+    <value>This style is not used in the book.</value>
+  </data>
+  <data name="StyleUsageGoTo" xml:space="preserve">
+    <value>Go to</value>
+  </data>
+  <data name="StyleUsageHelp" xml:space="preserve">
+    <value>Counts every element of the committed book that carries each style's class, including inline uses and elements with several classes. A paragraph without a style class uses its tag's default style.</value>
+  </data>
+  <data name="StyleUsageContextChanged" xml:space="preserve">
+    <value>The book changed while style usage was open; open Style usage again.</value>
+  </data>
+  <data name="StyleUsageDraftPending" xml:space="preserve">
+    <value>Apply or discard the draft of {0} before opening a style use in it.</value>
+  </data>
+  <data name="StyleUseOpened" xml:space="preserve">
+    <value>Opened the style use in {0}, paragraph {1}.</value>
+  </data>
 </root>

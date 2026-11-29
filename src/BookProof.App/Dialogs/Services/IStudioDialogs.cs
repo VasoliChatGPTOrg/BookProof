@@ -23,6 +23,8 @@ internal interface IStudioDialogs
 
     Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview );
 
+    Task<StyleUse?> StyleUsageAsync( Window owner, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );
+
     Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath );
 
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );

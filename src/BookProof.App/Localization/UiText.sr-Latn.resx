@@ -6222,4 +6222,31 @@ Revizija: {1}</value>
   <data name="SelectedImageRemoved" xml:space="preserve">
     <value>Izabrana slika je uklonjena</value>
   </data>
+  <data name="StyleUsageRow" xml:space="preserve">
+    <value>{0} — upotreba: {1}</value>
+  </data>
+  <data name="StyleUseRow" xml:space="preserve">
+    <value>{0} · pasus {1} · &lt;{2}&gt; {3}</value>
+  </data>
+  <data name="StyleUsageLocations" xml:space="preserve">
+    <value>Upotrebe izabranog stila</value>
+  </data>
+  <data name="StyleUsageNone" xml:space="preserve">
+    <value>Ovaj stil se ne koristi u knjizi.</value>
+  </data>
+  <data name="StyleUsageGoTo" xml:space="preserve">
+    <value>Idi na</value>
+  </data>
+  <data name="StyleUsageHelp" xml:space="preserve">
+    <value>Broji svaki element primenjene knjige koji nosi klasu stila, uključujući upotrebe unutar reda i elemente sa više klasa. Pasus bez klase stila koristi podrazumevani stil svoje oznake.</value>
+  </data>
+  <data name="StyleUsageContextChanged" xml:space="preserve">
+    <value>Knjiga se promenila dok je upotreba stilova bila otvorena; ponovo otvorite upotrebu stilova.</value>
+  </data>
+  <data name="StyleUsageDraftPending" xml:space="preserve">
+    <value>Primenite ili odbacite nacrt datoteke {0} pre otvaranja upotrebe stila u njoj.</value>
+  </data>
+  <data name="StyleUseOpened" xml:space="preserve">
+    <value>Otvorena upotreba stila u {0}, pasus {1}.</value>
+  </data>
 </root>

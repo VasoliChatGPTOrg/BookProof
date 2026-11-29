@@ -11,6 +11,7 @@ public sealed partial class StudioWindow
     private const string NewStyleCommand = "new-style";
     private const string DuplicateStyleCommand = "duplicate-style";
     private const string DeleteStyleCommand = "delete-style";
+    private const string StyleUsageCommand = "style-usage";
     private const string ModifyStylePrefix = ModifyStyleCommand + ":";
     private const string DuplicateStylePrefix = DuplicateStyleCommand + ":";
     private const string DeleteStylePrefix = DeleteStyleCommand + ":";
@@ -63,7 +64,7 @@ public sealed partial class StudioWindow
         }
 
         List<( string Id, Control Control )> commands = [];
-        var usage = Session?.Project.After is { } book ? BookStyles.Usage( book, styles ) : null;
+        var usage = Session?.Project.After is { } book ? StyleUsage.Counts( book, styles ) : null;
         _stylesPanelList.Children.Clear();
         foreach ( var style in styles )
         {
@@ -403,6 +404,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ ModifyStyleCommand, NewStyleCommand, DuplicateStyleCommand ],
             id => EditNamedStyleAsync( id, _selectedStyleId ), _ => RevisionUnavailable() );
         _commandRouter.Register( DeleteStyleCommand, () => DeleteNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
+        _commandRouter.Register( StyleUsageCommand, ShowStyleUsageAsync, RevisionUnavailable );
         _commandRouter.Register( BookThemesCommand, ManageBookThemesAsync, RevisionUnavailable );
         _commandRouter.Register( OptimizeStylesCommand, OptimizeStylesAsync, RevisionUnavailable );
         _commandRouter.RegisterPrefix( ModifyStylePrefix, id => EditNamedStyleAsync( ModifyStyleCommand, id[ ModifyStylePrefix.Length .. ] ), RevisionUnavailable );
@@ -411,5 +413,36 @@ public sealed partial class StudioWindow
         _commandRouter.Register( UpdateStyleCommand, () => UpdateNamedStyleAsync( _selectedStyleId ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( UpdateStylePrefix, id => UpdateNamedStyleAsync( id[ UpdateStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
+    }
+
+    /// <summary>
+    /// Shows every use of each style of the committed book and opens the chosen one. The book and the target's draft are
+    /// rechecked after the dialog closes, because a source offset only holds for the source it was counted in.
+    /// </summary>
+    private async Task ShowStyleUsageAsync()
+    {
+        var session = Session;
+        var book = session.Project.After!;
+        var version = session.ChangeVersion;
+        var use = await Dialogs.StyleUsageAsync( this, StyleUsage.Locate( book, BookStyles.Catalog( book ) ), _selectedStyleId );
+        if ( use is null )
+            return;
+        if ( _closed || !ReferenceEquals( Session, session ) || session.ChangeVersion != version || book.FindDocument( use.Path ) is null )
+        {
+            GlobalStatus.Text = UiText.StyleUsageContextChanged;
+            return;
+        }
+
+        if ( session.FindBuffer( BookSide.Revision, use.Path ) is { Modified: true } )
+        {
+            throw new BookOperationRefusedException( UiText.Format( UiText.StyleUsageDraftPending, use.Path ) );
+        }
+
+        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, use.Path )
+        {
+            SourceOffset = use.SourceOffset,
+            BlockIndex = use.BlockIndex
+        } );
+        GlobalStatus.Text = UiText.Format( UiText.StyleUseOpened, use.Path, use.BlockIndex + 1 );
     }
 }

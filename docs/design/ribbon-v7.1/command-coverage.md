@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 242 | 6 | 91 | 97 |
+| 243 | 6 | 90 | 96 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -139,7 +139,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Optimization / Merge similar | `merge-styles` | Revision | `StudioWindow.StyleManagement` | Missing [#249](https://github.com/VasoliChatGPTOrg/BookProof/issues/249) |
 | Optimization / Replace | `replace-style` | Revision | `StudioWindow.StyleManagement` | Missing [#250](https://github.com/VasoliChatGPTOrg/BookProof/issues/250) |
 | Optimization / Remove unused | `remove-unused-styles` | Revision | `StudioWindow.StyleManagement` | Missing [#251](https://github.com/VasoliChatGPTOrg/BookProof/issues/251) |
-| Optimization / Style usage | `style-usage` | Revision | `StudioWindow.StyleManagement` | Missing [#252](https://github.com/VasoliChatGPTOrg/BookProof/issues/252) |
+| Optimization / Style usage | `style-usage` | Revision | `StudioWindow.StyleManagement` | Implemented [#252](https://github.com/VasoliChatGPTOrg/BookProof/issues/252) |
 | Library / Import | `import-styles` | Revision | `StudioWindow.StyleManagement` | Missing [#253](https://github.com/VasoliChatGPTOrg/BookProof/issues/253) |
 | Library / Export | `export-styles` | Revision | `StudioWindow.StyleManagement` | Missing [#254](https://github.com/VasoliChatGPTOrg/BookProof/issues/254) |
 | Gallery navigation / Previous page of styles | `gallery-previous` | Catalog visible | `RibbonGallery` | Implemented |
