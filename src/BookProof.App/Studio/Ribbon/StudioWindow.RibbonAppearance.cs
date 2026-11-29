@@ -85,17 +85,7 @@ public sealed partial class StudioWindow
 
     private void RegisterRibbonAppearance()
     {
-        _commandRouter.Register( "edit-book-palette",
-            async () =>
-        {
-            var context = CaptureStyleManagement();
-            var dialog = new BookPaletteDialog( BookPalettes[ 0 ].Colors );
-            if ( await dialog.ShowDialog<bool>( this ) && StyleManagementCurrent( context ) )
-            {
-                await ShowRibbonGapAsync( _ribbonGaps[ "custom-book-colors" ] );
-            }
-        },
-            RevisionUnavailable );
+        _commandRouter.Register( [ "edit-book-palette", "custom-book-colors" ], _ => SaveCustomBookColorsAsync(), _ => RevisionUnavailable() );
         foreach ( var ( id, scheme ) in ReadingSchemes )
         {
             _commandRouter.Register( id, () => ChooseReadingAsync( _runtime.Reading.Current with

@@ -91,6 +91,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Func<IReadOnlyList<ViewChoice<string>>, Task<string?>>? BookPalette { get; set; }
 
+    public Func<IReadOnlyCollection<string>, Task<BookDesignPalette?>>? CustomBookPalette { get; set; }
+
+    public Task<BookDesignPalette?> CustomBookPaletteAsync( Window owner, IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
+        => CustomBookPalette?.Invoke( takenNames ) ?? _native.CustomBookPaletteAsync( owner, initial, takenNames );
+
     public Task<string?> ChooseBookPaletteAsync( Window owner, IReadOnlyList<ViewChoice<string>> palettes )
         => BookPalette?.Invoke( palettes ) ?? _native.ChooseBookPaletteAsync( owner, palettes );
 

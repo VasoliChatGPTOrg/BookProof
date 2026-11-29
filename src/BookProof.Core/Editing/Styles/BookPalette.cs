@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace BookProof.Core;
@@ -13,6 +14,11 @@ public static partial class BookPalette
     private const string Stem = "Styles/bookproof-palette";
     private const string ManifestIdStem = "bookproof-palette";
     private const string Marker = "/* BookProof palette: ";
+    private const string CatalogFormat = "BookProof palettes v1";
+    private const string CatalogStem = "Styles/bookproof-palettes";
+
+    private sealed record Catalog( string Format, ImmutableArray<BookDesignPalette> Palettes );
+
     private static readonly string[] Roles = [ "paper", "text", "heading", "accent", "link" ];
 
     [ GeneratedRegex( @"--bookproof-(paper|text|heading|accent|link):\s*(#[0-9a-fA-F]{3,6})\s*;" ) ]
@@ -66,6 +72,51 @@ public static partial class BookPalette
         }
 
         BookFiles.Remove( book, path );
+    }
+
+    /// <summary>The custom palettes saved in the book, in the order they were saved.</summary>
+    public static ImmutableArray<BookDesignPalette> CustomPalettes( Book book ) => ReadCatalog( book ).Palettes;
+
+    /// <summary>
+    /// Saves a reusable custom palette in the book's palette catalog. Invalid colors, an empty name and a name another saved palette or
+    /// one of <paramref name="reserved"/> already has (compared without case after Unicode normalization) are refused.
+    /// </summary>
+    internal static void SaveCustom( Book book, BookDesignPalette palette, IEnumerable<string> reserved )
+    {
+        var valid = BookDesignFile.ValidatePalette( palette ) ?? throw new InvalidDataException( ErrorText.TheBookDesignPaletteIsInvalid );
+        var ( path, palettes ) = ReadCatalog( book );
+        static string Key( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
+        if ( palettes.Select( entry => entry.Name ).Concat( reserved ).Any( name => Key( name ) == Key( valid.Name ) ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.BookPaletteNameAlreadyExists );
+        }
+
+        path ??= BookAssets.AvailablePath( book, CatalogStem, EpubFormat.JsonExtension );
+        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( new Catalog( CatalogFormat, [ .. palettes, valid ] ) ) ];
+        BookAssets.Register( book, path, EpubFormat.Json, CatalogStem.Replace( "Styles/", "", StringComparison.Ordinal ) );
+    }
+
+    private static ( string? Path, ImmutableArray<BookDesignPalette> Palettes ) ReadCatalog( Book book )
+    {
+        foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, "{\"Format\":\"" + CatalogFormat + "\"," ) )
+        {
+            try
+            {
+                var catalog = JsonSerializer.Deserialize<Catalog>( bytes.AsSpan() );
+                if ( catalog is null || catalog.Palettes.IsDefault || catalog.Palettes.Any( palette => BookDesignFile.ValidatePalette( palette ) is null ) )
+                {
+                    throw new JsonException();
+                }
+
+                return ( path, catalog.Palettes );
+            }
+            catch ( Exception error ) when ( error is JsonException or InvalidDataException )
+            {
+                throw new InvalidDataException( ErrorText.Format( ErrorText.DamagedBookPalettes, path ), error );
+            }
+        }
+
+        return ( null, [] );
     }
 
     /// <summary>The palette stylesheet, found by its marker among the book's stylesheets.</summary>

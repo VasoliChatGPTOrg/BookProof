@@ -56,6 +56,16 @@ internal static class BookAssets
         book.Resources[ packagePath ] = [ .. Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) ) ];
     }
 
+    /// <summary>The book's JSON resources that start with <paramref name="header"/>, in path order.</summary>
+    internal static IEnumerable<( string Path, ImmutableArray<byte> Bytes )> JsonCatalogs( Book book, string header )
+    {
+        var prefix = Encoding.UTF8.GetBytes( header );
+        return book.Resources
+            .Where( pair => pair.Key.EndsWith( EpubFormat.JsonExtension, StringComparison.Ordinal ) && pair.Value.AsSpan().StartsWith( prefix ) )
+            .OrderBy( pair => pair.Key, StringComparer.Ordinal )
+            .Select( pair => ( pair.Key, pair.Value ) );
+    }
+
     private static IEnumerable<XElement> Items( Book book ) => book.PackagePath is { } path
         ? EpubFormat.PackageChildren( Book.ReadXml( book.Resources[ path ] ), EpubElements.Manifest ) : [];
 

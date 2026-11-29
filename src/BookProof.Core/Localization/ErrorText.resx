@@ -1457,4 +1457,10 @@ AFTER
   <data name="TheBookHasNoOwnPalette" xml:space="preserve">
     <value>The book already uses its design's colors.</value>
   </data>
+  <data name="BookPaletteNameAlreadyExists" xml:space="preserve">
+    <value>A palette with this name already exists.</value>
+  </data>
+  <data name="DamagedBookPalettes" xml:space="preserve">
+    <value>The palette catalog {0} is damaged.</value>
+  </data>
 </root>

@@ -1457,4 +1457,10 @@ POSLE
   <data name="TheBookHasNoOwnPalette" xml:space="preserve">
     <value>Knjiga već koristi boje svog dizajna.</value>
   </data>
+  <data name="BookPaletteNameAlreadyExists" xml:space="preserve">
+    <value>Paleta sa ovim nazivom već postoji.</value>
+  </data>
+  <data name="DamagedBookPalettes" xml:space="preserve">
+    <value>Katalog paleta {0} je oštećen.</value>
+  </data>
 </root>

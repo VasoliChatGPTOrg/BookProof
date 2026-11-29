@@ -161,4 +161,18 @@ public sealed partial class EditingSession
     },
         ErrorText.TheBookChangedBeforeThePaletteWasApplied,
         ct );
+
+    /// <summary>Saves a custom palette in the book's catalog and applies it, as one undoable transaction.</summary>
+    public Task SaveCustomPaletteAsync( BookDesignPalette palette, IEnumerable<string> reserved, CancellationToken ct = default )
+    {
+        var names = reserved.ToArray();
+        return RevisionTransactionAsync( ( book, _ ) =>
+        {
+            BookPalette.SaveCustom( book, palette, names );
+            BookPalette.Apply( book, palette );
+            return Task.CompletedTask;
+        },
+            ErrorText.TheBookChangedBeforeThePaletteWasApplied,
+            ct );
+    }
 }

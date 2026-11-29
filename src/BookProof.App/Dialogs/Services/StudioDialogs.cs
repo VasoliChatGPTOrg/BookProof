@@ -39,6 +39,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => new RenameStyleDialog( style ).ShowDialog<string?>( owner );
 
+    public Task<BookDesignPalette?> CustomBookPaletteAsync( Window owner, IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
+        => new BookPaletteDialog( initial, takenNames ).ShowDialog<BookDesignPalette?>( owner );
+
     public Task<string?> ChooseBookPaletteAsync( Window owner, IReadOnlyList<ViewChoice<string>> palettes )
         => new TextChoiceDialog( UiText.RibbonApplyBookColors, palettes, UiText.ApplyBookColors ).ShowDialog<string?>( owner );
 

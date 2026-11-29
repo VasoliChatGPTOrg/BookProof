@@ -1,9 +1,12 @@
 namespace BookProof.App.Dialogs;
 
-/// <summary>Edits the five book color roles against a page specimen before the author confirms.</summary>
+/// <summary>
+/// Names a custom palette and edits its five color roles against a page specimen. Save stays disabled while a color is invalid or the
+/// name is empty or already taken; Cancel changes nothing.
+/// </summary>
 internal sealed class BookPaletteDialog : StudioDialog
 {
-    internal BookPaletteDialog( IReadOnlyList<string> initial )
+    internal BookPaletteDialog( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
     {
         Title = UiText.BookColorEdit;
         Classes.Add( "studio-presentation-dialog" );
@@ -29,8 +32,11 @@ internal sealed class BookPaletteDialog : StudioDialog
             Classes = { "studio-dialog-form" }
         };
         var inputs = roles.Select( ( label, index ) => TextField( "BookColor" + index, initial[ index ], label ) ).ToArray();
+        var name = TextField( "BookPaletteName", UiText.CustomBookPalette, UiText.BookPaletteName );
         var error = StudioControls.WrappedText( UiText.BookColorInvalid );
-        var apply = PrimaryButton( UiText.Apply, () => true );
+        var apply = Register( "BookPaletteSave", PrimaryButton( UiText.SaveBookPalette, () => new BookDesignPalette( name.Text!.Trim(), [ .. inputs.Select( field => field.Text! ) ] ) ) );
+        fields.Children.Add( StudioControls.Row( StudioControls.Text( UiText.BookPaletteName ), name ) );
+        name.TextChanged += ( _, _ ) => Refresh();
         for ( var i = 0; i < inputs.Length; i ++ )
         {
             fields.Children.Add( StudioControls.Row( StudioControls.Text( roles[ i ] ), inputs[ i ] ) );
@@ -43,9 +49,12 @@ internal sealed class BookPaletteDialog : StudioDialog
         void Refresh()
         {
             var values = inputs.Select( field => field.Text ).ToArray();
-            apply.IsEnabled = values.All( text => text is { Length: 7 } && text[ 0 ] == '#' && Color.TryParse( text, out _ ) );
+            var colorsValid = values.All( text => text is { Length: 7 } && text[ 0 ] == '#' && Color.TryParse( text, out _ ) );
+            var nameTaken = takenNames.Contains( name.Text?.Trim() ?? "", StringComparer.CurrentCultureIgnoreCase );
+            apply.IsEnabled = colorsValid && !string.IsNullOrWhiteSpace( name.Text ) && !nameTaken;
+            error.Text = nameTaken ? UiText.BookPaletteNameTaken : UiText.BookColorInvalid;
             error.IsVisible = !apply.IsEnabled;
-            if ( !apply.IsEnabled )
+            if ( !colorsValid )
                 return;
             var inks = values.Select( value => Brush.Parse( value! ) ).ToArray();
             preview.Background = inks[ 0 ];

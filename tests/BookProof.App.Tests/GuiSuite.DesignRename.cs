@@ -1,5 +1,14 @@
 internal sealed partial class GuiSuite
 {
+    /// <summary>The palettes Book colors offers, closing its chooser without applying one.</summary>
+    private static IReadOnlyList<ViewChoice<string>> OfferedPalettes( StudioWindow studio )
+    {
+        IReadOnlyList<ViewChoice<string>> offered = [];
+        studio.DialogAnswers.BookPalette = Cancelled<IReadOnlyList<ViewChoice<string>>, string?>( palettes => offered = palettes );
+        Execute( studio, "book-colors" );
+        return offered;
+    }
+
     private void DesignRenameChecks()
     {
         Test( "Rename book design renames the selected saved design, refuses a built-in name and is unavailable for built-in designs",
@@ -65,16 +74,10 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, package, original ) = OpenContentsPackage();
-            IReadOnlyList<ViewChoice<string>>? offered = null;
-            studio.DialogAnswers.BookPalette = palettes =>
-            {
-                offered = palettes;
-                return Task.FromResult<string?>( null );
-            };
-            Execute( studio, "book-colors" );
-            Check( offered is { Count: > 1 } && BookPalette.Read( studio.Session.Project.After! ) is null, "Cancelling applied a palette or none was offered" );
+            var offered = OfferedPalettes( studio );
+            Check( offered.Count > 1 && BookPalette.Read( studio.Session.Project.After! ) is null, "Cancelling applied a palette or none was offered" );
 
-            Execute( studio, "book-colors:" + offered![ 1 ].Value );
+            Execute( studio, "book-colors:" + offered[ 1 ].Value );
             Check( BookPalette.Read( studio.Session.Project.After! ) is { } palette && palette.Name == offered[ 1 ].Caption
                 && studio.GlobalStatus.Text == UiText.Format( UiText.BookColorsApplied, offered[ 1 ].Caption ),
                 "The palette was not applied: " + studio.GlobalStatus.Text );
@@ -82,6 +85,26 @@ internal sealed partial class GuiSuite
             Check( BookPalette.Read( studio.Session.Project.After! ) is null && studio.GlobalStatus.Text == UiText.BookUsesDesignColors, "Design colors did not replace the palette" );
             Execute( studio, "undo" );
             Check( BookPalette.Read( studio.Session.Project.After! ) is not null, "Undo did not restore the palette" );
+            UndoRestoresPackage( studio, package, original, 1 );
+        } );
+
+        Test( "Custom book colors save a named palette, offer it for reuse, cancel without edits and refuse a taken name",
+            () =>
+        {
+            var ( studio, package, original ) = OpenContentsPackage();
+            IReadOnlyCollection<string>? taken = null;
+            studio.DialogAnswers.CustomBookPalette = names =>
+            {
+                taken = names;
+                return Task.FromResult<BookDesignPalette?>( null );
+            };
+            Execute( studio, "custom-book-colors" );
+            Check( taken is { Count: > 0 } && studio.Session.Project.After!.Resources[ package ].SequenceEqual( original ), "Cancelling changed the book" );
+
+            studio.DialogAnswers.CustomBookPalette = _ => Task.FromResult<BookDesignPalette?>( new( "House", [ "#ffffff", "#111111", "#222222", "#333333", "#444444" ] ) );
+            Execute( studio, "custom-book-colors" );
+            var offered = OfferedPalettes( studio );
+            Check( BookPalette.Read( studio.Session.Project.After! ) is { Name: "House" } && offered.Any( option => option.Caption == "House" ), "The custom palette was not applied or offered again" );
             UndoRestoresPackage( studio, package, original, 1 );
         } );
     }

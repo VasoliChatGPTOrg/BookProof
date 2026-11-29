@@ -6858,4 +6858,16 @@ Revizija: {1}</value>
   <data name="BookUsesDesignColors" xml:space="preserve">
     <value>Sopstvena paleta knjige je uklonjena; boje prate primenjeni dizajn.</value>
   </data>
+  <data name="CustomBookPalette" xml:space="preserve">
+    <value>Prilagođena paleta</value>
+  </data>
+  <data name="BookPaletteName" xml:space="preserve">
+    <value>Naziv palete</value>
+  </data>
+  <data name="SaveBookPalette" xml:space="preserve">
+    <value>Sačuvaj i primeni</value>
+  </data>
+  <data name="BookPaletteNameTaken" xml:space="preserve">
+    <value>Paleta sa ovim nazivom već postoji.</value>
+  </data>
 </root>

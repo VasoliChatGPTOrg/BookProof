@@ -4,6 +4,7 @@ public sealed partial class StudioWindow
 {
     private const string BookColorsCommand = "book-colors";
     private const string BookColorsPrefix = BookColorsCommand + ":";
+    private const string CustomPalettePrefix = "custom:";
 
     private void RegisterBookColorCommands()
     {
@@ -21,10 +22,30 @@ public sealed partial class StudioWindow
         await CompleteStyleManagementAsync( context, UiText.BookUsesDesignColors );
     }
 
+    private static IEnumerable<string> PresetPaletteNames => BookPalettes.Select( palette => UiText.Resources.GetString( palette.Name )! );
+
+    /// <summary>
+    /// Asks for a named custom palette, saves it in the book's palette catalog and applies it in one undoable step; cancelling leaves
+    /// the book and the catalog untouched.
+    /// </summary>
+    private async Task SaveCustomBookColorsAsync()
+    {
+        var context = CaptureStyleManagement();
+        var current = BookPalette.Read( context.Book )?.Colors ?? [ .. BookPalettes[ 0 ].Colors ];
+        string[] taken = [ .. PresetPaletteNames, .. BookPalette.CustomPalettes( context.Book ).Select( palette => palette.Name ) ];
+        if ( await Dialogs.CustomBookPaletteAsync( this, current, taken ) is not { } palette || !StyleManagementCurrent( context ) )
+            return;
+        await Session.SaveCustomPaletteAsync( palette, PresetPaletteNames );
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, palette.Name ) );
+    }
+
     /// <summary>Asks for one of the book palettes and commits it; cancelling leaves the book as it is.</summary>
     private async Task ChooseBookColorsAsync()
     {
-        var options = BookPalettes.Select( palette => new ViewChoice<string>( palette.Name, UiText.Resources.GetString( palette.Name )! ) ).ToArray();
+        var options = BookPalettes
+            .Select( palette => new ViewChoice<string>( palette.Name, UiText.Resources.GetString( palette.Name )! ) )
+            .Concat( BookPalette.CustomPalettes( Session.Project.After! ).Select( palette => new ViewChoice<string>( CustomPalettePrefix + palette.Name, palette.Name ) ) )
+            .ToArray();
         if ( await Dialogs.ChooseBookPaletteAsync( this, options ) is { } key )
         {
             await ApplyBookColorsAsync( key );
@@ -38,11 +59,12 @@ public sealed partial class StudioWindow
     private async Task ApplyBookColorsAsync( string key )
     {
         var context = CaptureStyleManagement();
-        var ( name, colors ) = BookPalettes.FirstOrDefault( palette => palette.Name == key );
-        if ( name is null || !StyleManagementCurrent( context ) )
+        var palette = key.StartsWith( CustomPalettePrefix, StringComparison.Ordinal )
+            ? BookPalette.CustomPalettes( context.Book ).FirstOrDefault( entry => entry.Name == key[ CustomPalettePrefix.Length .. ] )
+            : BookPalettes.Where( entry => entry.Name == key ).Select( entry => new BookDesignPalette( UiText.Resources.GetString( entry.Name )!, [ .. entry.Colors ] ) ).FirstOrDefault();
+        if ( palette is null || !StyleManagementCurrent( context ) )
             return;
-        var title = UiText.Resources.GetString( name )!;
-        await Session.ApplyBookPaletteAsync( new( title, [ .. colors ] ) );
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, title ) );
+        await Session.ApplyBookPaletteAsync( palette );
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, palette.Name ) );
     }
 }

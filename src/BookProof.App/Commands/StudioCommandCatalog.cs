@@ -157,6 +157,7 @@ internal static class StudioCommandCatalog
         new( "insert-index-entry", UiText.RibbonIndexEntry, UiText.Insert, Icon: "bookmark" ),
         new( "book-colors", UiText.RibbonApplyBookColors, UiText.Design, Icon: "text-color" ),
         new( "use-design-colors", UiText.RibbonUseDesignColors, UiText.Design, Icon: "restore" ),
+        new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, Icon: "edit" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),

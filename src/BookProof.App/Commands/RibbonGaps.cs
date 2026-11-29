@@ -11,7 +11,6 @@ internal static class RibbonGaps
 {
     internal static RibbonGap[] Create() =>
     [
-        new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, RibbonEligibility.Revision, 256 ),
         new( "restore-book-design", UiText.RibbonRestoreOriginalBookDesign, UiText.Design, RibbonEligibility.Revision, 258 ),
         new( "insert-caption", UiText.RibbonInsertCaption, UiText.Insert, RibbonEligibility.Editable, 263 ),
         new( "proof-check", UiText.RibbonCheckProofingScope, UiText.Review, RibbonEligibility.Revision, 283 ),

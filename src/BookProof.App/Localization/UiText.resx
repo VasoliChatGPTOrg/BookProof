@@ -6858,4 +6858,16 @@ Revision: {1}</value>
   <data name="BookUsesDesignColors" xml:space="preserve">
     <value>The book's own palette was removed; colors follow the applied design.</value>
   </data>
+  <data name="CustomBookPalette" xml:space="preserve">
+    <value>Custom palette</value>
+  </data>
+  <data name="BookPaletteName" xml:space="preserve">
+    <value>Palette name</value>
+  </data>
+  <data name="SaveBookPalette" xml:space="preserve">
+    <value>Save and apply</value>
+  </data>
+  <data name="BookPaletteNameTaken" xml:space="preserve">
+    <value>A palette with this name already exists.</value>
+  </data>
 </root>

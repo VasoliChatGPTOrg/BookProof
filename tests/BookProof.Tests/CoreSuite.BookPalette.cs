@@ -1,12 +1,18 @@
 internal sealed partial class CoreSuite
 {
+    /// <summary>A session over the contents fixture with a copy of every resource as opened.</summary>
+    private static async Task<( EditingSession Session, Dictionary<string, byte[]> Resources )> ContentsSnapshot()
+    {
+        var ( book, session ) = await ContentsSession();
+        return ( session, book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() ) );
+    }
+
     private async Task BookPaletteChecks()
     {
         await Test( "A book palette is its own linked stylesheet, survives another design, gives way to design colors on request and Undo restores each prior CSS",
             async () =>
         {
-            var ( book, session ) = await ContentsSession();
-            var before = book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
+            var ( session, before ) = await ContentsSnapshot();
             BookDesignPalette palette = new( "Ocean", [ "#f1f8fa", "#173847", "#205e78", "#3b889c", "#176c91" ] );
             await session.ApplyBookPaletteAsync( palette );
             var revision = session.Project.After!;
@@ -36,6 +42,46 @@ internal sealed partial class CoreSuite
             var restored = session.Project.After!;
             Check( BookPalette.Read( restored ) is null && restored.Resources.Count == before.Count && before.All( pair => restored.Resources[ pair.Key ].SequenceEqual( pair.Value ) ),
                 "Undo did not restore the prior CSS" );
+        } );
+
+        await Test( "Custom palettes are saved in the book's catalog and applied, refuse duplicate, reserved and invalid entries and undo both",
+            async () =>
+        {
+            var ( session, before ) = await ContentsSnapshot();
+            BookDesignPalette custom = new( "House", [ "#ffffff", "#111111", "#222222", "#333333", "#444444" ] );
+            await session.SaveCustomPaletteAsync( custom, [ "Office" ] );
+            Check( BookPalette.CustomPalettes( session.Project.After! ).Single().Name == "House" && BookPalette.Read( session.Project.After! ) is { Name: "House" },
+                "The custom palette was not saved and applied" );
+            foreach ( var refused in new[]
+            {
+                custom with
+            {
+                Name = "house"
+            }, custom with
+            {
+                Name = "Office"
+            }, custom with
+            {
+                Name = "Other", Colors = [ "#fff", "#111", "#222", "#333", "red" ]
+            }
+            } )
+            {
+                var rejected = false;
+                try
+                {
+                    await session.SaveCustomPaletteAsync( refused, [ "Office" ] );
+                }
+                catch ( Exception error ) when ( error is BookOperationRefusedException or InvalidDataException )
+                {
+                    rejected = true;
+                }
+
+                Check( rejected && BookPalette.CustomPalettes( session.Project.After! ).Length == 1, "An invalid custom palette was saved: " + refused.Name );
+            }
+
+            await session.UndoAsync();
+            var restored = session.Project.After!;
+            Check( restored.Resources.Count == before.Count && BookPalette.CustomPalettes( restored ).IsEmpty && BookPalette.Read( restored ) is null, "Undo did not remove the palette and catalog" );
         } );
     }
 }

@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.Json;
 
 namespace BookProof.Core;
@@ -7,17 +6,14 @@ internal static class BookThemeStore
 {
     private const string Format = "BookProof book themes v1";
     private const string Stem = "Styles/bookproof-themes";
-    private static readonly byte[] Header = Encoding.UTF8.GetBytes( "{\"Format\":\"" + Format + "\"," );
+    private const string HeaderText = "{\"Format\":\"" + Format + "\",";
 
     internal sealed record Catalog( string Format, ImmutableArray<BookTheme> Themes );
 
     internal static ( string? Path, ImmutableArray<BookTheme> Themes ) Read( Book book )
     {
-        foreach ( var ( path, bytes ) in book.Resources.Where( pair => pair.Key.EndsWith( EpubFormat.JsonExtension, StringComparison.Ordinal ) )
-            .OrderBy( pair => pair.Key, StringComparer.Ordinal ) )
+        foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, HeaderText ) )
         {
-            if ( !bytes.AsSpan().StartsWith( Header ) )
-                continue;
             try
             {
                 var data = JsonSerializer.Deserialize<Catalog>( bytes.AsSpan() );
