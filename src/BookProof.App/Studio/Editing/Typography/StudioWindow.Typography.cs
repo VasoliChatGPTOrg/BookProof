@@ -192,8 +192,28 @@ public sealed partial class StudioWindow
         },
         selectOccurrences: true );
 
+    private Task PreviewTransliterationAsync( string command ) => PreviewTextTransformAsync( command,
+        UiText.RibbonTransliterate,
+        ( input, ct ) =>
+        {
+            var ( start, end, scope ) = ReviewTextScope( input );
+            var includeUnspecified = input.Range.Anchor != input.Range.Active ||
+                input.Source.Book.Metadata.Any( item => item.Name == "language" && ( item.Value == "sr" || item.Value.StartsWith( "sr-", StringComparison.OrdinalIgnoreCase ) ) );
+            return new[]
+            {
+                ( Id: "transliterate-to-cyrillic", ToCyrillic: true, Caption: UiText.RibbonLatinCyrillic ),
+                ( Id: "transliterate-to-latin", ToCyrillic: false, Caption: UiText.RibbonCyrillicLatin )
+            }
+                .Where( option => command == "transliterate" || option.Id == command )
+                .Select( option => new ViewChoice<SourceCleanupPreview>( SerbianTransliteration.Preview( input.Source.Text, start, end, option.ToCyrillic, includeUnspecified, ct ),
+                    UiText.Format( UiText.TwoPartDetail, option.Caption, scope ) ) )
+                .ToArray();
+        },
+        selectOccurrences: true );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( [ "transliterate", "transliterate-to-cyrillic", "transliterate-to-latin" ], PreviewTransliterationAsync, _ => ContentEditingUnavailable() );
         _commandRouter.Register( "cleanup-confusables", PreviewConfusablesAsync, ContentEditingUnavailable );
         _commandRouter.Register( "cleanup-mixed", () => InspectTextAsync( "cleanup-mixed", ScriptDiagnostics.Inspect, ( findings, scope ) => new ScriptFindingsDialog( findings, scope ) ), ContentEditingUnavailable );
         _commandRouter.Register( "cleanup-repeated", () => InspectTextAsync( "cleanup-repeated", RepeatedText.Inspect, ( findings, scope ) => new RepeatedTextDialog( findings, scope ) ), ContentEditingUnavailable );

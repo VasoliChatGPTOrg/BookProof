@@ -3,6 +3,7 @@ internal sealed partial class CoreSuite
     private async Task TextTransforms()
     {
         await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
+        await Test( "Serbian transliteration respects digraph cases lexical exceptions and declared foreign spans", CheckSerbianTransliteration );
         await Test( "Confusable corrections apply only approved characters in the effective language", CheckConfusableSelection );
         await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts );
         await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText );
@@ -82,6 +83,15 @@ internal sealed partial class CoreSuite
         Check( preview.Changes.Count == 2 );
         var approved = preview.SelectChanges( new HashSet<int> { preview.Changes[ 1 ].Start } );
         Check( approved.After.Contains( "pаssage text id_pаssage <span lang='el'>pаssage</span><code>pаssage</code>", StringComparison.Ordinal ) );
+        return Task.CompletedTask;
+    }
+
+    private Task CheckSerbianTransliteration()
+    {
+        var source = XhtmlSource( "<p lang='sr'>LJUBAV Njegoš nadživeti injekcija <em>čovek</em> <span lang='en'>Language</span></p>" );
+        var cyrillic = SerbianTransliteration.Preview( source, 0, source.Length, true, false );
+        Check( cyrillic.After.Contains( "ЉУБАВ Његош надживети инјекција <em>човек</em> <span lang='en'>Language</span>", StringComparison.Ordinal ) );
+        Check( SerbianTransliteration.Preview( cyrillic.After, 0, cyrillic.After.Length, false, false ).After == source );
         return Task.CompletedTask;
     }
 }

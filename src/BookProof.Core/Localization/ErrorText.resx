@@ -1343,4 +1343,7 @@ AFTER
   <data name="ConfusableScriptChange" xml:space="preserve">
     <value>{0} · {1} to {2}</value>
   </data>
+  <data name="SerbianTransliterationChange" xml:space="preserve">
+    <value>Serbian transliteration</value>
+  </data>
 </root>

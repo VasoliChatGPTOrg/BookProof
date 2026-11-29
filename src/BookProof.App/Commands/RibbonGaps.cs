@@ -51,7 +51,6 @@ internal static class RibbonGaps
         new( "autocorrect-options", UiText.RibbonAutocorrectOptions, UiText.Review, RibbonEligibility.Revision, 304 ),
         new( "dehyphenate", UiText.RibbonDehyphenate, UiText.Review, RibbonEligibility.Revision, 305 ),
         new( "cleanup-ligatures", UiText.RibbonCleanUpLigaturesInScope, UiText.Review, RibbonEligibility.Revision, 306 ),
-        new( "transliterate", UiText.RibbonTransliterateSerbianText, UiText.Review, RibbonEligibility.Revision, 312 ),
         new( "issue-navigation", UiText.RibbonNavigateProofingIssues, UiText.Review, RibbonEligibility.Revision, 313 ),
         new( "replace-proof-issue", UiText.RibbonReplaceProofingSuggestion, UiText.Review, RibbonEligibility.Revision, 314 ),
         new( "replace-all-proof", UiText.RibbonReplaceAllMatchingFindings, UiText.Review, RibbonEligibility.Revision, 315 ),

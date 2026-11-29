@@ -4,44 +4,32 @@ internal sealed partial class GuiSuite
 {
     private void TextTransforms()
     {
-        Test( "Case preview converts German sharp S with backward selection and one Undo",
-            () =>
+        foreach ( var ( name, body, start, end, command, expected, skip ) in new[]
         {
-            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Case</title></head><body><p lang='de'><em>Stra</em>ße</p></body></html>";
-            CheckTextTransform( html, "Stra", "ße", "case-upper", "STRASSE" );
-        } );
-        Test( "Unicode normalization previews selected author text and removes no markup",
-            () =>
+            ( "Case preview converts German sharp S with backward selection and one Undo",
+                "<p lang='de'><em>Stra</em>ße</p>", "Stra", "ße", "case-upper", "STRASSE", false ),
+            ( "Unicode normalization previews selected author text and removes no markup",
+                "<p>c\u030cita</p>", "c\u030c", "ita", "cleanup-unicode", "čita", false ),
+            ( "Ligature preview converts only the selected occurrence and preserves discretionary characters",
+                "<p>ﬀ <em>ﬁ</em> co\u00adpy</p>", "ﬀ", "ﬁ", "expand-ligatures", "ﬀ fi co\u00adpy", true ),
+            ( "Whitespace preview collapses selected Unicode spaces and retains nonbreaking spacing",
+                "<p>Keep together  now</p>", "Keep", "now", "cleanup-whitespace", "Keep together now", false ),
+            ( "Confusable preview changes the approved Cyrillic lookalike and leaves the rejected one",
+                "<p lang='en'>pаssage tеxt</p>", "pаssage", "tеxt", "cleanup-confusables", "pаssage text", true ),
+            ( "Transliteration changes the chosen Serbian range and Undo restores it verbatim",
+                "<p lang='sr'>Njegoš i ljubav</p>", "Njegoš", "ljubav", "transliterate-to-cyrillic", "Његош и љубав", false )
+        } )
         {
-            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Unicode</title></head><body><p>c\u030cita</p></body></html>";
-            CheckTextTransform( html, "c\u030c", "ita", "cleanup-unicode", "čita" );
-        } );
-        Test( "Ligature preview converts only the selected occurrence and preserves discretionary characters",
-            () =>
-        {
-            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ligatures</title></head><body><p>ﬀ <em>ﬁ</em> co\u00adpy</p></body></html>";
-            CheckTextTransform( html, "ﬀ", "ﬁ", "expand-ligatures", "ﬀ fi co\u00adpy", skipFirst: true );
-        } );
-        Test( "Whitespace preview collapses selected Unicode spaces and retains nonbreaking spacing",
-            () =>
-        {
-            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Whitespace</title></head><body><p>Keep together  now</p></body></html>";
-            CheckTextTransform( html, "Keep", "now", "cleanup-whitespace", "Keep together now" );
-        } );
+            Test( name, () => CheckTextTransform( body, start, end, command, expected, skip ) );
+        }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
-        Test( "Confusable preview changes the approved Cyrillic lookalike and leaves the rejected one",
-            () =>
-        {
-            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Confusables</title></head><body><p lang='en'>pаssage tеxt</p></body></html>";
-            CheckTextTransform( html, "pаssage", "tеxt", "cleanup-confusables", "pаssage text", skipFirst: true );
-        } );
     }
 
-    private void CheckTextTransform( string html, string start, string end, string command, string expected, bool skipFirst = false )
+    private void CheckTextTransform( string body, string start, string end, string command, string expected, bool skipFirst )
     {
-        var studio = OpenRevisionSource( html );
+        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Text</title></head><body>" + body + "</body></html>" );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", start, 0 );
         var before = code.Text;
         new SourceSelection( before.IndexOf( end, StringComparison.Ordinal ) + end.Length, code.CaretOffset ).Restore( code, true );

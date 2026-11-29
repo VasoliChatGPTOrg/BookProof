@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
                     ( UiText.RibbonMixedAlphabets, "cleanup-mixed" ),
                     ( UiText.RibbonRepeatedText, "cleanup-repeated" ),
                     ( UiText.RibbonConfusableCharacters, "cleanup-confusables" ) ) ),
-            RibbonMenu( UiText.RibbonTransliterate, "replace", ( UiText.RibbonLatinCyrillic, "transliterate" ), ( UiText.RibbonCyrillicLatin, "transliterate" ), ( UiText.RibbonOptions, "transliterate" ) ) ),
+            RibbonMenu( UiText.RibbonTransliterate, "replace", ( UiText.RibbonLatinCyrillic, "transliterate-to-cyrillic" ), ( UiText.RibbonCyrillicLatin, "transliterate-to-latin" ), ( UiText.RibbonOptions, "transliterate" ) ) ),
         Group( UiText.RibbonIssues,
             0,
             Column( Row( IconCommand( "issue-navigation", UiText.RibbonPreviousIssue, "previous" ), IconCommand( "issue-navigation", UiText.RibbonNextIssue, "next" ) ),
