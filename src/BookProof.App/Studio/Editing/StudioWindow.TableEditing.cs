@@ -54,9 +54,30 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
+    private Task EditCaptionAsync() => RunContentDialogAsync( "insert-caption",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var target = await DescribeContentAsync( input, work, SourceCaptions.Describe );
+        if ( target is null || !work.IsCurrent || !CurrentContentDialog( context ) )
+            return;
+        var text = await new CaptionDialog( target ).ShowDialog<string?>( this );
+        if ( text is null || text == target.Text )
+            return;
+        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        {
+            GlobalStatus.Text = UiText.TableEditContextChanged;
+            return;
+        }
+        var result = await Session.ApplyCaptionAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, text, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.CaptionApplied );
+    } );
+
     private void RegisterTableCommands()
     {
         _commandRouter.Register( TableEditingCommands.Ids.ToArray(), EditTableCommandAsync, _ => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-caption", EditCaptionAsync, () => ContentEditingUnavailable() ??
+            ( RibbonElementIsInside( HtmlTags.Table ) || RibbonElementIsInside( HtmlTags.Figure ) ? null : UiText.SelectMatchingDocumentObject ) );
         _commandRouter.Register( "table-delete",
             () => RemoveContentAsync( "table-delete", "StudioDeleteTableDialog", UiText.RibbonDeleteTable,
                 UiText.DeleteSelectedTableConfirmation, UiText.TableEditContextChanged, UiText.SelectedTableDeleted, Session.DeleteTableAsync ),

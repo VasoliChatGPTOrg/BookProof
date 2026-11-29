@@ -94,6 +94,12 @@ internal sealed partial class GuiSuite
         Check( book.GetDocumentSource( "second.xhtml" ) == second );
     }
 
+    private void UndoRestoresChapter( StudioWindow studio, string expected )
+    {
+        Execute( studio, "undo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == expected );
+    }
+
     /// <summary>Two navigation books with second.xhtml active in Code on both sides, synchronizing the books in <paramref name="mode"/>.</summary>
     private StudioWindow OpenSecondChapterCode( string mode )
     {

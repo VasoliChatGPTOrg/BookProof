@@ -5,20 +5,11 @@ public sealed partial class EditingSession
     public Task<SourceStructureResult> RemoveImageAsync( SourceBuffer buffer, int anchor, int active, CancellationToken ct = default )
         => RemoveElementAsync( buffer, anchor, active, HtmlTags.Image, ErrorText.PlaceImageCaretOrSelectImage, ErrorText.ImageContextChanged, ct );
 
-    public async Task<SourceStructureResult> AlignImageAsync( SourceBuffer buffer, int anchor, int active, string alignment, CancellationToken ct = default )
-    {
-        RequireRevisionContent( buffer );
-        var profile = Project.Profile;
-        var source = buffer.Draft;
-        SourceStructureResult? result = null;
-        await RevisionTransactionAsync( async ( book, token ) =>
-        {
-            result = await DirectFormatting.ImageAsync( book, buffer.Path, source, anchor, active, alignment, profile, token ).ConfigureAwait( false );
-        },
+    public Task<SourceStructureResult> AlignImageAsync( SourceBuffer buffer, int anchor, int active, string alignment, CancellationToken ct = default )
+        => EditSelectedStructureAsync( buffer,
+            ( book, source, profile, token ) => DirectFormatting.ImageAsync( book, buffer.Path, source, anchor, active, alignment, profile, token ),
             ErrorText.ImageContextChanged,
-            ct ).ConfigureAwait( false );
-        return result ?? throw new InvalidOperationException( ErrorText.ImageContextChanged );
-    }
+            ct );
 
     /// <summary>Imports/registers the asset and edits its XHTML reference in one undoable private-book transaction.</summary>
     public async Task<SourceStructureResult> ImportImageAsync( SourceBuffer buffer, int anchor, int active, ImageEdit edit, ImageAsset? asset, CancellationToken ct = default )

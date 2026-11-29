@@ -183,8 +183,7 @@ internal sealed partial class GuiSuite
                 Check( image.GetAttribute( "src" ) == "diagram.png" && image.GetAttribute( "alt" ) == "Diagram" );
                 Check( image.GetAttribute( "width" ) == "40" && image.GetAttribute( "height" ) == "30" && image.ParentElement?.GetAttribute( "href" ) == "#illustration" );
             }
-            Execute( studio, "undo" );
-            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+            UndoRestoresChapter( studio, source );
         }
         studio.CloseTestSession();
     }

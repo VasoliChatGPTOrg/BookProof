@@ -53,7 +53,7 @@ public static class SourceTables
             {
                 captionSelection = new( new( caption, tree.TextOffset( caption, anchor ) ), new( caption, tree.TextOffset( caption, active ) ), anchor > active );
             }
-            SetCaption( tree, table, edit.Caption, profile, ct );
+            SourceCaptions.Update( tree, table, edit.Caption, profile, ct );
             if ( captionSelection is not null && caption?.Parent == table )
             {
                 selection = captionSelection;
@@ -172,27 +172,5 @@ public static class SourceTables
         var first = table.Descendants().First( element => TableGrid.Is( element, HtmlTags.TableCell ) || TableGrid.Is( element, HtmlTags.TableHeader ) );
         var pointer = new XhtmlSourceEdit.Pointer( first, 0 );
         return tree.Complete( table, offset, offset, new( pointer, pointer, false ), ct );
-    }
-
-    private static void SetCaption( XhtmlSourceEdit tree, XElement table, string text, ValidationProfile profile, CancellationToken ct )
-    {
-        TableStructure.Require( profile, HtmlTags.Caption );
-        var caption = table.Elements().SingleOrDefault( element => TableGrid.Is( element, HtmlTags.Caption ) );
-        if ( caption is null )
-        {
-            if ( text.Length > 0 )
-            {
-                table.AddFirst( new XElement( table.Name.Namespace + HtmlTags.Caption, text ) );
-            }
-            return;
-        }
-        if ( caption.Value == text )
-            return;
-        if ( text.Length == 0 && !caption.Attributes().Any() && !caption.Descendants().Attributes().Any() )
-        {
-            caption.Remove();
-            return;
-        }
-        tree.ReplaceText( caption, text, ct );
     }
 }

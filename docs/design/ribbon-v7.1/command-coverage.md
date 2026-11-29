@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 318 | 2 | 27 | 29 |
+| 319 | 2 | 26 | 28 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -206,7 +206,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Content / Table | `insert-table` | Editable revision at a valid caret | `StudioWindow.TableEditing` | Implemented |
 | Content / Table options / Insert table… | `insert-table` | Editable revision at a valid caret | `StudioWindow.TableEditing` | Implemented |
 | Content / Table options / From clipboard | `table-from-clipboard` | Editable | `StudioWindow.TableEditing` | Implemented [#262](https://github.com/VasoliChatGPTOrg/BookProof/issues/262) |
-| Content / Caption | `insert-caption` | Editable | `StudioWindow.TableEditing` | Missing [#263](https://github.com/VasoliChatGPTOrg/BookProof/issues/263) |
+| Content / Caption | `insert-caption` | Editable | `StudioWindow.EditCaptionAsync` | Implemented |
 | Content / Symbol / Special characters… | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 | Content / Symbol / Unicode… | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 | References / Footnote | `insert-footnote` | Editable revision at a valid caret | `StudioWindow.Footnotes` | Implemented |
@@ -488,7 +488,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | --- | --- | --- | --- | --- |
 | Image / Replace image | `insert-image` | Selected image | `StudioWindow.ImageEditing` | Implemented |
 | Image / Alt text | `insert-image` | Selected image | `StudioWindow.ImageEditing` | Implemented |
-| Image / Caption | `insert-caption` | Editable | `StudioWindow.TableEditing` | Missing [#263](https://github.com/VasoliChatGPTOrg/BookProof/issues/263) |
+| Image / Caption | `insert-caption` | Editable | `StudioWindow.EditCaptionAsync` | Implemented |
 | Layout / Size | `insert-image` | Selected image | `StudioWindow.ImageEditing` | Implemented |
 | Layout / Alignment | `image-align` | Image | `StudioWindow.AlignImageAsync` | Implemented |
 | Layout / Remove image | `image-remove` | Editable image in Revision | `StudioWindow.ImageEditing` | Implemented [#339](https://github.com/VasoliChatGPTOrg/BookProof/issues/339) |

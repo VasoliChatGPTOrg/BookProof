@@ -23,6 +23,26 @@ public sealed partial class EditingSession
             return book;
         }, staleMessage, ct );
 
+    private async Task<SourceStructureResult> EditSelectedStructureAsync( SourceBuffer buffer,
+        Func<Book, string, ValidationProfile, CancellationToken, Task<SourceStructureResult>> edit, string staleMessage, CancellationToken ct )
+    {
+        RequireRevisionContent( buffer );
+        var source = buffer.Draft;
+        var profile = Project.Profile;
+        SourceStructureResult? result = null;
+        await RevisionTransactionAsync( async ( book, token ) =>
+        {
+            if ( book.GetDocumentSource( buffer.Path ) != source )
+            {
+                throw new BookOperationRefusedException( staleMessage );
+            }
+            result = await edit( book, source, profile, token ).ConfigureAwait( false );
+        },
+            staleMessage,
+            ct ).ConfigureAwait( false );
+        return result ?? throw new InvalidOperationException( staleMessage );
+    }
+
     private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
         => RevisionTransactionAsync( async ( book, token ) => new RevisionEdit( await edit( book, token ).ConfigureAwait( false ), [] ), staleMessage, ct );
 

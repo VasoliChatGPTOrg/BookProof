@@ -6873,4 +6873,10 @@ Revizija: {1}</value>
   <data name="OriginalBookDesignRestored" xml:space="preserve">
     <value>Originalni stil knjige je vraćen; izmene teksta od tada su zadržane.</value>
   </data>
+  <data name="EditFigureCaption" xml:space="preserve">
+    <value>Uredi natpis ilustracije</value>
+  </data>
+  <data name="CaptionApplied" xml:space="preserve">
+    <value>Natpis je primenjen.</value>
+  </data>
 </root>

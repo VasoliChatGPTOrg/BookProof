@@ -1469,4 +1469,13 @@ AFTER
   <data name="DamagedBookDesignOrigin" xml:space="preserve">
     <value>The original design record {0} is damaged.</value>
   </data>
+  <data name="SelectFigureOrTableForCaption" xml:space="preserve">
+    <value>Select a figure or table to edit its caption.</value>
+  </data>
+  <data name="CaptionIsAmbiguous" xml:space="preserve">
+    <value>This figure or table has multiple captions. Correct its XHTML before editing the caption.</value>
+  </data>
+  <data name="CaptionDisallowedByProfile" xml:space="preserve">
+    <value>The active validation profile does not allow this caption element.</value>
+  </data>
 </root>

@@ -1469,4 +1469,13 @@ POSLE
   <data name="DamagedBookDesignOrigin" xml:space="preserve">
     <value>Zapis originalnog dizajna {0} je oštećen.</value>
   </data>
+  <data name="SelectFigureOrTableForCaption" xml:space="preserve">
+    <value>Označite sliku sa opisom ili tabelu da biste uredili natpis.</value>
+  </data>
+  <data name="CaptionIsAmbiguous" xml:space="preserve">
+    <value>Ovaj element ima više natpisa. Ispravite njegov XHTML pre uređivanja natpisa.</value>
+  </data>
+  <data name="CaptionDisallowedByProfile" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava ovaj element natpisa.</value>
+  </data>
 </root>

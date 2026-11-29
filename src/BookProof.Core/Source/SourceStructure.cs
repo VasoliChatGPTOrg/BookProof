@@ -165,6 +165,9 @@ public static class SourceStructure
         return SourceXml.Read( source, ct ).ToArray();
     }
 
+    internal static SourceElement? FindBodyElement( string source, int anchor, int active, Func<SourceElement, bool> matches, CancellationToken ct ) =>
+        SourceXml.At( ReadRange( source, anchor, active, ct ).Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml && matches( element ) ), anchor, active );
+
     private static SourceElement At( List<SourceElement> elements, int anchor, int active ) => SourceXml.At( elements, anchor, active )
         ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXHTMLElementOrSelect );
 

@@ -6873,4 +6873,10 @@ Revision: {1}</value>
   <data name="OriginalBookDesignRestored" xml:space="preserve">
     <value>The book's original styling was restored; text edits made since then are kept.</value>
   </data>
+  <data name="EditFigureCaption" xml:space="preserve">
+    <value>Edit figure caption</value>
+  </data>
+  <data name="CaptionApplied" xml:space="preserve">
+    <value>Caption applied.</value>
+  </data>
 </root>

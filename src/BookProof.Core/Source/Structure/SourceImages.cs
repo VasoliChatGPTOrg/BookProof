@@ -11,11 +11,8 @@ public static class SourceImages
 {
     public static bool CanAlign( string source, int anchor, int active, CancellationToken ct = default ) => AlignmentTarget( source, anchor, active, ct ) is not null;
 
-    internal static SourceElement? AlignmentTarget( string source, int anchor, int active, CancellationToken ct ) => SourceXml.At(
-        SourceStructure.ReadRange( source, anchor, active, ct ).Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml &&
-            element.Local is HtmlTags.Image or HtmlTags.Figure ),
-        anchor,
-        active );
+    internal static SourceElement? AlignmentTarget( string source, int anchor, int active, CancellationToken ct ) =>
+        SourceStructure.FindBodyElement( source, anchor, active, element => element.Local is HtmlTags.Image or HtmlTags.Figure, ct );
 
     public static SourceImageTarget Describe( string source, int anchor, int active, CancellationToken ct = default )
     {

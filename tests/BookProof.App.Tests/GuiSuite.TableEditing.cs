@@ -5,6 +5,7 @@ internal sealed partial class GuiSuite
 {
     private void TableEditing()
     {
+        Test( "Insert Caption edits a table caption in place and inserts a figure caption with Cancel and Undo", CheckInsertCaption );
         Test( "Delete Table confirms removal of the selected table and restores it on Undo",
             () =>
         {
@@ -86,6 +87,39 @@ internal sealed partial class GuiSuite
             Check( editing.GetAwaiter().GetResult() is { Operation: TableOperation.Insert, Rows: 2, Columns: 3, Caption: "Caption & identity", HeaderRow: true } );
             studio.CloseTestSession();
         } );
+    }
+
+    private void CheckInsertCaption()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Captions</title></head><body>"
+            + "<table id='table'><caption id='label'><a href='#table'>Old title</a></caption><tr><td>Cell text</td></tr></table>"
+            + "<figure id='figure'><p>Figure text</p></figure></body></html>";
+        var studio = OpenRevisionSource( source );
+        foreach ( var ( marker, name, initial ) in new[]
+        {
+            ( "Cell text", HtmlTags.Caption, "Old title" ), ( "Figure text", HtmlTags.FigureCaption, "" )
+        } )
+        {
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
+            var ( cancelled, pending ) = OpenTextDialog<CaptionDialog>( studio, "insert-caption" );
+            InvokeTextDialogButton( cancelled, UiText.Cancel, pending );
+            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+
+            var ( dialog, command ) = OpenTextDialog<CaptionDialog>( studio, "insert-caption" );
+            var input = Find<TextBox>( dialog, "CaptionText" );
+            Check( input.Text == initial );
+            input.Text = "Updated title";
+            InvokeTextDialogButton( dialog, UiText.Apply, command );
+            var after = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
+            var caption = after.Descendants().Single( element => element.Name.LocalName == name );
+            Check( caption.Value == "Updated title" && caption == caption.Parent!.Elements().First() );
+            if ( name == HtmlTags.Caption )
+            {
+                Check( caption.Attribute( "id" )?.Value == "label" && caption.Elements().Single().Attribute( "href" )?.Value == "#table" );
+            }
+            UndoRestoresChapter( studio, source );
+        }
+        studio.CloseTestSession();
     }
 
     private void CheckTableWorkflow( string mode )
