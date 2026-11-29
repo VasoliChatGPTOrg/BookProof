@@ -286,7 +286,7 @@ public sealed partial class StudioWindow
         };
         display.PropertyChanged += ( _, args ) =>
         {
-            if ( !refreshingDisplay.Value && CanRememberDesignSelection( document, blockIndex, display ) && ( args.Property == SelectableTextBlock.SelectionStartProperty || args.Property == SelectableTextBlock.SelectionEndProperty ) )
+            if ( display is not DesignTextBlock { ReleasingFocus: true } && !refreshingDisplay.Value && CanRememberDesignSelection( document, blockIndex, display ) && ( args.Property == SelectableTextBlock.SelectionStartProperty || args.Property == SelectableTextBlock.SelectionEndProperty ) )
             {
                 var anchor = DesignTextSelection.TextOffset( display, display.SelectionStart );
                 var caret = DesignTextSelection.TextOffset( display, display.SelectionEnd );

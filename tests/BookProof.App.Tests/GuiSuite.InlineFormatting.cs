@@ -17,6 +17,9 @@ internal sealed partial class GuiSuite
                     () => CheckInlineWorkflow( mode, command, format ) );
             }
         }
+        Test( "A ribbon click formats the active Design editor selection in Split", () => CheckInlineWorkflow( "view-design", "bold", InlineFormat.Bold, split: true ) );
+        Test( "A ribbon click formats the active Code selection in Split", () => CheckInlineWorkflow( "view-code", "italic", InlineFormat.Italic, split: true ) );
+
         Test( "Inline keyboard shortcuts use the active source and keep Original and unrelated drafts protected",
             () =>
         {
@@ -45,7 +48,7 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    private void CheckInlineWorkflow( string mode, string command, InlineFormat format )
+    private void CheckInlineWorkflow( string mode, string command, InlineFormat format, bool split = false )
     {
         var studio = OpenStudio( "edit" );
         var book = Sample( "revision.epub" );
@@ -53,7 +56,9 @@ internal sealed partial class GuiSuite
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
         var original = Snapshot( book );
         Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
-        Execute( studio, mode );
+        Execute( studio, split ? "view-split" : mode );
+        ResizeStudio( studio, 1440 );
+        SelectRibbonPage( studio, StudioRibbonTab.Home );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         var logicalStart = "Zero ".Length;
         var logicalEnd = "Zero bold and italic".Length;
@@ -70,11 +75,20 @@ internal sealed partial class GuiSuite
             paragraph.Display.Focus();
             paragraph.Display.SelectionStart = logicalEnd;
             paragraph.Display.SelectionEnd = logicalStart;
+            if ( split )
+            {
+                paragraph.OpenEditor( logicalEnd, logicalStart );
+            }
         }
         var selection = studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
-        var button = studio.Commands[ command ].OfType<Button>().First();
+        var button = studio.Commands[ command ].OfType<Button>().First( candidate => candidate.IsEffectivelyVisible && candidate.GetVisualRoot() == studio );
+        Check( button.Focus() );
+        Dispatcher.UIThread.RunJobs();
+        Check( studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection == selection );
+
         Check( button.IsEnabled, $"{command} is disabled for the selected {mode} text" );
-        button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        var middle = button.TranslatePoint( new Point( button.Bounds.Width / 2, button.Bounds.Height / 2 ), studio )!.Value;
+        ClickAt( studio, middle );
         Pump( studio.CommandTask );
         var formatted = buffer.Draft;
         Check( formatted != source && buffer.Error is null && Preserved( book, original ) );
