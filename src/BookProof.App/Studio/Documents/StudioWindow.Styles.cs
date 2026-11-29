@@ -411,6 +411,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "find-style-instances", FindStyleInstancesAsync, RevisionUnavailable );
         _commandRouter.Register( "replace-style", ReplaceStyleAsync, RevisionUnavailable );
         _commandRouter.Register( "merge-styles", MergeStylesAsync, RevisionUnavailable );
+        _commandRouter.Register( "import-styles", ImportStylesAsync, RevisionUnavailable );
         _commandRouter.Register( "export-styles", ExportStylesAsync, () => RevisionUnavailable() ?? ( FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null ) );
         _commandRouter.Register( RenameStyleCommand, () => RenameNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
         _commandRouter.RegisterPrefix( RenameStylePrefix, id => RenameNamedStyleAsync( id[ RenameStylePrefix.Length .. ] ), RevisionUnavailable );

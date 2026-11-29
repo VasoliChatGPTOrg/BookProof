@@ -21,15 +21,18 @@ public sealed partial class StudioWindow
     private async Task<T?> CurrentStyleChoiceAsync<T>( LatestOperation.Ticket work, StyleManagementContext context, Task<T?> dialog ) where T : class
     {
         var choice = await dialog;
-        if ( choice is null || !work.IsCurrent )
-            return null;
-        if ( !StyleManagementCurrent( context ) )
-        {
-            GlobalStatus.Text = UiText.BookStyleTargetChanged;
-            return null;
-        }
+        return choice is not null && StyleChoiceCurrent( work, context ) ? choice : null;
+    }
 
-        return choice;
+    /// <summary>Whether a confirmed dialog still belongs to the latest operation and the current book; otherwise says so.</summary>
+    private bool StyleChoiceCurrent( LatestOperation.Ticket work, StyleManagementContext context )
+    {
+        if ( !work.IsCurrent )
+            return false;
+        if ( StyleManagementCurrent( context ) )
+            return true;
+        GlobalStatus.Text = UiText.BookStyleTargetChanged;
+        return false;
     }
 
     private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style )
@@ -159,6 +162,26 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.StyleLibraryExported, styles.Length, Path.GetFileName( path ) );
         } );
     }
+
+    /// <summary>
+    /// Reads a picked style library, previews each definition's collision with the book and imports the chosen mapping in one
+    /// undoable step. An unreadable library or a cancelled choice leaves every definition as it was.
+    /// </summary>
+    private Task ImportStylesAsync() => _sourceEdits.RunAsync( async work =>
+    {
+        var context = CaptureStyleManagement();
+        var path = await PickLiveAsync( UiText.RibbonImportStyleLibrary, [ FilePatterns.StyleLibraryPattern ] );
+        if ( path is null || !work.IsCurrent )
+            return;
+        var bytes = await Storage.ReadResourceAsync( path, work.Token );
+        var library = StyleLibrary.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
+        var entries = Session.PreviewStyleImport( library );
+        var actions = await Dialogs.StyleImportAsync( this, entries );
+        if ( actions is not { } chosen || !StyleChoiceCurrent( work, context ) )
+            return;
+        var saved = await Session.ImportStylesAsync( [ .. entries.Zip( chosen ) ], work.Token );
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.StylesImported, saved, Path.GetFileName( path ) ) );
+    } );
 
     /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>
     private Task RemoveUnusedStylesAsync() => _sourceEdits.RunAsync( async work =>

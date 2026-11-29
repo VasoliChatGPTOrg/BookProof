@@ -388,5 +388,62 @@ internal sealed partial class GuiSuite
                 "The exported library did not hold the checked definitions or the export changed the book" );
             studio.CloseTestSession();
         } );
+
+        Test( "Import style library previews collisions, imports the chosen mapping in one step and leaves every definition on invalid input or cancel",
+            () =>
+        {
+            var ( studio, lead ) = OpenWithUserStyle( "Lead" );
+            var path = Path.Combine( temp, "import" + StyleLibrary.FileExtension );
+            var changed = lead with
+            {
+                Properties = new()
+                {
+                    [ CssProperties.FontSize ] = "1.3em"
+                }
+            };
+            var accent = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Accent" );
+            studio.Files.Pick = ( _, patterns ) =>
+            {
+                Check( patterns.SequenceEqual( [ "*" + StyleLibrary.FileExtension ] ), "The picker did not offer style libraries" );
+                return Task.FromResult<string?>( path );
+            };
+            var baseline = Snapshot( studio.Session.Project.After! );
+            var undoDepth = studio.Session.HistoryCount;
+            File.WriteAllText( path, "{ \"version\": 1, \"styles\": [ { \"id\": \"\" } ] }" );
+            Execute( studio, "import-styles" );
+            Check( studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
+                "An invalid library was not refused: " + studio.GlobalStatus.Text );
+            Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "An invalid library changed the book" );
+
+            File.WriteAllText( path, StyleLibrary.Serialize( [ changed, accent ] ) );
+            ImmutableArray<StyleImportEntry> offered = [];
+            studio.DialogAnswers.StyleImport = entries =>
+            {
+                offered = entries;
+                return Task.FromResult<ImmutableArray<StyleImportAction>?>( null );
+            };
+            Execute( studio, "import-styles" );
+            Check( offered.Length == 2 && offered[ 0 ] is { Collides: true, CanReplace: true, DefaultAction: StyleImportAction.Copy } && offered[ 0 ].Actions.Contains( StyleImportAction.Replace )
+                && offered[ 1 ] is { Collides: false, DefaultAction: StyleImportAction.Add },
+                "The import preview did not report the collision" );
+            Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "Cancelling the import changed the book" );
+
+            studio.DialogAnswers.StyleImport = _ => Task.FromResult<ImmutableArray<StyleImportAction>?>( [ StyleImportAction.Replace, StyleImportAction.Add ] );
+            Execute( studio, "import-styles" );
+            var catalog = BookStyles.Catalog( studio.Session.Project.After! );
+            var replaced = catalog.Single( style => style.Id == lead.Id );
+            Check( replaced.ClassName == lead.ClassName && replaced.Properties.GetValueOrDefault( CssProperties.FontSize ) == "1.3em" && catalog.Any( style => style.Id == accent.Id )
+                && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StylesImported, 2, Path.GetFileName( path ) ),
+                "The chosen mapping was not imported in one step: " + studio.GlobalStatus.Text );
+
+            studio.DialogAnswers.StyleImport = _ => Task.FromResult<ImmutableArray<StyleImportAction>?>( [ StyleImportAction.Copy, StyleImportAction.Skip ] );
+            Execute( studio, "import-styles" );
+            var copy = BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Name == "Lead (2)" );
+            Check( copy.Id != lead.Id && copy.ClassName != lead.ClassName && copy.Properties.GetValueOrDefault( CssProperties.FontSize ) == "1.3em", "A colliding definition was not added as a separate copy" );
+            Execute( studio, "undo" );
+            Execute( studio, "undo" );
+            Check( Preserved( studio.Session.Project.After!, baseline ), "Undo did not restore the definitions before the imports" );
+            studio.CloseTestSession();
+        } );
     }
 }

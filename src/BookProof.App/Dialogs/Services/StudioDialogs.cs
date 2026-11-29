@@ -32,6 +32,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<ImmutableArray<string>?> StyleExportAsync( Window owner, IReadOnlyList<NamedStyle> styles ) => new StyleExportDialog( styles ).ShowDialog<ImmutableArray<string>?>( owner );
 
+    public Task<ImmutableArray<StyleImportAction>?> StyleImportAsync( Window owner, ImmutableArray<StyleImportEntry> entries )
+        => new StyleImportDialog( entries ).ShowDialog<ImmutableArray<StyleImportAction>?>( owner );
+
     public Task<StyleMergeChoice?> StyleMergeAsync( Window owner, StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview )
         => new StyleMergeDialog( catalog, candidates, preview ).ShowDialog<StyleMergeChoice?>( owner );
 

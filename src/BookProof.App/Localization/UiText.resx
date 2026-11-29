@@ -6432,4 +6432,28 @@ Revision: {1}</value>
   <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
     <value>Wait for the style library export to finish.</value>
   </data>
+  <data name="StyleImportAction" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="StyleImportHelp" xml:space="preserve">
+    <value>Each definition is validated before anything changes. Colliding definitions start as copies with a new class, so existing styles stay; Replace keeps the existing class and its references. The import is one Undo step.</value>
+  </data>
+  <data name="StyleImportAdd" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="StyleImportReplace" xml:space="preserve">
+    <value>Replace the existing definition</value>
+  </data>
+  <data name="StyleImportCopy" xml:space="preserve">
+    <value>Add as a copy</value>
+  </data>
+  <data name="StyleImportSkip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="StyleImportCollision" xml:space="preserve">
+    <value>{0} — collides with {1}</value>
+  </data>
+  <data name="StylesImported" xml:space="preserve">
+    <value>Imported {0} style definitions from {1}; Undo removes them.</value>
+  </data>
 </root>

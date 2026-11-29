@@ -108,6 +108,18 @@ public sealed partial class EditingSession
         return StyleTransactionAsync( book => StyleMerge.Apply( book, preview ), ct );
     }
 
+    /// <summary>Compares a style library with the book's catalog without changing anything.</summary>
+    public ImmutableArray<StyleImportEntry> PreviewStyleImport( StyleLibraryDocument library )
+        => StyleLibraryImport.Preview( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ), library );
+
+    /// <summary>Imports the chosen mapping as one undoable transaction and returns how many definitions it saved.</summary>
+    public async Task<int> ImportStylesAsync( IReadOnlyList<( StyleImportEntry Entry, StyleImportAction Action )> mapping, CancellationToken ct = default )
+    {
+        var saved = 0;
+        await StyleTransactionAsync( book => saved = StyleLibraryImport.Apply( book, mapping ), ct );
+        return saved;
+    }
+
     /// <summary>Renames a named style as one undoable revision transaction without changing its selector.</summary>
     public Task RenameStyleAsync( string id, string name, CancellationToken ct = default )
         => StyleTransactionAsync( book => BookStyles.Rename( book, id, name ), ct );

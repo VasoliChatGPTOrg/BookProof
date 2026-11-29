@@ -6432,4 +6432,28 @@ Revizija: {1}</value>
   <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
     <value>Sačekajte da se izvoz biblioteke stilova završi.</value>
   </data>
+  <data name="StyleImportAction" xml:space="preserve">
+    <value>Uvezi</value>
+  </data>
+  <data name="StyleImportHelp" xml:space="preserve">
+    <value>Svaka definicija se proverava pre bilo kakve izmene. Definicije koje se sudaraju počinju kao kopije sa novom klasom, pa postojeći stilovi ostaju; Zameni zadržava postojeću klasu i njene reference. Uvoz je jedan korak poništavanja.</value>
+  </data>
+  <data name="StyleImportAdd" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="StyleImportReplace" xml:space="preserve">
+    <value>Zameni postojeću definiciju</value>
+  </data>
+  <data name="StyleImportCopy" xml:space="preserve">
+    <value>Dodaj kao kopiju</value>
+  </data>
+  <data name="StyleImportSkip" xml:space="preserve">
+    <value>Preskoči</value>
+  </data>
+  <data name="StyleImportCollision" xml:space="preserve">
+    <value>{0} — sudara se sa stilom {1}</value>
+  </data>
+  <data name="StylesImported" xml:space="preserve">
+    <value>Uvezeno definicija stilova iz {1}: {0}; Poništi ih uklanja.</value>
+  </data>
 </root>
