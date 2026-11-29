@@ -6303,4 +6303,52 @@ Revision: {1}</value>
   <data name="StyleCreatedFromSelection" xml:space="preserve">
     <value>Created the style {0} with selector {1}; apply it from the gallery.</value>
   </data>
+  <data name="ExportValidationTextReport" xml:space="preserve">
+    <value>Export text validation report</value>
+  </data>
+  <data name="ValidationTextReportExported" xml:space="preserve">
+    <value>Validation report exported as text</value>
+  </data>
+  <data name="EnDashChoice" xml:space="preserve">
+    <value>En dash (–)</value>
+  </data>
+  <data name="EmDashChoice" xml:space="preserve">
+    <value>Em dash (—)</value>
+  </data>
+  <data name="CharacterInserted" xml:space="preserve">
+    <value>Character inserted</value>
+  </data>
+  <data name="UnicodeSearch" xml:space="preserve">
+    <value>Search symbols</value>
+  </data>
+  <data name="UnicodeCodePoint" xml:space="preserve">
+    <value>Unicode code point</value>
+  </data>
+  <data name="InvalidUnicodeCodePoint" xml:space="preserve">
+    <value>Enter a Unicode code point that XHTML can store.</value>
+  </data>
+  <data name="UnicodeSection" xml:space="preserve">
+    <value>Section sign</value>
+  </data>
+  <data name="UnicodePilcrow" xml:space="preserve">
+    <value>Paragraph mark</value>
+  </data>
+  <data name="UnicodeCopyright" xml:space="preserve">
+    <value>Copyright sign</value>
+  </data>
+  <data name="UnicodeTrademark" xml:space="preserve">
+    <value>Trademark sign</value>
+  </data>
+  <data name="UnicodeEllipsis" xml:space="preserve">
+    <value>Ellipsis</value>
+  </data>
+  <data name="UnicodeOmega" xml:space="preserve">
+    <value>Greek capital omega</value>
+  </data>
+  <data name="UnicodeRightArrow" xml:space="preserve">
+    <value>Right arrow</value>
+  </data>
+  <data name="UnicodeBullet" xml:space="preserve">
+    <value>Bullet</value>
+  </data>
 </root>

@@ -11,12 +11,9 @@ internal static class RibbonGaps
 {
     internal static RibbonGap[] Create() =>
     [
-        new( "script-super", UiText.RibbonSuperscript, UiText.Home, RibbonEligibility.Selection, 240 ),
         new( "script-sub", UiText.RibbonSubscript, UiText.Home, RibbonEligibility.Selection, 241 ),
         new( "change-case", UiText.RibbonChangeCase, UiText.Home, RibbonEligibility.Selection, 242 ),
-        new( "insert-dash", UiText.RibbonDash, UiText.Home, RibbonEligibility.Selection, 243 ),
         new( "expand-ligatures", UiText.RibbonLigatures, UiText.Home, RibbonEligibility.Selection, 244 ),
-        new( "insert-symbol", UiText.RibbonSpecialCharacter, UiText.Home, RibbonEligibility.Selection, 245 ),
         new( "merge-styles", UiText.RibbonMergeSimilarStyles, UiText.Styles, RibbonEligibility.Revision, 249 ),
         new( "replace-style", UiText.RibbonReplaceStyle, UiText.Styles, RibbonEligibility.Revision, 250 ),
         new( "import-styles", UiText.RibbonImportStyleLibrary, UiText.Styles, RibbonEligibility.Revision, 253 ),
@@ -47,7 +44,6 @@ internal static class RibbonGaps
         new( "apply-selected-drafts", UiText.RibbonApplySelectedDrafts, UiText.EPUB, RibbonEligibility.Editable, 278 ),
         new( "validation-epub2", UiText.RibbonEpub2ValidationProfile, UiText.EPUB, RibbonEligibility.Revision, 279 ),
         new( "validation-epub3", UiText.RibbonEpub3ValidationProfile, UiText.EPUB, RibbonEligibility.Revision, 280 ),
-        new( "report-text", UiText.RibbonExportTextValidationReport, UiText.EPUB, RibbonEligibility.Revision, 282 ),
         new( "proof-check", UiText.RibbonCheckProofingScope, UiText.Review, RibbonEligibility.Revision, 283 ),
         new( "proof-live", UiText.RibbonLiveCheck, UiText.Review, RibbonEligibility.Revision, 284 ),
         new( "proof-spelling", UiText.RibbonSpelling, UiText.Review, RibbonEligibility.Revision, 285 ),

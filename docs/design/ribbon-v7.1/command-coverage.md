@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 250 | 6 | 83 | 89 |
+| 254 | 6 | 79 | 85 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -81,7 +81,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Font / Italic | `italic` | Editable revision selection or block, as required by the command | `StudioWindow.InlineFormatting` | Implemented |
 | Font / Underline | `underline` | Editable revision selection or block, as required by the command | `StudioWindow.InlineFormatting` | Implemented |
 | Font / Strikethrough | `strikethrough` | Editable revision selection or block, as required by the command | `StudioWindow.InlineFormatting` | Implemented |
-| Font / Superscript | `script-super` | Selection | `StudioWindow.CharacterFormatting` | Missing [#240](https://github.com/VasoliChatGPTOrg/BookProof/issues/240) |
+| Font / Superscript | `script-super` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#240](https://github.com/VasoliChatGPTOrg/BookProof/issues/240) |
 | Font / Subscript | `script-sub` | Selection | `StudioWindow.CharacterFormatting` | Missing [#241](https://github.com/VasoliChatGPTOrg/BookProof/issues/241) |
 | Font / Text color / Default | `color-default` | Editable revision selection or block, as required by the command | `StudioWindow.FormatCommands` | Implemented |
 | Font / Text color / Black | `text-color:#000000` | Editable revision selection or block, as required by the command | `StudioWindow.CommandMenus` | Implemented |
@@ -114,9 +114,9 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Typography / Change case / lowercase | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
 | Typography / Change case / UPPERCASE | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
 | Typography / Quotes | `typography` | Editable revision selection or block, as required by the command | `StudioWindow.Typography` | Implemented |
-| Typography / Dash | `insert-dash` | Selection | `StudioWindow.CharacterFormatting` | Missing [#243](https://github.com/VasoliChatGPTOrg/BookProof/issues/243) |
+| Typography / Dash | `insert-dash` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#243](https://github.com/VasoliChatGPTOrg/BookProof/issues/243) |
 | Typography / Ligatures | `expand-ligatures` | Selection | `StudioWindow.CharacterFormatting` | Missing [#244](https://github.com/VasoliChatGPTOrg/BookProof/issues/244) |
-| Typography / Special character | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Missing [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
+| Typography / Special character | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 
 ## Styles
 
@@ -206,8 +206,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Content / Table options / Insert table… | `insert-table` | Editable revision at a valid caret | `StudioWindow.TableEditing` | Implemented |
 | Content / Table options / From clipboard | `table-from-clipboard` | Editable | `StudioWindow.TableEditing` | Missing [#262](https://github.com/VasoliChatGPTOrg/BookProof/issues/262) |
 | Content / Caption | `insert-caption` | Editable | `StudioWindow.TableEditing` | Missing [#263](https://github.com/VasoliChatGPTOrg/BookProof/issues/263) |
-| Content / Symbol / Special characters… | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Missing [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
-| Content / Symbol / Unicode… | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Missing [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
+| Content / Symbol / Special characters… | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
+| Content / Symbol / Unicode… | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 | References / Footnote | `insert-footnote` | Editable revision at a valid caret | `StudioWindow.Footnotes` | Implemented |
 | References / Endnote | `insert-endnote` | Editable | `StudioWindow.TableEditing` | Missing [#264](https://github.com/VasoliChatGPTOrg/BookProof/issues/264) |
 | References / Cross-reference | `insert-cross-reference` | Editable | `StudioWindow.TableEditing` | Missing [#265](https://github.com/VasoliChatGPTOrg/BookProof/issues/265) |
@@ -256,7 +256,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Validation / Profile / Custom… | `validation-profile` | Revision, active resource or pending drafts | `StudioWindow.Review` | Implemented |
 | Validation / Export report / HTML | `report-html` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#281](https://github.com/VasoliChatGPTOrg/BookProof/issues/281) |
 | Validation / Export report / JSON | `report` | Revision, active resource or pending drafts | `StudioWindow.FileOperations` | Implemented |
-| Validation / Export report / Text | `report-text` | Revision | `StudioWindow.ExportValidationReportAsync` | Missing [#282](https://github.com/VasoliChatGPTOrg/BookProof/issues/282) |
+| Validation / Export report / Text | `report-text` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#282](https://github.com/VasoliChatGPTOrg/BookProof/issues/282) |
 
 ## Review
 

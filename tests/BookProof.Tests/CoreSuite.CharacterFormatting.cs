@@ -9,13 +9,28 @@ internal sealed partial class CoreSuite
 
     private async Task CharacterFormatting()
     {
+        await Test( "Superscript replaces subscript only in the selected text and preserves author links and IDs",
+            () =>
+        {
+            var source = XhtmlSource( "<p><a id='anchor' href='#anchor'><sub id='original'>ABČ😀D</sub></a></p>" );
+            var start = source.IndexOf( "Č😀", StringComparison.Ordinal );
+            var result = SourceInlineFormatting.Toggle( source, start, start + "Č😀".Length, InlineFormat.Superscript );
+            var parsed = XDocument.Parse( result.Text );
+            Check( parsed.Descendants().Single( element => element.Name.LocalName == "sup" ).Value == "Č😀" );
+            Check( parsed.Descendants().Where( element => element.Name.LocalName == "sub" ).Select( element => element.Value ).SequenceEqual( [ "AB", "D" ] ) );
+            Check( parsed.Descendants().Count( element => element.Attribute( "id" )?.Value == "original" ) == 1 );
+            Check( parsed.Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value == "#anchor" );
+            return Task.CompletedTask;
+        } );
+
         await Test( "Format capture reads the first selected text or caret and keeps plain formatting as an explicit empty set",
             () =>
         {
             var source = XhtmlSource( "<p><strong><em><u><s>Source</s></u></em></strong> plain</p>" );
             var selection = InlineTextSelection( source, "Source", "plain" );
-            Check( SourceInlineFormatting.Capture( source, selection.Anchor + 1, selection.Anchor + 1 ) == InlineFormats.All );
-            Check( SourceInlineFormatting.Capture( source, selection.Active, selection.Anchor ) == InlineFormats.All );
+            const InlineFormat marked = InlineFormat.Bold | InlineFormat.Italic | InlineFormat.Underline | InlineFormat.Strikethrough;
+            Check( SourceInlineFormatting.Capture( source, selection.Anchor + 1, selection.Anchor + 1 ) == marked );
+            Check( SourceInlineFormatting.Capture( source, selection.Active, selection.Anchor ) == marked );
             Check( SourceInlineFormatting.Capture( source, selection.Active - 2, selection.Active - 2 ) == InlineFormat.None );
             return Task.CompletedTask;
         } );

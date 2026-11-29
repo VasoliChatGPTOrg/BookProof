@@ -16,7 +16,7 @@ internal static class FilePatterns
 
     internal static string Project { get; } = Pattern( ReviewProject.FileExtension );
 
-    internal static string Report( bool html ) => Pattern( ReportExtension( html ) );
+    internal static string Report( string extension ) => Pattern( extension );
 
     internal static string[] OriginalBook { get; } = [ Epub, Pattern( EpubFormat.HtmlExtension ), Pattern( EpubFormat.XhtmlExtension ) ];
 
@@ -24,9 +24,7 @@ internal static class FilePatterns
         Path.GetFileNameWithoutExtension( project.After?.Name ?? project.Before?.Name ?? DefaultProjectName )
         + ( project.RequiresCompatibilityCopy ? CompatibilitySuffix : string.Empty ) + ReviewProject.FileExtension;
 
-    internal static string ReportFileName( bool html ) => ReportName + ReportExtension( html );
-
-    private static string ReportExtension( bool html ) => html ? ValidationReportExport.HtmlExtension : ValidationReportExport.FileExtension;
+    internal static string ReportFileName( string extension ) => ReportName + extension;
 
     internal static string ExportBookFileName( string bookName, WorkMode mode ) =>
         Path.GetFileNameWithoutExtension( bookName ) + ( mode == WorkMode.Edit ? EditedBookSuffix : ReviewedBookSuffix ) + EpubFormat.Extension;
