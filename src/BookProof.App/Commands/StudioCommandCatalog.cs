@@ -23,6 +23,7 @@ internal static class StudioCommandCatalog
         new( "insert-image", UiText.InsertOrEditImage, UiText.Edit, Icon: "image" ),
         new( "insert-footnote", UiText.InsertOrEditFootnote, UiText.Edit, Icon: "footnote" ),
         new( "insert-page", UiText.InsertOrEditPageMarker, UiText.Edit, Icon: "page-anchor" ),
+        new( "insert-thematic-break", UiText.RibbonThematicBreak, UiText.Insert, Icon: "dash" ),
         new( "paste", UiText.PasteWithOptions, UiText.Edit, Icon: "paste" ),
         new( "clear-formatting", UiText.ClearInlineFormatting, UiText.Edit, Icon: "clear-formatting" ),
         new( "copy-formatting", UiText.CopyInlineFormatting, UiText.Edit, Icon: "copy" ),

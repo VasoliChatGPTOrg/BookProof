@@ -23,5 +23,19 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
-    private void RegisterPageMarkerCommands() => _commandRouter.Register( "insert-page", EditPageMarkerAsync, () => ContentEditingUnavailable() );
+    private void RegisterPageMarkerCommands()
+    {
+        _commandRouter.Register( "insert-page", EditPageMarkerAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( ThematicBreakCommand, InsertThematicBreakAsync, () => ContentEditingUnavailable() );
+    }
+
+    private const string ThematicBreakCommand = "insert-thematic-break";
+
+    /// <summary>Inserts a thematic break at the caret as one undoable draft edit, splitting a paragraph when the caret is inside it.</summary>
+    private async Task InsertThematicBreakAsync()
+    {
+        if ( CommandRefused( ThematicBreakCommand ) )
+            return;
+        await TransformContentAsync( SourceBreaks.InsertThematicBreak, UiText.ThematicBreakInserted );
+    }
 }

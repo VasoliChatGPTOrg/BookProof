@@ -6456,4 +6456,7 @@ Revision: {1}</value>
   <data name="StylesImported" xml:space="preserve">
     <value>Imported {0} style definitions from {1}; Undo removes them.</value>
   </data>
+  <data name="ThematicBreakInserted" xml:space="preserve">
+    <value>Inserted a thematic break in the draft; Undo removes it with any paragraph split.</value>
+  </data>
 </root>

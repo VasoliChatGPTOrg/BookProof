@@ -84,5 +84,39 @@ internal sealed partial class CoreSuite
 
             return Task.CompletedTask;
         } );
+
+        await Test( "A thematic break splits paragraph text keeping attributes and IDs on one side, goes between blocks and refuses headings, lists and inline formatting",
+            () =>
+        {
+            const string head = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Breaks</title></head><body>";
+            var source = head + "<p id='first' class='prose'>Before break after.</p><h1>Title</h1><ul><li>Item</li></ul><p>A <em>marked</em> word.</p></body></html>";
+            var caret = source.IndexOf( " after", StringComparison.Ordinal );
+            var split = SourceBreaks.InsertThematicBreak( source, caret, caret );
+            Check( split.Text.Contains( "<p id='first' class='prose'>Before break</p><hr/><p class='prose'> after.</p>", StringComparison.Ordinal ) && split.Text[ split.Active .. ].StartsWith( "<p class='prose'> after", StringComparison.Ordinal ),
+                "The paragraph was not split around the break: " + split.Text );
+            var start = source.IndexOf( "Before", StringComparison.Ordinal );
+            Check( SourceBreaks.InsertThematicBreak( source, start, start ).Text.Contains( "<hr/><p id='first'", StringComparison.Ordinal ), "A caret at the paragraph start did not put the break before it" );
+            var between = source.IndexOf( "<h1>", StringComparison.Ordinal );
+            Check( SourceBreaks.InsertThematicBreak( source, between, between ).Text.Contains( "</p><hr/><h1>", StringComparison.Ordinal ), "A caret between blocks did not insert the break there" );
+            foreach ( var refused in new[]
+            {
+                source.IndexOf( "Title", StringComparison.Ordinal ) + 2, source.IndexOf( "Item", StringComparison.Ordinal ) + 2, source.IndexOf( "marked", StringComparison.Ordinal ) + 2
+            } )
+            {
+                var threw = false;
+                try
+                {
+                    SourceBreaks.InsertThematicBreak( source, refused, refused );
+                }
+                catch ( InvalidDataException )
+                {
+                    threw = true;
+                }
+
+                Check( threw, "A thematic break was inserted in a prohibited container at " + refused );
+            }
+
+            return Task.CompletedTask;
+        } );
     }
 }

@@ -50,6 +50,10 @@ public static class HtmlGrammar
         HtmlTags.FigureCaption,
         HtmlTags.Figure
     ];
+    /// <summary>Containers whose children may be separated by a thematic break: the body and sectioning or grouping blocks.</summary>
+    public static FrozenSet<string> ThematicBreakParents { get; } = Set( [ HtmlTags.Body, HtmlTags.Main, HtmlTags.Div, HtmlTags.Section, HtmlTags.Article,
+        HtmlTags.Header, HtmlTags.Footer, HtmlTags.Aside, HtmlTags.Nav, HtmlTags.Blockquote ] );
+
     public static FrozenSet<string> PhrasingParents { get; } = Set( [ .. Phrasing, .. Paragraphs, .. FlowContainers, HtmlTags.Body, HtmlTags.Main, HtmlTags.TableCell, HtmlTags.TableHeader ] );
     public static FrozenSet<string> ProjectionBlocks { get; } = Set( [ .. Paragraphs, .. FlowContainers, HtmlTags.Preformatted, HtmlTags.TableRow ] );
     public static FrozenSet<string> RestrictedCompletions { get; } = Set( [

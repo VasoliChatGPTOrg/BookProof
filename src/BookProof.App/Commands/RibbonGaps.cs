@@ -24,7 +24,6 @@ internal static class RibbonGaps
         new( "insert-cross-reference", UiText.RibbonCrossReference, UiText.Insert, RibbonEligibility.Editable, 265 ),
         new( "insert-index-entry", UiText.RibbonIndexEntry, UiText.Insert, RibbonEligibility.Editable, 266 ),
         new( "insert-section-break", UiText.RibbonSectionBreak, UiText.Insert, RibbonEligibility.Editable, 267 ),
-        new( "insert-thematic-break", UiText.RibbonThematicBreak, UiText.Insert, RibbonEligibility.Editable, 268 ),
         new( "insert-page-break", UiText.RibbonPageBreak, UiText.Insert, RibbonEligibility.Editable, 269 ),
         new( "insert-anchor", UiText.RibbonAnchor, UiText.Insert, RibbonEligibility.Editable, 270 ),
         new( "page-auto-increment", UiText.RibbonAutoIncrementPrintedPage, UiText.Insert, RibbonEligibility.Editable, 271 ),

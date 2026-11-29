@@ -6456,4 +6456,7 @@ Revizija: {1}</value>
   <data name="StylesImported" xml:space="preserve">
     <value>Uvezeno definicija stilova iz {1}: {0}; Poništi ih uklanja.</value>
   </data>
+  <data name="ThematicBreakInserted" xml:space="preserve">
+    <value>Tematski prelom je umetnut u nacrt; Poništi ga uklanja zajedno sa podelom pasusa.</value>
+  </data>
 </root>
