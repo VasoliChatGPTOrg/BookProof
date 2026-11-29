@@ -28,6 +28,7 @@ internal sealed partial class GuiSuite
             const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Whitespace</title></head><body><p>Keep together  now</p></body></html>";
             CheckTextTransform( html, "Keep", "now", "cleanup-whitespace", "Keep together now" );
         } );
+        Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
     }
@@ -48,8 +49,7 @@ internal sealed partial class GuiSuite
             Check( list.SelectedItems?.Count == 2 );
             list.SelectedItems!.Remove( list.Items[ 0 ] );
         }
-        dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Apply ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        Pump( operation );
+        InvokeTextDialogButton( dialog, UiText.Apply, operation );
         Check( XDocument.Parse( code.Text ).Descendants().First( element => element.Name.LocalName == "p" ).Value == expected );
         Execute( studio, "undo" );
         Check( code.Text == before );
@@ -62,13 +62,10 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Jedan", 0 );
         var original = code.Text;
-        var command = studio.ExecuteAsync( "book-languages" );
-        WaitForUi( () => studio.OwnedWindows.OfType<LanguageInventoryDialog>().Any() || command.IsCompleted );
-        var dialog = studio.OwnedWindows.OfType<LanguageInventoryDialog>().Single();
+        var ( dialog, command ) = OpenTextDialog<LanguageInventoryDialog>( studio, "book-languages" );
         var languages = dialog.GetVisualDescendants().OfType<ComboBox>().Single();
         languages.SelectedItem = languages.Items.OfType<ViewChoice<ContentLanguageUse[]>>().Single( group => group.Value[ 0 ].Language == "de" );
-        dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.StyleUsageGoTo ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        Pump( command );
+        InvokeTextDialogButton( dialog, UiText.StyleUsageGoTo, command );
         var active = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( active.CaretOffset == original.IndexOf( "Deutsch", StringComparison.Ordinal ) && active.Text == original && !studio.Session.HasDrafts );
         studio.CloseTestSession();
@@ -80,9 +77,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Repeat</title></head><body>" + paragraph + paragraph + paragraph + "</body></html>" );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "adjacent", 0 );
         var source = code.Text;
-        var command = studio.ExecuteAsync( "cleanup-repeated" );
-        WaitForUi( () => studio.OwnedWindows.OfType<RepeatedTextDialog>().Any() || command.IsCompleted );
-        var dialog = studio.OwnedWindows.OfType<RepeatedTextDialog>().Single();
+        var ( dialog, command ) = OpenTextDialog<RepeatedTextDialog>( studio, "cleanup-repeated" );
         var list = dialog.GetVisualDescendants().OfType<ListBox>().Single();
         Check( list.ItemCount == 2 );
         dialog.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "RepeatedDismiss" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -91,5 +86,31 @@ internal sealed partial class GuiSuite
         Pump( command );
         Check( !studio.Session.HasDrafts );
         studio.CloseTestSession();
+    }
+
+    private void NavigateMixedScript()
+    {
+        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Scripts</title></head><body><p lang='en'>Before pаssage</p></body></html>" );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Before", 0 );
+        var expected = code.Text.IndexOf( "pаssage", StringComparison.Ordinal );
+        var ( dialog, operation ) = OpenTextDialog<ScriptFindingsDialog>( studio, "cleanup-mixed" );
+        var finding = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ScriptFinding>>().Single().Value;
+        Check( finding.Suggestion == "passage" );
+        InvokeTextDialogButton( dialog, UiText.StyleUsageGoTo, operation );
+        Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].CaretOffset == expected && !studio.Session.HasDrafts );
+        studio.CloseTestSession();
+    }
+
+    private ( T Dialog, Task Operation ) OpenTextDialog<T>( StudioWindow studio, string command ) where T : Window
+    {
+        var operation = studio.ExecuteAsync( command );
+        WaitForUi( () => studio.OwnedWindows.OfType<T>().Any() || operation.IsCompleted );
+        return ( studio.OwnedWindows.OfType<T>().Single(), operation );
+    }
+
+    private static void InvokeTextDialogButton( Window dialog, string label, Task operation )
+    {
+        dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, label ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( operation );
     }
 }

@@ -164,17 +164,17 @@ public sealed partial class StudioWindow
                 UiText.Format( UiText.TwoPartDetail, caption, scope ) );
         } );
 
-    private Task InspectRepeatedTextAsync() => RunContentDialogAsync( "cleanup-repeated",
-        async ( context, work ) =>
+    private Task InspectTextAsync<T>( string command, Func<string, int, int, CancellationToken, ImmutableArray<T>> inspect,
+        Func<ImmutableArray<T>, string, StudioDialog> createDialog ) => RunContentDialogAsync( command,
+            async ( context, work ) =>
     {
         var input = context.Selection;
         var ( start, end, scope ) = ReviewTextScope( input );
-        var findings = await Task.Run( () => RepeatedText.Inspect( input.Source.Text, start, end, work.Token ), work.Token );
+        var findings = await Task.Run( () => inspect( input.Source.Text, start, end, work.Token ), work.Token );
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
         if ( !Current() )
             return;
-        var dialog = new RepeatedTextDialog( findings, scope );
-        if ( await dialog.ShowDialog<SourceTextRange?>( this ) is { } target && Current() )
+        if ( await createDialog( findings, scope ).ShowDialog<SourceTextRange?>( this ) is { } target && Current() )
         {
             await OpenExplorerLocationAsync( new DocumentLocation( input.Source.Buffer.Side, input.Source.Buffer.Path )
             {
@@ -185,7 +185,8 @@ public sealed partial class StudioWindow
 
     private void RegisterTypographyCommands()
     {
-        _commandRouter.Register( "cleanup-repeated", InspectRepeatedTextAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "cleanup-mixed", () => InspectTextAsync( "cleanup-mixed", ScriptDiagnostics.Inspect, ( findings, scope ) => new ScriptFindingsDialog( findings, scope ) ), ContentEditingUnavailable );
+        _commandRouter.Register( "cleanup-repeated", () => InspectTextAsync( "cleanup-repeated", RepeatedText.Inspect, ( findings, scope ) => new RepeatedTextDialog( findings, scope ) ), ContentEditingUnavailable );
         _commandRouter.Register( "book-languages", ShowLanguageInventoryAsync, RevisionUnavailable );
         _commandRouter.Register( "cleanup-whitespace", PreviewWhitespaceAsync, ContentEditingUnavailable );
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );

@@ -6624,4 +6624,16 @@ Revizija: {1}</value>
   <data name="RepeatedTextNone" xml:space="preserve">
     <value>Nema preostalih nalaza duplikata</value>
   </data>
+  <data name="ScriptFinding" xml:space="preserve">
+    <value>{0} · Pisma {1} · Predlog {2} · Pozicija u izvoru {3}</value>
+  </data>
+  <data name="ScriptNoSuggestion" xml:space="preserve">
+    <value>Nema pouzdane zamene</value>
+  </data>
+  <data name="NoMixedScriptsFound" xml:space="preserve">
+    <value>Nema reči sa mešovitim pismima.</value>
+  </data>
+  <data name="MixedScriptSuggestionsHelp" xml:space="preserve">
+    <value>Proverite kontekst svakog predloga pre izmene nepoznatih imena ili izraza.</value>
+  </data>
 </root>

@@ -11,11 +11,9 @@ public static partial class RepeatedText
 
     public static ImmutableArray<RepeatedTextFinding> Inspect( string source, int anchor, int active, CancellationToken ct = default )
     {
-        SourceStructure.CheckRange( source, anchor, active, ct );
-        var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
         var findings = ImmutableArray.CreateBuilder<RepeatedTextFinding>();
         ( string Text, SourceTextRange Range, string Language )? previous = null;
-        foreach ( var group in TypographyText.Read( source, start, end, "", ct ) )
+        foreach ( var group in TypographyText.ReadSelection( source, anchor, active, ct ) )
         {
             var offset = 0;
             foreach ( var line in group.Text.Split( '\n' ) )

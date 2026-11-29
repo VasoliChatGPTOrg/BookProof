@@ -6624,4 +6624,16 @@ Revision: {1}</value>
   <data name="RepeatedTextNone" xml:space="preserve">
     <value>No remaining duplicate findings</value>
   </data>
+  <data name="ScriptFinding" xml:space="preserve">
+    <value>{0} · Scripts {1} · Suggestion {2} · Source offset {3}</value>
+  </data>
+  <data name="ScriptNoSuggestion" xml:space="preserve">
+    <value>No confident replacement</value>
+  </data>
+  <data name="NoMixedScriptsFound" xml:space="preserve">
+    <value>No mixed-script words found.</value>
+  </data>
+  <data name="MixedScriptSuggestionsHelp" xml:space="preserve">
+    <value>Review each suggestion in context before editing unfamiliar names or terms.</value>
+  </data>
 </root>

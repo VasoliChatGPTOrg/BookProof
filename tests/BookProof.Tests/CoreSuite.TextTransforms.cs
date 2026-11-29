@@ -3,6 +3,7 @@ internal sealed partial class CoreSuite
     private async Task TextTransforms()
     {
         await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
+        await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts );
         await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText );
         await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
         await Test( "Content language inventory records explicit inherited and unknown text ranges", CheckContentLanguages );
@@ -61,6 +62,15 @@ internal sealed partial class CoreSuite
         var match = RepeatedText.Inspect( source, 0, source.Length ).Single();
         Check( match.Preview == passage && source.Substring( match.First.Offset, match.First.Length ) == passage );
         Check( source.Substring( match.Repeated.Offset, match.Repeated.Length ) == "An adjacent <em>duplicate</em> passage" );
+        return Task.CompletedTask;
+    }
+
+    private Task CheckMixedScripts()
+    {
+        var source = XhtmlSource( "<p lang='en'>pаssage <em>proper</em> <span lang='sr-Cyrl'>пример</span> id_pаssage <code>pаssage</code></p>" );
+        var match = ScriptDiagnostics.Inspect( source, 0, source.Length ).Single();
+        Check( match.Word == "pаssage" && match.Suggestion == "passage" && match.Scripts == "Latn / Cyrl" );
+        Check( source.Substring( match.Range.Offset, match.Range.Length ) == match.Word );
         return Task.CompletedTask;
     }
 }

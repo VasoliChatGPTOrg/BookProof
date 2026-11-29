@@ -40,6 +40,13 @@ internal sealed record TypographyText( string Text, ImmutableArray<SourceTextRan
         internal TypographyText Complete() => new( _text.ToString(), _origins.ToImmutable(), Language );
     }
 
+    internal static IReadOnlyList<TypographyText> ReadSelection( string source, int anchor, int active, CancellationToken ct )
+    {
+        SourceStructure.CheckRange( source, anchor, active, ct );
+        var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
+        return Read( source, start, end, "", ct );
+    }
+
     internal static IReadOnlyList<TypographyText> Read( string source, int start, int end, string language, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).ToArray();
