@@ -6459,4 +6459,7 @@ Revision: {1}</value>
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Inserted a thematic break in the draft; Undo removes it with any paragraph split.</value>
   </data>
+  <data name="PageBreakInserted" xml:space="preserve">
+    <value>The selected paragraphs now start a new page in paginated readers; Undo removes the break.</value>
+  </data>
 </root>

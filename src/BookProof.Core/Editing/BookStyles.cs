@@ -203,6 +203,8 @@ public static class BookStyles
                 CssProperties.LineHeight => positiveLength || value == "normal" || decimal.TryParse( value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number ) && number > 0,
                 CssProperties.TextIndent => length,
                 CssProperties.MarginTop or CssProperties.MarginBottom or CssProperties.MarginLeft or CssProperties.MarginRight => positiveLength,
+                CssProperties.BreakBefore or CssProperties.BreakAfter => value is "auto" or "page" or "left" or "right" or "avoid" or "avoid-page",
+                CssProperties.PageBreakBefore or CssProperties.PageBreakAfter => value is "auto" or "always" or "left" or "right" or "avoid",
                 _ => false
             };
             if ( !valid )

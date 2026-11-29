@@ -28,6 +28,12 @@ public sealed partial class StudioWindow
 
     private Button HighlightMenu() => WithCommandMenu( IconCommand( "highlight", UiText.Highlight, "highlight" ), [ .. MenuItems( Highlights, HighlightPrefix ), ( UiText.RibbonCustom, "custom-highlight" ) ] );
 
+    private const string PageBreakCommand = "insert-page-break";
+    private const string CssPageBreak = "page";
+
+    /// <summary>EPUB 2 reading systems read the older property; both request the same break.</summary>
+    private const string CssLegacyPageBreak = "always";
+
     private Button LineSpacingMenu() => WithCommandMenu( IconCommand( "line-spacing", UiText.LineSpacing, "line-spacing" ), MenuItems( LineSpacings, LineSpacingPrefix ) );
 
     private Control CharacterColorControls() => Row( TextColorMenu(), HighlightMenu() );
@@ -53,6 +59,16 @@ public sealed partial class StudioWindow
                     [ CssProperties.LineHeight ] = command[ LineSpacingPrefix.Length .. ]
                 } ),
                 UiText.LineSpacingApplied ),
+            ParagraphCommandUnavailable );
+        // An author-requested layout break is a property of the following paragraph, not a printed page marker.
+        _commandRouter.Register( PageBreakCommand,
+            () => ChangeParagraphsAsync( PageBreakCommand,
+                ( selection, indices ) => Session.ApplyParagraphPropertiesAsync( selection, indices, new Dictionary<string, string>
+                {
+                    [ CssProperties.BreakBefore ] = CssPageBreak,
+                    [ CssProperties.PageBreakBefore ] = CssLegacyPageBreak
+                } ),
+                UiText.PageBreakInserted ),
             ParagraphCommandUnavailable );
     }
 }

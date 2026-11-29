@@ -6459,4 +6459,7 @@ Revizija: {1}</value>
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Tematski prelom je umetnut u nacrt; Poništi ga uklanja zajedno sa podelom pasusa.</value>
   </data>
+  <data name="PageBreakInserted" xml:space="preserve">
+    <value>Izabrani pasusi sada počinju novu stranu u čitačima sa stranicama; Poništi uklanja prelom.</value>
+  </data>
 </root>
