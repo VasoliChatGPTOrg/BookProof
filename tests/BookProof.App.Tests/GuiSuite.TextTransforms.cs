@@ -26,10 +26,29 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "OCR proofing finds a possible split word in a second chapter without editing either chapter", InspectOcrCandidate );
         Test( "Local language detection requires acceptance and abstains on mixed or short selections", DetectSelectedLanguage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private void InspectOcrCandidate()
+    {
+        const string first = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>First</title></head><body><p>Keep well-\nknown intact.</p></body></html>";
+        const string second = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Other</title></head><body><p>An exam-\nple of a split word.</p></body></html>";
+        var studio = OpenTwoChapterRevision( first, second );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Keep", 0 );
+        var history = studio.Session.HistoryCount;
+        var ( preview, command ) = OpenTextDialog<OcrFindingsDialog>( studio, "proof-ocr" );
+        var row = preview.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<DocumentLocation>>().Single();
+        var offset = second.IndexOf( '-', StringComparison.Ordinal );
+        Check( row.Value.Path == "second.xhtml" && row.Value.SourceOffset == offset && row.Caption.Contains( UiText.PossibleOcrLineWrap, StringComparison.Ordinal ) );
+        InvokeTextDialogButton( preview, UiText.StyleUsageGoTo, command );
+        Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].CaretOffset == offset );
+        Check( code.Text == first && !studio.Session.HasDrafts && studio.Session.HistoryCount == history );
+        CheckTwoChapterSources( studio, first, second );
+        studio.CloseTestSession();
     }
 
     private void DetectSelectedLanguage()
@@ -144,8 +163,8 @@ internal sealed partial class GuiSuite
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Before", 0 );
         var expected = code.Text.IndexOf( "pаssage", StringComparison.Ordinal );
         var ( dialog, operation ) = OpenTextDialog<ScriptFindingsDialog>( studio, "cleanup-mixed" );
-        var finding = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ScriptFinding>>().Single().Value;
-        Check( finding.Suggestion == "passage" );
+        var finding = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<SourceTextRange>>().Single();
+        Check( finding.Caption.Contains( "passage", StringComparison.Ordinal ) );
         InvokeTextDialogButton( dialog, UiText.StyleUsageGoTo, operation );
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].CaretOffset == expected && !studio.Session.HasDrafts );
         studio.CloseTestSession();

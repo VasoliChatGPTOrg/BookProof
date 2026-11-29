@@ -6900,4 +6900,22 @@ Revizija: {1}</value>
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Jezik je upisan za označeni opseg.</value>
   </data>
+  <data name="NoOcrFindings" xml:space="preserve">
+    <value>U ovom opsegu nema mogućih OCR grešaka.</value>
+  </data>
+  <data name="OcrFindingsAreCandidates" xml:space="preserve">
+    <value>Proverite ove moguće OCR greške u izvornom kontekstu.</value>
+  </data>
+  <data name="PossibleOcrLineWrap" xml:space="preserve">
+    <value>Mogući OCR prelom reda</value>
+  </data>
+  <data name="PossibleOcrLookalike" xml:space="preserve">
+    <value>Mogući sličan znak iz drugog pisma</value>
+  </data>
+  <data name="PossibleOcrRepetition" xml:space="preserve">
+    <value>Moguće ponavljanje teksta</value>
+  </data>
+  <data name="OcrEvidenceAt" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
 </root>

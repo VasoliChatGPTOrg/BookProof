@@ -6900,4 +6900,22 @@ Revision: {1}</value>
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Language applied to the selected range.</value>
   </data>
+  <data name="NoOcrFindings" xml:space="preserve">
+    <value>No OCR candidates were found in this scope.</value>
+  </data>
+  <data name="OcrFindingsAreCandidates" xml:space="preserve">
+    <value>Review these possible OCR errors in their source context.</value>
+  </data>
+  <data name="PossibleOcrLineWrap" xml:space="preserve">
+    <value>Possible OCR line break</value>
+  </data>
+  <data name="PossibleOcrLookalike" xml:space="preserve">
+    <value>Possible mixed-script lookalike</value>
+  </data>
+  <data name="PossibleOcrRepetition" xml:space="preserve">
+    <value>Possible duplicated text</value>
+  </data>
+  <data name="OcrEvidenceAt" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
 </root>

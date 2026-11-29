@@ -2,7 +2,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? ProofingLigaturesUnavailable()
+    private string? ProofingScopeUnavailable()
     {
         if ( Session.Project.After is not { IsEpub: true } )
             return UiText.OpenARevisionEPUBFirst;
@@ -20,28 +20,15 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "cleanup-ligatures" ) )
             return;
-        var session = Session;
-        var book = session.Project.After!;
-        var version = session.ChangeVersion;
-        var scope = _proofScope;
-        var path = State.ActivePath;
-        var selection = scope == "proof-scope-selection" ? CaptureContentSelection() : null;
-        var sources = CaptureRevisionTextSources( book, scope == "proof-scope-book" ? null : path );
-        var language = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var previews = await Task.Run( () => sources.ToDictionary( item => item.Path,
-            item => SourceTextTransform.PreviewProofingLigatures( item.Text, selection?.Range.Anchor ?? 0,
-                selection?.Range.Active ?? item.Text.Length, language, work.Token ),
+        var request = CaptureProofingScope();
+        var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
+        var previews = await Task.Run( () => request.Sources.ToDictionary( item => item.Path,
+            item => SourceTextTransform.PreviewProofingLigatures( item.Text, item.Anchor, item.Active, language, work.Token ),
             StringComparer.Ordinal ),
             work.Token );
         if ( !Current() )
             return;
-        var label = scope switch
-        {
-            "proof-scope-section" => UiText.RibbonCurrentSection,
-            "proof-scope-selection" => UiText.OptimizationSelection,
-            _ => UiText.RibbonEntireBook
-        };
-        var accepted = await new ScopedLigaturesDialog( label, previews ).ShowDialog<SourceFileTransformation[]?>( this );
+        var accepted = await new ScopedLigaturesDialog( request.Label, previews ).ShowDialog<SourceFileTransformation[]?>( this );
         if ( accepted is not { Length: > 0 } )
             return;
         if ( !Current() )
@@ -49,13 +36,40 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.TypographyContextChanged;
             return;
         }
-        await session.ApplySourceTransformationsAsync( accepted, work.Token );
+        await request.Session.ApplySourceTransformationsAsync( accepted, work.Token );
         await RefreshLiveAsync( false );
         GlobalStatus.Text = UiText.Format( UiText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) );
 
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && ReferenceEquals( book, session.Project.After ) &&
-            version == session.ChangeVersion && scope == _proofScope &&
-            ( scope == "proof-scope-book" || path == State.ActivePath && ContentEditingUnavailable() is null ) &&
-            ( selection is null || CurrentContentSelection( selection ) );
+        bool Current() => work.IsCurrent && CurrentProofingScope( request );
     } );
+
+    private sealed record ScopedProofingSource( string Path, string Text, int Anchor, int Active );
+
+    private sealed record ProofingScope( EditingSession Session, Book Book, long Version, string Id, string? Path,
+        ContentSelection? Selection, ScopedProofingSource[] Sources, string Label );
+
+    private ProofingScope CaptureProofingScope()
+    {
+        var session = Session;
+        var book = session.Project.After!;
+        var scope = _proofScope;
+        var path = State.ActivePath;
+        var selection = scope == "proof-scope-selection" ? CaptureContentSelection() : null;
+        var sources = CaptureRevisionTextSources( book, scope == "proof-scope-book" ? null : path )
+            .Select( source => new ScopedProofingSource( source.Path, source.Text, selection?.Range.Anchor ?? 0, selection?.Range.Active ?? source.Text.Length ) )
+            .ToArray();
+        var label = scope switch
+        {
+            "proof-scope-section" => UiText.RibbonCurrentSection,
+            "proof-scope-selection" => UiText.OptimizationSelection,
+            _ => UiText.RibbonEntireBook
+        };
+        return new( session, book, session.ChangeVersion, scope, path, selection, sources, label );
+    }
+
+    private bool CurrentProofingScope( ProofingScope request ) =>
+        !_closed && ReferenceEquals( request.Session, Session ) && ReferenceEquals( request.Book, request.Session.Project.After ) &&
+        request.Version == request.Session.ChangeVersion && request.Id == _proofScope &&
+        ( request.Id == "proof-scope-book" || request.Path == State.ActivePath && ContentEditingUnavailable() is null ) &&
+        ( request.Selection is null || CurrentContentSelection( request.Selection ) );
 }
