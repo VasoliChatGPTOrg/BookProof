@@ -6282,4 +6282,10 @@ Revision: {1}</value>
   <data name="SelectedTableDeleted" xml:space="preserve">
     <value>Selected table deleted</value>
   </data>
+  <data name="ExportValidationHtmlReport" xml:space="preserve">
+    <value>Export HTML validation report</value>
+  </data>
+  <data name="ValidationHtmlReportExported" xml:space="preserve">
+    <value>Validation report exported as HTML</value>
+  </data>
 </root>

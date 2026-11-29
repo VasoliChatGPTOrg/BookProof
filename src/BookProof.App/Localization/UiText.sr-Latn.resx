@@ -6282,4 +6282,10 @@ Revizija: {1}</value>
   <data name="SelectedTableDeleted" xml:space="preserve">
     <value>Izabrana tabela je obrisana</value>
   </data>
+  <data name="ExportValidationHtmlReport" xml:space="preserve">
+    <value>Izvezi HTML izveštaj o validaciji</value>
+  </data>
+  <data name="ValidationHtmlReportExported" xml:space="preserve">
+    <value>Izveštaj o validaciji je izvezen kao HTML</value>
+  </data>
 </root>
