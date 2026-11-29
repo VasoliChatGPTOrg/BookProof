@@ -179,7 +179,7 @@ public sealed partial class StudioWindow
             {
                 _availableContexts.Add( StudioRibbonTab.Table );
             }
-            if ( element.LocalName == HtmlTags.Image )
+            if ( element.LocalName is HtmlTags.Image or HtmlTags.Figure )
             {
                 _availableContexts.Add( StudioRibbonTab.Image );
             }

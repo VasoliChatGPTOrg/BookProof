@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )
             .Concat( ListCommandIds )
-            .Concat( [ "insert-link", "insert-image", "image-remove", "table-delete", "insert-footnote", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "insert-section-break", "paste" ] )
+            .Concat( [ "insert-link", "insert-image", "image-align", "image-remove", "table-delete", "insert-footnote", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "insert-section-break", "paste" ] )
             .Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )

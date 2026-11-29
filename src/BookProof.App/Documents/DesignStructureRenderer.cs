@@ -1,6 +1,7 @@
 using System.Globalization;
 using AngleSharp.Dom;
 using Avalonia.Automation;
+using Avalonia.Layout;
 
 namespace BookProof.App.Documents;
 
@@ -201,6 +202,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         {
             Content = image,
             Tag = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id ),
+            HorizontalAlignment = ImageAlignment( element ),
             Classes = { "studio-design-image-target" }
         };
         AutomationProperties.SetName( host, alt ?? UiText.DesignBookImage );
@@ -225,6 +227,38 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             image.Source = bitmap;
         };
         return host;
+    }
+
+    private static HorizontalAlignment ImageAlignment( IElement element )
+    {
+        if ( DesignDocument.ComputedValue( element, CssProperties.Display ) == "block" )
+        {
+            return ( DesignDocument.ComputedValue( element, CssProperties.MarginLeft ), DesignDocument.ComputedValue( element, CssProperties.MarginRight ) ) switch
+            {
+                ( "auto", "auto" ) => HorizontalAlignment.Center,
+                ( "auto", _ ) => HorizontalAlignment.Right,
+                ( _, "auto" ) => HorizontalAlignment.Left,
+                _ => FigureAlignment()
+            };
+        }
+        return FigureAlignment();
+
+        HorizontalAlignment FigureAlignment()
+        {
+            for ( var parent = element.ParentElement; parent is not null; parent = parent.ParentElement )
+            {
+                if ( parent.LocalName == HtmlTags.Figure )
+                {
+                    return DesignDocument.ComputedValue( parent, CssProperties.TextAlign ) switch
+                    {
+                        "center" => HorizontalAlignment.Center,
+                        "right" => HorizontalAlignment.Right,
+                        _ => HorizontalAlignment.Left
+                    };
+                }
+            }
+            return HorizontalAlignment.Left;
+        }
     }
 
     private TextBlock Text( string value ) => new()

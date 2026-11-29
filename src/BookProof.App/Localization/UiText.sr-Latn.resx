@@ -6642,4 +6642,7 @@ Revizija: {1}</value>
   <data name="RemoveDiscretionaryHyphens" xml:space="preserve">
     <value>Ukloni meke crtice</value>
   </data>
+  <data name="ImageAlignmentApplied" xml:space="preserve">
+    <value>Poravnanje slike je primenjeno.</value>
+  </data>
 </root>

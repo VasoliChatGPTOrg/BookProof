@@ -54,9 +54,28 @@ public sealed partial class StudioWindow
     private Task RemoveImageAsync() => RemoveContentAsync( "image-remove", "StudioRemoveImageDialog", UiText.RibbonRemoveImage,
         UiText.RemoveSelectedImageConfirmation, UiText.ImageEditContextChanged, UiText.SelectedImageRemoved, Session.RemoveImageAsync );
 
+    private Task AlignImageAsync() => RunContentDialogAsync( "image-align",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        if ( !await DescribeContentAsync( input, work, SourceImages.CanAlign ) || !CurrentContentDialog( context ) )
+            return;
+        var alignment = await new ImageAlignmentDialog().ShowDialog<string?>( this );
+        if ( alignment is null )
+            return;
+        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        {
+            GlobalStatus.Text = UiText.ImageEditContextChanged;
+            return;
+        }
+        var change = await Session.AlignImageAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, alignment, work.Token );
+        await ShowContentTransactionAsync( input, change, UiText.ImageAlignmentApplied );
+    } );
+
     private void RegisterImageCommands()
     {
         _commandRouter.Register( "insert-image", EditImageAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "image-align", AlignImageAsync, () => ContentEditingUnavailable() ?? ContextUnavailable( StudioRibbonTab.Image ) );
         _commandRouter.Register( "image-remove", RemoveImageAsync, () => ContentEditingUnavailable() ?? ( RibbonElement()?.LocalName == HtmlTags.Image ? null : UiText.SelectMatchingDocumentObject ) );
     }
 }

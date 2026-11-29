@@ -6642,4 +6642,7 @@ Revision: {1}</value>
   <data name="RemoveDiscretionaryHyphens" xml:space="preserve">
     <value>Remove discretionary hyphens</value>
   </data>
+  <data name="ImageAlignmentApplied" xml:space="preserve">
+    <value>Image alignment applied.</value>
+  </data>
 </root>
