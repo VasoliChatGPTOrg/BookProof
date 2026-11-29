@@ -238,6 +238,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "book-languages", ShowLanguageInventoryAsync, RevisionUnavailable );
         _commandRouter.Register( "cleanup-whitespace", PreviewWhitespaceAsync, ContentEditingUnavailable );
         _commandRouter.Register( "proof-options", EditProofingSettingsAsync, ProofingOptionsUnavailable );
+        _commandRouter.Register( "proof-check", RunProofingAsync, ProofingScopeUnavailable );
         _commandRouter.Register( "proof-ocr", ShowOcrProofingAsync, OcrProofingUnavailable );
         _commandRouter.Register( "cleanup-ligatures", PreviewProofingLigaturesAsync, ProofingScopeUnavailable );
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );

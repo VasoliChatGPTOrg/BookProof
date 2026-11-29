@@ -1478,4 +1478,7 @@ POSLE
   <data name="CaptionDisallowedByProfile" xml:space="preserve">
     <value>Aktivni profil validacije ne dozvoljava ovaj element natpisa.</value>
   </data>
+  <data name="ProofingTextProposal" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
 </root>

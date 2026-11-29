@@ -27,12 +27,28 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Check runs available proofing engines and reports missing providers without applying changes", CheckProofingRun );
         Test( "Proofing settings persist the chosen scope and engine availability without editing the book", CheckProofingOptions );
         Test( "OCR proofing finds a possible split word in a second chapter without editing either chapter", InspectOcrCandidate );
         Test( "Local language detection requires acceptance and abstains on mixed or short selections", DetectSelectedLanguage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private void CheckProofingRun()
+    {
+        const string text = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>Oﬃce.</p></body></html>";
+        var studio = OpenRevisionSource( text );
+        var originalVersion = studio.Session.ChangeVersion;
+        var ( dialog, command ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
+        var summary = dialog.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault( block => block.Text?.Contains( UiText.SpellingProofingUnavailable, StringComparison.Ordinal ) == true );
+        Check( summary?.Text?.Contains( UiText.GrammarProofingUnavailable, StringComparison.Ordinal ) == true );
+        var candidates = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<DocumentLocation>>();
+        Check( candidates.Single().Value.SourceOffset == text.IndexOf( 'ﬃ', StringComparison.Ordinal ) );
+        InvokeTextDialogButton( dialog, UiText.Cancel, command );
+        Check( studio.Session.ChangeVersion == originalVersion && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == text );
+        studio.CloseTestSession();
     }
 
     private void CheckProofingOptions()

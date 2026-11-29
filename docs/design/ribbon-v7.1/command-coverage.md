@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 322 | 2 | 23 | 25 |
+| 323 | 1 | 23 | 24 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -264,7 +264,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Proofing / Check | `proof-check` | Revision | `StudioWindow.Validation` | Partial [#283](https://github.com/VasoliChatGPTOrg/BookProof/issues/283) |
+| Proofing / Check | `proof-check` | Revision | `StudioWindow.RunProofingAsync` | Implemented |
 | Proofing / Check scope / Entire book | `proof-scope-book` | Revision, selected text or active finding | `StudioWindow.RibbonCommands` | Implemented |
 | Proofing / Check scope / Current section | `proof-scope-section` | Revision, selected text or active finding | `StudioWindow.RibbonCommands` | Implemented |
 | Proofing / Check scope / Selection | `proof-scope-selection` | Revision, selected text or active finding | `StudioWindow.RibbonCommands` | Implemented |

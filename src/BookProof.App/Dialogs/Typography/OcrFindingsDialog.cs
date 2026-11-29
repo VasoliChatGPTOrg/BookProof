@@ -12,16 +12,17 @@ internal sealed class OcrFindingsDialog : FindingNavigationDialog<DocumentLocati
 
     private static ViewChoice<DocumentLocation> Row( string path, OcrFinding finding )
     {
-        var reason = finding.Artifact switch
-        {
-            OcrArtifact.LineWrap => UiText.PossibleOcrLineWrap,
-            OcrArtifact.MixedScript => UiText.PossibleOcrLookalike,
-            _ => UiText.PossibleOcrRepetition
-        };
         var location = new DocumentLocation( BookSide.Revision, path )
         {
             SourceOffset = finding.Range.Offset
         };
-        return new( location, UiText.Format( UiText.OcrEvidenceAt, path, finding.Range.Offset, reason, finding.Evidence ) );
+        return new( location, UiText.Format( UiText.OcrEvidenceAt, path, finding.Range.Offset, ArtifactLabel( finding.Artifact ), finding.Evidence ) );
     }
+
+    internal static string ArtifactLabel( OcrArtifact artifact ) => artifact switch
+    {
+        OcrArtifact.LineWrap => UiText.PossibleOcrLineWrap,
+        OcrArtifact.MixedScript => UiText.PossibleOcrLookalike,
+        _ => UiText.PossibleOcrRepetition
+    };
 }

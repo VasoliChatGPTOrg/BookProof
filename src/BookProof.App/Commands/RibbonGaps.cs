@@ -11,7 +11,6 @@ internal static class RibbonGaps
 {
     internal static RibbonGap[] Create() =>
     [
-        new( "proof-check", UiText.RibbonCheckProofingScope, UiText.Review, RibbonEligibility.Revision, 283 ),
         new( "proof-live", UiText.RibbonLiveCheck, UiText.Review, RibbonEligibility.Revision, 284 ),
         new( "proof-spelling", UiText.RibbonSpelling, UiText.Review, RibbonEligibility.Revision, 285 ),
         new( "proof-grammar", UiText.RibbonGrammar, UiText.Review, RibbonEligibility.Revision, 286 ),

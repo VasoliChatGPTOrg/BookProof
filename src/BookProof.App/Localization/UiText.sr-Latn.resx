@@ -6942,4 +6942,16 @@ Revizija: {1}</value>
   <data name="OcrProofingProviderUnavailable" xml:space="preserve">
     <value>Uključite mehanizam za OCR u podešavanjima lekture da biste pokrenuli OCR proveru.</value>
   </data>
+  <data name="ProofingRunCount" xml:space="preserve">
+    <value>Broj mogućih grešaka: {0}.</value>
+  </data>
+  <data name="ProofingRunning" xml:space="preserve">
+    <value>Provera izabranog opsega</value>
+  </data>
+  <data name="SpellingProofingUnavailable" xml:space="preserve">
+    <value>Mehanizam za proveru pravopisa nije dostupan.</value>
+  </data>
+  <data name="GrammarProofingUnavailable" xml:space="preserve">
+    <value>Mehanizam za proveru gramatike nije dostupan.</value>
+  </data>
 </root>

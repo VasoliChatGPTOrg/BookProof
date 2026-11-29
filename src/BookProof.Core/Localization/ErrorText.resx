@@ -1478,4 +1478,7 @@ AFTER
   <data name="CaptionDisallowedByProfile" xml:space="preserve">
     <value>The active validation profile does not allow this caption element.</value>
   </data>
+  <data name="ProofingTextProposal" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
 </root>

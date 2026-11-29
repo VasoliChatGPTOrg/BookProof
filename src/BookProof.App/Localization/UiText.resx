@@ -6942,4 +6942,16 @@ Revision: {1}</value>
   <data name="OcrProofingProviderUnavailable" xml:space="preserve">
     <value>Enable the OCR provider in Proofing options to run OCR checks.</value>
   </data>
+  <data name="ProofingRunCount" xml:space="preserve">
+    <value>{0} diagnostic candidates.</value>
+  </data>
+  <data name="ProofingRunning" xml:space="preserve">
+    <value>Checking the selected scope</value>
+  </data>
+  <data name="SpellingProofingUnavailable" xml:space="preserve">
+    <value>Spelling provider is unavailable.</value>
+  </data>
+  <data name="GrammarProofingUnavailable" xml:space="preserve">
+    <value>Grammar provider is unavailable.</value>
+  </data>
 </root>
