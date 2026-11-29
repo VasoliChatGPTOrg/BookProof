@@ -6645,4 +6645,7 @@ Revizija: {1}</value>
   <data name="ImageAlignmentApplied" xml:space="preserve">
     <value>Poravnanje slike je primenjeno.</value>
   </data>
+  <data name="SelectDraftsToApply" xml:space="preserve">
+    <value>Označite ispravne nacrte koje želite da primenite. Ostali će ostati na čekanju.</value>
+  </data>
 </root>

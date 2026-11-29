@@ -2,10 +2,10 @@ namespace BookProof.App.Dialogs.Drafts;
 
 internal enum PendingDraftAction
 {
-    Open, ApplyAll
+    Open, ApplyAll, ApplySelected
 }
 
-internal sealed record PendingDraftChoice( PendingDraftAction Action, string? Path = null );
+internal sealed record PendingDraftChoice( PendingDraftAction Action, string? Path = null, IReadOnlySet<string>? SelectedPaths = null );
 
 internal sealed class PendingDraftsDialog : StudioDialog
 {
@@ -15,10 +15,10 @@ internal sealed class PendingDraftsDialog : StudioDialog
             State.SyntaxValid ? UiText.DraftWithoutSyntaxErrors : UiText.DraftWithSyntaxErrors, State.Line, State.Column );
     }
 
-    internal PendingDraftsDialog( PendingChanges changes, string? activePath )
+    internal PendingDraftsDialog( PendingChanges changes, string? activePath, bool selectSubset = false )
     {
         Classes.Add( "studio-pending-drafts-dialog" );
-        Title = UiText.PendingDrafts;
+        Title = selectSubset ? UiText.RibbonApplySelectedDrafts : UiText.PendingDrafts;
         var rows = changes.Drafts
             .OrderBy( draft => draft.SyntaxValid )
             .ThenBy( draft => draft.Path, StringComparer.Ordinal )
@@ -27,7 +27,8 @@ internal sealed class PendingDraftsDialog : StudioDialog
             new ListBox
             {
                 ItemsSource = rows,
-                SelectedItem = rows.FirstOrDefault( row => row.State.Path == activePath ) ?? rows.FirstOrDefault(),
+                SelectionMode = selectSubset ? SelectionMode.Multiple | SelectionMode.Toggle : SelectionMode.Single,
+                SelectedItem = rows.FirstOrDefault( row => row.State.Path == activePath ) ?? ( selectSubset ? null : rows.FirstOrDefault() ),
                 Classes = { "studio-pending-drafts" }
             },
             UiText.PendingDrafts );
@@ -38,16 +39,19 @@ internal sealed class PendingDraftsDialog : StudioDialog
         var open = Register( "PendingDraftOpen", new Button
         {
             Content = UiText.OpenSelectedDraft,
-            IsDefault = true
+            IsDefault = !selectSubset,
+            IsVisible = !selectSubset
         } );
         var apply = Register( "PendingDraftApply", new Button
         {
-            Content = UiText.ApplyAllSourceDrafts,
-            IsEnabled = rows.Length > 0 && changes.InvalidDrafts == 0,
+            Content = selectSubset ? UiText.RibbonApplySelectedDrafts : UiText.ApplyAllSourceDrafts,
+            IsDefault = selectSubset,
             Classes = { "studio-primary" }
         } );
         open.Click += ( _, _ ) => Close( new PendingDraftChoice( PendingDraftAction.Open, ( drafts.SelectedItem as DraftRow )?.State.Path ) );
-        apply.Click += ( _, _ ) => Close( new PendingDraftChoice( PendingDraftAction.ApplyAll ) );
+        apply.Click += ( _, _ ) => Close( selectSubset
+            ? new PendingDraftChoice( PendingDraftAction.ApplySelected, SelectedPaths: Selected().Select( row => row.State.Path ).ToHashSet( StringComparer.Ordinal ) )
+            : new PendingDraftChoice( PendingDraftAction.ApplyAll ) );
         drafts.SelectionChanged += ( _, _ ) => ShowSelection();
         ShowSelection();
         Content = new StackPanel
@@ -55,8 +59,8 @@ internal sealed class PendingDraftsDialog : StudioDialog
             Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
             Children =
             {
-                DialogTitle( UiText.PendingDrafts ),
-                WrappedText( UiText.DraftAndProjectStateHelp ),
+                DialogTitle( Title ),
+                WrappedText( selectSubset ? UiText.SelectDraftsToApply : UiText.DraftAndProjectStateHelp ),
                 WrappedText( UiText.Format( UiText.PendingDraftSummary, rows.Length, changes.InvalidDrafts ) ),
                 WrappedText( changes.RequiresSave ? UiText.ProjectUnsavedHelp : UiText.ProjectSaved ),
                 drafts,
@@ -66,10 +70,13 @@ internal sealed class PendingDraftsDialog : StudioDialog
         };
         SizeToContent = SizeToContent.Height;
 
+        IEnumerable<DraftRow> Selected() => drafts.SelectedItems!.OfType<DraftRow>();
+
         void ShowSelection()
         {
             var selected = drafts.SelectedItem as DraftRow;
             open.IsEnabled = selected is not null;
+            apply.IsEnabled = selectSubset ? Selected().Any() && Selected().All( row => row.State.SyntaxValid ) : rows.Length > 0 && changes.InvalidDrafts == 0;
             detail.Text = selected is null ? UiText.NoPendingDrafts : selected.State.Error ?? UiText.NoSyntaxErrorsDraftStillRequiresApply;
         }
     }

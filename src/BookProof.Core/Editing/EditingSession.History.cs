@@ -19,12 +19,13 @@ public sealed partial class EditingSession
 
     private async Task RestoreAsync( bool redo, CancellationToken ct )
     {
-        if ( DraftPolicy.HistoryBlocked( Buffers ) is { } blocked )
+        var available = redo ? CanRedo : CanUndo;
+        if ( HasDrafts && ( !available || !PreservesDrafts( _history.Peek( redo ) ) ) && DraftPolicy.HistoryBlocked( Buffers ) is { } blocked )
         {
             throw new BookOperationRefusedException( blocked );
         }
 
-        if ( !( redo ? CanRedo : CanUndo ) || Project.After is null )
+        if ( !available || Project.After is null )
             return;
         var previous = _history.Peek( redo );
         var after = Project.After;
@@ -41,9 +42,12 @@ public sealed partial class EditingSession
         var book = previous.Book;
         var staged = await Task.Run( () => RestoreReviewedHistoryAsync( book, inputs, ct ), ct );
         ct.ThrowIfCancellationRequested();
-        RequireCurrentHistory( revision, version, decisions );
+        RequireCurrentHistory( revision, version, decisions, previous.PreserveUnselectedDrafts );
 
-        _history.Move( Capture( after, ct ), redo );
+        _history.Move( Capture( after, ct ) with
+        {
+            PreserveUnselectedDrafts = previous.PreserveUnselectedDrafts
+        }, redo );
         Project.ReplaceBook( BookSide.Revision, staged.Book );
         Project.ReplaceReviewed( staged.Reviewed );
         Touch();
@@ -52,11 +56,16 @@ public sealed partial class EditingSession
 
     private Snapshot Capture( Book book, CancellationToken ct ) => new( BookSnapshot.Capture( book, ct ), [ .. Project.Reviewed ] );
 
+    private bool PreservesDrafts( Snapshot previous ) => previous.PreserveUnselectedDrafts && Project.After is { } book &&
+        Buffers.Where( buffer => buffer.Modified ).All( buffer => book.FindResource( buffer.Path ) is { IsText: true } &&
+            book.GetResourceSource( buffer.Path ) == buffer.Baseline && previous.Book.HasSource( buffer.Path, buffer.Baseline ) );
+
     private readonly record struct ReviewFlag( string Fingerprint, bool Reviewed );
 
     private sealed record Snapshot( BookSnapshot Book, string[] Reviewed )
     {
         internal ImmutableArray<ReviewFlag> ReviewFlags { get; init; } = [];
+        internal bool PreserveUnselectedDrafts { get; init; }
     }
 
     private async Task RestoreReviewFlagsAsync( Snapshot previous, Book after, bool redo, CancellationToken ct )
@@ -99,9 +108,9 @@ public sealed partial class EditingSession
         return await inputs.PrepareAsync( restored, ct ).ConfigureAwait( false );
     }
 
-    private void RequireCurrentHistory( BookRevision revision, long version, ReviewDecisionContext decisions )
+    private void RequireCurrentHistory( BookRevision revision, long version, ReviewDecisionContext decisions, bool preservesDrafts = false )
     {
-        if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion || HasDrafts )
+        if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion || !preservesDrafts && HasDrafts )
         {
             throw new BookOperationRefusedException( ErrorText.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
         }

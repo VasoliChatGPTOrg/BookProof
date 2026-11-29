@@ -6645,4 +6645,7 @@ Revision: {1}</value>
   <data name="ImageAlignmentApplied" xml:space="preserve">
     <value>Image alignment applied.</value>
   </data>
+  <data name="SelectDraftsToApply" xml:space="preserve">
+    <value>Select the valid source drafts to apply. Unselected drafts will stay pending.</value>
+  </data>
 </root>

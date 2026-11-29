@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 345 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 296 | 5 | 44 | 49 |
+| 297 | 5 | 43 | 48 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -236,7 +236,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Source / Source scope / Whole book | `source-scope` | Editable | `StudioWindow.SourceEditing` | Partial [#277](https://github.com/VasoliChatGPTOrg/BookProof/issues/277) |
 | Source / Source scope / Selection | `source-scope` | Editable | `StudioWindow.SourceEditing` | Partial [#277](https://github.com/VasoliChatGPTOrg/BookProof/issues/277) |
 | Drafts / Apply drafts | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Drafts / Apply drafts options / Apply selected | `apply-selected-drafts` | Editable | `StudioWindow.SourceEditing` | Missing [#278](https://github.com/VasoliChatGPTOrg/BookProof/issues/278) |
+| Drafts / Apply drafts options / Apply selected | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
 | Drafts / Apply drafts options / Apply all | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Drafts / Drafts (3) | `drafts` | Revision, active resource or pending drafts | `StudioWindow.PendingDrafts` | Implemented |
 | Drafts / Discard draft | `discard-draft` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
@@ -514,7 +514,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Editing / Format source | `format-source` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
-| Editing / Apply draft | `apply-selected-drafts` | Editable | `StudioWindow.SourceEditing` | Missing [#278](https://github.com/VasoliChatGPTOrg/BookProof/issues/278) |
+| Editing / Apply draft | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
 | Editing / Discard draft | `discard-draft` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
 | Navigation / Go to line | `source-go-line` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
 | Navigation / Find in source | `source-find` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |

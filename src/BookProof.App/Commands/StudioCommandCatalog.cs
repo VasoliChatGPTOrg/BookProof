@@ -21,6 +21,7 @@ internal static class StudioCommandCatalog
         new( "outdent-list", UiText.OutdentListItems, UiText.Paragraph, Icon: "outdent" ),
         new( "insert-link", UiText.InsertOrEditLink, UiText.Edit, Icon: "link" ),
         new( "insert-image", UiText.InsertOrEditImage, UiText.Edit, Icon: "image" ),
+        new( "apply-selected-drafts", UiText.RibbonApplySelectedDrafts, UiText.EPUB, Icon: "accept" ),
         new( "image-align", UiText.RibbonImageAlignment, UiText.Image, Icon: "align-center" ),
         new( "insert-footnote", UiText.InsertOrEditFootnote, UiText.Edit, Icon: "footnote" ),
         new( "insert-page", UiText.InsertOrEditPageMarker, UiText.Edit, Icon: "page-anchor" ),
