@@ -6636,4 +6636,10 @@ Revizija: {1}</value>
   <data name="MixedScriptSuggestionsHelp" xml:space="preserve">
     <value>Proverite kontekst svakog predloga pre izmene nepoznatih imena ili izraza.</value>
   </data>
+  <data name="JoinOcrLineWraps" xml:space="preserve">
+    <value>Spoji verovatne OCR prelome redova</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphens" xml:space="preserve">
+    <value>Ukloni meke crtice</value>
+  </data>
 </root>

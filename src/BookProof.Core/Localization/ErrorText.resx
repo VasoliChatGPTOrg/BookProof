@@ -1346,4 +1346,10 @@ AFTER
   <data name="SerbianTransliterationChange" xml:space="preserve">
     <value>Serbian transliteration</value>
   </data>
+  <data name="JoinOcrLineWrap" xml:space="preserve">
+    <value>Join likely OCR line wrap</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
+    <value>Remove discretionary hyphen</value>
+  </data>
 </root>

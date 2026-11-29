@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 345 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 293 | 5 | 47 | 52 |
+| 294 | 5 | 46 | 51 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -291,7 +291,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dictionaries / AutoCorrect / Replacement lists… | `autocorrect-list` | Revision | `StudioWindow.Validation` | Missing [#303](https://github.com/VasoliChatGPTOrg/BookProof/issues/303) |
 | Dictionaries / AutoCorrect / AutoCorrect options… | `autocorrect-options` | Revision | `StudioWindow.Validation` | Missing [#304](https://github.com/VasoliChatGPTOrg/BookProof/issues/304) |
 | Text cleanup / Fix OCR errors | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
-| Text cleanup / Dehyphenate | `dehyphenate` | Revision | `StudioWindow.Validation` | Missing [#305](https://github.com/VasoliChatGPTOrg/BookProof/issues/305) |
+| Text cleanup / Dehyphenate | `dehyphenate` | Revision | `StudioWindow.Validation` | Implemented [#305](https://github.com/VasoliChatGPTOrg/BookProof/issues/305) |
 | Text cleanup / Normalize typography | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
 | Text cleanup / Cleanup / Unicode normalization | `cleanup-unicode` | Revision | `StudioWindow.Validation` | Implemented [#307](https://github.com/VasoliChatGPTOrg/BookProof/issues/307) |
 | Text cleanup / Cleanup / Whitespace cleanup | `cleanup-whitespace` | Revision | `StudioWindow.Validation` | Implemented [#308](https://github.com/VasoliChatGPTOrg/BookProof/issues/308) |

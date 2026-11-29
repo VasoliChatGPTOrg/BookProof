@@ -211,8 +211,26 @@ public sealed partial class StudioWindow
         },
         selectOccurrences: true );
 
+    private Task PreviewDehyphenationAsync() => PreviewTextTransformAsync( "dehyphenate",
+        UiText.RibbonDehyphenate,
+        ( input, ct ) =>
+        {
+            var ( start, end, scope ) = ReviewTextScope( input );
+            return
+            [
+                Choice( false, UiText.JoinOcrLineWraps ),
+                Choice( true, UiText.RemoveDiscretionaryHyphens )
+            ];
+
+            ViewChoice<SourceCleanupPreview> Choice( bool softHyphens, string caption ) => new(
+                OcrHyphenation.Preview( input.Source.Text, start, end, softHyphens, ct ),
+                UiText.Format( UiText.TwoPartDetail, caption, scope ) );
+        },
+        selectOccurrences: true );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "dehyphenate", PreviewDehyphenationAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "transliterate", "transliterate-to-cyrillic", "transliterate-to-latin" ], PreviewTransliterationAsync, _ => ContentEditingUnavailable() );
         _commandRouter.Register( "cleanup-confusables", PreviewConfusablesAsync, ContentEditingUnavailable );
         _commandRouter.Register( "cleanup-mixed", () => InspectTextAsync( "cleanup-mixed", ScriptDiagnostics.Inspect, ( findings, scope ) => new ScriptFindingsDialog( findings, scope ) ), ContentEditingUnavailable );

@@ -1346,4 +1346,10 @@ POSLE
   <data name="SerbianTransliterationChange" xml:space="preserve">
     <value>Transliteracija srpskog teksta</value>
   </data>
+  <data name="JoinOcrLineWrap" xml:space="preserve">
+    <value>Spoji verovatan OCR prelom reda</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
+    <value>Ukloni meku crticu</value>
+  </data>
 </root>

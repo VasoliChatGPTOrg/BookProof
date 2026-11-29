@@ -17,7 +17,9 @@ internal sealed partial class GuiSuite
             ( "Confusable preview changes the approved Cyrillic lookalike and leaves the rejected one",
                 "<p lang='en'>pаssage tеxt</p>", "pаssage", "tеxt", "cleanup-confusables", "pаssage text", true ),
             ( "Transliteration changes the chosen Serbian range and Undo restores it verbatim",
-                "<p lang='sr'>Njegoš i ljubav</p>", "Njegoš", "ljubav", "transliterate-to-cyrillic", "Његош и љубав", false )
+                "<p lang='sr'>Njegoš i ljubav</p>", "Njegoš", "ljubav", "transliterate-to-cyrillic", "Његош и љубав", false ),
+            ( "OCR dehyphenation can reject one proposed line join",
+                "<p>exam-\nple and para-\ngraph</p>", "exam", "graph", "dehyphenate", "exam-\nple and paragraph", true )
         } )
         {
             Test( name, () => CheckTextTransform( body, start, end, command, expected, skip ) );

@@ -3,6 +3,7 @@ internal sealed partial class CoreSuite
     private async Task TextTransforms()
     {
         await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
+        await Test( "OCR line-wrap review distinguishes likely joins, compounds and soft hyphens", CheckDehyphenation );
         await Test( "Serbian transliteration respects digraph cases lexical exceptions and declared foreign spans", CheckSerbianTransliteration );
         await Test( "Confusable corrections apply only approved characters in the effective language", CheckConfusableSelection );
         await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts );
@@ -92,6 +93,16 @@ internal sealed partial class CoreSuite
         var cyrillic = SerbianTransliteration.Preview( source, 0, source.Length, true, false );
         Check( cyrillic.After.Contains( "ЉУБАВ Његош надживети инјекција <em>човек</em> <span lang='en'>Language</span>", StringComparison.Ordinal ) );
         Check( SerbianTransliteration.Preview( cyrillic.After, 0, cyrillic.After.Length, false, false ).After == source );
+        return Task.CompletedTask;
+    }
+
+    private Task CheckDehyphenation()
+    {
+        var source = XhtmlSource( "<p>exam-\nple and well-\nknown co\u00adpy</p><pre>exam-\nple</pre>" );
+        var wrap = OcrHyphenation.Preview( source, 0, source.Length, false );
+        Check( wrap.Changes.Count == 1 && wrap.After.Contains( "<p>example and well-\nknown co\u00adpy</p><pre>exam-\nple</pre>", StringComparison.Ordinal ) );
+        var soft = OcrHyphenation.Preview( source, 0, source.Length, true );
+        Check( soft.Changes.Count == 1 && soft.After == source.Replace( "co\u00adpy", "copy", StringComparison.Ordinal ) );
         return Task.CompletedTask;
     }
 }
