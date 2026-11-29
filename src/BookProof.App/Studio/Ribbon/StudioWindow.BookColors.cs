@@ -9,6 +9,16 @@ public sealed partial class StudioWindow
     {
         _commandRouter.RegisterPrefix( BookColorsPrefix, id => ApplyBookColorsAsync( id[ BookColorsPrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.Register( BookColorsCommand, ChooseBookColorsAsync, RevisionUnavailable );
+        _commandRouter.Register( "use-design-colors", UseDesignColorsAsync,
+            () => RevisionUnavailable() ?? ( BookPalette.StylesheetPath( Session.Project.After! ) is null ? BookProof.Core.Localization.ErrorText.TheBookHasNoOwnPalette : null ) );
+    }
+
+    /// <summary>Removes the book's own palette so its colors follow the applied design again; Undo restores the palette.</summary>
+    private async Task UseDesignColorsAsync()
+    {
+        var context = CaptureStyleManagement();
+        await Session.UseDesignColorsAsync();
+        await CompleteStyleManagementAsync( context, UiText.BookUsesDesignColors );
     }
 
     /// <summary>Asks for one of the book palettes and commits it; cancelling leaves the book as it is.</summary>

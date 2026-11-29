@@ -1454,4 +1454,7 @@ POSLE
   <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
     <value>Knjiga se promenila pre primene boja; ponovo izaberite boje.</value>
   </data>
+  <data name="TheBookHasNoOwnPalette" xml:space="preserve">
+    <value>Knjiga već koristi boje svog dizajna.</value>
+  </data>
 </root>

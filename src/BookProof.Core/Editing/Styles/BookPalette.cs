@@ -44,6 +44,30 @@ public static partial class BookPalette
         BookStyles.LinkEverywhere( book, path );
     }
 
+    /// <summary>
+    /// Removes the book's palette so every color role comes from the applied design again: its links leave every document and the
+    /// stylesheet leaves the package.
+    /// </summary>
+    internal static void Remove( Book book )
+    {
+        var path = StylesheetPath( book ) ?? throw new BookOperationRefusedException( ErrorText.TheBookHasNoOwnPalette );
+        foreach ( var document in book.AllDocuments )
+        {
+            var href = SourceNavigation.Relative( document.Path, path );
+            if ( document.Dom.Head?.QuerySelectorAll( HtmlTags.Link ).Where( link => link.GetAttribute( MarkupAttributes.Href ) == href ).ToArray() is not { Length: > 0 } links )
+                continue;
+            document.Edit( _ =>
+            {
+                foreach ( var link in links )
+                {
+                    link.Remove();
+                }
+            } );
+        }
+
+        BookFiles.Remove( book, path );
+    }
+
     /// <summary>The palette stylesheet, found by its marker among the book's stylesheets.</summary>
     public static string? StylesheetPath( Book book ) => book.Resources
         .Where( pair => pair.Key.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) && pair.Value.AsSpan().StartsWith( Encoding.UTF8.GetBytes( Marker ) ) )

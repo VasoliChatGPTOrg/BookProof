@@ -6855,4 +6855,7 @@ Revision: {1}</value>
   <data name="BookColorsApplied" xml:space="preserve">
     <value>Book colors {0} applied; designs applied later keep them.</value>
   </data>
+  <data name="BookUsesDesignColors" xml:space="preserve">
+    <value>The book's own palette was removed; colors follow the applied design.</value>
+  </data>
 </root>

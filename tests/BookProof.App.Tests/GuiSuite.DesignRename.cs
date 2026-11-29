@@ -78,6 +78,10 @@ internal sealed partial class GuiSuite
             Check( BookPalette.Read( studio.Session.Project.After! ) is { } palette && palette.Name == offered[ 1 ].Caption
                 && studio.GlobalStatus.Text == UiText.Format( UiText.BookColorsApplied, offered[ 1 ].Caption ),
                 "The palette was not applied: " + studio.GlobalStatus.Text );
+            Execute( studio, "use-design-colors" );
+            Check( BookPalette.Read( studio.Session.Project.After! ) is null && studio.GlobalStatus.Text == UiText.BookUsesDesignColors, "Design colors did not replace the palette" );
+            Execute( studio, "undo" );
+            Check( BookPalette.Read( studio.Session.Project.After! ) is not null, "Undo did not restore the palette" );
             UndoRestoresPackage( studio, package, original, 1 );
         } );
     }

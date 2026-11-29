@@ -2,7 +2,7 @@ internal sealed partial class CoreSuite
 {
     private async Task BookPaletteChecks()
     {
-        await Test( "A book palette is its own linked stylesheet, survives applying another design and one Undo restores the prior CSS",
+        await Test( "A book palette is its own linked stylesheet, survives another design, gives way to design colors on request and Undo restores each prior CSS",
             async () =>
         {
             var ( book, session ) = await ContentsSession();
@@ -20,6 +20,16 @@ internal sealed partial class CoreSuite
             revision = session.Project.After!;
             Check( BookPalette.Read( revision ) is { Name: "Ocean" } && LinkedLast( revision ),
                 "Applying a design dropped the palette or moved it before the design" );
+
+            await session.UseDesignColorsAsync();
+            revision = session.Project.After!;
+            Check( BookPalette.Read( revision ) is null && revision.Documents.All( document => !revision.GetDocumentSource( document.Path ).Contains( file, StringComparison.Ordinal ) ),
+                "Using design colors left the palette or its links" );
+            await session.ChangeBookThemeAsync( new( BookThemeOperation.Apply, BookThemes.Presets[ 2 ] ) );
+            Check( BookPalette.Read( session.Project.After! ) is null, "A later design switch brought the palette back" );
+            await session.UndoAsync();
+            await session.UndoAsync();
+            Check( BookPalette.Read( session.Project.After! ) is { Name: "Ocean" }, "Undo did not restore the earlier palette" );
 
             await session.UndoAsync();
             await session.UndoAsync();

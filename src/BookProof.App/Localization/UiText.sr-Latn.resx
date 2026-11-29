@@ -6855,4 +6855,7 @@ Revizija: {1}</value>
   <data name="BookColorsApplied" xml:space="preserve">
     <value>Boje knjige {0} su primenjene; kasnije primenjeni dizajni ih zadržavaju.</value>
   </data>
+  <data name="BookUsesDesignColors" xml:space="preserve">
+    <value>Sopstvena paleta knjige je uklonjena; boje prate primenjeni dizajn.</value>
+  </data>
 </root>

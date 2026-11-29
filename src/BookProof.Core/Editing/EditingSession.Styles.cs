@@ -152,4 +152,13 @@ public sealed partial class EditingSession
     },
         ErrorText.TheBookChangedBeforeThePaletteWasApplied,
         ct );
+
+    /// <summary>Removes the book's own palette so the applied design's colors apply again, in one undoable transaction.</summary>
+    public Task UseDesignColorsAsync( CancellationToken ct = default ) => RevisionTransactionAsync( ( book, _ ) =>
+    {
+        BookPalette.Remove( book );
+        return Task.CompletedTask;
+    },
+        ErrorText.TheBookChangedBeforeThePaletteWasApplied,
+        ct );
 }

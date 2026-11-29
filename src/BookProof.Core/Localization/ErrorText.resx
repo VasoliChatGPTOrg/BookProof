@@ -1454,4 +1454,7 @@ AFTER
   <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
     <value>The book changed before its colors were applied; choose the colors again.</value>
   </data>
+  <data name="TheBookHasNoOwnPalette" xml:space="preserve">
+    <value>The book already uses its design's colors.</value>
+  </data>
 </root>
