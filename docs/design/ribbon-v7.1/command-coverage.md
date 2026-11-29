@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 343 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 289 | 5 | 49 | 54 |
+| 290 | 5 | 48 | 53 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -298,7 +298,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Text cleanup / Cleanup / Ligatures | `cleanup-ligatures` | Revision | `StudioWindow.Validation` | Missing [#306](https://github.com/VasoliChatGPTOrg/BookProof/issues/306) |
 | Text cleanup / Cleanup / Mixed alphabets | `cleanup-mixed` | Revision | `StudioWindow.Validation` | Implemented [#309](https://github.com/VasoliChatGPTOrg/BookProof/issues/309) |
 | Text cleanup / Cleanup / Repeated text | `cleanup-repeated` | Revision | `StudioWindow.Validation` | Implemented [#310](https://github.com/VasoliChatGPTOrg/BookProof/issues/310) |
-| Text cleanup / Cleanup / Confusable characters | `cleanup-confusables` | Revision | `StudioWindow.Validation` | Missing [#311](https://github.com/VasoliChatGPTOrg/BookProof/issues/311) |
+| Text cleanup / Cleanup / Confusable characters | `cleanup-confusables` | Revision | `StudioWindow.Validation` | Implemented [#311](https://github.com/VasoliChatGPTOrg/BookProof/issues/311) |
 | Text cleanup / Transliterate / Latin → Cyrillic | `transliterate` | Revision | `StudioWindow.Validation` | Missing [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |
 | Text cleanup / Transliterate / Cyrillic → Latin | `transliterate` | Revision | `StudioWindow.Validation` | Missing [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |
 | Text cleanup / Transliterate / Options… | `transliterate` | Revision | `StudioWindow.Validation` | Missing [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |

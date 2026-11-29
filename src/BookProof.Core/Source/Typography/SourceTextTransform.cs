@@ -91,7 +91,7 @@ public static class SourceTextTransform
         model.ElementAtSourceOffset( offset ) is { } element &&
         DesignDocument.ComputedValue( element, CssProperties.WhiteSpace )?.Trim() is not ( null or "" or "normal" or "nowrap" or "collapse" );
 
-    private static void Replace( string source, ImmutableArray<SourceTextRange> ranges, string changed, string description, List<SourceCleanupChange> edits )
+    internal static void Replace( string source, ImmutableArray<SourceTextRange> ranges, string changed, string description, List<SourceCleanupChange> edits )
     {
         var replacement = SecurityElement.Escape( changed );
         foreach ( var range in ranges )

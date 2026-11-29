@@ -31,6 +31,12 @@ internal sealed partial class GuiSuite
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
+        Test( "Confusable preview changes the approved Cyrillic lookalike and leaves the rejected one",
+            () =>
+        {
+            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Confusables</title></head><body><p lang='en'>pаssage tеxt</p></body></html>";
+            CheckTextTransform( html, "pаssage", "tеxt", "cleanup-confusables", "pаssage text", skipFirst: true );
+        } );
     }
 
     private void CheckTextTransform( string html, string start, string end, string command, string expected, bool skipFirst = false )

@@ -1340,4 +1340,7 @@ AFTER
   <data name="InspectionRuleEpubContentCompatibility" xml:space="preserve">
     <value>EPUB content compatibility</value>
   </data>
+  <data name="ConfusableScriptChange" xml:space="preserve">
+    <value>{0} · {1} to {2}</value>
+  </data>
 </root>

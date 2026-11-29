@@ -3,6 +3,7 @@ internal sealed partial class CoreSuite
     private async Task TextTransforms()
     {
         await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
+        await Test( "Confusable corrections apply only approved characters in the effective language", CheckConfusableSelection );
         await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts );
         await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText );
         await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
@@ -71,6 +72,16 @@ internal sealed partial class CoreSuite
         var match = ScriptDiagnostics.Inspect( source, 0, source.Length ).Single();
         Check( match.Word == "pаssage" && match.Suggestion == "passage" && match.Scripts == "Latn / Cyrl" );
         Check( source.Substring( match.Range.Offset, match.Range.Length ) == match.Word );
+        return Task.CompletedTask;
+    }
+
+    private Task CheckConfusableSelection()
+    {
+        var source = XhtmlSource( "<p lang='en'>pаssage tеxt id_pаssage <span lang='el'>pаssage</span><code>pаssage</code></p>" );
+        var preview = ScriptDiagnostics.PreviewConfusables( source, 0, source.Length );
+        Check( preview.Changes.Count == 2 );
+        var approved = preview.SelectChanges( new HashSet<int> { preview.Changes[ 1 ].Start } );
+        Check( approved.After.Contains( "pаssage text id_pаssage <span lang='el'>pаssage</span><code>pаssage</code>", StringComparison.Ordinal ) );
         return Task.CompletedTask;
     }
 }

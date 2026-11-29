@@ -183,8 +183,18 @@ public sealed partial class StudioWindow
         }
     } );
 
+    private Task PreviewConfusablesAsync() => PreviewTextTransformAsync( "cleanup-confusables",
+        UiText.RibbonConfusableCharacters,
+        ( input, ct ) =>
+        {
+            var ( start, end, scope ) = ReviewTextScope( input );
+            return [ new( ScriptDiagnostics.PreviewConfusables( input.Source.Text, start, end, ct ), scope ) ];
+        },
+        selectOccurrences: true );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "cleanup-confusables", PreviewConfusablesAsync, ContentEditingUnavailable );
         _commandRouter.Register( "cleanup-mixed", () => InspectTextAsync( "cleanup-mixed", ScriptDiagnostics.Inspect, ( findings, scope ) => new ScriptFindingsDialog( findings, scope ) ), ContentEditingUnavailable );
         _commandRouter.Register( "cleanup-repeated", () => InspectTextAsync( "cleanup-repeated", RepeatedText.Inspect, ( findings, scope ) => new RepeatedTextDialog( findings, scope ) ), ContentEditingUnavailable );
         _commandRouter.Register( "book-languages", ShowLanguageInventoryAsync, RevisionUnavailable );

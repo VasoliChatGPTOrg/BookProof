@@ -15,9 +15,39 @@ public static partial class ScriptDiagnostics
     private const string LatinLookalikes = "ABCEHKMOPTXYaceopxy";
     private const string CyrillicLookalikes = "АВСЕНКМОРТХУасеорху";
 
+    private sealed record MixedWord( TypographyText Group, Match Word, Script[] Scripts );
+
     public static ImmutableArray<ScriptFinding> Inspect( string source, int anchor, int active, CancellationToken ct = default )
+        => [ .. Findings( source, anchor, active, ct ).Select( entry =>
+        {
+            var ranges = entry.Group.Ranges( entry.Word.Index, entry.Word.Length );
+            var span = new SourceTextRange( ranges[ 0 ].Offset, ranges[ ^ 1 ].Offset + ranges[ ^ 1 ].Length - ranges[ 0 ].Offset );
+            var evidence = string.Join( " / ", entry.Scripts.Select( Tag ) );
+            return new ScriptFinding( entry.Word.Value, span, evidence, Suggest( entry.Word.Value, Preferred( entry.Group.Language, entry.Word.Value ) ) );
+        } ) ];
+
+    public static SourceCleanupPreview PreviewConfusables( string source, int anchor, int active, CancellationToken ct = default )
     {
-        var findings = ImmutableArray.CreateBuilder<ScriptFinding>();
+        var changes = new List<SourceCleanupChange>();
+        foreach ( var ( group, word, _ ) in Findings( source, anchor, active, ct ) )
+        {
+            var preferred = Preferred( group.Language, word.Value );
+            if ( Suggest( word.Value, preferred ) is not { } suggestion )
+                continue;
+            for ( var index = 0; index < word.Length; index ++ )
+            {
+                if ( suggestion[ index ] == word.Value[ index ] )
+                    continue;
+                var ranges = group.Ranges( word.Index + index, 1 );
+                var description = ErrorText.Format( ErrorText.ConfusableScriptChange, word.Value, Tag( Of( word.Value[ index ] ) ), Tag( preferred ) );
+                SourceTextTransform.Replace( source, ranges, suggestion[ index ].ToString(), description, changes );
+            }
+        }
+        return SourceCleanupPreview.Apply( source, changes, ct );
+    }
+
+    private static IEnumerable<MixedWord> Findings( string source, int anchor, int active, CancellationToken ct )
+    {
         foreach ( var group in TypographyText.ReadSelection( source, anchor, active, ct ) )
         {
             foreach ( Match word in Words().Matches( group.Text ) )
@@ -26,15 +56,12 @@ public static partial class ScriptDiagnostics
                 if ( word.Value.Any( character => character == '_' || char.IsDigit( character ) ) )
                     continue;
                 var scripts = word.Value.Where( char.IsLetter ).Select( Of ).Distinct().ToArray();
-                if ( scripts.Length < 2 )
-                    continue;
-                var ranges = group.Ranges( word.Index, word.Length );
-                var span = new SourceTextRange( ranges[ 0 ].Offset, ranges[ ^ 1 ].Offset + ranges[ ^ 1 ].Length - ranges[ 0 ].Offset );
-                var evidence = string.Join( " / ", scripts.Select( Tag ) );
-                findings.Add( new( word.Value, span, evidence, Suggest( word.Value, Preferred( group.Language, word.Value ) ) ) );
+                if ( scripts.Length > 1 )
+                {
+                    yield return new( group, word, scripts );
+                }
             }
         }
-        return findings.ToImmutable();
     }
 
     private static Script Preferred( string language, string word )

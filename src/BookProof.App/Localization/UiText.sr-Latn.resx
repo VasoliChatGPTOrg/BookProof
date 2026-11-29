@@ -6390,8 +6390,8 @@ Revizija: {1}</value>
   <data name="StyleReplaced" xml:space="preserve">
     <value>Zamenjeno referenci stila {1} stilom {2}: {0}; Poništi ih vraća.</value>
   </data>
-  <data name="ChooseLigatureOccurrences" xml:space="preserve">
-    <value>Izaberite koje ligature želite da razložite</value>
+  <data name="ChooseTextOccurrences" xml:space="preserve">
+    <value>Izaberite zamene koje želite da primenite</value>
   </data>
   <data name="ReviewBatchWholeBook" xml:space="preserve">
     <value>Pregled cele knjige</value>

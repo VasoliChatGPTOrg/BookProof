@@ -6390,8 +6390,8 @@ Revision: {1}</value>
   <data name="StyleReplaced" xml:space="preserve">
     <value>Replaced {0} references of {1} with {2}; Undo restores them.</value>
   </data>
-  <data name="ChooseLigatureOccurrences" xml:space="preserve">
-    <value>Choose occurrences to expand</value>
+  <data name="ChooseTextOccurrences" xml:space="preserve">
+    <value>Choose replacements to apply</value>
   </data>
   <data name="ReviewBatchWholeBook" xml:space="preserve">
     <value>Whole-book review</value>
