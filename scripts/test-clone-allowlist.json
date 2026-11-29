@@ -901,11 +901,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.InlineFormatting.cs",
-    "tokens": 49,
-    "code": "Test ( L , ( ) => { var studio = StartupDemo ( ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.InlineFormatting.cs",
     "tokens": 42,
     "code": "= buffer . Draft ; studio . ActivateBookSource ( BookSide . Original , L ) ; Execute ( studio , L ) ; var original = studio . Views [ BookSide . Original ] . Editors [ L ] ; original ."
   },

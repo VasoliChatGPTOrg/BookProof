@@ -24,12 +24,9 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = StartupDemo();
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
+            var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "OCR error", 0 );
+            editor.Select( editor.CaretOffset, "OCR".Length );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ];
-            editor.Select( editor.Text.IndexOf( "OCR error", StringComparison.Ordinal ), 3 );
-            editor.TextArea.Focus();
             KeyStroke( studio, Key.U, RawInputModifiers.Control, PhysicalKey.U, "u" );
             Pump( studio.CommandTask );
             Check( InlineWordHasFormat( buffer.Draft, "OCR", InlineFormat.Underline ) );
@@ -81,7 +78,7 @@ internal sealed partial class GuiSuite
             }
         }
         var selection = studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
-        var button = studio.Commands[ command ].OfType<Button>().First( candidate => candidate.IsEffectivelyVisible && candidate.GetVisualRoot() == studio );
+        var button = studio.Commands[ command ].OfType<Button>().First( candidate => candidate.IsEffectivelyVisible && candidate.GetVisualAncestors().Contains( studio.Ribbon ) );
         Check( button.Focus() );
         Dispatcher.UIThread.RunJobs();
         Check( studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection == selection );
