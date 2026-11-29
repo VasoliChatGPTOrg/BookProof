@@ -6960,4 +6960,10 @@ Revizija: {1}</value>
   <data name="ProofingFilterEmpty" xml:space="preserve">
     <value>Nema nalaza koji odgovaraju ovom filteru.</value>
   </data>
+  <data name="SelectProofingIssueFirst" xml:space="preserve">
+    <value>Prvo izaberite nalaz provere.</value>
+  </data>
+  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
+    <value>Ova pojava je zanemarena u ovoj sesiji.</value>
+  </data>
 </root>

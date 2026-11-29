@@ -6960,4 +6960,10 @@ Revision: {1}</value>
   <data name="ProofingFilterEmpty" xml:space="preserve">
     <value>No proofing findings match this filter.</value>
   </data>
+  <data name="SelectProofingIssueFirst" xml:space="preserve">
+    <value>Select a proofing finding first.</value>
+  </data>
+  <data name="ProofingOccurrenceIgnored" xml:space="preserve">
+    <value>This occurrence was ignored for this session.</value>
+  </data>
 </root>

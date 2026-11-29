@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Ignore once suppresses only the selected finding and expires after its source changes", CheckIgnoreProofingOccurrence );
         Test( "Proofing navigation selects exact cross-chapter ranges and refuses stale findings", CheckProofingNavigation );
         Test( "Check runs available proofing engines and reports missing providers without applying changes", CheckProofingRun );
         Test( "Proofing settings persist the chosen scope and engine availability without editing the book", CheckProofingOptions );
@@ -35,6 +36,29 @@ internal sealed partial class GuiSuite
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private void CheckIgnoreProofingOccurrence()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Ignore</title></head><body>"
+            + "<p>ﬀ first with several words between the two candidates and ﬀ second.</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        CheckCandidates( 2 );
+        Execute( studio, "proof-issue-next" );
+        Execute( studio, "ignore-once" );
+        CheckCandidates( 1 );
+        var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        code.Text = code.Text.Replace( "ﬀ first", "ﬁ first", StringComparison.Ordinal );
+        CheckCandidates( 2 );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
+        studio.CloseTestSession();
+
+        void CheckCandidates( int expected )
+        {
+            var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
+            Check( dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.Count == expected );
+            InvokeTextDialogButton( dialog, UiText.Cancel, check );
+        }
     }
 
     private void CheckProofingNavigation()

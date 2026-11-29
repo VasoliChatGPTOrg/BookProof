@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
 
     private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings )
     {
-        _proofingQueue = new( request, settings, [ .. findings ] );
+        _proofingQueue = new( request, settings, RetainUnsuppressedFindings( request, findings ) );
         _activeProofingIssue = null;
         UpdateContentCommands();
     }
@@ -123,6 +123,6 @@ public sealed partial class StudioWindow
             return;
         new SourceSelection( finding.Range.Offset, finding.Range.Offset + finding.Range.Length ).Restore( editor, true );
         _activeProofingIssue = finding;
-        UpdateProofingCounter();
+        UpdateContentCommands();
     }
 }
