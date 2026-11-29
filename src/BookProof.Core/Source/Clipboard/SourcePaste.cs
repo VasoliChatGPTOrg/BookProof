@@ -6,10 +6,7 @@ public static class SourcePaste
     public static SourceStructureResult Apply( string source, int anchor, int active, ClipboardContent content, PasteMode mode, ValidationProfile profile, CancellationToken ct = default )
     {
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
-        var start = Math.Min( anchor, active );
-        var end = Math.Max( anchor, active );
-        SourceTextRuns.CheckBoundary( source, start );
-        SourceTextRuns.CheckBoundary( source, end );
+        var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
         var runs = SourceTextRuns.Read( source, start, end, ct );
         var before = Path( start );
         var after = Path( end );

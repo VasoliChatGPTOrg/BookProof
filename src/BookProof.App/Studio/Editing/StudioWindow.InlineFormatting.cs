@@ -5,7 +5,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly ImmutableArray<string> InlineCommandIds = [ "bold", "italic", "underline", "strikethrough", "script-super" ];
+    private static readonly ImmutableArray<string> InlineCommandIds = [ "bold", "italic", "underline", "strikethrough", "script-super", "script-sub" ];
 
     private Control InlineFormattingControls() => ContentCommandControls( InlineCommandIds.Concat( CharacterFormattingCommandIds ) );
 
@@ -30,13 +30,44 @@ public sealed partial class StudioWindow
             "italic" => InlineFormat.Italic,
             "underline" => InlineFormat.Underline,
             "script-super" => InlineFormat.Superscript,
+            "script-sub" => InlineFormat.Subscript,
             _ => InlineFormat.Strikethrough
         };
-        if ( format == InlineFormat.Superscript && !Session.Project.Profile.AllowedElements.Contains( HtmlTags.Superscript ) )
+        if ( ( format is InlineFormat.Superscript or InlineFormat.Subscript ) && !Session.Project.Profile.AllowedElements.Contains( command == "script-super" ? HtmlTags.Superscript : HtmlTags.Subscript ) )
         {
             throw new InvalidDataException( BookProof.Core.Localization.ErrorText.ProfileDisallowsInlineFormatting );
         }
         await TransformContentAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), UiText.InlineFormattingUpdatedDraft );
+    }
+
+    private void UpdateScriptFormattingState()
+    {
+        ( InlineFormat Common, InlineFormat Present ) state = default;
+        if ( InlineFormattingUnavailable() is null )
+        {
+            var input = CaptureContentSelection();
+            try
+            {
+                state = SourceInlineFormatting.Inspect( input.Source.Text, input.Range.Anchor, input.Range.Active );
+            }
+            catch ( InvalidDataException )
+            {
+                // The selection can cross markup that does not have a representable text format.
+            }
+        }
+        foreach ( var ( id, format, label ) in new[]
+        {
+            ( "script-super", InlineFormat.Superscript, UiText.RibbonSuperscript ), ( "script-sub", InlineFormat.Subscript, UiText.RibbonSubscript )
+        } )
+        {
+            var selected = state.Common.HasFlag( format );
+            var mixed = !selected && state.Present.HasFlag( format );
+            foreach ( var button in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<Button>() )
+            {
+                button.Classes.Set( "studio-editor-active", selected );
+                Describe( button, label, mixed ? UiText.MixedFormattingValues : null );
+            }
+        }
     }
 
     private void RegisterInlineFormattingCommands() => _commandRouter.Register( InlineCommandIds.ToArray(), ToggleInlineFormattingAsync, _ => InlineFormattingUnavailable() );

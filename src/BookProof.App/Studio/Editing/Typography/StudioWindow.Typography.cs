@@ -82,8 +82,50 @@ public sealed partial class StudioWindow
 
     private Control TypographyControls() => ContentCommandControls( TypographyCommandIds );
 
+    private static ( string Id, TextTransform Mode, string Label )[] CaseCommands =>
+        [ ( "case-sentence", TextTransform.SentenceCase, UiText.RibbonSentenceCase ),
+            ( "case-lower", TextTransform.Lowercase, UiText.RibbonLowercase ),
+            ( "case-upper", TextTransform.Uppercase, UiText.RibbonUppercase ) ];
+
+    private Task PreviewCaseAsync( string command ) => PreviewTextTransformAsync( command,
+        UiText.RibbonChangeCase,
+        ( input, ct ) => CaseCommands
+            .Where( option => command == "change-case" || option.Id == command )
+            .Select( option => new ViewChoice<SourceCleanupPreview>(
+                SourceTextTransform.Preview( input.Source.Text,
+                    input.Range.Anchor,
+                    input.Range.Active,
+                    option.Mode,
+                    input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value,
+                    ct ),
+                option.Label ) )
+            .ToArray() );
+
+    private Task PreviewTextTransformAsync( string command, string title, Func<ContentSelection, CancellationToken, ViewChoice<SourceCleanupPreview>[]> plan ) =>
+        RunContentDialogAsync( command,
+            async ( context, work ) =>
+        {
+            var choices = await Task.Run( () => plan( context.Selection, work.Token ), work.Token );
+            bool Current() => work.IsCurrent && CurrentContentDialog( context );
+            if ( !Current() )
+                return;
+            var result = await new TextTransformDialog( title, choices ).ShowDialog<SourceCleanupPreview?>( this );
+            if ( result is null )
+                return;
+            if ( !Current() )
+            {
+                GlobalStatus.Text = UiText.TypographyContextChanged;
+                return;
+            }
+            await TransformContentAsync( context.Selection,
+                ( _, anchor, active, _ ) => new( result.After, result.MapOffset( anchor ), result.MapOffset( active ) ),
+                UiText.Format( UiText.TypographyApplied, result.Changes.Count ),
+                Current );
+        } );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( [ "change-case", .. CaseCommands.Select( option => option.Id ) ], PreviewCaseAsync, _ => InlineFormattingUnavailable() );
         _commandRouter.Register( "insert-symbol", () => InsertCharacterAsync( "insert-symbol", () => new UnicodeInsertionDialog() ), ContentEditingUnavailable );
         _commandRouter.Register( "insert-dash", InsertDashAsync, ContentEditingUnavailable );
         _commandRouter.Register( "typography", EditTypographyAsync, ContentEditingUnavailable );

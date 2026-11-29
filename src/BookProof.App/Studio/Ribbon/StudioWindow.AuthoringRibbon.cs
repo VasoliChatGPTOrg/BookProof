@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
             Column( RibbonSmall( "style-from-selection", UiText.CreateStyle, "plus" ), RibbonSmall( "clear-formatting", UiText.RibbonClearFormatting, "clear-formatting" ) ) ),
         Group( UiText.TypographyGroup,
             4,
-            Column( Row( RibbonIconMenu( UiText.RibbonChangeCase, "change-case", ( UiText.RibbonSentenceCase, "change-case" ), ( UiText.RibbonLowercase, "change-case" ), ( UiText.RibbonUppercase, "change-case" ) ),
+            Column( Row( RibbonIconMenu( UiText.RibbonChangeCase, "change-case", ( UiText.RibbonSentenceCase, "case-sentence" ), ( UiText.RibbonLowercase, "case-lower" ), ( UiText.RibbonUppercase, "case-upper" ) ),
                 IconCommand( "typography", UiText.RibbonQuotes, "quote" ),
                 IconCommand( "insert-dash", UiText.RibbonDash, "dash" ) ),
                 Row( IconCommand( "expand-ligatures", UiText.RibbonLigatures, "unicode" ), IconCommand( "insert-symbol", UiText.RibbonSpecialCharacter, "symbol" ) ) ) ) );

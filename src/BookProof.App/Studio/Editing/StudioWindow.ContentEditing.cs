@@ -52,6 +52,7 @@ public sealed partial class StudioWindow
                 control.IsEnabled = CommandUnavailable( id ) is null;
             }
         }
+        UpdateScriptFormattingState();
     }
 
     private ContentSelection CaptureContentSelection()

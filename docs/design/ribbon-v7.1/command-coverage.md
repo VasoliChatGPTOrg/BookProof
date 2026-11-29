@@ -1,10 +1,10 @@
 # StudioWindow V7.1 command coverage
 
-The native shell exposes 448 recorded placements and aliases across 339 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
+The native shell exposes 449 recorded placements and aliases across 342 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 254 | 6 | 79 | 85 |
+| 259 | 6 | 77 | 83 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -82,7 +82,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Font / Underline | `underline` | Editable revision selection or block, as required by the command | `StudioWindow.InlineFormatting` | Implemented |
 | Font / Strikethrough | `strikethrough` | Editable revision selection or block, as required by the command | `StudioWindow.InlineFormatting` | Implemented |
 | Font / Superscript | `script-super` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#240](https://github.com/VasoliChatGPTOrg/BookProof/issues/240) |
-| Font / Subscript | `script-sub` | Selection | `StudioWindow.CharacterFormatting` | Missing [#241](https://github.com/VasoliChatGPTOrg/BookProof/issues/241) |
+| Font / Subscript | `script-sub` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#241](https://github.com/VasoliChatGPTOrg/BookProof/issues/241) |
 | Font / Text color / Default | `color-default` | Editable revision selection or block, as required by the command | `StudioWindow.FormatCommands` | Implemented |
 | Font / Text color / Black | `text-color:#000000` | Editable revision selection or block, as required by the command | `StudioWindow.CommandMenus` | Implemented |
 | Font / Text color / Red | `text-color:#ff0000` | Editable revision selection or block, as required by the command | `StudioWindow.CommandMenus` | Implemented |
@@ -110,9 +110,10 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Active style / Update from selection | `update-style-from-selection` | Editable revision selection or block, as required by the command | `StudioWindow.StylePromotion` | Implemented |
 | Active style / Create style | `style-from-selection` | Revision | `StudioWindow.StyleManagement` | Implemented [#247](https://github.com/VasoliChatGPTOrg/BookProof/issues/247) |
 | Active style / Clear formatting | `clear-formatting` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
-| Typography / Change case / Sentence case | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
-| Typography / Change case / lowercase | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
-| Typography / Change case / UPPERCASE | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
+| Typography / Change case / Sentence case | `case-sentence` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
+| Typography / Open case preview | `change-case` | Selected editable text | `StudioWindow.Typography` | Implemented [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
+| Typography / Change case / lowercase | `case-lower` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
+| Typography / Change case / UPPERCASE | `case-upper` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
 | Typography / Quotes | `typography` | Editable revision selection or block, as required by the command | `StudioWindow.Typography` | Implemented |
 | Typography / Dash | `insert-dash` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#243](https://github.com/VasoliChatGPTOrg/BookProof/issues/243) |
 | Typography / Ligatures | `expand-ligatures` | Selection | `StudioWindow.CharacterFormatting` | Missing [#244](https://github.com/VasoliChatGPTOrg/BookProof/issues/244) |
